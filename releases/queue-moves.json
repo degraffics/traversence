@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Release ticket-true-2263.zip sent (releases/inbox, PR #2827 merged into main): hand-run support-verify recorded (move 239's cause: applyVerify took only site-sent calls; SupportRun::handVerify), Done-when now, finished hand-offs fold (#st-tleft), Waiting on by tier (SupportQueue::waitingOn/roleAt). Tests: ticket_true.php 15/15, ticket_true.mjs 14/14, b2_verify.php 31/31, b1_actions.mjs 70/70, r5t.php 59/59, r5.php 45/45, test_support_verify_ticket.py 17/17. Hand-off handoffs/2263-ticket-true.md.",
-    "role": "Builder"
-   },
-   "n": 20671,
-   "at": "2026-12-24T12:57:20Z"
-  },
-  {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
@@ -6191,7 +6180,18 @@
    },
    "n": 21208,
    "at": "2026-12-24T18:55:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r7 (CTO): Go. Commit 3b39d2d. r6 must-fix closed: land.py:381 and :404 set expect = mine[-1], the sha rebuild() read from its own worktree after its leased push (land.py:137-139), never a fetched tip; on_push gets the same sha, so cmd_land keys only heads this run pushed. rebuild's lease still uses expect (old != lease refused, --force-with-lease on old). to_main/direct(): no expect, no pushed list, unchanged and unreachable with a pinned head (cmd_land always names the PR). rebuild returns '' only after a push, so mine[-1] always exists when expect is set. No new bug found. Tests: release_send_test 23 OK, gates_test 15 OK, pytest session_hooks + test_land 54 passed. Should-fix (not blocking): test_land.py:123-129's intruder pushes at the second gh.pr() call, after the old pushed_tip() fetch, so the new test also passes on r6's land.py (checked: it passes there); it never opens the race it is named for. Making the intruder push right after rebuild() returns (wrap land.rebuild) fails on r6 and passes on r7 (checked in a scratch copy). The 'c'*40 stub (release_send_test.py:275) now guards against cmd_land keying on landing.pushed_tip: accepted. The note's wording at release_send.py:491 is now true: accepted.",
+    "role": "cto"
+   },
+   "n": 21209,
+   "at": "2026-12-24T18:57:24Z"
   }
  ],
- "last_n": 21203
+ "last_n": 21209
 }
