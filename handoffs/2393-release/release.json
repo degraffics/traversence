@@ -50,7 +50,7 @@
   "tools/support-step5-tests/lost_calls.php"
  ],
  "map": "handoffs/2393-map.json",
- "evidence": "Live mirror 1bb47ae (Sync 2026-12-24 20:47 UTC) with this release laid over it, MariaDB local: reply_step.php 53/53 (fails on the live code); no_session_verify 29/29 and verify_by_code_paths 17/17 with the reply seam held; next_step 26/26; r5t 59/59 and r5f 38/40 unpaused, the same 2 failures as live; r4b.mjs 48/48; reply_shots.mjs 16/16; every other support-step5, support-step3 and support-tests file gives no new failure against live. Reviews: Planning ADR manager Go 21348, CTO Go 21349, Tier IV 21336 and 21337, PM Planning Go 21351; design gate six roles pass (21360, 21364, 21367-21370) on mockup 21365.",
+ "evidence": "Live mirror 1bb47ae (Sync 2026-12-24 20:47 UTC) with this release laid over it, MariaDB local: reply_step.php 55/55 (fails on the live code); no_session_verify 29/29 and verify_by_code_paths 17/17 with the reply seam held; next_step 26/26; r5t 59/59 and r5f 38/40 unpaused, the same 2 failures as live; r4b.mjs 48/48; reply_shots.mjs 16/16; every other support-step5, support-step3 and support-tests file gives no new failure against live. Reviews: Planning ADR manager Go 21348, CTO Go 21349, Tier IV 21336 and 21337, PM Planning Go 21351; design gate six roles pass (21360, 21364, 21367-21370) on mockup 21365, PM approval 21371; Build CTO 21374, Release & QA 21375; Tier 4 No-go 21377 fixed: a reply sent outside never carries Verify evidence (the thread record keeps it).",
  "done_when": [
   {
    "test": "tools/support-step5-tests/reply_step.php",

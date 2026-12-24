@@ -197,7 +197,7 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportQueue.php wr/app/lib/SupportQueu
      }
 diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.php
 --- traverse-3way-sync/sync-app/lib/SupportRun.php	2026-12-24 20:57:17.015784655 +0000
-+++ wr/app/lib/SupportRun.php	2026-12-24 21:47:41.987809433 +0000
++++ wr/app/lib/SupportRun.php	2026-12-24 22:00:00.470026608 +0000
 @@ -121,13 +121,15 @@
              require_once __DIR__ . '/TeamRunner.php';
              $action = (string) $t['action'];
@@ -309,11 +309,11 @@ diff -ru traverse-3way-sync/sync-app/lib/SupportRun.php wr/app/lib/SupportRun.ph
 +        $head = 'Your request is done: ' . mb_strimwidth(self::one((string) $t['subject']), 0, 160, '…') . ' (' . $t['ticket_no'] . ').' . "\n"
 +            . ($toRequester ? 'We checked it on ' . gmdate('Y-m-d') . ' at ' . gmdate('H:i') . ' UTC: ' . ($N === 1 ? 'the 1 check passed.' : 'all ' . $N . ' checks passed.')   // design gate: a visitor's words; the call stays on the thread
 +                : 'Checked ' . gmdate('Y-m-d H:i') . ' UTC by ' . $go['by'] . ': ' . $N . ' of ' . $N . ' ' . ($N === 1 ? 'check' : 'checks') . ' Go.');
-+        $tail = $toRequester ? "\n" . 'If anything still isn\'t right, tell us and we will look at it again.' : '';   // a record on the thread has nobody to answer it
++        $tail = $toRequester ? "\n" . 'The evidence for each check is kept with your request. If anything still isn\'t right, tell us and we will look at it again.' : '';   // a record on the thread has nobody to answer it
 +        if (!$withItems) return $head . $tail;
 +        $list = '';
 +        foreach (array_values($go['items']) as $k => $i) {
-+            $row = "\n" . ($k + 1) . '. ' . mb_strimwidth(self::one((string) $i['item']), 0, 240, '…') . ' · Go · Evidence: ' . mb_strimwidth(self::one((string) $i['evidence']), 0, 160, '…') . '.';
++            $row = "\n" . ($k + 1) . '. ' . mb_strimwidth(self::one((string) $i['item']), 0, 240, '…') . ($toRequester ? '.' : ' · Go · Evidence: ' . mb_strimwidth(self::one((string) $i['evidence']), 0, 160, '…') . '.');   // Tier 4 (CTO, move 21377): a reply sent outside never carries evidence (a live read can hold other people's names); the thread record keeps it
 +            if (mb_strlen($head . $list . $row . $tail) > 1900) { $list .= "\n" . '(and ' . ($N - $k) . ' more: every item and its evidence is on the ticket)'; break; }
 +            $list .= $row;
 +        }
