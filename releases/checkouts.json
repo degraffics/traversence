@@ -148,16 +148,25 @@
   {
    "path": "app/lib/SupportQueue.php",
    "functions": [
+    "finish",
     "passAfterReply",
+    "tick",
     "verifyOnEntryLocked"
    ],
    "kind": "change",
    "session": "session_01CXLi5i2iF2ayR9akzNhTjQ",
-   "why": "pending \"The Reply step never blocks Resolved silently: its runner dr\" \u00b7 #2393 build: the Reply step's runner drafts the reply at the Go; a standing Go is not verified again",
+   "why": "#2393 \u00b7 #2393 build, Planning round 2: a held reply's give-up stops its task; a done Reply keeps no stale wait; the Issue Reply input (Tier IV move 21337)",
    "since": "2026-12-24T21:11:35Z",
-   "expires": "2026-12-25T01:11:35Z",
+   "expires": "2026-12-25T01:27:41Z",
    "release": "support-reply-step-2393.zip",
-   "callers": {}
+   "callers": {
+    "tick": [
+     "app/scripts/support_tick.php"
+    ],
+    "finish": [
+     "app/lib/SupportRun.php"
+    ]
+   }
   },
   {
    "path": "app/ui/faq/180-work-queue/0060-support-verify-now.md",
@@ -167,6 +176,17 @@
    "why": "pending \"The Reply step never blocks Resolved silently: its runner dr\" \u00b7 #2393 build: the Reply step's runner drafts the reply at the Go; a standing Go is not verified again",
    "since": "2026-12-24T21:11:35Z",
    "expires": "2026-12-25T01:11:35Z",
+   "release": "support-reply-step-2393.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/data/support-queue-playbooks.json",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5i2iF2ayR9akzNhTjQ",
+   "why": "#2393 \u00b7 #2393 build, Planning round 2: a held reply's give-up stops its task; a done Reply keeps no stale wait; the Issue Reply input (Tier IV move 21337)",
+   "since": "2026-12-24T21:27:41Z",
+   "expires": "2026-12-25T01:27:41Z",
    "release": "support-reply-step-2393.zip",
    "callers": {}
   }
