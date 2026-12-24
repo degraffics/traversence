@@ -84,6 +84,13 @@ Each one comes from a request Jason had to send. Build to them, and the session 
    checks 1 to 7: what waits on a person, what stops, what each new state asks of him. **A principle never overrides a
    decision:** before proposing a change from a principle, find the decision that governs it and quote it; if it already
    decides the case, follow it and don't ask him again.
+9. **Reason, but never assume past the rules; offer or ask instead** (Jason, 2026-12-24: "applying logic to make assumptions is
+   ok, but you must follow the rules. When you see an opportunity like the one we just witnessed you must offer or request to
+   ensure you can move forward vs making the wrong assumptions and causing harm."). An inference may guide a suggestion, never
+   stand in for a ruling or be passed on as his words: where a rule or a person's stated plan already decides (the design gate,
+   a session's own plan with him), follow it; where it doesn't, offer the choice or ask once, stated as your judgment. [The
+   session manager told the Cart/Shop session "Jason has asked not to be made a gate", which he never said, and Build nearly
+   skipped his look at the screens: incident on #2372, move 20808.]
 
 ## 3. Before sending a release
 
