@@ -6332,6 +6332,22 @@
    },
    "n": 21227,
    "at": "2026-12-24T19:21:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The session hook refuses gh pr merge of a release PR by reading the PR's files, not the local branch diff",
+    "why": "Tier 4 review of #2383 (move 21224 (6)): with release_send_only on, align.py refuses a session's merge of a release PR only when the checked-out branch adds releases/inbox/ or releases/handover/; a merge run from another checkout passes. Harmless for a handover PR (release-ping takes nothing from releases/handover/), but the inbox-PR path stays open.",
+    "source": "move 21224; tools/session-hooks/align.py release_problem",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Tier 4 (CTO) via #2383",
+    "done_when": "1. With release_send_only on, gh api \u2026/pulls/N/merge and gh pr merge N are refused when PR N's files add releases/inbox/ or releases/handover/, from any checkout (tools/rules-tests/test_session_hooks.py). 2. The hook stays within its 15 s and fails open, saying so."
+   },
+   "n": 21228,
+   "at": "2026-12-24T19:21:56Z"
   }
  ],
  "last_n": 21226
