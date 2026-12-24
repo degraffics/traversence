@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mockup: the cart (#2372)</title>
 <!-- Mockup for Work-queue #2372 (Jason, 2026-12-24). Not site code. Tokens: brand.md §4 / design/css-theme-brand.md (page #E4DCC5,
-     section #EDE6D5, card #F6F1E4, ink #2A1D14, copper #C85A17 for primary actions, sage #92BEA5, umber bar #3E2B1F).
-     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart (default), #checkout (a member, address in, tax calculated, card fields open) and #guest (a guest, nothing entered yet). Review: a prep reviewer's rounds 1-3 applied; the standing Design reviewer's round 1 (move 20683, changes) applied in round 4. Not yet approved. -->
+     section #EDE6D5, card #F6F1E4, ink #2A1D14, --tv-btn #92400E for buttons (copper #C85A17 for accents and the focus ring), sage #92BEA5, umber bar #3E2B1F).
+     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart (default), #checkout (a member, address in, tax calculated, card fields open) and #guest (a guest, nothing entered yet). Review: a prep reviewer's rounds 1-3 applied; the standing Design reviewer's round 1 (move 20683, changes) applied in round 4. Round 5: Jason's mobile notes (tighter layout, total inside the button) applied. Not yet approved. -->
 <style>
 :root{--page:#E4DCC5;--sec:#EDE6D5;--secedge:#DBD2BA;--card:#F6F1E4;--edge:#E3DBC6;--fedge:#8D7E68;--line:color-mix(in srgb,#3E2B1F 20%,#E4DCC5);--ink:#2A1D14;--mut:color-mix(in srgb,#2A1D14 35%,#7A6A52);--copper:#C85A17;--btn:#92400E;--btnhover:#78350F;--btntext:#E4DCC5;--sage:#92BEA5;--sagedk:#2F6B4A;--bar:#3E2B1F;--link:#92400E}
 *{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
@@ -98,7 +98,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
 /* phone */
 @media (max-width:767px){
   .top{padding:0 .6rem}.rail{display:none}
-  main{padding:.7rem 0 1rem}
+  main{padding:.6rem 0 1rem}
   .acts{gap:.35rem .9rem}.acts .sep{display:none}.acts .one,.acts .qty{margin-right:.2rem}
   h1,.sub,.steps,.cohd{margin-left:.6rem;margin-right:.6rem}.cohd h1{margin:0}
   body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],body.s-guest .grid[data-state~=guest]{display:block}
@@ -111,17 +111,42 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
   .bar{display:flex;position:sticky;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--edge);padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));gap:.7rem;align-items:center;box-shadow:0 -4px 14px rgba(42,29,20,.12)}
   .bar .t{font-size:.8rem;color:var(--mut);line-height:1.2}.bar .t b{display:block;color:var(--ink);font-size:1.1rem}
   .bar .go{flex:1;height:44px}
-  .f .two,.f .three{grid-template-columns:1fr}
-  .card .hd{flex-direction:column;align-items:flex-start;gap:.1rem}
+  .f .two,.f .three{grid-template-columns:1fr 1fr}
+  .f .addr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f .addr .city{grid-column:1/-1}
+  .f label{margin:.55rem 0 .2rem;font-size:.8rem}
+  .f input,.f select{height:48px;font-size:16px;padding:0 .7rem}
+  .hint{margin:.25rem 0 .55rem;font-size:.76rem}.hidep{display:none}
+  .card .hd{padding:.35rem 0 .4rem}.card h2{margin:.35rem 0 0;font-size:1rem}
+  main .grid[data-state] .card+.card{margin-top:.45rem}
+  .it{padding:.7rem 0;gap:.65rem;grid-template-columns:64px minmax(0,1fr)}.pic{width:64px;height:64px}.pic.ic svg.i{width:28px;height:28px}
+  .pic svg[width="84"]{width:62px;height:62px}
+  .nm{font-size:.95rem;min-height:0}.kind{margin:0;font-size:.8rem}.ok,.when{font-size:.8rem}.it .pm{margin:.05rem 0}
+  .it>div:nth-child(2){display:contents}
+  .it .nm,.it .kind,.it .pm,.it .ok,.it .when{grid-column:2}
+  .it .acts{grid-column:1/-1;margin-top:.4rem;flex-wrap:nowrap;gap:.45rem;align-items:center}
+  .acts a{min-height:40px;padding:0 .7rem;border:1px solid var(--fedge);border-radius:999px;font-size:.82rem;white-space:nowrap;color:var(--ink);font-weight:600}
+  .acts .qty{height:40px;margin:0}.qty button{width:40px;height:38px}.acts .brk{display:none!important}
+  .it{row-gap:0;align-items:start}.it .pic{grid-row:1/span 5}.it .acts{margin-top:.5rem}
+  .gone{margin:.3rem 0;padding:.2rem .7rem;font-size:.84rem}.gone a{min-height:40px}
+  h1{font-size:1.25rem}.sub{margin-bottom:.45rem;font-size:.84rem}
+  .x{width:44px;height:44px}
+  .sum{padding:.6rem .7rem}.sum .tot{font-size:1rem}
+  .phsum summary{min-height:44px}
+  .card .hd{flex-direction:row;align-items:center;justify-content:space-between;border-bottom:0;padding:.3rem 0 0}.card .hd span{font-size:.82rem}.card .hd .lockline{color:var(--mut)}
   .acts .brk{display:block;flex-basis:100%;height:0}.card[aria-label='Your cart'] .hd{display:none}.acts{gap:.1rem .8rem;font-size:.84rem}
   body.s-checkout .phsum,body.s-guest .phsum{display:block!important;margin:0 3px .5rem;background:var(--card);border:1px solid var(--edge);border-radius:.5rem;padding:.6rem .7rem}
   .phsum summary{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--link);cursor:pointer;list-style:none;min-height:30px}.phsum summary::-webkit-details-marker{display:none}
   .phsum summary b{margin-left:auto;color:var(--ink)}.phsum b[data-state]{display:none}body.s-checkout .phsum b[data-state~=checkout],body.s-guest .phsum b[data-state~=guest]{display:inline}
   .phsum .car{transform:rotate(90deg)}.phsum[open] .car{transform:rotate(-90deg)}
   body.s-checkout .grid[data-state~=checkout] .sumcol,body.s-guest .grid[data-state~=guest] .sumcol{display:none}
-  .bar{flex-wrap:wrap;row-gap:.3rem}.bar .terms{flex-basis:100%;font-size:.75rem;color:var(--mut)}.bar .terms:empty{display:none}
+  .bar{flex-direction:column;align-items:stretch;gap:.3rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom))}.bar .terms{font-size:.75rem;color:var(--mut);text-align:center}.bar .terms:empty{display:none}.bar .go{flex:none;height:50px;font-size:1.02rem}
 }
-.pm{display:none}.brk{display:none}
+.pm{display:none}
+.grid[data-state] .card+.card{margin-top:.7rem}
+.hint{font-size:.8rem;color:var(--mut);margin:.3rem 0 .7rem}.hint[data-state]{display:none}body.s-checkout .hint[data-state~=checkout],body.s-guest .hint[data-state~=guest]{display:block}
+.err{font-size:.82rem;color:#a62b2b;margin:.25rem 0 0;font-weight:600}input[aria-invalid=true]{border-color:#a62b2b!important}
+.addr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}
+.lockline{display:inline-flex;align-items:center;gap:.25rem}.brk{display:none}
 </style></head>
 <body class="s-cart">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -189,7 +214,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
             <div class="price">$4.95<small>once</small></div>
           </article>
 
-          <div class="gone" role="status"><svg class="i"><use href="#trash"/></svg><span><b>Patio Wi-Fi</b> was removed from your cart.</span><a href="#">Undo</a></div>
+          <div class="gone" role="status"><svg class="i"><use href="#trash"/></svg><span><b>Patio Wi-Fi</b> removed.</span><a href="#">Undo</a></div>
 
           <article class="it">
             <div class="pic ic"><svg class="i"><use href="#disk"/></svg></div>
@@ -212,7 +237,7 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
               <a class="nm" href="#">Personal Plus</a>
               <div class="kind">Plan · billed monthly</div>
               <div class="pm">$4.95/month</div>
-              <div class="when">Renews at $4.95/month on Jan 24. Cancel anytime. <a class="tl" href="#">Switch to yearly: 2 months free</a></div>
+              <div class="when">Renews Jan 24 · Cancel anytime · <a class="tl" href="#">Yearly: 2 months free</a></div>
               <div class="acts">
                 <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a>
               </div>
@@ -275,25 +300,30 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
           <div class="mini"><span class="mn">brewhouse-shoplow.com</span><span>$15.99/yr</span></div>
           <p class="small">Renews $4.95/month and $15.99/year until you cancel. <a class="tl" href="#cart">Edit cart</a></p></details>
         <section class="card">
-          <div class="hd"><h2>1. Contact and billing address</h2>
-            <span data-state="checkout">Signed in as Jason Example · <a class="tl" href="#">Not you?</a></span>
+          <div class="hd"><h2>Contact</h2>
+            <span data-state="checkout">Signed in · <a class="tl" href="#">Not you?</a></span>
             <span data-state="guest">Have an account? <a class="tl" href="#" style="white-space:nowrap">Sign in</a></span></div>
           <div class="f">
-            <div class="two"><div><label for="f-name">Full name</label><input id="f-name" autocomplete="name" data-fill="Jason Example"></div><div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" data-fill="you@example.com"></div></div>
-            <label for="f-street">Street address</label><input id="f-street" autocomplete="street-address" data-fill="120 W Deuce of Clubs">
-            <div class="three"><div><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" data-fill="Show Low"></div><div><label for="f-state">State</label><select id="f-state" autocomplete="address-level1"><option value="">Choose</option><option data-sel>Arizona</option></select></div><div><label for="f-zip">ZIP code</label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" data-fill="85901"></div></div>
+            <label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-fill="you@example.com">
+            <p class="hint" data-state="checkout">Your receipt goes here.</p>
+            <p class="hint" data-state="guest">For your receipt and your GO Codes' link. No account needed.</p>
           </div>
-          <p class="small" data-state="checkout" style="margin-bottom:.7rem">Your receipt goes to this email. Tax is calculated from this address.</p>
-          <p class="small" data-state="guest" style="margin-bottom:.7rem">No account needed. Your receipt and the link to your GO Codes go to this email. After you pay, you can create an account with it in one step.</p>
         </section>
-        <section class="card" style="margin-top:.7rem">
-          <div class="hd"><h2>2. Payment</h2><span>Card</span></div>
-          <div class="f" data-state="checkout">
-            <label for="c-num">Card number</label><input id="c-num" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234">
-            <div class="two"><div><label for="c-exp">Expiration (MM/YY)</label><input id="c-exp" autocomplete="cc-exp" placeholder="MM/YY"></div><div><label for="c-cvc">Security code</label><input id="c-cvc" autocomplete="cc-csc" placeholder="CVC"></div></div>
-            <p class="small" style="margin-bottom:.7rem">Card details go straight to Intuit (QuickBooks Payments); we never see your card number. Plans and domains keep this card in your wallet for their renewals.</p>
+        <section class="card">
+          <div class="hd"><h2>Billing address</h2><span class="hidep">For sales tax</span></div>
+          <div class="f">
+            <label for="f-name">Full name</label><input id="f-name" autocomplete="name" data-fill="Jason Example">
+            <label for="f-street">Street address</label><input id="f-street" autocomplete="street-address" data-fill="120 W Deuce of Clubs">
+            <div class="addr"><div class="city"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" data-fill="Show Low"></div><div><label for="f-state">State</label><select id="f-state" autocomplete="address-level1"><option value="">State</option><option data-sel>AZ</option></select></div><div><label for="f-zip">ZIP code</label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" data-fill="85901"></div></div>
           </div>
-          <p class="small" data-state="guest" style="margin:.6rem 0 .8rem;color:var(--mut)">Enter your address first. The card fields open here once tax is calculated.</p>
+        </section>
+        <section class="card">
+          <div class="hd"><h2>Payment</h2><span class="lockline"><svg class="i" style="width:14px;height:14px"><use href="#lock"/></svg>Secure</span></div>
+          <div class="f">
+            <label for="c-num">Card number</label><input id="c-num" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234">
+            <div class="two"><div><label for="c-exp">Expiration</label><input id="c-exp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY"></div><div><label for="c-cvc">Security code</label><input id="c-cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="3 digits"></div></div>
+            <p class="hint">Goes straight to Intuit (QuickBooks Payments); we never see your card number. Kept in your wallet for the plan's and domain's renewals.</p>
+          </div>
         </section>
       </div>
       <aside class="sumcol">
@@ -304,14 +334,14 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
           <div class="mini"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span class="mn">Personal Plus</span><span>$4.95/mo</span></div>
           <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span class="mn">brewhouse-shoplow.com</span><span>$15.99/yr</span></div>
           <div class="rows"><div><span>Subtotal</span><span>$31.89</span></div>
-            <div data-state="checkout"><span>Estimated tax</span><span>$2.65</span></div>
-            <div data-state="guest"><span>Estimated tax</span><span>enter your address</span></div>
-            <div class="due" data-state="checkout"><span>Due today</span><span>$34.54</span></div></div>
+            <div data-state="checkout"><span>Sales tax</span><span>$2.65</span></div>
+            <div data-state="guest"><span>Sales tax</span><span>after your ZIP code</span></div>
+            <div class="due" data-state="checkout"><span>Total today</span><span>$34.54</span></div>
+            <div class="due" data-state="guest"><span>Total today</span><span>$31.89 + tax</span></div></div>
           <p class="small" style="margin:0 0 .6rem">Personal Plus renews at $4.95/month and the domain at $15.99/year until you cancel. Cancel anytime in Plans.</p>
           <a class="go" href="#" data-state="checkout">Place order · $34.54</a>
-          <a class="go off" href="#" data-state="guest" aria-disabled="true" aria-describedby="why-off">Place order</a>
-          <div class="lock" data-state="checkout"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>You'll be charged when you place your order.</span></div>
-          <div class="lock" data-state="guest" id="why-off"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>Enter your contact details, address and card to place your order.</span></div>
+          <a class="go" href="#" data-state="guest" data-check>Place order</a>
+          <div class="lock"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>You're charged only when you place your order.</span></div>
         </div>
       </aside>
     </div>
@@ -319,19 +349,22 @@ body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout],
 </div>
 <div class="bar" data-bar>
   <div class="terms" data-terms></div>
-  <div class="t">Subtotal (5)<b>$31.89</b></div>
-  <a class="go" href="#checkout">Proceed to checkout</a>
+  <a class="go" href="#checkout" data-barbtn>Proceed to checkout · $31.89</a>
 </div>
 <script>
 function st(){var h=location.hash.slice(1),s=h==='checkout'||h==='guest'?h:'cart';document.body.className='s-'+s;
- var b=document.querySelector('[data-bar] .go'),t=document.querySelector('[data-bar] .t');
- var tm=document.querySelector('[data-terms]');tm.textContent=s==='cart'?'':s==='checkout'?'Renews $4.95/mo and $15.99/yr · Cancel anytime':'Enter your contact details, address and card to place your order';
- if(s==='cart'){b.textContent='Proceed to checkout';b.href='#checkout';t.innerHTML='Subtotal (5)<b>$31.89</b>';b.classList.remove('off');}
- else if(s==='checkout'){b.textContent='Place order · $34.54';b.href='#';t.innerHTML='Due today<b>$34.54</b>';b.classList.remove('off');}
- else{b.textContent='Place order';b.href='#';t.innerHTML='Subtotal<b>$31.89</b>';b.classList.add('off');}
+ var b=document.querySelector('[data-barbtn]'),tm=document.querySelector('[data-terms]');
+ tm.textContent=s==='cart'?'':'Plus renews $4.95/mo, domain $15.99/yr · Cancel anytime';
+ if(s==='cart'){b.textContent='Proceed to checkout · $31.89';b.href='#checkout';b.removeAttribute('data-check');}
+ else if(s==='checkout'){b.textContent='Place order · $34.54';b.href='#';b.removeAttribute('data-check');}
+ else{b.textContent='Place order';b.href='#';b.setAttribute('data-check','');}
  document.querySelectorAll('[data-fill]').forEach(function(i){i.value=s==='checkout'?i.getAttribute('data-fill'):'';});
  document.querySelectorAll('[data-sel]').forEach(function(o){o.selected=s==='checkout';});}
-document.addEventListener('click',function(e){var o=e.target.closest('.go.off');if(!o)return;e.preventDefault();var f=[].find.call(document.querySelectorAll('.f input,.f select'),function(i){return i.offsetParent&&!i.value;});if(f){f.scrollIntoView({block:'center'});f.focus();}});
+// Place order with something missing: never greyed out; it takes you to the first missing field and says what it needs
+document.addEventListener('click',function(e){var o=e.target.closest('[data-check]');if(!o)return;e.preventDefault();
+ document.querySelectorAll('.err').forEach(function(x){x.remove();});
+ var f=[].find.call(document.querySelectorAll('.f input,.f select'),function(i){return i.offsetParent&&!i.value;});
+ if(f){var m=document.createElement('p');m.className='err';m.textContent='Enter your '+(document.querySelector('label[for='+f.id+']').textContent.toLowerCase())+'.';f.setAttribute('aria-invalid','true');f.insertAdjacentElement('afterend',m);f.scrollIntoView({block:'center'});f.focus();}});
 addEventListener('hashchange',st);addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.className!=='s-cart')location.hash='cart';});st();
 </script>
 </body></html>
