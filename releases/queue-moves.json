@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hjbbemgfyPghkstzF)",
-   "id": 2290,
-   "record": {
-    "kind": "result",
-    "body": "Live: release #810 (deliveries/releases/2026-12-18-810-founder-push-retry-a-failed-device-after.json). Test 2 (merged ~21:01 UTC) read on the live Sent log (live-read sent run 50388544630): 'Push sent: Pushed to 1 device' at 14:04:05 local (21:04 UTC) beside 'sent: System email (Bluehost)'. Cause was code-side: the retry after the Dec 9 lock-out reached Jason's Chrome on Android subscription, and the push service accepted it; no device step. Earlier test 1 and the Bluehost-alarm critical show 'Push skipped: No device' (release #807's route). Side effect: FounderMail's filter-then-cap sent two older never-sent messages in the same run (PM triage briefs and 'deciding PM #605 live'), also pushed. Not yet confirmed: that the phone showed the push (Sent log shows only that the push service took it).",
-    "role": ""
-   },
-   "n": 20548,
-   "at": "2026-12-18T21:10:00Z"
-  },
-  {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2263,
    "record": {
@@ -4663,7 +4652,18 @@
    },
    "n": 20947,
    "at": "2026-12-24T15:59:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Build on hold (Jason, 2026-12-24 ~16:00 UTC, relayed by the session manager): the cart is ready for build, but ticket 2 hasn't been processed yet, so it waits until the system works. The two machinery fixes blocking ticket 2 are queue moves 20815 and 20905. Round 26 (ce3979e) and every record stay as they are, approved by all nine roles and the CFO (moves 20936-20946). No claims and no release. Build starts when the session manager says ticket 2 has closed on its own; its first step is the CFO's QuickBooks sandbox gate.",
+    "role": ""
+   },
+   "n": 20948,
+   "at": "2026-12-24T16:00:58Z"
   }
  ],
- "last_n": 20947
+ "last_n": 20948
 }
