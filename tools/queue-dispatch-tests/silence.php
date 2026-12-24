@@ -117,7 +117,7 @@ QueueDispatch::record($pdo, $p2, AdrCheck::BY, 'question', 'For the ADR manager:
 $named = array_keys(DesignGate::state($pdo, $row($p2))['named']); $review($p2, end($named));
 $t('an open ADR question holds the approval', !$approved($p2));
 $L = DesignGate::lines($pdo, $row($p2)); $adrLine = $L['steps'][0][0];
-$t('its line says it waits for the ADR manager', str_contains($adrLine, 'ADR manager') && str_contains($adrLine, 'waits for its answer'));
+$t('its line says it waits for the ADR manager', str_contains($adrLine, 'ADR manager') && str_contains($adrLine, 'waits for the ADR manager to answer'));
 QueueDispatch::record($pdo, $p2, 'ADR manager (s)', 'answer', 'already set: 0180 §8');
 $t('the answer approves it at once', $approved($p2));
 $p3 = $pageTicket('the tests pass on the bench'); $passAll($p3);
