@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T14:11:44.458Z",
+ "at": "2026-12-24T14:13:28.121Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12517,49 +12517,9 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2372 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
-    },
-    {
-     "role": "release-qa-lead",
-     "name": "Release & QA Engineering Lead",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-business-owner",
-     "name": "Business owner advocate",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
-    },
-    {
-     "role": "privacy-guards",
-     "name": "Privacy & 0066 Guards (25)",
-     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r9: <state>-1280.png and <state>-390.png for 17 states (cart issues empty billing declined shipping shipaddr review placing neterr done gcart guest guest-err gbilling greview gdone); strip-member-390.png strip-guest-390.png strip-problems-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2372 review --role privacy-guards --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: UI/UX reviewer: changes, two items (round 9, ab9f5b7). All 17 states rendered at 1280, 390 and 360: no overflow, no script errors, targets at least 30px (the state strip is mockup chrome), phone fields 48px/16px, the #shipaddr summary fix holds, the grouping by paying account, both wallets, the expired card greyed with Update, declined/neterr saying 'Nothing was charged', the empty state, the guest path and both done screens (time with its zone, R27) all pass. Changes: (1) At 1280 the Review states lost their right column (r7 note b), so the primary action sits at the bottom of a long card: Place order at y=847 of a 900px window, and in #neterr 'Try again' at y=903, below the fold. Keep the lines once, but give 1280 a right column with Total today and the button (no lines), so the action is always in view next to the total (Baymard; R23 'one button where it's shown'). (2) #placing: Not you?, Billing Edit and Edit cart stay live while the order is being placed. Grey them with the reason ('Placing your order…') until it finishes or fails (R23 disallowed actions greyed with the reason; no change mid-charge). One panel role only; it does not clear the mockup for Build or Jason."
     }
    ],
    "offered_utc": "",
@@ -13138,11 +13098,11 @@
   "totals": {
    "agent": 18664,
    "escalation": 145,
-   "substitution": 514,
+   "substitution": 523,
    "person": 3811,
    "governance": 131
   },
-  "agent_share": 0.966,
+  "agent_share": 0.965,
   "days": [
    {
     "day": "2026-12-11",
@@ -13252,7 +13212,7 @@
     "day": "2026-12-24",
     "agent": 63,
     "escalation": 0,
-    "substitution": 35,
+    "substitution": 44,
     "person": 7,
     "governance": 0
    }
@@ -13358,7 +13318,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 265,
+    "substitution": 274,
     "person": 1279,
     "governance": 63
    },
@@ -14554,7 +14514,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 24,
+    "substitution": 33,
     "person": 1,
     "governance": 0
    },
@@ -14578,6 +14538,69 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:13:02Z",
+    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:12:24Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:12:23Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:12:23Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:12:23Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:12:22Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:12:22Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:11:53Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T14:11:53Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T14:11:05Z",
@@ -14686,69 +14709,6 @@
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T13:47:08Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-24T13:45:42Z",
-    "who": "session_01CXLi5kShCAgKEdFPe6rsYU",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-24T13:43:32Z",
-    "who": "session_01CXLi5mEDsutj7vJcoqUXXx",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-24T13:43:30Z",
-    "who": "session_01CXLi5mEDsutj7vJcoqUXXx",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T13:36:53Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T13:33:39Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T13:31:47Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-24T13:24:05Z",
-    "who": "session_01CXLi5kShCAgKEdFPe6rsYU",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T13:24:04Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T13:19:58Z",
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "result",
     "role": "Project Manager"
