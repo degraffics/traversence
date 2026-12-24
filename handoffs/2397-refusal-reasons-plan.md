@@ -67,6 +67,8 @@ on the live copy after its Sync. A push to the branch tries it again."
 Move 21408 asks for the full output in a one-day run artifact; the PM's brief to the builder adds "if the ADR check allows it". The ADR check says No, already set: the workflow "must never print or
 export mirror contents (the repo is public)" (move 21159; move 21150, condition 1). The rerun command replaces it. **The PM's Go needs to accept this by name.**
 
+Accepted by the PM (move 21425).
+
 ## Integration map (A5; CTO's, move 21420)
 
 | Changes | Read by | Handled |
@@ -85,6 +87,7 @@ Search behind the new file (R3): `next_step.py` (steps from text, no facts), `pa
   session. The same with the claim released before land.
 - Every exit in send.py and every BLOCK in zipcheck.py has a code, and every code has words, a step, an owner and a time (read from the source, so a new one without them fails).
 - Lines planted in a file, a test's output, a rule's msg, an FAQ question, a migration and a colon-less "Refused" line never reach the log, marker, send.txt or record.
+- The headline leak reproduced (PM, move 21425): a line starting "Refused" with no colon, then private lines; it fails on today's `public()`. The PM's scan of the recorded refusals found none that leaked.
 - Forged, oversized, nested and non-JSON markers; a forged session, release, path or identifier.
 - One unclassified refusal opens one ticket; the next of its kind opens none, whatever stage that ticket is at.
 - Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land.
@@ -94,8 +97,8 @@ the release.json ones. Live check at Verifying: the next refused handover's reco
 
 ## Gates, merge and way back
 
-- Needed from the PM: the Planning Go, naming (a) the artifact left out, (b) the ticket's goal, which is empty (A8, R5), and (c) whether the design gate applies. The ADR manager suggests `notpage`, as in moves
-  21155, 21165, 21166 and 21261; no ruling settles record or log words.
+- The PM's answers (moves 21424-21430): the goal is set; the artifact is left out; the design gate applies to the record and run-log words, reviewed by content-editor, editorial-director, ui-ux-reviewer,
+  release-qa-lead and advocate-staff-views, on a mockup of a refused handover's ticket record at 1280 and 390. The Planning Go waits for the CTO's and the ADR manager's re-read of r2.
 - Tier 4 from the CTO session: `--sha` takes 64 characters only, so its record names the PR's 40-character head sha in the note.
 - An ordinary claude/ PR, merged pinned to that head after every gate, while no release-send run is in progress (S8). If the merge is blocked, the builder stops and Jason is asked.
 - Way back: a revert PR. Nothing on the live site changes.
