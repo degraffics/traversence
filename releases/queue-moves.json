@@ -6503,6 +6503,17 @@
    },
    "n": 21248,
    "at": "2026-12-24T19:36:02Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build code review of the send-refusal delta (failure tickets, map live-read Done-when): Go. GaugeTasks::supportClosed, SupportIntake::receive's RELEASE_LOCK finally and SupportRun::followed each wrap receive('system', stable ids support-closed-wake / support-intake-lock / support-follow-test) in try with noGo (itself never throws) as fallback, so no never-throws function can throw; recursion bounded: system tickets carry no legacy_task_id so followed() returns 0 before any query, the lock is released before addTask, the static lockAlarm flag (reset in finally) stops a nested lock alarm, byKey dedupes system:<id> while open; no transaction held (SupportQueue::open's beginTransaction inside a caller's transaction throws into the noGo fallback). php -l clean, PHP 8.0-safe (typed static prop, str_starts_with). no_dead_ends.php 39/39 (one system:support-follow-test ticket over two failing calls), session_door.php 115/115, rules_check Go (32 gaps, none blocking); map adds two live-read:support Done-when items (executive, 1280 and 390).",
+    "role": "CTO"
+   },
+   "n": 21249,
+   "at": "2026-12-24T19:36:08Z"
   }
  ],
  "last_n": 21246
