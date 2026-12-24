@@ -273,6 +273,24 @@
    "expected": "the tasks run by their normal route (no 'timed out' No-go)",
    "stage": "Build",
    "tool": "tools/support-step5-tests/no_dead_ends.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the support queue list and a ticket's task lines",
+   "expected": "the queue loads signed in as the test Executive; a task that follows its Work ticket reads 'Queued: waiting for Work #<id> (its run on the Work queue)', never Running",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the support queue list",
+   "expected": "the queue loads at 390 with no sideways scroll; the same Queued wait line",
+   "stage": "Verify",
+   "tool": "live-read:support"
   }
  ]
 }
