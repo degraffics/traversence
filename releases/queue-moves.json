@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@54cae10 (PR #2862)",
-    "note": "UI/UX reviewer: pass (rounds 23-24, 54cae10). 27 states at 1280, 390 and 360: no overflow, no script errors. #resolving from the buyer's side reads well: no timers, a progress list of what's done, one filled action ('Keep trying and email me'), one outlined ('Finish without the domain \u00b7 $16.26'), and 'Cancel order' as a link, with what each does said in words. Build notes, not blocking: (a) 'Cancel order' releases the hold: confirm it through data-confirm / TvAsk.gate with what happens (R24), never a browser dialog. (b) 'Ask our team' is still missing from #resolving (moves 20871, 20894); add it under See this order. (c) At 1280 the summary's 'Sales tax' row wraps its label beside a two-line value ('on GO Codes, from the billing address'); shorten the value to 'at review' or let the value take the full row. One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20918,
-   "at": "2026-12-24T15:42:05Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4960,7 +4947,20 @@
    },
    "n": 21348,
    "at": "2026-12-24T21:42:05Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. CTO, Planning, round 5: Go. Round-4 items built: 1) SupportQueue::remind (SupportQueue.php:1041-1052) sends nothing to a ticket with an undelivered, non-held reply, one thread line saying so and naming the 7-day close; 2) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 now say only what closed_no_reply does. replyWhy (SupportQueue.php:812-818) is true for address-only and for neither; a person-verified ticket still reaches its Go through standingGo's task branch (SupportRun.php:1129-1140). reply_step 52/52, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, r4b.mjs 48/48; r4b.php 38/39, its one fail (subprocess PDO 1698 root denied) the same on the live mirror, environment not code. Pause files byte-identical (sha1 16c519db), both present. Build notes: a) remind's undelivered check takes any older failed reply even if a later reply was delivered: limit it to the newest reply line; b) give r4b.php's subprocess the suite's DB credentials so that case runs.",
+    "role": "CTO",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21349,
+   "at": "2026-12-24T21:42:42Z"
   }
  ],
- "last_n": 21348
+ "last_n": 21349
 }
