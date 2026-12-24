@@ -3,91 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "r9: every r8 state drawn. Build: inline errors on card number, expiry, security code and ZIP too; the taken-domain line offers Save for later or clears once Find another succeeds (R26)."
-   },
-   "n": 20720,
-   "at": "2026-12-24T14:11:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "r9: tokens, Share wording, sample names fixed. Build: show a business's wallet group only when Access::can() allows that business's billing, else no group at all; say in the domain line or FAQ whether WHOIS hides the registrant's address and email. 0066 n/a."
-   },
-   "n": 20721,
-   "at": "2026-12-24T14:11:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r9: Build: Review rows at 390 cut off: Shipping row just 'Not needed', Billing row one short line per card; on member Billing say '2 wallets: yours and Brew House's' under the heading, or fold each wallet to its chosen card with Edit."
-   },
-   "n": 20722,
-   "at": "2026-12-24T14:11:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r9: Build: guest Review Shipping 'Not needed: your GO Codes open online right after you pay'; the declined and network-error states on the guest path too, keeping what was typed; Sign in carries the guest cart (0096) and returns to checkout."
-   },
-   "n": 20723,
-   "at": "2026-12-24T14:12:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r9: Build: 390 truncations (Shipping 'Not needed: nothing ships'; Billing 'Visa \u00b7\u00b74242 \u00b7 Mastercard \u00b7\u00b71881'; Done's domain line wraps); email error 'Enter your email to continue.'; guest Done 'Keep that email: its link brings you back to your GO Codes.'"
-   },
-   "n": 20724,
-   "at": "2026-12-24T14:12:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "r9: Build: Shipping row 'Not needed'; Billing row 'Visa \u00b7\u00b74242 \u00b7 Mastercard \u00b7\u00b71881'; Done's domain line wraps."
-   },
-   "n": 20725,
-   "at": "2026-12-24T14:12:07Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@ab9f5b7 (PR #2840)",
-    "note": "UI/UX reviewer: changes, two items (round 9, ab9f5b7). All 17 states rendered at 1280, 390 and 360: no overflow, no script errors, targets at least 30px (the state strip is mockup chrome), phone fields 48px/16px, the #shipaddr summary fix holds, the grouping by paying account, both wallets, the expired card greyed with Update, declined/neterr saying 'Nothing was charged', the empty state, the guest path and both done screens (time with its zone, R27) all pass. Changes: (1) At 1280 the Review states lost their right column (r7 note b), so the primary action sits at the bottom of a long card: Place order at y=847 of a 900px window, and in #neterr 'Try again' at y=903, below the fold. Keep the lines once, but give 1280 a right column with Total today and the button (no lines), so the action is always in view next to the total (Baymard; R23 'one button where it's shown'). (2) #placing: Not you?, Billing Edit and Edit cart stay live while the order is being placed. Grey them with the reason ('Placing your order\u2026') until it finishes or fails (R23 disallowed actions greyed with the reason; no change mid-charge). One panel role only; it does not clear the mockup for Build or Jason."
-   },
-   "n": 20726,
-   "at": "2026-12-24T14:12:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "record": {
     "kind": "decision",
     "body": "Jason, 2026-12-24 (his direction): '\"Signed in as Sam Rivera \u00b7 Not you?\" We should never reach this state... someone not signed in as their self.' Applied in r10: a signed-in member's step 1 line is their name and receipt email only, no 'Not you?'. Build: no 'Not you?' or switch-person link anywhere in checkout.",
@@ -6845,7 +6760,21 @@
    },
    "n": 21313,
    "at": "2026-12-24T20:11:50Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA review, Build, round 4 (CTO Tier 4 No-go move 21310 fixed; supersedes the build gate of move 21311): Go. Zip releases/handover/support-live-rederive-2385.zip at 0190a7130, sha256 d05aad81 confirmed. Its files were laid over fresh copies of the mirror f393637 (#847 live), with and without the live pause file, on lv_qa. Since round 3, only app/lib/ReleaseWatch.php changed; the other four files match the round-3 zip byte for byte, and release.json's scope is the same 5 files, ticket 2385. onLive's paths: staging or not live returns before anything, unchanged. A first Live runs FlowGuard::sweep and TaskCall::onReleaseLive (unchanged), then liveSync, then supportOnLive. liveSync's body is the old sync-ask block byte for byte, and each of its three returns (no token, refused, asked) records the sync state with put before supportOnLive runs. A re-fired Live, already recorded, runs only supportOnLive, which is idempotent. supportOnLive never throws: a failure goes to SupportIntake::noGo. Tests: live_rederive 55/0 on new with and without the pause file, (m) 3/3 (sync state recorded on the Live event, the ticket read after it, no GitHub request after the re-read began); on base it fails. With DB_HOST/DB_DATABASE/DB_USERNAME/DB_PASSWORD set, before vs after, with and without the pause file, FAIL lines identical: release-watch watch.php 51/54 (each run on a fresh database; run on a database the support tests had left it gives 41 to 48 on both sides, which is leftover state, not this change), queue-tests returns-checks 18/21, pipeline-repairs lost-call 36/38, batch chain_test 12/18. The support suite, run again on new, matches the round-3 base lines: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, no_dead_ends 39/0, lost_calls 4/0, task_contract 31/0, r5 45/0, r5d, r5g, r5i, ticket_true, ticket_tz, test_support_pause, test_guard_sweep_r8. Failing the same as on base: session_door 114/115, r5a 65/66, dispatch_ref 2, r5f 2, and the pause-file lines of lost_calls, r5h, r5t, r5f, task_states. php -l clean, PHP 8.0 only. map_check Go; rules_check.failure_problems empty.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3"
+   },
+   "n": 21314,
+   "at": "2026-12-24T20:14:13Z"
   }
  ],
- "last_n": 21313
+ "last_n": 21314
 }
