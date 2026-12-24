@@ -16,6 +16,7 @@ $ok('the rest of SupportQueue is intact (tick, open, apply, reply)', strpos($q, 
 foreach (['lib/SupportQueue.php', 'lib/SupportIntake.php', 'scripts/support_tick.php'] as $f) $ok($f . ' is clean PHP', strpos((string) shell_exec('php -l ' . escapeshellarg($app . '/' . $f) . ' 2>&1'), 'No syntax errors') === 0);
 
 $ok('the script closes the proof ticket once, in its own try, as a recorded No-go on failure', strpos($sc, 'SupportIntake::closeProofOnce') !== false && strpos($sc, 'SupportIntake::closeProofOnce') < strpos($sc, '$r = SupportQueue::tick'));
+require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php';
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);

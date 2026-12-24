@@ -100,13 +100,13 @@
     },
     "priority": {
      "rules": [
-      {"op": "int_in", "field": "priority", "value": [1, 2, 3, 4], "why": "the session's priority number (1 Critical to 4 Routine)"},
-      {"op": "table", "field": "priority", "table": {"critical": 1, "urgent": 2, "due": 3, "routine": 4}, "why": "the session's priority word"}
+      {"op": "int_in", "field": "priority", "value": [2, 3, 4], "why": "the session's priority number (2 Urgent to 4 Routine; a session's 1 decides nothing: Critical only on evidence, settled by the Project Manager, 0183 §1; #2380)"},
+      {"op": "table", "field": "priority", "table": {"urgent": 2, "due": 3, "routine": 4}, "why": "the session's priority word (critical is not taken from a session: the Project Manager settles it on evidence)"}
      ]
     },
     "tier": {
      "rules": [
-      {"op": "int_in", "field": "tier", "value": [1, 2, 3, 4, 5], "why": "the session's tier"}
+      {"op": "int_in", "field": "tier", "value": [1, 2, 3, 4], "why": "the session's tier (1 to 4; a session's 5 decides nothing: Tier V only by escalation, 0184 §1-§2 and R20, settled by the Project Manager; #2380)"}
      ]
     },
     "subject": {"copy": "subject", "max": 255},

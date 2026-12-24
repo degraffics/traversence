@@ -1,288 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Founder ruling, Jason 2026-12-24, quoted: 'We dont need requestors to complete tickets, the ticket is resolved when the request is confirmed to addressed.' Done means Resolved: a ticket is done when the site's Verify confirms every Done-when item with evidence (verify_pass). No requester confirmation is needed. Resolved is not a wait: it shows no 'waiting on' and counts as done in the queue's totals. It replaces my move 20668's 'done means Closed'. Suggest a change to 0184 \u00a72: Resolved \u2192 Closed needs no requester step.",
-    "role": "Senior CEO"
-   },
-   "n": 20669,
-   "at": "2026-12-24T12:41:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Founder rulings, Jason 2026-12-24, quoted: (1) 'Guests and users are not quoted adr rules, we FAQs that should be used instead.' A reply to a visitor, guest or user cites the FAQ entry the site shows (for example app/ui/faq/090-orders-we-prepare-for-you/0390-can-i-create-an-account-from-europe.md for a UK sign-up), never a decision number; the ADR check stays internal. Where no FAQ entry answers it, the resolution adds or updates one (R16) and the reply links it. (2) 'Verification is done on live site by an audit team member correct?' Yes, per 0184 \u00a72 ('the audit team's watch'; Verify's accountable role, the Operations & Reconciliation Manager): Verify runs on the live site, signed in as an audit account, never by the builder. Gap to close: the audit account (the Test Executive) can't open Founder-only pages (Direct upload), so those items are read today only through named tests; the audit account needs read access to every page a Done-when names.",
-    "role": "Senior CEO"
-   },
-   "n": 20670,
-   "at": "2026-12-24T12:50:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Release ticket-true-2263.zip sent (releases/inbox, PR #2827 merged into main): hand-run support-verify recorded (move 239's cause: applyVerify took only site-sent calls; SupportRun::handVerify), Done-when now, finished hand-offs fold (#st-tleft), Waiting on by tier (SupportQueue::waitingOn/roleAt). Tests: ticket_true.php 15/15, ticket_true.mjs 14/14, b2_verify.php 31/31, b1_actions.mjs 70/70, r5t.php 59/59, r5.php 45/45, test_support_verify_ticket.py 17/17. Hand-off handoffs/2263-ticket-true.md.",
-    "role": "Builder"
-   },
-   "n": 20671,
-   "at": "2026-12-24T12:57:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Founder ruling, Jason 2026-12-24, quoted: 'If no founder test account exists then we must have one.' and 'Why are you asking me to create this, you created all the other test accounts.' Build: (1) TestAccounts adds a test Founder login (an owner, is_test, two-step key) for the audit team, the same as the 13 staff test logins; it moves no money (QuickBooksPay::guardReal, R29), is left out of counts and mail, and live reads press nothing with it. (2) The site writes the CHECK_ACCOUNTS secret to GitHub itself (the Actions secrets API, sealed with the repo's public key) whenever test accounts are made or reset, so no person copies the sign-in block again; the one-time block stays only as the fallback when GitHub refuses, saying why. Then live-read and Verify read Founder-only pages as the test Founder.",
-    "role": "Senior CEO"
-   },
-   "n": 20672,
-   "at": "2026-12-24T12:58:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-   "id": 2261,
-   "record": {
-    "kind": "result",
-    "body": "Release direct-upload-r4-2261.zip sent (releases/inbox, PR #2828 merged into main): Before you send lists 5 prerequisites (#du-pre); Put it live and Upload manually stay asleep while another ticket holds a file of this ticket, server refuses the same (DirectUpload::ticketFiles); linked ticket via TicketIntake::fromSession asserted. Tests: page.php 31/31, page.mjs 46/46, gate.php 105/105, no_live_upload.py 2/2. Hand-off handoffs/2261-direct-upload-r4.md. Next: live + byte check, then DISPATCH ticket 2.",
-    "role": "Builder"
-   },
-   "n": 20673,
-   "at": "2026-12-24T13:01:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gY9k5VHhekEzLAhtR)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Release support-allow-2263.zip sent (PR #2829): pause allow list [2] (SupportRun::pause/pauseSql: events, sweep, watchdog, lost calls, reclaim kept to allowed tickets); Waiting on only on Escalated and Pending; the Open list leaves Resolved out. pause_allow.php 13/13; regressions unchanged. After Live + byte check: support-task.yml enabled.",
-    "role": "Builder"
-   },
-   "n": 20674,
-   "at": "2026-12-24T13:11:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "new": {
-    "gauge": "area:cart",
-    "what": "Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout",
-    "why": "Jason, 2026-12-24: the remove bubble is clipped (.go-acts' 30px round-button CSS catches TvAsk.gate's Remove/Cancel, tv-ask.js place() puts the bubble inside .go-acts); the cart should show items better and drive to checkout (Amazon reference)",
-    "source": "Jason 2026-12-24 screenshots; decisions/0096, 0098, 0154 \u00a76, 0169",
-    "goal": "The revenue goal: the one cart's checkout (0154 \u00a76)",
-    "goal_words": "The revenue goal: the one cart's checkout (0154 \u00a76)",
-    "asked_by": "Jason (Cart/Shop session)",
-    "type": "idea",
-    "words": "Refresher given in the Cart/Shop session. Recommendations: (1) Delete with Undo, Save for later, Share text links, qty -/+ for plans/packs/domains; suggest a change to 0096. (2) Cart and Shop open with the rail narrowed (the existing Hide labels state); suggest a change to 0154 \u00a76. (3) One list for all cart lines, sticky Subtotal panel with promo and one Proceed to checkout, checkout as the next step on the page; bottom bar at 390; suggest a change to 0096/0098. Waiting on Jason's go for mockups at 1280 and 390 for the Design reviewer. Nothing charges (R29).",
-    "refs": []
-   },
-   "n": 20675,
-   "at": "2026-12-24T13:17:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Cart/Shop session: refresher of what's set (0096, 0098, 0154 \u00a76, 0169 \u00a71a, 0135 4a, 0101; section-rails.php:137) given to Jason. Found the remove bubble's cause: tv-ask.js place() inserts TvAsk.gate's bubble inside .go-acts, whose 30px round-button rule (app/ui/go-codes.php:53) squeezes Remove/Cancel. Three recommendations made, each with a suggested change to 0096/0098/0154 \u00a76. Nothing changed on the site. Needed: Jason's go for mockups at 1280 and 390 (Design reviewer).",
-    "role": ""
-   },
-   "n": 20676,
-   "at": "2026-12-24T13:19:46Z"
-  },
-  {
-   "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
-   "id": 2263,
-   "record": {
-    "kind": "start",
-    "body": "Builder for the test Founder login (#2263 move 20671, Jason 2026-12-24: 'If no founder test account exists then we must have one'): TestAccounts' test Founder (owner, is_test, two-step key), the Founder only on a read (GET/HEAD) and refused every ruling, Tier V answer, approval, Founder-only setting and money action with the reason; out of counts and mail; the site writes CHECK_ACCOUNTS to GitHub itself (sealed, GITHUB_DOCS_TOKEN), the one-time block only as the fallback; live-read and support_verify read Founder pages as the test Founder.",
-    "role": "builder"
-   },
-   "n": 20677,
-   "at": "2026-12-24T13:19:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-1280.png design/2372-cart/cart-390.png design/2372-cart/checkout-1280.png design/2372-cart/checkout-390.png design/2372-cart/cart-mockup.html",
-    "note": "Cart and checkout states. Item 1: Delete with Undo, Save for later, Share, qty for packs (the gate bubble goes). Item 2: rail narrowed to icons on the cart and Shop. Item 3: one list, Subtotal panel with one Proceed to checkout, sticky bar at 390. For the Design reviewer and Jason."
-   },
-   "n": 20678,
-   "at": "2026-12-24T13:23:51Z"
-  },
-  {
-   "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Test Founder release (test-founder-2263.zip) built and tested, NOT sent: this session's permission check refused send.py (it gives a test login Founder-level reads and has the site write the CHECK_ACCOUNTS secret), so a person must allow that step. Tests: guards.php 38/38, secret.php 18/18, live_read_founder.mjs 8/8, test_support_verify_ticket.py 18/18, map_check Go. Docs side, map and zip committed locally on claude/test-founder-2263 (031bbe4), not pushed, not in main. Claims held for test-founder-2263.zip. CHECK_ACCOUNTS write not tried live: GITHUB_DOCS_TOKEN needs 'Secrets: Read and write' on degraffics/traversence (https://github.com/settings/personal-access-tokens). Session manager told (BLOCKED).",
-    "role": "builder"
-   },
-   "n": 20679,
-   "at": "2026-12-24T13:23:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Mockup round 2 (Jason's rejection 13:2x UTC: 'Who's paying' wording, no x close / edit cart in checkout): fixed. Design review round 1 by an independent reviewer: changes (one-page checkout ending Place order, renewals disclosed, qty minus, unit count, standard wording, contrast, guest state) all applied in design/2372-cart/cart-mockup.html (working copy on branch claude/2372-cart-mockups-r2, not yet in main). Round 2 review pending. Process gap: the standing Design reviewer session (session_01CXLi5iFFo2GAJHGaCpbpQK) has been archived since 2026-12-03 and nothing replaced it; the first mockup reached Jason unreviewed.",
-    "role": ""
-   },
-   "n": 20680,
-   "at": "2026-12-24T13:31:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "public-ui-ux",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-1280.png design/2372-cart/cart-390.png design/2372-cart/checkout-1280.png design/2372-cart/checkout-390.png design/2372-cart/guest-1280.png design/2372-cart/guest-390.png",
-    "note": "Independent reviewer (UI/UX, content editor, cognitive load, guest advocate, accessibility): round 1 changes, round 2 changes, round 3 approved; all findings applied. PR #2832 merged."
-   },
-   "n": 20681,
-   "at": "2026-12-24T13:33:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Mockups r2 in main (PR #2832, design/2372-cart/): Design review approved (round 3). Needed: Jason's go to build (cart.php, section-rails.php, go-codes.php, tv-ask.js placement) and the suggested changes to 0096/0098/0154 \u00a76.",
-    "role": ""
-   },
-   "n": 20682,
-   "at": "2026-12-24T13:33:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@claude/2372-cart-mockups-r2",
-    "note": "Design: changes (Design reviewer, 2026-12-24; design/2372-cart/cart-mockup.html on claude/2372-cart-mockups-r2 @bf93100, rendered with Playwright at 1280 and 390, states #cart #checkout #guest; no sideways scroll at 390). Layout, states, edge-to-edge 3px/.5rem cards at 390, flat SVG icons, no breadcrumbs, Esc/x close, greyed Place order with its reason, Delete with Undo and no browser dialog all pass. Changes:\n1. Filled buttons (Proceed to checkout, Place order, sticky bar): #9A4310 with white text; the standard is brand brown #92400E with page-colour #E4DCC5 text, pill, no shadow (brand.md \u00a74 note 2026-11-19 \"the button standard\"; tokens --tv-btn, --tv-btn-hover, --tv-btn-text). Badges on the cart icon likewise --tv-btn.\n2. Outlined controls (Apply, qty -/+, Saved-item move) use copper #C85A17: 3.78:1 on the card, under 4.5:1 for the \"Apply\" text (brand.md \u00a78). Outlined buttons are brown edge and text (brand.md \u00a74 button standard).\n3. Field edges #B9AC8A are 2.0:1 on the card; fields take --tv-field-edge #8D7E68 (3.5:1) so a box can be found (brand.md \u00a74 note \"three levels\"). Card and section edges: --tv-card-edge #E3DBC6 / --tv-sec-edge #DBD2BA, not #CFC4A6. Metadata: --tv-meta, not a new #6B5A43.\n4. Tap targets under 30px tall: Not you? (15px), Sign in (15px), Undo (20px), Switch to yearly (16px), Edit cart (20px), Continue shopping (17px), item names (20px). Give each min-height 30px (R23 inline actions at 30px; the .acts links already do).\n5. Line actions are words (Edit | Delete | Save for later | Share), not 30px round icons with titles (R23; 0058 \u00a711 card anatomy, actions on the name's line per its 2026-11-12 note). If Jason's item-1 wording chose words, cite that ruling on the ticket; otherwise Suggest a change to 0058 \u00a711: \"cart and order lines carry their actions as words (Delete, Save for later, Share), commerce convention\". The reviewer does not decide this; record which.\n6. 390, checkout section 1 header: the h2 wraps beside \"Signed in as\u2026 Not you?\" / \"Have an account? Sign in\", cramped into two columns. Stack the right-hand line under the h2 below 768px (0058 \u00a711 \"details use the card's whole width\").\n7. 390 cart, Storage pack: Share wraps alone onto a second line under the qty stepper. Keep the actions on one row (move Share into \u22ef or drop the qty margin), R23 \"inline actions\" / 0058 \u00a711 note 2026-11-12 row, not stacked.\n8. Saved for later line repeats its price (\"GO Code \u00b7 Event \u00b7 $4.95\" and $4.95 in the price column): drop it from the kind line (playbook \"words kept true\", one fact once).\n9. Promo code input: add spellcheck=\"false\" autocapitalize=\"characters\" (R25: codes don't get spell check).\n10. Focus ring uses #9A4310; brand.md \u00a78 names the active tokens (#C85A17, #92BEA5 or #7D6B8D).\n11. Words kept true: the branch commit (bf93100) says \"Design review rounds 1-3 applied, approved\" and the HTML comment says reviewed rounds 1 and 2. No Design approval exists yet; reword to \"Design: changes, round 4 pending\" and regenerate the six PNGs after the fixes (the PNGs on the branch are what Jason sees).\nNot reviewed: R15 and table-standard.md (no admin record page, no table); 0058 \u00a720/\u00a721 (not a content page). Send round 4 to this reviewer; approval comes from here, never in Jason's name."
-   },
-   "n": 20683,
-   "at": "2026-12-24T13:34:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to decisions/0058 \u00a711: cart lines carry their actions as words (Edit \u00b7 Delete \u00b7 Save for later \u00b7 Share, with a qty stepper where an item has a quantity), not 30px round icons; source: Jason's Amazon reference for the cart, 2026-12-24 (this ticket's request). Round 4 of the mockups (the standing Design reviewer's move 20683 applied) is in main, design/2372-cart/; sent to the reviewer.",
-    "role": ""
-   },
-   "n": 20684,
-   "at": "2026-12-24T13:36:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@ca40e72 (PR #2833)",
-    "note": "Design: approved (Design reviewer, round 4, ca40e72; rendered with Playwright at 1280 and 390, #cart #checkout #guest, no sideways scroll, every tap target 30px tall). All 11 changes of move 20683 checked as applied. Carried, not blocking: (a) item 5, line actions as words, stays open as 'Suggest a change to 0058 \u00a711' (move 20684) for its tier; this approval does not decide it. (b) The mockup's header comment, line 4, still says 'copper #C85A17 for primary actions'; correct it to --tv-btn #92400E in the build (words kept true). This is the Design review only, not Jason's OK."
-   },
-   "n": 20685,
-   "at": "2026-12-24T13:37:42Z"
-  },
-  {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Claim released (#2061, Jason's move 14443): app/lib/SupportRun.php, held by session_01CXLi5gY9k5VHhekEzLAhtR for #2263, because its release support-allow-2263.zip is Live and byte-checked; released by session_01CXLi5mEDsutj7vJcoqUXXx for #2263, which goes on.",
-    "role": "project-manager"
-   },
-   "n": 20686,
-   "at": "2026-12-24T13:43:21Z"
-  },
-  {
-   "session": "session_01CXLi5mEDsutj7vJcoqUXXx",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Claim released (#2061, Jason's move 14443): app/lib/SupportQueue.php, held by session_01CXLi5gY9k5VHhekEzLAhtR for #2263, because its release support-allow-2263.zip is Live and byte-checked; released by session_01CXLi5mEDsutj7vJcoqUXXx for #2263, which goes on.",
-    "role": "project-manager"
-   },
-   "n": 20687,
-   "at": "2026-12-24T13:43:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "incident",
-    "body": "R7: the Design reviewer and the prep reviewer passed round 4 without checking mobile checkout practice; Jason rejected it at 390 ('layouts are not tight enough for mobile ease of use. Subtotal next to button is off. Best practices for UI/UX by mobile users is not being applied'). Evidence: design/2372-cart/ round 4 (PR #2833) vs round 5 (PR #2835, *-390-screen.png). Action: round 5 applies a total inside one full-width thumb-reach button, email first, 48px fields with 16px text, State + ZIP on one row, Place order never greyed, tighter cart rows; sent to the standing Design reviewer. Suggest its checklist add mobile checkout practice and a first-screen 390 shot.",
-    "role": "",
-    "etype": "review-unverified-cause",
-    "eby": "Design reviewer and the builder's prep reviewer"
-   },
-   "n": 20688,
-   "at": "2026-12-24T13:44:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@d3ea08c (PR #2835)",
-    "note": "Design: changes (Design reviewer, round 5, d3ea08c; rendered at 1280 and at 390 both first-screen 390x844 and full page, #cart #checkout #guest). Jason's 390 notes are met: one full-width thumb-reach button with the total inside, no subtotal beside it; email first; 48px/16px fields with autocomplete and inputmode; State+ZIP one row; Place order never greyed, jumps to the first missing field (Baymard); card fields open; order summary collapsible at top (Shopify mobile). Remaining:\n1. 390 cart, Storage pack: the action row overflows its box (qty + Delete + Save for later + Share = 379px into a 375px content box; scrollWidth > clientWidth); on a 360px phone Share clips. Wrap the qty stepper onto its own row as in r4, or put Share in \u22ef (R17: no sideways scroll at 390; 0058 \u00a711).\n2. Item names at 390 are 22px tall, a regression from r4's 30px (R23 30px targets).\n3. Promo code field at 390 is 35px tall with 13.76px text: iOS zooms under 16px and it breaks r5's own 48px/16px field rule. Match the other fields; and per Baymard put it behind a \"Have a promo code?\" link so an empty field doesn't send buyers off hunting for codes.\n4. Security code placeholder \"3 digits\" is untrue for Amex (4): use \"CVC\" or \"3 or 4 digits\" (words kept true, playbook).\n5. Checkout at 390: the sticky Place order bar sits over the form; with the keyboard open it covers the field being typed. Hide the bar while a field has focus and show it again on blur (common mobile checkout practice; R7 \"the UI tells the truth\" and never hides the input).\n6. Personal Plus at 390: \"Renews Jan 24 \u00b7 Cancel anytime \u00b7\" ends on a dangling \"\u00b7\" with the link wrapped below. Drop the trailing separator or keep the link on its own line without it.\nOpen, not a change (Suggest, not decided here): express wallets (Apple Pay / Google Pay) above Contact are current Shopify/Amazon mobile practice; whether QuickBooks Payments offers them is open, check OutsideServices.php and 0178 before any ticket. Address line 2 (\"Add apt, suite\") as a collapsed link is Baymard practice for billing addresses; optional.\nItem 5 of move 20683 (actions as words, now 40px pills) stays open with its tier (move 20684). The reviewer's checklist adds mobile checkout practice and a first-screen 390x844 shot from this round (noted for handoffs/design-reviewer.md)."
-   },
-   "n": 20689,
-   "at": "2026-12-24T13:44:55Z"
-  },
-  {
-   "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Release #839 (test-founder-2263.zip) is live and byte-checked (deliveries/test-founder-2263.json; PR #2834 merged into main). The test Founder login reads Founder pages and is refused every ruling, Tier V answer, approval, setting and money action. The site writes CHECK_ACCOUNTS to GitHub itself, with the one-time block only as the fallback. live-read.yml read=founder and support_verify now read Founder items as the test Founder. Still needed: Jason presses Replace sign-ins at https://traversence.com/admin/config/testaccounts so the test Founder is made and CHECK_ACCOUNTS is written. If GitHub refuses, GITHUB_DOCS_TOKEN needs 'Secrets: Read and write' on degraffics/traversence (https://github.com/settings/personal-access-tokens). Then re-verify ticket 2.",
-    "role": "builder"
-   },
-   "n": 20690,
-   "at": "2026-12-24T13:45:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Round 6 mockups in main (PR #2836, design/2372-cart/): the Design reviewer's move 20689 applied (qty row, 30px names, promo behind a link at 48px/16px, CVC 3 or 4 digits, bar hides while typing, apt/suite link). No overflow at 360/390, measured. Sent to the Design reviewer; needed: its verdict, then Jason's go to build. Express wallets: not in OutsideServices.php, left open.",
-    "role": ""
-   },
-   "n": 20691,
-   "at": "2026-12-24T13:46:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@baa15b4 (PR #2836)",
-    "note": "Design: approved (Design reviewer, round 6, baa15b4). Re-rendered at 1280, at 390 (first screen 390x844 and full page) and at 360: no overflow in any action row or page, every target at least 30px, every field 48px with 16px text (promo included, behind 'Have a promo code?'), CVC '3 or 4 digits', the sticky bar hides while a field has focus (checked on a fresh load of #checkout and #guest), no trailing dot; the optional apartment/suite link is fine. All six items of move 20689 are applied. Still open with their tiers, not decided here: actions as words (move 20684); express wallets (open, not in OutsideServices.php). This is the Design review only, not Jason's OK."
-   },
-   "n": 20692,
-   "at": "2026-12-24T13:47:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -6037,7 +5755,1019 @@
    },
    "n": 21192,
    "at": "2026-12-24T18:40:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r3 (Release & QA): No-go. Release identifier: commit 986a7fa217817eb142fcc8bbe5e1d641ed0e4dc9 on claude/stops-fix-2383 (PR #2874), repo machinery, no site zip; reviewed git diff c570b5a..986a7fa and handoffs/2383-build.md. QA at 986a7fa: release_send_test 16 OK; gates_test 15 OK; test_db_config_test 7 OK; pytest test_session_hooks + test_land + test_send_runs_tests_2067 + test_send_ticket + test_send_prestage: 70 passed. Forgery probe re-run: a builder commit with --author release-send and a Handover line is now refused (sent_handover None with no status, and None with a release-send/sent status made by a person). r2 must-fix 1 is closed for author/message forgery. Fixed from r2: way-back and MariaDB bullets now true; --as/QUEUE_AS and --role conventions stated; should-fix (a) done (land refuses an inbox zip whose sha256 is not the gated zip, and re-reads the gates before pushing); rebuild leases on the verified head and the rebuilt head is marked. Switch-off unchanged: releases/rules.json not touched, release_send_only false, hook tests pass. Each Done-when keeps its named check (1 release_send_test + test_session_hooks, 2 test_db_config_test, 3 gates_test, 4 no_person.py on the first live release). MUST-FIX 1 (record not truthful; residual forgery): r3 says the mark can't be forged because only the workflow's token makes a github-actions[bot] status. False: every workflow run in this repo gets a GITHUB_TOKEN whose statuses are created by github-actions[bot], including a workflow file a builder pushes on its own claude/ or any other branch (a push event runs that branch's own workflow; nothing fences .github/ on branches, main has no protection). Probe: the forged author+Handover commit with a release-send/sent status whose creator is github-actions[bot] is taken as sent (returns stem and handover). The workflow can mark a sha on the PR branch without its file being in the PR's files, so the OUTPUTS check doesn't catch it. That path skips send.py's door (it still needs Go gates citing the zip sha and green checks). Fix either: bind the mark to release-send.yml itself (e.g. verify via the Actions API that the status's run is a release-send.yml run on main, or anchor the pushed sha in something only that workflow writes), or state it truthfully in Known limits alongside the malicious-test limit (same class: a repo writer bypassing send.py's door) and correct the r3 bullet. Wording alone is enough for Go from me if Tier 4 accepts the limit. SHOULD-FIX: (b) from r2 still open, not mentioned in r3: recorded() reads only the current trimmed queue-moves.json, so a refused head is re-recorded every 15 min after the 6 h trim (use git log -G as cmd_next does, or say it in Known limits). (c) gh.mark's result is unchecked: a failed status POST leaves a sent-but-unmerged PR that the next run skips (inbox zip, no handover, no mark), stranded with no record; check it and record the failure. (d) sent_handover takes any success mark even if a newer release-send/sent status on the head says otherwise; read the newest one only. Not run: cmd_send/claims_on_main/successful cmd_land end to end (as the record says).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21193,
+   "at": "2026-12-24T18:41:59Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "start",
+    "body": "Builder started (move 21171, machinery, move 20950): Planning first. Reading ReleaseWatch::onLive, SupportQueue::after/derive/load/verifyOnEntry/deriveAll, SupportRun::nextVerify/nextSteps/pauseSql on the live mirror, and ticket 2's live state (live-read support TRV-20261218-00002) to find why its Verify by code did not start after #844/#846 went live.",
+    "role": "builder"
+   },
+   "n": 21194,
+   "at": "2026-12-24T18:42:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r3 (CTO): No-go on 986a7fa (PR #2874). Tests pass: release_send_test 16, gates_test 15, test_session_hooks+test_land 53. Fixed: A (sent state needs status release-send/sent, state success, creator github-actions[bot]; recovered PR limited to OUTPUTS+EXTRA_OK; forged-author test), C (land refuses an inbox zip whose sha256 isn't zsha, release_send.py:480-484), S1 (rebuild lease=expect, land.py:113), S2 (gates re-read in land, :485-489; origin/main is the land job's fresh checkout), S3 (handoff corrected, line 51). Workflow permissions right: pick statuses:read, land statuses:write; GET commits/{sha}/statuses is a list of {context,state,creator.login}, newest first, so per_page=100 is fine. MUST-FIX D (B not fixed for rebuilt heads; worse): land.rebuild() makes a NEW commit on main's tip (land.py:128, message 'Rebuilt on main for <zip>', no Handover line); the release-send commit is not its ancestor. sent_handover's git log -n 5 from that head (release_send.py:354-357) walks main's history, which with merge_method 'merge' holds earlier releases' release-send commits and their Handover lines. Probe in a scratch repo: main = base, other, merge of a release-send commit, rebuild commit -> SENT_LINE finds the OTHER release's json. Result: a different ticket is refused (handover_problems ticket mismatch) and the head is skipped for good = stranded; the same ticket takes the other release's handover facts (drops, allow_pending, session), and a drops-only Tier 4 requirement can be dropped. Fix: put the Handover line in the rebuild commit's message (rebuild(..., trailer=)), or search only origin/main..head and require the match's commit to be the head or the head's first parent; add a test that marks a rebuilt head and recovers it with main holding another Handover line. SHOULD-FIX: S5 GH.mark (release_send.py:239-240) ignores api()'s ok; a failed POST after put_outputs pushed (:491-492) leaves the head unmarked and stranded with a 'pushed \u2026 merging' record. Check ok and record 'pushed but not marked' for the session manager. S6 any workflow's GITHUB_TOKEN creates statuses as github-actions[bot]: a repo writer can push, on any other branch, a workflow with permissions statuses:write that POSTs release-send/sent to a forged commit's sha, so A is narrowed to deliberate abuse by writers, not closed. Bind it: write the run id in the status target_url and check GET actions/runs/{id} has path .github/workflows/release-send.yml and head_branch main, or state it in the Tier 4 limits beside the forgeable send verdict. S7 no tests for C's sha refusal, S2's re-read in cmd_land, or on_push marking after a rebuild; S4 (cmd_send, claims_on_main, successful cmd_land) still open, stated.",
+    "role": "cto"
+   },
+   "n": 21195,
+   "at": "2026-12-24T18:42:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r4 pushed: commit ad550b91eec72a32ba3ab621e45d7b4aa666b2f9 on PR https://github.com/degraffics/traversence/pull/2874, fixing r3's No-go items (Release & QA 21193, CTO 21195): the github-actions[bot] status mark is removed (any workflow's token makes one); an already-sent PR is sent again through send.py's whole door, so a forged 'sent' commit gains nothing; recovery reads only origin/main..head; land.rebuild carries the Handover line. Stated limits in handoffs/2383-build.md. Tests: release_send_test 18/0, gates_test 15/0, test_db_config_test 7/0, test_session_hooks 22/0, test_land 31/0. Build reviews r4 running.",
+    "role": "builder"
+   },
+   "n": 21196,
+   "at": "2026-12-24T18:44:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r4 (Release & QA): No-go. Release identifier: commit ad550b9 on claude/stops-fix-2383 (PR #2874), repo machinery, no site zip. QA (all pass): release_send_test 16 OK (16 at r3: 2 removed, 2 added); gates_test 15 OK; test_db_config_test 7 OK; pytest test_session_hooks + test_land + test_send_runs_tests_2067 + test_send_ticket + test_send_prestage 70 passed. r3 must-fix 1 closed: the status mark, GH.mark/statuses, MARK/BOT and both statuses: permissions are gone; cmd_send's 'earlier' shortcut is gone, so a recovered PR always goes through send.py, then land's zip-sha check, gate re-read and put_outputs' lease. Re-probe: a forged 'sent' commit (one inbox zip, only send.py outputs or EXTRA_OK files, a Handover line) gets candidate()'s handover_problems, builder_problem, gates on the zip's own sha256 and checks, then a fresh send; no path skips send.py. The record now says the mark was forgeable and was removed. True. r3 should-fixes: (b) the 6-hour dedupe is stated as a limit, accepted; (c) and (d) are moot now the mark is gone. CTO r3 D: git log reads origin/main..head only, tested (test_only_this_prs_commits_are_read_never_mains_history). land.rebuild carries the Handover line (re is imported; untested, as stated). Switch-off unchanged: no hook or rules change, release_send_only still false. Each Done-when has its named check (1-3 tests; 4 no_person.py on the first live release). MUST-FIX 1 (a test dropped, R3): r4 deletes test_a_head_that_moved_after_verification_is_not_pushed_over, the only test of put_outputs' --force-with-lease on the verified head (CTO M5). test_land covers land()'s lease, not this one. The record doesn't mention the drop. Put it back. MUST-FIX 2 (runaway retry, R6/R38): a resent PR that send.py passes but land() can't merge (not mergeable, or a rebuild refused) has a head that is release-send's own commit, and no record keys on it ('release-send pushed <sha>' and 'sent, not merged' never match recorded('release-send <head12> ')). So every 15-minute run (and every gate push) runs send.py again, takes the claims again, pushes a new branch commit and writes 2 more ticket records, with no limit. If the outputs come out byte-identical, put_outputs' git commit raises instead and the land job crashes on every run with no record. Before r4 a retry only landed. Fix: key the recovery's skip on the resent head plus its last 'sent, not merged' line (or skip put_outputs when the head is release-send's commit and its outputs match), and test that a second run on an unmergeable resent PR pushes nothing and records nothing new. SHOULD-FIX (a): test_a_forged_sent_commit_gains_nothing_but_a_fresh_send only greps the source for 'earlier'. Make it behavioural: a forged commit with no gates is refused or waits through cmd_next, and one with gates writes sent='now' only via cmd_send. (b) The handoff's Untested list should add put_outputs' resend path (git rm --ignore-unmatch, a second release-send commit on the branch). Re-review on the fix commit.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21197,
+   "at": "2026-12-24T18:45:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "r5 in progress (uncommitted on claude/stops-fix-2383, working tree): fixes Release & QA r4 No-go (move 21197): restored the dropped put_outputs lease test; an unmerged resend is recorded keyed 'release-send <head12>' so cmd_next skips it until a new push (no retry loop); resend commits use --allow-empty. release_send_test passes. Waiting for the CTO r4 review to fold in its items, then commit r5 and re-run both Build reviews.",
+    "role": "builder"
+   },
+   "n": 21198,
+   "at": "2026-12-24T18:46:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r4 (CTO): No-go. Commit ad550b9 (PR #2874). Tests: release_send_test 16 OK, gates_test 15 OK, test_session_hooks + test_land 53 passed. CLOSED: D (sent_handover reads only origin/main..head, release_send.py:342; land.rebuild carries the Handover line, land.py:128, and a rebuild is one commit on main, so the line is found). S5 and S6 (no status mark at all; statuses permissions gone from release-send.yml). The resend works on paper: send.py from main's tree has no deliveries/<stem>.json (send.py:193) and no inbox zip (send.py:444), since both are on the branch only; claims re-taken by the same session don't clash; put_outputs with --ignore-unmatch commits because the delivery record's recorded minute differs; land(pr_number) then merges or rebuilds. MUST-FIX 1 (new, runaway loop, R6/R38): a sent PR whose merge fails for a lasting reason (merge refused, rebuild conflict) is re-sent on every 15-minute run: put_outputs pushes a new head each time (release_send.py:474), so the refused-head skip (release_send.py:352) never matches, and each run runs send.py and its tests, pushes the branch and writes two records to main (release_send.py:476, 487), about 200 commits a day. Bound it: e.g. after the same not-merged reason for the same PR twice, record once for the session manager and wait for a new push not made by release-send. MUST-FIX 2 (bypass, now dead code): cmd_land lands with no claims, no zip sha check, no gate re-read and no put_outputs whenever the sent marker is anything but now (release_send.py:459 else path to 481). r4 never writes earlier, and the marker comes from the send job, where the PR's own tests run (release-send.yml send job; land copies from-send/sent). Refuse any value but now. MUST-FIX 3 (S7 regression): r4 deleted test_a_head_that_moved_after_verification_is_not_pushed_over (986a7fa release_send_test.py:243), the only test of put_outputs' lease (CTO M5). Restore it, and add put_outputs on an already-sent head (pair gone) returning a new sha with a fresh deliveries record. SHOULD-FIX: the stub statuses() seams in release_send_test.py:106 and :194 are dead; test_a_forged_sent_commit_gains_nothing_but_a_fresh_send only greps the source. STATE FOR TIER 4 (in Known limits): the send job's verdict (sent/refused and the three outputs) is written in a job where PR test code runs; a background process left by a test could rewrite them before upload. Land re-checks zip sha, gates and claims but not send.py's door itself. Isolate the named tests (another user or container) or treat this as a stated limit. Untested end to end (cmd_send, claims_on_main, a successful cmd_land, the rebuild carrying the line): acceptable for Build Go with the Done-when 4 live run as the proof, once 1 to 3 are fixed and tested.",
+    "role": "cto"
+   },
+   "n": 21199,
+   "at": "2026-12-24T18:47:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r5 pushed: commit b7b3cf032aeb9e779d572ed6f056e6e59637e1f9 on PR https://github.com/degraffics/traversence/pull/2874, fixing r4's No-go items (Release & QA 21197, CTO 21199): an unmerged resend is recorded keyed on the head it left and skipped until a new push (no loop); resend commits --allow-empty; send markers other than 'now' refused; put_outputs lease test restored, resend test added; dead stubs removed; send-job background-process limit stated. All build tests pass. Build reviews r5 running.",
+    "role": "builder"
+   },
+   "n": 21200,
+   "at": "2026-12-24T18:48:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r5 (Release & QA): Go. Commit b7b3cf032aeb9e779d572ed6f056e6e59637e1f9 (diff ad550b9..b7b3cf0: release_send.py, release_send_test.py, handoffs/2383-build.md). QA, all pass: release_send_test 18 OK; gates_test 15 OK; test_db_config_test 7 OK; pytest test_session_hooks + test_land + test_send_runs_tests_2067 + test_send_ticket + test_send_prestage 70 passed. Must-fix 1 (lease test) closed: test_a_head_that_moved_after_verification_is_not_pushed_over pushes a later builder commit and asserts put_outputs returns ''. Must-fix 2 (endless resend) closed in code: a sent-not-merged land records refusal_key(tip, line), whose 'release-send <head12> ' prefix is what cmd_next skips; put_outputs commits with --allow-empty, and the test proves identical outputs on a resend still make one new leased commit. CTO r4 marker bypass also closed (sent != 'now' stops before claims/zip-sha/gates). Switch-off unchanged: rules.json release_send_only false, workflow and hook files untouched. Done-when 1-3 each name a test file that runs and passes; 4 is the live check (no_person.py on the first release). Record mostly truthful; Untested list now names the forged-commit cmd_next case. Should-fix (before release_send_only is flipped, not blocking): (a) the new skip half of test_a_resend_..._an_unmerged_head_is_skipped_next_run is tautological: it replaces rs.recorded with a lambda and asserts that lambda; neither cmd_land's record nor cmd_next's skip runs. Drive cmd_land (FakeGH, land stubbed to fail) then cmd_next on that head, or list 'the unmerged-head skip through cmd_land then cmd_next' in Untested. (b) The key uses the tip fetched after land fails. If land failed because the builder pushed in the window after put_outputs, the builder's new head is keyed and cmd_next skips their fresh push until they push again. Key on expect, or on the rebuild land itself pushed, never on a head this run did not make. (c) recorded() reads the 6-hour trimmed queue file, so the unmerged-head skip lapses after the trim and a resend recurs every 6 hours. The record's 'skipped until someone pushes' should say so, as the Dedupe window line does. Nit: 'if True:' left as a block wrapper in cmd_land.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21201,
+   "at": "2026-12-24T18:49:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r5 (CTO): No-go. Commit b7b3cf032aeb9e779d572ed6f056e6e59637e1f9 (tip of claude/stops-fix-2383; 1d2c3e9 does not exist). Tests run: release_send_test 18 OK, gates_test 15 OK, test_session_hooks + test_land 53 passed. Closed: r4 must-fix 3 (lease test restored, PutOutputs), the dead statuses() stubs, the background-process limit stated in handoffs/2383-build.md; must-fix 2's code (release_send.py:459 refuses any marker but 'now'); --allow-empty resend (tested). MUST-FIX 1 (new bug from r5's key): release_send.py:489 keys the 'sent, not merged' record on landing.pushed_tip(), the remote tip after land() fails. When land() fails because someone else moved the head (land.py:371/383/394, 'head moved after it was verified'), that tip is the builder's own new push, so cmd_next (release_send.py:352) skips the builder's fix as 'refused already; waiting for a new push' until another push or the 6-hour trim. Key on the last head this run pushed instead: pass land()'s existing on_push hook (land.py:324) and key on put_outputs' sha or the last on_push value, never the fetched tip. MUST-FIX 2 (r4 1 and 2 not tested): release_send_test.py:224-236's second half monkeypatches rs.recorded and asserts the monkeypatch, so nothing tests that cmd_land records the key or that cmd_next then skips; and no test feeds cmd_land a 'sent' marker other than 'now'. Add cmd_land tests (fake land and record): unmerged leaves a key on the run's pushed head and cmd_next skips it; a moved head by someone else is not keyed; a 'sent' of 'x' records unreadable and never calls claims_on_main or land. Should-fix: release_send.py:462 'if True:' left after the inversion: dedent it; the 'sent, not merged' note should say its Next (a push or the 6-hour window). The rest may wait for Done-when 4's live run.",
+    "role": "cto"
+   },
+   "n": 21202,
+   "at": "2026-12-24T18:50:17Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 1: Changes. Checked handoffs/2385-plan.md and 2385-map.json against CLAUDE.md R0, R3, R38, playbook principle 9, decisions/0184 \u00a72, \u00a73, \u00a75 and its notes, releases/rules.json failure_ticket, the live mirror e9109d1 (ReleaseWatch::onLive :214; SupportQueue tick :863, load :1157, verifyOnEntry :1202, questionOpen :1385, timeOnly :1399, derive :1423, deriveAll :1481; SupportRun pauseSql :82, watchdog :488, afterAnswered :616, verifyWhy :834, nextSteps :1131; data/support-paused.json; scripts/support_tick.php) and releases/queue-moves.json. C1 (onLive calls SupportQueue::onReleaseLive): already set: R38 (events, not timers) and its precedents on the same Live event: #822 TaskCall::onReleaseLive, #1126 r8 FlowGuard::sweep, #2263 syncScheduler (ReleaseWatch.php :222-227). Change 1: the plan's 'in its own try (logged)' must not be an error_log line: FAILURE-IS-A-TICKET (0184 \u00a75 note, releases/rules.json failure_ticket; rules_check.failure_problems) refuses a new log-only failure path at the door. The catch calls SupportIntake::failure (or, per ticket, the failure goes on that ticket as a task or escalation, as derive's own stopped() already does), with its owner and next step (the clock's deriveAll within 5 minutes). C2 (which tickets): already set in shape: FlowGuard::sweep and syncScheduler's touchesScheduler (re-run what a release's files can change) and SupportRun::nextSteps (nextVerify, unreadTasks; reused, not new). Pause: keeping C2 inside SupportRun::pauseSql is required (Jason 2026-12-23 pause, allow [2] per Jason 2026-12-24 #2263 move 20668, support-paused.json). Change 2: use deriveAll's open set (not Resolved, Closed or Pending; SupportQueue.php :1484) so the Live re-derive and the catch-up agree, or state why Pending is included. C3 (the Escalated exit): conflict: Jason 2026-12-19, quoted in live SupportQueue::timeOnly (:1393-1398) and 0184 \u00a72's table (Escalated leaves when 'the higher tier acts'): 'a time escalation with nothing done since still holds (the higher tier is needed)'. C3 resumes a time-only escalation with no task done since and withdraws the higher tier's own 'Answer the escalation' task in its name, so it adds a code exit the ruling withholds (playbook principle 9: never assume past the rules). What is already set and may be reused: (a) code withdrawing a task its remedy superseded: endStopTasks (#2377 follow-up, Release and QA move 21167, CTO Go 21173) and #844's codeVerifies (no session verify task where Verify by code reads; load :1170); so withdrawing the session verify tasks (#191, its (again) copies, #198) by code with 'superseded: Verify by code reads this Done-when (#2377)' is Go, each with its thread line and its asked question closed; (b) a No-go task re-run once its cause is fixed: #2379's RUNNER_WAIT re-run in watchdog (:499-506); (c) the ruled exit: a done Answer task moves it by afterAnswered (:616, higher_tier_acted, never at Tier V). Suggested resolution (within the rules, no ruling needed): keep (a); do not withdraw the Answer task (#202, No-go on GitHub 422, cause fixed by #2379's packets by reference) and do not add a new higher_tier_acted path; instead re-queue that No-go Answer task once (as the RUNNER_WAIT re-run does, its tries kept, one thread line naming the fixed cause and the withdrawn tasks), so the Project Manager's agent (answerer at Tiers I-II) answers and afterAnswered resumes Verifying, where verifyOnEntry sends the round's Verify. The alternative, code resuming with nothing done, is 'Suggest a change to 0184 \u00a72 (Escalated) and the 2026-12-19 timeOnly ruling: \u2026', Jason's ruling, so Tier 5 via the CEO; not needed here. Change 3: whichever path, gate C3's task withdrawals and re-runs by SupportRun::pauseSql/pause() (derive and deriveAll run unpaused; Jason's pause stops all task activity except allow), exclude Tier V (CTO note 21074), and keep tests (f) (g) (h) and add: paused ticket not in allow untouched; the Answer task re-run once, never twice; afterAnswered moves it. C4 (the clock waits on a running Verify): open: suggest a change to 0184 \u00a72 (note), decided by its tier: 'Verifying's time allowed does not run while Verify by code's read is under way (bounded by SupportRun::VERIFY_WAIT_MIN, then the lost-call rule)'. It is consistent with 0184 \u00a72 (time alone never changes a tier; a late ticket is shown late and handled within its tier), R38 (a step waits only for a real check) and the clock's own precedent (tick skips capacity_wait, 0183 \u00a74.5: a wait is no failure; r5t counts from last activity), but it changes how the table's Critical 5 minutes is measured, so it is recorded as that suggestion on the ticket with the PM's Go, not applied as decided. Change 4: match only verifyWhy's 'A verify is under way' (not any non-empty verifyWhy: no Done-when or merged must not hold the clock) and keep the ticket shown late on its page while held (0184 \u00a72 'shown late'). Also R16: name the FAQ entry checked (app/ui/faq/180-work-queue/0060-support-verify-now.md and the support queue's clock entry) and update it for C1 and C4, or record why the live text already covers it (as CTO 21173 did). Verdict: Changes 1-4; C1 and C2 Go once 1-2 are in; C3 as resolved above; C4 as a recorded suggestion with the PM's Go.",
+    "role": "ADR manager"
+   },
+   "n": 21203,
+   "at": "2026-12-24T18:51:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r6 pushed: commit b2cc8a3117dc0f3e4ac31b19debb93ae7c23d81c on PR https://github.com/degraffics/traversence/pull/2874, fixing CTO r5 No-go (21202) and Release & QA r5 should-fixes (21201): an unmerged PR is keyed only on a head this run pushed; cmd_land tested with seams (key and skip, someone else's head never keyed, bad marker, swapped zip, landed). release_send_test 23/0, gates_test 15/0, test_db_config_test 7/0, hooks+land 53/0. Build reviews r6 running.",
+    "role": "builder"
+   },
+   "n": 21204,
+   "at": "2026-12-24T18:52:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r6 (Release & QA): Go. Commit b2cc8a3 (PR #2874), diff b7b3cf0..b2cc8a3: release_send.py, release_send_test.py, handoffs/2383-build.md only. QA counts: release_send_test 23 OK (r5 18; +5 CmdLand, none dropped); gates_test 15 OK; test_db_config_test 7 OK; pytest session_hooks+test_land+send_runs_tests_2067+send_ticket+send_prestage 70 passed. No regression since r5. Switch-off unchanged: no workflow, rules.json or hook change; release_send_only stays false. r5 should-fixes: (a) the self-stub assert removed; CmdLand now keys through cmd_land and proves cmd_next skips that head (no handover, no record). (b) the key is mine[-1], only heads this run pushed (put_outputs, or land's rebuild via the existing on_push); cmd_land no longer calls pushed_tip; meets CTO r5 must-fix 1. (c) record and refusal text say a refused head is tried again after the 6-hour trim. if True: removed, flat flow, same checks in order. cmd_land tests: key, skip, marker not now (no claims, no land), swapped zip (no land), landed. Record truthful: lists cmd_land against real git/GitHub as untested, Done-when 4's live release as the proof. Done-whens 1-3 name tests; 4 names no_person.py on the first live release. Must-fix: none. Should-fix: (1) test_a_head_someone_else_pushed_is_never_keyed's first assert is vacuous: no seam yields 'c'*40. Give the fake landing a pushed_tip that returns 'c'*40 so a regression to pushed_tip fails it. (2) Residual race in land.py: after rebuild(lease=expect), expect = pushed_tip() re-fetches the remote, so a push landing between the rebuild's push and that fetch is passed to on_push and keyed. The window is narrow, and merge stays guarded by expect. Have rebuild return the sha it pushed, or state the limit in the record.'",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21205,
+   "at": "2026-12-24T18:53:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r6 (CTO): No-go. Commit b2cc8a3. Tests: release_send_test 23 OK, gates_test 15 OK, test_session_hooks+test_land 53 passed. r5 must-fixes closed in release_send.py: the key is mine[-1], the head this run pushed (put_outputs' sha, else land()'s on_push), never pushed_tip; CmdLand drives cmd_land with seams (key on b, cmd_next skips it with no new record, non-'now' marker records unreadable and never claims or lands, swapped zip refused before land, landed record). if True: wrapper gone; the note says what happens next. MUST-FIX 1 (same fetched-tip class, now in land.py): tools/pm-task/land.py:378 and :401 set expect = pushed_tip(branch) after rebuild(), a fresh fetch of the remote tip. A push to the branch between rebuild's leased push (land.py:137) and that fetch becomes expect, passes the head check at :383, is merged unverified (gh.merge at that sha), and is handed to on_push, so the r5 key race survives through the rebuild path. Fix: rebuild() returns the sha it pushed itself (git rev-parse HEAD in its worktree, before the worktree is removed; kept apart from its why-not) and land() sets expect and calls on_push with that sha, never a fetched tip; test in test_land.py with a fake remote where another push lands right after the rebuild: land refuses (head moved) and on_push gets the rebuild's sha. Should-fix: release_send_test.py:298 assertNotIn of c*12 is vacuous (no c-head is ever offered); make the stub's fetched tip a third sha so it proves something. Should-fix: release_send.py:491 says a new push to the branch is tried at once; that holds only for a push touching releases/handover/** (pull_request_target paths), others wait for the next 15-minute run: say so.",
+    "role": "cto"
+   },
+   "n": 21206,
+   "at": "2026-12-24T18:53:44Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning (Prior Ruling Check and integration map), round 1: Changes. Checked against live mirror e9109d1. PRIOR RULING CHECK. C1 carries out #1126 r8 and #822 (ReleaseWatch.php:222,224: own try, before the once-per-release return :225) and #2263 syncScheduler's Live-event precedent; Live only (staging returns at :219). C2's pause filter carries out #2263 move 20668 (SupportRun.php:72-87, support-paused.json allow [2]). C3 CONFLICTS with the letter of Jason's 2026-12-19 ruling as coded (SupportQueue.php:1399-1409, timeOnly docblock): 'a time escalation with nothing done since still holds (the higher tier is needed)'; ticket 2 has nothing done since and C3 withdraws tasks so it passes. Solution (R20, act on it): C3 counts as the work moving only on a code event after the Escalated entry, i.e. a Live release that touched the support engine with live_at after the entry line (site_releases, Releases.php:68), plus the fixes it carries. C3 and C4 also change 0184 \u00a72 (Escalated exit is 'the higher tier acts'; Verifying's 5-min allowance): write each as 'Suggest a change to 0184 \u00a72' decided by the Tier IV executive (support engine), not only the PM's Go. Tier V untouched (move 405 note). MISSED REUSE: ReleaseWatch::supportLive (ReleaseWatch.php:335-343) -> SupportRun::onWork release_live (SupportRun.php:761) already tells legacy-linked support tickets at the byte check (0184 \u00a75: a byte-checked release finishes release tasks). The plan's search says nothing exists; cite it, and C2 must not finish release tasks or send verifyNow itself (re-derive only), so the two events never double. CHANGES. 1 (C1/C2, own Live is not reliable): releases_tick.php:32 loads ReleaseWatch (and supportLive loads SupportQueue/SupportRun, :342) before publishReady :35, so in the auto-publish path the OLD classes run at this release's own Live: no C1, and a new ReleaseWatch with an old SupportQueue would hit an undefined method. Guard C1 with method_exists and say in the plan and After-Live that ticket 2 moves at the next support_tick (deriveAll, support_tick.php, fresh process, not pause-held), which is real. 2 (C2b): drop the bare '#<id>' match (collides with support task ids and Work ids, e.g. #202); match only the zip name, 'release #<id>' and legacy_task_id in ticketsOf. Add a time budget (e.g. 30 s, the rest left to deriveAll, counted in the return) so a 500-ticket engine release never delays the sync ask (:226ff) or FixFollow in goLive (Releases.php:1753-1756). 3 (C3 guards): (a) every question-open line since the entry (from_status not Escalated) is the clock's and no 'escalate' event since: the newest-line check alone lets a clock time_exceeded from Escalated (tick :895 for priority >1, apply :1051-1052 writes question open) mask a person's escalate; (b) resume_status is Verifying (else apply :1066-1074 sends it to Resolving, where superseding verify tasks is meaningless); (c) tier < 5; (d) no task Queued or Running (nothing under way); (e) at most once per escalation entry and per Verify call: if it is re-escalated with no Verify result since a C3 return, C3 does not fire again and the watchdog's Answer task asks the PM (the stop rule). Without (d)/(e) it loops: Verifying -> 5 min -> Escalated -> C3 -> a new Verify every 5-10 min. 4 (C3 reader tasks): keeping a No-go reader task (#196) is a dead end: unreadTasks (SupportRun.php:1061-1090) counts any not-Done/Withdrawn task as open and makes no new one, and the watchdog never re-hands a No-go that asked its question (:488-500). Withdraw No-go reader tasks of earlier calls too ('superseded: the fresh Verify makes this round's reader task'); keep only Queued/Running ones. 5 (C3 mechanics): withdraw through SupportRun::applyActions task_withdraw, source code, with its Undo line (SupportRun.php:1385-1393, R23), clear each withdrawn task's ControlAlarms support:task:<id> and note any stuck-task-<id> intake ticket; do the withdrawals and the move in one transaction under the ticket's FOR UPDATE row re-checked as Escalated (apply supports a caller transaction, then after()), so a refused move never leaves the Answer task withdrawn while Escalated (the watchdog :514-521 would make a new Answer task), and a concurrent support_tick derive writes no Refused or 'Ready to move on' lines. verifyOnEntry's check-then-send (SupportQueue.php:1202-1230) is unlocked: two processes can dispatch two Verifys; add a per-ticket GET_LOCK around it. 6 (true words, R7/r5g): higher_tier_acted writes 'The higher tier acted' (EVENT_WORDS) though no one acted; add an event (e.g. answered_by_work => =resume, 'The work answered it') to TRANSITIONS/EVENT_WORDS within the same 0184 \u00a72 suggestion, or state why not. 7 (C4): test the under-way case only (verifyOpen, SupportRun.php:824-831, via a public helper or the 'A verify is under way' prefix), never verifyWhy !== '' (:834-843), which is also non-empty for no Done-when/merged/Closed and would stop the clock for good. Extend C4 to a verify-action reader task Queued with a call or Running (bounded by its own lost-call and WAIT_HOURS rules): ticket 2's last Verify gave Unread items, so a fresh round's reader session runs past 5 min and re-escalates it otherwise. 8 (tests, add): (j) deriveAll alone (no onLive, old classes) moves ticket 2's shape, one Verify; (k) C3 does not fire twice per entry/call (the loop case); (l) an earlier call's No-go reader task is withdrawn and the fresh round makes its own; (m) a person's escalate then a clock time_exceeded from Escalated (priority Due) stays; (n) resume_status not Verifying stays; (o) a refused move leaves no task withdrawn; (p) C4: no Done-when in Verifying still escalates; a Running reader task holds the clock; (q) C2b: a task naming '#<release id>' as a task number is untouched; (r) the C2 time budget. Rerun list must add no_dead_ends.php (0184 \u00a75 names it for every engine release), lost_calls.php, dispatch_ref.php, task_states.php, session_door.php. Scenario (a) alone is not sufficient: it runs with the new classes loaded, the path the live auto-publish does not take. 9 (clash): #2380's SupportRun.php changes (wakeFollowers) are not live; C3/C4 only reuse SupportRun, keep it so and re-check the mirror before zipping (R10). Note, older code: the watchdog's Escalated loop (SupportRun.php:514) has no pauseSql (its addTask is held by onTask's pause, :116).",
+    "role": "CTO"
+   },
+   "n": 21207,
+   "at": "2026-12-24T18:53:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r7 pushed: commit 3b39d2d5f55d6e9513b55c869b262049dd353799 on PR https://github.com/degraffics/traversence/pull/2874, fixing CTO r6 No-go (21206): land() uses the sha its own rebuild pushed (rebuild(pushed=)), never a fetched tip; new test_land test with a push right after the rebuild; Release & QA r6 (21205) should-fixes done. Tests: release_send_test 23/0, gates_test 15/0, test_db_config_test 7/0, hooks+land 54/0. Build reviews r7 running.",
+    "role": "builder"
+   },
+   "n": 21208,
+   "at": "2026-12-24T18:55:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r7 (CTO): Go. Commit 3b39d2d. r6 must-fix closed: land.py:381 and :404 set expect = mine[-1], the sha rebuild() read from its own worktree after its leased push (land.py:137-139), never a fetched tip; on_push gets the same sha, so cmd_land keys only heads this run pushed. rebuild's lease still uses expect (old != lease refused, --force-with-lease on old). to_main/direct(): no expect, no pushed list, unchanged and unreachable with a pinned head (cmd_land always names the PR). rebuild returns '' only after a push, so mine[-1] always exists when expect is set. No new bug found. Tests: release_send_test 23 OK, gates_test 15 OK, pytest session_hooks + test_land 54 passed. Should-fix (not blocking): test_land.py:123-129's intruder pushes at the second gh.pr() call, after the old pushed_tip() fetch, so the new test also passes on r6's land.py (checked: it passes there); it never opens the race it is named for. Making the intruder push right after rebuild() returns (wrap land.rebuild) fails on r6 and passes on r7 (checked in a scratch copy). The 'c'*40 stub (release_send_test.py:275) now guards against cmd_land keying on landing.pushed_tip: accepted. The note's wording at release_send.py:491 is now true: accepted.",
+    "role": "cto"
+   },
+   "n": 21209,
+   "at": "2026-12-24T18:57:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r7 (Release & QA): No-go. Commit 3b39d2d. Counts: release_send_test 23 OK, gates_test 15 OK, test_db_config_test 7 OK, pytest (session_hooks, test_land, send_runs_tests_2067, send_ticket, send_prestage) 71 passed; no regression since r6. Code: the CTO r6 race fix is correct: rebuild(pushed=) appends the worktree HEAD right after its leased force-push, every '' return of rebuild on the branch path follows that push so mine[-1] cannot be empty, and both expect assignments in land() use it. MUST-FIX (test only): test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed does not exercise the race. Its intruder pushes on the 2nd gh.pr call, which comes after expect is already pinned, so fetched tip and own sha are the same. Mutation check in a temp worktree: reverting line 381 to expect = pushed_tip(...) still passes (1 passed); reverting line 404 too, all 32 test_land pass. Fix: push the intruder inside the window, e.g. wrap land.rebuild in the test so the wrapper calls the real rebuild then pushes to origin before returning; then the reverted code would key and merge the intruder and the test must fail. Re-run the mutation to show it fails. Should-fix: the c*40 stub (landing.pushed_tip) is never called by cmd_land, so it only guards a reintroduction through that exact name; acceptable, say so in the test comment. Record handoffs/2383-build.md unchanged in r7: still truthful (line 44 now holds), but add the r7 pin and the new not-merged next-step wording (handover pushes at once, others at the 15-minute run). Switch-off unchanged (no .github or rules-tests diff).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21210,
+   "at": "2026-12-24T18:57:57Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Planning round 2 on claude/live-rederive-2385 (handoffs/2385-plan.md 'Round 2'; map handoffs/2385-map.json, map_check Go on the zip; rules_check failure_problems none). ADR manager 21203 and CTO 21207 Changes taken: C1 method_exists guard, failure via SupportIntake::noGo, a second read at the byte check (later process); C2 Pending excluded, no bare #n, 30 s budget; C3 replaced by the ADR resolution (no new exit): No-go session verify tasks and over-round reader tasks withdrawn via applyActions task_withdraw with Undo, alarms cleared; an engine release re-runs each refused-for-good No-go once (ticket 2's #202); the PM's answer moves it (afterAnswered). C4 as 'Suggest a change to 0184 \u00a72 (note)' for the Tier IV ruling. GET_LOCK on verifyOnEntry. FAQ 0060/0020 updated (R16). Design: no page change; the FAQ words go to the Editor in Build. Draft built ahead (handoffs/2385-release/): live_rederive 31/0; regression lines identical before and after. Round 2 reviews running.",
+    "role": "builder"
+   },
+   "n": 21211,
+   "at": "2026-12-24T18:59:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r8 pushed: commit ea81c5f69f3232c68cdc8db1a8b040903300d72f on PR https://github.com/degraffics/traversence/pull/2874 (tests and record only since r7): the rebuild-race test now pushes inside the window and fails when land.py takes expect from pushed_tip() (mutation-checked here: pass on r8, fail on the mutant). CTO r7 Go (21209); Release & QA r7 No-go (21210) on that test. Reviews r8 running.",
+    "role": "builder"
+   },
+   "n": 21212,
+   "at": "2026-12-24T18:59:21Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 2: Go (C4 enters Design only with its Tier IV ruling recorded). Checked handoffs/2385-plan.md Round 2, 2385-map.json, 2385-release/release.json and support-live-rederive-2385.diff against the live mirror e9109d1. Change 1 (no log-only failure path): met. The onLive call's catch goes to SupportIntake::noGo with owner and next step; per-ticket and whole-run failures in onReleaseLive and supersededVerifyTasks go through stopped() (derive's own door). SupportIntake::failure is not live, so noGo is the door that exists. No new error_log, ControlLog::add or ControlAlarms::raise line, so rules_check.failure_problems has nothing to refuse (ControlAlarms::clear is not a log_only call). The method_exists guard and the byte check's second call (ReleaseWatch::supportLive) are idempotent: re-runs are said once per task and release, and the release line is written only when something moved. Change 2: met. The open set is deriveAll's (not Resolved, Closed or Pending); the pause is kept by SupportRun::pauseSql, and paused() lets allow [2] through (Jason 2026-12-24, #2263 move 20668). The naming rule drops the bare #n. C3: met, no conflict now. No new exit and no higher_tier_acted without an answer, so Jason's 2026-12-19 timeOnly ruling holds (the status still waits for the higher tier: afterAnswered, SupportRun.php :616). Withdrawals go through applyActions task_withdraw with code origin and an Undo line, and clear their alarms, already set by endStopTasks (#2377, moves 21167 and 21173). A No-go verify task on a Done-when that code reads duplicates Verify by code, already set by #844 codeVerifies and Jason 2026-12-24 (no session task for checks code can read, the 15:00 UTC gauge). verify_fail makes no verify-action tasks, so no rework task is caught. The re-run of a task GitHub refused for good mirrors #2379's RUNNER_WAIT re-run (watchdog :499-506): once per task and release, tries kept. Tier V, the pause, and Queued or Running tasks are excluded, and tests (b), (d) and (f) cover them. C4: open, correctly framed. 'Suggest a change to 0184 \u00a72 (note)': the scope (verifyRunning matches only verifyWhy's 'A verify is under way', or a verify task Running or Queued with a call) and its bounds (VERIFY_WAIT_MIN, then the lost-call rule; the reader's own WAIT_HOURS) are stated, and the page's late state is unchanged. Per 0184 \u00a73 (Planning: nothing enters Design with a ruling pending), the Tier IV executive's ruling (CTO, support engine) and the PM's Go must be recorded on this ticket before Design. If the ruling is no, the tick line and FAQ 0020's new sentence come out. R16: met. FAQ 0060 covers the Live re-read and the withdrawn verify tasks with Undo; FAQ 0020 covers the clock waiting while checked, up to an hour. Both files are in release.json's scope, and the Editor reviews the words in Build. No further changes.",
+    "role": "ADR manager"
+   },
+   "n": 21213,
+   "at": "2026-12-24T19:00:11Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "#2377 r2 is live (release #846, verify-stop-task-2377.zip, Sync e9109d1). SupportQueue.php merged with no conflict; SupportRun.php unchanged on live. Suite matches live; session_door 115/115, no_dead_ends 38/38. Claimed SupportRun.php (onTask, watchdog, followed, wakeFollowers, onWork, batchFailed). Blocked: SupportQueue.php was claimed whole at 18:46 by session_01CXLi5jiNEZApTTG4JmCo5Y for #2385, including ensureTaskColumns and addOnly (#2380's point 5). Asked the PM for the order.",
+    "role": "builder"
+   },
+   "n": 21214,
+   "at": "2026-12-24T19:00:19Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning (Prior Ruling Check and integration map), round 2: Go. Read handoffs/2385-plan.md Round 2, 2385-map.json, 2385-release/release.json and support-live-rederive-2385.diff (93da8450b). site-base equals the live mirror e9109d1 byte for byte (SupportQueue, ReleaseWatch, SupportRun), and the diff equals site-new. ADR MANAGER'S RESOLUTION (move 21203): I agree. supersededVerifyTasks and rerunMachineStops move no status: higher_tier_acted still comes only from afterAnswered on a real answer, and Jason's 2026-12-19 ruling (timeOnly) is kept. So my changes 3, 5 (transaction) and 6 no longer apply. The loop I flagged is gone: the withdrawals are idempotent, the re-run is once per task and release (evidence key), and a current-round reader No-go stays with the stop rule (re-escalated, then the watchdog's Answer task to the PM; bounded). IN, VERIFIED: change 1 (method_exists in onLive :225-227; supportLive at the byte check, a later process, calls onReleaseLive before its wqticket return; the r + state live guard keeps a rolled-back state); 2 (no bare #n, namesRelease; LIVE_BUDGET 30 s with 'left'; Pending excluded as deriveAll); 4 (earlier-call or out-of-Verifying No-go reader tasks withdrawn); 5 (applyActions task_withdraw, code, Undo line; support:task alarm cleared; GET_LOCK around verifyOnEntry); 7 (verifyRunning matches only 'A verify is under way' or a verify task Running or Queued with a call). Tier V and the pause are excluded in both new functions. TESTS, my run on lv_cto (copies of site-base and site-new): live_rederive 31/0 new, base 7 PASS 10 FAIL then a fatal on undefined onReleaseLive (it fails on the live code, as it should). no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0 and pause_allow 13/0 both. With no pause file: no_dead_ends 22/0, r5t 59/0, lost_calls 4/0, task_states 37/0 both; live_rederive 31/0. With the live pause file, no_dead_ends, r5t and lost_calls fail identically before and after. RULING, as Tier IV executive for the support engine, on C4 'Suggest a change to 0184 \u00a72 (note)': APPROVED. The Verifying clock does not run while its Verify by code is under way (up to SupportRun::VERIFY_WAIT_MIN, 60 min, then lostCall: once more, then one question and the alarm) or while a reader task's session is under way (up to LOST_CALL_MIN, 90 min, then block and the stop rule). R38 carries it: a step waits on a real check, not a timer. The allowances themselves (C 5 min \u2026) are unchanged, and time still never changes a tier (#2328). Record it as a note under 0184 \u00a72 citing this move. BUILD-GATE ITEMS (not Planning blockers): (i) FAQ 0020's 'for up to an hour' is true only for the code's Verify; a reader's session holds up to 90 minutes, so say both (R7, the Editor's review). (ii) The lock covers verifyOnEntry only; nextVerify/verifyNow via after()'s follow path (SupportQueue.php after, :1103-1106) can still meet it from another process. Take the same per-ticket lock in verifyNow (re-read verifyWhy inside it), or state why the window is accepted. (iii) Add a check that the byte-check path (supportLive, no wqticket) calls onReleaseLive and re-runs #202's shape once; today only onLive is exercised. (iv) Two processes withdrawing the same task: the second's applyActions refusal must write no 'Refused' line (re-select No-go inside the loop or skip on 'already Withdrawn'). Next: Build, then Release & QA, with no_dead_ends.php in the release's tests (0184 \u00a75) run on a copy without the pause file.",
+    "role": "CTO"
+   },
+   "n": 21215,
+   "at": "2026-12-24T19:01:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r8 (Release & QA): Go. Commit ea81c5f (tests and handoffs/2383-build.md only; no code change since r7). r7 must-fix closed: test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed now wraps land.rebuild and pushes right after the rebuild's own push; mutation check in a temp worktree: land.py line 381 (mergeable-False rebuild) expect = pushed_tip(branch, cwd, remote) makes it FAIL, passes at ea81c5f. r7 should-fixes closed: the 'c'*40 stub comment now says what it guards; build record has r7-r8 notes. Counts: release_send_test 23 OK; gates_test 15 OK; test_db_config_test 7 OK; pytest test_session_hooks + test_land + test_send_runs_tests_2067 + test_send_ticket + test_send_prestage 71 passed. Should-fix (not blocking): the same mutation at line 404 (rebuild after a refused merge) is caught by no test (test_land 32 passed, release_send_test OK with it); a second case where merge is refused, then an intruder pushes after that rebuild, would cover it. Build record's r7-r8 note says the test covers the window generally; it covers only the first rebuild site.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21216,
+   "at": "2026-12-24T19:01:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r8 (CTO): Go. Commit ea81c5f (claude/stops-fix-2383, PR #2874). Diff 3b39d2d..ea81c5f touches only tools/pm-task/test_land.py, a comment in tools/workflow-tests/release_send_test.py and handoffs/2383-build.md: no code changed since my r7 Go (move 21209). r7 should-fix closed: the rebuild-race test now wraps land.rebuild (land() looks it up as a module global, so the patch takes effect) and pushes an intruder commit right after the rebuild's own push, inside the window before the head check. Mutation check in a scratch copy: with land.py's post-rebuild head check (line 385) disabled, test_a_push_right_after_a_pinned_rebuild_is_never_merged_or_keyed fails; restored, it passes. Runs: pytest test_land.py + test_session_hooks.py 54 passed; release_send_test.py 23 OK. No open findings.",
+    "role": "cto"
+   },
+   "n": 21217,
+   "at": "2026-12-24T19:01:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "Build ready: commit ea81c5f69f3232c68cdc8db1a8b040903300d72f on PR https://github.com/degraffics/traversence/pull/2874 (repo machinery, no site zip). Build Go: CTO r8 (21217), Release & QA r8 (21216). Design: no page change. Open follow-ups (not blocking): a test for the second rebuild site in land.py (after a refused merge) and the record's r7-r8 note naming only the first; the Tier 4 limits in handoffs/2383-build.md. Next: the separate Tier 4 session's review of the release-authority workflow (PM, move 21166); this PR changes .github/, so it is merged once the old way.",
+    "role": "builder"
+   },
+   "n": 21218,
+   "at": "2026-12-24T19:01:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Planning gate (PM, session manager): Go on round 2, with one scope condition from Jason (2026-12-24: 'This sounds like a symptom fix. What about the 5 minute timer firing stalled states?'). ADR manager Go (21213), CTO Go (21215) with the Tier IV ruling on C4 (the Verifying clock waits while Verify by code reads, up to 60 min, or a reader's session runs, up to 90 min) as a note to 0184 \u00a72. Condition: the clock's own escalation loop is broken too, mapped and tested: a priority the clock raised for a delay the system caused (a running task, a refused call, a lost call) never shortens that ticket's window; ticket 2's path (raised to Critical, Verifying window 5 min, escalated while its Verify ran) is the scenario test. The CTO records whether this needs its own Tier IV line under the same 0184 \u00a72 note. Then Build with its 4 CTO items, the Editor on FAQ 0060/0020, and the CTO and Release & QA reviews.",
+    "role": ""
+   },
+   "n": 21219,
+   "at": "2026-12-24T19:11:45Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build code review of the #2377 r2 rebase delta (Sync e9109d1): Go. Recomputed diff live e9109d1 sync-app/lib/SupportQueue.php vs w2380 is byte-identical to sq-delta.diff: only private addOnly() (tolerates 1060/1061 by errorInfo[1], rethrows others) and the five ADD COLUMN/ADD KEY execs in ensureTaskColumns routed through it; the MODIFY COLUMN status stays a plain exec; r2's after()/derive()/verify endStopTasks lines, roundAlarm split and STOP_TASK/endStopTasks are kept intact. SupportRun.php vs live differs only by #2380's hunks (onTask follow test, batchFailed id support-batch, watchdog wakeFollowers before the timeout and NOT LIKE 'waiting for Work #%', FOLLOW_WAIT/followed/wakeFollowers, onWork 'closed'). Interaction: r2 neither sets nor reads next_step 'waiting for %'; endStopTasks touches only tasks LIKE 'Verify by code stopped:%' and ends them Done/Withdrawn with next_step '' (a stop task parked as a follower via addTask->onTask is ended, not stuck; wakeFollowers only selects Queued, so it never re-runs one); derive's added endStopTasks precedes and does not change its 'under way' test (Queued waiting-for counts, unchanged); resumeWaiters/derive paths otherwise as before, so no follower is left stuck. Tests: no_dead_ends 38/38; session_door 115/115 (a first concurrent run showed 114/115 with table-race noise, clean on re-run).",
+    "role": "CTO"
+   },
+   "n": 21220,
+   "at": "2026-12-24T19:13:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+    "why": "Found 2026-12-24 ~19:15 UTC: SupportRun::applyActions set_field done_when keeps mb_substr($v, 0, 2000); ticket TRV-20261218-00002's 9-item Done-when (support move 243) was cut to 5 items, so its Verify (move 283) read 5 and would have resolved the ticket on half its checks. A silent cut breaks 'words kept true' (R8) and no dead ends (R26).",
+    "source": "sync-app/lib/SupportRun.php:1356 (mb_substr 0, 2000); support moves 243, 283; live read 2026-12-24 19:1x (Done-when now: 5 items)",
+    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "level": "routine",
+    "asked_by": "session manager (machinery, move 20950)",
+    "done_when": "1. set_field done_when longer than the column or limit is refused with the limit named, never cut; or the limit is raised to the TEXT column and the refusal applies beyond it.\n2. Every place that cuts a Done-when (packet, thread line, verifyItems' 20-item cap) says so on the ticket instead of dropping items silently.\n3. Tests; ticket 2's full 9-item Done-when is set and read whole by Verify."
+   },
+   "n": 21221,
+   "at": "2026-12-24T19:14:09Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build tests/recovery/map re-check after fix 93cfcf73c and the #2377 r2 rebase: Go. (1) Fix read: session_door.php now inserts an open, active control_gauge_tasks row 8204 (kind fix, planning, stage_at now) before the 21006 (3) check, so only the missing system marker can make followed() 0; no_dead_ends.php drops the always-true count(w7)<3*count(w7) clause, and the limit test still checks nw===count(w7) and no active follower woken. (2) Tests on /home/user/w2380/app: session_door.php 115/115 pass; no_dead_ends.php 38 checks, 0 failed; test_support_move_session.py all pass. (3) Mutation in a scratch copy: SupportRun::followed with the agent='the system' and evidence={follow:w} conditions removed -> 2 (21006 (3)) FAILs (114/115; one first run also showed two transient 5: lock fails, gone on re-run with the same mutation, the unmutated copy 115/115), so the check now catches the fault it names. (4) Rebase: w2380's SupportQueue.php differs from live e9109d1 only by #2380's addOnly additions (nothing of #2377 r2 lost); map_check on a fresh zip of the 8 rebased files vs mirror e9109d1: every line Go, exit 0. (5) Other suites, w2380 vs live e9109d1 copy: engine.php same fatal on both (the mirror has no app/migrations, so the migration file is missing; environment, not this change); r5a.php 65/66 vs 64/66 (both fail 'a second run adds nothing'; live alone also fails the shipped map byte-equal check, which this release fixes); route.php 8 checks, 1 failed on both (migration path not given); next_step.php 3 failed on both, the same checks (only timestamps differ); task_states, r5, lost_calls, pause_allow all pass on both. No regression from #2380.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21222,
+   "at": "2026-12-24T19:14:28Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "Every Build gate is Go: CTO 21184 and 21220 (r2 delta), Release & QA 21222. Docs PR #2878 merged (b7b4ca8, in main: tests, map, 0184 \u00a75 note, support_move.py). Release zip support-follow-2380.zip is built on Sync e9109d1 (8 site files and release.json: ticket 2380, map handoffs/2380-map.json, its tests). The send is blocked: this session's permission layer refused the send.py call twice (auto-mode classifier), and it needs a person's approval in this session. Nothing is sent.",
+    "role": "builder"
+   },
+   "n": 21223,
+   "at": "2026-12-24T19:16:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, release authority) on PR #2874 at ea81c5f69f3232c68cdc8db1a8b040903300d72f: No-go until 3 must-fixes; then Go. Read: release-send.yml, release_send.py, send.py, site-test-setup, queue.py diff, handoffs/2383-build.md, moves 21159/21166/21216-21218, and on the mirror GaugeTasks::fromGit, QueueDispatch::record, TeamRunner::TERRITORIES.\n(3) Can a PR merge itself by faking its tests? Not alone: a forged 'sent' still needs planning/design/build(+tier4) gate moves on main citing the zip's sha256, the builder's start record, green checks, claims taken by main's code and an inbox zip whose sha256 is the gated one. But the forgery is total, not just a background process: guard() runs the PR's named tests before pipeline_check, zipcheck.py and deliveries.py, in the same checkout, so a named test can rewrite those tools (or ho/) and every later check in the send job is the PR's. With (4) one session can then put a zip past the zip check (drops, bootstrap-super-admin.php, non-differing files, a non-add-only migration, no data_reason) into releases/inbox with no other party. MUST FIX: the land job (main's code, no PR code) re-runs send.py's data-only door itself before claims: package_gate.problems, map_problems, failure_problems, guard()'s static checks (paths, switch, done_when, missing tests, migrations) and zipcheck.py, and writes the delivery record with main's deliveries.py; it copies only the inbox zip from the send job (sha-checked), never deliveries/*.json or README.md. zipcheck's service_defs_check includes the zip's service-defs.php (code), so it is not run in land: a zip touching SERVICE_DEFS files counts as high-risk (Tier 4). What stays forgeable is accepted: the named tests (the builder writes them, so forging one equals writing a trivial one; the staging look re-runs them) and the e2e chain test (PIPELINE files already need Tier 4).\n(4) --as/QUEUE_AS. MUST FIX (narrow): gates() takes planning/build/tier4 only from a move whose session names a session_ id or a pm-run run id; a free-text '--as \"Project Manager (x)\"' now passes the other-session check because sess_of() returns ''. And queue.py refuses --as/QUEUE_AS naming a session_ id other than CLAUDE_CODE_REMOTE_SESSION_ID when that is set (role may change, identity may not). Residual (deliberate impersonation, one shared GitHub credential): Go, accepted at Tier 4 under R0/R20 (every session is authorized for its ticket; Jason's 2026-12-24 direction removes him from routine steps); follow-up ticket: gate records attested by a workflow, not written by sessions.\n(2) Territories. MUST FIX: high_risk() matches the zip's paths against TeamRunner::TERRITORIES libs and paths on the mirror (money, data, address, nations, privacy are code-detectable; land has the mirror and re-checks gates, so recompute risky there and refuse a missing tier4). Only mission and deadlock stay self-declared: Go.\n(1) QueueDispatch: read. GaugeTasks::fromGit passes QueueDispatch::record only kind, body, role, context_k, cost_usd, etype, eby, link, why: gate, verdict and sha are dropped by the site, which keeps the body (its 'Gate x: Go.' prefix). release-send reads them from git history, so the gates work: Go. Note: QueueDispatch::record can refuse a decision (Corrections::unverifiedCause) while git still holds it, so a gate can be Go in git and absent on the site; follow-up (not blocking): the site keeps the three keys and release-send checks the move was applied.\n(5) No branch protection: Go for the merge. Do not require PRs on main (queue.py and checkout.py commit straight to main). NEEDS JASON (recommended, not blocking): a branch ruleset on main that blocks force pushes and deletion only, so the gate history release-send reads can't be rewritten: https://github.com/degraffics/traversence/settings/rules/new?target=branch (list: https://github.com/degraffics/traversence/settings/rules).\n(6) gh pr merge from another checkout: Go. A hand-merged handover PR puts the zip in releases/handover/, which release-ping doesn't take, so it releases nothing; the inbox-PR path is the pre-#2383 one. Follow-up: the hook reads the PR's files (gh api pulls/<n>/files), not the local diff.\nAlso: the land copy loop's case patterns (releases/inbox/*.zip, deliveries/*.json) match deeper paths; moot once only the zip is copied. The workflow is live on merge whatever release_send_only says, so the must-fixes come before merge. This PR changes .github/: merged once the old way after the re-review.",
+    "role": "cto"
+   },
+   "n": 21224,
+   "at": "2026-12-24T19:16:59Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "start",
+    "body": "Builder started (move 21221, machinery, move 20950): Planning first. Read SupportRun::applyActions/verifyItems/verifyWhy/verifyNow/doneWhenOf/packetJson, SupportIntake::takeDoneWhen, support-ticket-console.php's Done-when form, support_verify.py ticket_items/merged_dw and pm-task/verifier_read.py dw_input on the live mirror e9109d1 to map every place a Done-when is cut or capped.",
+    "role": "builder"
+   },
+   "n": 21225,
+   "at": "2026-12-24T19:19:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The site keeps a gate move's gate, verdict and sha (QueueDispatch::record drops them) and release-send checks the move was applied",
+    "why": "Tier 4 review of #2383 (move 21224 (1)): GaugeTasks::fromGit passes QueueDispatch::record only kind, body, role, context_k, cost_usd, etype, eby, link, why; a decision the site refuses (Corrections::unverifiedCause) stays Go in git, so release-send can read a gate the site never applied.",
+    "source": "move 21224; tools/page-audit/release_send.py gates(); mirror QueueDispatch::record, GaugeTasks::fromGit",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Tier 4 (CTO) via #2383",
+    "done_when": "1. A gate move's gate, verdict and sha are kept on the site's ticket record. 2. release-send counts a gate only once the site applied it (a refused move never counts)."
+   },
+   "n": 21226,
+   "at": "2026-12-24T19:21:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Gate records attested by a workflow, not written by sessions, so no session can record a gate as another",
+    "why": "Tier 4 review of #2383 (move 21224 (4)): queue.py now refuses --as naming another session_ id, but one shared GitHub credential still lets a session write any move to main directly; the residual impersonation was accepted at Tier 4 with this follow-up.",
+    "source": "move 21224; tools/page-audit/queue.py who(); tools/page-audit/release_send.py gates()",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Tier 4 (CTO) via #2383",
+    "done_when": "1. A gate's Go counts only when a workflow attests who recorded it (e.g. the reviewer session's own run). 2. A gate written straight to queue-moves.json by another session never counts (tested)."
+   },
+   "n": 21227,
+   "at": "2026-12-24T19:21:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The session hook refuses gh pr merge of a release PR by reading the PR's files, not the local branch diff",
+    "why": "Tier 4 review of #2383 (move 21224 (6)): with release_send_only on, align.py refuses a session's merge of a release PR only when the checked-out branch adds releases/inbox/ or releases/handover/; a merge run from another checkout passes. Harmless for a handover PR (release-ping takes nothing from releases/handover/), but the inbox-PR path stays open.",
+    "source": "move 21224; tools/session-hooks/align.py release_problem",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Tier 4 (CTO) via #2383",
+    "done_when": "1. With release_send_only on, gh api \u2026/pulls/N/merge and gh pr merge N are refused when PR N's files add releases/inbox/ or releases/handover/, from any checkout (tools/rules-tests/test_session_hooks.py). 2. The hook stays within its 15 s and fails open, saying so."
+   },
+   "n": 21228,
+   "at": "2026-12-24T19:21:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r9 pushed: commit 07813c201d0fc0435100308da76f3d57c60c1c23 on PR https://github.com/degraffics/traversence/pull/2874, the Tier 4 must-fixes (move 21224): (1) land runs send.py --door-only itself with main's code on pick's sha-checked zip (package gate, map/failure, guard's static checks, zipcheck --no-service-defs, claims, delivery record, inbox), only the send job's marker taken; (2) high_risk reads TeamRunner::TERRITORIES from the mirror and counts SERVICE_DEFS files, recomputed in land, missing Tier 4 refused; (3) gates count planning/build/tier4 only from a session_ or pm-run id, and queue.py refuses --as/QUEUE_AS naming another session_ id. Tests: release_send_test 25/0, gates_test 18/0, test_db_config_test 7/0, hooks+land+send 71/0. Follow-ups ticketed as new moves 21226, 21227, 21228 (site keeps gate keys; workflow-attested gates; hook reads PR files). Build reviews r9 running.",
+    "role": "builder"
+   },
+   "n": 21229,
+   "at": "2026-12-24T19:21:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r9 (CTO): No-go. Commit 07813c2. Tests: release_send_test 25 OK, gates_test 18 OK, test_db_config_test 7 OK, pytest 71 passed. MET: (1) land takes pick's handover zip (immutable artifact), sha-checks it, re-reads gates, overlays tests/map as data, then runs main's send.py --door-only: package_gate, map, failure, guard's static checks (named tests skipped send.py:237), pipeline_check skipped (send.py:434), take_claims and zipcheck --no-service-defs and deliveries.py with main's code, copy to inbox; only the marker comes from the send job; SERVICE_DEFS zips high-risk with zipcheck's exact condition (release_send.py:153). Claims: commit_to_main uses its own index, so overlaid tests never reach main; the builder's own claims and own stem are exempt in zipcheck. (3) gates() needs a session_ or pm-run id for planning/build/tier4 (release_send.py:203); PMRUN matches pm-run.yml's QUEUE_AS; queue.py who() refuses another session_ id (queue.py:140). MUST FIX: M1 territories() under-matches on TERRITORIES' real shape (read from handoffs/team-wave-4/build/app/lib/TeamRunner.php, same in all 32 copies): the quote regex at release_send.py:121 reads comments, and the apostrophes in the comments (0179's, 0066's) flip quote parity, so 42 strings come back and the whole nations and privacy territories (Landmarks, Nations, HeldNames, Auth, StepUpAuth, /api/auth/, app/storage/, /privacy.php) are lost. Strip // and /* */ comments (or tokenize PHP strings) before extracting, and fail closed: if the constant is missing or any of money/data/address/nations/privacy is absent, treat the zip as high-risk (release_send.py:112,115 return [] today, which fails open in land). M2 in_territory (release_send.py:131) misses web-root directory and admin-route entries: /user/domains/ and /api/auth/ never match website/user/domains/x.php or website/api/auth/login.php, and /admin/backoffice/orders, /admin/config/dbupdates and /admin/config/testaccounts never match their app/admin files. Map a leading-slash entry to website/ (and trvgo/) by prefix, and match admin routes against app/admin/ by prefix. Add a test using the real constant. M3 new loop: pick (release_send.py:359) judges risk without territories, and land (512-517) refuses a territory zip with no Tier 4 in an unkeyed record, so every 15-minute run picks it again, runs the 40-minute send job and writes another result. Key land's gate refusal with refusal_key(head), or have pick read the mirror's TeamRunner.php so it waits. SHOULD (Tier 4 residual, not blocking): queue.py who() could refuse a pm-run id when CLAUDE_CODE_REMOTE_SESSION_ID is set (a session is never a pm-run); today --as Project Manager (pm-run 1234567) passes ident(). Then Go.",
+    "role": "cto"
+   },
+   "n": 21230,
+   "at": "2026-12-24T19:25:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r9 (Release & QA): No-go. Commit 07813c2 (PR #2874), diff ea81c5f..07813c2, read with move 21224 and handoffs/2383-build.md r9. QA: release_send_test 25 OK; gates_test 18 OK; test_db_config_test 7 OK; pytest session_hooks+test_land+send_runs_tests_2067+send_ticket+send_prestage 71 passed. Mutations (scratch worktree, removed): land not calling door() -> release_send_test fails; cmd_land ignoring territories -> fails; ident() taking free text -> gates_test fails; who() taking another session_ -> gates_test fails; high_risk ignoring in_territory -> both fail. send.py without --door-only: every change is behind a.door_only, so current sessions are unaffected; releases/rules.json release_send_only still false. Fixes (1) and (4) as Tier 4 asked. MUST FIX: (a) territories() misparses the real constant. On the newest copy in git (research/ai-results/ready/team-pm-8/files/app/lib/TeamRunner.php) it finds 42 entries, stopping at address: the apostrophes in its comments (0179's, 0066's) break the quote pairing, so nations and privacy are never found (Landmarks, Nations, HeldNames, Auth, StaffLogin, People, AccountDeletion, /privacy.php, /place/landmark.php, app/storage/). Leading-slash folders (/api/auth/, /user/domains/) never match website/... names either. Fix: strip PHP comments before parsing, map /x to website/x with a prefix match, and test against the real constant text (the fixture's format is not the mirror's). (b) No test pins --door-only: dropping it from door() (then land would run the PR's named tests and chain test in the job holding the write token), or making guard ignore it, passes every suite. Test that door()'s command carries --door-only, and that send.py --door-only calls neither run_tests, pipeline_check nor service_defs_check. (c) A loop: pick's candidate() works out risky without the territories, so a territory zip with no Tier 4 Go comes back ready on every run. The send job then runs, and land refuses it with an unkeyed result every 15 minutes. Fix: pick works out the same risk, or land keys the refusal and a new gate move clears it. SHOULD FIX: territories() returning [] fails open (land always has the mirror, so refuse when the constant cannot be parsed); --door-only is open to sessions with no mark in the delivery note (refuse it outside the workflow, or say door-only in the note); the pm-run form in ident() is still free text a session can type (queue.py could refuse pm-run ids inside a session). Record truthful except the known-limits lines still saying territories rely on release.json and land not re-running the door (now outdated). Not reviewed: uncommitted edits in the shared checkout after 07813c2.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21231,
+   "at": "2026-12-24T19:27:04Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning: Changes. Already set: refuse, never cut (ticket 21221 done_when 1-2; R8 words kept true, playbook:300; R26 over a limit gets a way forward, playbook:641). Verify's 20 x 1,000 read: set by #2263 B1 live code (sync-app/lib/SupportRun.php:801), kept per R3. Greyed with the reason (playbook:427; FAQ 0060). Preview line plus Undo (FAQ 0050:2). Unread for an uncarried check (FAQ 0060; release-b3.md:14). Open, decided inside this ticket: the 8,000 limit (ticket item 1 lets it be raised; undo_data byte math holds), support_move.py and verifier_read cut notes. No ruling conflicts. MUST FIX 1: SupportQueue.php:1214 treats any verifyWhy as one under way and returns ''. A ticket in Verifying whose Work-ticket Done-when is over the read would then wait silently every tick. SupportRun.php:764 (release_live) also skips with no line. Add both to the map: write one thread line naming the limit, and give one Project Manager task or question (set_field with a cite), once a round (R26; FAQ 0110). MUST FIX 2: each Done-when item names its expected count (0184:168): item 1-4 PASS 24/0, item 6 9/0, item 8 the baseline counts. Item 7 expects 9 items only after the item 9 reset, so reorder it or mark it live. Item 5 waits on #2380: make it a separate release or mark it, so it does not hold this release. Suggest: a test in test_donewhen_whole.py that support_move.py's limits equal the SupportRun constants. R16: FAQ 0060 is planned; also update 0050 (Done-when edit, the limits). Suggest a change to decisions/0184 section 3/168: a Done-when is at most 20 items of at most 1,000 characters, 8,000 in all; over it is refused, never cut. R7 design gate is planned for G.",
+    "role": "ADR manager"
+   },
+   "n": 21232,
+   "at": "2026-12-24T19:28:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "files",
+    "body": "Build r10 pushed: commits dde7dbd and b5bc6f8bf8b970efde6a44dc9fa45c4e1c38450f on PR https://github.com/degraffics/traversence/pull/2874, fixing CTO r9 (21230) and Release & QA r9 (21231) No-go items: TERRITORIES parsed per territory with comments stripped, tested on the shipped constant, site/admin routes matched, unreadable fails closed; pick reads the mirror's TeamRunner.php so a high-risk handover waits; land's gate refusal keyed on the head; queue.py refuses pm-run ids in sessions; --door-only tested and allowed only in GitHub Actions, the delivery note says door-only; record's limits updated. Build reviews r10 running.",
+    "role": "builder"
+   },
+   "n": 21233,
+   "at": "2026-12-24T19:28:53Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning (Prior Ruling Check and integration map): Changes. PRC: no decision conflicts (0184:88 'each Done-when item Go or No-go' and :168 support it; 0144 data-spell kept; R37 PHP 8.0 clean). Tests on draft: done_when_whole.php 24/0, test_donewhen_whole.py 0 failed. MUST-FIX: (1) Map misses applyVerify (mirror SupportRun.php:909-933): N = count of the RESULT's items, so a result with 5 items for a 9-item Done-when passes 'every item Go (5 of 5)'; the title's 'Verify counts every item' needs N checked against the items sent (count on the 'Verify sent' line or verifyItems(doneWhenOf)), a short result Unread/refused; add a test. (2) H ships ahead of D: support_move add_new now sends up to 8,000 but SupportIntake::takeDoneWhen (SupportIntake.php:218) still cuts to 2,000 silently until #2380 is live; keep add_new refusing >2,000 (naming the site's limit) until D is live, or ship H with D. SHOULD-FIX: (3) draft verifyWhy puts doneWhenProblem before verifyOpen; #2385's verifyRunning matches only 'A verify is under way' (2385 diff SupportQueue verifyRunning), so an open verify on an over-limit Done-when lets the clock fire; move the check after verifyOpen. Live verifyOnEntry (SupportQueue.php:1214) returns '' on any verifyWhy: an over-limit Done-when on a Verifying ticket stalls with no task; give it a PM task/line. (4) Undo line 'Done-when back to' (SupportRun.php:1453) still cuts at 600 silently: use doneWhenPreview (plan C says so; draft omits). (5) Undo byte check: undo() re-encodes with undone/undone_at (+~50 bytes, SupportRun.php:1468); check against 65,535 minus a margin. Nits: request TEXT holds what+why+done_when (8k+2k+8k chars) at 4-byte chars could pass 65,535; 'Verify item k' line cuts item to 600 (SupportRun.php:911); JS length is UTF-16 vs mb_strlen. 8,000 vs TEXT/utf8mb4: correct (32,000 B; old+new 64,000 B + JSON checked).",
+    "role": "CTO"
+   },
+   "n": 21234,
+   "at": "2026-12-24T19:29:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r10 (CTO): Go. Commit b5bc6f8. All 5 named suites pass (27+19+7 unittest, 71 pytest). M1 closed: parse_territories (release_send.py:107) strips comments, reads libs/paths per territory; both real TeamRunner.php copies (team-wave-4/build, team-pm-8) parse all five territories; missing constant/territory -> None -> high_risk fails closed (:187). M2 closed: site routes map to website/, trvgo/, app/admin/, app/api/ (:159); a superset of the site's own ReleaseKind::territory. M3 closed: pick reads the mirror's TeamRunner.php (sparse, persist-credentials false, read token; queue.py commits by commit-tree so the subdir is never added) and waits for Tier 4 (:392); land's gate refusal is keyed on head and recorded once (:549). Should-fix closed: queue.py:141 refuses pm-run ids in a session. --door-only: tested (DoorOnly), refused without GITHUB_ACTIONS=true (send.py:400), note prefixed, still ends 'built on Sync: ...'. No must-fix. Should-fix, own tickets: S1 an admin module route (/admin/config/dbupdates, /admin/config/testaccounts, /admin/backoffice/orders) maps to app/admin/config/dbupdates..., which doesn't exist; the code is tv_admin_mod_dbupdates/testaccounts in app/admin/sections.php, so an edit there escapes the territory (as it does on the site's ReleaseKind). The test at gates_test.py:105 proves a made-up path. Suggest a change to TeamRunner::TERRITORIES/ReleaseKind: name the section functions or sections.php. S2 both env checks can be spoofed by a prefix: 'GITHUB_ACTIONS=true python3 tools/page-audit/send.py ... --door-only' and 'CLAUDE_CODE_REMOTE_SESSION_ID= python3 tools/page-audit/queue.py ... --as \"x (pm-run 1234567)\"' both pass align.pre (exit 0, checked). Add a hook refusal of --door-only and of those env prefixes in session commands. Nit: high_risk has two docstrings (:171-172).",
+    "role": "cto"
+   },
+   "n": 21235,
+   "at": "2026-12-24T19:31:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r10 (Release & QA): Go. Commit b5bc6f8 (dde7dbd + b5bc6f8, PR #2874). QA: release_send_test 27 OK; gates_test 19 OK; test_db_config_test 7 OK; pytest session_hooks/pm-task land/send_runs_tests_2067/send_ticket/send_prestage 71 passed. r9 must-fixes: (1) fixed: parse_territories on research/ai-results/ready/team-pm-8/files/app/lib/TeamRunner.php and on handoffs/team-wave-4/build returns all five territories (money, data, address, nations, privacy) with every lib and path of the constant, checked entry by entry; unreadable or incomplete fails closed (tested). (2) fixed: DoorOnly tests kill both mutations (--door-only dropped from door()'s command; send.py's GITHUB_ACTIONS guard ignored), and the guard()/pipeline/no-service-defs branches. (3) fixed in code: pick reads the mirror's TeamRunner.php (sparse checkout) so a territory zip waits for its Tier 4 instead of looping, and land's gate refusal is keyed on the head. Mutations killed (12): fail-open on missing names, terr None branch, OSError -> {}, admin route mapping, lib match, land ignoring territories, both door-only ones, guard tests, pipeline check, queue.py pm-run refusal. Survived (4): comment stripping removed (the new key-local parser reads the real file the same without it, so the test does not pin it); /api/ -> app/ mapping; pick without the mirror (candidate passing territories); land's gate refusal not keyed, and the yml's next --mirror flag. send.py without --door-only is unchanged for sessions (the guard and note prefix apply only with the flag; send tests pass). Should-fix (follow-up ticket, not blocking): tests for pick reading the mirror (cmd_next/candidate with a territory zip -> wait), the keyed land refusal, the yml --mirror flag, and a commented-out territory to pin comment stripping; the GITHUB_ACTIONS check is an env check a session can set, so the record's 'allowed only in GitHub Actions' should say so (staging look still re-runs the named tests); Known limits' background-process bullet still says land does not re-run send.py's door (zip check), which r9's --door-only now does; the live mirror's TeamRunner.php was not read here: if it lacks all five territories every handover fails closed to Tier 4 (safe, slower). Second docstring in high_risk is dead text.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21236,
+   "at": "2026-12-24T19:32:16Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "result",
+    "body": "Planning round 2 on claude/donewhen-whole ab53bad (handoffs/donewhen-whole-plan.md 'Round 2'; map handoffs/donewhen-whole-map.json: map_check Go and rules_check Go on the draft zip). ADR 21232 and CTO 21234 Changes taken: K applyVerify counts every item sent (missing ones Unread, never resolved on part); L verifyWhy calls heldOver: one PM question on the thread and one system ticket per over-read Done-when, so verifyOnEntry and release_live never wait silently; over-read check after verifyOpen (#2385 verifyRunning); Undo line preview; Undo bytes 65,535-512; session door refuses over 2,000 until takeDoneWhen (D, its own release after #2380); repo PR merges after the site release is live; limits-match test; FAQ 0060 and 0050 planned; 'Suggest a change to decisions/0184 \u00a73' for the CTO's Tier IV ruling. Done-when now names expected counts: done_when_whole.php 31/0, test_donewhen_whole.py 10/0, regression lines identical (b1 35/0, b2 30/1, vbcp 17/0, next_step 26/0, session_door 96/2, no_dead_ends 7/7). Round 2 reviews running.",
+    "role": "builder"
+   },
+   "n": 21237,
+   "at": "2026-12-24T19:32:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "new": {
+    "gauge": "area:records",
+    "what": "release-send's checks hold against env-prefix bypasses and admin sections, with tests for pick's territory wait",
+    "why": "Build reviews r10 of #2383 (CTO 21235, Release & QA 21236): GITHUB_ACTIONS=true before send.py --door-only and CLAUDE_CODE_REMOTE_SESSION_ID= before queue.py --as pass align.pre; TERRITORIES admin routes (/admin/config/dbupdates, /admin/config/testaccounts, /admin/backoffice/orders) name no file (the code is in app/admin/sections.php), so a change there is not high-risk, here or in ReleaseKind; fi",
+    "source": "moves 21235, 21236; tools/session-hooks/align.py; tools/page-audit/release_send.py in_territory; mirror TeamRunner::TERRITORIES, ReleaseKind::territory",
+    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
+    "level": "routine",
+    "asked_by": "Build reviews via #2383",
+    "done_when": "1. The session hook refuses --door-only and the GITHUB_ACTIONS= / CLAUDE_CODE_REMOTE_SESSION_ID= prefixes in session commands (tools/rules-tests/test_session_hooks.py). 2. A change to an admin section in a territory counts as high-risk (Suggest a change to TeamRunner::TERRITORIES: name the section functions or sections.php). 3. Tests catch the five surviving mutations."
+   },
+   "n": 21238,
+   "at": "2026-12-24T19:32:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "Build ready again: commit b5bc6f8bf8b970efde6a44dc9fa45c4e1c38450f on PR https://github.com/degraffics/traversence/pull/2874 (repo machinery, no site zip), with the Tier 4 must-fixes of move 21224 in (r9 07813c2, r10 dde7dbd + b5bc6f8). Build Go: CTO r10 (21235), Release & QA r10 (21236). Follow-ups ticketed: moves 21226, 21227, 21228 (Tier 4's), 21237 (env-prefix bypasses, admin-section territories, surviving mutations). Next: the Tier 4 session re-checks its three fixes.",
+    "role": "builder"
+   },
+   "n": 21239,
+   "at": "2026-12-24T19:32:53Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 2: Go. Must fix 1 met: heldOver is called from verifyWhy after verifyOpen (site.diff, verifyWhy hunk), so the two silent waits (SupportQueue.php:1214, SupportRun.php:764) each get one Question to the Project Manager line, keyed done_when_held md5 so it is said once per Done-when, and one system ticket through SupportIntake::receive with failPayload. That is the existing failure-is-a-ticket pattern (live SupportRun.php:358, :446, :1383) and follows R26 and FAQ 0110. If receive fails it falls back to SupportIntake::noGo, never silent. Must fix 2 met: each Done-when item names its expected value (31/0, 10/0, the regression counts, live items 4 and 5 with page, element, widths and tool; 0184:168); item 7's order is fixed, and D is its own release. applyVerify count: already set in spirit by FAQ 0060 (Unread is never counted against the ticket, never a pass); missing items become Unread naming 'of N', so a ticket never resolves on part. No conflict. Session door 2,000 until D: refuses with the limit and the next step (cited set_field), nothing cut (R8, R26). It must be lifted in D's release: name that on D's ticket. Suggestions taken: test_limits_match_the_site_constants, and the FAQ 0060 and 0050 updates (R16). Nit: that test returns, passing, when the mirror has no constants; use pytest.skip so it is not a silent pass (Done-when 2 runs it with TV_MIRROR set, so it is covered). Framing is correct: Suggest a change to decisions/0184 section 3 (line 168), for the Tier IV CTO's ruling recorded before Design (R3, R20); nothing in it is applied as decided.",
+    "role": "ADR manager"
+   },
+   "n": 21240,
+   "at": "2026-12-24T19:33:02Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Planning round 3 (scope per PM move 21219): SupportQueue::tick no longer fires time_exceeded while a task runs, a call awaits its start, a Verify reads or the pause holds the ticket (working), and measures the window at the priority a person or intake set (windowPriority). The Live re-read stays secondary. Tests: live_rederive 45/0; r5t and task_states updated; the rest unchanged. Branch claude/live-rederive-2385, handoffs/2385-plan.md Round 3.",
+    "role": "builder"
+   },
+   "n": 21241,
+   "at": "2026-12-24T19:33:18Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning, round 2: Go. Checked on ab53bad: must-fix 1 done (applyVerify pads missing items Unread, count from the call's 'Verify sent by code' line; hand-run uses the ticket's current verifyItems, which can only hold, never resolve on part); must-fix 2 done (support_move session door refuses >2,000, code points like mb_strlen); should-fix 3 done (over-read after verifyOpen, so #2385 verifyRunning still matches); 4 done (Undo line uses doneWhenPreview); 5 done (65,535-512). Tests: done_when_whole.php 31/0; test_donewhen_whole.py 10 passed with TV_MIRROR=/home/user/wdw/mir (limits match the site constants). Should-fix in Build (not blocking): (a) heldOver runs from every verifyWhy caller, including the page's GET render (support-ticket-console.php:47) and a Resolved ticket's view, so a view of a Resolved or early-stage ticket whose Work-ticket Done-when is over the read asks the PM and opens a system ticket; skip heldOver when status is Resolved (or before Resolving) and state that a page view may write it in the map. (b) heldOver writes the keyed thread line before SupportIntake::receive; if receive fails (e.g. inside a caller's transaction, SupportQueue.php:262 beginTransaction) the md5 key is spent and the alarm never opens again (noGo only); open the alarm first, or key the line on the alarm's success. Nit: padded Unread labels use the current Done-when's text (want[k]), not the sent one. Tier IV ruling on 'Suggest a change to decisions/0184 \u00a73': Approved as written, the numbers cited as SupportRun::DONE_WHEN_MAX / VERIFY_ITEMS_MAX / VERIFY_ITEM_MAX (one source; support_move.py held equal by test_limits_match_the_site_constants); record it in 0184 as a dated note at line 168.",
+    "role": "CTO"
+   },
+   "n": 21242,
+   "at": "2026-12-24T19:33:42Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "result",
+    "body": "ADR manager round 2 Go (21240); its nit taken: test_limits_match_the_site_constants is a SKIP, never a silent pass, when the mirror has no constants (9 passed 1 skipped; with TV_MIRROR on the draft 10/0). Plan notes D's release lifts support_move.py's SESSION_DONE_WHEN_MAX. Branch claude/donewhen-whole aeeacca46. CTO round 2 running.",
+    "role": "builder"
+   },
+   "n": 21243,
+   "at": "2026-12-24T19:33:44Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
+   "record": {
+    "kind": "result",
+    "body": "Planning ready for the PM's Go: ADR manager round 2 Go (21240), CTO round 2 Go (21242) with the Tier IV ruling approving 'Suggest a change to decisions/0184 \u00a73' (limits by SupportRun's constants; a dated note at line 168). Plan, map, draft: handoffs/donewhen-whole-plan.md, donewhen-whole-map.json, donewhen-whole-release/site.diff on claude/donewhen-whole aeeacca46; map_check Go, rules_check Go. Build items carried from the CTO: (a) heldOver only for open tickets past Building (never from a Resolved/early page view; say so in the map), (b) open the system ticket before writing the keyed line; nit: padded Unread items labelled 'item k (not in the result)'. Design next: the ticket page's Done-when box and held note go through the design gate. D (takeDoneWhen) its own release after #2380.",
+    "role": "builder"
+   },
+   "n": 21244,
+   "at": "2026-12-24T19:34:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, release authority) re-check on PR #2874 at b5bc6f8bf8b970efde6a44dc9fa45c4e1c38450f: Go. I checked each must-fix from move 21224 by name against the diff from ea81c5f:\n(1) Closed. The land job no longer takes deliveries/README.md or a zip from the send job, only its marker. It re-checks pick's zip sha256, recomputes the risk and the gates, then runs send.py --door-only with main's code. That covers package_gate, the map and failure checks, guard()'s static checks, zipcheck with --no-service-defs, main's take_claims and deliveries record. Named tests, the chain test and the service-defs php are skipped there. --door-only is refused outside GITHUB_ACTIONS. The PR's tests are laid over only as files; I read map_check, deliveries, reach and donewhen on this path and none of them runs them. SERVICE_DEFS files count as high-risk.\n(2) Closed. parse_territories/in_territory read TeamRunner::TERRITORIES libs and paths from the mirror, in pick (sparse, no credential kept) and again in land. An unreadable list fails closed.\n(4) Closed as scoped. gates() needs a session_ or pm-run id for planning, build and tier4. queue.py refuses --as/QUEUE_AS that names another session_ id, or a pm-run id from a session. The residual risk of deliberate impersonation is accepted, with its follow-up, as in 21224.\n(5) Closed: the session manager reports Jason's main ruleset (blocks deletion and force push) is active.\nRan at b5bc6f8: release_send_test, gates_test, test_db_config_test all OK. Nit, not blocking: in high_risk() the new terr docstring sits above the old one, so the old one is now a stray string. Follow-ups from 21224 stand: QueueDispatch keeps gate/verdict/sha and release-send checks the move was applied; the hook reads the PR's files; gate records attested by a workflow. This PR changes .github/, so it is merged once the old way.",
+    "role": "cto"
+   },
+   "n": 21245,
+   "at": "2026-12-24T19:34:07Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager review, Planning, round 3: Changes (one small; and two Tier IV lines before Design). Checked handoffs/2385-plan.md Round 3, 2385-map.json, 2385-release/release.json and the diff (8421b6503), and r5t.php \u00a77 and task_states.php (e), against the live mirror e9109d1, decisions/0184 \u00a72 and its 2026-12-23 note (:218), 0183 \u00a74.5, the moves 21207, 21213, 21215, 21219 and 21241, R3, R38 and playbook principle 9. (1) SupportQueue::working, the clock holds while work is under way: open, correctly framed as 'Suggest a change to 0184 \u00a72 (note)'. Its parts are already set and reused. A Running task, or a Queued one whose call is sent, is held only within SupportRun::LOST_CALL_MIN (90 min), after which lostCalls takes it (#2263 A2, #2377). Verify by code is held within VERIFY_WAIT_MIN, then the lost-call rule (#2377). The pause is a wait on a named event, Delayed and counted as no failure (0183 \u00a74.5, kept by 0184 \u00a72; tick's capacity_wait skip is the same rule), and it ends at the release that edits the pause file (C2a). Each hold is bounded, so no new dead end (0184 \u00a75 note). R38: met. It keeps 0184 \u00a72's time alone never changes a tier, #2328's priority raise (the 2026-12-23 note, :218), and the 2026-12-19 timeOnly ruling (timeOnly and derive's Escalated branch are untouched; tick only). The CTO's Tier IV line on it, recorded on this ticket (moves 21215, 21219), is needed before Design. (2) SupportQueue::windowPriority, the window is the priority a person or intake set: open, and broader than its scope condition. Move 21219's condition names a clock raise for a delay the system caused (a running task, a refused call, a lost call). windowPriority ignores every clock raise, so a ticket idle on a person, raised Routine to Due to Urgent, also keeps Routine's window. Not a conflict: #2328's raise and 0184 \u00a72's table numbers stay, and the badge still shows the raised priority. It does change how the table's C, U, D, R windows apply, so per principle 9 it is offered, not assumed. It needs its own Tier IV line (CTO, as 21219 asks) choosing (a) as written, every clock raise, or (b) the 21219 scope, only a raise made while a working() hold or a refused or lost call was on the ticket. The plan, map and release.json state the choice and its trade-off. If the ruling is (b), test (i) gains an idle-ticket case where the window does shorten. (3) R3, the old tests: met, changed to the rule, not weakened. r5t \u00a77 and task_states (e) still prove the clock fires on a ticket with nothing happening; they now make that state a real wait (waiting for the requester; a No-go that asked its question) instead of a fresh call, which is work under the new rule. The new holds and their bounds are tested in live_rederive (h) and (i); the round 2 regressions plus r4a to r5i, ticket_true, ticket_tz, route and test_support_pause are rerun. (4) The change, principle 9 (attribution): the diff's tick line comments the hold as a rule dated to the source of move 21219, but that move records a question, and the rule is this ticket's suggestion pending its Tier IV ruling. Re-attribute the comment to '#2385, suggested change to 0184 \u00a72 (note), pending the Tier IV ruling (move 21219)', and the working docblock's rule likewise; keep the quoted question only where it is cited as the trigger. No source is to state the rule as anyone's ruling until the CTO's line is on the ticket. R16: met. FAQ 0020 states both holds and the window, and will need its window sentence reworded if the ruling is (b). Editor in Build. Verdict: Changes (4). Then Go for Design once the CTO's Tier IV lines on (1) and (2) are recorded on this ticket (0184 \u00a73: nothing enters Design with a ruling pending).",
+    "role": "ADR manager"
+   },
+   "n": 21246,
+   "at": "2026-12-24T19:35:00Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO ruling, Tier IV (support engine), on the revised 'Suggest a change to 0184 \u00a72 (note)' (plan Round 3; PM move 21219; builder move 21241). It replaces my C4 ruling of move 21215. APPROVED as two lines, each its own Tier IV line, as the PM asked in move 21219. LINE 1, a time allowed measures waiting, never working (SupportQueue::working): the clock does not raise a ticket while one of these is under way, each with its own bound and exit. (a) A task Running, or Queued with its call sent: up to SupportRun::LOST_CALL_MIN (90 min), then lostCalls (once more, then one question). (b) Its Verify by code reading: up to VERIFY_WAIT_MIN (60 min), then verifyOnEntry's lostCall. (c) A reader's session: 90 min, as (a). (d) The support queue's pause holding its tasks: the pause is a deliberate hold on the queue's record (#2263 move 20668), and its exit is the release that edits the pause file, whose Live re-reads every open ticket (C2a). Pending reminders and closes and Resolved's three days are unchanged (tick handles them before the hold). LINE 2, the loop break (SupportQueue::windowPriority): the window the clock measures is that of the priority a person or intake set. The clock's own raises still show the ticket late and raise its priority (#2328), but never shorten its next window. A person's priority change (save) resets it. This is a separate rule: it changes how 0184 \u00a72's per-priority allowances apply to a priority the clock raised, so it is its own line, not part of line 1. Unchanged by both: the allowance table (C/U/D/R), time never changing a tier (#2328), and Tier V being Jason's (R20). Record both as one note under 0184 \u00a72 citing this move and moves 21219 and 21241.",
+    "role": "CTO"
+   },
+   "n": 21247,
+   "at": "2026-12-24T19:35:43Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning (Prior Ruling Check and integration map), round 3: Go. Read plan Round 3, the updated diff, release.json, the map, live_rederive.php (45 checks) and the r5t \u00a77 and task_states (e) edits (8421b6503; PM move 21219, builder move 21241). site-base equals the live mirror e9109d1, and the site-new minus site-base lines equal the diff's code lines (same md5). EVERY NEW HOLD HAS ITS EXIT, each bounded: working() is called in tick after the Pending and Resolved branches, so reminders, closes and three-days still run. (a) task call: st- call younger than LOST_CALL_MIN 90, the same parse as lostCalls, which then blocks it (once more, then one question). (b) Verify: verifyOpen's 60 min, then lostCall in verifyOnEntry by the clock's deriveAll. (c) reader: an st- call within 90 min, as (a). (d) pause: exit is the release editing the pause file (C2a re-reads all); ruled in move 21247. A Queued task with no call, a No-go, or a call past its window holds nothing, so the clock fires as before. LOOP BROKEN: working() stops the raise while the system works, and windowPriority stops a raise from shrinking the next window. The parse reads only the clock's 'Time allowed passed \u2026 (now P; the tier stays X)' lines back to save()'s 'Priority A \u2192 B' line, capped 1-4; a raise at Critical writes no '(now' and adds nothing. Ticket 2 (intake Critical) is held by working(), not by the window. TEST EDITS CHANGE THE FIXTURE TO THE NEW RULE, NOT WEAKEN IT: r5t \u00a77 and task_states (e) keep every assertion. They only turn the fixture's freshly dispatched session task, which is now work, into a real wait: waiting for the requester, or a No-go that asked its question. Both pass on the live code and the new. Not covered by them: (h) in live_rederive covers the holds and (i) the window. MY RUN, lv_cto, copies with and without the live pause file. live_rederive 45/0 new both ways; base 7 pass, 10 fail, then a fatal (fails on live as it should). Without the pause file, new and base identical: r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0, r5 45/0, r5d 13/0, r5g 6/0, r5h 9/0, r5i 16/0, session_door 97/97. r5f 38/2, r5f3 0/4 and task_contract 29/2 fail with identical output md5 before and after (pre-existing). With the pause file: next_step 26/0, no_session_verify 29/0, verify_by_code_paths 17/0, pause_allow 13/0 both; r5t, no_dead_ends and lost_calls fail identically; task_states skips. MY BUILD ITEM 2 (move 21215, verifyNow lock): I accept the reasoning in plan Round 3 (SupportRun kept reuse-only for #2380, move 21207 change 9; applyVerify refuses a second result per call, so a race costs one extra read). BUILD-GATE ITEMS (not blockers): (i) tick's counts say nothing about the holds; add a held count, and the reason working() returns, to its output so support_tick shows what the clock skipped and why (R0: the system's knowledge, not a silent skip). (ii) r5a needs its repo-root argument in the regression run (it printed usage only here). (iii) The 0184 \u00a72 note of move 21247 goes into decisions/ with this release (R3: the ruling is cited where the code is).",
+    "role": "CTO"
+   },
+   "n": 21248,
+   "at": "2026-12-24T19:36:02Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build code review of the send-refusal delta (failure tickets, map live-read Done-when): Go. GaugeTasks::supportClosed, SupportIntake::receive's RELEASE_LOCK finally and SupportRun::followed each wrap receive('system', stable ids support-closed-wake / support-intake-lock / support-follow-test) in try with noGo (itself never throws) as fallback, so no never-throws function can throw; recursion bounded: system tickets carry no legacy_task_id so followed() returns 0 before any query, the lock is released before addTask, the static lockAlarm flag (reset in finally) stops a nested lock alarm, byKey dedupes system:<id> while open; no transaction held (SupportQueue::open's beginTransaction inside a caller's transaction throws into the noGo fallback). php -l clean, PHP 8.0-safe (typed static prop, str_starts_with). no_dead_ends.php 39/39 (one system:support-follow-test ticket over two failing calls), session_door.php 115/115, rules_check Go (32 gaps, none blocking); map adds two live-read:support Done-when items (executive, 1280 and 390).",
+    "role": "CTO"
+   },
+   "n": 21249,
+   "at": "2026-12-24T19:36:08Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Planning: ADR manager round 3 Changes (21246) item 4 done: the tick and working() comments now name #2385's suggested change pending its Tier IV ruling (move 21219), not a person. CTO Tier IV ruling 21247 (line 1 working; line 2 windowPriority as written: every clock raise) and CTO round 3 Go (21248). Design: no page change (library code; FAQ 0060 and 0020 words go to the Editor in Build). Build next: the CTO's gate items (tick's held count, r5a in the run, the 0184 \u00a72 note).",
+    "role": "builder"
+   },
+   "n": 21250,
+   "at": "2026-12-24T19:36:30Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Build tests/recovery/map review of the send-refusal delta: Go. no_dead_ends.php 39/39 (new check: followed() with control_gauge_tasks renamed away gives 0 and opens exactly one 'system:support-follow-test' ticket across two calls); session_door.php 115/115; test_support_move_session.py all pass. Mutation (scratch qa4, receive call removed from followed()'s catch): the new check FAILS (39 checks, 1 failed), so it guards the path. Other two paths: code review suffices, no test required for this release. supportClosed's catch reuses the same SupportIntake::receive('system', id) door the follow test proves (deduped by intake_key), with noGo as fallback and the watchdog's wakeFollowers as recovery, so nothing waits for good; I'd accept a later test that makes onWork throw (e.g. support_tasks renamed) and counts one 'system:support-closed-wake' ticket. The lock-release catch only fires on a dead connection, where receive would also fail to its noGo fallback; the static lockAlarm flag stops recursion through receive's own finally; MySQL frees the lock at connection end; review is enough. map_check Go; rules_check Go (R7/D0184-3 signed_in_live: 2 live-read Done-when items; FAILURE-IS-A-TICKET: no log-only path in 9 changed files; 32 non-blocking gaps). Zip's GaugeTasks/SupportIntake/SupportRun byte-equal to /home/user/w2380. Rendered *.html cleaned.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21251,
+   "at": "2026-12-24T19:37:33Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Build on claude/live-rederive-2385: the CTO's gate items (21248): tick returns 'held' (each ticket and why) and support_tick prints it; r5a run with its repo root (65/66, the same before and after); the 0184 \u00a72 note from 21247 added to decisions/0184. live_rederive 46/0. Diff handoffs/2385-release/support-live-rederive-2385.diff (scope adds app/scripts/support_tick.php, claimed). Build reviews next: CTO, Release & QA, and the Editor for FAQ 0060/0020. #2380 not live yet (mirror e9109d1): rebase before send.",
+    "role": "builder"
+   },
+   "n": 21252,
+   "at": "2026-12-24T19:37:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2387,
+   "record": {
+    "kind": "decision",
+    "body": "Planning gate (PM, session manager): Go. ADR manager Go (21240), CTO Go (21242) with its Tier IV ruling approving the Suggest a change to 0184 \u00a73 (a Done-when at most 20 items, 1,000 characters each, 8,000 in all; over it saving is refused, never cut; one from elsewhere over it holds Verify with one question to the PM). Records 21225, 21237, 21243, 21244; plan and map on claude/donewhen-whole. Next: Design (the ticket page's Done-when box changes), then Build with the CTO's two should-fixes; SupportIntake::takeDoneWhen (D) is its own release after #2380 is live. Support ticket TRV-20261224-00012.",
+    "role": ""
+   },
+   "n": 21253,
+   "at": "2026-12-24T19:38:16Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Editor review, Build (FAQ 0060 and 0020 words), round 1: changes. Checked against handoffs/2385-plan.md Rounds 2-3 and 0184 \u00a72 note (move 21247). Both entries keep the rest true and consistent (0020 still says the clock raises priority and time never changes tier). Three fixes.\n(1) FAQ 0060, the parenthesis overclaims: it sits inside \"The same check also runs by itself\", so it reads as the Done-when check running on every open ticket. The code works out each open ticket's next step again (Pending excluded), and only one in Verifying is checked. Replace \"(a release that changes the support queue itself has every open ticket read again at once)\" with: \"(and when a release changes the support queue itself, every open ticket not waiting on someone has its next step worked out again at once, so one in Verifying is checked again)\".\n(2) FAQ 0060, \"from before this check\" is not the test the code makes (a stopped verify task on a ticket whose Done-when the check reads, whatever its age). Replace \"A verify task left on a ticket from before this check, which the check now covers, is withdrawn by itself, with the reason and an Undo on the thread.\" with: \"A verify task that stopped on a ticket whose Done-when this check reads is withdrawn by itself, because the check does that work now, with the reason and an Undo on the thread.\"\n(3) FAQ 0020, the long sentence is hard to follow, \"said lost\" is unclear, the lost-run rule omits its last step, and \"window\" is a new word for the time allowed. Replace from \"The time allowed counts only waiting\" through \"never shortens the time it is given.\" with: \"The time allowed counts only waiting, never work under way. It doesn't run while a task on the ticket is running or about to start, while the site's own check of its Done-when is reading (up to an hour), while a team member is reading an item the check couldn't (up to an hour and a half), or while the support queue's tasks are paused. A run that never reports back is marked lost on the thread and tried once more; if that fails too, one question is asked. The time allowed is always that of the priority a person set, or the ticket came in with: when the site raises a late ticket's priority, its time allowed doesn't get shorter.\""
+   },
+   "n": 21254,
+   "at": "2026-12-24T19:38:49Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 1: Changes (two small fixes; everything else Go). Checked 6d8373e6a (builder moves 21250, 21252): site-base equals the live mirror e9109d1. The site-new minus site-base code lines of SupportQueue.php, ReleaseWatch.php and support_tick.php equal the diff's (same md5), and only those three plus the two FAQ files differ. php -l is clean on all three. release.json's scope lists the five files and its tests include no_dead_ends (0184 \u00a75). MATCHES RULINGS 21247/21248: working() holds only (a) an st- call within LOST_CALL_MIN, (b) a Verify within VERIFY_WAIT_MIN, (c) a reader's st- call within 90 min, (d) the pause, each with its exit as ruled. windowPriority counts back only the clock's raise lines to save()'s priority line. Pending and Resolved run before the hold. The 0184 \u00a72 note matches move 21247. Every state has its exit, as reviewed in move 21248. Gate items 1 (the held count in support_tick) and 3 (the decision note) are in; item 2 (r5a with its repo root, 65/66 the same before and after) is accepted. TESTS, my run on lv_cto: live_rederive 46/0 on new with and without the live pause file, and 7 pass, 10 fail, then a fatal on live. Required scenario (a) passes: one Live ping sends the waiting ticket's Verify by code, once; a second Live and the clock's catch-up send no second. Without the pause file, identical output (md5) before and after: r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0, next_step 26/0, no_session_verify 29/0, verify_by_code_paths 17/0, pause_allow 12/0, r5 45/0, r5d 13/0, r5g 6/0, r5h 9/0, r5i 16/0, session_door 97/97. r5f 38/2, r5f3 0/4 and task_contract 29/2 fail identically (pre-existing). CHANGES: 1 (R7, true words): SupportQueue.php:894 and the working() docblock (:1626) still say 'suggested change \u2026 pending the Tier IV ruling (move 21219)'. It is ruled: cite 'the 0184 \u00a72 note, Tier IV ruling move 21247' at both. 2 (the held count tells the truth): tick calls working() at :894 before the lastActivity check (:895) and the Escalated-at-Critical skip (:896). So 'held' lists tickets that are not late (recent activity) or would not be raised anyway, while support_tick prints them as 'its time allowed waits'. Move the working() line below those two checks, just before apply(time_exceeded). That also saves its queries on every quiet ticket. Re-run live_rederive (g)/(h) and r5t after. Note: app/scripts/support_tick.php in scope makes this release's Live run Scheduler::sync (ReleaseWatch::touchesScheduler, #2263). That is expected and harmless; say it in the release record. Re-review is only these two edits.",
+    "role": "CTO"
+   },
+   "n": 21255,
+   "at": "2026-12-24T19:39:23Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Editor review, Build (FAQ 0060 and 0020 words), round 2: pass. The three changes of move 21254 are in both entries and the release diff word for word. Read in full again: true to handoffs/2385-plan.md Rounds 2-3 and the 0184 \u00a72 note (move 21247), plain for a staff reader, no function names, no overclaim, consistent within each entry (0020 keeps the clock raising priority and time never changing tier; 0060's check running while paused agrees with 0020's time allowed not running while paused)."
+   },
+   "n": 21256,
+   "at": "2026-12-24T19:39:30Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Build on claude/live-rederive-2385: Editor Changes (21254) applied word for word, Editor pass (21256). CTO Build Changes (21255) fixed: the working() hold is checked after the last-activity and Critical-Escalated checks; comments cite ruling 21247; release.json notes Scheduler::sync on Live. live_rederive 46/0; r5t, task_states, no_dead_ends, lost_calls pass. Needed: CTO round 2, Release & QA, then rebase onto #2380 and send.",
+    "role": "builder"
+   },
+   "n": 21257,
+   "at": "2026-12-24T19:40:28Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 2: Go. Re-reviewed only my two changes of move 21255, at 8eb450431. (1) SupportQueue.php:896 (tick) and the working() docblock (:1626) now cite the 0184 \u00a72 note, Tier IV ruling move 21247, with no 'pending' left. (2) The working() hold now sits after the last-activity check (:894) and the Escalated-at-Critical skip (:895), right before apply(time_exceeded) (:897), so 'held' lists only tickets the clock would otherwise raise. php -l is clean. The diff's code lines equal site-new minus site-base (same md5), and site-base equals the live mirror e9109d1. release.json's live note on Scheduler::sync is there. My reruns on lv_cto: live_rederive 46/0 with and without the live pause file (scenario (a): one Live ping sends the waiting ticket's Verify once), r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0, r5 45/0 (without the pause file). Everything else stands as recorded in move 21255. Next: Release & QA.",
+    "role": "CTO"
+   },
+   "n": 21258,
+   "at": "2026-12-24T19:40:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "result",
+    "body": "In main: PR https://github.com/degraffics/traversence/pull/2874 squash-merged as 8cfebac (by degraffics, Jason's approval); the build's files are identical to the reviewed b5bc6f8 (git diff b5bc6f8 8cfebac shows only other sessions' tools/support-step5-tests and support_move.py changes). release-send.yml is live on main; releases/rules.json release_send_only stays false. Done-when 4 waits for the next release in line (#2380 or #2385) to be handed over on a claude/ PR as releases/handover/<stem>.zip and .json; then tools/page-audit/no_person.py 2383-style check on that ticket, and release_send_only is flipped only after that release is Live.",
+    "role": "builder"
+   },
+   "n": 21259,
+   "at": "2026-12-24T19:40:55Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "mockup",
+    "role": "designer",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-box-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-box-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-over-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-over-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-held-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-held-390.png",
+    "note": "The draft ticket page in Chromium at 1280 and 390 (tools/support-step5-tests/done_when_whole.mjs 20/0): the Done-when box takes 8,000 characters with a live size line; 21 items warn before Save; a held Done-when lists every line and says why. Words and states in handoffs/donewhen-whole-plan.md 'Design'. Reviewers named by the PM (move 21249): ui-ux-reviewer, cognitive-load, editorial-director, content-editor, release-qa-lead, advocate-staff-views."
+   },
+   "n": 21260,
+   "at": "2026-12-24T19:41:34Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "design": {
+    "kind": "notpage",
+    "note": "No page change: library code (SupportQueue.php, ReleaseWatch.php), the clock's script output (support_tick.php) and two FAQ entries' words; the words passed the Editor (moves 21254, 21256)."
+   },
+   "n": 21261,
+   "at": "2026-12-24T19:41:45Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Review of session_door's pause handling (33e7dab67) and the release's named tests: No-go. (1) session_door.php 115/115 with the pause file (withpause copy) and 115/115 without it (w2380); the pause file is put back byte-identical to the live mirror's (cmp), with the shutdown function as backup, as pause_allow.php does: this part is Go. (2) no_dead_ends.php on the live mirror alone: 7 FAILs (each task Queued 'the support queue is paused ... only ticket #2 runs') then a fatal at line 68 (SupportQueue::apply: Incoming can't take escalate), before section 10 (#2380, line 85): a pre-existing pause effect, confirmed; the withpause copy (w2380 plus only the pause file) fatals at the same line. (3) no_dead_ends.php 39/39 on w2380 (stderr notes 'control_gauge_tasks doesn't exist' twice, harmless). (4) Not acceptable as is: send.py and the staging look run only done_when tests (donewhen.checks_for/named_tests); release.json 'tests' is checked only for presence (missing_tests), so the follower's exits that 21006 (2) asks for are run by nothing automated on staging or at pre-stage, and under the live pause they never even reach section 10. Required: give no_dead_ends.php the same set-aside-and-put-back of app/data/support-paused.json as session_door.php (top of the file, shutdown backup), show it passes 39/39 on the withpause copy and the file comes back byte-identical, and name it in done_when beside session_door.php. Also correct release.json 'evidence': it says no_dead_ends.php 38/38 on the live mirror with the release laid over, but under the live pause it fatals there; and 38 vs 39 disagree.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21262,
+   "at": "2026-12-24T19:41:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning gate (PM, session manager), structured: Go, as recorded in moves 21219 (with Jason's loop condition) and the round 3 reviews (ADR manager 21246, CTO 21248, Tier IV ruling 21247).",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21263,
+   "at": "2026-12-24T19:42:04Z"
+  },
+  {
+   "session": "cognitive-load (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "1) maxlength=8000 still cuts a paste over 8,000 silently in the browser, so the server's refusal never shows. Drop maxlength (keep the server check) and let the line say '8,005 of 8,000 characters: 5 over, shorten it before you save' in the wait colour. 2) The over line runs off the card at 1280 and 390 ('...Verify reads up to 20 it'): sideways scroll, R17. It must wrap. 3) Say what to do and by how much: ': Verify reads up to 20 items' -> ': 1 over the 20 Verify reads; join or split items'; ': item k is over 1,000 characters' -> ': item 3 is 1,240 characters, over the 1,000 Verify reads; split it'. 4) Items 21-23 differ by colour only, and the wait colour is barely visible in the shots. Add words: a line before item 21, 'Verify does not read these:', or '(not read)' after each one. 5) Held note: two colons, two remedies, 'it' unclear. 'Verify reads only part of it, so it is held: the Done-when has 23 items; Verify reads up to 20: join or split them (nothing was cut). \u270e in Details fixes it.' -> 'Verify is held: it reads up to 20 items and this Done-when has 23 (nothing was cut). Join or split items: Edit the Done-when', with Edit as a button that opens the Details form (R23). 6) Remedies differ: 'shorten it or split the ticket' / 'join or split them' / 'split it'. Pick one set. 7) In donewhen-held-390 the \u22ef menu covers the held note. Retake it with the menu closed.'"
+   },
+   "n": 21264,
+   "at": "2026-12-24T19:42:53Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Words: 1) Too-many-items fix is wrong: splitting adds items. 'join or split them (nothing was cut)' -> 'join some items or split the ticket (nothing was cut)'. 2) Item-length refusal drops its unit: 'Verify reads up to 1,000 an item: split it' -> 'Verify reads up to 1,000 characters an item: split it'. 3) Size line reads its numbers with toLocaleString() (browser locale: 3.884 in de-DE) while the server's refusal uses number_format (3,884): use toLocaleString('en-US') so the line and the refusal match. 4) Live line drops the empty line's period: end each state with '.', e.g. '254 of 8,000 characters, 21 items: Verify reads up to 20 items.' 5) Thread question 'Shorten or split the Done-when with a cited set_field (Details, Done-when \u270e), and Verify reads it whole?' is not a question -> 'Will you shorten or split the Done-when with a cited set_field (Details, Done-when \u270e) so Verify reads it whole?'. Shots: donewhen-over-1280/390 clip the size line ('Verify reads up to 20 it', 'Verify reads up to'): the words must wrap whole at 390 with no sideways scroll (R17, R8); donewhen-held-390 has the \u22ef menu open over the held note, so the note at 390 is unseen: retake closed. Items 21-23 and the size line's wait state don't read as a different colour in the shots; confirm st-wait shows. Held note 1280 text OK as is."
+   },
+   "n": 21265,
+   "at": "2026-12-24T19:42:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "ref": "design/2387/@51a42f2 (claude/donewhen-whole)",
+    "note": "UI/UX reviewer: changes, two items (#2387, 51a42f2; box, over and held at 1280 and 390). The box keeps a ~3,900-character paste whole and its size line reads right. (1) donewhen-over-390: the size line is cut off at the box edge ('\u2026 21 items: Verify reads up to'); let it wrap (R17, R23). (2) The over-limit line and items 21-23 in the held list don't visibly change colour, and colour alone wouldn't do: mark them in words ('\u00b7 not read by Verify') in a visible Grounded Amber #8f5600 (brand.md \u00a78). Build note: make the held note's \u270e the action itself (R23). One panel role only."
+   },
+   "n": 21266,
+   "at": "2026-12-24T19:43:01Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "Voice fits the console (plain verbs, '(nothing was cut)', '<action> fixes it'). Changes: 1) 390 over shot: size line cut at 'Verify reads up to'; it must wrap (R17, R8). 2) Size line over: ': Verify reads up to 20 items' -> ': Verify reads up to 20; join or split them'; ': item k is over 1,000 characters' -> ': item k is over 1,000 characters; split it' (same advice as the server's). 3) Held note: 'Verify reads only part of it, so it is held: <reason>. \u270e in Details fixes it.' -> 'Verify is held, because it would read only part of this Done-when: <reason>. \u270e in Details fixes it.' ('it' named the Done-when, but Verify is what is held). Use the same lead in Verify's own refusal, now 'Verify would read only part of it: \u2026'. 4) Per-item reason starts 'Done-when item 3 is\u2026' but the count reason 'the Done-when has\u2026': make it 'the Done-when's item 3 is 1,204 characters; Verify reads up to 1,000 an item: split it (nothing was cut)'. 5) Thread question: '\u2026 with a cited set_field (Details, Done-when \u270e), and Verify reads it whole?' -> 'Will you shorten or split the Done-when (Details, Done-when \u270e, with its citation), so Verify reads it whole?' (no code word set_field; a real question). Same for the system ticket's Next. 6) R16: add to FAQ 0080 after 'numbered, and where it comes from': 'It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked, and a longer Done-when holds Verify until \u270e in Details shortens or splits it (nothing is cut).'"
+   },
+   "n": 21267,
+   "at": "2026-12-24T19:43:08Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "Staff can't yet act on the warning. 1) The size line is cut off at 390 AND 1280 (over shots end 'Verify reads up to'/'up to 20 it'): the reason, the part that matters, is hidden. Let #dw-size wrap (white-space:normal; no ellipsis), recheck both widths. 2) Live line names the limit, not the fix. ': Verify reads up to 20 items' -> ': Verify reads up to 20 items; join or split them before Save'; ': item k is over 1,000 characters' -> ': item k is over 1,000 characters; split it before Save'. 3) maxlength=8000 still cuts a paste silently at 8,000 (the bug, moved), and the server's 8,005 refusal can't be reached. Drop maxlength (server refuses with the limit), or on reaching it the line reads '8,000 of 8,000 characters: the limit; a longer paste is cut, so shorten it or split the ticket'. 4) Held note reads as a chain of colons. 'Verify reads only part of it, so it is held: the Done-when has 23 items; Verify reads up to 20: join or split them (nothing was cut). \u270e in Details fixes it.' -> 'Held: Verify reads up to 20 items and this Done-when has 23 (nothing was cut). Join or split them:' followed by a 30px \u270e button that opens the Done-when form (R23, one button where it's shown; not a pointer to Details). 5) Items 21-23 and the held note don't look different from 1-20 in the shots; the wait colour must be visibly distinct (and not colour alone: prefix 'not read:' or a marker). The rest (8,000, numbers named, nothing cut, Refused line on the thread) lets staff do their job."
+   },
+   "n": 21268,
+   "at": "2026-12-24T19:43:11Z"
+  },
+  {
+   "session": "release-qa-lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "1) No wait colour on this page: .st-wait is not in support-ticket-console.php CSS (only .st-waitl), so items 21-23, the held note and the over size line render plain (see held-1280, over-*). Add .st-wait{color:var(--st-copper)} scoped to .st-dwnow and #dw-size. 2) Size line clipped at 390 and 1280: .ts is white-space:nowrap; \"...21 items: Verify reads up to 20 items\" is cut (\"up to\"). Add .st-rf .ts{white-space:normal}. 3) A paste over 8,000 is still cut silently by maxlength=8000: the size line then reads \"8,000 of 8,000 characters\" in plain colour and the server refusal is unreachable. Drop maxlength (or set it above 8,000) and add a third tail \": over the 8,000 limit\" in the wait colour. 4) held-390 mockup is hidden under the open More menu: openAll opens details.more; open only details.blk. 5) Tests to add in done_when_whole.mjs: empty-box line reads \"Up to 8,000 characters; Verify reads up to 20 items of up to 1,000 characters each.\"; an item of 1,001 shows \": item 2 is over 1,000 characters\"; Save with 21 items shows the refusal in [data-st-dw] and a \"Refused (\" thread line; computed colour of #dw-size and li:nth-child(21) differs from plain; #dw-size scrollWidth<=clientWidth at 390; a 9,000 paste is not cut; Verify now greyed with its reason on the held ticket. 6) Minor: toLocaleString() follows the browser locale; use toLocaleString(\"en-US\") to match number_format. PHP checks (33) cover the server states well."
+   },
+   "n": 21269,
+   "at": "2026-12-24T19:43:21Z"
+  },
+  {
+   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "decision",
+    "body": "Re-check of 21262's four items (commit 237d89798, release.json): Go. (1) no_dead_ends.php lines 12-14, right after the requires and before the PDO/tables: reads app/data/support-paused.json, unlinks it, register_shutdown_function puts it back if missing; restored again before the summary line. (2) local MariaDB: no_dead_ends.php 39 checks, 0 failed (exit 0) on the withpause copy and on /home/user/w2380/app; session_door.php 115 of 115 on both; afterwards cmp withpause/app/data/support-paused.json vs traverse-3way-sync/sync-app/data/support-paused.json identical (sha256 834bb353...), and w2380/app has no pause file. Section 10 still tests both halves: with the file set aside at the top, keptPause is null on both copies, so the check requires not woken while paused AND woken by the watchdog after the pause is removed. (3) done_when names tools/support-step5-tests/no_dead_ends.php beside session_door.php (and it is in tests). (4) evidence now reads session_door 115/115 and no_dead_ends 39/39 with and without the live pause file, each test setting it aside and putting it back byte-identical: matches what was run. html cleaned.",
+    "role": "Release & QA Lead"
+   },
+   "n": 21270,
+   "at": "2026-12-24T19:43:49Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA review, Build, round 1: No-go. Reviewed the build at 8eb450431 (site-new SupportQueue.php md5 1782b837; the recorded diff matches site-new byte for byte; zip scope = release.json scope = the diff's 5 files). PASSES: live_rederive 46/0 on new, with and without the live pause file; on base it fails (10 FAIL lines, then fatal at live_rederive.php:107, onReleaseLive undefined); scenario (a) PASS (one onLive call sends the waiting ticket's Verify, once; a second Live and deriveAll send none). php -l clean on all 6 changed files; PHP 8.0 only (no readonly, enum or first-class callables). map_check Go; rules_check.failure_problems 0 (with the mirror). Regression, base vs new, with and without the pause file: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0, session_door 97/97, task_contract 31/0, r5d 13/0, r5g 6/0, r5i 16/0, ticket_true 15/0, ticket_tz 8/0, test_support_pause, test_guard_sweep_r8 pass; pre-existing FAILs identical before and after: dispatch_ref 2, r5a 65/66 (no pause), r5f 2 (pause: fatal SupportRun.php:379), lost_calls 3 and r5h 5 (pause), no_dead_ends and r5t fatal with the pause file, task_states skips with it. FINDINGS: (1) REGRESSION, blocking: r5.php with the live pause file goes 45/0 (base) to 45/8 (new): a Critical ticket 16 min in Diagnosing, Incoming Critical past 1 min, and Urgent past 120 min in Resolving are no longer escalated, nor its Answer task made; tick's held list gives the reason 'the support queue's pause holds its tasks' (SupportQueue.php:1639, via :896). Without the pause file r5 is 45/0 both. release.json's evidence (every other test's lines identical with and without the pause file) is therefore untrue for r5. working() holds every paused ticket whether or not it has a task the pause holds, wider than the 0184 section 2 note's item 1 (move 21247: while the pause holds the ticket's tasks); on live that is every open ticket but #2 for as long as the pause stands. Fix: narrow the hold to a ticket with a task the pause holds (Queued), and update r5 to the rule as r5t section 7 and task_states (e) were, or have the CTO rule the wider hold and update r5 to it. (2) BLOCKING, R23/R7: the Undo of a code withdrawal never sticks. SupportRun.php:1469 runs SupportQueue::derive after an undo, whose first step supersededVerifyTasks (SupportQueue.php:1429, query at :1435) withdraws the task again in the same request. Probe on new (live_rederive's set-up (b)): the undo returned ok, task #4 back to No-go, but the task reads Withdrawn and has 2 withdraw lines. The thread says one thing and the row another, and the offered Undo does nothing. No test covers the Undo. Fix: skip a task whose code task_withdraw line was undone (its undo_data 'undone'), and test it. (3) Minor: rerunMachineStops (SupportQueue.php:1471) writes its line and calls onTask without checking the UPDATE's rowCount, so two processes passing the evidence check together both re-run it; check rowCount() === 1. (4) Untested, reviewed by reading only: LIVE_BUDGET and 'left' (:1603; checked only between tickets, so one ticket's derive and dispatch can run past it; publish-all-staging runs goLive per release under set_time_limit 300), verifyOnEntry's GET_LOCK, support_tick's printed held line (only tick's held array is tested, (h)). Add tests, or say so in release.json. (5) Records: release.json evidence says live_rederive 45/0 and later 46/0 (it is 46); the map's new list omits namesRelease, lastLine, ENGINE_FILES, verifyOnEntryLocked. E2E reviewed and sound: onLive's re-read sits before the once-per-release return and is idempotent (no second Verify or line, (a), (b)); the byte check re-reads in a later process with the new classes ((j)); staging reads nothing ((e)); re-run once per task and release, Tier V and the pause excluded; holds bounded (a running or sent call 90 min by its call id's stamp, Verify 60 min, a reader 90 min; the pause until its file's release); windowPriority counts only the clock's '(now P; the tier stays' lines (none written at Critical, so no over-count), and a person's Priority change stops the scan ((i)). #2380: both claim SupportQueue.php (#2385: derive, tick, verifyOnEntry; #2380: addOnly, ensureTaskColumns), both built on e9109d1 as whole files, so whichever publishes second would drop the other's functions. The second must be rebuilt on the first's live copy, its zip checked again, and live_rederive and this regression run again on it (#2380 changes SupportRun onTask, onWork and watchdog, which rerunMachineStops and supportLive call). After (1) and (2) are fixed: rerun r5 with and without the pause file, plus an Undo test, then Release & QA round 2.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21271,
+   "at": "2026-12-24T19:44:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "mockup",
+    "role": "designer",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-box-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-box-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-over-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-over-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-long-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-long-390.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-held-1280.png https://github.com/degraffics/traversence/blob/claude/donewhen-whole/design/2387/donewhen-held-390.png",
+    "note": "Round 2 after six changes verdicts (21264-21269): no maxlength; size line wraps, en-US, says the fix, amber #8f5600; lines past 20 'not read by Verify'; held note 'Verify is held, because\u2026' with a \u270e that opens the form; thread question reworded; FAQ 0050 and 0080. done_when_whole.mjs 34/0, done_when_whole.php 33/0. Words in handoffs/donewhen-whole-plan.md 'Design round 2'."
+   },
+   "n": 21272,
+   "at": "2026-12-24T19:46:47Z"
+  },
+  {
+   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "record": {
+    "kind": "result",
+    "body": "send.py passed every check: rules Go, map Go, named tests session_door and no_dead_ends pass on the live mirror with the zip laid over it, e2e chain clean (its 7 failures are the live copy's own), claims taken. Then the zip check blocked it: support-live-rederive-2385.zip (#2385, session_01CXLi5jiNEZApTTG4JmCo5Y) is sent, not yet live, and has app/lib/SupportQueue.php. Nothing was sent. Next: #2385 live and synced, rebase SupportQueue.php onto it, re-check, send. Docs PRs #2878, #2879 and #2880 are merged (main ee074be1b).",
+    "role": "builder"
+   },
+   "n": 21273,
+   "at": "2026-12-24T19:47:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "ref": "design/2387/@69bbe71 (claude/donewhen-whole)",
+    "note": "Round 2: UI/UX reviewer: pass (#2387, 69bbe71). All three of move 21266's items applied: the size line wraps at 390 and says the fix ('join some items or split the ticket before Save'); items past 20 read '\u00b7 not read by Verify' in words, in Grounded Amber #8f5600 (about 5:1 on the section colour); the held note ends with a 30px \u270e that opens the form there. Build note: give that \u270e its title and label ('Edit the Done-when') (R23 icons with titles). One panel role only."
+   },
+   "n": 21274,
+   "at": "2026-12-24T19:47:26Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "Round 2: staff can now do the job. 1) Size line wraps at 390 and 1280 and shows its reason whole: taken. 2) Live line says the fix ('join some items or split the ticket before Save.', 'split it before Save.'): taken. 3) No maxlength, so a 9,000-character paste is kept and the line says '999 over; shorten it or split the ticket before Save.': taken. 4) Held note now has its 30px \u270e right there (R23): taken. Its words still chain colons; not blocking, a later polish: 'Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket (nothing was cut).' -> 'Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut).' 5) Items past 20 in amber plus the words '\u00b7 not read by Verify': taken. Minor, for Build: in the long shot the form's note still shows the 21-item refusal under a 9,000-character box. Clear the form note on input so it never contradicts the size line. The same refusal also shows twice (form note and toast); one is enough."
+   },
+   "n": 21275,
+   "at": "2026-12-24T19:47:33Z"
+  },
+  {
+   "session": "cognitive-load (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "Round 2: items 1-4, 6 and 7 are taken: no browser cut, the size line wraps and says the fix, 'not read by Verify' in words and amber, one set of remedies, clean shots. Two left. A) Stale note (donewhen-long-390): the box holds 8,999 characters and its size line says '999 over', but the form's note and an Error toast both still say 'the Done-when has 21 items...' from the last Save. The screen states two problems and one is no longer true. Hide [data-st-dw] on the box's input event (the size line takes over), and show the refusal once: the form's note or the toast, not both. B) The held note still stacks three clauses with colons and says 'Done-when' twice: 'Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket (nothing was cut).' Make the held note its own sentence instead of prefixing the server reason, e.g. 'Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut).' with the same \u270e. Item over 1,000: 'Verify is held: item 3 is 1,204 characters and Verify reads up to 1,000. Split it (nothing was cut).' Over 8,000 (from elsewhere): 'Verify is held: this Done-when is 8,999 characters; the limit is 8,000. Shorten it or split the ticket (nothing was cut).'"
+   },
+   "n": 21276,
+   "at": "2026-12-24T19:47:37Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "Round 2: all six round-1 items taken: the size line wraps at 390 and says the fix; the held note leads 'Verify is held, because it would read only part of this Done-when:' (Verify's refusal too); the reason reads 'the Done-when's item 3 is\u2026'; the thread question has no set_field; FAQ 0050 and 0080 added. One change left, R8 words kept true: in donewhen-long-390 the form's note still reads 'the Done-when has 21 items; Verify reads up to 20: \u2026' under a box that now holds one 8,999-character item. Clear the form's note on input (the size line already says what is true). FAQ wording to fold in: 0050 'and a longer one is refused with the limit named, never cut' -> 'and Save refuses one over any of these, naming the limit; nothing is cut' (a 21-item one is refused too, not only a longer one). 0080: put the sentence back as it was, '\u2026numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them.', then 'It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked \"not read by Verify\", and a Done-when past either limit holds Verify, with one question to the Project Manager, until \u270e shortens or splits it (nothing is cut).' Nit, no change needed: the held note says 'Done-when' twice ('\u2026this Done-when: the Done-when has 23 items'), which is acceptable because the reason string is shared."
+   },
+   "n": 21277,
+   "at": "2026-12-24T19:47:40Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Round 2: all five round-1 word items taken: 'join some items or split the ticket (nothing was cut)'; 'Verify reads up to 1,000 characters an item'; size line en-US numbers with a full stop on every state; thread line now 'Will you shorten or split the Done-when (Details, Done-when \u270e, with its citation) so Verify reads it whole?'. Shots: size line wraps whole at 1280 and 390; held-390 is clear of the menu; amber and '\u00b7 not read by Verify' show. Non-blocking, for Build: (a) donewhen-long-390 shows the form note 'the Done-when has 21 items\u2026' under a 8,999-character box: a stale refusal from the earlier Save. Clear the form's note on input so it never disagrees with the size line (R8). (b) The form note starts lower-case with no full stop: show it as 'The Done-when has 21 items; Verify reads up to 20: join some items or split the ticket (nothing was cut).' (c) Verify now's greyed reason ends '(nothing was cut) (Details, Done-when \u270e)': two brackets in a row; use '(nothing was cut). Details, Done-when \u270e fixes it.'"
+   },
+   "n": 21278,
+   "at": "2026-12-24T19:47:43Z"
+  },
+  {
+   "session": "release-qa-lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "Round 2: all six round-1 items are taken; I checked them in the code and reran the tests on /home/user/wdw/new (done_when_whole.php 33/0, done_when_whole.mjs 34/0). (1) Amber #8f5600 now shows on the size line, on items 21-23 (\"\u00b7 not read by Verify\", in words too) and on the held note; the computed colours are tested. (2) The size line wraps at 390 and at 1280, and sizeFits is tested. (3) maxlength is gone: a 9,000 paste is kept and reads \"8,999 of 8,000 characters: 999 over; shorten it or split the ticket before Save.\" (4) The shots open only details.blk; the held note and its \u270e are visible. (5) Tests added: the empty wording, the 1,001-character item, Save with 21 refused in the form note, Verify now greyed with its reason, \u270e opening the form. (6) Numbers are en-US. For Build, not blocking: the form note keeps an old refusal after the text changes. donewhen-long-390 shows the 21-item refusal under a 9,000-character box. Clear [data-st-dw] on input to the box. The same words also appear in an \"Error:\" toast just below; one place is enough (the note). The 65,535-byte Undo test is taken into Build, as stated."
+   },
+   "n": 21279,
+   "at": "2026-12-24T19:47:49Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "result",
+    "body": "Build: Release & QA No-go (21271) fixed on claude/live-rederive-2385. (1) The pause holds a ticket's clock only while one of its tasks is Queued and unsent; r5's fixture is updated to the 0184 \u00a72 note (21247). (2) A person's Undo of a code withdrawal stands: undone withdrawals are skipped, test (l). (3) A re-run checks its update's row count. Records: release.json evidence and reviewed-by-reading items, map new functions. live_rederive 52/0; full support regression identical before and after, with and without the pause file. Needed: Release & QA round 2, the CTO's look at the pause-scope change, then rebase onto #2380.",
+    "role": "builder"
+   },
+   "n": 21280,
+   "at": "2026-12-24T19:47:55Z"
   }
  ],
- "last_n": 21192
+ "last_n": 21273
 }

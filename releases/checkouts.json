@@ -8,9 +8,36 @@
    "session": "session_01CXLi5iArtAUWbgwh2groM2",
    "why": "#2380 \u00b7 #2380 build: follow marker, made-only link, dateless ids, session cap, intake lock",
    "since": "2026-12-24T16:55:16Z",
-   "expires": "2026-12-24T20:55:16Z",
+   "expires": "2026-12-24T23:46:14Z",
    "release": "support-follow-2380.zip",
-   "callers": {}
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "add": [
+     "app/lib/ChainTest.php",
+     "app/lib/ControlSensor.php",
+     "app/lib/Corrections.php",
+     "app/lib/Dispatcher.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/MarketCheckout.php",
+     "app/lib/PmCommand.php",
+     "app/lib/Preflight.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/SiteHealth.php",
+     "app/lib/SystemTickets.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php",
+     "app/lib/TeamVet.php",
+     "app/lib/TicketGuard.php",
+     "app/lib/TicketIntake.php"
+    ],
+    "clearFix": [
+     "app/lib/FixFollow.php"
+    ]
+   }
   },
   {
    "path": "app/lib/SupportIntake.php",
@@ -19,9 +46,27 @@
    "session": "session_01CXLi5iArtAUWbgwh2groM2",
    "why": "#2380 \u00b7 #2380 build: follow marker, made-only link, dateless ids, session cap, intake lock",
    "since": "2026-12-24T16:55:16Z",
-   "expires": "2026-12-24T20:55:16Z",
+   "expires": "2026-12-24T23:46:14Z",
    "release": "support-follow-2380.zip",
-   "callers": {}
+   "callers": {
+    "receive": [
+     "app/lib/Database.php",
+     "app/lib/DesignGate.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/ReleaseJob.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/SupportRun.php",
+     "app/lib/TestAccounts.php",
+     "website/api/queue-pull.php",
+     "website/api/support-packet.php"
+    ],
+    "linkWork": [
+     "app/lib/GaugeTasks.php"
+    ],
+    "record": [
+     "app/lib/SupportRun.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TestAccounts.php",
@@ -30,7 +75,7 @@
    "session": "session_01CXLi5iArtAUWbgwh2groM2",
    "why": "#2380 \u00b7 #2380 build: follow marker, made-only link, dateless ids, session cap, intake lock",
    "since": "2026-12-24T16:55:16Z",
-   "expires": "2026-12-24T20:55:16Z",
+   "expires": "2026-12-24T23:46:14Z",
    "release": "support-follow-2380.zip",
    "callers": {}
   },
@@ -41,7 +86,7 @@
    "session": "session_01CXLi5iArtAUWbgwh2groM2",
    "why": "#2380 \u00b7 #2380 build: follow marker, made-only link, dateless ids, session cap, intake lock",
    "since": "2026-12-24T16:55:16Z",
-   "expires": "2026-12-24T20:55:16Z",
+   "expires": "2026-12-24T23:46:14Z",
    "release": "support-follow-2380.zip",
    "callers": {}
   },
@@ -52,7 +97,7 @@
    "session": "session_01CXLi5iArtAUWbgwh2groM2",
    "why": "#2380 \u00b7 #2380 build: follow marker, made-only link, dateless ids, session cap, intake lock",
    "since": "2026-12-24T16:55:16Z",
-   "expires": "2026-12-24T20:55:16Z",
+   "expires": "2026-12-24T23:46:14Z",
    "release": "support-follow-2380.zip",
    "callers": {}
   },
@@ -63,8 +108,102 @@
    "session": "session_01CXLi5iArtAUWbgwh2groM2",
    "why": "#2380 \u00b7 #2380 FAQ: Queued waiting for its work-list item's own run",
    "since": "2026-12-24T17:02:29Z",
-   "expires": "2026-12-24T21:02:29Z",
+   "expires": "2026-12-24T23:46:14Z",
    "release": "support-follow-2380.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "batchFailed",
+    "followed",
+    "onTask",
+    "onWork",
+    "wakeFollowers",
+    "watchdog"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iArtAUWbgwh2groM2",
+   "why": "#2380 \u00b7 #2380 build, rebased on #2377 r2 live (Sync e9109d1)",
+   "since": "2026-12-24T18:59:11Z",
+   "expires": "2026-12-24T23:46:14Z",
+   "release": "support-follow-2380.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "derive",
+    "tick",
+    "verifyOnEntry"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jiNEZApTTG4JmCo5Y",
+   "why": "#2385 \u00b7 #2385: Live re-read of support tickets; superseded verify tasks; the clock waits on a running Verify",
+   "since": "2026-12-24T19:00:01Z",
+   "expires": "2026-12-24T23:00:01Z",
+   "release": "support-live-rederive-2385",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/ReleaseWatch.php",
+   "functions": [
+    "onLive",
+    "supportLive"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jiNEZApTTG4JmCo5Y",
+   "why": "#2385 \u00b7 #2385: Live re-read of support tickets; superseded verify tasks; the clock waits on a running Verify",
+   "since": "2026-12-24T19:00:01Z",
+   "expires": "2026-12-24T23:00:01Z",
+   "release": "support-live-rederive-2385",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0060-support-verify-now.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5jiNEZApTTG4JmCo5Y",
+   "why": "#2385 \u00b7 #2385: Live re-read of support tickets; superseded verify tasks; the clock waits on a running Verify",
+   "since": "2026-12-24T19:00:01Z",
+   "expires": "2026-12-24T23:00:01Z",
+   "release": "support-live-rederive-2385",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5jiNEZApTTG4JmCo5Y",
+   "why": "#2385 \u00b7 #2385: Live re-read of support tickets; superseded verify tasks; the clock waits on a running Verify",
+   "since": "2026-12-24T19:00:01Z",
+   "expires": "2026-12-24T23:00:01Z",
+   "release": "support-live-rederive-2385",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "addOnly",
+    "ensureTaskColumns"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iArtAUWbgwh2groM2",
+   "why": "#2380 \u00b7 #2380 build, rebased on #2377 r2 live (Sync e9109d1)",
+   "since": "2026-12-24T19:11:55Z",
+   "expires": "2026-12-24T23:46:14Z",
+   "release": "support-follow-2380.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/support_tick.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5jiNEZApTTG4JmCo5Y",
+   "why": "#2385 \u00b7 #2385: the clock's run says which tickets it held, and why (CTO 21248)",
+   "since": "2026-12-24T19:36:43Z",
+   "expires": "2026-12-24T23:36:43Z",
+   "release": "support-live-rederive-2385",
    "callers": {}
   }
  ],

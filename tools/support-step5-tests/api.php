@@ -5,6 +5,7 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/');
 if (!is_file($web . '/api/support.php') || !is_file($app . '/lib/SupportQueue.php')) { fwrite(STDERR, "usage: php api.php <site root>/app <site root>/website\n"); exit(2); }
+require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 $user = getenv('MYSQL_TEST_USER') ?: 'root';
 $tmp = sys_get_temp_dir() . '/sq-api-' . bin2hex(random_bytes(3)); mkdir($tmp . '/website/api', 0777, true); mkdir($tmp . '/app/lib', 0777, true); mkdir($tmp . '/app/admin', 0777, true); mkdir($tmp . '/app/migrations', 0777, true);

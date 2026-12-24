@@ -17,7 +17,7 @@ bypassing the agents and working as sessions"). A session's request is a support
 (SupportIntake::receive('session', ...), its fields conformed by app/data/support-intake-map.json's session map; a field no rule decides is
 flagged "needs mapping"), and the session's records land on that ticket's thread with its role, session and cost (the TaskCall shape):
   support_move.py new --subject "<what>" --request "<the request as received>" --category <Issue|Request|...|machinery|process>
-                  --area <module/section> [--tier 1-5] [--priority 1-4] [--done-when "<checks>"] [--asked-by Jason] [--why "..."]
+                  --area <module/section> [--tier 1-4] [--priority 2-4] [--done-when "<checks>"] [--asked-by Jason] [--why "..."]
                   --role "<the role it acts as>" --session <session id> [--key <its own key>] [--link <url>]... [--work <Work id>] [--local]
   support_move.py record (--ticket <id> | --key <key>) <start|decision|question|answer|action|files|release|result|end> --note "..."
                   --role "<role>" --session <session id> [--link <PR, commit or queue move>]... [--context <k>] [--cost <usd>] [--local]
@@ -214,10 +214,12 @@ def add_new(d, subject, request, category, area, role, session, tier=None, prior
     import re as _re
     if not _re.fullmatch(r'[a-z0-9_]+/[a-z0-9_]+', str(area or '')):
         raise SystemExit('refused: --area is an admin module/section, like config/workflows (app/admin/manifests.php)')
-    if tier is not None and int(tier) not in (1, 2, 3, 4, 5):
-        raise SystemExit('refused: --tier is 1 to 5')
-    if priority is not None and int(priority) not in (1, 2, 3, 4):
-        raise SystemExit('refused: --priority is 1 (Critical) to 4 (Routine)')
+    # #2380 (R20; decisions/0184 §1-§2, 0183 §1): a session sets tier 1-4 and priority 2-4; Tier V comes only by escalation and Critical only
+    # on evidence, both settled by the Project Manager (the session map's rules take nothing else: a 5 or a 1 would be flagged, never taken)
+    if tier is not None and int(tier) not in (1, 2, 3, 4):
+        raise SystemExit('refused: --tier is 1 to 4 for a session (Tier V only by escalation, settled by the Project Manager: decisions/0184 §1-§2, R20)')
+    if priority is not None and int(priority) not in (2, 3, 4):
+        raise SystemExit('refused: --priority is 2 (Urgent) to 4 (Routine) for a session (Critical only on evidence, settled by the Project Manager: decisions/0183 §1)')
     key = str(key).strip() or session_key(session, subject)
     n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
     m = {'n': n, 'event': 'new', 'key': key[:120], 'subject': subject[:255], 'request': request[:8000], 'category': category, 'area': area,

@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""tools/workflow-tests/release_send_test.py — #2383 Done-when 1 (rewritten, move 21159): a builder session sends a release with no person
+approving, because release-send.yml does the send and the merge. What the workflow refuses, what it may show in public, and that it reads
+a ready handover off a real git history with GitHub stood in (the seam).
+  python3 tools/workflow-tests/release_send_test.py   (exit 0: no check failed)
+"""
+import hashlib, io, json, os, subprocess, sys, tempfile, unittest, zipfile
+
+DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'workflow-tests'))
+import release_send as rs  # noqa: E402
+import gates_test as gt  # noqa: E402
+
+B = gt.B
+NOTE = 'The fix, built on Sync: 2026-12-24 17:06 UTC'
+HO = {'ticket': 2379, 'note': NOTE, 'session': B}
+
+
+def pr(ref='claude/x-2379', fork=False):
+    me = {'full_name': 'degraffics/traversence'}
+    return {'number': 7, 'head': {'ref': ref, 'sha': '', 'repo': {'full_name': 'someone/fork'} if fork else me}, 'base': {'ref': 'main', 'repo': me}}
+
+
+def files(*names, status='added'):
+    return [{'filename': n, 'status': status} for n in names]
+
+
+class Handover(unittest.TestCase):
+    def test_a_pair_with_its_tests_and_record_is_accepted(self):
+        stem, probs = rs.handover_pair(files('releases/handover/fix-2379.zip', 'releases/handover/fix-2379.json', 'tools/support-step5-tests/x.php', 'handoffs/2379-map.json'))
+        self.assertEqual((stem, probs), ('fix-2379', []))
+
+    def test_two_handovers_or_none_is_refused(self):
+        self.assertTrue(rs.handover_pair(files('releases/handover/a.zip', 'releases/handover/a.json', 'releases/handover/b.zip', 'releases/handover/b.json'))[1])
+        self.assertTrue(rs.handover_pair(files('releases/handover/a.zip'))[1])
+
+    def test_workflow_tool_site_and_inbox_paths_are_refused(self):
+        for bad in ('.github/workflows/release-send.yml', 'tools/page-audit/release_send.py', 'app/lib/X.php', 'website/x.php', 'releases/inbox/a.zip', 'deliveries/a.json'):
+            _, probs = rs.handover_pair(files('releases/handover/a.zip', 'releases/handover/a.json', bad))
+            self.assertTrue(any(p.startswith(bad + ':') for p in probs), bad)
+
+    def test_fork_other_branch_ticket_mismatch_note_and_session_are_refused(self):
+        self.assertEqual(rs.handover_problems(pr(), HO, {'ticket': 2379}), [])
+        self.assertTrue(rs.handover_problems(pr(fork=True), HO, {'ticket': 2379}))
+        self.assertTrue(rs.handover_problems(pr('feature/x'), HO, {'ticket': 2379}))
+        self.assertTrue(any('names ticket 1' in p for p in rs.handover_problems(pr(), HO, {'ticket': 1})))
+        self.assertTrue(rs.handover_problems(pr(), dict(HO, note='no sync time'), {'ticket': 2379}))
+        self.assertTrue(rs.handover_problems(pr(), dict(HO, session='me'), {'ticket': 2379}))
+        self.assertTrue(rs.handover_problems(pr(), dict(HO, surprise=1), {'ticket': 2379}))
+        self.assertEqual(rs.handover_problems(pr(), dict(HO, drops='a,b', team_ticket=5), {'ticket': 2379}), [])
+
+    def test_checks_red_pending_and_none(self):
+        self.assertEqual(rs.checks_green([]), 'green')
+        self.assertEqual(rs.checks_green([{'name': 'smoke', 'status': 'in_progress'}]), 'pending')
+        self.assertEqual(rs.checks_green([{'name': 'smoke', 'status': 'completed', 'conclusion': 'failure'}]), 'red: smoke')
+        self.assertEqual(rs.checks_green([{'name': 'guard', 'status': 'completed', 'conclusion': 'success'}]), 'green')
+
+
+class Public(unittest.TestCase):
+    SECRET_TEXT = "$apiKey = 'live-mirror-only-ZQ9'; function chargeCard() { return Stripe::charge($x); }"
+
+    def test_no_mirror_text_reaches_a_log_or_a_record(self):
+        out = ('Refused at the door (nothing was claimed, nothing sent), 1 reason:\n - app/lib/Pay.php: ' + self.SECRET_TEXT +
+               '\nFAIL test tools/support-step5-tests/x.php: expected ' + self.SECRET_TEXT + '\n--- a/sync-app/lib/Pay.php\n+' + self.SECRET_TEXT)
+        line = rs.public(out, 1)
+        self.assertNotIn('ZQ9', line); self.assertNotIn('chargeCard', line); self.assertNotIn('Stripe', line)
+        self.assertTrue(line.startswith('Refused at the door (nothing was claimed, nothing sent), 1 reason (exit 1'))
+        self.assertIn('app/lib/Pay.php', line); self.assertIn('tools/support-step5-tests/x.php', line)
+
+    def test_a_refusal_is_keyed_once_per_head_and_reason(self):
+        self.assertEqual(rs.refusal_key('c' * 40, 'why'), rs.refusal_key('c' * 40, 'why'))
+        self.assertNotEqual(rs.refusal_key('c' * 40, 'why'), rs.refusal_key('d' * 40, 'why'))
+
+
+def sh(*a, cwd=None):
+    env = dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+    return subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+def zbytes(ticket=2379):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('release.json', json.dumps({'ticket': ticket, 'title': 't'}))
+        z.writestr('website/x.php', '<?php echo 1;')
+    return b.getvalue()
+
+
+class FakeGH:
+    def __init__(self, prs, fs, runs=()):
+        self.prs, self.fs, self.runs, self.done = prs, fs, list(runs), []
+
+    def open_prs(self):
+        return self.prs
+
+    def files(self, n):
+        return self.fs
+
+    def check_runs(self, sha):
+        return self.runs
+
+    def dispatch(self, wf):
+        self.done.append(wf)
+
+
+class Next(unittest.TestCase):
+    """cmd_next on a real git history: main holds the ticket's gate moves in releases/queue-moves.json (one per commit, then trimmed),
+    the PR's head holds the handover."""
+
+    def setUp(self):
+        self.o = tempfile.mkdtemp(); sh('git', 'init', '-q', '-b', 'main', self.o)
+        os.makedirs(os.path.join(self.o, 'releases'))
+        self.zb = zbytes(); self.zsha = hashlib.sha256(self.zb).hexdigest()
+        moves = [m for m in gt.r2379() if (m.get('record') or {}).get('gate') != 'tier4']
+        for m in moves:
+            if (m.get('record') or {}).get('gate') == 'build':
+                m['record']['sha'] = self.zsha
+        for i, m in enumerate(moves):   # each move appended on its own commit, as queue.py does
+            json.dump({'moves': moves[:i + 1], 'last_n': m['n']}, open(os.path.join(self.o, rs.MOVES), 'w'), indent=1)
+            sh('git', 'add', '-A', cwd=self.o); sh('git', 'commit', '-qm', 'move %d' % m['n'], cwd=self.o)
+        json.dump({'moves': moves[-1:], 'last_n': moves[-1]['n']}, open(os.path.join(self.o, rs.MOVES), 'w'), indent=1)   # trimmed (6 h)
+        sh('git', 'add', '-A', cwd=self.o); sh('git', 'commit', '-qm', 'trim', cwd=self.o)
+        self.c = os.path.join(tempfile.mkdtemp(), 'c'); sh('git', 'clone', '-q', self.o, self.c)
+        sh('git', 'checkout', '-q', '-b', 'claude/x-2379', cwd=self.c)
+        os.makedirs(os.path.join(self.c, 'releases', 'handover'))
+        open(os.path.join(self.c, 'releases', 'handover', 'x.zip'), 'wb').write(self.zb)
+        json.dump(HO, open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w'))
+        sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'handover', cwd=self.c)
+        self.head = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        self.pr = pr(); self.pr['head']['sha'] = self.head
+        self.fs = files('releases/handover/x.zip', 'releases/handover/x.json')
+        self.recorded = []
+        rs.record = lambda t, k, note, cwd=None: self.recorded.append((t, k, note))
+        rs.recorded = lambda key, cwd=None: any(key in n for _, _, n in self.recorded)
+
+    def run_next(self, gh):
+        out = tempfile.mkdtemp()
+        rs.cmd_next(type('A', (), {'out': out})(), gh, self.c)
+        return out
+
+    def test_all_gates_go_writes_the_handover_for_send(self):
+        out = self.run_next(FakeGH([self.pr], self.fs))
+        h = json.load(open(os.path.join(out, 'handover.json')))
+        self.assertEqual((h['pr'], h['stem'], h['zsha'], h['ticket']), (7, 'x', self.zsha, 2379))
+        self.assertEqual(open(os.path.join(out, 'x.zip'), 'rb').read(), self.zb)
+        self.assertIn('HANDOVER_PR=7', open(os.path.join(out, 'handover.env')).read())
+
+    def test_pending_checks_wait_and_red_checks_refuse_once(self):
+        out = self.run_next(FakeGH([self.pr], self.fs, [{'name': 'smoke', 'status': 'queued'}]))
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env'))); self.assertEqual(self.recorded, [])
+        red = [{'name': 'smoke', 'status': 'completed', 'conclusion': 'failure'}]
+        self.run_next(FakeGH([self.pr], self.fs, red)); self.run_next(FakeGH([self.pr], self.fs, red))
+        self.assertEqual(len(self.recorded), 1); self.assertIn('checks on', self.recorded[0][2])
+
+    def test_a_handover_naming_a_session_that_never_started_the_build_is_refused(self):
+        sh('git', 'commit', '--allow-empty', '-qm', 'x', cwd=self.c)
+        bad = dict(HO, ticket=2379, session=gt.PM)   # the PM named as builder: it never started the build, so it can't take the role
+        open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w').write(json.dumps(bad))
+        sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'pm builds', cwd=self.c)
+        self.pr['head']['sha'] = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        out = self.run_next(FakeGH([self.pr], self.fs))
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env')))
+        self.assertEqual(len(self.recorded), 1); self.assertIn('recorded no start on #2379', self.recorded[0][2])
+
+    def test_a_pr_without_a_handover_is_left_alone(self):
+        out = self.run_next(FakeGH([self.pr], files('handoffs/x.md')))
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env'))); self.assertEqual(self.recorded, [])
+
+
+class Land(unittest.TestCase):
+    def test_land_refuses_a_head_that_moved_after_it_was_verified(self):
+        import land
+        class G:
+            def pr(self, n):
+                return {'state': 'open', 'mergeable': True, 'head': {'sha': 'f' * 40}}
+            def merge(self, n, sha):
+                raise AssertionError('merged unverified')
+            def pr_for(self, z):
+                return {'number': 3, 'head': {'ref': 'claude/x'}}
+        c = tempfile.mkdtemp(); sh('git', 'init', '-q', '-b', 'main', c); sh('git', 'commit', '--allow-empty', '-qm', 'i', cwd=c)
+        o = tempfile.mkdtemp(); sh('git', 'init', '-q', '--bare', o); sh('git', 'remote', 'add', 'origin', o, cwd=c); sh('git', 'push', '-q', 'origin', 'main', cwd=c)
+        ok, line = land.land('x.zip', G(), cwd=c, expect='e' * 40)
+        self.assertFalse(ok); self.assertIn("head moved after it was verified", line)
+
+
+class PutOutputs(unittest.TestCase):
+    """send.py's outputs on the PR's branch (lease on the verified head), and a sent-but-unmerged PR found again (never stranded)."""
+
+    def setUp(self):
+        self.o = tempfile.mkdtemp(); sh('git', 'init', '-q', '--bare', '-b', 'main', self.o)
+        self.c = os.path.join(tempfile.mkdtemp(), 'c'); sh('git', 'clone', '-q', self.o, self.c)
+        sh('git', 'commit', '--allow-empty', '-qm', 'init', cwd=self.c); sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=self.c)
+        sh('git', 'checkout', '-q', '-b', 'claude/x-2379', cwd=self.c)
+        os.makedirs(os.path.join(self.c, 'releases', 'handover'))
+        open(os.path.join(self.c, 'releases', 'handover', 'x.zip'), 'wb').write(zbytes())
+        json.dump(HO, open(os.path.join(self.c, 'releases', 'handover', 'x.json'), 'w'))
+        sh('git', 'add', '-A', cwd=self.c); sh('git', 'commit', '-qm', 'handover', cwd=self.c); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=self.c)
+        self.head = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        sh('git', 'checkout', '-q', 'main', cwd=self.c)   # the workflow's tree is main's, with send.py's outputs written into it
+        os.makedirs(os.path.join(self.c, 'releases', 'inbox')); os.makedirs(os.path.join(self.c, 'deliveries'))
+        open(os.path.join(self.c, 'releases', 'inbox', 'x.zip'), 'wb').write(zbytes())
+        open(os.path.join(self.c, 'deliveries', 'x.json'), 'w').write('{}'); open(os.path.join(self.c, 'deliveries', 'README.md'), 'w').write('log')
+        self.h = {'pr': 7, 'head': self.head, 'branch': 'claude/x-2379', 'stem': 'x', 'ticket': 2379, 'zsha': 'a' * 64, 'ho': HO}
+
+    def test_outputs_replace_the_handover_on_the_branch_and_the_pr_is_found_again(self):
+        sha = rs.put_outputs(self.h, self.c)
+        self.assertTrue(sha)
+        sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        self.assertEqual(sh('git', 'rev-parse', 'origin/claude/x-2379', cwd=self.c), sha)
+        tree = sh('git', 'ls-tree', '-r', '--name-only', sha, cwd=self.c).split()
+        self.assertIn('releases/inbox/x.zip', tree); self.assertIn('deliveries/x.json', tree); self.assertNotIn('releases/handover/x.zip', tree)
+        fs = files('releases/inbox/x.zip', 'deliveries/x.json', 'deliveries/README.md')
+        stem, jb = rs.sent_handover(fs, sha, self.c)
+        self.assertEqual((stem, json.loads(jb)), ('x', HO))   # found again, and sent again through send.py's whole door
+        self.assertIsNone(rs.sent_handover(fs, self.head, self.c))   # the builder's own head still holds its pair: a fresh handover
+        self.assertIsNone(rs.sent_handover(fs + files('app/lib/Anything.php'), sha, self.c))   # nothing else rides along
+
+    def test_a_head_that_moved_after_verification_is_not_pushed_over(self):
+        w = os.path.join(tempfile.mkdtemp(), 'w'); sh('git', 'clone', '-q', '-b', 'claude/x-2379', self.o, w)
+        sh('git', 'commit', '--allow-empty', '-qm', 'builder pushes later', cwd=w); sh('git', 'push', '-q', 'origin', 'claude/x-2379', cwd=w)
+        self.assertEqual(rs.put_outputs(self.h, self.c), '')
+
+    def test_a_resend_with_the_pair_gone_pushes_again_and_an_unmerged_head_is_skipped_next_run(self):
+        sha = rs.put_outputs(self.h, self.c)
+        sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        again = rs.put_outputs(dict(self.h, head=sha), self.c)   # identical outputs, pair already gone: still one new commit, leased
+        self.assertTrue(again); self.assertNotEqual(again, sha)
+
+    def test_only_this_prs_commits_are_read_never_mains_history(self):
+        other = dict(HO, ticket=1111, drops='x')
+        sh('git', 'checkout', '-q', '-b', 'tmp', 'main', cwd=self.c)
+        sh('git', 'commit', '--allow-empty', '-qm', 'Release y.zip: sent\n\nHandover: ' + json.dumps(other), cwd=self.c)
+        sh('git', 'push', '-q', 'origin', 'HEAD:main', cwd=self.c); sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        sh('git', 'checkout', '-q', '-b', 'rebuilt', 'origin/main', cwd=self.c)
+        sh('git', 'commit', '--allow-empty', '-qm', 'Rebuilt on main for x.zip (no handover line)', cwd=self.c)
+        rebuilt = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        self.assertIsNone(rs.sent_handover(files('releases/inbox/x.zip'), rebuilt, self.c))   # main's other release is never taken
+
+    def test_a_forged_sent_commit_gains_nothing_but_a_fresh_send(self):
+        src = open(os.path.join(DOCS, 'tools', 'page-audit', 'release_send.py')).read()
+        self.assertNotIn("'earlier'", src)   # no path skips send.py: a recovered PR is sent again
+
+
+class CmdLand(unittest.TestCase):
+    """cmd_land with its seams stood in: what it records, which head it keys, and that no marker skips its checks."""
+
+    def setUp(self):
+        self.cwd = tempfile.mkdtemp(); self.dir = tempfile.mkdtemp()
+        self.zb = zbytes(); self.zsha = hashlib.sha256(self.zb).hexdigest()
+        os.makedirs(os.path.join(self.cwd, 'releases', 'inbox'))
+        open(os.path.join(self.cwd, 'releases', 'inbox', 'x.zip'), 'wb').write(self.zb)
+        json.dump({'pr': 7, 'head': 'a' * 40, 'branch': 'claude/x-2379', 'stem': 'x', 'ticket': 2379, 'zsha': self.zsha, 'ho': HO, 'risky': ''},
+                  open(os.path.join(self.dir, 'handover.json'), 'w'))
+        open(os.path.join(self.dir, 'sent'), 'w').write('now')
+        self.recs, self.calls = [], []
+        open(os.path.join(self.dir, 'x.zip'), 'wb').write(self.zb)   # pick's copy of the handover zip
+        self.saved = {k: getattr(rs, k) for k in ('record', 'door', 'overlay_tests', 'territories', 'put_outputs', 'moves_history', 'gates', 'recorded')}
+        rs.record = lambda t, k, note, cwd=None: self.recs.append(note)
+        rs.door = lambda *a, **k: self.calls.append('door') or ''
+        rs.overlay_tests = lambda *a, **k: []
+        rs.territories = lambda mirror: {}
+        rs.put_outputs = lambda h, cwd=None: 'b' * 40
+        rs.moves_history = lambda t, cwd=None: []
+        rs.gates = lambda *a, **k: (True, [])
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(rs, k, v)
+
+    def landing(self, result, rebuilt=''):
+        test = self
+        class L:
+            class GH:
+                def __init__(self, repo):
+                    pass
+            @staticmethod
+            def pushed_tip(*a, **k):   # a tip someone else pushed: catches cmd_land keying through landing.pushed_tip again (it doesn't call it today)
+                return 'c' * 40
+
+            @staticmethod
+            def land(z, gh, cwd=None, expect='', pr_number=0, on_push=None):
+                test.calls.append(('land', expect, pr_number))
+                if rebuilt:
+                    on_push(rebuilt)
+                return result
+        return L
+
+    def run_land(self, landing):
+        return rs.cmd_land(type('A', (), {'dir': self.dir, 'mirror': 'm'})(), FakeGH([], []), self.cwd, landing)
+
+    def test_an_unmerged_pr_is_keyed_on_the_head_this_run_pushed_and_cmd_next_skips_it(self):
+        self.assertEqual(self.run_land(self.landing((False, "PR #7's head moved after it was verified"))), 1)
+        last = self.recs[-1]
+        self.assertTrue(last.startswith('release-send %s ' % ('b' * 12)), last)
+        rs.recorded = lambda key, cwd=None: any(key in r for r in self.recs)
+        out = tempfile.mkdtemp()
+        pr_b = pr(); pr_b['head']['sha'] = 'b' * 40
+        rs.cmd_next(type('A', (), {'out': out})(), FakeGH([pr_b], files('releases/inbox/x.zip')), self.cwd)
+        self.assertFalse(os.path.exists(os.path.join(out, 'handover.env')))   # skipped: no send, no record
+        self.assertEqual(len(self.recs), 2)
+
+    def test_a_head_someone_else_pushed_is_never_keyed(self):
+        self.run_land(self.landing((False, 'not merged')))
+        self.assertNotIn('release-send %s ' % ('c' * 12), self.recs[-1])
+        self.recs.clear(); self.run_land(self.landing((False, 'not merged'), rebuilt='d' * 40))
+        self.assertTrue(self.recs[-1].startswith('release-send %s ' % ('d' * 12)))   # land's own rebuild is this run's head
+
+    def test_a_marker_other_than_now_records_unreadable_and_never_claims_or_lands(self):
+        open(os.path.join(self.dir, 'sent'), 'w').write('x')
+        self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
+        self.assertIn('unreadable', self.recs[-1]); self.assertEqual(self.calls, [])
+
+    def test_a_refusal_by_mains_own_door_stops_it_before_anything_is_pushed(self):
+        rs.door = lambda *a, **k: "send.py's door refused it: The zip check didn't pass (exit 1)"
+        self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
+        self.assertIn("send.py's door refused it", self.recs[-1]); self.assertFalse([c for c in self.calls if c[0] == 'land'])
+
+    def test_a_territory_touched_needs_its_tier4_gate_recomputed_here(self):
+        seen = []
+        rs.territories = lambda mirror: {'money': ['/x.php']}
+        rs.gates = lambda moves, t, b, z, risky, drops=False: seen.append(risky) or (not risky, ['tier4: no gate record'])
+        self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
+        self.assertEqual(seen, [True]); self.assertIn('high-risk', self.recs[-1]); self.assertNotIn('door', self.calls)
+
+    def test_a_swapped_inbox_zip_is_refused_before_anything_is_pushed(self):
+        open(os.path.join(self.dir, 'x.zip'), 'wb').write(b'other')
+        self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
+        self.assertIn('is not the gated zip', self.recs[-1]); self.assertEqual(self.calls, [])
+
+    def test_a_landed_pr_is_recorded_as_sent_and_merged_by_code(self):
+        self.assertEqual(self.run_land(self.landing((True, 'x.zip is in main (abc, PR #7)'))), 0)
+        self.assertTrue(self.recs[-1].startswith('Sent and merged by code (release-send): PR #7 x.zip'))
+        self.assertIn(('land', 'b' * 40, 7), self.calls)
+
+
+class DoorOnly(unittest.TestCase):
+    """send.py --door-only: what land runs with main's code (Release & QA r9 must-fix 2)."""
+
+    def test_door_runs_send_py_door_only_with_the_handovers_flags(self):
+        seen = []
+        real = rs.subprocess.run
+        rs.subprocess.run = lambda cmd, **k: seen.append(cmd) or type('P', (), {'returncode': 0, 'stdout': 'In the inbox', 'stderr': ''})()
+        try:
+            h = {'ho': dict(HO, drops='a', team_ticket=5)}
+            self.assertEqual(rs.door(h, 'z.zip', 'm', DOCS), '')
+        finally:
+            rs.subprocess.run = real
+        cmd = seen[0]
+        self.assertTrue(cmd[1].endswith('tools/page-audit/send.py')); self.assertIn('--door-only', cmd)
+        for f in ('--session', B, '--drops', 'a', '--team-ticket', '5', '--mirror', 'm'):
+            self.assertIn(f, cmd)
+
+    def test_door_only_skips_the_named_tests_chain_test_and_service_defs_and_only_in_actions(self):
+        import ast
+        src = open(os.path.join(DOCS, 'tools', 'page-audit', 'send.py')).read()
+        tree = ast.parse(src)
+        guard = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'guard')
+        # the run_tests call sits only under the branch after the door_only one
+        ifs = [n for n in ast.walk(guard) if isinstance(n, ast.If) and 'door_only' in ast.unparse(n.test)]
+        self.assertTrue(ifs, 'guard has a door_only branch')
+        self.assertNotIn('run_tests', ast.unparse(ifs[0].body)); self.assertIn('run_tests', ast.unparse(ifs[0].orelse))
+        self.assertIn("'' if a.door_only else pipeline_check(", src)
+        self.assertIn("(['--no-service-defs'] if a.door_only else [])", src)
+        zc = open(os.path.join(DOCS, 'tools', 'page-audit', 'zipcheck.py')).read()
+        self.assertIn("'' if a.no_service_defs else service_defs_check(", zc)
+        env = {k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}
+        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'send.py'), 'x.zip', '--mirror', 'm', '--note', 'n', '--door-only'],
+                           capture_output=True, text=True, env=env, cwd=DOCS)
+        self.assertNotEqual(p.returncode, 0); self.assertIn("only in release-send.yml's land job", p.stdout + p.stderr)
+
+
+class Workflow(unittest.TestCase):
+    def test_the_pr_code_runs_in_a_job_with_no_write_token_and_land_trusts_only_pick(self):
+        import yaml
+        y = yaml.safe_load(open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')))
+        on = y.get('on', y.get(True))
+        self.assertIn('pull_request_target', on); self.assertEqual(y['concurrency'], {'group': 'release-send', 'cancel-in-progress': False})
+        self.assertEqual(y['permissions'], {'contents': 'read'})
+        send, land, pick = y['jobs']['send'], y['jobs']['land'], y['jobs']['pick']
+        self.assertEqual(send['permissions'], {'contents': 'read'})
+        co = send['steps'][0]
+        self.assertEqual((co['with']['ref'], co['with']['persist-credentials']), ('main', False))
+        for job in (send, land, pick):
+            self.assertEqual(job['steps'][0]['with']['ref'], 'main')
+        sendtext = yaml.safe_dump(send)
+        self.assertNotIn('github.token', sendtext); self.assertNotIn('GH_TOKEN', sendtext)
+        landtext = yaml.safe_dump(land)
+        self.assertIn('name: handover, path: ho', open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')).read())
+        self.assertIn('core.hooksPath /dev/null', landtext)
+        self.assertNotIn('release_send.py send', landtext)
+
+
+if __name__ == '__main__':
+    unittest.main()

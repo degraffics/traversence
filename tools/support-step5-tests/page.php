@@ -5,6 +5,7 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $out = rtrim($argv[2] ?? '', '/');
 if (!is_file($app . '/admin/support-console.php') || $out === '') { fwrite(STDERR, "usage: php page.php <site root>/app <out dir>\n"); exit(2); }
+require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); @mkdir($out, 0777, true);
 require_once $app . '/admin/widgets.php'; require_once $app . '/lib/SupportQueue.php'; require_once $app . '/admin/support-console.php'; SupportQueue::$follow = false;   // r5t: this test walks one engine move at a time; r5t.php tests the status following the work
