@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "Gated releases go out without a person: builders' sessions read the repo's allow rules, commands match them, and the merge of a gated PR is done by code",
-    "why": "Jason, 2026-12-24: 'How do we fix these stops?' Auto mode refused send.py, queue.py record and PR merges in builder sessions all day (#2374, #2377, #2379, #2376) even after PR #2842's allow rules, so Jason approved each by hand. Causes found: (1) builders add traverse-3way-sync as a second repo, and multi-repo cloud sessions don't read a repo's permission rules (code.claude.com/docs/en/settings.md",
-    "source": "Claude Code docs: permission-modes.md, permissions.md (Bash rule limits), settings.md (cloud sessions); .claude/settings.json; PR #2842; today's blocked calls on #2374, #2376, #2377, #2379",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "Jason",
-    "done_when": "1. A builder reads the live mirror without attaching a second repository (a read-only fetch path), so its session reads .claude/settings.json; checked by a builder session's /status or a refused-rule test.\n2. send.py and the tests take the test database from a repo config file, not an env prefix, so the plain command matches its allow rule.\n3. The merge of a release PR whose gates are all Go on its ticket is done by code (a workflow that reads the ticket's gate moves), never by the builder's session.\n4. One full release goes from send to live with no person approving a step."
-   },
-   "n": 21132,
-   "at": "2026-12-24T17:53:41Z"
-  },
-  {
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
@@ -5123,7 +5107,18 @@
    },
    "n": 21569,
    "at": "2026-12-24T23:53:17Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Prior Ruling read (ADR manager) of the rerun command, plan change 5 at 68e9e66f5: GO WITH CONDITIONS C1-C6. A review, not a structured gate; my gate adr Go (move 21441) stands for the rest. Whether the Planning Go (move 21444) covers this is the PM's to record.\n\nALREADY SET, AND IT FITS\n- R3: the kind exists (donewhen.py \"tests\"; run_tests; pipeline_check) and is extended in place. I searched \"--test\", \"rerun\", \"re-run a\" and \"run_one\" over decisions/, tools/, .github/ and the playbook: no other command re-runs a refused release's test. support_verify.py runs tests on the mirror without a zip, so it isn't one.\n- R0 and 0184 section 3 (checked by code): one copy of the check's steps, not steps copied into a record.\n- R5: no conflict. The ticket's goal is set (move 21424), and this carries out the PM's own term for leaving the artifact out: \"the record gives the command that shows the full text privately\" (move 21425). It holds while it stays one option and one moved function. Release & QA's idea of laying the whole zip for the chain test (move 21537) stays out: that is a check refinement, for its own ticket.\n- 0179 and 0183: nothing on re-running a test outside the send. 0183 keeps the chain test as a guard rail, and it stays.\n- The hook and move 21159 (builders \"never run send.py or merge themselves\"): no conflict. The command claims, sends, records and merges nothing, and no gate reads its result. Run on main's code: the hook refuses send.py and lets donewhen.py by. Neither the hook nor the permission list needs a change.\n- Moves 21150 and 21159 (no mirror contents through this public repo): met by refusing Actions and by a private run, once C1-C3 are in.\n\nCONDITIONS, in words for the plan\nC1. A failing check's name is checked before the marker is written. The plan lets the chain-test reason carry only a test path and a count, but the approved words (design/2397/words.md, chain-test/fails) print each new failing check's name, and the plan now says \"the marked list is the record's list\". The \"refused\" marker goes into the public \"sent\" artifact before land runs. Add to change 4's table and change 5: \"chain-test also carries up to four check names and a count of the rest. cmd_send keeps a name only when its step and its name are each in the chain test's file on main; otherwise it writes 'held back', never the text. land checks it again.\" Test: \"a check name built while the test runs, holding a planted private line, reaches no marker, send.txt, log or record.\"\nC2. The refusal in Actions belongs to --test alone. beforeafter.yml:158 runs \"donewhen.py tests ... || echo '[]' > ba-tests.json\", so a refusal there would turn into \"no named tests\", with no error, and the look would lose them. Words: \"Only --test is refused in GitHub Actions. The --expected use is tested with GITHUB_ACTIONS=true and gives the same file and exit code.\"\nC3. No file of private output. Without --out the command crashes today (open('')), and with it it would write up to 200,000 characters of output for each test, perhaps inside this public repo. Words: \"--test writes no file; --test with --out or --expected is refused.\"\nC4. The door and the command share one environment. R2 says the comparison is \"only moved\"; R3 puts the chain test through test_env, where the door gives it the whole environment today. That is a change to the door. Words: \"The moved function uses test_env for pipeline_check too, so both give one answer. This is the only change to the door; in release-send.yml the database values are the same. A missing DB_HOST is refused as well as one that isn't loopback.\" (Run: with DB_USERNAME set and no DB_HOST, testdb.fill leaves DB_HOST out and testdb.refused() objects to nothing.) If the refusal can reach pipeline_check, it takes the chain-test/not-run code.\nC5. The integration map covers it (0184 section 3's note: Design and Build confirm the map). Add rows: \"donewhen.py tests: read by beforeafter.yml:158, and by workflow_setup.py's rule that a job running it needs the test setup\" \u00b7 \"run_tests and test_env: send.py's guard, support_verify.py, beforeafter.yml; unchanged for them, except that TV_REFUSALS is dropped\" \u00b7 \"pipeline_check: send.py, test_r12_sends.py, release_send_test.py, test_db_config_test.py\". Add the search above as NEW-NEEDS-SEARCH's.\nC6. The suite can run where it will be run. The release check and the verifier can run it in Actions, and test_env keeps GITHUB_ACTIONS, so every rerun case would be refused there; a real 120-second timeout case can't fit the suite's own 120 seconds. Words: \"Each rerun case sets or removes GITHUB_ACTIONS itself. The timeout case shortens the limit inside the suite only. The suite prints no output of the tests it runs, only its own PASS and FAIL lines.\"\n\nFOR THE PM: these are wording and tests inside change 5 (C1 also touches change 4's table), so no new reading of the approach is needed. If the plan takes them as written, I have no further objection to the Planning Go covering it; I check them at the Build gate. C1 also matters to the send.py and release_send.py work already started (move 21566).\n\nRUN: the hook's release rule on both commands; testdb.fill, testdb.refused and test_env; \"donewhen.py tests\" without --out (crashes); test_r12_sends.py (9 pass).\nNOT CHECKED: the real chain test and any database; the workflows; the private mirror (not searched, so whether live's code reads a variable that test_env sets or drops is open: Release & QA's proof 5 would show it); whether auto mode asks a person before a session runs the command; the pictures. The command isn't built.",
+    "role": "ADR manager"
+   },
+   "n": 21570,
+   "at": "2026-12-24T23:53:59Z"
   }
  ],
- "last_n": 21553
+ "last_n": 21570
 }
