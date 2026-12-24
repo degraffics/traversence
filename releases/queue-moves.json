@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5h7Thz8PNSeDJmprFA)",
    "id": 2283,
    "record": {
-    "kind": "result",
-    "body": "Live: release #803 (founder-push-2283, byte-checked). Merge of releases/batch.json pings /api/founder-pull.php (founder-ping.yml); FounderMail::onPush reads main now and sends once. Test message merged 19:35:29 UTC was emailed and pushed 19:35:44 and shows in /admin/api/comms.php?lazy=sent (live-read run 50373848032): 'sent: System email (Bluehost)'. Also found: the 19:00 message was held by the one-action rule (link, no action/url); link now read as url. founder.php 29/29.",
-    "role": ""
-   },
-   "n": 20494,
-   "at": "2026-12-18T19:42:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h7Thz8PNSeDJmprFA)",
-   "id": 2283,
-   "record": {
     "kind": "decision",
     "body": "Senior CEO's direction (19:32 and 19:39 UTC), recorded as the Prior Ruling Check for removing website/api/founder-pull.php and .github/workflows/founder-ping.yml (0184 \u00a77 note; R11 one way, not duplicate ping workflows). Confirmed: FounderMail::onPush sends only through Notify::send (app/lib/FounderMail.php:77, inside once(); onPush -> tick -> batch/messages/decision/critical/tokenExpiry all call once()); no other send path (no mail(), no direct push). Next release (r2 of #2283): batch.json joins queue-ping.yml's paths, queue-pull.php calls FounderMail::onPush, founder-pull.php and founder-ping.yml are removed; messages are sent at once with or without an action (no hold for the digest), link read as url.",
     "role": ""
@@ -4634,7 +4623,20 @@
    },
    "n": 20893,
    "at": "2026-12-24T15:24:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "ref": "design/2372-cart/cart-mockup.html@8f95c8c (PR #2856)",
+    "note": "UI/UX reviewer: pass (round 21, 8f95c8c). 27 states at 1280, 390 and 360: no overflow, no script errors. My r20 item is applied: #done and #resolving end with 'See this order'; #resolving adds 'More time \u00b7 2 minutes' (its amount open with Jason, move 20865, shown as a mockup note). #timeout reads true (nothing charged, hold released, everything back in the cart, Back to my cart, Try again, Find another name). Build notes, not blocking: (a) #resolving still has no 'Ask our team' (asked in move 20871); add it under See this order for someone who can't wait (R26). (b) The countdown chip ('0:48 left') needs a polite live region that announces at most each 30 s, not every second, and must not be the only cue: the text already says what happens. One panel role only; it does not clear the mockup for Build or Jason."
+   },
+   "n": 20894,
+   "at": "2026-12-24T15:24:49Z"
   }
  ],
- "last_n": 20893
+ "last_n": 20894
 }
