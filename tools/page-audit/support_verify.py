@@ -395,7 +395,9 @@ def item_plan(item, secs=None, olds=None, known=None, ticket=0, no='', prev=None
     for c in checks:
         if c['kind'] != 'unread' or not flat(c['text']):
             continue
-        pr = [p for b in checks if b['kind'] == 'bytest' for p in b['proofs'] if flat(c['text']) in flat(p[1])]
+        if len(flat(c['text']).split()) < 3:   # a short check ("go") is never read off another's line (CTO, #2377 round 1)
+            continue
+        pr = [p for b in checks if b['kind'] == 'bytest' for p in b['proofs'] if (' ' + flat(c['text']) + ' ') in (' ' + flat(p[1]) + ' ')]   # whole words
         if pr:
             text_ = c['text']; c.clear(); c.update(kind='bytest', text=text_, proofs=pr)
     for i, c in enumerate(checks):

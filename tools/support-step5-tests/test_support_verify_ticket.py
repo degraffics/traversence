@@ -183,6 +183,10 @@ def test_a_shared_proof_reads_the_check_before_it_too():
     assert v == 'Go', ev
     pl2 = sv.item_plan({'n': 2, 'text': t.replace('(tools/support-step3-tests/page.php: #du-pre names the missing item with its way forward; ', '(tools/support-step3-tests/page.php: '), 'pages': []}, ticket=2)
     assert pl2['checks'][0]['kind'] == 'unread'   # a proof that doesn't say it never reads it
+    short = sv.item_plan({'n': 3, 'text': 'Same · go; the tag shows good (tools/support-step3-tests/page.php: the tag shows good, go)', 'pages': []}, ticket=2)
+    assert short['checks'][0]['kind'] == 'unread', short['checks']   # under three words: never read off another check's line
+    part = sv.item_plan({'n': 4, 'text': 'Same · the tag shows; the badge shows good (tools/support-step3-tests/page.php: the tag showstopper; the badge shows good)', 'pages': []}, ticket=2)
+    assert part['checks'][0]['kind'] == 'unread', part['checks']   # whole words only: "the tag shows" is not in "the tag showstopper"
 
 
 def test_a_proved_check_fails_on_its_fail_line_and_is_unread_without_its_line():

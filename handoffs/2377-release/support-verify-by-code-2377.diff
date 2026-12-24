@@ -1,0 +1,97 @@
+--- a/app/lib/SupportQueue.php (live mirror 5825b27, Sync 2026-12-24 16:09 UTC)
++++ b/app/lib/SupportQueue.php
+@@ -1163,8 +1163,10 @@
+         $by = []; foreach ($steps as $s) $by[$s['id']] = $s;
+         $rank = array_flip(self::PHASES); $here = $rank[(string) $t['status']]; $n = 0;
+         [, , $since] = self::entry($pdo, $t); $again = (string) $t['status'] === 'Verifying';   // each round of verifying is read afresh; the other statuses keep their earlier tasks, and a return from a failure waits for the task that fixes it
++        $byCode = self::codeVerifies($pdo, $t);   // #2377 (move 20815 item 3): Verify by code reads a Done-when it has items for, so no session verify task duplicates it (ticket 2's task #191)
+         foreach ($steps as $s) {
+             if ($s['status'] !== (string) $t['status'] || $s['condition'] !== '' || $s['part'] === '') continue;
++            if ($s['action'] === 'verify' && $byCode) continue;   // its Unread items, if any, each get one reader task after the code's read (SupportRun::unreadTasks)
+             $tasks = self::tasksOf($pdo, $id);
+             $have = self::stepTask($tasks, $s['part']);
+             $fresh = $have !== null && (!$again || in_array((string) $have['task'], $since, true));   // back from a failure, the earlier round's task is not this round's
+@@ -1172,6 +1174,7 @@
+             $ready = true;
+             foreach ($s['deps'] as $d) {
+                 $ds = $by[$d] ?? null; if (!$ds) continue;
++                if ($byCode && $ds['action'] === 'verify' && $ds['status'] === 'Verifying') continue;   // #2377: Verify by code stands in for the skipped verify step, so the Reply that waits on it still loads (the gate is verify_pass: its items Go and a delivered reply)
+                 $dt = self::stepTask($tasks, $ds['part']);
+                 if ($dt !== null) { if ((string) $dt['status'] !== 'Done' || ($again && $ds['status'] === (string) $t['status'] && !in_array((string) $dt['task'], $since, true))) { $ready = false; break; } }
+                 elseif ($ds['condition'] === '' && ($rank[$ds['status']] ?? 0) >= $here) { $ready = false; break; }
+@@ -1179,13 +1182,69 @@
+             if (!$ready) continue;
+             self::addTask($pdo, $id, $s['part'] . ($have !== null ? ' (again)' : ''), $s['action'], $s['agent'], $who, $tz); $n++;
+         }
++        if ($byCode && (string) $t['status'] === 'Verifying') self::verifyOnEntry($pdo, $id, $tz);   // #2377: this round's Verify is the code's (at entry, and the clock's catch-up: derive)
+         return $n;
+     }
+ 
++    /** #2377 (move 20815 item 3): true when Verify by code reads the ticket's Done-when (it has items), so no session verify task is made for it. */
++    public static function codeVerifies(PDO $pdo, array $t): bool
++    {
++        try { require_once __DIR__ . '/SupportRun.php'; [$dw] = SupportRun::doneWhenOf($pdo, $t); return (bool) SupportRun::verifyItems((string) $dw); } catch (Throwable $x) { return false; }
++    }
++
++    /**
++     * #2377: a ticket in Verifying with a Done-when the code reads gets this round's Verify by code (the playbook's session verify task is no longer
++     * made for it), unless one was sent since it entered or is under way, or the reader's workflow is off (sent once it is active), or this round's
++     * Verify could not start twice (the stop rule: SupportRun::nextVerify's one question stands). Returns words ('' when nothing was due). Never throws.
++     */
++    public static function verifyOnEntry(PDO $pdo, int $id, string $tz = ''): string
++    {
++        try {
++            require_once __DIR__ . '/SupportRun.php';
++            $t = self::ticket($pdo, $id);
++            if (!$t || (string) $t['status'] !== 'Verifying' || !self::codeVerifies($pdo, $t) || SupportRun::verifyWhy($pdo, $t) !== '') return '';
++            [$in] = self::entry($pdo, $t);
++            $q = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ? AND (body LIKE 'Verify sent by code (call sv-%' OR body LIKE 'Verify sent by hand (call sv-%')"); $q->execute([$id]);
++            if ((int) $q->fetchColumn() > $in) return '';   // this round's Verify is already out
++            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND body LIKE 'Verify could not start (call sv-%'"); $q->execute([$id, $in]);
++            if ((int) $q->fetchColumn() > SupportRun::RETRIES) {   // the stop rule: once more, then ONE question to the Project Manager and an alert, said once a round
++                $qu = 'Verify by code could not start ' . (SupportRun::RETRIES + 1) . ' times this round (see the lines above): press Verify now once its cause is fixed, or change the Done-when?';
++                if (self::roundNote($pdo, $id, $in, 'question', 'Question to the Project Manager: ' . $qu, $tz)) self::roundAlarm($pdo, $t, 'Verify by code could not start ' . (SupportRun::RETRIES + 1) . ' times');
++                return 'stopped: one question to the Project Manager';
++            }
++            if (($off = SupportRun::runnerOff(SupportRun::VERIFY_RUNNER)) !== '') {
++                self::roundNote($pdo, $id, $in, 'runner', 'Verify waits: ' . $off . '; it is sent once the workflow is active (the clock\'s catch-up sends it).', $tz);
++                return 'Verify waits: ' . $off;
++            }
++            return SupportRun::verifyNow($pdo, $id, 'the system', 'the ticket is in Verifying: Verify by code reads its Done-when (#2377)', $tz);
++        } catch (Throwable $x) { return 'Verify not sent: ' . mb_substr($x->getMessage(), 0, 200); }
++    }
++
++    /** #2377: a thread line said once for this round of Verifying ($in: its entry line; $key names the wait). True when it was said now. */
++    private static function roundNote(PDO $pdo, int $id, int $in, string $key, string $body, string $tz): bool
++    {
++        $ev = (string) json_encode(['verify_round' => $in, 'next' => $key]);
++        $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $q->execute([$id, $ev]);
++        if ((int) $q->fetchColumn() > 0) return false;
++        self::line($pdo, $id, 'action', 'the system', mb_substr($body, 0, 1000), '', '', $tz, null, '', $ev);
++        return true;
++    }
++
++    /** #2377: the Control board's alarm for a ticket whose Verify by code stopped (where the board is). Never throws. */
++    private static function roundAlarm(PDO $pdo, array $t, string $what): void
++    {
++        try {
++            if (!is_file(__DIR__ . '/ControlAlarms.php')) return;
++            require_once __DIR__ . '/ControlAlarms.php';
++            ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
++        } catch (Throwable $x) { }
++    }
++
+     /** '' when the ticket's current status has done what it is for; else why not (in words). */
+     public static function phaseWhy(PDO $pdo, array $t): string
+     {
+         $st = (string) $t['status']; $tasks = self::tasksOf($pdo, (int) $t['id']);
++        if ($st === 'Verifying' && self::codeVerifies($pdo, $t)) return 'Verify by code moves it: every Done-when item Go (by code, or an Unread one by its reader)';   // #2377: no task's "done" passes a round the code reads
+         if (!$tasks) return 'it has no tasks';
+         $open = count(array_filter($tasks, fn ($k) => !in_array((string) $k['status'], ['Done', 'Withdrawn'], true) && strpos((string) $k['task'], 'Resolve task #') !== 0));
+         if ($open > 0) return $open . ' task' . ($open === 1 ? '' : 's') . ' not done';
+--- a/app/ui/faq/180-work-queue/0060-support-verify-now.md (live mirror 5825b27)
++++ b/app/ui/faq/180-work-queue/0060-support-verify-now.md
+@@ -1,2 +1,2 @@
+ ### How is a support ticket verified, and what does Verify now do?
+-If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. The same check runs by itself when a release linked to the ticket goes live, and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.
++If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. When a ticket that has a Done-when reaches Verifying, this check is sent at once by itself, once for that round, and it is what moves the ticket on: no team member is given a separate verify task for what the check reads, and the reply to the requester is still a task of its own. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm. A ticket with no Done-when keeps its verify task for a person. The same check also runs by itself when a release linked to the ticket goes live, and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.

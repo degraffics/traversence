@@ -429,6 +429,8 @@ def test_env(env, app):
     keep = ('DB_PASSWORD', 'BENCH_DB_PASS')
     out = {k: v for k, v in env.items() if k in keep or not SECRET.search(k)}
     out['TV_APP'] = app
+    out['SITE_APP'] = app   # #2377 (CTO round 1): the site test setup's SITE_APP/SITE_ROOT name the live layout; a release's test reads the layover
+    out['SITE_ROOT'] = os.path.dirname(os.path.abspath(app))
     return out
 
 

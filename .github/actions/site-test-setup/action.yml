@@ -3,7 +3,7 @@
 # ticket 2's task #191 couldn't run page.php, page.mjs or gate.php (support move 249).
 # What it gives the job:
 #   - the live mirror (degraffics/traverse-3way-sync, its main = what's live) checked out at <mirror-path>, and laid out as a site root at
-#     <root>: <root>/app (sync-app), <root>/website (sync-storage), <root>/trvgo (sync-trvgo), each a REAL directory (hard-linked copies,
+#     <root>: <root>/app (sync-app), <root>/website (sync-storage), <root>/trvgo (sync-trvgo), each a REAL directory (a plain copy, never hard links,
 #     never symlinks), because the tests resolve $app/../website; SITE_ROOT, SITE_APP and TV_APP name them for the steps after;
 #   - MariaDB 10.11 (from ECR Public: Docker Hub's pull limit failed run 49900417000) at 127.0.0.1:3306, user tv / tv, database lv_main,
 #     tv granted all (the tests make their own databases); DB_*, BENCH_DB_*, MYSQL_TEST_DSN/USER set; TV_DB_CONTAINER names it for a
@@ -73,7 +73,7 @@ runs:
         rm -rf "$ROOT"; mkdir -p "$ROOT"
         for p in sync-app:app sync-storage:website sync-trvgo:trvgo; do
           src="$MIRROR/${p%%:*}"; dst="$ROOT/${p##*:}"
-          if [ -d "$src" ]; then cp -al "$src" "$dst" 2>/dev/null || cp -a "$src" "$dst"; fi
+          if [ -d "$src" ]; then cp -a "$src" "$dst"; fi   # a copy, never hard links: a test that writes in place must not change the mirror (R10; send.py mirror_in_place, #1136 r12)
         done
         [ -f "$ROOT/app/lib/Database.php" ] || echo "::warning::$ROOT/app has no lib/Database.php: the mirror's sync-app wasn't checked out whole"
         abs=$(cd "$ROOT" && pwd)

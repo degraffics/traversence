@@ -24,6 +24,7 @@ jobs:
       # #2377 (move 20815): the one test setup (the live mirror as site/app and site/website, MariaDB, Chromium), so a task that runs a
       # Done-when's tests runs them here (task #191 on ticket 2 couldn't: support move 249)
       - uses: ./.github/actions/site-test-setup
+        timeout-minutes: 14   # a hung download fails fast, never the job's 20 minutes held (#428, R38; CTO, #2377 round 1)
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
       - name: Git identity for the call's record

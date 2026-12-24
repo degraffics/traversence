@@ -9,6 +9,8 @@ job runs the site's tests without it:
     (anthropics/claude-code-action) that may be asked to run one;
   - and it has no step `uses: ./.github/actions/site-test-setup` with the mirror on (mirror: 'false' is a read-only job's Chromium alone).
 A job that runs a session but never a test says so in a comment inside the job: `# site-tests: none (<why>)`; the reason is required.
+A job whose tools/*-tests read only this repo says `# site-tests: repo-only (<why>)` (it excuses nothing else: not send.py, donewhen.py, a session).
+The setup's mirror is on only when `mirror:` is left out or is the literal 'true'.
   python3 tools/page-audit/workflow_setup.py [workflow files…]     (default: .github/workflows/*.yml; exit 1 on a miss)
 """
 import glob
@@ -19,13 +21,15 @@ import sys
 DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SETUP = './.github/actions/site-test-setup'
 RUNS_TESTS = [
-    (re.compile(r'\btools/[\w-]+-tests/'), 'it runs a tools/*-tests file'),
+    (re.compile(r'\btools/[\w-]+-tests\b'), 'it runs a tools/*-tests file'),   # a folder too (rules-registry.yml: pytest -q tools/rules-tests; CTO, #2377 round 1)
     (re.compile(r'\bdonewhen\.py\s+tests\b'), 'it runs donewhen.py tests (a Done-when\'s named tests)'),
     (re.compile(r'\bsupport_verify\.py\s+ticket\b'), 'it runs support_verify.py ticket (a ticket\'s named tests)'),
     (re.compile(r'\bsend\.py\b'), 'it runs send.py (its checks run the release\'s tests)'),
     (re.compile(r'\banthropics/claude-code-action\b'), 'it runs a Claude session, which may be asked to run a test'),
 ]
 EXEMPT = re.compile(r'#\s*site-tests:\s*none\s*\(([^)]{8,})\)')
+# a job whose tools/*-tests read only this repo (never the site, its mirror or a database) says so: `# site-tests: repo-only (<why>)`
+REPO_ONLY = re.compile(r'#\s*site-tests:\s*repo-only\s*\(([^)]{8,})\)')
 
 
 def jobs(text):
@@ -64,7 +68,8 @@ def has_setup(job):
             for k in body[i + 1:]:
                 if k.strip() and (len(k) - len(k.lstrip(' '))) < ind or re.match(r'^\s*-\s', k):
                     break
-                if re.match(r"^\s*mirror:\s*['\"]?false['\"]?\s*$", k):
+                mm = re.match(r"^\s*mirror:\s*(.*?)\s*$", k)
+                if mm and mm.group(1).strip('\'"') != 'true':   # only a literal 'true' is on: false, or an expression (${{ … }}), is not (CTO, #2377 round 1)
                     mirror_off = True
             return True, not mirror_off
     return False, False
@@ -82,6 +87,8 @@ def check_text(name, text):
             continue
         ex = EXEMPT.search(body)
         if ex and not any(w.startswith('it runs a tools/') or 'donewhen' in w or 'support_verify' in w or 'send.py' in w for w in why):
+            continue
+        if REPO_ONLY.search(body) and all(w.startswith('it runs a tools/') for w in why):
             continue
         out.append('%s job %s (line %d): %s, but %s' % (name, job, ln, '; '.join(why),
                    'its setup has the mirror off (mirror: \'false\')' if uses else 'it does not use %s (the live mirror as <root>/app and <root>/website, MariaDB, Chromium)%s' % (

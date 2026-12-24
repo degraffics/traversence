@@ -5,7 +5,9 @@
 //  (a) a ticket entering Verifying with a Done-when: no playbook verify task, and this round's Verify by code is sent at once (once);
 //  (b) a ticket entering Verifying with no Done-when keeps the playbook's verify task (code has nothing to read);
 //  (c) the clock's catch-up (SupportQueue::deriveAll) sends the round's Verify for a Verifying ticket whose entry event was missed, once;
-//  (d) a Verify that can't start runs once more from the catch-up, then never again (the stop rule; nextVerify's one question stands).
+//  (d) a Verify that can't start runs once more from the catch-up, then stops with ONE question to the Project Manager and an alarm, said once;
+//  (e) the Reply step that waits on the skipped verify step still loads in Verifying, and the ticket reaches Resolved only by Verify by code's
+//      Go with a delivered reply (verify_pass refuses without one: never a dead end).
 //   MYSQL_TEST_DSN=… php tools/support-step5-tests/no_session_verify.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -34,8 +36,7 @@ $mk = function (string $subj, ?string $dw) use ($pdo, $S) {
     $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'done', call_id = '' WHERE ticket_id = $id");
     $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Package, release and byte check', 'release', 'Release & QA Engineering Lead', 'Done', UTC_TIMESTAMP(), 'release #837 live, byte-checked')")->execute([$id]);
     $pdo->prepare("UPDATE support_tickets SET status = 'Resolving', done_when = ? WHERE id = ?")->execute([$dw, $id]);
-    $S::line($pdo, $id, 'reply', 'Customer Support Specialists', 'Thanks: it is built and live.', '', '', '', 1, 'pulse');
-    return $id;
+    return $id;   // no reply yet: the playbook's Reply step (request.v2, after request.v1) must still load in Verifying (ADR manager, #2377 round 1)
 };
 $toVerifying = function (int $id) use ($pdo, $S) { try { $S::apply($pdo, $id, 'all_tasks_done', ['reason' => 'Every task is done'], 'the system (test)'); } catch (RuntimeException $x) { return $x->getMessage(); } return ''; };
 $DW = "/admin/config/directupload · #du-ticket shows the ticket number as text (tools/x/page.php: the ticket number is text)\n#du-claims row shows tag bad (tools/x/page.mjs: tag bad)";
@@ -51,6 +52,18 @@ try {
     $R::nextSteps($pdo); $S::deriveAll($pdo); $S::verifyOnEntry($pdo, $a);
     $ok('(a) the catch-up and a second look send no second Verify while it is under way', $verifies($a) === 1);
     $ok('(a) codeVerifies: true with items, false with none', $S::codeVerifies($pdo, $S::ticket($pdo, $a)) && !$S::codeVerifies($pdo, ['id' => 0, 'done_when' => ''] + $S::ticket($pdo, $a)));
+
+    // ---- (e) the Reply step still loads, and Resolved needs Verify by code's Go and a delivered reply --------------------------------
+    $reply = array_values(array_filter($pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $a")->fetchAll(PDO::FETCH_ASSOC), fn ($k) => (string) $k['action'] === 'reply'));
+    $ok('(e) the playbook\'s Reply task (it waits on the skipped verify step) is loaded in Verifying', count($reply) === 1 && (string) $reply[0]['task'] === 'Delivered reply to the requester', $reply);
+    $items = [['item' => 'Done-when item 1', 'go' => true, 'evidence' => 'PASS the ticket number is text'], ['item' => 'Done-when item 2', 'go' => true, 'evidence' => 'PASS tag bad']];
+    $refused = ''; try { $S::apply($pdo, $a, 'verify_pass', ['items' => $items, 'reason' => 'Verify by code: every item Go'], 'Verify by code (call sv-test)'); } catch (RuntimeException $x) { $refused = $x->getMessage(); }
+    $ok('(e) without a delivered reply, Verify by code\'s Go is refused with its way forward, and the ticket stays in Verifying', strpos($refused, 'A reply must be delivered first') === 0 && (string) $S::ticket($pdo, $a)['status'] === 'Verifying', [$refused, $S::ticket($pdo, $a)['status']]);
+    $ok('(e) phaseWhy names Verify by code as what moves it', strpos($S::phaseWhy($pdo, $S::ticket($pdo, $a)), 'Verify by code moves it') === 0);
+    $S::line($pdo, $a, 'reply', 'Customer Support Specialists', 'Thanks: it is built and live.', '', '', '', 1, 'pulse');
+    $pdo->prepare("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'reply delivered' WHERE id = ?")->execute([(int) $reply[0]['id']]);
+    $refused = ''; try { $S::apply($pdo, $a, 'verify_pass', ['items' => $items, 'reason' => 'Verify by code: every item Go'], 'Verify by code (call sv-test)'); } catch (RuntimeException $x) { $refused = $x->getMessage(); }
+    $ok('(e) with the reply delivered, Verify by code\'s Go moves it to Resolved', $refused === '' && (string) $S::ticket($pdo, $a)['status'] === 'Resolved', [$refused, $S::ticket($pdo, $a)['status']]);
 
     // ---- (b) nothing for code to read: the playbook's verify task stays ---------------------------------------------------------------
     $b = $mk('Nothing to read', null); $sent = [];
@@ -72,6 +85,10 @@ try {
     $all = $lines($d, 'Verify could not start (call sv-%');
     $ok('(d) a Verify that can\'t start at entry is said on the thread, runs once more from the catch-up, then stops', $first === 1 && $all === 1 + SupportRun::RETRIES, [$first, $all]);
     $ok('(d) and still no session verify task is made in its place', $sessionVerify($d) === []);
+    $q = $lines($d, 'Question to the Project Manager: Verify by code could not start%');
+    $S::deriveAll($pdo, 'the clock');
+    $ok('(d) it stops with one question to the Project Manager, said once, and its alarm on the Control board', $q === 1 && $lines($d, 'Question to the Project Manager: Verify by code could not start%') === 1
+        && (int) $pdo->query("SELECT COUNT(*) FROM control_alarms WHERE akey = 'support:verify:$d'")->fetchColumn() >= 1, [$q, $pdo->query("SELECT akey FROM control_alarms")->fetchAll(PDO::FETCH_COLUMN)]);
     $down = false;
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
