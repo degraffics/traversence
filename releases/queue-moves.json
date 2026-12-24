@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Project Manager (pm-run 50307617003)",
-   "id": 2035,
-   "record": {
-    "kind": "result",
-    "body": "PM run 50307617003 ended (#2035): mode deliver; jobs: read success, triage skipped, triage-batch skipped, review skipped, apply skipped, deliver success, plan success. https://github.com/degraffics/traversence/actions/runs/50307617003",
-    "role": ""
-   },
-   "n": 20316,
-   "at": "2026-12-18T13:48:29Z"
-  },
-  {
    "session": "Project Manager (pm-run 50308558014)",
    "id": 2035,
    "record": {
@@ -4488,7 +4477,23 @@
    },
    "n": 20715,
    "at": "2026-12-24T14:04:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Playbook: replace 'the standing Design reviewer session' with the design gate's panel (DesignGate::ROLES), the PM's system approval and a high-risk area's Tier 4 sign-off",
+    "why": "Jason, 2026-12-24: ticket the playbook fix. handoffs/builder-playbook.md \u00a7R7 ('Design review before Jason sees it', 2026-11-23) still names one standing Design reviewer; DesignGate (Jason 2026-12-03, decisions/0180's note) replaced it with a panel. Following the old line, #2372's cart mockups reached Jason with only UI/UX review recorded (moves 20681-20694).",
+    "source": "handoffs/builder-playbook.md \u00a7R7; app/lib/DesignGate.php; decisions/0180 note 2026-12-03; decisions/0184 \u00a73 Design row; CLAUDE.md R7",
+    "goal": "Design before build, signed off by the specialists (DesignGate)",
+    "goal_words": "Design before build, signed off by the specialists (DesignGate)",
+    "level": "routine",
+    "asked_by": "Jason",
+    "done_when": "1. handoffs/builder-playbook.md \u00a7R7 names the design gate's panel (UI/UX designer makes the mockup; the named specialists pass it; the PM's system approval; Tier 4 for a high-risk territory) and no longer says 'standing Design reviewer session'.\n2. CLAUDE.md R7's 'anything people see goes to the Design reviewer first' reads 'goes through the design gate first (DesignGate)'.\n3. git grep 'standing Design reviewer' finds no rule text outside history."
+   },
+   "n": 20716,
+   "at": "2026-12-24T14:06:22Z"
   }
  ],
- "last_n": 20715
+ "last_n": 20716
 }
