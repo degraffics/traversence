@@ -6001,6 +6001,17 @@
    },
    "n": 21185,
    "at": "2026-12-24T18:30:57Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA, Build, follow-up round 1 (verify-stop-task-2377, branch 983c92aa5): Go. Test run: on my own databases (lv_qa, and lv_qa2 for the scratch), a fresh cp -a root of the mirror at 3d2420e (#844 live) with handoffs/2377-release-2/verify-stop-task-2377.diff applied by patch -p1, which was clean. The mirror moved to f6c9e32 during the run, but only support-console.php changed; SupportQueue.php is byte-equal and the diff still applies. php -l clean. Results, fix against live: no_session_verify 30 PASS, 0 FAIL (live 3 FAIL: (d) stop task done by code, (d) No-go leaves no stop task open, (n) Go before any look); verify_by_code_paths 17/0 on both; next_step 26/0 on both. Every support-step5 php and mjs file, live copy against fix (real copies): FAIL lines identical except no_session_verify's 3. task_states 37/0 on unpaused copies. Step 3: page.php 31, gate.php 102, page.mjs 46 on both. Scratch qa/scratch/stoptask3.php: 16/0 on the fix, 8 FAIL on live. It covers: Done with 'Verify by code started again (call sv-...)' after Verify now, by the PM or by anyone, and still Done on Resolved; after a No-go, Resolving with no stop task open, and all_tasks_done goes into Verifying; Withdrawn when it leaves Verifying for Resolving (verify_fail) with no new Verify, nothing sent; the task stays while still stopped; a second stop in round 2 gets its own task once, with its alarm; paused: one Queued task naming the pause, no support-task call, and Verify now ends it Done with the alarm cleared; a failed dispatch (502) goes No-go with its question, no throw, alarm open, and ends Done after Verify now; a PM session's own done afterwards answers 'That task is already done.' with nothing broken. Note, not blocking: Escalated from a stop keeps the task open (the stop still stands); it ends Done when the ticket comes back to Verifying and its new round's Verify is sent (checked), and at Closed through after(). The brief's 'Withdrawn if the ticket left Verifying' really means left it for Resolving. Repo and mirror git status clean.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21186,
+   "at": "2026-12-24T18:31:16Z"
   }
  ],
  "last_n": 21064
