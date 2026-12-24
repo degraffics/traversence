@@ -8,6 +8,7 @@ $app = rtrim($argv[1] ?? '', '/'); $root = rtrim($argv[2] ?? dirname(__DIR__, 2)
 if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php r5f.php <site root>/app [<repo root>]\n"); exit(2); }
 $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $info = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . ($c || $info === null ? '' : ' ' . json_encode($info)) . "\n"; if (!$c) $fails++; };
+require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php'; SupportQueue::$follow = false;   // r5t: this test is SupportRun's one task at a time; r5t.php tests the status following the work
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);

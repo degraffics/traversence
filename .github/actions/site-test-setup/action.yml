@@ -29,6 +29,9 @@ inputs:
   mirror-sparse:
     description: Optional sparse-checkout paths for the mirror (one a line, non-cone); empty = the whole mirror
     default: ''
+  mirror-fetch-depth:
+    description: The mirror's history depth (0 = all); send.py's stale-base check reads its recent syncs (#2383, CTO M4)
+    default: '1'
   root:
     description: The site root the mirror is laid out as (<root>/app, <root>/website, <root>/trvgo)
     default: site
@@ -52,6 +55,7 @@ runs:
         token: ${{ inputs.mirror-token }}
         path: ${{ inputs.mirror-path }}
         persist-credentials: false   # read once; never left in its .git for a named test to find (#2067 r2h)
+        fetch-depth: ${{ inputs.mirror-fetch-depth }}
         sparse-checkout-cone-mode: false
         sparse-checkout: ${{ inputs.mirror-sparse }}
     - name: The live mirror
@@ -62,6 +66,7 @@ runs:
         token: ${{ inputs.mirror-token }}
         path: ${{ inputs.mirror-path }}
         persist-credentials: false
+        fetch-depth: ${{ inputs.mirror-fetch-depth }}
     - name: The mirror laid out as a site root (real directories)
       if: inputs.mirror == 'true'
       shell: bash

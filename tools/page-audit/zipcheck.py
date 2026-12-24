@@ -347,6 +347,8 @@ def main():
     ap.add_argument('--allow-pending', default='', help='other pending zips (by name) already built on, comma-separated')
     ap.add_argument('--session', default='', help='the sending session (default: this one); its own claims never block it')
     ap.add_argument('--callers-checked', default='', help='functions whose changed arguments were checked against every live caller')
+    ap.add_argument('--no-service-defs', action='store_true', help='#2383: skip the service-defs php check (it runs the zip\'s code); release-send '
+                    'counts a zip touching those files as high-risk instead')
     ap.add_argument('--base', default='', help='the sync this zip was built on (default: its delivery record\'s built_on)')
     a = ap.parse_args()
     docs = os.path.abspath(a.docs)
@@ -415,7 +417,7 @@ def main():
             moved = [(n, nm, have[nm]) for n, nm in dropped if any(o != n for o in have.get(nm, []))]
             dropped = [(n, nm) for n, nm in dropped if not any(o != n for o in have.get(nm, []))]
         with zipfile.ZipFile(a.zip) as z:
-            defs_bad = service_defs_check(docs, os.path.join(over, BACK['app']), z.namelist())
+            defs_bad = '' if a.no_service_defs else service_defs_check(docs, os.path.join(over, BACK['app']), z.namelist())
             faq_bad = faq_in_one_file(z, a.mirror)
         session = checkout.my_session(a.session)
         try:
