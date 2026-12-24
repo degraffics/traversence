@@ -5,17 +5,6 @@
    "id": 2263,
    "record": {
     "kind": "decision",
-    "body": "Jason, 2026-12-18 ~19:15 UTC, on 'a role with no runner escalates to the senior CEO, who runs it as a session': 'No you fix the cause not offset by spending usage.' His direction is the ruling (R20); that clause of move 20482 is replaced. r5f's map lists every role named on a support task with its runner (code, batch or session task via TaskCall). A missing runner is fixed in r5f, by building it or by routing the task to a role that has one. If one can't fit, the task shows 'No-go: no runner for <role> \u00b7 Next: <runner ticket>, owner, time' and that ticket enters through intake. No manual stand-in.",
-    "role": "ceo"
-   },
-   "n": 20484,
-   "at": "2026-12-18T19:11:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
     "body": "Senior CEO, 19:15 UTC, r5f map review: Go with one correction. Clock (Tier IV; Prior Ruling Check: 0184 \u00a72 times allowed, 0183 \u00a74.5 capacity wait, 0184 \u00a78 note of ~19:10 (tasks run by agents)): an imported ticket's clock starts when its first task's runner has run (support_tickets.capacity_wait: Delayed, not a failure); 00002 stays Escalated with a thread note. Font: the next smaller value in the console's own scale (the brand docs name typefaces, not a size scale: that gap is noted). Correction per move 20484: no 'escalate to the senior CEO' fallback; every role on a support task gets a runner, otherwise No-go with a runner ticket opened through intake.",
     "role": "ceo"
    },
@@ -4628,7 +4617,18 @@
    "ask": "Decision (nothing changes on the site yet). Open in Jason's 2-minute window (move 20865): how much time 'More time' adds, and how often. Suggested: each tap adds 2 minutes, up to 2 taps, so a checkout runs at most 6 minutes. The system extends once by itself (also 2 minutes) only while the registrar is still answering. After that the hold is voided and nothing is charged. This keeps a hold short and plain, and well inside a card hold's life. It also gives a slow registrar a fair chance. This replaces the 12 h/24 h question in move 20867.",
    "n": 20883,
    "at": "2026-12-24T15:23:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (the hold's catalog list, Jason's 20880; confirming the CFO's 20881 against the decisions and the live catalog code, traverse-3way-sync main 815e33c): by the ADR manager.\nConfirmed, qualify (a delivery step that can fail, with a confirm check that reads the result):\n(1) Domains, purchase and renewal: confirmed. 0169 \u00a71a (Domain Purchase and Domain Renewal products, registered through Name.com); Jason 20755, 20768; AccountDomains.\n(2) Storage packs storage_25, 50, 100, 250, 1tb and 5tb: confirmed. Billing::ADDONS (GB per pack), Billing::addAddon; 0108; Jason 20880 names storage.\n(3) Plans: confirmed. Billing::PLANS: basic, core, strategic, cornerstone, personal_plus, personal_pro, qr_plan. The step that can fail: Billing::syncTier (entities.plan_tier, SupportAccess::sync, which grants White Glove access on Strategic and Cornerstone, 0117) and ShortCodes::paidPlan for the QR plan (Billing.php ~260). Each catches its failure to error_log only (Billing.php ~260, ~611-612), so today the money is taken and the delivery can silently fail.\n(4) AI credits ai_50: confirmed. Billing::ADDONS (50 credits a month).\n(5) A month of Pro: confirmed. OneOffs::KINDS pro_month; Billing::oneMonth; 0154 'Built: one cart'.\n(6) Keep in 4K: confirmed. OneOffs::KINDS keep_4k; MemberPosts::keep/keepMedia; 0154 (keep_hd = 1 after the charge).\n(7) GO Codes: confirmed. QrIssue issue and the trvgo.us address; 0096. Note: 0098 line 334 says 'nothing can stop the order being marked paid (a failure is noted for the team)'. Holding GO Codes changes that rule: Suggest a change to 0098 (Tier 4, CFO), citing 20880.\n(8) Shop apps and partner add-ons, once built: confirmed as the rule. 0155 \u00a71 step 2 (when paid, the site calls the company's API to create or enable it), 0169's lifecycle. Not in the live catalog yet.\nCorrections and additions:\n(a) The Maps add-on is two lines, not one. Billing::ADDONS maps_location is $50 a month per location (qty = locations; ADDON_PLANS basic and up), plus ADDON_SETUP $125 once. commercial.md \u00a72 line 178 makes the setup team work (profile audit, data verification, category engineering, coordinate locking), and 0035 makes it a Service. Both lines are delivered by our team, so both stay out of the hold, as (9)-(11) are. The monthly line is still written to the subscription row at once, like a pack.\n(b) Business email, text and push packs (0154 \u00a76, commercial.md \u00a72) aren't in Billing::ADDONS. They qualify once built, under the pack rule (2).\n(c) Renewals: Jason's 20768 holds domain renewals only. Open: whether plan and pack renewals (Billing::renew, off-session, failures to error_log ~600) are held too. Suggestion: they're charged as today, because a renewal's delivery is the period's row written in the same step; a failed renewal keeps 0108's retries after 3 and 7 days (Terms 'Declined payments').\nOut of the hold: (9) the Maps setup, with (a); (10) printed and made-to-order products: 0098 invoices them when the proof is approved, and the Terms #fix-credit-refund say they're final once approved; (11) services such as White Glove work, design and video: 0154 \u00a73 and \u00a76, 0035 Services, human work over days. Each is charged on its existing terms (0178: fix, credit, then refund), never held. These are confirmed as the CFO's suggestion.\nFor Jason (20880 asks that the list be brought to him, through the Cart/Shop session): items (1)-(8), out (9)-(11) with (a), and open (c). Nothing changes on the site.",
+    "role": "adr-manager"
+   },
+   "n": 20884,
+   "at": "2026-12-24T15:23:50Z"
   }
  ],
- "last_n": 20883
+ "last_n": 20884
 }
