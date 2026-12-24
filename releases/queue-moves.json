@@ -5824,6 +5824,22 @@
    },
    "n": 21170,
    "at": "2026-12-24T18:19:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:records",
+    "what": "A release going Live re-derives the support tickets waiting on it at once, so their next step (Verify) starts on the event, not at the clock's next deriveAll",
+    "why": "2026-12-24: after #843 and #844 went live (17:52, 18:04 UTC), ticket TRV-20261218-00002's Verify did not start; it starts only at its next load, a task event, or the clock's deriveAll (R38: events, not timers).",
+    "source": "#2377 builder's report 18:18 UTC; app/lib/SupportRun.php nextSteps, AuditClock::deriveAll; ReleaseWatch Live event; CLAUDE.md R38",
+    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
+    "level": "routine",
+    "asked_by": "session manager (machinery, move 20950)",
+    "done_when": "1. A release's Live event re-derives every open support ticket whose blocker or next step names that release or its Work ticket, at once.\n2. Ticket 2's Verify dispatch follows a test release's Live within one ping.\n3. Tests."
+   },
+   "n": 21171,
+   "at": "2026-12-24T18:20:37Z"
   }
  ],
  "last_n": 21064
