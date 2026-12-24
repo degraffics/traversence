@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Jason 2026-12-23 'check where we are': nothing had moved since 19 Dec ~13:00 UTC. Cause: tasks 43-47 and 64 were sent to sessions on 19 Dec, their runs recorded no result, they stayed Working, and nothing retried them (reclaim covered only Diagnosing tasks); with no Open task the sweep sent nothing, so the Batch lane never ran either. Release #829 (lost-calls-2263, PR #2811) live 02:28 UTC, byte-checked: a call with no result in 90 minutes is sent again, twice at most, then to the Project Manager. At 02:30 UTC all six were sent again; by 02:32 tasks 43, 45, 46, 47 recorded their plans (support moves on main), 64 committed its plan, 44 pending. The plan pool reads 'answers again' (run 51228637157).",
-    "role": "Senior CEO"
-   },
-   "n": 20629,
-   "at": "2026-12-23T02:35:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2335,
    "record": {
     "kind": "decision",
@@ -4627,7 +4616,19 @@
    },
    "n": 21028,
    "at": "2026-12-24T16:38:38Z"
+  },
+  {
+   "session": "Staff Views advocate (A12) (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "The waiting row doesn't say who answers or where the question is (R23, R26): name the ADR manager and point to the question in the thread; label the second ADR row 'mockup review (Design)' so staff can tell it from the Planning check."
+   },
+   "n": 21029,
+   "at": "2026-12-24T16:38:40Z"
   }
  ],
- "last_n": 21028
+ "last_n": 21029
 }
