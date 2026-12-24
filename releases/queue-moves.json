@@ -3,28 +3,6 @@
   {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-1280.png design/2372-cart/cart-390.png design/2372-cart/checkout-1280.png design/2372-cart/checkout-390.png design/2372-cart/cart-mockup.html",
-    "note": "Cart and checkout states. Item 1: Delete with Undo, Save for later, Share, qty for packs (the gate bubble goes). Item 2: rail narrowed to icons on the cart and Shop. Item 3: one list, Subtotal panel with one Proceed to checkout, sticky bar at 390. For the Design reviewer and Jason."
-   },
-   "n": 20678,
-   "at": "2026-12-24T13:23:51Z"
-  },
-  {
-   "session": "session_01CXLi5kShCAgKEdFPe6rsYU",
-   "id": 2263,
-   "record": {
-    "kind": "result",
-    "body": "Test Founder release (test-founder-2263.zip) built and tested, NOT sent: this session's permission check refused send.py (it gives a test login Founder-level reads and has the site write the CHECK_ACCOUNTS secret), so a person must allow that step. Tests: guards.php 38/38, secret.php 18/18, live_read_founder.mjs 8/8, test_support_verify_ticket.py 18/18, map_check Go. Docs side, map and zip committed locally on claude/test-founder-2263 (031bbe4), not pushed, not in main. Claims held for test-founder-2263.zip. CHECK_ACCOUNTS write not tried live: GITHUB_DOCS_TOKEN needs 'Secrets: Read and write' on degraffics/traversence (https://github.com/settings/personal-access-tokens). Session manager told (BLOCKED).",
-    "role": "builder"
-   },
-   "n": 20679,
-   "at": "2026-12-24T13:23:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
    "record": {
     "kind": "result",
     "body": "Mockup round 2 (Jason's rejection 13:2x UTC: 'Who's paying' wording, no x close / edit cart in checkout): fixed. Design review round 1 by an independent reviewer: changes (one-page checkout ending Place order, renewals disclosed, qty minus, unit count, standard wording, contrast, guest state) all applied in design/2372-cart/cart-mockup.html (working copy on branch claude/2372-cart-mockups-r2, not yet in main). Round 2 review pending. Process gap: the standing Design reviewer session (session_01CXLi5iFFo2GAJHGaCpbpQK) has been archived since 2026-12-03 and nothing replaced it; the first mockup reached Jason unreviewed.",
@@ -6359,7 +6337,18 @@
    },
    "n": 21229,
    "at": "2026-12-24T19:21:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
+   "id": 2383,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r9 (CTO): No-go. Commit 07813c2. Tests: release_send_test 25 OK, gates_test 18 OK, test_db_config_test 7 OK, pytest 71 passed. MET: (1) land takes pick's handover zip (immutable artifact), sha-checks it, re-reads gates, overlays tests/map as data, then runs main's send.py --door-only: package_gate, map, failure, guard's static checks (named tests skipped send.py:237), pipeline_check skipped (send.py:434), take_claims and zipcheck --no-service-defs and deliveries.py with main's code, copy to inbox; only the marker comes from the send job; SERVICE_DEFS zips high-risk with zipcheck's exact condition (release_send.py:153). Claims: commit_to_main uses its own index, so overlaid tests never reach main; the builder's own claims and own stem are exempt in zipcheck. (3) gates() needs a session_ or pm-run id for planning/build/tier4 (release_send.py:203); PMRUN matches pm-run.yml's QUEUE_AS; queue.py who() refuses another session_ id (queue.py:140). MUST FIX: M1 territories() under-matches on TERRITORIES' real shape (read from handoffs/team-wave-4/build/app/lib/TeamRunner.php, same in all 32 copies): the quote regex at release_send.py:121 reads comments, and the apostrophes in the comments (0179's, 0066's) flip quote parity, so 42 strings come back and the whole nations and privacy territories (Landmarks, Nations, HeldNames, Auth, StepUpAuth, /api/auth/, app/storage/, /privacy.php) are lost. Strip // and /* */ comments (or tokenize PHP strings) before extracting, and fail closed: if the constant is missing or any of money/data/address/nations/privacy is absent, treat the zip as high-risk (release_send.py:112,115 return [] today, which fails open in land). M2 in_territory (release_send.py:131) misses web-root directory and admin-route entries: /user/domains/ and /api/auth/ never match website/user/domains/x.php or website/api/auth/login.php, and /admin/backoffice/orders, /admin/config/dbupdates and /admin/config/testaccounts never match their app/admin files. Map a leading-slash entry to website/ (and trvgo/) by prefix, and match admin routes against app/admin/ by prefix. Add a test using the real constant. M3 new loop: pick (release_send.py:359) judges risk without territories, and land (512-517) refuses a territory zip with no Tier 4 in an unkeyed record, so every 15-minute run picks it again, runs the 40-minute send job and writes another result. Key land's gate refusal with refusal_key(head), or have pick read the mirror's TeamRunner.php so it waits. SHOULD (Tier 4 residual, not blocking): queue.py who() could refuse a pm-run id when CLAUDE_CODE_REMOTE_SESSION_ID is set (a session is never a pm-run); today --as Project Manager (pm-run 1234567) passes ident(). Then Go.",
+    "role": "cto"
+   },
+   "n": 21230,
+   "at": "2026-12-24T19:25:30Z"
   }
  ],
- "last_n": 21226
+ "last_n": 21230
 }
