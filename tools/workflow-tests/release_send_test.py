@@ -272,6 +272,10 @@ class CmdLand(unittest.TestCase):
                 def __init__(self, repo):
                     pass
             @staticmethod
+            def pushed_tip(*a, **k):   # a tip someone else pushed: never to be keyed (CTO r6 should-fix)
+                return 'c' * 40
+
+            @staticmethod
             def land(z, gh, cwd=None, expect='', pr_number=0, on_push=None):
                 test.calls.append(('land', expect, pr_number))
                 if rebuilt:

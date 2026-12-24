@@ -488,7 +488,7 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     # skips it until a new push, or until the 6-hour trim of the queue file lets it be tried once more
     record(h['ticket'], 'release' if landed else 'result', '%s: PR #%d %s.zip (sha256 %s): %s%s%s' % (
         'Sent and merged by code (release-send)' if landed else refusal_key(mine[-1], line) + ': sent, not merged', h['pr'], h['stem'], h['zsha'],
-        line, (', run ' + run) if run else '', '.' if landed else '. Next: a new push to the branch is tried at once; this head is tried again after 6 hours.'), cwd)
+        line, (', run ' + run) if run else '', '.' if landed else '. Next: a new push to the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run; this head is tried again after 6 hours.'), cwd)
     print(line)
     return 0 if landed else 1
 
