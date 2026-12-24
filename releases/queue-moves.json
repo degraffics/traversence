@@ -6580,6 +6580,17 @@
    },
    "n": 21257,
    "at": "2026-12-24T19:40:28Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
+   "id": 2385,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build (code), round 2: Go. Re-reviewed only my two changes of move 21255, at 8eb450431. (1) SupportQueue.php:896 (tick) and the working() docblock (:1626) now cite the 0184 \u00a72 note, Tier IV ruling move 21247, with no 'pending' left. (2) The working() hold now sits after the last-activity check (:894) and the Escalated-at-Critical skip (:895), right before apply(time_exceeded) (:897), so 'held' lists only tickets the clock would otherwise raise. php -l is clean. The diff's code lines equal site-new minus site-base (same md5), and site-base equals the live mirror e9109d1. release.json's live note on Scheduler::sync is there. My reruns on lv_cto: live_rederive 46/0 with and without the live pause file (scenario (a): one Live ping sends the waiting ticket's Verify once), r5t 59/0, task_states 37/0, no_dead_ends 22/0, lost_calls 4/0, r5 45/0 (without the pause file). Everything else stands as recorded in move 21255. Next: Release & QA.",
+    "role": "CTO"
+   },
+   "n": 21258,
+   "at": "2026-12-24T19:40:44Z"
   }
  ],
  "last_n": 21253
