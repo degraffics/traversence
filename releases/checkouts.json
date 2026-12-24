@@ -587,6 +587,109 @@
    "expires": "2026-12-24T18:23:22Z",
    "release": "next-step-2263.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportIntake.php",
+   "functions": [
+    "decide",
+    "receive",
+    "takeDoneWhen"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kzMCLnwJ34QqnHrwU",
+   "why": "#2374 \u00b7 #2374 the session door and the system door",
+   "since": "2026-12-24T14:34:38Z",
+   "expires": "2026-12-24T18:34:38Z",
+   "release": "session-door-2374.zip",
+   "callers": {
+    "receive": [
+     "app/lib/Database.php",
+     "app/lib/ReleaseJob.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/SupportRun.php",
+     "app/lib/TestAccounts.php",
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "ensureTaskColumns"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kzMCLnwJ34QqnHrwU",
+   "why": "#2374 \u00b7 #2374 the session door and the system door",
+   "since": "2026-12-24T14:34:38Z",
+   "expires": "2026-12-24T18:34:38Z",
+   "release": "session-door-2374.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "fromGit"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kzMCLnwJ34QqnHrwU",
+   "why": "#2374 \u00b7 #2374 the session door and the system door",
+   "since": "2026-12-24T14:34:38Z",
+   "expires": "2026-12-24T18:34:38Z",
+   "release": "session-door-2374.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "add",
+    "fromGit"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kzMCLnwJ34QqnHrwU",
+   "why": "#2374 \u00b7 #2374 the session door and the system door",
+   "since": "2026-12-24T14:34:38Z",
+   "expires": "2026-12-24T18:34:38Z",
+   "release": "session-door-2374.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "add": [
+     "app/lib/ChainTest.php",
+     "app/lib/ControlSensor.php",
+     "app/lib/Corrections.php",
+     "app/lib/Dispatcher.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/MarketCheckout.php",
+     "app/lib/PmCommand.php",
+     "app/lib/Preflight.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/SiteHealth.php",
+     "app/lib/SystemTickets.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php",
+     "app/lib/TeamVet.php",
+     "app/lib/TicketGuard.php",
+     "app/lib/TicketIntake.php"
+    ]
+   }
+  },
+  {
+   "path": "app/data/support-intake-map.json",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kzMCLnwJ34QqnHrwU",
+   "why": "#2374 \u00b7 #2374 the session door and the system door",
+   "since": "2026-12-24T14:34:38Z",
+   "expires": "2026-12-24T18:34:38Z",
+   "release": "session-door-2374.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
