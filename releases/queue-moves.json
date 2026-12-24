@@ -5802,6 +5802,17 @@
    "note": "PM (session manager): fix forward, no rollback. Release & QA No-go (21167) on #844's late change: the 'Verify by code stopped' PM task is never closed when a Verify restarts; rare (only after a stop) and with a manual way past, so a roll-back would remove the shared setup ticket 2 needs. r2 on this ticket: code closes the stop task when a Verify is sent after the stop's question, or when the ticke",
    "n": 21168,
    "at": "2026-12-24T18:16:03Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA No-go (21167) after #844 went live: nothing closed the 'Verify by code stopped' task. Fixing forward. Follow-up release verify-stop-task-2377 on branch claude/verify-stop-task-2377 (dd82f540c): SupportQueue::endStopTasks closes it by code (Done with the call once a Verify starts after the stop's question; Withdrawn if the ticket leaves Verifying); the alarm is raised before the task, which has its own try. no_session_verify 28/28 (2 new checks fail on #844 live); verify_by_code_paths 17; next_step 26; step3 31/102/46; no new FAIL lines. CTO and Release & QA reviews running.",
+    "role": "builder"
+   },
+   "n": 21169,
+   "at": "2026-12-24T18:17:41Z"
   }
  ],
  "last_n": 21064
