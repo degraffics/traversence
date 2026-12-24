@@ -108,6 +108,7 @@ sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. E
 - N3: a named test nobody added, a map file that isn't there, and each unusual item id keep their code and never read "not classified"; an uncheckable field is left out alone.
 - Forged, oversized, nested and non-JSON markers; a forged session, release, path or identifier.
 - One unclassified refusal opens one ticket; the next of its kind opens none, whatever stage that ticket is at.
+- The release check must be able to run it: `donewhen.run_tests` calls a test as `python3 <test> <root>/app`, and a plain `unittest.main()` reads that folder as a test's name and fails with nothing tested (reproduced 2026-12-24). So the suite starts with `unittest.main(argv=sys.argv[:1])`, prints a PASS or FAIL line for each Done-when clause (support_verify.py's evidence), finishes inside the 120 seconds, and is run once through the real `donewhen.run_tests` before the Build gate, its result on the ticket.
 - Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land.
 
 Done when (A7, F5): three clauses, each "refusal_reasons_test passes", keeping move 21408's meaning for refusals by send.py or the zip check. Codes with no path, because no single file is the cause: stale-mirror,
