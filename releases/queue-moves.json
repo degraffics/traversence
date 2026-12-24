@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5gpR32zQxpve7NVHFp)",
-   "id": 2285,
-   "record": {
-    "kind": "decision",
-    "body": "Builder: release sched-call-pace (PR 2738) restores the 'minute' preset: scheduler_call in PACED+CRITICAL; own run every 10 min and hourly sync put a drifted line back. Cause: unrecorded edit of the cron line; nothing set 15 minutes on purpose (Scheduler::JOBS preset 'minute', decisions/0183 \u00a79; job_setup 'added'). RECORDED NO-GO: its drift alarm is ControlAlarms::raise only, not SupportIntake. Next release, after r5e's 'system' source is live: drift goes through SupportIntake, and every add, change or remove of the scheduler_call line is logged with who and why. The 18:00:01 crash (run 4674, 8 fast jobs 'crash' in 0 s, same second the routine class started) is a stated inference (process start refused at the hour boundary; per-job note unreadable through the rows API); nothing built unless it recurs. Verify reads pending the release going Live.",
-    "role": ""
-   },
-   "n": 20490,
-   "at": "2026-12-18T19:26:12Z"
-  },
-  {
    "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
    "id": 2263,
    "record": {
@@ -4632,7 +4621,19 @@
    },
    "n": 20889,
    "at": "2026-12-24T15:24:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "privacy-guards",
+    "verdict": "pass",
+    "note": "r21: pass; nothing new on the page. Build check: when a hold is voided on #timeout, cancel the registration request at Name.com or delete the domain in its grace period, so a private person's details aren't left on an unpaid registration; Access::can() and WHOIS as before. 0066 n/a."
+   },
+   "n": 20890,
+   "at": "2026-12-24T15:24:30Z"
   }
  ],
- "last_n": 20889
+ "last_n": 20890
 }
