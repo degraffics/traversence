@@ -133,7 +133,8 @@ WIDTHS = (1280, 390)
 
 
 def ticket_items(raw):
-    """Pure: the site's items ([{text, pages}] or bare strings) as [{'n', 'text', 'pages'}]; at most 20. A page keeps its query (#2263 B3)."""
+    """Pure: the site's items ([{text, pages}] or bare strings) as [{'n', 'text', 'pages'}], every one whole: the site sends at most 20 of at
+    most 1,000 characters and refuses a Done-when over that (SupportRun::doneWhenProblem), so nothing is cut here (#21221). A page keeps its query (#2263 B3)."""
     try:
         d = json.loads(raw or '[]')
     except ValueError:
@@ -144,8 +145,8 @@ def ticket_items(raw):
         if not isinstance(t, str) or not t.strip():
             continue
         pg = [p for p in ((x.get('pages') if isinstance(x, dict) else None) or []) if isinstance(p, str) and re.match(r'^/admin/[\w/-]+(?:\?[\w=&%.,<>+-]*)?$', p)]
-        out.append({'n': len(out) + 1, 'text': t.strip()[:1000], 'pages': pg[:4]})
-    return out[:20]
+        out.append({'n': len(out) + 1, 'text': t.strip(), 'pages': pg[:4]})
+    return out
 
 
 # ---- #2263 B3: an item's named checks, each read in the item's own condition, or Unread with what wasn't read --------------------------
@@ -423,7 +424,7 @@ def merged_dw(items, plans):
                 if w not in e['shows']:
                     e['shows'].append(w)
             e['checks'].extend(p.get('checks') or [])
-    return {'done_when': '\n'.join(i['text'] for i in items)[:2000], 'pages': list(out.values())}
+    return {'done_when': '\n'.join(i['text'] for i in items), 'pages': list(out.values())}   # #21221: whole, so reads() sees every item
 
 
 def _said(c, r):
