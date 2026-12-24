@@ -1,41 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2263,
-   "record": {
-    "kind": "incident",
-    "body": "R0: support task #200 (ticket 2, Answer the escalation, Project Manager) never started: GitHub refused the repository_dispatch with 422 'client_payload is too large' (the packet is sent inline); its one retry will fail the same way. Fix with Work move 20905's ticket: send the packet by reference (task id; the runner fetches it), never inline. Found by the session manager 2026-12-24 ~15:35 UTC; the PM answered #200 by hand (support move 271).",
-    "role": "",
-    "etype": "apply-send-blocked",
-    "eby": "SupportRun dispatch"
-   },
-   "n": 20906,
-   "at": "2026-12-24T15:39:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason (2026-12-24), on the member advocate's proposal (move 20904): instead of emailing silently when the buyer leaves, ask them whether they want us to keep trying, and say we can email them once the order is confirmed. Drawn in round 24 as 'Keep trying and email me', with 'You can close this page. We'll email sam@example.com as soon as your order is confirmed, or if nothing was charged.'",
-    "role": ""
-   },
-   "n": 20907,
-   "at": "2026-12-24T15:40:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/cart-mockup.html r24 (PR 2862): <state>-1280.png, <state>-390.png for 27 states; strip-results-390.png",
-    "note": "Round 24: #resolving from the buyer's side. No timers. The system keeps trying by itself within Jason's limit (2 minutes, up to 4 times, move 20898); the buyer never asks for more time. Text: 'This can take a few minutes. $32.25 is held on Visa \u00b7\u00b74242, not charged. If it doesn't go through, the hold is released and nothing is charged.' Choices: 'Keep trying and email me' ('You can close this page. We'll email sam@example.com as soon as your order is confirmed, or if nothing was charged.'), 'Finish without the domain \u00b7 $16.26', 'Cancel order'. #done drops the timer: 'Usually done in seconds.' The member advocate's proposal (move 20904) with Jason's change."
-   },
-   "n": 20908,
-   "at": "2026-12-24T15:40:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -5078,7 +5043,18 @@
    },
    "n": 21346,
    "at": "2026-12-24T21:38:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "result",
+    "body": "Planning round 4 changes (ADR manager 21345, CTO 21346) built on claude/reply-step-2393 (dd439dacb): SupportQueue::remind sends no reminder to a ticket whose reply failed (one line says so); REPLY_NEXT and FAQ 0060 say only what the 7-day close does ('the thread already says the reply was not delivered'); replyWhy (Respond's title) tells the truth for an address with no account and for neither (r4b.mjs 48/48); the plan's stale Founder line fixed; the 0184 \u00a75 note words suggested for 21337. reply_step.php 52/52; no new failures across the support suites; map_check Go. Claims: SupportQueue::remind,replyWhy. Next: round 5 (CTO, ADR manager).",
+    "role": "builder"
+   },
+   "n": 21347,
+   "at": "2026-12-24T21:41:00Z"
   }
  ],
- "last_n": 21345
+ "last_n": 21347
 }
