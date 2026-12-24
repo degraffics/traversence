@@ -2549,6 +2549,16 @@
    "evidence": "Item 1 is asserted by tools/support-step3-tests/page.php line 35 ('ready: the ticket number is text with a link to the ticket, never an input'): #2305 renders as a link to /admin/config/control?tab=development#wq-2305 with no <input id=du-t>; line 36-38 asserts #du-pre lists the 5 PREREQS, each ok or a named missing (4 ok, 'reason' bad/missing). handoffs/2261-direct-upload-r4.md records page.php 31/31 passing and the PM ruling (2026-12-24 14:48) records the named tests passed in sv-2-261224130351. Limit: I could not re-run page.php or page.mjs here (app/ lives only in traverse-3way-sync, which this session cannot clone: no credential), so the verdict rests on the test's assertion and its recorded pass, not a fresh run; the 390/1280 layout part rests on page.mjs's recorded pass.",
    "actions": [],
    "session": "st-192-261224145343"
+  },
+  {
+   "n": 264,
+   "task": 191,
+   "ticket": 2,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not verified. The code under test is not in this repo: it lives in degraffics/traverse-3way-sync (sync-app/, sync-storage/). Without it, page.php and gate.php stop at their usage line (they need <site root>/app), and page.mjs fails on a missing 'playwright' module. The only runnable check was tools/support-step3-tests/test_package_gate.py: 15 tests, OK. That covers part of the package gate (Done-when 4) and no other item. Items 1-3, the rest of 4, 5 and the 1280/390 and Test Executive checks have no verdict. Needs: add_repo degraffics/traverse-3way-sync (R1, standing OK), run 'php page.php <mirror>/sync-app' and 'php gate.php <mirror>/sync-app', plus page.mjs in an environment with playwright, then re-run this verify.",
+   "actions": [],
+   "session": "st-191-261224145339"
   }
  ]
 }
