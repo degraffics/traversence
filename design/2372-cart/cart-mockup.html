@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: the cart (#2372)</title>
+<!-- Mockup for Work-queue #2372 (Jason, 2026-12-24). Not site code. Tokens: brand.md §4 / design/css-theme-brand.md (page #E4DCC5,
+     section #EDE6D5, card #F6F1E4, ink #2A1D14, copper #C85A17 for primary actions, sage #92BEA5, umber bar #3E2B1F).
+     Prices are examples (Plus from commercial.md; the storage pack and domain prices are made up). States: #cart (default) and #checkout (after Proceed to checkout). -->
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--edge:#CFC4A6;--ink:#2A1D14;--mut:#6B5A43;--copper:#C85A17;--copperdk:#9A4310;--sage:#92BEA5;--sagedk:#2F6B4A;--bar:#3E2B1F;--link:#92400E}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+/* top bar */
+.top{height:52px;background:var(--bar);color:#F6F1E4;display:flex;align-items:center;gap:.8rem;padding:0 1rem}
+.top .logo{font:700 1.05rem Merriweather,Georgia,serif;letter-spacing:.02em}.top .sp{flex:1}
+.top .tb{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#F6F1E4}
+.top .tb b{position:absolute;top:-2px;right:-4px;background:var(--copper);color:#fff;font-size:.68rem;border-radius:999px;padding:0 .35rem;line-height:1.25rem}
+.top .tb.on{background:rgba(246,241,228,.14)}
+/* shell: the rail narrowed to icons on the cart and the Shop */
+.shell{display:flex;min-height:calc(100vh - 52px)}
+.rail{width:58px;flex:0 0 58px;background:var(--sec);border-right:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;padding:.6rem 0;gap:.35rem}
+.rail a{position:relative;width:40px;height:40px;border-radius:.6rem;display:grid;place-items:center;color:var(--mut)}
+.rail a.on{background:var(--card);color:var(--copper);box-shadow:inset 3px 0 0 var(--copper)}
+.rail a b{position:absolute;top:2px;right:1px;background:var(--copper);color:#fff;font-size:.62rem;border-radius:999px;padding:0 .3rem;line-height:1rem}
+.rail hr{width:28px;border:0;border-top:1px solid var(--edge);margin:.25rem 0}
+.rail .foot{margin-top:auto}
+.tip{font-size:.72rem;color:var(--mut);text-align:center;padding:0 .2rem}
+main{flex:1;min-width:0;padding:1rem 1.25rem 2rem}
+h1{font:700 1.45rem Merriweather,Georgia,serif;margin:0 0 .2rem}
+.sub{color:var(--mut);font-size:.88rem;margin:0 0 .9rem}.sub a,a.tl{color:var(--link);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1rem;align-items:start;max-width:1120px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:.75rem;padding:.4rem 1rem}
+.card h2{font:700 1.02rem Merriweather,Georgia,serif;margin:.6rem 0 .1rem}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--edge);padding:.4rem 0 .5rem}
+.card .hd span{font-size:.8rem;color:var(--mut)}
+/* a line in the cart */
+.it{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--edge)}
+.it:last-child{border-bottom:0}
+.pic{width:96px;height:96px;border-radius:.4rem;background:#fff;border:1px solid var(--edge);display:grid;place-items:center;overflow:hidden}
+.pic.ic{background:var(--sec);color:var(--copper)}.pic.ic svg.i{width:40px;height:40px;stroke-width:1.6}
+.nm{font-weight:700;color:var(--ink);text-decoration:none;font-size:1rem}.nm:hover{text-decoration:underline}
+.kind{font-size:.82rem;color:var(--mut);margin:.1rem 0 .25rem}
+.ok{font-size:.82rem;color:var(--sagedk);font-weight:600}
+.when{font-size:.82rem;color:var(--ink)}
+.price{font-weight:700;font-size:1.05rem;text-align:right;white-space:nowrap}.price small{display:block;font-weight:400;font-size:.76rem;color:var(--mut)}
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .2rem;margin-top:.55rem;font-size:.85rem}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--copper);border-radius:999px;height:32px;margin-right:.5rem}
+.qty button{width:32px;height:30px;border:0;background:none;color:var(--copper);display:grid;place-items:center;cursor:pointer;padding:0}
+.qty span{min-width:1.6rem;text-align:center;font-weight:700}
+.one{display:inline-flex;align-items:center;height:32px;padding:0 .7rem 0 .2rem;margin-right:.5rem;color:var(--mut);font-size:.8rem}
+.one button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--copper);background:var(--card);color:var(--copper);display:grid;place-items:center;margin-right:.45rem;padding:0;cursor:pointer}
+.acts a{color:var(--link);text-decoration:none;font-weight:600;padding:.2rem .1rem}.acts a:hover{text-decoration:underline}
+.acts .sep{color:var(--edge);padding:0 .25rem}
+/* removed, with Undo */
+.gone{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;margin:.6rem 0;background:#E4EFE7;border:1px solid #B7D3C1;border-radius:.6rem;font-size:.88rem}
+.gone b{font-weight:600}.gone a{margin-left:auto;color:var(--sagedk);font-weight:700}
+/* the subtotal panel */
+.sumcol{position:sticky;top:1rem}
+.sum{background:var(--card);border:1px solid var(--edge);border-radius:.75rem;padding:1rem}
+.sum .tot{font-size:1.05rem}.sum .tot b{font-size:1.25rem}
+.rows{font-size:.86rem;margin:.6rem 0;border-top:1px solid var(--edge);padding-top:.5rem}
+.rows div{display:flex;justify-content:space-between;padding:.12rem 0}.rows .off{color:var(--sagedk)}
+.go{display:flex;width:100%;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:999px;background:var(--copper);color:#fff;font:700 1rem Inter,system-ui,sans-serif;height:46px;cursor:pointer;text-decoration:none}
+.go:hover{background:var(--copperdk)}
+.small{font-size:.78rem;color:var(--mut);margin:.55rem 0 0}
+.promo{display:flex;gap:.35rem;margin-top:.7rem}
+.promo input{flex:1;min-width:0;font:inherit;font-size:.86rem;padding:.4rem .55rem;border:1px solid #B9AC8A;border-radius:.45rem;background:var(--card)}
+.promo button{font:600 .84rem Inter,system-ui,sans-serif;border:1px solid var(--copper);color:var(--copper);background:none;border-radius:.45rem;padding:0 .7rem}
+.lock{display:flex;gap:.4rem;align-items:flex-start;font-size:.78rem;color:var(--mut);margin-top:.7rem}
+.cont{display:block;text-align:center;margin-top:.7rem;font-size:.88rem}
+/* saved for later */
+.saved{margin-top:1rem}
+.saved .it{grid-template-columns:64px minmax(0,1fr) auto}.saved .pic{width:64px;height:64px}
+/* checkout step */
+.steps{display:flex;gap:.4rem;font-size:.8rem;color:var(--mut);margin:0 0 .8rem;align-items:center}
+.steps b{color:var(--ink)}.steps .dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--sec);border:1px solid var(--edge);font-weight:700;font-size:.72rem;margin-right:.25rem}
+.steps .on .dot{background:var(--copper);border-color:var(--copper);color:#fff}.steps .done .dot{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+.f label{display:block;font-size:.8rem;font-weight:600;margin:.6rem 0 .2rem}
+.f input{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid #B9AC8A;border-radius:.45rem;background:var(--card)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.f .three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}
+.mini{display:flex;gap:.6rem;align-items:center;font-size:.84rem;padding:.35rem 0}
+.mini .pic{width:40px;height:40px}.mini .pic.ic svg.i{width:20px;height:20px}.mini span:last-child{margin-left:auto;font-weight:600}
+.bar{display:none}
+[data-state]{display:none}body.s-cart [data-state~=cart],body.s-checkout [data-state~=checkout]{display:block}
+body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout]{display:grid}
+/* phone */
+@media (max-width:767px){
+  .top{padding:0 .6rem}.rail{display:none}
+  main{padding:.7rem 0 1rem}
+  .acts{gap:.35rem .9rem}.acts .sep{display:none}.acts .one,.acts .qty{margin-right:.2rem}
+  h1,.sub,.steps{margin-left:.6rem;margin-right:.6rem}
+  body.s-cart .grid[data-state~=cart],body.s-checkout .grid[data-state~=checkout]{display:block}
+  .card,.sum{margin:0 3px;border-radius:.5rem;padding:.3rem .7rem}
+  .it{grid-template-columns:76px minmax(0,1fr);gap:.7rem}.pic{width:76px;height:76px}
+  .it .price{grid-column:2;grid-row:1;text-align:left;margin-top:1.55rem;display:none}
+  .it .pm{display:block!important;font-weight:700;margin:.1rem 0}
+  .sumcol{position:static;margin-top:.6rem}.sum .go{display:none}
+  .saved .it{grid-template-columns:56px minmax(0,1fr)}.saved .pic{width:56px;height:56px}
+  .bar{display:flex;position:sticky;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--edge);padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));gap:.7rem;align-items:center;box-shadow:0 -4px 14px rgba(42,29,20,.12)}
+  .bar .t{font-size:.8rem;color:var(--mut);line-height:1.2}.bar .t b{display:block;color:var(--ink);font-size:1.1rem}
+  .bar .go{flex:1;height:44px}
+  .f .two,.f .three{grid-template-columns:1fr}
+}
+.pm{display:none}
+</style></head>
+<body class="s-cart">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+  <symbol id="store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 3.8M12 17h.01"/></symbol>
+  <symbol id="wide" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="qrp" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#2A1D14"/><rect x="4" y="4" width="4" height="4" fill="#2A1D14"/></pattern></defs>
+  <symbol id="qrpic" viewBox="0 0 84 84"><rect width="84" height="84" fill="#fff"/><rect x="18" y="18" width="48" height="48" fill="url(#qrp)" opacity=".85"/>
+  <g fill="none" stroke="#2A1D14" stroke-width="5"><rect x="6.5" y="6.5" width="19" height="19"/><rect x="58.5" y="6.5" width="19" height="19"/><rect x="6.5" y="58.5" width="19" height="19"/></g>
+  <g fill="#2A1D14"><rect x="12" y="12" width="8" height="8"/><rect x="64" y="12" width="8" height="8"/><rect x="12" y="64" width="8" height="8"/></g></symbol>
+</svg>
+
+<header class="top">
+  <span class="logo">Traversence</span><span class="sp"></span>
+  <span class="tb"><svg class="i"><use href="#bell"/></svg></span>
+  <span class="tb on" title="Cart"><svg class="i"><use href="#cart"/></svg><b>4</b></span>
+  <span class="tb"><svg class="i"><use href="#user"/></svg></span>
+</header>
+<div class="shell">
+  <nav class="rail" aria-label="GO Codes (labels hidden on the cart and the Shop)">
+    <a href="#" title="Create a GO Code"><svg class="i"><use href="#qr"/></svg></a>
+    <a href="#" class="on" title="Cart"><svg class="i"><use href="#cart"/></svg><b>4</b></a>
+    <a href="#" title="Shop"><svg class="i"><use href="#store"/></svg></a>
+    <hr>
+    <a href="#" title="My GO Codes"><svg class="i"><use href="#list"/></svg></a>
+    <a href="#" title="GO Codes help"><svg class="i"><use href="#help"/></svg></a>
+    <a href="#" class="foot" title="Show labels"><svg class="i"><use href="#wide"/></svg></a>
+  </nav>
+  <main>
+    <!-- ============ STATE: CART ============ -->
+    <h1 data-state="cart">Cart</h1>
+    <p class="sub" data-state="cart">4 items · <a href="#">Continue shopping</a> in the Shop</p>
+    <div class="grid" data-state="cart">
+      <div>
+        <section class="card" aria-label="Your cart">
+          <div class="hd"><h2>Ready to check out</h2><span>Price</span></div>
+
+          <article class="it">
+            <div class="pic"><svg width="84" height="84"><use href="#qrpic"/></svg></div>
+            <div>
+              <a class="nm" href="#">Spring menu — Brew House</a>
+              <div class="kind">GO Code · Web link · copper on cream</div>
+              <div class="pm">$4.95</div>
+              <div class="ok">Ready the moment it's paid</div>
+              <div class="acts">
+                <span class="one"><button type="button" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></button>1 code</span>
+                <a href="#">Change</a><span class="sep">|</span><a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a><span class="sep">|</span><a href="#">Share</a>
+              </div>
+            </div>
+            <div class="price">$4.95<small>once</small></div>
+          </article>
+
+          <div class="gone" role="status"><svg class="i"><use href="#trash"/></svg><span><b>Patio Wi-Fi</b> was taken out of your cart.</span><a href="#">Undo</a></div>
+
+          <article class="it">
+            <div class="pic ic"><svg class="i"><use href="#disk"/></svg></div>
+            <div>
+              <a class="nm" href="#">Storage pack · 50 GB</a>
+              <div class="kind">For you · added to your Gallery</div>
+              <div class="pm">$3.00 each, once</div>
+              <div class="ok">Added to your space at once</div>
+              <div class="acts">
+                <span class="qty"><button type="button" title="One fewer (at 1: delete)" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></button><span>2</span><button type="button" title="One more" aria-label="One more"><svg class="i"><use href="#plus"/></svg></button></span>
+                <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a><span class="sep">|</span><a href="#">Share</a>
+              </div>
+            </div>
+            <div class="price">$6.00<small>2 × $3.00, once</small></div>
+          </article>
+
+          <article class="it">
+            <div class="pic ic"><svg class="i"><use href="#star"/></svg></div>
+            <div>
+              <a class="nm" href="#">Personal Plus</a>
+              <div class="kind">Plan · monthly · renews until you stop it</div>
+              <div class="pm">$4.95 a month</div>
+              <div class="when">Starts today; next $4.95 on Jan 24. Stop any time on the Plans page. <a class="tl" href="#">Pay yearly instead: 2 months free</a></div>
+              <div class="acts">
+                <span class="one"><button type="button" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></button>Monthly</span>
+                <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a>
+              </div>
+            </div>
+            <div class="price">$4.95<small>a month</small></div>
+          </article>
+
+          <article class="it">
+            <div class="pic ic"><svg class="i"><use href="#globe"/></svg></div>
+            <div>
+              <a class="nm" href="#">brewhouse-shoplow.com</a>
+              <div class="kind">Domain · for Brew House · a year</div>
+              <div class="pm">$15.99 a year</div>
+              <div class="ok">Available · registered the moment it's paid</div>
+              <div class="acts">
+                <span class="one"><button type="button" title="Delete" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></button>1 year</span>
+                <a href="#">Delete</a><span class="sep">|</span><a href="#">Save for later</a>
+              </div>
+            </div>
+            <div class="price">$15.99<small>a year</small></div>
+          </article>
+        </section>
+
+        <section class="card saved" aria-label="Saved for later">
+          <div class="hd"><h2>Saved for later (1)</h2><span></span></div>
+          <article class="it">
+            <div class="pic"><svg width="56" height="56" viewBox="0 0 84 84"><use href="#qrpic"/></svg></div>
+            <div>
+              <a class="nm" href="#">Open-mic night · event</a>
+              <div class="kind">GO Code · Event · $4.95</div>
+              <div class="acts"><a href="#">Move to cart</a><span class="sep">|</span><a href="#">Delete</a></div>
+            </div>
+            <div class="price">$4.95</div>
+          </article>
+        </section>
+      </div>
+
+      <aside class="sumcol">
+        <div class="sum">
+          <div class="tot">Subtotal (4 items): <b>$31.89</b></div>
+          <div class="rows">
+            <div><span>Due today</span><span>$31.89</span></div>
+            <div><span>Then monthly (Personal Plus)</span><span>$4.95</span></div>
+            <div><span>Then yearly (the domain)</span><span>$15.99</span></div>
+            <div><span>Sales tax</span><span>at checkout</span></div>
+          </div>
+          <a class="go" href="#checkout">Proceed to checkout</a>
+          <div class="promo"><input placeholder="Promo code" aria-label="Promo code"><button type="button">Apply</button></div>
+          <div class="lock"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>You pay by card on this page. Your card goes straight to Intuit; we never see its number.</span></div>
+        </div>
+        <a class="cont tl" href="#">Continue shopping</a>
+      </aside>
+    </div>
+
+    <!-- ============ STATE: CHECKOUT ============ -->
+    <h1 data-state="checkout">Checkout</h1>
+    <div class="steps" data-state="checkout" style="display:none"></div>
+    <p class="sub" data-state="checkout"><a href="#cart">Back to the cart</a> · 4 items</p>
+    <div class="grid" data-state="checkout">
+      <div>
+        <section class="card">
+          <div class="hd"><h2>1. Who's paying</h2><span>Signed in as Jason · <a class="tl" href="#">Not you?</a></span></div>
+          <div class="f">
+            <div class="two"><div><label>Name</label><input value="Jason"></div><div><label>Email (your receipt and your codes' link)</label><input value="you@example.com"></div></div>
+            <label>Billing street</label><input placeholder="123 Main St">
+            <div class="three"><div><label>Town</label><input placeholder="Show Low"></div><div><label>State</label><input placeholder="AZ"></div><div><label>ZIP</label><input placeholder="85901"></div></div>
+          </div>
+          <p class="small" style="margin-bottom:.7rem">Sales tax is worked out from this address.</p>
+        </section>
+        <section class="card" style="margin-top:.7rem;opacity:.6">
+          <div class="hd"><h2>2. Card</h2><span>after the address</span></div>
+          <p class="small" style="margin:.6rem 0 .8rem">The card form opens here, on this page, once the tax is worked out.</p>
+        </section>
+      </div>
+      <aside class="sumcol">
+        <div class="sum">
+          <div class="mini"><span class="pic"><svg width="38" height="38" viewBox="0 0 84 84"><use href="#qrpic"/></svg></span><span>Spring menu</span><span>$4.95</span></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#disk"/></svg></span><span>Storage ×2</span><span>$6.00</span></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#star"/></svg></span><span>Personal Plus</span><span>$4.95</span></div>
+          <div class="mini"><span class="pic ic"><svg class="i"><use href="#globe"/></svg></span><span>Domain</span><span>$15.99</span></div>
+          <div class="rows"><div><span>Subtotal</span><span>$31.89</span></div><div><span>Sales tax</span><span>after the address</span></div></div>
+          <a class="go" href="#">Continue to the card</a>
+          <div class="lock"><svg class="i" style="width:15px;height:15px"><use href="#lock"/></svg><span>Nothing is charged until you pay on the next step.</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="bar" data-bar>
+  <div class="t">Subtotal (4)<b>$31.89</b></div>
+  <a class="go" href="#checkout">Proceed to checkout</a>
+</div>
+<script>
+function st(){var s=location.hash==='#checkout'?'checkout':'cart';document.body.className='s-'+s;var b=document.querySelector('[data-bar] .go'),t=document.querySelector('[data-bar] .t');
+ if(s==='checkout'){b.textContent='Continue to the card';b.href='#';}else{b.textContent='Proceed to checkout';b.href='#checkout';}}
+addEventListener('hashchange',st);st();
+</script>
+</body></html>
