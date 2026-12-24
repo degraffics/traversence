@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "id": 2303,
-   "record": {
-    "kind": "decision",
-    "body": "Jason 2026-12-19 ~00:20: 'send the appropriate amount to complete a task or phase' and 'This should be set in the planning phase anyways.' Added to the run profile: every Batch job's expect_tokens comes from Planning, measured from comparable answers (cost.json out tokens); a task larger than one answer is split into phases at Planning. Code side: batch-ceiling (PR #2791) sets each job's ceiling at 2x expect_tokens, never below its max_tokens, never above 128K.",
-    "role": "Senior CEO"
-   },
-   "n": 20592,
-   "at": "2026-12-19T00:16:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
    "id": 2301,
    "record": {
     "kind": "start",
@@ -4635,7 +4624,18 @@
    },
    "n": 20991,
    "at": "2026-12-24T16:30:54Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "record": {
+    "kind": "decision",
+    "body": "CTO Tier 4 review, Build (code), round 1 changes (an automatic ADR check was missing; any answer cleared the gate) \u2192 round 2: Go. autoCheck runs once per ticket per request with no loop; an ADR question is answered only by an ADR record after it by id; mockups before $since kept; the memo is cleared on every record before autoApprove; approved is cleared with no mockup. Notes taken in -3: no bare 'against'; $since set after go-live. Not changed: insertRecord writers don't clear the memo (ADR records go through record()).",
+    "role": "CTO"
+   },
+   "n": 20992,
+   "at": "2026-12-24T16:30:57Z"
   }
  ],
- "last_n": 20991
+ "last_n": 20992
 }
