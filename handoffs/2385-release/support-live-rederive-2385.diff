@@ -1,0 +1,229 @@
+--- site-base/app/lib/SupportQueue.php	2026-12-24 18:38:46.430996200 +0000
++++ site-new/app/lib/SupportQueue.php	2026-12-24 18:55:43.832116207 +0000
+@@ -893,6 +893,7 @@
+                 if ($allowed === null || $age < $allowed) continue;
+                 $age = (int) floor(($ts - strtotime(self::lastActivity($pdo, $t) . ' UTC')) / 60); if ($age < $allowed) continue;   // r5t: the time allowed counts from the last activity, not only the status change
+                 if ($st === 'Escalated' && (int) $t['priority'] <= 1) continue;   // #2263 A2: already Critical: nothing above it to raise to (the tier is never the clock's)
++                if ($st === 'Verifying' && self::verifyRunning($pdo, $t)) continue;   // #2385: its Verify by code is reading (up to SupportRun::VERIFY_WAIT_MIN; then the lost-call rule): the work is under way, no timer over it (R38)
+                 self::apply($pdo, $id, 'time_exceeded', ['reason' => $age . ' minutes in ' . $st . ', ' . $allowed . ' allowed'], $who); $out['escalated']++;
+             } catch (Throwable $x) { $out['errors'][] = $t['ticket_no'] . ': ' . mb_substr($x->getMessage(), 0, 160); }
+         }
+@@ -1201,6 +1202,15 @@
+      */
+     public static function verifyOnEntry(PDO $pdo, int $id, string $tz = ''): string
+     {
++        // #2385 (CTO 21207): its check-then-send is one process's at a time (the Live event, the clock and a task event can meet), never two Verifys
++        $lock = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? 'tv-verify-entry-' . $id : '';
++        if ($lock !== '') { $g = $pdo->prepare('SELECT GET_LOCK(?, 5)'); $g->execute([$lock]); if ((int) $g->fetchColumn() !== 1) return 'Verify: another process is sending this round\'s'; }
++        try { return self::verifyOnEntryLocked($pdo, $id, $tz); }
++        finally { if ($lock !== '') { try { $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lock]); } catch (Throwable $x) { } } }
++    }
++
++    private static function verifyOnEntryLocked(PDO $pdo, int $id, string $tz = ''): string
++    {
+         try {
+             require_once __DIR__ . '/SupportRun.php';
+             $t = self::ticket($pdo, $id);
+@@ -1408,6 +1418,62 @@
+         return $blocked === 0 && $since > 0;
+     }
+ 
++    /**
++     * #2385 (ticket 2, live read 2026-12-24 18:44 UTC; ADR manager 21203, CTO 21207): a ticket whose Done-when code reads is never held by a
++     * session verify task (the playbook's verify step or a verify task made before #2377, which load() no longer makes) nor by a No-go reader task
++     * of a round that is over (outside Verifying, or of an earlier Verify call than the newest): each is withdrawn through the one applier (code,
++     * with its Undo line), its stuck-task alarm cleared, as endStopTasks ends a stop's task its fix superseded. The newest round's reader tasks
++     * stay with unreadTasks; a Queued or Running task is never touched. Nothing moves the status here: an escalation still waits for its answer
++     * (Jason, 2026-12-19, timeOnly). Not at Tier V, not while the pause holds the ticket. Returns the ids withdrawn. Never throws.
++     */
++    public static function supersededVerifyTasks(PDO $pdo, array $t, string $tz = ''): array
++    {
++        $id = (int) $t['id']; $out = [];
++        try {
++            require_once __DIR__ . '/SupportRun.php';
++            if ((int) $t['tier'] >= 5 || SupportRun::paused($id) !== '' || !self::codeVerifies($pdo, $t)) return [];
++            $q = $pdo->prepare("SELECT id, task FROM support_tasks WHERE ticket_id = ? AND action = 'verify' AND status = 'No-go' ORDER BY id"); $q->execute([$id]);
++            $rows = $q->fetchAll(PDO::FETCH_ASSOC); if (!$rows) return [];
++            $last = (string) $t['status'] === 'Verifying' ? (SupportRun::lastVerify($pdo, $id)['call'] ?? '') : '';
++            foreach ($rows as $k) {
++                $words = (string) $k['task'];
++                if (strpos($words, 'Read Done-when item ') === 0) {
++                    if ($last !== '' && strpos($words, '(Verify Unread, call ' . $last . ')') !== false) continue;   // this round's reader: unreadTasks' and the stop rule's
++                    $why = 'superseded: its round is over, and the next Verify by code makes that round\'s own reader task (#2385)';
++                } else $why = 'superseded: Verify by code reads this Done-when, so no session verifies it (#2377, #2385)';
++                $a = SupportRun::applyActions($pdo, $id, [['type' => 'task_withdraw', 'task_id' => (int) $k['id'], 'reason' => $why]], 'the system (Verify by code)', 'code', $tz);
++                if (!empty($a[0]['ok'])) {
++                    $out[] = (int) $k['id'];
++                    try { if (is_file(__DIR__ . '/ControlAlarms.php')) { require_once __DIR__ . '/ControlAlarms.php'; if (ControlAlarms::openOf($pdo, 'support:task:' . (int) $k['id'])) ControlAlarms::clear($pdo, 'support:task:' . (int) $k['id'], 'task #' . (int) $k['id'] . ' withdrawn: ' . $why); } } catch (Throwable $x) { }
++                }
++            }
++        } catch (Throwable $x) { self::stopped($pdo, 'The superseded verify tasks of ticket #' . $id . ' were not withdrawn: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager withdraws them from the ticket\'s rows; the clock\'s catch-up tries again within 5 minutes'); }
++        return $out;
++    }
++
++    /**
++     * #2385 (ADR manager, move 21203: #2379's RUNNER_WAIT re-run): an engine release's Live event runs once more each No-go task its machinery
++     * stopped (a dispatch GitHub refused for good: SupportRun::refusedForGood, e.g. 422 "client_payload is too large", fixed by #2379), as the
++     * release may have fixed its cause. Never at Tier V. Once per task and release (the thread line's evidence), its tries kept; the pause holds it as any task.
++     * Returns the ids run again.
++     */
++    private static function rerunMachineStops(PDO $pdo, int $id, int $rel): array
++    {
++        require_once __DIR__ . '/SupportRun.php';
++        $t = self::ticket($pdo, $id); if (!$t || (int) $t['tier'] >= 5 || SupportRun::paused($id) !== '') return [];   // Tier V: Jason's (R20); the pause holds it
++        $q = $pdo->prepare("SELECT * FROM support_tasks WHERE ticket_id = ? AND status = 'No-go' ORDER BY id"); $q->execute([$id]); $out = [];
++        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $k) {
++            if (!preg_match('/session (?:did not start \((.+?)\)|was refused: ([^·]+))/su', (string) $k['next_step'], $m)) continue;
++            $m[1] = trim($m[1] !== '' ? $m[1] : ($m[2] ?? '')); if ($m[1] === '' || !SupportRun::refusedForGood($m[1])) continue;   // only a refusal another try could not change: the code may have changed
++            $ev = (string) json_encode(['rerun' => (int) $k['id'], 'release_live' => $rel]);
++            $c = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND evidence = ?'); $c->execute([$id, $ev]); if ((int) $c->fetchColumn() > 0) continue;
++            $pdo->prepare("UPDATE support_tasks SET status = 'Queued', call_id = '', next_step = '' WHERE id = ? AND status = 'No-go'")->execute([(int) $k['id']]);
++            self::line($pdo, $id, 'action', 'the system', mb_substr('Task #' . (int) $k['id'] . ' runs again: its call did not start (' . $m[1] . '), and release #' . $rel . ', now live, changes the support queue\'s code (#2385).', 0, 1000), '', '', '', null, '', $ev);
++            SupportRun::onTask($pdo, (int) $k['id']); $out[] = (int) $k['id'];
++        }
++        return $out;
++    }
++
+     /** A thread line said once for a status entry (the evidence carries its key and the status time). */
+     private static function noteOnce(PDO $pdo, array $t, string $key, string $body, string $tz): void
+     {
+@@ -1429,6 +1495,7 @@
+             for ($i = 0; $i < 8; $i++) {
+                 $t = self::ticket($pdo, $id);
+                 if (!$t || $t['merged_into'] !== null) break;
++                if ($i === 0 && !in_array((string) $t['status'], ['Resolved', 'Closed'], true) && self::supersededVerifyTasks($pdo, $t, $tz)) $t = self::ticket($pdo, $id) ?? $t;   // #2385: a session verify task Verify by code reads never holds a ticket (Escalated's timeOnly, Resolving's all_tasks_done)
+                 $st = (string) $t['status']; $ev = ''; $ctx = [];
+                 if ($st === 'Incoming') {
+                     $q = $pdo->prepare("SELECT agent, task FROM support_tasks WHERE ticket_id = ? AND (status IN ('Running', 'Done') OR (status = 'Queued' AND next_step LIKE 'waiting for %')) ORDER BY id LIMIT 1"); $q->execute([$id]); $k = $q->fetch(PDO::FETCH_ASSOC);   // #2263 A2: under way = Running, done, or code's wait for an event
+@@ -1485,6 +1552,93 @@
+         return $n;
+     }
+ 
++    /** #2385: the files whose change re-reads every open ticket on a release's Live event (their code decides each ticket's next step), besides app/data/support-*.json. */
++    public const ENGINE_FILES = ['app/lib/SupportQueue.php', 'app/lib/SupportRun.php', 'app/lib/SupportIntake.php'];
++
++    /** #2385: does this release's file list change the support queue's engine (its code, its playbooks, its pause)? */
++    public static function touchesEngine(array $r): bool
++    {
++        foreach (array_keys((array) ($r['files'] ?? [])) as $p) {
++            $p = (string) $p;
++            if (in_array($p, self::ENGINE_FILES, true) || preg_match('#^app/data/support-[\w.-]+\.json$#', $p)) return true;
++        }
++        return false;
++    }
++
++    /** #2385: is the ticket's Work ticket one of the release's ($work), or does an open task of it name the release ("release #<id>" or its zip)? A bare "#n" is never read: it collides with task and Work numbers (CTO 21207). */
++    private static function namesRelease(PDO $pdo, array $t, int $rel, string $zip, array $work): bool
++    {
++        if ((int) ($t['legacy_task_id'] ?? 0) > 0 && in_array((int) $t['legacy_task_id'], $work, true)) return true;
++        $pat = ['/\brelease #' . $rel . '\b/i']; if ($zip !== '') $pat[] = '/' . preg_quote($zip, '/') . '(\.zip)?\b/i';
++        $q = $pdo->prepare("SELECT CONCAT_WS(' ', task, next_step, evidence) FROM support_tasks WHERE ticket_id = ? AND status NOT IN ('Done', 'Withdrawn')"); $q->execute([(int) $t['id']]);
++        foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $s) foreach ($pat as $p) if (preg_match($p, (string) $s)) return true;
++        return false;
++    }
++
++    /**
++     * #2385 (R38: events, not timers): a release's Live event (ReleaseWatch::onLive, live only) reads again, at once, the open tickets it can unblock:
++     * every one when it changes the support queue's engine (touchesEngine: its code decides each ticket's next step; as FlowGuard::sweep, #1126 r8),
++     * else those whose open task or Work ticket names it or its Work tickets ($work: ReleaseWatch::ticketsOf); Pending waits on its named action, as in
++     * deriveAll. An engine release also runs once more each No-go task its machinery stopped (rerunMachineStops). While the queue is paused, only its
++     * allow list (SupportRun::pauseSql); the release that edits the pause file is an engine release, so the rest are read at its Live. Each: derive
++     * (its status's steps, its moves, in Verifying the round's Verify by code), then the catch-up's per-ticket body (nextVerify, unreadTasks); a line
++     * names the release where anything moved. Returns [ticket id => what moved] (+ 'left': those past LIVE_BUDGET). Never throws: the clock's deriveAll catches up a missed one.
++     */
++    /** #2385 (CTO 21207): the seconds a Live event spends reading tickets again; the rest are the clock's (counted in the return's 'left'). */
++    public const LIVE_BUDGET = 30;
++
++    public static function onReleaseLive(PDO $pdo, array $r, array $work = []): array
++    {
++        $out = []; $rel = (int) ($r['id'] ?? 0);
++        if ($rel < 1 || ($r['state'] ?? '') !== 'live') return $out;
++        try {
++            self::ensure($pdo); require_once __DIR__ . '/SupportRun.php';
++            $zip = (string) preg_replace('/\.zip$/i', '', basename(trim((string) ($r['zip_name'] ?? ''))));
++            $all = self::touchesEngine($r); $work = array_values(array_filter(array_map('intval', $work), fn ($w) => $w > 0));
++            $ids = $pdo->query("SELECT id FROM support_tickets k WHERE k.merged_into IS NULL AND k.status NOT IN ('Resolved', 'Closed', 'Pending')" . SupportRun::pauseSql('k.id') . ' ORDER BY k.id LIMIT 500')->fetchAll(PDO::FETCH_COLUMN);
++            $until = microtime(true) + self::LIVE_BUDGET; $left = 0;
++            foreach ($ids as $id) {
++                $id = (int) $id;
++                if (microtime(true) > $until) { $left++; continue; }   // CTO 21207: never delays the Live event's sync ask; the clock's deriveAll reads the rest within 5 minutes
++                try {
++                    $t = self::ticket($pdo, $id); if (!$t || (!$all && !self::namesRelease($pdo, $t, $rel, $zip, $work))) continue;
++                    $mark = self::lastLine($pdo, $id);
++                    $again = $all ? self::rerunMachineStops($pdo, $id, $rel) : [];   // its machinery's stops may be fixed by this code
++                    $did = self::derive($pdo, $id, 'the system (release #' . $rel . ' live)');
++                    if ($again) $did[] = 'task #' . implode(', #', $again) . ' run again';
++                    SupportRun::nextVerify($pdo, $id, 'the system (release #' . $rel . ' live)', 'release #' . $rel . ' went live');
++                    $u = SupportRun::unreadTasks($pdo, $id, 'the system (release #' . $rel . ' live)');
++                    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND body LIKE 'Verify sent by code (call sv-%'"); $q->execute([$id, $mark]);
++                    if ((int) $q->fetchColumn() > 0) $did[] = 'Verify by code sent';
++                    if (strpos($u, 'task #') === 0) $did[] = 'its Unread items\' reader tasks made';
++                    if (!$did && self::lastLine($pdo, $id) === $mark) continue;   // nothing changed: no line (a quiet ticket's clock is not reset by it)
++                    self::line($pdo, $id, 'action', 'the system', mb_substr('Release #' . $rel . ($zip !== '' ? ' (' . $zip . ')' : '') . ' went live: the ticket was read again at once, as ' . ($all ? 'it changes the support queue\'s code' : 'its tasks name the release') . ' (R38)' . ($did ? ': ' . implode('; ', $did) : '') . '.', 0, 1000), '', '', '', null, '', (string) json_encode(['release_live' => $rel]));
++                    $out[$id] = $did;
++                } catch (Throwable $x) { self::stopped($pdo, 'Release #' . $rel . '\'s Live event could not read ticket #' . $id . ' again: ' . mb_substr($x->getMessage(), 0, 160), 'the clock\'s catch-up reads it within 5 minutes'); }
++            }
++            if ($left > 0) $out['left'] = $left;
++        } catch (Throwable $x) { self::stopped($pdo, 'Release #' . $rel . '\'s Live event could not read the support tickets again: ' . mb_substr($x->getMessage(), 0, 160), 'the clock\'s catch-up reads them within 5 minutes'); }
++        return $out;
++    }
++
++    /** #2385: true while the ticket's Verify by code is under way (sent, no result yet, younger than SupportRun::VERIFY_WAIT_MIN), or a reader task's session is. Never throws. */
++    public static function verifyRunning(PDO $pdo, array $t): bool
++    {
++        try {
++            require_once __DIR__ . '/SupportRun.php';
++            if (strpos(SupportRun::verifyWhy($pdo, $t), 'A verify is under way') === 0) return true;   // only this reason: no Done-when, merged or Closed never holds the clock (CTO 21207)
++            $q = $pdo->prepare("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = ? AND action = 'verify' AND (status = 'Running' OR (status = 'Queued' AND call_id <> ''))"); $q->execute([(int) $t['id']]);
++            return (int) $q->fetchColumn() > 0;   // a reader's session is reading (its own lost-call and WAIT_HOURS rules bound it)
++        } catch (Throwable $x) { return false; }
++    }
++
++    /** #2385: the ticket's newest thread line id (0 when none). */
++    private static function lastLine(PDO $pdo, int $id): int
++    {
++        $q = $pdo->prepare('SELECT COALESCE(MAX(id), 0) FROM support_thread WHERE ticket_id = ?'); $q->execute([$id]);
++        return (int) $q->fetchColumn();
++    }
++
+     /** A silent stop becomes a recorded No-go (SupportIntake::noGo: one Control log line with its owner and next step). Never throws. */
+     private static function stopped(PDO $pdo, string $what, string $next): void
+     {
+--- site-base/app/lib/ReleaseWatch.php	2026-12-24 18:38:46.422996200 +0000
++++ site-new/app/lib/ReleaseWatch.php	2026-12-24 18:55:18.899754827 +0000
+@@ -222,6 +222,9 @@
+         try { require_once __DIR__ . '/FlowGuard.php'; FlowGuard::sweep($pdo, false); } catch (Throwable $x) { error_log('flow guard on live #' . $id . ': ' . $x->getMessage()); }
+         // #822: tickets whose apply waits on this release's zip start again now (R38); before the once-per-release return, as a sync state can already exist
+         try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onReleaseLive($pdo, (string) ($r['zip_name'] ?? '')); } catch (Throwable $x) { error_log('release live apply #' . $id . ': ' . $x->getMessage()); }
++        // #2385 (R38): the support tickets this release can unblock are read again now (derive, then their next Verify), not at the clock's catch-up;
++        // an older SupportQueue already loaded in this request has no onReleaseLive (CTO 21207): the byte check, a later process, reads them again
++        try { require_once __DIR__ . '/SupportQueue.php'; if (method_exists('SupportQueue', 'onReleaseLive')) SupportQueue::onReleaseLive($pdo, $r, self::ticketsOf($pdo, $r)); } catch (Throwable $x) { try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, 'Release #' . $id . '\'s Live event could not read the support tickets again: ' . mb_substr($x->getMessage(), 0, 160), 'the clock\'s catch-up (support_tick) reads them within 5 minutes'); } catch (Throwable $y) { } }
+         if (self::get($pdo, (string) $id)) return '';   // once per release
+         self::syncScheduler($pdo, $r);   // #2263 (R38): a release that adds or changes a job gets its cron line now, not up to an hour later
+         $since = (int) strtotime((string) ($r['live_at'] ?: gmdate('Y-m-d H:i:s', self::now())) . ' UTC');
+@@ -338,8 +341,10 @@
+             if (!is_file(__DIR__ . '/SupportRun.php')) return;
+             require_once __DIR__ . '/Database.php'; $pdo = Database::connection();
+             $q = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $q->execute(['wqticket:' . (int) $r['id']]); $w = (int) $q->fetchColumn();
+-            if ($w < 1) return;
+             if (!class_exists('SupportQueue')) require_once __DIR__ . '/SupportQueue.php'; if (!class_exists('SupportRun')) require_once __DIR__ . '/SupportRun.php';
++            // #2385 (CTO 21207): the byte check runs in a later process than the publish, so the release's own new code reads its tickets again here (onLive's read may have run the old classes)
++            if (method_exists('SupportQueue', 'onReleaseLive')) SupportQueue::onReleaseLive($pdo, $r + ['state' => 'live'], self::ticketsOf($pdo, $r));
++            if ($w < 1) return;
+             SupportRun::onWork($pdo, 'release_live', ['work' => $w, 'evidence' => 'Delivery ' . $stem . ' is live and byte-checked (release #' . (int) $r['id'] . ')'], 'the site (ReleaseWatch)');
+         } catch (Throwable $x) {
+             try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo ?? Database::connection(), 'release #' . (int) $r['id'] . ' went live but its support tasks were not told: ' . $x->getMessage(), 'the watchdog hands the waiting release task off after ' . 24 . ' hours'); } catch (Throwable $y) {}
+--- site-base/app/ui/faq/180-work-queue/0060-support-verify-now.md	2026-12-24 18:49:54.551822156 +0000
++++ site-new/app/ui/faq/180-work-queue/0060-support-verify-now.md	2026-12-24 18:57:44.080869339 +0000
+@@ -1,2 +1,2 @@
+ ### How is a support ticket verified, and what does Verify now do?
+-If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. Each time a ticket with a Done-when reaches Verifying, this check runs by itself at once, and its result moves the ticket on; no one is given a separate verify task (the reply to the requester is still its own task). If every item is Go before that reply is delivered, the ticket moves on by itself once the reply is delivered. If the check's workflow is switched off, the check waits until it is back on, and the thread says so. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm, which clears once a check starts again. A ticket without a Done-when is still verified by a person. The same check also runs by itself when a release linked to the ticket goes live, and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.
++If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Verify now (beside Diagnostic and Escalate) checks the ticket against its Done-when, one item a line. The site's own check opens each page an item names on the live site, signed in as the test Executive, at desktop width (1280) and phone width (390), looks for the words the item quotes and for no sideways scroll, and runs any test the item names. Each item gets its own line on the ticket's thread: Go, No-go, or Unread (the check couldn't read it, which is never counted against the ticket), with what was found. If every item is Go, the ticket moves on to Resolved (a reply to the requester must have been delivered first). If any item is No-go, the ticket goes back to Resolving with that item as a task. An Unread item is never left waiting: it becomes one task for the team member who reads it as a person (the audit role), and once each Unread item is read Go, with what they saw, the ticket moves on as if the check had read it. If they can't read it either, it is tried once more, then the Project Manager is asked one question. Each time a ticket with a Done-when reaches Verifying, this check runs by itself at once, and its result moves the ticket on; no one is given a separate verify task (the reply to the requester is still its own task). If every item is Go before that reply is delivered, the ticket moves on by itself once the reply is delivered. If the check's workflow is switched off, the check waits until it is back on, and the thread says so. If the check can't start, it is tried once more, then the Project Manager is asked one question and the Control board shows an alarm, which clears once a check starts again. A ticket without a Done-when is still verified by a person. A verify task left on a ticket from before this check, which the check now covers, is withdrawn by itself, with the reason and an Undo on the thread. The same check also runs by itself when a release linked to the ticket goes live (a release that changes the support queue itself has every open ticket read again at once), and again whenever the ticket's Done-when changes after it was checked: at once, or as soon as the ticket is back in Resolving or Verifying (the thread says what it waits for). The button is greyed, with the reason, when the ticket has no Done-when yet or a check is already under way. It runs even while the support queue's tasks are paused, because it is the site's own check rather than a task, and the ticket says so. Staff only: this is the team's page.
+--- site-base/app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md	2026-12-24 18:49:54.551822156 +0000
++++ site-new/app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md	2026-12-24 18:57:44.081117920 +0000
+@@ -2,4 +2,4 @@
+ If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. Diagnostic checks what is already decided (the decisions, the FAQ and the rules) and looks for a duplicate, writing each answer with its proof on the ticket's thread; run it again any time. Escalate raises the ticket one tier, and asks why first. Add a task with the + on Resolution tasks, tick a task when it is done (it asks for the proof), and Mark Done moves the ticket to Verifying once every task is done. Respond writes a reply to the person who sent it: it is checked first (nothing private or held goes out), then sent to their Pulse and by email, and the thread says only what is known: "In their Pulse; email accepted by the mail server", or, for a test account that is sent no email, "In their Pulse; email held: test account". If the email is held (for example paused by message control) the thread says so and the site tries again after 10, 20, 40, 80 and 160 minutes; if it still has not gone, or the send failed, the thread says "Not delivered" and the ticket goes up a tier. When the person writes back by mail, "They replied to us" keeps what they said on the thread and puts a ticket that was waiting for their reply back where it was. A ticket can't be resolved until a reply has been delivered. What you see as the person who wrote in: a message from "Traversence support" in your Pulse and your email, titled "A reply to your request". Visitors don't see the team's page: it is part of the staff admin.
+ 
+ ### How long can a support ticket sit in one status?
+-Each status has a time allowed, by priority (a Critical ticket has 15 minutes in Diagnosing, a Routine one a day). When it passes, the ticket is shown late: the site raises its priority one level by itself (Routine to Due, Due to Urgent, Urgent to Critical) and writes "Time allowed passed" on the thread; time alone never changes its tier, which only a person's Escalate (with its reason) or a ruling does. A ticket waiting on the requester's reply gets a reminder in their Pulse and email after 2 days and is closed with a note after 7; one waiting for a date resumes on that date; one waiting on another ticket resumes when that ticket closes. A resolved ticket closes on the third day. Staff only: this is the team's page.
++Each status has a time allowed, by priority (a Critical ticket has 15 minutes in Diagnosing, a Routine one a day). When it passes, the ticket is shown late: the site raises its priority one level by itself (Routine to Due, Due to Urgent, Urgent to Critical) and writes "Time allowed passed" on the thread; time alone never changes its tier, which only a person's Escalate (with its reason) or a ruling does. While a ticket in Verifying is being checked (the site's own check of its Done-when, or a team member reading an item), the check is the work, so its time allowed waits for the result, for up to an hour; after that the check is said lost and tried once more. A ticket waiting on the requester's reply gets a reminder in their Pulse and email after 2 days and is closed with a note after 7; one waiting for a date resumes on that date; one waiting on another ticket resumes when that ticket closes. A resolved ticket closes on the third day. Staff only: this is the team's page.
