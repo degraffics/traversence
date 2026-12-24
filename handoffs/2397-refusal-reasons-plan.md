@@ -68,10 +68,15 @@ The zip needed no fix; the PM had to choose an order (move 21401).
      command for a named test, `map_check.py` or `rules_check.py` for theirs. For the other door codes it says a session with the mirror reads it from `package_gate.problems`.
    - **Unclassified** (A4, S2): the record says "reason not classified", and `land` opens a ticket for the tool's missing code, never for the refused release: `queue.py new --gauge area:release --type issue`.
      The title is fixed words plus, at most, a function name found in main's send.py or zipcheck.py. It opens only when this refusal isn't recorded yet and no listed or pending ticket, at any stage, has that title.
-   - **One command re-runs a failed test, through the check's own code** (added at Design, moves 21537 and 21546: shell steps copied into the record didn't match the check twice).
-     `python3 tools/page-audit/refusal_reasons.py rerun <zip> --mirror <mirror> --test <path>` calls `donewhen.run_tests` (its layover, environment and 120-second limit) for a named test, and
-     `send.py`'s chain-test comparison for the chain test, printing the output and marking each failing check that is new with the zip. The comparison inside `pipeline_check` moves into a function both
-     call; its result and words stay the same. The command only tests: it claims, records, sends and pushes nothing, and works on scratch copies, never in the mirror. Its test asserts that it gives the check's own answer.
+   - **One command re-runs a failed test, through the check's own code** (added at Design, moves 21537 and 21546: shell steps copied into the record didn't match the check twice; the CTO's Go with
+     conditions R1-R5, move 21548). `python3 tools/page-audit/donewhen.py tests --zip <zip> --mirror <mirror> --test <path>` (`--test` repeats):
+     - **R1.** It is an option on the `tests` command `donewhen.py` already has, not a second runner. Its `--expected` use in `beforeafter.yml` keeps the same file, output and exit code.
+     - **R2.** The chain-test comparison is only moved out of `send.py`'s `pipeline_check` (same folders, rules and words) into `donewhen.py`, so a session's command never loads `send.py`. `pipeline_check`
+       stays and passes in `PIPELINE` and `E2E` (`test_r12_sends.py` replaces `send.E2E` and passes unedited). `test_db_config_test.py` reads `env = testdb.fill(os.environ)` in `send.py`'s text: it points at the new place.
+     - **R3.** Both kinds of test run through `donewhen.test_env`, so no token reaches one. The chain test drops and recreates its database, so any `DB_HOST` that isn't loopback is refused, one already set included.
+     - **R4.** It accepts only files under `tools/<area>-tests/` with a known ending, refuses to run in GitHub Actions (public logs), and prints once that the output must not go into a record.
+     - **R5.** It gives the check's own answer: the layover choice comes from release.json's `map`; it says when `donewhen.py`, `layover.py` or `testdb.py` differ from main, and prints the mirror's Sync; "could not run
+       here" is never shown as a pass; it says when the zip touches no pipeline file, and when a timed-out test gave no output.
 6. **`release-send.yml`**: the marker's `head -c 600` becomes 20,000. No new permission, step, secret or artifact.
 7. Docs kept true: headers of release_send.py and the workflow, builder-playbook.md, tools/page-audit/README.md, handoffs/2383-build.md.
 
@@ -113,7 +118,11 @@ sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. E
 - Forged, oversized, nested and non-JSON markers; a forged session, release, path or identifier.
 - One unclassified refusal opens one ticket; the next of its kind opens none, whatever stage that ticket is at.
 - The release check must be able to run it: `donewhen.run_tests` calls a test as `python3 <test> <root>/app`, and a plain `unittest.main()` reads that folder as a test's name and fails with nothing tested (reproduced 2026-12-24). So the suite starts with `unittest.main(argv=sys.argv[:1])`, prints a PASS or FAIL line for each Done-when clause (support_verify.py's evidence), finishes inside the 120 seconds, and is run once through the real `donewhen.run_tests` before the Build gate, its result on the ticket.
-- Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land.
+- The rerun command (move 21548): it and `send.py`'s guard agree on a named test that passes, fails, times out, can't run or reads `TV_APP`, and on migrations with and without `map`; it and `pipeline_check` agree on no new
+  failure, a new failure, a crash with no named check, an `app/data` file and no pipeline file. `send` and `checkout` are never loaded, and the repo, mirror and claims are unchanged. Planted tokens never reach a test;
+  a host that isn't loopback, an outside path and GitHub Actions are each refused before anything runs. `beforeafter.yml`'s use gets the same file and exit code.
+- Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land. Before this build, `test_db_config` already fails on main: `tools/support-step5-tests/done_when_whole.php` (#2387) reads `MYSQL_TEST_DSN` without
+  loading `test-db.php`. That file isn't this ticket's to change; it is reported to the session manager.
 
 Done when (A7, F5): three clauses, each "refusal_reasons_test passes", keeping move 21408's meaning for refusals by send.py or the zip check. Codes with no path, because no single file is the cause: stale-mirror,
 service-lists, ticket, base-not-provable, no-sync-time, no-scope, no-tests, no-map, unclassified and the release.json ones. Live check at Verifying (F3): the independent verifier reads the next refused handover's record
