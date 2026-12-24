@@ -5337,6 +5337,17 @@
    },
    "n": 21126,
    "at": "2026-12-24T17:26:12Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
+   "id": 2377,
+   "record": {
+    "kind": "decision",
+    "body": "Release & QA, Build, round 1: Go. Fresh root (cp -a of the mirror 5825b27) with handoffs/2377-release/support-verify-by-code-2377.diff at c601c6a94 applied by patch -p1 (2 files, clean); php -l SupportQueue.php clean. no_session_verify.php: 25 PASS, 0 FAIL (24 checks plus the item line) on the release root; on the unpatched mirror 3 FAIL then a fatal (no verifyOnEntry), exit 255. Every tools/support-step5-tests php and mjs file run on a live copy and on the release root: FAIL lines identical (sorted, paths normalised); the only difference is no_session_verify. api 50, b1_actions 35, next_step 26, page 36, pause_allow 13, r5 45, r5a 66, session_door 97, related 34/51, ticket.mjs 38; task_contract 31 and task_states 37 on unpaused copies (they SKIP on a paused root); the failures before and after are the same and come from this local setup (b2 envPath, r4a addTaskAll, r4b root socket, ticket fix 2, route missing its migration arg, engine/lost_calls/no_dead_ends/r5c/r5f/r5h/r5t, b3_checks missing playwright from the repo path). Step 3: page.php 31, gate.php 102, page.mjs 46 on both roots. site_setup_test.py: with SITE_APP 18 checks, 0 failed (item 4 PASS); without it 15 checks, 0 failed, item 4 NOT RUN, exit 0. workflow_setup.py exit 0 (19 read). pytest: test_workflow_setup 9, test_support_verify_ticket 19, test_named_tests_2067 7, test_send_runs_tests_2067 4, test_verifier_gate_2067 15 plus 1 skipped (16 with TV_APP). Failure and recovery: (d) covers GitHub down (sender 500), the retry and stop (1+RETRIES), the alarm and its clearing after Verify now; (g) covers the lost call (said, sent once more, then stop and alarm); (e) and (f) cover reply ordering; (c) covers the clock's catch-up. Untested in the suite: the runner off, a No-go round followed by round 2, the Done-when changed after a Go (and while a call is under way), the paused queue (live is paused; the test deletes the pause file), and the lost-call alarm clearing. A scratch test (qa/scratch/untested.php, cases h, i, j, k, l, m) checks all of these on the release root: 17 PASS, 0 FAIL; on live, 11 FAIL. No-Done-when in Verifying is case (b); set_field refuses an empty Done-when. Suggestions, not blocking: add (h) the runner off, (i) No-go then round 2 and (l) the paused queue to no_session_verify.php; no_session_verify.php deletes and restores <app>/data/support-paused.json, so run it only on a copy, never the server's app. Repo git status is clean after the runs.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21127,
+   "at": "2026-12-24T17:37:42Z"
   }
  ],
  "last_n": 21064
