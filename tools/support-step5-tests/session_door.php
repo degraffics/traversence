@@ -198,7 +198,7 @@ $c5 = $I::conform('session', ['key' => 'k', 'subject' => 's', 'category' => 'pro
 $ok('4: a session\'s tier 5 and priority 1 are flagged "needs mapping", stored as the map\'s provisional tier 1 and priority 4', in_array('tier', $c5['flags'], true) && in_array('priority', $c5['flags'], true) && $c5['values']['tier'] === 1 && $c5['values']['priority'] === 4, $c5);
 $cw = $I::conform('session', ['key' => 'k', 'subject' => 's', 'category' => 'process', 'area' => 'config/workflows', 'session' => 'x', 'priority' => 'critical']);
 $c4 = $I::conform('session', ['key' => 'k', 'subject' => 's', 'category' => 'process', 'area' => 'config/workflows', 'session' => 'x', 'tier' => '4', 'priority' => '2']);
-$ok('4: the word "critical" is dropped from the session map; tier 4 and priority 2 are taken', in_array('priority', $cw['flags'], true) && $cw['values']['priority'] === 4 && $c4['values']['tier'] === 4 && $c4['values']['priority'] === 2 && !$c4['flags'] || $c4['flags'] === [], [$cw, $c4]);
+$ok('4: the word "critical" is dropped from the session map; tier 4 and priority 2 are taken', in_array('priority', $cw['flags'], true) && $cw['values']['priority'] === 4 && $c4['values']['tier'] === 4 && $c4['values']['priority'] === 2 && !in_array('tier', $c4['flags'], true) && !in_array('priority', $c4['flags'], true), [$cw, $c4]);   // Release & QA move 21093: no || that makes it true on live
 $cs = $I::conform('system', ['id' => 'x', 'what' => 'w', 'tier' => '5', 'priority' => '1']);
 $ok('4: the system source still takes tier 5 and priority 1', $cs['values']['tier'] === 5 && $cs['values']['priority'] === 1, $cs);
 // 5. races: one ticket per keyed record under GET_LOCK; an ALTER another request raced to is tolerated
