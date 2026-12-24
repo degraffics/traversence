@@ -4948,6 +4948,20 @@
    },
    "n": 21378,
    "at": "2026-12-24T22:01:09Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2393,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt handover zip support-reply-step-2393.zip (PR #2886, commit 2301e3d1), sha256 ae0d3aa8\u2026414b, verified from the branch. I unzipped and compared it with 083a7df5 (my No-go, move 21377): only app/lib/SupportRun.php (replyText's $row and $tail) and release.json differ. The must-fix is closed: the requester copy ($toRequester, used by reply and replyEmail) lists the item words only, still put through privacy() by draftReply, and says the evidence is kept with the request. The thread copy (recordReply) keeps the items and their evidence. Everything else as ruled in 21377. Go.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
+   },
+   "n": 21379,
+   "at": "2026-12-24T22:01:41Z"
   }
  ],
  "last_n": 21378
