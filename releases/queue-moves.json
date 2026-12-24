@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2379,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/mockups/2379/@a4ea199 (claude/dispatch-ref-2379)",
-    "note": "UI/UX reviewer: changes, one item (#2379 round 5, a4ea199). Phoenix reads right: '12/25/26, end of day UTC (4:59 PM MST your time)'. Berlin is untrue: end of day UTC on 12/25 is 12:59 AM GMT+1 on 12/26, but '(12:59 AM GMT+1 your time)' carries no date, so it reads as the early hours of the 25th, a day early. When the viewer's date differs, say it: '(12/26/26 12:59 AM GMT+1 your time)'; simplest is always the full form, as the other 'your time' lines already do (R27; words kept true). The test's dueWant in ticket_tz.mjs line 27 asserts the wrong text, so fix it there too. One panel role only."
-   },
-   "n": 21017,
-   "at": "2026-12-24T16:36:38Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
    "id": 2376,
    "record": {
@@ -4653,7 +4640,21 @@
    },
    "n": 21416,
    "at": "2026-12-24T22:36:47Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go (round 2; replaces Go 21395 on the old sha). Zip sha256 verified; its 4 files equal new3; base3 equals Sync a90cecf. zipcheck.py --session from newest main (d8237588c): checked clean, no new failures. Tests base3 -> new3, one at a time: done_when_whole.php 2 PASS 2 FAIL then fatal (doneWhenProblem missing) -> 35/0 incl. the hand-run check (20 Go of 23 lines: 21-23 Unread of 23, not Resolved); done_when_whole.mjs 38/0 at 1280 and 390 (no maxlength, size line, refusal once, held note, no sideways scroll, no dialog); b1_actions 35/0, b2_verify 29/2, verify_by_code_paths 17/0, no_dead_ends 39/0, live_rederive 55/0, page 36/0, reply_step (#2393) 57/0: PASS/FAIL lines identical on both (b2_verify's 2 FAILs are the same on base3: the stand-in Database has no envPath, and the no-reply guard line). A first pass met another run on the shared tvt database (tables dropped, access denied); every test hit was rerun alone and is identical. Mutations: old 2,000 cut -> 15 FAIL; padding loop off -> 3 FAIL (short result Unread and not Resolved, hand-run); CTO fix reverted (verifyItems for doneWhenLines) -> 1 FAIL (hand-run). Way back: Undo restores the 9-item value whole; 8,005 chars, 21 items, a 1,001-char item and the 65,535-byte Undo pair are refused naming the limit, Done-when unchanged. PR #2888 (head aba757f) carries only handoffs/, releases/handover/donewhen-whole-2387.zip (sha 809ac0b1, same) and .json, done_when_whole.php/.mjs (same as tested); ready. Repo tools PR after Live is safe; run no live Verify of a Done-when over 2,000 characters (ticket 2's) until it is merged. Item 3's PM reset on live is a Verifying step.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2"
+   },
+   "n": 21417,
+   "at": "2026-12-24T22:37:31Z"
   }
  ],
- "last_n": 21416
+ "last_n": 21417
 }
