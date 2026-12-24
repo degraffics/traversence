@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T15:04:33.020Z",
+ "at": "2026-12-24T15:06:51.645Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12517,34 +12517,44 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: UI/UX reviewer: changes (round 16, 4bdede6). 22 states at 1280, 390 and 360: no overflow, no script errors. Jason's one-holder ruling reads right in #cart (Sam's items only, one wallet), Review (Charged now / Held on Visa ··4242) and the 1280 #bizcart. Changes: (1) #bizcart at 390 and 360 has no Check out: the sticky bar is empty and the summary card ends at Sales tax, so on the phone Brew House's cart is a dead end (R26; R23 one button where it's shown). Give it the same bar as #cart. (2) Two controls do the same thing: the Acting-as band's 'Switch' and the card's 'Switch to Sam Rivera' (and 'Switch to Brew House' in #cart). Keep one place to switch: the band, per 0055 §4's context switcher, shown in both carts; drop the card links (one action, one place). (3) The Acting-as band is an amber (#F3DDB4 with a #F0C9A0 edge) that brand.md §4 doesn't name, and it reads like a warning. Use a named token (section --tv-sec with the sage active edge, or the tag colour), or Suggest a change to brand.md §4 adding a context-band token. One panel role only; it does not clear the mockup for Build or Jason."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: r16: changes. (1) #bizcart at 390 has no Check out bar; (2) #bizcart shows two switches (band and cart header), keep the band's; (3) #cart's holder row repeats who's signed in, merge into the title 'Cart 4 · Sam Rivera'."
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: r17: changes. (1) #cart at 390: 'Cart 4 · Sam Rivera' wraps and the switch link is squeezed; put the switch on its own line; (2) #bizcart's tax row wraps against the bar; 'Sales tax · at checkout'; (3) #bizdone's hypothetical fallback line is a mockup note as copy."
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: r16: changes. #bizcart phone bar empty, two switches; 'Your cards weren't sent'; #partial's 'held' for two meanings; #partial's receipts line for several payers."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: r16: changes. #bizcart has no phone Check out (R26); #bizcart's tax words; 'Your card wasn't sent'; #partial says 'held' three times; #regfail 'The rest of your order is placed.' on its own line; empty cart 'for your account all go here'."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Release & QA Engineering Lead's changes: r16: changes. #bizcart is a dead end at 390 (R26); Brew House's checkout has no Billing drawn, which is the screen that proves the one-holder rule at payment. The rest passes at 390 and 1280."
+     "role": "release-qa-lead",
+     "name": "Release & QA Engineering Lead",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Business owner advocate's changes: r16: changes. (1) #bizcart's Check out goes nowhere: draw Brew House's Billing (its wallet, its billing address), Review (its Mastercard) and Done (receipt to its billing email, the owner's if none set); (2) Brew House's domain from before r16 isn't in its cart (0154: rows move, nothing deleted); (3) an account band on both carts through checkout."
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-business-owner",
+     "name": "Business owner advocate",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (design/2372-cart/cart-mockup.html r17 (PR 2852): <state>-1280.png, <state>-390.png for 25 states (adds bizbilling, bizreview, bizdone); strip-business-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2372 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13230,7 +13240,7 @@
   "totals": {
    "agent": 18665,
    "escalation": 145,
-   "substitution": 615,
+   "substitution": 619,
    "person": 3813,
    "governance": 131
   },
@@ -13344,7 +13354,7 @@
     "day": "2026-12-24",
     "agent": 64,
     "escalation": 0,
-    "substitution": 136,
+    "substitution": 140,
     "person": 9,
     "governance": 0
    }
@@ -13450,7 +13460,7 @@
     "role": "Project Manager",
     "agent": 14527,
     "escalation": 121,
-    "substitution": 366,
+    "substitution": 370,
     "person": 1279,
     "governance": 63
    },
@@ -14646,7 +14656,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 125,
+    "substitution": 129,
     "person": 1,
     "governance": 0
    },
@@ -14670,6 +14680,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:06:46Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:06:46Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:06:44Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-24T15:06:06Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T15:04:03Z",
@@ -14813,34 +14851,6 @@
    {
     "ticket": 2372,
     "at_utc": "2026-12-24T14:41:05Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T14:41:04Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T14:41:04Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T14:41:03Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-24T14:40:34Z",
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "design:review",
     "role": "Project Manager"
