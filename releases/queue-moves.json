@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX designer (subagent of session_01CXLi5iqCTv6KDeipMXMsyT)",
-   "id": 2376,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2376-design-gate/held-adr-1280.png design/2376-design-gate/held-adr-390.png design/2376-design-gate/held-adr-waiting-1280.png design/2376-design-gate/held-adr-waiting-390.png design/2376-design-gate/adr-done-1280.png design/2376-design-gate/adr-done-390.png design/2376-design-gate/adr-changes-1280.png design/2376-design-gate/adr-changes-390.png",
-    "note": "Drawn from the real ticket page (tv_cb_wq_page on the bench, build -3 plus adrOpen): held for the ADR check, the check waiting for its answer, the check recorded, the ADR manager's changes. No sideways scroll at 390 or 1280, no contrast problems, no emoji. Pre-existing page issues are listed in design/2376-design-gate/README.md, not part of this change. Branch claude/design-gate-adr-2376 (PR 2866)."
-   },
-   "n": 21014,
-   "at": "2026-12-24T16:36:27Z"
-  },
-  {
-   "session": "Project Manager (session_01CXLi5i9BvotZMgLbweXvpN), recorded by session_01CXLi5i",
-   "id": 2376,
-   "design": {
-    "kind": "name",
-    "role": "release-qa-lead",
-    "note": "named by the PM, move 20997's message: the design gate's reviewers for #2376"
-   },
-   "n": 21015,
-   "at": "2026-12-24T16:36:29Z"
-  },
-  {
-   "session": "Project Manager (session_01CXLi5i9BvotZMgLbweXvpN), recorded by session_01CXLi5i",
-   "id": 2376,
-   "design": {
-    "kind": "name",
-    "role": "advocate-staff-views",
-    "note": "named by the PM, move 20997's message: the design gate's reviewers for #2376"
-   },
-   "n": 21016,
-   "at": "2026-12-24T16:36:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
    "id": 2379,
    "design": {
@@ -4675,7 +4642,18 @@
    },
    "n": 21415,
    "at": "2026-12-24T22:36:07Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO) r2, zip sha256 809ac0b1\u2026: Go. Zip = new3 byte for byte (4 files); base3 = mirror a90cecf (code). r1's must-fix done: SupportRun.php:1039 $want = doneWhenLines, so a hand-run Verify on a held Done-when pads to every line; done_when_whole's new hand-run check (20 Go of 23) passes, and fails ([0,'Resolved']) with the line reverted. Should-fixes done: :1709 refuses json_encode false; console JS counts code points (Array.from) and splits like \\R; heldOver's comment covers a caller's transaction. The r1-to-r2 change is only those 4 lines; php -l clean, PHP 8.0 clean. Tests, on a database of my own (the shared tvt was dropped mid-run by another run, so its first results were void): done_when_whole.php 35/0 on new3 (fatal on base3), .mjs 38/0; reply_step 57/0, b2_verify 31/2 (both fails the same on base3), live_rederive 55/0 and no_dead_ends 39/0, same lines base3/new3. Note for Release & QA: test runs that share tvt interfere; run one at a time or each on its own database. Nothing open from the CTO.",
+    "role": "CTO"
+   },
+   "n": 21416,
+   "at": "2026-12-24T22:36:47Z"
   }
  ],
- "last_n": 21415
+ "last_n": 21416
 }
