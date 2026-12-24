@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "design-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@0da5ee1 (PR #2837)",
-    "note": "Design: approved (Design reviewer, round 7, 0da5ee1; built to Jason's direction, move 20693). Rendered #cart #guest #billing #shipping #review at 1280, 390 (first screen and full page) and 360: no page overflow, every target at least 30px, phone fields 48px/16px, stepper 44px, completed steps fold to one line with Edit, the bar says 'Step n of 4 \u00b7 nothing is charged yet' and Place order carries the total and the renewal line. Edit and Delete are round icons with titles; Save for later and Share are words, per move 20693. To fix in the build, not blocking: (a) the icon labels repeat 'Edit' and 'Delete' on every line; name the item (aria-label 'Delete Spring menu \u2014 Brew House') so a screen reader can tell them apart. (b) At 1280 the Review step lists the lines and totals twice (the step card and the Order summary column); keep one (one fact once). This is the Design review only, not Jason's OK."
-   },
-   "n": 20694,
-   "at": "2026-12-24T13:51:52Z"
-  },
-  {
    "session": "session_01CXLi5mEDsutj7vJcoqUXXx (as builder)",
    "id": 2263,
    "record": {
@@ -6968,7 +6955,19 @@
    },
    "n": 21298,
    "at": "2026-12-24T19:51:45Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
+   "id": 2380,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Round 2: true to the code. The Queued line ('Work # and its number') matches onTask's wait 'waiting for Work #N (its run on the Work queue)'. The wait condition (open, with a stage move or a session in the last 24 hours) matches followed(): cleared_at and undone_at NULL, stage_at or control_ticket_sessions within WAIT_HOURS. 'At once' when finished, withdrawn or undone matches GaugeTasks::supportClosed's callers (done and withdraw through pmEvent, undo, clearFix). 'On the queue's next check, within five minutes' for other closes (QueueReview merge and retire, FlowGuard, SystemTickets, DecidingPm, SiteHealth) and for 24 hours idle matches SupportRun::watchdog's wakeFollowers via SupportQueue::tick's sweep on the 5-minute support_tick. 'Work ticket' is the term the other entries use most. Plain words, nothing overclaimed, the question and its anchor unchanged, Staff only kept. A note, no change needed: the watchdog wakes at most 30 tasks a run, which only matters in a pile-up."
+   },
+   "n": 21299,
+   "at": "2026-12-24T19:52:25Z"
   }
  ],
- "last_n": 21293
+ "last_n": 21299
 }
