@@ -4,21 +4,6 @@
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "new": {
     "gauge": "area:support",
-    "what": "Queue files on main can't be broken: support-task runs write moves only through support_move.py, and an unparseable releases/*.json is refused",
-    "why": "Verified 2026-12-19: commit 434f083 (12:23:51 UTC, support task 65's run) put git conflict markers into releases/support-moves.json; another run fixed it 6 s later (124e207). support-task.yml's concurrency group is per task, so parallel runs write the same file, and that run merged by hand instead of through support_move.py (which retries a lost push). Nothing stops invalid JSON landing in the que",
-    "source": "",
-    "goal": "A live harm: a broken queue file stops every support move being applied (as on 2026-12-18 21:01-19 03:51)",
-    "goal_words": "A live harm: a broken queue file stops every support move being applied (as on 2026-12-18 21:01-19 03:51)",
-    "level": "due",
-    "done_when": "A support-task run records moves only through support_move.py (its brief and allowed tools say so); a push to main whose releases/*.json does not parse is refused or reverted and opens a ticket event (a test with a conflict-marked file)"
-   },
-   "n": 20620,
-   "at": "2026-12-19T13:05:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "new": {
-    "gauge": "area:support",
     "what": "Support queue: a progress wheel beside a ticket's status while its work is running",
     "why": "Jason, 2026-12-19 ~13:10 UTC (relayed by the previous CEO with his screenshot of the STATUS column: Resolving, Escalated, Evaluating, Diagnosing): 'this needs a progress wheel to indicate status activity.' A spinner shows beside the status only while a task on that ticket is actually Working (support_tasks.status, which the site already keeps), never as decoration; TvAsk.busy's look (R24). A page ",
     "source": "",
@@ -4631,7 +4616,19 @@
    },
    "n": 21019,
    "at": "2026-12-24T16:37:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
+   "id": 2379,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "changes",
+    "note": "Round 5 (a4ea1994b): round 4's asks met. New: Due's added time broke mid-time at 390 and 1280, and the test missed it and Berlin's wrong date. Build: nowrap, Due in the one-line check, Berlin's dueWant. (as its own agent)"
+   },
+   "n": 21020,
+   "at": "2026-12-24T16:37:40Z"
   }
  ],
- "last_n": 21019
+ "last_n": 21020
 }
