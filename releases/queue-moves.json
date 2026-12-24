@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5ikQys6PVzWDKhhPro)",
-   "id": 2263,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-18 ~19:10 UTC: 'expecting me to manually do [a task] is a complete failure in support. I did say manual in regards to how we are processing start to end tasking, but not manually doing a task\u2026 Deadends! Address false labels and dead-end with accurate solutions.' His direction is the ruling (R20); 0184 \u00a78 'he does tasks by hand at first' is read as orchestration only (docs note to follow). Findings: (1) false label: a task row shows 'Agent Project Manager' while nothing runs it; (2) dead end: a task with no executor. Decision (Tier IV; Prior Ruling Check: R0 agents/sessions mirror roles, R23 see it/do it/confirmed, R38 events, 0184 \u00a75 evidence, existing tools TeamRunner::route() code\u2192batch\u2192session and TaskCall \u2192 pm-task.yml): r5f moves ahead of r5e and becomes: every support task is run by its agent on the event it is created (no Run click needed; Run stays for a retry): TeamRunner::route picks code, batch or a session task; a session task goes through TaskCall's Task Brief and pm-task.yml, re-enabled for support-queue tasks only; the outcome comes back as task_done with its evidence through support-moves.json, refused without evidence. The Agent column states the true executor state, never a bare role: 'Project Manager \u00b7 running (call <id>)', 'Done \u00b7 evidence', or 'No-go: <reason> \u00b7 Next: <step>, <owner>, <time>'. A task whose role has no runner yet says so and escalates to the senior CEO, who runs it as a session mirroring that role. Done when: on /admin/dashboard/support/3 (Test Executive, 390 and 1280) the task 'Confirm category and area' shows a running or done state with evidence without anyone ticking it.",
-    "role": "ceo"
-   },
-   "n": 20482,
-   "at": "2026-12-18T19:09:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5kVDk453XcvFHPAehQ)",
    "id": 2263,
    "record": {
@@ -4634,7 +4623,18 @@
    },
    "n": 20881,
    "at": "2026-12-24T15:22:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2372-cart/cart-mockup.html r21 (PR 2856): <state>-1280.png, <state>-390.png for 27 states (adds timeout); strip-results-390.png",
+    "note": "Round 21: Jason's 2-minute window (move 20865; the CFO's 20872). #done 'Registering your domain\u2026' with a timer (1:52 left): '$32.25 is held\u2026 if it isn't done in 2 minutes, the hold is released and nothing is charged'; See this order. #resolving 'Still working\u2026' (0:48 left), 'More time \u00b7 2 minutes' (a placeholder: amount and how often open), See this order. #regfail inside the window (0:31 left): 'Remove it and pay $16.26', 'Cancel the order: release the hold', 'If you don't choose before the time runs out, the hold is released and nothing is charged.' #timeout (new): 'Nothing was charged.'; the domain's problem with Try again; the rest ready; Back to my cart; Find another name. The panel's r20 wording: held or charged (billing hints, #neterr, #unknown and its title); 'once the order is charged'; result rows wrap at 390; one tax wording; one domain sentence in both carts; 'renews a month after it starts' before capture; 'We charged $16.26 of the $32.25 held\u2026 the remaining $15.99 of the hold'. The 12 h/24 h question (move 20867) is replaced by the window."
+   },
+   "n": 20882,
+   "at": "2026-12-24T15:23:11Z"
   }
  ],
- "last_n": 20881
+ "last_n": 20882
 }
