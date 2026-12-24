@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iRtWcnwyUVJ9brSka)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "A release's paused live check clears itself on a passing re-check (#784)",
-    "why": "Jason: 'Paused requiring a button is absurd \u2026 it should clear on recheck.' Releases.php (a) checks ~1413 / publish ~1696 set paused=1 on failure, and a passing re-check never clears it; (b) only the button re-runs a live check; (c) a timeout on an unchanged page (/, /faq.php) counted as a failure, against decisions/0184 \u00a73 (couldn't check never blocks).",
-    "source": "decisions/0184 \u00a73; R38; #2258 move 20469",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "Release #784 clears by itself on live, with evidence; a passing re-check sets paused=0; a couldn't-check re-runs on the next tick within limits; a timeout on an unchanged page never pauses; #2258's 'Jason presses re-check' step dropped.",
-    "type": "issue",
-    "words": "Jason: 'Paused requiring a button is absurd \u2026 it should clear on recheck.' Releases.php (a) checks ~1413 / publish ~1696 set paused=1 on failure, and a passing re-check never clears it; (b) only the button re-runs a live check; (c) a timeout on an unchanged page (/, /faq.php) counted as a failure, against decisions/0184 \u00a73 (couldn't check never blocks).",
-    "refs": []
-   },
-   "n": 20551,
-   "at": "2026-12-18T21:11:54Z"
-  },
-  {
    "session": "builder (session_01CXLi5hc1SnCnVugFufyHkS)",
    "id": 2263,
    "record": {
@@ -4659,7 +4642,18 @@
    },
    "n": 20950,
    "at": "2026-12-24T16:02:15Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iqCTv6KDeipMXMsyT)",
+   "id": 2376,
+   "record": {
+    "kind": "start",
+    "body": "Builder for #2376 (move 20814, machinery, Jason 2026-12-24): DesignGate holds a page ticket's mockup until Planning's ADR check is recorded (and answered), a mockup made before it doesn't count; the ADR manager is named in every design review and answers per behaviour: set by <decision>, or 'Suggest a change to <decision>', which makes the review changes. Files: app/lib/DesignGate.php; tests tools/design-gate-tests/gate.php.",
+    "role": "builder"
+   },
+   "n": 20951,
+   "at": "2026-12-24T16:04:45Z"
   }
  ],
- "last_n": 20950
+ "last_n": 20951
 }
