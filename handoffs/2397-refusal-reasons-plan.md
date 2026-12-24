@@ -30,10 +30,10 @@ The zip needed no fix; the PM had to choose an order (move 21401).
    `tools/` or holding "route" gets a playbook step today). Worded for a handover: "push to the branch", never "run send.py". Where the zip must be rebuilt it says the new
    sha needs new Build (and Tier 4) records.
 2. **New `refusal_reasons.py`**: `CODES` (allowed fields and words), `add()`, `clean()`, `render()`.
-   - `add()` appends a JSON line to the file named by env `TV_REFUSALS`; without it, nothing happens. It caps reasons at 40 and counts the rest (M6).
+   - `add()` appends a JSON line to the file named by env `TV_REFUSALS`; without it, nothing happens. It keeps 8 places for a code and 40 in all, and counts the rest by code (M6), so no code is lost to the cap.
    - `clean()` drops anything that isn't a known code with fields of the right shape. Any parse failure, `RecursionError` included, reads as no valid reason (M6).
    - No field is free text.
-3. **`zipcheck.py`**: an `add()` beside each BLOCK. An in-flight reason carries every release `others_pending()` names, claim or delivery record. Codes: in-flight, claimed, unclaimed, stale-mirror, stale-copy, drop, broken-caller, new-failure, migration, service-lists, faq-file, ticket.
+3. **`zipcheck.py`**: an `add()` beside each BLOCK. An in-flight reason carries the path only: `land` looks up every holder itself (N2) and would ignore a name sent to it. Codes: in-flight, claimed, unclaimed, stale-mirror, stale-copy, drop, broken-caller, new-failure, migration, service-lists, faq-file, ticket.
    A finding's msg, a lost line and an FAQ question are never passed. A dropped FAQ question is counted.
 4. **`send.py`**: `refuse(msg, code, **fields)`, and a code for **`take_claims`' own exit** (M1: `claimed`). Fields (S4):
 
@@ -77,6 +77,18 @@ The zip needed no fix; the PM had to choose an order (move 21401).
      - **R4.** It accepts only files under `tools/<area>-tests/` with a known ending, refuses to run in GitHub Actions (public logs), and prints once that the output must not go into a record.
      - **R5.** It gives the check's own answer: the layover choice comes from release.json's `map`; it says when `donewhen.py`, `layover.py` or `testdb.py` differ from main, and prints the mirror's Sync; "could not run
        here" is never shown as a pass; it says when the zip touches no pipeline file, and when a timed-out test gave no output.
+     - **The ADR manager's C1-C6** (move 21570, Go with conditions):
+       - **C1.** chain-test also carries up to four check names and a count of the rest. `cmd_send` keeps a name only when its step and its name are each in the chain test's file on main; otherwise it writes
+         "held back", never the text. `land` checks it again.
+       - **C2.** Only `--test` is refused in GitHub Actions. The `--expected` use is tested with `GITHUB_ACTIONS=true` and gives the same file and exit code.
+       - **C3.** `--test` writes no file; `--test` with `--out` or `--expected` is refused.
+       - **C4.** The moved function uses `test_env` for `pipeline_check` too, so both give one answer. This is the only change to the door; in release-send.yml the database values are the same. A missing `DB_HOST` is
+         refused as well as one that isn't loopback. If that refusal reaches `pipeline_check`, its code is chain-test/not-run.
+       - **C5.** Integration map (0184 §3). Search terms "--test", "rerun", "re-run a", "run_one" over decisions/, tools/, .github/ and the playbook: no other command re-runs a refused release's test.
+         - `donewhen.py tests`: read by beforeafter.yml:158, and by workflow_setup.py's rule that a job running it needs the test setup.
+         - `run_tests` and `test_env`: send.py's guard, support_verify.py, beforeafter.yml; unchanged for them, except that `TV_REFUSALS` is dropped.
+         - `pipeline_check`: send.py, test_r12_sends.py, release_send_test.py, test_db_config_test.py.
+       - **C6.** Each rerun case sets or removes `GITHUB_ACTIONS` itself. The timeout case shortens the limit inside the suite only. The suite prints no output of the tests it runs, only its own PASS and FAIL lines.
      - **The chain test named as a release's own test** (move 21559): the command gives the named-test answer as well as the chain check's, each labelled, because the check runs that file both ways.
      - It marks each new check with the record's own words, "New failing check:", and prints the marked ones again as its last lines (moves 21557, 21559).
      - Words for the test that stopped before naming a check (moves 21555 to 21558): the line about live is left out, the last step opens "If the test stops without the zip too:", and the lead sentence
@@ -131,6 +143,7 @@ sync-app, sync-storage, sync-trvgo. Nothing in decisions/, tools/ or .github/. E
   3. Every new failing check is printed and marked, and the marked list is the record's list, also when a failure is printed far above the end of the output.
   4. The test stops with the zip only, and with and without it: the command says which. It also says each thing R5 promises: a tool that differs from main, the mirror's Sync, could not run here, no pipeline file, no output after a timeout.
   5. Before the Build gate, one real run of the command and of `pipeline_check` on the same zips, with the test database: no real change, a real break, and lib that needs a new `app/data` file. Both results go on the ticket.
+- C1: a check name built while the test runs, holding a planted private line, reaches no marker, send.txt, log or record.
 - Existing suites: release_send, gates, test_db_config, zipcheck (2), send (3), package_gate, no_dead_ends, session_hooks, land. Before this build, `test_db_config` already fails on main: `tools/support-step5-tests/done_when_whole.php` (#2387) reads `MYSQL_TEST_DSN` without
   loading `test-db.php`. That file isn't this ticket's to change; it is reported to the session manager.
 
