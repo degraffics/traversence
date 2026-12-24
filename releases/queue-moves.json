@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "decision",
-    "body": "CTO (Planning, Prior Ruling Check and integration map, as its own agent): No-go on the draft; it stays Tier 4 once fix 2 is in. Privacy and identity (0180 \u00a74 item 5) is touched, because the new token-locked endpoint returns the thread and files; this check is recorded. Fixes: (1) runner ticket 'what' out of the comment, subject asserted; (2) answerOf: the answer comes after the question by thread-line id, was created after it and is not the escalating task, its agent is the role at the ticket's tier, Tier V needs Jason's recorded ruling, the stopped-task match is bounded by the question too, with a negative test for each; (3) the UPDATE after send guarded with status = 'Queued'; (4) the watchdog reruns only when workflowState is 'active' (never on unknown) and does not reset tries; (5) refusedForGood: 403 rate-limit, 429 and 5xx are retryable; (6) the endpoint body base64 (ModSecurity, R32), probed live once with '<?php' in a file; on a non-200 the workflow reports support_move.py cannot with the code; (7) R27: pass data-tz from support_thread.tz, or 'Suggest a change to R27' (Done-when 3 says the viewer's zone); (8) complete the map (support-task.yml, support_move.py, onStarted, fromGit, applyResult, applyActions, lostCalls, SupportQueue::apply/line, SupportIntake::receive, website/admin/support-ticket.php, tv-time.js, HEALTH_TOKEN; tables support_tickets write, support_moves_applied) with done_when on /admin/dashboard/support/<id>. Done-when as checks: 1) dispatch_ref.php (2) passes, and live /admin/dashboard/support/<id> shows 'No-go: no runner for <role>' with 'the session manager', at 1280 and 390; 2) dispatch_ref.php (3) plus negative tests passes, and live shows 'Already answered on the thread: task #'; 3) ticket_tz.mjs passes, and live time[data-tv-time] texts end in a zone, none in ' UTC', no sideways scroll; 4) dispatch_ref, ticket_tz, next_step and task_contract pass on the zip.",
-    "role": "CTO"
-   },
-   "n": 20966,
-   "at": "2026-12-24T16:22:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2379,
    "record": {
@@ -5073,7 +5062,20 @@
    },
    "n": 21403,
    "at": "2026-12-24T22:22:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
+   "id": 2393,
+   "record": {
+    "kind": "incident",
+    "body": "R10: one release at a time on a file. Who: #2393 (session_01CXLi5i2iF2ayR9akzNhTjQ) and #2387 (session_01CXLi5jkxGNj998PySqXg77) both hold app/lib/SupportRun.php in a release in flight. Evidence: release-send run https://github.com/degraffics/traversence/actions/runs/51675412936 (move 21400), and zipcheck.py rerun locally on support-reply-step-2393.zip against mirror 1bb47ae: BLOCK, another session's zip donewhen-whole-2387, not yet live, has the same file. The door checks are clean, with 'no new failures'. Which gate should have caught it: Build; Release & QA didn't run zipcheck.py (claims, in-flight zips) against the newest main. Lesson: the Build gate's Release & QA runs tools/page-audit/zipcheck.py <zip> --mirror <mirror> --docs <repo> --session <builder> and records it. Action: the session manager (as PM) picks which lands first; the other rebuilds on live, with a new sha and re-checks. The zip is unchanged until then.",
+    "role": "builder",
+    "etype": "review-unverified-cause",
+    "eby": "Release & QA Engineering Lead (Build gate)"
+   },
+   "n": 21404,
+   "at": "2026-12-24T22:22:34Z"
   }
  ],
- "last_n": 21401
+ "last_n": 21404
 }
