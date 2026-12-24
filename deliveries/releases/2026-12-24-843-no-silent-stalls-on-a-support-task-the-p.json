@@ -1,0 +1,74 @@
+{
+    "id": 843,
+    "title": "No silent stalls on a support task: the packet by reference, no runner raised at once, an answered question closes itself, ticket times in the right zone",
+    "why": "Queue moves 20905 and 20906 (Jason, 2026-12-24: 'this is machine issue fixes that must be done'; it blocks TRV-20261218-00002). (1) Support task #200's call was refused by GitHub, 422 'client_payload is too large': SupportRun::toSession sent the packet inline, and its one retry failed the same way. Measured against this repository on 2026-12-24: a client_payload of 65,409 characters is taken, 65,508 refused. The call now carries the task and its call id with \"packet\": \"fetch\"; support-task.yml fetches the packet from /api/support-packet.php (health token), built fresh by SupportRun::packetFor; AuditClock::payloadWhy refuses any payload over 60,000 bytes before a request. (2) A task whose call GitHub refuses for good, or whose workflow is off, is raised at once on the ticket as 'No-go: no runner for <role>' with its owner (the session manager: machinery, R20) and one ticket for the cause through the intake door; never left Queued. One stopped because its workflow was off runs again by itself once the workflow is active. (3) An 'Answer the escalation' task whose open question a done ruling already answers closes itself as Done, citing the answer (ticket 2: task #200 asked again what task #181 answered, support move 247), and the watchdog moves the ticket on instead of adding another. (4) Time zones: a bug. The support pages never loaded js/tv-time.js, so the server's UTC text showed with no zone ('1:15 PM' for 13:15 UTC). Both load it now. Each time shows in the zone stored with it (data-tz), else the viewer's, in one form ('12/24/26 6:15 AM MST'), with the viewer's own time under a time from another zone. Due reads '12/25/26, end of day UTC (… your time)' (R27 as written, PM move 20967; design gate: six roles passed round 6, move 21023). Build carries the Planning conditions: the CTO's 8 fixes (move 20966), the ADR manager's 2 defects and the fetch retry (20964), the CIO's 4 items (20969).",
+    "proposals": "",
+    "zip": "dispatch-ref-2379.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "91013d0104141266f6934c058b5eb5cff8248a6cc0398e08e57b3ee8c3d3a18f",
+            "size": 65516,
+            "live_was": "b83b1599b0cd230b0112a9f41d7d4210c0a861bd1fbefe7edc09b9f3bbdb1a0f"
+        },
+        "app/admin/support-console.php": {
+            "sha": "ee369b25c6f8ad392f4cfe0ea0854d776a828cf3f85cf803d998a164fb83cd93",
+            "size": 24904,
+            "live_was": "2df5c0ac2290717f24a6b0a4c4b4d3117c0527f8b0fde23a17e7c5078f314298"
+        },
+        "app/ui/faq/180-work-queue/0100-support-ticket-times-and-zones.md": {
+            "sha": "2ec3bb57e42aeb478b679d817c8c112ae89996f7dfa35f0ff81a83c21a91eed5",
+            "size": 684,
+            "live_was": null
+        },
+        "app/ui/faq/180-work-queue/0110-support-task-never-waits-silently.md": {
+            "sha": "fd5d6a250285283bfbba689b14a4488252042e61a9e06abc9c14a0673a3440b2",
+            "size": 892,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "6009ceaa9a42147f3cc79277f73bdacff082d4c425c82b6fd4814b8e79a2f71f",
+            "size": 153845,
+            "live_was": "a4e2d5e5fb5b36abaafed7e0a964bf316a7564d5607d03b00fed7c67463498ee"
+        },
+        "app/lib/OutsideServices.php": {
+            "sha": "0be586b04cd6d088d71be676c1f6f8e6de11724366b6753dd23e90bc92ec8696",
+            "size": 92579,
+            "live_was": "647961ec9a767e3a53d520fccf91739bcb2d4c6d3d279a9370a1e9419847ace2"
+        },
+        "app/lib/service-defs.php": {
+            "sha": "7403b65716807ef87b69552c1e52b06af178838b55518de3df3a3ac49128759f",
+            "size": 45938,
+            "live_was": "e8c87114201f3d82e02443ece6e0b1a1e2811bd10a91d5ce8fe3a906bf702bee"
+        },
+        "app/lib/AuditClock.php": {
+            "sha": "1b30c610ddad4ca5f07065bdaf25985803fcebb80798fb3515fc20a7c65ac6ad",
+            "size": 19167,
+            "live_was": "cdcc16643ea8b728a533eb329e52517bc68b996a0eb91843eda206e2c0b80b70"
+        },
+        "website/api/support-packet.php": {
+            "sha": "497ea88843da16132f54d5e39dcb49c98326a92bdff50af37c36ff989af256f6",
+            "size": 3227,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-24T17:52:18+00:00",
+            "by": 0,
+            "msg": "Uploaded dispatch-ref-2379.zip: 9 files."
+        }
+    ]
+}
