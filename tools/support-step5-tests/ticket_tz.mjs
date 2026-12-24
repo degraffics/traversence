@@ -17,7 +17,7 @@ for (const [tz, want] of [['America/Phoenix', '12/24/26 6:15 AM MST'], ['Europe/
   await p.goto('file://' + out + '/tz.html'); await p.waitForFunction(() => !!window.TvTime);
   const texts = await p.$$eval('time[data-tv-time]', (l) => l.map((t) => t.textContent));
   ok(`${tz} ${w}: the task added at 13:15 UTC reads "${want}"`, texts.includes(want), texts);
-  ok(`${tz} ${w}: every time is labelled with its zone, none shows the server's UTC text`, texts.length > 3 && texts.every((x) => /[A-Z]{3}|GMT/.test(x) && !/ UTC$/.test(x)), texts);
+  ok(`${tz} ${w}: every time is labelled with its zone in one form ("12/24/26 6:15 AM MST"), none shows the server's UTC text`, texts.length > 3 && texts.every((x) => /[A-Z]{3}|GMT/.test(x) && !/ UTC$/.test(x) && /^\d{1,2}\/\d{1,2}\/\d\d \d{1,2}:\d\d [AP]M /.test(x)), texts);
   ok(`${tz} ${w}: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth));
   const st = await p.$eval('time[data-tz="America/Phoenix"]', (t) => [t.textContent, t.title]);
   ok(`${tz} ${w}: a line stored with its zone shows there ("12/24/26 6:20 AM MST")${tz !== 'America/Phoenix' ? ', with "Your time:" on hover' : ''}`, st[0] === '12/24/26 6:20 AM MST' && (tz === 'America/Phoenix' ? st[1] === '' : st[1].startsWith('Your time: 12/24/26 2:20 PM')), st);

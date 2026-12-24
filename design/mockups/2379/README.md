@@ -7,4 +7,4 @@ Its fixture: a task added at 13:15 UTC (no zone stored), a thread line at 13:20 
 - `tz-Berlin-*`: a viewer in another zone. Times with no stored zone show in theirs (GMT+1). The line stored with America/Phoenix still shows "6:20 AM MST", with "Your time: … 2:20 PM GMT+1" on hover (R27: where it happened).
 - `-open`: the Details, Resolution tasks and thread panels opened as a person opens them. Widths 1280 and 390, no sideways scroll.
 
-No layout, word or control changes: only the time texts.
+No layout, word or control changes: only the time texts, in one form everywhere ("12/24/26 6:15 AM MST"; round 2, the UI/UX review of 45f3d0d).
