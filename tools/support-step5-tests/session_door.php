@@ -153,6 +153,9 @@ $ok('intake_key is one column with one index, added safe twice', (int) $pdo->que
 
 // ---- #2380: follow-ups from #2374's reviews (handoffs/2380-plan.md; moves 21004, 21005, 21006) ------------------------------------------------
 // 1. only a Work ticket the move made is linked (an old one found by the open-title or duplicate check waits for #2334's rolling migration)
+// the live mirror carries the queue's pause (app/data/support-paused.json): these checks run with no pause, as pause_allow.php does, the file put back after
+$pf2380 = $app . '/data/support-paused.json'; $kept2380 = is_file($pf2380) ? (string) file_get_contents($pf2380) : null;
+if ($kept2380 !== null) { unlink($pf2380); register_shutdown_function(function () use ($pf2380, $kept2380) { if (!is_file($pf2380)) file_put_contents($pf2380, $kept2380); }); }
 foreach (['control_gauge_tasks', 'control_gauge_task_git'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 foreach (['Database.php', 'ControlLog.php'] as $f) if (is_file($app . '/lib/' . $f)) require_once $app . '/lib/' . $f;
 require_once $app . '/lib/GaugeTasks.php'; GaugeTasks::ensure($pdo);
@@ -221,4 +224,5 @@ $e1 = null; try { $ao->invoke(null, $pdo, "ALTER TABLE support_tickets ADD COLUM
 $e2 = null; try { $ao->invoke(null, $pdo, 'ALTER TABLE no_such_table_2380 ADD COLUMN x INT'); } catch (PDOException $x) { $e2 = (int) ($x->errorInfo[1] ?? 0); }
 $ok('5: ensureTaskColumns\' ALTER that another request raced to (1060 duplicate column, 1061 duplicate key) is tolerated; any other error is thrown', $e1 === null && $e2 === 1146, [$e1, $e2]);
 
+if ($kept2380 !== null) file_put_contents($pf2380, $kept2380);
 echo "\n" . ($n - $fails) . " of $n pass\n"; exit($fails ? 1 : 0);
