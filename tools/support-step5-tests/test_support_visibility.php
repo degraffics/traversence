@@ -67,6 +67,8 @@ try {
     $B = $open(['channel' => 'Business', 'category' => 'Billing', 'subject' => 'SECRET-SUBJ-B a charge', 'request' => 'SECRET-REQ-B']);
     $M = $open(['channel' => 'Staff', 'category' => 'Request', 'subject' => 'SECRET-SUBJ-M about a member', 'request' => 'SECRET-REQ-M what I sent', 'about_member' => true, 'made_by_uid' => 603]);
     $U = $open(['channel' => 'Staff', 'category' => 'Account', 'subject' => 'SECRET-SUBJ-U member account', 'request' => 'x', 'about_uid' => 9001]);
+    $X = $open(['channel' => 'Staff', 'category' => 'Request', 'subject' => 'SECRET-SUBJ-X held words', 'request' => 'x', 'sensitive' => true]);
+    $ok('(a) a ticket whose words the intake check held is restricted too', (string) $pdo->query("SELECT visibility FROM support_tickets WHERE id = $X")->fetchColumn() === 'restricted'); $pdo->exec("DELETE FROM support_tickets WHERE id = $X");
     $P = $open(['channel' => 'Staff', 'category' => 'Request', 'subject' => 'Open staff hours wrong', 'request' => 'Open request']);
     $vis = fn (int $id) => (string) $pdo->query("SELECT visibility FROM support_tickets WHERE id = $id")->fetchColumn();
     $ok('(a) a member\'s ticket is restricted from its first save (Customer, Business, about a member, a member\'s account); a staff ticket is open to staff', $vis($A) === 'restricted' && $vis($B) === 'restricted' && $vis($M) === 'restricted' && $vis($U) === 'restricted' && $vis($P) === 'staff');
