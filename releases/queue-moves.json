@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iZ7b6z23eVMXikM8d)",
-   "id": 2454,
-   "record": {
-    "kind": "result",
-    "body": "Planning finding: the by-id read already exists. live-read.yml read=rows with table=control_ticket_sessions and a record id in order_id opens data.php action=row, and with to_log it prints the whole record to the run log (tools/page-audit/live-read.mjs, the rows entry). Done today on main with no change: run 51748676848 listed #2372's record ids (order_id task_id=2372); run 51748851657 printed record 42838 in full. The text input's description in live-read.yml doesn't mention ids or column=value, which is why it was missed. Still absent: picking a record by ticket and kind in one read. Record 42838 is the QbProbe result (role empty, kind result), so a lookup by role cfo would not find it. Its text: refused before any call, because QB_SANDBOX_CLIENT_ID is not in .env. Nothing was sent to Intuit and there are no raw codes, so this ticket's Done when cannot be met as written until the sandbox keys are added and the check is asked again. For the Project Manager: narrow this ticket to the description and a ticket-and-kind lookup, with a new Done when, or withdraw it. No code changed.",
-    "role": ""
-   },
-   "n": 21948,
-   "at": "2026-12-25T07:40:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4568,7 +4557,18 @@
    },
    "n": 22347,
    "at": "2026-12-25T13:55:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "question",
+    "body": "Back to Planning (Jason, 2026-12-25: 'that should send this back to planning shouldn't it?'). Yes: round 29's change of customer at checkout (22342) is a new setting outside the approved plan (R3a). It changes 0154's note ('one account per checkout', 20812) and the money flows: moving items between holders mid-checkout, which wallet and tax address apply, an authorization already held when the account changes, and who may move items (0055). Project Manager: please return #2372 to Planning. It needs: the ADR manager's check of 0154, 0055 and 0115, and whether item eligibility by account (Billing::PLANS 'user' vs 'listing') is already set; the CFO on money and tax; the CTO on the move and Undo; then the design panel on #switchacct and #switched. Build stays held for Jason's go either way.",
+    "role": ""
+   },
+   "n": 22348,
+   "at": "2026-12-25T13:56:27Z"
   }
  ],
- "last_n": 22347
+ "last_n": 22348
 }
