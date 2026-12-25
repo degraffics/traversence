@@ -254,9 +254,39 @@ final class SupportIntake
     public static function ensureStaff(PDO $pdo): void
     {
         $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'is_test'"); $q->execute();
-        if ((int) $q->fetchColumn() > 0) return;
-        try { $pdo->exec('ALTER TABLE support_tickets ADD COLUMN is_test TINYINT NOT NULL DEFAULT 0'); }
+        if ((int) $q->fetchColumn() > 0) { self::$hasTest = true; return; }
+        try { $pdo->exec('ALTER TABLE support_tickets ADD COLUMN is_test TINYINT NOT NULL DEFAULT 0'); self::$hasTest = true; }
         catch (PDOException $x) { if (!in_array((int) ($x->errorInfo[1] ?? 0), [1060], true)) throw $x; }   // another request added it first
+    }
+
+    private static ?bool $hasTest = null;
+    /** #2530: whether support_tickets has is_test yet (ensureStaff adds it with the first staff ticket); read once a request. */
+    public static function hasTest(PDO $pdo): bool
+    {
+        if (self::$hasTest) return true;
+        try { $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'is_test'"); $q->execute(); return self::$hasTest = (int) $q->fetchColumn() > 0; }
+        catch (Throwable $x) { return false; }
+    }
+
+    /**
+     * #2530 (the PM's condition 6, 14:55 UTC): its maker closes a test ticket. Only a ticket with is_test = 1 and made_by_uid = this login, not yet Closed;
+     * its open tasks are withdrawn, it is Closed with its reason, and the thread says so. A test ticket is a test, so it has no Undo (its maker makes another).
+     * Returns the words for the page; a refusal throws and changes nothing.
+     */
+    public static function closeTest(PDO $pdo, int $id, int $uid, string $who, string $tz = ''): string
+    {
+        $t = SupportQueue::ticket($pdo, $id);
+        if (!$t || !self::hasTest($pdo) || (int) ($t['is_test'] ?? 0) !== 1) throw new RuntimeException('Only a test ticket closes this way.');
+        if ($uid < 1 || (int) ($t['made_by_uid'] ?? 0) !== $uid) throw new RuntimeException('Only the login that made this test ticket can close it.');
+        if ((string) $t['status'] === 'Closed') return 'It is already closed.';
+        $pdo->beginTransaction();
+        try {
+            $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn', next_step = 'Withdrawn: its test ticket was closed by its maker' WHERE ticket_id = ? AND status IN ('Queued', 'No-go')")->execute([$id]);
+            $pdo->prepare("UPDATE support_tickets SET status = 'Closed', status_at = UTC_TIMESTAMP(), closed_reason = 'a test ticket, closed by its maker' WHERE id = ?")->execute([$id]);
+            SupportQueue::line($pdo, $id, 'status', $who, 'Closed: a test ticket, closed by its maker (move 22301 (1); the Project Manager\'s condition 6).', (string) $t['status'], 'Closed', $tz);
+            $pdo->commit();
+        } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
+        return 'Closed: ' . $t['ticket_no'] . ', a test ticket.';
     }
 
     /** #2530: a staff form's one-time key: 16 to 64 letters, digits, - or _, made by the form when it opens (move 22301, "Duplicates"). */

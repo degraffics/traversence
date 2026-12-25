@@ -139,6 +139,19 @@ $ok('8: a test login makes a test ticket (is_test = 1), and the thread says so',
 $ok('8: a real login\'s ticket is not a test', (int) $tk($a['id'])['is_test'] === 0);
 $I::ensureStaff($pdo); $I::ensureStaff($pdo);
 $ok('8: is_test is added once, safe twice', (int) $pdo->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'is_test'")->fetchColumn() === 1);
+// the PM's condition 6 (14:55 UTC): on live a test ticket never takes the queue's turn, never starts an agent run, and its maker can close it
+$pdo->exec("UPDATE support_tickets SET priority = 1 WHERE id = " . $tt['id']);   // the most urgent ticket in the queue, so only is_test can keep it back
+$nx = $S::nextInOrder($pdo);
+$ok('8: a test ticket never takes the queue\'s turn, even as the most urgent', $nx !== null && (int) $nx['id'] !== $tt['id'], $nx['id'] ?? null);
+$tq = (int) $pdo->query("SELECT id FROM support_tasks WHERE ticket_id = " . $tt['id'] . " AND status = 'Queued' ORDER BY id LIMIT 1")->fetchColumn();
+putenv('TV_TEST'); $sent = []; $why = SupportRun::onTask($pdo, $tq); putenv('TV_TEST=1');
+$ok('8: on the site a test ticket starts no agent run, and its task says why', $why === 'a test ticket' && $sent === [] && str_contains((string) $pdo->query('SELECT next_step FROM support_tasks WHERE id = ' . $tq)->fetchColumn(), 'a test ticket'), [$why, $sent]);
+$ok('8: a real ticket is not held by that rule', SupportRun::onTask($pdo, (int) $pdo->query("SELECT id FROM support_tasks WHERE ticket_id = " . $a['id'] . " ORDER BY id LIMIT 1")->fetchColumn()) !== 'a test ticket');
+$ok('8: only its maker closes a test ticket', str_contains($refused(fn () => $I::closeTest($pdo, $tt['id'], 42, 'Another Staff')), 'Only the login that made'));
+$ok('8: a real ticket never closes this way', str_contains($refused(fn () => $I::closeTest($pdo, $a['id'], 41, 'Sample Staff')), 'Only a test ticket'));
+$said = $I::closeTest($pdo, $tt['id'], 41, 'Sample Staff');
+$ok('8: its maker closes it: Closed with its reason, its open tasks withdrawn, the thread says so', str_starts_with($said, 'Closed: ') && $tk($tt['id'])['status'] === 'Closed' && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = " . $tt['id'] . " AND status IN ('Queued', 'No-go')")->fetchColumn() === 0 && str_contains((string) array_slice($lines($tt["id"]), -1)[0]["body"], "closed by its maker"), $said);
+$ok('8: closing it again changes nothing', $I::closeTest($pdo, $tt['id'], 41, 'Sample Staff') === 'It is already closed.');
 
 // ---- 9. failures change nothing ----------------------------------------------------------------------------------------------------------------
 $before = $count();

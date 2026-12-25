@@ -5,6 +5,7 @@
 //   POST JSON, X-CSRF-Token:  {act: create, key, subject, request, category?, area?, priority?, about?, member?, tz?}
 //                                → the ticket ({id, ticket_no, link, created, flags}); the same key again finds the ticket it made (created: false)
 //                             {act: created, key}   → Look now: the ticket this login's form key made, or {found: false}; only to the login that made it
+//                             {act: close_test, id} → its maker closes a test ticket (is_test; the PM's condition 6), never another ticket
 //                             {act: members, q}     → accounts for "About a member" (2 characters at least, 8 at most), only for logins that read members
 // Who may create is its own permission, Access::can('support.create') (default: every active staff login, move 22301 (1)); no Back-Office check here.
 // A refusal says why and changes nothing; the page answers with TvAsk.say, never a browser dialog (R24). Nothing is sent to a member (move 22301 (4)).
@@ -37,10 +38,12 @@ try {
         case 'created':
             $o = SupportIntake::madeBy($pdo, (string) ($in['key'] ?? ''), $uid);
             Response::success($o ? ['found' => true, 'message' => 'It was created: ' . $o['ticket_no'] . '.'] + $o : ['found' => false, 'message' => 'It isn\'t there: nothing was created. Create ticket tries again with the same form.']);
+        case 'close_test':
+            Response::success(['message' => SupportIntake::closeTest($pdo, (int) ($in['id'] ?? 0), $uid, $name, (string) ($in['tz'] ?? ''))]);
         case 'members':
             if (!$readsMembers) Response::error('Your login doesn\'t read member accounts: choose "A member, but I can\'t find them" and the team will find them.', 403, 'not_allowed');
             Response::success(['members' => SupportIntake::members($pdo, (string) ($in['q'] ?? ''))]);
-        default: Response::error('Say what to do: create, created or members.', 422, 'bad_act');
+        default: Response::error('Say what to do: create, created, close_test or members.', 422, 'bad_act');
     }
 } catch (RuntimeException $x) {
     Response::error($x->getMessage(), 422, 'not_allowed');
