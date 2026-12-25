@@ -15,13 +15,14 @@ Section F's words stand except as below. "Turn" words follow `SupportRun::paused
    - The task has stopped: "Waiting on: task #{n}, which has stopped: {its next step}".
 3. **Forms once every brief or question is answered.** Staff: "Jason has already recorded his ruling on his own login. What you record here is kept with your name on it: it isn't his approval." Jason, someone else's words: "Kept on the ticket as their words. It isn't your answer."
 4. **Undo reason once the task has started** ends: "To change what was done, add a task."
-5. **Tier V, answering again.** The newest ruling counts, for work that hasn't started (the CTO confirms).
+5. **Tier V, answering again.** The newest ruling naming the same question counts, for work that hasn't started (CTO, move 22000).
    - Under the question: "You have answered this. A new answer replaces it." Note: "Recorded on your own login, this is your answer. It replaces the one before it for work that hasn't started."
    - Undo reason: "Jason's own ruling can't be undone yet. To change his answer, he records a new ruling on this ticket. It changes only work that hasn't started." (Jason: "Your own… you… your…".)
-   - Thread: "Jason answered the question again on his own login. This answer replaces the one before it."
+   - Thread: "Jason answered the question again on his own login. This answer replaces the one before it." It adds, where so: "(already started with the earlier answer: task #…)". It closes nothing twice and moves nothing. A question opened since is answered on its own.
    - FAQ 0050: "Jason's (the Founder's) own ruling, recorded on his own login, can't be undone yet. To change his answer he records a new ruling: on the same brief, before its task starts, or, for a Tier V question, on the ticket. It changes only work that hasn't started."
 6. **Run or Withdraw on one of two briefs** ends: "The ticket then waits for his answer to task #{other}." (three or more: "the others"), without the queue's-order sentence.
-7. **A brief marked done** (a direct request or an agent; no button does it): refused in this release if the CTO agrees; else the thread says "The wait is over: {who} marked the CEO's brief (task #{task}) done. Since the CEO last asked, Jason has recorded no ruling on it on his own login, and nothing was approved in his name. The ticket takes its place in the queue's order again."
+7. **A brief marked done** is refused for `page` and `agent` while it waits (CTO, move 22000): "Jason hasn't answered this brief, so it can't be marked done. He records his ruling here, or the brief is withdrawn with a reason." Code, and the brief's own run, still finish it. No "marked done" thread line.
+8. **What counts as a brief** (CTO, move 22000): the CEO's No-go task whose next step has exactly one question marker ("Question to" at the start or right after " · "), addressed to Jason or the Founder, with or without "No-go: <why> · " before it and a bracket before the colon.
 
 ## Taken from the suggestions
 
@@ -39,3 +40,4 @@ Section F's words stand except as below. "Turn" words follow `SupportRun::paused
 - "Choose which brief you are answering." shows every time none is chosen (the mockup's check failed once and was never explained).
 - Details and the box count the open briefs when the page is drawn, never from the stored detail: #452 withdrawn leaves one.
 - A Tier V ticket whose "Answer the escalation" task is itself the brief: his ruling closes the question, the task is Done with his words, and the Tier V words show.
+- The CTO's added tests (move 22000): answered twice at Tier V, only the newest in the next packet; a new question after the first answer; Done refused from the page and an agent, by `task_done` and by a result; the match, with a quoted question to Jason before one to someone else.
