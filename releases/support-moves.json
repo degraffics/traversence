@@ -4761,6 +4761,23 @@
    "run": "51842622829",
    "evidence": "Actions run 51842622829 started (call st-613-261225202009)",
    "session": "st-613-261225202009"
+  },
+  {
+   "n": 373,
+   "task": 609,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked: playbook_check.py gives Go (48 tools to build are listed gaps; not blockers). Schema, roster, catalogue, time/tool/output refusals hold, and the steps follow 0184 \u00a75/\u00a78 and Jason's 2026-12-18 direction. One change needed: the Issue playbook (releases/support-queue-playbooks.json playbooks/0 steps/5 'Fix the cause: the crawler assigns only Open hubs', with its tool ref and output field; claude-docs/support-queue-playbooks.md step r0 and gap 0) carries Jason's geo-hub example as a fixed step. A category playbook is generic, so that step belongs to the example ticket, not the playbook. Remove or generalise it (r0 becomes 'Fix the cause' with the fix named per ticket), keep the example only as the walked illustration, then re-run playbook_check.py and resubmit for approval. Agrees with the CEO's recommendation.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Remove the Issue playbook leftover example step r0 (crawler assigns only Open hubs) from releases/support-queue-playbooks.json and claude-docs/support-queue-playbooks.md (generalise to Fix the cause, drop gap 0), re-run playbook_check.py, then resubmit to the CTO",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    }
+   ],
+   "session": "st-609-261225202007"
   }
  ]
 }
