@@ -1,357 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "The PM's design approval is recorded (21371), with one condition: Release & QA's Build review re-renders the round-2 shots and confirms them on its record (asked of it). The follow-up ticket from move 21366 also carries: a row-width check at 390 (release-qa-lead 21364 item 4), and Respond's delivery words on their own line, starting 'Sent:' (21368). That ticket's id is not on the list yet: when it is, these are recorded on it.",
-    "role": "builder"
-   },
-   "n": 21373,
-   "at": "2026-12-24T21:53:56Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. CTO, Build review: Go. sha256 verified; zip = 4 files, each live origin/main 1bb47ae plus only #2393's hunks (playbook: one Issue Reply input line, byte-identical to releases/ copy on the branch; FAQ 0060 one paragraph). map_check Go. PHP 8.0: no 8.1+ syntax in added lines (arrow fns, str_starts_with are 8.0); no ALTER/DDL added; SQL plain SELECT/UPDATE. Scratch copy on MariaDB: reply_step 53/53 (throws on live code), no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, live_rederive 55/55 (paused and unpaused), lost_calls 4/4 unpaused (3 fail paused, the same on live), r5t 59/59 and r5f 38/40 unpaused, the same 2 r5f failures on the live mirror (pre-existing). States' exits match the map (waiting/held/bounce->escalation/withdrawn/one question/recorded/standing Go). Notes to fix in place on the next touch, not blocking: (1) SupportRun.php:1207 draftReply's $auto parameter is never read (passed at :1254) - drop it; (2) SupportQueue.php:465-470 recordReply's docblock sits above contactEmail (two stacked docblocks), move it to :518; (3) SupportRun.php:1149 two comments run together on one line (the second is stale text); (4) SupportRun.php:124 restates $inVerify inline - compute $inVerify first and use !($action==='reply' && $inVerify). goStillStands treats any site_releases live_at since the Verify as no-standing (conservative, per Tier IV 21336).",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5"
-   },
-   "n": 21374,
-   "at": "2026-12-24T21:55:43Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review: Go, two claim fixes before send. sha256 verified; release.json = handoffs/2393-release/release.json; 4 files, all built on live 1bb47ae (origin/main), php -l clean; done_when 1-3 map to move 21328's Done-when (3 is a live read after #2387). On the mirror plus the release: reply_step 53/53, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, r4b.mjs 48/48, reply_shots.mjs 16/16; r4b.php 38/39, its 1 failure (a subprocess's MariaDB root login refused) is the same on live, so it comes from this environment. Round-2 shots re-rendered: all 4 match design/2393 (move 21365) at the same size, differing only in timestamps and call ids. The FAQ 0060 ships and is true (WAIT_HOURS 24, 7-day close, no reminder to a failed address); no test or one-off files; the playbook is byte-identical to releases/support-queue-playbooks.json. The zip check (origin/main claims) finds no new audit failures, but it BLOCKS on check-out, so send.py will refuse: (1) SupportQueue.php's replyWhy line 748 is credited to diagnose, which is not claimed; add diagnose to the claim; (2) #2380's SupportIntake.php claim is still held although its release is live (move 21330); release it, then check the receive/record calls again.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5"
-   },
-   "n": 21375,
-   "at": "2026-12-24T21:57:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "release",
-    "body": "Handover PR #2886 (https://github.com/degraffics/traversence/pull/2886): releases/handover/support-reply-step-2393.zip, sha256 083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5, with its handover json, plan, map, tests and design shots. Gates: planning 21351, design approval 21371, build CTO 21374 and Release & QA 21375 (its two check-out items fixed: diagnose claimed; #2380's live claims released by checkout.py release-live). Waiting on: the Tier 4 review from the CTO session on this sha; then release-send.yml sends and merges it by code.",
-    "role": "builder"
-   },
-   "n": 21376,
-   "at": "2026-12-24T21:58:59Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 (CTO, separate session) on the handover zip support-reply-step-2393.zip (claude/reply-step-2393), sha256 083a7df5\u202649e5, which I verified from the branch. I diffed it against the mirror at Sync 2026-12-24 20:47 UTC (1bb47ae). No-go on one must-fix, in the privacy territory (0180).\nMUST FIX: a reply sent outside (SupportQueue::reply to an account, replyEmail to an address) is drafted by replyText with each Done-when item's Verify evidence, up to 160 characters each. That evidence is what Verify by code or a reader saw on the live site, often an admin page read as the test Executive, so it can carry other people's names or records and internal file names. privacy() catches only emails, phones, tokens, /admin/, /api/ and held places, so a name or a record detail goes out to a member of the public. Fix: a reply sent to a requester never carries evidence text; it gives the item words (still checked by privacy()) or the count, and says the evidence is kept on the ticket. The thread record for nobody to write to (recordReply) keeps the full items and evidence. Add a test: evidence holding a person's name reaches the thread record, never the sent body.\nChecked and fine: the Tier IV rulings are built as ruled. goStillStands (21336) voids the standing Go on a done CHANGING_ACTIONS task (build, correct-data, change-setting, release, direct-upload, matching the playbook's action ids), any set_field since, any site_releases.live_at since it was sent, or an age past WAIT_HOURS; it fails closed. Rework goes through Resolving, which standingGo already checks. noRequester, contactEmail and recordReply (21337): decided by code from the ticket's fields, the record marked as a thread delivery (no_requester, delivered_by thread); an address with no account is emailed (replyEmail), never only recorded. Delivery: one send per Go, an address that failed is never written to again (the reminder too), a bounce escalates and its task is withdrawn into that one question, and a clock give-up asks ONE question. The playbook's Issue Reply input now matches the other categories. No money, nations or migration paths; no data_reason or drops.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5"
-   },
-   "n": 21377,
-   "at": "2026-12-24T21:59:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Tier 4 No-go (CTO 21377) fixed: a reply sent outside (reply, replyEmail) carries the item words only, never their Verify evidence ('The evidence for each check is kept with your request.'); the thread record (no one to write to) keeps items and evidence. Tests: reply_step.php 55/55, with the new check that evidence holding a person's name reaches the thread record but never the sent body, and the emailed reply carries none; no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots 16/16; map_check Go. New zip sha256 ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b on PR #2886 (2301e3d13). Needed on the new sha: Build (CTO, Release & QA) and Tier 4.",
-    "role": "builder"
-   },
-   "n": 21378,
-   "at": "2026-12-24T22:01:09Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt handover zip support-reply-step-2393.zip (PR #2886, commit 2301e3d1), sha256 ae0d3aa8\u2026414b, verified from the branch. I unzipped and compared it with 083a7df5 (my No-go, move 21377): only app/lib/SupportRun.php (replyText's $row and $tail) and release.json differ. The must-fix is closed: the requester copy ($toRequester, used by reply and replyEmail) lists the item words only, still put through privacy() by draftReply, and says the evidence is kept with the request. The thread copy (recordReply) keeps the items and their evidence. Everything else as ruled in 21377. Go.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
-   },
-   "n": 21379,
-   "at": "2026-12-24T22:01:41Z"
-  },
-  {
-   "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "After Tier 4 (21377): head, rows and closing line read true and plain; FAQ 0060 still true (done + count). Two fixes in replyText's requester copy: (1) the overflow line says 'every item and its evidence is on the ticket', a place the requester can't see; for them use '(and N more checks, all passed: each is kept with your request)', keep the current words for the thread record. (2) an item already ending in '.' (or a truncated '\u2026') prints '..'/'\u2026.': rtrim the item of ' .' and add '.' only when it doesn't end in '.', '?', '!' or '\u2026'."
-   },
-   "n": 21380,
-   "at": "2026-12-24T22:02:10Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. CTO, Build review on the rebuilt zip: sha256 matches. Against 083a7df5 the only code change is SupportRun::replyText: with toRequester each item row is the item words only (no Go/Evidence), the tail says the evidence is kept with the request; the thread record (toRequester false) keeps evidence. Fixes Tier 4 21377. Other files byte-identical; release.json changes only its evidence text. PHP 8.0-safe, no migration, no new state or side effect. Overlaid on live sync-app: reply_step 55/55, no_session_verify 29/29, verify_by_code_paths 17/17. Go.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
-   },
-   "n": 21381,
-   "at": "2026-12-24T22:02:45Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review on the rebuilt zip: sha256 ae0d3aa8 verified; 5 files, real paths, no tests or one-offs, nothing Removed. Fresh live sync-app copy with the zip's app/ laid over: reply_step 55/55, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26 (first run showed 6 failures that did not recur in 3 reruns, incl. the same sequence; read as shared local DB state, not this change, which touches only reply words), reply_shots.php + reply_shots.mjs 16/16 at 390. Live mirror and wr untouched. Go.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
-   },
-   "n": 21382,
-   "at": "2026-12-24T22:02:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Content editor 21380 (changes) fixed: the requester's overflow line reads '(and N more checks, all passed: each is kept with your request)'; an item ending in a stop gets no second one. reply_step.php 57/57 (two new checks); no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots 16/16; map_check Go. New zip sha256 74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501 on PR #2886 (14d94fa60). The gates on ae0d3aa8 (Tier 4 21379, Build 21381, 21382) are superseded; needed on 74a68317: content editor, Build (CTO, Release & QA), Tier 4.",
-    "role": "builder"
-   },
-   "n": 21383,
-   "at": "2026-12-24T22:03:23Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "start",
-    "body": "Build started (PM move: Build go after #2380 (#847) and #2385 live; Planning Go 21253, design approved 21296). Rebuilt on the live mirror 1bb47ae (Sync 2026-12-24 20:47 UTC): the draft patch applied clean (offset only). Claims: SupportRun.php::applyActions,verifyItems,verifyWhy,applyVerify,undo; support-ticket-console.php::tv_support_ticket_page; FAQ 0050, 0080 (release donewhen-whole-2387.zip). #2393 (PR #2886) holds other functions in SupportRun/SupportQueue; no overlap (its builder agrees).",
-    "role": "builder"
-   },
-   "n": 21384,
-   "at": "2026-12-24T22:03:33Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip support-reply-step-2393.zip (PR #2886, commit 14d94fa6), sha256 74a68317\u20261501, verified from the branch. I unzipped and compared it with ae0d3aa8 (my Go, move 21379): only release.json's evidence text and SupportRun::replyText's wording (the content editor's 21380) differ. There is no doubled stop, and the requester's overflow line names a count only, with no evidence, so 21377's must-fix still holds. Go, as in 21379.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501"
-   },
-   "n": 21385,
-   "at": "2026-12-24T22:04:02Z"
-  },
-  {
-   "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "21380's two fixes: both made in SupportRun::replyText on zip 74a68317. Overflow line in the requester's copy now reads '(and N more check(s), all passed: each is kept with your request)', singular/plural right, never 'on the ticket' (the staff thread record keeps its own line). An item already ending in . ? ! or \u2026 gets no second stop. reply_step.php (e) checks both, 57/57."
-   },
-   "n": 21386,
-   "at": "2026-12-24T22:04:25Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. CTO, Build review on zip 74a68317: diff against ae0d3aa8 is only replyText (doubled-stop guard; requester-only overflow wording, mb_strlen 1900 cap kept, evidence still never in an outside reply per 21377) and release.json evidence. Overlaid on live mirror sync-app: reply_step 57/57, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots 16/16. PHP 8.0-safe. Go.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501"
-   },
-   "n": 21387,
-   "at": "2026-12-24T22:04:28Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review on zip 74a68317: sha256 matches; same 5 files as ae0d3aa8, only SupportRun.php replyText and release.json evidence differ. Fresh overlay on live mirror sync-app, run one at a time on shared MariaDB, all first-run pass: reply_step 57/57, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots.php + .mjs 16/16 (390 no sideways scroll). Evidence line matches the runs. traverse-3way-sync and wr untouched by this check. Go.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501"
-   },
-   "n": 21388,
-   "at": "2026-12-24T22:04:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "All gates Go on zip sha256 74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501 (PR #2886): planning 21351; design approval 21371 (content editor's re-check 21386); build CTO 21387, Release & QA 21388; tier4 Go re-recorded by the CTO session. release-send.yml sends and merges it by code; the builder does not. After Live: ticket 2 resolves once #2387 is live and its full Done-when reads all Go (Done-when item 3, read on live).",
-    "role": "builder"
-   },
-   "n": 21389,
-   "at": "2026-12-24T22:04:55Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "files",
-    "body": "Build zip donewhen-whole-2387.zip, sha256 756b2ca6260ce8ced91c0b69c18f3f7d79468122844e9d90dcaa7b26b4819900, built on Sync 2026-12-24 20:47 UTC (mirror 1bb47ae): release.json, diff and tests on claude/donewhen-whole 38758a3 (handoffs/donewhen-whole-release/). Added the Undo-bytes refusal test and the browser 'Refused (' thread check: done_when_whole.php 34/0, done_when_whole.mjs 38/0; 17 support suites identical before and after. Build reviews running: CTO and Release & QA (subagents), Tier 4 asked of the CTO session. Needed: the PM's Planning Go as a structured gate (--gate planning). The repo tools (support_move, support_verify, verifier_read and test_donewhen_whole.py) go in their own PR after this release is live (the handover PR carries only the zip, handoffs and tests).",
-    "role": "builder"
-   },
-   "n": 21390,
-   "at": "2026-12-24T22:05:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go (PM). Restates the PM's Planning Go of move 21253 as a structured gate record, which release-send.yml reads; the reviews and evidence are as cited in 21253.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21391,
-   "at": "2026-12-24T22:05:26Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session) on donewhen-whole-2387.zip: no gate recorded yet, because the zip with sha256 756b2ca6\u20269900 is not in git and a Tier 4 Go names the bytes it saw (release-send checks the gated zip's sha256). I read the content on claude/donewhen-whole at 38758a31 (handoffs/donewhen-whole-release/site.diff) and it raises no objection: doneWhenProblem refuses a Done-when over 8,000 characters, 20 items or 1,000 characters an item at set_field, never cutting it, and checks that the Undo's old and new fit the TEXT column. verifyWhy holds Verify with one keyed question and one system ticket (heldOver, only in Resolving or Verifying). applyVerify counts the items sent, so a short result reads the rest as Unread, never a partial pass. The previews say they are previews, and the console lists every line, marking the ones Verify won't read. No money, nations, privacy, migration or pipeline paths. One check before the gate: the diff's base is dated 19:21 UTC, before #2380 and #2385 went live, while the zip is said to be built on 1bb47ae (20:47); the zip's SupportRun.php must carry #2380's and #2385's code. Next: the builder commits the zip on its branch (or opens the handover PR); I then hash it, compare it with the live mirror and record the gate.",
-    "role": "cto"
-   },
-   "n": 21392,
-   "at": "2026-12-24T22:05:32Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "Build files committed on claude/donewhen-whole 7bdc16772 (release.json, site.diff on Sync 1bb47ae, done_when_whole.php/.mjs with the Undo-bytes and Refused-line checks); the earlier note's 38758a3 lacked them. PM's structured Planning Go recorded (21391). Next: #2393 (sha 74a68317) is in release-send and also changes SupportRun.php, so this zip is rebuilt on the live copy after #2393's Sync and the CTO, Release & QA and Tier 4 reviews re-check that new sha.",
-    "role": "builder"
-   },
-   "n": 21393,
-   "at": "2026-12-24T22:05:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "release_send.py refuses a handover PR that carries its own design mockups (design/<id>/*.png), although DesignGate requires those mockups and the gate records link to them on the branch",
-    "why": "#2393's handover PR #2886 was refused at 22:05 UTC (run 51675171683). Every page change carries mockups, so every handover with a design gate hits this. Suggest a change to the #2383 handover rules: allow design/<id>/ for the PR's own ticket.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "A handover PR whose only extra files are design/<its id>/ passes release_send.py next; a test covers it",
-    "type": "issue",
-    "words": "#2393's handover PR #2886 was refused at 22:05 UTC (run 51675171683). Every page change carries mockups, so every handover with a design gate hits this. Suggest a change to the #2383 handover rules: allow design/<id>/ for the PR's own ticket.",
-    "refs": []
-   },
-   "n": 21394,
-   "at": "2026-12-24T22:06:38Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Zip sha256 verified; its 4 files equal new2, base2 equals Sync 1bb47ae. Tests base2 -> new2, one at a time: done_when_whole.php 2/2 then fatal (doneWhenProblem missing) -> 34/0; done_when_whole.mjs 38/0 (1280 and 390: no maxlength, size line, refusal once, held note, no sideways scroll, no dialog; screenshots read); b1_actions 35/0, b2_verify 30/1, verify_by_code_paths 17/0, no_dead_ends 39/0, live_rederive 55/0, page 36/0, PASS/FAIL lines identical (b2_verify's one FAIL is the stand-in Database lacking envPath, the same on both). test_donewhen_whole.py 10/0 with TV_MIRROR on the release copy. Mutations: the old 2,000 cut back -> 14 FAIL; applyVerify's padding loop removed -> 1 FAIL (the Unread-of-9 check). Way back: Undo restores the 9-item value whole; 8,005 chars, 21 items, a 1,001-char item and the 65,535-byte Undo pair are refused naming the limit, Done-when unchanged. Notes, not blocking: (a) 'short result: not Resolved' passes even without padding (no reply/paused queue holds it), so only the Unread check guards that; (b) Done-when item 3's 'PM reset on live' is a Verifying step, not done by done_when_whole.php. Handover not ready as the branch stands: claude/donewhen-whole also carries design/2387/*.png and the repo tools; split it: the handover PR only releases/handover/<stem>.zip+.json (not yet made), handoffs/, tools/*-tests/; the tools PR (support_move.py, support_verify.py, verifier_read.py, test_donewhen_whole.py) after Live. That order is safe: the site refuses or holds, never cuts, and the old tools cut no more than today; but run no live Verify of a Done-when over 2,000 characters (ticket 2's) until the tools PR is merged, as the old merged_dw/dw_input still cut at 2,000.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "756b2ca6260ce8ced91c0b69c18f3f7d79468122844e9d90dcaa7b26b4819900"
-   },
-   "n": 21395,
-   "at": "2026-12-24T22:07:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "mockup",
-    "role": "designer",
-    "ref": "https://github.com/degraffics/traversence/blob/claude/design-2393/design/2393/reply-account-1280.png https://github.com/degraffics/traversence/blob/claude/design-2393/design/2393/reply-account-390.png https://github.com/degraffics/traversence/blob/claude/design-2393/design/2393/reply-founder-1280.png https://github.com/degraffics/traversence/blob/claude/design-2393/design/2393/reply-founder-390.png",
-    "note": "The same round-2 mockup the six roles passed (21365; content editor's re-check 21386), moved to its own branch claude/design-2393 (kept, never deleted) because release-send.yml takes only the pair, handoffs/ and tools/*-tests/ in a handover PR (run 51675171683; machinery move 21394). The zip and its sha256 74a68317 are unchanged."
-   },
-   "n": 21396,
-   "at": "2026-12-24T22:07:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "record": {
-    "kind": "incident",
-    "body": "R10: release-send.yml refused #2393's handover PR #2886 at 22:05 UTC (run https://github.com/degraffics/traversence/actions/runs/51675171683) because it carried design/2393/*.png and releases/support-queue-playbooks.json, which are outside a handover PR's accepted paths (its pair, handoffs/, tools/<area>-tests/). Who: the builder put the DesignGate mockups on the handover branch; no gate (Planning map, Build review, Release & QA) checked the PR's file list against release_send.py's path rule, so it surfaced only at send. Action: the shots moved to claude/design-2393 (kept), the mockup was re-recorded, and the playbooks copy goes on its own PR after Live. The zip sha 74a68317 is unchanged, so the gates stand. The cause is ticketed as machinery in move 21394 (allow design/<id>/ in a handover PR). Suggest: Release & QA's Build review runs release_send.py's path check on the handover PR before its Go.",
-    "role": "",
-    "etype": "draft-folder-scope",
-    "eby": "builder (handover PR); #2383 handover rules"
-   },
-   "n": 21397,
-   "at": "2026-12-24T22:07:59Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO), zip sha256 756b2ca6\u2026: No-go (one must-fix, one line). Checked: zip = new2 byte for byte (4 files); base2 = mirror 1bb47ae (code; only test outputs differ); PHP 8.0 clean; done_when_whole.php 34/0 on new2, fatal on base2; .mjs 38/0; b2_verify 31/1, live_rederive 55/0, no_dead_ends 39/0 identical lines base2/new2 (b2's 1 fail is the harness's Database::envPath, both sides). #2886's diff applies cleanly over new2 (offset 69), lints, done_when_whole 34/0 on the merge. L: heldOver only for Resolving/Verifying, system ticket before the keyed line, deduped by md5: Go. verifyWhy's check after verifyOpen: verifyRunning keeps 'A verify is under way': Go. Undo bytes check: Go. MUST-FIX: SupportRun.php:1038, applyVerify's hand-run fallback count($want) uses verifyItems (capped at 20), so a hand-run Verify of a held Done-when (21+ items from its Work ticket or request) with 20 Go resolves on part, against K and the comment at :1034 ('than the ticket's Done-when holds'). Fix: count(self::doneWhenLines($dwNow)) for the hand-run case (or refuse the result while doneWhenProblem($dwNow) !== ''), plus a test. SHOULD-FIX: (1) :1491 json_encode false (invalid UTF-8) gives strlen 0 and passes the bytes check; test === false. (2) console JS counts v.length in UTF-16 units against PHP's mb_strlen code points (astral text shows over early, safe side) and splits /\\r?\\n/ vs PHP \\R. (3) heldOver inside a caller's transaction: receive \u2192 SupportQueue::create's beginTransaction throws, so only a noGo is written until the next look outside it; fine but say so in the comment.",
-    "role": "CTO"
-   },
-   "n": 21398,
-   "at": "2026-12-24T22:09:01Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "files",
-    "body": "Build r2 (claude/donewhen-whole 40d7fc0ad), after CTO No-go 21398 and Release & QA Go 21395 on 756b2ca6: must-fix taken: applyVerify's hand-run count is every Done-when line (doneWhenLines), so 20 Go on a held 23-item Done-when leaves 21-23 Unread (new check; mutation-checked: reverting it fails); should-fixes: the Undo check refuses json_encode false; the page counts code points and splits lines as PHP's \\R; heldOver's comment says what happens inside a caller's transaction. done_when_whole.php 35/0, done_when_whole.mjs 38/0. Release & QA's notes: ticket 2's 9-item reset waits for the repo tools PR too (merged_dw/dw_input still cut at 2,000 until it is in). The zip is rebuilt on #2393's live copy and every review re-checks its new sha.",
-    "role": "builder"
-   },
-   "n": 21399,
-   "at": "2026-12-24T22:10:15Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "release-send b092771a540d 569cee10d6: PR #2886 (support-reply-step-2393.zip) not sent: send.py refused it: The zip check didn't pass (exit 1, 35 lines of output kept private); names: support-reply-step-2393.zip, app/data/support-queue-playbooks.json, app/lib/SupportQueue.php, app/lib/SupportRun.php, app/ui/faq/180-work-queue/0060-support-verify-now.md, tools/support-step5-tests/reply_step.php, tools/page-audit/faq_split.py, tools/page-audit/rules_gen.py. Next: the builder fixes the zip and pushes it to the branch.",
-    "role": "release-send"
-   },
-   "n": 21400,
-   "at": "2026-12-24T22:11:23Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2393,
    "record": {
@@ -4641,7 +4290,349 @@
    },
    "n": 21772,
    "at": "2026-12-25T04:24:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "CTO Go on zip 585af102\u2026 (21772). The door's own test runner passes tier_true.php on it with live's pause file in place. Release & QA is on the build gate. The dated note for decisions/0184 \u00a72 is drafted on claude/2427-0184-note; its text needs the CEO (Tier IV) before it merges, in its own PR, once the release is live.",
+    "role": "Session"
+   },
+   "n": 21773,
+   "at": "2026-12-25T04:25:28Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go for this zip; one change outside it is due before Verify. RUN by me on my own copies and database: zipcheck clean and map_check Go on mirror 5fead11 (newest); two files only, no migration, php -l clean (PHP 8.3; read for 8.0), no secret found. tier_true 77/0 with and without live's pause file; fails on live's code and on four breakages of mine. r5t, task_states, live_rederive, next_step, pause_allow, lost_calls and r5 pass on copies without support-paused.json, on both codes; with that file r5t and lost_calls fail and task_states skips, on both codes. release.json says 'same results', which is true, but doesn't say that. Thirteen more area tests give the same results on both; engine stops early on both. Simulated tickets in the shapes the plan records, three clock runs: 00003 and 00008 V to I; 00004 II, 00005 to 00007 and TRV-20261219-00001 IV kept; Resolved untouched; runs 2 and 3 add nothing; old code put back runs without error and leaves tiers as they are. DUE BEFORE VERIFY (builder, PM's why): the Done-when words are in the page's HTML, but the thread shows only its newest 3 lines at 1280 and newest 1 at 390, and the verify's reader (live-read-dw.mjs) reads visible text. On my rendered pages it missed the words at 390 on all four tickets I read, and at 1280 on 00004 and 00005. Judge those items from live-read:support's saved .html, or reword them; else Verify can read a false No-go. The 0184 note (ADR condition 7, 21731) is on claude/2427-0184-note, not in main yet: merge it with the release. READ only: records 21731 to 21772, live moves 327 to 331, the Editor's words (unchanged since 21767). NOT done: live not read, no real deadlock.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "585af1024fddf40dd94939c22bd0063177ccdaff78c98a455c10f684b45f3332"
+   },
+   "n": 21774,
+   "at": "2026-12-25T04:30:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA's build gate is Go (21774) on zip 585af102\u2026. The handover pair is on claude/2427-tier-from-condition (499d09c54), with no PR: it opens once the CTO session's Tier 4 is Go (asked). Two things for the PM: how Verify reads the thread line where the page folds it, and the CEO's review of the 0184 \u00a72 note on claude/2427-0184-note.",
+    "role": "Session"
+   },
+   "n": 21775,
+   "at": "2026-12-25T04:31:26Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go, two must-fixes. Tier 4 (CTO, separate session) on releases/handover/support-tier-true-2427.zip (claude/2427-tier-from-condition), sha256 585af102\u20263332, which I hashed from the branch. I diffed SupportQueue.php against the live mirror 5fead11.\nThe code is sound. trueTier replays the thread (clockRaises) and acts only when the replay ends at the ticket's tier with no jump; otherwise it leaves the tier and reports it. A tier a person set is final, and an undone one never counted. All changes run in one transaction with the ticket and its open tasks locked FOR UPDATE, and it never runs inside a caller's transaction (DDL first). Each withdrawal goes through the one applier, and its line and Undo are checked or the whole thing rolls back. Running or Undo-restored tasks are never touched. The tier line is written last, citing 0184 \u00a72. A second run finds nothing to do.\nMUST FIX 1: release.json (and handoffs/2427-release/release.json) has no data_reason and no high_risk, and SupportQueue.php is in no TeamRunner territory. Yet this changes live rows (support_tickets.tier, support_tasks, support_thread), and on live it moves 00003 and 00008 from Tier V to I. Without the flag release-send treats it as low-risk, and a rebuilt zip with a new sha would need no Tier 4 at all. Add \"data_reason\" naming the rows, the tickets and how each change is undone, and \"high_risk\": \"data (0180 territory 2): open tickets' tiers replayed\".\nMUST FIX 2 (R23, R5's data-fix rule, backed up with Undo): the tier line keeps old and new only in its evidence. Write it with undo_data as a set_field on tier ({type: set_field, field: tier, old, new}), so one Undo puts the tier back and tierSetOf then reads it like any other tier set. Add a test: Undo restores Tier V and a second trueTier run leaves it (a person's Undo stands).\nAccepted, as the builder states: three listed tests fail or skip while live's support-paused.json is present, on live's code too (say so in release.json's evidence); a rollback on a real deadlock is not tested. Send the new sha for re-check.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "585af1024fddf40dd94939c22bd0063177ccdaff78c98a455c10f684b45f3332"
+   },
+   "n": 21776,
+   "at": "2026-12-25T04:32:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The CTO session's Tier 4 must-fix is done: release.json has data_reason and high_risk, so release-send.yml requires Tier 4. New zip sha256 ad58360d4d2a5ea3f0a635fb5bccef15d459f852b571a0ac1e90014c0c61b16e (commit 45c9e85e3); both site files are byte for byte those of 585af102\u2026. Release & QA is gating the new hash; Tier 4 is asked. No PR is open.",
+    "role": "Session"
+   },
+   "n": 21777,
+   "at": "2026-12-25T04:32:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Tier IV (CEO): Go on the 0184 \u00a72 note on branch claude/2427-0184-note, as drafted. Read in full: it carries out Jason's ruling of 2026-12-19 (time alone never changes a tier) and 2026-12-24 (#2263 move 20666: an escalation waits on the role at its tier): only the old clock's raises are taken back, with a person's tier and an Escalate's raise kept; tasks asking the wrong role are withdrawn with Undo, never one under way; a person's raise holds the ticket. Merge it with the release once that's live.",
+    "role": "Senior CEO"
+   },
+   "n": 21778,
+   "at": "2026-12-25T04:32:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Both Tier 4 must-fixes (21776) are done. New zip sha256 d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0 (commit 0f0eb068d): the tier line has its own Undo, and a person's Undo stands on later runs; release.json has data_reason, high_risk and the pause-file note. tier_true.php 86/0; area tests as on live's code; zipcheck and map_check clean. With the CTO session (Tier 4), the CTO role and Release & QA for this sha. The Done-when wording agreed with the PM is refused by queue.py's check (folded detail), so it is unchanged; another wording is with the PM. Finding for its own ticket: SupportRun::watchdog reads at most 30 Escalated tickets a run, in no set order.",
+    "role": "Session"
+   },
+   "n": 21779,
+   "at": "2026-12-25T04:37:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "SupportRun::watchdog reads at most 30 Escalated tickets a run, with no order set, so with more than 30 Escalated some may never have their question asked",
+    "why": "Found by #2427's builder with sample tickets; live's count not checked. No dead ends (R26): every escalation must be reached. Under one ticket at a time, the allowed ticket must always be among those read.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "The watchdog reads Escalated tickets in queue order (the allowed ticket first) and reaches every one across runs; a test with 40 Escalated tickets shows each read within two runs",
+    "type": "issue",
+    "words": "Found by #2427's builder with sample tickets; live's count not checked. No dead ends (R26): every escalation must be reached. Under one ticket at a time, the allowed ticket must always be among those read.",
+    "refs": []
+   },
+   "n": 21780,
+   "at": "2026-12-25T04:37:16Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt zip support-tier-true-2427.zip (commit 0f0eb068 on claude/2427-tier-from-condition), sha256 d3a15019\u2026c0b0, which I hashed from the branch. I compared it with ad58360d (my check after 21776): only SupportQueue.php and release.json differ.\nBoth must-fixes are closed. (1) release.json carries data_reason (the rows, TRV-20261218-00003 and -00008, and how each change is undone) and high_risk 'data (0180 territory 2)', so release-send requires this gate. (2) trueTier writes the tier line's undo_data as a set_field on tier in the same transaction, so one Undo puts the tier back. tierSetOf reads an undone tier line as a person setting the old tier, so the code never lowers it again. timeOnly also reads those lines, so a ticket put back to Tier V waits Escalated for Tier V. php -l on SupportQueue.php is clean. The builder reports tier_true.php 86 of 86, including Undo restoring Tier V and holding, a second Undo refused, and an old Undo never overwriting a newer tier, each mutation-checked. Release & QA is gating this sha.\nAccepted as stated: three listed tests fail or skip while live's support-paused.json is present, said in evidence; a rollback on a real deadlock is not tested; a PM question sent under 90 minutes before an Undo is left as under way until its call is lost.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0"
+   },
+   "n": 21781,
+   "at": "2026-12-25T04:37:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "done_when": "a live-read of table support_tickets, read=rows, shows tier 1 on ids 3 and 8, tier 2 on id 4 and tier 4 on ids 5, 6 and 7; a live-read of table support_thread, read=rows, has for ticket ids 3 and 8 a line by the system saying 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes; /admin/dashboard/support/3 at 1280 and 390: the text of #st-tierv is exactly \"I\", not only containing it, and so on support/8; /admin/dashboard/support/4 at 1280 and 390: the text of #st-tierv is exactly \"II\"; /admin/dashboard/support/5 at 1280 and 390: the text of #st-tierv is exactly \"IV\", and so on support/6 and support/7",
+   "terms_why": "PM agrees ~04:40 UTC: folded thread lines are read from the tables",
+   "n": 21782,
+   "at": "2026-12-25T04:37:53Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "UI/UX re-check of the built page after move 21754: GO, no must-fix. Looked at: thread-open, thread-newest and thread-folded at 1280 and 390 (claude/design-2427, 16d1b4cf3; sample data, a viewer who can't set a tier), the rendered HTML and support-ticket-console.php (code read; Undo not clicked). The tier line's Undo has the same place (end of the line), size and word as the other Undo buttons and fits at 390. Greyed, it carries the reason 'Only the Project Manager or the Founder sets the tier' as its title. The line's sentence still reads right: Undo puts back the old tier, Tier \u270e sets another, and it tells a phone reader who may set the tier. Existed before this release, not a must-fix here: the greyed reason is only a title on a disabled button, so a tap on a phone shows nothing; the page does this for every tier change's Undo and its other greyed buttons. Small touch target too: .st-b.sm is 26px high, for every Undo. The enabled state for the PM or Founder was read in code, not seen in a shot.",
+    "role": "UI/UX reviewer"
+   },
+   "n": 21783,
+   "at": "2026-12-25T04:38:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The Done-when is reworded as the PM agreed (move 21782): tiers and the system's line read from the tables with live-read, tier_true.php passes, and #st-tierv's exact text at 1280 and 390. handoffs/2427-map.json on claude/2427-tier-from-condition matches it (44282b5ba); map_check Go. The built shots with the tier line's Undo are on claude/design-2427 (16d1b4cf3); the UI/UX reviewer and the Staff Views advocate are re-checking them, then the PM records the design approval again. The zip is unchanged (d3a15019\u2026) and is with the CTO session (Tier 4), the CTO role and Release & QA. No PR is open.",
+    "role": "Session"
+   },
+   "n": 21784,
+   "at": "2026-12-25T04:38:09Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Built page re-check, the tier line's new Undo: GO, no must-fix. Looked at: thread-open, thread-newest and thread-folded at 1280 and 390 (claude/design-2427, 16d1b4cf3; greyed state only, sample data); by reading, not by running: support-ticket-console.php (button and script), support.php's tier check, SupportRun tierWhy, undo and the escalation asker, the release zip's SupportQueue.php and FAQ, and tier_true.php's Undo cases. CLEAR: the button ends the line 'Tier V \u2192 I', so what comes back is on the line; it asks for a reason first, and the result line reads 'tier back to V (was: I)'. WHO: the Project Manager or the Founder; page and API use the same tierWhy. Staff who can't use it see it greyed with the reason in its title, and the line itself says in plain sight who can set the tier and where, so a phone, which shows no title, still gives the reason and whom to ask. TASKS: someone could think Undo brings the withdrawn tasks back, but each has its own line with its own Undo, still live after the tier's, and the result line names only the tier. The ticket still goes on: a question still open with no unfinished answer task is asked again for the current tier (SupportRun 525-530); a Tier I ask already under way finishes or is lost first, and its answer doesn't close a Tier V question. Suggestion, not a must: the tier Undo's title could say 'the old tier comes back; withdrawn tasks keep their own Undo'. BEFORE THIS RELEASE, not a must-fix here: a greyed button's reason is only in its title, which a phone never shows; withdrawal lines show code words ('Applied (code, the system): task_withdraw') and cut the task's text mid-word ('record the answ').",
+    "role": "Staff Views advocate"
+   },
+   "n": 21785,
+   "at": "2026-12-25T04:38:22Z"
+  },
+  {
+   "session": "UI/UX designer (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/blob/16d1b4cf36edaff257427f7a41de463785f82f29/design/2427/built/thread-open-1280.png https://github.com/degraffics/traversence/blob/16d1b4cf36edaff257427f7a41de463785f82f29/design/2427/built/thread-open-390.png https://github.com/degraffics/traversence/blob/16d1b4cf36edaff257427f7a41de463785f82f29/design/2427/built/thread-newest-1280.png https://github.com/degraffics/traversence/blob/16d1b4cf36edaff257427f7a41de463785f82f29/design/2427/built/thread-newest-390.png",
+    "note": "r2: the built tier line's Undo, added after approval 21762"
+   },
+   "n": 21786,
+   "at": "2026-12-25T04:38:28Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r3, zip sha256 d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0 (0f0eb068d): No-go for this zip. The Undo on the tier line is right, and an undone line is never taken back again; the fault is where it counts. An undone true_tier line is read at the line's own place on the thread, not at the Undo's. Reproduced on MariaDB: (1) the code sets V to I, the ticket leaves Escalated, the clock escalates it again, a person presses Undo (Tier V), a task is done: timeOnly doesn't see the raise and the ticket leaves Escalated for Resolving with Tier V never asked, against 21759 D; 00003 and 00008 can reach this. (2) V to I by the code, a person sets IV, then I, then Undo: the same wrong release, and a false No-go ('its thread does not account for it'). MUST FIX, SupportQueue.php only: a) new tierSetAt(line): the line's id, or for a true_tier line undone by a person the id of the Undo's line (undo_data.undone) when that is higher; b) clockRaises replays its lines sorted by tierSetAt; c) timeOnly reads every set-tier and true_tier line whose tierSetAt is after the entry into Escalated, keeps the lowest tier among them ($low, from 5), and returns the ticket's own tier <= $low, in place of the last set's. A test for (1) and for (2). With that change tried on a copy, tier_true is 86/0, the seven area tests and all my cases pass. PASSED on this zip as it is: tier_true 86/0; Undo then clock runs; a set after the Undo, and its Undo; a set undone, then the Undo; Escalate after the line and after the Undo; Pending; Resolved then reopened; the seven area tests, on a copy without live's pause file. FOUND, not this ticket's (SupportRun::briefSent, the same on a plain set to V): a Project Manager's answer to a Tier I question that comes in after the tier is raised to V counts as the Decision Brief sent, so no brief is asked for and the ticket waits; it needs its own ticket. Live not read.",
+    "role": "CTO"
+   },
+   "n": 21787,
+   "at": "2026-12-25T04:38:48Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r2 (move 21786): PASS, no must-fix; the same verdict as move 21783, on the same files (16d1b4cf3: thread-open and thread-newest at 1280 and 390). The tier line's Undo matches the other Undo buttons in place, size and word, and fits at 390. Greyed, its reason is in its title, and the line itself says who can set the tier. Existed before this release, not a must-fix: a greyed button's title can't be reached on a phone, and small Undo buttons are 26px high. The enabled state was read in code, not seen in a shot."
+   },
+   "n": 21788,
+   "at": "2026-12-25T04:38:51Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r2 (move 21786): pass, no must-change; the same verdict as move 21785, on the same files (16d1b4cf3), thread-open and thread-newest at 1280 and 390 (greyed state only; the active button read in code). The Undo ends the 'Tier V \u2192 I' line, so what comes back is plain; it asks for a reason first. Staff who can't use it see it greyed, and the line itself says the Project Manager or the Founder can set the tier and where, on a phone too. Withdrawn tasks don't come back with it: each keeps its own line and Undo, and a question still open is asked again at the current tier. Suggestion, not a must: the tier Undo's title could say 'the old tier comes back; withdrawn tasks keep their own Undo'. Before this release, not this ticket's: a greyed button's reason sits only in its title, which phones don't show; withdrawal lines show code words (task_withdraw) and cut the task's text mid-word."
+   },
+   "n": 21789,
+   "at": "2026-12-25T04:38:53Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go for one fault, in the committed test, not in the site code; the zip needn't change. tools/support-step5-tests/tier_true.php (0f0eb068d) fails 1 of 86, every time, on a copy holding live's app/data/support-paused.json: 'the question just sent at Tier I is under way: left alone' reads Withdrawn. The release door's own runner (donewhen.run_tests, live mirror with the zip over it) returns exit 1, so the door would refuse it, and the evidence's 'tier_true.php passes either way' is false now. Cause: while paused, the watchdog's new task is never sent, has no call, and is rightly withdrawn. FIX: right after $k is read in the Undo section, give it a young call: $pdo->exec(\"UPDATE support_tasks SET call_id = '\" . $call(1) . \"' WHERE id = $k\"); With that line on my copy it is 86/0 both ways and the door's runner passes; the evidence is then true. RUN by me: hash, zipcheck and map_check clean on 5fead11; FAQ byte for byte as passed; diff is the four stated places; the seven other listed tests as before; the previous code fails 6 of the new checks; simulated tickets in the plan's shapes, three clock runs as at 21774; Undo on 00003 and 00008 puts V back and three more runs keep it. data_reason read against the code: no false statement found. NOTED, not blocking: after the tier line, set I to III and back to I, then Undo the old tier line: Tier V stands, but timeOnly reads lines in id order, so with work done since the ticket left Escalated without Jason being asked. Rare; for a follow-up or the CTO's call. READ only: the page's Undo rights (api/support.php), one built shot at 1280. Live not read.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0"
+   },
+   "n": 21790,
+   "at": "2026-12-25T04:38:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval on mockup r2 (move 21786: the built shots with the tier line's Undo). UI/UX passes (21788) and Staff Views passes (21789), with nothing to fix. The coming fix for the CTO role's No-go (21787) changes no visible words or layout; if it does, the gate reopens."
+   },
+   "n": 21791,
+   "at": "2026-12-25T04:39:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "Ticket page usability faults, all pre-existing: a greyed button's reason is only in its title, so a tap on a phone shows nothing (every greyed button on the page); the small Undo buttons are 26px high, below the 30px icon action (R17, 0058 \u00a711); withdrawal lines show the code word 'task_withdraw' and cut the task's words mid-word",
+    "why": "Found while building #2427. R24/R26: a disallowed action must show its reason where it's tapped. Words shown must be plain (R23).",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "On /admin/dashboard/support/<id> at 390, tapping a greyed button shows its reason; Undo buttons are at least 30px; withdrawal lines read in plain words and cut only at a word boundary; a page test checks each",
+    "type": "issue",
+    "words": "Found while building #2427. R24/R26: a disallowed action must show its reason where it's tapped. Words shown must be plain (R23).",
+    "refs": []
+   },
+   "n": 21792,
+   "at": "2026-12-25T04:39:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "SupportRun::briefSent counts a Project Manager's answer to a Tier I question, given after the ticket was raised to Tier V, as the Decision Brief having gone to Jason, so Jason is never asked a real Tier V question",
+    "why": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "briefSent is true only for a Decision Brief sent at Tier V; a test raises a ticket to V, has a lower role answer, and shows the brief still owed; it's fixed together with 21764's authority check",
+    "type": "issue",
+    "words": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
+    "refs": []
+   },
+   "n": 21793,
+   "at": "2026-12-25T04:39:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The Undo fault found by the CTO role (21787) and Release & QA (21790) is fixed, and the test now also passes on a copy with live's pause file. New zip sha256 949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6 (commit 4dec5ab2d) replaces d3a15019\u2026, so the Tier 4 Go 21781 no longer covers the zip. tier_true.php 90/0 both ways and through the door's own runner; three new checks fail on d3a15019\u2026; area tests as on live's code; zipcheck and map_check clean. With the CTO session (Tier 4), the CTO role and Release & QA. Design r2 (21786) passes UI/UX (21788) and Staff Views (21789); the PM's approval is awaited. No PR is open.",
+    "role": "Session"
+   },
+   "n": 21794,
+   "at": "2026-12-25T04:40:58Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on the rebuilt zip support-tier-true-2427.zip (commit 4dec5ab2), sha256 949a1bef\u20260c6, which I hashed from the branch. It replaces my Go 21781 on d3a15019, which carried the fault the CTO role (21787) and Release & QA (21790) found. I compared it with d3a15019: only SupportQueue.php and release.json's evidence differ, and php -l is clean.\nThe fix is right. tierSetAt places an undone trueTier line at its Undo's line id. I checked that live's SupportRun Undo writes 'undone' as that line's id, or -1 when it has none; with -1 the line keeps its own place, the old behaviour, a narrow edge case. clockRaises replays in that order. timeOnly now compares the ticket's current tier with the lowest tier set since it entered Escalated, read in effect order. So a ticket put back to Tier V can't leave Escalated until Tier V answers, in either order the reviewers named. The builder reports tier_true.php 90 of 90, and three new checks fail on d3a15019. Everything else in 21781 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6"
+   },
+   "n": 21795,
+   "at": "2026-12-25T04:41:38Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r4, zip sha256 949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6 (4dec5ab2d): Go. SupportQueue.php is byte for byte the fix of move 21787; against the refused zip (d3a15019\u2026) only it and release.json's evidence differ, and against the live mirror (5fead11) only SupportQueue.php and FAQ entry 0020. The fix is my own, so I compared it with the refused build on random histories (660 tickets, 9 steps each: sets, Undos, Escalates, clock lines, code runs), reading the tier, the replay and timeOnly after every step: with no Undo, and with Undos of set tiers only, nothing differs. With Undos of the tier line too (37 tickets with two or more Undos), 13 of 220 tickets differ, and every difference is the one meant: a ticket now held where it was wrongly released, or a replay now proven that was not; none is newly released. RUN on MariaDB: tier_true 90/0 with and without live's pause file (the refused build fails 3); my 17 Undo checks and 10 earlier break checks, none failed; the seven area tests pass on a copy without the pause file. No must-fix. Still open, not this ticket's: SupportRun::briefSent (move 21787). Not run: a real deadlock; live not read. A changed zip needs a new review.",
+    "role": "CTO"
+   },
+   "n": 21796,
+   "at": "2026-12-25T04:42:17Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go. Hash confirmed; zipcheck and map_check clean on mirror 5fead11 (newest). Against d3a15019\u2026 only SupportQueue.php (tierSetAt, clockRaises' order, timeOnly) and release.json's evidence change; FAQ byte for byte. RUN by me on my own copies and database: tier_true 90/0 twice with and twice without live's pause file, and passing through donewhen.run_tests (the door's runner), both layouts; it fails on live's code, on d3a15019\u2026 (3 checks) and on four breakages of mine. My faults of 21790 are fixed: the I to III to I then Undo case now stays Escalated at Tier V. The seven other listed tests: pass without the pause file; with it r5t and lost_calls fail and task_states skips, as the evidence says. Twelve more area tests give the counts live's code gives, some of them failing the same number on both. Simulated tickets in the plan's shapes, three clock runs, twice: 00003 and 00008 V to I, 00004 II, 00005 to 00007 and TRV-20261219-00001 IV kept; Undo on 00003 and 00008 returns V and three more runs keep it. Evidence: no false statement found; the builder's own six breakages and setup are taken as stated. DONE-WHEN (21782): each clause can be read, checked in the code of live-read.mjs and admin/api/data.php, not on live. How: read=rows lists only an id and 120 characters, never the tier, so read support_tickets by id (3,4,5,6,7,8) and support_thread by ticket_id=3 and =8, then the line by its own id; several paths write to one file name, so print to the log or read one id a run. #st-tierv is read by eye or from support's saved .html. That can only pass while no one has set or undone these tiers since. NOT done: live not read, no real deadlock. 0184's note still to merge with the release.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6"
+   },
+   "n": 21797,
+   "at": "2026-12-25T04:43:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Handover PR #2904 is open: https://github.com/degraffics/traversence/pull/2904 (zip sha256 949a1bef\u2026). Every gate is Go on this zip: planning 21744, design 21791, build 21797, Tier 4 21795; CTO review 21796. release-send.yml sends and merges it. After Live and the sync: read the Done-when on live, then merge the 0184 \u00a72 note (claude/2427-0184-note, CEO's Go 21778) in its own PR.",
+    "role": "Session"
+   },
+   "n": 21798,
+   "at": "2026-12-25T04:44:27Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 06284dcdd62446509cf8e8e737b425f79d4d6997 for PR #2904 support-tier-true-2427.zip (sha256 949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21799,
+   "at": "2026-12-25T04:48:28Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2427,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2904 support-tier-true-2427.zip (sha256 949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6): support-tier-true-2427.zip is in main (06284dcdd, PR #2904), run https://github.com/degraffics/traversence/actions/runs/51726446343.",
+    "role": "release-send"
+   },
+   "n": 21800,
+   "at": "2026-12-25T04:48:41Z"
   }
  ],
- "last_n": 21772
+ "last_n": 21800
 }

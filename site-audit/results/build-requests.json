@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T04:07:54.977Z",
+ "at": "2026-12-25T05:06:18.071Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8256,7 +8256,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (34 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (35 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10129,7 +10129,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12386,7 +12386,7 @@
    "item": "Alarm: support queue stays down",
    "what": "Alarm: support queue stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 23, 12:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: A support task is stuck (TRV-20261218-00003). What to do: Open the ticket and decide the task: run it again, change it or replace it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6396. Opened by the system; it closes by itself when the alarm cle",
+   "why": "It stays down: open since Dec 23, 12:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: A support task is stuck (TRV-20261218-00012). What to do: Open the ticket and decide the task: run it again, change it or replace it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6394. Opened by the system; it closes by itself when the alarm cle",
    "source": "The system: an alarm (support:task:110)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12506,8 +12506,8 @@
    "tier": 1,
    "build_brief": "",
    "done_when": "tools/support-step5-tests/session_door.php and tools/support-step5-tests/test_support_move_session.py pass on staging; on live a support_move.py new move opens a support ticket whose thread shows the session's records, and a new Work ticket opens its support ticket",
-   "session": "PM task call (2374-261224160929)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 04:10 UTC: PM task call (2374-261224160929) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14377,11 +14377,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
-   "done_when": "/admin/dashboard/support/3 shows 'time alone never changes a tier'; /admin/dashboard/support/5 shows 'time alone never changes a tier'; /admin/dashboard/support/8 shows 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes",
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "done_when": "a live-read of table support_tickets, read=rows, shows tier 1 on ids 3 and 8, tier 2 on id 4 and tier 4 on ids 5, 6 and 7; a live-read of table support_thread, read=rows, has for ticket ids 3 and 8 a line by the system saying 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes; /admin/dashboard/support/3 at 1280 and 390: the text of #st-tierv is exactly \"I\", not only containing it, and so on support/8; /admin/dashboard/support/4 at 1280 and 390: the text of #st-tierv is exactly \"II\"; /admin/dashboard/support/5 at 1280 and 390: the text of #st-tierv is exactly \"IV\", and so on support/6 and support/7",
+   "session": "PM task call (2427-261225045054)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -14390,22 +14390,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2427/design/2427 (before, ticket, thread-open, thread-newest, thread-folded, tasks, once, question, faq: each -1280.png and -390.png)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2427 review --role adr-manager --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2427/design/2427 (before, ticket, thread-open, thread-newest, thread-folded, tasks, once, question, faq: each -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2427 review --role advocate-member --verdict pass|changes"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -14472,7 +14461,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
@@ -14516,6 +14505,222 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2431,
+   "at_utc": "2026-12-25T04:13:16Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "SupportRun::afterAnswered (SupportRun.php:625) doesn't check the answerer's authority: a Tier I task still running could close a question on a ticket since raised to Tier III or IV",
+   "what": "SupportRun::afterAnswered (SupportRun.php:625) doesn't check the answerer's authority: a Tier I task still running could close a question on a ticket since raised to Tier III or IV",
+   "was": "task",
+   "why": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 §2), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 04:13 UTC · Create new ticket, draft #69",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "afterAnswered refuses an answer from a role below the ticket's current tier and records why on the thread; a test raises a ticket mid-task and shows the lower task's answer refused",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2432,
+   "at_utc": "2026-12-25T04:38:00Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "SupportRun::watchdog reads at most 30 Escalated tickets a run, with no order set, so with more than 30 Escalated some may never have their question asked",
+   "what": "SupportRun::watchdog reads at most 30 Escalated tickets a run, with no order set, so with more than 30 Escalated some may never have their question asked",
+   "was": "task",
+   "why": "Found by #2427's builder with sample tickets; live's count not checked. No dead ends (R26): every escalation must be reached. Under one ticket at a time, the allowed ticket must always be among those read.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 04:37 UTC · Create new ticket, draft #70",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "The watchdog reads Escalated tickets in queue order (the allowed ticket first) and reaches every one across runs; a test with 40 Escalated tickets shows each read within two runs",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2433,
+   "at_utc": "2026-12-25T04:39:47Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Ticket page usability faults, all pre-existing: a greyed button's reason is only in its title, so a tap on a phone shows nothing (every greyed button on the page); the small Undo buttons are 26px high, below the 30px icon action (R17, 0058 §11); withdrawa",
+   "what": "Ticket page usability faults, all pre-existing: a greyed button's reason is only in its title, so a tap on a phone shows nothing (every greyed button on the page); the small Undo buttons are 26px high, below the 30px icon action (R17, 0058 §11); withdrawal lines show the code word 'task_withdraw' and cut the task's words mid-word",
+   "was": "task",
+   "why": "Found while building #2427. R24/R26: a disallowed action must show its reason where it's tapped. Words shown must be plain (R23).",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 04:39 UTC · Create new ticket, draft #71",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "On /admin/dashboard/support/<id> at 390, tapping a greyed button shows its reason; Undo buttons are at least 30px; withdrawal lines read in plain words and cut only at a word boundary; a page test checks each",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2433 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2434,
+   "at_utc": "2026-12-25T04:39:58Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "SupportRun::briefSent counts a Project Manager's answer to a Tier I question, given after the ticket was raised to Tier V, as the Decision Brief having gone to Jason, so Jason is never asked a real Tier V question",
+   "what": "SupportRun::briefSent counts a Project Manager's answer to a Tier I question, given after the ticket was raised to Tier V, as the Decision Brief having gone to Jason, so Jason is never asked a real Tier V question",
+   "was": "task",
+   "why": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 04:39 UTC · Create new ticket, draft #72",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "briefSent is true only for a Decision Brief sent at Tier V; a test raises a ticket to V, has a lower role answer, and shows the brief still owed; it's fixed together with 21764's authority check",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2435,
+   "at_utc": "2026-12-25T04:50:29Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2415: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0121 (A business's own discount codes), decisions/0121-business",
+   "what": "Split from task #2415: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0121 (A business's own discount codes), decisions/0121-business",
+   "was": "task",
+   "why": "Trimmed from task #2415 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0121 (A business's own discount codes), decisions/0121-business-discount-codes.md; \"I'm on the Traversence team. What happens to the records Dat",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2415)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2435 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2436,
+   "at_utc": "2026-12-25T05:05:38Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2425: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0164 (The Knowledge Engine: rule book, phases, workflows and so",
+   "what": "Split from task #2425: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0164 (The Knowledge Engine: rule book, phases, workflows and so",
+   "was": "task",
+   "why": "Trimmed from task #2425 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0164 (The Knowledge Engine: rule book, phases, workflows and sources), decisions/0164-; Someone to have it (Take it) once it is queued.; Where i",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2425)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2436 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -14938,8 +15143,74 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 35,
+   "count": 37,
    "last_day": [
+    {
+     "record": 42687,
+     "ticket": 738,
+     "kind": "incident",
+     "words": "0182: ticket #738 · task #738 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 42686,
+     "ticket": 751,
+     "kind": "incident",
+     "words": "0182: ticket #751 · task #751 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 42685,
+     "ticket": 707,
+     "kind": "incident",
+     "words": "0182: ticket #707 · task #707 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 42684,
+     "ticket": 1321,
+     "kind": "incident",
+     "words": "0182: ticket #1321 · task #1321 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 42682,
+     "ticket": 2260,
+     "kind": "incident",
+     "words": "0182: ticket #2260 · task #2260 · 2026-12-25 04:58 UTC · No activity for 11.9 hours at Planning (Priority 2: its stall …"
+    },
+    {
+     "record": 42680,
+     "ticket": 2185,
+     "kind": "incident",
+     "words": "0182: ticket #2185 · task #2185 · 2026-12-25 04:58 UTC · No activity for 11.9 hours at Planning (Priority 2: its stall …"
+    },
+    {
+     "record": 42678,
+     "ticket": 2244,
+     "kind": "incident",
+     "words": "0182: ticket #2244 · task #2244 · 2026-12-25 04:58 UTC · No activity for 6 hours at Building (Priority 1: its stall tim…"
+    },
+    {
+     "record": 42676,
+     "ticket": 2182,
+     "kind": "incident",
+     "words": "0182: ticket #2182 · task #2182 · 2026-12-25 04:58 UTC · No activity for 12 hours at Building (Priority 1: its stall ti…"
+    },
+    {
+     "record": 42670,
+     "ticket": 2162,
+     "kind": "incident",
+     "words": "0182: ticket #2162 · task #2162 · 2026-12-25 04:58 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
+    },
+    {
+     "record": 42665,
+     "ticket": 2427,
+     "kind": "incident",
+     "words": "0182: ticket #2427 · task #2427 · 2026-12-25 04:50 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 42621,
+     "ticket": 2374,
+     "kind": "incident",
+     "words": "R6: PM task call (2374-261224160929) · task #2374 · 2026-12-25 04:10 UTC · claim held with no sign of work since Dec 24…"
+    },
     {
      "record": 42577,
      "ticket": 2392,
@@ -14993,72 +15264,6 @@
      "ticket": 2393,
      "kind": "incident",
      "words": "0182: ticket #2393 · task #2393 · 2026-12-24 22:30 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 42177,
-     "ticket": 732,
-     "kind": "incident",
-     "words": "0182: ticket #732 · task #732 · 2026-12-24 21:10 UTC · No activity for 4.1 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 42176,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-24 21:00 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 42172,
-     "ticket": 2385,
-     "kind": "incident",
-     "words": "0182: ticket #2385 · task #2385 · 2026-12-24 20:47 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 42149,
-     "ticket": 2380,
-     "kind": "incident",
-     "words": "0182: ticket #2380 · task #2380 · 2026-12-24 20:04 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 42102,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2026-12-24 19:35 UTC · No activity for 74.9 hours at Building (Priority 2: its stall time…"
-    },
-    {
-     "record": 42012,
-     "ticket": 2377,
-     "kind": "incident",
-     "words": "0182: ticket #2377 · task #2377 · 2026-12-24 18:05 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 41984,
-     "ticket": 2379,
-     "kind": "incident",
-     "words": "0182: ticket #2379 · task #2379 · 2026-12-24 17:54 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 41869,
-     "ticket": 862,
-     "kind": "incident",
-     "words": "0182: ticket #862 · task #862 · 2026-12-24 17:06 UTC · At Planning with its release alarms-841.zip already named: it be…"
-    },
-    {
-     "record": 41843,
-     "ticket": 207,
-     "kind": "incident",
-     "words": "0182: ticket #207 · task #207 · 2026-12-24 17:06 UTC · At Planning with its release pulse-one-dialog-2.zip already name…"
-    },
-    {
-     "record": 41840,
-     "ticket": 2376,
-     "kind": "incident",
-     "words": "0182: ticket #2376 · task #2376 · 2026-12-24 17:06 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 41835,
-     "ticket": 188,
-     "kind": "incident",
-     "words": "0182: ticket #188 · task #188 · 2026-12-24 17:06 UTC · At Planning with its release money-review.zip already named: it …"
     }
    ]
   },
@@ -15091,10 +15296,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14721,
+   "agent": 14745,
    "escalation": 144,
-   "substitution": 1128,
-   "person": 3953,
+   "substitution": 1146,
+   "person": 3971,
    "governance": 125
   },
   "agent_share": 0.92,
@@ -15205,17 +15410,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 43,
+    "agent": 67,
     "escalation": 0,
-    "substitution": 84,
-    "person": 42,
+    "substitution": 102,
+    "person": 60,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 151,
+    "agent": 158,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15282,7 +15487,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 85,
-    "person": 1417,
+    "person": 1418,
     "governance": 22
    },
    {
@@ -15303,7 +15508,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15311,10 +15516,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10471,
+    "agent": 10485,
     "escalation": 121,
-    "substitution": 786,
-    "person": 1378,
+    "substitution": 804,
+    "person": 1395,
     "governance": 57
    },
    {
@@ -15391,7 +15596,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1003,
+    "agent": 1005,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16498,7 +16703,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 23,
+    "agent": 30,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16537,13 +16742,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 32,
-    "person": 0,
+    "person": 1,
     "governance": 0
    },
    {
     "day": "2026-12-25",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16552,10 +16757,10 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 14,
+    "agent": 28,
     "escalation": 0,
-    "substitution": 47,
-    "person": 32,
+    "substitution": 65,
+    "person": 49,
     "governance": 0
    },
    {
@@ -16566,9 +16771,144 @@
     "substitution": 5,
     "person": 10,
     "governance": 0
+   },
+   {
+    "day": "2026-12-25",
+    "role": "the deciding PM (#2035)",
+    "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:44:39Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:41:52Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:41:12Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:39:05Z",
+    "who": "UI/UX designer (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:38:24Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:38:09Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:37:18Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:33:26Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:32:46Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:32:44Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:31:39Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:25:40Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:24:07Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:21:05Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T04:20:27Z",
+    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+    "step": "files",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:19:46Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:13:13Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T04:10:20Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2427,
     "at_utc": "2026-12-25T04:00:33Z",
@@ -16617,143 +16957,17 @@
     "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
     "step": "files",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:37:59Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T03:37:20Z",
-    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:37:18Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:35:27Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:35:23Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T03:33:47Z",
-    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:17:26Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:16:48Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:16:45Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T03:11:52Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2392,
-    "at_utc": "2026-12-25T03:01:29Z",
-    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2392,
-    "at_utc": "2026-12-25T02:59:43Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2392,
-    "at_utc": "2026-12-25T02:55:28Z",
-    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2392,
-    "at_utc": "2026-12-25T02:52:27Z",
-    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2392,
-    "at_utc": "2026-12-25T02:51:06Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2392,
-    "at_utc": "2026-12-25T02:50:29Z",
-    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:46:08Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:44:46Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 235,
+  "planning": 240,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
-  "confirmation": 104,
+  "confirmation": 105,
   "stuck": 46,
-  "done": 144
+  "done": 139
  }
 }
