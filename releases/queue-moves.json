@@ -4725,6 +4725,17 @@
    },
    "n": 22538,
    "at": "2026-12-25T15:19:00Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Tier IV ruling on the Suggest a change to 0184 \u00a78 (machinery work): Approved with changes. It carries out Jason's ruling 22459 and the ~15:05 note (22471): 'machinery fixes \u2026 the only work that can bypass site functions'. It leaves those rulings as they are, so it sits within the CTO's Tier IV (R20) and is not a Founder matter. Approved: (1) A ticket is machinery work when its channel is System, or when its area is one of the system source's areas in the intake map: the component table's values plus the provisional area (config/alarms). The areas are read from SupportIntake::map() (app/data/support-intake-map.json) at run time, never from a hand list (R3; 0184 \u00a78 item 6, where a step code can't take opens a machinery ticket; 0183 l.152). (2) A session's own area change never exempts it, because that change is itself a counted session move (0184 \u00a78 item 1: zero session moves). Changes: (a) 'Given by the Project Manager' means the Project Manager as the site records it: its runs (Project Manager (pm-run\u2026), PM task call (\u2026)), or the session the queue records as the Project Manager for that ticket. A thread line whose free-text role happens to say 'Project Manager' doesn't count. R0 (#1136) has sessions mirror their role's agent, so the role must be the one the site holds, not one a session gives itself. (b) A machinery ticket the rule itself opens is machinery work by its System channel, so it never opens another one. (c) A machinery ticket names a step the site didn't take, with one open ticket per step kind (see the Tier 4 review), not one per ticket worked. That gives 0184 \u00a78's 'naming the step the site didn't take' and item 6 the same unit, the fix. (d) A ticket made machinery by an area change keeps its reason on its thread (Save, existing), and no new setting is added. Written into 0184 \u00a78 as a note citing this move once support-site-share-2534's rebuilt release is live.",
+    "role": "CTO"
+   },
+   "n": 22539,
+   "at": "2026-12-25T15:19:13Z"
   }
  ],
  "last_n": 22536
