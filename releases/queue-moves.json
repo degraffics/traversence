@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "The CFO's Planning sign-off for #2415, test mode only, was recorded on #2372 as move 21631 because #2415 wasn't open on the CFO's queue copy yet. Carried here. Two items are added to the probe: (a) a saved-card hold (cardOnFile, capture:false), captured once, plus a second one voided, since renewals depend on it; (b) two authorizations on the same test card in one order, one captured and one voided, each with its own Request-Id (21614's fallback). The CFO confirms item 7 (the void fee) against Intuit's fee schedule once the probe's record lands. Waiting on the CTO session's ruling on the trigger and the reusable form, then the PM's Planning gate.",
-    "role": ""
-   },
-   "n": 21633,
-   "at": "2026-12-25T01:55:48Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2415,
    "record": {
@@ -4599,7 +4588,19 @@
    },
    "n": 22032,
    "at": "2026-12-25T08:26:01Z"
+  },
+  {
+   "session": "cognitive-load (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "r1: changes, on 0be9a7fec. Replaces move 22031, whose words in point 3 ran to 432 characters, over the 400 limit; the other points are unchanged. Must-changes: (1) Email body order and words (email-390, email-tier5-390, email-two-390): ticket number, date and task mechanics stand before the question or between it and the link. Paragraphs in this order: P1 'Decision (nothing changes on the site yet): the CEO asks, \"{question}\"' (Tier V: 'Decision (nothing changes on the site yet): only you can decide this (Tier V). {who} escalated it: \"{question}\"'); P2 'It has waited for your answer on ticket {no} since {since}. This is the only reminder for this question.'; P3 only if others wait (see 2); P4 'Answer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing, and nothing is approved until you record your answer there.'; then the link. Drop \"The brief's task then runs with your words\u2026\" and \"Your ruling closes the question.\" (2) email-two-390: he can't know what \"task #452\" is. P3: 'Another question on this ticket also waits for your answer. It has its own reminder.' (several: '{2} other questions on this ticket also wait for your answer. Each has its own reminder.'). (3) The CEO's task (ceo-task-390, thread-task-390): \"Tell him it waits for his answer on {link}, in chat, by Microsoft 365 email\u2026\" reads as if he may answer in chat or by email. Replace: \"Tell Jason another way: in chat, by Microsoft 365 email or by a message in releases/batch.json. Say that {what} waits for his answer, given only on the ticket: {link}. The site's reminder wasn't delivered. Finish this task with how, when (UTC) and a reference (a link or the message id). A reply to you approves nothing.\" (398 characters with 5-digit ids; live's limit is 400). (4) FAQ 0930 (faq-0930-390): one 22-line block, and the fixed sentence is missing. Take the reminder's two sentences (\"A reminder goes out when\u2026\" to \"\u2026it is sent once more.\") out of the block and put them after it as their own paragraph: \"A question on a support ticket can wait for the answer of Jason (the Founder). After 2 days, the site sends Jason one reminder for each question, with the link to answer on the ticket. A reply to that email moves nothing. If the email fails, it is sent once more.\" (5) FAQ 0080 (faq-0080-390): \"for the time an Escalated ticket is allowed at its priority\" sends the reader to another rule: \"for up to 30 minutes on a Critical ticket, 2 hours on an Urgent one and 24 hours on a Due or Routine one\"; and start a new paragraph at \"The thread says what is known of its delivery.\" The thread lines, the settings row and FAQ 0020 pass."
+   },
+   "n": 22033,
+   "at": "2026-12-25T08:26:07Z"
   }
  ],
- "last_n": 22032
+ "last_n": 22033
 }
