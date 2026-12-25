@@ -5,18 +5,6 @@
    "id": 2445,
    "design": {
     "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "changes",
-    "note": "r1: changes, four, for staff who aren't the CEO, the Project Manager or Jason. (1) Waiting box, staff line: opens with an engine phrase and names no one to turn to; say \"Only Jason can answer this, with Record ruling on his own login. If the brief is no longer needed or must change, ask the Project Manager: the CEO, the Project Manager or Jason can run task #{task} again or withdraw it.\" (2) Relayed answer, form note and thread line: they stop at \"still waits\"; add the next step: \"Ask him to record it himself: {the ticket's full link}#st-wait\". (3) 7-day close, box and thread: \"no answer came from Jason\" is untrue when staff passed his words on; say \"Jason recorded no ruling on his own login in 7 days\". (4) Closed: say what to do first (Jason records his ruling, then Reopen; Reopen without it starts the same wait again), and draw the state after he answers on a Closed ticket: the box still says no answer came and nobody is told to reopen. (a) yes, in this release, by code and greyed with the reason. (b) yes. (c) yes."
-   },
-   "n": 21923,
-   "at": "2026-12-25T07:24:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "changes",
     "note": "r1: 3 must-changes. (1) Jason's waiting box and Record ruling form never show the question he must answer (seen: ruling-390, waiting-jason-1280); add, above the button: 'The CEO asks: \"{the question}\"', quoted as the reminder does. (2) The staff box opens with a control that can't be used and offers Run to staff who can't run it (seen: waiting-390); replace with 'Nothing for you to do: only Jason can answer, with Record ruling on his own login. The CEO or the Project Manager can also run or withdraw task #{task}.' and, for those two, 'Jason answers with Record ruling on his own login. You can also run or withdraw task #{task}.' (3) '7 days' gives no start or date; box: 'With no answer, this ticket closes on {date} at the earliest. Nothing is approved by that.'; email: 'With no answer, the ticket closes on {date} at the earliest. Nothing is approved by that, and you can reopen it.' (a) yes, in this release. (b) only the brief's Run; every No-go task is its own ticket. (c) keep the ability (plan C5), not the question: default to his answer, with a small 'Record someone else's words' link. Repeated words in the thread and form: suggestions, not blocking."
@@ -4579,7 +4567,18 @@
    },
    "n": 22322,
    "at": "2026-12-25T13:38:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), on 43369 item (3), the uncaptured remainder after a partial capture: we must not void after a partial capture. A void via txn-requests/{rid}/void applies to the transaction as a whole, so after capture it would cancel the captured payment (before settlement), not just the remainder. Releasing the remainder is the card network's job: capturing less than authorized sends the final amount, and the issuer drops the rest. Some issuers do it at once, some only when the authorization would expire. So nothing more is needed from us, and code never voids a partly captured charge. The page and email say 'We charged $16.26; the rest of the $32.25 hold is released by your bank, which may show it as pending for a few days.' Unverified: whether the sandbox read-back after the $6 capture showed the charge at $6 with status CAPTURED. If 43369 has it, cite it in 0098; if not, the next probe ask adds a GET after a partial capture.",
+    "role": "cfo"
+   },
+   "n": 22323,
+   "at": "2026-12-25T13:38:12Z"
   }
  ],
- "last_n": 22322
+ "last_n": 22323
 }
