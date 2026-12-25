@@ -34,7 +34,7 @@ $text = fn (string $h) => trim(html_entity_decode(preg_replace('/\s+/', ' ', pre
 $reads = fn (int $id) => (SupportQueue::ensureReads($pdo) ?? 0) + (int) $pdo->query('SELECT COUNT(*) FROM support_reads WHERE ticket_id = ' . $id)->fetchColumn();
 
 try {
-    foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_reads', 'control_log', 'admin_permissions'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+    foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_reads', 'support_mask_backup', 'control_log', 'admin_permissions'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
     $S::reset(); $S::ensure($pdo); $S::$follow = false;
 
     // ---- the CFO's condition 1: no card number is stored ---------------------------------------------------------------------------------------
@@ -52,6 +52,17 @@ try {
     $th = implode(' ', array_column($S::thread($pdo, $B), 'body'));
     $ok('(1) a changed subject and its reason are stored masked', strpos((string) $S::ticket($pdo, $B)['subject'], '3782') === false && strpos($th, '378282246310005') === false, [$S::ticket($pdo, $B)['subject'], $th]);
     $all = $pdo->query('SELECT CONCAT_WS(" ", t.subject, t.request, h.body, h.evidence) FROM support_tickets t JOIN support_thread h ON h.ticket_id = t.id')->fetchAll(PDO::FETCH_COLUMN);
+    // the CTO's Tier 4 (22826): card numbers stored before 1b are masked once, a backup row first (its sha256, never the number), safe twice
+    $pdo->exec("INSERT INTO support_tickets (ticket_no, at, channel, category, area, subject, request, status, status_at, due_at, visibility) VALUES ('TRV-OLD-00009', NOW(), 'Customer', 'Billing', 'dashboard/support', 'Old 4111 1111 1111 1111', 'paid with 5500-0000-0000-0004, order 4111111111111112', 'Incoming', NOW(), NOW(), 'restricted')");
+    $old = (int) $pdo->lastInsertId();
+    $pdo->prepare("INSERT INTO support_thread (ticket_id, at, kind, agent, body, evidence) VALUES (?, NOW(), 'action', 'x', 'card 378282246310005', '')")->execute([$old]);
+    $pdo->exec("DELETE FROM support_mask_backup");
+    $c1 = $S::maskStored($pdo); $c2 = $S::maskStored($pdo);
+    $o = $pdo->query("SELECT subject, request FROM support_tickets WHERE id = $old")->fetch(PDO::FETCH_ASSOC);
+    $bk = $pdo->query("SELECT tbl, col, old_sha256 FROM support_mask_backup WHERE tbl <> '_done' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
+    $ok('(1, 22826) the one-time pass masks card numbers stored before (3 in 2 rows); an order number is kept; run twice it does nothing', $c1 === 3 && $c2 === 0 && $o['subject'] === 'Old [card ending 1111, masked]' && $o['request'] === 'paid with [card ending 0004, masked], order 4111111111111112' && strpos(implode(' ', array_column($S::thread($pdo, $old), 'body')), '378282') === false, [$c1, $c2, $o]);
+    $ok('(1, 22826) its backup comes first and keeps each old value\'s sha256, never the card number; the count is in the Control log', count($bk) === 3 && !preg_grep('/4111|5500|3782/', array_column($bk, 'old_sha256')) && $bk[0]['old_sha256'] === hash('sha256', 'Old 4111 1111 1111 1111') && strpos((string) $pdo->query("SELECT GROUP_CONCAT(what) FROM control_log")->fetchColumn(), '3 card numbers stored before masking were masked in 2 rows') !== false, $bk);
+    $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $old"); $pdo->exec("DELETE FROM support_tickets WHERE id = $old");
     $ok('(1) no card number anywhere in the ticket\'s rows', !preg_grep('/4111[ -]?1111|5500[ -]?0000|3782822/', $all), $all);
 
     // ---- Billing → Finance, and the CFO's condition 3: every full read logged ------------------------------------------------------------------
@@ -69,7 +80,7 @@ try {
     $page($B, 'inside'); $page($B, 'pm');
     $h = $page($B, 'cfo'); $tx = $text($h);
     $ok('(3) the CFO sees every full read, its own included, with who and when', $reads($B) === $r0 + 4 && strpos($tx, 'Full reads 4 · logged for the CFO and the Founder') !== false && strpos($tx, 'Sample finance, Bookkeeper (Finance)') !== false && preg_match('/data-tv-time/', $h), $tx);
-    $ok('(3) the Founder sees the log; others do not', $S::readsShown(['founder' => true, 'names' => []]) && !$S::readsShown(['founder' => false, 'names' => ['project manager']]) && $S::readsOf($pdo, $B, ['founder' => false, 'names' => ['bookkeeper']]) === []);
+    $ok('(3) the Founder sees the log; others do not, and a name or title that says CFO is not the role (22826)', $S::readsShown(['founder' => true, 'names' => []]) && !$S::readsShown(['founder' => false, 'names' => ['project manager']]) && !$S::readsShown(['founder' => false, 'names' => ['sample cfo', 'cfo'], 'role' => 'Bookkeeper']) && $S::readsShown(['founder' => false, 'role' => 'CFO']) && $S::readsOf($pdo, $B, ['founder' => false, 'names' => ['bookkeeper']]) === []);
     $P = $open(['channel' => 'Staff', 'category' => 'Request', 'subject' => 'Open staff', 'request' => "x\nDone when: it shows"]);
     $A = $open(['channel' => 'Customer', 'category' => 'Account', 'subject' => 'Member account', 'request' => 'x']);
     $page($P, 'cfo'); $page($A, 'pm');
@@ -99,7 +110,8 @@ try {
     $h = $page($B, 'pm'); $ok('not in Verifying: no check form', strpos($h, 'id="st-check"') === false);
     $pdo->exec("UPDATE support_tickets SET status = 'Verifying' WHERE id IN ($B, $P)");
     $h = $page($B, 'inside'); $tx = $text($h);
-    $ok('Verifying, private: "Check each Done-when item", one Go / No-go and evidence per item, before the tasks', strpos($h, 'id="st-check"') !== false && substr_count($h, 'data-vi="') === 2 && substr_count($h, 'data-vi-ev aria-label') === 2 && strpos($tx, '1. one charge is refunded as a request') !== false && strpos($h, 'id="st-check"') < strpos($h, 'id="st-tasks"') && strpos($h, 'Record the check') !== false, mb_substr($tx, 0, 600));
+    $ok('Verifying, private: "Check each Done-when item", one Go / No-go and evidence per item, before the tasks', strpos($h, 'id="st-check"') !== false && substr_count($h, 'data-vi="') === 2 && substr_count($h, 'data-vi-ev aria-label') === 2 && strpos($tx, '1. one charge is refunded as a request') !== false && strpos($tx, '2. the member is told') !== false  && strpos($h, 'id="st-check"') < strpos($h, 'id="st-tasks"') && strpos($h, 'Record the check') !== false, mb_substr($tx, 0, 600));
+    $ok('a Done-when item keeps no "Done when:" prefix (the PM\'s finding), in Done-when now and in the check', $R::doneWhenLines("1. a\nDone when: b\n- done-when: c") === ['a', 'b', 'c'] && substr_count($h, 'Done when: the member is told') === 1 && $R::doneWhenOf($pdo, $S::ticket($pdo, $B))[0] === "one charge is refunded as a request\nthe member is told");   // once: the request as sent
     $ok('Verifying, open to staff: no person\'s form (Verify now, by code)', strpos($page($P, 'inside'), 'id="st-check"') === false);
     $ok('the script posts the same moves the API takes (verify_pass with items; verify_fail with its reason)', strpos($h, 'event:"verify_pass",items:items') !== false && strpos($h, 'event:"verify_fail"') !== false && strpos((string) file_get_contents($web . '/api/support.php'), "\$ev === 'verify_pass' && (string) (\$t['visibility'] ?? 'restricted') !== 'staff'") !== false);
     $items = [['item' => 'one charge is refunded as a request', 'go' => true, 'evidence' => 'thread line 4: a refund request for Jason (0178)'], ['item' => 'the member is told', 'go' => true, 'evidence' => 'reply delivered']];
