@@ -40,14 +40,16 @@ then highest tier first.
 **Note, 2026-12-25 (#2426; Jason: "move forward one ticket at a time following how the process and success was achieved today while
 replacing session work with real site work"; the CTO, queue move 21699; the ADR manager, move 21700; the text above is kept):** while the
 support queue is paused, one ticket has the turn, and code passes it on.
-1. *Order.* The queue list's own: Critical first, then highest tier; ties go to the soonest due, then the oldest (0183 §3's Dispatch order).
+1. *Order.* The queue list's own: Critical first, then Urgent, Due and Routine; within each, highest tier; ties go to the soonest due, then
+   the oldest (0183 §3's Dispatch order).
    The next ticket is the first one that is open (not Resolved or Closed), not merged and not Pending.
 2. *A turn ends* when its ticket is Resolved, Closed, merged or Pending. Escalated keeps it, Tier V included. When nothing can be picked, the
    turn stays where it is. A ticket that resumes or is reopened takes its place in the order again.
 3. *The file is the switch, the row is the turn.* `app/data/support-paused.json` says whether the queue is paused and who starts; only a release
    changes it, on a recorded Founder or Project Manager direction, and changing it starts the turn again from its list. Whose turn it is now is the
    `support_turn` row (`SupportRun::advance`). An empty list is a full stop.
-4. *By code only* (`SupportQueue::passTurn`): at the event that ends the turn, else on the clock's next run, never on staging. The next ticket is
+4. *By code only* (`SupportQueue::passTurn`): at the event that ends the turn or a release of the queue's own code going live, else on
+   the clock's next run, never on staging. The next ticket is
    read again at once and its ready tasks run; both threads say so. No session picks the next ticket or edits the list to move it on.
 
 **Note, 2026-12-18 (Tier IV decision, senior CEO, ticket #2263 r5t; PR #2762):** 0184 §1 names the nine categories but does not define them. The meanings for the other eight are adopted as written in [claude-docs/support-queue-playbooks.md](../claude-docs/support-queue-playbooks.md), "The other eight categories" (the old text above is kept; Issue is defined by its own playbook there). Each category's playbook is its meaning in practice. A change to a meaning is "Suggest a change to 0184 §1: …", decided by its tier (R3). The meanings, copied from that file:
