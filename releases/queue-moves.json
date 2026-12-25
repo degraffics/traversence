@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "The next small release under #2415 (the session manager, 13:38 UTC): add a probe step that tries a void after a partial capture and records Intuit's raw code on #2372 (the CTO's item, 22321), checked before #2372's Build gate. Not built yet: Jason has held new work, and it's built when he lifts the hold.",
-    "role": ""
-   },
-   "n": 22326,
-   "at": "2026-12-25T13:38:33Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
    "id": 2481,
    "record": {
@@ -4716,7 +4705,20 @@
    },
    "n": 22725,
    "at": "2026-12-25T20:06:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go. Reviewed origin/main...4ef8e1386a5c (PR #2965). Must-fix: live-read.mjs runs readSiteShare.toString() in the page via eval, but its body uses the module constant ENDPOINT, which is undefined there: every in-page run returns status 0 'ReferenceError: ENDPOINT is not defined' -> ::error, exit 1 (reproduced in a node vm context). Inline '/api/site-share.php' in the function (or pass it as an argument) and add a test that evals the serialized function without module scope. Otherwise fine: GET with same-origin from SITE/admin/, hours checked 1-720 in workflow and mjs, JSON to log only base64 with to_log, check-tools.json matches options. Tests: live-read-site-share 5 OK (does not catch it), gate_tooling 23 OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "nogo"
+   },
+   "n": 22726,
+   "at": "2026-12-25T20:06:15Z"
   }
  ],
- "last_n": 22725
+ "last_n": 22726
 }
