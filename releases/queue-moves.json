@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "CTO, Tier IV. Review of #2445 release 1, fourth zip, sha256 21a9e850004c93cacad1b05fee9a27c5604cf08fd3cec6f3e62e2d157b7b3bb7, on the live base ca0d3de. Verdict: GO for this sha. No conditions.\n\nMove 22086: both points are done. Rulings with a tick, an accent or Cyrillic letters arrive whole in the packet as sent (my own inputs, run again), and MARK_RULE is in the agreed words.\n\nRelease & QA's point (move 22101): \"Time allowed passed\" refused while a ticket waits for Jason is right. I sent every event the engine knows to a waiting ticket, at Tier IV and at Tier V, as an agent's result and as a page request: all are refused, and the ticket keeps its wait and the status it goes back to. 72 simulated hours of the clock changed nothing.\n\nRuling on the match, widening move 22000: keep it in this release. A brief from the CEO addressed to \"Jason\", \"the Founder\", \"Founder\", both names together, or either \"via\" someone, in any letter case, with or without a bracket at the end, asks Jason. The other parts of 22000 stand: only the CEO's own task, and exactly one question. It is safe because the match only decides that the ticket waits for him; only his own login answers. Missing one is the worse fault: the ticket keeps the turn and nobody is told. Tried end to end with \"jason\", \"Jason, the Founder\" and \"Jason via the CEO\": the ticket waits, he answers, and the task runs with his words. \"Jason Smith\", \"Jason's assistant\", \"the Founder's office\", \"Jason and the CFO\", \"Jason or the CEO\" and \"the CEO, for Jason\" do not match, which is right.\n\nLATER, two small points on that match, not conditions; put them with the later releases:\na. The match now ignores letter case but the count of questions does not. Input: \"No-go: note \u00b7 question to Jason: later \u00b7 Question to Project Manager: run it?\" on a CEO task is read as a brief to Jason. The site itself always writes \"Question to\" with a capital, so it needs someone to type that exact lower-case phrase after a \" \u00b7 \". Fix: ignore case for the name only.\nb. \"Jason (the Founder), via the CEO\", with the bracket before \"via\", is still not read as his.\n\nRan: sha confirmed; the difference read in full; founder_wait.php 157 of 157; founder_wait.mjs 46 of 46; the ten other named tests all pass; PHP lint clean; the PHP 8.0 rule check only its known false alarm. Not run by me: PHP 8.0, MySQL 5.7, the 58 deliberate breaks, the live site.\n\nThis is the CTO's decision on the ticket, not the Build gate, which is Release & QA's. It approves nothing in Jason's name. Any other zip needs a new look at its difference.",
-    "role": "CTO"
-   },
-   "n": 22116,
-   "at": "2026-12-25T09:01:24Z"
-  },
-  {
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4653,7 +4642,18 @@
    },
    "n": 22515,
    "at": "2026-12-25T15:06:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
+   "id": 2523,
+   "record": {
+    "kind": "result",
+    "body": "Handover note fixed: it now ends 'built on Sync: 2026-12-25 14:14 UTC' (4c5d45f), commit e5df82e35 on PR #2951; the zip is unchanged (sha 5c2c74ad). Needed: release-send's run.",
+    "role": "Builder"
+   },
+   "n": 22516,
+   "at": "2026-12-25T15:06:49Z"
   }
  ],
- "last_n": 22515
+ "last_n": 22516
 }
