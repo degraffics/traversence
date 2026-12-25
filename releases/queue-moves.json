@@ -4894,6 +4894,20 @@
    },
    "n": 22574,
    "at": "2026-12-25T15:50:59Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2523,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on r3 of support-build-retry-2523.zip (claude/2523-build at 327e7ecc), sha256 77be7eff\u2026f2dd, which I hashed from git. I compared it with r2 9be742ff (my Go, 22571): only BatchRun::finish's fallback block differs. The inner catch is now self::incident, BatchRun's existing guarded incident on the Work ticket through QueueDispatch, in place of error_log, so a failure there is a ticket event (FAILURE-IS-A-TICKET), not a log line. The detail now cites SupportRun::BUILD_SETTLE_MIN, inside the same try. php -l is clean. Everything else in 22447 and 22571 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "77be7eff5b45341bfe8b9cd42bf93d32c0d801de0413bde23884525a39dff2dd"
+   },
+   "n": 22575,
+   "at": "2026-12-25T15:51:02Z"
   }
  ],
  "last_n": 22559
