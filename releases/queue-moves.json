@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "files",
-    "body": "At #2427's builder's request, this ticket's five file claims were released and taken again without a release name (until 08:19 UTC), because the name made #2427's zip check read an unsent zip as in flight. The name goes back on at handover. Waiting for #2427 live.",
-    "role": ""
-   },
-   "n": 21768,
-   "at": "2026-12-25T04:20:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4622,7 +4611,18 @@
    "terms_why": "Jason, 2026-12-25 ~10:45 UTC: a review/approve process in steps on the ticket, not links to bounce between pages",
    "n": 22167,
    "at": "2026-12-25T10:46:18Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO, second look at 2a's build (zip sha256 ecdb8904bdf2, after move 22162): NO-GO, for one fault, a few lines to fix. The other faults of 22162 are fixed. Lines are the zip's.\n\nBLOCKS: WHAT THE CEO RECORDS IS STILL THROWN AWAY IN TWO CASES. This is what is left of fault 2 of move 22162.\na) SupportRun.php 2074: a good Done replaces the CEO's evidence with the site's own sentence and keeps the original nowhere. Input: \"Told Jason in chat, <time>, reference <link>. He said: yes, ...\", outcome done, no action. Answer: \"task #7 Done\". His words are then in no thread line and no task.\nb) FounderMail.php 426: late() cuts the result at 900 characters and keeps no whole copy. Input: 1,909 characters of evidence that also withdraws the brief. The answer says \"its evidence is kept on the thread\"; the end of it is not.\nThe task's note does tell the CEO to record his words as a ruling, and a short ruling is kept. But a record of what Jason said must not depend on that, and the answer must be true.\nFix: in both cases keep the evidence as it was given, whole, in a thread line's evidence column (delivery empty, so it is never read as a mark). Show it cut if you like. On my copy that keeps the words in both cases, and founder_remind.php still gives 131 of 131. Test both.\n\nFIX IN THE SAME REBUILD (would not block alone): FounderMail.php 290, giveTask, takes over a task already Done or Withdrawn. An agent adds a task with the same words for the CEO and finishes it; the reminder then fails twice; the ticket says \"The CEO has task #7\", which is Done, and nobody tells Jason. The same happens if the loose task of a run that was cut off is finished before the next run. Fix: take over only an open task (status not Done or Withdrawn). On my copy the CEO then gets a new, open task.\n\nFIXED, AND TRIED BY ME\n1. Zone: founder_remind.php gives 131 of 131 in America/Phoenix and in UTC.\n2. Done is checked before any action: \"I will tell him later\" is refused and the brief stays.\n3. A hand message that fails no longer stops the others; one whose record was lost is not called unsent. A -told message whose record was lost was not emailed twice.\n4. Marks: I could not forge one. Every line that sets the delivery column gets its words from code, and evidence quoting a mark, sent through done, nogo, question, a reply or a ruling and signed \"the clock\", was never read as one. The task above is the only way round I found, and it goes past the marks.\nA failed -told message opens a ticket.\n\nRELEASE RECORD: the evidence is true where I ran it: 131/0 in both zones, 48 breaks each caught, 40/0 in Chromium, and the ten other tests it names pass on live's code and on this one, as do six more. The map check says Go. The zip's files match the build, and only those 9 differ from the mirror at b550188. data_reason fits the code as I read it. Update both for the new zip.\n\nNOT CHECKED: PHP 8.0 and MySQL 5.7, a real send, Gmail or Outlook, a real push, the cron's own PHP zone, the notify and dispatcher tests, the FAQ words, and how the page's new row and fold look (the editorial director passed them, move 22159).\n\nNEXT: fix these two places with tests and rebuild; I look at those lines only. The CEO's hand reminder stays the fallback for ticket 5 (due 2026-12-27 06:38 UTC).",
+    "role": "CTO"
+   },
+   "n": 22168,
+   "at": "2026-12-25T10:52:32Z"
   }
  ],
- "last_n": 22167
+ "last_n": 22168
 }
