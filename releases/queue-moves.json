@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Version 5 is being drawn: each status section on All open folds (Jason, move 22402), with the roles' small suggestions. check.mjs now folds each section and rechecks the order after every status and sort, which was Release & QA's gap in move 22394; it's pushed to claude/2487-design, not in main yet, and it fails until version 5 is drawn.",
-    "role": "Design review lead"
-   },
-   "n": 22403,
-   "at": "2026-12-25T14:21:59Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:releases",
@@ -4731,7 +4720,24 @@
    },
    "n": 22802,
    "at": "2026-12-25T22:36:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "Run the site's list export (build-requests.json) on each queue move that changes a ticket's Done-when, order or gates, not only on the hourly clock.",
+    "why": "GitHub skipped the 22:23 UTC run; #2529 r5a's preflight was refused on its old Done-when for 75 min until the export was run by hand (run 51857978398, 22:34 UTC). R38: events, not cadences.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's preflight",
+    "goal_words": "Launch: machinery that blocks every release's preflight",
+    "done_when": "gauge_requests_on_move-test passes",
+    "type": "issue",
+    "words": "List export waits for the hourly clock; queue moves don't reach preflight",
+    "refs": []
+   },
+   "n": 22803,
+   "at": "2026-12-25T22:36:22Z"
   }
  ],
- "last_n": 22802
+ "last_n": 22803
 }
