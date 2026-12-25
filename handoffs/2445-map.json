@@ -66,15 +66,31 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/SupportRun.php:briefSent"
-  },
-  {
-   "kind": "library",
    "name": "app/lib/FounderMail.php:once"
   },
   {
    "kind": "table",
    "name": "support_tickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:entry"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:notTheBuilder"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:phaseWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:standingGo"
   }
  ],
  "data": [
@@ -110,7 +126,6 @@
   "app/lib/SupportQueue.php:passTurn",
   "app/lib/SupportQueue.php:questionOpen",
   "app/lib/SupportQueue.php:working",
-  "app/lib/SupportRun.php:briefSent",
   "app/lib/SupportRun.php:rerun",
   "app/lib/SupportRun.php:applyActions",
   "app/lib/FounderMail.php:once"
@@ -139,7 +154,7 @@
    }
   },
   {
-   "ref": "app/lib/FounderMail.php:supportBrief",
+   "ref": "app/lib/FounderMail.php:supportReminder",
    "kind": "other",
    "search": {
     "terms": [
@@ -155,7 +170,7 @@
     ],
     "found": [
      "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
-     "no caller in the support queue: 0184 §7's note of 2026-12-18 (the escalation notifies him) is not built there"
+     "no caller in the support queue: the 2-day reminder to Jason (claude-docs/support-queue-actions.md:348) is not built"
     ]
    }
   }
@@ -166,7 +181,7 @@
    "account": "executive",
    "width": 1280,
    "element": "the status",
-   "expected": "Pending · Founder ruling",
+   "expected": "Pending · Requester reply (Jason)",
    "stage": "Verify",
    "tool": "live-read:support"
   },
@@ -175,7 +190,7 @@
    "account": "executive",
    "width": 390,
    "element": "the status",
-   "expected": "Pending · Founder ruling",
+   "expected": "Pending · Requester reply (Jason)",
    "stage": "Verify",
    "tool": "live-read:support"
   },
@@ -184,7 +199,7 @@
    "account": "executive",
    "width": 1280,
    "element": "the thread",
-   "expected": "Its turn is over (Pending: Founder ruling",
+   "expected": "Its turn is over (Pending: Requester reply (Jason)",
    "stage": "Verify",
    "tool": "live-read:support"
   },
@@ -193,7 +208,7 @@
    "account": "executive",
    "width": 390,
    "element": "the thread",
-   "expected": "Its turn is over (Pending: Founder ruling",
+   "expected": "Its turn is over (Pending: Requester reply (Jason)",
    "stage": "Verify",
    "tool": "live-read:support"
   }
