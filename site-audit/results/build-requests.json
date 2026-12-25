@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:23:39.786Z",
+ "at": "2026-12-25T14:33:53.167Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -13964,12 +13964,12 @@
    "was": "task",
    "why": "Jason, 2026-12-25: 'Shouldnt the plan/design/build run the sandbox check or have an agent run a sim for this?' (playbook principle 11). The check can't run from a session: no keys, the Intuit hosts are refused, and the realm token is encrypted on the server (move 21622). #2372's design depends on item 2. No real money moves (R29): testHere() and guardReal() first; staging only; nothing on live.",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 01:45 UTC · Create new ticket, draft #61",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #2415: Intuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe\nWhy: Jason, 2026-12-25: 'Shouldnt the plan/design/build run the sandbox check or have an agent run a sim for this?' (playbook principle 11). The check can't run from a session: no keys, the Intuit hosts are refused, and the realm token is encrypted on the server (move 21622). #2372's design depends on item 2. No real money moves (R29): testHere() and guardReal() first; staging only; nothing on live. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 01:45 UTC · Create new ticket, draft #61)\nGoal: Intuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe\nIn scope: In scope:\nIntuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0121 (A business's own discount codes), decisions/0121-business-discount-codes.md; \"I'm on the Traversence team. What happens to the records Data cleanup takes off?\", faq.md#i-m-on-the-traversence-team-what-happens-to-the-records-data; \"I'm on the Traversence team. What happens to a ticket once it's approved, and what does \"ready to run\" mean?\", faq.md#i-m-on-the-traversence-team-what-happens-to-a-ticket-once-it; \"What happens to my printed codes if my plan ends?\", faq.md#what-happens-to-my-printed-codes-if-my-plan-ends.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run\nDecisions: 0117 White Glove access: our agent's standing grant, automatic with the plan, scoped by the Terms; 0121 A business's own discount codes; 0165 Staging is the live site in safe mode; Publish merges it into live\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run",
    "session": "PM task call (2415-261225071415)",
    "returned": "",
@@ -13982,6 +13982,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
    "status": "In progress",
@@ -16024,7 +16026,7 @@
    "item": "Alarm: stage:preflight keeps flapping",
    "what": "Alarm: stage:preflight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 13:36 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6503. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6503. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
    "source": "The system: an alarm (ops:pf:stopped)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16566,14 +16568,49 @@
    "hold": "",
    "design_due": [
     {
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2487 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2487 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2487 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2487 review --role content-editor --verdict pass|changes"
+    },
+    {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-escalated-1280.png design/mockups/2487/shots/list-escalated-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2487 review --role adr-manager --verdict pass|changes"
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2487 review --role adr-manager --verdict pass|changes"
     },
     {
      "role": "advocate-member",
      "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-escalated-1280.png design/mockups/2487/shots/list-escalated-390.png) for the page as a member sees it; record it: queue.py design 2487 review --role advocate-member --verdict pass|changes"
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for the page as a member sees it; record it: queue.py design 2487 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for the admin page as staff see it; record it: queue.py design 2487 review --role advocate-staff-views --verdict pass|changes"
+    },
+    {
+     "role": "release-qa-lead",
+     "name": "Release & QA Engineering Lead",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2487 review --role release-qa-lead --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-folded-1280.png design/mockups/2487/shots/list-folded-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2487 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -17729,45 +17766,6 @@
    "late": false
   },
   {
-   "id": 2520,
-   "at_utc": "2026-12-25T13:35:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Pre-flight keeps flapping",
-   "what": "Alarm: Pre-flight keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 25, 13:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 16 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2520 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2521,
    "at_utc": "2026-12-25T14:05:35Z",
    "gauge": "area:issues",
@@ -17829,6 +17827,39 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2523,
+   "at_utc": "2026-12-25T14:26:39Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "A support build job the Batch service never answers stalls its ticket for ever. batch_tick looks for 3 hours and then records an incident, never a retry (Scheduler), and nobody re-sends it. Ticket 6's job rel-st581-261225100858 (sent 10:09 UTC) did exactl",
+   "what": "A support build job the Batch service never answers stalls its ticket for ever. batch_tick looks for 3 hours and then records an incident, never a retry (Scheduler), and nobody re-sends it. Ticket 6's job rel-st581-261225100858 (sent 10:09 UTC) did exactly this. The fix: a timed-out or failed build job is re-sent once by code. If that also fails, a machinery ticket opens by code naming the job and",
+   "was": "task",
+   "why": "Jason, 2026-12-25: option 2 'now': fix the machine instead of a session re-sending. Tickets 6 and 5 are stalled on it; each needless escalation costs an agent run.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "build-job-retry-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -18417,7 +18448,7 @@
   "totals": {
    "agent": 14995,
    "escalation": 144,
-   "substitution": 1479,
+   "substitution": 1485,
    "person": 4092,
    "governance": 125
   },
@@ -18531,7 +18562,7 @@
     "day": "2026-12-25",
     "agent": 317,
     "escalation": 0,
-    "substitution": 435,
+    "substitution": 441,
     "person": 181,
     "governance": 0
    }
@@ -18605,7 +18636,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 211,
+    "substitution": 216,
     "person": 1466,
     "governance": 22
    },
@@ -18637,7 +18668,7 @@
     "role": "Project Manager",
     "agent": 10520,
     "escalation": 121,
-    "substitution": 987,
+    "substitution": 988,
     "person": 1447,
     "governance": 57
    },
@@ -19860,7 +19891,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 158,
+    "substitution": 163,
     "person": 49,
     "governance": 0
    },
@@ -19887,7 +19918,7 @@
     "role": "Project Manager",
     "agent": 63,
     "escalation": 0,
-    "substitution": 248,
+    "substitution": 249,
     "person": 101,
     "governance": 0
    },
@@ -19929,6 +19960,48 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T14:33:14Z",
+    "who": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "design:mockup",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T14:29:54Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T14:29:13Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T14:29:11Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T14:28:41Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:26:44Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2487,
     "at_utc": "2026-12-25T14:22:42Z",
@@ -20061,48 +20134,6 @@
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:09:45Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:09:08Z",
-    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:09:08Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:09:08Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:08:30Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:08:30Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:review",
-    "role": "Project Manager"
    }
   ]
  },
@@ -20114,6 +20145,6 @@
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 87
+  "done": 88
  }
 }
