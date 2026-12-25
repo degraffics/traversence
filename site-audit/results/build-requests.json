@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T02:41:09.170Z",
+ "at": "2026-12-25T03:02:31.700Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -13107,7 +13107,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. The rules check reads a rule's quoted move from releases/queue-moves.json's git history (or the rule cites a source that isn't trimmed), so HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT pass. 2. tools/rules-tests/test_rules_registry.py and test_rules_drift.py pass on main. 3. A PR's rules check is green when the PR adds no rule fault.",
-   "session": "",
+   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -13120,7 +13120,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -14265,12 +14265,51 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2424 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2425,
+   "at_utc": "2026-12-25T03:01:51Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A rule that cites queue-moves.json by an absolute path gets past #2392's refusal of queue-moves.json as a rule's source",
+   "what": "A rule that cites queue-moves.json by an absolute path gets past #2392's refusal of queue-moves.json as a rule's source",
+   "was": "task",
+   "why": "Named by the CTO at Tier 4 (move 21688). Low risk, since that path fails as 'not here' on any other machine, but the refusal should be total.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 03:01 UTC · Create new ticket, draft #64",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "The rules check refuses queue-moves.json as a rule's source whatever the path form; a test with an absolute path is refused",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2425 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -14698,8 +14737,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 32,
+   "count": 34,
    "last_day": [
+    {
+     "record": 42571,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-25 03:00 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 42570,
+     "ticket": 47,
+     "kind": "incident",
+     "words": "0182: ticket #47 · task #47 · 2026-12-25 03:00 UTC · No activity for 4 hours at Building (Priority 2: its stall time is…"
+    },
     {
      "record": 42370,
      "ticket": 2398,
@@ -14807,18 +14858,6 @@
      "ticket": 187,
      "kind": "incident",
      "words": "0182: ticket #187 · task #187 · 2026-12-24 17:06 UTC · At Planning with its release adr-check.zip already named: it bel…"
-    },
-    {
-     "record": 41788,
-     "ticket": 118,
-     "kind": "incident",
-     "words": "0182: ticket #118 · task #118 · 2026-12-24 16:56 UTC · No activity for 72.2 hours at Building (Priority 2: its stall ti…"
-    },
-    {
-     "record": 41750,
-     "ticket": 2333,
-     "kind": "incident",
-     "words": "0182: ticket #2333 · task #2333 · 2026-12-24 16:56 UTC · No activity for 6.8 hours at Planning (Priority 2: its stall t…"
     }
    ]
   },
@@ -14851,13 +14890,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14712,
+   "agent": 14714,
    "escalation": 144,
-   "substitution": 1098,
-   "person": 3921,
+   "substitution": 1111,
+   "person": 3928,
    "governance": 125
   },
-  "agent_share": 0.922,
+  "agent_share": 0.921,
   "days": [
    {
     "day": "2026-12-12",
@@ -14965,17 +15004,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 34,
+    "agent": 36,
     "escalation": 0,
-    "substitution": 54,
-    "person": 10,
+    "substitution": 67,
+    "person": 17,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 144,
+    "agent": 145,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15015,7 +15054,7 @@
    },
    {
     "role": "Chief Marketing Officer",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15041,7 +15080,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 78,
+    "substitution": 85,
     "person": 1417,
     "governance": 22
    },
@@ -15073,8 +15112,8 @@
     "role": "Project Manager",
     "agent": 10470,
     "escalation": 121,
-    "substitution": 763,
-    "person": 1346,
+    "substitution": 769,
+    "person": 1353,
     "governance": 57
    },
    {
@@ -16258,7 +16297,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 16,
+    "agent": 17,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16284,10 +16323,19 @@
    },
    {
     "day": "2026-12-25",
+    "role": "Chief Marketing Officer",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-25",
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 25,
+    "substitution": 32,
     "person": 0,
     "governance": 0
    },
@@ -16305,8 +16353,8 @@
     "role": "Project Manager",
     "agent": 13,
     "escalation": 0,
-    "substitution": 24,
-    "person": 0,
+    "substitution": 30,
+    "person": 7,
     "governance": 0
    },
    {
@@ -16320,6 +16368,97 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2392,
+    "at_utc": "2026-12-25T03:01:29Z",
+    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2392,
+    "at_utc": "2026-12-25T02:59:43Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2392,
+    "at_utc": "2026-12-25T02:55:28Z",
+    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2392,
+    "at_utc": "2026-12-25T02:52:27Z",
+    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2392,
+    "at_utc": "2026-12-25T02:51:06Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2392,
+    "at_utc": "2026-12-25T02:50:29Z",
+    "who": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:46:08Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:44:46Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:44:44Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:43:31Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:42:48Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:42:24Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:41:41Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2415,
     "at_utc": "2026-12-25T02:40:52Z",
@@ -16403,108 +16542,17 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:00:41Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-25T02:00:16Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:59:47Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:59:17Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:58:38Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:57:20Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:57:19Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:56:46Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:56:45Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:56:43Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:56:41Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:56:02Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:56:00Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 229,
+  "planning": 230,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 104,
   "stuck": 46,
-  "done": 150
+  "done": 147
  }
 }
