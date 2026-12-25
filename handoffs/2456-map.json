@@ -1,0 +1,234 @@
+{
+ "ticket": 2456,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-founder-life-2456",
+ "checked_against": "degraffics/traverse-3way-sync main ca0d3decfa",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:deriveAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:moves"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingOn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:passTurn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:rerun"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:advance"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/FounderMail.php:once"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:entry"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:notTheBuilder"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:phaseWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:standingGo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:taskDone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packet"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyResult"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onBatchAnswer"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/FounderMail.php:report"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:load"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "founder_mail_sent",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportQueue.php:passTurn",
+  "app/lib/SupportQueue.php:questionOpen",
+  "app/lib/SupportQueue.php:working",
+  "app/lib/SupportRun.php:rerun",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/FounderMail.php:once"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/FounderMail.php:supportReminder",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "FounderMail::",
+     "function decision",
+     "founder.decision"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
+     "app/lib/SupportQueue.php:remind (the requester's own reminder: it writes to the customer, so it can't be used for Jason)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:briefState",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "briefState",
+     "briefSent",
+     "Question to Jason",
+     "answerOf"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:675 briefSent (Tier V, whether its answer task is Done: not who may end a wait)",
+     "app/lib/SupportRun.php:713 answerOf (an earlier ruling that answers a decide task: not Jason's own)",
+     "handoffs/2445-plan.md founderWait (release 1: whether the ticket waits; this reads one task's state)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Reminder sent to Jason",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Reminder sent to Jason",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
