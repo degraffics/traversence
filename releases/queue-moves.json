@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Content editor 21380 (changes) fixed: the requester's overflow line reads '(and N more checks, all passed: each is kept with your request)'; an item ending in a stop gets no second one. reply_step.php 57/57 (two new checks); no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots 16/16; map_check Go. New zip sha256 74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501 on PR #2886 (14d94fa60). The gates on ae0d3aa8 (Tier 4 21379, Build 21381, 21382) are superseded; needed on 74a68317: content editor, Build (CTO, Release & QA), Tier 4.",
-    "role": "builder"
-   },
-   "n": 21383,
-   "at": "2026-12-24T22:03:23Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4634,7 +4623,18 @@
    "terms_why": "PM agrees ~04:40 UTC: folded thread lines are read from the tables",
    "n": 21782,
    "at": "2026-12-25T04:37:53Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "UI/UX re-check of the built page after move 21754: GO, no must-fix. Looked at: thread-open, thread-newest and thread-folded at 1280 and 390 (claude/design-2427, 16d1b4cf3; sample data, a viewer who can't set a tier), the rendered HTML and support-ticket-console.php (code read; Undo not clicked). The tier line's Undo has the same place (end of the line), size and word as the other Undo buttons and fits at 390. Greyed, it carries the reason 'Only the Project Manager or the Founder sets the tier' as its title. The line's sentence still reads right: Undo puts back the old tier, Tier \u270e sets another, and it tells a phone reader who may set the tier. Existed before this release, not a must-fix here: the greyed reason is only a title on a disabled button, so a tap on a phone shows nothing; the page does this for every tier change's Undo and its other greyed buttons. Small touch target too: .st-b.sm is 26px high, for every Undo. The enabled state for the PM or Founder was read in code, not seen in a shot.",
+    "role": "UI/UX reviewer"
+   },
+   "n": 21783,
+   "at": "2026-12-25T04:38:04Z"
   }
  ],
- "last_n": 21782
+ "last_n": 21783
 }
