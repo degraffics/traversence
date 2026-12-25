@@ -5,20 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "decision",
-    "body": "Gate build: No-go. Build gate, Release & QA. NO-GO, one fix.\nRun: zip sha256 7c358d3c\u2026 confirmed; 8 files = release.json scope; mirror 5fead11 (unchanged since build). Each file diffed vs sync-app and read. qb-probe.php on mirror+zip: 63 passed, 0 failed (MariaDB 10.11, PHP 8.3); on base it can't start (no QbProbe). Same before/after: r38_kinds 8/0, hourly_spread 9/0, founder_mail_tick 15/0, notify_release 15/0, scheduler_call 9/0, work_orders_tick 15/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, corrections_db all passed, release-watch 51/54, queue-dispatch context-guide 9/0, dispatch.php 26/25 on both. php -l clean on all 8 (8.0 not installable here; no 8.1+ syntax found). service-defs.php --check: lists match.\nConditions met: guardSandbox (QuickBooksPay.php:937) refuses production, mock, a non-sandbox host, missing QB_SANDBOX_*, no row-2 connection or payments scope, a hold; each method calls it first; whole-tree grep: QbProbe is the only caller; no api.intuit.com reached; askStandIn/standInAsked/standInDone reused; JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING + CLASS_OF routine; keys \"(\u2026)\" one-use (ServiceStages:39, Operations:305/810; quickbooks has no workflows, so switchOnCheck unchanged); no .env write; R29 sandbox card/customer only, no order/ledger/wallet row; R11 no dead code. (4) 8 tokens + 24 steps = 32 calls (64 with httpRetry), fine. (5) run key qbprobe:run:<id> fits VARCHAR(40). (6) payCallRaw's '/' rule (908) only used by sandboxSaveCard (994); existing callers all relative, unchanged.\nFinding (blocks): deviation (2), QueueDispatch.php:477 + QbProbe.php:87. Any record of kind other than result/outcome/incident/end that merely CONTAINS the ask words (case-insensitive, any session, any ticket) starts a sandbox run and posts results to #2372. Run end to end through QueueDispatch::record on the bench: a decision record quoting the ask inside a sentence queued a run (to #2372); a start record with the words in other case did too. 21649/21641 say an ask is \"a ticket record by an authorized role\" asking for it; the hand-off tells people to quote the words, so reviews, plans and the 0098 notes will fire it, and each run becomes a 0098 evidence entry. Money is not at risk (sandbox only), but the evidence would be noise.\nFix: count only a record whose body STARTS with the ask words (anchored regex) and kind question or decision; add an e2e test through QueueDispatch::record (an anchored ask runs, a quote doesn't).\nMinor (not blocking): the caller scan (qb-probe.php:170) uses glob website/**, which doesn't recurse, and skips app/ui and admin subfolders (my full grep: clean); run() saves the popped ask (QbProbe.php:110) before runOne writes its key, so a crash in between loses the ask; onRecord's pending read-modify-write (94) has no lock; guardSandbox doesn't assert that the row it reads has env='sandbox' (row 1 if $oneRow).\nUntested: Intuit's real sandbox; test card, capture and void paths against Intuit's docs.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "7c358d3cb18124810fc68283f9060b4e3c875ca5a08e75f5945ea1cefc97de65"
-   },
-   "n": 21663,
-   "at": "2026-12-25T02:30:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
     "body": "Build round 1 reviews: the CTO's build review (move 21662) recommends No-go until M1 and M2 are in. Release & QA's build gate is No-go (move 21663). Shared blocker M1: the record hook fires on any record that merely contains the ask words, so it must be anchored to the body's start and to the question and decision kinds, with an end-to-end test. M2 (honest verdicts): a wrong endpoint must read 'inconclusive', not 'as expected', for the single-capture and void steps. Should-fix S1-S5: guardSandbox checks the sandbox row (2); a lock on the ask list; stuck runs reported; the error field redacted; stop early on a failed precondition. Plus the test's recursive caller scan and the sandbox test card. All sent to the builder for round 2.",
     "role": ""
    },
@@ -4594,7 +4580,18 @@
    },
    "n": 22062,
    "at": "2026-12-25T08:40:05Z"
+  },
+  {
+   "session": "ui-ux-designer (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)",
+    "note": "r2, final: from handoffs/2456-design-r2.md at 2dc3d3b8ff, with the CMO's words (move 22054) and the draft's fixed card. All 255 checks pass; the email fits 390. The push is words only: the device draws it. Departures from the list are named in the README, section 6."
+   },
+   "n": 22063,
+   "at": "2026-12-25T08:42:12Z"
   }
  ],
- "last_n": 22062
+ "last_n": 22063
 }
