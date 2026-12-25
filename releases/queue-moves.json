@@ -3,13 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2397,
-   "goal": "Every refused release states its reasons on its ticket and run log, so the builder and the system know why and what to fix without a re-run (Jason, 2026-12-24: 'Knowing why something fails is instrumental'); protects the launch path's release machinery.",
-   "n": 21424,
-   "at": "2026-12-24T22:40:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
    "record": {
     "kind": "answer",
     "body": "PM answers move 21423. (2) Accepted: the one-day artifact is left out, per moves 21159/21150 (no mirror contents exported from this public repo); the record gives the command that shows the full text privately. (3) Goal set. (4) The design gate applies: the record and run-log words are what staff read on the ticket page. Mockup of a refused handover's record at 1280 and 390. Roles: content-editor, editorial-director, ui-ux-reviewer, release-qa-lead, advocate-staff-views. (1) Planning Go waits: r2 changed after both reviews, so the CTO and ADR manager each re-read r2 and record that every condition is taken. The PM then records the structured gate. Leak check: the two past refusals with a 'Refused' headline (PR #2882, moves on queue-moves.json) carry only the headline, so no leaked lines were found in the recorded refusals.",
@@ -4646,7 +4639,18 @@
    },
    "n": 21823,
    "at": "2026-12-25T06:08:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "release",
+    "body": "Round 3 for release-send's refusal 21761 (chain-test/fails), on https://github.com/degraffics/traversence/pull/2899 (commit ed8558f7d, main merged in): releases/handover/qb-probe-2415.zip sha256 0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29, rebuilt on Sync 2026-12-25 04:50 UTC (065b93c); the six changed app files are byte-identical to round 2's (none moved on live). Chain check (donewhen.py tests --test tools/batch-tests/e2e_chain_test.php, whole mirror, with and without the zip): three runs at 065b93c and one at 5fead11 give 34/36 steps, the same 7 failing checks both ways ([critical now], [flow r3]), no new check. CI's ten new failures reproduce exactly, with and without the zip alike, when GitHub can't be read: GaugeTasks::adrs reads the decisions list through DocsRepo from api.github.com, so [scope] finds no decision attached and [approve], [plan], [apply], [release named], [staging], [before-and-after] and the rest follow. So the refusal came from a GitHub read answering in one run and not the other, not from this zip; no app code changed (related: queue move 21617). Also: qb-probe.php 87/0 from a clean database; Release & QA's hook-e2e.php: only its two anchored cases queue an ask; r38_kinds 8/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, scheduler suites as live; zipcheck passes (the one R12 note). Not sent, not merged by the builder.",
+    "role": ""
+   },
+   "n": 21824,
+   "at": "2026-12-25T06:23:05Z"
   }
  ],
- "last_n": 21823
+ "last_n": 21824
 }
