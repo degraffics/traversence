@@ -115,7 +115,7 @@ class Gate708(unittest.TestCase):
         os.makedirs(os.path.join(self.mirror, 'sync-app', 'lib'))
         open(os.path.join(self.mirror, 'sync-app', 'lib', 'ReleaseWatch.php'), 'w').write('<?php // live')
         self.e2e = os.path.join(self.t, 'e2e.php')   # fails one check on any copy (the live copy is behind main), another only on "bad"
-        open(self.e2e, 'w').write('<?php echo "FAIL  [chain r11] #373 lifted — [x]\n"; if (str_contains(file_get_contents($argv[1] . "/lib/ReleaseWatch.php"), "bad")) echo "FAIL  [verify] broken — [y]\n"; exit(1);')
+        open(self.e2e, 'w').write('<?php echo "FAIL  [chain r11] #373 lifted — [x]\n"; if (str_contains(file_get_contents($argv[1] . "/lib/ReleaseWatch.php"), "bad")) { echo "FAIL  [verify] broken — [y]\n"; $n = 2; } else $n = 1; echo "e2e chain: 0/$n steps pass, $n check" . ($n === 1 ? "" : "s") . " failed\n"; exit(1);')
         self.old = send.E2E; send.E2E = self.e2e
 
     def tearDown(self):

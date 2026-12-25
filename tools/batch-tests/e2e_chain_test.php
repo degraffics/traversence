@@ -47,10 +47,19 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); if (!is_dir($app . '/lib')) { fwrite(STDERR, "usage: php e2e_chain_test.php <root>/app\n"); exit(2); }
 putenv('TV_TEST=1'); putenv('ANTHROPIC_API_KEY=test-key');
+// #2423: nothing outside this machine is asked, and the machine's own settings don't change a result. A web request nobody stubbed meets a closed
+// port (mail sockets and name lookups aren't covered); the tests started below use git without this machine's settings.
+$outside = getenv('TV_OUTSIDE_PROXY') ?: 'http://127.0.0.1:9';   // chain_repeat_test.py listens on its own port here
+if (!preg_match('#^http://127\.0\.0\.1:\d+$#D', $outside)) { fwrite(STDERR, "TV_OUTSIDE_PROXY must be http://127.0.0.1:<port>\n"); exit(2); }
+foreach (['http_proxy', 'https_proxy', 'all_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY'] as $k) putenv($k . '=' . $outside);
+putenv('no_proxy='); putenv('NO_PROXY=');
+foreach (array_keys(getenv()) as $k) if (str_starts_with($k, 'GIT_CONFIG_')) putenv($k);
+putenv('GIT_CONFIG_GLOBAL=/dev/null'); putenv('GIT_CONFIG_NOSYSTEM=1');
 require_once $app . '/lib/Database.php';
 if (is_file($app . '/lib/BatchRun.php')) { require_once $app . '/lib/BatchRun.php'; if (property_exists('BatchRun', 'oldQueueOff')) BatchRun::$oldQueueOff = '';   // the old queue's batch flows stay checked (#2263, 2026-12-18: stopped on live by BatchRun::$oldQueueOff)
 }
-$pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+try { $pdo = Database::connection(); } catch (Throwable $x) { echo "cannot run: the test database didn't answer\n"; exit(3); }   // #2423: not a failed check; donewhen.py asks live's copy too
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('DROP DATABASE IF EXISTS lv_main'); $pdo->exec('CREATE DATABASE lv_main CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); $pdo->exec('USE lv_main');
 $pdo->exec("CREATE TABLE team_roster (id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(60))");
 $pdo->exec("CREATE TABLE feature_switches (switch_key VARCHAR(60) PRIMARY KEY, state VARCHAR(10), share_pct INT DEFAULT 0, killed TINYINT DEFAULT 0, note VARCHAR(255), updated_by INT NULL, updated_at DATETIME)");
@@ -59,15 +68,34 @@ $pdo->exec("CREATE TABLE ai_batches (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     by_who VARCHAR(80) NOT NULL DEFAULT '', tries INT NOT NULL DEFAULT 0, next_at DATETIME NULL, error VARCHAR(500) NULL DEFAULT '', created_at DATETIME NOT NULL, done_at DATETIME NULL)");   // error NULL: finish() settles with error = NULL (#2032's batch lane runs it)
 $pdo->exec("CREATE TABLE site_releases (id INT AUTO_INCREMENT PRIMARY KEY, zip_name VARCHAR(160) NOT NULL, state VARCHAR(20) NOT NULL, at DATETIME NULL)");
 foreach (['ControlLog', 'GaugeTasks', 'QueueDispatch', 'QueueReview', 'QueueTruth', 'TaskCall', 'TeamRunner', 'DraftCheck', 'BatchRun', 'Switches', 'PmCommand'] as $c) require_once $app . '/lib/' . $c . '.php';
+// #2423: what the chain reads from GitHub (DocsRepo) is this fixed copy, so the same files give the same result with or without a network: the
+// decisions list came back in one run and not in the next, and release-send refused #2415 for it (move 21761). A file not listed here is "not on main".
+$docsHas = ['decisions/index.md' => "| 0182 | [0182: The system runs the work](0182-the-system-runs-the-work-pm-in-full-command.md) | accepted | 0183 | 4 | 0 |  |\n"
+        . "| 0183 | [0183: The operating model](0183-the-operating-model.md) | accepted | 0184 |  | 0 |  |\n",
+    'decisions/0182-the-system-runs-the-work-pm-in-full-command.md' => "# 0182: The system runs the work\n", 'decisions/0183-the-operating-model.md' => "# 0183: The operating model\n"];
+$docsCopy = function (string $m, string $url, $json) use ($docsHas) {
+    // this repo's main only: a zip that asks another address finds nothing, as it would on live
+    $path = preg_match('#^https://raw\.githubusercontent\.com/degraffics/traversence/main/(.+)$#D', $url, $x)
+        || preg_match('#^https://api\.github\.com/repos/degraffics/traversence/contents/([^?]+)\?ref=main$#D', $url, $x) ? $x[1] : '';
+    if ($m !== 'GET' || !isset($docsHas[$path])) return [404, ''];
+    return [200, str_contains($url, '//api.github.com/') ? json_encode(['encoding' => 'base64', 'content' => base64_encode($docsHas[$path])]) : $docsHas[$path]];
+};
+require_once $app . '/lib/DocsRepo.php'; DocsRepo::$fake = $docsCopy; DocsRepo::forget(...array_keys($docsHas));
+if (is_file($app . '/lib/BatchFeeder.php')) { require_once $app . '/lib/BatchFeeder.php'; if (property_exists('BatchFeeder', 'balance')) BatchFeeder::$balance = fn () => ['known' => false]; }   // it keeps its answer 60 s, so a slow run read it again and got another
 GaugeTasks::ensure($pdo); QueueDispatch::ensure($pdo); QueueDispatch::ensureRecords($pdo); TeamRunner::ensure($pdo); QueueReview::ensure($pdo); QueueTruth::ensure($pdo); ControlLog::ensure($pdo);
 foreach (['build_brief' => 'TEXT NULL', 'due_on' => 'DATE NULL'] as $col => $def)
     if (!$pdo->query("SHOW COLUMNS FROM control_gauge_tasks LIKE '$col'")->fetch()) $pdo->exec("ALTER TABLE control_gauge_tasks ADD COLUMN $col $def");
 
-$steps = []; $fail = 0;
-$t = function (string $step, string $n, bool $ok, $got = null) use (&$steps, &$fail) {
+$steps = []; $fail = 0; $skipped = 0;
+// $lacks (#2423): the tool the check needs and this machine hasn't, looked for before it is used, never read from a failure's words
+$t = function (string $step, string $n, bool $ok, $got = null, string $lacks = '') use (&$steps, &$fail, &$skipped) {
+    if ($lacks !== '') { $skipped++; echo "skip  [$step] $n — $lacks isn't on this machine\n"; return; }
     $steps[$step] = ($steps[$step] ?? true) && $ok; if (!$ok) $fail++;
     echo ($ok ? '  ok  ' : 'FAIL  ') . "[$step] $n" . (!$ok && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 400) : '') . "\n";
 };
+$has = function (string $cmd): bool { exec($cmd . ' >/dev/null 2>&1', $o, $rc); return $rc === 0; };
+$noPytest = $has('python3 -c "import pytest"') ? '' : 'pytest'; $noPython = $has('python3 -c "import json"') ? '' : 'Python';
+$noBrowser = !$has('node --version') ? 'Node' : ($has('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && node --input-type=module -e ' . escapeshellarg("await import('playwright')")) ? '' : 'Playwright');
 $sw = function (string $k, string $state) use ($pdo) { $pdo->prepare("REPLACE INTO feature_switches (switch_key, state, killed, updated_at) VALUES (?, ?, 0, UTC_TIMESTAMP())")->execute([$k, $state]); Switches::fresh($pdo, $k); };
 $sw('pm_task_calls', 'on'); $sw('team_runner', 'on');
 $pdo->exec('CREATE TABLE IF NOT EXISTS search_index_state (k VARCHAR(190) PRIMARY KEY, v VARCHAR(200), v_long MEDIUMTEXT NULL)');   // #1126: the usage hold (UsageMeter::hold)
@@ -125,7 +153,7 @@ $t('apply', 'the apply call starts from the brief (no batch answer needed)', cou
 // the zip landed on main by code (land.py), including the refusal call 51-261211215001 met
 $py = escapeshellarg(dirname(__DIR__) . '/pm-task/test_land.py');
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/pm-task') . ' && python3 -m pytest -q ' . $py . ' -k "actions_may_not or clean_pr or rebuilt or no_pr_allowed" 2>&1', $o, $rc);
-$t('landed', 'the apply\'s zip reaches releases/inbox on main, also when Actions may not open a PR', $rc === 0, implode("\n", array_slice($o, -3)));
+$t('landed', 'the apply\'s zip reaches releases/inbox on main, also when Actions may not open a PR', $rc === 0, implode("\n", array_slice($o, -3)), $noPytest);
 $zip = 'e2e-' . $id . '.zip';
 if ($apl) $end($id, $apl[0], 'done', $zip . ' sent; ' . $zip . ' is in main (abc1234)');
 
@@ -418,7 +446,7 @@ $sent = []; $end($a6, $c6b[0] ?? [], 'done', 'evidence: tools/queue-table-tests/
 DraftCheck::$onMain = $om; $r6 = $row($a6); $v6 = $callOf($a6, 'verify'); $vb6 = (string) ($v6[0]['brief'] ?? '');
 $t('chain r12', '… a landed test is the live release\'s evidence: back to Confirmation on its release, and a verify call that runs the test', (string) $r6['stage'] === 'confirmation' && (string) $r6['rel'] === $z6 && count($v6) === 1 && str_contains($vb6, 'git show --stat ' . $sha6), [$r6['stage'], $r6['rel'], $kinds()]);
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r12_sends.py 2>&1', $o12, $rc12);
-$t('chain r12', '#222, #367, #13, #708, #698: send.py takes the rework past a withdrawn release and its own earlier call, a lagging stage, a mirror edited in place, a chain check failing on the live copy too, an abandoned branch', $rc12 === 0, implode("\n", array_slice($o12, -4)));
+$t('chain r12', '#222, #367, #13, #708, #698: send.py takes the rework past a withdrawn release and its own earlier call, a lagging stage, a mirror edited in place, a chain check failing on the live copy too, an abandoned branch', $rc12 === 0, implode("\n", array_slice($o12, -4)), $noPytest);
 $setFile([]);
 
 // ---------------------------------------------------------------- chain r13: the proving tickets held after r12 (#1136 r13, 2026-12-12 05:38-05:45 UTC)
@@ -588,7 +616,7 @@ TaskCall::$claims = $cl; $setFile([]);
 // (h) send.py's check-out (tools/page-audit/checkout.py, on main): the same claims never refuse the ticket's next call at send (#222's 222-261212070718
 // and #698's 698-261212070720 were refused at 07:09 UTC on their earlier calls' claims after r14 started them)
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r14_claims.py 2>&1', $o14, $rc14);
-$t('chain r14', '#222, #698: send.py\'s check-out takes a ticket\'s claim over from its own earlier call, and a withdrawn release\'s claim holds nothing', $rc14 === 0, implode("\n", array_slice($o14, -4)));
+$t('chain r14', '#222, #698: send.py\'s check-out takes a ticket\'s claim over from its own earlier call, and a withdrawn release\'s claim holds nothing', $rc14 === 0, implode("\n", array_slice($o14, -4)), $noPytest);
 
 // ---------------------------------------------------------------- chain r15: no call started after 07:39 UTC (#1136 r15, 2026-12-12 07:09-08:05 UTC)
 // From live's records: every Building proving ticket's last call ended on a help request no role answers, and each later start said "waiting on
@@ -642,7 +670,7 @@ $t('chain r15', '#222 now (r15b): with 25 older real failures waiting first, its
 TaskCall::$claims = $cl; $setFile([]);
 // (e) send.py in the PM task job: the call's own name (QUEUE_AS, as pm-task.yml sets it) is its session, so its ticket's earlier call's claim never blocks it
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r15_sends.py 2>&1', $o15, $rc15);
-$t('chain r15', '#222: send.py in a PM task job knows the call\'s name (QUEUE_AS), so the earlier call\'s claim on its own ticket never blocks its send', $rc15 === 0, implode("\n", array_slice($o15, -4)));
+$t('chain r15', '#222: send.py in a PM task job knows the call\'s name (QUEUE_AS), so the earlier call\'s claim on its own ticket never blocks its send', $rc15 === 0, implode("\n", array_slice($o15, -4)), $noPytest);
 
 // ---------------------------------------------------------------- flow r1: real capacity only, and Delayed tickets (#1126 r1; Jason's ruling of 2026-12-12 ~10:35 UTC)
 // "I dont want arbitrary numbers holding back work. Work should flow as cheap and as fast as possible always." No cap on calls running at once and
@@ -709,7 +737,7 @@ $clearHold(); $sent = []; $drV = QueueDispatch::drain($pdo);
 $t('flow r1', '… once capacity returns its verify call starts by itself', count($callOf($b6, 'verify')) === 1 && $dl($b6) === null, [$drV, $kinds()]);
 // (g) outcome.py names a usage stop as the machinery's, so the site reads it so (tools/pm-task/test_outcome.py's UsageStop)
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/pm-task') . ' && python3 -m pytest -q test_outcome.py -k UsageStop 2>&1', $oF, $rcF);
-$t('flow r1', 'outcome.py reads Claude\'s usage limit (its words, or a rejected rate-limit status) as the machinery\'s "usage-stopped"', $rcF === 0 && !preg_grep('/no tests ran/', array_slice($oF, -1)), implode("\n", array_slice($oF, -3)));
+$t('flow r1', 'outcome.py reads Claude\'s usage limit (its words, or a rejected rate-limit status) as the machinery\'s "usage-stopped"', $rcF === 0 && !preg_grep('/no tests ran/', array_slice($oF, -1)), implode("\n", array_slice($oF, -3)), $noPytest);
 
 // ---------------------------------------------------------------- flow r2: the backlog's clean, the stall said on its ticket, the switch (#1126 r2)
 // Jason, 2026-12-12 ~10:00 UTC (move 10329): "the backlog must be grouped and sorted into like kinds, and the Unstick/Privacy loop tickets and
@@ -919,7 +947,7 @@ $w1 = QueueReview::outsideSet($g2);   // read and kept: [$g1]
 $ps = [$g1, $g2];                        // #1200's case: added to the file seconds after
 $w2 = QueueReview::outsideSet($g2); $w3 = QueueReview::outsideSet($g3);
 $t('flow r4', 'lesson: a ticket added to releases/proving-set.json is never refused on a kept copy of the file (main\'s copy is read before any refusal)', str_starts_with($w1, 'outside the proving set') && $w2 === '' && str_starts_with($w3, 'outside the proving set'), [$w1, $w2, $w3]);
-DocsRepo::$fake = null; DocsRepo::forget(QueueReview::SET_PATH); $setFile([]);
+DocsRepo::$fake = $docsCopy; DocsRepo::forget(QueueReview::SET_PATH); $setFile([]);
 
 // the CEO's stall of 12:52 UTC: #1200, Critical, sat Ready to run at Building from 12:32 with no call after its collect call ended done
 $fc = $mk('E2E flow r4: a Critical ticket whose collect call just set its plan'); $setFile([]);
@@ -932,7 +960,7 @@ foreach ($callOf($fc, 'apply') as $p) $end($fc, $p, 'done', 'built');
 
 // the CEO's second stall (#1200): an apply that named and landed its zip, then ran out of turns with no RESULT line, is judged by its evidence (done)
 $o2 = []; exec('cd ' . escapeshellarg(dirname(__DIR__) . '/pm-task') . ' && python3 -m pytest -q test_outcome.py -k evidence 2>&1', $o2, $rc2);
-$t('flow r4', 'an apply out of turns after its zip reached releases/inbox on main is done by its evidence, not failed into rework (#1200, call 1200-261212125405)', $rc2 === 0, implode("\n", array_slice($o2, -3)));
+$t('flow r4', 'an apply out of turns after its zip reached releases/inbox on main is done by its evidence, not failed into rework (#1200, call 1200-261212125405)', $rc2 === 0, implode("\n", array_slice($o2, -3)), $noPytest);
 
 // (d) prompt caching: the fixed prefix (the system) gets one breakpoint; its reads are recorded and billed at the cache rate
 $pdo->exec('DROP TABLE IF EXISTS ai_jobs');
@@ -983,6 +1011,7 @@ $t('flow r4', '… each condition\'s time is kept apart from the stage\'s: enter
 if ($hasFm) { FlowMeasures::$now = $T0 + 70 * 60; FlowMeasures::forget(); }
 $bd = $hasFm ? FlowMeasures::board($pdo) : []; $bw = array_values(array_filter($bd, fn ($b) => $b['id'] === $fw))[0] ?? null;
 $t('flow r4', 'stage time is work time: Critical at Build for 60 min, 30 of them Delayed, counts 30 against its expected 15 (the seed from 0183\'s table 2), past it', $bw && abs($bw['min'] - 30.0) < 0.01 && (int) $bw['expected'] === 15 && $bw['from'] === 'seed' && $bw['over'] === 'stage', $bw);
+$pdo->prepare("UPDATE control_ticket_sessions SET at = ? WHERE kind = 'decision' AND body LIKE 'Guard rail tripped:%'")->execute([gmdate('Y-m-d H:i:s', $T0 + 70 * 60)]);   // #2423: r3's trip is on this clock's day: from 00:00 to 00:50 UTC it was the day after
 $trip0 = $hasFm ? FlowMeasures::watch($pdo) : [];
 $gs = $hasGuard ? FlowGuard::get($pdo, 'guard:s:' . $fw . ':building') : null; $cs = $gs ? $row((int) $gs['cause']) : null;
 $ge = $hasGuard ? FlowGuard::get($pdo, 'guard:s:' . $fe . ':escalated') : null;
@@ -1206,12 +1235,13 @@ if (method_exists('TaskCall', 'onBatchAnswer')) {
     $bf = TaskCall::batchFiles($pdo, ['id' => $L1, 'what' => 'per 0183 note 8 and 0999', 'why' => ''], fn (string $p) => $p === 'decisions/index.md' ? $idx : (str_starts_with($p, 'decisions/01') ? 'text' : null));
     $t('flow 2032', '… the ADR manager\'s material travels with it: decisions/index.md, the attached decisions, then those its words name (only ones on main)', $bf === ['decisions/index.md', 'decisions/0182-the-system-runs.md', 'decisions/0183-the-operating-model.md'], $bf);
     // (d) the Batch API refuses with its usage limit: one hold line, one incident, not one a try
-    $limit = json_encode(['type' => 'error', 'error' => ['type' => 'invalid_request_error', 'message' => 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.']]);
+    $freeOn = gmdate('Y-m-d', time() + 40 * 86400);   // #2423: always ahead; written as 2027-01-01, it was a check that failed from that day on
+    $limit = json_encode(['type' => 'error', 'error' => ['type' => 'invalid_request_error', 'message' => 'You have reached your specified API usage limits. You will regain access on ' . $freeOn . ' at 00:00 UTC.']]);
     $okFake = BatchRun::$fake; BatchRun::$fake = function (string $m, string $url, $json) use (&$batchApi, $limit) { $batchApi[] = $m; return [400, $limit]; };
     $batchApi = []; $sent = []; $i0 = $incOf([$L4, $L5]);
     $w4 = TaskCall::start($pdo, $L4, 'scope'); $w5 = TaskCall::start($pdo, $L5, 'scope'); $w5b = TaskCall::start($pdo, $L5, 'scope');
     $t('flow 2032', '(d) the Batch API\'s usage-limit refusal: those steps wait Delayed with its one hold line (the reset it named), one incident in all, the API asked once', $sent === [] && count($batchApi) === 1 && $incOf([$L4, $L5]) - $i0 === 1 && $dl($L4) !== null && $dl($L5) !== null
-        && str_contains($rec($L5, TaskCall::DELAY_SAID . '%'), 'and the Batch API too: Not sent: the Batch API refused') && str_contains($rec($L5, TaskCall::DELAY_SAID . '%'), '2027-01-01 00:00') && (string) $row($L4)['session'] === '' && TaskCall::isCapacity($w5b), [$w4, $w5, $batchApi, $incOf([$L4, $L5]) - $i0, $rec($L5, 'Delayed:%')]);
+        && str_contains($rec($L5, TaskCall::DELAY_SAID . '%'), 'and the Batch API too: Not sent: the Batch API refused') && str_contains($rec($L5, TaskCall::DELAY_SAID . '%'), $freeOn . ' 00:00') && (string) $row($L4)['session'] === '' && TaskCall::isCapacity($w5b), [$w4, $w5, $batchApi, $incOf([$L4, $L5]) - $i0, $rec($L5, 'Delayed:%')]);
     $n5 = (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $L5 AND body LIKE 'Delayed:%'")->fetchColumn();
     $rd = TaskCall::resumeDelayed($pdo); $rd2 = TaskCall::resumeDelayed($pdo);
     $t('flow 2032', '… asked again (the drain, every call\'s end), nothing is sent and nothing more is said: the line stands once', $sent === [] && count($batchApi) === 1 && $incOf([$L4, $L5]) - $i0 === 1 && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $L5 AND body LIKE 'Delayed:%'")->fetchColumn() === $n5, [$rd, $rd2, $batchApi]);
@@ -1246,17 +1276,16 @@ if (method_exists('TaskCall', 'onBatchAnswer')) {
     $adm = array_values(array_filter($cs, fn ($c) => ($c['page'] ?? '') === '/admin/config/control'));
     $pub = array_values(array_filter($cs, fn ($c) => ($c['page'] ?? '') === '/listing/x'));
     $t('gate r16', 'the gate reads an admin page\'s Done-when words as the Executive, a public page\'s as everyone (#2090: #683, #685, #690)',
-        $rc === 0 && count($adm) === 4 && !array_filter($adm, fn ($c) => ($c['who'] ?? '') !== 'executive') && count($pub) === 1 && ($pub[0]['who'] ?? 'x') === '', implode("\n", array_slice($o, -3)));
+        $rc === 0 && count($adm) === 4 && !array_filter($adm, fn ($c) => ($c['who'] ?? '') !== 'executive') && count($pub) === 1 && ($pub[0]['who'] ?? 'x') === '', implode("\n", array_slice($o, -3)), $noPython);
     // the look's own filter (beforeafter.mjs doneFor) on those checks: a member's read of the admin page runs none of them; the Executive's runs all,
     // and #690's page text (the Report card's heading) has each word
     $js = 'const {doneFor}=await import(process.env.BA);const c=JSON.parse(process.env.CS);const t="report: objectives · done · in progress · needs attention · numbers";'
         . 'console.log(JSON.stringify({member:doneFor(c,"/admin/config/control","phone","member").length,exec:doneFor(c,"/admin/config/control","phone","executive").map(([x])=>t.includes(x.shows.toLowerCase()))}))';
     $o2 = []; exec('cd ' . $pa . ' && BA=' . escapeshellarg(dirname(__DIR__) . '/page-audit/beforeafter.mjs') . ' CS=' . escapeshellarg(json_encode($adm)) . ' node --input-type=module -e ' . escapeshellarg($js) . ' 2>&1', $o2, $rc2);   // its path not in argv: beforeafter.mjs runs its main when argv[1] is itself
     $r2 = json_decode((string) end($o2), true);
-    if ($rc2 !== 0 && preg_match('/Cannot find (?:package|module) .playwright/', implode(' ', $o2))) echo "  (gate r16: beforeafter.mjs not loadable here without Playwright; its filter's half not run)\n";
-    else $t('gate r16', '… and the look runs none of them for a member, all of them for the Executive, each word on #690\'s page', $rc2 === 0 && ($r2['member'] ?? -1) === 0 && ($r2['exec'] ?? []) === [true, true, true, true], implode("\n", array_slice($o2, -3)));
+    $t('gate r16', '… and the look runs none of them for a member, all of them for the Executive, each word on #690\'s page', $rc2 === 0 && ($r2['member'] ?? -1) === 0 && ($r2['exec'] ?? []) === [true, true, true, true], implode("\n", array_slice($o2, -3)), $noBrowser);
 }
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
-echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
+echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . ' failed' . ($skipped ? ", $skipped skipped" : '') . "\n";   // the last line: donewhen.py's proof that the run finished
 exit($fail ? 1 : 0);

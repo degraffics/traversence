@@ -35,6 +35,7 @@ MIRROR_DIRS = {'app/': 'sync-app/', 'website/': 'sync-storage/', 'trvgo/': 'sync
 BELOW, UNCHECKED, MARKED = 'not shown (the command below shows it)', "not shown (it couldn't be checked)", 'not shown (the command below marks it)'
 _HIDDEN = '|'.join(map(re.escape, (BELOW, UNCHECKED, MARKED)))   # the log prints no command, so it says only "not shown"
 NONE_NAMED = 'none named (the test stopped first)'
+HOW = {'missing': 'Missing with this zip', 'skipped': 'Skipped with this zip'}   # #2423: a check live runs and the zip's run doesn't; it has no FAIL line to look for
 
 # ------------------------------------------------------------------ the codes: headline, facts, the command that shows the rest
 
@@ -99,7 +100,7 @@ CODES = {
 FIELDS = {'in-flight': ('path',), 'claimed': ('path', 'name'), 'unclaimed': ('path', 'name'), 'stale-mirror': ('sha',), 'stale-copy': ('path', 'count'),
           'drop/name': ('path', 'name'), 'drop/faq': ('path', 'count'), 'broken-caller': ('path', 'name'), 'new-failure': ('path', 'line', 'rule'),
           'faq-file': ('path', 'count'), 'runtime-paths': ('path', 'line'), 'failure-no-ticket': ('path', 'line'), 'named-test': ('test',),
-          'missing-tests': ('test',), 'chain-test/fails': ('test', 'check'), 'chain-test/not-run': ('test',), 'map/item': ('map', 'item'),
+          'missing-tests': ('test',), 'chain-test/fails': ('test', 'check', 'how'), 'chain-test/not-run': ('test',), 'map/item': ('map', 'item'),
           'map/no-file': ('map',), 'rules': ('map', 'item'), 'unclassified': ('tool', 'function')}
 FIELDS.update({c: ('path',) for c in ('migration', 'not-site-path', 'not-add-only', 'data-reason', 'wrong-database', 'out-of-scope', 'stale-base', 'removals')})
 FIELDS.update({c: () for c in CODES if c not in FIELDS and c.split('/')[0] not in ('in-flight', 'unclassified')})
@@ -162,7 +163,7 @@ _TEXT = lambda rx: (lambda v: isinstance(v, str) and bool(re.fullmatch(rx, v, re
 SHAPE = {'path': lambda v: isinstance(v, str) and bool(_PATH.fullmatch(v)), 'line': _INT, 'count': _INT, 'more': _INT,
          'name': _TEXT(r"[A-Za-z_$][\w$]{0,79}|'[\w$ -]{1,79}'|\(top\)|\(the whole file\)"), 'rule': _TEXT(r'[A-Z][\w-]{0,29}'), 'sha': _TEXT(r'[0-9a-f]{7,40}'),
          'item': _TEXT(r'[\w ./:\[\]-]{1,160}'), 'check': lambda v: isinstance(v, str) and 0 < len(v) <= 400 and v.isprintable(),
-         'tool': lambda v: v in TOOLS, 'function': _TEXT(r'[A-Za-z_]\w{0,79}')}
+         'tool': lambda v: v in TOOLS, 'how': lambda v: isinstance(v, str) and v in HOW, 'function': _TEXT(r'[A-Za-z_]\w{0,79}')}
 SHAPE['test'] = SHAPE['map'] = SHAPE['path']
 
 
@@ -330,7 +331,7 @@ class Facts:
             return bool(m) and m.group(1) in words and m.group(2) in words
         if field == 'function':
             return bool(r.get('tool')) and bool(re.search(r'^def %s\(' % re.escape(v), _git(self.docs, 'show', 'origin/main:tools/page-audit/' + r['tool']) or '', re.M))
-        return field in ('count', 'tool')
+        return field in ('count', 'tool', 'how')
 
 
 def rule_titles(docs):
@@ -451,7 +452,7 @@ class _Record:
         rest = len(rs) - 4 + extra if len(rs) > 4 else extra
         tail = ['- and %d more like these' % rest] if rest else []
         if code == 'chain-test/fails':   # one test, then one line for each check
-            return [self.fact_lines(code, rs[0])[0]] + [self.fact_lines(code, r)[1] for r in rs[:4]] + tail
+            return [self.fact_lines(code, rs[0])[0]] + [re.sub(r'^New failing check', HOW.get(r.get('how'), 'New failing check'), self.fact_lines(code, r)[1]) for r in rs[:4]] + tail
         if len(rs) == 1 and not rest:
             return self.fact_lines(code, rs[0])
         return ['- ' + self.one_line(code, r) for r in rs[:4]] + tail if CODES[code][1] else []
