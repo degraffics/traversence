@@ -4711,6 +4711,20 @@
    },
    "n": 22537,
    "at": "2026-12-25T15:18:57Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. One cause, one change. What passes: it fits 0184's one state model (the machinery ticket comes through the door, SupportIntake::receive('system'), stable id, no new status or field; System channel is exempt, so its own tickets never flag again); it runs on events (R38: after each fromGit loop, no timer); it reuses what exists (Rescues::bySession and isRescue, receive and map, SupportQueue::line and ensure) and adds one table, site_share_flags, keyed (source, n), INSERT IGNORE, safe twice; it can't break SupportRun::fromGit or GaugeTasks::fromGit (the hook comes after the loop, on the same slice of moves just applied, wrapped twice in try, and afterMoves never throws). What fails: flooding. The id site-share-<ticket_no> opens one System ticket for each touched ticket. On origin/main, 2026-12-25 shows 347 session queue moves on 36 tickets. The PM session (session_01CXLi5i9\u2026) alone made 96 moves on 34 tickets, and 22471 keeps the cart's releases in their sessions. So most active tickets would get a twin machinery ticket each day, and each twin names one of the same ~10 missing steps (step()'s vocabulary: a gate recorded by hand, a design record, a stage\u2026). It counts the PM's moves as the measure intends (0184 \u00a78 item 1: zero session moves), but it needs a bound. Each twin would be worked by sessions in git, which is the cost 22277 measured. Required change: key the machinery ticket by the step the site didn't take, not by the ticket: id site-share-<source>-<step kind>, e.g. site-share-queue-gate-planning. Keep one open ticket per step kind. Each further move adds a line to its thread (ticket_no, n, who). forTickets and the per-ticket share stay as built, so the share still shows on every ticket. This matches 0184 \u00a78's 'naming the step the site didn't take' and 0184 \u00a78 item 6, where a machinery fix is per step. Advisory, not blocking: (a) sesSql's REGEXP 'session_[0-9A-Za-z]{8}' has no word boundary, and MariaDB matches it case-insensitively, so it can drift from Rescues::bySession; test both on one set of names. (b) Memoize machineryAreas() per request: today it reads the map once per move. (c) isMachinery's LIKE '%Area % \u2192 <area>%' also matches a longer area that starts with the same text. (d) The PM exemption checks the role text (stripos 'Project Manager'), so any session can claim it: see the Tier IV ruling. Rebuild, test (test_site_share.php plus a case where moves on two tickets and the same step make one ticket), and send the new sha back for Tier 4.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "ca06c139d226f8b77796b1050768167ea8999072c05db86ba3b5533ec7ab59b3"
+   },
+   "n": 22538,
+   "at": "2026-12-25T15:19:00Z"
   }
  ],
  "last_n": 22536
