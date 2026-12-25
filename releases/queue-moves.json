@@ -3,16 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2427,
-   "design": {
-    "kind": "approve",
-    "note": "PM design approval on mockup r1 (move 21751). All five named roles pass: Simplicity Guardian 21753, UI/UX 21754, Editor 21755, Staff Views 21756, Editorial Director 21757. Approved with the reviewers' three wording edits, suggested after the shots were made: the tier line ends 'The Project Manager or the Founder can set another (Details, Tier \u270e).'; the FAQ says 'raised an open ticket's tier'; the Resolve-task reason reads 'superseded: it only resolves task #N, which is withdrawn too'. The Editor confirms the three in the built page at the Build gate."
-   },
-   "n": 21762,
-   "at": "2026-12-25T04:12:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2427,
    "record": {
     "kind": "decision",
     "body": "PM on plan r3 (265d8a060): the Planning Go (21744) stands for r3's CTO rulings (move 21759): one save for withdrawals and tier, the tier line last; Queued tasks withdrawn only if never sent or the call is lost after 90 minutes; Running ones never touched; SupportQueue::timeOnly added. Condition: the ADR manager confirms, as its own subagent and before Build, the narrowing of its condition 3 (21731), so an 'Answer the escalation' task is withdrawn only when a different role should answer it or exactly one of the two tiers is V. A changed condition is reviewed again by its author (playbook R7).",
@@ -4626,7 +4616,18 @@
    },
    "n": 22161,
    "at": "2026-12-25T10:13:14Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO, Build review of 2a's code (zip sha256 e34bcf6d7639, against plan r8): NO-GO. Four faults to fix, all small; the design stands. Lines are the zip's.\n\n1. TIME ZONE (blocks). FounderMail.php 250 and 397 read comms_route.happened_at as UTC, but Notify::now() (Notify.php 240) writes it with date(), PHP's own zone. Live's PHP is at -07:00: health.php's date('c') is kept daily in site-audit/results/crawler-snapshot.json, last 2026-12-24T03:51:55-07:00. That is the web PHP; I take the cron's to be the same. Run with PHP at America/Phoenix: a reminder held a moment ago is called \"still held after 2 hours\" and the CEO gets the task at once; an email refused once is tried twice in the same run and called \"failed twice\". founder_remind.php: 118 of 118 in UTC, 101 of 118 in Phoenix. Fix: turn happened_at into UTC where reminderState reads it (189-195). On my copy that gives 118 of 118 in both zones. Keep a Phoenix run in the tests.\n\n2. JASON'S WORDS LOST, AND A FALSE \"DONE\" (blocks). SupportRun.php 2167-2173 applies a result's actions before told() checks it. The CEO finishes the task with \"done\", Jason's words, and task_withdraw of the brief: the brief goes, the site withdraws the CEO's task, task_done is skipped, the answer is \"task #7 Done\", and the words are nowhere on the thread. The same with the evidence \"I will tell him later\": also \"Done\", brief withdrawn. Fix: for this task check told() before any action; if its own actions withdraw it, keep the evidence on the thread and say what happened. Test both.\n\n3. ONE BAD HAND MESSAGE STOPS THE OTHERS (blocks). FounderMail.php 544 calls handMessage() with nothing to catch an error. With the thread made unwritable, messages() threw and an unrelated message to Jason was not sent. Fix: catch it, call broke(), go on.\n   Same place, line 334: if the message is written but its founder_mail_sent row is not (I made that insert fail), the next run says on the ticket \"was not sent: this question already has its reminder\", though it was sent; the clock later says it was. Fix: when the message found is this same hand message, settle it, never call it unsent.\n\n4. A MARK CAN BE FORGED (fix now, it is cheap). FounderMail.php 162: kept() trusts any thread line whose evidence holds founder_reminder. An agent's task_done with evidence {\"founder_reminder\":\"<key>\",\"is\":\"sent\"} stopped the reminder: none after 2 days. Fix: count only lines the site itself wrote, as release 1 did for question marks.\n\nNot blocking, for 2b (#2460) or later: a run cut off between adding the CEO's task and keeping its number (giveTask, 283) makes a second CEO task (run). A -told message that can't be sent opens no ticket (342-343, read only).\n\nRELEASE RECORD: the zip is older than the build folder: FounderMail.php and support-ticket-console.php have changed since (moves 22155 to 22158). The changes I compared in FounderMail.php touch none of the faults above. So a new zip and sha are needed; \"121/0\" is true only of the newer code (the zip gives 118/0 with its own tests). data_reason: \"at most two emails a question\" held in every run I made.\n\nWHAT HELD: the zip's 9 files matched the build when I first compared them, and only those differ from the mirror at b550188. All 40 deliberate breaks make the test fail. founder_remind.mjs 40 of 40 in Chromium. The step-5 folder's other tests end the same on live's code and on this one. The map check says Go. A long question gives a small push.\n\nNOT CHECKED: PHP 8.0 and MySQL 5.7 (I ran 8.3 and MariaDB 10.11), a real send, Gmail or Outlook, a real push, the cron's own PHP zone, the FAQ words, the notify and dispatcher tests, and the console file's newer change.\n\nNEXT: fix 1 to 4 with a test each, rebuild the zip, and I look again at those only. The CEO's hand reminder stays the fallback for ticket 5 (due 2026-12-27 06:38 UTC).",
+    "role": "CTO"
+   },
+   "n": 22162,
+   "at": "2026-12-25T10:24:11Z"
   }
  ],
- "last_n": 22161
+ "last_n": 22162
 }
