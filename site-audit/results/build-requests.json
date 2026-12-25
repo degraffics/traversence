@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T02:08:01.019Z",
+ "at": "2026-12-25T02:41:09.170Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6337,7 +6337,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1223 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 731.1 h (about 2 an hour, done in about 240 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1007 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 737.2 h (about 2 an hour, done in about 242 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10636,7 +10636,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 24, 23:25 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14154,7 +14154,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
@@ -14193,12 +14193,84 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2422 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2423,
+   "at_utc": "2026-12-25T02:09:27Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The chain test names a different number of new checks on different runs of the same broken zip (19 or 22, Release & QA, move 21617), so a refusal's record and a later re-run can disagree",
+   "what": "The chain test names a different number of new checks on different runs of the same broken zip (19 or 22, Release & QA, move 21617), so a refusal's record and a later re-run can disagree",
+   "was": "task",
+   "why": "Found while verifying #2397 (handoffs/2397-handoff.md). Refusal reasons are only useful if the same zip gives the same reasons every time. A check that isn't deterministic also weakens pipeline_check's comparison with live.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 02:09 UTC · Create new ticket, draft #63",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "The cause is traced and recorded; the same zip gives the same chain-test result on repeated runs, and a test runs one zip three times and compares",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2424,
+   "at_utc": "2026-12-25T02:40:24Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2403: Needs:",
+   "what": "Split from task #2403: Needs:",
+   "was": "task",
+   "why": "Trimmed from task #2403 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: Needs:; The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0110 (Data separation: three realms (member, business, admin), walls in the database,; 0066 (Public data, the Discovery funnel, and expa",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2403)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2424 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -14779,9 +14851,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14710,
+   "agent": 14712,
    "escalation": 144,
-   "substitution": 1092,
+   "substitution": 1098,
    "person": 3921,
    "governance": 125
   },
@@ -14893,9 +14965,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 32,
+    "agent": 34,
     "escalation": 0,
-    "substitution": 48,
+    "substitution": 54,
     "person": 10,
     "governance": 0
    }
@@ -14903,7 +14975,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 142,
+    "agent": 144,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14969,7 +15041,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 72,
+    "substitution": 78,
     "person": 1417,
     "governance": 22
    },
@@ -16186,7 +16258,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 14,
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16215,7 +16287,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 19,
+    "substitution": 25,
     "person": 0,
     "governance": 0
    },
@@ -16249,6 +16321,48 @@
   ],
   "substitutions": [
    {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:40:52Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:38:15Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "release",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:31:32Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:30:55Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:25:48Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T02:21:46Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "release",
+    "role": "Editorial Director"
+   },
+   {
     "ticket": 2397,
     "at_utc": "2026-12-25T02:06:46Z",
     "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
@@ -16268,41 +16382,6 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "files",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:02:52Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:02:09Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:01:38Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:00:41Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-25T02:00:16Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    },
    {
     "ticket": 2415,
@@ -16415,59 +16494,17 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2397,
-    "at_utc": "2026-12-25T01:55:58Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T01:55:56Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:55:19Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:54:40Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T01:54:38Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T01:45:22Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 227,
+  "planning": 229,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 104,
   "stuck": 46,
-  "done": 154
+  "done": 150
  }
 }
