@@ -30,6 +30,12 @@ $exits = ['Queued' => 'onTask on the event, the sweep; a sent call: onStarted, o
 $ok('every task status has a named exit', array_diff(SupportQueue::TASK_STATUSES, array_keys($exits)) === [] && array_diff(array_keys($exits), SupportQueue::TASK_STATUSES) === [], SupportQueue::TASK_STATUSES);
 $tex = ['Incoming' => 'tick', 'Diagnosing' => 'derive/tick', 'Evaluating' => 'derive/tick', 'Resolving' => 'derive/tick', 'Escalated' => 'watchdog: the CEO answers', 'Pending' => 'pending_until/tick', 'Verifying' => 'derive/tick', 'Resolved' => 'three_days', 'Closed' => 'terminal'];
 $ok('every ticket status has a named exit', array_diff(SupportQueue::STATUSES, array_keys($tex)) === [], SupportQueue::STATUSES);
+// #2445: each kind of Pending has its exit too (a new kind fails this until its exit is named here and built).
+$pex = ['requester' => 'the reply; reminder at 2 days, closed at 7', 'ticket' => 'the other ticket closes', 'service' => 'the answer; flagged when it is late', 'date' => 'the date',
+    // The dated gap (decisions/0184, note of 2026-12-25 on #2445): no reminder and no timed close until the second release (#2456, queue move 21971), due 2026-12-27 06:38 UTC for ticket 5
+    // and 48 hours after the first release's Live for any other. Until then: his own ruling, the brief run again or withdrawn, or a task added.
+    'founder' => 'his own ruling; the reminder and the close come with #2456'];
+$ok('every kind of Pending has a named exit', array_diff(array_keys(SupportQueue::PENDING), array_keys($pex)) === [], array_keys(SupportQueue::PENDING));
 
 // 1. a stop runs the task once more; 2. a second stop asks ONE question to the Project Manager, and no task is made
 $a = $mk('A stop'); $ta = $S::addTask($pdo, $a, 'Write the plan', 'plan', 'Project Manager', 'test');
