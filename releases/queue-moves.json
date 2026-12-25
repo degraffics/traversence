@@ -5275,6 +5275,19 @@
    },
    "n": 22617,
    "at": "2026-12-25T16:19:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "incident",
+    "body": "0173: the behaviour check must be able to run again on each ask. Who: QbProbe (the Cart/Shop session's build). Evidence: record 43648 on #2372. A second run stops at step a0: createFromToken returns 409 PMT-4009 'Card already exists' with the existing card id, because the first run (43369) saved the sandbox test card on the probe customer. Action: in #2415's next small release, on a 409 PMT-4009 take the card id from the error (or list the customer's cards) and judge a0 as expected with that card. Steps 1-5w ran fine.",
+    "role": "",
+    "etype": "draft-guessed-api",
+    "eby": "builder (Cart/Shop session)"
+   },
+   "n": 22618,
+   "at": "2026-12-25T16:19:56Z"
   }
  ],
  "last_n": 22607
