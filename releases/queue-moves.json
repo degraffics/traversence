@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CFO): Go, concurring with the CTO, on releases/handover/qb-probe-2415.zip sha256 fbc4bd23\u202623bf1 (claude/2415-qb-probe). I read the zip myself: QuickBooksPay.php against the live mirror, and QbProbe.php. 21638 (1)-(4) and 21641 are met. guardSandbox() runs before every new Payments call (sandboxToken, authorize, capture, void, chargeById, sandboxSaveCard). It refuses unless env() is sandbox, the host is sandbox.api.intuit.com (or a test's local stand-in), the QB_SANDBOX_* keys are set, the connection is row 2 and not production, the sandbox company is connected with Payments, and QuickBooks isn't paused. Only SANDBOX_TEST_CARDS ever go to the tokens endpoint. withEnv resets in finally. QbProbe writes only site_release_settings qbprobe:run:* and the ticket's records: no orders, ledger, wallet or book rows. Raw answers are redacted (value, token, number, cvc, access and refresh tokens, Bearer). Existing money paths are untouched: payCall now goes through payCallRaw with the same behaviour, and chargeCard and chargeSaved are unchanged. Asker is any session's ticket record, accepted (sandbox, free, one ask at a time, under the lock). Note, not blocking: QbProbe l.375's fallback ('the IT manager \u2026 records it on the ticket by hand') is a person step for reporting only. No money is involved, so 21597 isn't breached, but a later release should make it a code retry.",
-    "role": "cfo",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1"
-   },
-   "n": 21674,
-   "at": "2026-12-25T02:45:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
    "id": 2392,
    "record": {
@@ -4593,7 +4579,19 @@
    },
    "n": 22073,
    "at": "2026-12-25T08:47:57Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r3: pass (design/2456 at abf152839f, the changed lines since 8fe55d7644). My must-change of move 22066 is met: the FAQ 0080 sentence as merged is true in every state and reads plainly. No must-changes. The three word gaps settled at the end of handoffs/2456-design-r3.md are right too. words.php does not carry them yet (fr_back, the refused Undo, the order of fr_skipped's reasons), so Build takes those from the list, not from words.php."
+   },
+   "n": 22074,
+   "at": "2026-12-25T08:48:18Z"
   }
  ],
- "last_n": 22073
+ "last_n": 22074
 }
