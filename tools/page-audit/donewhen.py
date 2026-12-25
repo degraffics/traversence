@@ -464,6 +464,12 @@ def first_error(text):
     return m.group(0).strip()[:160] if m else ''
 
 
+# Seconds a named test gets instead of run_tests' own limit, by its exact path. Only this list on main can give more: never a release.json, a zip, the
+# environment or the test itself. #2423 (CTO, 2026-12-25): this one runs the chain test three times, one after another, and took 82 to 183 s on GitHub's
+# runners (actions/runs/51749537997 and 51750312490). Another entry needs its own measured times and a Tier 4 review.
+LONGER = {'tools/batch-tests/chain_repeat_test.py': 300}
+
+
 def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False):
     """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
     if not tests:
@@ -494,8 +500,9 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                 out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'no such test in the repo'}); continue
             ext = os.path.splitext(f)[1]
             cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
+            limit = max(timeout, LONGER.get(t['test'], 0))
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=test_env(testdb.fill(os.environ), os.path.join(root, 'app')))
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=limit, cwd=docs, env=test_env(testdb.fill(os.environ), os.path.join(root, 'app')))
                 text = (r.stdout + '\n' + r.stderr).strip()
                 tail = ' '.join(text.splitlines()[-3:])[-240:]
                 cant = cannot_run(text) if r.returncode else ''
@@ -505,7 +512,7 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                 out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (
                     r.returncode, (err + ' … ' if err and err not in tail else '') + tail), 'output': text[-200000:]})   # #2263 B4: its PASS/FAIL lines, the evidence for the checks an item proves by it
             except subprocess.TimeoutExpired:
-                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % timeout})
+                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % limit})
         return out
     finally:
         shutil.rmtree(root, ignore_errors=True)
