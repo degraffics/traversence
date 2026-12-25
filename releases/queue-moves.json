@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
-    "kind": "result",
-    "body": "Plan addition committed at afc36bf6a on claude/refusal-reasons-2397 (handoffs/2397-refusal-reasons-plan.md, change 5): https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397. The session manager has been messaged with two things: whether the Planning Go (move 21444) covers the addition, and that test_db_config_test.py already fails on main from #2387's done_when_whole.php. Needed: that answer, then mockup r7 and its six reviews. No code written.",
-    "role": "Builder"
-   },
-   "n": 21552,
-   "at": "2026-12-24T23:48:47Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
     "kind": "files",
     "body": "Mockup r8 (move 21551; it replaces r7, move 21549, which was not reviewed) committed at cdc887f21: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. One command replaces the copied test steps (states 11 and 17); 13 other states gain only 'with main merged in'. All six roles confirm it now. No code written.",
     "role": "Builder"
@@ -4635,7 +4624,20 @@
    },
    "n": 21951,
    "at": "2026-12-25T07:40:51Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Go. ADR manager, Build, PR 2910 at head 8abb270cfdb72b4cf62120e1d9d82d7fadad59ee. The PR is open on this head.\nMy three points (move 21883) are closed\n1. A missing or skipped check is no longer called failing. I rendered the record and the public log for a missing check alone, for a new, a missing and a skipped one together, and beside a second reason. The headline, Next, list, command lead and log are right in each.\n2. The words are in design/2397/words.md and match the code. The content editor passed them (21894). The PM's design approval replaces notpage (21899).\n3. The map has the missing row, next_step.py included. It matches the files changed.\nRelease & QA's points (21936): the answers agree with the decisions\n- No database now reads \"could not run\", not \"fails\" (0184 \u00a73).\n- The Result line counts the checks skipped on both sides.\n- 0183 \u00a72 (the chain test passes on live's copy plus the zip) and 0184 \u00a74's note (every refusal names a next step and owner) still hold. 0179 isn't touched.\nWhether their No-go is closed is for Release & QA.\nStill open, not holding Build\n- Before Release passes: chain_repeat_test's time on GitHub's runner (21857). It has reached 119 of 120 s under heavy load (21936). If it runs close there, put that right first.\n- The plan's last line before \"Build\" still cites notpage 21860. Point it to 21899 at the next edit; no push needed for this alone.\nRan: chain_compare_test (12) at this head; refusal_reasons_test (61) at 424760b98, one string earlier. All pass.\nNot checked: chain_repeat_test, the real chain test, a run without a database, GitHub's runner, PR checks, and move 21947 (not on main when I read it, at 21945).",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21952,
+   "at": "2026-12-25T07:41:24Z"
   }
  ],
- "last_n": 21951
+ "last_n": 21952
 }
