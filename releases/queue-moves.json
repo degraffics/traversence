@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning (Prior Ruling Check and integration map), round 1: Changes. 1) Prior rulings kept: r5t:49 and r5f:55 (the reply is No-go outside Verifying) pass on the release when app/data/support-paused.json is set aside (with it both stop earlier, on live too): run them unpaused at Build. #2377 passAfterReply and #2385 rederive are kept inside standingGo. recordReply's delivered=1 rests on the playbook's Reply input, not 0184: record 'Suggest a change to 0184 \u00a75: a ticket with no requester account has its reply recorded on the thread, and that counts as delivered.' 2) A held email is sent again and again: draftReply checks only hasDeliveredReply; a probe of (c) showed 5 emails at set-up and 7 after two ticks. A held reply this round must be the state held and send nothing; test (c) counts sends and leaves by the clock's retry. 3) A failed send via passVerify/passAfterReply has no stop rule: reply() escalates but the Reply task stays Queued 'waiting for this round's Verify' (untrue); each PM answer drafts, fails and escalates again; at Tier V escalateWhy refuses so it resends every tick. A reachable-less account has no way out. 4) A reply that fails before sending (privacy refuses an address in the subject) is silent on the event path: every draftReply failure goes to the task's block. 5) Ticket 2 does resolve: the engine re-derive on Live, then the Reply loads, standingGo uses sv-2-261224204515 (or a new Verify first if #2387 re-saves the Done-when), recordReply, Resolved. finish('reply') also closes CEO task #262: the thread should say so. 6) Tests to add: held not re-sent (counted); held -> delivered by the retry -> Resolved; a failed event-path send blocks once; Tier V not resent; privacy failure before sending; GET_LOCK re-entry from a direct verifyOnEntry. The diff is stale: regenerate. map_check: all Go.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21334,
-   "at": "2026-12-24T21:21:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4662,7 +4649,18 @@
    },
    "n": 21733,
    "at": "2026-12-25T03:36:32Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO), handoffs/2427-plan.md r1: GO WITH CONDITIONS. Read from the code only, no tests run, live not read. 1) Replace the subtraction with a replay of the thread in id order (the old engine wrote \"(now tier V)\" at V with no raise, so subtracting would lower a person's true Tier V): shown and real start from the Received line; an Escalate: shown = N, real + 1; a clock line: shown = N; a set_field or this code's own line: both; an undone set_field never happened; clamp I to V, never raise; if shown isn't the ticket's tier now, change nothing; read a set_field by its body too (A1's lines have no undo_data). 2) C3 is its own repeatable step, tested each run: both wordings, the whole \"Resolve task #N\" chain, unfinished ones only, a person's Undo respected, the support:task:N alarms cleared. 3) Skip inside a caller's transaction; FOR UPDATE first; hold the deriving guard during C3, then derive once. 4) Correct the paused row: derive, a return to Verifying and the watchdog's Escalated loop aren't held by the pause; accept and state it (recommended). 5) The line says \"time alone never changes a tier\", never \"priority\" before an arrow; evidence key true_tier, never question. 6) Named extra tests. 7) Map: SupportRun applyActions and watchdog, the ticket page, the FAQ; kind data_fix; a Done-when for the tier value. 8) Finish the live read before the Go. Without C3 ticket 3 has no code-only way out, so C3 is needed; with it, no dead end found.",
+    "role": "CTO"
+   },
+   "n": 21734,
+   "at": "2026-12-25T03:36:43Z"
   }
  ],
- "last_n": 21733
+ "last_n": 21734
 }
