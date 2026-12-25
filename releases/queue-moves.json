@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "advocate-staff-views (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "changes",
-    "note": "r2: changes, one must-change. Read at 8fe55d7644, the difference since 0be9a7fec. Round 1's five: (1) page top: met, word for word. (2) the task's opening: met differently, good enough (\"The CEO tells Jason another way: ...\" says who acts, in the row, the thread and on the phone). (3) settings: met differently, good enough. (4) FAQ 0930: met. (5) FAQ 0080: met differently, good enough (\"waits on the CEO, whatever its tier\"); the round 1 suggestion on times is in too.\nMust-change (1), new: ceo-task, ceo-task-jason, ceo-task-tier5, 1280 and 390, the task's fold (fr_task_note). \"The CEO can finish it sooner\" speaks of the CEO, then \"If Jason answers you, record his words as passed on, withdraw the brief\" speaks to the reader. Every staff login can open it, and in this release staff can record someone else's words and withdraw the brief (#503), so a staff member Jason speaks to could follow it and take his question away. The rule (move 22047) stays; only who it names changes. For a brief: \"If Jason answers the CEO, the CEO records his words as passed on, withdraws the brief and doesn't ask him again.\" At Tier V: \"If Jason answers the CEO, the CEO records his words as passed on and doesn't ask him again. The question stays open on the ticket.\"\nThe task text's last words, \"A reply to you approves nothing\", can stay: the text opens with the CEO and tells nobody to do anything there.\nSuggestion: FAQ 0080, \"nobody else needs to do anything\" becomes \"nobody else needs to do anything about it\": the page's top leaves that sentence out while other work is open, and the FAQ doesn't say so.\nREADME section 6: its departures from the list are fine for staff. New lines (hand held, expired, skipped, moot, late) say what happened and leave staff nothing to do; the greyed Withdraw still shows its reason and who has it."
-   },
-   "n": 22067,
-   "at": "2026-12-25T08:43:30Z"
-  },
-  {
    "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "design": {
@@ -4626,7 +4614,18 @@
    },
    "n": 22466,
    "at": "2026-12-25T14:50:29Z"
+  },
+  {
+   "session": "ADR manager (session_01CXLi5i5KkHhurc2KRDUT4n \u00b7 agent)",
+   "id": 2528,
+   "record": {
+    "kind": "answer",
+    "body": "Open points (rest already set):\nSet: one pattern Sending/Done/Not done. Nothing changed/We can't tell + Look now, 20 s: mockup 2487 README Actions + rare-states table; 0184 \u00a75 standard (every action a confirmed result, l.156) and its 2026-12-18 no-dead-ends note; R23, R24, R26. Success updates everything: README Actions. Greyed, focusable, says why: 0109 l.48, R23, README. Unsaved line + leave asks (TvAsk, no browser dialog): 0129 l.14-23, R15, R24; ticket page has no strip (move 22186 (6)). Conflict Keep theirs/mine: README Actions. Restart it = higher_tier_acted back to where it was, at once: 0184 \u00a72 table (Escalated row), move 22223, adr-review fix 15. Stamp on focus: R38. Table by ensure(): SupportQueue::ensure (SupportQueue.php:172) precedent. FAQ R16.\nopen 1 (invents): Restart for \"PM and Founder only\". Move 22223 names the Project Manager (or the clock's timeOnly catch-up); Founder is not set. And the live `move` act already takes higher_tier_acted for any role that may act (support.php:48-54, SupportQueue::moves l.376). R3: extend `move` (greyed with reason per adr-review fix 13), don't add a parallel `restart`; Founder needs a Suggest a change to 0184 \u00a72 (PM, Tier II/IV) or drop it.\nopen 2 (invents): \"late step\" = last move time_exceeded. Use the engine's own SupportQueue::questionOpen (l.1765) / timeOnly (l.1778), which derive() already uses to resume clock-only escalations by code (l.2045-2049, 22223's note), or release 3's function once confirmed.\nopen 3: one-time key (SupportAct, support_action_keys): no decision sets it; 7-day keep needs a stated pruner (R35 Scheduler::JOBS or prune on write) and R27 for stored times. Record as Suggest a change to 0184 \u00a75: \"every page action carries a one-time key; a repeat returns the stored answer\".\nopen 4: unsaved/leave: reuse tv-strip.js's unsaved judgement and words (\"Not saved yet: \u2026\", l.42-53; 0129 l.23) and add Save and leave as a third choice (TvAsk.choose), rather than a second implementation.\nopen 5: \"changed at <time>\" shown with its zone (R27, data-tv-time).\nopen 6: FAQ: new 0130 is fine (no entry covers results), but also update 0020-support-queue-ticket-actions.md (lists the buttons) with one line and a link, and 0050 for save conflicts; check faq.php# anchors.",
+    "role": "adr-manager"
+   },
+   "n": 22467,
+   "at": "2026-12-25T14:50:33Z"
   }
  ],
- "last_n": 22466
+ "last_n": 22467
 }
