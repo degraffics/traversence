@@ -1,0 +1,29 @@
+# #2525: who can see a support ticket (release 1 of 7, part 1a): hand-off mid-build
+
+**Not live, not handed over.** This session reached its context limit during review. A fresh builder session finishes 1a from here.
+
+## Where things are
+- Plan, with the ADR manager's conditions: `handoffs/2525-plan.md`. Baseline of the area's tests: `handoffs/2525-baseline.txt`.
+- The built files: `handoffs/2525-release/build/` (real paths `app/…`, `website/…`), built on live mirror `04e0394`. The release record draft: `handoffs/2525-release/release.json`. Its `evidence` must be refreshed, because the tests now count 49.
+- Test: `tools/support-step5-tests/test_support_visibility.php <copy>/app [<copy>/website] [<html out>]`, 49/0. Four planted faults each fail it. Five older tests read as the PM or open their sample ticket to staff (ticket, related, task_contract, no_dead_ends, r5t). With them, the area's counts match the baseline.
+- Claims: function-level, release `support-visibility-2525`, for SupportQueue, SupportRun, SupportIntake::record, both consoles, sections.php::tv_admin_mod_permissions, the FAQ files and api/support.php::ask_pm. **`api/support.php::(top)` is #2528's.** The access check sits right after the ticket is read; tell #2528 (session_01CXLi5i5KkHhurc2KRDUT4n) it is in the zip.
+
+## Gates so far
+Start 22448 · ADR Go with conditions 22455 · Planning Go (PM) · design approved on #2487, 22429 · CTO Tier IV ruling 22510 (by message: tasks of restricted tickets are done on the page, and the private-repo lane goes into #2507) · CFO 22517 (Billing → Finance on conditions; **in 1a Billing has no department reader**) · privacy guard: Go with conditions, 22519.
+Still to come: Release & QA's build gate (it ran on the build before the `sensitive` and Billing changes, so re-run it), and the CTO's Tier 4 on the build (session_01CXLi5hT79qEYe9Kewj454P).
+
+## To do before Package (the privacy guard's 1–7, 22519)
+Fix 2 (the API's multi-ticket acts), 3 (`toBuildJob`, which is #2523's, so it goes in once #2523 is live, or ask them), 4 (`verifyNow`), 5 (`packetFor`), 6 (moves from git, `support_move.py`) and 7 (`alertMove`, `noGo`, `ControlAlarms::raise`). Then 8 to 10, or ticket them before release 6: Account and Billing restricted by category, the maker sees the subject as sent, a sender address outside staff counts as a member. Add Correction → Content to `READ_DEFAULTS` (the privacy guard's proposal; the CTO approves). Each fix gets a check in the test.
+
+## Order (PM)
+#2523 (PR #2951) goes live first. Then rebuild every file on the newest live copy and re-run the zip check (by its exit code). Hand over through release-send. Releases 2, 3, 5, 6 and 7 wait for 1a to be live. When it is, message #2526, #2527, #2529, #2530 and #2531 and give the claims back. Release 1b (the Details line and pencil, plus the CFO's conditions 1 and 3 for Billing → Finance) follows.
+
+## Interfaces given to the other builders
+`access()`, `viewer()`, `readableIds()`, `hiddenSql(PDO, ?viewer, alias)`, `masked(t)`, `logName(t, words, more)`, `visibilityFor(in)` (channel, sender_uid, about_uid, about_member, sensitive), `seeLine(t)`, `PRIVATE_LINE`, `MAKER_LINE`, `SupportRun::visibilityWhy()`, `PRIVATE_HOLD`. Columns: `visibility` (default restricted), `visibility_also`, `about_uid`, `made_by_uid`. Keep these names.
+
+## What the system learned
+- **Ask the privacy guard early, not after the build.** Its review found seven places where a ticket's words leave the site (verify, the packet, git moves, alarms) that the plan and the ADR check had missed. A check of every outbound path should come at Planning.
+- **The public repo is an outbound path.** Every agent job, queue move and run log in `degraffics/traversence` is public. Any private data needs a lane outside it before agents touch it.
+- **A rule that defaults to private breaks old tests quietly.** Five tests read member tickets as nobody. Give the tests a viewer seam (`SupportQueue::$viewerTest`) from the start.
+- **Parallel releases on shared files need function-level claims and one order.** Settle the shared names and signatures first and send them to every dependent builder. The zip check then enforces the order.
+- **Rebuild the zip after every change, and record its hash.** The privacy guard caught a zip one change behind the tested copy.

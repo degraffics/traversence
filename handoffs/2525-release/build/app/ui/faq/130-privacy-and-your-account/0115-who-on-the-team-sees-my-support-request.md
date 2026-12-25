@@ -1,0 +1,2 @@
+### Who on the team sees my support request?
+Only the people working on it. A request you send us, or one our team opens about your account, is private from the moment it's saved. The roles handling it, the Project Manager and the Founder read it in full. The rest of our team sees only its number and status. Our logs name it by its number, never by what you wrote. A way to send a request from your account is coming.
