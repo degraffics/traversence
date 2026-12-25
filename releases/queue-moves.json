@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The support ticket page's thread lets a long unbroken run URL overflow its row at 390 (the row clips; R17)",
-    "why": "Found by #2393's design gate (ui-ux-reviewer 21361, cognitive-load 21359, release-qa-lead 21364): on /admin/dashboard/support/<id> at 390, an 'Applied (code, support-live-read \u2026)' thread line with a GitHub run URL is 511px wide and is cut at the card's right edge; reply_shots.mjs's no-sideways-scroll check passes because the card clips it. The Agent column also wraps to four lines at 1280. Existin",
-    "source": "queue moves 21359, 21361, 21364; design/2393/reply-founder-390.png",
-    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "level": "routine",
-    "asked_by": "#2393 builder (design gate finding)",
-    "done_when": "1. A thread line with a long unbroken URL wraps inside its row at 390 (overflow-wrap), with no clipped text and no sideways scroll; a test checks each row's scrollWidth <= clientWidth at 390."
-   },
-   "n": 21366,
-   "at": "2026-12-24T21:51:25Z"
-  },
-  {
    "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4649,7 +4633,18 @@
    },
    "n": 21765,
    "at": "2026-12-25T04:14:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Built on live 5fead11: support-tier-true-2427.zip, sha256 16aaa80560245d903dec2c0ee0d2befa13518c67c5fa4d8bee21efc3a24278a1 (SupportQueue.php, FAQ 0020). tools/support-step5-tests/tier_true.php 70/0; six deliberate breakages each make it fail; the area's other PHP tests give the same results on live and on the build (api, b1_actions, b2_verify, done_when_whole, engine, r5a, r5c don't run to the end in this setup, on either). The ADR manager's conditions (21765) are in. zipcheck: one BLOCK, #2426's claim on SupportQueue.php names its release; its builder is asked to renew it without the name. Now at the Build reviews: CTO and Editor; Release & QA after them, on the final zip.",
+    "role": "Session"
+   },
+   "n": 21766,
+   "at": "2026-12-25T04:19:33Z"
   }
  ],
- "last_n": 21765
+ "last_n": 21766
 }
