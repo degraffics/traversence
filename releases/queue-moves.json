@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "result",
-    "body": "Release: live as #854, published 2026-12-25 09:13:33 UTC, byte-checked; Tier 4 Go is move 22122, sent and merged by code (22129, PR #2919). Release & QA is reading ticket 5 on live for Verifying. Claims returned; the files are with #2456 and #2460's builder, who has the reviewers' later points, Tier 4's test-Founder point among them.",
-    "role": ""
-   },
-   "n": 22140,
-   "at": "2026-12-25T09:23:37Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2464,
    "record": {
@@ -4700,7 +4689,20 @@
    },
    "n": 22544,
    "at": "2026-12-25T15:23:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: No-go. No-go (plan r1). Set and kept: file is the switch, release-only, empty list a full stop, Undo by release (0184 \u00a71 #2426 note items 3-4); list = current work's tickets, joined only by a new ruling (0184 ~14:55 note item 2); #2372 has no support ticket: named, not invented.\nB, against the plan: off-list tickets keep #2426's one turn. 0184 item 2 bullet 3: \"\u00a71's #2426 note (one ticket has the turn) still governs every ticket outside that list\"; claude-docs/support-queue-design.md \u00a73: \"Every other ticket stays paused, one turn at a time\"; Jason: \"Only the current work... simultaneous\" (others not at once, not never). Plan items 2, 4 and FAQ 0120's new paragraph drop that turn (R3) and stop whichever off-list ticket holds it now (file allow [2], #2263 move 20668).\nConditions for Go: 1. List runs at once; one off-list ticket has the turn, passed by advance() in #2426 order skipping list tickets; a list ticket that ends pulls in none. 2. Who holds the off-list turn at the switch is not set: keep the support_turn holder, else first in #2426 item 1 order; PM records it (Tier II). 3. Task words and FAQ say both. 4. Test covers these. Or PM/Jason rule the plan's reading as a Suggest a change to 0184 item 2 first.\nA: with B per the text, founderWhen and taskNote stay true: no change. Else a follow-up ticket filed before Release.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "nogo"
+   },
+   "n": 22545,
+   "at": "2026-12-25T15:23:46Z"
   }
  ],
- "last_n": 22544
+ "last_n": 22545
 }
