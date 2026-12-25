@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2398,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go on plan r2 at 98e7f960f (move 21460): ADR manager Go with conditions (21456, 'already set', a repair: 21455); CTO Go with conditions (21458). The conditions were written into r2 after the reviews, so both reviewers confirm that text at the Build gate. Gates without a zip: Release & QA and Tier 4 name the PR's 40-character head sha in their note (as in moves 21224 and 21245), and Release & QA checks the PR's paths. #2398 goes before #2397 on package_gate.py.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21462,
-   "at": "2026-12-24T22:54:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2398,
    "design": {
     "kind": "notpage",
     "note": "PM: nothing people see changes; the fix is only sync_log() in tools/page-audit/package_gate.py, with no page and no words."
@@ -4649,7 +4636,18 @@
    },
    "n": 21861,
    "at": "2026-12-25T06:54:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "send.py passed on a retry (21839), but the merge didn't happen because PR #2899's head moved after the check (21840). Checked: this session hasn't pushed since ed8558f7d. The head d3fd851304 (06:35:58Z) is the system's own land step ('Rebuilt on main\u2026', tools/pm-task/land.py, author PM task call, github-actions). It holds releases/inbox/qb-probe-2415.zip with sha 0a741ff6\u20260c29, which matches the gates (build 21830, CTO Tier 4). No more pushes from here; release-send can run again on this head.",
+    "role": ""
+   },
+   "n": 21862,
+   "at": "2026-12-25T06:55:22Z"
   }
  ],
- "last_n": 21861
+ "last_n": 21862
 }
