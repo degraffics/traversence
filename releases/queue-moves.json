@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2398,
-   "level": "urgent",
-   "n": 21481,
-   "at": "2026-12-24T22:59:46Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2397,
    "record": {
@@ -4649,7 +4642,20 @@
    },
    "n": 21880,
    "at": "2026-12-25T07:03:45Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: No-go. ADR check, handoffs/2445-plan.md r1 (mirror 241eda1): NO-GO, back to Planning for r2. Nothing forbids the aim. Code and records read; live not read, no test run.\n1. ALREADY SET, NOT CITED. claude-docs/support-queue-actions.md:348 (also :62, :319; the .json twin :470, :508; authority by 0184 \u00a75, \u00a78): an unanswered brief is \"Pending \u00b7 Requester reply (Jason); never auto-approved\", reminder at 2 days, closed with a note at 7. So \"No sub-class is a person of ours\" is wrong, and with 0184 \u00a71's note (Pending ends the turn) most of this is set. Cite it; use it, or make S1 \"Suggest a change to\" those lines too: why a new sub-class, no reminder, no 7-day close.\n2. S1 has no exit that runs by itself; 0184's note of 2026-12-23 wants one for every state. Name an exit, or have the CTO rule the exception.\n3. WHO MAY ASK HIM. C2 takes any task's \"Question to Jason\", at any tier, from any agent; C6 then emails him. Only Tier V reaches him (0184 \u00a77 note; R0), after the ADR manager's check, sent by the CEO (R20; 0180 \u00a71; actions.md:323-337). Count only a CEO Decision Brief that passed that check; any other goes to the role at its tier. Match the named owner only.\n4. TIER. \"Founder ruling\" is Tier 5's label (0180 Labels), the badge matches the real condition (0184 \u00a71, \u00a72), and FAQ 180/0080 says only Tier V names Jason. Ticket 5 is IV (support move 328). The CTO rules how they agree; the note and FAQ say so.\n5. C5 ACTS IN HIS NAME as written. \"Who said it\" is typed text and any Back-Office staff can record it (api/support.php; SupportRun.php:1848-1856). It may re-run, resume or answer only when recorded on his own login (Access::isFounder(), false for the test Founder on a POST), or relayed by a session with his exact words to a sent brief (FAQ 030/3050). Any other is kept as a line and moves nothing. Run, Withdraw, a done task or an added task may end the wait, but the line says who did it, never that he ruled; none answers a Tier V question (SupportRun.php:725, :756). Say what Undo of his ruling does. Re-running the brief's task with his words is fine: actions.md:338.\n6. C6: telling him is set (0184 \u00a77 note; R19), so it isn't new. It must be the checked brief in four parts, opening \"Decision (nothing changes on the site yet)\", full link (R20, R21; 0184 \u00a75), once: \"no reminder loops\" (actions.md, Limits). Say how code sees the CEO's 06:47 message: founder_mail_sent keeps only its id, ceo-brief-ticket5-playbooks-2026-12-25, with no ticket number.\n7. S2 AGAINST C2/C4. S2 keeps the turn while another role's answer is open; C4 and the test send such a ticket to Pending and back to Escalated. C2 must read the open question: a person's Escalate still open is not Pending; only the clock's own raise may be passed over.\n8. NOT FLAGGED: C1's pend from Verifying and Escalated changes 0184 \u00a72's table. Add to S1/S2.\n9. QUOTES. The 0184 and 0180 ones are word for word. \"the answer is its Run, a change or its withdrawal\" is SupportRun.php:1906, not 0184: re-cite. \"each says how it ends\" fails for Outside service (only flagged).\n10. briefSent is known wrong (move 21793, open): Tier V counts only a brief sent at Tier V; build after or with it.\nTIER OF S1, S2: Tier IV, the CTO (precedents 21247, 21699), with a Prior Ruling Check on the ticket (0180 \u00a73) citing 0184's 2026-12-23 note, actions.md:348 and Jason's words of 2026-12-25 (R20: his direction is the ruling). Neither needs Jason. If that check fails, it is Tier V and waits.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "nogo"
+   },
+   "n": 21881,
+   "at": "2026-12-25T07:03:50Z"
   }
  ],
- "last_n": 21880
+ "last_n": 21881
 }
