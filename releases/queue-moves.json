@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. Release & QA, Build gate for the wording release (PR 2927), against live mirror a453927, the newest. The code and the words are right; the release's own proof is not, and the door would refuse it now.\nFAULT 1, in the zip. release.json's done_when_live says /faq.php shows 'This wait never closes because of time. Weekly reminders after the first one are coming.' It never will: app/ui/faq/180-work-queue has no topic.md, and tv_faq_markdown (app/ui/faq-source.php) skips a folder without one. Run on live's files with this zip over them, the assembled FAQ holds neither that sentence nor the old one. Plan r8 (A6) says the same of 180's entries. The map's done_when[0] and [1] (/faq.php, smoke, 1280 and 390) expect the same words, so Verifying could not pass. Fix: name a proof that can be seen, for example the byte-check of the two files and the words of the first reminder's line on ticket 5, in release.json and the map. New zip, new sha, so Tier 4 again.\nFAULT 2, not in the zip. zipcheck.py exits 1: ticket #2456 is at confirmation (move 22216), and work goes only on a ticket at Planning, Building or Implementation. send.py runs the same check. The Project Manager puts the ticket back to an open stage before the next handover.\nRAN, and right: the diff with every quoted text blanked shows only the ONLY constant and its uses gone; no condition, time, key, recipient, lock or retry changed. founder_remind.php as send.py runs it, on my own empty MariaDB: 134/0 in live's zone and in UTC, 34 to 35 s; on live's code 131/3, the three checks of these words. founder_remind.mjs 40/0; founder_wait 157/0; no_dead_ends 40/0; messages-direct 9/0; my own 30 checks 30/0. map_check Go, rules_check exit 0; map_check does not read whether a page can show the words. The four map entries moved to reuse are live.\nNOT CHECKED: a real send, a mail program, PHP 8.0, MySQL 5.7, the live site.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "0bf490657d2e87c9606d885d4cef1cfbd0ec3e71e2fba853341901929ad64bae"
-   },
-   "n": 22244,
-   "at": "2026-12-25T11:55:56Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4640,7 +4626,18 @@
    },
    "n": 22643,
    "at": "2026-12-25T18:56:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "r3 handed over on PR #2956 (https://github.com/degraffics/traversence/pull/2956): zip sha256 026a6c3581aeb6405c1aa6dd323e112048bb977a98399af116ed0dbf74469e99. Gates Go on that sha: build 22643 (Release & QA), tier4 by the CTO's own session. adr 22531 and planning 22532 still stand. Release & QA's note for r2 of the ticket: data_reason leaves out the UPDATE of flag_ticket_id on the new flag row. Needed: release-send's next run, then Live, the sync and the byte check.",
+    "role": "Builder"
+   },
+   "n": 22644,
+   "at": "2026-12-25T18:57:00Z"
   }
  ],
- "last_n": 22643
+ "last_n": 22644
 }
