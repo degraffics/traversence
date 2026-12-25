@@ -1,0 +1,596 @@
+{
+ "ticket": 2525,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-visibility-2525",
+ "checked_against": "degraffics/traverse-3way-sync main 1c5349b",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_admin_mod_support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_private_page"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:access"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_log",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:ensureTaskColumns",
+  "app/lib/SupportRun.php:block",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:map",
+  "app/lib/DocsRepo.php:putFile",
+  "app/lib/ControlLog.php:add"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:access",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "who can see a ticket",
+     "visibility",
+     "SupportAccess"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:55",
+     "tools/support-step5-tests/test_support_visibility.php:2",
+     "decisions/0005-hitl-ai-guardrails.md:38",
+     "tools/control-board-tests/board-opening.cjs:28"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:viewer",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "viewer(",
+     "Access::staff"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/staging-tests/csp-gate.php:3",
+     "app/lib/Staging.php:78",
+     "tools/test-founder-tests/case.php:24",
+     "app/admin/cleanup-console.php:16"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:readableIds",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "readableIds",
+     "visibility"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0005-hitl-ai-guardrails.md:38",
+     "tools/control-board-tests/board-opening.cjs:28",
+     "app/admin/tools.php:2021"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:hiddenSql",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "hiddenSql",
+     "visibleSql"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0058-public-profiles-journey-management-and-adult-accounts.md:734",
+     "tools/design-tests/card-fixes/stubs/Landmarks.php:1",
+     "app/data/rules.json:442"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:masked",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "masked(",
+     "private to the people working on it"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TwoStep.php:80",
+     "decisions/0184-the-support-queue.md:62"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:logName",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "logName",
+     "by its number only"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:4"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:visibilityFor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "visibilityFor",
+     "restricted"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:179",
+     "decisions/0037-delegated-custom-roles-configurable-permissions.md:7",
+     "tools/control-board-tests/r3f.php:24",
+     "app/admin/cleanup-console.php:41"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:visibilityReady",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "visibilityReady",
+     "information_schema"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:50",
+     "decisions/0121-business-discount-codes.md:29",
+     "tools/bookkeeper-tests/bookkeeper.php:55",
+     ".github/workflows/pm-run.yml:581"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:narrowByCode",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "narrowByCode",
+     "narrow"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0005-hitl-ai-guardrails.md:7",
+     "tools/control-board-tests/README.md:63",
+     "app/admin/Access.php:79"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:askToSee",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Ask the Project Manager",
+     "askToSee"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/founder_wait.php:284",
+     "app/lib/ApprovalMatrix.php:258",
+     "tools/support-step5-tests/test_support_visibility.php:135"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:parseVisibility",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "parseVisibility",
+     "visibility_also"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:49"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:widens",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "widens",
+     "widen"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0053-universal-search-in-place.md:84",
+     "tools/page-audit/beforeafter.mjs:181",
+     "app/admin/control-console.php:2603",
+     "decisions/0052-one-messaging-system-open-links-private-address-book.md:43"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:seeLine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Who can see it",
+     "seeLine"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0134-events.md:64",
+     "tools/support-step5-tests/test_support_visibility.php:144",
+     "tools/support-step5-tests/test_support_visibility.php:156"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:readRule",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "support.read.",
+     "readRule"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:86"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:permRows",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "permRows",
+     "admin_permissions"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:86",
+     "decisions/0109-admin-engine.md:80",
+     "tools/dispatcher-tests/r4.php:29",
+     "app/admin/DataMove.php:14"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:readsInFull",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "readsInFull",
+     "reads in full"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:who1",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "who1(",
+     "who1"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:carryRestricted",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "carryRestricted",
+     "merged_into"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/batch-tests/e2e_chain_test.php:778",
+     "app/lib/SupportIntake.php:252"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:outWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "outWords",
+     "logName rule"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:198"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:publishPrivate",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "support-private.json",
+     "publishPrivate"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:setVisibility",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "setVisibility",
+     "set_field"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:61",
+     "tools/page-audit/support_move.py:10",
+     "app/admin/support-ticket-console.php:227"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:visibilityWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "visibilityWhy",
+     "tierWhy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:147",
+     "app/admin/support-ticket-console.php:97"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DocsRepo.php:saveSupportPrivate",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "saveSupportPrivate",
+     "putFile"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/order-tests/m1b.cjs:76",
+     "app/lib/DocsRepo.php:162"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_private_page",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "x-private",
+     "tv_support_private_page"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "tools/support-step5-tests/test_support_visibility.php:2"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/test_support_visibility.php on MariaDB",
+   "expected": "61 checks, 0 failed",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/test_support_visibility.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the support list",
+   "expected": "the list loads; a ticket open to staff shows its subject as before",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the support list",
+   "expected": "the list loads with no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

@@ -1733,11 +1733,12 @@ SQL;
     /** #2377: the Control board's alarm for a ticket whose Verify by code stopped (where the board is); $what '' clears it (a Verify started since). Never throws. */
     private static function roundAlarm(PDO $pdo, array $t, string $what): void
     {
+        if ($what !== '') $what = self::outWords($t, $what, 'Verify by code stopped');   // 22519 (7): the alarm carries a private ticket's number only
         try {
             if (is_file(__DIR__ . '/ControlAlarms.php')) {
                 require_once __DIR__ . '/ControlAlarms.php';
                 if ($what === '') { if (ControlAlarms::openOf($pdo, 'support:verify:' . (int) $t['id'])) ControlAlarms::clear($pdo, 'support:verify:' . (int) $t['id'], 'a Verify by code started since (#2377)'); }
-                else ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr(self::outWords($t, $what, 'Verify by code stopped'), 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
+                else ControlAlarms::raise($pdo, 'support:verify:' . (int) $t['id'], 'support queue', 'high', 'process', 'Verify by code stopped', mb_substr($what, 0, 400), 'Open the ticket: fix the cause and press Verify now, or change the Done-when', (string) ($t['ticket_no'] ?? ''), [], true, true, 'support-queue');
             }
         } catch (Throwable $x) { }
         if ($what === '') return;
