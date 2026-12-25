@@ -26,7 +26,7 @@ decision itself, answered where it is shown.
 | A4 | **Late looks on time.** | 7 | The first ten open rows were due 12/19 or 12/20 and look like any other. No "late" anywhere on the list. *Checked.* 0184 §2: "shown late". | "6 days late" in words beside Due, on both pages, and a Late view. |
 | A5 | **An escalation doesn't show its question or offer an answer.** | 3 | Tickets 1, 4, 7 and 11 give only a clock line. The person asked has no Answer button. | Jason's box for every role: the question, who answers, by when, Answer. With no question open, say it is late and who restarts it. |
 | A6 | **Your work can be lost, or done twice.** | 3 | A typed ruling is gone after pressing Diagnostic. No warning on leaving. A second press half a second later sent the task again. | Keep drafts and restore them. Results stay on the page, with no reload. One press, one action. |
-| A7 | **The keyboard can't reach either page's content at 1280.** | 2 | The admin search opens on focus and traps Tab. *Checked: 150 Tabs, none inside the page.* | Open search on typing, click or Ctrl K. Add "Skip to content". The header is shared, so it has its own ticket. |
+| A7 | **The keyboard can't reach either page's content at 1280.** | 2 | The admin search opens on focus and traps Tab. *Checked: 150 Tabs, none inside the page.* | Open search on typing, click or Ctrl K. Add "Skip to content". The header is shared, so it has its own ticket: move 22218. |
 | A8 | **Waiting lines are frozen.** | 1 | "120 minutes in Escalated, 120 allowed" is the moment the limit passed, shown as now. *Checked in live's text on 1, 4, 7, 11.* | Worked out on each load (A1). |
 
 ### Slows the work, or costs trust
@@ -41,10 +41,10 @@ decision itself, answered where it is shown.
 | B7 | **The emailed link hides the question.** | 1 | `#st-wait` lands at 0 px, under the fixed header, at both widths. *Checked.* | An offset for the header. |
 | B8 | **Labels assume you know the system.** | 4 | Diagnostic, Verify now, Record ruling, Done-when, No-go. | Plain labels; say what a press will do. |
 | B9 | **Counts don't add up.** | 3 | Ticket 2 is Resolved at "29/46 complete". | Ruled: withdrawn tasks leave both numbers (move 22183, item 8). |
-| B10 | **Requests are cut mid-word with no sign.** | 2 | Five of eight tickets stop at 400 characters. *Likely cause: `queue.py:159` trims "what" and "why" to 400.* | Keep the whole request; until then, say it is cut and link the original. |
+| B10 | **Requests are cut mid-word with no sign.** | 2 | Five of eight tickets stop at 400 characters. *Likely cause: `queue.py:159` trims "what" and "why" to 400.* | Keep the whole request; until then, say it is cut and link the original. Ticketed: move 22219. |
 | B11 | **You can't see what changed, or that work is moving.** | 2 | Last activity shows only in an opened row. | Last activity on the row; a Since yesterday view; one line of facts for Jason. |
 | B12 | **A paused queue looks like a working one.** | 1 | One ticket at a time has the turn; the list doesn't say so. | One line above the list: which ticket has the turn, and what's next. |
-| B13 | **A stray task on real tickets.** | 1 | Tickets 1 and 11 carry a failed "the crawler assigns only Open hubs", a playbook's example. *Checked in live's text.* | Withdraw both, and fix the playbook step. Not a design change. |
+| B13 | **A stray task on real tickets.** | 1 | Tickets 1 and 11 carry a failed "the crawler assigns only Open hubs", a playbook's example. *Checked in live's text.* | Withdraw both, and fix the playbook step. Ticketed: move 22220. |
 | B14 | **Failures mislead.** | 1 | A server error reads "The connection dropped. Try again." | Not sent; not known; signed out; our fault. Each with its next step. |
 | B15 | **Changing a subject keeps no old value.** | 1 | The thread says only "Subject changed" (code read). | Old and new, with Undo. |
 | B16 | **Nothing found that tells Jason a wait has started.** | 1 | No such send in `SupportQueue.php`, `SupportRun.php` or `FounderMail.php`; #2456 is building the reminder. | Check with #2456 first. |
@@ -71,10 +71,10 @@ Jason's box and its first line; only his own login answers; his words kept when 
 that differ by shape. Critical first. Greyed actions with reasons. Undo. Done-when beside the request. Evidence in each task.
 
 ## Where the auditors want more than is set (each needs a ruling, or stays out)
-1. **Drop Category, Date or both from the list** (5 of 7). Jason's wireframe has all eight columns. *Lead's recommendation: keep all eight and make them fit; put "Waiting on" under Assigned, "late" under Due and last activity under Date. No ruling needed that way.*
-2. **Suggest a change to 0184 §2:** an escalation carries its question, or shows as late instead.
-3. **Suggest a change to 0184:** plain words on the page for "Done-when" and "No-go", the record keeping its own.
-4. **Suggest a change to table-standard §4:** counted views above the list (Needs me, Late, Running now, Since yesterday, All open). Ruled so far: "Waiting for me" for Jason.
+1. **Drop Category, Date or both from the list** (5 of 7). Jason's wireframe has all eight columns. *Lead's recommendation: keep all eight and make them fit; put "Waiting on" under Assigned, "late" under Due and last activity under Date. No ruling needed that way. The Project Manager agrees: move 22217.*
+2. **Suggest a change to 0184 §2:** an escalation carries its question, or shows as late instead. *With the CTO (Tier IV).*
+3. **Suggest a change to 0184:** plain words on the page for "Done-when" and "No-go", the record keeping its own. *Ruled yes: move 22217.*
+4. **Suggest a change to table-standard §4:** counted views above the list (Needs me, Late, Running now, Since yesterday, All open). *Ruled yes: move 22217.*
 5. **Fields that save themselves**, with Undo, in place of Save. Save is in Jason's wireframe. *Lead's recommendation: keep Save, shown as usable only after a change.*
 
 ## Cross-check with the earlier list (made only after the ranking above)
