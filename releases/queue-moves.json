@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Zip sha256 verified; its 4 files equal new2, base2 equals Sync 1bb47ae. Tests base2 -> new2, one at a time: done_when_whole.php 2/2 then fatal (doneWhenProblem missing) -> 34/0; done_when_whole.mjs 38/0 (1280 and 390: no maxlength, size line, refusal once, held note, no sideways scroll, no dialog; screenshots read); b1_actions 35/0, b2_verify 30/1, verify_by_code_paths 17/0, no_dead_ends 39/0, live_rederive 55/0, page 36/0, PASS/FAIL lines identical (b2_verify's one FAIL is the stand-in Database lacking envPath, the same on both). test_donewhen_whole.py 10/0 with TV_MIRROR on the release copy. Mutations: the old 2,000 cut back -> 14 FAIL; applyVerify's padding loop removed -> 1 FAIL (the Unread-of-9 check). Way back: Undo restores the 9-item value whole; 8,005 chars, 21 items, a 1,001-char item and the 65,535-byte Undo pair are refused naming the limit, Done-when unchanged. Notes, not blocking: (a) 'short result: not Resolved' passes even without padding (no reply/paused queue holds it), so only the Unread check guards that; (b) Done-when item 3's 'PM reset on live' is a Verifying step, not done by done_when_whole.php. Handover not ready as the branch stands: claude/donewhen-whole also carries design/2387/*.png and the repo tools; split it: the handover PR only releases/handover/<stem>.zip+.json (not yet made), handoffs/, tools/*-tests/; the tools PR (support_move.py, support_verify.py, verifier_read.py, test_donewhen_whole.py) after Live. That order is safe: the site refuses or holds, never cuts, and the old tools cut no more than today; but run no live Verify of a Done-when over 2,000 characters (ticket 2's) until the tools PR is merged, as the old merged_dw/dw_input still cut at 2,000.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "756b2ca6260ce8ced91c0b69c18f3f7d79468122844e9d90dcaa7b26b4819900"
-   },
-   "n": 21395,
-   "at": "2026-12-24T22:07:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4632,7 +4618,21 @@
    },
    "n": 21794,
    "at": "2026-12-25T04:40:58Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on the rebuilt zip support-tier-true-2427.zip (commit 4dec5ab2), sha256 949a1bef\u20260c6, which I hashed from the branch. It replaces my Go 21781 on d3a15019, which carried the fault the CTO role (21787) and Release & QA (21790) found. I compared it with d3a15019: only SupportQueue.php and release.json's evidence differ, and php -l is clean.\nThe fix is right. tierSetAt places an undone trueTier line at its Undo's line id. I checked that live's SupportRun Undo writes 'undone' as that line's id, or -1 when it has none; with -1 the line keeps its own place, the old behaviour, a narrow edge case. clockRaises replays in that order. timeOnly now compares the ticket's current tier with the lowest tier set since it entered Escalated, read in effect order. So a ticket put back to Tier V can't leave Escalated until Tier V answers, in either order the reviewers named. The builder reports tier_true.php 90 of 90, and three new checks fail on d3a15019. Everything else in 21781 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6"
+   },
+   "n": 21795,
+   "at": "2026-12-25T04:41:38Z"
   }
  ],
- "last_n": 21794
+ "last_n": 21795
 }
