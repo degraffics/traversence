@@ -4581,6 +4581,23 @@
    "run": "51802302028",
    "evidence": "Actions run 51802302028 started (call st-747-261225144919)",
    "session": "st-747-261225144919"
+  },
+  {
+   "n": 361,
+   "task": 747,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\": FAIL mirrored + migration marked live; FAIL all three live:true; ok mismatch stays pending; ok migrations only not marked; FAIL no migration still marked. Cause is in the test, not ReleaseWatch: its eval() strips the require_once of Database.php and Releases.php but not line 379's require_once __DIR__.'/DocsRepo.php' in markDelivery, so under eval __DIR__ is tools/release-gate-tests and the require fails before the stub DocsRepo is used. The two 'ok' lines pass only because markDelivery returns before that require. With that one require also stripped (a temp copy, repo untouched) all 5 checks pass, so the code fix is behaving as the Done-when says. Also the task words name tools/release-gate-tests/markdelivery-migration.php, but the file is test_markdelivery_migration.php (as the ticket's Done-when has it).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix test_markdelivery_migration.php: add \"require_once __DIR__ . '/DocsRepo.php';\" to its str_replace strip list (line 14) so the stub DocsRepo is used; re-run it with $SITE_APP until all 5 checks print ok",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-747-261225144919"
   }
  ]
 }
