@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Head reviewed: 8abb270cfdb72b4cf62120e1d9d82d7fadad59ee (still PR #2910's head when I finished). It follows my No-go on 47ffa0d68 (move 21936). All five points are closed, and nothing blocks.\nCan point 3 let a zip's own break past?\n1. Not through the chain check. I broke Database.php so it throws the \"database refused\" code, in a zip that also carries TaskCall.php. The command refuses it: \"with the zip only: it cannot run\", exit 1. That check compares with live and doesn't use the \"unrun\" reading.\n2. Only through a named test, as on main today. With that broken Database.php, chain_repeat_test and e2e_chain_test read \"could not run\", which doesn't block. Main's e2e_chain_test reads the same zip the same way. If the zip carries only Database.php, the chain check doesn't run at all, because that file isn't on the pipeline list. That gap is older than this PR. Suggestion: ticket adding Database.php to the list. A Database.php that throws any other error still reads as failed.\nStill open, for Release\n3. chain_repeat_test's time on GitHub's runner. Through run_tests here it took 76 and 87 s of the 120 s allowed with no load added. My first review measured up to 102 s with no load added, and 119 s with 8 busy loops on 4 CPUs. If the runner comes near 120 s, put that right before Release passes, as the CTO asked (21857).\nProved, offline, each with its own database (the no-database runs had none)\n- Done when, through run_tests: chain_compare_test passes (12 tests, 3 s); chain_repeat_test passes (172 checks, the same three times).\n- No database, or a wrong password: both named tests read \"could not run\", not failed (run on 424760b98; only one Result string has changed since).\n- The edits I had missed: all 6 are now caught. Without the closed proxy, without the git settings, or with the fixed copy answering for any repository, chain_repeat_test fails on the check for that guard. The three chain_read edits fail chain_compare_test, and so does removing the skip count.\n- #2415's zip passes once more through the command. The Result now adds \"1 check was skipped, with the zip and on live\".\n- Beside it: test_r12_sends, test_named_tests_2067, refusal_reasons_test and release_send_test pass, with git signing off.\nCarried over from 47ffa0d68, not rerun: the other refused zips, #2415's three runs in a row, pipeline_check's agreement, no php, pytest or Node, and the wider regression run. The comparison code has not changed since.\nNot checked: GitHub's runner, a run with the real network on, the 62-second wait, other dates. My worktree is removed; I edited nothing tracked in /home/user/traversence.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21967,
-   "at": "2026-12-25T07:47:32Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4571,7 +4558,19 @@
    },
    "n": 22366,
    "at": "2026-12-25T14:02:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "r31 #switchacct/#switched: 1) storage $3.84 to Jan 9 doesn't fit Dec 24 (16/31 days of $5.95 = $3.07): use Billing's figure. 2) name the plan once: 'on Brew House's Core Partner plan: $X to Jan 9, then $5.95/month' in both places. 3) '3 of your 4 items can go' -> 'Owner \u00b7 3 of your 4 items can move here'. 4) 'Personal Plus is a plan for people' -> 'Personal Plus is a personal plan, so it stays in your cart'. 5) 'Another login? \u2026 this cart stays with you' -> 'Paying from another login? Sign out and sign in with it. This cart stays on your account.' 6) #switched: 'Prices are for Brew House's account.' -> 'Prices are now Brew House's: storage is prorated to its plan, and any promo code is checked again.' 7) R16 FAQ needed: 'Can I check out as my business instead of myself?' (wording in the panel reply)."
+   },
+   "n": 22367,
+   "at": "2026-12-25T14:03:02Z"
   }
  ],
- "last_n": 22366
+ "last_n": 22367
 }
