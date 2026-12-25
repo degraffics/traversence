@@ -2,142 +2,35 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/SupportQueue.php",
+   "path": "app/ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5imgsvFvgXK15Fz7L8",
+   "why": "#2464 \u00b7 #2464: the sign-in code email fits a phone",
+   "since": "2026-12-25T08:50:41Z",
+   "expires": "2026-12-25T12:50:41Z",
+   "release": "signin-code-email-2464.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Mailer.php",
    "functions": [
-    "(top)",
-    "addTask",
-    "addTaskAll",
-    "apply",
-    "asksFounder",
-    "backFromWait",
-    "derive",
-    "deriveAll",
-    "diagnose",
-    "endFounderWait",
-    "entry",
-    "founderAsked",
-    "founderOver",
-    "founderPend",
-    "founderQuote",
-    "founderShort",
-    "founderWait",
-    "founderWaitWords",
-    "founderWhen",
-    "isCeo",
-    "moves",
-    "notTheBuilder",
-    "openBriefs",
-    "pendedFrom",
-    "quoted",
-    "taskList",
-    "timeOnly",
-    "waitingOn"
+    "sendCode"
    ],
    "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 Build: the rest of release 1's functions",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:21:58Z",
-   "release": "support-founder-wait-2445.zip",
+   "session": "session_01CXLi5imgsvFvgXK15Fz7L8",
+   "why": "#2464 \u00b7 #2464: the sign-in code email fits a phone",
+   "since": "2026-12-25T09:02:23Z",
+   "expires": "2026-12-25T13:02:23Z",
+   "release": "signin-code-email-2464.zip",
    "callers": {
-    "diagnose": [
-     "app/lib/SupportRun.php",
-     "website/api/support.php"
+    "sendCode": [
+     "app/lib/AddBusiness.php",
+     "app/lib/Claims.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/TwoStep.php"
     ]
    }
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "addedLine",
-    "applyActions",
-    "founderAsks",
-    "founderRuling",
-    "founderUndoWhy",
-    "onFounderLogin",
-    "ownRulings",
-    "packet",
-    "questionLine",
-    "readNamed",
-    "rerun",
-    "rulingCounts",
-    "rulingNotes",
-    "said",
-    "standingGo",
-    "ticketLink",
-    "undo"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 Build: the rest of release 1's functions",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:22:14Z",
-   "release": "support-founder-wait-2445.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "(top)",
-    "tv_support_ask",
-    "tv_support_founder",
-    "tv_support_links",
-    "tv_support_ruling_form",
-    "tv_support_ticket_page",
-    "tv_support_wait_box",
-    "tv_support_wait_status"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 Build: the rest of release 1's functions",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:22:21Z",
-   "release": "support-founder-wait-2445.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 #2445 Build: a wait on Jason passes the queue's turn on (release 1)",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:06:58Z",
-   "release": "support-founder-wait-2445.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 #2445 Build: a wait on Jason passes the queue's turn on (release 1)",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:06:58Z",
-   "release": "support-founder-wait-2445.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 #2445 Build: a wait on Jason passes the queue's turn on (release 1)",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:06:58Z",
-   "release": "support-founder-wait-2445.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0120-support-queue-turn.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5guXsER3hqobyBY8EQ",
-   "why": "#2445 \u00b7 #2445 Build: a wait on Jason passes the queue's turn on (release 1)",
-   "since": "2026-12-25T08:06:58Z",
-   "expires": "2026-12-25T12:06:58Z",
-   "release": "support-founder-wait-2445.zip",
-   "callers": {}
   }
  ],
  "lapsed": [
