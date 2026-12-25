@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session) on #2415's two open points (ADR check 21628, CTO subagent 21629, PM note on playbook principle 11 and R0). I read on the live mirror: Scheduler::NOT_ON_STAGING and the staging cron copy only live's AUTO jobs, and only while 'Staging runs its own jobs' is on; TeamVet::standInLive refuses ('Not run') when that switch is off, and it ships off. QuickBooksPay::useEnv('sandbox') plus the QB_SANDBOX_* keys give the live site Intuit's sandbox without staging.\n(1) Trigger: neither as proposed. The subagent's stand-in path is dead while the Founder's staging-jobs switch is off (the ADR check is right). A staging admin action needs a person's press (R0, 21597). Ruling: qb_probe_tick runs on LIVE, in Scheduler::JOBS, AUTO and OUTSIDE (paced within Intuit's sandbox limits, R38), woken by Dispatcher::wake on the event, which is a ticket record asking for it (the Planning request), with no timer but the dispatcher's backstop. Test mode only, enforced in code: the job calls QuickBooksPay::useEnv('sandbox') and refuses before any call unless env() === 'sandbox' and the QB_SANDBOX_* keys are set; it never touches production, a real order or a real card (Intuit's sandbox test cards only; R29). It writes only its own probe results, never orders, ledger or books. Not on staging (NOT_ON_STAGING), so it never depends on that switch.\n(2) Reusable form: both, layered. The standing knowledge is a 'behaviour checks' entry per outside service in app/lib/service-defs.php, the registry 0173 already names, which is the ADR check's form: each check's name, what it proves, the design decisions that rest on it, and its last result with date and evidence, kept in git as the system's knowledge (R0, principle 11). The runner is a small ServiceProbe with one class per service (QbProbe first: authorize capture:false, partial capture, void with read-back, a charge while an authorization is open, a decline while a hold is open, Request-Id lookup), callable again on any ticket's request. No 'done' flag that stops it: a result goes stale when the service changes, so a design citing it re-asks. Intuit's fee for a voided authorization is read from its published fee schedule, not the sandbox, and recorded beside the probe's result for the CFO (21614). This is a Suggest a change to 0173 (outside services: behaviour checks), decided here at Tier 3 by the CTO, with the CFO asked to concur on #2415 for its money use. Keep it small: R1 is the QbProbe checks #2372 needs, nothing more.",
-    "role": "cto"
-   },
-   "n": 21634,
-   "at": "2026-12-25T01:55:51Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2415,
    "record": {
@@ -4600,7 +4589,19 @@
    },
    "n": 22033,
    "at": "2026-12-25T08:26:07Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "r1: changes. Read at 0be9a7fec, all shots. Must-changes, with the exact words:\n(1) ceo-task-top 1280+390: the top line names a task number, not who has it or whether staff must act. Replace with: \"Waiting on: the CEO, to tell Jason another way that a question waits for his answer (task #504, which runs when this ticket's turn comes). Nobody else needs to do anything.\" (The turn words follow the CTO's ruling.) Only for this task; release 1's line stays for other tasks.\n(2) thread-task, thread-held-task, thread-told, thread-told-message, ceo-task (1280+390): the task's text gives orders to whoever reads it (tell him, use releases/batch.json, finish this task), and only the CEO may do them. Its opening \"Tell Jason another way: the site's reminder\" becomes \"CEO: tell Jason another way: the site's reminder\"; the rest is unchanged (392 characters, under the 400 limit).\n(3) settings 1280+390: every staff login sees this row, and \"a ticket is waiting for you\" is untrue for all but Jason. Replace the last line with: \"Only Jason (the Founder) gets this one, and it always comes by email.\"\n(4) faq-0930 1280+390: the required sentence is missing, and it stops at \"sent once more\". Replace from \"A reminder goes out when\" to \"it is sent once more.\" with: \"After 2 days, the site sends Jason one reminder (Jason is the Founder) for each question on a support ticket that still waits for his answer, with the link to answer on the ticket; a reply to that email moves nothing. If the reminder's email fails, it is sent once more. If it still isn't delivered, the CEO gets a task to tell him another way.\"\n(5) faq-0080 1280+390: it says an Escalated ticket at Tier IV waits on the Tier IV executive, untrue while the CEO has this task. After \"and records how, when and a reference.\" add: \"While that task is open the ticket is Escalated and says it waits on the CEO, whatever its tier; nobody else needs to do anything.\"\nSuggestion: FAQ 0080, \"for the time an Escalated ticket is allowed at its priority\" add \"(30 minutes for Critical, 2 hours for Urgent, 24 hours for Due and Routine)\".\nPassed: sent, held, failed, resent, told and hand lines say what happened and what comes next; greyed Withdraw shows its reason and who finishes the task, at both widths; nothing points to Ask the Project Manager."
+   },
+   "n": 22034,
+   "at": "2026-12-25T08:26:15Z"
   }
  ],
- "last_n": 22033
+ "last_n": 22034
 }
