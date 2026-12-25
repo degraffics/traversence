@@ -12,3 +12,8 @@ From round 2's reviews of `design/2456` at 8fe55d7644: cognitive load passes (mo
 8. **Two lines the plan needs and `words.php` lacks** (22068, plan r8's Undo rules):
    - an Undo brings the CEO's task back: `The question waits for Jason again, and his reminder is still not delivered. The CEO has task #{n}, to tell him another way.`
    - Undo of the site's own withdrawal, refused after his answer: `This can't be undone: Jason has answered, so nobody has to tell him.`
+
+**Settled after the designer's round 3 (move 22072), words only, for Build:**
+- The task is back after an Undo names its question: `{What} waits for Jason again, and his reminder is still not delivered. The CEO has task #{n}, to tell him another way.`
+- Undo of the site's withdrawal while the question isn't waiting for another reason (brief still withdrawn, ticket merged or closed): `This can't be undone while {what} isn't waiting for Jason's answer.` After his answer, the line in 8 stays.
+- `fr_skipped`, in this order: an id that isn't the newest asking of a question on this ticket (mistyped, or an earlier asking's): the third reason; the newest asking, but it no longer waits: the second; it waits and has its reminder: the first.
