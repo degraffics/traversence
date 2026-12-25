@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T19:52:22.079Z",
+ "at": "2026-12-25T19:57:36.336Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -18445,6 +18445,78 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2542,
+   "at_utc": "2026-12-25T19:55:28Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session ma",
+   "what": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session manager released them by hand. release-live should run on each Sync's Live event (ReleaseWatch, or release-send after a byte-checked delivery), so",
+   "was": "task",
+   "why": "Parallel releases block on claims of releases already live, and each needs a session to free them by hand.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "claims-return-on-live-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2543,
+   "at_utc": "2026-12-25T19:56:36Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Support queue release 1b: the Details line for who can see a ticket, its pencil (widen or narrow, with reason and Undo), the per-item Verify form, and the CFO's conditions for Billing → Finance as a reader (22517). Built after 1a (#2525) is live. Scope: h",
+   "what": "Support queue release 1b: the Details line for who can see a ticket, its pencil (widen or narrow, with reason and Undo), the per-item Verify form, and the CFO's conditions for Billing → Finance as a reader (22517). Built after 1a (#2525) is live. Scope: handoffs/2525-build.md.",
+   "was": "task",
+   "why": "Split from #2525 (release 1) to fit the 200k limit; design approved on #2487 (22429).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "support-visibility-details-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2543 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -19026,13 +19098,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15058,
+   "agent": 15059,
    "escalation": 144,
-   "substitution": 1664,
+   "substitution": 1678,
    "person": 4128,
    "governance": 125
   },
-  "agent_share": 0.893,
+  "agent_share": 0.892,
   "days": [
    {
     "day": "2026-12-12",
@@ -19140,9 +19212,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 380,
+    "agent": 381,
     "escalation": 0,
-    "substitution": 620,
+    "substitution": 634,
     "person": 217,
     "governance": 0
    }
@@ -19150,7 +19222,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 250,
+    "agent": 251,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19216,7 +19288,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 293,
+    "substitution": 296,
     "person": 1472,
     "governance": 22
    },
@@ -19248,7 +19320,7 @@
     "role": "Project Manager",
     "agent": 10557,
     "escalation": 121,
-    "substitution": 1084,
+    "substitution": 1095,
     "person": 1476,
     "governance": 57
    },
@@ -20433,7 +20505,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 122,
+    "agent": 123,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20471,7 +20543,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 240,
+    "substitution": 243,
     "person": 55,
     "governance": 0
    },
@@ -20498,7 +20570,7 @@
     "role": "Project Manager",
     "agent": 100,
     "escalation": 0,
-    "substitution": 345,
+    "substitution": 356,
     "person": 130,
     "governance": 0
    },
@@ -20549,6 +20621,104 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2541,
+    "at_utc": "2026-12-25T19:57:19Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2540,
+    "at_utc": "2026-12-25T19:57:03Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T19:56:34Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T19:56:13Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T19:55:50Z",
+    "who": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T19:55:48Z",
+    "who": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T19:55:26Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T19:55:24Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T19:54:54Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T19:54:51Z",
+    "who": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T19:54:12Z",
+    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T19:54:10Z",
+    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T19:53:29Z",
+    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T19:53:26Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2534,
     "at_utc": "2026-12-25T19:50:40Z",
@@ -20625,110 +20795,12 @@
     "who": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2523,
-    "at_utc": "2026-12-25T19:08:48Z",
-    "who": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-    "step": "outcome",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2539,
-    "at_utc": "2026-12-25T19:08:08Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2523,
-    "at_utc": "2026-12-25T19:07:30Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "outcome",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-25T19:06:50Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2539,
-    "at_utc": "2026-12-25T19:06:46Z",
-    "who": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T19:06:43Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-25T19:06:04Z",
-    "who": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2539,
-    "at_utc": "2026-12-25T19:06:01Z",
-    "who": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2539,
-    "at_utc": "2026-12-25T19:05:59Z",
-    "who": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T19:05:36Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T19:05:36Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T19:05:07Z",
-    "who": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2539,
-    "at_utc": "2026-12-25T19:03:50Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2532,
-    "at_utc": "2026-12-25T19:02:01Z",
-    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 334,
+  "planning": 336,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,

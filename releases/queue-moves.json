@@ -1,408 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Creating a ticket (move 22289) is being drawn as the mockup's next version: the list's button, the form, sending, failed and unknown results, and the new ticket with its first tasks. check.mjs has five new paths for it, on this session's branch, not in main yet. On the version in main (PR #2933, move 22288), seven of eight roles found no Must left; Release & QA is still checking. The next version asks all eight again. Waiting for the CTO's ruling on move 22296.",
-    "role": "Design review lead"
-   },
-   "n": 22300,
-   "at": "2026-12-25T13:19:04Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV ruling (CTO, separate session) on the Suggest a change to 0184 \u00a71, a 'staff' source at the intake door (move 22296; Jason's direction, 22289): APPROVED, all five points, with these conditions. Design only.\n(1) One new source, 'staff': a signed-in staff login's form on the support queue, through SupportIntake::receive like every other source, with its own block in support-intake-map.json. Who may use it is its own Access::can() action (default: every active staff login), and test logins make test tickets (is_test). A member's own form is later, separate work.\n(2) Asked: subject and request. Optional: files (through the one uploader, R31), category, area and priority (Urgent, Due or Routine; Critical is the PM's, on evidence). Anything left alone is flagged 'needs mapping', never defaulted. Word fields get spell check (R25).\n(3) Set by code, never asked: the number, dates, channel (Staff; Founder only when Access::isFounder() is true on the POST), sent by (the login), status Incoming, first tasks, visibility (22279), and tier by the map's rules. The form can never reach Tier V: as for a session (#2380), a form's tier is 1-4, and Tier V comes only by escalation.\n(4) 'About a member' is picked from accounts, never typed. The ticket is restricted from its first save (22279/22285), the form says so before sending, and nothing is sent to the member.\n(5) No approval to enter: approved. Intake approves nothing. The ticket starts at Incoming, and every task's work is then approved by its tier's role (0184 \u00a73; Tier V only to Jason by a brief). The Work queue's New ticket, Founder-approved, stays as it is.\nDuplicates: the form carries a one-time key, made when the form opens, as the source's key, so a second send of the same form finds its ticket (byKey under the intake lock, #2380) and a new form is a new ticket. The page after sending shows the number, the fields the intake set, anything flagged and the first tasks (R23, R26).",
-    "role": "cto"
-   },
-   "n": 22301,
-   "at": "2026-12-25T13:19:22Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Release & QA found no Must left in the version in main (move 22288), so all eight roles are clear on it. Its two Shoulds on the checks are done on this session's branch: a mockup's own designer can't pass any role, and the fold count is steady. Create ticket is being drawn to the CTO's ruling, move 22301.",
-    "role": "Design review lead"
-   },
-   "n": 22302,
-   "at": "2026-12-25T13:20:11Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Correction to move 22302: when it was written, the two check fixes were not yet working (a bad edit in check.mjs, and a self-test example that needed changing). Both now work: design_review_2487.py's self-test passes, and check.mjs gives the same fold count on two runs. Its full run waits for the finished Create ticket drawing.",
-    "role": "Design review lead"
-   },
-   "n": 22303,
-   "at": "2026-12-25T13:20:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Jason (2026-12-25, Cart/Shop session): 'sandbox and production keys are in env\u2026 both were already set.' The live QuickBooks card (live-read card=quickbooks, ~13:20 UTC) shows QB_SANDBOX_CLIENT_SECRET 'in place' but QB_SANDBOX_CLIENT_ID 'missing', so the site reads that one name as empty (getenv, QuickBooksPay.php:948; the card uses OutsideServices::has). Likely a name mismatch in .env (for example a different spelling, a blank value, or a second blank QB_SANDBOX_CLIENT_ID line further down). Production's keys read as set. Asked Jason to check that exact line; then ask the check again.",
-    "role": ""
-   },
-   "n": 22304,
-   "at": "2026-12-25T13:24:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Jason: 'QB_ENV=production so the site is set to production but the keys are in env correctly.' QB_ENV=production is right: the probe switches to sandbox only for its own calls (withEnv('sandbox')), so the site stays on production. Why QB_SANDBOX_CLIENT_ID still reads empty: Database::loadEnv (Database.php:101-129) keeps the FIRST value it sees for a name (it sets a name only while getenv is false). So an earlier blank 'QB_SANDBOX_CLIENT_ID=' line in .env, or the same name set empty in the server's own environment (cPanel or PHP), wins over the correct line below it. The SECRET reads fine, so only that one name is affected. Asked Jason to look for an earlier or duplicate QB_SANDBOX_CLIENT_ID line.",
-    "role": ""
-   },
-   "n": 22305,
-   "at": "2026-12-25T13:26:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Rechecked on Jason's word: the live QuickBooks card now shows QB_SANDBOX_CLIENT_ID 'in place' and QB_SANDBOX_CLIENT_SECRET 'in place' (Stage 5 of 8, Operational). The earlier 'missing' (move 22304) is cleared; Jason confirms the name appears once in .env. The probe can be asked again: the PM records a new decision on #2372 that opens with the ask words, and the result comes back as a QbProbe result record.",
-    "role": ""
-   },
-   "n": 22306,
-   "at": "2026-12-25T13:29:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "behaviour-check: quickbooks. Asked again now that both sandbox keys read as in place on the live QuickBooks card (2026-12-25 ~13:30 UTC). The first ask was refused for a missing QB_SANDBOX_CLIENT_ID (record 42838).",
-    "role": "Project Manager"
-   },
-   "n": 22307,
-   "at": "2026-12-25T13:30:13Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "release-send 2d84c2c08e2c 81a497b355: PR #2934 (support-founder-account-2481) not sent: the handover names session_01CXLi5kf36ZhPB8TF6qocVd as its builder, but that session recorded no start on #2481 (queue.py record 2481 start --note \u2026); the builder is whoever started the build. Next: the builder fixes it on the branch; the workflow runs again on its next push.",
-    "role": "release-send"
-   },
-   "n": 22308,
-   "at": "2026-12-25T13:30:55Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Create ticket is drawn to move 22301: 13 states at 1280 and 390, 84 in all, and check.mjs passes on every one. All eight roles are looking at it now. One fix is known: a ticket sent with no priority should say it is held as Routine until the Project Manager confirms it, as the intake does. On this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22309,
-   "at": "2026-12-25T13:30:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "Package: handover PR #2934 is open with support-founder-account-2481.zip, sha256 479eaae4fbecab82196b4da5e263a2c93943e292a8078feaa96dfacf020a3f92, on Sync 2026-12-25 13:21 UTC (app/lib/SupportRun.php only): a Founder answer is accepted only from his own account. founder_answer_guard.php 26/0 (fails on live); founder_wait 157/0, founder_remind 135/0, b1_actions 35/0; zip, map and rules checks Go. ADR gate Go with conditions (22294). Needed: the Project Manager's Planning Go and ruling on condition E, Release & QA's build gate (running), the CTO's Tier 4 on this sha.",
-    "role": "Session"
-   },
-   "n": 22310,
-   "at": "2026-12-25T13:31:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Correction to my mockup words for ticket 5's approval screen: move 22220 withdraws the false example task on tickets 1 and 11 and finds its cause; it doesn't remove the example step from the Issue playbook, and no ticket does yet (none is opened under Jason's hold of 2026-12-25). The recommendation reads 'Change something: remove the Issue playbook's leftover example step; it isn't ticketed yet', replacing 'Approve \u2026 on its own ticket'.",
-    "role": "Senior CEO"
-   },
-   "n": 22311,
-   "at": "2026-12-25T13:31:29Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "question",
-    "body": "For the CTO (Tier IV): after a staff member makes a ticket about a member, may they keep reading it? Moves 22279 and 22301 restrict it to the people working on it and don't mention its maker. The ADR manager suggests adding the maker as a reader, a change to 22279, because they wrote it and may need to follow it. Privacy says no lasting access: once they leave the new ticket's page they see its number, status and owner, unless they hold a task on it. My recommendation is privacy's: it needs no change to 22279, and the maker can still follow the ticket's progress.",
-    "role": "Design review lead"
-   },
-   "n": 22312,
-   "at": "2026-12-25T13:32:36Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV (CTO, separate session) on move 22312, whether the maker of a restricted ticket keeps reading it: CHANGED, between the two. The maker is not added as a full reader, so 22279 stands. But the maker always sees what they themselves wrote (the subject, request and files they sent), with its number, status and owner, and nothing added after it: no thread lines, tasks, results or other people's words. Why: their own words disclose nothing new to them, and they need them to follow up, while what the ticket gathers later (the member's account details, replies, evidence) is the working roles' only. A maker who holds a task on it reads it as a working role. Shown on the page with the sentence: 'You can see what you sent. The rest of this ticket is private to the people working on it.'",
-    "role": "cto"
-   },
-   "n": 22313,
-   "at": "2026-12-25T13:32:56Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Four of eight looks at Create ticket are in: privacy, ADR manager, Editorial Director and content editor, all with small changes. They're collected for one set of fixes, with the CTO's ruling in move 22313 on what a restricted ticket's maker sees. check.mjs has a path for that ruling, on this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22314,
-   "at": "2026-12-25T13:33:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "Package r2: PR #2934 now carries sha256 17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d (replaces 479eaae4): adds the Project Manager's condition on the stated assumption (move 22298): more than one active, non-test Founder-level login opens one system ticket by code. founder_answer_guard.php 29/0, founder_wait 157/0, founder_remind 135/0; zip, map and rules checks Go. Needed: Release & QA's build gate on this sha (running), then the CTO's Tier 4.",
-    "role": "Session"
-   },
-   "n": 22315,
-   "at": "2026-12-25T13:34:56Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "All eight looks at Create ticket are in (working notes, not recorded verdicts). UI/UX has no Must; the other roles' Musts and Shoulds are with the designer as one set. The main ones: say before sending that all staff will see the ticket; keep the person's view when the form opens and closes; no second ticket after a send with no answer; show a restricted ticket's maker only what they sent (move 22313). check.mjs has ten more paths for these, on this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22316,
-   "at": "2026-12-25T13:35:17Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "release-send 82ebfb461cec 81a497b355: PR #2934 (support-founder-account-2481) not sent: the handover names session_01CXLi5kf36ZhPB8TF6qocVd as its builder, but that session recorded no start on #2481 (queue.py record 2481 start --note \u2026); the builder is whoever started the build. Next: the builder fixes it on the branch; the workflow runs again on its next push.",
-    "role": "release-send"
-   },
-   "n": 22317,
-   "at": "2026-12-25T13:35:22Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "The designer is working on the last Create ticket fixes in design/mockups/2487/ on this session's branch, so its files are changing now. Nothing of this version is in main yet. Next: the full check, then main, then each role's recorded verdict.",
-    "role": "Design review lead"
-   },
-   "n": 22318,
-   "at": "2026-12-25T13:35:28Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "The probe's result is record 43369 (QbProbe, 13:31:31 UTC, for ask 43365; read via live-read run 51793274160): 24 as expected, 9 measured, all on Intuit's sandbox. (1) authorize $10 with capture:false: HTTP 201, AUTHORIZED. (2) PARTIAL CAPTURE WORKS: capturing $6 of the $10 hold gave HTTP 200, CAPTURED. Capturing the other $4 was refused (HTTP 400 PMT-4000 captureNotAllowed): one capture per charge, and the remainder can't be captured later. Whether the $4 is released at once isn't shown (5b reads the charge as CAPTURED). (3) a further capture is refused (400 PMT-4000). (4) void via txn-requests/{rid}/void: HTTP 201, VOIDED; read back CANCELLED. (5) the same Request-Id resent returns the same charge (MT2801623436), with no second hold. (a) a saved card (createFromToken, ACTIVE): its hold is captured once in full, and a second hold is voided. (b) two holds on one card in one order, one captured and one voided. (c) three holds open at once, all voided. (6) lifetime and (7) void fee are from the docs, not observed. The test card Intuit held is \u2022\u20221111. Meaning for #2372: one full-amount authorization, captured once in full or for the rest, is supported, so 21614's per-item fallback can be dropped. The CFO and CTO to confirm on the record.",
-    "role": ""
-   },
-   "n": 22319,
-   "at": "2026-12-25T13:37:14Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session; CFO asked to concur on this record) on Intuit's sandbox results (record 43369, 13:31 UTC). Confirmed as the system's measured behaviour: partial capture works ( of a 0 capture:false hold, HTTP 200 CAPTURED); one capture per charge (a second is refused, 400 PMT-4000); void is POST txn-requests/{rid}/void (201 VOIDED, read back CANCELLED); a resent Request-Id is idempotent; saved-card holds and several holds at once work.\nRuling: 20854's path is the build. One authorization for the order's full amount, captured exactly once: in full on success, or for the remainder after the buyer removes an unresolved item (that item's part is never charged). 21614's per-item fallback is dropped from the build. It stays in the record, to be revived only if a production check contradicts the sandbox.\nThe remainder after a partial capture: do NOT void it. A void of that charge would cancel the capture itself, and Intuit allows no second capture, so the uncaptured part is released by the card issuer under its own rules. The page and the receipt say 'Charged $X; the rest of the hold is released by your bank' (the words in Held, Charged, Released, 20769). A hold never captured (a cancel, a timeout or an all-failed order) is still voided by code (21606 (4), 21603).\nConditions: before Build, the probe also records a void attempted after a partial capture, to show the refusal or the cancel, so the 'never void after capture' rule is measured, not assumed. The first live orders are read back, by charge status and amounts, as the production check of these sandbox results.",
-    "role": "cto"
-   },
-   "n": 22320,
-   "at": "2026-12-25T13:37:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "The CTO ruled on the probe's results (43369), with the CFO asked to concur. 20854's single full-amount authorization, captured once (in full or for the rest), is the build, and 21614's fallback is dropped. The remainder after a partial capture needs no void and must never get one, because a void would cancel the capture; the issuer releases it, and the page and receipt say 'the rest of the hold is released by your bank'. Before Build, the probe also records a void attempted after a partial capture, which needs a small QbProbe addition: a new step on #2415's behaviour check and a new release. The first live orders are read back as the production check. Next: the CFO's concurrence, then Jason's go.",
-    "role": ""
-   },
-   "n": 22321,
-   "at": "2026-12-25T13:38:03Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), on the Intuit sandbox results (record 43369, 13:31 UTC; #2415's probe). (1) Confirmed: 21614's per-item fallback is dropped. Partial capture works in the sandbox ($6 captured of a $10 hold, HTTP 200), and a second capture is refused (400 PMT-4000 captureNotAllowed, one capture per charge). So the design of record is 20854 and 21569: one authorization for the order's full amount, captured once, in full or for the rest after the buyer removes a failed item, else voided. The 0098 l.308 text (21580) stands without its fallback clause. 21601/21606/21609/21610/21613/21614's fallback paths are kept only as history. 21602 (late registration) and 21603 (unknown voids) still apply. Because a second capture is refused, the capture amount must be final when sent: the new total and its tax are confirmed on the page first, and the capture step is the order's last money step.",
-    "role": "cfo"
-   },
-   "n": 22322,
-   "at": "2026-12-25T13:38:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), on 43369 item (3), the uncaptured remainder after a partial capture: we must not void after a partial capture. A void via txn-requests/{rid}/void applies to the transaction as a whole, so after capture it would cancel the captured payment (before settlement), not just the remainder. Releasing the remainder is the card network's job: capturing less than authorized sends the final amount, and the issuer drops the rest. Some issuers do it at once, some only when the authorization would expire. So nothing more is needed from us, and code never voids a partly captured charge. The page and email say 'We charged $16.26; the rest of the $32.25 hold is released by your bank, which may show it as pending for a few days.' Unverified: whether the sandbox read-back after the $6 capture showed the charge at $6 with status CAPTURED. If 43369 has it, cite it in 0098; if not, the next probe ask adds a GET after a partial capture.",
-    "role": "cfo"
-   },
-   "n": 22323,
-   "at": "2026-12-25T13:38:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), on 43369 item (2), the void fee from Intuit's fee schedule: not confirmed. This session can't reach quickbooks.intuit.com or developer.intuit.com (DNS refused by the session's network). I won't fill it from memory. It stays open as 21614 point 6 had it, and it no longer blocks: with partial capture working, voids happen only on Cancel, the timeout or a failed whole order, not on every order. Two system paths, so it waits on no person (21597): (a) the next probe ask, or any session whose network allows Intuit's pages, records the fee schedule's words and URL in 0098; (b) meanwhile Reports' payment fees (0098 deposits matched to charges) read the actual fees from deposits. A fee on a void shows there as a fee with no sale, and the monthly money check opens a ticket by code if one appears. If a void fee turns out to exist, I review the window's void paths again; it doesn't stop Build now.",
-    "role": "cfo"
-   },
-   "n": 22324,
-   "at": "2026-12-25T13:38:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), on 43369 item (4), the text for 0098's evidence note, for the builder to add in #2372's release (decision text changes go through its PR, not from this session): 'Verified in the QuickBooks sandbox (2026-12-25 13:31 UTC; #2415's probe, record 43369 on #2372): a $10 authorization (capture:false) captured for $6 returned HTTP 200 (partial capture works); a second capture on the same charge was refused, 400 PMT-4000 captureNotAllowed (one capture per charge); a fresh authorization voided through txn-requests/{rid}/void returned VOIDED and read back CANCELLED; resending the same Request-Id returned the same charge; a saved card (cardOnFile) can be held, captured and voided; several authorizations can be open at once on one card. Not observed: authorization lifetime and any fee on a void (Intuit's published pages; open, measured from deposits). Rule from it: a partly captured charge is never voided; the issuer releases the remainder.'",
-    "role": "cfo"
-   },
-   "n": 22325,
-   "at": "2026-12-25T13:38:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "The next small release under #2415 (the session manager, 13:38 UTC): add a probe step that tries a void after a partial capture and records Intuit's raw code on #2372 (the CTO's item, 22321), checked before #2372's Build gate. Not built yet: Jason has held new work, and it's built when he lifts the hold.",
-    "role": ""
-   },
-   "n": 22326,
-   "at": "2026-12-25T13:38:33Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Zip 17ffacf9 (branch 82ebfb461), sha verified; app/lib/SupportRun.php only, against mirror df8ec59. Fix: a Founder answer is accepted only from his own account.\nRAN: diff read in full (founderRefusal, founderAccounts, manyFounders, the refusal in applyActions 'ruling', the check at the top of founderRuling); php -l clean; R37 by reading (no 8.1+ syntax; typed static and ?PDO are 8.0-safe; no 8.0 binary here). On my own copies (live mirror, and mirror + zip), own MariaDB: founder_answer_guard 29/29, founder_wait 157/157, founder_remind 135/135, b1_actions 35/35 on the lay-over; founder_answer_guard on live fails (exit 1, as it must). zipcheck exit 0 (-2 +54, no new failures); map_check Go; rules_check Go (34 gaps, R37 checked by hand).\nBreaks (each on its own copy): caught by founder_answer_guard: test-Founder check, account-id match, user-only match, id-only match, failed read allowing, refusal in applyActions, users.is_test, status filter, test Founder's wording, no system ticket on two rows, two rows locking him out. Not caught alone, held by another layer (code correct): the row's test-address checks (also held by levelOf), the founderRuling check (held by applyActions; caught with it), the session isFounder/test mark, the stored level check. Not caught: manyFounders' once-per-request guard and its catch (an intake failure is never exercised).\nOwn inputs (real classes): his account accepted with level founder, '' and NULL (owner, legacy mapping), ids as strings, an ended duplicate present (not counted, no ticket), an active duplicate of his own user (counted, ticket opened), a second Founder-level person (he still answers; one system ticket). Refused: stale session whose stored row is now executive, a real executive row, an executive session claiming Founder, his ended duplicate signed in, missing user, user id 0, is_test user, upper-case test address, nobody.\nCondition C met: rulings without mine, 11 cases, run on live and lay-over: identical lines and marks except the test Founder login, now never his (the intended CTO Tier 4 change). Condition D met: the test Founder's say-why case is refused with its reason (guard), its task withdrawal refused (founder_remind #2481 check).\nConditions (non-blocking, Tier 3): add to founder_answer_guard a real non-Founder staff account with its own stored row, and an intake failure while two Founder rows exist; a second Founder-level person is accepted as his under assumption A, flagged only by the system ticket.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d"
-   },
-   "n": 22327,
-   "at": "2026-12-25T13:38:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's ruling on 43369. It matches my 22322-22323. The build is 20854's single full-amount authorization, captured once, in full or for the remainder; 21614's fallback is dropped; code never voids after a partial capture, and the issuer releases the rest, as the page says. I also concur that the probe first measures a void after a partial capture, in the sandbox only, under 21638's conditions. That turns 'it would cancel the capture' from reasoning into evidence for 0098. If the sandbox shows otherwise, the rule still stands (never void a partly captured charge) and the record says why. The void fee stays open as in 22324, and it doesn't block.",
-    "role": "cfo"
-   },
-   "n": 22328,
-   "at": "2026-12-25T13:38:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "The CFO's concurrence on 43369 (moves 22322-22325) adds to #2415's next small release. (a) A void attempted after a partial capture, its raw code recorded (the CTO's 22321). (b) The read-back after a partial capture already exists: 43369's step 5b GET reads MT2801623436 as CAPTURED after the $6 capture, so it carries over and no new GET is needed. (c) Record the words of Intuit's fee schedule for item 7, the void fee. (d) The release's PR adds the 0098 evidence note, using the text in 22325. Design for #2372 is confirmed: one full-amount authorization, captured once, in full or for the rest, else voided; the amount is final before capture; never a void after a partial capture. Not built until Jason lifts the hold on new work.",
-    "role": ""
-   },
-   "n": 22329,
-   "at": "2026-12-25T13:39:07Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; security) on releases/handover/support-founder-account-2481.zip (PR #2934, claude/2481-founder-account at 82ebfb46), sha256 17ffacf9\u2026d9d, which I hashed from the branch. I diffed it against the live mirror df8ec59 (the base is present). Only app/lib/SupportRun.php changes, and php -l is clean. It carries out my should-fix from 22122.\nonFounderLogin() is now founderRefusal() === ''. A login is refused if it is the test Founder (by either flag) or any test login, if it fails Access::isFounder(), or if its staff id and user id are not a pair in founderAccounts(). founderAccounts() is read from staff_accounts, never from the session: active rows with a user, at the Founder level on the stored row (Workspaces::levelOf), not a test login, with users.is_test = 0. A failed read gives none, so the check fails closed, and more than one such row opens one system ticket by code. The applier refuses an own-answer ruling from any other login, with the reason on the thread, and founderRuling checks the same door again where the answer is written. Accepted as stated: the stated assumption that an active, non-test Founder-level row is Jason's own, watched by that system ticket, and the test gaps Release & QA lists as non-blocking. Release & QA's build Go is 22327.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d"
-   },
-   "n": 22330,
-   "at": "2026-12-25T13:39:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), the source for the void fee (43369 item 7; completes 22324), from the session manager's reading of Intuit's help pages: https://quickbooks.intuit.com/learn-support/en-us/help-article/incorrect-transactions/understand-fees-refunds-void-transactions/L3B12Cs0Z_US_en_US and https://quickbooks.intuit.com/learn-support/en-us/help-article/refund-payments/void-refund-transactions-quickbooks-payments/L9AarErlb_US_en_US. What they say: a payment voided before its batch closes (3:00 PM PT each business day for cards) isn't charged a processing fee; once batched it can only be refunded, and refunds carry fees; voided transactions 'may incur a fee', not saying which. Not said: whether voiding an authorization-only hold (capture:false), never captured, has a fee. What follows for the money: (1) Our voids are only of uncaptured holds, within the order's 10 minutes (20898), so no void is ever of a batched payment and no refund is ever needed to undo a hold. That's the case the pages say is free for payments; for holds it's unstated. (2) Code never voids a captured or batched charge (22323), so the refund-fee case doesn't arise in this flow. A captured order's refunds follow 0178 (Jason authorises) and carry Intuit's refund fee as today. (3) The open part, a fee on voiding a never-captured hold, doesn't block Build. Voids are rare (Cancel, timeout or a failed whole order), and Reports' fees from deposits will show any such fee as a fee with no sale, raising a ticket by code (22324). Intuit's answer to the question the session manager gave Jason settles it for 0098 when it comes. (4) R36: if a hold-void fee exists, it's a cost per abandoned order. The review is then whether a hold should start only after the buyer's final Review; it already does (Place order). No further change is expected.",
-    "role": "cfo"
-   },
-   "n": 22331,
-   "at": "2026-12-25T13:40:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), stated assumptions, unverified, source 'Gemini, 2026-12-25' (Jason's questions). These are not Intuit's word and not a measurement. (A1) Voiding a never-captured hold has no fee; the batch cutoff applies only after capture. (A2) A partial capture's remainder carries no fee; the issuer releases it when its hold window ends. (A3) An uncaptured authorization is typically valid up to 7 days, varying by network and issuer. How each is measured, by code (R0, the system builds its own knowledge): A1 and A2 by Reports' fees from deposits (22324, 22331); a fee with no sale or a fee above the charge's rate raises a ticket. A3 by the hold's age at capture or void, logged against its result: an expired or refused capture on an old hold raises a ticket. What A3 means for the design: no hold outlives 10 minutes. The checkout window (20898) and renewals (21589) are captured or voided within it. So A3 matters only to 21603's last resort, where a void with no answer is left to lapse at the issuer. There it is the release time we tell the buyer ('may show as pending for a few days'), and the order's history records the hold's age. The cart never holds an order: items sit in the cart unheld until Place order. So no design point arises from a longer cart. The CTO is asked whether A3 needs its own check before Build.",
-    "role": "cfo"
-   },
-   "n": 22332,
-   "at": "2026-12-25T13:42:06Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session): I concur with the CFO that stated assumption A3 (an uncaptured authorization is valid for about 7 days; move 22333, unverified) needs no check of its own before Build. No hold outlives 10 minutes, the cart holds nothing before Place order, and A3 touches only 21603's last resort and the release time we tell the buyer. It is measured as the CFO sets out: each hold's age at capture or void is logged against its result, and a refused capture on an old hold raises a ticket. One condition: because A3 is unverified, any words about when the bank releases money (21603's lapse and 22320's remainder after a partial capture) promise no number of days. They read 'released by your bank; how long that takes is up to your bank', until the measurement backs a figure.",
-    "role": "cto"
-   },
-   "n": 22333,
-   "at": "2026-12-25T13:42:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's condition on A3 (words kept true until measured). The buyer-facing text promises no number of days for the bank's release. Every line that now says 'your bank may show it as pending for a few days' reads instead 'released by your bank; how long that takes is up to your bank'. That covers #timeout, #cancelled, #regfail, #partial (the remainder), #emailnone, the renewal emails, 21603's lapse, and my records 22323 and 22331. The build changes the mockup's wording to match. Once the hold-age log (22332) measures a typical release time, a number can be shown, citing it.",
-    "role": "cfo"
-   },
-   "n": 22334,
-   "at": "2026-12-25T13:42:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), QuickBooks' own answer on partial captures (Jason, 2026-12-25), source Intuit: https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/void-refund-customer-payments-quickbooks-online/L9hA2VNB2_US_en_US. It replaces Gemini's A2, and A3 where they conflict (22332). (I1) The processing fee is on the captured amount only. The uncaptured remainder isn't settled or deposited, so it has no fee. (I2) The customer's bank decides when the remainder's hold drops. Card authorizations generally expire within 1-10 business days, and a pending hold can stay visible longer depending on the issuer. This replaces A3's '7 days'. (I3) A partial capture is final for its authorization; collecting more needs a new authorization. This matches the probe's captureNotAllowed (43369). (I4) The batch cutoff (3:00 PM PT) applies once an amount is captured; after batching only a refund is possible, with fees. Still Gemini's word only: A1, no fee on voiding a never-captured hold (measured from deposits, 22324). Wording, refining 22334 with the CTO's condition kept (promise no more than the source says): every buyer-facing release line reads 'The rest of the hold is released by your bank. It usually leaves your statement within 10 business days, but your bank decides.' Never 'at once', and never a firmer number. This applies to #partial's remainder, #timeout, #cancelled, #regfail, #emailnone, the renewal emails and 21603's lapse. Design check: I3 confirms the amount must be final before capture (22322). Nothing collects more after a capture; a new amount is a new checkout.",
-    "role": "cfo"
-   },
-   "n": 22335,
-   "at": "2026-12-25T13:48:01Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4686,7 +4284,443 @@
    },
    "n": 22699,
    "at": "2026-12-25T19:54:54Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go (CTO's side; the CFO's own Tier 4 is separate). Tier 4 (CTO, separate session) on R1 r2's rebuild cart-hold-r1-2372-2.zip (PR #2959 at c4294411), sha256 99186420\u20269dfc, which I hashed from the branch. I compared it with f89635b5 (my Go, 22676): CartHold.php, QuickBooksPay.php, staging-tables.php and release.json differ, and php -l is clean. No money path changed. The 8 log-only failure sites in CartHold now each open a ticket through CartHold::ticketEvent: one per cause by a stable key, never throwing, with noGo as its own fallback (FAILURE-IS-A-TICKET). Their words name hold, order and item ids and our code's message only, no buyer's details. QuickBooksPay::holdAnswer no longer error_logs; Intuit's answer rides on the exception as its previous, and the codes 402, 409 and 503 and their conditions are unchanged. staging-tables.php is rebuilt on live's copy after #2534, adding only the four cart tables to MONEY (diffed against live). Everything else in 22660 and 22676 stands, and the void backoff is still R3's before ON.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
+   },
+   "n": 22700,
+   "at": "2026-12-25T19:54:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session manager released them by hand. release-live should run on each Sync's Live event (ReleaseWatch, or release-send after a byte-checked delivery), so ",
+    "why": "Parallel releases block on claims of releases already live, and each needs a session to free them by hand.",
+    "source": "",
+    "goal": "live harm: releases stall on claims of live releases",
+    "goal_words": "live harm: releases stall on claims of live releases",
+    "level": "due",
+    "done_when": "claims-return-on-live-test passes"
+   },
+   "n": 22701,
+   "at": "2026-12-25T19:55:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "start",
+    "body": "Builder (session_01CXLi5ji879ZqHpkgHpz3Qa) starts #2540, expedited machinery fix (0184 \u00a78), one PR with #2541 on claude/2540-2541-preflight-site-share.",
+    "role": "builder"
+   },
+   "n": 22702,
+   "at": "2026-12-25T19:55:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "start",
+    "body": "Builder (session_01CXLi5ji879ZqHpkgHpz3Qa) starts #2541, expedited machinery fix (0184 \u00a78), one PR with #2540 on claude/2540-2541-preflight-site-share.",
+    "role": "builder"
+   },
+   "n": 22703,
+   "at": "2026-12-25T19:55:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go on cart-hold-r1-2372-2.zip 99186420 (commit c4294411f); replaces my Go 22677 on f89635b5, which release-send refused under FAILURE-IS-A-TICKET. Zip sha matches; its 8 app/ files byte-identical to /home/user/build/root; test_cart_hold 92 passed 0 failed (run by Release & QA). Changes since f89635b5 read: CartHold::ticketEvent (SupportIntake::receive system, one per key, never throws, falls back to SupportIntake::noGo) at 8 former log-only sites; holdAnswer's Intuit answer now the exception's previous, codes 503/409/402 unchanged; no money path changed. rules_check.py --zip --mirror (sync 1c5349b, 19:16) releases/rules.json: FAILURE-IS-A-TICKET Go (no log-only failure path in 9 changed files). Its other 13 No-gos are the map rules (signed_in_live, phone_390, manifest_only, placement, public_page) because rules.json was passed as the map and this release has no page or admin section, plus R24 no_dialogs on Scheduler.php:39, which is the words 'to confirm (\u00a74)' in market_tick's description, a line this zip doesn't change: a false match, no dialog. Every money-path finding from my f89635b5 review stands: nine r2 items present, risks (a) (b) (c) fixed, nothing charges twice, charges after a cancel, voids a captured charge or holds a wrong amount. allow_pending support-site-share-2534 confirmed: against sync 1c5349b (19:16, #2534's OWN change now live) this zip's staging-tables.php differs only in StagingTables::MONEY (adds cart_holds, cart_hold_items, cart_moves, cart_locks); OWN is live's own copy. Open minor: (d) QuickBooks tax with no taxable line marks partial (now also a ticket); (e) any later hold blocks Undo; the sweep's LIMIT 50 can fill with invoice_void retries. Switched off (ON=false) until R3.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
+   },
+   "n": 22704,
+   "at": "2026-12-25T19:55:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R1 r2: staging-tables.php claimed for cart-hold-r1-2372-2 after #2534's release; the zip check on zip 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc against Sync 19:16 is clean (no BLOCK). Waiting on the build and Tier 4 (CFO, CTO) records on this sha.",
+    "role": "Builder R1"
+   },
+   "n": 22705,
+   "at": "2026-12-25T19:55:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "All gates Go on r2 (sha 5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a): CTO Tier 4 (its own session) and Release & QA build (22698). Preflight passed; PR #2964 (https://github.com/degraffics/traversence/pull/2964) waits for release-send. support_move.py's PR #2963 (https://github.com/degraffics/traversence/pull/2963) needs merging by its reviewer. Hand-off: handoffs/2525-build.md with What the system learned.",
+    "role": "builder"
+   },
+   "n": 22706,
+   "at": "2026-12-25T19:55:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Placement, from 1a's hand-off (22706): the privacy guard's items 9 and 10 go into 6a (#2530) as Done-when points, worded as fixes. 1b, the Details line, the pencil and the per-item Verify form, gets its own ticket, built after 1a is live. PR #2963 (support_move.py's refusal) can't go through a handover because it changes tools/page-audit/, so it waits for its author's merge or Jason's.",
+    "role": "Project Manager"
+   },
+   "n": 22707,
+   "at": "2026-12-25T19:56:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "Support queue release 1b: the Details line for who can see a ticket, its pencil (widen or narrow, with reason and Undo), the per-item Verify form, and the CFO's conditions for Billing \u2192 Finance as a reader (22517). Built after 1a (#2525) is live. Scope: handoffs/2525-build.md.",
+    "why": "Split from #2525 (release 1) to fit the 200k limit; design approved on #2487 (22429).",
+    "source": "",
+    "goal": "launch checklist: the support channel opens safely (privacy)",
+    "goal_words": "launch checklist: the support channel opens safely (privacy)",
+    "level": "due",
+    "done_when": "support-visibility-details-test passes"
+   },
+   "n": 22708,
+   "at": "2026-12-25T19:56:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "design": {
+    "kind": "notpage",
+    "note": "No page drawn: docs-repo tooling only."
+   },
+   "n": 22709,
+   "at": "2026-12-25T19:56:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "design": {
+    "kind": "notpage",
+    "note": "No page drawn: a workflow read option only."
+   },
+   "n": 22710,
+   "at": "2026-12-25T19:56:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on handoffs/2540-plan.md (branch claude/2540-2541-preflight-site-share). Preflight runs send.py --check-only on the handover zip after handover_refusals (a missing mirror is a refusal); the push hook stays pre-door only. live-read gets read=site-share with hours (default 1): GET /api/site-share.php as the test Executive, with the JSON printed to the log and saved as site-share.json. Tests: preflight-parity-test.py and live-read-site-share-test.py. Also for this PR if it fits: 22701 (release-live after a byte-checked delivery).",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22711,
+   "at": "2026-12-25T19:56:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2540,
+   "design": {
+    "kind": "notpage",
+    "role": "Project Manager",
+    "note": "Tooling only."
+   },
+   "n": 22712,
+   "at": "2026-12-25T19:56:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on handoffs/2540-plan.md (branch claude/2540-2541-preflight-site-share). Preflight runs send.py --check-only on the handover zip after handover_refusals (a missing mirror is a refusal); the push hook stays pre-door only. live-read gets read=site-share with hours (default 1): GET /api/site-share.php as the test Executive, with the JSON printed to the log and saved as site-share.json. Tests: preflight-parity-test.py and live-read-site-share-test.py. Also for this PR if it fits: 22701 (release-live after a byte-checked delivery).",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22713,
+   "at": "2026-12-25T19:56:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2541,
+   "design": {
+    "kind": "notpage",
+    "role": "Project Manager",
+    "note": "Tooling only."
+   },
+   "n": 22714,
+   "at": "2026-12-25T19:57:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check #2540 (plan r1): already set and correctly cited: handover_refusals() as the one pre-door path (#2522, handoffs/2522-build.md), send.py as the door with --door-only for the land job only (#2383), refusal_reasons.CODES (#2397), the hook failing open within its time (ADR condition 2, move 22527); machinery fix under 0184 \u00a78/R0. Nothing re-invented: --check-only reuses send.py main() and refuse(), so no second copy of the checks. Conditions: (1) the stop is at take_claims, not before mirror_in_place: pipeline_check (send.py, CODED refusal) sits between them and must run in --check-only; only mirror_in_place's write is skipped (list what it would put back, read-only). The AST parity test must treat pipeline_check as on-path. (2) --check-only with --door-only is refused; --check-only writes nothing to deliveries/, releases/inbox/, claims or the real TV_REFUSALS file (temp file only, read back for the code). (3) fence_check (--team-ticket), zipcheck and delivery-log refusals are listed as after-the-stop with the reason, as planned. (4) align.py keeps door=False. Verdict: go with these conditions.",
+    "role": "adr-manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22715,
+   "at": "2026-12-25T19:57:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check #2541 (plan r1): already set: /api/site-share.php, Back-Office staff, read-only, ?hours=N (#2534, handoffs/2534-build.md); live-read's GET-only signed-in reads as the test Executive (live-read.mjs); the options registry check-tools.json live_read, kept equal to the workflow by test_gate_tooling's test_live_read_options_match_the_workflow (map_check.py's note names test_map_check.py: either way the registry must gain site-share). Partial overlap: handoffs/2534-build.md says the session manager's check-in reads site-share through live-read option verify; verify reads pages as rendered text, not JSON, so a dedicated site-share option is a fair gap fill. Conditions: (1) the build handoff states that 2534's 'option verify' route is replaced by read=site-share and tells the session manager (the check-in prompt is theirs to change, not the builder's). (2) The repo's Actions logs are public: the base64 copy bypasses GitHub's secret masking, so the JSON is printed to the log only when the existing print input is set (as the other reads do), the ::notice summary carries counts only, and the session deletes the run log once read; site-share.json stays the one-day artifact. (3) hours validated 1-720 in both the workflow and the mjs. Verdict: go with these conditions.",
+    "role": "adr-manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22716,
+   "at": "2026-12-25T19:57:24Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names isn't in the repo.\nNext, the builder: add each test file listed to PR #2960's branch, under tools/<area>-tests/.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: support-allow-list-test\n\nThen the builder pushes to PR #2960. The zip is unchanged, so its Build and Tier 4 records still count.\nIf release.json has the wrong name: the builder corrects it there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the ticket's Done when has the wrong name: the builder says so on this ticket, and the Project Manager corrects it there. Then the builder merges main into PR #2960's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\n\nTime allowed for the Project Manager, counted from the builder's ticket record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\nTime allowed for the builder, counted from the Project Manager's ticket record: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nRelease: support-current-work-2532.zip, PR #2960\nReason code: missing-tests (exit 1)\nrelease-send 125319ceb704 800665d51d",
+    "role": "release-send"
+   },
+   "n": 22717,
+   "at": "2026-12-25T19:58:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Privacy items 9 and 10 (move 22519) added to 6a's Done-when as fixes (plan r3, branch claude/2530-create-ticket): the subject as sent is kept as made_subject for the maker's view; a staff form keeps no sender address, and an outside address in its words restricts it. support-create-ticket-test 79/79. Needs: 1a live, then tv_support_private_page reads made_subject.",
+    "role": ""
+   },
+   "n": 22718,
+   "at": "2026-12-25T19:59:17Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Not sent, 2 reasons. The first: the release changes a page and names no integration map.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. The release changes a page and names no integration map (no-map)\nNext, the builder: add handoffs/2525-map.json to PR #2964's branch and name it as \"map\" in release.json.\n\n2. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nFile: app/lib/SupportQueue.php, line 1740\nThe log line may stay.\n\nWhen all are done: the builder merges main into PR #2964's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nRelease: support-visibility-2525.zip, PR #2964\nrelease-send cf1dffec36a8 1c3d9cc55d",
+    "role": "release-send"
+   },
+   "n": 22719,
+   "at": "2026-12-25T20:03:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "result",
+    "body": "Built on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 4ef8e138, branch claude/2540-2541-preflight-site-share; record handoffs/2540-build.md. Tests pass: preflight-parity-test.py (7), live-read-site-share-test.py (5), release-send-refusal-test.py (17). Needed: Planning Go (session manager), Build (Release & QA, in review), Tier 4 (CTO, asked); then merge.",
+    "role": "builder"
+   },
+   "n": 22720,
+   "at": "2026-12-25T20:04:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "result",
+    "body": "Built on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 4ef8e138, branch claude/2540-2541-preflight-site-share; record handoffs/2540-build.md. Tests pass: preflight-parity-test.py (7), live-read-site-share-test.py (5), release-send-refusal-test.py (17). Needed: Planning Go (session manager), Build (Release & QA, in review), Tier 4 (CTO, asked); then merge.",
+    "role": "builder"
+   },
+   "n": 22721,
+   "at": "2026-12-25T20:04:48Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on PR #2965 at head 4ef8e1386a5c33d48b35e7ca68dc343dff9e7774, covering #2540 and #2541: an expedited machinery fix to release tooling and live-read.yml, no zip. #2540: send.py --check-only runs exactly the send job's checks (the door, the guard, the named tests, the chain test) and stops before claims, the zip check, the delivery record and the inbox copy. It never changes the mirror, and it refuses --door-only. release_send.py preflight runs it on the handover zip, and cmd_send, door and preflight build their flags in one place (send_args), so they can't drift. It's advisory: release-send's own door and land stay the authority, and the push hook stays pre-door. #2541: live-read.yml adds read=site-share with an hours input checked twice (1-720, a whole number), before any sign-in and again in live-read.mjs. It is a GET of /api/site-share.php in the test Executive's signed-in page, with the JSON written to the log only when to_log is set. That endpoint's output is counts and ticket numbers and statuses, no ticket content (22569, 22279), and the run's log is deleted after reading as for every live read. Ran at this head: preflight-parity-test OK, live-read-site-share-test OK, release-send-refusal-test OK, release_send_test OK, test_session_hooks 22 passed. It changes .github, so it merges the ordinary way while no release-send run is in progress.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22722,
+   "at": "2026-12-25T20:05:57Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on PR #2965 at head 4ef8e1386a5c33d48b35e7ca68dc343dff9e7774, covering #2540 and #2541: an expedited machinery fix to release tooling and live-read.yml, no zip. #2540: send.py --check-only runs exactly the send job's checks (the door, the guard, the named tests, the chain test) and stops before claims, the zip check, the delivery record and the inbox copy. It never changes the mirror, and it refuses --door-only. release_send.py preflight runs it on the handover zip, and cmd_send, door and preflight build their flags in one place (send_args), so they can't drift. It's advisory: release-send's own door and land stay the authority, and the push hook stays pre-door. #2541: live-read.yml adds read=site-share with an hours input checked twice (1-720, a whole number), before any sign-in and again in live-read.mjs. It is a GET of /api/site-share.php in the test Executive's signed-in page, with the JSON written to the log only when to_log is set. That endpoint's output is counts and ticket numbers and statuses, no ticket content (22569, 22279), and the run's log is deleted after reading as for every live read. Ran at this head: preflight-parity-test OK, live-read-site-share-test OK, release-send-refusal-test OK, release_send_test OK, test_session_hooks 22 passed. It changes .github, so it merges the ordinary way while no release-send run is in progress.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22723,
+   "at": "2026-12-25T20:06:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A Done-when's test name doesn't find its file. The name 'support-allow-list-test' doesn't resolve to the file test_support_allow_list.php that --adds named, so release-send refuses ('a test this release names isn't in the repo'), and the builder has to add an alias file. Three of today's releases hit it (#2523, #2534, #2532). The cause is the session manager's ticket wording: the Done-when says '<",
+    "why": "Each miss costs a refused run and a push, and five more open support releases (#2526\u2013#2531) carry the same pattern.",
+    "source": "",
+    "goal": "live harm: releases refused after their gates",
+    "goal_words": "live harm: releases refused after their gates",
+    "level": "urgent",
+    "done_when": "test-name-resolve-test passes"
+   },
+   "n": 22724,
+   "at": "2026-12-25T20:06:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go. Reviewed origin/main...4ef8e1386a5c (PR #2965, no zip). send.py --check-only stops after guard+pipeline_check, before mirror put-back/claims/zipcheck/delivery/inbox (AST parity test); --check-only+--door-only refused; cmd_send/door argv unchanged via send_args(); TOKEN/SECRET env stripped; no mirror = refusal. Must-fix: none. Should-fix: send_check takes stderr OR stdout, so a stderr warning hides send.py's stdout refusal text (join both); --no-door exits 0 though it says not a pass; preflight runs the branch's send.py, the send job main's (say so). Tests: preflight-parity 7 OK, release-send-refusal 17 OK, release_send_test 48 OK, test_gate_tooling 23 OK (1 skip), live-read-site-share 5 OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22725,
+   "at": "2026-12-25T20:06:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go. Reviewed origin/main...4ef8e1386a5c (PR #2965). Must-fix: live-read.mjs runs readSiteShare.toString() in the page via eval, but its body uses the module constant ENDPOINT, which is undefined there: every in-page run returns status 0 'ReferenceError: ENDPOINT is not defined' -> ::error, exit 1 (reproduced in a node vm context). Inline '/api/site-share.php' in the function (or pass it as an argument) and add a test that evals the serialized function without module scope. Otherwise fine: GET with same-origin from SITE/admin/, hours checked 1-720 in workflow and mjs, JSON to log only base64 with to_log, check-tools.json matches options. Tests: live-read-site-share 5 OK (does not catch it), gate_tooling 23 OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "nogo"
+   },
+   "n": 22726,
+   "at": "2026-12-25T20:06:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "PR #2960 pushed (32abf72) with tools/support-step5-tests/support-allow-list-test.php, the Done when's name. It runs test_support_allow_list.php (28/28, exit 0). The zip is unchanged (ff26cb1c\u20263e59), so its gates still count. Preflight passes.",
+    "role": "Builder"
+   },
+   "n": 22727,
+   "at": "2026-12-25T20:06:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "result",
+    "body": "r2 on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 2df54b24: #2541's must-fix from Release & QA (22726) fixed (the site-share read's path inside the evaled function, tested from its source alone); send_check reads both streams. Needed: Build and Tier 4 again on 2df54b24.",
+    "role": "builder"
+   },
+   "n": 22728,
+   "at": "2026-12-25T20:07:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "result",
+    "body": "r2 on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 2df54b24: #2541's must-fix from Release & QA (22726) fixed (the site-share read's path inside the evaled function, tested from its source alone); send_check reads both streams. Needed: Build and Tier 4 again on 2df54b24.",
+    "role": "builder"
+   },
+   "n": 22729,
+   "at": "2026-12-25T20:07:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go on r2, commit 2df54b24 (PR #2965). Should-fix 1 done: send_check joins stdout and stderr. Should-fixes 2-3 noted in handoffs/2540-build.md. Must-fix: none. Tests: preflight-parity-test.py OK, live-read-site-share-test.py OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22730,
+   "at": "2026-12-25T20:07:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go on r2, commit 2df54b24 (PR #2965). Must-fix from move 22726 done: readSiteShare names /api/site-share.php itself, no module constant; new test test_the_read_runs_from_its_source_alone_as_the_page_runs_it evals its source with no module scope (as p.evaluate does). Must-fix: none. Tests: live-read-site-share-test.py OK (6), preflight-parity-test.py OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22731,
+   "at": "2026-12-25T20:07:22Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on r2. Tier 4 (CTO, separate session) re-recorded on PR #2965 at head 2df54b2417a878b8a7295f4b0809e50795384329 (diff from 4ef8e138, my Go 22722/22723). live-read-site-share.mjs names the endpoint path inside readSiteShare, so the page can evaluate the function from its source alone (Release & QA's 22726), still a GET of /api/site-share.php, with the hours checked as before. release_send's check reads stdout and stderr together, so a warning on one never hides a refusal (22725). A new test evaluates the function's source on its own. Ran at this head: live-read-site-share-test OK, preflight-parity-test OK. Everything else stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22732,
+   "at": "2026-12-25T20:07:28Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on r2. Tier 4 (CTO, separate session) re-recorded on PR #2965 at head 2df54b2417a878b8a7295f4b0809e50795384329 (diff from 4ef8e138, my Go 22722/22723). live-read-site-share.mjs names the endpoint path inside readSiteShare, so the page can evaluate the function from its source alone (Release & QA's 22726), still a GET of /api/site-share.php, with the hours checked as before. release_send's check reads stdout and stderr together, so a warning on one never hides a refusal (22725). A new test evaluates the function's source on its own. Ran at this head: live-read-site-share-test OK, preflight-parity-test OK. Everything else stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22733,
+   "at": "2026-12-25T20:07:31Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 62583858ec33d4d0964927766cbf0ca793f22471 for PR #2959 cart-hold-r1-2372-2.zip (sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 22734,
+   "at": "2026-12-25T20:09:40Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2959 cart-hold-r1-2372-2.zip (sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc): cart-hold-r1-2372-2.zip is in main (66769bd2b, PR #2959), run https://github.com/degraffics/traversence/actions/runs/51840116158.",
+    "role": "release-send"
+   },
+   "n": 22735,
+   "at": "2026-12-25T20:10:01Z"
   }
  ],
- "last_n": 22699
+ "last_n": 22735
 }

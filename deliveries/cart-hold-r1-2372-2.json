@@ -1,0 +1,42 @@
+{
+    "zip": "cart-hold-r1-2372-2.zip",
+    "built_on": "1c5349b Sync: 2026-12-25 19:16 UTC",
+    "recorded": "2026-12-25 20:09 UTC",
+    "note": "Door-only in release-send.yml (its named tests ran in the send job): #2372 R1 r2, the money core: one order held for its full amount (its tax worked out by QuickBooks on the server, each line keeping its own), captured once or voided; the nine fixes from the CFO's 22612, the CTO's 22614 and Release & QA's 22620. Switched off on live until R3 (CartHold::ON = false). test_cart_hold: 92 passed. built on Sync: 2026-12-25 19:16 UTC Sent through git (releases/inbox).",
+    "status": "live",
+    "live_in": "Release #863 (byte-checked by the site, sync d6190fa)",
+    "files": {
+        "app/lib/CartHold.php": {
+            "sha256": "81fce124bb264bf5c5526cc6e9bc420a66b277582ab82f81a1ca2d7762aacdbb",
+            "live": true
+        },
+        "app/lib/CartHoldGoCodes.php": {
+            "sha256": "1e0e3826f4b6dd4bfad17a22737251cd274f878e1202ef2db8959596a9b13dd1",
+            "live": true
+        },
+        "app/lib/CartMove.php": {
+            "sha256": "4621f6114cb3ca625f76610cdf4f46ddd20b46da225ae8f6f4544b3af027e0e0",
+            "live": true
+        },
+        "app/lib/QrIssue.php": {
+            "sha256": "60b83c3a3434162e32941cbd967242a18f9632d4327586b02eb826ed892cfef2",
+            "live": true
+        },
+        "app/lib/QuickBooksPay.php": {
+            "sha256": "642ffb46fbcf019f7f847547abbfc1c772e04cff479405999d9217b08c815dcb",
+            "live": true
+        },
+        "app/lib/Scheduler.php": {
+            "sha256": "073bfa429ef1c3c4ab3630b15b6273599d661f2a21e51cf23f6eaf60347a3e7a",
+            "live": true
+        },
+        "app/lib/staging-tables.php": {
+            "sha256": "602a73519a5ca3dfc9b4692547741bb8609ff69c1ac8ea0b25d4511212a9b3e0",
+            "live": true
+        },
+        "app/scripts/pay_wait_tick.php": {
+            "sha256": "3ab7c704d09dc2acb93cb2ca98e47aa780b343a1aa2b526c0b096c0265c2086d",
+            "live": true
+        }
+    }
+}
