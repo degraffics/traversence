@@ -5141,6 +5141,17 @@
    },
    "n": 22278,
    "at": "2026-12-25T12:26:41Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2487,
+   "record": {
+    "kind": "decision",
+    "body": "Tier IV design rule (CTO, separate session) on the Suggest a change to 0184 \u00a71, a ticket's visibility (PM move 22274). APPROVED, as a design rule.\n(1) The field: yes. Each support ticket carries a visibility value set by code alone, never typed: 'restricted' when the ticket involves a member (its source is a member, or it names a member account), else 'staff'. It is recomputed whenever source or category change, and a change only ever narrows on its own. Widening is a recorded set_field with its reason and Undo.\n(2) Who reads what: the role list lives in one place, the existing access rules (Access::can() with Permissions' saved rows and their defaults), as an action per category, so there is a single place to change it. A restricted ticket shows in full to: the roles holding its tasks, its owner, the Project Manager, the Founder, and the role named for its category in those rules. Every other staff login sees only its number, status and owner, with the agreed sentence. The privacy role proposes the per-category defaults in the Build; this Tier IV (CTO) approves them, and the CFO concurs for Billing. A later change is a cited Permissions change, never a code edit by itself.\nConditions: the same rule applies wherever ticket content appears, in the list, search, the related-tickets panel, dashboards and any export or log line. Restricted content never goes into a public record or repository. An agent's packet for a task on the ticket is a role working it, so it may read the ticket. Tests: a restricted ticket's content is refused to a staff login outside the list, in each of those places.",
+    "role": "cto"
+   },
+   "n": 22279,
+   "at": "2026-12-25T12:26:57Z"
   }
  ],
  "last_n": 22278
