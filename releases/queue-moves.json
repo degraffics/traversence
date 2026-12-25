@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r5: pass. Mockup r5 at a704288b0. My r4 suggestion on state 17 (21526) is taken: a builder can now tell a new failing check that is not shown from one that already fails on live, by running the test without the zip too, and the blank line above the push makes the last step easy to find.\nLooked at: state 17's two PNGs, and the text of every state against r4: only 17 changed. The record is 1,651 characters.\nMeasured again (Chromium): no sideways scroll in state 17 at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the other 21 states still have none. Lines 1 and 2 did not change.\nOne run line for each named test when several fail: right, and no new drawing is needed. Line 2 already says \"run each test listed (commands below)\", so one line only would fall short of it.\nNot checked: the real signed-in page; browsers other than Chromium; the two added commands (the brief says they were run and work); the forms words.md describes but doesn't draw (the test stopped first, \"and N more like these\", with other reasons), which I only read.\nSuggestions:\n1. The line above the commands says \"Give the test the layover folder, never the mirror itself\", and the last command gives it a copy of the mirror. When the two extra commands are there, it could read \"Give the test the folders made here, never the mirror itself\"."
-   },
-   "n": 21533,
-   "at": "2026-12-24T23:29:10Z"
-  },
-  {
    "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4641,7 +4629,20 @@
    },
    "n": 21932,
    "at": "2026-12-25T07:30:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA build review 3 of PR #2911 at head 2090302b606b6c775ca846de451bf42142cacbd8 (a separate subagent, not the builder; tools only, no zip): Go. No must-fix, no new should-fix.\nRAN on the difference from 9f7db0f5: test_land 40, release_send_test 48 and the other four tools/workflow-tests suites: all pass (site_setup_test item 4 not run: no site setup here).\nMUTATIONS: the four that survived in 21921 (both commit subjects, the retry flag, land()'s second rebuild refusal) are now caught. Of seven new ones on the changed lines, six are caught; the seventh (dropping 'not landed' from used) changes nothing, because a landed run never reads it.\nPROBES on scratch git repos: a zip whose retry is spent was not sent again in five runs, before and after the queue file's trim, and asked exactly one question, in each of three cases: refused twice, killed after the real put_outputs pushed, killed before it pushed. A question already in git's real history of the queue file is found after a trim and not asked again. An ordinary new commit is still sent.\nCLOSED from 21921: the false 'tried again after 6 hours' on a retry stopped for another reason, the repeated question, and the untested commit subjects. A push that amends or rebases the workflow's own commit still waits, as the CTO accepted (21920); the words now say a new commit on the branch.\nUNTESTED: real GitHub lag and merge answers, the workflow run live.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21933,
+   "at": "2026-12-25T07:30:31Z"
   }
  ],
- "last_n": 21932
+ "last_n": 21933
 }
