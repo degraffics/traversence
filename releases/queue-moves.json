@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-25 ~13:00 UTC: build #2481 now, as an exception to his hold on new work. A builder starts through the usual gates: Planning (ADR check), design (notpage unless something visible changes), build, Release & QA, the CTO's Tier 4 (security), then handover through release-send.",
-    "role": "Project Manager"
-   },
-   "n": 22287,
-   "at": "2026-12-25T13:12:12Z"
-  },
-  {
    "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4678,7 +4667,18 @@
    },
    "n": 22686,
    "at": "2026-12-25T19:36:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA's No-go (22686) fixed: (1) set_field: an agent still needs a cite for a tier (only a person on the page sets it with a reason; visibility keeps its reason rule), with a test check; (2) SupportQueue::viewer guards Access::who(); api.php, lost_calls, r5h and task_states read their Customer samples as the PM or as staff tickets. Every support-step5 test, paused and unpaused, gives the same counts on the mirror alone and with the zip. test_support_visibility.php 61/0. Zip r2 sha256 5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a on PR #2964 (https://github.com/degraffics/traversence/pull/2964), Sync 19:16 UTC; zip check clean. Needed: Release & QA's gate and the CTO's Tier 4 on r2.",
+    "role": "builder"
+   },
+   "n": 22687,
+   "at": "2026-12-25T19:46:47Z"
   }
  ],
- "last_n": 22686
+ "last_n": 22687
 }
