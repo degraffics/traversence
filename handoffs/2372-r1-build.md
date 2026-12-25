@@ -13,6 +13,16 @@ the interfaces below for R2 and R3.
   holders asked. #2415 release 2 (PR #2944) is merged.
 - Gates still to come: Release & QA's build gate, then Tier 4 from the CTO and the CFO, each on the zip's sha256.
 
+## Live (2026-12-25 20:12 UTC)
+- cart-hold-r1-2372-2 is live: PR #2959 merged (9f93b1d), zip sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc,
+  Sync 20:12 UTC; all 8 files byte-identical on the mirror. Gates: Release & QA build Go (move 22704), Tier 4 Go from the CFO and the CTO.
+  Switched off (CartHold::ON = false) until R3. R2 and R3a-1 rebase on this live copy.
+- Last change before live: every failure CartHold can't settle opens a ticket (CartHold::ticketEvent, SupportIntake::receive('system', …));
+  holdAnswer keeps Intuit's answer as the exception's previous. Ticket details carry order and charge ids only, never card data (the CFO).
+- Open, minor (Release & QA): an order taxed with no taxable line is captured as "partial"; any later hold, even a declined one, blocks
+  Undo; the sweep's 50 can fill with retries of an old invoice's void. Before ON (R3): the CTO's Dispatcher wake at window_until and the
+  backoff for both voids.
+
 ## Rework r2: built (Builder R1 r2, session_01CXLi5iyMburNTsZTP9xTEf; start move 22651)
 - Release `cart-hold-r1-2372-2` (releases/handover/cart-hold-r1-2372-2.zip and .json on PR #2959; the r1 pair removed). The same nine files.
   Built on Sync 19:01 UTC, and none of R1's files changed since 16:10.
