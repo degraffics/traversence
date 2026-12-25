@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2385,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed 4abec7b6c7d6fc9159e13c302406dbbe9e592d0c for PR #2882 support-live-rederive-2385.zip (sha256 43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 21325,
-   "at": "2026-12-24T20:44:49Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2385,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2882 support-live-rederive-2385.zip (sha256 43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d): support-live-rederive-2385.zip is in main (4abec7b6c, PR #2882), run https://github.com/degraffics/traversence/actions/runs/51662863086.",
     "role": "release-send"
@@ -4679,7 +4668,24 @@
    },
    "n": 21724,
    "at": "2026-12-25T03:27:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:faq",
+    "what": "FAQ entries don't show: the FAQ page's code skips a topic folder with no topic.md, and app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue have none on the live mirror, so every entry in them is hidden",
+    "why": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "Each FAQ folder with entries shows on faq.php; the cause is cited (a missing topic.md or a deliberate rule); a test fails when a folder with entries has no topic, or when its entries don't render",
+    "type": "issue",
+    "words": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
+    "refs": []
+   },
+   "n": 21725,
+   "at": "2026-12-25T03:27:55Z"
   }
  ],
- "last_n": 21724
+ "last_n": 21725
 }
