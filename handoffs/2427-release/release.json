@@ -1,0 +1,51 @@
+{
+ "ticket": 2427,
+ "title": "An open support ticket's tier follows its real condition: what the old clock rule raised is taken back, and a task asking the wrong role is withdrawn",
+ "why": "Queue move 21709 (machinery; support ticket TRV-20261225-00018) and part 3 of TRV-20261219-00001 (move 21700): decisions/0184 §2 says time alone never changes a tier, but nothing took back what the old clock rule had raised. Tickets 00003 to 00008 read Tier V only because time passed (read on live 2026-12-25), so they waited on Jason.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md"
+ ],
+ "changes": [
+  {
+   "what": "Replays an open ticket's thread and takes back only the tiers the old clock rule raised; a tier a person set, or an Escalate raised, stays. One line by the system says why and how to set another",
+   "where": "SupportQueue::clockRaises, tierSetOf, trueTier"
+  },
+  {
+   "what": "An unfinished 'Answer the escalation' task made for a tier another role answers, and the tasks resolving it, are withdrawn through the one applier with their Undo, their alarms cleared; all in one transaction with the tier",
+   "where": "SupportQueue::wrongTierTasks, trueTier"
+  },
+  {
+   "what": "Runs first when a ticket's status is derived, and on Pending tickets at each clock run",
+   "where": "SupportQueue::derive, deriveAll"
+  },
+  {
+   "what": "An escalation the clock made is held once a person has raised the ticket's tier since, until the new role answers",
+   "where": "SupportQueue::timeOnly"
+  },
+  {
+   "what": "FAQ: the site takes back a tier an older rule raised (R16)",
+   "where": "app/ui/faq/180-work-queue/0020"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/tier_true.php",
+  "tools/support-step5-tests/r5t.php",
+  "tools/support-step5-tests/task_states.php",
+  "tools/support-step5-tests/live_rederive.php",
+  "tools/support-step5-tests/next_step.php",
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/lost_calls.php",
+  "tools/support-step5-tests/r5.php"
+ ],
+ "map": "handoffs/2427-map.json",
+ "evidence": "Built on the live mirror main 5fead11 (Sync 2026-12-24 22:51 UTC). tier_true.php 90/0 on MariaDB; six deliberate breakages of the code (the clock raising the tier again among them) each make it fail, and so does the first build, whose three faults the CTO found (move 21770), and the third, whose Undo fault the CTO and Release & QA found (moves 21787, 21790). The area's other PHP tests, each on its own copy and database, give the same results on the live code and with this release; on a copy that holds live's app/data/support-paused.json, r5t and lost_calls fail and task_states skips, on the live code too, and all three pass without it (tier_true.php passes either way); api, b1_actions, b2_verify, done_when_whole and engine didn't run to the end in the builder's setup, on either; Release & QA ran the area again on an earlier build (move 21774). Reviewed by reading, not by a test: a rollback on a real deadlock.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/tier_true.php",
+   "what": "Code sets each open ticket's tier from its real condition, never from time passing, with a thread line naming who set it and why; a clock escalation never raises the tier"
+  }
+ ],
+ "high_risk": "data (0180 territory 2): replays open tickets' tiers",
+ "data_reason": "Live code (SupportQueue::trueTier), not a migration, changes these rows, on open support tickets only (not Resolved, Closed or merged): support_tickets.tier, only where the thread proves the old clock rule raised it; support_tasks, setting to Withdrawn the 'Answer the escalation' tasks that ask the wrong role and the tasks resolving them, only when they are No-go, or Queued with no call or a lost one (never a Running one, one just sent, or one a person's Undo brought back); one added support_thread line for each change; and it clears those tasks' control_alarms. A ticket's status can then follow by the queue's existing rules. Expected on live from the read of 2026-12-25: TRV-20261218-00003 and TRV-20261218-00008, Tier V to I, with their wrong-role tasks; tickets 00004 to 00007 and TRV-20261219-00001 keep the tiers the Project Manager set (support moves 327 to 331), but such tasks made for Tier V on them can be withdrawn. Any other open ticket with the same history is treated the same. Kept in the same transaction as each change, so neither exists without the other: the old and new tier in the tier line's undo_data (and in its words and evidence); each withdrawn task's old status, done time, call and next step in its thread line's undo_data. No separate database backup is taken. Put back: one Undo on the line, for a task by anyone who can act on the ticket, for a tier by the Project Manager or the Founder only. An undone line stands: this code never makes that change again. An Undo is refused when the value has changed since. A cleared alarm isn't raised again by an Undo."
+}
