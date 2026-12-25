@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T10:51:57.172Z",
+ "at": "2026-12-25T10:53:29.025Z",
  "open": [
   {
    "key": "job:staging_night_tick",
@@ -40,7 +40,7 @@
    "process": "wk:w0-indexer",
    "title": "W0 Indexer has gone quiet",
    "reading": "last check-in Dec 17 22:41 UTC",
-   "means": "It hasn't checked in for 9368 minutes while it's switched on: no addresses are being logged.",
+   "means": "It hasn't checked in for 10808 minutes while it's switched on: no addresses are being logged.",
    "since": "2026-12-17T23:15:48+00:00",
    "tripped": "2026-12-18T00:30:47+00:00",
    "stopped": "W0 (its tasks wait with it)"
@@ -60,8 +60,8 @@
    "key": "pf:rw:beat",
    "level": "trip",
    "process": "wk:w0-indexer",
-   "title": "W0 Indexer is running on Railway and checking in (asleep while W0 is off): Last check-in 6 days ago (version 1.1.1, batch 125, gap 30 s).",
-   "reading": "Last check-in 6 days ago (version 1.1.1, batch 125, gap 30 s). Over 5 minutes: is the service running? The frontier: 109,840 addresses, 5,238 sites, 131.2 MB; 0 new today.",
+   "title": "W0 Indexer is running on Railway and checking in (asleep while W0 is off): Last check-in 8 days ago (version 1.1.1, batch 125, gap 30 s).",
+   "reading": "Last check-in 8 days ago (version 1.1.1, batch 125, gap 30 s). Over 5 minutes: is the service running? The frontier: 109,840 addresses, 5,238 sites, 131.2 MB; 0 new today.",
    "means": "A worker on Railway isn't ready: its work waits.",
    "since": "2026-12-18T10:00:37+00:00",
    "tripped": "2026-12-18T11:00:04+00:00",
@@ -82,8 +82,8 @@
    "key": "pf:site:sched",
    "level": "trip",
    "process": "site:sched",
-   "title": "The scheduler: every automatic job is set up in cPanel: 51 of 56 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_ti",
-   "reading": "51 of 56 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_tick, earned_storage_tick, guide_ondemand_tick, journeys_tick, landmark_photos_tick, like_watch_tick, guest_tick,",
+   "title": "The scheduler: every automatic job is set up in cPanel: 52 of 57 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_ti",
+   "reading": "52 of 57 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_tick, earned_storage_tick, guide_ondemand_tick, journeys_tick, landmark_photos_tick, like_watch_tick, guest_tick,",
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:21+00:00",
    "tripped": "2026-12-13T09:15:21+00:00",
@@ -137,21 +137,10 @@
    "key": "ops:cap:google",
    "level": "warning",
    "process": "svc:google",
-   "title": "Google Cloud at 67%: 672 of 1,000 checks",
-   "reading": "67%",
-   "means": "Google Places check: 672 of 1,000 checks (67%).",
+   "title": "Google Cloud at 70%: 701 of 1,000 checks",
+   "reading": "70%",
+   "means": "Google Places check: 701 of 1,000 checks (70%).",
    "since": "2026-12-18T11:46:14+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "w3:offregion",
-   "level": "warning",
-   "process": "wf:W3",
-   "title": "77 sources are read regularly outside our region (ebi.ac.uk, va.gov, jcis.jp and more)",
-   "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
-   "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
-   "since": "2026-11-18T20:05:05+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -161,7 +150,7 @@
    "process": "job:scheduler_call",
    "title": "The one scheduler call had drifted from every minute",
    "reading": "",
-   "means": "Its cron line was */19 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
+   "means": "Its cron line was */23 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
    "since": "2026-12-18T19:26:42+00:00",
    "tripped": null,
    "stopped": ""
@@ -178,24 +167,24 @@
    "stopped": ""
   },
   {
-   "key": "dispatch:staging_night_tick",
+   "key": "ep:crawl/identity:count",
    "level": "warning",
-   "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass set aside by the scheduler (12 failures in a row)",
-   "reading": "crash",
-   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code -1.",
-   "since": "2026-12-14T09:38:01+00:00",
+   "process": "wf:W2",
+   "title": "/api/crawl/identity: received 2, accounted for 1",
+   "reading": "received 2, counted 1",
+   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-25T07:51:02+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "ep:crawl/identity:count",
+   "key": "w3:offregion",
    "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/identity: received 4, accounted for 1",
-   "reading": "received 4, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 3 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-24T09:21:00+00:00",
+   "process": "wf:W3",
+   "title": "77 sources are read regularly outside our region (ebi.ac.uk, va.gov, jcis.jp and more)",
+   "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
+   "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
+   "since": "2026-11-18T20:05:05+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -233,11 +222,22 @@
    "stopped": ""
   },
   {
+   "key": "dispatch:staging_night_tick",
+   "level": "warning",
+   "process": "job:staging_night_tick",
+   "title": "Staging: the nightly full pass set aside by the scheduler (13 failures in a row)",
+   "reading": "crash",
+   "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code -1.",
+   "since": "2026-12-14T09:38:01+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "pf:svc:supabase",
    "level": "warning",
    "process": "svc:supabase",
-   "title": "Supabase: Awake, 1167 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 720.3 h (about 2 an hour, done in",
-   "reading": "Awake, 1167 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 720.3 h (about 2 an hour, done in about 236 days). Without our key it refuses (locked down).",
+   "title": "Supabase: Awake, 891 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 744.3 h (about 2 an hour, done in ",
+   "reading": "Awake, 891 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 744.3 h (about 2 an hour, done in about 244 days). Without our key it refuses (locked down).",
    "means": "What needs this company waits; everything else runs.",
    "since": "2026-12-03T17:30:16+00:00",
    "tripped": null,
@@ -247,8 +247,8 @@
    "key": "pf:site:jobs",
    "level": "warning",
    "process": "site:jobs",
-   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The Work queue's drain (4), Pre-flight (3).",
-   "reading": "Stopped in the last day: The Work queue's drain (4), Pre-flight (3).",
+   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The Work queue's drain (4), The Team's runner (1), Pre-flight (5).",
+   "reading": "Stopped in the last day: The Work queue's drain (4), The Team's runner (1), Pre-flight (5).",
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:22+00:00",
    "tripped": null,
@@ -258,7 +258,7 @@
    "key": "dispatch:staging_push_tick",
    "level": "warning",
    "process": "job:staging_push_tick",
-   "title": "Staging: live's changes pushed set aside by the scheduler (45 overruns in a row)",
+   "title": "Staging: live's changes pushed set aside by the scheduler (49 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T10:00:02+00:00",
@@ -269,10 +269,21 @@
    "key": "dispatch:queue_drain_tick",
    "level": "warning",
    "process": "job:queue_drain_tick",
-   "title": "The Work queue's drain set aside by the scheduler (31 overruns in a row)",
+   "title": "The Work queue's drain set aside by the scheduler (35 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-17T23:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 260 (task #192)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261218-00002",
+   "means": "support move 260 (task #192): refused: task #192 is Done on call (none), not waiting for call st-192-261224145343 to start",
+   "since": "2026-12-24T14:55:49+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -338,28 +349,6 @@
    "title": "A support task is stuck",
    "reading": "TRV-20261218-00011",
    "means": "Task #81 on TRV-20261218-00011 stopped and neither the Project Manager nor the CEO resolved it: No-go: the release job could not build it: the answer has no FILE or RELEASE blocks (its ticket event failed too: The intake door has no map for \"system\".) · Next: its next owner rules on it · waiting",
-   "since": "2026-12-23T12:45:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "support:task:92",
-   "level": "warning",
-   "process": "support queue",
-   "title": "A support task is stuck",
-   "reading": "TRV-20261218-00003",
-   "means": "Task #92 on TRV-20261218-00003 stopped and neither the Project Manager nor the CEO resolved it: No-go: st-92-261223032505 could not do it: The ticket's open question and thread live on the live site, not in this repo; I cannot read what to decide. Needs the thread text passed in or live-read acc",
-   "since": "2026-12-23T12:45:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "support:task:100",
-   "level": "warning",
-   "process": "support queue",
-   "title": "A support task is stuck",
-   "reading": "TRV-20261219-00005",
-   "means": "Task #100 on TRV-20261219-00005 stopped and neither the Project Manager nor the CEO resolved it: No-go: st-100-261223032508 could not do it: The ticket's open question and thread live on the site's support queue, not in this repo (searched handoffs, releases, decisions); needs the thread text pas",
    "since": "2026-12-23T12:45:03+00:00",
    "tripped": null,
    "stopped": ""
@@ -466,19 +455,19 @@
  ],
  "summary": [
   "The whole system, the last 24 hours: uptime 92.3%.",
-  "1 trip raised; 68 alarms open now.",
+  "2 trips raised; 67 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
   "Nearest a cap: Claude (AI) at 100%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-24T10:50:02+00:00",
+   "at": "2026-12-25T10:50:02+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-23T22:45:55+00:00",
+   "at": "2026-12-25T09:30:34+00:00",
    "found": 0
   },
   {
