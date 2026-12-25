@@ -263,11 +263,11 @@ refused with a thread line. A No-go or a timeout retries once at most, then stop
 Task states: Queued (with its reason), Running (only once the run's start is confirmed), Done, No-go, Withdrawn. The clock raises
 priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 note above where they differ.
 
-**Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976 and 22000; the ADR manager, moves
+**Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976, 22000 and 22045; the ADR manager, moves
 21881, 21898, 21935, 21975, 22011 and 22041; the releases, moves 21970 and 22013; the text above is kept):** a wait on Jason is a wait on a named person, and the queue's turn passes on. It carries out the
 rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswered: "Pending · Requester reply (Jason); never auto-approved").
 1. *The status.* Pending has a fifth kind, *Requester reply (Jason)*, set and ended only by code. It is set when every unfinished task on the ticket is
-   a Decision Brief to him, or when a Tier V question's brief was sent and nothing else is unfinished. A brief is the CEO's stopped task whose next step
+   a Decision Brief to him, or when a Tier V question's brief was sent and nothing but such briefs is unfinished (move 22045). A brief is the CEO's stopped task whose next step
    asks Jason (the Founder) exactly one question.
 2. *What it changes above.* §2's table: Escalated may also go Pending, for this wait only, and returns to Escalated. §1's note of 2026-12-25 on #2426,
    item 2 ("Escalated keeps it, Tier V included"): an Escalated ticket keeps the turn except while it waits only for him.
