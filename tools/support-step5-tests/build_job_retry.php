@@ -2,9 +2,10 @@
 // #2523 (Jason, 2026-12-25, "option 2 now"): a support build job (call rel-st…, SupportRun::toBuildJob) with no usable answer is re-sent once by code,
 // with a new call; the second failure stops the task with its one question and opens ONE machinery ticket for it (SupportIntake 'system',
 // build-job-st<task>); a repeat opens no second. While its batch is out and young, the clock's time allowed is held (SupportQueue::working, the 0184
-// §2 note of #2385). ReleaseJob: a superseded call's answer is never sent; a refusal of a rel-st call opens no per-call ticket; a test may be named the
-// repo's way (ticket 6's answer, refused twice for its name). Real SupportQueue, SupportRun, SupportIntake and ReleaseJob on MariaDB; BatchRun is a
-// stand-in (it records the submit and writes the ledger row the real one writes), so nothing reaches Anthropic or GitHub. Works on a temp copy.
+// §2 note of #2385) until the Batch service's own 24 hours: nothing is re-sent on a timer of ours (Jason, 2026-12-25: "response should trigger action").
+// The service's end (errored, expired, canceled, blank) is told to the task at once by BatchRun::finish; a refusal of a rel-st call by ReleaseJob opens
+// no per-call ticket. Real SupportQueue, SupportRun, SupportIntake and ReleaseJob on MariaDB; BatchRun is a stand-in in the main run (it records the
+// submit and writes the ledger row the real one writes), and the real one in a child run with its HTTP and git seams: nothing reaches Anthropic or GitHub.
 //   MYSQL_TEST_DSN=… php build_job_retry.php <site root>/app
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -66,19 +67,15 @@ $pdo->exec("UPDATE ai_batches SET done_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1
 $r = $R::lostBuilds($pdo); $s = $st();
 $ok('2. one that ended 11 minutes ago with its task still Running came back with no release: re-sent the same way', $r === 1 && $s['status'] === 'Running' && (int) $s['tries'] === 1 && $s['call_id'] !== $c2 && count(BatchRun::$sent) === 1 && $lines('No-go: build job ' . $c2 . '%ended with no release%') === 1, [$r, $s]);
 
-// 3. still out
-$pdo->exec("UPDATE support_tasks SET tries = 0 WHERE id = $tid"); $c3 = $put(60, 'sent');
-$ok('3. still out at 60 minutes: left alone, and the clock holds the ticket', $R::lostBuilds($pdo) === 0 && $S::working($pdo, $S::ticket($pdo, $id)) === 'a build job is running');
-$c3 = $put(241, 'sent'); BatchRun::$sent = [];
-$ok('3. at 241 minutes the clock no longer holds it for the job', $S::working($pdo, $S::ticket($pdo, $id)) !== 'a build job is running');
-$r = $R::lostBuilds($pdo); $s = $st();
-$ok('3. and it is timed out and re-sent once', $r === 1 && $s['status'] === 'Running' && (int) $s['tries'] === 1 && $s['call_id'] !== $c3 && count(BatchRun::$sent) === 1 && $lines('No-go: timed out: build job ' . $c3 . '%240 minutes%') === 1, [$r, $s]);
-
-// 7. the old call's answer, ending late, is superseded: nothing saved
+// 3. still out at the Batch service: never re-sent on time; held until the service's own 24 hours
+$pdo->exec("UPDATE support_tasks SET tries = 0 WHERE id = $tid"); $c3 = $put(300, 'sent'); BatchRun::$sent = [];
+$ok('3. still in progress at 300 minutes: not re-sent (no 3-hour give-up), and the clock holds the ticket', $R::lostBuilds($pdo) === 0 && BatchRun::$sent === [] && $st()['call_id'] === $c3 && $S::working($pdo, $S::ticket($pdo, $id)) === 'a build job is running');
+$c3 = $put(1501, 'sent');
+$ok('3. past the service\'s 24 hours with its row still out (the site failed to read it; BatchRun alarms): the clock stops holding, and still nothing is re-sent', $S::working($pdo, $S::ticket($pdo, $id)) !== 'a build job is running' && $R::lostBuilds($pdo) === 0 && BatchRun::$sent === []);
+$ok('3. the thread has the one line while it runs: "running at the Batch service since"', $lines('Building by the site\'s release job:%running at the Batch service since % UTC%') >= 1);
+$pdo->prepare("UPDATE ai_batches SET status = 'failed', error = 'HTTP 500: overloaded', done_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 MINUTE) WHERE jobs_path = ?")->execute(['site:build-' . $c3]);
+$R::lostBuilds($pdo);
 $saved = []; ReleaseJob::$save = function (string $p, string $b) use (&$saved) { $saved[] = $p; return ['ok' => true]; };
-$good = "FILE app/lib/Sample.php\n```php\n<?php // sample\n```\n\nFILE tools/sample-tests/sample-check.php\n```php\n<?php echo 'ok';\n```\n\nRELEASE release.json\n```json\n" . json_encode(['ticket' => 2266, 'title' => 't', 'why' => 'w', 'scope' => ['app/lib/Sample.php'], 'tests' => ['tools/sample-tests/sample-check.php'], 'evidence' => 'e']) . "\n```\n";
-$line = ReleaseJob::send($pdo, 2266, $c3, $good);
-$ok('7. an answer to a superseded call saves nothing and is said as superseded', $saved === [] && strpos($line, 'superseded') !== false && $st()['call_id'] !== $c3, [$line, $saved]);
 
 // 4. the second failure: stopped, one question, one machinery ticket, one line
 $c4 = $st()['call_id']; BatchRun::$sent = [];
@@ -106,16 +103,14 @@ $pdo->exec("UPDATE support_tasks SET status = 'Queued', tries = 0, call_id = '' 
 $r = $R::onTask($pdo, $tid); BatchRun::$refuse = '';
 $ok('6. a submit that fails goes the same way: tried once more at once (two submits), then stopped, and the open machinery ticket is found, none new', count(BatchRun::$sent) === 2 && $st()['status'] === 'No-go' && $mach() === 1 && $lines('No-go: the build job rel-st' . $tid . '-% was not sent (Claude said: HTTP 400%') === 2, [$r, $st(), BatchRun::$sent]);
 
-// 8. ticket 6's answer passes the door; the path rule still refuses what it must
+// 8. A5 is not taken (the PM, 2026-12-25): ticket 6's name stays refused
 $t6 = __DIR__ . '/../../research/ai-results/site-build-rel-st581-261225125306/rel-st581-261225125306.md';
-if (is_file($t6)) { try { [$z, $ts] = ReleaseJob::parse((string) file_get_contents($t6)); $ok('8. ticket 6\'s answer parses: its test tools/release-gate-tests/markdelivery-migration.php is taken', isset($ts['tools/release-gate-tests/markdelivery-migration.php']) && isset($z['app/lib/ReleaseWatch.php'])); } catch (Throwable $x) { $ok('8. ticket 6\'s answer parses', false, $x->getMessage()); } }
-else $ok('8. ticket 6\'s answer is in research/ai-results (run from the traversence repo)', false, $t6);
-$ok('8. test_<name>.php and <name>.py still pass; ../, a bare tools/ file and a wrong folder are refused', ReleaseJob::testPathOk('tools/sample-tests/test_x.php') && ReleaseJob::testPathOk('tools/sample-tests/a_b-c.py') && !ReleaseJob::testPathOk('tools/sample-tests/../x.php') && !ReleaseJob::testPathOk('tools/x.php') && !ReleaseJob::testPathOk('tools/sample/x.php') && !ReleaseJob::testPathOk('tools/sample-tests/-x.php'));
-$gh = []; DocsRepo::$fake = function (string $m, string $u, ?array $j) use (&$gh) { $gh[] = $m . ' ' . $u; if ($m === 'GET') return [strpos($u, 'there.php') !== false || strpos($u, 'test_there') !== false ? 200 : 404, '{"sha":"abc"}']; return [201, '{}']; };
-$a = DocsRepo::saveReleaseJob('tools/sample-tests/new-check.php', 'x', 'm'); $b = DocsRepo::saveReleaseJob('tools/sample-tests/there.php', 'x', 'm'); $c = DocsRepo::saveReleaseJob('tools/sample-tests/test_there.php', 'x', 'm'); $d = DocsRepo::saveReleaseJob('tools/sample-tests/../../app/x.php', 'x', 'm');
-$ok('8. DocsRepo takes the same names: a new one is written; one already on main is never replaced; test_<name> keeps its update; ../ is refused', !empty($a['ok']) && empty($b['ok']) && strpos((string) $b['error'], 'already on main') !== false && !empty($c['ok']) && empty($d['ok']) && (string) $d['error'] === 'Not a release job path.', [$a, $b, $c, $d]);
-$z = DocsRepo::saveReleaseJob('releases/inbox/rel-6-x.zip', 'x', 'm'); $y = DocsRepo::saveReleaseJob('deliveries/rel-6-x.json', 'x', 'm'); $x = DocsRepo::saveReleaseJob('app/lib/X.php', 'x', 'm');
-$ok('8. its zip and record paths are unchanged, and a site file is still refused', !empty($z['ok']) && !empty($y['ok']) && empty($x['ok']));
+if (is_file($t6)) { try { ReleaseJob::parse((string) file_get_contents($t6)); $ok('8. ReleaseJob keeps its test_ rule: ticket 6\'s test name is still refused', false); } catch (Throwable $x) { $ok('8. ReleaseJob keeps its test_ rule: ticket 6\'s test name is still refused', strpos($x->getMessage(), 'test_<name>') !== false, $x->getMessage()); } }
+
+// 9. the real BatchRun::finish, in a child run: the service's own end of a build job is acted on at once
+$out = []; exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/build_job_finish.php') . ' ' . escapeshellarg($src) . ' 2>&1', $out, $code);
+foreach ($out as $l) if (preg_match('/^(PASS|FAIL) /', $l)) { $n++; echo $l . "\n"; if (str_starts_with($l, 'FAIL')) $fails++; }
+if ($code !== 0 && !preg_grep('/^FAIL /', $out)) $ok('9. the finish run ran', false, array_slice($out, -6));
 
 exec('rm -rf ' . escapeshellarg(dirname($app)));
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);
