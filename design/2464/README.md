@@ -1,4 +1,6 @@
-# #2464: the sign-in code email fits a phone (mockup r1)
+# #2464: the sign-in code email fits a phone (mockup r2)
+
+r2 replaces r1 (move 22102, commit 432347d83f). The draft took r1's three suggestions: the paragraph's line height grows with the text, the button's words are centred when they wrap, and the FAQ sentence comes after "…sends a new code." Only the large-text and FAQ shots changed; the other eight are byte for byte r1's.
 
 For the design gate, from `handoffs/2464-plan.md` r3. The emails are the HTML the real `Mailer::sendCode` makes, from the draft and from live's copy, drawn in Chromium. Nothing was sent. **This is not a mail program:** Outlook, Gmail, Apple Mail and Yahoo haven't been seen. Names and the staff number are invented; 297597 is a sample code.
 
@@ -33,15 +35,12 @@ All at double density. Each shows only what the window shows, so what runs off t
 The drawn button is 222 x 44 in both; in the draft all of it is the link.
 
 ## What changed, what didn't
-- Changed: on a phone the card is the phone's width; the whole button can be pressed; a long name breaks instead of widening the card; one new FAQ sentence.
+- Changed: on a phone the card is the phone's width; the whole button can be pressed; a long name breaks instead of widening the card; at large text the paragraph's lines stay apart and the button's words stay centred; one new FAQ sentence.
 - Didn't: at 1280 the sign-in shots of live and the draft are the same file, byte for byte. Words, colours, the code box and the order are the same.
 
-## Problems seen
-At normal text size the design does its job and I'd keep it. These are for the reviewers; the draft code wasn't touched.
+## Still open
+At normal text size I see nothing wrong.
 
-1. **Large text: the paragraph's lines run into each other** ("It works for 10 minutes…"). Its line height is fixed at 21 px. Live has the same line, so it isn't new, but r3 fixed this very fault for the button only. **Suggest:** `line-height:1.5` there (21 px at its size).
-2. **Large text: the button's two lines sit to the left**, while everything around them is centred. **Suggest:** `text-align:center` on the link. I tried 1 and 2 on a copy: every other shot stayed byte for byte the same.
-3. **Large text still scrolls 28 px sideways**, because the code box can't shrink. All six digits show. The plan says so already.
-4. **The FAQ sentence splits a pair.** "It works in the browser where you started signing in" was about the button; after the new sentence, "It" can be read as the email. **Suggest:** put the new sentence after "…signing in there sends a new code."
-5. **"Fits the screen" isn't quite true at very large text** (3). The content editor's call.
-6. Already on live, outside this ticket: the 12 px brown lines (`#8A7355` on `#FFFBF2`) have a contrast of 4.36 to 1, just under the usual 4.5; the digits sit about 5 px left of centre, from the spacing after the last one.
+1. **Large text still scrolls 28 px sideways** (live: 122), because the code box can't shrink. All six digits show. The plan states it and leaves it.
+2. So the FAQ's "fits the screen" isn't quite true at very large text. The content editor's call.
+3. Already on live, outside this ticket: the 12 px brown lines (`#8A7355` on `#FFFBF2`) have a contrast of 4.36 to 1, just under the usual 4.5 (going to the Project Manager as its own item); the digits sit about 5 px left of centre, from the spacing after the last one.
