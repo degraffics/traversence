@@ -869,13 +869,7 @@ def cmd_send(a, cwd=DOCS):
         h = json.load(f)
     took = overlay_tests(h['head'], h['ticket'], cwd)
     ho = h['ho']
-    cmd = [sys.executable, os.path.join(HERE, 'send.py'), os.path.join(a.dir, h['stem'] + '.zip'), '--mirror', a.mirror, '--note', ho['note'],
-           '--session', ho['session']]
-    for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
-        if (ho.get(k) or '').strip():
-            cmd += [flag, ho[k]]
-    if ho.get('team_ticket'):
-        cmd += ['--team-ticket', str(ho['team_ticket'])]
+    cmd = [sys.executable, os.path.join(HERE, 'send.py'), os.path.join(a.dir, h['stem'] + '.zip'), '--mirror', a.mirror] + send_args(ho)   # #2540: preflight's too
     env = dict(os.environ, CHECKOUT_LOCAL='1')   # claims in the working copy only; taken on main by `land`, which runs no PR code
     for k in [k for k in env if re.search(r'TOKEN|SECRET', k)]:
         env.pop(k)
@@ -977,12 +971,7 @@ def door(h, zp, mirror, cwd=DOCS):
     """send.py --door-only on the gated zip, from main's tree: (exit code, its reasons). 0: it passed, with the inbox zip and its delivery record
     written by main's code."""
     ho = h['ho']
-    cmd = [sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror, '--note', ho['note'], '--session', ho['session'], '--door-only']
-    for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
-        if (ho.get(k) or '').strip():
-            cmd += [flag, ho[k]]
-    if ho.get('team_ticket'):
-        cmd += ['--team-ticket', str(ho['team_ticket'])]
+    cmd = [sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror] + send_args(ho) + ['--door-only']
     rc, reasons = run_send(cmd, cwd, os.environ)
     print('send.py --door-only: ' + ('passed' if rc == 0 else 'refused') + ' (exit %d)' % rc)
     return rc, reasons
@@ -1025,9 +1014,58 @@ def branch_files(cwd=DOCS, ref='HEAD'):
     return [{'filename': ln.split('\t', 1)[1], 'status': st.get(ln[:1], 'changed')} for ln in out.splitlines() if '\t' in ln]
 
 
-def preflight(cwd=DOCS, ref='HEAD', fetch=True):
+def find_mirror(cwd=DOCS, given=''):
+    """#2540: the live mirror send.py's checks read: --mirror, $TV_MIRROR, or the traverse-3way-sync clone beside the docs repo. '' when none."""
+    for m in (given, os.environ.get('TV_MIRROR', ''), os.path.join(os.path.dirname(os.path.abspath(cwd)), 'traverse-3way-sync')):
+        if m and os.path.isdir(os.path.join(m, 'sync-app')):
+            return m
+    return ''
+
+
+def send_args(ho):
+    """send.py's flags from the handover json, as cmd_send and door give them (one list for the three)."""
+    cmd = ['--note', ho.get('note') or '', '--session', ho.get('session') or '']
+    for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
+        if (ho.get(k) or '').strip():
+            cmd += [flag, ho[k]]
+    if ho.get('team_ticket'):
+        cmd += ['--team-ticket', str(ho['team_ticket'])]
+    return cmd
+
+
+NO_MIRROR = ("send.py's checks did not run: no live mirror (give --mirror, set TV_MIRROR, or clone degraffics/traverse-3way-sync beside "
+             "this repo, R1). Without them this is not a pass")
+
+
+def send_check(stem, zb, ho, mirror, cwd=DOCS):
+    """#2540: send.py --check-only on the handover zip, as release-send's send job runs send.py (its flags, CHECKOUT_LOCAL, no token):
+    every refusal it makes before the claims. -> [refusal lines]: '<code>: <send.py's own words>'."""
+    d = tempfile.mkdtemp(prefix='preflight-')
+    try:
+        zp = os.path.join(d, stem + '.zip')
+        with open(zp, 'wb') as f:
+            f.write(zb)
+        env = dict(os.environ, CHECKOUT_LOCAL='1')
+        for k in [k for k in env if re.search(r'TOKEN|SECRET', k)]:
+            env.pop(k)
+        fd, path = tempfile.mkstemp(prefix='refusals-', dir=d)
+        os.close(fd)
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror] + send_args(ho) + ['--check-only'],
+                           cwd=cwd, env=dict(env, **{refusal_reasons.ENV: path}), capture_output=True, text=True)
+        if p.returncode == 0:
+            return []
+        with open(path, encoding='utf-8', errors='replace') as f:
+            codes = sorted({r['code'] for r in refusal_reasons.read(f.read(refusal_reasons.READ_MAX))}) or ['unclassified']
+        said = ((p.stdout or '') + '\n' + (p.stderr or '')).strip().splitlines()   # both: a warning on one never hides the refusal (Release & QA, 22725)
+        return ['send.py (%s): %s' % (', '.join(codes), ' '.join(said[-12:])[:1500] or 'exit %d' % p.returncode)]
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def preflight(cwd=DOCS, ref='HEAD', fetch=True, mirror='', door=True):
     """-> (refusals, waits) for the branch as release-send will read it once pushed: the same handover_refusals() candidate() runs, on
-    the branch's files and the ticket's moves on origin/main. (None, []) when the branch hands nothing over. Gates not yet Go are waits."""
+    the branch's files and the ticket's moves on origin/main, then (#2540, door) send.py itself as release-send's send job runs it, up to
+    its claims. (None, []) when the branch hands nothing over. Gates not yet Go are waits. door=False: the git-push hook's 8 seconds."""
     if fetch:
         git('fetch', '-q', 'origin', 'main', cwd=cwd, check=False)
     files = branch_files(cwd, ref)
@@ -1043,13 +1081,18 @@ def preflight(cwd=DOCS, ref='HEAD', fetch=True):
     if why:
         return why, []
     ho = facts['ho']
-    risky = high_risk(facts['names'], facts['plan'], ho)   # without the mirror's territories: a high-risk wait can still show only on GitHub
+    if door:
+        m = find_mirror(cwd, mirror)
+        why = send_check(stem, zb, ho, m, cwd) if m else [NO_MIRROR]
+        if why:
+            return why, []
+    risky = high_risk(facts['names'], facts['plan'], ho, territories(m) if door and m else ())
     _, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], facts['zsha'], bool(risky), bool((ho.get('drops') or '').strip()))
     return [], missing
 
 
 def cmd_preflight(a, cwd=DOCS):
-    why, waits = preflight(cwd, a.ref, not a.no_fetch)
+    why, waits = preflight(cwd, a.ref, not a.no_fetch, getattr(a, 'mirror', ''), not getattr(a, 'no_door', False))
     if why is None:
         print('This branch hands nothing over (no releases/handover/ file against origin/main).')
         return 0
@@ -1057,9 +1100,11 @@ def cmd_preflight(a, cwd=DOCS):
         print('Refused (release-send would refuse this push): ' + w)
     for w in waits:
         print('Will wait for: ' + w)
-    if not why:
-        print('Pre-flight passed: release-send refuses nothing here before send.py\'s door. Run the door first: '
-              'python3 tools/page-audit/zipcheck.py releases/handover/<stem>.zip --mirror "<mirror folder>" --session <your session>.')
+    if not why and getattr(a, 'no_door', False):
+        print('Pre-door checks passed (--no-door): send.py\'s own checks were not run, so this is not yet a pass.')
+    elif not why:
+        print('Pre-flight passed: release-send refuses nothing here, send.py\'s own checks included (#2540). The zip check holds claims, so '
+              'it runs on its own: python3 tools/page-audit/zipcheck.py releases/handover/<stem>.zip --mirror "<mirror folder>" --session <your session>.')
     return 1 if why else 0
 
 
@@ -1071,6 +1116,8 @@ def main(argv=None):
     l = sp.add_parser('land'); l.add_argument('--dir', required=True); l.add_argument('--mirror', required=True)
     f = sp.add_parser('preflight', help='#2522: what release-send would refuse on this branch, before the push')
     f.add_argument('--ref', default='HEAD'); f.add_argument('--no-fetch', action='store_true')
+    f.add_argument('--mirror', default='', help='#2540: the live mirror send.py\'s checks read (else $TV_MIRROR, else ../traverse-3way-sync)')
+    f.add_argument('--no-door', action='store_true', help='only the checks before send.py (the push hook\'s): never a pass')
     a = ap.parse_args(argv)
     return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land, 'preflight': cmd_preflight}[a.cmd](a)
 
