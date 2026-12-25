@@ -430,6 +430,7 @@ def test_env(env, app):
     local test database's own (DB_PASSWORD / BENCH_DB_PASS = 'tv', set by beforeafter.yml's tests step, never a live one)."""
     keep = ('DB_PASSWORD', 'BENCH_DB_PASS')
     out = {k: v for k, v in env.items() if k in keep or not SECRET.search(k)}
+    out.pop('TV_REFUSALS', None)   # #2397: a test never writes the reasons its own release is refused for
     out['TV_APP'] = app
     out['SITE_APP'] = app   # #2377 (CTO round 1): the site test setup's SITE_APP/SITE_ROOT name the live layout; a release's test reads the layover
     out['SITE_ROOT'] = os.path.dirname(os.path.abspath(app))
@@ -509,6 +510,175 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
         shutil.rmtree(root, ignore_errors=True)
 
 
+def ticket_done_when(ticket):
+    """The ticket's Done when from the site's list in git (build-requests.json's "done_when", #2067); '' when it has none."""
+    try:
+        import ticket as tk
+        d = tk._load(tk.DOCS, tk.LIST) or {}
+        n = int(str(ticket).lstrip('#'))
+        for r in d.get('requests', []) or []:
+            if int(r.get('id') or 0) == n:
+                return str(r.get('done_when') or '')
+    except (ImportError, TypeError, ValueError):
+        pass
+    return ''
+
+
+def failed_checks(out):
+    """Pure: the chain test's failed checks, by step and name ("[step] name"), without what each got."""
+    return [l[6:].split(' — ')[0].strip() for l in (out or '').splitlines() if l.startswith('FAIL  [')]
+
+
+def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
+    """The end-to-end chain test on the live mirror with the zip's app/lib/ files over it and, when it fails, on the live mirror alone: only a check
+    that fails with the zip and not without it is the zip's. send.py's pipeline_check and `tests --test` both read this one answer (#2397).
+    -> {'ran', 'ok': True, False or None (it couldn't run), 'why': '' or send.py's refusal, 'new': [check], 'out', 'say': [line], 'without': None or
+    the exit code without the zip}."""
+    res = {'ran': False, 'ok': True, 'why': '', 'new': [], 'out': '', 'say': [], 'without': None}
+    with zipfile.ZipFile(zpath) as z:
+        names = [n for n in z.namelist() if not n.endswith('/')]
+        if not any(n in pipeline for n in names):
+            return res
+        lib = os.path.join(mirror, 'sync-app', 'lib')
+        if not os.path.isdir(lib):
+            return dict(res, ok=None, why='it touches the pipeline and the mirror has no sync-app/lib to run the end-to-end chain test on (' + lib + ')')
+
+        def run(over):
+            """The chain test on the live mirror's lib, with `over`'s files on top: (returncode, its failed checks, stdout)."""
+            tmp = tempfile.mkdtemp(prefix='e2e-')
+            try:
+                shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
+                # #1126 (2026-12-12): lib requires app/admin (Releases::can → Access::cron since #379's release #573), so the chain
+                # test's copy carries the live admin folder too; without it every send touching the pipeline failed on a missing Access.php
+                adm = os.path.join(mirror, 'sync-app', 'admin')
+                if os.path.isdir(adm):
+                    shutil.copytree(adm, os.path.join(tmp, 'app', 'admin'))
+                for n in over:
+                    os.makedirs(os.path.dirname(os.path.join(tmp, n)), exist_ok=True)
+                    with open(os.path.join(tmp, n), 'wb') as f:
+                        f.write(z.read(n))
+                p = subprocess.run(['php', e2e, os.path.join(tmp, 'app')], capture_output=True, text=True, env=test_env(env, os.path.join(tmp, 'app')))
+                return p.returncode, failed_checks(p.stdout), p.stdout or p.stderr
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+        try:
+            env = testdb.fill(os.environ)   # #2383 item 2: tools/test-db.json when the environment names none
+            why = no_database(env)   # this test drops and makes its database again
+            if why:
+                return dict(res, ok=None, why='it touches the pipeline and the end-to-end chain test could not run: ' + why)
+            rc, fails, out = run([n for n in names if n.startswith('app/lib/')])
+            res.update(ran=True, out=out)
+            res['say'].append(out[-2500:])
+            if rc == 0:
+                return res
+            # #1136 r12 (#708's call 708-261212051504): a check that fails on the live copy alone too isn't this zip's: the chain test on
+            # main runs ahead of the site (a release's own e2e case is on main before its release is live), so only new failures refuse
+            brc, base, _ = run([])
+            new = [f for f in fails if f not in base]
+            res['without'] = brc
+            if base and not new and fails:
+                res['say'].append('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(base), '; '.join(base)[:400]))
+                return res
+            return dict(res, ok=False, new=new, why='it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(e2e, docs) + '): '
+                        + (out.strip().splitlines() or ['?'])[-1] + ('; new with this zip: ' + '; '.join(new)[:400] if new and base else ''))
+        except (OSError, ValueError) as e:   # no php, or a test database file that names another host
+            return dict(res, ok=None, why='it touches the pipeline and the end-to-end chain test could not run: ' + str(e)[:200])
+
+
+def no_database(env):
+    """Pure: why the tests can't use this environment's database ('' when they can): it is named, and on this machine."""
+    if not str(env.get('DB_HOST') or '').strip():
+        return 'DB_HOST is not set: the test database is named whole, or left to tools/test-db.json'
+    return testdb.refused(env)
+
+
+# ------------------------------------------------------------------ one refused test, run again by a session (#2397, plan change 5)
+
+RERUN_TEST = re.compile(r'tools/[\w-]+-tests/(?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:php|py|mjs|cjs)', re.A)
+SAME_AS_MAIN = ('donewhen.py', 'layover.py', 'testdb.py')
+NEW_CHECK = 'New failing check: '   # the record's own words
+COULD_NOT = 'could not run here'
+
+
+def rerun_refused(a, docs):
+    """'' when `tests --test` may run, else why not: before anything is laid out or run."""
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        return "--test is a session's: it prints private output, and this log is public"
+    if a.out or a.expected:
+        return '--test writes no file: leave out --out and --expected'
+    if not a.zip or not zipfile.is_zipfile(a.zip):
+        return '--zip names no release zip'
+    if not os.path.isdir(os.path.join(a.mirror or '', 'sync-app', 'lib')):
+        return '--mirror names no copy of the live mirror (it has no sync-app/lib)'
+    home = os.path.realpath(os.path.join(docs, 'tools')) + os.sep
+    for t in a.test:
+        f = os.path.join(docs, t)
+        if not RERUN_TEST.fullmatch(t) or not os.path.realpath(f).startswith(home):
+            return '%s is not a test file under tools/<area>-tests/' % t
+        if not os.path.isfile(f):
+            return "%s isn't in this checkout: run it on the PR's branch, with main merged in" % t
+    try:
+        return no_database(testdb.fill(os.environ, docs))
+    except ValueError as e:
+        return str(e)
+
+
+def rerun(a, docs=DOCS):
+    """A refused release's tests again, through the check's own code: 0 when each passes, 1 when one fails, 2 when one could not run or was refused."""
+    why = rerun_refused(a, docs)
+    if why:
+        print('Refused (nothing was run): ' + why + '.')
+        return 2
+    from refusal_reasons import CHAIN_TEST
+    from release_send import PIPELINE   # send.py's own list (gates_test.py keeps the two equal); send.py is never loaded
+    git = lambda *x: subprocess.run(['git', '-C'] + list(x), capture_output=True, text=True)
+    print("Private: this can print the live site's code. Don't put it in a ticket, a PR, a commit or a public log.")
+    print('Mirror: ' + (git(a.mirror, 'log', '-1', '--format=%h %s').stdout.strip() or 'its Sync could not be read'))
+    for t in SAME_AS_MAIN:
+        d = git(docs, 'diff', '--quiet', 'origin/main', '--', 'tools/page-audit/' + t).returncode
+        if d:
+            print("Note: %s %s. The release check uses main's: merge main in for its answer." % (t, 'differs from main' if d == 1 else "couldn't be compared with main"))
+    with zipfile.ZipFile(a.zip) as z:
+        plan = json.loads(z.read('release.json')) if 'release.json' in z.namelist() else {}
+    strict = bool(plan.get('map'))
+    if strict:
+        print('Laid out as the check does for a release with a map: no app/migrations/.')
+    done_when, last, results = ticket_done_when(plan.get('ticket')), [], []
+    named_too = lambda t: any(s == t or ('/' not in s and test_found(s, [t])) for s, _w in named_tests(done_when, plan))
+    for t in dict.fromkeys(a.test):
+        chain = t == CHAIN_TEST
+        if chain:
+            r = chain_compare(a.zip, a.mirror, PIPELINE, os.path.join(docs, t), docs)
+            label = 'Chain check, with and without the zip: %s' % t
+            print('\n== ' + label)
+            for line in r['out'].splitlines():
+                print((NEW_CHECK if line.startswith('FAIL  [') and failed_checks(line)[0] in r['new'] else '') + line)
+            last.append(label)
+            if not r['ran'] and r['ok']:
+                last.append('  not run: the zip touches no pipeline file, so the release check does not run this test for it')
+                results.append(None if not named_too(t) else True)
+            elif r['ok'] is None:
+                last.append('  %s: %s' % (COULD_NOT, r['why']))
+                results.append(None)
+            elif r['ok']:
+                last.append('  passes' if r['without'] is None else '  passes: every check that fails here fails on live without the zip too')
+                results.append(True)
+            else:
+                last += ['  ' + NEW_CHECK + n for n in r['new']] or ['  fails: the test stopped before it named a check, %s' % (
+                    'with the zip only' if r['without'] == 0 else 'and without the zip it fails too (exit %d)' % r['without'])]
+                results.append(False)
+        if not chain or named_too(t):
+            r = run_tests([{'test': t, 'what': ''}], a.mirror, a.zip, docs=docs, strict_lay=strict)[0]
+            label = "Named test, the zip's own check: %s" % t
+            print('\n== ' + label)
+            print(r.get('output') or '(no output: %s)' % r['why'])
+            says = 'passes' if r['ok'] else COULD_NOT + ': ' + r['why'] if r['ok'] is None else 'fails: ' + r['why']
+            last += [label, '  ' + says + ('. The check keeps no output of a test it stops, so there is none here' if r['ok'] is False and r['why'].startswith('timed out') else '')]
+            results.append(r['ok'])
+    print('\n== Result\n' + '\n'.join(last))
+    return 1 if False in results else 2 if None in results else 0
+
+
 def done_when_of(brief):
     """Pure (#2067 r2j): the Done when a task call's brief carries (TaskCall::briefFrom's "- Done when: …" line, or its
     "· Done when: …" part), '' when none is written."""
@@ -527,7 +697,10 @@ def main(argv):
     ap.add_argument('--zip', default='')
     ap.add_argument('--expected', default='')
     ap.add_argument('--out', default='')
+    ap.add_argument('--test', action='append', default=[], help='tests: run this refused test again (tools/<area>-tests/…; repeat it for more), as the release check does')
     a = ap.parse_args(argv)
+    if a.test:
+        return rerun(a) if a.cmd == 'tests' else ap.error('--test goes with tests')
     if a.cmd == 'pages':   # #2067 r2j: the pages a verify call's live read opens
         text = a.text or done_when_of(a.brief)
         res = {'done_when': text, 'pages': pages(text, sections(a.mirror), old_pages(a.mirror)) if text.strip() else []}

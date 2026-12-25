@@ -386,7 +386,7 @@ def take(d, session, items, why, release='', mirror=None, at=None, replaces=(), 
     at = at or now()
     lapse(d, at)
     freed = free_inactive(d, session, items, at, run_state=free.get('run_state'), by=free.get('by', ''), docs=free.get('docs', DOCS)) if free is not None else []
-    refused, skipped, notes, taken = [], [], [], []
+    refused, skipped, notes, taken, parts = [], [], [], [], []   # parts: (code, path, name) of each refusal, for its public reason (#2397)
     for path, fns, kind in items:
         if path in SHARED:
             skipped.append(path + ': shared, add-only (decisions/0161 §7): never claimed. If another release carrying it is '
@@ -394,10 +394,12 @@ def take(d, session, items, why, release='', mirror=None, at=None, replaces=(), 
             continue
         if kind == 'change':
             if path in HOTSPOTS and not fns:
+                parts.append(('unclaimed', path, ''))
                 refused.append(path + ' is a hotspot file: name the entries you change (%s::<entry>); adding to it needs no '
                                'change claim (--add).' % path)
                 continue
             for c, hit in clashes(d, session, path, fns, at, replaces=replaces):
+                parts += [('claimed', path, n) for n in hit]
                 active_why = (' Its holder\'s work is active (%s): the ticket waits on its end, a watched condition (#2061).'
                               % holder(c, free.get('docs', DOCS), free.get('run_state'), at)[1]) if free is not None else ''
                 refused.append('%s: %s is being changed by %s, for "%s", since %s (until %s). Build new beside old (an add), '
@@ -408,7 +410,7 @@ def take(d, session, items, why, release='', mirror=None, at=None, replaces=(), 
         if freed:   # nothing is taken, so the holders released stay as they were (all or none)
             d['claims'] += [{k: v for k, v in c.items() if not k.startswith('freed_')} for c in freed]
             d['freed'] = [x for x in d.get('freed', []) if x not in freed]
-        return {'refused': refused, 'freed': []}
+        return {'refused': refused, 'freed': [], 'parts': parts}
     exp = iso(at + datetime.timedelta(hours=HOURS))
     for path, fns, kind in items:
         if path in SHARED:
@@ -747,8 +749,9 @@ def zip_changes(zpath, mirror):
             out.append((n, kind, names))
     return out
 
-def zip_review(zpath, mirror, session, docs=DOCS, d=None, at=None):
-    """What the zip check says about claims: (blocks, warnings)."""
+def zip_review(zpath, mirror, session, docs=DOCS, d=None, at=None, parts=None):
+    """What the zip check says about claims: (blocks, warnings). parts: a list that gets (code, path, name) for each part (#2397)."""
+    parts = parts if parts is not None else []
     d = d if d is not None else load(docs)
     at = at or now()
     blocks_, warns = [], []
@@ -759,11 +762,13 @@ def zip_review(zpath, mirror, session, docs=DOCS, d=None, at=None):
             for c, hit in clashes(d, session, path, names, at, replaces=replaced_names(zpath)):
                 if hit == ['(the whole file)'] and not c['functions']:
                     hit = names
+                parts += [('claimed', path, n) for n in hit]
                 blocks_.append('%s: %s is checked out for change by %s, for "%s", since %s. Build new beside old, or wait for '
                                'its release.' % (path, ', '.join(hit), c['session'], c['why'], c['since']))
             mine = [c for c in active(d, at) if c['session'] == session and c['path'] == path and c['kind'] == 'change']
             covered = any(not c['functions'] for c in mine) or set(names) <= {f for c in mine for f in c['functions']}
             if not covered:
+                parts += [('unclaimed', path, n) for n in set(names) - {f for c in mine for f in c['functions']}]
                 warns.append('%s: changes %s with no change claim (claim it: checkout.py claim %s::%s --change --why …)' % (
                     path, ', '.join(names), path, ','.join(n for n in names if not n.startswith('('))))
         for note in caller_notes(d, session, path, at):

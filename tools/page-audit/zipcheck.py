@@ -41,6 +41,7 @@ import argparse, difflib, glob, hashlib, json, os, re, shutil, subprocess, sys, 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit  # noqa: E402
 import checkout  # noqa: E402
+import refusal_reasons as reasons  # noqa: E402
 
 BACK = {v: k for k, v in audit.MAP.items()}
 # the outside services' lists generated from app/lib/service-defs.php (decisions/0173 §4): a zip carrying either side is
@@ -53,7 +54,8 @@ def service_defs_check(docs, app_dir, names):
         return ''
     if not os.path.isfile(os.path.join(app_dir, 'lib', 'service-defs.php')):
         return ''
-    r = subprocess.run(['php', os.path.join(docs, 'tools', 'page-audit', 'service-defs.php'), '--check', app_dir], capture_output=True, text=True)
+    r = subprocess.run(['php', os.path.join(docs, 'tools', 'page-audit', 'service-defs.php'), '--check', app_dir], capture_output=True, text=True,
+                       env={k: v for k, v in os.environ.items() if k != reasons.ENV})   # it runs the zip's own code (#2397)
     return '' if r.returncode == 0 else (r.stdout + r.stderr).strip()
 
 
@@ -361,6 +363,7 @@ def main():
     import ticket as ticket_rule
     why = ticket_rule.check(plan.get('ticket'), docs)
     if why:
+        reasons.add('ticket')
         sys.exit('BLOCKED: release.json\'s ticket: ' + why)
     work = tempfile.mkdtemp(prefix='zipcheck-')
     try:
@@ -421,9 +424,10 @@ def main():
             faq_bad = faq_in_one_file(z, a.mirror)
         session = checkout.my_session(a.session)
         try:
-            claimed, unclaimed = checkout.zip_review(a.zip, a.mirror, session, docs)
+            parts = []
+            claimed, unclaimed = checkout.zip_review(a.zip, a.mirror, session, docs, parts=parts)
         except Exception as e:   # the claims can't be read: say so, never stop a zip for it
-            claimed, unclaimed = [], ['check-out not read (%s)' % e]
+            claimed, parts, unclaimed = [], [], ['check-out not read (%s)' % e]
         ok_callers = {x.strip() for x in a.callers_checked.split(',') if x.strip()}
         broken = [b for b in checkout.broken_callers(a.zip, a.mirror, over) if b[1] not in ok_callers]
         strict = checkout.iso(checkout.now())[:10] >= checkout.UNCLAIMED_BLOCKS_FROM
@@ -444,31 +448,43 @@ def main():
             print('\nAgainst the live copy (lines replaced or removed / lines added):')
             for n, rm, ad in sorted(churn):
                 print(f'  {n}: -{rm} +{ad}')
+        # beside each BLOCK, its public reason (#2397): a code and what it names, never a line, a rule's message or an FAQ question
         if stale:
+            reasons.add('stale-mirror', sha=os.popen(f'git -C "{a.mirror}" rev-parse --short=10 origin/main 2>/dev/null').read().strip())
             print(f'\nBLOCK the mirror is behind: {stale}. Pull it and rebuild every file on the newest live copy.')
         if lost:
             print('\nBLOCK lines put live after this zip was built would be taken out: rebuild each file on the newest live copy, '
                   'with only this build\'s changes (most often faq.md)')
             for n, b, gone, syncs in lost:
+                reasons.add('stale-copy', path=n, count=len(gone))
                 print(f'  {n}: {len(gone)} line(s) added since {b}' + (f' (in {", ".join(s.split(" ", 1)[0] for s in syncs[:4])})' if syncs else ''))
                 for l in gone[:3]:
                     print('    - ' + (l[:110] + '…' if len(l) > 110 else l))
         if pending:
             print(f'\nBLOCK another session\'s zip, not live yet, has the same files: wait for its upload and the sync, then rebuild on the live copy')
             for z, fs, where in pending:
+                for f in fs:
+                    reasons.add('in-flight', path=f)
                 print(f'  {z} ({where}): {", ".join(fs)}')
         if claimed:
             print('\nBLOCK checked out by another session (decisions/0161): build new beside old, or wait for its release')
+            for code, n, nm in sorted(parts):
+                if code == 'claimed':
+                    reasons.add('claimed', path=n, name=nm)
             for c in claimed:
                 print('  ' + c)
         if broken:
             print('\nBLOCK a live caller would break: these functions now take different arguments, and files still call them the old way')
             for n, fn, files in broken:
+                reasons.add('broken-caller', path=n, name=fn)
                 print(f'  {n}: {fn}() called by {", ".join(files[:6])}' + (' …' if len(files) > 6 else ''))
             print('  Keep the old arguments working (a new optional parameter at the end, or a new function beside the old), '
                   'or move the callers in this zip; --callers-checked names one once every call is checked.')
         if unclaimed:
             print(('\nBLOCK' if unclaimed_block else '\nWarning') + ' check-out (decisions/0161):')
+            for code, n, nm in sorted(parts):
+                if code == 'unclaimed' and unclaimed_block:
+                    reasons.add('unclaimed', path=n, name=nm)
             for u in unclaimed:
                 print('  ' + u)
         if moved:
@@ -478,20 +494,29 @@ def main():
         if dropped:
             print(f'\nBLOCK earlier work this zip would remove ({len(dropped)}): keep it, or name it with --drops once Jason agrees')
             for n, nm in dropped:
+                if not n.endswith('.md'):
+                    reasons.add('drop/name', path=n, name=nm)
                 print(f'  {n}: {nm}')
+            for n in sorted({n for n, _ in dropped if n.endswith('.md')}):   # an FAQ question is text a person wrote: counted, never passed
+                reasons.add('drop/faq', path=n, count=sum(1 for x, _ in dropped if x == n))
         if defs_bad:
+            reasons.add('service-lists')
             print('\nBLOCK the outside services\' lists (decisions/0173 §4): ' + defs_bad)
         if faq_bad:
+            reasons.add('faq-file', path='app/ui/faq.md', count=len(faq_bad))
             print('\nBLOCK the FAQ is one file per entry (#2035 r3d; decisions/0161 §5, §7 as suggested): move each into its own file')
             for q, path in faq_bad:
                 print(f'  "{q}" -> {path}')
         if mig_probs:
             print('\nBLOCK migrations (decisions/0162):')
             for n, why in mig_probs:
+                reasons.add('migration', path=n)
                 print(f'  {n}: {why}')
         if new:
             print(f'\n{len(new)} new failure(s) this zip would add:')
             for f in new:
+                if audit.RULES[f['rule']][1]:
+                    reasons.add('new-failure', path=f['file'], line=f['line'], rule=f['rule'])
                 print(f'  {"BLOCK" if audit.RULES[f["rule"]][1] else "note "} {f["rule"]} {f["file"]}:{f["line"]}  {f["msg"]}')
         else:
             print('\nChecked clean: no new failures.')

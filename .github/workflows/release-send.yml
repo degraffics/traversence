@@ -132,5 +132,5 @@ jobs:
           git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local core.hooksPath /dev/null
           # from the send job only its verdict marker (Tier 4, move 21224 (1): send.py's door runs again below, with main's code, on pick's zip)
-          for m in sent refused; do [ -f "from-send/$m" ] && head -c 600 "from-send/$m" > "ho/$m"; done
+          for m in sent refused; do [ -f "from-send/$m" ] && head -c 20000 "from-send/$m" > "ho/$m"; done
           python3 tools/page-audit/release_send.py land --dir ho --mirror traverse-3way-sync
