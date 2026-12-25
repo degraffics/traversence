@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: release.json has no Done-when check that can run before live.\nNext, the builder: write \"done_when\" in release.json as a page and the words it shows, or a test; or say in \"done_when_live\" why only live can show it.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThen the builder pushes the new zip to PR #2944. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: qb-probe-2415-2.zip, PR #2944\nReason code: done-when (exit 1)\nrelease-send b80875a23b66 b6c79b7ab8",
-    "role": "release-send"
-   },
-   "n": 22412,
-   "at": "2026-12-25T14:33:13Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4721,7 +4710,21 @@
    },
    "n": 22811,
    "at": "2026-12-25T22:47:12Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 2a rebased (zip 779cdad1\u2026, PR #2970) onto live a3fcafc (Sync 22:44 UTC, #2529 r5a live); replaces 22796. I confirmed the sha. For SupportQueue.php and support-console.php, the changes against the new live copy are line for line the changes 22787 reviewed against 2f86cb9, so r5a's live code is kept. The FAQ is the same bytes, now 0145. php -l is clean. Re-run here on a3fcafc + zip: list_status 45/0, page 37/0, ticket_tz 8/0, pause_allow 12/0, test_support_visibility 61/0. 22787's privacy review stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "779cdad117e0701b53cd00b66a7c64d84774bc51d4ebd19c0c0ce9b8cd18be9b"
+   },
+   "n": 22812,
+   "at": "2026-12-25T22:47:43Z"
   }
  ],
- "last_n": 22811
+ "last_n": 22812
 }
