@@ -4,23 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
-    "what": "release-send and the PM task's land step deadlock a handover PR: after release-send's send.py passed #2415's zip (move 21839), tools/pm-task/land.py (via 'PM task call', github-actions[bot]) pushed d3fd851304 to PR #2899's head at 06:35:58Z ('Rebuilt on main\u2026: deliveries/README.md regenerated'). release-send then refused to merge a moved head (21840), and now says 'head d3fd8513043e was refused al",
-    "why": "Two of the system's own steps act on the same PR head out of order, so a fully gated release can never merge, and the way out would be a meaningless push. Found by #2423's builder and #2415's session.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "A head moved only by the system's own land step (its known author and files: deliveries/, releases/inbox/) is re-checked and merged by release-send without a new push; or land runs only after release-send's merge; a test replays the #2899 sequence and it merges; #2899 merges",
-    "type": "issue",
-    "words": "Two of the system's own steps act on the same PR head out of order, so a fully gated release can never merge, and the way out would be a meaningless push. Found by #2423's builder and #2415's session.",
-    "refs": []
-   },
-   "n": 21863,
-   "at": "2026-12-25T06:55:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
     "what": "live-read.yml runs aren't tied to who started them, so a session can read or delete another session's run log by taking 'the newest run' (#2445's builder deleted run 51742996701's log at ~06:55 UTC, started by another session)",
     "why": "Several sessions read live in parallel now. A deleted log costs a read, and reading another's log mixes up evidence.",
     "source": "",
@@ -4815,7 +4798,15 @@
    },
    "n": 22282,
    "at": "2026-12-25T12:55:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2481,
+   "level": "urgent",
+   "note": "Live harm: a Founder (Tier V) answer can be recorded from the test Founder login, which agents can use. Only Jason's own login may rule (R20). Held from building only by Jason's hold on new work (2026-12-25 ~12:20 UTC).",
+   "n": 22283,
+   "at": "2026-12-25T12:55:54Z"
   }
  ],
- "last_n": 22282
+ "last_n": 22283
 }
