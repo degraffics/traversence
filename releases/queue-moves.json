@@ -3,17 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2456,
-   "record": {
-    "kind": "outcome",
-    "body": "Wording release live as #857 (12:12 UTC, byte-checked; PR #2927). The reminder email and the thread line no longer say it's the only reminder; FAQ 0080 is corrected. Hand-off: handoffs/2456-build.md (PR #2930); claims are returned. Verifying waits on ticket 5's reminder, 2026-12-27 06:38 UTC.",
-    "role": ""
-   },
-   "n": 22275,
-   "at": "2026-12-25T12:20:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2456,
    "stage": "confirmation",
    "n": 22276,
    "at": "2026-12-25T12:20:22Z"
@@ -4663,7 +4652,21 @@
    },
    "n": 22674,
    "at": "2026-12-25T19:08:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-hold-r1-2372-2.zip (PR #2959, commit 88f59588f), sha256 f89635b5\u20267597, which I hashed and diffed against eef31571 (CartHold.php, QuickBooksPay.php, release.json). 22659's fix is in: invoiceFor takes $taxCents and sets TxnTaxDetail.TotalTax as charged, not worked out again (as creditMemo does). capture() charges the kept lines plus their own tax, which is the figure on the button, never above the hold. A kept invoice whose total differs is only a books event, and never changes the charge (0098: price shown = price charged). The test sets QuickBooks to a different tax and confirms the capture equals the button. The before-ON condition is met: a replaced invoice whose void fails is kept on cart_holds.invoice_void and voided again by the sweep, never 'by hand' (21597). Release & QA's points help too: a 2xx with an unknown status on a capture or void counts as no answer and is read back, and the first authorization runs under the hold's lock, so a cancel can't void before the hold exists. Carried from 22612, 22614 and 22617: server tax with a 409 on a difference, each line's own tax, the Payment on the invoice at capture, RELEASE_ALL and RELEASE_WORDS, the read-back after a 402, PMT-6000 as unknown, and never voiding a captured charge. Still due before ON=true, as the CTO set: the window ending by event, 21603's backoff for voids, and 5v/5w recorded (done, 43648).",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "f89635b58798bfdec77dcfcb75d66b37dc420a81bb5f9b0decb09ad1757f7597"
+   },
+   "n": 22675,
+   "at": "2026-12-25T19:08:59Z"
   }
  ],
- "last_n": 22674
+ "last_n": 22675
 }
