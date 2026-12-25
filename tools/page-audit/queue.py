@@ -167,9 +167,8 @@ def move_of(a):
             datetime.date.fromisoformat(a.due)
             # Jason, 2026-12-16 (move 13476) and 2026-12-25 ("that's an arbitrary date"): a new ticket's date says why, as `due` does
             if len((a.note or '').strip()) < 5:
-                raise SystemExit('Say why this date: new … --due <YYYY-MM-DD> --note "who needs it by then, and why". Without a reason, leave --due off: the priority sets the time allowed (0184 §2).')
+                raise SystemExit('Say why this date: new … --due <YYYY-MM-DD> --note "who needs it by then, and why" (it goes in --why too). Without a reason, leave --due off: the priority sets the time allowed (0184 §2).')
             n['due_on'] = a.due
-            n['due_note'] = a.note.strip()[:255]
         if a.done_when:
             n['done_when'] = a.done_when
         if not a.type and not (a.goal or '').strip():   # item 10 (5) (#618): a new ticket names its goal (the session way's is its intake plan's)
