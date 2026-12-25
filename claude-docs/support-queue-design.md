@@ -34,7 +34,19 @@ It was measured on 2026-12-25 to 12:25 UTC: 711 of 713 commits to the queue file
   - The page after sending shows the number, what intake set, anything flagged and the first tasks.
 - **About a member:** the account is picked, never typed. The ticket is restricted from its first save, the form says so before sending, and nothing goes to the member. A member's own form is later, separate work.
 - **Nothing is approved by being sent.** Intake approves nothing. Each task's work is approved by its tier's role (0184 §3); Tier V goes to Jason only on the ticket.
-- **Open, not decided: what happens when a ticket is submitted.** The session manager has proposed seven steps; Jason hasn't ruled on them. Until he does, nothing here assumes them.
+- **What happens on submission is a rule** (Jason, 2026-12-25 ~14:55 UTC). Asked "Do you want my seven steps as the rule for ticket submission?", he answered "Yes". The steps are written in full in 0184 §8's note of ~14:55 UTC:
+  1. On Send.
+  2. Filing, by code.
+  3. Routing.
+  4. The work starts by itself.
+  5. Only real questions go to people.
+  6. A stall makes the system act.
+  7. Finish.
+- **Not built yet:**
+  - the form source and the sensitive check (release 6, #2530);
+  - who can see it (release 1, #2525);
+  - telling the requester, and the first task starting by itself (move 22453).
+  *[Replaces "Open, not decided: what happens when a ticket is submitted"; text kept in git.]*
 
 ### 2. Who can see it
 
@@ -63,7 +75,11 @@ Code sets each ticket's visibility (the CTO, moves 22279, 22285 and 22313):
   - The order is the list's.
   - A turn ends at Resolved, Closed, merged or Pending. Escalated keeps it.
   - No session picks the next ticket.
-- **Open, not decided: whether a returning ticket takes back the turn.** §1 says a ticket that resumes or is reopened takes its place in the order again. Whether a ticket Escalated only by the clock should hold the paused queue's turn is the CTO's follow-up (move 22223), ticketed in move 22226 (due 2027-01-04): measure it on the live list, then Tier IV.
+- **Which tickets run at once** (Jason, 2026-12-25 ~14:55 UTC): "Only the current work weve discussed should be allowed to go simultaneous."
+  - The session manager's reading (move 22452, being built): the pause file's allow list names the current work's tickets, and they run at once.
+  - Every other ticket stays paused, one turn at a time.
+  - A ticket joins the list only by a new ruling.
+  *[Replaces "Open, not decided: whether a returning ticket takes back the turn"; text kept in git.]*
 
 ### 4. Diagnosing, Evaluating, Resolving
 

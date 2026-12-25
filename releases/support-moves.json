@@ -4548,6 +4548,358 @@
    "run": "51801974822",
    "evidence": "Actions run 51801974822 started (call st-747-261225144634)",
    "session": "st-747-261225144634"
+  },
+  {
+   "n": 359,
+   "task": 747,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL all three live:true, FAIL no migration still marked; ok mismatch stays pending and ok migrations only not marked pass only because nothing is saved. Cause is the test, not the fix: ReleaseWatch.php:379 does require_once __DIR__/DocsRepo.php; the test evals that source so __DIR__ is tools/release-gate-tests/, the file is missing and the stub DocsRepo is never reached (Failed opening required .../tools/release-gate-tests/DocsRepo.php). The code at ReleaseWatch.php:383-392 does what the Done-when asks (continue on app/migrations, matched<1 returns). The Done-when also names markdelivery-migration.php, which does not exist; the real file is test_markdelivery_migration.php.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php passes: a delivery of two mirrored files and one app/migrations file, byte-matching the sync, is written live:true on all three with status live; a delivery with a mirrored file that does not match stays pending; a delivery of migrations only is not marked; the Release test with no migration still marks as before (stage: Build test)",
+     "cite": "the test file is test_markdelivery_migration.php; markdelivery-migration.php does not exist (task #581, Verify No-go sv-6-261225144509)"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix tools/release-gate-tests/test_markdelivery_migration.php: strip the require_once __DIR__ . '/DocsRepo.php' line from the evaluated ReleaseWatch source (as it already does for Database.php and Releases.php) so the stub DocsRepo is used; run it with $SITE_APP until all five checks print ok.",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "st-747-261225144634"
+  },
+  {
+   "n": 360,
+   "task": 747,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-747-261225144919",
+   "run": "51802302028",
+   "evidence": "Actions run 51802302028 started (call st-747-261225144919)",
+   "session": "st-747-261225144919"
+  },
+  {
+   "n": 361,
+   "task": 747,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\": FAIL mirrored + migration marked live; FAIL all three live:true; ok mismatch stays pending; ok migrations only not marked; FAIL no migration still marked. Cause is in the test, not ReleaseWatch: its eval() strips the require_once of Database.php and Releases.php but not line 379's require_once __DIR__.'/DocsRepo.php' in markDelivery, so under eval __DIR__ is tools/release-gate-tests and the require fails before the stub DocsRepo is used. The two 'ok' lines pass only because markDelivery returns before that require. With that one require also stripped (a temp copy, repo untouched) all 5 checks pass, so the code fix is behaving as the Done-when says. Also the task words name tools/release-gate-tests/markdelivery-migration.php, but the file is test_markdelivery_migration.php (as the ticket's Done-when has it).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix test_markdelivery_migration.php: add \"require_once __DIR__ . '/DocsRepo.php';\" to its str_replace strip list (line 14) so the stub DocsRepo is used; re-run it with $SITE_APP until all 5 checks print ok",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-747-261225144919"
+  },
+  {
+   "n": 362,
+   "event": "verify_ticket",
+   "ticket": 58,
+   "task": 0,
+   "call": "sv-58-261225161019",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51812336666",
+   "items": [
+    {
+     "n": 1,
+     "item": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run",
+     "verdict": "Unread",
+     "evidence": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record: not read (no selector, quoted words or test in it for the code to read); a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money: not read (no selector, quoted words or test in it for the code to read); the probe is removed or switched off after its run: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 51812336666)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 363,
+   "task": 783,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-783-261225170502",
+   "run": "51819076615",
+   "evidence": "Actions run 51819076615 started (call st-783-261225170502)",
+   "session": "st-783-261225170502"
+  },
+  {
+   "n": 364,
+   "task": 783,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-783-261225183502",
+   "run": "51830100651",
+   "evidence": "Actions run 51830100651 started (call st-783-261225183502)",
+   "session": "st-783-261225183502"
+  },
+  {
+   "n": 365,
+   "task": 783,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Open question: tasks #747 (verify), #754 and #764 (test fix) stopped. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL mirrored+migration marked live, FAIL all three live:true (ok mismatch pending, ok migrations only not marked, no-migration check also hit the same require failure). Cause: the test strips Database.php and Releases.php requires but not require_once __DIR__.'/DocsRepo.php' in ReleaseWatch.php, so the stub DocsRepo is bypassed (Failed opening required .../release-gate-tests/DocsRepo.php). Live ReleaseWatch.php:387 still has the early return, so build #725 is not live. Not a Founder matter: stays Tier IV, covered by the earlier ruling (decisions/0184 s2, move 346, R10/R11).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason; ticket stays Tier IV. Two separate things: (1) task 725 (ReleaseWatch::markDelivery fix) goes on unchanged; (2) the test file has one defect: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14 of tools/release-gate-tests/test_markdelivery_migration.php. Tasks 754 and 764 are the same fix: keep 764, withdraw 754. The builder must return the whole corrected test file as a FILE block (the two refusals were an answer with no FILE block). Task 747 re-runs after 725 and 764 are live, with the file name test_markdelivery_migration.php (not markdelivery-migration.php).",
+     "cite": "decisions/0184 s2; ruling support move 346; R10, R11; test run 2026-12-25"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 754,
+     "reason": "Same fix as task 764; one builder task, answered as a whole-file FILE block."
+    }
+   ],
+   "session": "st-783-261225183502"
+  },
+  {
+   "n": 366,
+   "event": "verify_ticket",
+   "ticket": 169,
+   "task": 0,
+   "call": "sv-169-261225190113",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51833225408",
+   "items": [
+    {
+     "n": 1,
+     "item": "build-job-retry-test passes",
+     "verdict": "Go",
+     "evidence": "test tools/support-step5-tests/build-job-retry-test.php: passed"
+    }
+   ],
+   "evidence": "item 1 Go",
+   "session": "support-live-read (workflow run 51833225408)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 367,
+   "event": "verify_ticket",
+   "ticket": 180,
+   "task": 0,
+   "call": "sv-180-261225191648",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51835131025",
+   "items": [
+    {
+     "n": 1,
+     "item": "site-share-test passes",
+     "verdict": "Go",
+     "evidence": "test tools/support-step5-tests/site-share.php: passed"
+    }
+   ],
+   "evidence": "item 1 Go",
+   "session": "support-live-read (workflow run 51835131025)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 368,
+   "event": "verify_ticket",
+   "ticket": 178,
+   "task": 0,
+   "call": "sv-178-261225201858",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51842478821",
+   "items": [
+    {
+     "n": 1,
+     "item": "support-allow-list-test passes",
+     "verdict": "Go",
+     "evidence": "test tools/support-step5-tests/support-allow-list-test.php: passed"
+    }
+   ],
+   "evidence": "item 1 Go",
+   "session": "support-live-read (workflow run 51842478821)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 369,
+   "task": 425,
+   "ticket": 7,
+   "event": "started",
+   "call": "st-425-261225201856",
+   "run": "51842478265",
+   "evidence": "Actions run 51842478265 started (call st-425-261225201856)",
+   "session": "st-425-261225201856"
+  },
+  {
+   "n": 370,
+   "task": 425,
+   "ticket": 7,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the thread (61 lines), rulings of tasks 95, 125 and 144, and handoffs/2263-r4b-map.json. No later move on the thread adds a new open question, and the question's text isn't in this repo. So the standing Tier IV ruling holds: build gaps 1 and 2 as planned in task 65. Bounce route: read Bluehost bounce mail on support@ into comms_route (R35, R36, no new service); the registered SES engine for support.reply is also allowed (decisions/0137 \u00a78). 0184 \u00a75 is applied, not changed: a bounce is No-go and escalates, and nothing Resolves without a delivered reply. Tier IV, decided here, nothing goes to Jason. Not checked: live app/ code.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO decision (Tier IV, inside authority, nothing to Jason): re-affirm the rulings of tasks 95, 125 and 144. Build gaps 1 and 2 as planned in task 65. Bounce route = Bluehost bounce mail on support@ read into comms_route; the registered SES engine for support.reply is also allowed. 0184 \u00a75 applied, not changed. Conditions: test accounts unchanged (R29), nothing private to external models (0164), unmatched mail held for staff and never dropped, idempotent on Message-ID. A genuinely new outside service re-runs the Prior Ruling Check. If a different question is open, re-escalate it with its text in the thread. The work goes on to Design/Build.",
+     "cite": "decisions/0184 \u00a75; decisions/0137 \u00a78; R35; R36; rulings of tasks 95, 125, 144"
+    }
+   ],
+   "session": "st-425-261225201856"
+  },
+  {
+   "n": 371,
+   "task": 609,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-609-261225202007",
+   "run": "51842618168",
+   "evidence": "Actions run 51842618168 started (call st-609-261225202007)",
+   "session": "st-609-261225202007"
+  },
+  {
+   "n": 372,
+   "task": 613,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-613-261225202009",
+   "run": "51842622829",
+   "evidence": "Actions run 51842622829 started (call st-613-261225202009)",
+   "session": "st-613-261225202009"
+  },
+  {
+   "n": 373,
+   "task": 609,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked: playbook_check.py gives Go (48 tools to build are listed gaps; not blockers). Schema, roster, catalogue, time/tool/output refusals hold, and the steps follow 0184 \u00a75/\u00a78 and Jason's 2026-12-18 direction. One change needed: the Issue playbook (releases/support-queue-playbooks.json playbooks/0 steps/5 'Fix the cause: the crawler assigns only Open hubs', with its tool ref and output field; claude-docs/support-queue-playbooks.md step r0 and gap 0) carries Jason's geo-hub example as a fixed step. A category playbook is generic, so that step belongs to the example ticket, not the playbook. Remove or generalise it (r0 becomes 'Fix the cause' with the fix named per ticket), keep the example only as the walked illustration, then re-run playbook_check.py and resubmit for approval. Agrees with the CEO's recommendation.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Remove the Issue playbook leftover example step r0 (crawler assigns only Open hubs) from releases/support-queue-playbooks.json and claude-docs/support-queue-playbooks.md (generalise to Fix the cause, drop gap 0), re-run playbook_check.py, then resubmit to the CTO",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    }
+   ],
+   "session": "st-609-261225202007"
+  },
+  {
+   "n": 374,
+   "task": 613,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and Rulings. Ticket is Tier IV (set 2026-12-25 03:56, time alone never changes tier, 0184 s2); Done-when now names the CTO, not Jason; Jason's brief tasks #452/#503 were withdrawn, nothing approved in his name. Both files in main; playbook_check.py: Go, 48 tools listed as to-build gaps; tools/playbook-tests/test_playbook_check.py: Ran 20 tests, OK (refuses a step with no tool, output check or time). Open question is the CTO's approval, queued as task #609 (call st-609-261225202007). CEO recommendation of 13:32 stands.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided by the CEO, never sent to Jason: the playbooks draft is approved or changed by the CTO in task #609 against Jason's direction of 2026-12-18 and decisions/0184 s5/s8. CEO recommendation: change, not approve: remove the Issue playbook's leftover example step (the crawler assigns only Open hubs), as Work move 22220 handles. The 48 unbuilt tools are listed gaps, not blockers.",
+     "cite": "decisions/0184 s2, s5, s8; R20; thread 2026-12-25 11:11 and 13:32"
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "The CEO answered the escalation at Tier IV and the CTO's approval task #609 carries the work on"
+    }
+   ],
+   "session": "st-613-261225202009"
+  },
+  {
+   "n": 375,
+   "task": 609,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-609-261225202259",
+   "run": "51842963468",
+   "evidence": "Actions run 51842963468 started (call st-609-261225202259)",
+   "session": "st-609-261225202259"
+  },
+  {
+   "n": 376,
+   "task": 609,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked: playbook_check.py gives Go (48 to_build tools listed as gaps, not blockers). Schema, nine categories, roster, per-status time sums and validator refusals (no tool, no output check, no time) match decisions/0184 s5/s8 and Jason's 2026-12-18 direction (playbooks as code, response expectations). Change required before approval: the Issue playbook (releases/support-queue-playbooks.json) is meant to be generic for the category, but steps issue.r0 (crawler assigns only Open hubs), issue.r1 and issue.r3 (hub audit check, data-correction tool), issue.v1 (hub audit as Done-when) and issue.d2 (hub data diagnosis) are the geo-hub worked example's steps, not the Issue category's. They have turned the example into live tasks on tickets 1 and 11 (Work move 22220 withdraws those). Change: make these steps generic (Fix the cause; Build missing tools only if absent; Correct data with backup and Undo; Verify against the Done-when's own tool) with the hub specifics kept only in the walked example in claude-docs/support-queue-playbooks.md, labelled as illustration and not copied into tasks; then re-run playbook_check.py and tools/playbook-tests/test_playbook_check.py and resubmit for CTO approval. Source: CEO recommendation in task 613 ruling; decisions/0184 s1 (one playbook per category), s8.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CTO, Tier IV: playbooks draft not yet approved. Change: make the Issue playbook generic; keep the geo-hub example only as illustration in the doc, not as steps that become tickets tasks. The 48 unbuilt tools are listed gaps, not blockers.",
+     "cite": "decisions/0184 s1, s5, s8; task 613 ruling"
+    }
+   ],
+   "session": "st-609-261225202259"
+  },
+  {
+   "n": 377,
+   "event": "verify_ticket",
+   "ticket": 58,
+   "task": 0,
+   "call": "sv-58-261225202932",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51843706550",
+   "items": [
+    {
+     "n": 1,
+     "item": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run",
+     "verdict": "Unread",
+     "evidence": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record: not read (no selector, quoted words or test in it for the code to read); a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money: not read (no selector, quoted words or test in it for the code to read); the probe is removed or switched off after its run: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 51843706550)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 378,
+   "event": "verify_ticket",
+   "ticket": 171,
+   "task": 0,
+   "call": "sv-171-261225211834",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51849454465",
+   "items": [
+    {
+     "n": 1,
+     "item": "support-visibility-test passes",
+     "verdict": "Go",
+     "evidence": "test tools/support-step5-tests/support-visibility-test.php: passed"
+    }
+   ],
+   "evidence": "item 1 Go",
+   "session": "support-live-read (workflow run 51849454465)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 379,
+   "task": 818,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-818-261225213003",
+   "run": "51850784204",
+   "evidence": "Actions run 51850784204 started (call st-818-261225213003)",
+   "session": "st-818-261225213003"
+  },
+  {
+   "n": 380,
+   "task": 818,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: 'ok migrations only not marked' but FAIL no migration still marked (and mirrored+migration) because the evaluated ReleaseWatch source runs require_once __DIR__.'/DocsRepo.php' (test line 14 strip list omits it). ReleaseWatch.php lines 384-392 already hold the fix (migrations skipped with continue, matched<1 stays pending), so the code is done; only the test file is wrong. Task 725 (rewrite the big ReleaseWatch.php) failed twice with no FILE/RELEASE block; machinery ticket TRV-20261225-00139 owns that build-job fault.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): Tier IV, no Decision Brief to Jason. ReleaseWatch::markDelivery already has the fix in main, so task 725 is withdrawn (it asked the builder to resend a 46 KB file and the job twice returned no release). The one remaining defect is in tools/release-gate-tests/test_markdelivery_migration.php: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14. One small build task returns that whole file as a FILE block; then verify re-runs the test with $SITE_APP. The build-job fault itself belongs to machinery ticket TRV-20261225-00139.",
+     "cite": "ReleaseWatch.php:384-392; test run 2026-12-25; thread task #725 no-go"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 725,
+     "reason": "The ReleaseWatch fix is already in main (lines 384-392); only the test file needs a change, covered by the small build task."
+    },
+    {
+     "type": "task_add",
+     "task": "Return the whole corrected tools/release-gate-tests/test_markdelivery_migration.php as one FILE block: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14 (so the stub DocsRepo is used); nothing else changes. Re-run it with $SITE_APP until all 5 checks print ok.",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "st-818-261225213003"
   }
  ]
 }

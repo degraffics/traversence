@@ -33,7 +33,8 @@ $pdo->exec("DELETE FROM support_tasks");
 
 $calls = []; $R::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] = $p; return ''; };
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
-$mk = fn (string $subj, int $pri = 3, int $tier = 2) => $S::open($pdo, ['channel' => 'Customer', 'category' => 'Request', 'area' => SupportQueue::areas()[0], 'subject' => $subj, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => $pri, 'tier' => $tier], 'test');
+// #2525: a Customer ticket is private, and a private ticket's task is held from the public job (22519); this test's tickets are staff ones
+$mk = fn (string $subj, int $pri = 3, int $tier = 2) => $S::open($pdo, ['channel' => 'Staff', 'category' => 'Request', 'area' => SupportQueue::areas()[0], 'subject' => $subj, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => $pri, 'tier' => $tier], 'test');
 $task = fn (int $id) => $pdo->query("SELECT * FROM support_tasks WHERE id = $id")->fetch(PDO::FETCH_ASSOC);
 $lines = fn (int $k, string $like) => (int) $pdo->query('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ' . $k . ' AND body LIKE ' . $pdo->quote($like))->fetchColumn();
 $move = function (array $m) use ($pdo) { static $k = 7000; $m['n'] = ++$k; return SupportRun::fromGit($pdo, json_encode(['moves' => [$m]])); };

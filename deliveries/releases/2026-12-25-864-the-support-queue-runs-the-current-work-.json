@@ -1,0 +1,109 @@
+{
+    "id": 864,
+    "title": "The support queue runs the current work at once; every other ticket keeps its one turn",
+    "why": "Jason, 2026-12-25 ~14:55 UTC: 'Only the current work weve discussed should be allowed to go simultaneous.' (decisions/0184's note of ~14:55 UTC, item 2). The Project Manager's rulings, Tier II: choice (a) and the switch (move 22549), a later edit of the list (move 22560). The ADR manager's Go with conditions (move 22558).",
+    "proposals": "",
+    "zip": "support-current-work-2532.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-25 20:17:08",
+    "staged_at": "2026-12-25 20:17:10",
+    "vetted_at": "2026-12-25 20:17:13",
+    "live_at": "2026-12-25 20:17:13",
+    "files": {
+        "app/ui/faq/180-work-queue/0120-support-queue-turn.md": {
+            "sha": "862b1b286e7f1144134b5b83472a1313fac53c323eb5541d8f4a5aaf9507c702",
+            "size": 1627,
+            "live_was": "8c549ef6e348ba5bc9badab780d2ac4232a99f7eaa41ce85692d0b69aeade2dc",
+            "existed": true,
+            "old_sha": "8c549ef6e348ba5bc9badab780d2ac4232a99f7eaa41ce85692d0b69aeade2dc"
+        },
+        "app/data/support-paused.json": {
+            "sha": "5548a5a24b78a5fcc7d8e00dd8d16d1b7cd7100420aecc3da25fb503d2ba710f",
+            "size": 958,
+            "live_was": "834bb3531894644ae793a86e0b8b5884d6a73d314f7613d81cced9488d63403a",
+            "existed": true,
+            "old_sha": "834bb3531894644ae793a86e0b8b5884d6a73d314f7613d81cced9488d63403a"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "7bb4642c7ebcbacff978e5a266afdcf0a53cb74fefc7553768b6e93fa913d715",
+            "size": 242026,
+            "live_was": "100231e8689d4bb5325f234985cd344f9fd82eeddfbb5f187961fcdee03dad88",
+            "existed": true,
+            "old_sha": "100231e8689d4bb5325f234985cd344f9fd82eeddfbb5f187961fcdee03dad88"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "d762b613064da4aa08624616fd9a66af1f546169fb61686a1b2e76794c4c6006",
+            "size": 198829,
+            "live_was": "03001c3d6bf13ca878d5936eb14cf4187187042b57becdb66a037b0008c3ab38",
+            "existed": true,
+            "old_sha": "03001c3d6bf13ca878d5936eb14cf4187187042b57becdb66a037b0008c3ab38"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-25T20:17:16+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-25T20:17:06+00:00",
+            "by": 0,
+            "msg": "Uploaded support-current-work-2532.zip: 4 files."
+        },
+        {
+            "at": "2026-12-25T20:17:08+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-current-work-2532.zip (git e1aa55ef9b)."
+        },
+        {
+            "at": "2026-12-25T20:17:08+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-25T20:17:11+00:00",
+            "by": 0,
+            "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-25T20:17:13+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-25T20:17:13+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-25T20:17:16+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

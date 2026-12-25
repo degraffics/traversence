@@ -1,0 +1,28 @@
+name: Release send kick (a handover PR's push starts release-send on main)
+# #2522 (plan handoffs/2522-plan.md): release-send.yml's pull_request_target trigger never started (37 of 37 runs ended in startup_failure,
+# no job), so a handover PR waited for the 15-minute schedule. This pull_request run starts release-send.yml on main by workflow_dispatch
+# (a dispatch made with the workflow token starts a run: queue-ping.yml's runs from release-send, 5 of 5). It checks nothing out, holds no
+# secret and runs no PR code: release-send scans every open PR with main's code and never trusts who dispatched it (ADR condition 3, move 22527).
+# Stop it alone: gh workflow disable release-send-kick.yml (the 15-minute schedule still picks a handover up).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['releases/handover/**', '.github/workflows/release-send-kick.yml']
+
+permissions:
+  actions: write
+
+concurrency:
+  group: release-send-kick-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  kick:
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start release-send on main
+        run: gh workflow run release-send.yml --repo "$GITHUB_REPOSITORY" --ref main

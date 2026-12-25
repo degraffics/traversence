@@ -13,13 +13,13 @@ name: Release send (a handed-over release, sent and merged by code)
 # what reaches the public repo anyway (the handover zip, its delivery record), one day.
 # Stop it: gh workflow disable release-send.yml (the hook's release_send_only switch is the sessions' side only).
 # One release at a time (R10): one concurrency group, never cancelled; every run scans every open handover PR, so a dropped event is
-# picked up by the next. Events first (R38): a handover PR's push, a new gate move on main; the 15-minute schedule only recovers a missed one.
+# picked up by the next. Events first (R38): a handover PR's push (through release-send-kick.yml), a new gate move on main; the 15-minute schedule only recovers a missed one.
 # The way back: a merged release is withdrawn on staging, or reverted by a PR; releases/rules.json session_hooks.release_send_only false
 # hands sending back to sessions.
+# #2522: a handover PR's push reaches this workflow through release-send-kick.yml (a pull_request run that dispatches this one on main);
+# the pull_request_target trigger it replaces never started here (37 of 37 runs ended in startup_failure, none with a job).
+# A refusal is told on the PR as a comment, once per head and reason (release_send.tell_pr), as well as on the ticket.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['releases/handover/**']
   push:
     branches: [main]
     paths: ['releases/queue-moves.json']
@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write        # a refusal's record on the ticket (queue.py pushes to main)
-      pull-requests: read
+      pull-requests: write   # #2522: the refusal told on the PR (an issue comment)
       checks: read
     env:
       GH_TOKEN: ${{ github.token }}

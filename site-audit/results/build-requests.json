@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:42:32.871Z",
+ "at": "2026-12-25T21:15:48.040Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -488,6 +488,14 @@
    "tier": null,
    "offered_utc": "",
    "at_utc": "2026-12-24T15:00:13Z"
+  },
+  {
+   "id": 2379,
+   "what": "Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-24T15:36:47Z"
   },
   {
    "id": 2399,
@@ -6345,7 +6353,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 993 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 748.5 h (about 2 an hour, done in about 245 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 992 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 754.7 h (about 2 an hour, done in about 248 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -8264,7 +8272,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (36 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (37 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10644,7 +10652,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 14:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10925,7 +10933,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Delayed",
+   "status": "Queued",
    "late": false
   },
   {
@@ -12348,45 +12356,6 @@
    "late": false
   },
   {
-   "id": 2361,
-   "at_utc": "2026-12-22T23:15:02Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Daily report keeps flapping",
-   "what": "Alarm: Daily report keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 25, 1:04 PM UTC · last started Dec 25, 12:04 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6501. Opened by the system; ",
-   "source": "The system: an alarm (joblate:daily_report)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2361 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2362,
    "at_utc": "2026-12-23T09:00:06Z",
    "gauge": "area:alarms",
@@ -12438,11 +12407,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "",
    "done_when": "/qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.",
-   "session": "",
+   "session": "PM task call (2372-261225201216)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12451,62 +12420,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2372 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2372 review --role adr-manager --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
-    },
-    {
-     "role": "release-qa-lead",
-     "name": "Release & QA Engineering Lead",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-business-owner",
-     "name": "Business owner advocate",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
-    },
-    {
-     "role": "privacy-guards",
-     "name": "Privacy & 0066 Guards (25)",
-     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2372 review --role privacy-guards --verdict pass|changes"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -12699,11 +12617,11 @@
    "tier": null,
    "build_brief": "Task #2379: Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone\nWhy: Jason, 2026-12-24 ('yes do both, follow the process'): ticket TRV-20261218-00002 sat Escalated with 'Answer the escalation — CEO — Queued' (added 13:15 UTC) and 'Scope, Done-when, integration map — Project Manager — Queued' (12/23) that no runner picks up; the CEO task's question (task #165 stopped) was already answered by task #181 (support move 247). The page showed 1:15 PM for 13:15 UTC, so tim (source: Jason's screenshot 2026-12-24; support moves 233-249; app/lib/SupportRun.php (runner routing, onCannot, stop rule); CLAUDE.md R0, R27, R38)\nGoal: Verify by code reads every ticket's checks (decisions/0184 §3 Verifying)\nDone when: dispatch_ref-test passes: a task whose role has no runner is raised at once as 'No-go: no runner for <role>' with its owner (the session manager for the machinery), never left Queued; dispatch_ref-test passes: a task whose open question is already answered on the thread closes itself as Done citing the answer (negative tests: Tier V not closed, an older ruling not counted, the escalating task not counted); ticket_tz-test passes: the support ticket page shows every time in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled, at 1280 and 390 with no sideways scroll; ticket_tz-test passes: the queue list's Date and Due read as dates labelled UTC and it has no sideways scroll at 1280 or 390; /admin/dashboard/support shows 'Support queue' at 1280 and 390 with no sideways scroll; next_step-test and task_contract-test pass on the zip\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "dispatch_ref-test passes: a task whose role has no runner is raised at once as 'No-go: no runner for <role>' with its owner (the session manager for the machinery), never left Queued; dispatch_ref-test passes: a task whose open question is already answered on the thread closes itself as Done citing the answer (negative tests: Tier V not closed, an older ruling not counted, the escalating task not counted); ticket_tz-test passes: the support ticket page shows every time in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled, at 1280 and 390 with no sideways scroll; ticket_tz-test passes: the queue list's Date and Due read as dates labelled UTC and it has no sideways scroll at 1280 or 390; /admin/dashboard/support shows 'Support queue' at 1280 and 390 with no sideways scroll; next_step-test and task_contract-test pass on the zip",
-   "session": "PM task call (2379-261224175454)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 18:00 UTC: PM task call (2379-261224175454) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12712,9 +12630,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Ready",
    "late": false
   },
   {
@@ -14392,8 +14310,8 @@
    "tier": 2,
    "build_brief": "handoffs/2426-plan.md: the pause file stays the switch; whose turn it is lives in site_release_settings (support_turn), advanced by code in the queue's own badge order (0184 §1) at the Resolved/Closed event, the clock catching up",
    "done_when": "/admin/dashboard/support/2 shows 'Its turn is over'; /admin/dashboard/support/2 shows 'Next: TRV-'; tools/support-step5-tests/queue_turn.php passes",
-   "session": "PM task call (2426-261225063109)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 18:35 UTC: PM task call (2426-261225063109) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14427,8 +14345,8 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "a live-read of table support_tickets, read=rows, shows tier 1 on ids 3 and 8, tier 2 on id 4 and tier 4 on ids 5, 6 and 7; a live-read of table support_thread, read=rows, has for ticket ids 3 and 8 a line by the system saying 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes; /admin/dashboard/support/3 at 1280 and 390: the text of #st-tierv is exactly \"I\", not only containing it, and so on support/8; /admin/dashboard/support/4 at 1280 and 390: the text of #st-tierv is exactly \"II\"; /admin/dashboard/support/5 at 1280 and 390: the text of #st-tierv is exactly \"IV\", and so on support/6 and support/7",
-   "session": "PM task call (2427-261225045054)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 16:55 UTC: PM task call (2427-261225045054) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17746,7 +17664,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "",
+   "done_when": "Checks (SEO, Taxonomy & Funnel Analysts, run #5310):\n- The funnel is measured in counts only: how many reach each step, never who\n- Each step of it keeps one clear next action at 390px",
    "session": "",
    "returned": "",
    "help": [],
@@ -17755,7 +17673,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17815,11 +17733,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "build-job-retry-test passes",
-   "session": "",
+   "session": "PM task call (2523-261225190113)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -17830,9 +17748,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -17902,9 +17820,9 @@
    "hold": "",
    "design_due": [
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2525 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2525 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -17938,7 +17856,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -17971,12 +17889,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2527 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2527 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -18010,12 +17928,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2528 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2528 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -18049,7 +17967,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -18082,12 +18000,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2530 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2530 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -18121,11 +18039,503 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2532,
+   "at_utc": "2026-12-25T14:48:26Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The support queue's one-ticket mode allows only the current work, per Jason's ruling. app/data/support-paused.json's allow list names exactly the support tickets of the work under way: tickets 5 and 6, and the support tickets linked to Work #2523, #2415, ",
+   "what": "The support queue's one-ticket mode allows only the current work, per Jason's ruling. app/data/support-paused.json's allow list names exactly the support tickets of the work under way: tickets 5 and 6, and the support tickets linked to Work #2523, #2415, #2372, #2481 and #2525–#2531. Those run at the same time; every other ticket stays paused; a ticket is added only by a new ruling. SupportRun::ad",
+   "was": "task",
+   "why": "Jason, 2026-12-25 ~14:55 UTC, answering whether the queue should stop running one ticket at a time: 'Only the current work weve discussed should be allowed to go simultaneous.'",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "confirmation",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "support-allow-list-test passes",
+   "session": "PM task call (2532-261225201858)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
+   "late": false
+  },
+  {
+   "id": 2533,
+   "at_utc": "2026-12-25T14:48:31Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Ticket submission, steps 3 and 4 of Jason's rule (2026-12-25): the requester is told the ticket number, what's next and by when; and the first task's agent starts at once on submission, as the event (R38), not when a runner happens to look. Today a new ti",
+   "what": "Ticket submission, steps 3 and 4 of Jason's rule (2026-12-25): the requester is told the ticket number, what's next and by when; and the first task's agent starts at once on submission, as the event (R38), not when a runner happens to look. Today a new ticket waits for its first task's runner (capacity_wait).",
+   "was": "task",
+   "why": "Jason ruled the seven submission steps as the rule ('Yes'); release 6 builds the form, and these two steps are outside it.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "support-submit-flow-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2533 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2534,
+   "at_utc": "2026-12-25T14:49:43Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Measure how much of the work the site does: for every support ticket, count the moves made by the site's own code and agents against those made by sessions, and show the share on the ticket and on the queue's list. A session move on a ticket that isn't ma",
+   "what": "Measure how much of the work the site does: for every support ticket, count the moves made by the site's own code and agents against those made by sessions, and show the share on the ticket and on the queue's list. A session move on a ticket that isn't machinery work opens a machinery ticket by code, naming the step the site didn't take. The session manager's check-in reads the share.",
+   "was": "task",
+   "why": "Jason, 2026-12-25 ~15:00 UTC: 'I also want you to ensure the site is doing more of the work, so monitoring it and stepping in for machinery fixes is expedited and is the only work that can bypass site functions.' Today 711 of 713 queue records came from sessions (22277); without a count, success can't be seen.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "site-share-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2535,
+   "at_utc": "2026-12-25T14:51:06Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Follow-ups from #2523: (1) batchrun_run_test fails on live's code, before #2523; (2) Scheduler's batch_tick description says 'for three hours … never a retry', which isn't what BatchRun does: make the words true; (3) the CTO's should-fix, adding high_risk",
+   "what": "Follow-ups from #2523: (1) batchrun_run_test fails on live's code, before #2523; (2) Scheduler's batch_tick description says 'for three hours … never a retry', which isn't what BatchRun does: make the words true; (3) the CTO's should-fix, adding high_risk and data_reason to the release.json of support build jobs; (4) fold ticket 6's two per-call machinery tickets from task #581 into one, now that",
+   "was": "task",
+   "why": "Left over from #2523 (handoffs/2523-build.md); deferred so the gated sha didn't change.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "batchrun_run_test passes on live's code",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2536,
+   "at_utc": "2026-12-25T14:53:53Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Support queue release 2b: the waiting lines above the list (Now and Next, a question waiting for you), the paused line, each row's line and Late by, and Escalated's 'N to restart'. Built after #2527 (3a) is live, on its standing() function. Scope: handoff",
+   "what": "Support queue release 2b: the waiting lines above the list (Now and Next, a question waiting for you), the paused line, each row's line and Late by, and Escalated's 'N to restart'. Built after #2527 (3a) is live, on its standing() function. Scope: handoffs/2526-plan.md, part 2b.",
+   "was": "task",
+   "why": "Split from #2526 (release 2) to fit the 200k limit; design approved on #2487 (22429).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "support-list-waiting-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2537,
+   "at_utc": "2026-12-25T14:54:59Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Support queue release 5b: the Founder's Review / Decide / Done steps on the ticket page, built on 5a's server side, 3b's layout and 4's action pattern. Scope: handoffs/2529-plan.md, part 5b.",
+   "what": "Support queue release 5b: the Founder's Review / Decide / Done steps on the ticket page, built on 5a's server side, 3b's layout and 4's action pattern. Scope: handoffs/2529-plan.md, part 5b.",
+   "was": "task",
+   "why": "Split from #2529 (release 5) to fit the 200k limit; design approved on #2487 (22429).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "support-founder-page-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2537 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2538,
+   "at_utc": "2026-12-25T15:26:40Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Site share, part 2: show the share of each support ticket's moves made by the site on the queue's list and at the top of the ticket, in the places release 2a (#2526) and 3a (#2527) draw. It reads SiteShare (#2534). Built after #2526 and #2527 are live.",
+   "what": "Site share, part 2: show the share of each support ticket's moves made by the site on the queue's list and at the top of the ticket, in the places release 2a (#2526) and 3a (#2527) draw. It reads SiteShare (#2534). Built after #2526 and #2527 are live.",
+   "was": "task",
+   "why": "#2534 shipped the count, the machinery tickets and /api/site-share.php; the display was left for after the list and ticket page (handoffs/2534-build.md).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "site-share-display-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2538 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2539,
+   "at_utc": "2026-12-25T18:52:21Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "The zip check's in-flight test counts any claim on a file as a clash, even when the claims are on different functions. #2534's one line in SupportRun::fromGit was refused because #2523, #2525, #2529 and #2532 each held claims on other functions in Support",
+   "what": "The zip check's in-flight test counts any claim on a file as a clash, even when the claims are on different functions. #2534's one line in SupportRun::fromGit was refused because #2523, #2525, #2529 and #2532 each held claims on other functions in SupportRun.php (release-send on 7c09f1add). The check should compare the functions the zip actually changes with the functions others claim, and refuse",
+   "was": "task",
+   "why": "Jason ruled on 2026-12-25 that the current work runs at once. Function-level claims exist so builders can share a file, but the zip check serializes them anyway, so releases stall and the 5-hour usage allowance is spent waiting.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "zipcheck-function-claims-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2540,
+   "at_utc": "2026-12-25T19:51:18Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but mis",
+   "what": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but missing from the repo (#2523, #2534), plus the three listed in handoffs/2523-build.md. Every refusal release-send can make runs in preflight, from t",
+   "was": "task",
+   "why": "Each miss costs a push, a refused run, a rebuild and new gates, which spends the usage limit the account is close to (5-hour limit hit at 16:22 UTC; 7-day warning).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "preflight-parity-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2541,
+   "at_utc": "2026-12-25T19:51:24Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other r",
+   "what": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other reads, using the test Executive login.",
+   "was": "task",
+   "why": "#2534 is live (19:14 UTC) but its measure can't be read; Jason's ~15:00 ruling depends on watching that number.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "live-read-site-share-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2542,
+   "at_utc": "2026-12-25T19:55:28Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session ma",
+   "what": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session manager released them by hand. release-live should run on each Sync's Live event (ReleaseWatch, or release-send after a byte-checked delivery), so",
+   "was": "task",
+   "why": "Parallel releases block on claims of releases already live, and each needs a session to free them by hand.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "claims-return-on-live-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2543,
+   "at_utc": "2026-12-25T19:56:36Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Support queue release 1b: the Details line for who can see a ticket, its pencil (widen or narrow, with reason and Undo), the per-item Verify form, and the CFO's conditions for Billing → Finance as a reader (22517). Built after 1a (#2525) is live. Scope: h",
+   "what": "Support queue release 1b: the Details line for who can see a ticket, its pencil (widen or narrow, with reason and Undo), the per-item Verify form, and the CFO's conditions for Billing → Finance as a reader (22517). Built after 1a (#2525) is live. Scope: handoffs/2525-build.md.",
+   "was": "task",
+   "why": "Split from #2525 (release 1) to fit the 200k limit; design approved on #2487 (22429).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "support-visibility-details-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2543 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2544,
+   "at_utc": "2026-12-25T20:06:36Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "A Done-when's test name doesn't find its file. The name 'support-allow-list-test' doesn't resolve to the file test_support_allow_list.php that --adds named, so release-send refuses ('a test this release names isn't in the repo'), and the builder has to ad",
+   "what": "A Done-when's test name doesn't find its file. The name 'support-allow-list-test' doesn't resolve to the file test_support_allow_list.php that --adds named, so release-send refuses ('a test this release names isn't in the repo'), and the builder has to add an alias file. Three of today's releases hit it (#2523, #2534, #2532). The cause is the session manager's ticket wording: the Done-when says '<",
+   "was": "task",
+   "why": "Each miss costs a refused run and a push, and five more open support releases (#2526–#2531) carry the same pattern.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "test-name-resolve-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2545,
+   "at_utc": "2026-12-25T21:15:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Daily report keeps flapping",
+   "what": "Alarm: Daily report keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 25, 21:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Daily report is late (due Dec 25, 9:03 PM UTC · last started Dec 25, 8:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6514. Opened by the sys",
+   "source": "The system: an alarm (joblate:daily_report)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2545 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -18346,6 +18756,27 @@
     "reopened": 0
    },
    {
+    "type": "draft-guessed-api",
+    "label": "A draft guesses an API it couldn't see",
+    "step": "draft",
+    "role": "project-manager",
+    "total": 4,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "batch draft": 1,
+     "builder (Cart/Shop session)": 1,
+     "draft": 2
+    },
+    "logic": "DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference",
+    "ticket": {
+     "id": 889,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-889"
+    },
+    "reopened": 0
+   },
+   {
     "type": "bad-draft",
     "label": "A draft sent back (other)",
     "step": "draft",
@@ -18384,22 +18815,23 @@
     "reopened": 0
    },
    {
-    "type": "draft-guessed-api",
-    "label": "A draft guesses an API it couldn't see",
+    "type": "draft-staging-tables",
+    "label": "A draft makes a table without classing it in staging-tables.php",
     "step": "draft",
-    "role": "project-manager",
+    "role": "release-qa-lead",
     "total": 3,
     "new_since_last_audit": 0,
     "trend": "same",
     "by": {
      "batch draft": 1,
-     "draft": 2
+     "Builder": 1,
+     "builder session": 1
     },
-    "logic": "DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference",
+    "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
     "ticket": {
-     "id": 889,
-     "state": "building",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-889"
+     "id": 890,
+     "state": "done",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
     },
     "reopened": 0
    },
@@ -18420,26 +18852,6 @@
      "id": 2459,
      "state": "planning",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-2459"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "draft-staging-tables",
-    "label": "A draft makes a table without classing it in staging-tables.php",
-    "step": "draft",
-    "role": "release-qa-lead",
-    "total": 2,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "batch draft": 1,
-     "builder session": 1
-    },
-    "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
-    "ticket": {
-     "id": 890,
-     "state": "done",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
     },
     "reopened": 0
    },
@@ -18522,6 +18934,8 @@
    "SupportRun dispatch": 1,
    "builder (handover PR); #2383 handover rules": 1,
    "collect (DraftCheck::scopeFor)": 1,
+   "builder (Cart/Shop session)": 1,
+   "Builder": 1,
    "builder session": 1,
    "Builder #2290 release 2 / senior CEO go": 1,
    "Design reviewer and the builder's prep reviewer": 1,
@@ -18552,127 +18966,127 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 64,
+   "count": 69,
    "last_day": [
     {
-     "record": 43464,
-     "ticket": 2487,
+     "record": 43882,
+     "ticket": 2514,
      "kind": "incident",
-     "words": "R6: Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6) · task #2487 · 2026-12-25 14:39 UTC · claim held after the se…"
+     "words": "0182: ticket #2514 · task #2514 · 2026-12-25 20:55 UTC · No activity for 8 hours at Planning (Priority 2: its stall tim…"
     },
     {
-     "record": 43461,
+     "record": 43873,
+     "ticket": 2272,
+     "kind": "incident",
+     "words": "0182: ticket #2272 · task #2272 · 2026-12-25 20:40 UTC · A fetched batch answer (Dec 25, 20:26 UTC) not applied: no fil…"
+    },
+    {
+     "record": 43846,
+     "ticket": 2532,
+     "kind": "incident",
+     "words": "0182: ticket #2532 · task #2532 · 2026-12-25 20:18 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 43837,
+     "ticket": 2372,
+     "kind": "incident",
+     "words": "0182: ticket #2372 · task #2372 · 2026-12-25 20:12 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 43793,
+     "ticket": 2508,
+     "kind": "incident",
+     "words": "0182: ticket #2508 · task #2508 · 2026-12-25 19:50 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 43791,
+     "ticket": 2507,
+     "kind": "incident",
+     "words": "0182: ticket #2507 · task #2507 · 2026-12-25 19:50 UTC · No activity for 4.7 hours at Planning (Priority 2: its stall t…"
+    },
+    {
+     "record": 43779,
+     "ticket": 2500,
+     "kind": "incident",
+     "words": "0182: ticket #2500 · task #2500 · 2026-12-25 19:40 UTC · No activity for 8 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 43777,
+     "ticket": 2499,
+     "kind": "incident",
+     "words": "0182: ticket #2499 · task #2499 · 2026-12-25 19:40 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 43775,
+     "ticket": 2498,
+     "kind": "incident",
+     "words": "0182: ticket #2498 · task #2498 · 2026-12-25 19:40 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 43773,
+     "ticket": 2497,
+     "kind": "incident",
+     "words": "0182: ticket #2497 · task #2497 · 2026-12-25 19:40 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 43771,
+     "ticket": 2494,
+     "kind": "incident",
+     "words": "0182: ticket #2494 · task #2494 · 2026-12-25 19:40 UTC · No activity for 8.1 hours at Planning (Priority 2: its stall t…"
+    },
+    {
+     "record": 43736,
      "ticket": 2266,
      "kind": "incident",
-     "words": "0182: ticket #2266 · task #2266 · 2026-12-25 14:38 UTC · A fetched batch answer (Dec 25, 12:58 UTC) not applied: no fil…"
+     "words": "0182: ticket #2266 · task #2266 · 2026-12-25 19:05 UTC · A fetched batch answer (Dec 25, 14:58 UTC) not applied: no fil…"
     },
     {
-     "record": 43432,
-     "ticket": 2481,
+     "record": 43727,
+     "ticket": 2523,
      "kind": "incident",
-     "words": "0182: ticket #2481 · task #2481 · 2026-12-25 14:14 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+     "words": "0182: ticket #2523 · task #2523 · 2026-12-25 19:01 UTC · At Confirmation with no release named and no \"Landed on main\" …"
     },
     {
-     "record": 43307,
-     "ticket": 2333,
-     "kind": "incident",
-     "words": "0182: ticket #2333 · task #2333 · 2026-12-25 12:53 UTC · No activity for 19.8 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 43233,
-     "ticket": 2456,
-     "kind": "incident",
-     "words": "0182: ticket #2456 · task #2456 · 2026-12-25 11:32 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 43185,
-     "ticket": 138,
-     "kind": "incident",
-     "words": "R6: PM task call (138-261224225743) · task #138 · 2026-12-25 10:59 UTC · claim held with no sign of work since Dec 24, …"
-    },
-    {
-     "record": 43184,
-     "ticket": 138,
-     "kind": "incident",
-     "words": "0182: ticket #138 · task #138 · 2026-12-25 10:59 UTC · No activity for 12 hours at Confirmation (Priority 2: its stall …"
-    },
-    {
-     "record": 43183,
-     "ticket": 741,
-     "kind": "incident",
-     "words": "R6: PM task call (741-261224225746) · task #741 · 2026-12-25 10:59 UTC · claim held with no sign of work since Dec 24, …"
-    },
-    {
-     "record": 43182,
-     "ticket": 741,
-     "kind": "incident",
-     "words": "0182: ticket #741 · task #741 · 2026-12-25 10:59 UTC · No activity for 18 hours at Confirmation (Priority 4: its stall …"
-    },
-    {
-     "record": 43172,
-     "ticket": 2387,
-     "kind": "incident",
-     "words": "R6: PM task call (2387-261224225149) · task #2387 · 2026-12-25 10:52 UTC · claim held with no sign of work since Dec 24…"
-    },
-    {
-     "record": 43161,
-     "ticket": 2393,
-     "kind": "incident",
-     "words": "R6: PM task call (2393-261224223044) · task #2393 · 2026-12-25 10:40 UTC · claim held with no sign of work since Dec 24…"
-    },
-    {
-     "record": 43044,
-     "ticket": 2464,
-     "kind": "incident",
-     "words": "0182: ticket #2464 · task #2464 · 2026-12-25 09:29 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 43023,
-     "ticket": 2445,
-     "kind": "incident",
-     "words": "0182: ticket #2445 · task #2445 · 2026-12-25 09:15 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 42975,
-     "ticket": 2385,
-     "kind": "incident",
-     "words": "R6: PM task call (2385-261224204709) · task #2385 · 2026-12-25 08:48 UTC · claim held with no sign of work since Dec 24…"
-    },
-    {
-     "record": 42938,
-     "ticket": 2423,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5hwQFPeho9xyT5Uy5P) · task #2423 · 2026-12-25 08:20 UTC · claim held after the session ended…"
-    },
-    {
-     "record": 42915,
-     "ticket": 2380,
-     "kind": "incident",
-     "words": "R6: PM task call (2380-261224200358) · task #2380 · 2026-12-25 08:04 UTC · claim held with no sign of work since Dec 24…"
-    },
-    {
-     "record": 42863,
-     "ticket": 2448,
-     "kind": "incident",
-     "words": "R6: Session (session_01CXLi5iriFSZYvmanNKaSEh) · task #2448 · 2026-12-25 07:38 UTC · claim held after the session ended…"
-    },
-    {
-     "record": 42828,
-     "ticket": 2415,
-     "kind": "incident",
-     "words": "0182: ticket #2415 · task #2415 · 2026-12-25 07:14 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 42759,
-     "ticket": 2398,
-     "kind": "incident",
-     "words": "0182: ticket #2398 · task #2398 · 2026-12-25 06:45 UTC · No activity for 7.5 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 42744,
+     "record": 43705,
      "ticket": 2426,
      "kind": "incident",
-     "words": "0182: ticket #2426 · task #2426 · 2026-12-25 06:31 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+     "words": "R6: PM task call (2426-261225063109) · task #2426 · 2026-12-25 18:35 UTC · claim held with no sign of work since Dec 25…"
+    },
+    {
+     "record": 43702,
+     "ticket": 2377,
+     "kind": "incident",
+     "words": "0182: ticket #2377 · task #2377 · 2026-12-25 18:25 UTC · No activity for 23.8 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 43699,
+     "ticket": 2379,
+     "kind": "incident",
+     "words": "R6: PM task call (2379-261224175454) · task #2379 · 2026-12-25 18:00 UTC · claim held with no sign of work since Dec 25…"
+    },
+    {
+     "record": 43698,
+     "ticket": 2379,
+     "kind": "incident",
+     "words": "0182: ticket #2379 · task #2379 · 2026-12-25 18:00 UTC · No activity for 22.1 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 43694,
+     "ticket": 2464,
+     "kind": "incident",
+     "words": "0182: ticket #2464 · task #2464 · 2026-12-25 17:30 UTC · No activity for 5.5 hours at Confirmation (Priority 2: its sta…"
+    },
+    {
+     "record": 43675,
+     "ticket": 2283,
+     "kind": "incident",
+     "words": "0182: ticket #2283 · task #2283 · 2026-12-25 17:00 UTC · No activity for 6.8 hours at Confirmation (Priority 2: its sta…"
+    },
+    {
+     "record": 43673,
+     "ticket": 2427,
+     "kind": "incident",
+     "words": "R6: PM task call (2427-261225045054) · task #2427 · 2026-12-25 16:55 UTC · claim held with no sign of work since Dec 25…"
     }
    ]
   },
@@ -18686,11 +19100,11 @@
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "wrong-stage (5): GaugeTasks::move and PmCommand::reconcile · #1209 done",
+   "draft-guessed-api (4): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
-   "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
-   "draft-folder-scope (2): DraftCheck::scopeFor: files and functions only, never a folder; the same plan refused twice escalates · #2459 planning",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
+   "draft-staging-tables (3): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done",
+   "draft-folder-scope (2): DraftCheck::scopeFor: files and functions only, never a folder; the same plan refused twice escalates · #2459 planning"
   ]
  },
  "steps": {
@@ -18705,13 +19119,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15000,
+   "agent": 15075,
    "escalation": 144,
-   "substitution": 1498,
-   "person": 4093,
+   "substitution": 1715,
+   "person": 4144,
    "governance": 125
   },
-  "agent_share": 0.901,
+  "agent_share": 0.89,
   "days": [
    {
     "day": "2026-12-12",
@@ -18819,17 +19233,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 322,
+    "agent": 397,
     "escalation": 0,
-    "substitution": 454,
-    "person": 182,
+    "substitution": 671,
+    "person": 233,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 247,
+    "agent": 252,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18853,7 +19267,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 36,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18861,7 +19275,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 33,
+    "agent": 34,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18869,7 +19283,7 @@
    },
    {
     "role": "Chief Marketing Officer",
-    "agent": 6,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18895,8 +19309,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 225,
-    "person": 1467,
+    "substitution": 308,
+    "person": 1478,
     "governance": 22
    },
    {
@@ -18917,7 +19331,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18925,18 +19339,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10520,
+    "agent": 10566,
     "escalation": 121,
-    "substitution": 992,
-    "person": 1447,
+    "substitution": 1120,
+    "person": 1486,
     "governance": 57
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 227,
-    "person": 585,
+    "substitution": 233,
+    "person": 586,
     "governance": 33
    },
    {
@@ -18989,7 +19403,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1387,
+    "agent": 1399,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19005,7 +19419,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1017,
+    "agent": 1025,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20112,7 +20526,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 119,
+    "agent": 124,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20121,7 +20535,7 @@
    {
     "day": "2026-12-25",
     "role": "Chief Information Officer",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20130,7 +20544,7 @@
    {
     "day": "2026-12-25",
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20139,7 +20553,7 @@
    {
     "day": "2026-12-25",
     "role": "Chief Marketing Officer",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20150,8 +20564,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 172,
-    "person": 50,
+    "substitution": 255,
+    "person": 61,
     "governance": 0
    },
    {
@@ -20166,7 +20580,7 @@
    {
     "day": "2026-12-25",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20175,10 +20589,10 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 63,
+    "agent": 109,
     "escalation": 0,
-    "substitution": 253,
-    "person": 101,
+    "substitution": 381,
+    "person": 140,
     "governance": 0
    },
    {
@@ -20186,8 +20600,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 29,
-    "person": 31,
+    "substitution": 35,
+    "person": 32,
     "governance": 0
    },
    {
@@ -20210,8 +20624,17 @@
    },
    {
     "day": "2026-12-25",
+    "role": "result vs time (#2067)",
+    "agent": 12,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-25",
     "role": "the deciding PM (#2035)",
-    "agent": 14,
+    "agent": 22,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20220,190 +20643,190 @@
   ],
   "substitutions": [
    {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:38:29Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "ticket": 2525,
+    "at_utc": "2026-12-25T21:05:02Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
     "step": "result",
     "role": "Editorial Director"
    },
    {
-    "ticket": 2523,
-    "at_utc": "2026-12-25T14:38:27Z",
-    "who": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:37:48Z",
-    "who": "Release & QA lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:37:45Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2523,
-    "at_utc": "2026-12-25T14:37:41Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:37:04Z",
-    "who": "Editor (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:36:40Z",
-    "who": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:36:40Z",
-    "who": "UI/UX reviewer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:36:38Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:36:01Z",
-    "who": "Simplicity Guardian (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:36:01Z",
-    "who": "Staff Views advocate (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:35:25Z",
-    "who": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:review",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:34:33Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "ticket": 2525,
+    "at_utc": "2026-12-25T21:04:16Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
     "step": "decision",
     "role": "Editorial Director"
    },
    {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:33:14Z",
-    "who": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "design:mockup",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T14:29:54Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T14:29:13Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T14:29:11Z",
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:59:47Z",
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Editorial Director"
    },
    {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:58:38Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T20:50:06Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T20:33:57Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T20:31:15Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
     "ticket": 2415,
-    "at_utc": "2026-12-25T14:28:41Z",
+    "at_utc": "2026-12-25T20:30:37Z",
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "result",
     "role": "Editorial Director"
    },
    {
     "ticket": 2372,
-    "at_utc": "2026-12-25T14:26:44Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
+    "at_utc": "2026-12-25T20:29:24Z",
+    "who": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+    "step": "release",
     "role": "Project Manager"
    },
    {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:22:42Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "outcome",
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:29:22Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "result",
     "role": "Editorial Director"
    },
    {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:22:02Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "ticket": 2372,
+    "at_utc": "2026-12-25T20:28:02Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:21:18Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "outcome",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2481,
-    "at_utc": "2026-12-25T14:20:42Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "outcome",
     "role": "Project Manager"
    },
    {
     "ticket": 2372,
-    "at_utc": "2026-12-25T14:20:42Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "at_utc": "2026-12-25T20:26:43Z",
+    "who": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T20:26:03Z",
+    "who": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:26:00Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
     "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T20:25:28Z",
+    "who": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
+    "step": "result",
     "role": "Project Manager"
    },
    {
     "ticket": 2415,
-    "at_utc": "2026-12-25T14:20:41Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "move:building",
+    "at_utc": "2026-12-25T20:22:52Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
     "role": "Editorial Director"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-25T20:22:14Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T20:22:12Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T20:18:59Z",
+    "who": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:16:45Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:15:46Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2541,
+    "at_utc": "2026-12-25T20:07:49Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2540,
+    "at_utc": "2026-12-25T20:07:46Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2541,
+    "at_utc": "2026-12-25T20:07:44Z",
+    "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2540,
+    "at_utc": "2026-12-25T20:07:42Z",
+    "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+    "step": "decision",
+    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 326,
+  "planning": 336,
   "briefs_being_completed": 10,
-  "building": 3,
+  "building": 2,
   "implementation": 0,
-  "confirmation": 109,
+  "confirmation": 113,
   "stuck": 47,
-  "done": 88
+  "done": 67
  }
 }

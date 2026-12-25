@@ -244,7 +244,7 @@ try {
     $ok('no caller in the queue\'s code reads the pause without the database', preg_match_all('/(?:self|SupportRun)::(?:paused|pauseSql)\((?![^;{]{0,60}\$pdo\))/', $src) === 0);
 
     // ---- 13. the live file as it is today -----------------------------------------------------------------------------------------------------------------------------
-    if ($kept !== null) {
+    if ($kept !== null && (json_decode($kept, true)['together'] ?? false) !== true) {   // #2532: a together file runs its list at once (test_support_allow_list.php)
         $d = json_decode($kept, true); $fresh(); file_put_contents($pf, $kept);
         $t1 = $mk('one', 4, 1, $far); $t2 = $mk('two', 2, 1, $soon); $t3 = $mk('three', 1, 5, $soon); $t4 = $mk('four', 1, 1, $soon); $set($t1, 'Closed'); $set($t2, 'Resolved');
         $S::passTurn($pdo);
