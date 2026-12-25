@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5iL8z4mrh3wxqbrfHN started; plan handoffs/2523-plan.md on claude/2523-build.",
-    "role": "Builder"
-   },
-   "n": 22426,
-   "at": "2026-12-25T14:37:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
     "kind": "decision",
     "body": "ADR check, Planning (handoffs/2523-plan.md r2): GO with conditions. A1, A2, A4 carry out what is set (0184:262 the stop rule, retry once then one question; 0184:91-97 working holds the clock; 0183:105-107 a trip opens a ticket for its cause). (b) is already set by the 0184 \u00a72 note of #2385 (move 21247: 'the time allowed measures waiting, never working'): no Suggest-a-change to 0184 \u00a72. A3 replaces the per-call release-job ticket for rel-st calls (set by no decision). A5 is open: nothing sets test_ naming. C1: the second failure stops with the one question and nothing re-sends it. C2: DocsRepo::saveReleaseJob widened with A5 and in scope, its .. refusal kept. C3: A5 is the Project Manager's ruling. Drops: none.",
     "role": "ADR manager"
@@ -4718,7 +4707,21 @@
    },
    "n": 22825,
    "at": "2026-12-25T23:08:46Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 No-go, release 1b (PR #2973, zip 955012c2\u2026). There's one fix. I confirmed the sha and diffed all 5 files against live a3fcafc. php -l is clean. Re-run here on mirror + zip: test_support_visibility_details 33/0, test_support_visibility 61/0. What holds: the luhn-checked maskCards covers 13-19 digits and keeps the last four, applied in open, save and line (body and evidence); the support_reads log (safe twice, OWN in staging) writes before the page is drawn; the reads list goes only to the Founder or the CFO; the widen check stays SupportRun::visibilityWhy server-side; verify_pass/verify_fail still go through apply(), which enforces notTheBuilder and Go with evidence. The fix: this release turns on Billing \u2192 Finance for every private Billing ticket, including ones stored before maskCards existed, so any card number already in a subject, request or thread line becomes readable by Finance unmasked. That fails the CFO's condition 1 (22517: no card data is stored in a ticket). Add a one-time pass, safe to run twice, that applies maskCards to existing support_tickets.subject/request and support_thread.body/evidence (Billing tickets at least), with its data_reason, a backup first, and a count recorded on the ticket. Or show in the record that the live data has none (a live-read count). Note, not a blocker: readsShown matches 'cfo' in the viewer's names, which include the staff row's title and name. Match on role (or an Access permission) so a title can't grant it.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "955012c26df58e3ffb8c7fed0136e95a4fe001aac36893739a685061a5625b00"
+   },
+   "n": 22826,
+   "at": "2026-12-25T23:09:14Z"
   }
  ],
- "last_n": 22825
+ "last_n": 22826
 }
