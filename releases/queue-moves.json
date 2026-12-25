@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
    "id": 2448,
    "record": {
-    "kind": "files",
-    "body": "PR #2911, new head 2090302b606b6c775ca846de451bf42142cacbd8, with both reviews' should-fixes (21920, 21921): one question per head, read from history; a retry stopped for any reason promises no later try; 'a new commit' where a push wasn't enough; tests tie the two commit subjects and cover the mutations left. test_land 40, release_send_test 48 pass. Both reviews run on this head, then Tier 4.",
-    "role": ""
-   },
-   "n": 21929,
-   "at": "2026-12-25T07:26:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-   "id": 2448,
-   "record": {
     "kind": "decision",
     "body": "Build review (CTO), PR #2911 at 2090302b606b6c775ca846de451bf42142cacbd8: Go, no must-fix. Covers the changes since 9f7db0f5 (my Go 21920) on top of the earlier full reviews.\nBoth should-fixes of 21920 are in: ask_spent reads moves_history, so a head is asked about once, past the queue file's trim, and not again if cmd_land already asked; the records say 'a new commit on the branch'. Release & QA's (a) of 21921 is in: once the zip's retry is spent, a refusal for any reason promises no later try, which is true, because the head it leaves is this workflow's own and waits. Tests now tie own_head() to the real subjects of put_outputs and land's rebuild. No change to land.py, the merge pin, the gates or the doors in this diff.\nNit, no change needed: if a builder's new commit is refused after the retry was spent, the record says 'This was its one retry', though that run wasn't the retry; its Next is still right.\nTests rerun in a scratch copy: test_land 40, release_send_test 48 pass. Real GitHub lag and a live run are untested. A plain review record: the Tier 4 gate on this head is still to be recorded.",
     "role": "cto"
@@ -4577,7 +4566,18 @@
    },
    "n": 22328,
    "at": "2026-12-25T13:38:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "The CFO's concurrence on 43369 (moves 22322-22325) adds to #2415's next small release. (a) A void attempted after a partial capture, its raw code recorded (the CTO's 22321). (b) The read-back after a partial capture already exists: 43369's step 5b GET reads MT2801623436 as CAPTURED after the $6 capture, so it carries over and no new GET is needed. (c) Record the words of Intuit's fee schedule for item 7, the void fee. (d) The release's PR adds the 0098 evidence note, using the text in 22325. Design for #2372 is confirmed: one full-amount authorization, captured once, in full or for the rest, else voided; the amount is final before capture; never a void after a partial capture. Not built until Jason lifts the hold on new work.",
+    "role": ""
+   },
+   "n": 22329,
+   "at": "2026-12-25T13:39:07Z"
   }
  ],
- "last_n": 22328
+ "last_n": 22329
 }
