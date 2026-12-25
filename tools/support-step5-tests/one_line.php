@@ -92,7 +92,8 @@ $id = $mk('A late step', 3, 2); $set($id, ['status' => 'Escalated', 'status_at' 
 $s = $S::standing($pdo, $T($id));
 $ok('late step: an Escalated ticket with no question open reads "Late step: no question is open. The Project Manager restarts it."', $s['kind'] === 'late_step' && $s['line'] === 'Late step: no question is open. The Project Manager restarts it.', $s);
 $ok('late step: the Project Manager reads "You restart it."', $S::standing($pdo, $T($id), 'pm')['line'] === 'Late step: no question is open. You restart it.');
-$ok('late step: "N hours over" from when its time ran out, and when that was (R27, data-tv-time)', (bool) preg_match('/^\d+ hours over$/', $s['over']) && strpos($page($id), 'Its time ran out <time datetime="') !== false && strpos($page($id), 'data-tv-time') !== false, $s['over']);
+$ran = gmdate('Y-m-d\\TH:i:s\\Z', strtotime($T($id)['status_at'] . ' UTC') + ($S::ALLOWED['Escalated'][$S::windowPriority($pdo, $T($id))] ?? 0) * 60);
+$ok('late step: "N hours over", and when its time ran out on the top line itself, in UTC for data-tv-time (R27)', (bool) preg_match('/^\d+ hours over$/', $s['over']) && strpos($top($id), 'Its time ran out <time datetime="' . $ran . '" data-tv-time data-tv-short>') !== false, [$s['over'], $ran]);
 $ok('over: nothing where the status has no time allowed (Pending)', $S::standing($pdo, $T($cases['Pending'][0]))['over'] === '');
 
 // (4) the wheel (#2333): only while a task's call is live
@@ -126,8 +127,32 @@ $s = $S::standing($bad, $T($cases['Resolving'][0]));
 $ok('a failed read says so, never a wrong line, and never throws', $s['kind'] === 'unknown' && $s['line'] === 'Its state couldn\'t be read just now. Reload in a minute.', $s);
 $ok('Jason on his own login reads "Waiting for you" where it waits for Jason; others read his name', (function () use ($S, $pdo, $mk, $set, $T) { $i = $mk('For Jason', 3, 5); $set($i, ['status' => 'Pending', 'pending_kind' => 'founder', 'pending_detail' => 'approve the playbooks draft']); $a = $S::standing($pdo, $T($i), 'founder')['line']; $b = $S::standing($pdo, $T($i))['line']; return strpos($a, 'Waiting for you') === 0 && strpos($b, 'Waiting for Jason') === 0; })());
 
-// (7) release 1's guard: staff outside a restricted ticket get its status and owner only (#2525's access(), when it exists)
-$ok('release 1 guard: standing() masks when SupportQueue::access() exists, and does nothing while it is missing', method_exists($S, 'access') ? true : $S::standing($pdo, $T($cases['Pending'][0]))['kind'] === 'waiting');
+// (7) release 1's guard: staff outside a restricted ticket get its status and owner only (#2525's access(), when it exists). A child process with a
+// stand-in access() proves the mask (Release & QA 1, 5): no words, no lateness, no since, no count; the wheel stays (it carries no words: #2525).
+if (method_exists($S, 'access')) $ok('release 1 guard: access() is live: its own test covers the mask', true);
+else {
+    $ok('release 1 guard: while access() is missing, nothing is masked', $S::standing($pdo, $T($cases['Pending'][0]))['kind'] === 'waiting');
+    $src = (string) file_get_contents($app . '/lib/SupportQueue.php'); $stub = sys_get_temp_dir() . '/ol-mask-' . bin2hex(random_bytes(3)); @mkdir($stub . '/lib', 0777, true);
+    foreach (glob($app . '/lib/*.php') as $f) if (basename($f) !== 'SupportQueue.php') @symlink($f, $stub . '/lib/' . basename($f));
+    @symlink($app . '/data', $stub . '/data'); @symlink($app . '/admin', $stub . '/admin');
+    file_put_contents($stub . '/lib/SupportQueue.php', (string) preg_replace('/\n}\s*$/', "\n    public static function access(PDO \$p, array \$t, ?array \$v = null): string { return (string) (getenv('OL_ACCESS') ?: 'full'); }\n}\n", $src));
+    $child = '<?php require ' . var_export(__DIR__ . '/../test-db.php', true) . '; require ' . var_export($stub . '/lib/SupportQueue.php', true) . '; $pdo = new PDO(getenv("MYSQL_TEST_DSN"), getenv("MYSQL_TEST_USER") ?: "root", getenv("MYSQL_TEST_PASS") ?: "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); echo json_encode(SupportQueue::standing($pdo, SupportQueue::ticket($pdo, (int) $argv[1])));';
+    file_put_contents($stub . '/child.php', $child);
+    $run = function (string $acc, int $id) use ($stub): array { $e = getenv(); $e['OL_ACCESS'] = $acc; $pp = proc_open([PHP_BINARY, $stub . '/child.php', (string) $id], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $e); $o = stream_get_contents($pipes[1]); stream_get_contents($pipes[2]); proc_close($pp); return json_decode($o, true) ?: ['raw' => $o]; };
+    [$did] = $cases['Diagnosing']; $m = $run('outside', $did); $t0 = $T($did);
+    $ok('release 1 guard: outside staff get only "<status> · <owner>", no lateness, since, count, who, next or over; the wheel stays', ($m['kind'] ?? '') === 'private' && $m['line'] === $t0['status'] . ' · ' . ($t0['assigned'] !== '' ? $t0['assigned'] : 'Unassigned') && $m['late'] === '' && $m['since'] === '' && $m['tasks'] === [0, 0] && $m['who'] === '' && $m['next'] === '' && $m['over'] === '' && $m['running'] === true, $m);
+    $ok('release 1 guard: the maker is masked the same way; a full reader is not', ($run('maker', $did)['kind'] ?? '') === 'private' && ($run('full', $did)['kind'] ?? '') === 'running');
+    exec('rm -rf ' . escapeshellarg($stub));
+}
+
+// (7b) the edges Release & QA found: a zero or unreadable due date; "you" only for the one it waits for; a late step's time never in the future; a stale Running task; the CEO's reminder words
+$ok('lateness: a zero or unreadable due date says nothing (MySQL 5.7 imports)', $S::lateness(['status' => 'Resolving', 'due_at' => '0000-00-00 00:00:00']) === '' && $S::lateness(['status' => 'Resolving', 'due_at' => 'soon']) === '');
+$ok('"you" only for the one it waits for: the Project Manager and Jason read a requester wait as "Waiting for the requester"', strpos($S::standing($pdo, $T($cases['Pending'][0]), 'pm')['line'], 'Waiting for the requester') === 0 && strpos($S::standing($pdo, $T($cases['Pending'][0]), 'founder')['line'], 'Waiting for the requester') === 0);
+$ok('"you": the CEO reads "Waiting for you" on the CEO\'s question; the Project Manager reads the CEO', ($holder === 'CEO') ? strpos($S::standing($pdo, $T($eid), 'ceo')['line'], 'Waiting for you: ') === 0 && strpos($S::standing($pdo, $T($eid), 'pm')['line'], 'Waiting for the CEO') === 0 : true, [$holder, $S::standing($pdo, $T($eid), 'ceo')['line']]);
+$id = $mk('Late step just now', 3, 2); $set($id, ['status' => 'Escalated', 'status_at' => gmdate('Y-m-d H:i:s')]); $s = $S::standing($pdo, $T($id));
+$ok('late step: its "time ran out" is never a time still to come', $s['kind'] !== 'late_step' || strtotime($s['since'] . ' UTC') <= time() + 1, $s);
+$id = $mk('Stale running'); $set($id, ['status' => 'Resolving']); $k = $task($id, 'Build it', 'Builder', 'Running', $stale());
+$s = $S::standing($pdo, $T($id)); $ok('a Running task on a stale call never reads "No task is open"', strpos($s['line'], 'No task is open') === false && $s['running'] === false && strpos($s['line'], 'task #' . $k) !== false, $s['line']);
 
 // (8) the page's script: one request for every ticket on it, only while visible, faster while one runs, never a browser dialog (R24)
 $h = $page($cases['Diagnosing'][0]);

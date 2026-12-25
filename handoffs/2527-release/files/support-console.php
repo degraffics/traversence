@@ -233,7 +233,7 @@ function tv_support_line_css(): string
  */
 function tv_support_line_script(): string
 {
-    return '<script>(function(){if(window.TvLine)return;var busy=false,timer=0,fails=0;'
+    return '<script>(function(){if(window.TvLine)return;var busy=false,timer=0,fails=0,tok=null;'
         . 'function ids(){var o={};document.querySelectorAll("[data-sq-line]").forEach(function(x){o[x.getAttribute("data-sq-line")]=1;});return Object.keys(o).slice(0,100);}'
         . 'function put(sel,id,f){document.querySelectorAll("["+sel+"=\\""+id+"\\"]").forEach(f);}'
         . 'function draw(r){Object.keys(r||{}).forEach(function(id){var s=r[id];if(!s)return;'
@@ -245,8 +245,8 @@ function tv_support_line_script(): string
         . 'function running(){return !!document.querySelector("[data-sq-wheel]:not([hidden])");}'
         . 'function next(){clearTimeout(timer);if(document.hidden)return;timer=setTimeout(ask,fails?Math.min(300000,60000*Math.pow(2,fails)):(running()?15000:60000));}'
         . 'function ask(){var l=ids();if(busy||!l.length||document.hidden)return next();busy=true;'
-        . 'fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json()}).then(function(s){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":s.csrf_token||""},body:JSON.stringify({act:"standing",ids:l})});})'
-        . '.then(function(x){if(!x.ok)throw new Error(x.status);return x.json();}).then(function(j){draw((j.data||j).standing);fails=0;}).catch(function(){fails++;}).then(function(){busy=false;next();});}'
+        . '(tok?Promise.resolve(tok):fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json()}).then(function(s){tok=s.csrf_token||"";return tok;})).then(function(t){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":t},body:JSON.stringify({act:"standing",ids:l})});})'
+        . '.then(function(x){if(!x.ok){tok=null;throw new Error(x.status);}return x.json();}).then(function(j){draw((j.data||j).standing);fails=0;}).catch(function(){fails++;}).then(function(){busy=false;next();});}'
         . 'document.addEventListener("visibilitychange",function(){if(!document.hidden)ask();else clearTimeout(timer);});'
         . 'window.TvLine={refresh:ask};next();})();</script>';
 }
