@@ -2,21 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "A support build job the Batch service never answers stalls its ticket for ever. batch_tick looks for 3 hours and then records an incident, never a retry (Scheduler), and nobody re-sends it. Ticket 6's job rel-st581-261225100858 (sent 10:09 UTC) did exactly this. The fix: a timed-out or failed build job is re-sent once by code. If that also fails, a machinery ticket opens by code naming the job and",
-    "why": "Jason, 2026-12-25: option 2 'now': fix the machine instead of a session re-sending. Tickets 6 and 5 are stalled on it; each needless escalation costs an agent run.",
-    "source": "",
-    "goal": "live harm: support tickets stall with no session to push them",
-    "goal_words": "live harm: support tickets stall with no session to push them",
-    "level": "urgent",
-    "done_when": "build-job-retry-test passes"
-   },
-   "n": 22404,
-   "at": "2026-12-25T14:26:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2372,
    "record": {
     "kind": "decision",
@@ -4737,7 +4722,18 @@
    },
    "n": 22803,
    "at": "2026-12-25T22:36:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
+   "id": 2529,
+   "record": {
+    "kind": "result",
+    "body": "Handover PR https://github.com/degraffics/traversence/pull/2971 open (branch claude/2529-handover merged up with main and pushed); waiting on release-send's merge and the Live sync. Next: tell the PM the Sync time and sha, then 6a and 7 to rebuild.",
+    "role": "Builder"
+   },
+   "n": 22804,
+   "at": "2026-12-25T22:36:29Z"
   }
  ],
- "last_n": 22803
+ "last_n": 22804
 }
