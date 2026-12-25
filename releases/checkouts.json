@@ -2,17 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/QbProbe.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 r3: reuse the saved card on 409 PMT-4009 (incident 22618)",
-   "since": "2026-12-25T14:23:09Z",
-   "expires": "2026-12-25T20:20:34Z",
-   "release": "qb-probe-2415-3",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportRun.php",
    "functions": [
     "advance",
@@ -23,8 +12,8 @@
    "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
    "why": "#2532 \u00b7 #2532: the current work's tickets run at once (support-paused.json together list)",
    "since": "2026-12-25T14:54:46Z",
-   "expires": "2026-12-25T22:52:12Z",
-   "release": "support-current-work-2532",
+   "expires": "2026-12-26T00:16:05Z",
+   "release": "support-current-work-2532.zip",
    "callers": {
     "paused": [
      "app/lib/FounderMail.php",
@@ -42,8 +31,8 @@
    "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
    "why": "#2532 \u00b7 #2532: the current work's tickets run at once (support-paused.json together list)",
    "since": "2026-12-25T14:54:46Z",
-   "expires": "2026-12-25T22:52:12Z",
-   "release": "support-current-work-2532",
+   "expires": "2026-12-26T00:16:05Z",
+   "release": "support-current-work-2532.zip",
    "callers": {}
   },
   {
@@ -53,8 +42,8 @@
    "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
    "why": "#2532 \u00b7 #2532: the current work's tickets run at once (support-paused.json together list)",
    "since": "2026-12-25T14:54:46Z",
-   "expires": "2026-12-25T22:52:12Z",
-   "release": "support-current-work-2532",
+   "expires": "2026-12-26T00:16:05Z",
+   "release": "support-current-work-2532.zip",
    "callers": {}
   },
   {
@@ -93,207 +82,13 @@
    "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
    "why": "#2532 \u00b7 #2532 r2: nextInOrder skips the current work's list",
    "since": "2026-12-25T15:37:30Z",
-   "expires": "2026-12-25T22:52:12Z",
-   "release": "support-current-work-2532",
+   "expires": "2026-12-26T00:16:05Z",
+   "release": "support-current-work-2532.zip",
    "callers": {
     "nextInOrder": [
      "app/lib/SupportRun.php"
     ]
    }
-  },
-  {
-   "path": "app/lib/AccountDomains.php",
-   "functions": [
-    "liveLine",
-    "stillFree"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1",
-   "since": "2026-12-25T16:04:19Z",
-   "expires": "2026-12-25T20:15:32Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartPlans.php",
-   "functions": [
-    "add",
-    "groups",
-    "pay",
-    "ready",
-    "remove"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: a removed line (kept for Undo) doesn't block adding it again",
-   "since": "2026-12-25T16:04:22Z",
-   "expires": "2026-12-25T20:15:09Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/OneOffs.php",
-   "functions": [
-    "addKeep4k",
-    "addProMonth"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: a removed line (kept for Undo) doesn't block adding it again",
-   "since": "2026-12-25T16:15:09Z",
-   "expires": "2026-12-25T20:15:09Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/AccountDomains.php",
-   "functions": [
-    "addToCart",
-    "renewToCart"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: a removed line (kept for Undo) doesn't block adding it again",
-   "since": "2026-12-25T16:15:09Z",
-   "expires": "2026-12-25T20:15:09Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartPlans.php",
-   "functions": [
-    "domainLines",
-    "lines",
-    "priceAtAdd",
-    "unitNow"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend",
-   "since": "2026-12-25T16:15:12Z",
-   "expires": "2026-12-25T20:15:12Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "tools/cart-tests/test_cart_lines.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend",
-   "since": "2026-12-25T16:15:12Z",
-   "expires": "2026-12-25T20:15:12Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: FAQ (R16)",
-   "since": "2026-12-25T16:19:49Z",
-   "expires": "2026-12-25T20:19:49Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartHold.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
-   "since": "2026-12-25T18:54:32Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartMove.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
-   "since": "2026-12-25T18:54:32Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartHoldGoCodes.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
-   "since": "2026-12-25T18:54:32Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QuickBooksPay.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the holds section's header, Scheduler::JOBS text",
-   "since": "2026-12-25T19:03:17Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
-   "callers": {
-    "invoiceFor": [
-     "app/lib/ClientOrders.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/QrIssue.php",
-   "functions": [
-    "blocked",
-    "checkout",
-    "owner",
-    "whose"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
-   "since": "2026-12-25T19:03:17Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
-   "callers": {
-    "owner": [
-     "app/lib/upload-targets.php",
-     "app/ui/section-rails.php",
-     "website/api/go-codes.php",
-     "website/api/qr.php",
-     "website/shop/index.php"
-    ],
-    "checkout": [
-     "website/api/go-codes.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/Scheduler.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the holds section's header, Scheduler::JOBS text",
-   "since": "2026-12-25T19:03:17Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/scripts/pay_wait_tick.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
-   "since": "2026-12-25T19:03:17Z",
-   "expires": "2026-12-25T23:03:17Z",
-   "release": "cart-hold-r1-2372-2",
-   "callers": {}
   },
   {
    "path": "app/lib/SupportQueue.php",
@@ -521,29 +316,386 @@
    "callers": {}
   },
   {
-   "path": "app/lib/staging-tables.php",
+   "path": "app/lib/CartHeldDomain.php",
    "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "#2372 \u00b7 #2372 R1 r2: StagingTables::MONEY, the four cart tables (after #2534)",
-   "since": "2026-12-25T19:55:01Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
+   "kind": "add",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: the item adapters",
+   "since": "2026-12-25T20:20:05Z",
+   "expires": "2026-12-26T00:20:05Z",
+   "release": "2372-r2",
    "callers": {}
   },
   {
-   "path": "app/scripts/pay_wait_tick.php",
+   "path": "app/lib/CartHeldRenewal.php",
    "functions": [],
    "kind": "add",
-   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
-   "why": "release cart-hold-r1-2372-2.zip",
-   "since": "2026-12-25T20:09:11Z",
-   "expires": "2026-12-26T00:09:11Z",
-   "release": "cart-hold-r1-2372-2.zip",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: the item adapters",
+   "since": "2026-12-25T20:20:05Z",
+   "expires": "2026-12-26T00:20:05Z",
+   "release": "2372-r2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartPackShare.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: the item adapters",
+   "since": "2026-12-25T20:20:05Z",
+   "expires": "2026-12-26T00:20:05Z",
+   "release": "2372-r2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartPaidItems.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: the item adapters",
+   "since": "2026-12-25T20:20:05Z",
+   "expires": "2026-12-26T00:20:05Z",
+   "release": "2372-r2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Billing.php",
+   "functions": [
+    "charge",
+    "renew"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: privacy and keys; paid by the hold; the held renewal; one-off fulfil shared",
+   "since": "2026-12-25T20:20:09Z",
+   "expires": "2026-12-26T00:20:09Z",
+   "release": "2372-r2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Billing.php",
+   "functions": [
+    "declined",
+    "heldItems",
+    "heldRenewals",
+    "mailReceipt",
+    "paidByHold",
+    "receipt",
+    "renewHeld",
+    "renewalCaptured",
+    "renewalConfirm",
+    "renewalHeld",
+    "renewalRelease",
+    "ticket",
+    "ticketEvent"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: a failure opens a ticket",
+   "since": "2026-12-25T20:20:12Z",
+   "expires": "2026-12-26T00:24:16Z",
+   "release": "2372-r2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QbProbe.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 r3: reuse the saved card on 409 PMT-4009 (incident 22618), handover PR #2967",
+   "since": "2026-12-25T20:20:56Z",
+   "expires": "2026-12-26T00:20:56Z",
+   "release": "qb-probe-2415-3",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QrIssue.php",
+   "functions": [
+    "cart",
+    "remove"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:07Z",
+   "expires": "2026-12-26T00:21:19Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QrIssue.php",
+   "functions": [
+    "lastRemoved",
+    "lines",
+    "purgeRemoved",
+    "restore",
+    "saved",
+    "setSaved"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:10Z",
+   "expires": "2026-12-26T00:21:19Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartLines.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:27Z",
+   "expires": "2026-12-26T00:21:27Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/migrations/2027-04-01_cart_lines.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:27Z",
+   "expires": "2026-12-26T00:21:27Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/AccountDomains.php",
+   "functions": [
+    "liveLine",
+    "stillFree"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:27Z",
+   "expires": "2026-12-26T00:21:27Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartPlans.php",
+   "functions": [
+    "domainLines",
+    "lines",
+    "priceAtAdd",
+    "unitNow"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:27Z",
+   "expires": "2026-12-26T00:21:27Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "tools/cart-tests/test_cart_lines.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:27Z",
+   "expires": "2026-12-26T00:21:27Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:27Z",
+   "expires": "2026-12-26T00:21:27Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartPlans.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the header note and the line actions",
+   "since": "2026-12-25T20:21:30Z",
+   "expires": "2026-12-26T00:23:32Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/OneOffs.php",
+   "functions": [
+    "addKeep4k",
+    "addProMonth"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:30Z",
+   "expires": "2026-12-26T00:21:30Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/AccountDomains.php",
+   "functions": [
+    "addToCart",
+    "renewToCart"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:30Z",
+   "expires": "2026-12-26T00:21:30Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "website/api/go-codes.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend (on R1's live copy)",
+   "since": "2026-12-25T20:21:30Z",
+   "expires": "2026-12-26T00:21:30Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartHold.php",
+   "functions": [
+    "place"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
+   "why": "#2372 \u00b7 #2372 R2: the billing address required only when a line is taxed (the scheduled renewal has none and nothing in it is taxed); R1's sessions are inactive",
+   "since": "2026-12-25T20:21:36Z",
+   "expires": "2026-12-26T00:21:36Z",
+   "release": "2372-r2",
    "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/QbProbe.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 r3: reuse the saved card on 409 PMT-4009 (incident 22618)",
+   "since": "2026-12-25T14:23:09Z",
+   "expires": "2026-12-25T20:20:34Z",
+   "release": "qb-probe-2415-3",
+   "callers": {},
+   "lapsed": "2026-12-25T20:20:56Z"
+  },
+  {
+   "path": "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: FAQ (R16)",
+   "since": "2026-12-25T16:19:49Z",
+   "expires": "2026-12-25T20:19:49Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:20:05Z"
+  },
+  {
+   "path": "app/lib/AccountDomains.php",
+   "functions": [
+    "liveLine",
+    "stillFree"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1",
+   "since": "2026-12-25T16:04:19Z",
+   "expires": "2026-12-25T20:15:32Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:16:05Z"
+  },
+  {
+   "path": "app/lib/CartPlans.php",
+   "functions": [
+    "add",
+    "groups",
+    "pay",
+    "ready",
+    "remove"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: a removed line (kept for Undo) doesn't block adding it again",
+   "since": "2026-12-25T16:04:22Z",
+   "expires": "2026-12-25T20:15:09Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:16:05Z"
+  },
+  {
+   "path": "app/lib/OneOffs.php",
+   "functions": [
+    "addKeep4k",
+    "addProMonth"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: a removed line (kept for Undo) doesn't block adding it again",
+   "since": "2026-12-25T16:15:09Z",
+   "expires": "2026-12-25T20:15:09Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:16:05Z"
+  },
+  {
+   "path": "app/lib/AccountDomains.php",
+   "functions": [
+    "addToCart",
+    "renewToCart"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: a removed line (kept for Undo) doesn't block adding it again",
+   "since": "2026-12-25T16:15:09Z",
+   "expires": "2026-12-25T20:15:09Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:16:05Z"
+  },
+  {
+   "path": "app/lib/CartPlans.php",
+   "functions": [
+    "domainLines",
+    "lines",
+    "priceAtAdd",
+    "unitNow"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend",
+   "since": "2026-12-25T16:15:12Z",
+   "expires": "2026-12-25T20:15:12Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:16:05Z"
+  },
+  {
+   "path": "tools/cart-tests/test_cart_lines.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
+   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend",
+   "since": "2026-12-25T16:15:12Z",
+   "expires": "2026-12-25T20:15:12Z",
+   "release": "cart-lines-r3a1-2372",
+   "callers": {},
+   "lapsed": "2026-12-25T20:16:05Z"
+  },
   {
    "path": "app/lib/CartHeldDomain.php",
    "functions": [],
@@ -1187,175 +1339,6 @@
    "release": "support-visibility-2525",
    "callers": {},
    "lapsed": "2026-12-25T18:58:08Z"
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "founderAsks",
-    "founderRuling"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a: Jason's answer on the ticket (choice, one CEO task for changes, change my answer)",
-   "since": "2026-12-25T14:56:06Z",
-   "expires": "2026-12-25T18:56:06Z",
-   "release": "support-founder-answer-2529",
-   "callers": {
-    "founderAsks": [
-     "app/admin/support-ticket-console.php"
-    ]
-   },
-   "lapsed": "2026-12-25T18:58:08Z"
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "actions"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a: who may withdraw a brief's question (CEO, PM, Founder), checked at the page's door as the tier is",
-   "since": "2026-12-25T14:57:56Z",
-   "expires": "2026-12-25T18:57:56Z",
-   "release": "support-founder-answer-2529",
-   "callers": {
-    "actions": [
-     "app/admin/automation-console.php",
-     "app/admin/operations-console.php",
-     "app/admin/support-console.php",
-     "app/lib/Automation.php",
-     "app/lib/ListingActions.php",
-     "app/lib/Pulse.php",
-     "app/lib/Thread.php",
-     "app/ui/profile-header.php",
-     "website/admin/api/pulse.php",
-     "website/admin/resource-guides.php",
-     "website/js/admin-inbox.js",
-     "website/js/gallery.js",
-     "website/js/tv-pulse.js"
-    ]
-   },
-   "lapsed": "2026-12-25T18:58:08Z"
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "MAKER_LINE",
-    "MEMBER_CHANNELS",
-    "PRIVATE_LINE",
-    "READ_DEFAULTS",
-    "access",
-    "askToSee",
-    "hiddenSql",
-    "logName",
-    "masked",
-    "narrowByCode",
-    "parseVisibility",
-    "readRule",
-    "readableIds",
-    "seeLine",
-    "viewer",
-    "visibilityFor",
-    "visibilityReady",
-    "widens"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
-   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
-   "since": "2026-12-25T14:48:17Z",
-   "expires": "2026-12-25T18:54:30Z",
-   "release": "support-visibility-2525",
-   "callers": {},
-   "lapsed": "2026-12-25T18:54:32Z"
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "PRIVATE_HOLD",
-    "setVisibility",
-    "visibilityWhy"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
-   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
-   "since": "2026-12-25T14:48:17Z",
-   "expires": "2026-12-25T18:54:30Z",
-   "release": "support-visibility-2525",
-   "callers": {},
-   "lapsed": "2026-12-25T18:54:32Z"
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "buildBatch",
-    "buildFailed",
-    "buildKey",
-    "lostBuilds",
-    "onBuildAnswer",
-    "sweep",
-    "toBuildJob"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {
-    "onBuildAnswer": [
-     "app/lib/ReleaseJob.php"
-    ],
-    "sweep": [
-     "app/lib/SupportQueue.php"
-    ]
-   },
-   "lapsed": "2026-12-25T18:54:32Z"
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "working"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {},
-   "lapsed": "2026-12-25T18:54:32Z"
-  },
-  {
-   "path": "app/lib/BatchRun.php",
-   "functions": [
-    "finish"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {},
-   "lapsed": "2026-12-25T18:54:32Z"
-  },
-  {
-   "path": "app/lib/ReleaseJob.php",
-   "functions": [
-    "send"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {
-    "send": [
-     "app/lib/BatchRun.php"
-    ]
-   },
-   "lapsed": "2026-12-25T18:54:32Z"
   }
  ],
  "freed": [

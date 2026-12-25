@@ -275,7 +275,7 @@ def handover_preflight(where, c, refs=('HEAD',)):
                 out['skip'] = 'the fetch of origin/main failed'
                 return
             import release_send
-            out['why'] = [w for r in refs for w in (release_send.preflight(where, r, fetch=False)[0] or [])]
+            out['why'] = [w for r in refs for w in (release_send.preflight(where, r, fetch=False, door=False)[0] or [])]
         except Exception as e:   # noqa: BLE001 (fail open)
             out['skip'] = type(e).__name__
     t = threading.Thread(target=run, daemon=True)

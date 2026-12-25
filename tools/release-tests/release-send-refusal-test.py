@@ -175,9 +175,9 @@ class CaughtBeforeThePush(Fixture):
             self.assertEqual(rs.cmd_preflight(type('A', (), {'ref': 'HEAD', 'no_fetch': True})(), self.c), 1)
 
     def test_a_good_handover_passes_and_lists_what_it_will_wait_for(self):
-        why, waits = rs.preflight(self.c, fetch=False)
+        why, waits = rs.preflight(self.c, fetch=False, door=False)   # #2540: send.py's part is preflight-parity-test.py's
         self.assertEqual(why, []); self.assertEqual(waits, [])   # the fixture's gates are all Go
-        self.assertEqual(rs.cmd_preflight(type('A', (), {'ref': 'HEAD', 'no_fetch': True})(), self.c), 0)
+        self.assertEqual(rs.cmd_preflight(type('A', (), {'ref': 'HEAD', 'no_fetch': True, 'no_door': True})(), self.c), 0)
 
     def test_a_branch_that_hands_nothing_over_is_not_checked(self):
         rst.sh('git', 'checkout', '-q', '-b', 'claude/docs-only', 'origin/main', cwd=self.c)

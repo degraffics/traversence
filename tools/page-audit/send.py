@@ -373,9 +373,13 @@ def main():
     ap.add_argument('--team-ticket', type=int, default=0, help='P3-6, A7: the Work queue ticket whose agent brief this build is; the site reviews its effect on staging (refused only when the Team holds the ticket for the Founder)')
     ap.add_argument('--door-only', action='store_true', help='#2383: the data-only door (no named tests, no chain test, no service-defs php): '
                     'release-send.yml\'s land job, with main\'s code, after its send job ran the tests')
+    ap.add_argument('--check-only', action='store_true', help='#2540: release_send.py preflight: every check release-send\'s send job runs '
+                    '(the door, the guard, the named tests, the chain test), then stop: no claims, zip check, delivery record or inbox copy')
     a = ap.parse_args()
     if a.door_only and os.environ.get('GITHUB_ACTIONS') != 'true':   # #2383: only release-send.yml's land job, after its send job ran the tests
         refuse('Refused: --door-only skips the named tests and the chain test, so it runs only in release-send.yml\'s land job.', SESSION_ONLY)
+    if a.check_only and a.door_only:   # #2540 (ADR condition 2): a check-only run is the send job's whole check, never the land job's door
+        refuse('Refused: --check-only runs every check of the send job; it never goes with --door-only.', SESSION_ONLY)
     if a.door_only:
         a.note = 'Door-only in release-send.yml (its named tests ran in the send job): ' + a.note   # the note still ends "built on Sync: …"
     name = os.path.basename(a.zip)
@@ -409,12 +413,16 @@ def main():
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
-    back = mirror_in_place(a.mirror, a.zip)
+    back = [] if a.check_only else mirror_in_place(a.mirror, a.zip)   # #2540: a check-only run never changes the mirror
     if back:
         print('The mirror had been edited in place: put back from its own commit (the zip carries the change): ' + ', '.join(back))
     why = '' if a.door_only else pipeline_check(a.zip, a.mirror)   # door-only (#2383): no zip code runs; PIPELINE files need Tier 4
     if why:
         refuse('Refused (nothing was claimed, nothing sent): ' + why + '.', CODED)
+    if a.check_only:   # #2540: every refusal above is release-send's send job's; what follows holds claims or writes (preflight-parity-test.py)
+        print('Check-only: send.py refuses nothing before the claims. Its zip check (claims, drops, callers) runs next: '
+              'python3 tools/page-audit/zipcheck.py <zip> --mirror <mirror> --session <your session>.')
+        return
     take_claims(a, name)
     if a.team_ticket:
         fence_check(a.zip, a.mirror, a.team_ticket)
