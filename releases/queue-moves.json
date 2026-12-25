@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "All eight version 2 reviews are in (working notes, not recorded verdicts). Content editor: pass. ADR manager, UI/UX, cognitive load, Editorial Director, Release & QA, Staff Views with the Founder's view, and privacy: changes, all small. The designer is making them in one last set, with the Project Manager's Needs me rule and the CTO's rule on who may widen. Both checks are stricter again: check.mjs presses 18 real paths to their results, and design_review_2487.py reads the design moves from main's own commits, so an invented or lost record fails, and a review counts only under its own role's name. Self-tests pass. On this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22286,
-   "at": "2026-12-25T13:01:39Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2481,
    "record": {
@@ -4675,7 +4664,21 @@
    },
    "n": 22685,
    "at": "2026-12-25T19:30:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go. PASSED: sha matches; the 10 files are byte-identical to handoffs/2525-release/build/; built on the mirror 1c5349b; test_support_visibility 60/0; 4 faults I planted are each caught (toBuildJob guard removed, the API's others check removed, the backfill's sender_uid condition removed, verifyWhy's hold removed); the earlier No-go's (1)-(3) and minors are fixed (toBuildJob holds; the backfill keeps sender_uid>0 restricted; TvTime.fmt; the maker's Next line and Back; Status and Assigned stack at 390); R37/R34/R11/R24 clean, php -l clean, FAQ 0115 and 0125 added. FAILED: (1) SupportRun::applyActions set_field (zip line 2173) drops the old rule that only a person on the page may set a tier with a reason in place of a cite: $source==='page' was removed, so an agent's tier change with a reason and no cite is now Applied. A check added to a copy of b1_actions: mirror PASS, zip \"Applied (agent, the Project Manager): set_field: set tier II -> III\". Fix: (($f==='tier' && $source==='page') || $f==='visibility') && $why!==''. (2) Tests worse with the zip than on the mirror (MariaDB by socket, root): b1_actions 35/0 -> fatal, b2_verify 31/2 -> fatal, done_when_whole 35/0 -> fatal, each \"Call to undefined method Access::who()\" at SupportQueue::viewer line 307 (their Access stubs have no who(): guard it with method_exists as staff() is, or add who() to the stubs). api.php 5 -> 8 failed (reply, the privacy check and inbound now 403 private on its Customer sample ticket); lost_calls 0 -> 1 failed (its Customer ticket's retry is held). Update those tests to a staff ticket or an inside viewer, as reply_step was. The release's evidence that every other test matched the mirror does not hold.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "7abdea331adf0ee8a2084e0d2e2ac05543503dde27bf5be66e1e83c299d21eea"
+   },
+   "n": 22686,
+   "at": "2026-12-25T19:36:18Z"
   }
  ],
- "last_n": 22685
+ "last_n": 22686
 }
