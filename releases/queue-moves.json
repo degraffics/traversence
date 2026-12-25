@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Planning, round 2: Go. Checked on ab53bad: must-fix 1 done (applyVerify pads missing items Unread, count from the call's 'Verify sent by code' line; hand-run uses the ticket's current verifyItems, which can only hold, never resolve on part); must-fix 2 done (support_move session door refuses >2,000, code points like mb_strlen); should-fix 3 done (over-read after verifyOpen, so #2385 verifyRunning still matches); 4 done (Undo line uses doneWhenPreview); 5 done (65,535-512). Tests: done_when_whole.php 31/0; test_donewhen_whole.py 10 passed with TV_MIRROR=/home/user/wdw/mir (limits match the site constants). Should-fix in Build (not blocking): (a) heldOver runs from every verifyWhy caller, including the page's GET render (support-ticket-console.php:47) and a Resolved ticket's view, so a view of a Resolved or early-stage ticket whose Work-ticket Done-when is over the read asks the PM and opens a system ticket; skip heldOver when status is Resolved (or before Resolving) and state that a page view may write it in the map. (b) heldOver writes the keyed thread line before SupportIntake::receive; if receive fails (e.g. inside a caller's transaction, SupportQueue.php:262 beginTransaction) the md5 key is spent and the alarm never opens again (noGo only); open the alarm first, or key the line on the alarm's success. Nit: padded Unread labels use the current Done-when's text (want[k]), not the sent one. Tier IV ruling on 'Suggest a change to decisions/0184 \u00a73': Approved as written, the numbers cited as SupportRun::DONE_WHEN_MAX / VERIFY_ITEMS_MAX / VERIFY_ITEM_MAX (one source; support_move.py held equal by test_limits_match_the_site_constants); record it in 0184 as a dated note at line 168.",
-    "role": "CTO"
-   },
-   "n": 21242,
-   "at": "2026-12-24T19:33:42Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
    "record": {
@@ -4703,7 +4692,20 @@
    },
    "n": 21641,
    "at": "2026-12-25T01:57:10Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA, Build review of claude/refusal-reasons-2397 at bfb62a02bf7a1611c6a67fc58a46bb6deefb2935: Go. Both test gaps from move 21627 are closed.\n\nSince f8dff6545 only the test file and one row of the plan's map changed. Run in a separate copy:\n- The suite: 61 of 61 tests pass, three clauses PASS.\n- looked_up() returning the unchecked reasons: caught, exit 1.\n- record_refusal()'s fallback catching ZeroDivisionError only: caught, exit 1.\nThe plan's new row says no workflow in .github sets a GIT_CONFIG_* variable: a search of .github agrees.\n\nCorrection to move 21627: 12 of 14 breaks of the new code were caught there, not 11 of 13; the two that got through are the two closed here. Its other results stand, since no code they cover has changed. NOT RUN: release-send.yml on GitHub.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21642,
+   "at": "2026-12-25T01:57:15Z"
   }
  ],
- "last_n": 21641
+ "last_n": 21642
 }
