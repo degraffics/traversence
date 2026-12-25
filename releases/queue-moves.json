@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "Tests on PR #2910's head 47ffa0d68e811de9cbe64c071efc7d47ffb6d72a, after the content editor's words: chain_repeat_test passes with no outside network (three runs, same answer check by check, 93 s while other work ran, limit 120 s); chain_compare_test 9 of 9; refusal_reasons_test 61 of 61; the 32 other test files that use these tools all pass. Not run: anything on GitHub's runner. Waiting on Release & QA's Build review.",
-    "role": "Builder"
-   },
-   "n": 21897,
-   "at": "2026-12-25T07:10:56Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4592,7 +4581,22 @@
    },
    "n": 22296,
    "at": "2026-12-25T13:18:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "tools/support-step5-tests/b2_verify.php fails 1 check on live's code (mirror 7140737): its stand-in has no Database::envPath.",
+    "why": "Found by #2481's builder before any change. A test that fails on live's own code hides real failures.",
+    "source": "",
+    "goal": "protects the release checks (gate evidence)",
+    "goal_words": "protects the release checks (gate evidence)",
+    "level": "routine",
+    "done_when": "b2_verify-test passes on live's code"
+   },
+   "n": 22297,
+   "at": "2026-12-25T13:18:46Z"
   }
  ],
- "last_n": 22296
+ "last_n": 22297
 }
