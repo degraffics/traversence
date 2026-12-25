@@ -5348,6 +5348,19 @@
    },
    "n": 22623,
    "at": "2026-12-25T16:21:32Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2403,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded on PR #2958 at head ee775e5347ddad273ae34f4864a2d96e3c20d2e0, replacing my 22600 on 25d469a0. The diff since then is test-db-start.sh, its test and the plan. apt now counts only if it supplies MariaDB 10.11 (ubuntu-26.04 has 11.8). Next comes archive.mariadb.org's 10.11 bintar over HTTPS, checked against that release's sha256sums.txt and run from $RUNNER_TEMP. Then the registries. Last comes apt's own version, with a warning. root and tv are ALTERed to their test passwords. Trust is the same as the apt and registry sources: a throwaway runner and a test database only. The sha check guards a corrupt download, not a compromised origin, which is accepted for a test database. bash -n is clean. Ran here: site_setup_test 15/0 and test_db_config_test OK. GitHub's checks on this head, guard and smoke (which runs test-db-start-test on a runner), are both success. Merged the ordinary way while no release-send run is in progress.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22624,
+   "at": "2026-12-25T16:21:45Z"
   }
  ],
  "last_n": 22607
