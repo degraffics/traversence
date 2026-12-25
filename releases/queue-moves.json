@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "files",
-    "body": "Build zip donewhen-whole-2387.zip, sha256 756b2ca6260ce8ced91c0b69c18f3f7d79468122844e9d90dcaa7b26b4819900, built on Sync 2026-12-24 20:47 UTC (mirror 1bb47ae): release.json, diff and tests on claude/donewhen-whole 38758a3 (handoffs/donewhen-whole-release/). Added the Undo-bytes refusal test and the browser 'Refused (' thread check: done_when_whole.php 34/0, done_when_whole.mjs 38/0; 17 support suites identical before and after. Build reviews running: CTO and Release & QA (subagents), Tier 4 asked of the CTO session. Needed: the PM's Planning Go as a structured gate (--gate planning). The repo tools (support_move, support_verify, verifier_read and test_donewhen_whole.py) go in their own PR after this release is live (the handover PR carries only the zip, handoffs and tests).",
-    "role": "builder"
-   },
-   "n": 21390,
-   "at": "2026-12-24T22:05:21Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2387,
    "record": {
@@ -4626,7 +4615,21 @@
    },
    "n": 21789,
    "at": "2026-12-25T04:38:53Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go for one fault, in the committed test, not in the site code; the zip needn't change. tools/support-step5-tests/tier_true.php (0f0eb068d) fails 1 of 86, every time, on a copy holding live's app/data/support-paused.json: 'the question just sent at Tier I is under way: left alone' reads Withdrawn. The release door's own runner (donewhen.run_tests, live mirror with the zip over it) returns exit 1, so the door would refuse it, and the evidence's 'tier_true.php passes either way' is false now. Cause: while paused, the watchdog's new task is never sent, has no call, and is rightly withdrawn. FIX: right after $k is read in the Undo section, give it a young call: $pdo->exec(\"UPDATE support_tasks SET call_id = '\" . $call(1) . \"' WHERE id = $k\"); With that line on my copy it is 86/0 both ways and the door's runner passes; the evidence is then true. RUN by me: hash, zipcheck and map_check clean on 5fead11; FAQ byte for byte as passed; diff is the four stated places; the seven other listed tests as before; the previous code fails 6 of the new checks; simulated tickets in the plan's shapes, three clock runs as at 21774; Undo on 00003 and 00008 puts V back and three more runs keep it. data_reason read against the code: no false statement found. NOTED, not blocking: after the tier line, set I to III and back to I, then Undo the old tier line: Tier V stands, but timeOnly reads lines in id order, so with work done since the ticket left Escalated without Jason being asked. Rare; for a follow-up or the CTO's call. READ only: the page's Undo rights (api/support.php), one built shot at 1280. Live not read.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0"
+   },
+   "n": 21790,
+   "at": "2026-12-25T04:38:59Z"
   }
  ],
- "last_n": 21789
+ "last_n": 21790
 }
