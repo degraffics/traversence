@@ -1,160 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "Built: https://github.com/degraffics/traversence/pull/2910, head bec710bc1031d637150ef7f3b53e4ae277db6141. One broken zip run three times gives the same 172 checks and asks nothing outside (77 seconds). #2415's zip passes three times in a row with the same list. Not yet run on GitHub's runner. Two files were added to the plan's list, for the words the CTO asked for (move 21857): send.py and refusal_reasons.py. The seven checks that always fail on live are #2447. Needed next: the Build reviews by Release & QA, the CTO and the ADR manager, then Tier 4 by the CTO session.",
-    "role": "Builder"
-   },
-   "n": 21875,
-   "at": "2026-12-25T07:02:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
-    "body": "Plan (r2, with both reviewers' must-fixes; reviewed by separate subagents: ADR manager No-go as first written, Go once its 3 must-fixes are in; CTO Go once its 3 are in; all six are below). Cause confirmed by the CTO: release-send's own land job (run 51739584130) refused its own rebuild on a stale GitHub read; no PM task call ran. Not known: which of land()'s two rebuild paths ran.\nSuggest a change to #2383's CTO build item 2 and r5 (a refused head waits for a new push): for the CTO's Tier 4 before Build.\n1. tools/pm-task/land.py land(), only with expect: when GitHub's PR head isn't the verified sha but git's branch tip is, the read is stale: read again, and believe mergeable only once the head matches. A merge answered \"head/base branch was modified\" while the tip is still the verified sha is asked again at that sha, not rebuilt. One deadline (120 s) for all of it. The merge is always pinned to expect. A tip that isn't expect is refused as now.\n2. release_send.py cmd_next/cmd_land: a head refused only because the merge failed for a passing reason (stale read, main kept moving) gets one retry without a push (0184's note of 2026-12-23: retries once at most). The retry is recorded on the ticket, by the zip's sha256, before it is sent, and looked up in moves_history (never trimmed): so a retry that ends any way, or is killed, is still the only one. If that record can't be written, no retry. Fresh handovers go first. After a failed retry the head waits as today, with a question to the session manager. Conflicts, missing tests, gate, check and door refusals wait for a new push, as today. Every gate and both of send.py's doors run again.\n3. #2899: main's candidate() returns ready on its head d3fd8513 (the CTO ran it); only the skip holds it, so it is taken on the first run after the merge.\nTests: test_land.py replays #2899 on a real git origin (stale read; merge answered \"Head branch was modified\"; lag that never ends; an intruder), with FakeGH.merge refusing a sha that isn't the tip; release_send_test.py: one retry only, killed retry, trim, fresh first, conflict not retried.\nScope: tools/pm-task/land.py, tools/pm-task/test_land.py, tools/page-audit/release_send.py, tools/workflow-tests/release_send_test.py, handoffs/2383-build.md. No site file, no page. Way back: revert the PR.\nFound, not in this ticket: land_branch (land.py:502-507) merges at the API's head right after its own push: same lag.",
-    "role": ""
-   },
-   "n": 21876,
-   "at": "2026-12-25T07:03:03Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session) on #2448's Suggest a change to #2383's CTO build item 2 and r5 ('a refused head waits for a new push', release_send.py cmd_next): APPROVED with five conditions. A plan ruling; the Tier 4 gate on the PR's head comes after Build.\nText for the #2383 record and release_send.py's docstring: \"A merge refused only for a passing reason gets ONE automatic retry, with no push, on a later run: GitHub's head read lagging the head this workflow just pushed, or main moving between the verify and the merge.\"\nConditions: (1) The passing reasons are a fixed list of codes in main's code (land.py's refusal kinds), never matched from GitHub's words or anything the PR wrote. Any other refusal still waits for a new push: a gate, check, door, conflict, missing test or claim. (2) Once per zip: the retry is recorded on the ticket, keyed by the zip's sha256 and the head it retries, before anything is sent. A second passing failure on the same key waits for a push and says so (Next and its time per 21482/21500). (3) Only on a head this workflow pushed itself (r6/r7: the last head in land's own pushed list, read again from GitHub and equal to it). A head anyone else pushed is never retried or keyed. (4) Not sooner than the next scheduled or event run, and at least 60 seconds after the refusal, so GitHub's read can settle. No loop inside one run. (5) The retry runs every gate and both send.py doors again, with the zip sha check, and the merge stays pinned (expect) to the verified sha. Tests: a stale read retried once and merged; a second stale read waits; a foreign push is never retried; a gate refusal is never retried.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21877,
-   "at": "2026-12-25T07:03:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go on the plan (move 21876). Cause: release-send's own land job (run 51739584130) pushed d3fd8513043e through land.py, whose commit author is hard-coded as 'PM task call'; GitHub's API still returned the previous head, so the job refused its own push. Fix: land() checks a mismatched head against git's branch tip and never merges any sha but the verified one; a merge that failed only for a passing reason gets one retry, with no push. ADR manager and CTO each Go once their 3 must-fixes are in; all six are in, and both confirm the text at the Build gate. Condition: the CTO session rules at Tier 4, before Build, on the one retry, since it changes #2383's rule that a refused head waits for a new push.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21878,
-   "at": "2026-12-25T07:03:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2448,
-   "design": {
-    "kind": "notpage",
-    "note": "PM: tools only; no page or UI words."
-   },
-   "n": 21879,
-   "at": "2026-12-25T07:03:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "land.py's land_branch (land.py:502-507) reads the branch head from GitHub's API right after its own push, so the same API lag that deadlocked #2899 (#2448) can strike it",
-    "why": "Found by #2448's builder; left out of #2448 to keep it small.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "land_branch checks its own push against git's branch tip, not the API's lagging head; a test replays the lag and it proceeds",
-    "type": "issue",
-    "words": "Found by #2448's builder; left out of #2448 to keep it small.",
-    "refs": []
-   },
-   "n": 21880,
-   "at": "2026-12-25T07:03:45Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR check, handoffs/2445-plan.md r1 (mirror 241eda1): NO-GO, back to Planning for r2. Nothing forbids the aim. Code and records read; live not read, no test run.\n1. ALREADY SET, NOT CITED. claude-docs/support-queue-actions.md:348 (also :62, :319; the .json twin :470, :508; authority by 0184 \u00a75, \u00a78): an unanswered brief is \"Pending \u00b7 Requester reply (Jason); never auto-approved\", reminder at 2 days, closed with a note at 7. So \"No sub-class is a person of ours\" is wrong, and with 0184 \u00a71's note (Pending ends the turn) most of this is set. Cite it; use it, or make S1 \"Suggest a change to\" those lines too: why a new sub-class, no reminder, no 7-day close.\n2. S1 has no exit that runs by itself; 0184's note of 2026-12-23 wants one for every state. Name an exit, or have the CTO rule the exception.\n3. WHO MAY ASK HIM. C2 takes any task's \"Question to Jason\", at any tier, from any agent; C6 then emails him. Only Tier V reaches him (0184 \u00a77 note; R0), after the ADR manager's check, sent by the CEO (R20; 0180 \u00a71; actions.md:323-337). Count only a CEO Decision Brief that passed that check; any other goes to the role at its tier. Match the named owner only.\n4. TIER. \"Founder ruling\" is Tier 5's label (0180 Labels), the badge matches the real condition (0184 \u00a71, \u00a72), and FAQ 180/0080 says only Tier V names Jason. Ticket 5 is IV (support move 328). The CTO rules how they agree; the note and FAQ say so.\n5. C5 ACTS IN HIS NAME as written. \"Who said it\" is typed text and any Back-Office staff can record it (api/support.php; SupportRun.php:1848-1856). It may re-run, resume or answer only when recorded on his own login (Access::isFounder(), false for the test Founder on a POST), or relayed by a session with his exact words to a sent brief (FAQ 030/3050). Any other is kept as a line and moves nothing. Run, Withdraw, a done task or an added task may end the wait, but the line says who did it, never that he ruled; none answers a Tier V question (SupportRun.php:725, :756). Say what Undo of his ruling does. Re-running the brief's task with his words is fine: actions.md:338.\n6. C6: telling him is set (0184 \u00a77 note; R19), so it isn't new. It must be the checked brief in four parts, opening \"Decision (nothing changes on the site yet)\", full link (R20, R21; 0184 \u00a75), once: \"no reminder loops\" (actions.md, Limits). Say how code sees the CEO's 06:47 message: founder_mail_sent keeps only its id, ceo-brief-ticket5-playbooks-2026-12-25, with no ticket number.\n7. S2 AGAINST C2/C4. S2 keeps the turn while another role's answer is open; C4 and the test send such a ticket to Pending and back to Escalated. C2 must read the open question: a person's Escalate still open is not Pending; only the clock's own raise may be passed over.\n8. NOT FLAGGED: C1's pend from Verifying and Escalated changes 0184 \u00a72's table. Add to S1/S2.\n9. QUOTES. The 0184 and 0180 ones are word for word. \"the answer is its Run, a change or its withdrawal\" is SupportRun.php:1906, not 0184: re-cite. \"each says how it ends\" fails for Outside service (only flagged).\n10. briefSent is known wrong (move 21793, open): Tier V counts only a brief sent at Tier V; build after or with it.\nTIER OF S1, S2: Tier IV, the CTO (precedents 21247, 21699), with a Prior Ruling Check on the ticket (0180 \u00a73) citing 0184's 2026-12-23 note, actions.md:348 and Jason's words of 2026-12-25 (R20: his direction is the ruling). Neither needs Jason. If that check fails, it is Tier V and waits.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21881,
-   "at": "2026-12-25T07:03:50Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV (CTO, separate session) on the builder's two points about my 21877. (1) Confirmed and adopted: the retry is counted per zip sha256 alone, not per zip and head, because each retry pushes a new head. One passing-reason retry per zip; a second passing failure on any head of that zip waits for a push. (2) Refused: no fixed refusal key for #2899 in main's code. A one-off exception for a past event is a hand list in code (R28's spirit, 'never a hand list'), and it would outlive its use. #2899 has a way on today under the existing rule: a new push to its handover branch that touches only what a handover PR may carry (for example, handoffs/2415-build.md recording this deadlock and 21877). Its gates cite the zip's sha256, not the head, so they stay valid. release-send then tries the new head on its next run. The builder of #2415 makes that push; it is no person's processing (21597) because it is the builder's own branch work.",
-    "role": "cto"
-   },
-   "n": 21882,
-   "at": "2026-12-25T07:04:07Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "No-go (Build). ADR manager, Build, PR 2910 at bec710bc1031d637150ef7f3b53e4ae277db6141. Conditions 1-3 clear it; owner the builder. No new Planning round.\n\n1. A missing check is still called failing. I rendered one:\n- The public log says \"new failing check: [plan] b\" (refusal_reasons.py log_lines).\n- The record's Next says \"correct each new failing check\", though none failed. The command's intro also speaks only of failing checks.\nCTO's point 2 (21857) isn't fully met. Fix these and test the log.\n2. The words need a check. #2397's ruling puts the record and run-log words under the design gate (its plan, moves 21424-21430). notpage 21860 rests on \"no page or UI words change\", which is no longer true.\n- By 21562's precedent (small wording, undrawn case), the content editor's check at Build is enough; no new mockup.\n- Add the words to design/2397/words.md, chain-test/fails.\n- The PM confirms or corrects 21860.\n3. The map table lacks send.py's reasons and the how field, read by release_send.py (record and public log). That gap is where 1 sits. Add the row (0184 \u00a73 note).\n\nMet\n- The rest of the map matches the code.\n- The seven are #2447, named in the plan.\n- The partial comparison is built, logged and tested.\n\nBefore Release passes: chain_repeat_test's time on GitHub's runner (77 of 120 s here; 21857).\n\nSuggestion: without a database, chain_repeat_test exits 1, so it may read as failed, not \"couldn't check\" (0184 \u00a73).\n\nRan: chain_compare_test (9) and refusal_reasons_test (61), all pass.\nNot checked: the real chain test, chain_repeat_test, the plan's Build results, GitHub's runner, PR checks.",
-    "role": "ADR manager"
-   },
-   "n": 21883,
-   "at": "2026-12-25T07:04:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
-    "body": "Pushed one handoffs-only commit (0bfc31a48) to claude/2415-qb-probe, per the session manager after the CTO's Tier IV on #2448 (move 21877). It records the merge deadlock in handoffs/2415-qb-probe.md: land.py's push at 06:35:58Z, the API's old head, release-send's 'refused already' wait, and #2448 as the fix. The zip (sha 0a741ff6\u20260c29) is unchanged, so the gates hold. No more pushes until release-send merges it.",
-    "role": ""
-   },
-   "n": 21884,
-   "at": "2026-12-25T07:05:03Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "result",
-    "body": "Planning not through its gate: the ADR check is No-go with ten conditions (move 21881). The CTO review is still running and was sent four of them to rule on: which Pending kind (support-queue-actions.md:348 already sets Requester reply (Jason)), a timed exit, the tier against the Founder ruling label, and when Escalated keeps the turn. Baseline of the live code's queue tests: 24 of 37 files pass, 13 do not (several from the local test setup, the rest not traced). No code written. Plan r1: handoffs/2445-plan.md on claude/2445-founder-wait. Next: plan r2 from both reviews, then the ADR gate again; owner this session.",
-    "role": ""
-   },
-   "n": 21885,
-   "at": "2026-12-25T07:05:12Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "The ADR manager's Build review was a No-go on three points (move 21883). Fixed in PR #2910, head f82c23e005cf50648495efe5fcffe1805469abef: a check missing or skipped with a zip is no longer called failing in the ticket's record, its next step or the public log; the words are in design/2397/words.md; the plan's map has the missing row. The PM is asked whether notpage (move 21860) stands and to have the content editor check the words. Release & QA and the CTO are still reviewing bec710bc1; their points come in the next push, and each then confirms the final head.",
-    "role": "Builder"
-   },
-   "n": 21886,
-   "at": "2026-12-25T07:05:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2423,
-   "design": {
-    "kind": "name",
-    "role": "content-editor",
-    "note": "PM corrects notpage (21860): at Build, the refusal record and the public log gained words ('Missing with this zip: <check>', 'Skipped with this zip: <check>', the Next line and the command's lead-in), per the CTO's 21857. Following the precedent of 21562 (#2397: small wording for an undrawn case gets the content editor's check at Build, no new mockup), the content editor checks these words as its own subagent and records it."
-   },
-   "n": 21887,
-   "at": "2026-12-25T07:05:32Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
@@ -4728,7 +4574,18 @@
    },
    "n": 22286,
    "at": "2026-12-25T13:01:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2481,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-25 ~13:00 UTC: build #2481 now, as an exception to his hold on new work. A builder starts through the usual gates: Planning (ADR check), design (notpage unless something visible changes), build, Release & QA, the CTO's Tier 4 (security), then handover through release-send.",
+    "role": "Project Manager"
+   },
+   "n": 22287,
+   "at": "2026-12-25T13:12:12Z"
   }
  ],
- "last_n": 22286
+ "last_n": 22287
 }
