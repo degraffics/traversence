@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2910 at head 37d8385b4a32a3acd2391b49cc718e1741c5c82f: tools only (donewhen.pipeline chain compare, chain_read, failed_checks, LONGER, e2e_chain_test.php, refusal_reasons 'how', send.py), nothing on the site. The release decision is sound and leans to refusing. The chain test now runs with the zip and on live every time. chain_read calls a run whole only when it exits 0 or 1 and its own last line matches the failed count. A whole zip run is refused for any check that newly fails, goes missing or is newly skipped, and a zip run that stops early while live is whole is refused. When live isn't whole and the zip's run isn't clean, the answer is 'could not run' (0184 \u00a73), never 'failed'. Only a clean zip run (whole, nothing failed or skipped) passes against an unfinished live run, and the log says how far it compared. The e2e test no longer reads GitHub, so the same zip gets the same answer. LONGER (300 s for chain_repeat_test.py only) lives in main's code alone, never release.json, a zip, the environment or the test; any other entry needs measured times and a Tier 4. 'how' is a known field in refusal_reasons with a fixed shape (HOW) and goes through verify(). Ran at this head: chain_compare_test OK, refusal_reasons_test OK, release_send_test OK, test_r12_sends 9 passed. Accepted as stated: seven checks already failing on live mask a zip that breaks one of them (#2447); Database.php isn't on the PIPELINE list (as on main); a wrong DB password reads 'failed' and holds a release, never passes one. Merge when no release-send run is in progress, since send.py's door changes.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 22009,
-   "at": "2026-12-25T08:07:51Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
@@ -4585,7 +4572,21 @@
    },
    "n": 22408,
    "at": "2026-12-25T14:28:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on qb-probe-2415-2.zip (PR #2944, branch claude/2415-qb-probe-r2), sha256 d3b6465c\u202638541, which I hashed and unzipped. Against round 1 (0a741ff6), only app/lib/QbProbe.php and release.json change; the other site files aren't in this zip and are live from round 1. The money review: (1) 5v voids the first sandbox hold after its $6 partial capture through QuickBooksPay::void, and 5w reads it back through chargeById. Both go through guardSandbox() first (21638 (1)), use Intuit's sandbox and the probe's own Request-Ids, and write only the run entry: no order, ledger, wallet or book row (21638 (2)). (2) This measures my 22323's open point. The build rule stands whatever it shows: code never voids a partly captured charge. 5w's 'expected: still CAPTURED' is only a label; the result is recorded as measured either way, and if it shows CANCELLED that is the evidence for the rule. (3) Item 7's value now quotes 22335 correctly: fee on the captured amount only, no fee on an uncaptured remainder, and the never-captured void fee unconfirmed and measured from deposits (22324). 21641 holds: one run per asking record.",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
+   },
+   "n": 22409,
+   "at": "2026-12-25T14:28:45Z"
   }
  ],
- "last_n": 22408
+ "last_n": 22409
 }
