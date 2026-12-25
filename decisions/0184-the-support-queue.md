@@ -52,6 +52,22 @@ support queue is paused, one ticket has the turn, and code passes it on.
    the clock's next run, never on staging. The next ticket is
    read again at once and its ready tasks run; both threads say so. No session picks the next ticket or edits the list to move it on.
 
+**Note, 2026-12-25 (#2487, the support queue's design, approved as mockup version 5: move 22411, the Project Manager's approval 22429; the ADR manager, move 22381; the text above is kept):** what the design settled for the list, who can see a ticket and how staff make one. Quotes are Jason's own words; a reading is marked with whose it is.
+1. *The list is the statuses* (Jason, move 22354): "should the top row show the queue's real statuses: Yes. Mine vs late should be tier and priority by status not separate filters which would commingle the queue wouldnt it?" The Design review lead's reading, recorded with it: the top row is §2's open statuses in order, each with its count, and All open. Inside each status, tickets are ordered by priority, then tier. No view mixes statuses (no Needs me, Mine, Late, Running now or Changed since yesterday). Resolved is set apart as done (#2263, move 20669). Every list opens on All open, grouped by status (the Project Manager, move 22358, which replaces 22274 point 4 and 22284).
+2. *Each status section folds* (Jason, move 22402): "confirm each status section is collapsible?" Taken as his direction by the Design review lead: each section on All open folds and opens from its heading, with Fold all and Unfold all. A folded heading keeps its name, count and split. Folds last through a reload and are kept apart for each login. They hold only status names, never a ticket, a search or typed words. The build follows `design/mockups/2487/build-notes.md` where it differs from the drawing (22429).
+3. *Who can see a ticket* (Tier IV, the CTO, moves 22279, 22285 and 22313):
+   - Code sets each ticket's visibility, never typed: 'restricted' when it involves a member (its source is a member, or it names a member's account), else 'staff'. It's recomputed when the source or category changes, and on its own it only narrows.
+   - A restricted ticket shows in full only to the roles holding its tasks, its owner, the Project Manager, the Founder and the role named for its category in `Access::can()`'s rules. Every other staff login sees its number, status and owner, with the agreed sentence.
+   - Only the Project Manager and the Founder widen it: their own `Access::can()` action, a cited set_field with its reason and Undo. Code, or any role working the ticket, may narrow it.
+   - The maker of a restricted ticket sees what they sent (subject, request, files) with its number, status and owner, and nothing added later: "You can see what you sent. The rest of this ticket is private to the people working on it."
+   - The same rule holds in the list, search, the related-tickets panel, dashboards, exports and log lines. Restricted content never goes into a public record or repository.
+4. *Create ticket, for staff* (Tier IV, the CTO, move 22301, on Jason's direction in move 22289). One new source, 'staff', is a staff login's form through `SupportIntake::receive`, its use its own `Access::can()` action.
+   - *Asked:* the subject and request. *Optional:* files (R31), category, area and priority (Critical is the Project Manager's, on evidence). A field left alone is flagged 'needs mapping', never defaulted.
+   - *Set by code:* the number, dates, channel, sent by, Incoming, the first tasks, visibility (item 3) and tier 1-4. Tier V comes only by escalation.
+   - *About a member:* picked from accounts, never typed. It's restricted from its first save, the form says so before sending, and nothing is sent to the member.
+   - *Sending twice:* a one-time key made when the form opens finds the same ticket, so a second send of the same form makes no second ticket.
+   - Intake approves nothing. A member's own form is later, separate work.
+
 **Note, 2026-12-18 (Tier IV decision, senior CEO, ticket #2263 r5t; PR #2762):** 0184 §1 names the nine categories but does not define them. The meanings for the other eight are adopted as written in [claude-docs/support-queue-playbooks.md](../claude-docs/support-queue-playbooks.md), "The other eight categories" (the old text above is kept; Issue is defined by its own playbook there). Each category's playbook is its meaning in practice. A change to a meaning is "Suggest a change to 0184 §1: …", decided by its tier (R3). The meanings, copied from that file:
 - **Request:** The Direct upload ticket TRV-20261218-00002: send these files straight to live (0184 §6). The same playbook carries a setting change or a new capability.
 - **Question:** A member or staff member asks how something works or what a rule is: the answer is cited from what is already set (R3, R20), never invented.
@@ -112,6 +128,11 @@ an open ticket's tier follows its real condition, by code.
    new role answers.
 Rulings: ADR manager, queue moves 21731 and 21765; CTO, 21734, 21759 and 21772; the Project Manager, 21744. Tickets 00004 to 00007 and TRV-20261219-00001 were set by
 the Project Manager with their cites (support moves 327 to 331).
+
+**Note, 2026-12-25 (#2487; Tier IV, the CTO, move 22223; Tier II, the Project Manager, move 22274; the text above is kept):** how lateness is shown. The CTO's note text, as he gave it: "a ticket in Escalated shows its open question (SupportQueue::questionOpen), who answers it (SupportRun::answerer at its tier) and by when, with an Answer button for that role only. An Escalated ticket with no open question shows 'Late' with who restarts it (the Project Manager, or the clock's catch-up through timeOnly) and the time it was due. The stored status, the clock, the tier and the queue's turn are unchanged: the label is derived by code and read by no filter, count, clock or Verify."
+- *The words* (22274): a stopped step reads 'Late step: …' with who restarts it. A late ticket reads 'Late by N days' as words on the ticket and its row, never a view (item 1 of §1's #2487 note). Jason's own card reads 'This ticket is N days late. You were asked <when>.'
+- *Restart it* sends the ticket back to the status it was in, by code.
+- *Waiting on* stays a column, left blank when it would repeat Assigned.
 
 ### 3. Stage checks (replaces 0183 §2's table; its tiers and gates' principle kept)
 
@@ -225,6 +246,21 @@ is reliable and productive, one task at a time. *[Replaces the two-week review a
 text; the 10-ticket proof for Verify (§5) is also dropped (Jason, 2026-12-18): the evidence standard replaces it.]*
 
 **Note, 2026-12-18 (Jason, ~19:10 UTC):** "I did say manual in regards to how we are processing start to end tasking, but not manually doing a task." So "by hand" means Jason steers the process. Tasks are run by their agents with the existing tools (TeamRunner::route, TaskCall, pm-task.yml for support tasks), and a task never waits on him to do it. A task with no runner escalates to the senior CEO (#2263 r5f).
+
+**Note, 2026-12-25 (#2508 and #2487; the Project Manager, moves 22266, 22277 and 22381; the ADR manager; the text above is kept):** how we know the queue works, and what it costs while it doesn't.
+1. *A working ticket is one the site moves itself.* Jason, move 22277: "the efficiency issue is because the support queue/ticket and the background processing is not functional and the sessions are compensating which drive up git redundancy to try and manage the queue". The Project Manager's measure, on main for 2026-12-25 to 12:25 UTC: 713 commits to `queue-moves.json` and `support-moves.json`. One was the system's; 711 were sessions and agents (179 of them the session manager's), out of 1,119 commits in all. The Project Manager's reading (22381), recorded as the measure of "Works" above: the site does every step of a ticket; a session never takes one; a stall opens a machinery ticket, never a session's move; and success is zero session moves on a ticket. *[This replaces, once the queue runs on the site, "Until the queue page is built … tickets are made and moved with `queue.py` and `ticket.py`" above.]*
+2. *Records belong in the site's database, and events replace timers.* Jason, move 22266: "our system is not functional yet and we are creating a massive amount of usage somehow, so it tells me we have an issue with efficiency somewhere in the build." The Project Manager's root cause, read from the workflows:
+   - The queue uses git as its database. Every `queue.py` and `support_move.py` record is a commit to main, each push starts queue-ping and release-send, and release-send re-scans every open handover PR.
+   - Timers break R38. Queue-ping runs every 10 minutes, release-send every 15 and heartbeat every 20, plus gauge-requests and site-checks hourly: about 360 runs a day, about 11,000 billed minutes a month, before any work.
+   - Tests run on GitHub for every release (beforeafter, about 7,400 minutes a month).
+   The direction, as the Project Manager states it (#2508): sessions and agents post records straight to the site (one authenticated endpoint, the queue in the site's database); git holds code and docs only; the timers go; the site acts on its own events (R38). Measure before and after.
+3. *Drafts and held replies* (Tier II, the Project Manager, move 22274):
+   - A staff draft is hidden after sign-out until the same person signs in. It's removed when the ticket closes or after 7 days.
+   - Replies to members, and Record on a member's ticket, are kept only until the tab closes.
+   - A reply held back by the check is never overridden by staff; it's edited, then sent.
+4. *Open, not decided:*
+   - *What happens when a ticket is submitted.* The session manager has proposed seven steps; Jason hasn't ruled on them, and nothing here assumes them.
+   - *Whether a returning ticket takes back the queue's turn.* §1's #2426 note says "a ticket that resumes or is reopened takes its place in the order again". Whether an Escalated ticket that only the clock escalated should hold the paused queue's turn is the CTO's follow-up (move 22223), ticketed by the session manager (move 22226, due 2027-01-04): measure it on the live list, then Tier IV.
 
 ## Replaced (each marked in its own file)
 
