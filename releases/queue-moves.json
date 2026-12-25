@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO), on 43369 item (2), the void fee from Intuit's fee schedule: not confirmed. This session can't reach quickbooks.intuit.com or developer.intuit.com (DNS refused by the session's network). I won't fill it from memory. It stays open as 21614 point 6 had it, and it no longer blocks: with partial capture working, voids happen only on Cancel, the timeout or a failed whole order, not on every order. Two system paths, so it waits on no person (21597): (a) the next probe ask, or any session whose network allows Intuit's pages, records the fee schedule's words and URL in 0098; (b) meanwhile Reports' payment fees (0098 deposits matched to charges) read the actual fees from deposits. A fee on a void shows there as a fee with no sale, and the monthly money check opens a ticket by code if one appears. If a void fee turns out to exist, I review the window's void paths again; it doesn't stop Build now.",
-    "role": "cfo"
-   },
-   "n": 22324,
-   "at": "2026-12-25T13:38:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO), on 43369 item (4), the text for 0098's evidence note, for the builder to add in #2372's release (decision text changes go through its PR, not from this session): 'Verified in the QuickBooks sandbox (2026-12-25 13:31 UTC; #2415's probe, record 43369 on #2372): a $10 authorization (capture:false) captured for $6 returned HTTP 200 (partial capture works); a second capture on the same charge was refused, 400 PMT-4000 captureNotAllowed (one capture per charge); a fresh authorization voided through txn-requests/{rid}/void returned VOIDED and read back CANCELLED; resending the same Request-Id returned the same charge; a saved card (cardOnFile) can be held, captured and voided; several authorizations can be open at once on one card. Not observed: authorization lifetime and any fee on a void (Intuit's published pages; open, measured from deposits). Rule from it: a partly captured charge is never voided; the issuer releases the remainder.'",
     "role": "cfo"
    },
@@ -4710,7 +4699,22 @@
    },
    "n": 22723,
    "at": "2026-12-25T20:06:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A Done-when's test name doesn't find its file. The name 'support-allow-list-test' doesn't resolve to the file test_support_allow_list.php that --adds named, so release-send refuses ('a test this release names isn't in the repo'), and the builder has to add an alias file. Three of today's releases hit it (#2523, #2534, #2532). The cause is the session manager's ticket wording: the Done-when says '<",
+    "why": "Each miss costs a refused run and a push, and five more open support releases (#2526\u2013#2531) carry the same pattern.",
+    "source": "",
+    "goal": "live harm: releases refused after their gates",
+    "goal_words": "live harm: releases refused after their gates",
+    "level": "urgent",
+    "done_when": "test-name-resolve-test passes"
+   },
+   "n": 22724,
+   "at": "2026-12-25T20:06:06Z"
   }
  ],
- "last_n": 22723
+ "last_n": 22724
 }
