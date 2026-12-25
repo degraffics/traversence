@@ -5,11 +5,11 @@ unreachable, and the existing tests pass on it.
   static:   action.yml's database step runs tools/page-audit/test-db-start.sh; the script tries apt before any docker call, then ECR Public,
             mirror.gcr.io and Docker Hub in that order; no workflow still reaches the database through `docker exec "$TV_DB_CONTAINER"`.
   blocked:  with a fake `docker` first on PATH that fails every call the way ECR Public did ("Data limit exceeded"), the script exits 0,
-            the database came from apt, and its env file carries every DB_*, BENCH_DB_* and MYSQL_TEST_* value tools/test-db.json names.
+            the database came from apt or MariaDB's own build (archive.mariadb.org), never a registry, and its env file carries every DB_*, BENCH_DB_* and MYSQL_TEST_* value tools/test-db.json names.
   works:    tv signs in on 127.0.0.1:3306, makes its own database and a table, and drops them; TV_DB_ROOT loads a schema.
   tests:    the existing tests run on it: ticket 2's page.php (tools/support-step3-tests, the smoke's) and support-step5's founder_wait.php and related.php (MariaDB), where the
             setup's mirror is ($SITE_APP set: the site-test-setup.yml smoke). Elsewhere they are said as not run (no PASS line), never a pass.
-  named:    with apt skipped (TV_DB_SKIP_APT=1) and the same fake docker, the start fails, and its error names ECR Public, mirror.gcr.io and Docker Hub.
+  named:    with apt and MariaDB's build skipped (TV_DB_SKIP_APT=1, TV_DB_SKIP_ARCHIVE=1) and the same fake docker, the start fails, and its error names ECR Public, mirror.gcr.io and Docker Hub.
 The blocked, works and tests parts need a throwaway machine with apt and sudo (a GitHub runner); they install MariaDB and replace its MySQL.
 Run them only there, or with TV_DB_START_TEST=1 on a disposable container.
   python3 tools/release-tests/test-db-start-test.py   (exit 0: no check failed)
@@ -68,8 +68,8 @@ act = read('.github/actions/site-test-setup/action.yml')
 step = act[act.index('name: The test database'):act.index('name: Node 20')]
 ok('static: the setup\'s database step runs tools/page-audit/test-db-start.sh', 'tools/page-audit/test-db-start.sh' in step and 'docker' not in step, step)
 sh = read('tools/page-audit/test-db-start.sh')
-order = [sh.find(k) for k in ('from_apt; then', '"ECR Public|public.ecr.aws/', '"mirror.gcr.io|mirror.gcr.io/', '"Docker Hub|docker.io/')]
-ok('static: apt is tried first, then ECR Public, mirror.gcr.io, Docker Hub', -1 not in order and order == sorted(order), order)
+order = [sh.find(k) for k in ('from_apt strict; then', 'from_archive; then', '"ECR Public|public.ecr.aws/', '"mirror.gcr.io|mirror.gcr.io/', '"Docker Hub|docker.io/')]
+ok('static: apt (10.11) is tried first, then MariaDB\'s own 10.11 build, ECR Public, mirror.gcr.io, Docker Hub, and apt\'s any version last', -1 not in order and order == sorted(order) and sh.find('from_apt any; then') > order[-1], order)
 ok('static: each failure names its source, and the last error names them all', 'fail apt' in sh and 'fail "$1"' in sh and "couldn't start from any source" in sh)
 users = [p for p in os.listdir(os.path.join(DOCS, '.github', 'workflows')) if 'docker exec "$TV_DB_CONTAINER"' in read('.github/workflows/' + p)]
 ok('static: no workflow reaches the database through docker exec "$TV_DB_CONTAINER" (TV_DB_ROOT works for either source)', not users, users)
@@ -81,10 +81,10 @@ if not runner:
     print('NOT RUN blocked/works/tests/named: they install MariaDB and replace MySQL; run on a runner or with TV_DB_START_TEST=1 (no PASS line)')
 else:
     # named (first: apt skipped, nothing installed by it)
-    p, vals, calls = start({'TV_DB_SKIP_APT': '1'})
+    p, vals, calls = start({'TV_DB_SKIP_APT': '1', 'TV_DB_SKIP_ARCHIVE': '1'})
     err = p.stdout + p.stderr
     last = [l for l in err.splitlines() if l.startswith('::error::')]
-    ok('named: with apt skipped and every registry unreachable, the start fails', p.returncode != 0, err)
+    ok('named: with apt and MariaDB\'s build skipped and every registry unreachable, the start fails', p.returncode != 0, err)
     ok('named: its error names ECR Public, mirror.gcr.io and Docker Hub, each with the registry\'s answer',
        bool(last) and all(s in last[-1] for s in ('ECR Public', 'mirror.gcr.io', 'Docker Hub', 'Data limit exceeded')), last or err)
     ok('named: each registry was tried (twice), in order', [m for m in re.findall(r'(public\.ecr\.aws|mirror\.gcr\.io|docker\.io)(?:/docker)?/library/mariadb', calls)] ==
@@ -93,7 +93,8 @@ else:
     # blocked
     p, vals, calls = start({})
     ok('blocked: with every registry unreachable, the setup starts the test database (exit 0)', p.returncode == 0, p.stdout + p.stderr)
-    ok('blocked: it came from apt, with no registry', vals.get('TV_DB_SOURCE') == 'apt', vals)
+    ok('blocked: it came from apt or MariaDB\'s own build, with no registry', vals.get('TV_DB_SOURCE') in ('apt', 'mariadb.org'), vals)
+    print('source: %s' % vals.get('TV_DB_SOURCE'))
     ok('blocked: the env carries tools/test-db.json\'s values', all(vals.get(k) == str(v) for k, v in json.loads(read('tools/test-db.json')).items() if not k.startswith('_')), vals)
 
     # works
