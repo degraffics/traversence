@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 4: Changes. Kept: 21341 words done (no 'Closed: no reply' left in SupportRun.php, 2393-plan.md, FAQ 0060); REPLY_NEXT's route is reachable (live TRANSITIONS: Verifying verify_fail->Resolving, pend requester->Pending, closed_no_reply at CLOSE_AFTER). Email-only reply (SupportQueue::replyEmail) fits Tier IV 21337 ('a requester with an account or an address is always sent the reply'): with no account there is no inbox, so the site's own email (R19, R36) is the only channel. Changes: 1) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 say the 7-day close 'notes the reply could not be delivered': untrue, tick's closed_no_reply reason is fixed 'No reply from the requester in 7 days' (SupportQueue.php:960; live :892). Make the close name an undelivered reply, or reword; test (j) only checks the constant. 2) remind (SupportQueue.php:1041-1054) at 2 days emails the address that bounced (sendReal), against FAQ 0060 'that address is never sent to again' and CTO 21343 item 1: skip its email when the ticket's last reply is undelivered. 3) replyWhy (:815) still says 'no account to write to: add a task to reach the person, or escalate it' for an address-only ticket: name the email reply. 4) Stale plan :85-86 'a Founder ticket with an address ... stops with its one question: Notify writes to accounts only': superseded by round 3. 5) 0184 \u00a75 names both channels and 21337's note is not yet in decisions/0184: Suggest a change to that note: 'with no account, the site's email alone is its delivery (marked email_only)'; the support-queue-actions.md Suggest to match.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21345,
-   "at": "2026-12-24T21:38:10Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4649,7 +4636,18 @@
    },
    "n": 21744,
    "at": "2026-12-25T03:56:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "ui-ux-reviewer",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21745,
+   "at": "2026-12-25T03:56:33Z"
   }
  ],
- "last_n": 21744
+ "last_n": 21745
 }
