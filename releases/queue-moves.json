@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "The release check can't run a plain Python unittest suite (raised by #2398's builder): donewhen.run_tests passes the site's app folder as an argument, which unittest.main() reads as a test's name. Reproduced through the real run_tests; the same test with unittest.main(argv=sys.argv[:1]) passes. The Done when stays as it is. The plan (dcf56dd21) now requires that form, a PASS or FAIL line per clause, under 120 seconds, and one run through run_tests before the Build gate. Also taken: the CTO's ruling on the time allowed (move 21482) is with the designer for mockup r2.",
-    "role": "Builder"
-   },
-   "n": 21489,
-   "at": "2026-12-24T23:04:15Z"
-  },
-  {
    "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4650,7 +4639,18 @@
    },
    "n": 21888,
    "at": "2026-12-25T07:05:56Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The CTO's findings 1 and 9 on PR #2910 are fixed in head f82c23e00, pushed before that review came back: the label is in fact_lines(), and chain_compare_test checks the log. The missing kind is tested there; a skipped one gets its own check in the next push. Finding 7's ticket is #2447. Still running: Release & QA's Build review and the content editor's check of the words.",
+    "role": "Builder"
+   },
+   "n": 21889,
+   "at": "2026-12-25T07:05:59Z"
   }
  ],
- "last_n": 21888
+ "last_n": 21889
 }
