@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "SupportRun::briefSent counts a Project Manager's answer to a Tier I question, given after the ticket was raised to Tier V, as the Decision Brief having gone to Jason, so Jason is never asked a real Tier V question",
-    "why": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "briefSent is true only for a Decision Brief sent at Tier V; a test raises a ticket to V, has a lower role answer, and shows the brief still owed; it's fixed together with 21764's authority check",
-    "type": "issue",
-    "words": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
-    "refs": []
-   },
-   "n": 21793,
-   "at": "2026-12-25T04:39:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4613,7 +4596,21 @@
    },
    "n": 22192,
    "at": "2026-12-25T11:13:30Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on releases/handover/support-founder-remind-2456.zip (PR #2923, commit c43acd79), sha256 f52a0a75\u2026e3c6, which I hashed from git. I diffed it against the live mirror b550188, which already holds #2464's sendCode, and kept it: Mailer.php only adds card() beside it, and php -l is clean on all six PHP files.\nSending is bounded and goes only to the Founder. The recipients are FounderMail::founders (CommsSetup::founders), as today. once() is keyed per question (support-remind:ticket:task:asked) and never mails from staging. The reminder is sent only while the ticket is Pending for Jason and only after REMIND_AFTER. Under one GET_LOCK per key, a failed email is retried once only (Notify::retryEmail failedToo: never after two fails). A hold past the Escalated window, two fails or no address goes to giveUp, which records its line first and then gives one CEO task: no loop, no person's processing (21597). card() builds only for https://traversence.com/ links, escapes every field, and on any failure sends the plain text alone, with a ticket. Email is the site's own, at no cost (R36). The founder.reminder kind always comes by email, and only Jason gets it. data_reason states the rows it writes (the message, its routes, founder_mail_sent, thread lines, one CEO task). release.json has no high_risk field, but its data_reason makes release-send require this gate.\nNot checked, as stated: a real send to Gmail or Outlook, a push on a device, PHP 8.0 and MySQL 5.7. Release & QA's build gate on this sha is still to come. It is due live by 2026-12-27 06:38 UTC.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "f52a0a75ee54605507046609ffcb542c505b6cb30fcb512287b17d74b328e3c6"
+   },
+   "n": 22193,
+   "at": "2026-12-25T11:14:37Z"
   }
  ],
- "last_n": 22192
+ "last_n": 22193
 }
