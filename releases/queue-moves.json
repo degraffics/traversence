@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editorial Director (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Voice and shape fit 0057/R16 (staff page, plain words, one paragraph, closing staff line kept). Two fixes. (1) Accuracy: 'they start by themselves as soon as the item is closed or withdrawn' overstates it: only GaugeTasks' clear, done, withdraw and undo paths wake at once (supportClosed -> onWork 'closed'); merge, retire and the other close paths, and the 24-hour idle rule, wake only on SupportRun::watchdog's next run. 'a day' should say 24 hours. (2) Consistency: the task's own line reads 'waiting for Work #N (its run on the Work queue)' and the neighbouring FAQs say 'Work ticket' 35 times; 'work-list item' (used only here and in 0090) should be 'Work ticket'. Exact words: in the Queued list replace 'waiting for its work-list item's own run' with 'waiting for its Work ticket's own run (the line names it as Work # and its number)'; replace the whole sentence 'A ticket opened the moment its work-list item is made ... nothing done for a day.' with: 'A ticket opened the moment its Work ticket is made follows that Work ticket's run: while the Work ticket is open and has had something done in the last 24 hours, its tasks wait, so the same work is never started twice. When the Work ticket is cleared or withdrawn, they start by themselves at once; when it is closed another way (merged or retired, for example) or has had nothing done for 24 hours, they start on the system's next check.' Rest unchanged. Optional follow-up, not this gate: 0090's 'work-list item' to 'Work ticket'."
-   },
-   "n": 21295,
-   "at": "2026-12-24T19:51:26Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2387,
    "design": {
@@ -4709,7 +4697,14 @@
    "note": "Builder session: the support queue advances one ticket at a time by code; Planning starts",
    "n": 21694,
    "at": "2026-12-25T03:07:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "done_when": "/admin/dashboard/support/3 shows 'It is this ticket's turn'; /admin/dashboard/support/2 shows 'Its turn is over'; tools/support-step5-tests/queue_turn.php passes",
+   "n": 21695,
+   "at": "2026-12-25T03:11:40Z"
   }
  ],
- "last_n": 21694
+ "last_n": 21695
 }
