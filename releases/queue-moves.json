@@ -1,34 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Verifying read on live (Release & QA, run as its own subagent of the CTO's separate session; not the builder) for #2427, live as Release #851, mirror 065b93c. The mirror's SupportQueue.php and FAQ 0020 are byte-identical to the zip 949a1bef\u2026c0cf6. Every Done-when clause is Go.\n(1) tier_true.php: run by donewhen.run_tests on the mirror at 065b93c with a local MariaDB 10.11 (tools/test-db.json): 90 pass, 0 fail. Named tests: live_rederive 55/0, next_step 26/0, pause_allow 13/0, r5 45/0. r5t, lost_calls and task_states fail or skip only because live's support-paused.json is present, as release.json says; without it they are r5t 59/0, task_states 37/0, lost_calls 4/0. Go.\n(2) The tier map: the live list (live-read run 51732742444) shows 00003 I, 00004 II, 00005 IV, 00006 IV, 00007 IV, 00008 I, and no ticket at Tier V. The rows read (run 51734854196): id 3 is tier 1, Resolving; id 8 is tier 1, Escalated. Go.\n(3) The thread lines (run 51734346840): 2081 (ticket 3) and 2088 (ticket 8), agent 'the system', each reads 'Tier V \u2192 I, set by the system: the old clock rule had raised it 4 times, only because time passed, and time alone never changes a tier (decisions/0184 \u00a72)\u2026'. Evidence true_tier old 5 new 1 with its clock lines; undo_data set_field tier 5\u21921; each page shows the line with its Undo. Go.\nExtra check asked by the session manager: #st-tierv reads 'I' on tickets 3 and 8 at 1280 (runs 51732742444, 51733023426), HTTP 200, no sideways scroll. At 390 it couldn't be checked: Details is folded there and the page's HTML is only in the run's artifact, which this session's proxy can't download. That is not passed; a live-read with the HTML in its log reads it. All ten live-read run logs were deleted. Nothing was changed on live or in git.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21817,
-   "at": "2026-12-25T05:59:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "live-read.yml can't show a folded element's text: at 390 the ticket page folds Details, and the page HTML is only in the run's artifact, which sessions can't download, so a check like #st-tierv's exact text at 390 can't be read (#2427's Verifying)",
-    "why": "Release & QA's Verifying read of #2427 (CTO session, ~05:59 UTC) passed every clause except #st-tierv at 390, which was left unread, not passed. A verify the system can't run is a dead end (R26).",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "live-read.yml with to_log prints a named selector's text even when folded (or the page's HTML for that selector) in the run log; #2427's #st-tierv check at 390 reads 'I' on ticket 3 through it",
-    "type": "issue",
-    "words": "Release & QA's Verifying read of #2427 (CTO session, ~05:59 UTC) passed every clause except #st-tierv at 390, which was left unread, not passed. A verify the system can't run is a dead end (R26).",
-    "refs": []
-   },
-   "n": 21818,
-   "at": "2026-12-25T05:59:25Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
@@ -4977,7 +4949,21 @@
    },
    "n": 22248,
    "at": "2026-12-25T11:58:43Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Release & QA, Build gate for the rebuilt wording zip (PR 2927, commit ca3d196e), against live mirror a453927, the newest. Both faults of move 22244 are fixed. One fault is left, in the handover and not in the zip.\nFAULT: zipcheck.py exits 1 on a fresh main, with the ticket at Building: 'BLOCK earlier work this zip would remove (1): app/lib/FounderMail.php: ONLY'. The line 'Checked clean: no new failures' is printed under it all the same, so read the exit code. send.py runs the same check, and releases/handover/support-reminder-words-2456.json has drops ''. I missed this in move 22244: the stage refusal then stopped zipcheck before it got here.\nFIX, with no new zip: the Tier 4 executive records R3's check of earlier rulings for removing the constant FounderMail::ONLY, citing Jason's ruling in the 0184 section 2 note of 2026-12-25; then the handover json gets drops 'ONLY'. With --drops ONLY zipcheck exits 0 on this very zip. The constant is private and used only in the three lines this zip rewords. Then this gate can be recorded again on the same sha.\nRIGHT: FounderMail.php is byte for byte the file tested for move 22244 (founder_remind.php 134/0); the FAQ sentence is the content editor's of move 22230, word for word; the new live proof can be seen; the assembled FAQ holds the sentence the map expects; map_check Go; rules_check exit 0; send.py's package check gives no problem.\nNOT RUN AGAIN: the tests, as their code is unchanged. NOT CHECKED: a real send, a mail program, the live site.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "1ca85e2d6c27f62d98a3db71b57830a229bb279f90da7643aea626d25c2a750f"
+   },
+   "n": 22249,
+   "at": "2026-12-25T12:02:33Z"
   }
  ],
- "last_n": 22244
+ "last_n": 22249
 }
