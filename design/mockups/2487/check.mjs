@@ -2,12 +2,14 @@
 // Run: node design/mockups/2487/check.mjs     Exit 1 when anything fails. Reuses tools/page-audit/design-rules.mjs.
 //   --shots     draw shots/ again from the page, then check
 //   --self      the check itself: it breaks a copy of the page one way at a time, and each fault must be reported
+// A full pass writes result.json (each file's SHA-256), which the ticket's finish check needs; any other full run removes it.
 //   --only a,b  these states only (never a full pass)
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readInPage, CONTRAST } from '../../../tools/page-audit/design-rules.mjs';
 let chromium;
@@ -16,9 +18,30 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const has = f => process.argv.includes(f), only = has('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
 const PAGE = path.join(here, 'support-queue-2487.html'), SHOTS = path.join(here, 'shots');
 const KINDS = ['states', 'shots', 'sideways scroll', 'text under 12px', 'contrast', 'targets under 30px', 'emoji', 'text cut mid-word', 'text on text', 'bar covering content',
-  'first screen', 'keyboard', 'Esc', 'greyed without a reason', 'dead buttons', 'outside requests', 'script errors'];
+  'first screen', 'keyboard', 'Esc', 'greyed without a reason', 'dead buttons', 'paths', 'not drawn', 'outside requests', 'script errors'];
 const ROWS = { 1280: 9, 390: 5 };            // whole rows of the staff list on the first screen (the reviews of v1)
 const CHOICES = ['t5-decide', 't5-yes'];     // at 390 both choices show at once, clear of the bar
+// What a person does, and what must be true after it: [state, the buttons pressed in turn (a { type } fills the box), { at: the state it ends in, says, gone }]
+const PATHS = [
+  ['t5-yes', [/^Approve the playbooks$/], { at: 't5-approved', says: /You approved the playbooks/ }],
+  ['t5-change', [{ type: 'Example words' }, /^Send my changes$/], { at: 't5-changes-sent', says: /Nothing is approved/ }],
+  ['t5-approve-fail', [/^Try again$/], { at: 't5-approved', says: /You approved the playbooks/ }],
+  ['t5-fail', [/^Try again$/], { at: 't5-changes-sent', says: /Nothing is approved/ }],
+  ['t5-fail-unknown', [/^Look now$/, /send again$/], { at: 't5-changes-sent', says: /Nothing is approved/ }],
+  ['t5-draft', [/^Throw it away$/], { says: /Draft thrown away/, gone: /Your draft is back/ }],
+  ['t6-running', [/^Run checks$/], { at: 'action-done', says: /Checks run/ }],
+  ['action-failed', [/^Try again$/], { at: 'action-done', says: /Checks run/ }],
+  ['action-unknown', [/^Look now$/, /run checks again$/], { at: 'action-done', says: /Checks run/ }],
+  ['t6-changed', [/^Save$/], { says: /Saved/, gone: /Not saved yet|isn't saved/ }],
+  ['t6-save-conflict', [/^Use mine$/], { says: /Saved/, gone: /isn't saved|Not saved yet/ }],
+  ['t6-save-conflict', [/^Keep theirs$/], { gone: /isn't saved|Not saved yet|You chose/ }],
+  ['t4-late', [/^Restart it$/], { says: /Restarted/, gone: /You restart it|Late step/ }],
+  ['list-needs-me', [/^Restart it$/], { says: /Restarted[\s\S]*/, count: 10 }],
+  ['t7-answer-chosen', [/^Send my answer$/], { at: 't7-answered', says: /Answered|You answered/ }],
+  ['x-reply-filled', [/^Send to Example member$/], { at: 'x-reply-sent', says: /Sent to Example member/ }],
+  ['x-reply-failed', [/^Try again$/], { at: 'x-reply-sent', says: /Sent to Example member/ }],
+  ['x-record-filled', [/^Keep this note$/], { at: 'x-record-kept', says: /Note kept/ }],
+];
 let fails = {}, outside = new Set(), note = { header: 0, folds: 0, links: 0, undrawn: new Set() };
 const add = (k, where, what) => { (fails[k] ??= []).push(`${where}: ${what}`); };
 
@@ -71,7 +94,7 @@ const wide = () => document.documentElement.scrollWidth - innerWidth;
 
 /* runs in the page: presses every live control in the content, the bar and its panel, each on a fresh drawing of the state */
 function pressAll() {
-  const out = { dead: [], silent: [], links: 0, undrawn: [] }, home = location.hash;
+  const out = { dead: [], silent: [], links: 0, undrawn: [], bad: [] }, home = location.hash;
   const find = () => [...document.querySelectorAll('#content button,#content a[href],#content summary,.bar button,.bar a[href],#sheet button,#sheet a[href]')];
   const text = e => (e.textContent.trim() || e.getAttribute('aria-label') || e.tagName).slice(0, 60);
   const sig = () => [location.hash, scrollY, app.innerHTML, [...app.querySelectorAll('[hidden]')].length].join('|');
@@ -81,8 +104,9 @@ function pressAll() {
     const e = find()[k]; if (!e) continue;
     for (let a = e.parentElement; a && a !== app; a = a.parentElement) { if (a.matches('details') && !e.matches('summary')) a.open = true; a.hidden = false; if (a.id === 'sheet') a.classList.add('on'); } // open what holds it, as a person would
     if (!e.getClientRects().length) continue; // the other width's copy
-    if (e.matches('a') && !e.dataset.go && (!e.getAttribute('href').startsWith('#') || e.getAttribute('href') === '#' || 'nog' in e.dataset)) { out.links++; continue; } // never followed: they leave the mockup
+    if (e.matches('a') && !e.dataset.go && (!e.getAttribute('href').startsWith('#') || e.getAttribute('href') === '#' || 'nog' in e.dataset)) { if (e.classList.contains('b')) out.bad.push(`"${text(e)}" looks like a button and goes nowhere`); out.links++; continue; } // never followed: they leave the mockup
     if (e.matches('[aria-current],[aria-pressed=true]')) continue;
+    for (const v of [e.dataset.go, e.dataset.then]) if (v && !S[v]) out.bad.push(`"${text(e)}" leads to ${v}, which isn't a state`);
     const off = e.getAttribute('aria-disabled') === 'true' || e.disabled, before = sig(); e.click();
     if (off) { const w = document.querySelector('.why.tmp'); const by = (e.getAttribute('aria-describedby') || '').split(' ').map(x => document.getElementById(x)).find(x => x && x.getClientRects().length && x.textContent.trim().length > 11); // its reason already shows beside it
       if (!by && (!w || !w.getClientRects().length || w.textContent.trim().length < 12)) out.silent.push(text(e)); continue; }
@@ -150,7 +174,27 @@ async function one(browser, url, [s, w], shots) {
   }
   if (await p.locator('#xp, #content [role=dialog]').count()) { await p.keyboard.press('Escape'); await p.waitForTimeout(30); if (await p.evaluate(k => document.querySelector('#xp, #content [role=dialog]') && location.hash === '#' + k, s)) add('Esc', at, 'the open box stays open'); await p.goto(url + '#' + s); }
   const b = await p.evaluate(pressAll); note.links += b.links; b.undrawn.forEach(x => note.undrawn.add(x));
+  b.bad.forEach(x => add('paths', at, x));
   b.dead.forEach(x => add('dead buttons', at, `"${x}" does nothing`)); b.silent.forEach(x => add('greyed without a reason', at, `"${x}" says nothing`));
+  await ctx.close();
+}
+
+/** Presses its way along one path, as a person would, and waits for the result. */
+async function follow(browser, url, [s, steps, end], w) {
+  const at = `${s} ${w}`, ctx = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 900 }, timezoneId: 'UTC', reducedMotion: 'reduce' }), p = await ctx.newPage();
+  await p.goto(url + '#' + s);
+  const pressed = [];
+  for (const step of steps) {
+    if (step.type) { await p.locator('#content textarea:visible').first().fill(step.type).catch(() => add('paths', at, 'no box to type in')); continue; }
+    const b = p.locator('#content button:visible:not([aria-disabled=true]), .bar button:visible:not([aria-disabled=true]), #sheet button:visible:not([aria-disabled=true])').filter({ hasText: step });
+    if (!await b.count() && w === 390 && await p.locator('.bar .more:visible').count()) await p.locator('.bar .more').click(); // the phone's All actions
+    if (!await b.count()) { add('paths', at, `after ${pressed.join(', ') || 'opening'}, there is no working button ${step}`); return ctx.close(); }
+    pressed.push(String(step)); await b.first().click({ timeout: 3000 }).catch(() => add('paths', at, `${step} can't be pressed`));
+  }
+  const now = () => p.evaluate(() => ({ at: location.hash.slice(1), text: (document.querySelector('#content')?.innerText || ''), count: +(document.querySelector('.vw button[aria-pressed=true]')?.textContent.match(/\d+/) || [NaN])[0] }));
+  const wrong = x => end.at && x.at !== end.at ? `ends at ${x.at}, not ${end.at}` : end.says && !end.says.test(x.text) ? `doesn't say ${end.says}` : end.gone && end.gone.test(x.text) ? `still says "${x.text.match(end.gone)[0]}"` : end.count !== undefined && x.count !== end.count ? `the count is ${x.count}, not ${end.count}` : '';
+  let said; for (let k = 0; k < 25; k++) { said = wrong(await now()); if (!said) break; await p.waitForTimeout(200); }
+  if (said) add('paths', at, `${pressed.join(', ')}: ${said}`);
   await ctx.close();
 }
 
@@ -165,6 +209,11 @@ async function run(browser, page, readme, { pick, shots: how } = {}) {
   for (const s of states) if (!told.some(x => x[1] === s)) add('states', s, 'on the page, not in the README');
   const jobs = states.filter(s => !pick || pick.includes(s)).flatMap(s => [[s, 1280], [s, 390]]), total = jobs.length;
   await Promise.all(Array.from({ length: 6 }, async () => { for (let j; (j = jobs.shift());) await one(browser, url, j, shots); }));
+  const ways = PATHS.filter(x => !pick || pick.includes(x[0])).flatMap(x => [[x, 1280], [x, 390]]);
+  for (const [x] of ways) if (!states.includes(x[0])) add('paths', x[0], 'the state is gone');
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let j; (j = ways.shift());) if (states.includes(j[0][0])) await follow(browser, url, ...j); }));
+  const nd = (readme.split(/^## Not drawn/m)[1] || '').split(/^## /m)[0]; // only what the README lists may say "Not drawn"
+  for (const x of note.undrawn) if (!nd.includes('`' + x + '`')) add('not drawn', 'README', `"${x}" isn't listed`);
   if (shots) { // shots.py keeps them small, and compares them with what the page draws now
     if (how === 'write' && !pick) fs.rmSync(SHOTS, { recursive: true, force: true });
     if (how === 'write') execFileSync('python3', [path.join(here, 'shots.py'), 'keep', shots.dir, SHOTS]);
@@ -192,6 +241,10 @@ async function self(browser, html, readme) {
     ['keyboard', /Skip to content/, js(`;document.head.insertAdjacentHTML('beforeend','<style>.skip{display:none!important}</style>')`)],
     ['Esc', /stays open/, js(`;addEventListener('keydown',e=>{if(e.key==='Escape')e.stopImmediatePropagation()},true)`), ['x-reply']],
     ['greyed without a reason', /Planted grey/, button('Planted grey', 'aria-disabled="true"')], ['dead buttons', /Planted dead/, button('Planted dead')],
+    ['paths', /isn't a state/, button('Planted way', 'data-go="nowhere"')], ['paths', /goes nowhere/, put('<a class="b" href="#" style="min-height:44px">Planted link</a>')],
+    ['paths', /ends at t5-changes-sent/, h => h.replaceAll('data-then="t5-approved"', 'data-then="t5-changes-sent"'), ['t5-yes']], ['paths', /ends at t5-sending/, h => h.replaceAll('data-then="t5-approved"', ''), ['t5-yes']],
+    ['paths', /no working button/, h => h.replaceAll("B('Approve the playbooks',{fill:1", "B('Approve the playbooks',{why:'Planted',fill:1"), ['t5-yes']],
+    ['not drawn', /Planted undrawn/, button('Planted undrawn', 'data-undrawn="planted"')],
     ['outside requests', /example.invalid/, put('<img src="https://example.invalid/x.png" alt="" width="40" height="40">')], ['script errors', /planted/, js(`;setTimeout(()=>{throw new Error('planted')},0)`)],
   ];
   let missed = 0; const f = path.join(dir, 'page.html');
@@ -213,6 +266,11 @@ else {
   for (const k of KINDS) { const v = [...new Set(fails[k] ?? [])]; bad += v.length; console.log(`${v.length ? 'FAIL' : 'ok  '} ${k}: ${v.length}`); v.slice(0, 12).forEach(x => console.log('       ' + x)); }
   console.log(`Not counted: ${note.header} targets under 30px in the admin frame, which this ticket doesn't change; ${note.links} links to pages that aren't drawn`);
   if (note.undrawn.size) console.log('Says it is not drawn: ' + [...note.undrawn].join('; '));
+  if (!only) {
+    const f = path.join(here, 'result.json'), h = x => createHash('sha256').update(fs.readFileSync(path.join(here, x))).digest('hex');
+    if (bad) fs.rmSync(f, { force: true });
+    else fs.writeFileSync(f, JSON.stringify({ passed: 'All pass', states: states.length, pages: total, folds: note.folds, kinds: KINDS, files: Object.fromEntries(['support-queue-2487.html', 'README.md', 'check.mjs', 'shots.py', ...fs.readdirSync(SHOTS).sort().map(x => 'shots/' + x)].map(x => [x, h(x)])) }, null, 1) + '\n');
+  }
   console.log(`${bad ? bad + ' to fix' : only ? 'These states pass; run it without --only for the whole page' : 'All pass'}, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 }
 await browser.close();

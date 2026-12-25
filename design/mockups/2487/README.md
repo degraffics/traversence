@@ -1,7 +1,7 @@
 # #2487: the support queue list and ticket page, redrawn (version 2)
 
 Design only: no site code. Open `support-queue-2487.html`; the dark bar at the top picks a state and isn't part of the page (`?bare` hides it).
-Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274 and 22279.
+Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22284 and 22285.
 
 ## The idea
 One line says where a ticket stands and who acts next. It is the same line on the list and at the top of the ticket. For the person asked, that line becomes the question and its answer.
@@ -19,7 +19,7 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 | Address | State | Shot |
 |---|---|---|
 | `#list-needs-me` | Needs me as the Project Manager, the default, with a row open and Restart it in it | `list-needs-me` |
-| `#list-needs-me-ceo` | Needs me as the Senior CEO, with Answer in the open row | `list-needs-me-ceo` |
+| `#list-needs-me-ceo` | Needs me as the CEO, with Answer in the open row, straight to the choices | `list-needs-me-ceo` |
 | `#list-needs-me-none` | Needs me with nothing in it | `list-needs-me-none` |
 | `#list-staff` | All open, as staff | `list-staff` |
 | `#list-late` | The Late view | `list-late` |
@@ -49,7 +49,7 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 | `#t5-approve-fail` | Approval not sent: the connection dropped | `ticket-t5-approve-fail` |
 | `#t5-fail-unknown` | Not known whether it arrived: look first, then send again | `ticket-t5-fail-unknown` |
 | `#t5-fail-signedout` | Not sent: signed out, words hidden | `ticket-t5-fail-signedout` |
-| `#t5-fail-ours` | Not sent: our fault | `ticket-t5-fail-ours` |
+| `#t5-fail-ours` | Not sent: our fault, with the team's task listed and counted | `ticket-t5-fail-ours` |
 | `#t5-draft` | A saved draft restored | `ticket-t5-draft` |
 | `#t5-two` | Two questions at once: a founder ruling and an approval | `ticket-t5-two` |
 | `#t5-ruling` | The founder ruling, opened | `ticket-t5-ruling` |
@@ -118,21 +118,22 @@ The list is a snapshot from before 11:10 AM UTC on 12/25/26.
 `playbook_check.py` passes and its 20 tests pass (run 12/25/26). Late is 10 and All open is 129.
 
 **An example: every state where ticket 5 waits for Jason, or where Jason has answered.** They are drawn from the ticket as it stood before 11:10 AM UTC on 12/25/26. The CTO approves the real one
-now, at Tier IV, and task 503 is withdrawn (support move 349). The states stay because a Tier V brief needs this flow.
+now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay because a Tier V brief needs this flow.
 
-**The CEO's words:** ticket 5's recommendation and "What changes if you approve". The CEO gave them for the CTO's approval line; they are used here in the example.
+**The CEO's words:** ticket 5's recommendation (confirmed again for this version) and "What changes if you approve". The CEO gave them for the CTO's approval line; they are used here in the example.
 
 **Titles** are the content editor's, except 20261218-00009 and 20261218-00011, which are the Project Manager's (move 22274). Plain rewordings of task and thread lines are suggestions.
 
 **Examples, not facts:**
-- The second question (task 510), its options and its recommendation; the second ticket waiting for Jason.
+- The second question (task #510), its options and its recommendation; the second ticket waiting for Jason.
 - Ticket 7's question, options and answer. Live records no open question there, so today it would show "Late step", as ticket 4 does.
 - What each result, failure, conflict and draft says, and their times. Where Jason's words would be, there is a bracketed placeholder.
 - Ticket 6 stopped, changed by someone else, or with its checks run; the queue paused; the empty and failed lists; the member's ticket 20261225-00098 and the private ticket 20261225-00099.
 - The priority of tickets whose pages weren't read is worked out from their due dates.
-- Changed since yesterday (26) and its rows' events, and Needs me for the Project Manager (11: the rows on this page that role would restart) and the Senior CEO (1).
+- Changed since yesterday (26) and its rows' events, and Needs me for the Project Manager (11: the escalated rows on this page with no open question) and the CEO (1).
 - Last activity for tickets other than 1, 2, 4, 5, 6, 7, 11 and 13; the "Queued" lines on 20261218-00003 and 20261219-00005; and "Late step" on the escalated rows whose pages weren't read.
 - On ticket 2: the 15 answered questions and 17 withdrawn tasks stand in for the real ones, to give its true length. Its thread shows 5 of 471 lines.
+- What each action leaves behind: its time (11:30 AM UTC), its new task's number and its thread line.
 - Exact minutes on a few older task and thread lines.
 
 ## Audit map
@@ -189,10 +190,11 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 ## Behaviours
 **The list**
 - The line is worked out by one function on each load, for the list and the ticket: audit A1, A8.
-- **Needs me** counts the tickets whose next step is this login's: a question put to its role, an approval only it can give, or, for the Project Manager, a late step to restart. The list opens there when the count isn't 0, else on All open: move 22274.
+- **Needs me** is the tickets whose next step is this login's: a question put to its role; an approval only it can give; for the Project Manager, an escalated ticket with no open question. It is counted from the stored status and the open question, never from the "Late step" label: move 22284. The list opens there when the count isn't 0, else on All open: move 22274.
+- **Restart it** on a row: the row says when it was restarted and that its tasks run on its next turn, its status goes back, the count drops by one, and the next row in Needs me opens. The row stays until the list reloads: move 22284.
 - "Late by N days" and the Late view use the ticket's own due date. "Late step" means a step ran out of time with no question open; no filter, count or clock reads that label. A step's own overrun reads "N hours over": moves 22223, 22274.
 - "Waiting on" sits under Assigned, and is blank when it would repeat Assigned or the line under the title: moves 22217, 22274. So it shows in Changed since yesterday, where that line holds the last event.
-- An escalated ticket's stored status stays Escalated: move 22223. The Status filter reads the stored status; "Pending: waiting for Jason" is one of its choices: moves 22183 (5), 22186 (7).
+- An escalated ticket's stored status stays Escalated: move 22223. After Jason answers it is Escalated "until the CEO's work runs", and says so beside the status. The Status filter reads the stored status; "Pending: waiting for Jason" is one of its choices: moves 22183 (5), 22186 (7).
 - Each column's heading holds its sort and filter, and stays in view at 1280: move 22183 (3). Status sorts by stage: 0184 §2.
 - Pause: the Project Manager or Jason directs it, and only a release starts or stops it; its tasks read Queued, held by the pause: 0184 §1's note.
 
@@ -202,36 +204,59 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 - Only Jason's own answer, signed in as himself, approves. Words passed on are kept as a note: 0184's #2445 note.
 - **"Why it's yours" says where that came from**, taken from the record: which line asks for it, who wrote that and when. Jason can then see when something was made his by mistake: queue move 22191.
 - A wait on Jason never closes by time: move 22199. His ticket says once "This ticket is N days late. You were asked <when>.": move 22274.
-- A newer answer replaces the last one until the work starts; there is no Undo for an answer yet, and the page says so: 0184.
+- A newer answer replaces the last one until the work starts (Change my answer: `t5-approved`, `t7-answered`); there is no Undo for an answer yet, and the page says so: 0184.
 - Ask again and Withdraw the question work for the CEO, the Project Manager and the Founder, inside the task, away from the answer: move 21931 (1).
 
 **Drafts** (moves 22268 and 22274; the stricter limits of 22274 hold; R26)
 - One draft per login, ticket and box, on that device only, never in an address or a log, and never for passwords, one-time secrets or payment details.
-- After sign-out the words are hidden until the same person signs in. They go when sent, thrown away, when the ticket closes, or after 7 days.
+- After sign-out the words are hidden until the same person signs in. On a restricted ticket, sign-out hides everything but its number and Sign in. They go when sent, thrown away, when the ticket closes, or after 7 days.
 - Replies to members, and Record on a member's ticket, are kept only until the tab closes.
+- A form closed with Esc or Cancel keeps its words, says so when it opens again, and offers Throw it away (`t6-running`, Escalate).
 
 **Actions**
 - **Every action follows one pattern:** the button goes off and says it is sending; then done, with what changed; failed, with "Nothing changed" and Try again; or, after 20 seconds, not known, with Look now before any second try. It is drawn on Run checks (`action-*`) and answers in place on every other live button: R23, R24, R26.
+- **When an action succeeds, everything that spoke of the old state changes with it:** the line, status, badge, tasks, count, buttons and thread. The mockup does this on every action that shows a result.
+- **Not known always ends the same way:** Look now, then "It isn't there", which tries again. Until then the action is off, and says why.
 - **An unsaved change:** Save works only after one, and a line says what isn't saved. Leaving asks: save and leave, leave without saving, or stay. If someone else changed the same field, choose theirs or yours; neither wins by itself: R15, R24.
 - A greyed action stays in reach of the keyboard and says why when pressed: 0109, R23.
-- Undo on a tier or on who can see a ticket: the Project Manager or the Founder. On a withdrawn question: also the CEO. On others: any role that can act on the ticket: move 21931, 0184 §2.
+- Undo on the title: whoever may use its pencil: move 22186 (4). On a tier or on who can see a ticket: the Project Manager or the Founder. On a withdrawn question: also the CEO. On others: any role that can act on the ticket: move 21931, 0184 §2.
 - A stopped task is tried once more; then it stops and asks the Project Manager one question: 0184's note of 2026-12-23.
 - Restart it sends a ticket back at once to where it was; only its tasks wait for the turn: 0184 §2, move 22223.
 - Asking for a role goes to the CIO as a ticket: 0180's note (6).
+- A reply that waits for the member reminds them after 2 days, and closes the ticket after 7 with no answer: 0184 §2.
 - A resolved ticket closes when the requester confirms, or after 3 days; it opens again if the same problem is reported: 0184 §2.
 - A withdrawn task leaves both numbers; an answered question counts as done: move 22183 (8).
 - The title is given at intake, or else is the Subject's first sentence cut at a word; the pencil changes it with a reason, and the Subject stays as the record: move 22186 (4).
 - A reply the check holds back is edited, then sent; there is no way past the check: move 22274.
 - Only the ticket page goes without the command strip: move 22186 (6). Times show their zone: R27.
 
-**Who can see a ticket** (move 22279, Tier IV)
+**Who can see a ticket** (moves 22279 and 22285, Tier IV)
 - Code sets it; nobody types it. A ticket that involves a member is restricted; every other ticket is open to staff. Details says which in one line.
-- By itself it can only narrow. Widening is a recorded change with a reason and Undo, made by the Project Manager (`x-ticket`).
+- By itself it can only narrow. Narrowing: code, or any role working the ticket. Widening: only the Project Manager and the Founder, with a cited reason and Undo: move 22285 (`x-ticket`; `t5-review` has the pencil for Jason).
 - A restricted ticket shows in full to the roles holding its tasks, its owner, the Project Manager, the Founder and the role named for its category. Other staff see its number, status and owner, and one sentence (`x-private`, `list-filter`).
 - For those other staff the same holds in search results, Linked tickets, likely duplicates, the tickets behind each count, and Now and Next above the list: the number stands in for the title.
+- For other staff, search, filters and sorting use only a private ticket's number, status and owner. Hidden words and fields never match.
+- Before sign-in, a ticket link shows nothing about the ticket.
 
 ## Not drawn
-On press these say "Not drawn: opens in place like Reply": Find a ticket to link; the list's other pages; the page of a ticket this mockup only lists (Open ticket); the second example ticket (Review and answer, Answer the next one).
+**Buttons.** On press these say "Not drawn: opens in place like Reply", and what they are:
+- `Open ticket`: a ticket this mockup only lists.
+- `Find a ticket to link`
+- `Review and answer`, `Answer the next one`: the second example ticket.
+- `2`, `3`, `4`, `5`, `6` and `›`: the list's other pages.
+
+**Links that lead nowhere here.** The titles of tickets this mockup only lists:
+`Keep the tier badge accurate; time alone never raises it`, `Draw the queue list and ticket page mockup`, `Short titles, and the title opens the ticket`, `Show a progress wheel while a ticket's work is running`,
+`Fix the release path`, `Move the Project Manager's sorting and planning to the site's batch service`, `Send pages the check can't read to an auditor`, `Don't repeat a check until something changes`,
+`Run the final test's judging step on the site's batch service`, `Keep broken queue files off main`, `Build the queue list and ticket page as approved`, `Move the old Work queue over, ten tickets at a time`,
+`Closed Work tickets don't wake the tasks that follow them`, `Open a ticket for the playbook fix`, `Fix four gaps in support intake`, `Eight session checks fail on the live code`,
+`A "changes" row in design review looks like "to come"`, `Installing the test browser can use up the live read's time`, `A claim on one function must not allow edits to others`, `Release approved builds without a person`,
+`Example: a second ticket with a question for you`.
+
+**Links that leave the mockup:** `Email the team`, `the document`, `the data file`.
+
+**The admin around the page**, as on live and not drawn: `Back` in the module bar, and the ten modules: `1. Dashboard & Pulse`, `2. Get Local 360°`, `3. Let's Explore 360°`, `4. Market 360°`,
+`5. Social 360°`, `6. Sales & Growth`, `7. White Glove Concierge`, `8. Back-Office`, `9. Insights & Research`, `10. System Configuration`.
 
 Kept from live, and where each opens:
 - Merge a duplicate, with its Undo, and add one task to several tickets: in Linked tickets, under Find a ticket to link, on the tickets ticked there.
@@ -250,7 +275,7 @@ Kept from live, and where each opens:
 | Cognitive load | 2 | `t5-review` in the ruled order, the playbooks in one closed fold |
 | Cognitive load | 4 | One line: the ticket's days late, and when Jason was asked |
 | Editorial | 1 | "What was asked" is the stored text; the summary is labelled "In short" |
-| Editorial | 2 | `t4-late` says no task is left, and what to do |
+| Editorial | 2 | `t4-late`, after Restart it, says no task is left, and to add the next one |
 | Editorial | 3 | The thread always shows starts, stops and escalations |
 | Editorial | 4 | "Late step: no question is open." |
 | Editorial | 5 | "What changes if you approve", in the CEO's words |
@@ -275,38 +300,7 @@ Kept from live, and where each opens:
 `adr-review.md`, 1 to 16: all done in the states each names; 17 is ruled by moves 22268 and 22274.
 
 ## The check
-`node design/mockups/2487/check.mjs` compares this table, the page and `shots/`, presses every live control, and uses `tools/page-audit/design-rules.mjs` for contrast and emoji. Its last run:
-
-```
-71 states at 1280 and 390 (142 pages), each as opened and with every fold open (2870 folds)
-ok   states: 0
-ok   shots: 0
-ok   sideways scroll: 0
-ok   text under 12px: 0
-ok   contrast: 0
-ok   targets under 30px: 0
-ok   emoji: 0
-ok   text cut mid-word: 0
-ok   text on text: 0
-ok   bar covering content: 0
-ok   first screen: 0
-ok   keyboard: 0
-ok   Esc: 0
-ok   greyed without a reason: 0
-ok   dead buttons: 0
-ok   outside requests: 0
-ok   script errors: 0
-Not counted: 0 targets under 30px in the admin frame, which this ticket doesn't change; 396 links to pages that aren't drawn
-Says it is not drawn: Open ticket; ›; 2; 3; 4; 5; 6; Review and answer; Find a ticket to link; Answer the next one
-All pass, 78.5 s
-```
-
-`--self` puts one fault at a time into a copy of the page. Its last lines:
-
-```
-ok   script errors: t6-running 1280: planted
-ok   shots: ticket-t6-running-1280.png: the shot isn't what the page draws now (74 pixels off): run --shots
-Every planted fault is reported
-```
+`node design/mockups/2487/check.mjs` compares this table, the page and `shots/`, presses every live control, and uses `tools/page-audit/design-rules.mjs` for contrast and emoji. It also follows the main paths, and checks what the page says after each.
+`result.json` holds the last full pass and the files it was run on. `--self` puts one fault at a time into a copy of the page, and each must be reported.
 
 `shots.py` keeps the shots to 256 colours each, and compares them with what the page draws now. `manifest.json` holds each file's SHA-256, and the mockup's move on the ticket carries its own, so what was reviewed is what is here.
