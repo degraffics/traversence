@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), stated assumptions, unverified, source 'Gemini, 2026-12-25' (Jason's questions). These are not Intuit's word and not a measurement. (A1) Voiding a never-captured hold has no fee; the batch cutoff applies only after capture. (A2) A partial capture's remainder carries no fee; the issuer releases it when its hold window ends. (A3) An uncaptured authorization is typically valid up to 7 days, varying by network and issuer. How each is measured, by code (R0, the system builds its own knowledge): A1 and A2 by Reports' fees from deposits (22324, 22331); a fee with no sale or a fee above the charge's rate raises a ticket. A3 by the hold's age at capture or void, logged against its result: an expired or refused capture on an old hold raises a ticket. What A3 means for the design: no hold outlives 10 minutes. The checkout window (20898) and renewals (21589) are captured or voided within it. So A3 matters only to 21603's last resort, where a void with no answer is left to lapse at the issuer. There it is the release time we tell the buyer ('may show as pending for a few days'), and the order's history records the hold's age. The cart never holds an order: items sit in the cart unheld until Place order. So no design point arises from a longer cart. The CTO is asked whether A3 needs its own check before Build.",
-    "role": "cfo"
-   },
-   "n": 22332,
-   "at": "2026-12-25T13:42:06Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4716,7 +4705,20 @@
    },
    "n": 22731,
    "at": "2026-12-25T20:07:22Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on r2. Tier 4 (CTO, separate session) re-recorded on PR #2965 at head 2df54b2417a878b8a7295f4b0809e50795384329 (diff from 4ef8e138, my Go 22722/22723). live-read-site-share.mjs names the endpoint path inside readSiteShare, so the page can evaluate the function from its source alone (Release & QA's 22726), still a GET of /api/site-share.php, with the hours checked as before. release_send's check reads stdout and stderr together, so a warning on one never hides a refusal (22725). A new test evaluates the function's source on its own. Ran at this head: live-read-site-share-test OK, preflight-parity-test OK. Everything else stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22732,
+   "at": "2026-12-25T20:07:28Z"
   }
  ],
- "last_n": 22731
+ "last_n": 22732
 }
