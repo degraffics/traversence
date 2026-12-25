@@ -1,0 +1,36 @@
+{
+ "ticket": 2456,
+ "title": "The reminder to Jason no longer says it is the only one, and the FAQ says a wait on him never closes by time",
+ "why": "Jason's ruling of 2026-12-25 (decisions/0184 §2's note, PR 2924; move 22199): a wait on him never closes by time, and he is reminded weekly after the first reminder. Three of release 2a's live sentences say otherwise. The Project Manager asked for this fix on #2456, live before the first reminder on 2026-12-27 06:38 UTC.",
+ "scope": [
+  "app/lib/FounderMail.php",
+  "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md"
+ ],
+ "changes": [
+  {
+   "what": "The email to Jason no longer says 'This is the only reminder for this question.'",
+   "where": "FounderMail::reminderWords"
+  },
+  {
+   "what": "The ticket's lines of a sent reminder no longer say 'The site sends no other reminder unless he is asked again.' One the CEO sent by hand now ends 'It counts as this question's reminder.'",
+   "where": "FounderMail::remind"
+  },
+  {
+   "what": "FAQ entry: 'A timed close for this wait is coming. Until then the ticket keeps waiting for his answer.' is replaced by 'A ticket waiting for Jason's answer never closes just because time has passed. Weekly reminders after the first one are coming.' (R16). No entry of this folder shows on /faq.php yet: the folder has no topic.md",
+   "where": "app/ui/faq/180-work-queue/0080"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/founder_remind.php"
+ ],
+ "map": "handoffs/2456-map.json",
+ "evidence": "Built on the live mirror main a453927 (Release #856). founder_remind.php: 134/0 with PHP in live's zone (UTC-7) and in UTC; its three checks of these words fail on the live code. founder_remind.mjs in Chromium at 1280 and 390: 40/0. founder_wait.php 157/0, no_dead_ends.php 40/0, notify-founder-tests/messages-direct.php 9/0. Only words change. Not run: a real send, Gmail or Outlook, PHP 8.0 (8.3 here), MySQL 5.7 (MariaDB here).",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/founder_remind.php",
+   "what": "The email and the ticket's line carry exactly the new words, with no promise that no other reminder comes"
+  }
+ ],
+ "done_when_live": "Both files are byte-checked live. Ticket 5's first reminder, due 2026-12-27 06:38 UTC: if it is sent, its line on the ticket's thread ends 'In his Pulse; email accepted by the mail server.' and does not say 'The site sends no other reminder unless he is asked again.'",
+ "data_reason": "No new write. The thread line that a sent reminder already leaves (support_thread) and the message's text (comms_messages) are worded differently from now on; no existing row is changed or deleted. When reminders are sent, and to whom, doesn't change. No money. Putting back release 2a's two files restores the old words."
+}
