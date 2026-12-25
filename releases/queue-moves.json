@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Design r5: five passes (moves 21531, 21532, 21533, 21534, 21535) and one changes, Release & QA (21537): the chain-test record's commands must build the same folders as pipeline_check. I ran the replacement copy and unzip commands as written: they do. r6 takes them; all six confirm it. The gap in pipeline_check itself (only the zip's app/lib/ files are laid over) is reported to the session manager as its own matter; no ticket opened by me. No code written.",
-    "role": "Builder"
-   },
-   "n": 21538,
-   "at": "2026-12-24T23:41:51Z"
-  },
-  {
    "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4637,7 +4626,20 @@
    },
    "n": 21937,
    "at": "2026-12-25T07:32:26Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2911 at head 2090302b606b6c775ca846de451bf42142cacbd8: repo tooling (release_send.py, land.py and their tests), no zip. Checked against 21877/21882. (1) PASSING is two codes in land.py (stale-head, main-moving), set where the cause is known. retry_of reads only release-send's own records that carry the coded marker [passing code head zsha]; a refusal with no code waits. (2) retried() counts per zip sha256. The retry record (RETRIED) is written before the handover is put out, and no record means no retry. (3) It acts only on the head the marker names, equal to GitHub's head now. (4) RETRY_AFTER is 60 s, with no loop within a run. (5) The whole of pick, send and land runs again, with the zip sha check, and merge(n, expect) is pinned to the verified sha. Both additions beyond the ruling are accepted. own_head plus ask_spent: a spent zip's own head waits for a push even after the trim, with one question to the session manager. land()'s settle wait of up to 120 s, checked against git's own branch tip, fixes the cause; the retry is the fallback.\nTwo notes, not blocking. (a) land's in-run merge loop re-asks the same pinned sha on GitHub's 'head/base branch was modified' message. That matches GitHub's words, but only to wait (bounded at 120 s, while git's tip still equals the verified sha), never to merge anything else, so its risk is a wasted wait. (b) A session can write a record under 'release-send (workflow)' (no session_ or pm-run id, so 21224's queue.py check doesn't stop it) and so forge a passing marker. That gains only one full re-run of every gate, which is no more than a push gives. The cure is the workflow attestation follow-up of 21224. Ran at this head: release_send_test OK, gates_test OK, test_land 40 passed. Not run: real GitHub lag and the live workflow.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 21938,
+   "at": "2026-12-25T07:32:30Z"
   }
  ],
- "last_n": 21937
+ "last_n": 21938
 }
