@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "result",
-    "body": "Handover PR #2904 is open: https://github.com/degraffics/traversence/pull/2904 (zip sha256 949a1bef\u2026). Every gate is Go on this zip: planning 21744, design 21791, build 21797, Tier 4 21795; CTO review 21796. release-send.yml sends and merges it. After Live and the sync: read the Done-when on live, then merge the 0184 \u00a72 note (claude/2427-0184-note, CEO's Go 21778) in its own PR.",
-    "role": "Session"
-   },
-   "n": 21798,
-   "at": "2026-12-25T04:44:27Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2427,
    "record": {
@@ -4607,7 +4596,24 @@
    },
    "n": 22197,
    "at": "2026-12-25T11:30:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "Support results and reply text are committed to a public repository with no check for personal details: degraffics/traversence is public, and support_move.py writes agents' results and replies into releases/support-moves.json, which git keeps after deletion",
+    "why": "Found by #2487's Privacy & 0066 Guards. No customer or business channel is open yet, and today's file shows no email or phone pattern (names weren't checked), so the harm starts with the first customer ticket. Whether to make the repository private is Jason's call (Tier V).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "support_move.py and the site's result path refuse a result or reply carrying personal details (email, phone, address, a requester's name) and record the refusal's reason without the details; a test covers each kind; no Customer or Business channel opens until results go straight to the site, not through the public repo",
+    "type": "issue",
+    "words": "Found by #2487's Privacy & 0066 Guards. No customer or business channel is open yet, and today's file shows no email or phone pattern (names weren't checked), so the harm starts with the first customer ticket. Whether to make the repository private is Jason's call (Tier V).",
+    "refs": []
+   },
+   "n": 22198,
+   "at": "2026-12-25T11:33:12Z"
   }
  ],
- "last_n": 22197
+ "last_n": 22198
 }
