@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2523,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go stands for plan r3 (handoffs/2523-plan.md on claude/2523-build), which carries out Jason's 'response should trigger action': the status read is the event (no webhook exists, per the Batch API docs read today); there's no 3-hour give-up; BatchRun::finish acts on what the service reports, re-sends once and opens one machinery ticket per task; and one thread line and no escalation while the job runs, up to the service's 24 hours. A5 is dropped. The CTO's Tier IV covers the escalation hold.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22438,
-   "at": "2026-12-25T14:42:54Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4710,7 +4697,20 @@
    },
    "n": 22837,
    "at": "2026-12-25T23:54:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2531,
+   "record": {
+    "kind": "incident",
+    "body": "R3a: a stage's go/no-go is checked by code and never by the builder. Who: the builders of 1a (#2525, moves 22698/22748/22767), 5a (#2529, 22788), 2a (#2526, 22813) and r7 (#2531, 22798) each recorded the build gate from their own session. Evidence: releases/queue-moves.json (each move's session = the builder's); release_send.py line ~251 checks the builder's session only for planning and tier4. Action: the fix is on move 22833's ticket; the independent Release & QA session (session_01CXLi5m6NqGBnwvLYRogYX1) gates 2a, then r7, then reviews the live 1a and 5a after the fact, and a finding opens a ticket.",
+    "role": "Project Manager",
+    "etype": "session-rule",
+    "eby": "builder session (build gate)"
+   },
+   "n": 22838,
+   "at": "2026-12-25T23:54:14Z"
   }
  ],
- "last_n": 22837
+ "last_n": 22838
 }
