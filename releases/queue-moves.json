@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2372-cart/cart-mockup.html@5b90a30 (#switchacct, #switched)",
-    "note": "UI/UX reviewer: changes, one item (round 31, 5b90a30). #switchacct and #switched at 1280, 390 and 360: no overflow, no script errors. The account list reads well: each account with what it can buy (\u2713 / \u2715 with the reason in words), the prorated storage, the registrant named, one filled 'Check out as Brew House', and #switched's notice with Undo and the Acting-as band. Change: at 1280 #switchacct's Order summary still shows Sam's whole cart (four lines incl. Personal Plus, Subtotal $31.84) and 'Total today' has no amount, while Brew House is chosen and the button beside it says 'Check out as Brew House'. The summary must follow the choice: the three items that move, with the prorated storage ($3.84), and their subtotal, or say plainly it updates after the move; the same for the 390 'Show order summary' row, which now carries no amount (R7 the UI tells the truth; R23 a button's verb says what happens now). One panel role only."
-   },
-   "n": 22366,
-   "at": "2026-12-25T14:02:37Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -4729,7 +4716,21 @@
    },
    "n": 22765,
    "at": "2026-12-25T20:58:15Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 1a r4 (PR #2964 at d6fc83f, zip 8db21007\u2026), a rebase of r3 (7b0c1ede, my Go 22737) onto the live mirror abbb113 (Sync 20:29 UTC, #2532 live). I confirmed the sha. The same 3 files as r3. For SupportQueue.php and SupportRun.php, r4's changes against the new live copy are line for line r3's changes against its base (1c5349b, 19:16 UTC), so no 1a line changed and #2532's live code is kept. release.json differs only in the evidence naming the new base. php -l is clean. test_support_visibility re-run here on mirror abbb113 + zip: 61/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "8db2100713f90102d43d3a6d0240b226c58ef24bc4571738260f49a7975e268a"
+   },
+   "n": 22766,
+   "at": "2026-12-25T20:59:36Z"
   }
  ],
- "last_n": 22765
+ "last_n": 22766
 }
