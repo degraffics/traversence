@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (Planning, round 29's change of customer at checkout: 22342, 22348, 22349): by the ADR manager. Sources: decisions/, commercial.md, faq.md, and live code on traverse-3way-sync main (CartPlans, Billing, OneOffs, QrIssue, AccountDomains).\n(1) 0154's note (20812): it extends the note, with no conflict, as long as the change moves items and keeps one holder. The note sets one holder per cart, one account per checkout, and 'acting as a business shows that business's cart; Add to cart adds to the account you're in'. A step-1 change that moves the eligible items into the other account's cart and checks out from there keeps every point. It would conflict only if one checkout paid for items still held by two accounts. Open: changing the account at step 1 is new. It's the Suggest a change to 0154's note already drafted in 22342; Tier 3 (PM), with the CFO's money check. Jason's 20727 (no 'Not you?', never someone else's login) still stands: Change lists this person's own accounts only, and another person's login means signing out (as drawn).\n(2) 'Accounts this login may pay for': already set. 0055's role table (billing is the Owner's; an Accountant handles payment methods; never a Manager, General or Executive Assistant unless delegated); 0166 \u00a76a (a business's wallet is managed by its owner, or by its accountant if the owner allows); 0154's note (a business's cart only for those allowed its billing). Code: Billing::canManage($uid, type, id), which CartPlans::add already enforces. The list is: yourself, plus each listing where canManage is true. Open, a build condition: a Steward or Admin context (0115's staff acting) is never listed as an account to pay for. The privacy-guards' Access::can() condition (20721) applies to every row of the list.\n(3) 0115: partly set. tv_acting() and context-switcher.php are the one switcher, and the band's 'Acting as <name> \u00b7 Switch' is it. 0154's note ties the cart to the account you're in. Open: whether Check out as <account> also switches acting-as. Suggest a change to 0154's note: it does, through the same context-switcher, so the band, the cart and the wallet always name one account. The band's Switch and the step-1 Change are one action: Change opens the switcher filtered to the accounts that can pay, then moves the items. A second, checkout-only notion of 'customer' that differs from the account you're in is not made. Tier 3 (PM, UI/UX designer).\n(4) Which account can buy which item: partly set, in code and decisions.\n- Plans: kind 'user' or 'listing' (Billing::PLANS col 2), refused across kinds by CartPlans::add ('That plan is for a business / personal account'). The QR plan is 'user' (Billing::PLANS; commercial.md \u00a71.3).\n- Storage and AI packs: 'the same for personal accounts and listings' (Billing.php line 34 comment), on the holder's plan (0154 'Packs on a trial or on Free wait for a plan'). So a pack goes with its plan only when it's bought for that plan.\n- The Maps add-on: listings on Basic and up only (Billing::ADDON_PLANS).\n- A month of Pro: a person only (OneOffs pro_month, Billing::oneMonth on a user id; 0154).\n- Keep in 4K: the poster's own video only (OneOffs::keep4kWhyNot: 'That isn't one of your videos').\n- Domains: any account, member or business (0169 \u00a71a: 'Any account can buy, member or business').\n- GO Codes: a person or a guest today (QrIssue). For a business, 0154 \u00a76 lists GO Codes in a business's Shop and 0098 lets an order belong to a listing, but QrIssue has no business owner yet (CFO 20740 point 7, a build item).\n- The Shop per viewer: 0154 \u00a76 (member, business, guest lists).\nOpen: no decision gathers these as one eligibility rule. Suggest a change to 0154 \u00a76: each catalog item names the account kinds that can buy it, read from the code above, and the step-1 list and Add to cart use that one check. faq.md has no entry for it, so add one (R16). Tier 3 (PM), with the CFO on money and tax.\n(5) Moving items between carts mid-checkout, with Undo: open. 0154's note sets 'adds and moves only, nothing deleted' only for moving existing mixed rows into their own account's cart, once. A buyer's move at step 1 is new. Undo fits R23: a cart move is not money (0178 note 3, 'Patio Wi-Fi removed. Undo' in 20740). It stays safe because nothing is held before Place order (CFO 22332: the cart holds no order), so a change at step 1 never meets a live authorization. Build condition: Change is greyed once Place order is pressed (#placing, R23). Undo moves the same rows back. An item the other account can't buy stays where it is, and the page says why (R26). Suggest a change to 0154's note, Tier 3 (PM); the CFO and the CTO check the money and the move.\nMoney and tax to the CFO (not decided here): the billing address for tax and the wallet follow the account checked out as (0098; 0166 \u00a76a). A promo once per account (Terms 'Promo codes') is re-checked after the move.\nNo Founder ruling: Jason's direction (22342) is the ruling; these are its Suggest a change items for their tiers. Nothing changes on the site.",
-    "role": "adr-manager"
-   },
-   "n": 22350,
-   "at": "2026-12-25T13:58:03Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -4731,7 +4720,18 @@
    },
    "n": 22749,
    "at": "2026-12-25T20:25:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R2 released its claims on app/lib/AccountDomains.php and app/lib/OneOffs.php so R3a-1 (cart-lines-r3a1-2372) goes first, as the session manager ruled. R2 claims them again and rebases its zip on R3a-1's live copies once it's live.",
+    "role": "builder"
+   },
+   "n": 22750,
+   "at": "2026-12-25T20:26:17Z"
   }
  ],
- "last_n": 22749
+ "last_n": 22750
 }
