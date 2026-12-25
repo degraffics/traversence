@@ -6,32 +6,36 @@
     "zip": "signin-code-email-2464.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-25 09:27:33",
     "staged_at": "2026-12-25 09:27:35",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-25 09:27:38",
+    "live_at": "2026-12-25 09:27:38",
     "files": {
         "app/lib/Mailer.php": {
             "sha": "c93fa3f0ef247392337cd43e57b7004a7cbdaef367c79541d6f5fb17e388e546",
             "size": 24228,
-            "live_was": "7add4c09e903540e85644b628b5fb2b104c263b993d8af8506c85b4bcd89bf52"
+            "live_was": "7add4c09e903540e85644b628b5fb2b104c263b993d8af8506c85b4bcd89bf52",
+            "existed": true,
+            "old_sha": "7add4c09e903540e85644b628b5fb2b104c263b993d8af8506c85b4bcd89bf52"
         },
         "app/ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md": {
             "sha": "7fb7265cef3dfc94089be0a833a245d3108cb15c908f2affa8e41d247a8be5bc",
             "size": 1266,
-            "live_was": "6e81c83640bf5c50c909372a262e8e5cb09a7e082b49ad394555b50d68fb7b87"
+            "live_was": "6e81c83640bf5c50c909372a262e8e5cb09a7e082b49ad394555b50d68fb7b87",
+            "existed": true,
+            "old_sha": "6e81c83640bf5c50c909372a262e8e5cb09a7e082b49ad394555b50d68fb7b87"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-25T09:27:36+00:00",
+        "where": "live",
+        "at": "2026-12-25T09:27:41+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,27 +45,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +75,21 @@
             "at": "2026-12-25T09:27:36+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-25T09:27:38+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-25T09:27:38+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-25T09:27:41+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
