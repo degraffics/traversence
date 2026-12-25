@@ -16,7 +16,7 @@
    "where": "FounderMail::remind"
   },
   {
-   "what": "FAQ: 'A timed close for this wait is coming' is replaced by 'This wait never closes because of time. Weekly reminders after the first one are coming.' (R16)",
+   "what": "FAQ entry: 'A timed close for this wait is coming. Until then the ticket keeps waiting for his answer.' is replaced by 'A ticket waiting for Jason's answer never closes just because time has passed. Weekly reminders after the first one are coming.' (R16). No entry of this folder shows on /faq.php yet: the folder has no topic.md",
    "where": "app/ui/faq/180-work-queue/0080"
   }
  ],
@@ -31,6 +31,6 @@
    "what": "The email and the ticket's line carry exactly the new words, with no promise that no other reminder comes"
   }
  ],
- "done_when_live": "/faq.php shows 'This wait never closes because of time. Weekly reminders after the first one are coming.'",
+ "done_when_live": "Both files are byte-checked live. Ticket 5's first reminder, due 2026-12-27 06:38 UTC: if it is sent, its line on the ticket's thread ends 'In his Pulse; email accepted by the mail server.' and does not say 'The site sends no other reminder unless he is asked again.'",
  "data_reason": "No new write. The thread line that a sent reminder already leaves (support_thread) and the message's text (comms_messages) are worded differently from now on; no existing row is changed or deleted. When reminders are sent, and to whom, doesn't change. No money. Putting back release 2a's two files restores the old words."
 }
