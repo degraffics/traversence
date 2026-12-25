@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:56:26.894Z",
+ "at": "2026-12-25T08:58:19.913Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -15732,9 +15732,44 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2464 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2464 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2464 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for the simplicity veto and the brand's voice; record it: queue.py design 2464 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2464 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2464 review --role adr-manager --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for the page as a visitor signed out sees it; record it: queue.py design 2464 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for the page as a member sees it; record it: queue.py design 2464 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)) for what the page could expose: private data, held names (0066); record it: queue.py design 2464 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -16401,8 +16436,8 @@
   "totals": {
    "agent": 14795,
    "escalation": 144,
-   "substitution": 1300,
-   "person": 4040,
+   "substitution": 1301,
+   "person": 4042,
    "governance": 125
   },
   "agent_share": 0.911,
@@ -16515,8 +16550,8 @@
     "day": "2026-12-25",
     "agent": 117,
     "escalation": 0,
-    "substitution": 256,
-    "person": 129,
+    "substitution": 257,
+    "person": 131,
     "governance": 0
    }
   ],
@@ -16629,8 +16664,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 208,
-    "person": 567,
+    "substitution": 209,
+    "person": 569,
     "governance": 33
    },
    {
@@ -17871,8 +17906,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 10,
-    "person": 13,
+    "substitution": 11,
+    "person": 15,
     "governance": 0
    },
    {
@@ -17895,6 +17930,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T08:57:39Z",
+    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2464,
     "at_utc": "2026-12-25T08:55:15Z",
@@ -18062,13 +18104,6 @@
     "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:32:40Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
@@ -18080,6 +18115,6 @@
   "implementation": 0,
   "confirmation": 107,
   "stuck": 47,
-  "done": 132
+  "done": 112
  }
 }
