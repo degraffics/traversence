@@ -5,17 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "decision",
-    "body": "CTO Planning review #2415 (Tier 4 PRC + integration map). PRC: R29 consistent: new guardSandbox() refuses unless env()==='sandbox' AND Staging::here() (mock runs its own path); guardStaging()+guardActor() first. R11 consistent: a reusable QbProbe class, no one-off script; one-shot by a done flag, not dead code. R35 consistent: job in Scheduler::JOBS+AUTO+OUTSIDE (quickbooks, 7 calls once). R38 consistent: event-started via Dispatcher::askStandIn('qb_probe_tick')+wake, timer only backstop (team_vet_tick pattern). 0098 needs a change: its Collection note avoids pre-auth/holds; #2372's CFO Tier 4 already set auth+capture and says the sandbox result is recorded in 0098 - that note is #2372's, not this probe's; the probe moves no real money so it is consistent. Registry: OutsideServices 'quickbooks' hosts and StagingGate SANDBOX_HOSTS already hold sandbox.api.intuit.com: no change. MAP: QuickBooksPay.php adds payCallRaw() (payCall's body, returns [code,json,raw,tid] so Intuit's raw codes survive errors; payCall wraps it), sandboxToken() (POST tokens, Intuit sandbox Visa 4111111111111111, exp future, sandbox only), authorize(capture:false), capture(id,amount) POST charges/{id}/capture, voidTxn(requestId) POST txn-requests/{rid}/void, chargeById() GET charges/{id}; all through payCall/httpRetry, no new client. New app/lib/QbProbe.php: run() items 1-5 (auth $10; capture $6 then $4; 3rd capture expect refusal; new auth+quick void; replay same Request-Id + GET), raw code/status/intuit_tid per item; 6-7 'from Intuit docs, not observed in sandbox' with doc URL and sandbox fields seen; CFO confirms 7. Scheduler.php: qb_probe_tick (no-op unless asked; staging only; sets qb_probe:done and refuses a 2nd run). Result to #2372: staging's DB is not live's, so live's half (standInLive pattern) reads staging's answer and writes QueueDispatch::record(2372,'result',role cfo) on live; ask cleared = switched off. Test: tools/order-tests/qb-probe.php, QB_ENV=mock + QB_TEST_API stand-in: payload has capture:false, Request-Id set; items 1-7 shaped; refuses on production/mode prod/not staging; no call to api.intuit.com; second run refused. RISKS: staging's sandbox qb_connection (row 2) may lack payments scope (canRefundCards) - a staff reconnect, the probe says so (R26); server-side token needs test card only; void-by-request path to confirm in Intuit docs; partial capture may be refused (then #2372's 20862 fallback, back to CFO). SIZE: one release, ~4 files + FAQ note none (no visitor change). VERDICT: GO for Planning.",
-    "role": "cto"
-   },
-   "n": 21629,
-   "at": "2026-12-25T01:54:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
     "body": "Planning reviews in. ADR check 21628: go once its points (a)-(d) are in the plan. CTO 21629: GO, with guardSandbox(), sandbox-only QuickBooksPay methods, QbProbe, the result reaching #2372 through the TeamVet::standInLive pattern, and a mock-mode test. Two differences go to the CTO session or the PM: the trigger (a staging admin action, or qb_probe_tick through Dispatcher::askStandIn) and the reusable form (a service-defs 'behaviour check' field changing 0173, or a QbProbe class with a done flag). The CFO's test-mode sign-off has been asked for. The PM records the Planning gate.",
     "role": ""
    },
@@ -4598,7 +4587,18 @@
    },
    "n": 22028,
    "at": "2026-12-25T08:19:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)",
+    "note": "r1, by a UI/UX designer subagent"
+   },
+   "n": 22029,
+   "at": "2026-12-25T08:24:18Z"
   }
  ],
- "last_n": 22028
+ "last_n": 22029
 }
