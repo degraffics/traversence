@@ -5288,6 +5288,17 @@
    },
    "n": 22618,
    "at": "2026-12-25T16:19:56Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session) on the void-after-partial-capture result (record 43648, 16:13 UTC). Step 5v: a void after the $6 capture of a $10 hold was refused with HTTP 400 PMT-6000 ('A temporary issue prevented this request from being processed'). Step 5w: the charge reads back still CAPTURED. My condition (c) in 22613 is met. The never-void-after-capture rule (22320) stands: the sandbox left the capture in place, and PMT-6000 is a generic temporary error, not a stated rule, so nothing here permits a void. Added to R1's rebuild list (with 22612/22613/22616): QuickBooksPay::holdAnswer must treat PMT-6000, Intuit's 'temporary issue', as no answer (503: read back, then 21603's backoff), never as a definite refusal (402). Today a 400 maps to 402, and a transient error would be taken as 'not held' or 'not voided'. Add a test for it. The probe's a0 defect (409 PMT-4009, a card already saved from the first run) is #2415's, recorded there.",
+    "role": "cto"
+   },
+   "n": 22619,
+   "at": "2026-12-25T16:20:01Z"
   }
  ],
  "last_n": 22607
