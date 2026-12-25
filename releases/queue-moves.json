@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on releases/handover/support-reminder-words-2456.zip (PR #2927, commit 62896dce), sha256 0bf49065\u20264bae, which I hashed from git. I diffed it against the live mirror a453927. FounderMail.php changes words only: the ONLY constant ('no other reminder') is removed from the three thread lines, and the email body drops 'This is the only reminder for this question.' No condition, recipient, key, lock, retry or timing changes, and php -l is clean. The FAQ 0080 change is one sentence. This follows Jason's ruling in PR #2924. My Go is for these bytes: if the content editor changes the words, send the new sha and I'll re-check (a words-only diff is a quick re-check). It is due live before 2026-12-27 06:38 UTC.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "0bf490657d2e87c9606d885d4cef1cfbd0ec3e71e2fba853341901929ad64bae"
-   },
-   "n": 22231,
-   "at": "2026-12-25T11:52:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2494,
    "due": "",
@@ -4573,7 +4559,20 @@
    },
    "n": 22630,
    "at": "2026-12-25T18:50:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
+   "id": 2403,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Already set: #2377 (handoffs/2377-site-test-setup.md: one setup, MariaDB 10.11) and #2383 (tools/test-db.json: 127.0.0.1:3306, tv/tv, lv_main), both cited and kept. No decision pins a registry or forbids outside downloads; sources are free (R36 ok). Open: none. Conditions: the apt-version fallback warns visibly and is reported as not-10.11; bintar sha256 must be checked.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22631,
+   "at": "2026-12-25T18:50:50Z"
   }
  ],
- "last_n": 22630
+ "last_n": 22631
 }
