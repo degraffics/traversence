@@ -1,0 +1,331 @@
+{
+ "ticket": 2445,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-founder-wait-2445",
+ "checked_against": "degraffics/traverse-3way-sync main ca0d3de",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:deriveAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:moves"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingOn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:passTurn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:rerun"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:advance"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:entry"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:notTheBuilder"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:phaseWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:standingGo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packet"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTaskAll"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportQueue.php:passTurn",
+  "app/lib/SupportQueue.php:questionOpen",
+  "app/lib/SupportQueue.php:working",
+  "app/lib/SupportRun.php:rerun",
+  "app/lib/SupportRun.php:applyActions"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:founderWait",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderWait",
+     "Question to Jason",
+     "briefSent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:675 briefSent (Tier V with its brief sent: reused)",
+     "app/lib/SupportRun.php:1893 question (writes 'Question to <owner>: …' as the task's next step: what this reads)",
+     "app/lib/SupportQueue.php:1536 questionOpen (reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:openBriefs",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "openBriefs",
+     "Question to Jason"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:briefSent (one yes or no for a Tier V question; no list of unanswered briefs exists)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:endFounderWait",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "resumeWaiters",
+     "action_done"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:resumeWaiters (another ticket's close only); apply() action_done (reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:founderAsks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderAsks",
+     "briefSent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:briefSent (one yes or no for the watchdog; not what he can answer)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:ownRulings",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ruling",
+     "isFounder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/Access.php:isFounder (reused); undo_data type ruling (extended with the server's mark)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:questionLine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "stops: "
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:answerOf (reads the same line inside its own query)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:founderUndoWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tierWhy",
+     "undoOf"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:tierWhy (the tier only)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:questionMarks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "question\":\"open",
+     "questionOpen"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:questionOpen (one of five readers of the mark by LIKE; all now read this)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the status",
+   "expected": "Pending · Requester reply (Jason)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the status",
+   "expected": "Pending · Requester reply (Jason)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Its turn is over (Pending: Requester reply (Jason)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Its turn is over (Pending: Requester reply (Jason)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
