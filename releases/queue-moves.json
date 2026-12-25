@@ -5041,6 +5041,17 @@
    },
    "n": 22586,
    "at": "2026-12-25T15:56:51Z"
+  },
+  {
+   "session": "Builder R1 (session_01CXLi5gc5NqXuyhHwawr1of)",
+   "id": 2372,
+   "record": {
+    "kind": "start",
+    "body": "R1 (the money core) started, on Jason's go (move 22405) and the 15:05 ruling (22471). Switched off on live until R3 (CartHold::ON = false; no page calls it). R1's interfaces, for R2 and R3:\n(1) Item-adapter contract, one per line kind: interface CartHoldAdapter in app/lib/CartHold.php: held(): bool (needs confirming: domains, plan and pack renewals); price(PDO, line, holder): ['cents','note','waits'] (read again on a move and at Place order); confirm(PDO, item, hold): ['state'=>done|pending|failed, 'why']; status(PDO, item, hold): same shape (asked on each retry); cancel(PDO, item, hold): void (nothing registered or started); fulfil(PDO, item, hold): void (after the one capture; nothing starts before it). Registered with CartHold::adapt(kind, adapter). R1 ships the GO Code adapter (20740 point 7).\n(2) Order states, cart_holds.state: held, confirming, captured, partial, voided, timed_out (CartHold::STATES); items: waiting, confirming, done, failed, removed, cancelled. API: CartHold::place(PDO, uid, holder, source, key) \u2192 hold id (one order, one authorization of the full amount, capture:false); step(PDO, id) (retries, window 2 min, extended by itself to 10 min, never shown); removeFailed(PDO, uid, id) \u2192 capture of the rest; cancel(PDO, uid, id) \u2192 void; keepTrying(PDO, uid, id) (Keep trying and email me); CartHold::tick (Scheduler) times out, voids. Capture once; a partly captured charge is never voided. Money calls: QuickBooksPay::holdCharge / captureHold / voidHold / readHold, each through guardReal (R29).\n(3) Move API: CartMove::accounts(PDO, uid, from) (own accounts with Billing::canManage, never Steward/Admin; each with movable rows and greyed reasons), CartMove::move(PDO, uid, from, to, promo) \u2192 ['move_id', 'moved', 'stayed' with reasons, 'prices' old\u2192new, 'merged' duplicates, 'promo'], CartMove::undo(PDO, uid, move_id) (compare-and-set on both carts' versions; refused once an order is placed). Both carts locked in holder-id order in one transaction, canManage re-checked inside. CartHold::locked(PDO, holder) for R3's greyed controls.\nQuestion for Cart/Shop (Planning): R2's list names the held adapters; the not-held kinds' fulfil adapters (a new plan paid by the order rather than Billing::start's own charge, packs on a paid plan, Pro month, Keep in 4K) aren't named for a release. I propose R2 builds them beside its held ones, on this contract. R1 builds the GO Code one.",
+    "role": "Builder \u00b7 R1"
+   },
+   "n": 22587,
+   "at": "2026-12-25T15:57:12Z"
   }
  ],
  "last_n": 22559
