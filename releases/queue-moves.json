@@ -1,160 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-25 ~13:00 UTC: build #2481 now, as an exception to his hold on new work. A builder starts through the usual gates: Planning (ADR check), design (notpage unless something visible changes), build, Release & QA, the CTO's Tier 4 (security), then handover through release-send.",
-    "role": "Project Manager"
-   },
-   "n": 22287,
-   "at": "2026-12-25T13:12:12Z"
-  },
-  {
-   "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-needs-me-1280.png design/mockups/2487/shots/list-needs-me-390.png design/mockups/2487/shots/ticket-t5-review-1280.png design/mockups/2487/shots/ticket-t5-review-390.png",
-    "note": "Version 2, in main by PR #2933: 71 states at 1280 and 390, with every fix the eight reviews asked for, moves 22274 and 22279, and the two rulings after them. check.mjs passes on every state and path (result.json). The ticket 5 states as Jason are an example. manifest 7bd1163a706814f2268b57c6b4f063595176499845277f13204567c32e4452d5"
-   },
-   "n": 22288,
-   "at": "2026-12-25T13:14:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Scope added by Jason, 2026-12-25 ~13:15 UTC: 'ticket is made: Let's add a create ticket to the support queue design work.' My reading: the design now includes making a ticket from the support queue. That means a Create ticket action on the list, the form, and what the person sees after sending: the ticket number, the fields the intake set by rule, anything marked 'needs mapping', and the first tasks. It follows the intake as live code has it (SupportIntake::receive; today's sources are only work_queue, session and system). A person's form needs its own source in the intake map, and that's a Suggest for the CTO's Tier IV. The form follows R24, R25 (spell check on words), R26, R31 (attachments through the one uploader) and 0058 \u00a711 at 390.",
-    "role": "Project Manager"
-   },
-   "n": 22289,
-   "at": "2026-12-25T13:15:20Z"
-  },
-  {
-   "session": "Staff Views advocate (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "Also covers the Founder's view. Pressed at 1280 and 390 as the Project Manager (restart), the CEO (answer, change it) and Jason (review, decide, approve). My one Must and five Shoulds are done; nothing made worse on those paths. No Should left."
-   },
-   "n": 22290,
-   "at": "2026-12-25T13:15:37Z"
-  },
-  {
-   "session": "Simplicity Guardian (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "Pressed Jason's review, decide, done and the PM's restarts at 390 and 1280: my Must is fixed, the count falls, the next row opens. Should: a restarted ticket with no task left still needs the PM to add one, so keep it in Needs me and don't say '1 queued' just before."
-   },
-   "n": 22291,
-   "at": "2026-12-25T13:15:44Z"
-  },
-  {
-   "session": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Pressed at 1280 and 390: restart, approve, send changes, throw away a draft, show changes, reply, note. My 2 Musts and 6 Shoulds are done. Shoulds left: link the example's 'own ticket' on Decide; after a restart, keep 'Late by 6 days' on the line."
-   },
-   "n": 22292,
-   "at": "2026-12-25T13:15:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason confirmed the reading, 2026-12-25: 'this is correct. It will be the basis for how we intake from the public side once we have our own manual intake set.' So the staff Create ticket form is drawn as the pattern the public intake will later reuse: the same intake source shape, the same fields, the same after-send view. The public form itself isn't in this ticket.",
-    "role": "Project Manager"
-   },
-   "n": 22293,
-   "at": "2026-12-25T13:17:06Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, handoffs/2481-plan.md r1, mirror 7140737: nothing invented, no ruling contradicted, nothing live dropped. Fix: a Founder answer is accepted only from his own account.\nChange 1 founderAccounts: MET, the rule is 0184 note 2026-12-25 #2445 item 3 (only his own login answers) and #2263 move 20671 (nothing the test Founder does is his); the read mirrors CommsSetup::founders (active, user id, Founder level) plus the test marks of StaffLogin::asTest/NOT_TEST/Workspaces::isTestLogin. Condition A: state on the ticket the assumption it carries (every active non-test Founder-level staff row is his, as CommsSetup::founders already reads it).\nChange 2 onFounderLogin: MET, refusing isTestFounder is the CTO's Tier 4 should-fix (move 22122); the account check is the ticket's Done-when (move 22160). All five callers named in the plan match the mirror (say-why exemption, ruling, task withdraw #2456, Undo via founderUndoWhy, console 'jason').\nChange 3 founderRefusal: MET for the test Founder (StaffLogin::founderTestWhy is 'the one wording every refusal uses'; FAQ 'What is the test Founder login?' already promises refused and says why). Condition B: the short form is built from founderTestWhy in StaffLogin, not a second hand-written copy; the new sentence goes to the content editor at Build as planned; ticket link per R26/R21.\nChange 4 refuse 'mine' from any other login: MET (R23/R26 a refused action leaves its reason; applyActions' thread line). Condition C: a ruling without 'mine' (relayed words, 0184 item 3 'kept as a record, approve nothing') stays exactly as live, NOT_HIS/UNMARKED marks and IS_HIM direction included; the test must show it.\nChange 5 unchanged parts: MET (22116, 0184 item 3, console note words live).\nDone when: MET as a test list; founder_wait.php/founder_remind.php kept (2445-build, 2456-build). Condition D: add the say-why exemption and task-withdraw paths for the test Founder to founder_answer_guard.php.\n'to him' match: the plan's reading is supported. 22116 rules asksFounder stays a word match because only his own login answers; 22160's own why names the harm as a ruling he never gave, i.e. who answers. But the ticket's Done-when literally says the match checks his account id, so Condition E: the Project Manager records this reading (or rewords the Done-when) on the ticket before Verifying; Tier 3, not Jason.\nFAQ: no new entry needed (R16); staff FAQ 180-work-queue/0080 and the test-Founder entry stay true.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22294,
-   "at": "2026-12-25T13:17:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Correcting my 22293. Jason, 2026-12-25: 'public intake can reuse it: the same form. that is an assumption....' His words were 'the basis for how we intake from the public side', not 'the same form'. So nothing in this design assumes the public form reuses the staff form or its fields. The staff Create ticket is drawn for staff alone. How the public intake builds on it is decided later, in its own ticket, from his own words.",
-    "role": "Project Manager"
-   },
-   "n": 22295,
-   "at": "2026-12-25T13:17:49Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "question",
-    "body": "For the CTO. Suggest a change to decisions/0184 \u00a71 (Tier IV): a person's own form as a source at the one intake door. Jason's direction: \"Let's add a create ticket to the support queue design work.\" (move 22289). Today's sources are work_queue, session and system. Design only; nothing is built. Five points, each with my recommendation:\n1. One new source, \"staff\": a signed-in staff member's form on the support queue. A member's own form is separate, later work.\n2. What the person gives: subject and request (required); files, category, area and priority (optional). Priority is Urgent, Due or Routine: Critical is settled by the Project Manager on evidence, as for a session. A field left alone is flagged \"needs mapping\", never defaulted.\n3. What code sets: number, dates, channel (Staff, or Founder from Jason's login), sent by (the login), tier, status, first tasks, and who can see it. The form never asks for these.\n4. \"About a member\" (optional, picked from accounts, never typed): the ticket is restricted from its first save (move 22279), the form says so before sending, and nothing is sent to the member.\n5. No approval to enter. The ticket starts at Incoming, and its tier decides who approves its work (0184). The Work queue's New ticket, where only the Founder approves a request into that queue, stays as it is until that queue is retired.\nA second send of the same form finds the ticket already made (byKey), so it never makes two.",
-    "role": "Design review lead"
-   },
-   "n": 22296,
-   "at": "2026-12-25T13:18:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "tools/support-step5-tests/b2_verify.php fails 1 check on live's code (mirror 7140737): its stand-in has no Database::envPath.",
-    "why": "Found by #2481's builder before any change. A test that fails on live's own code hides real failures.",
-    "source": "",
-    "goal": "protects the release checks (gate evidence)",
-    "goal_words": "protects the release checks (gate evidence)",
-    "level": "routine",
-    "done_when": "b2_verify-test passes on live's code"
-   },
-   "n": 22297,
-   "at": "2026-12-25T13:18:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on handoffs/2481-plan.md r1 (commit b079ad4, mirror 7140737), with the ADR gate's conditions A\u2013E (22294). (E) The reading is recorded: SupportQueue::asksFounder stays a word match, because it only decides that the ticket waits for him (CTO 22116); the account-id check goes on who may answer. The Done-when's 'to him' clause is read as 'only his account may answer'. (A) Accepted as a stated assumption the system measures: every active, non-test Founder-level staff row is Jason's (as CommsSetup::founders reads it). The release adds a check that opens a ticket by code if more than one such row is ever active, so the assumption is never silent. The one refusal sentence goes to a content editor agent at Build; no design reviewer is needed.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22298,
-   "at": "2026-12-25T13:18:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2481,
-   "design": {
-    "kind": "notpage",
-    "role": "Project Manager",
-    "note": "No page changes: one refusal sentence on the thread, checked by a content editor at Build."
-   },
-   "n": 22299,
-   "at": "2026-12-25T13:18:57Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4678,7 +4524,169 @@
    },
    "n": 22686,
    "at": "2026-12-25T19:36:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA's No-go (22686) fixed: (1) set_field: an agent still needs a cite for a tier (only a person on the page sets it with a reason; visibility keeps its reason rule), with a test check; (2) SupportQueue::viewer guards Access::who(); api.php, lost_calls, r5h and task_states read their Customer samples as the PM or as staff tickets. Every support-step5 test, paused and unpaused, gives the same counts on the mirror alone and with the zip. test_support_visibility.php 61/0. Zip r2 sha256 5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a on PR #2964 (https://github.com/degraffics/traversence/pull/2964), Sync 19:16 UTC; zip check clean. Needed: Release & QA's gate and the CTO's Tier 4 on r2.",
+    "role": "builder"
+   },
+   "n": 22687,
+   "at": "2026-12-25T19:46:47Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on 1a r2. Tier 4 (CTO, separate session) on support-visibility-2525.zip (PR #2964 at 72a4955), sha256 5a7b446e\u2026b63a, which I hashed from the branch. I compared it with 7abdea33 (my Go, 22685): two code lines differ, plus release.json, and php -l is clean. (1) SupportRun::applyActions set_field: a tier with a reason and no cite is again allowed only from the page (a person). An agent needs its cite, as live has it, closing Release & QA's 22686. Visibility keeps its reason rule, and widening stays the PM's and the Founder's only (22285). (2) SupportQueue::viewer reads Access::who() only when it exists, so a missing department fails closed. Everything else in 22685 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a"
+   },
+   "n": 22688,
+   "at": "2026-12-25T19:47:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "outcome",
+    "body": "Merged by release-send at 19:14 UTC (PR #2956, zip ee7bfa3e). At Verifying: a live read of /api/site-share.php and the first day's machinery tickets by step kind.",
+    "role": ""
+   },
+   "n": 22689,
+   "at": "2026-12-25T19:50:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "stage": "confirmation",
+   "n": 22690,
+   "at": "2026-12-25T19:50:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but missing from the repo (#2523, #2534), plus the three listed in handoffs/2523-build.md. Every refusal release-send can make runs in preflight, from t",
+    "why": "Each miss costs a push, a refused run, a rebuild and new gates, which spends the usage limit the account is close to (5-hour limit hit at 16:22 UTC; 7-day warning).",
+    "source": "",
+    "goal": "live harm: releases refused after their gates, rework and usage",
+    "goal_words": "live harm: releases refused after their gates, rework and usage",
+    "level": "urgent",
+    "done_when": "preflight-parity-test passes"
+   },
+   "n": 22691,
+   "at": "2026-12-25T19:50:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other reads, using the test Executive login.",
+    "why": "#2534 is live (19:14 UTC) but its measure can't be read; Jason's ~15:00 ruling depends on watching that number.",
+    "source": "",
+    "goal": "launch checklist: tickets move with no session",
+    "goal_words": "launch checklist: tickets move with no session",
+    "level": "urgent",
+    "done_when": "live-read-site-share-test passes"
+   },
+   "n": 22692,
+   "at": "2026-12-25T19:50:53Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on the rebuild. Tier 4 (CTO, separate session) on support-current-work-2532.zip (PR #2960 at 61ed825), sha256 ff26cb1c\u20263e59, which I hashed from the branch. It replaces 877597d9 (my Go, 22639), which release-send refused as stale-base after #2523 and #2534 went live. Rebuilt on Sync 19:16 UTC (1c5349b). I checked that the patch is the same: the changed lines of SupportRun.php and SupportQueue.php against live 1c5349b are line-for-line the same as r1's against a0c5019 (sorted diff, empty difference). The pause file and FAQ are unchanged, and php -l is clean. release.json's evidence now states my should-fix: at Live the 15 listed tickets' ready tasks start at once, within the existing limits, and support_turn may change. Everything else in 22639 stands.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
+   },
+   "n": 22693,
+   "at": "2026-12-25T19:53:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go on the rebuilt zip (replaces 877597d9, refused stale-base). sha256 matches the builder's. Diff vs live mirror 1c5349b (Sync 19:16 UTC): SupportRun.php -3/+32, only in paused, pause, offList (new), advance and docblocks; SupportQueue.php -2/+2, only nextInOrder's $skip. No line #2523 or #2534 put live is removed. support-paused.json and FAQ 0120 are #2532's versions over live copies unchanged since the sync; JSON parses, php -l clean. Copy = mirror sync-app + zip app/, byte-checked. Own MariaDB rq2532b, one at a time: test_support_allow_list 28/0, queue_turn 62/0, pause_allow 12/0; database dropped. zipcheck (--allow-pending support-visibility-2525) exit 0, no new failures; check-out warnings only, #2525 1a's claims on SupportRun/SupportQueue/SupportIntake/support.php: re-check once it goes live. Not run: PHP 8.0, MySQL 5.7, browser, live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
+   },
+   "n": 22694,
+   "at": "2026-12-25T19:53:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "Rebuilt after release-send's stale-base refusal. PR #2960 (61ed825): support-current-work-2532.zip, sha256 ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59, built on Sync: 2026-12-25 19:16 UTC, after #2523 and #2534 went live. allow_pending: support-visibility-2525 (no function overlap). Zip check exit 0; preflight passes. Build Go on the new sha (Release & QA, move 22694); the CTO's Tier 4 on the new sha is asked.",
+    "role": "Builder"
+   },
+   "n": 22695,
+   "at": "2026-12-25T19:53:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "Every gate is Go on sha ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59: planning 22560, adr 22558, build 22694, tier4 (the CTO, on the rebuild). PR #2960 is ready for release-send. Build record: handoffs/2532-build.md.",
+    "role": "Builder"
+   },
+   "n": 22696,
+   "at": "2026-12-25T19:53:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R1 r2: release-send's FAILURE-IS-A-TICKET refusal fixed (CartHold::ticketEvent through SupportIntake::receive('system', \u2026) at 8 sites; holdAnswer's error_log replaced by the exception's previous; rules_check Go), and staging-tables.php rebuilt on #2534's live copy (Sync 19:16). New zip sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc on PR #2959 (c4294411f), test_cart_hold 92/92. Needed: build and Tier 4 (CFO, CTO) on this sha; #2534's whole-file claim on staging-tables.php released (its session is inactive).",
+    "role": "Builder R1"
+   },
+   "n": 22697,
+   "at": "2026-12-25T19:54:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. r2 Go. sha256 matches; 19 zip files byte-identical to handoffs/2525-release/build (same list). Fix 1: set_field cite rule is again (tier && source==='page') || visibility, with a reason; b1_actions 'agent tier still needs its cite' passes (35/35 with zip). Fix 2: 49 step5 tests on mirror 1c5349b vs mirror+zip, paused and unpaused: none worse. b1_actions 35/0, b2_verify 29/2 and done_when_whole 35/0 on both; api 45/5 on both (was 8 fails); lost_calls 1/3 paused and 4/0 unpaused on both (was 1 more); test_support_visibility 61/0 with zip (it can't run on the mirror). ticket.php fix 2 failed once with zip paused but fails the same on the mirror on 3 reruns: time-dependent and already there. Test edits: origin/main's versions fail with the zip only because private tickets are restricted or their tasks held (task_states 16, reply_step 28, ticket 22, related 9, no_dead_ends 6, api 3, lost_calls 1). The branch opens the sample tickets to staff or reads them as the PM and removes no check; the held task and masking are tested in test_support_visibility (line 168, (d)). Evidence: /tmp/claude-0/s/630120417731/scratchpad/qa2525r2/runs",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a"
+   },
+   "n": 22698,
+   "at": "2026-12-25T19:54:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-hold-r1-2372-2.zip (PR #2959, c4294411f), sha256 99186420\u20269dfc, which I hashed and diffed against f89635b5 (my Go, 22675). The changes are CartHold.php, QuickBooksPay.php, staging-tables.php and release.json. No money path changed. holdAnswer keeps every code (503 for no answer or PMT-6000 or an unknown 2xx; 409 PMT-4000; 402 refused). Only the error_log is gone, and Intuit's answer rides on the exception as its previous. CartHold's log-only failures now open a ticket each through ticketEvent (SupportIntake 'system', one per cause, never throws; FAILURE-IS-A-TICKET, 21585). 'QuickBooks taxed an order with no taxable line' goes to the CFO, which I accept. Each ticket's detail carries order and charge ids and Intuit's words, never card data (25xx Billing condition 1). 22675's review stands. The window ending by event and 21603's backoff for voids remain due before ON (R3).",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
+   },
+   "n": 22699,
+   "at": "2026-12-25T19:54:54Z"
   }
  ],
- "last_n": 22686
+ "last_n": 22699
 }
