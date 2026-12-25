@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV ruling (CTO, separate session) on the Suggest a change to 0184 \u00a71, a 'staff' source at the intake door (move 22296; Jason's direction, 22289): APPROVED, all five points, with these conditions. Design only.\n(1) One new source, 'staff': a signed-in staff login's form on the support queue, through SupportIntake::receive like every other source, with its own block in support-intake-map.json. Who may use it is its own Access::can() action (default: every active staff login), and test logins make test tickets (is_test). A member's own form is later, separate work.\n(2) Asked: subject and request. Optional: files (through the one uploader, R31), category, area and priority (Urgent, Due or Routine; Critical is the PM's, on evidence). Anything left alone is flagged 'needs mapping', never defaulted. Word fields get spell check (R25).\n(3) Set by code, never asked: the number, dates, channel (Staff; Founder only when Access::isFounder() is true on the POST), sent by (the login), status Incoming, first tasks, visibility (22279), and tier by the map's rules. The form can never reach Tier V: as for a session (#2380), a form's tier is 1-4, and Tier V comes only by escalation.\n(4) 'About a member' is picked from accounts, never typed. The ticket is restricted from its first save (22279/22285), the form says so before sending, and nothing is sent to the member.\n(5) No approval to enter: approved. Intake approves nothing. The ticket starts at Incoming, and every task's work is then approved by its tier's role (0184 \u00a73; Tier V only to Jason by a brief). The Work queue's New ticket, Founder-approved, stays as it is.\nDuplicates: the form carries a one-time key, made when the form opens, as the source's key, so a second send of the same form finds its ticket (byKey under the intake lock, #2380) and a new form is a new ticket. The page after sending shows the number, the fields the intake set, anything flagged and the first tasks (R23, R26).",
-    "role": "cto"
-   },
-   "n": 22301,
-   "at": "2026-12-25T13:19:22Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4689,7 +4678,22 @@
    },
    "n": 22700,
    "at": "2026-12-25T19:54:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session manager released them by hand. release-live should run on each Sync's Live event (ReleaseWatch, or release-send after a byte-checked delivery), so ",
+    "why": "Parallel releases block on claims of releases already live, and each needs a session to free them by hand.",
+    "source": "",
+    "goal": "live harm: releases stall on claims of live releases",
+    "goal_words": "live harm: releases stall on claims of live releases",
+    "level": "due",
+    "done_when": "claims-return-on-live-test passes"
+   },
+   "n": 22701,
+   "at": "2026-12-25T19:55:06Z"
   }
  ],
- "last_n": 22700
+ "last_n": 22701
 }
