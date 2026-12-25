@@ -4369,6 +4369,40 @@
     }
    ],
    "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
+  },
+  {
+   "n": 349,
+   "task": 423,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PM, on Jason's direction (2026-12-25 ~11:10 UTC): ticket 5's Done-when no longer asks for his approval, which a session had written in at intake. The CTO approves at Tier IV. The CEO's brief (task #503) is withdrawn, and the ticket resumes from Pending.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; the CTO approves the draft at Tier IV against Jason's direction of 2026-12-18 and decisions/0184 \u00a75 and \u00a78",
+     "cite": "Jason, 2026-12-25 ~11:10 UTC: 'yes make the four changes to ticket 5'. His approval was written into the Done-when by a session at intake (queue move 20445, 17:43 UTC on 2026-12-18), not asked for by him; under R20 his stated direction is the ruling, and the draft is approved at Tier IV."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 503,
+     "reason": "Jason, 2026-12-25: the brief asked him to approve what a session made his gate; the draft is approved at Tier IV by the CTO instead (Done-when changed, same move)."
+    },
+    {
+     "type": "move",
+     "event": "action_done",
+     "reason": "Jason's change of 2026-12-25: the wait on him is withdrawn; the ticket resumes for the CTO's Tier IV approval.",
+     "cite": "Jason, 2026-12-25 ~11:10 UTC: 'yes make the four changes to ticket 5'. His approval was written into the Done-when by a session at intake (queue move 20445, 17:43 UTC on 2026-12-18), not asked for by him; under R20 his stated direction is the ruling, and the draft is approved at Tier IV."
+    },
+    {
+     "type": "task_add",
+     "task": "CTO, Tier IV: approve the playbooks draft (claude-docs/support-queue-playbooks.md, releases/support-queue-playbooks.json, both in main) against Jason's direction of 2026-12-18 and decisions/0184 \u00a75 and \u00a78, or name what to change. playbook_check.py gives Go with 48 rule-check tools still to build; those are their own Work ticket, not part of this approval.",
+     "action": "decide",
+     "agent": "CTO"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
