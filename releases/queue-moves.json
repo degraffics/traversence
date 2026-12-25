@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: the end-to-end chain test fails with this zip.\nNext, the builder: run the test (command below) and correct each new failing check.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/batch-tests/e2e_chain_test.php\nNew failing check: not shown (the command below marks it)\nNew failing check: [approve] the filled gate is approved: Building (or its approve call starts)\nNew failing check: [plan] its plan names its files and carries a build brief; it is Building\nNew failing check: [apply] the apply call starts from the brief (no batch answer needed)\n- and 7 more like these\n\nThe test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\n\nThen the builder pushes the new zip to PR #2899. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2899's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json), runs the test the way the release check does, with and without the zip, and marks each failing check that is new:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/qb-probe-2415.zip --mirror \"<mirror folder>\" --test tools/batch-tests/e2e_chain_test.php\n\nRelease: qb-probe-2415.zip, PR #2899\nReason code: chain-test/fails (exit 1)\nrelease-send 3c21c3559a8c d3f6d4b234",
-    "role": "release-send"
-   },
-   "n": 21761,
-   "at": "2026-12-25T04:12:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2427,
    "design": {
@@ -4620,7 +4609,24 @@
    },
    "n": 22160,
    "at": "2026-12-25T10:13:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "Founder-wait wording left over from #2445: the label 'The Tier V question (task #n), the CEO asks: \u2026'; words for a Tier V question already answered while a brief is still open; and the line 'No task is made: Jason answers it on his own login.'",
+    "why": "Suggested by #2445's builder (handoffs/2445-build.md); not in 2a. Words people see pass the design gate (content editor).",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "Each of the three lines reads as the content editor approves on /admin/dashboard/support/<id>; a page test checks the words",
+    "type": "issue",
+    "words": "Suggested by #2445's builder (handoffs/2445-build.md); not in 2a. Words people see pass the design gate (content editor).",
+    "refs": []
+   },
+   "n": 22161,
+   "at": "2026-12-25T10:13:14Z"
   }
  ],
- "last_n": 22160
+ "last_n": 22161
 }
