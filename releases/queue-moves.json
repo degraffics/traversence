@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "result",
-    "body": "Plan r3 pushed: handoffs/2445-plan.md on claude/2445-founder-wait. ADR gate Go with conditions (move 21898), each placed in the plan; two tickets opened for what it leaves out. Correction to move 21896: map_check fails two items, not one (both new functions; they clear when the code is in the zip). Asked the Project Manager for the Planning Go and the design decision.",
-    "role": ""
-   },
-   "n": 21905,
-   "at": "2026-12-25T07:13:13Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2445,
    "record": {
@@ -4585,7 +4574,18 @@
    },
    "n": 22304,
    "at": "2026-12-25T13:24:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Jason: 'QB_ENV=production so the site is set to production but the keys are in env correctly.' QB_ENV=production is right: the probe switches to sandbox only for its own calls (withEnv('sandbox')), so the site stays on production. Why QB_SANDBOX_CLIENT_ID still reads empty: Database::loadEnv (Database.php:101-129) keeps the FIRST value it sees for a name (it sets a name only while getenv is false). So an earlier blank 'QB_SANDBOX_CLIENT_ID=' line in .env, or the same name set empty in the server's own environment (cPanel or PHP), wins over the correct line below it. The SECRET reads fine, so only that one name is affected. Asked Jason to look for an earlier or duplicate QB_SANDBOX_CLIENT_ID line.",
+    "role": ""
+   },
+   "n": 22305,
+   "at": "2026-12-25T13:26:24Z"
   }
  ],
- "last_n": 22304
+ "last_n": 22305
 }
