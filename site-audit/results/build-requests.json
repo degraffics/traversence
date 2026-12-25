@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T09:46:33.665Z",
+ "at": "2026-12-25T10:14:37.796Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10137,7 +10137,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10925,7 +10925,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -15996,45 +15996,6 @@
    "late": false
   },
   {
-   "id": 2472,
-   "at_utc": "2026-12-25T09:20:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Pre-flight keeps flapping",
-   "what": "Alarm: Pre-flight keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 32 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2472 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2473,
    "at_utc": "2026-12-25T09:20:12Z",
    "gauge": "area:alarms",
@@ -16042,7 +16003,7 @@
    "item": "Alarm: stage:preflight keeps flapping",
    "what": "Alarm: stage:preflight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6493. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6493. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
    "source": "The system: an alarm (ops:pf:stopped)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16281,12 +16242,117 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2479 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2480,
+   "at_utc": "2026-12-25T10:08:47Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A Resolving support ticket with its scope set and every task done gets no Build task by itself: ticket 6 sat idle after its escalation was answered at 09:18 UTC, because the answer said 'the Project Manager dispatches the Resolving build task' and no code",
+   "what": "A Resolving support ticket with its scope set and every task done gets no Build task by itself: ticket 6 sat idle after its escalation was answered at 09:18 UTC, because the answer said 'the Project Manager dispatches the Resolving build task' and no code adds it. The session manager added it as the PM (support move 348)",
+   "was": "task",
+   "why": "Jason, 2026-12-25: replace session work with real site work. The playbook's next step (Build after Scope) must be added by code from the playbook (releases/support-queue-playbooks.json), not by a person.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 10:08 UTC · Create new ticket, draft #96",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "When a Resolving ticket has no open task and its playbook's next step is Build, code adds the Build task and it is sent to the build job; a test runs a ticket from Scope done to its Build task sent; the site's agent rulings no longer ask the PM to dispatch it",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2481,
+   "at_utc": "2026-12-25T10:13:50Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A Founder answer can be recorded from the test Founder login: onFounderLogin() should refuse the test Founder (Tier 4, move 22122), and the 'to him' match goes only by the name (CTO, move 22116)",
+   "what": "A Founder answer can be recorded from the test Founder login: onFounderLogin() should refuse the test Founder (Tier 4, move 22122), and the 'to him' match goes only by the name (CTO, move 22116)",
+   "was": "task",
+   "why": "Left over from #2445 (handoffs/2445-build.md). Only Jason's own login rules on a Tier V question (R20). A test login or a name match that stands in for him would let a ruling go out that he never gave.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 10:13 UTC · Create new ticket, draft #97",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "A Tier V answer from the test Founder login is refused with the reason, and the 'to him' match checks his account id, not the name; a test covers both",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2482,
+   "at_utc": "2026-12-25T10:14:01Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Founder-wait wording left over from #2445: the label 'The Tier V question (task #n), the CEO asks: …'; words for a Tier V question already answered while a brief is still open; and the line 'No task is made: Jason answers it on his own login.'",
+   "what": "Founder-wait wording left over from #2445: the label 'The Tier V question (task #n), the CEO asks: …'; words for a Tier V question already answered while a brief is still open; and the line 'No task is made: Jason answers it on his own login.'",
+   "was": "task",
+   "why": "Suggested by #2445's builder (handoffs/2445-build.md); not in 2a. Words people see pass the design gate (content editor).",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 10:14 UTC · Create new ticket, draft #98",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "Each of the three lines reads as the content editor approves on /admin/dashboard/support/<id>; a page test checks the words",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2482 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -16871,10 +16937,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14816,
+   "agent": 14895,
    "escalation": 144,
-   "substitution": 1320,
-   "person": 4064,
+   "substitution": 1322,
+   "person": 4068,
    "governance": 125
   },
   "agent_share": 0.91,
@@ -16985,17 +17051,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 138,
+    "agent": 217,
     "escalation": 0,
-    "substitution": 276,
-    "person": 153,
+    "substitution": 278,
+    "person": 157,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 211,
+    "agent": 215,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17061,13 +17127,13 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 123,
-    "person": 1446,
+    "substitution": 125,
+    "person": 1450,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1297,
+    "agent": 1369,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17091,7 +17157,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10494,
+    "agent": 10496,
     "escalation": 121,
     "substitution": 921,
     "person": 1439,
@@ -17123,7 +17189,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 41,
+    "agent": 42,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18278,7 +18344,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 83,
+    "agent": 87,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18316,8 +18382,17 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 70,
-    "person": 29,
+    "substitution": 72,
+    "person": 33,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-25",
+    "role": "Guard rails",
+    "agent": 72,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
     "governance": 0
    },
    {
@@ -18332,7 +18407,7 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 37,
+    "agent": 39,
     "escalation": 0,
     "substitution": 182,
     "person": 93,
@@ -18345,6 +18420,15 @@
     "escalation": 0,
     "substitution": 24,
     "person": 31,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-25",
+    "role": "Ticket guard",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
     "governance": 0
    },
    {
@@ -18367,6 +18451,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T10:12:27Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T10:08:42Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2464,
     "at_utc": "2026-12-25T09:34:48Z",
@@ -18527,31 +18625,17 @@
     "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T08:53:38Z",
-    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:51:39Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 278,
+  "planning": 280,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 109
+  "done": 105
  }
 }
