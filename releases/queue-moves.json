@@ -5,18 +5,6 @@
    "id": 2445,
    "design": {
     "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "r1: 3 must-changes. (1) Jason's waiting box and Record ruling form never show the question he must answer (seen: ruling-390, waiting-jason-1280); add, above the button: 'The CEO asks: \"{the question}\"', quoted as the reminder does. (2) The staff box opens with a control that can't be used and offers Run to staff who can't run it (seen: waiting-390); replace with 'Nothing for you to do: only Jason can answer, with Record ruling on his own login. The CEO or the Project Manager can also run or withdraw task #{task}.' and, for those two, 'Jason answers with Record ruling on his own login. You can also run or withdraw task #{task}.' (3) '7 days' gives no start or date; box: 'With no answer, this ticket closes on {date} at the earliest. Nothing is approved by that.'; email: 'With no answer, the ticket closes on {date} at the earliest. Nothing is approved by that, and you can reopen it.' (a) yes, in this release. (b) only the brief's Run; every No-go task is its own ticket. (c) keep the ability (plan C5), not the question: default to his answer, with a small 'Record someone else's words' link. Repeated words in the thread and form: suggestions, not blocking."
-   },
-   "n": 21924,
-   "at": "2026-12-25T07:24:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "changes",
     "note": "r1: 5 must-changes, words only. 1) Tier V question: only the waiting line, the wait-over line and the email have words; the box, form, close note and thread reminder still say \"the CEO's brief, task #\u2026\", and there is no such brief. 2) Two briefs: only the waiting line is plural; his answer runs each brief's task again (plan C5), so \"The brief's task runs again\" is untrue. 3) \"With no answer in 7 days\" (box) has no start: give the date. 4) Staff box says \"task #452 is run again or withdrawn\" without saying who may; Run is greyed for the reader. 5) FAQ 0080 \"A ticket can wait for Jason himself. Its status is then Pending\" is true only when nothing else is unfinished. Replacement words are in the review report. Withdraw limit: yes. Phone Run: yes. Whose words: yes."
@@ -4578,7 +4566,18 @@
    },
    "n": 22323,
    "at": "2026-12-25T13:38:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), on 43369 item (2), the void fee from Intuit's fee schedule: not confirmed. This session can't reach quickbooks.intuit.com or developer.intuit.com (DNS refused by the session's network). I won't fill it from memory. It stays open as 21614 point 6 had it, and it no longer blocks: with partial capture working, voids happen only on Cancel, the timeout or a failed whole order, not on every order. Two system paths, so it waits on no person (21597): (a) the next probe ask, or any session whose network allows Intuit's pages, records the fee schedule's words and URL in 0098; (b) meanwhile Reports' payment fees (0098 deposits matched to charges) read the actual fees from deposits. A fee on a void shows there as a fee with no sale, and the monthly money check opens a ticket by code if one appears. If a void fee turns out to exist, I review the window's void paths again; it doesn't stop Build now.",
+    "role": "cfo"
+   },
+   "n": 22324,
+   "at": "2026-12-25T13:38:15Z"
   }
  ],
- "last_n": 22323
+ "last_n": 22324
 }
