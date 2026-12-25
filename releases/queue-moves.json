@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Planning (Prior Ruling Check and integration map): Changes. PRC: no decision conflicts (0184:88 'each Done-when item Go or No-go' and :168 support it; 0144 data-spell kept; R37 PHP 8.0 clean). Tests on draft: done_when_whole.php 24/0, test_donewhen_whole.py 0 failed. MUST-FIX: (1) Map misses applyVerify (mirror SupportRun.php:909-933): N = count of the RESULT's items, so a result with 5 items for a 9-item Done-when passes 'every item Go (5 of 5)'; the title's 'Verify counts every item' needs N checked against the items sent (count on the 'Verify sent' line or verifyItems(doneWhenOf)), a short result Unread/refused; add a test. (2) H ships ahead of D: support_move add_new now sends up to 8,000 but SupportIntake::takeDoneWhen (SupportIntake.php:218) still cuts to 2,000 silently until #2380 is live; keep add_new refusing >2,000 (naming the site's limit) until D is live, or ship H with D. SHOULD-FIX: (3) draft verifyWhy puts doneWhenProblem before verifyOpen; #2385's verifyRunning matches only 'A verify is under way' (2385 diff SupportQueue verifyRunning), so an open verify on an over-limit Done-when lets the clock fire; move the check after verifyOpen. Live verifyOnEntry (SupportQueue.php:1214) returns '' on any verifyWhy: an over-limit Done-when on a Verifying ticket stalls with no task; give it a PM task/line. (4) Undo line 'Done-when back to' (SupportRun.php:1453) still cuts at 600 silently: use doneWhenPreview (plan C says so; draft omits). (5) Undo byte check: undo() re-encodes with undone/undone_at (+~50 bytes, SupportRun.php:1468); check against 65,535 minus a margin. Nits: request TEXT holds what+why+done_when (8k+2k+8k chars) at 4-byte chars could pass 65,535; 'Verify item k' line cuts item to 600 (SupportRun.php:911); JS length is UTF-16 vs mb_strlen. 8,000 vs TEXT/utf8mb4: correct (32,000 B; old+new 64,000 B + JSON checked).",
-    "role": "CTO"
-   },
-   "n": 21234,
-   "at": "2026-12-24T19:29:39Z"
-  },
-  {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
@@ -4706,7 +4695,18 @@
    },
    "n": 21633,
    "at": "2026-12-25T01:55:48Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session) on #2415's two open points (ADR check 21628, CTO subagent 21629, PM note on playbook principle 11 and R0). I read on the live mirror: Scheduler::NOT_ON_STAGING and the staging cron copy only live's AUTO jobs, and only while 'Staging runs its own jobs' is on; TeamVet::standInLive refuses ('Not run') when that switch is off, and it ships off. QuickBooksPay::useEnv('sandbox') plus the QB_SANDBOX_* keys give the live site Intuit's sandbox without staging.\n(1) Trigger: neither as proposed. The subagent's stand-in path is dead while the Founder's staging-jobs switch is off (the ADR check is right). A staging admin action needs a person's press (R0, 21597). Ruling: qb_probe_tick runs on LIVE, in Scheduler::JOBS, AUTO and OUTSIDE (paced within Intuit's sandbox limits, R38), woken by Dispatcher::wake on the event, which is a ticket record asking for it (the Planning request), with no timer but the dispatcher's backstop. Test mode only, enforced in code: the job calls QuickBooksPay::useEnv('sandbox') and refuses before any call unless env() === 'sandbox' and the QB_SANDBOX_* keys are set; it never touches production, a real order or a real card (Intuit's sandbox test cards only; R29). It writes only its own probe results, never orders, ledger or books. Not on staging (NOT_ON_STAGING), so it never depends on that switch.\n(2) Reusable form: both, layered. The standing knowledge is a 'behaviour checks' entry per outside service in app/lib/service-defs.php, the registry 0173 already names, which is the ADR check's form: each check's name, what it proves, the design decisions that rest on it, and its last result with date and evidence, kept in git as the system's knowledge (R0, principle 11). The runner is a small ServiceProbe with one class per service (QbProbe first: authorize capture:false, partial capture, void with read-back, a charge while an authorization is open, a decline while a hold is open, Request-Id lookup), callable again on any ticket's request. No 'done' flag that stops it: a result goes stale when the service changes, so a design citing it re-asks. Intuit's fee for a voided authorization is read from its published fee schedule, not the sandbox, and recorded beside the probe's result for the CFO (21614). This is a Suggest a change to 0173 (outside services: behaviour checks), decided here at Tier 3 by the CTO, with the CFO asked to concur on #2415 for its money use. Keep it small: R1 is the QbProbe checks #2372 needs, nothing more.",
+    "role": "cto"
+   },
+   "n": 21634,
+   "at": "2026-12-25T01:55:51Z"
   }
  ],
- "last_n": 21633
+ "last_n": 21634
 }
