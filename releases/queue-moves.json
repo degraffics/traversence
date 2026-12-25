@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session; CFO asked to concur on this record) on Intuit's sandbox results (record 43369, 13:31 UTC). Confirmed as the system's measured behaviour: partial capture works ( of a 0 capture:false hold, HTTP 200 CAPTURED); one capture per charge (a second is refused, 400 PMT-4000); void is POST txn-requests/{rid}/void (201 VOIDED, read back CANCELLED); a resent Request-Id is idempotent; saved-card holds and several holds at once work.\nRuling: 20854's path is the build. One authorization for the order's full amount, captured exactly once: in full on success, or for the remainder after the buyer removes an unresolved item (that item's part is never charged). 21614's per-item fallback is dropped from the build. It stays in the record, to be revived only if a production check contradicts the sandbox.\nThe remainder after a partial capture: do NOT void it. A void of that charge would cancel the capture itself, and Intuit allows no second capture, so the uncaptured part is released by the card issuer under its own rules. The page and the receipt say 'Charged $X; the rest of the hold is released by your bank' (the words in Held, Charged, Released, 20769). A hold never captured (a cancel, a timeout or an all-failed order) is still voided by code (21606 (4), 21603).\nConditions: before Build, the probe also records a void attempted after a partial capture, to show the refusal or the cancel, so the 'never void after capture' rule is measured, not assumed. The first live orders are read back, by charge status and amounts, as the production check of these sandbox results.",
-    "role": "cto"
-   },
-   "n": 22320,
-   "at": "2026-12-25T13:37:40Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4706,7 +4695,18 @@
    },
    "n": 22719,
    "at": "2026-12-25T20:03:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "result",
+    "body": "Built on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 4ef8e138, branch claude/2540-2541-preflight-site-share; record handoffs/2540-build.md. Tests pass: preflight-parity-test.py (7), live-read-site-share-test.py (5), release-send-refusal-test.py (17). Needed: Planning Go (session manager), Build (Release & QA, in review), Tier 4 (CTO, asked); then merge.",
+    "role": "builder"
+   },
+   "n": 22720,
+   "at": "2026-12-25T20:04:45Z"
   }
  ],
- "last_n": 22719
+ "last_n": 22720
 }
