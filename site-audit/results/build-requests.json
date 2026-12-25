@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:38:52.949Z",
+ "at": "2026-12-25T08:40:44.664Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -15674,6 +15674,84 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2463,
+   "at_utc": "2026-12-25T08:39:48Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The Founder's batch, decision, critical and message emails (FounderMail) aren't on the branded email card with no raw addresses, as decisions/0172's note of 2026-11-27 requires; Work #81 covers links and words, not the template",
+   "what": "The Founder's batch, decision, critical and message emails (FounderMail) aren't on the branded email card with no raw addresses, as decisions/0172's note of 2026-11-27 requires; Work #81 covers links and words, not the template",
+   "was": "task",
+   "why": "CMO ruling at Tier 4 on #2456 (move 22054): the new reminder uses the branded card now, and the PM finds or opens the ticket for the other Founder emails. No existing ticket was found (#81 is links and words only).",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 08:39 UTC · Create new ticket, draft #89",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "Each FounderMail kind (batch, decision, critical, message, reminder) renders on the branded card with no raw addresses; a mail test renders each kind and checks it",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2463 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2464,
+   "at_utc": "2026-12-25T08:40:05Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The sign-in code email is wider than a phone: Mailer::sendCode (app/lib/Mailer.php:51) sets its card to width:480px;max-width:100%, which doesn't shrink, so at 390 it renders 504 wide (sideways scroll or cut off); only the button's words are pressable (20",
+   "what": "The sign-in code email is wider than a phone: Mailer::sendCode (app/lib/Mailer.php:51) sets its card to width:480px;max-width:100%, which doesn't shrink, so at 390 it renders 504 wide (sideways scroll or cut off); only the button's words are pressable (20 px high)",
+   "was": "task",
+   "why": "Found by #2456's builder, drawn in Chromium, not yet checked in a real mail program. Sign-in is every member's way in (R26: never a lock-out), and it's the template every email copies (0172's note). Suggested fix, measured on a draft: width:100%;max-width:480px (keep the width attribute), and the button's padding moved onto the link (44 px).",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 08:40 UTC · Create new ticket, draft #90",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "The sign-in code email renders 390 wide at 390 with a button at least 44 px high, and unchanged at 1280; a mail render test checks both",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2464 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -16251,10 +16329,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14788,
+   "agent": 14792,
    "escalation": 144,
-   "substitution": 1278,
-   "person": 4024,
+   "substitution": 1285,
+   "person": 4025,
    "governance": 125
   },
   "agent_share": 0.912,
@@ -16365,17 +16443,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 110,
+    "agent": 114,
     "escalation": 0,
-    "substitution": 234,
-    "person": 113,
+    "substitution": 241,
+    "person": 114,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 190,
+    "agent": 194,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16441,7 +16519,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 110,
+    "substitution": 113,
     "person": 1437,
     "governance": 22
    },
@@ -16473,8 +16551,8 @@
     "role": "Project Manager",
     "agent": 10491,
     "escalation": 121,
-    "substitution": 910,
-    "person": 1429,
+    "substitution": 914,
+    "person": 1430,
     "governance": 57
    },
    {
@@ -17658,7 +17736,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 62,
+    "agent": 66,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17696,7 +17774,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 57,
+    "substitution": 60,
     "person": 20,
     "governance": 0
    },
@@ -17714,8 +17792,8 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 171,
-    "person": 83,
+    "substitution": 175,
+    "person": 84,
     "governance": 0
    },
    {
@@ -17747,6 +17825,97 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:34:23Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:34:19Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:32:40Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:29:57Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:29:53Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:29:09Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:40:19Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:40:02Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:39:58Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:39:07Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:39:05Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:39:03Z",
+    "who": "CMO (session_01CXLi5jpPdf7YUTupRXGwu6)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:39:01Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2456,
     "at_utc": "2026-12-25T08:34:23Z",
@@ -17872,61 +18041,12 @@
     "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T08:08:02Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T08:07:59Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:07:19Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T08:03:56Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:02:14Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:01:25Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "design:review",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:01:13Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "design:review",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 263,
+  "planning": 265,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
