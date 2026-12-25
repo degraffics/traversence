@@ -18,10 +18,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const has = f => process.argv.includes(f), only = has('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
 const PAGE = path.join(here, 'support-queue-2487.html'), SHOTS = path.join(here, 'shots');
 const KINDS = ['states', 'shots', 'sideways scroll', 'text under 12px', 'contrast', 'targets under 30px', 'emoji', 'text cut mid-word', 'text on text', 'bar covering content',
-  'first screen', 'keyboard', 'Esc', 'greyed without a reason', 'dead buttons', 'paths', 'not drawn', 'outside requests', 'script errors'];
-const ROWS = { 1280: 9, 390: 5 };            // whole rows of the staff list on the first screen (the reviews of v1)
+  'first screen', 'keyboard', 'Esc', 'greyed without a reason', 'dead buttons', 'paths', 'statuses', 'not drawn', 'outside requests', 'script errors'];
+const ROWS = { 1280: 8, 390: 4 };            // whole rows of the staff list on the first screen, with the status headings (v4)
 const CHOICES = ['t5-decide', 't5-yes'];     // at 390 both choices show at once, clear of the bar
-// What a person does, and what must be true after it: [state, the buttons pressed in turn (a { type } fills the box, or the one labelled { into }), { at: the state it ends in, says, gone, view and count: the list's }]
+// What a person does, and what must be true after it: [state, the buttons pressed in turn (a { type } fills the box, or the one labelled { into }), { at: the state it ends in, says, gone, view and count: the list's, down: how far the chosen count falls }]
 const PATHS = [
   ['t5-yes', [/^Approve the playbooks$/], { at: 't5-approved', says: /You approved the playbooks/ }],
   ['t5-change', [{ type: 'Example words' }, /^Send my changes$/], { at: 't5-changes-sent', says: /Nothing is approved/ }],
@@ -36,7 +36,7 @@ const PATHS = [
   ['t6-save-conflict', [/^Use mine$/], { says: /Saved/, gone: /isn't saved|Not saved yet/ }],
   ['t6-save-conflict', [/^Keep theirs$/], { gone: /isn't saved|Not saved yet|You chose/ }],
   ['t4-late', [/^Restart it$/], { says: /Restarted/, gone: /You restart it|Late step/ }],
-  ['list-needs-me', [/^Restart it$/], { says: /Restarted[\s\S]*/, count: 10 }],
+  ['list-escalated', [/^Restart it$/], { says: /Restarted/, down: 1 }],
   ['t7-answer-chosen', [/^Send my answer$/], { at: 't7-answered', says: /Answered|You answered/ }],
   ['x-reply-filled', [/^Send to Example member$/], { at: 'x-reply-sent', says: /Sent to Example member/ }],
   ['x-reply-failed', [/^Try again$/], { at: 'x-reply-sent', says: /Sent to Example member/ }],
@@ -44,7 +44,7 @@ const PATHS = [
   ['new-member', [/^Create ticket$/], { at: 'new-made-member', says: /You can see what you sent\. The rest of this ticket is private to the people working on it\./, gone: /Understand what is asked/ }],
   ['new-fail', [/^Try again$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
   ['new-unknown', [/^Look now$/, /create it again$/i], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
-  ['list-late', [/^Create ticket$/, /^Cancel$/], { view: /Late/, gone: /What is it about/ }],
+  ['list-escalated', [/^Create ticket$/, /^Cancel$/], { view: /Escalated/, gone: /What is it about/, down: 0 }],
   ['new-fail-ours', [/^Try again$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
   ['new-unknown', [/^Look now$/, /^Look again$/, /^Open it$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
   ['new-unknown', [/^Cancel$/, /^Create ticket$/], { says: /We can't tell if your ticket was created/, gone: /Your draft is back/ }],
@@ -143,6 +143,25 @@ async function one(browser, url, [s, w], shots) {
     await p.screenshot({ fullPage: true, path: path.join(shots.dir, shotName(s, w)) });
     await p.setViewportSize({ width: w, height: phone ? 844 : 900 }); await p.evaluate(() => scrollTo(0, 0));
   }
+  const mix = await p.evaluate(() => { // the statuses in 0184's order, never mixed (Jason, move 22354)
+    const ORDER = ['incoming', 'diagnosing', 'evaluating', 'resolving', 'escalated', 'pending', 'verifying', 'resolved'], out = [], seen = e => e.getBoundingClientRect().height > 0;
+    const old = document.body.innerText.match(/Needs me|Running now \d|Changed since yesterday/); if (old) out.push(`still says "${old[0]}"`);
+    const top = [...document.querySelectorAll('.vw button')].filter(seen); if (!top.length) return out;
+    const names = top.map(b => b.dataset.st); if (names.join() !== ['all', ...ORDER].join()) out.push(`the top row is ${names.join(', ')}`);
+    const num = b => +(b.textContent.match(/\d+/) || [NaN])[0], n = Object.fromEntries(top.map(b => [b.dataset.st, num(b)])), sum = ORDER.reduce((a, k) => a + (k === 'resolved' ? 0 : n[k]), 0); // Resolved is done, not open (move 20669)
+    if (n.all !== sum) out.push(`All open is ${n.all}, and the statuses add up to ${sum}`);
+    const on = top.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.st, rows = [...document.querySelectorAll('#content [data-ticket]')].filter(seen);
+    let was = null;
+    for (const e of rows) {
+      const k = [ORDER.indexOf(e.dataset.status), +e.dataset.pri, -e.dataset.tier];
+      if (k[0] < 0 || !(k[1] >= 1 && k[1] <= 4) || !(k[2] <= -1 && k[2] >= -5)) { out.push(`${e.dataset.ticket} has no status, priority or tier`); continue; }
+      if (on === 'all' && e.dataset.status === 'resolved') out.push(`${e.dataset.ticket} is resolved, under all open`);
+      if (on && on !== 'all' && e.dataset.status !== on) out.push(`${e.dataset.ticket} is ${e.dataset.status}, under ${on}`);
+      if (was && (k[0] - was[0] || k[1] - was[1] || k[2] - was[2]) < 0) out.push(`${e.dataset.ticket} is out of order: status, then priority, then tier`);
+      was = k;
+    }
+    return out; });
+  mix.forEach(x => add('statuses', at, x));
   if (s === 'list-staff') { // whole rows, clear of the header above and the bar below
     const n = await p.evaluate(() => { const bar = document.querySelector('.bar'), end = Math.min(innerHeight, bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : innerHeight);
       return [...document.querySelectorAll('#content [data-ticket]')].filter(e => { const b = e.getBoundingClientRect(); return b.height > 0 && b.bottom <= end; }).length; });
@@ -197,7 +216,7 @@ async function one(browser, url, [s, w], shots) {
 async function follow(browser, url, [s, steps, end], w) {
   const at = `${s} ${w}`, ctx = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 900 }, timezoneId: 'UTC', reducedMotion: 'reduce' }), p = await ctx.newPage();
   await p.goto(url + '#' + s);
-  const pressed = [];
+  const pressed = [], first = await p.evaluate(() => +(document.querySelector('.vw button[aria-pressed=true]')?.textContent.match(/\d+/) || [NaN])[0]);
   for (const step of steps) {
     if (step.type) { await (step.into ? p.getByLabel(step.into) : p.locator('#content textarea:visible')).first().fill(step.type, { timeout: 3000 }).catch(() => add('paths', at, 'no box to type in')); continue; }
     const b = p.locator('#content button:visible:not([aria-disabled=true]), .bar button:visible:not([aria-disabled=true]), #sheet button:visible:not([aria-disabled=true])').filter({ hasText: step });
@@ -210,7 +229,7 @@ async function follow(browser, url, [s, steps, end], w) {
     pressed.push(String(step)); await b.first().click({ timeout: 3000 }).catch(() => add('paths', at, `${step} can't be pressed`));
   }
   const now = () => p.evaluate(() => ({ at: location.hash.slice(1), text: (document.querySelector('#content')?.innerText || ''), view: document.querySelector('.vw button[aria-pressed=true]')?.textContent || '', count: +(document.querySelector('.vw button[aria-pressed=true]')?.textContent.match(/\d+/) || [NaN])[0] }));
-  const wrong = x => end.view && !end.view.test(x.view) ? `the view is "${x.view}", not ${end.view}` : end.at && x.at !== end.at ? `ends at ${x.at}, not ${end.at}` : end.says && !end.says.test(x.text) ? `doesn't say ${end.says}` : end.gone && end.gone.test(x.text) ? `still says "${x.text.match(end.gone)[0]}"` : end.count !== undefined && x.count !== end.count ? `the count is ${x.count}, not ${end.count}` : '';
+  const wrong = x => end.down !== undefined && x.count !== first - end.down ? `the count went from ${first} to ${x.count}, not down by ${end.down}` : end.view && !end.view.test(x.view) ? `the view is "${x.view}", not ${end.view}` : end.at && x.at !== end.at ? `ends at ${x.at}, not ${end.at}` : end.says && !end.says.test(x.text) ? `doesn't say ${end.says}` : end.gone && end.gone.test(x.text) ? `still says "${x.text.match(end.gone)[0]}"` : end.count !== undefined && x.count !== end.count ? `the count is ${x.count}, not ${end.count}` : '';
   let said; for (let k = 0; k < 25; k++) { said = wrong(await now()); if (!said) break; await p.waitForTimeout(200); }
   if (said) add('paths', at, `${pressed.join(', ')}: ${said}`);
   await ctx.close();
@@ -245,7 +264,8 @@ async function run(browser, page, readme, { pick, shots: how } = {}) {
 /** Each fault goes into a copy of the page, and the check must name it: its kind, and words only the planted fault has. */
 async function self(browser, html, readme) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'check2487-')), css = x => h => h.replace('</style>', x + '</style>'), js = x => h => h.replace('</script></body>', x + '</script></body>');
-  const draw = x => js(`;{const old=S['t6-running'][2];S['t6-running'][2]=()=>{const h=document.createElement('div');h.innerHTML=old();const c=h.querySelector('#content');${x};return h.innerHTML};nav=0;show()}`);
+  const drawOn = (s, x) => js(`;{const old=S['${s}'][2];S['${s}'][2]=()=>{const h=document.createElement('div');h.innerHTML=old();const c=h.querySelector('#content');${x};return h.innerHTML};nav=0;show()}`);
+  const draw = x => drawOn('t6-running', x);
   const put = x => draw(`c.insertAdjacentHTML('beforeend',${JSON.stringify(x)})`);
   const button = (words, more = '') => put(`<button type="button" ${more} style="min-height:44px;font-size:14px">${words}</button>`);
   const faults = [ // kind, words in its report, the change, the states to open
@@ -262,6 +282,9 @@ async function self(browser, html, readme) {
     ['paths', /isn't a state/, button('Planted way', 'data-go="nowhere"')], ['paths', /goes nowhere/, put('<a class="b" href="#" style="min-height:44px">Planted link</a>')],
     ['paths', /ends at t5-changes-sent/, h => h.replaceAll('data-then="t5-approved"', 'data-then="t5-changes-sent"'), ['t5-yes']], ['paths', /ends at t5-sending/, h => h.replaceAll('data-then="t5-approved"', ''), ['t5-yes']],
     ['paths', /no working button/, h => h.replaceAll("B('Approve the playbooks',{fill:1", "B('Approve the playbooks',{why:'Planted',fill:1"), ['t5-yes']],
+    ['statuses', /still says/, put('<p>Needs me</p>')], ['statuses', /under escalated/, drawOn('list-escalated', `{const r=c.querySelector('[data-status=escalated]');if(r)r.dataset.status='pending'}`), ['list-escalated']],
+    ['statuses', /out of order/, drawOn('list-escalated', `{const r=[...c.querySelectorAll('[data-status=escalated]')].pop();if(r)r.dataset.pri=1,r.dataset.tier=5}`), ['list-escalated']],
+    ['statuses', /add up to/, drawOn('list-staff', `{const b=h.querySelector('.vw [data-st=pending]');if(b)b.innerHTML=b.innerHTML.replace(/\\d+/,'999')}`), ['list-staff']],
     ['not drawn', /Planted undrawn/, button('Planted undrawn', 'data-undrawn="planted"')],
     ['outside requests', /example.invalid/, put('<img src="https://example.invalid/x.png" alt="" width="40" height="40">')], ['script errors', /planted/, js(`;setTimeout(()=>{throw new Error('planted')},0)`)],
   ];
