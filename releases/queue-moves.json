@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-qa-lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "Round 2: all six round-1 items are taken; I checked them in the code and reran the tests on /home/user/wdw/new (done_when_whole.php 33/0, done_when_whole.mjs 34/0). (1) Amber #8f5600 now shows on the size line, on items 21-23 (\"\u00b7 not read by Verify\", in words too) and on the held note; the computed colours are tested. (2) The size line wraps at 390 and at 1280, and sizeFits is tested. (3) maxlength is gone: a 9,000 paste is kept and reads \"8,999 of 8,000 characters: 999 over; shorten it or split the ticket before Save.\" (4) The shots open only details.blk; the held note and its \u270e are visible. (5) Tests added: the empty wording, the 1,001-character item, Save with 21 refused in the form note, Verify now greyed with its reason, \u270e opening the form. (6) Numbers are en-US. For Build, not blocking: the form note keeps an old refusal after the text changes. donewhen-long-390 shows the 21-item refusal under a 9,000-character box. Clear [data-st-dw] on input to the box. The same words also appear in an \"Error:\" toast just below; one place is enough (the note). The 65,535-byte Undo test is taken into Build, as stated."
-   },
-   "n": 21279,
-   "at": "2026-12-24T19:47:49Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4710,7 +4698,20 @@
    },
    "n": 21678,
    "at": "2026-12-25T02:50:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2392,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go on plan r2 at 4cacf8f1e. CTO Go with conditions (move 21676); ADR manager Go with conditions (move 21677). r2 takes all of them (move 21678), and both reviewers confirm the r2 text at the Build gate. Fix: a dated note in decisions/0184 \u00a75 carries the two Tier IV rulings (moves 20500 and 20505 on #2276) word for word; rules.json cites the note; the check refuses queue-moves.json as a rule's source. 'Passes on main' is shown by the PR's green rules run plus the workflow's two commands run on a fresh copy of main after the merge, with the output recorded.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21679,
+   "at": "2026-12-25T02:50:35Z"
   }
  ],
- "last_n": 21678
+ "last_n": 21679
 }
