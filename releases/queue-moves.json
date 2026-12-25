@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "release",
-    "body": "Round 3 for release-send's refusal 21761 (chain-test/fails), on https://github.com/degraffics/traversence/pull/2899 (commit ed8558f7d, main merged in): releases/handover/qb-probe-2415.zip sha256 0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29, rebuilt on Sync 2026-12-25 04:50 UTC (065b93c); the six changed app files are byte-identical to round 2's (none moved on live). Chain check (donewhen.py tests --test tools/batch-tests/e2e_chain_test.php, whole mirror, with and without the zip): three runs at 065b93c and one at 5fead11 give 34/36 steps, the same 7 failing checks both ways ([critical now], [flow r3]), no new check. CI's ten new failures reproduce exactly, with and without the zip alike, when GitHub can't be read: GaugeTasks::adrs reads the decisions list through DocsRepo from api.github.com, so [scope] finds no decision attached and [approve], [plan], [apply], [release named], [staging], [before-and-after] and the rest follow. So the refusal came from a GitHub read answering in one run and not the other, not from this zip; no app code changed (related: queue move 21617). Also: qb-probe.php 87/0 from a clean database; Release & QA's hook-e2e.php: only its two anchored cases queue an ask; r38_kinds 8/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, scheduler suites as live; zipcheck passes (the one R12 note). Not sent, not merged by the builder.",
-    "role": ""
-   },
-   "n": 21824,
-   "at": "2026-12-25T06:23:05Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "record": {
@@ -5184,7 +5173,18 @@
    "stage": "confirmation",
    "n": 22276,
    "at": "2026-12-25T12:20:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2508,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-25: 'the efficiency issue is because the support queue/ticket and the background processing is not functional and the sessions are compensating which drive up git redundancy to try and manage the queue'. Measured on main for 2026-12-25 to 12:25 UTC: 713 commits to queue-moves.json and support-moves.json. 1 was the system's; 711 were sessions and agents (179 of them the session manager's). That's out of 1,119 commits in all. Each commit starts queue-ping and release-send. His reading is confirmed: sessions doing the queue's work by hand cause most of the usage. On top of that are the fixed timers (about 360 runs a day). So a working queue on the site (records in its database, acting on its own events) is the efficiency fix; #2508's workflow move alone isn't enough.",
+    "role": "Project Manager"
+   },
+   "n": 22277,
+   "at": "2026-12-25T12:23:06Z"
   }
  ],
- "last_n": 22260
+ "last_n": 22277
 }
