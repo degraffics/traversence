@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The Reply step never blocks Resolved silently: its runner drafts the reply from the ticket, and a ticket whose Verify is all Go is not verified again while only the reply is missing",
-    "why": "2026-12-24 ~20:50 UTC (#2385 builder): ticket TRV-20261218-00002 sits in Verifying with every Verify 5/5 Go (support moves 283-300), but its Reply task ('Delivered reply to the requester') stops No-go each round ('no reply text is written yet'); nothing writes it, and a fresh Verify runs about every 20 minutes. Jason, 2026-12-24 (move 20669): done means Resolved once Verify confirms every Done-whe",
-    "source": "support moves 283-300; #2385 move 21326; app/data/support-queue-playbooks.json (Reply step); 0184 \u00a73, \u00a75; #2263 move 20669",
-    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "level": "routine",
-    "asked_by": "session manager (machinery, move 20950)",
-    "done_when": "1. The Reply step's runner (Customer Support Specialists) drafts the reply from the ticket's request, Done-when and Verify evidence, recorded on the thread; a ticket with no requester to notify records that instead.\n2. A ticket whose latest Verify is all Go is not re-verified while only the Reply step is open; the Reply finishing moves it to Resolved.\n3. Tests; ticket 2 resolves once its full Done-when (Work #2387) reads all Go."
-   },
-   "n": 21328,
-   "at": "2026-12-24T20:54:16Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4678,7 +4662,18 @@
    "done_when": "/admin/dashboard/support/3 shows 'time alone never changes a tier'; /admin/dashboard/support/5 shows 'time alone never changes a tier'; /admin/dashboard/support/8 shows 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes",
    "n": 21727,
    "at": "2026-12-25T03:33:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Plan r1: handoffs/2427-plan.md and 2427-map.json on claude/2427-tier-from-condition. The ADR manager's and the CTO's Planning reviews are running as separate subagents; the tickets' escalation lines are being read on live.",
+    "role": "Session"
+   },
+   "n": 21728,
+   "at": "2026-12-25T03:33:44Z"
   }
  ],
- "last_n": 21727
+ "last_n": 21728
 }
