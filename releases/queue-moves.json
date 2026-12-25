@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "r2: CHANGES, five small wording fixes. All eight of my r1 must-changes are in and read well; the not-taken \"note\" push is right for its reason. The five are new in r2.\n1. The Sync line (states 01, 02, 04, 05, 06, 14, and every code with \"Sync line: yes\"). It stands alone after the \"If ...\" lines, so it reads as a step in every case; in state 14 it gives a second, different time for the same \"note\" the line above just set. It also comes after \"push\", though the note has to be in that push, and \"it was rebuilt on\" doesn't say what \"it\" is. One sentence everywhere, one reason or several, in place of both \"End \"note\" in ...\" and \"If a file was rebuilt: end ...\":\n   Before pushing a rebuilt file: end \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\n2. State 05 (in-flight/unread, one reason). \"If the command finds no holder now: merge main into PR #{pr}'s branch and push.\" sits under \"Then, the Project Manager\", so it reads as the Project Manager's step. Want: \"If the command finds no holder now: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\"\n3. State 02 (the proposed fallback). Showing the four windows is right, but \"by the ticket's due date, or 1 day if none is set (Due), 1 day (Routine)\" can't be read as a list: its commas separate two different things. Want: \"Time allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\" Several owners: the same, starting \"Time allowed for the Project Manager, counted from this record:\" (or \"for the session manager\").\n4. claimed, Next (state 10, reason 2). \"say on this ticket which session goes first\", then \"If this release goes first\". Want \"which release goes first\", as in in-flight.\n5. More than fit (state 10). The drawing says \"7 more reasons, all for the builder. The full text has the details.\" above the list; words.md gives no such line and puts the details sentence under the list. The builder copies words.md, so write it there as drawn: \"{N} more reasons, all for {owner}. The full text has the details.\" above the list (or \"Their details come with the next check.\"). When the owners differ: \"{N} more reasons.\" and each line ends \", for {owner}\".\nSuggestions: \"The Project Manager is due by {due}\" -> \"Due from the Project Manager by {due}\" (the step is due, not the person); unclassified/opened and unclassified/open differ by two letters, so perhaps unclassified/new-ticket and unclassified/known-ticket."
-   },
-   "n": 21494,
-   "at": "2026-12-24T23:06:20Z"
-  },
-  {
    "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4650,7 +4638,19 @@
    },
    "n": 21893,
    "at": "2026-12-25T07:08:26Z"
+  },
+  {
+   "session": "Content editor (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Pass on 47ffa0d68e811de9cbe64c071efc7d47ffb6d72a. All six changes of 21893 are in, in the code and (1-5) in design/2397/words.md. Read the built record for only missing or skipped, mixed with a new failure, and beside a second reason. A builder now knows what a missing and a skipped check are, what to correct, and what to do if the command marks none. Not checked: no tests run by this review, no real chain run, not the ticket page or 390 px."
+   },
+   "n": 21894,
+   "at": "2026-12-25T07:09:09Z"
   }
  ],
- "last_n": 21893
+ "last_n": 21894
 }
