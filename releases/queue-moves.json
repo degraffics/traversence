@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Zip 17ffacf9 (branch 82ebfb461), sha verified; app/lib/SupportRun.php only, against mirror df8ec59. Fix: a Founder answer is accepted only from his own account.\nRAN: diff read in full (founderRefusal, founderAccounts, manyFounders, the refusal in applyActions 'ruling', the check at the top of founderRuling); php -l clean; R37 by reading (no 8.1+ syntax; typed static and ?PDO are 8.0-safe; no 8.0 binary here). On my own copies (live mirror, and mirror + zip), own MariaDB: founder_answer_guard 29/29, founder_wait 157/157, founder_remind 135/135, b1_actions 35/35 on the lay-over; founder_answer_guard on live fails (exit 1, as it must). zipcheck exit 0 (-2 +54, no new failures); map_check Go; rules_check Go (34 gaps, R37 checked by hand).\nBreaks (each on its own copy): caught by founder_answer_guard: test-Founder check, account-id match, user-only match, id-only match, failed read allowing, refusal in applyActions, users.is_test, status filter, test Founder's wording, no system ticket on two rows, two rows locking him out. Not caught alone, held by another layer (code correct): the row's test-address checks (also held by levelOf), the founderRuling check (held by applyActions; caught with it), the session isFounder/test mark, the stored level check. Not caught: manyFounders' once-per-request guard and its catch (an intake failure is never exercised).\nOwn inputs (real classes): his account accepted with level founder, '' and NULL (owner, legacy mapping), ids as strings, an ended duplicate present (not counted, no ticket), an active duplicate of his own user (counted, ticket opened), a second Founder-level person (he still answers; one system ticket). Refused: stale session whose stored row is now executive, a real executive row, an executive session claiming Founder, his ended duplicate signed in, missing user, user id 0, is_test user, upper-case test address, nobody.\nCondition C met: rulings without mine, 11 cases, run on live and lay-over: identical lines and marks except the test Founder login, now never his (the intended CTO Tier 4 change). Condition D met: the test Founder's say-why case is refused with its reason (guard), its task withdrawal refused (founder_remind #2481 check).\nConditions (non-blocking, Tier 3): add to founder_answer_guard a real non-Founder staff account with its own stored row, and an intake failure while two Founder rows exist; a second Founder-level person is accepted as his under assumption A, flagged only by the system ticket.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d"
-   },
-   "n": 22327,
-   "at": "2026-12-25T13:38:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4718,7 +4704,18 @@
    },
    "n": 22726,
    "at": "2026-12-25T20:06:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "PR #2960 pushed (32abf72) with tools/support-step5-tests/support-allow-list-test.php, the Done when's name. It runs test_support_allow_list.php (28/28, exit 0). The zip is unchanged (ff26cb1c\u20263e59), so its gates still count. Preflight passes.",
+    "role": "Builder"
+   },
+   "n": 22727,
+   "at": "2026-12-25T20:06:35Z"
   }
  ],
- "last_n": 22726
+ "last_n": 22727
 }
