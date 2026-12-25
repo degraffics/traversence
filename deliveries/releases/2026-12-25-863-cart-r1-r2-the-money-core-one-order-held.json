@@ -6,62 +6,75 @@
     "zip": "cart-hold-r1-2372-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-25 20:10:05",
     "staged_at": "2026-12-25 20:10:07",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-25 20:10:17",
+    "live_at": "2026-12-25 20:10:17",
     "files": {
         "app/lib/CartHold.php": {
             "sha": "81fce124bb264bf5c5526cc6e9bc420a66b277582ab82f81a1ca2d7762aacdbb",
             "size": 54732,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/CartMove.php": {
             "sha": "4621f6114cb3ca625f76610cdf4f46ddd20b46da225ae8f6f4544b3af027e0e0",
             "size": 25609,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/CartHoldGoCodes.php": {
             "sha": "1e0e3826f4b6dd4bfad17a22737251cd274f878e1202ef2db8959596a9b13dd1",
             "size": 2446,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/QuickBooksPay.php": {
             "sha": "642ffb46fbcf019f7f847547abbfc1c772e04cff479405999d9217b08c815dcb",
             "size": 108512,
-            "live_was": "dddcbfebf211b6194d966c6a59587c899834204be7e10d0d4e5f2c87f5821dd7"
+            "live_was": "dddcbfebf211b6194d966c6a59587c899834204be7e10d0d4e5f2c87f5821dd7",
+            "existed": true,
+            "old_sha": "dddcbfebf211b6194d966c6a59587c899834204be7e10d0d4e5f2c87f5821dd7"
         },
         "app/lib/QrIssue.php": {
             "sha": "60b83c3a3434162e32941cbd967242a18f9632d4327586b02eb826ed892cfef2",
             "size": 48277,
-            "live_was": "ba1f4820fa6b61f9ea1f6e64e3af5d363cdccb614f3184d025920e27d68e9232"
+            "live_was": "ba1f4820fa6b61f9ea1f6e64e3af5d363cdccb614f3184d025920e27d68e9232",
+            "existed": true,
+            "old_sha": "ba1f4820fa6b61f9ea1f6e64e3af5d363cdccb614f3184d025920e27d68e9232"
         },
         "app/lib/Scheduler.php": {
             "sha": "073bfa429ef1c3c4ab3630b15b6273599d661f2a21e51cf23f6eaf60347a3e7a",
             "size": 69160,
-            "live_was": "7da1d491f6c5549a29cd8e140aa65cc5289bafd4bd286287ea002a0c5e6819be"
+            "live_was": "7da1d491f6c5549a29cd8e140aa65cc5289bafd4bd286287ea002a0c5e6819be",
+            "existed": true,
+            "old_sha": "7da1d491f6c5549a29cd8e140aa65cc5289bafd4bd286287ea002a0c5e6819be"
         },
         "app/lib/staging-tables.php": {
             "sha": "602a73519a5ca3dfc9b4692547741bb8609ff69c1ac8ea0b25d4511212a9b3e0",
             "size": 36235,
-            "live_was": "49ae4c34962d40973bf0c57ff6d60b9a8a2fd00bb0df8f2a9d59a217c4520f6c"
+            "live_was": "49ae4c34962d40973bf0c57ff6d60b9a8a2fd00bb0df8f2a9d59a217c4520f6c",
+            "existed": true,
+            "old_sha": "49ae4c34962d40973bf0c57ff6d60b9a8a2fd00bb0df8f2a9d59a217c4520f6c"
         },
         "app/scripts/pay_wait_tick.php": {
             "sha": "3ab7c704d09dc2acb93cb2ca98e47aa780b343a1aa2b526c0b096c0265c2086d",
             "size": 1282,
-            "live_was": "35e99e79e95e9817702e56ebe17e4e039a98ce90418357336f820dcbdf3629af"
+            "live_was": "35e99e79e95e9817702e56ebe17e4e039a98ce90418357336f820dcbdf3629af",
+            "existed": true,
+            "old_sha": "35e99e79e95e9817702e56ebe17e4e039a98ce90418357336f820dcbdf3629af"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-25T20:10:16+00:00",
+        "where": "live",
+        "at": "2026-12-25T20:10:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -71,27 +84,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "8 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -116,6 +114,21 @@
             "at": "2026-12-25T20:10:16+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-25T20:10:17+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-25T20:10:17+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-25T20:10:25+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
