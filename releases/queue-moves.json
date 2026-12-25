@@ -1,48 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO): GO WITH CONDITIONS, on handoffs/2426-plan.md at 996485f50. Read against the live mirror 5fead11. The shape is right: file as the switch, one row for the turn, the list's own order. Code read only; no test run, live not read.\n\nORDER: SORTS['badge'] is 0184 \u00a71 (Critical first, then highest tier). due_at, then id, are the live list's tie-breaks, not 0184's words: I rule them the queue's order; say so in the 0184 note and don't cite \u00a71 for them.\n\nCONDITIONS (Design/Build confirm each):\n1. PDO: pause(), paused() and pauseSql() take none, and the plan doesn't say how C1 reads the row. Add an optional last ?PDO and pass it at every caller in SupportRun, SupportQueue and agentLine (static, called from support-ticket-console.php:187). Don't reach for Database::connection() silently: the tests run on their own PDO. No PDO, or a failed read = the file's list. No cache that outlives an advance. Map: list every caller.\n2. advance() reads the row itself, under the lock, and throws if it can't; it never advances from the fallback list (that would restart the turn from [2]).\n3. Lock: FOR UPDATE on a missing row doesn't stop two first-time writers (gap locks, then a deadlock). INSERT IGNORE the row first, then lock it, then read the tickets. All DDL (ensure, CREATE TABLE) runs before the transaction: MySQL DDL commits an open one.\n4. Transactions: advance() returns at once if $pdo->inTransaction(); the caller's after(), or the tick, does it. merge() doesn't call after(): call advance after its commit. Thread lines and the row commit together; the sweep (GitHub calls) runs only after the commit.\n5. Re-entry: a static guard, released in finally. In after(), advance is last, after endStopTasks, resumeWaiters and derive. If the new ticket finishes inside the sweep, the nested call is skipped and the next tick advances: test it.\n6. Failure: the status move is already committed, so advance never throws out of after(), merge() or onReleaseLive(). A failure goes through SupportQueue::stopped() with its next step, not only $out['errors'] (support_tick only echoes that).\n7. Order of calls: in onReleaseLive, advance before the $ids query (it uses pauseSql), for engine releases only; in tick(), before the sweep.\n8. Staging: advance does nothing there. support_tick isn't run on staging, but a page move is, and support_thread is carried to live while site_release_settings isn't (staging-tables.php:44, 96): a staging press could publish a false turn line.\n9. Digest: over the decoded why, since and allow, not the file's bytes, so a line-ending change can't restart the turn.\n10. Clocks: both lines are kind 'action' by 'the system', never 'the clock' (lastActivity skips the clock's), with no \"question\" in their evidence. The turn line then starts the new ticket's time allowed afresh when working()'s pause hold ends. Test: no time_exceeded in the tick that gives the turn.\n11. Release: read live again just before Package. If the first open non-Pending ticket is no longer TRV-20261218-00003 (the clock's raises and new tickets change the order), stop and bring it back: the Done-when names it.\n12. Map: add ticket 2's thread line (\"both threads say so\") to done_when at 1280 and 390; add paused, pauseSql and the console to the path.\n13. Tests, besides the plan's: conditions 2 to 10; first-ever advance from two connections; a caller's transaction; a failed row read; a file with two allowed tickets (advance only when neither can run); Pending in each case of ruling 1. The order test compares with listPage's first NON-Pending row.\n\nRULINGS (Tier IV; none needs Jason):\nQ1 Pending: not decided anywhere. Never picked: agreed. Keeping the turn: refused. A Pending \u00b7 Other ticket waiting on a held ticket would lock the queue for good, and Outside service has no exit of its own; the 0184 note of 2026-12-23 (Jason) wants every state to have an exit that runs by itself, and playbook principle 2 a hold as narrow as its cause. So the turn also passes when the allowed ticket becomes Pending (event: after() to Pending; else the tick), the line saying it waits and on what. When it resumes it takes its place in the order. If nothing else can be picked it keeps the turn. Escalated keeps the turn, Tier V included: its role's tasks still run there.\nQ2 wrong Tier V badges: already set (0184 \u00a72; Work #2328). The PM's plan at support-moves n132 item 3 already scoped re-tiering TRV-20261218-00002 to 00008; I found no code on the mirror that does it. Not in this release: its own ticket, next after this one, as tier is the order's second key. Only a tier the clock alone raised goes back, by code, backed up, with Undo and a line; a person's Escalate or tier change stands. Correct the plan: ticket 3 needn't \"then wait\". By timeOnly(), a clock escalation ends once a task is Done after it entered Escalated and none is No-go. A No-go holds it, and at Tier V supersededVerifyTasks won't clear one. State which applies from its thread before Build.\nQ3 0184 note: yes, a dated note under \u00a71, in this release's PR: Jason's words of 2026-12-25, the order with its tie-breaks, the turn's exits (Resolved, Closed, merged, Pending), file = switch, row = turn, and that no session picks the next ticket or edits the allow list to do so.",
-    "role": "CTO"
-   },
-   "n": 21699,
-   "at": "2026-12-25T03:14:44Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check on handoffs/2426-plan.md at 996485f50: Go with conditions; no decision forbids it and none already sets it. Authority: Jason's words of 2026-12-25 in move 21693, on top of #2263 moves 20668 (allow list) and 20669 (done means Resolved). ORDER: the plan's quote is word for word from 0184 \u00a71. Tie-breaks aren't in 0184: due date then oldest come from 0183 \u00a73 'Dispatch order' (written for the Work queue; carrying it over is my inference); live SORTS uses the same. 0183 \u00a73 also puts expedited and live harm first; 0184 \u00a71 governs. CONDITIONS, before the planning gate: 1) cite 0183 \u00a73 for the tie-breaks. 2) Q1 Pending is ruled by the CTO (Tier IV; precedent #2385 move 21247), including the deadlock: an allowed ticket Pending on Other ticket waits on one the pause holds, and resumeWaiters fires only on Closed; also a genuine Tier V holding the turn while Jason is away. 3) the hold the 0184 \u00a72 note of 2026-12-24 ends by a release's Live now also ends by the turn: the next ticket is read again at its turn (derive, nextVerify, unreadTasks), not only its Queued tasks swept. 4) the ticket's Done when says the allow list starts at TRV-20261218-00003; the plan keeps the file at [2] and derives it: state that on the ticket and re-read the order at release, since the clock raises priorities. 5) the file's allow list is edited only on a recorded Founder or PM direction, never a session's choice (21693; support move 275). 6) the thread lines name the real end (Resolved, Closed or merged). 7) the dated 0184 note lands with the release. Q2 already set: 0184 \u00a72, Jason's ruling move 20627, and #2328 (TRV-20261219-00001), whose plan (support moves 132, 149, 165) already includes re-tiering 00002 to 00008: use #2328, no new ticket; the PM sequences it, and the other Tier V badges are added there if theirs are the clock's. No re-tier code found in the live mirror. Q3 open: no text for the turn; a dated note, Tier IV (CEO for the text). #2334 (10 at a time, only after the open tickets are done) doesn't conflict. Not checked: live threads and the live order (the builder's reads).",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21700,
-   "at": "2026-12-25T03:15:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "scope": "app/lib/SupportRun.php, app/lib/SupportQueue.php, app/admin/support-ticket-console.php, app/ui/faq/180-work-queue/0120-support-queue-turn.md, decisions/0184-the-support-queue.md",
-   "n": 21701,
-   "at": "2026-12-25T03:16:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Plan r2 (handoffs/2426-plan.md on claude/queue-advance) takes every condition of the CTO (move 21699) and the ADR manager (move 21700). The allow list's start is derived by code from the queue's order, not written in the file: today that is TRV-20261218-00003; read again live just before Package. Ticket 3 is Escalated at Tier V with No-go tasks #92 and #106, so it will hold the turn until the PM answers those and TRV-20261219-00001's re-tier lands. Waiting for the PM's Planning Go.",
-    "role": ""
-   },
-   "n": 21702,
-   "at": "2026-12-25T03:16:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2426,
    "record": {
@@ -4944,7 +4902,18 @@
    },
    "n": 22129,
    "at": "2026-12-25T09:13:10Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/notify-tests/signin_code_email.mjs\n\nIf only the test changed: the builder pushes it to PR #2920. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2920. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2920's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/signin-code-email-2464.zip --mirror \"<mirror folder>\" --test tools/notify-tests/signin_code_email.mjs\n\nRelease: signin-code-email-2464.zip, PR #2920\nReason code: named-test (exit 1)\nrelease-send 05b355aa1d19 84cd5ac58e",
+    "role": "release-send"
+   },
+   "n": 22130,
+   "at": "2026-12-25T09:16:57Z"
   }
  ],
- "last_n": 22128
+ "last_n": 22130
 }
