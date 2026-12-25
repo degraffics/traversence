@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T12:09:24.167Z",
+ "at": "2026-12-25T12:13:57.747Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -16541,9 +16541,14 @@
      "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/ticket-t5-review-1280.png design/mockups/2487/shots/ticket-t5-review-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2487 review --role content-editor --verdict pass|changes"
     },
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Review the mockup (design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/ticket-t5-review-1280.png design/mockups/2487/shots/ticket-t5-review-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2487 review --role adr-manager --verdict pass|changes"
+     "role": "project-manager",
+     "name": "Project Manager (8)",
+     "ask": "The ADR manager found behaviours no decision sets: put each \"Suggest a change to <decision>\" to its tier (R20) and record the ruling (queue.py record 2487 decision --note \"Ruling on the Suggest a change to <decision>: …\"); the designer redraws to it: One line of status, Late and who restarts it: move 22223, 0184 §2\nCounted views: move 22217\nHeader sort and filter: move 22183\nOrder, badge, one ticket at a time: 0184 §1\nReview, Decide, Done marks: moves 22184, move 22186\nBrief read in place with options, recommendation, buttons: 0184 §5, move 22166\nOnly his own login answers, newer answer replaces, work on its next turn: 0184 #2445 note\nChanges make one CEO task and a new question: move 22186\nQuestion never expires: move 22199\nResolved by code, no need to come back: 0184 §2\nSend once, result not known: R24, R26\nTitle and its pencil, no command strip: move 22186\nPage words Finished when and Stopped: move 22217\nTask count without withdrawn: move 22183\nThread's System steps switch: 0184 §2, move 22180\nGreyed with the reason, Save after a change: 0109, R23, R15\nReply apart from Record: 0184 §5\nEscalation's question and Answer: move 22223\n1 list-paused, who starts it: breaks 0184 §1 (#2426 note, item 3). Say a release starts it on the PM's or Jason's direction. Row 6 reads \"Queued, held by the pause\", not Stopped\n2 list-jason-none, Next: breaks 0184 §1 order. After his answer, ticket 5 is next, not 7\n3 list-*, \"Active 9:15 AM\": breaks R27. Add UTC in the cell\n4 list-*, ticket 5's status: breaks 0184 #2445 note item 1. Write \"Requester reply (Jason)\"\n5 list-fail and t5-fail-ours, \"logged for the team\": breaks 0184 §5 (a failure is a ticket). Say the team has a ticket, or a task on this one\n6 t5-two-answered, count: breaks move 22183 item 8. 13 of 14 done, 510 under Done, his answer in the thread\n7 t5-* Ask again and Withdraw the question: breaks move 21931. Working for Jason, and staff's reason ends \"ask the Project Manager on this ticket\"\n8 t5-staff, t5-withdrawn, t5-thread, t5-thread-system, t7-other, Undo: breaks move 21931. Greyed for the Test Executive on task 452, its line and Tier lines\n9 t5-* task 229 and t6-* task 183, no Undo: breaks 0184 §2 (#2427 note, item 2). Each keeps its Undo\n10 Reply's reason on tickets 2, 4, 5, 6, 7: breaks R26. Add that the reply is recorded once every item passes, and to add a task to reach the person\n11 t6-stopped, \"the CTO takes it\": breaks 0184 note of 2026-12-23. After one retry it stops and asks the Project Manager one question\n12 t6-noaccess, role from the Project Manager: breaks 0180 note item 6. The CIO grants roles\n13 t7-other and t2-long, Status: breaks move 22223 and 0184 §2. Grey \"the higher tier acted\" for others, and name \"the requester confirmed\"\n14 t2-resolved, \"open it again\": breaks 0184 §2. Only if the same problem is reported again\n15 t4-late, Restart it: breaks 0184 §2. The status goes back at once to where it was, only its tasks wait for the turn\n16 Ticket page, live actions neither drawn nor listed as kept: breaks R3. Merge, pencil on Finished when, Withdraw on any open task, tick done with proof, They replied to us, one task for several tickets\n17 t5-draft, t5-fail*, t5-change: Suggest a change to R26: typed words are kept on the device until sent or thrown away. Tier II, Project Manager, recommended yes"
+    },
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the ADR manager's changes (to the ruling, where a \"Suggest a change\" was put to its tier; ask on the ticket if none is recorded yet): One line of status, Late and who restarts it: move 22223, 0184 §2\nCounted views: move 22217\nHeader sort and filter: move 22183\nOrder, badge, one ticket at a time: 0184 §1\nReview, Decide, Done marks: moves 22184, move 22186\nBrief read in place with options, recommendation, buttons: 0184 §5, move 22166\nOnly his own login answers, newer answer replaces, work on its next turn: 0184 #2445 note\nChanges make one CEO task and a new question: move 22186\nQuestion never expires: move 22199\nResolved by code, no need to come back: 0184 §2\nSend once, result not known: R24, R26\nTitle and its pencil, no command strip: move 22186\nPage words Finished when and Stopped: move 22217\nTask count without withdrawn: move 22183\nThread's System steps switch: 0184 §2, move 22180\nGreyed with the reason, Save after a change: 0109, R23, R15\nReply apart from Record: 0184 §5\nEscalation's question and Answer: move 22223\n1 list-paused, who starts it: breaks 0184 §1 (#2426 note, item 3). Say a release starts it on the PM's or Jason's direction. Row 6 reads \"Queued, held by the pause\", not Stopped\n2 list-jason-none, Next: breaks 0184 §1 order. After his answer, ticket 5 is next, not 7\n3 list-*, \"Active 9:15 AM\": breaks R27. Add UTC in the cell\n4 list-*, ticket 5's status: breaks 0184 #2445 note item 1. Write \"Requester reply (Jason)\"\n5 list-fail and t5-fail-ours, \"logged for the team\": breaks 0184 §5 (a failure is a ticket). Say the team has a ticket, or a task on this one\n6 t5-two-answered, count: breaks move 22183 item 8. 13 of 14 done, 510 under Done, his answer in the thread\n7 t5-* Ask again and Withdraw the question: breaks move 21931. Working for Jason, and staff's reason ends \"ask the Project Manager on this ticket\"\n8 t5-staff, t5-withdrawn, t5-thread, t5-thread-system, t7-other, Undo: breaks move 21931. Greyed for the Test Executive on task 452, its line and Tier lines\n9 t5-* task 229 and t6-* task 183, no Undo: breaks 0184 §2 (#2427 note, item 2). Each keeps its Undo\n10 Reply's reason on tickets 2, 4, 5, 6, 7: breaks R26. Add that the reply is recorded once every item passes, and to add a task to reach the person\n11 t6-stopped, \"the CTO takes it\": breaks 0184 note of 2026-12-23. After one retry it stops and asks the Project Manager one question\n12 t6-noaccess, role from the Project Manager: breaks 0180 note item 6. The CIO grants roles\n13 t7-other and t2-long, Status: breaks move 22223 and 0184 §2. Grey \"the higher tier acted\" for others, and name \"the requester confirmed\"\n14 t2-resolved, \"open it again\": breaks 0184 §2. Only if the same problem is reported again\n15 t4-late, Restart it: breaks 0184 §2. The status goes back at once to where it was, only its tasks wait for the turn\n16 Ticket page, live actions neither drawn nor listed as kept: breaks R3. Merge, pencil on Finished when, Withdraw on any open task, tick done with proof, They replied to us, one task for several tickets\n17 t5-draft, t5-fail*, t5-change: Suggest a change to R26: typed words are kept on the device until sent or thrown away. Tier II, Project Manager, recommended yes; record it: queue.py design 2487 mockup --link \"…-1280.png …-390.png\""
     },
     {
      "role": "advocate-member",
@@ -17957,11 +17962,11 @@
   "totals": {
    "agent": 14935,
    "escalation": 144,
-   "substitution": 1359,
-   "person": 4081,
+   "substitution": 1364,
+   "person": 4084,
    "governance": 125
   },
-  "agent_share": 0.909,
+  "agent_share": 0.908,
   "days": [
    {
     "day": "2026-12-12",
@@ -18071,8 +18076,8 @@
     "day": "2026-12-25",
     "agent": 257,
     "escalation": 0,
-    "substitution": 315,
-    "person": 170,
+    "substitution": 320,
+    "person": 173,
     "governance": 0
    }
   ],
@@ -18145,8 +18150,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 153,
-    "person": 1463,
+    "substitution": 154,
+    "person": 1466,
     "governance": 22
    },
    {
@@ -18177,7 +18182,7 @@
     "role": "Project Manager",
     "agent": 10507,
     "escalation": 121,
-    "substitution": 927,
+    "substitution": 931,
     "person": 1439,
     "governance": 57
    },
@@ -19400,8 +19405,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 100,
-    "person": 46,
+    "substitution": 101,
+    "person": 49,
     "governance": 0
    },
    {
@@ -19427,7 +19432,7 @@
     "role": "Project Manager",
     "agent": 50,
     "escalation": 0,
-    "substitution": 188,
+    "substitution": 192,
     "person": 93,
     "governance": 0
    },
@@ -19469,6 +19474,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T12:13:22Z",
+    "who": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "design:review",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2508,
+    "at_utc": "2026-12-25T12:13:20Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2508,
+    "at_utc": "2026-12-25T12:11:16Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2507,
+    "at_utc": "2026-12-25T12:11:14Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2508,
+    "at_utc": "2026-12-25T12:10:46Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2487,
     "at_utc": "2026-12-25T12:08:44Z",
@@ -19608,41 +19648,6 @@
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "outcome",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T11:35:27Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T11:34:46Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2460,
-    "at_utc": "2026-12-25T11:34:43Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T11:14:52Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T11:14:49Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
