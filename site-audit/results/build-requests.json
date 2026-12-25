@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:58:22.589Z",
+ "at": "2026-12-25T07:02:41.187Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -15044,8 +15044,8 @@
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
-   "build_brief": "",
-   "done_when": "When a ticket's only open item is a Decision Brief to the Founder, code sets it Pending (waiting on the Founder, naming the brief), the turn passes to the next ticket, and his answer resumes it into the order; a test runs it; ticket 5 shows it on live",
+   "build_brief": "handoffs/2445-plan.md: a fifth Pending sub-class, Founder ruling, set and ended by code when a brief to the Founder is the ticket's only open item; #2426 passes the turn",
+   "done_when": "/admin/dashboard/support/5 shows 'Pending · Founder ruling'; /admin/dashboard/support/5 shows 'Its turn is over (Pending: Founder ruling'; tools/support-step5-tests/founder_wait.php passes",
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "returned": "",
    "help": [],
@@ -15055,10 +15055,18 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2445 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
-   "shown_stage": "Planning",
+   "shown_stage": "Planning · design",
    "status": "In progress",
    "late": false
   },
@@ -15151,7 +15159,7 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "A head moved only by the system's own land step (its known author and files: deliveries/, releases/inbox/) is re-checked and merged by release-send without a new push; or land runs only after release-send's merge; a test replays the #2899 sequence and it merges; #2899 merges",
-   "session": "",
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -15164,7 +15172,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -15774,7 +15782,7 @@
   "totals": {
    "agent": 14769,
    "escalation": 144,
-   "substitution": 1179,
+   "substitution": 1182,
    "person": 3985,
    "governance": 125
   },
@@ -15888,7 +15896,7 @@
     "day": "2026-12-25",
     "agent": 91,
     "escalation": 0,
-    "substitution": 135,
+    "substitution": 138,
     "person": 74,
     "governance": 0
    }
@@ -15994,7 +16002,7 @@
     "role": "Project Manager",
     "agent": 10490,
     "escalation": 121,
-    "substitution": 827,
+    "substitution": 830,
     "person": 1407,
     "governance": 57
    },
@@ -17235,7 +17243,7 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 88,
+    "substitution": 91,
     "person": 61,
     "governance": 0
    },
@@ -17259,6 +17267,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:02:02Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T07:01:22Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T07:00:44Z",
+    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2415,
     "at_utc": "2026-12-25T06:57:06Z",
@@ -17412,27 +17441,6 @@
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T05:59:20Z",
-    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T05:56:05Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T05:56:03Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
