@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T07:36:44.347Z",
+ "at": "2026-12-25T07:39:11.823Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -15189,8 +15189,8 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "A head moved only by the system's own land step (its known author and files: deliveries/, releases/inbox/) is re-checked and merged by release-send without a new push; or land runs only after release-send's merge; a test replays the #2899 sequence and it merges; #2899 merges",
-   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 07:38 UTC: Session (session_01CXLi5iriFSZYvmanNKaSEh) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15202,7 +15202,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -15418,6 +15418,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2455,
+   "at_utc": "2026-12-25T07:37:33Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The session hook refuses any command naming tools/pm-task/land.py, even 'checkout.py release tools/pm-task/land.py', so a builder can't release a claim on that file by path",
+   "what": "The session hook refuses any command naming tools/pm-task/land.py, even 'checkout.py release tools/pm-task/land.py', so a builder can't release a claim on that file by path",
+   "was": "task",
+   "why": "Found by #2448's builder; 'checkout.py release' with no path works. A hook that blocks a needed step makes a claim hard to return.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 07:37 UTC · Create new ticket, draft #84",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "checkout.py release with land.py's path runs for the session that holds the claim; the hook still refuses edits to land.py where its rule wants that; a test covers both",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -15840,8 +15873,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 48,
+   "count": 49,
    "last_day": [
+    {
+     "record": 42863,
+     "ticket": 2448,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5iriFSZYvmanNKaSEh) · task #2448 · 2026-12-25 07:38 UTC · claim held after the session ended…"
+    },
     {
      "record": 42828,
      "ticket": 2415,
@@ -15955,12 +15994,6 @@
      "ticket": 2182,
      "kind": "incident",
      "words": "0182: ticket #2182 · task #2182 · 2026-12-25 04:58 UTC · No activity for 12 hours at Building (Priority 1: its stall ti…"
-    },
-    {
-     "record": 42670,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "0182: ticket #2162 · task #2162 · 2026-12-25 04:58 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
     }
    ]
   },
@@ -15993,9 +16026,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14779,
+   "agent": 14780,
    "escalation": 144,
-   "substitution": 1223,
+   "substitution": 1224,
    "person": 3997,
    "governance": 125
   },
@@ -16107,9 +16140,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 101,
+    "agent": 102,
     "escalation": 0,
-    "substitution": 179,
+    "substitution": 180,
     "person": 86,
     "governance": 0
    }
@@ -16117,7 +16150,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 182,
+    "agent": 183,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16215,7 +16248,7 @@
     "role": "Project Manager",
     "agent": 10491,
     "escalation": 121,
-    "substitution": 869,
+    "substitution": 870,
     "person": 1416,
     "governance": 57
    },
@@ -17400,7 +17433,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 54,
+    "agent": 55,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17456,7 +17489,7 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 130,
+    "substitution": 131,
     "person": 70,
     "governance": 0
    },
@@ -17480,6 +17513,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:36:48Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-25T07:33:45Z",
@@ -17647,19 +17687,12 @@
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:15:11Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 256,
+  "planning": 257,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
