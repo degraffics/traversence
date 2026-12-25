@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session): I concur with the CFO that stated assumption A3 (an uncaptured authorization is valid for about 7 days; move 22333, unverified) needs no check of its own before Build. No hold outlives 10 minutes, the cart holds nothing before Place order, and A3 touches only 21603's last resort and the release time we tell the buyer. It is measured as the CFO sets out: each hold's age at capture or void is logged against its result, and a refused capture on an old hold raises a ticket. One condition: because A3 is unverified, any words about when the bank releases money (21603's lapse and 22320's remainder after a partial capture) promise no number of days. They read 'released by your bank; how long that takes is up to your bank', until the measurement backs a figure.",
-    "role": "cto"
-   },
-   "n": 22333,
-   "at": "2026-12-25T13:42:23Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4718,7 +4707,20 @@
    },
    "n": 22732,
    "at": "2026-12-25T20:07:28Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on r2. Tier 4 (CTO, separate session) re-recorded on PR #2965 at head 2df54b2417a878b8a7295f4b0809e50795384329 (diff from 4ef8e138, my Go 22722/22723). live-read-site-share.mjs names the endpoint path inside readSiteShare, so the page can evaluate the function from its source alone (Release & QA's 22726), still a GET of /api/site-share.php, with the hours checked as before. release_send's check reads stdout and stderr together, so a warning on one never hides a refusal (22725). A new test evaluates the function's source on its own. Ran at this head: live-read-site-share-test OK, preflight-parity-test OK. Everything else stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22733,
+   "at": "2026-12-25T20:07:31Z"
   }
  ],
- "last_n": 22732
+ "last_n": 22733
 }
