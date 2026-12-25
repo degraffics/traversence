@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { readInPage, CONTRAST } from '../../../tools/page-audit/design-rules.mjs';
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { ({ chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright')); }
@@ -101,9 +102,7 @@ async function one(browser, url, [s, w], shots) {
   await p.goto(url + '#' + s); await p.evaluate(() => document.fonts.ready);
   if (shots) { // one tall screen at 390, so the bar sits at the page's end; a panel open over the page keeps the phone's own height
     if (phone && !await p.evaluate(() => !!document.querySelector('#sheet.on'))) await p.setViewportSize({ width: 390, height: await p.evaluate(() => document.documentElement.scrollHeight) });
-    const now = await p.screenshot({ fullPage: true }), f = path.join(SHOTS, shotName(s, w));
-    if (shots === 'write') fs.writeFileSync(f, now);
-    else if (!fs.existsSync(f)) add('shots', at, 'no shot'); else if (!now.equals(fs.readFileSync(f))) add('shots', at, "the shot isn't what the page draws now: run --shots");
+    await p.screenshot({ fullPage: true, path: path.join(shots.dir, shotName(s, w)) });
     await p.setViewportSize({ width: w, height: phone ? 844 : 900 }); await p.evaluate(() => scrollTo(0, 0));
   }
   if (s === 'list-staff') { // whole rows, clear of the header above and the bar below
@@ -156,7 +155,8 @@ async function one(browser, url, [s, w], shots) {
 }
 
 /** Every state of one page. pick: only these; shots: 'write', 'compare' or nothing. */
-async function run(browser, page, readme, { pick, shots } = {}) {
+async function run(browser, page, readme, { pick, shots: how } = {}) {
+  const shots = how && { how, dir: fs.mkdtempSync(path.join(os.tmpdir(), 'shots2487-')) };
   fails = {}; outside = new Set(); note = { header: 0, folds: 0, links: 0, undrawn: new Set() };
   const url = 'file://' + page + '?bare', p0 = await browser.newPage(); await p0.goto(url);
   const states = await p0.evaluate(() => Object.keys(S)); await p0.close();
@@ -164,8 +164,13 @@ async function run(browser, page, readme, { pick, shots } = {}) {
   for (const [, s, f] of told) { if (!states.includes(s)) add('states', s, 'in the README, not on the page'); if (f !== shotName(s, 0).slice(0, -6)) add('states', s, `the README names the shot ${f}`); }
   for (const s of states) if (!told.some(x => x[1] === s)) add('states', s, 'on the page, not in the README');
   const jobs = states.filter(s => !pick || pick.includes(s)).flatMap(s => [[s, 1280], [s, 390]]), total = jobs.length;
-  if (shots === 'write' && !pick) for (const f of fs.readdirSync(SHOTS)) fs.unlinkSync(path.join(SHOTS, f));
   await Promise.all(Array.from({ length: 6 }, async () => { for (let j; (j = jobs.shift());) await one(browser, url, j, shots); }));
+  if (shots) { // shots.py keeps them small, and compares them with what the page draws now
+    if (how === 'write' && !pick) fs.rmSync(SHOTS, { recursive: true, force: true });
+    if (how === 'write') execFileSync('python3', [path.join(here, 'shots.py'), 'keep', shots.dir, SHOTS]);
+    for (const l of execFileSync('python3', [path.join(here, 'shots.py'), 'compare', shots.dir, SHOTS], { encoding: 'utf8' }).split('\n').filter(Boolean)) add('shots', l.split(': ')[0], l.split(': ').slice(1).join(': ') + ': run --shots');
+    fs.rmSync(shots.dir, { recursive: true });
+  }
   if (shots && !pick) for (const f of fs.readdirSync(SHOTS)) if (!states.some(s => [1280, 390].some(w => shotName(s, w) === f))) add('shots', f, 'no state has this shot');
   return { states, total };
 }
@@ -194,7 +199,7 @@ async function self(browser, html, readme) {
     const bad = change(html); fs.writeFileSync(f, bad); await run(browser, f, readme, { pick });
     const said = (fails[k] ?? []).find(x => words.test(x)), hit = bad !== html && said; if (!hit) missed++; console.log(`${hit ? 'ok  ' : 'MISS'} ${k}: ${(said ?? 'not reported').slice(0, 120)}`);
   }
-  fs.writeFileSync(f, html.replace('</style>', '#content h1{letter-spacing:1px}</style>')); await run(browser, f, readme, { pick: ['t6-running'], shots: 'compare' });
+  fs.writeFileSync(f, html.replace('</script></body>', `;{const old=S['t6-running'][2];S['t6-running'][2]=()=>old().replace('Mark done','Mark gone');nav=0;show()}</script></body>`)); await run(browser, f, readme, { pick: ['t6-running'], shots: 'compare' });
   if (!(fails.shots ?? []).length) { missed++; console.log('MISS shots: a changed page matches the old shot'); } else console.log('ok   shots: ' + fails.shots[0]);
   fs.rmSync(dir, { recursive: true }); console.log(missed ? `${missed} faults not reported` : 'Every planted fault is reported'); return missed;
 }

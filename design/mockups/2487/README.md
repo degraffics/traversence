@@ -1,84 +1,137 @@
-# #2487: the support queue list and ticket page, redrawn
+# #2487: the support queue list and ticket page, redrawn (version 2)
 
 Design only: no site code. Open `support-queue-2487.html`; the dark bar at the top picks a state and isn't part of the page (`?bare` hides it).
-Each state has its own address, such as `support-queue-2487.html#t5-review`. Nothing here waits for a ruling: moves 22183, 22186, 22217, 22223.
+Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274 and 22279.
 
 ## The idea
-One line says where a ticket stands and who acts next. It is the same line on the list and at the top of the ticket. For the person asked, that line opens into the question and its answer.
+One line says where a ticket stands and who acts next. It is the same line on the list and at the top of the ticket. For the person asked, that line becomes the question and its answer.
 
 **Jason's flow is two steps, then a result: Review, Decide, Done.** His words (move 22166): "Working link vs review/approve process so I dont bounce
 around random pages but instead follow steps to complete the request and continue moving the ticket along." The four steps written earlier are the
-Project Manager's reading, not his (move 22184). Two is the fewest that still puts what he approves before the choice; a third press would decide
-nothing. He can skip straight to Decide, nothing is chosen for him, and one press sends.
+Project Manager's reading, not his (move 22184). He can skip straight to Decide, nothing is chosen for him, and one press sends.
 
 **Taken out:** the repeated Status, Priority and Tier; the 59 related tickets; the box's lines about how the system works; the withdrawn tasks from the
-count; the system's own lines from the thread's first view; the row of greyed buttons on the phone.
+count; the system's own lines from the thread's first view; the row of greyed buttons on the phone; and, while a ticket waits for Jason, the other actions, which sit under one "Actions" fold.
 
 ## States
 Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the shot is one tall screen, so the bottom bar sits at the page's end.
 
 | Address | State | Shot |
 |---|---|---|
-| `#list-staff` | The list as staff (Project Manager), the default | `list-staff` |
-| `#list-jason` | As Jason, one ticket waiting | `list-jason` |
-| `#list-jason-none` | As Jason, nothing waiting | `list-jason-none` |
+| `#list-needs-me` | Needs me as the Project Manager, the default, with a row open and Restart it in it | `list-needs-me` |
+| `#list-needs-me-ceo` | Needs me as the Senior CEO, with Answer in the open row | `list-needs-me-ceo` |
+| `#list-needs-me-none` | Needs me with nothing in it | `list-needs-me-none` |
+| `#list-staff` | All open, as staff | `list-staff` |
 | `#list-late` | The Late view | `list-late` |
-| `#list-filter` | A filter on, with its tag | `list-filter` |
-| `#list-filters` | The filters open: a column's menu at 1280, the panel at 390 | `list-filters` |
+| `#list-late-none` | The Late view with nothing in it | `list-late-none` |
+| `#list-running` | The Running now view | `list-running` |
+| `#list-since` | Changed since yesterday: each row's last event and its time | `list-since` |
+| `#list-jason` | As Jason: opens on what needs an answer (example) | `list-jason` |
+| `#list-jason-two` | As Jason, two tickets waiting (example) | `list-jason-two` |
+| `#list-jason-none` | As Jason, nothing waiting (example) | `list-jason-none` |
+| `#list-filter` | A filter on, with its tag, seen by someone who isn't on a private ticket's work | `list-filter` |
 | `#list-open` | A row open | `list-open` |
+| `#list-filters` | The filters open: a column's menu at 1280, the panel at 390 | `list-filters` |
 | `#list-nomatch` | No match | `list-nomatch` |
 | `#list-empty` | An empty queue | `list-empty` |
 | `#list-fail` | The list failed to load | `list-fail` |
 | `#list-paused` | The queue paused | `list-paused` |
-| `#t5-review` | Ticket 5 as Jason, step 1: review | `ticket-t5-review` |
+| `#t5-signin` | Arriving from the email signed out | `ticket-t5-signin` |
+| `#t5-review` | Step 1: review | `ticket-t5-review` |
 | `#t5-decide` | Step 2: decide, nothing chosen | `ticket-t5-decide` |
 | `#t5-yes` | "Approve" chosen, not sent | `ticket-t5-yes` |
-| `#t5-change` | "Change something" chosen | `ticket-t5-change` |
+| `#t5-change` | "Change something" chosen, its box empty | `ticket-t5-change` |
+| `#t5-sending` | Sending: the button is off until there is a result | `ticket-t5-sending` |
 | `#t5-approved` | Step 3: approved, and what happens next | `ticket-t5-approved` |
+| `#t5-more-waiting` | Step 3: approved, and another ticket waits | `ticket-t5-more-waiting` |
 | `#t5-changes-sent` | Step 3: changes sent, and what happens next | `ticket-t5-changes-sent` |
-| `#t5-fail` | Not sent: the connection dropped (words kept) | `ticket-t5-fail` |
-| `#t5-fail-unknown` | Not known whether it arrived | `ticket-t5-fail-unknown` |
-| `#t5-fail-signedout` | Not sent: signed out | `ticket-t5-fail-signedout` |
+| `#t5-fail` | Changes not sent: the connection dropped | `ticket-t5-fail` |
+| `#t5-approve-fail` | Approval not sent: the connection dropped | `ticket-t5-approve-fail` |
+| `#t5-fail-unknown` | Not known whether it arrived: look first, then send again | `ticket-t5-fail-unknown` |
+| `#t5-fail-signedout` | Not sent: signed out, words hidden | `ticket-t5-fail-signedout` |
 | `#t5-fail-ours` | Not sent: our fault | `ticket-t5-fail-ours` |
 | `#t5-draft` | A saved draft restored | `ticket-t5-draft` |
-| `#t5-two` | Two asks at once: a founder ruling and the brief | `ticket-t5-two` |
+| `#t5-two` | Two questions at once: a founder ruling and an approval | `ticket-t5-two` |
 | `#t5-ruling` | The founder ruling, opened | `ticket-t5-ruling` |
-| `#t5-two-answered` | The question answered, the brief still open | `ticket-t5-two-answered` |
-| `#t5-staff` | Ticket 5 as staff, waiting for Jason | `ticket-t5-staff` |
-| `#t5-withdrawn` | A withdrawn task, with Undo | `ticket-t5-withdrawn` |
-| `#t5-thread` | The thread, default | `ticket-t5-thread` |
-| `#t5-thread-system` | The thread with System steps on | `ticket-t5-thread-system` |
+| `#t5-two-answered` | The ruling answered, the approval still open | `ticket-t5-two-answered` |
+| `#t5-staff` | As staff, waiting for Jason | `ticket-t5-staff` |
+| `#t5-withdrawn` | Withdrawn tasks, with Undo for those who may use it | `ticket-t5-withdrawn` |
+| `#t5-thread` | What has happened, without system steps | `ticket-t5-thread` |
+| `#t5-thread-system` | What has happened, with system steps | `ticket-t5-thread-system` |
 | `#t6-running` | Ticket 6 as staff, running | `ticket-t6-running` |
 | `#t6-changed` | A field changed, not saved yet | `ticket-t6-changed` |
-| `#t6-greyed` | A greyed action tapped | `ticket-t6-greyed` |
+| `#t6-leave` | Leaving with a change not saved | `ticket-t6-leave` |
+| `#t6-changed-by-other` | Someone else changed the ticket while it was open | `ticket-t6-changed-by-other` |
+| `#t6-save-conflict` | Two people changed the same field | `ticket-t6-save-conflict` |
+| `#t6-greyed` | A greyed action pressed | `ticket-t6-greyed` |
 | `#t6-stopped` | A stopped task, with its next step | `ticket-t6-stopped` |
 | `#t6-noaccess` | A staff member who can't act on it | `ticket-t6-noaccess` |
-| `#t7-answer` | An escalation, as the role asked, with Answer | `ticket-t7-answer` |
+| `#action-sending` | Any action, on Run checks: sending | `ticket-action-sending` |
+| `#action-done` | The same: done | `ticket-action-done` |
+| `#action-failed` | The same: failed | `ticket-action-failed` |
+| `#action-unknown` | The same: not known | `ticket-action-unknown` |
+| `#t7-answer` | An escalation, as the role asked | `ticket-t7-answer` |
 | `#t7-answer-open` | The same, Answer open | `ticket-t7-answer-open` |
+| `#t7-answer-chosen` | The same, an answer chosen | `ticket-t7-answer-chosen` |
+| `#t7-answer-other` | The same, "Something else" chosen | `ticket-t7-answer-other` |
+| `#t7-answered` | The same, answered | `ticket-t7-answered` |
 | `#t7-other` | The same, seen by another role | `ticket-t7-other` |
-| `#t4-late` | Escalated with no open question: "Late", and who restarts it | `ticket-t4-late` |
-| `#x-ticket` | A member's ticket (example) | `ticket-x-ticket` |
+| `#t4-late` | A late step with no open question, as the Project Manager, with Restart it | `ticket-t4-late` |
+| `#x-ticket` | A member's ticket: who saw each reply and note, and who can see the ticket | `ticket-x-ticket` |
 | `#x-reply` | Reply open | `ticket-x-reply` |
+| `#x-reply-filled` | Reply written | `ticket-x-reply-filled` |
+| `#x-reply-held` | Reply held back by the check | `ticket-x-reply-held` |
+| `#x-reply-failed` | Reply not sent | `ticket-x-reply-failed` |
+| `#x-reply-sent` | Reply sent, now waiting for the member | `ticket-x-reply-sent` |
 | `#x-record` | Record open | `ticket-x-record` |
+| `#x-record-filled` | Record written | `ticket-x-record-filled` |
+| `#x-record-kept` | The note kept | `ticket-x-record-kept` |
+| `#x-private` | A private ticket, seen by someone not working on it | `ticket-x-private` |
 | `#t2-resolved` | Resolved, as the person who asked | `ticket-t2-resolved` |
 | `#t2-long` | A long ticket, every fold open | `ticket-t2-long` |
 
+### Rare states: how to reach them on a built page
+| State | How to reach it | Words to find |
+|---|---|---|
+| `list-empty` | A test queue with no open ticket | No open tickets |
+| `list-late-none` | A test queue where every due date is ahead | Nothing is late |
+| `list-needs-me-none` | Sign in as a test role with nothing waiting | Nothing needs you now |
+| `list-nomatch` | Subject has "zebra" | No open ticket has |
+| `list-fail` | Make the list's request fail on staging | The list didn't load |
+| `list-paused` | Pause the queue on staging | The queue is paused |
+| `t5-sending` | Slow the send on staging | Sending… |
+| `t5-fail`, `t5-approve-fail`, `x-reply-failed` | Go offline, then send | Not sent |
+| `t5-fail-unknown`, `action-unknown` | Drop the answer for 20 seconds | We can't tell if |
+| `t5-fail-signedout` | End the session in another tab, then send | You were signed out |
+| `t5-fail-ours` | Make the send return an error on staging | Something failed on our side |
+| `t5-signin` | Open the email's link signed out | Sign in to answer |
+| `action-failed` | Make Run checks return an error on staging | Not done. Nothing changed. |
+| `t6-stopped` | A test task whose check fails | Stopped: the fix failed its test |
+| `t6-changed-by-other`, `t6-save-conflict` | Change the ticket in a second login | This ticket changed at; Keep theirs |
+| `x-reply-held` | Write an email address in a reply | Not sent yet: it includes an email address |
+
 ## What is real and what is an example
-**Real:** tickets 1 to 13 and the list's 25 rows (live, 12/25/26): numbers, categories, status, dates, tiers (priorities: see below). The task counts for 2, 4, 5, 6 and 7, by move
-22183's rule. Ticket 5's request, finish line and brief. The playbooks: 9, with 79 steps, 49 run by code and 30 by a named role; 48 tools to build, 11 of them for steps;
+The list is a snapshot from before 11:10 AM UTC on 12/25/26.
+
+**Real, in that snapshot:** tickets 1 to 13 and the list's rows: numbers, categories, status, dates, tiers (priorities: see below). The task counts for 2, 4, 5, 6 and 7, by move
+22183's rule. What was asked on 2, 4, 5, 6 and 7, word for word as stored. The playbooks: 9, with 79 steps, 49 run by code and 30 by a named role; 48 tools to build, 11 of them for steps;
 `playbook_check.py` passes and its 20 tests pass (run 12/25/26). Late is 10 and All open is 129.
 
-**Suggested words:** every short title, and every plain rewording of a task or thread line. They are for the content editor.
+**An example: every state where ticket 5 waits for Jason, or where Jason has answered.** They are drawn from the ticket as it stood before 11:10 AM UTC on 12/25/26. The CTO approves the real one
+now, at Tier IV, and task 503 is withdrawn (support move 349). The states stay because a Tier V brief needs this flow.
+
+**The CEO's words:** ticket 5's recommendation and "What changes if you approve". The CEO gave them for the CTO's approval line; they are used here in the example.
+
+**Titles** are the content editor's, except 20261218-00009 and 20261218-00011, which are the Project Manager's (move 22274). Plain rewordings of task and thread lines are suggestions.
 
 **Examples, not facts:**
-- The CEO's recommendation on ticket 5. The CEO hasn't given one; the text says "Example text".
-- The second ask (task 510), its options and its recommendation.
-- Ticket 7's question and options. Live records no open question there, so today it would show "Late", as ticket 4 does.
-- What a step 3 screen says, all four failures, the draft, and their times. Jason has answered nothing. Where his words would be, there is a bracketed placeholder.
-- Ticket 6 stopped, the queue paused, the empty and failed lists, and the member's ticket 20261225-00099.
+- The second question (task 510), its options and its recommendation; the second ticket waiting for Jason.
+- Ticket 7's question, options and answer. Live records no open question there, so today it would show "Late step", as ticket 4 does.
+- What each result, failure, conflict and draft says, and their times. Where Jason's words would be, there is a bracketed placeholder.
+- Ticket 6 stopped, changed by someone else, or with its checks run; the queue paused; the empty and failed lists; the member's ticket 20261225-00098 and the private ticket 20261225-00099.
 - The priority of tickets whose pages weren't read is worked out from their due dates.
-- Since yesterday (24), and Needs me for the Project Manager (11: the rows on this page that role would restart).
-- Last activity for tickets other than 1, 2, 4, 5, 6, 7, 11 and 13; the "Queued" lines on 20261218-00003 and 20261219-00005; and "Late" on the escalated rows whose pages weren't read.
+- Changed since yesterday (26) and its rows' events, and Needs me for the Project Manager (11: the rows on this page that role would restart) and the Senior CEO (1).
+- Last activity for tickets other than 1, 2, 4, 5, 6, 7, 11 and 13; the "Queued" lines on 20261218-00003 and 20261219-00005; and "Late step" on the escalated rows whose pages weren't read.
 - On ticket 2: the 15 answered questions and 17 withdrawn tasks stand in for the real ones, to give its true length. Its thread shows 5 of 471 lines.
 - Exact minutes on a few older task and thread lines.
 
@@ -87,36 +140,36 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 |---|---|
 | A1 | The one line on every row and at the top of every ticket, with what's next (`list-staff`, `t6-running`) |
 | A2 | Short titles in the widest column, on up to two lines, in sentence case (`list-staff`) |
-| A3 | The whole decision on the ticket: the question, why it's his, the nine playbooks to read in place, what was checked, what isn't finished, then the choice (`t5-review`, `t5-decide`) |
-| A4 | "6 days late" in words under Due, on the list and the ticket, and a Late view (`list-late`) |
-| A5 | The question, who answers, by when, and Answer for that role only; with none open, "Late" and who restarts it. Display only, move 22223 (`t7-answer`, `t7-other`, `t4-late`) |
-| A6 | Words kept and restored, each failure with its next step, one press sends once (`t5-draft`, `t5-fail`) |
+| A3 | The whole decision on the ticket: the question, the CEO's recommendation, what approving changes, what isn't finished, what was checked, the nine playbooks to read in place, then the choice (`t5-review`, `t5-decide`) |
+| A4 | "Late by 6 days" in words under Due and on the ticket, and a Late view (`list-late`) |
+| A5 | The question, who answers, how far over, and Answer for that role only; with none open, "Late step" and who restarts it. Display only, moves 22223 and 22274 (`t7-answer`, `t7-other`, `t4-late`) |
+| A6 | Words kept and restored within limits, each failure with its next step, one press sends once (`t5-draft`, `t5-sending`, `t5-fail`) |
 | A7 | "Skip to content" comes first, and Tab reaches the content; `check.mjs` tests it in every state. The shared header's own fix stays on its ticket, move 22218 |
-| A8 | The line gives the time it began and the time it was due, worked out on each load, never a frozen count (`t4-late`) |
-| B1 | One name for who is asked, everywhere, and "Why it's yours" in one line (`t5-decide`, `t5-staff`) |
-| B2 | Decisions, replies and status changes first; "System steps too" is a switch; the raw line is in its fold (`t5-thread`, `t5-thread-system`) |
+| A8 | The line gives the time it began and how far over it is, worked out on each load, never a frozen count (`t4-late`) |
+| B1 | One name for who is asked, everywhere; "Why it's yours" is one line at the end of Review (`t5-review`, `t5-staff`) |
+| B2 | Decisions, replies, results, starts, stops and escalations first; "System steps too" is a switch; the raw line is in its fold (`t5-thread`, `t5-thread-system`) |
 | B3 | The title is the link (`list-staff`) |
 | B4 | The phone's bar holds the one action that applies now; the rest are under Actions with their reasons (`t6-greyed`, `t5-decide`) |
 | B5 | All eight columns fit at 1280 with no sideways scroll (`list-staff`) |
 | B6 | The question, the choices and what happens next; the lines about the system are gone (`t5-decide`, `t5-approved`) |
-| B7 | `#st-wait` lands 76 px clear of the header at 1280 and 97 px at 390 (`t5-review`) |
-| B8 | Run checks, Test the result, Record what someone said, Finished when, Stopped; on the phone each action says what it does (move 22217; `t6-greyed`) |
+| B7 | `#st-wait` lands clear of the header at both widths (`t5-review`) |
+| B8 | Run checks, Test the result, Record what someone said, Finished when, Stopped; both widths say what each action does (move 22217; `t6-running`, `t6-greyed`) |
 | B9 | Withdrawn tasks leave both numbers, and the fold says so: ticket 2 reads 29 of 29 (`t2-long`) |
 | B10 | A cut request says so and names its original (`t6-running`). Keeping the whole request stays on its ticket, move 22219 |
-| B11 | Last activity under Date, a Since yesterday view, and one line of facts for Jason (`list-jason-none`) |
-| B12 | One line above the list says which ticket runs and which is next; a paused queue says who starts it again (`list-staff`, `list-paused`) |
+| B11 | Last activity under Date with its zone, a Changed since yesterday view with each row's last event, and one line of facts for Jason (`list-since`, `list-jason-none`) |
+| B12 | One line above the list links the ticket that runs and the one next, and says what the next one waits for; a paused queue says who starts it again (`list-staff`, `list-paused`) |
 | B13 | Stays on its own ticket, move 22220, because the fault is in the data. Jason's review names the leftover example (`t5-review`) |
-| B14 | Four different failures: not sent, not known, signed out, our fault (`t5-fail` and the three after it) |
+| B14 | Failures that differ: not sent, not known, signed out, our fault, and an approval that didn't go (`t5-fail` and those after it) |
 | B15 | The thread keeps the old title, the new one and the reason, with Undo (`x-ticket`) |
 | B16 | Stays with #2456, because telling Jason that a wait has begun is a message, not part of these pages |
 | C1 | Linked tickets and likely duplicates only; the rest by search (`t5-staff`) |
 | C2 | The page ends above the bar; `check.mjs` tests it (`t2-long`) |
-| C3 | Status and Priority once, by the actions; Tier once, in Details (`t6-running`) |
+| C3 | Status and Priority once, by the actions, with the badge beside the title; Tier's own control once, in Details (`t6-running`) |
 | C4 | Sentence case; the ticket's title is its heading and its tab (`t6-running`) |
 | C5 | Esc closes the open menu, panel or box, and focus goes back (`list-filters`, `x-reply`) |
 | C6 | One line names the filter; the headings and filters stay (`list-nomatch`) |
 | C7 | The views and one search come first; four choices are under Filters (`list-filters`) |
-| P1 | A staff member who can't act sees every action greyed, with the reason at the top, before writing anything (`t6-noaccess`) |
+| P1 | A staff member who can't act sees every action greyed, with the reason at the top and the way to ask for the role (`t6-noaccess`) |
 | P2 | Reply and Record are two actions, and each opens by saying who will see it (`x-reply`, `x-record`) |
 
 The audit's "Keep" list stands: the phone's cards, rows that open in place, badges that differ by shape, Critical first, Undo, evidence in each task.
@@ -129,53 +182,131 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 | F3 | Changed: no sideways scroll with every fold open, on ticket 2's 46 tasks too; `check.mjs` tests it (`t2-long`) |
 | F4 | Stays on #2438 for the live read's half, which is a tool's. The page's half changed: every closed fold says what it holds, and what matters now is never folded (`t5-staff`) |
 | F5 | Changed: reasons show on a tap, Undo is at least 30 px high, code words are only in the raw line, and no word is cut (`t6-greyed`, `t5-withdrawn`) |
-| F6 | Changed: an asked question reads "Waiting for Jason", with no Run button beside it; the record keeps No-go (`t5-staff`) |
-| F7 | Changed, for the content editor to confirm: "Founder ruling (Tier V)" beside "Approval"; "1 of 2 answered" and "What is left"; "Only Jason can answer this, signed in as himself." (`t5-two`, `t5-two-answered`) |
+| F6 | Changed: an asked question reads "Waiting for Jason", with no Run button beside it, and says only Jason can answer it; the record keeps No-go (`t5-staff`) |
+| F7 | Changed, in the content editor's words: "Founder ruling (Tier V), asked by the CEO in task #510:" and "Approval, asked by the CEO in task #503:"; one answered says which is left; "Only Jason can answer this, signed in as himself." (`t5-two`, `t5-two-answered`, `t5-staff`) |
 | F8 | Changed: short titles, the title opens the ticket, and detail is one press away (`list-staff`) |
 
 ## Behaviours
+**The list**
 - The line is worked out by one function on each load, for the list and the ticket: audit A1, A8.
-- The Late view and its count use the ticket's own due date. The "Late" in an escalated ticket's line means its step ran out of time, so a row due today can say it; no filter, count or clock reads that label: move 22223.
-- An escalated ticket's stored status stays Escalated: move 22223.
-- The Status filter reads the stored status; "Pending: waiting for Jason" is one of its choices for staff, and Jason's own view is "Needs me": move 22183, item 5; move 22186, item 7.
-- Counted views sit above the list: move 22217.
-- Each column's heading holds its sort and its filter; the whole heading opens them: move 22183, item 3.
-- Review, Decide and Done are marks for Jason only; they approve nothing, and make no thread line or record: move 22186, item 1.
-- Changes from Jason make exactly one CEO task with his words as typed; his question closes, and the revised draft comes back as a new question: move 22186, item 2.
-- A wait on Jason never closes by time: move 22199.
-- Only Jason's own answer, signed in as himself, approves. Words passed on are kept as a note: audit "Keep"; P2.
-- Nothing is chosen in advance, and the send button names the choice: #2487's brief.
-- A newer answer replaces the last one until the work starts; there is no Undo for an answer yet, and the page says so: 0184.
-- A draft is kept on the device until it is sent or thrown away: audit A6.
-- A send button works once; when the result isn't known, look at the thread before sending again: audit A6, B14.
-- A withdrawn task leaves both numbers; an answered question counts as done: move 22183, item 8.
-- The title is given at intake, or else is the Subject's first sentence cut at a word; the pencil changes it with a reason, and the Subject stays as the record: move 22186, item 4.
-- Save works only after a change, and a line by the field says what isn't saved: audit, "Where the auditors want more", item 5.
-- Only the ticket page goes without the command strip: move 22186, item 6.
-- "Finished when" and "Stopped" are the page's words; the record keeps Done-when and No-go: move 22217.
-- A greyed action stays in reach of the keyboard and says why when pressed: audit B4, P1.
-- Times are shown with their zone on the ticket; the list's "Active" time needs its zone in the opened row: CLAUDE.md R27.
+- **Needs me** counts the tickets whose next step is this login's: a question put to its role, an approval only it can give, or, for the Project Manager, a late step to restart. The list opens there when the count isn't 0, else on All open: move 22274.
+- "Late by N days" and the Late view use the ticket's own due date. "Late step" means a step ran out of time with no question open; no filter, count or clock reads that label. A step's own overrun reads "N hours over": moves 22223, 22274.
+- "Waiting on" sits under Assigned, and is blank when it would repeat Assigned or the line under the title: moves 22217, 22274. So it shows in Changed since yesterday, where that line holds the last event.
+- An escalated ticket's stored status stays Escalated: move 22223. The Status filter reads the stored status; "Pending: waiting for Jason" is one of its choices: moves 22183 (5), 22186 (7).
+- Each column's heading holds its sort and filter, and stays in view at 1280: move 22183 (3). Status sorts by stage: 0184 §2.
+- Pause: the Project Manager or Jason directs it, and only a release starts or stops it; its tasks read Queued, held by the pause: 0184 §1's note.
 
-**Not drawn:** the forms behind Escalate, Add a task, Find a ticket to link and the title's pencil. They open in place like Reply. The search across the admin, the shortcuts and the module menu are the live ones, drawn closed; the live bar's row of quick icons is left out.
+**Answers**
+- Review, Decide and Done are marks only; they approve nothing, and make no thread line: move 22186 (1).
+- Changes from Jason make exactly one CEO task with the words as typed; the revised draft comes back as a new question: move 22186 (2).
+- Only Jason's own answer, signed in as himself, approves. Words passed on are kept as a note: 0184's #2445 note.
+- **"Why it's yours" says where that came from**, taken from the record: which line asks for it, who wrote that and when. Jason can then see when something was made his by mistake: queue move 22191.
+- A wait on Jason never closes by time: move 22199. His ticket says once "This ticket is N days late. You were asked <when>.": move 22274.
+- A newer answer replaces the last one until the work starts; there is no Undo for an answer yet, and the page says so: 0184.
+- Ask again and Withdraw the question work for the CEO, the Project Manager and the Founder, inside the task, away from the answer: move 21931 (1).
+
+**Drafts** (moves 22268 and 22274; the stricter limits of 22274 hold; R26)
+- One draft per login, ticket and box, on that device only, never in an address or a log, and never for passwords, one-time secrets or payment details.
+- After sign-out the words are hidden until the same person signs in. They go when sent, thrown away, when the ticket closes, or after 7 days.
+- Replies to members, and Record on a member's ticket, are kept only until the tab closes.
+
+**Actions**
+- **Every action follows one pattern:** the button goes off and says it is sending; then done, with what changed; failed, with "Nothing changed" and Try again; or, after 20 seconds, not known, with Look now before any second try. It is drawn on Run checks (`action-*`) and answers in place on every other live button: R23, R24, R26.
+- **An unsaved change:** Save works only after one, and a line says what isn't saved. Leaving asks: save and leave, leave without saving, or stay. If someone else changed the same field, choose theirs or yours; neither wins by itself: R15, R24.
+- A greyed action stays in reach of the keyboard and says why when pressed: 0109, R23.
+- Undo on a tier or on who can see a ticket: the Project Manager or the Founder. On a withdrawn question: also the CEO. On others: any role that can act on the ticket: move 21931, 0184 §2.
+- A stopped task is tried once more; then it stops and asks the Project Manager one question: 0184's note of 2026-12-23.
+- Restart it sends a ticket back at once to where it was; only its tasks wait for the turn: 0184 §2, move 22223.
+- Asking for a role goes to the CIO as a ticket: 0180's note (6).
+- A resolved ticket closes when the requester confirms, or after 3 days; it opens again if the same problem is reported: 0184 §2.
+- A withdrawn task leaves both numbers; an answered question counts as done: move 22183 (8).
+- The title is given at intake, or else is the Subject's first sentence cut at a word; the pencil changes it with a reason, and the Subject stays as the record: move 22186 (4).
+- A reply the check holds back is edited, then sent; there is no way past the check: move 22274.
+- Only the ticket page goes without the command strip: move 22186 (6). Times show their zone: R27.
+
+**Who can see a ticket** (move 22279, Tier IV)
+- Code sets it; nobody types it. A ticket that involves a member is restricted; every other ticket is open to staff. Details says which in one line.
+- By itself it can only narrow. Widening is a recorded change with a reason and Undo, made by the Project Manager (`x-ticket`).
+- A restricted ticket shows in full to the roles holding its tasks, its owner, the Project Manager, the Founder and the role named for its category. Other staff see its number, status and owner, and one sentence (`x-private`, `list-filter`).
+- For those other staff the same holds in search results, Linked tickets, likely duplicates, the tickets behind each count, and Now and Next above the list: the number stands in for the title.
+
+## Not drawn
+On press these say "Not drawn: opens in place like Reply": Find a ticket to link; the list's other pages; the page of a ticket this mockup only lists (Open ticket); the second example ticket (Review and answer, Answer the next one).
+
+Kept from live, and where each opens:
+- Merge a duplicate, with its Undo, and add one task to several tickets: in Linked tickets, under Find a ticket to link, on the tickets ticked there.
+- "They replied to us": on a ticket waiting for a reply, as "They replied another way" (`x-reply-sent`).
+- The change to "Finished when": beside its heading. Withdraw a task, and mark one done with its proof: in the task's own fold.
+- The admin's search, shortcuts and module menu are the live ones, drawn closed; the live bar's row of quick icons is left out.
+
+## Each role's Musts (`review-notes-v1.md`)
+| Role | Must | What was done |
+|---|---|---|
+| UI/UX | 1 | The badge is beside the title at 1280 and the number at 390, with its words |
+| UI/UX | 2 | Rows are 66 px for the Project Manager, the number on two lines; `check.mjs` counts at least 9. For other staff the late step's line is longer, so those rows are 84 px |
+| UI/UX | 3 | `t6-leave` |
+| UI/UX | 4 | `list-needs-me`, `list-needs-me-none`, and the rule above |
+| Cognitive load | 1, 3 | On Decide, the question, what isn't finished, both choices and the undo line are on the phone's first screen |
+| Cognitive load | 2 | `t5-review` in the ruled order, the playbooks in one closed fold |
+| Cognitive load | 4 | One line: the ticket's days late, and when Jason was asked |
+| Editorial | 1 | "What was asked" is the stored text; the summary is labelled "In short" |
+| Editorial | 2 | `t4-late` says no task is left, and what to do |
+| Editorial | 3 | The thread always shows starts, stops and escalations |
+| Editorial | 4 | "Late step: no question is open." |
+| Editorial | 5 | "What changes if you approve", in the CEO's words |
+| Content editor | 1 | "1218-00001" on the phone; sentences name tickets by title |
+| Content editor | 2 | "Late step", as ruled |
+| Content editor | 3 | An empty Change box can't be sent, and says why |
+| Content editor | 4, 5 | The approval's words, and F7's, as given |
+| Staff views | 1, 2 | Every view is drawn; Changed since yesterday shows the last event and time |
+| Staff views | 3 | "Late step", with "You restart it" for the Project Manager |
+| Staff views | 4 | `t7-answer-chosen`, `t7-answer-other`, `t7-answered`; "No recommendation was given." |
+| Founder's view | 1 | Step names run full width on the phone, with who and how long beneath |
+| Founder's view | 2, 3 | Both choices clear the bar; what isn't finished is above them, linked to Review |
+| Release & QA | 1, 2 | `t5-fail-unknown` offers only Look now, then send again; `t5-sending` |
+| Release & QA | 3, 4 | `action-*`; `t6-changed-by-other`, `t6-save-conflict` |
+| Release & QA | 5 | "Rare states" above |
+| Privacy | 1 | Reply and Record are drawn written, with their buttons working |
+| Privacy | 2 | Reply sent, reply not sent, and note kept are drawn |
+| Privacy | 3 | Each reply and note on the thread says who saw it |
+| Privacy | 4 | `x-private`, and its row in `list-filter` |
+| Privacy | 5 | Drafts follow the limits above, with "Throw it away" beside them |
+
+`adr-review.md`, 1 to 16: all done in the states each names; 17 is ruled by moves 22268 and 22274.
 
 ## The check
-`node design/mockups/2487/check.mjs` (it uses `tools/page-audit/design-rules.mjs` for contrast and emoji). Its last run:
+`node design/mockups/2487/check.mjs` compares this table, the page and `shots/`, presses every live control, and uses `tools/page-audit/design-rules.mjs` for contrast and emoji. Its last run:
 
 ```
-43 states at 1280 and 390 (86 pages), each as opened and with every fold open (1842 folds)
+71 states at 1280 and 390 (142 pages), each as opened and with every fold open (2870 folds)
+ok   states: 0
+ok   shots: 0
 ok   sideways scroll: 0
 ok   text under 12px: 0
 ok   contrast: 0
 ok   targets under 30px: 0
 ok   emoji: 0
 ok   text cut mid-word: 0
+ok   text on text: 0
 ok   bar covering content: 0
+ok   first screen: 0
 ok   keyboard: 0
+ok   Esc: 0
 ok   greyed without a reason: 0
+ok   dead buttons: 0
 ok   outside requests: 0
 ok   script errors: 0
-Not counted: 0 targets under 30px in the admin frame, which this ticket doesn't change
-All pass, 7.4 s
+Not counted: 0 targets under 30px in the admin frame, which this ticket doesn't change; 396 links to pages that aren't drawn
+Says it is not drawn: Open ticket; ›; 2; 3; 4; 5; 6; Review and answer; Find a ticket to link; Answer the next one
+All pass, 78.5 s
 ```
 
-It was also run on a copy with faults put in (a wide panel, small text, weak contrast, small buttons, an emoji, split words, no space for the bar, no skip link, an outside script) and it reported each one.
+`--self` puts one fault at a time into a copy of the page. Its last lines:
+
+```
+ok   script errors: t6-running 1280: planted
+ok   shots: ticket-t6-running-1280.png: the shot isn't what the page draws now (74 pixels off): run --shots
+Every planted fault is reported
+```
+
+`shots.py` keeps the shots to 256 colours each, and compares them with what the page draws now. `manifest.json` holds each file's SHA-256, and the mockup's move on the ticket carries its own, so what was reviewed is what is here.

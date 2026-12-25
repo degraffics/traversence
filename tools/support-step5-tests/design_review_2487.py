@@ -32,7 +32,7 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def reviewed_files():
     """Every file a reviewer judges, by its path from the ticket's folder."""
     shots = sorted(f for f in os.listdir(os.path.join(DIR, 'shots')) if f.endswith('.png'))
-    return ['support-queue-2487.html', 'README.md', 'check.mjs'] + ['shots/' + f for f in shots]
+    return ['support-queue-2487.html', 'README.md', 'check.mjs', 'shots.py'] + ['shots/' + f for f in shots]
 
 
 def read(f):
