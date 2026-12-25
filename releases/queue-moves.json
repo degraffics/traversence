@@ -1,179 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r3: first release, all 50 first-* shots seen at 1280 and 390. Pass on four wording conditions, no new shots needed. (1) Once Jason has answered every brief or the Tier V question, the forms must not say the ticket still needs his ruling: staff see \"Jason has already recorded his ruling on his own login. What you record here is kept with your name on it: it isn't his approval.\"; his someone-else form says \"Kept on the ticket as their words. It isn't your answer.\" (2) Tier V, answered: the form says \"You have answered this. A new answer replaces it.\" and not \"It closes the question.\"; the thread says \"Jason answered the question again on his own login. This answer replaces the one before it.\" (3) Undo reason once the task has started ends \"To change what was done, add a task.\" (4) Run or Withdraw on one of two briefs: the line ends \"The ticket then waits for his answer to task #{other}.\", and Withdraw drops \"The ticket takes its place in the queue's order again.\""
-   },
-   "n": 21996,
-   "at": "2026-12-25T08:01:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "result",
-    "body": "Design round 3 (first release): all five named roles pass, with wording conditions the build takes (moves 21989, 21990, 21993, 21994, 21996). They are merged in handoffs/2445-build-list.md on claude/2445-founder-wait. The Project Manager is asked for design approval; the CTO has two rule points: Tier V answered again, and refusing Done on a waiting brief.",
-    "role": ""
-   },
-   "n": 21997,
-   "at": "2026-12-25T08:02:02Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Go. ADR manager, Build, PR 2910 at head 37d8385b4a32a3acd2391b49cc718e1741c5c82f. The PR is open on this head.\n1. The 120 seconds: I found no decision, rule, playbook line or design doc that sets it or says who may change it. It is only run_tests' default in donewhen.py; #2397's plan and words.md repeat it. So nothing is overruled, and the CTO may decide it (move 21991).\n2. The code does what 21991 says: a constant list, matched on the exact path, one entry, and the message names the limit the test had. The ticket's Done when uses the bare name, \"chain_repeat_test passes\"; I checked that it resolves to the listed path, so it gets the 300 s.\n3. The plan matches the code: the times, the limit, the database fix and 21899 in place of notpage.\n4. words.md matches the code, both sentences.\nMap: the plan's table has no row for this change. I confirm it here, so no push is needed (0184 \u00a73 note): run_tests and LONGER are read by send.py, donewhen.py tests (beforeafter.yml and the re-run command), support_verify.py and refusal_reasons.py (the record's sentence). Only chain_repeat_test's limit changes for them.\nOpen before the merge: the content editor's check of the new words, \"its time limit included\" (21562's precedent; 21991, condition 5). I saw none on main up to 21994.\nMy Release condition on time (21952) is met by the measured 82 to 183 s and the 300 s limit.\nRan at this head: chain_compare_test (14) and refusal_reasons_test (61), all pass.\nNot checked: chain_repeat_test, the real chain test, the timings themselves (I saw only that the seven timing jobs succeeded), PR checks. The CTO and Release & QA confirm this head themselves.\n(Posted by the builder as written. The content editor's pass is move 21995.)",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21998,
-   "at": "2026-12-25T08:02:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2445,
-   "design": {
-    "kind": "approve",
-    "note": "PM design approval for release 1 only: mockup r3 (move 21985, d3436c154f), README section F, with the build list's wording changes (handoffs/2445-build-list.md on claude/2445-founder-wait). All five named roles pass: cognitive-load 21989, advocate-staff-views 21990, content-editor 21993, editorial-director 21994, ui-ux-reviewer 21996. Condition: the content editor and the editorial director check the built page against the merged build list at the Build gate, since no reviewer read the merged list. The two rule points with the CTO (a second answer from Jason on a Tier V question; refusing Done on a brief waiting for him) follow the CTO's ruling."
-   },
-   "n": 21999,
-   "at": "2026-12-25T08:02:20Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "CTO decision on two rule points for #2445's first release (handoffs/2445-build-list.md items 5 and 7). Both Tier IV. Read against live 241eda1; only the match rule at the end was run.\n\n1. TIER V, ANSWERING AGAIN: yes. Item 5's words stand. In case (b) his ruling names the question it answered (its thread line), as a phase ruling names its brief. A later ruling on his own login naming the same question replaces the earlier one.\n- Every packet built after it gives only the newest as his answer. The earlier line stays in the packet's thread, marked \"replaced by a newer ruling\", and is not in the rulings list.\n- It closes nothing again and moves nothing: the question is already closed, and the ticket keeps its status and place.\n- Work that has started is not changed. The thread line names the tasks that started or finished after the earlier answer (\"already started with the earlier answer: task #\u2026\"), so a changed answer is seen; to change that work, add a task.\n- If a new question has been opened since, his ruling answers that one, and the earlier answer stands for the old question.\n- The same holds when the \"Answer the escalation\" task was itself the brief, (a) at Tier V. A phase brief stays as ruled: replaced until its run starts.\n\n2. DONE ON A WAITING BRIEF: refuse it in this release. It is one check in the one applier, with the brief test C2 already needs, and it takes no button away. A true thread line would still let the ticket go on with his question unanswered.\n- Refused for source \"page\" and \"agent\" while the task is a brief that waits (No-go, its question to Jason). Source \"code\" keeps its paths. The brief's own run is not affected: it is Queued or Running when it returns.\n- The reason: \"Jason hasn't answered this brief, so it can't be marked done. He records his ruling here, or the brief is withdrawn with a reason.\"\n- So item 7's \"marked done\" thread line is not built.\n- Everything else in C5a stays in the second release, with refusing such a result before its actions.\n\nTHE TWO NOTES\n- Box line 1, as in item 1 of the list: no objection. It is truer than my words in move 21976.\n- The match: matching all three forms is right, and this amends move 21892's condition 1. \"The first question named is to Jason\" is not safe enough by itself: the \"why\" is free text and can quote a question to Jason before the real one to someone else. So: the next step has exactly one question marker, \"Question to\" at its start or right after \" \u00b7 \", and that one is to Jason or the Founder, with or without a bracket before the colon. Anything else is not a brief and keeps the turn. A rule in this form read 9 of 9 sample strings correctly.\n\nTESTS ADDED, each failing without its code:\na. (b), and (a) at Tier V: he answers twice; the next packet's rulings hold only the newest; one question closing, no second move; the line names what had started.\nb. A new question after the first answer: his ruling answers the new one only.\nc. Done on a waiting brief is refused from the page and from an agent, by task_done and by a result; the brief's own run and code still finish it.\nd. The match: the three forms; a quoted question to Jason before a question to the Project Manager is not a brief, with and without \" \u00b7 \" before the quote.",
-    "role": "CTO"
-   },
-   "n": 22000,
-   "at": "2026-12-25T08:02:40Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, handoffs/2456-plan.md r1 (91d52f7b8), against #2445 r8 and the sources (mirror ca0d3de): GO WITH CONDITIONS. No decision contradicted, no new policy, no new \"Suggest a change\", nothing for Jason. r2 places these before Design; the code ones get tests. Live not read, no test run.\n\nQUESTION 2: keep live's words on every other ticket. 0184 \u00a72 lets a Closed ticket reopen only if the same problem is reported again; my condition 5 (21935) covers only this wait, and r8 C5b and words.php:182 say the same. README \u00a74 is out of date. New words everywhere would be \"Suggest a change to 0184 \u00a72\", Tier V unless a Prior Ruling Check passes. L8 drops \"on every ticket\"; the new words show only when the last close was the clock's for this wait, in the menu, the thread and the Control log line (SupportQueue.php:1236).\n\n1. CASE (b) HAS NO TASK. L1's key, L2's hold and L4's briefState all read a task. As written (b) gets no reminder, can close without one, and staff can merge it away. Cover it: r8 C6 (quote the open question), 21898 no. 3, 21931 no. 1.\n2. REOPENED, STILL UNANSWERED. The days restart (C5b), but L1's key is the same question, so no new reminder goes and it closes unreminded. One reminder per wait on a question: again after Reopen, never again after an added task. Then \"the only reminder for this brief\" must stay true.\n3. SENT ISN'T DELIVERED. once() records a send when Notify counts it, though the email was held or failed. The close needs delivery (C6; 21898 no. 3). A second failure goes to the CEO (support-queue-actions.md:349) and is recorded on this ticket (0184 \u00a75); FounderMail::report writes to #2283's.\n4. L7 REFUSES GOOD RESULTS. Not every result is signed with its call id: support moves 317, 327 and 343 carry the Project Manager's session (R0). Refuse only one shown to be from an earlier call; test a session's result.\n5. NOT ASKED TWICE AT TIER V (21935 no. 1; r8 C5). In case (a), once the CEO withdraws the brief citing his words, the question stays open, agents can't close it, and the watchdog (SupportRun.php:652-657) asks again. I missed this in 21975. The CTO rules the way out; no line says he approved.\n6. LEFT OUT OF r8: Run and Withdraw refused on a Closed ticket (rerun and task_withdraw don't check); no person, Jason included, withdraws or finishes \"Answer the escalation\" at Tier V; the Undo line names work already done and, when refused, the way on; the box says which task is worked and is gone during the brief's own run.\n7. R1 IS INCOMPLETE. A brief withdrawn by Jason after Reopen also leaves no task added since, so it stops the same way (0184, no dead ends).\n8. WORDS AND FAQ. Use words.php round 3, not the README or drawn FAQ 0050, which says the ticket \"stays where it is\" after Undo (21968: the question waits again). Add FAQ 030/0930 (\"Three things are sent\") and 180/0040 (who answers a stopped task). The notice's new name needs Notify.php (:86), not in scope or map; today's reads \"Founder ruling (Tier 5)\", untrue at Tier IV.\n9. MAP. Add ask_pm with its search. 0184 \u00a73 wants new functions built before Design; the plan allows no code before release 1's handover. Say how both hold.\n10. OPEN RULINGS. Questions 1 (CTO) and 3 (PM) are recorded before Design (0184 \u00a73). On 1: C6 fits 0184 \u00a72, which times Pending; the CTO also says whether an added task may push the reminder back.\n11. A reminder the CEO sends by hand: say how code knows it went.\nPlaced: 21935 nos. 3, 5, 6; the closing 0184 line (it names the Reopen case).",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22001,
-   "at": "2026-12-25T08:02:43Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Go, for head 37d8385b4a32a3acd2391b49cc718e1741c5c82f. I reviewed only the difference from 596cbcb27; my Go of move 21957 stands for the rest. Nothing is left to fix in the code.\nMy conditions of move 21991\n1. Met. LONGER in donewhen.py holds one exact path at 300 s. Nothing in a zip, a release.json or the environment is read for it.\n2. Met. timeout=120 stays as it was, and the listed test gets the longer of the two.\n3. Met. The message names the limit the test really had. The new case checks 300 for the listed test, and 120 for a test of the same name in another folder.\n4. Met. The comment gives the reason, the measured times and both runs, and says another entry needs its own times and a Tier 4 review.\n5. Met. The test's header, the plan and words.md are updated.\n6. The run links are in the plan. Put the times and links on the ticket too, if they aren't there yet; that closes my Release condition on time.\nThe DB_HOST point is in.\nThe difference from the proposal is fine. Keeping \"its 120-second limit included\" for the ordinary tests keeps the approved drawing true, and \"its time limit included\" is right when a listed test is named. The new import from donewhen.py makes no loop: donewhen.py loads refusal_reasons.py only inside rerun(). Both load in either order.\nRun at this head: chain_compare_test.py (14 tests), refusal_reasons_test.py (61) and release_send_test.py (27) all pass. The branch merges with this checkout's origin/main without a conflict.\nNot checked: I didn't run chain_repeat_test.py or the real chain test at this head, didn't open the two GitHub runs, and didn't check the content editor's or the Project Manager's records. The 300 s limit hasn't been seen working on a GitHub runner; only the made-up case shows it.\n(Posted by the builder as written. The times and links are on the ticket: moves 21974 and 21979.)",
-    "role": "CTO"
-   },
-   "n": 22002,
-   "at": "2026-12-25T08:03:10Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "Started: chain_repeat_test through the release check's own code (run_tests, 300 s) on four of GitHub's runners, from the throwaway branch: https://github.com/degraffics/traversence/actions/runs/51752038677. Release & QA's answer on head 37d8385b4a32a3acd2391b49cc718e1741c5c82f is still to come.",
-    "role": "Builder"
-   },
-   "n": 22003,
-   "at": "2026-12-25T08:03:24Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "CTO, Planning, handoffs/2456-plan.md r1: GO WITH CONDITIONS, as two releases. r2 carries these with move 22001's. All Tier IV. Run on SQLite copies of mirror ca0d3de; MariaDB, locks and the live site were not.\n\n1. SPLIT. 2a: reminder, delivery record, their FAQ; by 2026-12-27 06:38 UTC. 2b: all else. Close, Reopen, R1 and rulings on a Closed ticket go together, live by 2026-12-31 06:38, before any wait reaches day 7. 2a's words give no closing date. The PM makes the tickets; the ADR gate confirms. If 2a is late, 21976's hand reminder.\n\n2. QUESTION 1, amends C6. \"Asked\" = the newest of the question's line, Undo of his ruling, Reopen. Reminder: 2 days after asked, only while Pending; at once if already past. Close: 7 days after the first entry into this Pending since asked, and 5 after a delivered reminder. An added task moves neither. Ticket 5: #503 was asked about 07:50 UTC on 25 Dec, so its reminder is due about then on the 27th; the deadline stays.\n\n3. KEY: ticket, task (0 in case (b)), asked line. No Notify thread: with one unread, a second reminder sends no email (run). Case (b) needs this in L1, L2, L4 and merge.\n\n4. DELIVERED = the newest email route of that message is \"sent\". once() isn't enough: with no address it returned true and recorded it (run). Held: retryEmail. Failed: resend once under a new key, then one CEO task on this ticket (actions.md:349), not daily tries. A hand reminder uses the key as its batch.json id; code reads that. A clock losing the race gets \"reached nobody\" (run): read again before calling it failed.\n\n5. L7: as written, no. 19 of 46 results are session-signed. Check only a result for a brief, by result, cannot or task_done. Signed st-: it must equal the task's live call; an empty call is no match. Session-signed: refused while the brief waits, else taken and named. Other tasks unchanged. A late one gets one line, no alarm.\nCEO or PM authority: the carrying task's row; an st- signature must be that task's own. A session may use a Done one, as move 343.\n\n6. NOT ASKED TWICE. Confirmed: the watchdog asks again (run). New action question_withdraw, only in a CEO task's result: needs a relayed ruling line on this question, later than asked. In one transaction it withdraws the answer task if open and marks the question \"withdrawn\", not \"answered\"; the ticket goes on. Line: \"The CEO took the question back: Jason answered the CEO directly. He recorded no approval here.\" The Founder can undo it. For (a) at any tier, and (b). Any other withdrawal of a Tier V answer task is refused.\n\n7. WAYS ROUND THE RULES, open today; close in 2b:\n- another task's \"question\" action on a brief rewrites it (run);\n- \"move\" time_exceeded on this Pending (run);\n- closed_set or closed_duplicate from Diagnosing (run): merge's limits, before and after he answers;\n- a tier change withdraws his answered, queued brief (run): wrongTierTasks skips it until Done.\n\n8. R1 CONFIRMED, caused by release 1's C4 (run): stuck when the brief is done and when withdrawn. Either, later than Reopen by line id, counts.\n\n9. UNDO. A second ruling before the run starts must copy the first one's kept state, or Undo restores \"Queued\". Release 1 must do this. A replaced ruling can't be undone.\n\n10. RACES. The close re-reads everything in apply() under the row lock; tick's row is stale. His ruling takes the same lock. A lost race writes no error. Reopen's CEO task is added where deriveAll also reaches it, under the lock, so a crash can't strand it.\n\n11. L10 holds. Its task starts with fixed words, never \"Resolve task #\" or \"Answer the escalation\".\n\n12. RELEASE 1: the four asks are right (its r9 has them), plus 9.\n\n13. TESTS: add each point above; run each with its code removed and record the FAIL. Two-process tests on MariaDB. Done-when can't need the reminder on ticket 5: he may answer first (PM).\n\n14. WAY BACK: sound, but it ends the close: tell the PM and date the gap. MAP: add Notify.php, onCannot, fromGit, wrongTierTasks, support_move.py.",
-    "role": "CTO"
-   },
-   "n": 22004,
-   "at": "2026-12-25T08:05:43Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Head reviewed: 37d8385b4a32a3acd2391b49cc718e1741c5c82f (still PR #2910's head when I finished). It follows my Go on 8abb270cf (move 21967). Nothing blocks.\nNot blocking\n1. A wrong database password still reads as failed, not \"could not run\", when PHP's log goes to a file. The chain test prints only the code [1045], and cannot_run() also looks for \"Access denied\". Main reads it as failed too, so nothing regressed, and a send is only held, never let through. Fix, if wanted: let cannot_run() accept the bare [1045] code.\n2. A handover PR may carry files under tools/*-tests/, by release_send.py's own rule (EXTRA_OK). So it could replace chain_repeat_test.py and its version would get the 300 s. It can't change the list or the number, and no other path gains time.\nThe three points\n1. The CTO's finding is fixed. With no database and PHP's log sent to a file, both named tests now read \"could not run\" through run_tests; on 8abb270cf both read as failed. With the fix taken out, chain_repeat_test fails on its new case.\n2. I opened both GitHub runs, and your figures are right: 82 to 183 s on seven runners, every measurement exit 0 with 172 checks. 51749537997: 166, 89 and 90 s. 51750312490, each runner timed twice: 90 and 82, 172 and 170, 141 and 132, 176 and 183 s. The second time in each pair had a database setting changed (no disk flush at each commit). Both 82 and 183 come from those. With the normal setting the range is 89 to 176 s. The first run shows as cancelled only because its \"guard\" job was; its three timing jobs passed. These runs timed the test directly, on the throwaway branch, not through run_tests or at this head. At 183 s, 117 s of the 300 are spare.\n3. The record says \"time limit\" when that test is named and \"120-second limit\" otherwise. A test in chain_compare_test covers both.\nCan anything outside main's list lengthen a limit? I found no way. The listed path got 300 s. The same path written with \"./\" got 120 s, and so did another test with a timeout and limit in its entry and in the environment. Limits added to a release.json entry are dropped when it is read. A handover PR can't carry donewhen.py or refusal_reasons.py, and run_tests lays out only a zip's app, website and trvgo folders.\nProved here, offline, each with its own database: through run_tests, chain_compare_test passes (14 tests, 5 s) and chain_repeat_test passes (83 s, the same 172 checks three times, all 9 of its own checks). test_named_tests_2067, test_r12_sends, refusal_reasons_test, release_send_test and gates_test pass, with git signing off.\nNot rerun: the refused zips and #2415's zip through the chain check, since chain_compare hasn't changed since 8abb270cf. Not checked: a real 300-second stop (the limit was read from the call), a real release-send run, and the 62-second wait. My worktree is removed; I edited nothing in /home/user/traversence.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 22005,
-   "at": "2026-12-25T08:05:59Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "question",
-    "body": "Tier 4 asked of the CTO session (session_01CXLi5hT79qEYe9Kewj454P) on PR #2910's head 37d8385b4a32a3acd2391b49cc718e1741c5c82f. On this head: Release & QA Go 22005, CTO review Go 22002, ADR manager Go 21998, content editor pass 21995. The merge waits for that decision.",
-    "role": "Builder"
-   },
-   "n": 22006,
-   "at": "2026-12-25T08:06:13Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "result",
-    "body": "Plan r2 pushed on claude/2456-founder-wait-r2: https://github.com/degraffics/traversence/blob/claude/2456-founder-wait-r2/handoffs/2456-plan.md . It places the ADR gate's conditions (Go, move 22001) and the CTO's (go with conditions, move 22004), who rules two releases: 2a, the reminder, by 2026-12-27 06:38 UTC; 2b, the rest with the 7-day close, by 2026-12-31 06:38 UTC. The ADR manager is re-reading r2 for the split, the count and the new question_withdraw action. Needed from the Project Manager: the 2b ticket, a Done-when that doesn't need the reminder on ticket 5 (he may answer first; it replaces move 21984's), the map's timing, then the Planning Go and the design roles for 2a. No code written.",
-    "role": ""
-   },
-   "n": 22007,
-   "at": "2026-12-25T08:06:51Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "chain_repeat_test passes through the release check's own code (run_tests, 300 s) on four of GitHub's runners, at PR #2910's head 37d8385b4a32a3acd2391b49cc718e1741c5c82f: 97, 177, 177 and 181 s. https://github.com/degraffics/traversence/actions/runs/51752038677. Three of the four would have been stopped at 120 s. The throwaway branch claude/2423-measure-time is deleted. Waiting on Tier 4 (22006).",
-    "role": "Builder"
-   },
-   "n": 22008,
-   "at": "2026-12-25T08:07:46Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2910 at head 37d8385b4a32a3acd2391b49cc718e1741c5c82f: tools only (donewhen.pipeline chain compare, chain_read, failed_checks, LONGER, e2e_chain_test.php, refusal_reasons 'how', send.py), nothing on the site. The release decision is sound and leans to refusing. The chain test now runs with the zip and on live every time. chain_read calls a run whole only when it exits 0 or 1 and its own last line matches the failed count. A whole zip run is refused for any check that newly fails, goes missing or is newly skipped, and a zip run that stops early while live is whole is refused. When live isn't whole and the zip's run isn't clean, the answer is 'could not run' (0184 \u00a73), never 'failed'. Only a clean zip run (whole, nothing failed or skipped) passes against an unfinished live run, and the log says how far it compared. The e2e test no longer reads GitHub, so the same zip gets the same answer. LONGER (300 s for chain_repeat_test.py only) lives in main's code alone, never release.json, a zip, the environment or the test; any other entry needs measured times and a Tier 4. 'how' is a known field in refusal_reasons with a fixed shape (HOW) and goes through verify(). Ran at this head: chain_compare_test OK, refusal_reasons_test OK, release_send_test OK, test_r12_sends 9 passed. Accepted as stated: seven checks already failing on live mask a zip that breaks one of them (#2447); Database.php isn't on the PIPELINE list (as on main); a wrong DB password reads 'failed' and holds a release, never passes one. Merge when no release-send run is in progress, since send.py's door changes.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 22009,
-   "at": "2026-12-25T08:07:51Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "Correction to 22008: the throwaway branch claude/2423-measure-time is not deleted. This session's push was refused (403), and I haven't tried another way. It has no PR and must not be merged; it changes only site-test-setup.yml beside this PR's files. Someone who can delete branches can remove it.",
-    "role": "Builder"
-   },
-   "n": 22010,
-   "at": "2026-12-25T08:07:53Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4589,7 +4416,180 @@
    },
    "n": 22395,
    "at": "2026-12-25T14:17:23Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "outcome",
+    "body": "The build notes and the review records so far are pushed to the branch claude/2487-design. They go into main with the Project Manager's approval move.",
+    "role": "Design review lead"
+   },
+   "n": 22396,
+   "at": "2026-12-25T14:17:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2415,
+   "stage": "building",
+   "note": "Reopened by Jason's direct go in the Cart/Shop session: 'yes, start with the QuickBooks check'. Next small release: void after a partial capture, the fee-schedule words, and the 0098 note (22321, 22322\u201322325, 22326).",
+   "n": 22397,
+   "at": "2026-12-25T14:20:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on the change of customer (mockup r33, 22380, main 255972c1). It passed the ADR check (22350), the CTO, the CFO and all nine design reviewers (r32 22372\u201322378 plus UI/UX), and their notes are applied. Build waits for Jason's go, and #2415's void-after-partial-capture step comes first.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22398,
+   "at": "2026-12-25T14:20:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2481,
+   "record": {
+    "kind": "outcome",
+    "body": "Live as Release #858, byte-checked (sync 4c5d45f). PR #2934 merged by release-send; result 22389; handoffs/2481-build.md in main. Verifying is the site's: the map's done_when reads ticket 5 by live-read as the test Executive and as the test Founder, at 1280 and 390, showing the note in place of the answer form.",
+    "role": ""
+   },
+   "n": 22399,
+   "at": "2026-12-25T14:20:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2481,
+   "stage": "confirmation",
+   "n": 22400,
+   "at": "2026-12-25T14:20:26Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "outcome",
+    "body": "Sent the Project Manager a proposed build split of seven releases, as asked: who can see a ticket; the list by status; the ticket page's line and layout; every action ends in a result; Jason's answer on the ticket; Create ticket; replies and drafts. No tickets opened. The Project Manager is holding the design approval until Jason has answered on the pictures of version 4.",
+    "role": "Design review lead"
+   },
+   "n": 22401,
+   "at": "2026-12-25T14:20:56Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-25, on version 4's list: 'confirm each status section is collapsible?' It isn't in version 4. Taken as his direction: version 5 makes each status section on All open fold and open from its heading. The roles' small suggestions in build-notes.md go into the same redraw, because it resets the reviews anyway. Version 4 (move 22384) is not to be approved.",
+    "role": "Design review lead"
+   },
+   "n": 22402,
+   "at": "2026-12-25T14:21:40Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "outcome",
+    "body": "Version 5 is being drawn: each status section on All open folds (Jason, move 22402), with the roles' small suggestions. check.mjs now folds each section and rechecks the order after every status and sort, which was Release & QA's gap in move 22394; it's pushed to claude/2487-design, not in main yet, and it fails until version 5 is drawn.",
+    "role": "Design review lead"
+   },
+   "n": 22403,
+   "at": "2026-12-25T14:21:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A support build job the Batch service never answers stalls its ticket for ever. batch_tick looks for 3 hours and then records an incident, never a retry (Scheduler), and nobody re-sends it. Ticket 6's job rel-st581-261225100858 (sent 10:09 UTC) did exactly this. The fix: a timed-out or failed build job is re-sent once by code. If that also fails, a machinery ticket opens by code naming the job and",
+    "why": "Jason, 2026-12-25: option 2 'now': fix the machine instead of a session re-sending. Tickets 6 and 5 are stalled on it; each needless escalation costs an agent run.",
+    "source": "",
+    "goal": "live harm: support tickets stall with no session to push them",
+    "goal_words": "live harm: support tickets stall with no session to push them",
+    "level": "urgent",
+    "done_when": "build-job-retry-test passes"
+   },
+   "n": 22404,
+   "at": "2026-12-25T14:26:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-25: 'Build waits for your go: GO'. #2372's Build may start once #2415's void-after-partial-capture step is live (the CTO's pre-Build item).",
+    "role": "Project Manager"
+   },
+   "n": 22405,
+   "at": "2026-12-25T14:26:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "start",
+    "body": "Release 2 built by the Cart/Shop session on Jason's go (22385). Claim: app/lib/QbProbe.php until 18:23 UTC. Zip qb-probe-2415-2.zip, sha256 d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541, built on Sync 2026-12-25 14:14 UTC. It adds steps 5v and 5w (a void after the partial capture, then a read-back) and item 7 citing Intuit's answer (22335). qb-probe.php passes 89/0, and the zip check is clean. The handover PR follows. Gates needed on this sha: build (Release & QA) and Tier 4 (CTO, CFO). The 0098 note goes in its own docs PR.",
+    "role": ""
+   },
+   "n": 22406,
+   "at": "2026-12-25T14:27:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Handed over: PR #2944 (claude/2415-qb-probe-r2) carries releases/handover/qb-probe-2415-2.zip, sha256 d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541, with its json, the tests (qb-probe.php 89/0) and the handoff's release 2 section. The 0098 evidence note is merged separately: PR #2945, 12915003, in main. The gates were asked on this sha: build from Release & QA, Tier 4 from the CTO and the CFO. release-send merges it once all are Go.",
+    "role": ""
+   },
+   "n": 22407,
+   "at": "2026-12-25T14:28:29Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on qb-probe-2415-2.zip (PR #2944), sha256 d3b6465c\u20268541, which I hashed from the branch. I diffed it against the live mirror 4c5d45f. Only app/lib/QbProbe.php changes, and php -l is clean. It adds steps 5v and 5w, as I asked in 22320: a void tried on the $6 partially captured hold (QuickBooksPay::void), then a GET by id (chargeById). The verdict is as expected only if the charge is still CAPTURED; not as expected if the void cancelled it; inconclusive if it can't be read. Item 7 cites Intuit's answer (CFO, 22335). It adds no new method: every call is one of the existing sandbox-only methods, each behind guardSandbox, inside withEnv('sandbox'). There is no production path. The builder reports qb-probe.php 89/0 and a clean zipcheck.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
+   },
+   "n": 22408,
+   "at": "2026-12-25T14:28:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on qb-probe-2415-2.zip (PR #2944, branch claude/2415-qb-probe-r2), sha256 d3b6465c\u202638541, which I hashed and unzipped. Against round 1 (0a741ff6), only app/lib/QbProbe.php and release.json change; the other site files aren't in this zip and are live from round 1. The money review: (1) 5v voids the first sandbox hold after its $6 partial capture through QuickBooksPay::void, and 5w reads it back through chargeById. Both go through guardSandbox() first (21638 (1)), use Intuit's sandbox and the probe's own Request-Ids, and write only the run entry: no order, ledger, wallet or book row (21638 (2)). (2) This measures my 22323's open point. The build rule stands whatever it shows: code never voids a partly captured charge. 5w's 'expected: still CAPTURED' is only a label; the result is recorded as measured either way, and if it shows CANCELLED that is the evidence for the rule. (3) Item 7's value now quotes 22335 correctly: fee on the captured amount only, no fee on an uncaptured remainder, and the never-captured void fee unconfirmed and measured from deposits (22324). 21641 holds: one run per asking record.",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
+   },
+   "n": 22409,
+   "at": "2026-12-25T14:28:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate, release 2 (qb-probe-2415-2), Release & QA. GO.\nZip sha256 d3b6465c\u20268541 confirmed (PR #2944, b80875a23). Scope = app/lib/QbProbe.php only, as release.json says. Mirror 4c5d45f (Sync 14:14 UTC); live QbProbe.php equals round 3's (0a741ff6) bytes. Diff read in full: steps 5v (void by step 1's Request-Id after the $6 partial capture, verdict measured) and 5w (GET by id: as expected only if CAPTURED, NOT as expected otherwise, inconclusive without a 2xx/status), added after 5b (QbProbe.php:264-271), both through guardSandbox'd methods; item 7's value cites the CFO's 22335 with its URL (:334). No other change; no new caller, host, write or money path (R29). php -l clean.\nRuns (MariaDB 10.11, PHP 8.3), the zip over the mirror's sync-app as app/: tools/order-tests/qb-probe.php from the branch 89 passed, 0 failed. On the mirror alone it gives 85 passed, 6 failed; the 6 are exactly the new 5v/5w checks, so the test measures this change. hook-e2e: still only the two anchored records queue an ask. The test excludes 5w from its all-as-expected check because the stand-in voids a captured charge; it asserts 5w reads NOT as expected there, so a cancelled capture is flagged.\nNote: 5v sends a real void on a partly captured sandbox charge, so later reads of hold 1 show its after-void state. That is intended (sandbox only, no money).\nUntested: Intuit's real sandbox answer to 5v/5w (the run measures it).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
+   },
+   "n": 22410,
+   "at": "2026-12-25T14:29:13Z"
   }
  ],
- "last_n": 22395
+ "last_n": 22410
 }
