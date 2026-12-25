@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T03:05:53.506Z",
+ "at": "2026-12-25T03:28:04.820Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10636,7 +10636,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 25, accounted for 1 (received 25, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14333,9 +14333,55 @@
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
+   "build_brief": "handoffs/2426-plan.md: the pause file stays the switch; whose turn it is lives in site_release_settings (support_turn), advanced by code in the queue's own badge order (0184 §1) at the Resolved/Closed event, the clock catching up",
+   "done_when": "/admin/dashboard/support/3 shows 'It is this ticket's turn'; /admin/dashboard/support/2 shows 'Its turn is over'; tools/support-step5-tests/queue_turn.php passes",
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2426 review --role adr-manager --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2426 review --role advocate-member --verdict pass|changes"
+    }
+   ],
+   "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "In progress",
+   "late": false
+  },
+  {
+   "id": 2427,
+   "at_utc": "2026-12-25T03:18:09Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The support tickets' tier is never corrected by code: tickets 00002-00008 (TRV-20261218-…) show Tier V from the old time rule, though 0184 §2 says time never makes a ticket Tier V. The re-tiering planned on TRV-20261219-00001 (support moves 132, 149, 165)",
+   "what": "The support tickets' tier is never corrected by code: tickets 00002-00008 (TRV-20261218-…) show Tier V from the old time rule, though 0184 §2 says time never makes a ticket Tier V. The re-tiering planned on TRV-20261219-00001 (support moves 132, 149, 165) has no code",
+   "was": "task",
+   "why": "Found by #2426's reviewers. Under one ticket at a time (Jason, 2026-12-25), TRV-20261218-00003 gets the turn next while Escalated at Tier V from the clock. Nothing below Tier V can act on a Tier V ticket, so the queue would stall on a wrong tier. A wrong tier also sends a ticket to Jason that shouldn't reach him (R20).",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 03:18 UTC · Create new ticket, draft #66",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
    "build_brief": "",
-   "done_when": "When the allowed ticket is Resolved or Closed, the next open ticket in queue order is allowed within one clock tick, and both threads say so; a test runs two tickets through; the queue's order rule is cited from 0184; the allow list starts at TRV-20261218-00003 on release",
-   "session": "",
+   "done_when": "Code sets each open ticket's tier from its real condition (0184 §2), never from time passing, with a thread line naming who set it and why; tickets 00002-00008 read their correct tier on live; a test shows a clock escalation never raises the tier",
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -14348,7 +14394,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   }
  ],
@@ -14923,10 +14969,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14715,
+   "agent": 14716,
    "escalation": 144,
-   "substitution": 1111,
-   "person": 3928,
+   "substitution": 1115,
+   "person": 3942,
    "governance": 125
   },
   "agent_share": 0.921,
@@ -15037,17 +15083,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 37,
+    "agent": 38,
     "escalation": 0,
-    "substitution": 67,
-    "person": 17,
+    "substitution": 71,
+    "person": 31,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 146,
+    "agent": 147,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15145,8 +15191,8 @@
     "role": "Project Manager",
     "agent": 10470,
     "escalation": 121,
-    "substitution": 769,
-    "person": 1353,
+    "substitution": 773,
+    "person": 1367,
     "governance": 57
    },
    {
@@ -16330,7 +16376,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 18,
+    "agent": 19,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16386,8 +16432,8 @@
     "role": "Project Manager",
     "agent": 13,
     "escalation": 0,
-    "substitution": 30,
-    "person": 7,
+    "substitution": 34,
+    "person": 21,
     "governance": 0
    },
    {
@@ -16401,6 +16447,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T03:17:26Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T03:16:48Z",
+    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T03:16:45Z",
+    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T03:11:52Z",
+    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2392,
     "at_utc": "2026-12-25T03:01:29Z",
@@ -16547,45 +16621,17 @@
     "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:06:07Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "files",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:02:52Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:02:09Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T02:01:38Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 231,
+  "planning": 232,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 104,
   "stuck": 46,
-  "done": 147
+  "done": 146
  }
 }
