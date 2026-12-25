@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
-    "kind": "result",
-    "body": "Test fix for the CTO's 21666 on https://github.com/degraffics/traversence/pull/2899 (commit 3c21c3559): tools/order-tests/qb-probe.php's hook section creates site_release_settings (CREATE TABLE IF NOT EXISTS) before clearing the waiting asks. Run from a clean database (qbprobe_test dropped first), on the build tree and on the live mirror with the zip laid over it: 87 passed, 0 failed both. The zip is unchanged: sha256 fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1 (the test isn't in it).",
-    "role": ""
-   },
-   "n": 21668,
-   "at": "2026-12-25T02:41:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
     "kind": "decision",
     "body": "Gate build: Go. Build gate round 2, Release & QA. GO.\nZip sha256 fbc4bd23\u20263bf1 confirmed (commit cbf612aee); 8 files = release.json scope; mirror still 5fead11. Each file diffed vs sync-app and vs round 1: Dispatcher and Operations unchanged; Scheduler, service-defs and qb_probe_tick reworded (+ stuck read in tick:16); QueueDispatch, QuickBooksPay, QbProbe changed and read.\nRuns (MariaDB 10.11, PHP 8.3): qb-probe.php as shipped 87 passed, 0 failed (it ran unpatched here; line 220's table already exists from line 178's inserts, so the CTO's N1 didn't reproduce); base can't start (no QbProbe). My hook-e2e through QueueDispatch::record: a decision quoting the words mid-sentence, an answer, another service's words, a start record and a word-boundary miss all queue nothing; an anchored question (to #2372) and an anchored decision each queue one ask. Same before/after: r38_kinds 8/0, hourly_spread 9/0, founder_mail_tick 15/0, notify_release 15/0, scheduler_call 9/0, work_orders_tick 15/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, corrections_db all passed, release-watch 51/54 (both), queue-dispatch dispatch.php 26/25 (both), context-guide 9/0. php -l clean on all 8 (no 8.1+ syntax). service-defs --check: lists match. Whole-tree grep: QbProbe is still the only caller.\nFixes confirmed: M1 QueueDispatch.php:477 (question/decision, anchored prefix) + QbProbe.php:81 asks() (full words, \\b) used at :111. M2 :242 step 3 inconclusive unless 2a captured and a business 4xx (not 404/405); :251 4c only a status neither AUTHORIZED nor CAPTURED; :257 5a only the same id; 2b, voids and reads measured. S1 QuickBooksPay.php:951 refuses one-row layout, a row other than 2, or env production. S2 QbProbe.php:73-75 GET_LOCK around the ask list; :156 run key claimed before the ask is removed. S3 :302 stuck() past 600 s (Routine kill timer 300 s), posted once plus a system ticket. S4 :335 error redacted, tok* tokens too. S5 early stop on a failed token/card on file/hold; every c-hold opened is voided (:287). Test: recursive caller scan (qb-probe.php:209). Cards: QuickBooksPay.php:928 both numbers, :964 refuses any other, only last four recorded.\nEarlier conditions all still hold (guardSandbox, probe-only, no api.intuit.com, once per ask, JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/CLASS_OF, keys, no .env write, R29, R11).\nMinor, not blocking: an early stop at 4a/a3/b2 leaves an earlier sandbox hold open (lapses; no money); if the final UPDATE of a run entry fails, stuck() later reports a finished run as cut off; saveCard over payCallRaw is a follow-up.\nUntested: Intuit's real sandbox; the cards, capture and void paths against Intuit's docs (the run measures them, and its verdicts are now honest).",
     "role": "Release & QA Engineering Lead",
@@ -4594,7 +4583,19 @@
    },
    "n": 22067,
    "at": "2026-12-25T08:43:30Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r2: CHANGES (commit 8fe55d7644). Round 1: 1, 2, 3, 4, 7 and 8 met; 5 met differently (the paragraph is gone, move 22054: good); 6 met differently (names Jason, true for every reader: good). README 6.1's departures from the list are right. Five new must-changes, each with the state that breaks it:\n1. FAQ 0080, \"While that task is open the ticket works that task and waits on the CEO, whatever its tier; nobody else needs to do anything.\" State: another task or question is open, or the reader is Jason, who can still answer. The page's top already drops the sentence there (fr_top); the FAQ still says it always. Replace with: \"While that task is open the ticket works that task and waits on the CEO, whatever its tier. Jason can still answer on the ticket.\"\n2. fr_task, \"the site's reminder about {what} wasn't delivered\". State: the CEO's hand message was taken over, then held too long or failed twice: it wasn't the site's. Replace with: \"the reminder about {what} wasn't delivered\".\n3. fr_held with $second, \"was sent once more, by email only, and it is not delivered yet: its email is held\". State: a resend that meets a pause: retryEmail only writes a held route (move 22046, 1), so nothing was sent. Replace the opening with: \"The reminder to Jason about {what} was due to go once more, by email only, and it is not delivered yet: its email is held ({why}).\"\n4. fr_hand_expired, \"The site sends its own reminder about {what}.\" State: he answered, or the brief was withdrawn, before the message expired or before the site's own send: none goes. Replace with: \"If the question still waits for him, the site sends its own reminder about {what}.\"\n5. fr_skipped. State: asked again, and the message carries the earlier asking's id: the question does wait, its new asking has no reminder yet, and the id does match a question, so all three reasons are untrue. Change 'none' to: \"its id is not for any question waiting on this ticket now\", and use it for an earlier asking's id as well as a mistyped one (-told ids too).\nNot a must: plan r8 (move 22047, 3) puts the CEO's task back after an Undo, and refuses the Undo of code's own withdrawal once he answered; words.php has no line for either."
+   },
+   "n": 22068,
+   "at": "2026-12-25T08:43:49Z"
   }
  ],
- "last_n": 22067
+ "last_n": 22068
 }
