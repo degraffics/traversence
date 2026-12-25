@@ -5,17 +5,6 @@
    "id": 2397,
    "record": {
     "kind": "decision",
-    "body": "ADR ruling on the time in a refusal's Next (F2, move 21433; asked after design moves 21466, 21467). F2's suggested words, 'within the step's own time allowed', are withdrawn: they were mine, taken from the playbooks, and they give the reader no time. The rule behind F2 stands.\nTHE RULE. 0184 \u00a75, note of 2026-12-18: every No-go, 'couldn't check' and time-exceeded result 'names its next step, with an owner and a time'.\n1. DOES A SEPARATE LINE SATISFY IT? Yes, when it gives a real figure from the right source. The rule doesn't ask for the time to be in the Next sentence. The source is not 0184 \u00a72's Resolving row (move 21468 suggests it), because this exact case has its own entry.\n- Next owned by the builder: SET. The action catalogue (claude-docs/support-queue-actions.md, Send, 'The code check at the door refuses the package'): owner 'the builder who sent it', time 'Within the Build limit; two refusals in the stage escalate (0183 \u00a77)'. Build limit: 15 min / 30 min / 2 h / 8 h, for Critical / Urgent / Due / Routine. 0184 \u00a78 names the catalogue as part of the authority. The Issue playbook's 10/25/120/300 belongs to one drafted step, not to this case.\n- Next owned by the Tier 4 executive (a removal that needs its Prior Ruling Check): SET, as a higher tier acting. 0184 \u00a72: 'Escalated | The higher tier acts (back to where it was) | 30 min / 2 h / 1 day / 1 day'. 0183's note of 2026-12-12, table 3, has the same figures. If that ticket is not treated as Escalated, it is open.\n- Next owned by the Project Manager (which release goes first; a ticket to reopen): OPEN. No source gives the PM a figure after a refused handover. The nearest is the catalogue's Plan entry for a clash with another ticket's claim: the PM chooses, time 'The holder's own times'. That covers the wait for the holder, not the PM's choice. WHO DECIDES: a 'Suggest a change to 0184 \u00a72 / the action catalogue', decided at Tier IV by the CTO, as move 21247 did for \u00a72's clock; the PM can propose the figure. I don't pick one.\nDO THESE APPLY TO WORK-QUEUE TICKETS? Yes. 0184 \u00a71 converts the Work queue into the support queue and calls building a change one kind of task; \u00a78 has queue.py tickets use the new fields and statuses until the queue page is built. 0183's tables 2 and 3 were written for the Work queue itself, with the same Build and Escalated figures. But a Work-queue ticket shows a stage, not one of 0184 \u00a72's nine statuses, and the migration map is still open (0184, Consequences). So code can't look up a status row for it; the two set figures above need none.\n2. CAN CODE READ THE PRIORITY? It can read a number, but not one to rely on. site-audit/results/build-requests.json on main carries 'priority' 1 to 4 for each listed ticket. #2397 and #2398 were opened as urgent (moves 21408, 21435) and #2396 too (21394), yet all three show 4. In the moves I hold, all 18 listed tickets opened with --type issue or idea show 4, whatever level they were given; I did not find the cause. So a single figure read from that field would be wrong for these. Until it is fixed, show all four, which needs no reading: 'Time allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).' For Tier 4: '30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).' That is also the line when the priority can't be read. One line per owner. The wrong priority is a separate fault: check for an open ticket, then ticket it.\nFor the PM's Next until the figure is decided: 'Time allowed: not set yet.' True, but it does not meet the rule, so the figure must be decided before the Build gate.\n3. DOES 'NO TIME IN THE RECORD' BREAK A RULING? Yes, the 0184 \u00a75 note above. It would need a 'Suggest a change to 0184 \u00a75'. That note carries out Jason's direction of 2026-12-18, so by 0180 \u00a73 a change that weakens it goes to Tier 5. I don't advise it: showing the four figures already answers the reviewers.\nNot a gate record: the adr Go (move 21441) stands.",
-    "role": "ADR manager"
-   },
-   "n": 21474,
-   "at": "2026-12-24T22:57:28Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
     "body": "Correction to move 21474, point 2: the count is 17 listed tickets opened with --type issue or idea, not 18. All 17 show priority 4: 11 were opened as urgent, 4 as due, 1 as critical and 1 as routine. The ruling is unchanged.",
     "role": "ADR manager"
    },
@@ -4638,7 +4627,18 @@
    ],
    "n": 21873,
    "at": "2026-12-25T07:01:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "start",
+    "body": "Planning written: handoffs/2445-plan.md (r1) and 2445-map.json on claude/2445-founder-wait. ADR manager and CTO reviews next, as separate subagents. Live read at 06:53 UTC: ticket 5 is Evaluating, one open task, #452, a question to Jason.",
+    "role": "Session"
+   },
+   "n": 21874,
+   "at": "2026-12-25T07:01:28Z"
   }
  ],
- "last_n": 21873
+ "last_n": 21874
 }
