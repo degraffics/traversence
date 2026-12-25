@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T11:38:32.456Z",
+ "at": "2026-12-25T11:40:21.459Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -17054,6 +17054,111 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2503,
+   "at_utc": "2026-12-25T11:38:34Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Keyboard focus can't get past the admin search at 1280 (js/admin-search.js line 96, the shared admin header).",
+   "what": "Keyboard focus can't get past the admin search at 1280 (js/admin-search.js line 96, the shared admin header).",
+   "was": "task",
+   "why": "Found by #2487's audit (A7). Keyboard users can't reach any admin page's content.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "admin-search-focus-test passes: Tab moves from the search to the page content at 1280",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2503 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2504,
+   "at_utc": "2026-12-25T11:38:45Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "queue.py line 159 cuts a ticket's what and why at 400 characters with no warning.",
+   "what": "queue.py line 159 cuts a ticket's what and why at 400 characters with no warning.",
+   "was": "task",
+   "why": "Found by #2487's audit (B10). The likely cause of requests arriving cut short, which drops people's words.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "queue-length-test passes: a 2,000-character what or why is kept whole, or refused with the reason",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2505,
+   "at_utc": "2026-12-25T11:38:50Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Tickets 1 and 11 carry a playbook's example ('the crawler assigns only Open hubs') as a failed task. Withdraw it with a data_reason, and find what turned the example into a task.",
+   "what": "Tickets 1 and 11 carry a playbook's example ('the crawler assigns only Open hubs') as a failed task. Withdraw it with a data_reason, and find what turned the example into a task.",
+   "was": "task",
+   "why": "Found by #2487's audit (B13). A false failed task misreports those tickets' state.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "tickets 1 and 11 show no task named 'the crawler assigns only Open hubs'; example-task-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 3,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -17631,9 +17736,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14931,
+   "agent": 14932,
    "escalation": 144,
-   "substitution": 1343,
+   "substitution": 1347,
    "person": 4077,
    "governance": 125
   },
@@ -17745,9 +17850,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 253,
+    "agent": 254,
     "escalation": 0,
-    "substitution": 299,
+    "substitution": 303,
     "person": 166,
     "governance": 0
    }
@@ -17755,7 +17860,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 230,
+    "agent": 231,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17821,7 +17926,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 141,
+    "substitution": 145,
     "person": 1459,
     "governance": 22
    },
@@ -19038,7 +19143,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 102,
+    "agent": 103,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19076,7 +19181,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 88,
+    "substitution": 92,
     "person": 42,
     "governance": 0
    },
@@ -19145,6 +19250,83 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T11:38:18Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:37:07Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:36:44Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T11:36:05Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T11:35:27Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T11:34:46Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2460,
+    "at_utc": "2026-12-25T11:34:43Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:39:51Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "files",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:39:12Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T11:39:10Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:38:32Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2456,
     "at_utc": "2026-12-25T11:38:18Z",
@@ -19291,40 +19473,12 @@
     "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T10:12:27Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T10:08:42Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T09:34:48Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "outcome",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T09:34:08Z",
-    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 299,
+  "planning": 302,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
