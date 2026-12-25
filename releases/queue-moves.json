@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review on the rebuilt zip: sha256 ae0d3aa8 verified; 5 files, real paths, no tests or one-offs, nothing Removed. Fresh live sync-app copy with the zip's app/ laid over: reply_step 55/55, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26 (first run showed 6 failures that did not recur in 3 reruns, incl. the same sequence; read as shared local DB state, not this change, which touches only reply words), reply_shots.php + reply_shots.mjs 16/16 at 390. Live mirror and wr untouched. Go.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
-   },
-   "n": 21382,
-   "at": "2026-12-24T22:02:48Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4640,7 +4626,15 @@
    },
    "n": 21781,
    "at": "2026-12-25T04:37:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "done_when": "a live-read of table support_tickets, read=rows, shows tier 1 on ids 3 and 8, tier 2 on id 4 and tier 4 on ids 5, 6 and 7; a live-read of table support_thread, read=rows, has for ticket ids 3 and 8 a line by the system saying 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes; /admin/dashboard/support/3 at 1280 and 390: the text of #st-tierv is exactly \"I\", not only containing it, and so on support/8; /admin/dashboard/support/4 at 1280 and 390: the text of #st-tierv is exactly \"II\"; /admin/dashboard/support/5 at 1280 and 390: the text of #st-tierv is exactly \"IV\", and so on support/6 and support/7",
+   "terms_why": "PM agrees ~04:40 UTC: folded thread lines are read from the tables",
+   "n": 21782,
+   "at": "2026-12-25T04:37:53Z"
   }
  ],
- "last_n": 21781
+ "last_n": 21782
 }
