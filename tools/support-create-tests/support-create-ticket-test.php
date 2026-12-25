@@ -137,6 +137,12 @@ $ok('(d): the new code\'s error lines carry no subject, request or member', !arr
 $tt = $I::fromStaff($pdo, $form($key('test')), ['test' => true] + $me);
 $ok('8: a test login makes a test ticket (is_test = 1), and the thread says so', (int) $tk($tt['id'])['is_test'] === 1 && str_contains($lines($tt['id'])[0]['body'], 'a test ticket'));
 $ok('8: a real login\'s ticket is not a test', (int) $tk($a['id'])['is_test'] === 0);
+// the privacy guard's item 9 (move 22519): the maker's view shows the subject as it was sent, never a later edit
+$pdo->exec("UPDATE support_tickets SET subject = 'Sample: renamed later by the Project Manager' WHERE id = " . $sx['id']);
+$ok('(9): the subject as sent is kept apart from the ticket\'s subject (made_subject), so a later edit never shows through', $tk($sx['id'])['made_subject'] === 'Sample: a stuck order' && $tk($sx['id'])['subject'] !== $tk($sx['id'])['made_subject']);
+$ok('(9): a resend of the same form changes neither', $I::fromStaff($pdo, $form($key('sens'), ['subject' => 'Sample: another subject']), $me)['created'] === false && $tk($sx['id'])['made_subject'] === 'Sample: a stuck order');
+// item 10: a staff form records no sender address (its sender is the staff login, made_by_uid); an outside address in its words restricts it (step 2)
+$ok('(10): a staff form keeps no sender address and no requester account', $tk($a['id'])['sender_uid'] === null && !preg_match('/@/', (string) $tk($a['id'])['sent_by']));
 $I::ensureStaff($pdo); $I::ensureStaff($pdo);
 $ok('8: is_test is added once, safe twice', (int) $pdo->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'is_test'")->fetchColumn() === 1);
 // the PM's condition 6 (14:55 UTC): on live a test ticket never takes the queue's turn, never starts an agent run, and its maker can close it

@@ -250,13 +250,19 @@ final class SupportIntake
         }
     }
 
-    /** #2530: support_tickets.is_test (R34: add-only, guarded by information_schema, safe twice; R11: needs no person). 1 = made by a test login (move 22301 (1)). */
+    /**
+     * #2530: support_tickets.is_test (1 = made by a test login, move 22301 (1)) and made_subject (the subject as its maker sent it, so the maker's view
+     * never shows a later edit: the privacy guard's item 9, move 22519). R34: add-only, each guarded by information_schema, safe twice; R11: needs no person.
+     */
     public static function ensureStaff(PDO $pdo): void
     {
-        $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'is_test'"); $q->execute();
-        if ((int) $q->fetchColumn() > 0) { self::$hasTest = true; return; }
-        try { $pdo->exec('ALTER TABLE support_tickets ADD COLUMN is_test TINYINT NOT NULL DEFAULT 0'); self::$hasTest = true; }
-        catch (PDOException $x) { if (!in_array((int) ($x->errorInfo[1] ?? 0), [1060], true)) throw $x; }   // another request added it first
+        foreach (['is_test' => 'TINYINT NOT NULL DEFAULT 0', 'made_subject' => 'VARCHAR(255) NULL'] as $col => $def) {
+            $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = ?"); $q->execute([$col]);
+            if ((int) $q->fetchColumn() > 0) continue;
+            try { $pdo->exec('ALTER TABLE support_tickets ADD COLUMN ' . $col . ' ' . $def); }
+            catch (PDOException $x) { if (!in_array((int) ($x->errorInfo[1] ?? 0), [1060], true)) throw $x; }   // another request added it first
+        }
+        self::$hasTest = true;
     }
 
     private static ?bool $hasTest = null;
@@ -377,7 +383,8 @@ final class SupportIntake
             '_code' => ['made_by_uid' => $uid, 'about_uid' => $member > 0 ? $member : null, 'about_member' => in_array($about, ['member', 'member_unknown'], true), 'sensitive' => $held, 'is_test' => !empty($me['test']) ? 1 : 0, 'flags' => $flags]];   // is_test only names it on the first line; the column is set below
         self::ensureStaff($pdo);
         $r = self::receive('staff', $payload, $pdo, $name, $tz);
-        if ($r['created'] && !empty($me['test'])) $pdo->prepare('UPDATE support_tickets SET is_test = 1 WHERE id = ?')->execute([(int) $r['id']]);   // a test login makes a test ticket (move 22301 (1)); set before this request ends, while its first task still waits (capacity_wait)
+        // the subject as sent (item 9) and a test login's test ticket (move 22301 (1)): set before this request ends, while its first task still waits (capacity_wait)
+        if ($r['created']) $pdo->prepare('UPDATE support_tickets SET made_subject = ?, is_test = ? WHERE id = ?')->execute([$subject, !empty($me['test']) ? 1 : 0, (int) $r['id']]);
         require_once __DIR__ . '/SupportRun.php';
         return $r + ['link' => SupportRun::ticketLink((int) $r['id'])];
     }
