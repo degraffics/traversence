@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt handover zip support-follow-2380.zip (PR #2881, commit 7cdef9ed), sha256 e28d5e13\u2026a477cf, which I verified from the branch. I unzipped both zips and compared them: the only difference from 6e2c4ce9 (my Go, move 21290) is app/ui/faq/180-work-queue/0040-support-task-states.md. release.json and the seven code files are byte-identical. The new FAQ text matches the code: a 24-hour activity window (WAIT_HOURS, stage_at or a session record); an immediate wake on done, withdraw or undo through GaugeTasks' close paths; other closes picked up by the watchdog. One wording check for the FAQ's owner, not blocking: 'within five minutes' should match the watchdog's clock cadence in Scheduler::JOBS. Go, as in 21290.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "e28d5e137e7d068467423026f591a7b453196274f75d40b1d34a3b4032a477cf"
-   },
-   "n": 21304,
-   "at": "2026-12-24T19:54:19Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2380,
    "record": {
@@ -4695,7 +4681,18 @@
    },
    "n": 21703,
    "at": "2026-12-25T03:17:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2426,
+   "design": {
+    "kind": "name",
+    "role": "ui-ux-reviewer",
+    "note": "Named by the PM: the new thread lines, the 'only ticket #N runs' wording and the FAQ entry are words people see (Jason: anything people see, FAQ wording included, passes the design gate)."
+   },
+   "n": 21704,
+   "at": "2026-12-25T03:17:09Z"
   }
  ],
- "last_n": 21703
+ "last_n": 21704
 }
