@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "end",
-    "body": "Builder done; at Verifying with Release & QA, run from the CTO session. Live: Release #851 (PR #2904, sync 065b93c, byte-checked). In main: the 0184 \u00a72 note (PR #2905) and the hand-off with What the system learned (handoffs/2427-build.md, PR #2906). Claims returned, nothing unpushed. Cost is get_session's figure just before this record, the builder and its reviewers together. Context at the end is about 313,000 tokens by this session's own log (peak 367,000), after a compaction: over R6's 200,000 mark and the brief's limit, and no hand-off was made at it. Not tested: a real database deadlock; nobody has pressed the tier line's Undo on live.",
-    "role": "Session",
-    "context_k": 313,
-    "cost_usd": 39.8
-   },
-   "n": 21804,
-   "at": "2026-12-25T05:29:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "record": {
@@ -4616,7 +4603,18 @@
    },
    "n": 22203,
    "at": "2026-12-25T11:36:20Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check, the 0184 note for 2a (origin/claude/2456-note, 34d7707bde): NO-GO as written; go once the four replacements below are placed word for word (no second check needed). Tier IV; nothing for Jason. Read against 0184, support-queue-actions.md, the plan (r8) and the live mirror a453927. Nothing run.\n\nRIGHT: moves 22046, 22047, 22054, 22190, 22193 and 21918; Release #856 live 2026-12-25 11:30 UTC; items 2 and 3's first three sentences match the live code; no new rule.\n\n1. Header, last sentence. Item 6 of the #2445 note stands below Jason's ruling, so it reads as the newer text, and it still promises a close at 7 days and a question to him if that is late. Replace with: \"the reminder of a wait on Jason is live. It replaces \"This wait has no reminder\" in item 6 of the #2445 note above. Jason's ruling of 2026-12-25 (\u00a72's note of ~11:35 UTC above) replaces what item 6 says of a close: no close at 7 days is due from #2460, so none can be late, and nothing about it goes to him before day 7. The same ruling governs where `claude-docs/support-queue-actions.md` still gives a wait on him a close at 7 days (Plan, Escalate, Decision Brief) or says \"no reminder loops\".\"\n2. Item 1, last sentence: the time is Escalated's, and a policy hold is never retried. Replace with: \"A held one is tried again until Escalated's time allowed has passed (30 minutes Critical, 2 hours Urgent, 24 hours Due and Routine, by the priority a person or intake set), counted from when it was first held or failed. One that can never go (a stated policy hold, or no email) goes straight to item 3.\"\n3. Item 3, last sentence: after a Reopen he counts as asked again, so a new reminder starts and the task doesn't come back. Replace with: \"The site withdraws it when the question ends, and brings it back when what ended the question is undone (a brief's withdrawal, a merge) and the reminder is still undelivered.\"\n4. Items 4 and 5. Item 4, add at the end: \"One that expired was never sent and doesn't count.\" Item 5, replace with: \"*Still to build.* This release sends one reminder each time he is asked a question. Jason's ruling of 2026-12-25 (\u00a72's note of ~11:35 UTC above, on the Suggest in move 21918) adds weekly reminders after it and no close by time; #2460 builds it. Until then a wait on him has no further reminder unless he is asked again, and live code never closes it by time.\"\n\nFOR #2460, not this note: FAQ 180/0080 says \"A timed close for this wait is coming\" (untrue since the ruling); the email's \"This is the only reminder for this question\", the thread's \"The site sends no other reminder unless he is asked again\" and FAQ 030/0930's \"one reminder\" become untrue with the weekly ones; move 22013 and plan 2b still scope the 7-day close, and item 6's Reopen \"closed with no answer from him\" has no timed close to follow.",
+    "role": "ADR manager"
+   },
+   "n": 22204,
+   "at": "2026-12-25T11:36:40Z"
   }
  ],
- "last_n": 22203
+ "last_n": 22204
 }
