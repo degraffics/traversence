@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:billing",
-    "what": "Intuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe",
-    "why": "Jason, 2026-12-25: 'Shouldnt the plan/design/build run the sandbox check or have an agent run a sim for this?' (playbook principle 11). The check can't run from a session: no keys, the Intuit hosts are refused, and the realm token is encrypted on the server (move 21622). #2372's design depends on item 2. No real money moves (R29): testHere() and guardReal() first; staging only; nothing on live.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run",
-    "type": "issue",
-    "words": "Jason, 2026-12-25: 'Shouldnt the plan/design/build run the sandbox check or have an agent run a sim for this?' (playbook principle 11). The check can't run from a session: no keys, the Intuit hosts are refused, and the realm token is encrypted on the server (move 21622). #2372's design depends on item 2. No real money moves (R29): testHere() and guardReal() first; staging only; nothing on live.",
-    "refs": []
-   },
-   "n": 21624,
-   "at": "2026-12-25T01:44:37Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4604,7 +4587,24 @@
    },
    "n": 22023,
    "at": "2026-12-25T08:12:22Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "new": {
+    "gauge": "area:release",
+    "what": "A release that changes only app/lib/Database.php is sent without the end-to-end chain test, though every step of the chain uses that file",
+    "why": "Found by Release & QA's Build review of #2423 (move 21967). send.py and release_send.py run the chain test only when a zip carries a file on their PIPELINE list, and Database.php isn't on it. A zip that breaks it, with no listed file beside it, is never tried on the chain. The same before #2423. Beside it, small: with a wrong test-database password and PHP's log in a file, a named chain test reads",
+    "source": "#2423, queue moves 21967 and 22005",
+    "goal": "",
+    "level": "due",
+    "done_when": "release_send_test passes with a case where a zip carrying only Database.php runs the chain test",
+    "type": "issue",
+    "words": "Release gates: a zip that can break the whole chain is tried on the chain",
+    "refs": []
+   },
+   "n": 22024,
+   "at": "2026-12-25T08:16:28Z"
   }
  ],
- "last_n": 22023
+ "last_n": 22024
 }
