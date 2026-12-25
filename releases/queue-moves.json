@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "CTO: plan r5 (7a0dccee96) read against move 22036 and live ca0d3de. GO WITH CONDITIONS. All four rulings and every test I asked for are there and stated correctly. Five gaps are left, mostly in A4 and A5, and some come from my own ruling's wording. The plan places 1 to 6 before Build; I need not read it again if they go in as written.\n\n1. retryEmail, enough to build from: retryEmail(PDO $pdo, int $mid, bool $failedToo = false): string. False: exactly as today. True: a newest email route of \"failed\" is tried too, and\n- if email is paused then, it WRITES a \"held\" route with the reason and returns \"held\". Today's paused path writes nothing. I ran the simple version on a copy: paused, it returned \"held\" three times while the newest route stayed \"failed\"; once the pause lifted it resent on every clock run;\n- it sends nothing once the message has two \"failed\" email routes, and returns \"failed\". That is the count: one = the resend is due, two = the CEO's task.\nOnly FounderMail's one sending function passes true, after its own checks.\n\n2. A resend that is then held is a held email: retried, never a second resend. One allowance per reminder, counted from its first email route that wasn't \"sent\". A failure after the allowance still gets its one resend at once; if that is held, straight to the CEO's task. A policy hold, or a message with no email route, goes straight to the CEO's task with no resend (A4's \"failed at once\" could be read as \"sent once more\"). Once the CEO's task exists, nothing is retried.\n\n3. No message at all (no Founder login, or Notify threw before writing one): there is nothing to resend and no route to count, so r5 would try on every clock run for ever. The first send is tried once more on the next run, counted by the thread line's own data, then the CEO's task.\n\n4. The named lock. One name for both jobs, from the bare key (without \"message:\"), hashed: MySQL allows 64 characters. Wait 0. Not got: leave it for the next run, with no line, no failure, nothing stored as superseded or expired. No lock answer on live: don't send (onTask goes on without one; mail must not). Inside it, in order: read the question, read both the site's message and the hand one, send, write the thread line or the CEO's task, release in \"finally\". Never inside an open transaction: the second read would show the old answer. \"Is there a message\" is read from comms_messages, never from founder_mail_sent: a send that threw has a message and no record. The hand message's first send goes through the same function and checks.\n\n5. A hand message that is skipped says so on the ticket, once, with why (a reminder already went, or the question no longer waits, or its key matches no question); else a mistyped key vanishes silently. A \"-told\" message is skipped too when its question no longer waits. Two short lines for the designer.\n\n6. \"A CEO run already started changes nothing\" needs code. On live a \"done\" on a withdrawn task still applies the result's other actions, and a \"question\" on it is refused and raises an alarm. For this task, once withdrawn by code: no action applied, one plain line, no alarm, whatever the outcome.\n\nTidy with it: the draft's supportKey still has $try (\":2\"), its reminderState picks the best of several messages, and its words are the old ones; Build drops these, so the plan names supportKey(ticket, task, asked) and the one-message rule now. The files list lacks website/api/support.php (move 22043's scope has it). The map lacks comms_messages and comms_route (both written), and supportKey and reminderState under \"new\".\n\nMore tests, each failing without its code: a resend that meets a pause (held route, allowance, one email after); held, then failed, then one resend; two failures, then no more on later runs; no Founder login; a policy hold, no resend; the lock held elsewhere, then the next run; a hand message whose send threw; a mistyped key named on the ticket; a late \"-told\" skipped; a \"done\" with actions, a \"nogo\" and a \"question\" on the withdrawn task.",
-    "role": "CTO"
-   },
-   "n": 22046,
-   "at": "2026-12-25T08:30:56Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4617,7 +4606,18 @@
    },
    "n": 22445,
    "at": "2026-12-25T14:45:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2487,
+   "record": {
+    "kind": "result",
+    "body": "ADR manager's documentation update (move 22381), in main by PR #2948 (2526142). decisions/0184: dated notes of 2026-12-25 on \u00a71 (the list by status, folding, who can see a ticket, Create ticket), \u00a72 (Late step, Late by N days, Restart it) and \u00a78 (zero session moves, records in the site's database and events, drafts and held replies, and two points open: what happens on submission, and whether a returning ticket takes back the turn). claude-docs/support-queue-design.md: rewritten as 'a ticket from start to finish' in eight steps, every earlier section kept. Jason is quoted only in his own words; readings are marked with whose they are. Gap: the session manager's seven-step proposal for submission isn't on the record, so it's listed as open without its steps.",
+    "role": "adr-manager"
+   },
+   "n": 22446,
+   "at": "2026-12-25T14:46:00Z"
   }
  ],
- "last_n": 22445
+ "last_n": 22446
 }
