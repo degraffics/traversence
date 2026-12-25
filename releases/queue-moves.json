@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 (CTO, separate session) on the handover zip support-reply-step-2393.zip (claude/reply-step-2393), sha256 083a7df5\u202649e5, which I verified from the branch. I diffed it against the mirror at Sync 2026-12-24 20:47 UTC (1bb47ae). No-go on one must-fix, in the privacy territory (0180).\nMUST FIX: a reply sent outside (SupportQueue::reply to an account, replyEmail to an address) is drafted by replyText with each Done-when item's Verify evidence, up to 160 characters each. That evidence is what Verify by code or a reader saw on the live site, often an admin page read as the test Executive, so it can carry other people's names or records and internal file names. privacy() catches only emails, phones, tokens, /admin/, /api/ and held places, so a name or a record detail goes out to a member of the public. Fix: a reply sent to a requester never carries evidence text; it gives the item words (still checked by privacy()) or the count, and says the evidence is kept on the ticket. The thread record for nobody to write to (recordReply) keeps the full items and evidence. Add a test: evidence holding a person's name reaches the thread record, never the sent body.\nChecked and fine: the Tier IV rulings are built as ruled. goStillStands (21336) voids the standing Go on a done CHANGING_ACTIONS task (build, correct-data, change-setting, release, direct-upload, matching the playbook's action ids), any set_field since, any site_releases.live_at since it was sent, or an age past WAIT_HOURS; it fails closed. Rework goes through Resolving, which standingGo already checks. noRequester, contactEmail and recordReply (21337): decided by code from the ticket's fields, the record marked as a thread delivery (no_requester, delivered_by thread); an address with no account is emailed (replyEmail), never only recorded. Delivery: one send per Go, an address that failed is never written to again (the reminder too), a bounce escalates and its task is withdrawn into that one question, and a clock give-up asks ONE question. The playbook's Issue Reply input now matches the other categories. No money, nations or migration paths; no data_reason or drops.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5"
-   },
-   "n": 21377,
-   "at": "2026-12-24T21:59:22Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4641,7 +4627,18 @@
    },
    "n": 21776,
    "at": "2026-12-25T04:32:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The CTO session's Tier 4 must-fix is done: release.json has data_reason and high_risk, so release-send.yml requires Tier 4. New zip sha256 ad58360d4d2a5ea3f0a635fb5bccef15d459f852b571a0ac1e90014c0c61b16e (commit 45c9e85e3); both site files are byte for byte those of 585af102\u2026. Release & QA is gating the new hash; Tier 4 is asked. No PR is open.",
+    "role": "Session"
+   },
+   "n": 21777,
+   "at": "2026-12-25T04:32:36Z"
   }
  ],
- "last_n": 21776
+ "last_n": 21777
 }
