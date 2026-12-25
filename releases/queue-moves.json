@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "The CFO's concurrence on 43369 (moves 22322-22325) adds to #2415's next small release. (a) A void attempted after a partial capture, its raw code recorded (the CTO's 22321). (b) The read-back after a partial capture already exists: 43369's step 5b GET reads MT2801623436 as CAPTURED after the $6 capture, so it carries over and no new GET is needed. (c) Record the words of Intuit's fee schedule for item 7, the void fee. (d) The release's PR adds the 0098 evidence note, using the text in 22325. Design for #2372 is confirmed: one full-amount authorization, captured once, in full or for the rest, else voided; the amount is final before capture; never a void after a partial capture. Not built until Jason lifts the hold on new work.",
-    "role": ""
-   },
-   "n": 22329,
-   "at": "2026-12-25T13:39:07Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2481,
    "record": {
@@ -4715,7 +4704,18 @@
    },
    "n": 22728,
    "at": "2026-12-25T20:07:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "result",
+    "body": "r2 on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 2df54b24: #2541's must-fix from Release & QA (22726) fixed (the site-share read's path inside the evaled function, tested from its source alone); send_check reads both streams. Needed: Build and Tier 4 again on 2df54b24.",
+    "role": "builder"
+   },
+   "n": 22729,
+   "at": "2026-12-25T20:07:04Z"
   }
  ],
- "last_n": 22728
+ "last_n": 22729
 }
