@@ -1,61 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2392,
-   "stage": "confirmation",
-   "note": "PM: merged as PR #2901 (c8918dd56) after the CTO session's Tier 4 (21688). Verifying: Release & QA, run apart from the builder. It passes when the next PR's rules run is green on its quote checks with queue-moves.json trimmed, and a made-up quote is refused.",
-   "n": 21690,
-   "at": "2026-12-25T03:01:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "A rule that cites queue-moves.json by an absolute path gets past #2392's refusal of queue-moves.json as a rule's source",
-    "why": "Named by the CTO at Tier 4 (move 21688). Low risk, since that path fails as 'not here' on any other machine, but the refusal should be total.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "The rules check refuses queue-moves.json as a rule's source whatever the path form; a test with an absolute path is refused",
-    "type": "issue",
-    "words": "Named by the CTO at Tier 4 (move 21688). Low risk, since that path fails as 'not here' on any other machine, but the refusal should be total.",
-    "refs": []
-   },
-   "n": 21691,
-   "at": "2026-12-25T03:01:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "end",
-    "body": "Hand-off: handoffs/2392-handoff.md (What the system learned) in main via PR #2902 (https://github.com/degraffics/traversence/pull/2902). The fix is in main via PR #2901 (c8918dd56b0ac390eaccb2adc1b41fea9bb98e2f). Verifying is with Release & QA. No claims held. The cost is get_session's figure just before this hand-off was written.",
-    "role": "builder",
-    "context_k": 216,
-    "cost_usd": 7.55
-   },
-   "n": 21692,
-   "at": "2026-12-25T03:02:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "The support queue advances one ticket at a time by itself: when the ticket on the pause allow list (app/data/support-paused.json) reaches Resolved or Closed, the next open ticket in queue order becomes the allowed one, by code, with a thread line on both; a session never picks the next ticket or edits the allow list",
-    "why": "Jason, 2026-12-25: 'move forward one ticket at a time following how the process and success was achieved today while replacing session work with real site work and pushing machine fixes as needed to achieve success. We must have a fast, effective, and capable site with session support!' Today a session (the PM) chose the ticket, and changing the allow list needs a release. Ticket 2 resolved at 23:",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "When the allowed ticket is Resolved or Closed, the next open ticket in queue order is allowed within one clock tick, and both threads say so; a test runs two tickets through; the queue's order rule is cited from 0184; the allow list starts at TRV-20261218-00003 on release",
-    "type": "issue",
-    "words": "Jason, 2026-12-25: 'move forward one ticket at a time following how the process and success was achieved today while replacing session work with real site work and pushing machine fixes as needed to achieve success. We must have a fast, effective, and capable site with session support!' Today a session (the PM) chose the ticket, and changing the allow list needs a release. Ticket 2 resolved at 23:47 UTC on 2026-12-24 (with eight PM moves made by hand), so next in queue order is TRV-20261218-00003.",
-    "refs": []
-   },
-   "n": 21693,
-   "at": "2026-12-25T03:03:28Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "take": true,
@@ -4884,7 +4829,18 @@
    },
    "n": 22116,
    "at": "2026-12-25T09:01:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Built: releases/handover/signin-code-email-2464.zip on claude/signin-code-email, sha256 2565280930a303c57a76db094d36f7992cd42b9d5250ab319fde2122dde7339e, base ca0d3de. Mailer::sendCode and one FAQ sentence. Render test 21 of 21 through the release's own runner; zip check, map check and rules check pass. The CTO and Release & QA review next, then Tier 4 from the CTO session.",
+    "role": ""
+   },
+   "n": 22117,
+   "at": "2026-12-25T09:03:44Z"
   }
  ],
- "last_n": 22116
+ "last_n": 22117
 }
