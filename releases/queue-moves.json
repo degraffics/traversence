@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2464,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/notify-tests/signin_code_email.mjs\n\nIf only the test changed: the builder pushes it to PR #2920. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2920. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2920's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/signin-code-email-2464.zip --mirror \"<mirror folder>\" --test tools/notify-tests/signin_code_email.mjs\n\nRelease: signin-code-email-2464.zip, PR #2920\nReason code: named-test (exit 1)\nrelease-send 05b355aa1d19 84cd5ac58e",
-    "role": "release-send"
-   },
-   "n": 22130,
-   "at": "2026-12-25T09:16:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "result",
-    "body": "Why the release was refused (move 22130): the test's 'same at 1280' checks fail on release-send's machine, and the fault is in my claim, not only the test. 'Pixel for pixel the same at 1280' was true only with the font on this machine. Live's button height follows the reader's font: 42 px in Liberation Sans (Arial's twin, likely what that machine draws), 43 in others, 44 here. The new button is always 44, so there it is 1 to 2 px taller and what is under it moves down as much. Reproduced here with that font: 20 of 22. The email itself needs no change: 44 px can't be promised otherwise. release.json, the plan and the reviews (22114, 22121, 22125, 22126) carry the too-strong words. Next: words and test corrected, the Project Manager rules on 'unchanged at 1280', then new gates on the new zip.",
-    "role": ""
-   },
-   "n": 22131,
-   "at": "2026-12-25T09:17:51Z"
-  },
-  {
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4711,7 +4689,18 @@
    },
    "n": 22535,
    "at": "2026-12-25T15:14:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "files",
+    "body": "Release support-site-share-2534 built on mirror 04e0394: zip sha256 ca06c139d226f8b77796b1050768167ea8999072c05db86ba3b5533ec7ab59b3 (handoffs/2534-release/, claude/2534-site-share). The door's checks run locally pass (package, map, failure-is-a-ticket); test_site_share.php 24/0. Display deferred to r2 after #2526 and #2527 are live, as both builders asked. Release & QA and the CTO's Tier 4 are reviewing.",
+    "role": "Builder"
+   },
+   "n": 22536,
+   "at": "2026-12-25T15:17:53Z"
   }
  ],
- "last_n": 22534
+ "last_n": 22536
 }
