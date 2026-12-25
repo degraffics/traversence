@@ -5,18 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched: lists only own accounts with billing (0055); Brew House billing email and registrant change are fine; card labels only. Change: moving Sam's personal items (Garage sale GO Code with its content, samrivera-photos.com) into Brew House's cart shows them to everyone who handles Brew House's billing and makes them the business's records and orders. Say so on #switchacct before the move (e.g. 'Brew House's billing team will see these items and their orders'). Build: registrant change to Brew House is sent with the same WHOIS privacy setting; Undo moves the domain's registrant back before anything is registered."
-   },
-   "n": 22359,
-   "at": "2026-12-25T14:01:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "changes",
     "note": "r31 #switchacct/#switched: (1) 1280 #switchacct: Order summary still lists all 4 items at Sam's prices with a blank Total today, while the list left says 3 go to Brew House (+50 GB at $3.84 to Jan 9). Make the summary follow the chosen account: Brew House's 3 moving items at its prices, Personal Plus greyed 'stays in your cart'; the Sales tax label also wraps to 'Sales / tax'. (2) #switched 390: the Undo notice runs 5 lines above Customer and Billing; cut to 'Moved 3 items to Brew House's cart. Personal Plus stayed in yours.' with Undo. (3) #switchacct 390: one clear action (Check out as Brew House); keep it."
@@ -4734,7 +4722,21 @@
    },
    "n": 22758,
    "at": "2026-12-25T20:32:04Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. R3a-1 cart-lines-r3a1-2372, zip 87c86311\u2026f8b0: Go. sha verified; map_check Go; zipcheck clean (mirror Sync 20:29 UTC); php -l clean on all 6 PHP files; test_cart_lines 62/0. Deliberate faults, each caught: rowMine's holder check removed (3 FAIL), the gone-domain filter removed from CartPlans::pay (the run fails), the Undo cutoff removed (1 FAIL), no checked_at stamp on a null re-check (3 FAIL). The first pass on 5cf79e67 was No-go (the first three not caught); fixed in this zip with the CTO's 22752. Mock mode only, no live calls.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "87c86311359647e5fba0202d0465626ee52bd9e5190995ccee42654c63eff8b0"
+   },
+   "n": 22759,
+   "at": "2026-12-25T20:32:24Z"
   }
  ],
- "last_n": 22758
+ "last_n": 22759
 }
