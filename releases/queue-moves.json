@@ -5030,6 +5030,17 @@
    },
    "n": 22585,
    "at": "2026-12-25T15:55:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5k9Di97XKCgHKqDY9d)",
+   "id": 2372,
+   "record": {
+    "kind": "question",
+    "body": "R3a finding before any claim (live mirror, sync-storage/api/go-codes.php and app/lib/CartPlans.php): round 33's cart draws behaviour that has no backend and isn't in R1's or R2's scope. (1) Saved for later (#saved, Move to cart): no table or action. (2) Quantity -/+ on a pack: CartPlans::add only stacks; there's no set-quantity or decrease. (3) Remove with Undo (the 'Patio Wi-Fi removed. Undo' line): remove and plan_remove delete the row outright. (4) The price-change line in #issues ('went from $4.95 to $5.95'): cart_plans keeps no price at add. (5) The domain someone else registered ('not in your total. Find another'): no availability re-check on the cart read. (6) Billing's wallet picker (default, expired with Update, A new card) for the holder: only domains have cart_card; there's no wallet list for the whole order. (7) The GO Codes and the plan lines are two lists with two totals today; round 33 is one list, one subtotal. Without these, R3a would ship controls that don't work (R23, R26). Proposal: R3a-1, the cart's lines backend (one list, saved for later, set quantity, remove with Undo, price at add, a domain availability re-check, the holder's wallet list), with migrations (R34) and tests; built with R1, since R1's move API moves these same lines. R3a-2, the pages on it. The UI also waits for R1's order states (asked of session_01CXLi5gc5NqXuyhHwawr1of). Nothing is claimed yet.",
+    "role": "builder"
+   },
+   "n": 22586,
+   "at": "2026-12-25T15:56:51Z"
   }
  ],
  "last_n": 22559
