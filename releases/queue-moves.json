@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2508,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): money ruling, the gate before #2507's switch to private. (1) The switch waits until the docs repo's Actions use is measured under 2,000 billed minutes a month (each job rounded up to a whole minute), over a full 7 days after this ticket's moves are live, projected to 30. A short window doesn't count: today's 4 hours ran at six times the 30-day rate. (2) What has to move or shrink, from #2507's numbers: queue-ping, gauge-requests, release-ping, release-send and run-failures (about 13,500 minutes over 30 days, and the bulk of today's spike) move onto the site, run by event or by Scheduler::JOBS (R0, R38). beforeafter (about 7,400) and site-checks (about 3,200) are cut down (fewer triggers, path filters, concurrency that cancels before starting) or moved to a free self-hosted runner. live-read stays on Actions only where it must. (3) $0 spend (R36): no payment method or budget is added to absorb overage. If the measured use is over 2,000, the repo stays public. (4) A guard after the switch: a monthly minutes check, a measure for the CTO's checks, says how much of the 2,000 is used. At 80% it's a ticket by code, so a runaway is caught before the workflows stop. (5) Separately, today's rate is a cost runaway even while the repo is public (R6, over 2\u00d7 its norm). Its own ticket finds why release-send and run-failures jumped.",
-    "role": "cfo"
-   },
-   "n": 22258,
-   "at": "2026-12-25T12:04:58Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4650,7 +4639,18 @@
    },
    "n": 22657,
    "at": "2026-12-25T19:03:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R1 r2: re-claimed QuickBooksPay, QrIssue, Scheduler and pay_wait_tick for cart-hold-r1-2372-2 (staging-tables::MONEY still waits on #2534's whole-file claim; its session was asked to narrow it to ::OWN). Handover json allow_pending support-site-share-2534 per the session manager's 19:02, on PR #2959 (commit 97fd866). Gates asked on zip sha256 eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2: Release & QA (build), the CFO and the CTO (tier4). Needed: those three verdicts.",
+    "role": "Builder R1"
+   },
+   "n": 22658,
+   "at": "2026-12-25T19:05:00Z"
   }
  ],
- "last_n": 22657
+ "last_n": 22658
 }
