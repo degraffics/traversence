@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "outcome",
-    "body": "r2 live: release #846 (Delivery verify-stop-task-2377: live, byte-checked); live SupportQueue.php (Sync 18:34 UTC, e9109d1) is byte-identical to r2. Both site releases (#844, #846) and the repo change (PR #2869) are live and in main. Handoff in main: handoffs/2377-site-test-setup.md (PR #2877), with what the system learned. Claims returned. Open: ticket 2's own Verify by code, which starts at its next event or the clock's catch-up; watched.",
-    "role": "builder"
-   },
-   "n": 21191,
-   "at": "2026-12-24T18:37:27Z"
-  },
-  {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
@@ -4846,7 +4835,18 @@
    },
    "n": 21602,
    "at": "2026-12-25T00:37:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), decided for Jason's 21597 on the session manager's item (b), with the CTO's 21585 note changed from 'a ticket on the order' to a system path: a void that fails, or a hold in an unknown state. (1) Code looks up the hold by its Request-Id, then voids it, on a backoff polite to Intuit (R38): 1, 2, 5, 15 and 60 minutes, then hourly, until it has a definite answer. It never sends a new authorization or a capture meanwhile; the pay lock holds it. (2) An unknown state is never captured. Only a definite authorized-and-confirmed order is captured. (3) If Intuit never confirms a void, the uncaptured authorization lapses by itself at the issuer, which moves no money. This last resort replaces 20757 point 2's 'never left to expire' for this case only, per 21597. The order's history records each attempt and the end state, and the buyer's email says 'released; your bank may show it as pending for a few days'. (4) Reports count such holds (number and age) as a health measure for the CTO's checks. It's a measure, not a task.",
+    "role": "cfo"
+   },
+   "n": 21603,
+   "at": "2026-12-25T00:37:29Z"
   }
  ],
- "last_n": 21601
+ "last_n": 21603
 }
