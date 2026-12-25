@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "start",
-    "body": "Started: Planning. Reproduce sync_log on a real shallow clone, then the plan in handoffs/2398-stale-base-plan.md for the ADR manager and the CTO.",
-    "role": ""
-   },
-   "n": 21447,
-   "at": "2026-12-24T22:47:11Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2398,
    "goal": "Handovers are refused only when a later sync really changed one of their files, so a good release isn't stopped by an unrelated sync; it blocks every handover now, #2387 (ticket 2) included.",
@@ -4632,7 +4621,24 @@
    "note": "PM: live as Release #852 (06:29 UTC), synced (241eda1) and byte-checked. The first turn passed by code: ticket 2 reads 'Its turn is over (Resolved). Next: TRV-20261218-00005.' Verifying: Release & QA, as its own agent apart from the builder.",
    "n": 21846,
    "at": "2026-12-25T06:46:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A ticket whose only open step is a question to Jason (Tier V) keeps the queue's turn, so with Jason away the whole one-at-a-time queue stops: TRV-20261218-00005 holds the turn from 06:38 UTC waiting on his approval of the playbooks draft (support move 339)",
+    "why": "#2426 passes the turn on Resolved, Closed, merged or Pending only. Waiting on the Founder is a wait on a named person, like Pending \u00b7 Requester reply. Jason, 2026-12-25: he is away for a couple of days and approves nothing, and work must keep moving. A wait on one person must not stop every other ticket (R26: no dead ends).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "When a ticket's only open item is a Decision Brief to the Founder, code sets it Pending (waiting on the Founder, naming the brief), the turn passes to the next ticket, and his answer resumes it into the order; a test runs it; ticket 5 shows it on live",
+    "type": "issue",
+    "words": "#2426 passes the turn on Resolved, Closed, merged or Pending only. Waiting on the Founder is a wait on a named person, like Pending \u00b7 Requester reply. Jason, 2026-12-25: he is away for a couple of days and approves nothing, and work must keep moving. A wait on one person must not stop every other ticket (R26: no dead ends).",
+    "refs": []
+   },
+   "n": 21847,
+   "at": "2026-12-25T06:46:25Z"
   }
  ],
- "last_n": 21846
+ "last_n": 21847
 }
