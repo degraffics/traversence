@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:email",
-    "what": "The sign-in code email is wider than a phone: Mailer::sendCode (app/lib/Mailer.php:51) sets its card to width:480px;max-width:100%, which doesn't shrink, so at 390 it renders 504 wide (sideways scroll or cut off); only the button's words are pressable (20 px high)",
-    "why": "Found by #2456's builder, drawn in Chromium, not yet checked in a real mail program. Sign-in is every member's way in (R26: never a lock-out), and it's the template every email copies (0172's note). Suggested fix, measured on a draft: width:100%;max-width:480px (keep the width attribute), and the button's padding moved onto the link (44 px).",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "The sign-in code email renders 390 wide at 390 with a button at least 44 px high, and unchanged at 1280; a mail render test checks both",
-    "type": "issue",
-    "words": "Found by #2456's builder, drawn in Chromium, not yet checked in a real mail program. Sign-in is every member's way in (R26: never a lock-out), and it's the template every email copies (0172's note). Suggested fix, measured on a draft: width:100%;max-width:480px (keep the width attribute), and the button's padding moved onto the link (44 px).",
-    "refs": []
-   },
-   "n": 22061,
-   "at": "2026-12-25T08:39:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4632,7 +4615,18 @@
    },
    "n": 22460,
    "at": "2026-12-25T14:49:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2487,
+   "record": {
+    "kind": "result",
+    "body": "ADR manager: Jason's rulings of 2026-12-25 ~14:55 UTC written into 0184 \u00a78 (dated note) and claude-docs/support-queue-design.md, in main by PR #2950 (3463cc3): the seven submission steps in full as the rule ('Yes'; move 22451), with what's built and what isn't (release 6 #2530; move 22453); which tickets run at once ('Only the current work weve discussed should be allowed to go simultaneous.'; move 22452). They replace the two open items of PR #2948, text kept in git.",
+    "role": "adr-manager"
+   },
+   "n": 22461,
+   "at": "2026-12-25T14:50:11Z"
   }
  ],
- "last_n": 22460
+ "last_n": 22461
 }
