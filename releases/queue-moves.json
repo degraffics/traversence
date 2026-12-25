@@ -4676,6 +4676,19 @@
    },
    "n": 22090,
    "at": "2026-12-25T08:51:55Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Planning r1 (8163bdb702): go, with six conditions, all placed in the plan before Build. Nothing already set forbids the fix. It keeps 0172's note of 2026-11-27 (the branded template), and the parts of Jason's 2026-11-11 words that Mailer.php keeps. R17 and playbook section 3 back the 390 fit. No new behaviour beyond the ticket's (move 22061).\n1. TIER 4. The change touches the sign-in email: 0180 section 4, territory 5 (authentication). The plan doesn't say so. Name it, and get the Tier 4 review with its Prior Ruling Check recorded before live. That record must also answer move 22049's words 'Leave sendCode alone: sign-in isn't put at risk for this'. They were about #2456, but the plan leaves the reason out.\n2. FAQ WORDS. 'You can press anywhere on the button' is untrue in Outlook for Windows, where the plan itself says only the words are pressable. Say for example 'On a phone, the email fits the screen, and you can press anywhere on the button'. The Done when's words still match.\n3. PRINCIPLE 11. The assumption is stated honestly as not seen in a real mail program, and it says the sources were search summaries. But the principle asks for a simulation where there is no sandbox, run as its own agent, with the raw result recorded. Do that: draw the email in Chromium as Outlook for Windows is said to treat it (its frame shown, max-width and the link's padding ignored, the cell's mso padding used), and once with max-width ignored alone. Say that it tests our markup, not Outlook. Also say 'no free sandbox we can reach' unless 'there is none' is shown.\n4. THE MEASURE is not good enough: 'the first code email a person opens' has no owner, date, pass or fail, or record. Name a staff role to open one on Outlook for Windows and one on a phone, by a date, and record what they saw on #2464 (card 480 wide and not stretched; whole card on the phone; button works), with what happens if it fails. Not Jason by default (R0, R20): the Admin's test line names him, so make it what he would see, not a step the release waits on.\n5. DESIGN GATE. The email is something people see, so R7 needs the designer's mockup at 1280 and 390 and the named reviews before Build. The plan doesn't mention it.\n6. CITE: 0097 (the emailed code), 0180 section 4, R7, and signin-3f A12 (the 'Tap or click the code' line, kept). Give the 44 px its source: the ticket. I found no decision setting 44 px for email buttons.\nDONE WHEN holds. The queue's short form keeps the original through the test: 390 wide at 390, link at least 44 px high, same boxes, text and picture at 1280. Limit: the FAQ line on live proves the FAQ, not the email. Verifying should also draw live's synced Mailer.php with the same test.\nREAD: CLAUDE.md, the plan, map and test; Mailer.php and its callers in StaffLogin and TwoStep; FAQ 0590; 0172's note, 0180 section 4, parts of 0097; playbook principles 8 to 11; signin-3f by search; moves 22049, 22054, 22061 and 22082 to 22088. Other decisions by word search only.\nRUN: the test on the builder's draft, 18 of 18 pass; on live's file (ca0d3de), 8 of 18 pass, 10 fail as the plan says. Map check: Go.\nNOT RUN: any mail program, any real send, staging, the live site. The cited pages were blocked from here, so I did not confirm what they say about Outlook.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22091,
+   "at": "2026-12-25T08:52:04Z"
   }
  ],
  "last_n": 22090
