@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on releases/handover/donewhen-whole-2387.zip (handover PR #2888, claude/donewhen-handover-2387), sha256 809ac0b1\u2026e2c2, hashed from the branch. I diffed it against the live mirror a90cecf (Sync 2026-12-24 22:30 UTC). It carries #2380's, #2385's and #2393's code: SupportRun.php's only removed lines are the old 1000-, 2000- and 600-character cuts and the 20-item slice, and the rest is #2387's. As read in 21392, plus the changes since: a hand-run Verify result counts every Done-when line (doneWhenLines, not verifyItems' 20), so a held Done-when never resolves on part of it; the Undo check refuses json_encode false; the console counts code points. Done-when text is refused with its limit, never cut; Verify on an over-limit Done-when holds with one keyed question and one system ticket. No money, nations, privacy, migration or pipeline paths.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2"
-   },
-   "n": 21415,
-   "at": "2026-12-24T22:36:07Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4635,7 +4621,21 @@
    },
    "n": 21814,
    "at": "2026-12-25T05:54:43Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on support-queue-turn-2426.zip (PR #2907, head 27e94f13), sha256 dae24aaa\u2026c744, hashed from the branch. I compared it with e9951c7a (my No-go on the words, 21809): only release.json differs, and the five site files are byte-identical to the ones I found sound. data_reason now states everything that changes on live: the turn passes each time one ends; the ticket's re-read, which can add steps, reset its tier, withdraw tasks, change its status, send its Verify, and send the reply to the requester when every item is Go (a sent reply can't be called back); refused calls re-run at an engine release's Live; the start of ready tasks, including paid build jobs, within the existing limits, with no new spend (R36); TRV-20261218-00005 expected at Live; and the three ways back, which Release & QA tried. Noted, not blocking: an Escalated ticket keeps the turn while it waits and after its answer, so at a Tier V wait the whole paused queue waits with it. That follows 21699 and Jason's 'one ticket at a time'. If it holds the queue past its Escalated window, the PM's path is a release that edits support-paused.json. Release & QA's build Go on this sha is 21813.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744"
+   },
+   "n": 21815,
+   "at": "2026-12-25T05:55:24Z"
   }
  ],
- "last_n": 21814
+ "last_n": 21815
 }
