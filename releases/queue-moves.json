@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; territory 5, authentication) on releases/handover/signin-code-email-2464.zip (claude/signin-code-email at aedd06aa), sha256 2f2a0b6e\u20261371, which I hashed from the branch and diffed against the live mirror. Mailer.php changes markup only. With every style attribute and the Outlook conditional comments stripped from both copies, the only differences are two comments. The code, its escaping ($e), the link URL, the subject, the sending call and the sign-in flow are untouched. The changes: a max-width frame with an Outlook 480 fallback, the button's padding moved onto the link (a 44 px target), narrower side padding, and line-height and wrap rules. The FAQ change is one sentence. high_risk names territory 5 and no data_reason is needed. php -l is clean.\nPrior Ruling Check: 0180 \u00a74 territory 5 is consistent, because nothing that authenticates changes. On move 22049 ('Leave sendCode alone: sign-in isn't put at risk for this'): that ruling kept #2456 from touching sendCode when it had no need to. Here the fault is sendCode's own markup on a phone, and the diff shows sign-in carries no risk from it, so the ruling's purpose holds and isn't overridden. Accepted as stated: not seen in a real mail program until Jason's next code email (by 2027-01-08, 22097). The ordinary email at 1280 is pixel-identical to live. Release & QA is re-checking this sha.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "2f2a0b6ec5ca7d11f5f84718a94336f6b0eb385465d125018ad51c7657a61371"
-   },
-   "n": 22125,
-   "at": "2026-12-25T09:09:11Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4655,7 +4641,17 @@
    },
    "n": 22525,
    "at": "2026-12-25T15:08:49Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
+   "id": 2528,
+   "design": {
+    "kind": "approve",
+    "note": "approved on #2487, 22429"
+   },
+   "n": 22526,
+   "at": "2026-12-25T15:09:14Z"
   }
  ],
- "last_n": 22524
+ "last_n": 22526
 }
