@@ -419,7 +419,9 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0,
         while expect and not ok and re.search(r'(head|base) branch was modified', str(res.get('message', res)), re.I) \
                 and pushed_tip(branch, cwd, remote) == expect:
             if time.monotonic() >= until:
-                return unsettled(cur, 'stale-head')
+                if kinds is not None:
+                    kinds.append('stale-head')
+                return False, 'PR #%d: GitHub kept refusing the merge at the verified head %s, which its branch still holds, for %d seconds: not merged' % (n, expect[:12], SETTLE_S)
             pause(3)
             ok, res = gh.merge(n, expect)
         if ok and res.get('merged'):
@@ -433,9 +435,9 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0,
             return False, 'PR #%d was not merged: %s' % (n, why)
         if expect and pushed_tip(branch, cwd, remote) != expect:
             return False, 'PR #%d\'s head moved after it was verified: refused before a rebuild' % n
-        why = rebuild(branch, zipname, cwd, remote, lease=expect, pushed=mine)   # main moved between the check and the merge
-        if why:
-            return False, 'PR #%d does not merge with main: %s' % (n, why)
+        no = rebuild(branch, zipname, cwd, remote, lease=expect, pushed=mine)   # main moved between the check and the merge
+        if no:
+            return False, 'PR #%d does not merge with main: %s' % (n, no)
         if expect:
             expect = mine[-1]
             if on_push:

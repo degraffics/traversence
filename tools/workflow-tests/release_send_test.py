@@ -223,6 +223,21 @@ class Retry(Next):
         rs.main_moves = lambda cwd=None: own[1:]   # trimmed from the file, still in main's history
         self.assertFalse(self.sent())
 
+    def test_a_head_whose_retry_is_spent_waits_for_a_push_after_its_refusal_is_trimmed_too(self):
+        self.move('release-send retry %s %s: PR #7' % (self.zsha, 'c' * 40), 900)
+        self.refused(minutes=800)
+        rs.main_moves = lambda cwd=None: []; self.recorded.clear()   # the file trimmed of both; main's history has them
+        self.assertFalse(self.sent())
+        sh('git', 'commit', '--allow-empty', '-qm', 'a new push', cwd=self.c)
+        self.pr['head']['sha'] = sh('git', 'rev-parse', 'HEAD', cwd=self.c)
+        self.assertTrue(self.sent())
+
+    def test_a_killed_retry_leaves_its_head_to_the_trim_as_any_refusal(self):
+        self.refused(minutes=900); self.move('release-send retry %s %s: PR #7' % (self.zsha, self.head), 880)
+        self.assertFalse(self.sent())
+        rs.main_moves = lambda cwd=None: []; self.recorded.clear()
+        self.assertTrue(self.sent())
+
     def test_any_other_refusal_waits_for_a_push(self):
         for kw in ({'tag': False}, {'code': 'conflict'}, {'head': 'f' * 40}, {'minutes': 0}, {'session': 'Session (session_01AAAAAAAAAAAA)'}):
             self.own.clear(); self.recorded.clear(); self.refused(**kw)
@@ -398,7 +413,8 @@ class CmdLand(unittest.TestCase):
         self.assertIn('Next: tried once more by itself', self.recs[-1])
         rs.moves_history = lambda t, cwd=None: [{'id': 2379, 'session': rs.WORKFLOW, 'record': {'body': rs.RETRIED % self.zsha + 'x'}}]
         self.run_land(self.landing((False, 'lag'), rebuilt='e' * 40, kind='stale-head'))
-        self.assertIn('Question for the session manager', self.recs[-1]); self.assertNotIn('[passing', self.recs[-1])
+        self.assertIn('Question for the session manager', self.recs[-1]); self.assertIn('nothing else sends it again', self.recs[-1])
+        self.assertNotIn('6 hours', self.recs[-1]); self.assertTrue(self.recs[-1].endswith(rs.PASSED_BY % ('stale-head', 'e' * 40, self.zsha)))   # spent() finds it
 
     def test_a_marker_other_than_now_records_unreadable_and_never_claims_or_lands(self):
         open(os.path.join(self.dir, 'sent'), 'w').write('x')

@@ -189,6 +189,13 @@ class Land(unittest.TestCase):
     def test_a_merge_that_lags_past_the_wait_is_not_merged_and_says_so_by_code(self):
         gh, seen, kinds, ok, line = self.lagging(settle=0, merge_lag=10 ** 6)
         self.assertFalse(ok); self.assertEqual(kinds, ['stale-head']); self.assertEqual(set(gh.asked), {seen[0]}); self.assertFalse(gh.merged)
+        self.assertIn('kept refusing the merge', line)
+
+    def test_main_that_keeps_moving_is_coded_and_keeps_githubs_answer(self):
+        self.addCleanup(setattr, LagGH, 'merge', LagGH.merge)
+        LagGH.merge = lambda s, n, sha: (False, {'message': 'Pull Request is not mergeable'})
+        gh, seen, kinds, ok, line = self.lagging()
+        self.assertFalse(ok); self.assertEqual(kinds, ['main-moving']); self.assertIn('not mergeable', line)
 
     def test_conflict_on_another_delivery_record_keeps_mains(self):
         # the session's deliveries.py verify rewrote old.json; main's verify did too: main's copy is kept
