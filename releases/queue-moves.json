@@ -3,13 +3,6 @@
   {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
-   "done_when": "refusal_reasons_test passes: when send.py or the zip check refuses a handover, its ticket record states each reason (its code, its path where one file is the cause, and the other claim or failing test) without a file line; refusal_reasons_test passes: the replayed 2393 in-flight case's record names #2387's claim; refusal_reasons_test passes: a refusal with an unknown reason says reason not classified and opens a ticket for it",
-   "n": 21437,
-   "at": "2026-12-24T22:43:46Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
    "record": {
     "kind": "result",
     "body": "Plan r3 (4a52f166f) takes the ADR manager's six fixes (move 21433) and the CTO's N1, N2 (move 21434). The Done when now says 'when send.py or the zip check refuses' (F5): the PM confirms that wording with the Planning Go. Two tickets opened just before this record: the stale-base check refuses any handover after a later sync on a shallow mirror (I reproduced it with a file no sync touched; likely #2387's refusal, move 21431), and release-send leaves no record when its send job dies or its ticket left the list. Both reviewers re-read r3 next. No code is written.",
@@ -4627,7 +4620,18 @@
    "done_when": "chain_repeat_test passes (one broken zip run three times names the same checks and asks nothing outside; the cause is recorded in handoffs/2423-plan.md); chain_compare_test passes (a chain test that stops early is refused, #2405, and one that can't run is said as not run, never as a new failure)",
    "n": 21836,
    "at": "2026-12-25T06:35:01Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "start",
+    "body": "Planning: handoffs/2423-plan.md at 6f55e1683 on claude/chain-test-deterministic. Cause measured: with GitHub refused, the chain test fails 22 checks on live and 22 with #2415's zip; with GitHub answering, 7 and the same 7; served from a fixed copy with no network, 7 and the same 7. Also found: git settings that need the network, and two checks that depend on the date. #2405 (move 21563) is folded in; #2406 (move 21564) is not. The ADR manager and the CTO are reviewing it.",
+    "role": "Builder"
+   },
+   "n": 21837,
+   "at": "2026-12-25T06:35:08Z"
   }
  ],
- "last_n": 21836
+ "last_n": 21837
 }
