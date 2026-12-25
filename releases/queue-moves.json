@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go (round 2; replaces Go 21395 on the old sha). Zip sha256 verified; its 4 files equal new3; base3 equals Sync a90cecf. zipcheck.py --session from newest main (d8237588c): checked clean, no new failures. Tests base3 -> new3, one at a time: done_when_whole.php 2 PASS 2 FAIL then fatal (doneWhenProblem missing) -> 35/0 incl. the hand-run check (20 Go of 23 lines: 21-23 Unread of 23, not Resolved); done_when_whole.mjs 38/0 at 1280 and 390 (no maxlength, size line, refusal once, held note, no sideways scroll, no dialog); b1_actions 35/0, b2_verify 29/2, verify_by_code_paths 17/0, no_dead_ends 39/0, live_rederive 55/0, page 36/0, reply_step (#2393) 57/0: PASS/FAIL lines identical on both (b2_verify's 2 FAILs are the same on base3: the stand-in Database has no envPath, and the no-reply guard line). A first pass met another run on the shared tvt database (tables dropped, access denied); every test hit was rerun alone and is identical. Mutations: old 2,000 cut -> 15 FAIL; padding loop off -> 3 FAIL (short result Unread and not Resolved, hand-run); CTO fix reverted (verifyItems for doneWhenLines) -> 1 FAIL (hand-run). Way back: Undo restores the 9-item value whole; 8,005 chars, 21 items, a 1,001-char item and the 65,535-byte Undo pair are refused naming the limit, Done-when unchanged. PR #2888 (head aba757f) carries only handoffs/, releases/handover/donewhen-whole-2387.zip (sha 809ac0b1, same) and .json, done_when_whole.php/.mjs (same as tested); ready. Repo tools PR after Live is safe; run no live Verify of a Done-when over 2,000 characters (ticket 2's) until it is merged. Item 3's PM reset on live is a Verifying step.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2"
-   },
-   "n": 21417,
-   "at": "2026-12-24T22:37:31Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4635,7 +4621,18 @@
    },
    "n": 21816,
    "at": "2026-12-25T05:55:44Z"
+  },
+  {
+   "session": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Verifying read on live (Release & QA, run as its own subagent of the CTO's separate session; not the builder) for #2427, live as Release #851, mirror 065b93c. The mirror's SupportQueue.php and FAQ 0020 are byte-identical to the zip 949a1bef\u2026c0cf6. Every Done-when clause is Go.\n(1) tier_true.php: run by donewhen.run_tests on the mirror at 065b93c with a local MariaDB 10.11 (tools/test-db.json): 90 pass, 0 fail. Named tests: live_rederive 55/0, next_step 26/0, pause_allow 13/0, r5 45/0. r5t, lost_calls and task_states fail or skip only because live's support-paused.json is present, as release.json says; without it they are r5t 59/0, task_states 37/0, lost_calls 4/0. Go.\n(2) The tier map: the live list (live-read run 51732742444) shows 00003 I, 00004 II, 00005 IV, 00006 IV, 00007 IV, 00008 I, and no ticket at Tier V. The rows read (run 51734854196): id 3 is tier 1, Resolving; id 8 is tier 1, Escalated. Go.\n(3) The thread lines (run 51734346840): 2081 (ticket 3) and 2088 (ticket 8), agent 'the system', each reads 'Tier V \u2192 I, set by the system: the old clock rule had raised it 4 times, only because time passed, and time alone never changes a tier (decisions/0184 \u00a72)\u2026'. Evidence true_tier old 5 new 1 with its clock lines; undo_data set_field tier 5\u21921; each page shows the line with its Undo. Go.\nExtra check asked by the session manager: #st-tierv reads 'I' on tickets 3 and 8 at 1280 (runs 51732742444, 51733023426), HTTP 200, no sideways scroll. At 390 it couldn't be checked: Details is folded there and the page's HTML is only in the run's artifact, which this session's proxy can't download. That is not passed; a live-read with the HTML in its log reads it. All ten live-read run logs were deleted. Nothing was changed on live or in git.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 21817,
+   "at": "2026-12-25T05:59:08Z"
   }
  ],
- "last_n": 21816
+ "last_n": 21817
 }
