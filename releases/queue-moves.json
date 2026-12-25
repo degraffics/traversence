@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "release_send.py refuses a handover PR that carries its own design mockups (design/<id>/*.png), although DesignGate requires those mockups and the gate records link to them on the branch",
-    "why": "#2393's handover PR #2886 was refused at 22:05 UTC (run 51675171683). Every page change carries mockups, so every handover with a design gate hits this. Suggest a change to the #2383 handover rules: allow design/<id>/ for the PR's own ticket.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "A handover PR whose only extra files are design/<its id>/ passes release_send.py next; a test covers it",
-    "type": "issue",
-    "words": "#2393's handover PR #2886 was refused at 22:05 UTC (run 51675171683). Every page change carries mockups, so every handover with a design gate hits this. Suggest a change to the #2383 handover rules: allow design/<id>/ for the PR's own ticket.",
-    "refs": []
-   },
-   "n": 21394,
-   "at": "2026-12-24T22:06:38Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4638,7 +4621,18 @@
    },
    "n": 21793,
    "at": "2026-12-25T04:39:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The Undo fault found by the CTO role (21787) and Release & QA (21790) is fixed, and the test now also passes on a copy with live's pause file. New zip sha256 949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6 (commit 4dec5ab2d) replaces d3a15019\u2026, so the Tier 4 Go 21781 no longer covers the zip. tier_true.php 90/0 both ways and through the door's own runner; three new checks fail on d3a15019\u2026; area tests as on live's code; zipcheck and map_check clean. With the CTO session (Tier 4), the CTO role and Release & QA. Design r2 (21786) passes UI/UX (21788) and Staff Views (21789); the PM's approval is awaited. No PR is open.",
+    "role": "Session"
+   },
+   "n": 21794,
+   "at": "2026-12-25T04:40:58Z"
   }
  ],
- "last_n": 21793
+ "last_n": 21794
 }
