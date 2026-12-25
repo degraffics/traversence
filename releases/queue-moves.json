@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "result",
-    "body": "The mockup (move 21461) is committed on claude/refusal-reasons-2397 at 12b7bead4: design/2397/mockup.html, words.md (the words for all 40 codes) and 30 pictures, 15 states at 1280 and 390. The six named roles are reviewing it now, each as its own subagent, and each records pass or changes. The designer suggests 11 changes to the plan's words (end of words.md); I take them into the plan after the reviews. No code is written.",
-    "role": "builder"
-   },
-   "n": 21464,
-   "at": "2026-12-24T22:54:43Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
@@ -4654,7 +4643,24 @@
    },
    "n": 21863,
    "at": "2026-12-25T06:55:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "live-read.yml runs aren't tied to who started them, so a session can read or delete another session's run log by taking 'the newest run' (#2445's builder deleted run 51742996701's log at ~06:55 UTC, started by another session)",
+    "why": "Several sessions read live in parallel now. A deleted log costs a read, and reading another's log mixes up evidence.",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "live-read.yml takes a caller id input and puts it in the run name; the documented read-and-delete steps match runs by that id; a test or the workflow refuses a delete without it",
+    "type": "issue",
+    "words": "Several sessions read live in parallel now. A deleted log costs a read, and reading another's log mixes up evidence.",
+    "refs": []
+   },
+   "n": 21864,
+   "at": "2026-12-25T06:56:27Z"
   }
  ],
- "last_n": 21863
+ "last_n": 21864
 }
