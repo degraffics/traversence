@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session) under Jason's 21597, reconciling the CFO's 21598 with my 21600 and ruling on the session's (a) and (b). CTO and CFO agree once the CFO concurs on this record.\n1. The partial-capture fallback: 21598's order of steps replaces 21600's. The buyer's 'Finish without \u00b7 $X' press is the consent. Under the pay lock: stop the failed item, void the whole hold and read the void back, then charge $X once with a new Request-Id and guardReal; books on capture; guests never reach it. Voiding first frees the buyer's available credit before the new charge, which charge-first would not; that is why I adopt it. 21600's decline path is kept for what is already provisioned: if the charge is declined or unknown, nothing is charged, an unknown result is looked up by its Request-Id, and an item already delivered in the hold (a registered domain) puts the order in Payment needed with a pay link for exactly $X. That domain is held (no renewal, no transfer) until paid; unpaid at 7 days, code closes the order, books the cost as a loss and lets the name expire, never resold. The 0098 sandbox entry records it.\n2. (a) A domain that registers after its hold was voided or the order cancelled (CFO 20915): APPROVED as suggested, with one step added. The system deletes the registration through Name.com's API within its grace period, so the buyer is never charged. Where the API can't (outside the grace, or refused), the buyer is offered it once by a pay link at the shown price. Unpaid at 7 days, it is a loss the system writes off and the name is left to expire. No person processes it; the order's record says each step.\n3. (b) A failed void or an unknown state (my 21585): APPROVED, made consistent with Jason's 20755 ('a hold not captured is released by code, never left to expire') and FAILURE-IS-A-TICKET. Code keeps looking up and voiding by Request-Id on a backoff (1, 5, 15 and 60 minutes, then hourly, within Intuit's limits, R38) until a definite answer. The order shows 'Releasing the hold'. Its ticket is owned by code in the CFO's lane and waits on no person. Only if Intuit never answers before the issuer's own expiry does the hold lapse by itself, and the record says so. That is the one case where lapse is the end, because nothing else can act on it. Nothing is ever captured on this path.",
-    "role": "cto"
-   },
-   "n": 21604,
-   "at": "2026-12-25T00:37:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4596,7 +4585,18 @@
    },
    "n": 22003,
    "at": "2026-12-25T08:03:24Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO, Planning, handoffs/2456-plan.md r1: GO WITH CONDITIONS, as two releases. r2 carries these with move 22001's. All Tier IV. Run on SQLite copies of mirror ca0d3de; MariaDB, locks and the live site were not.\n\n1. SPLIT. 2a: reminder, delivery record, their FAQ; by 2026-12-27 06:38 UTC. 2b: all else. Close, Reopen, R1 and rulings on a Closed ticket go together, live by 2026-12-31 06:38, before any wait reaches day 7. 2a's words give no closing date. The PM makes the tickets; the ADR gate confirms. If 2a is late, 21976's hand reminder.\n\n2. QUESTION 1, amends C6. \"Asked\" = the newest of the question's line, Undo of his ruling, Reopen. Reminder: 2 days after asked, only while Pending; at once if already past. Close: 7 days after the first entry into this Pending since asked, and 5 after a delivered reminder. An added task moves neither. Ticket 5: #503 was asked about 07:50 UTC on 25 Dec, so its reminder is due about then on the 27th; the deadline stays.\n\n3. KEY: ticket, task (0 in case (b)), asked line. No Notify thread: with one unread, a second reminder sends no email (run). Case (b) needs this in L1, L2, L4 and merge.\n\n4. DELIVERED = the newest email route of that message is \"sent\". once() isn't enough: with no address it returned true and recorded it (run). Held: retryEmail. Failed: resend once under a new key, then one CEO task on this ticket (actions.md:349), not daily tries. A hand reminder uses the key as its batch.json id; code reads that. A clock losing the race gets \"reached nobody\" (run): read again before calling it failed.\n\n5. L7: as written, no. 19 of 46 results are session-signed. Check only a result for a brief, by result, cannot or task_done. Signed st-: it must equal the task's live call; an empty call is no match. Session-signed: refused while the brief waits, else taken and named. Other tasks unchanged. A late one gets one line, no alarm.\nCEO or PM authority: the carrying task's row; an st- signature must be that task's own. A session may use a Done one, as move 343.\n\n6. NOT ASKED TWICE. Confirmed: the watchdog asks again (run). New action question_withdraw, only in a CEO task's result: needs a relayed ruling line on this question, later than asked. In one transaction it withdraws the answer task if open and marks the question \"withdrawn\", not \"answered\"; the ticket goes on. Line: \"The CEO took the question back: Jason answered the CEO directly. He recorded no approval here.\" The Founder can undo it. For (a) at any tier, and (b). Any other withdrawal of a Tier V answer task is refused.\n\n7. WAYS ROUND THE RULES, open today; close in 2b:\n- another task's \"question\" action on a brief rewrites it (run);\n- \"move\" time_exceeded on this Pending (run);\n- closed_set or closed_duplicate from Diagnosing (run): merge's limits, before and after he answers;\n- a tier change withdraws his answered, queued brief (run): wrongTierTasks skips it until Done.\n\n8. R1 CONFIRMED, caused by release 1's C4 (run): stuck when the brief is done and when withdrawn. Either, later than Reopen by line id, counts.\n\n9. UNDO. A second ruling before the run starts must copy the first one's kept state, or Undo restores \"Queued\". Release 1 must do this. A replaced ruling can't be undone.\n\n10. RACES. The close re-reads everything in apply() under the row lock; tick's row is stale. His ruling takes the same lock. A lost race writes no error. Reopen's CEO task is added where deriveAll also reaches it, under the lock, so a crash can't strand it.\n\n11. L10 holds. Its task starts with fixed words, never \"Resolve task #\" or \"Answer the escalation\".\n\n12. RELEASE 1: the four asks are right (its r9 has them), plus 9.\n\n13. TESTS: add each point above; run each with its code removed and record the FAIL. Two-process tests on MariaDB. Done-when can't need the reminder on ticket 5: he may answer first (PM).\n\n14. WAY BACK: sound, but it ends the close: tell the PM and date the gap. MAP: add Notify.php, onCannot, fromGit, wrongTierTasks, support_move.py.",
+    "role": "CTO"
+   },
+   "n": 22004,
+   "at": "2026-12-25T08:05:43Z"
   }
  ],
- "last_n": 22003
+ "last_n": 22004
 }
