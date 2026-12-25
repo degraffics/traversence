@@ -37,13 +37,14 @@ $open = 8 + 1 + 1 + 3 + 6 + 2 + 1;
 // reading what a person sees: the status row, the sections (heading words), the rows' words in order
 $tabs = function (string $h): array { preg_match_all('~<a class="[^"]*" href="[^"]*"( aria-current="page")? data-sq-st="([^"]+)">([^<]+) <b>(\d+)</b></a>~', $h, $m, PREG_SET_ORDER); $o = []; foreach ($m as $x) $o[] = [$x[2], html_entity_decode(trim($x[3])), (int) $x[4], $x[1] !== '']; return $o; };
 $secs = function (string $h): array { preg_match_all('~<tbody class="sq-grp" data-st="([^"]+)" data-n="(\d+)" data-rows="(\d+)">(.*?)</tbody>~s', $h, $m, PREG_SET_ORDER); $o = [];
-    foreach ($m as $x) { preg_match('~<tr class="sq-sec"><th[^>]*>(.*?)</th></tr>~s', $x[4], $hd); preg_match_all('~<tr class="sq-row[^"]*" data-sq="(\d+)" data-st="[^"]+">(.*?)</tr>~s', $x[4], $rr, PREG_SET_ORDER);
-        $rows = []; foreach ($rr as $r) { preg_match('~<td class="c-st">([^<]*)</td>~', $r[2], $cs); preg_match('~<td class="c-bd">.*?<span class="sq-pw">([^<]*)</span>~s', $r[2], $pw); preg_match('~aria-label="(Critical|Urgent|Due|Routine) ([IV]+)"~', $r[2], $bd); preg_match('~class="sq-ti"[^>]*>([^<]*)</a>~', $r[2], $ti); preg_match('~<td class="c-c">([^<]*)</td>~', $r[2], $cc); preg_match('~<td class="c-n">.*?<span class="sq-no">([^<]*)<b>([^<]*)</b>~s', $r[2], $no);
-            $rows[] = ['id' => (int) $r[1], 'status' => explode(' · ', html_entity_decode($cs[1] ?? ''))[0], 'priority' => $pw[1] ?? '', 'tier' => $bd[2] ?? '', 'title' => html_entity_decode($ti[1] ?? ''), 'category' => $cc[1] ?? '', 'no' => ($no[1] ?? '') . ($no[2] ?? '')]; }
+    foreach ($m as $x) { preg_match('~<tr class="sq-sec"><th[^>]*>(.*?)</th></tr>~s', $x[4], $hd); preg_match_all('~<tr class="sq-row[^"]*" data-sq="(\d+)" data-st="[^"]+"( data-private="1")?>(.*?)</tr>~s', $x[4], $rr, PREG_SET_ORDER);
+        $rows = []; foreach ($rr as $r) { $priv = $r[2] !== ''; $r[2] = $r[3]; preg_match('~<td class="c-st">([^<]*)</td>~', $r[2], $cs); preg_match('~<td class="c-bd">.*?<span class="sq-pw">([^<]*)</span>~s', $r[2], $pw); preg_match('~aria-label="(Critical|Urgent|Due|Routine) ([IV]+)"~', $r[2], $bd); preg_match('~class="sq-ti"[^>]*>([^<]*)</a>~', $r[2], $ti); preg_match('~<td class="c-c">([^<]*)</td>~', $r[2], $cc); preg_match('~<td class="c-n">.*?<span class="sq-no">([^<]*)<b>([^<]*)</b>~s', $r[2], $no);
+            $rows[] = ['id' => (int) $r[1], 'status' => explode(' · ', html_entity_decode($cs[1] ?? ''))[0], 'priority' => $pw[1] ?? '', 'tier' => $bd[2] ?? '', 'title' => html_entity_decode($ti[1] ?? ''), 'category' => $cc[1] ?? '', 'no' => ($no[1] ?? '') . ($no[2] ?? ''), 'private' => $priv, 'html' => $r[2]]; }
         $o[] = ['status' => $x[1], 'n' => (int) $x[2], 'head' => trim(html_entity_decode(strip_tags((string) preg_replace('~<a [^>]*>See all \d+</a>~', '', $hd[1] ?? '')))), 'rows' => $rows]; }
     return $o; };
 $P = ['Critical' => 1, 'Urgent' => 2, 'Due' => 3, 'Routine' => 4]; $T = ['I' => 1, 'II' => 2, 'III' => 3, 'IV' => 4, 'V' => 5];
 $inOrder = function (array $rows, string $sort, string $dir) use ($P, $T): bool {
+    $rows = array_values(array_filter($rows, fn ($r) => empty($r['private'])));   // private rows have no words to sort by: they sit last (checked on their own below)
     for ($i = 1; $i < count($rows); $i++) { $a = $rows[$i - 1]; $b = $rows[$i];
         if ($sort === 'badge') { $ka = [$P[$a['priority']], -$T[$a['tier']]]; $kb = [$P[$b['priority']], -$T[$b['tier']]]; }
         else { $ka = [mb_strtolower($a[$sort === 'ticket' ? 'no' : ($sort === 'subject' ? 'title' : 'category')])]; $kb = [mb_strtolower($b[$sort === 'ticket' ? 'no' : ($sort === 'subject' ? 'title' : 'category')])]; }
@@ -116,8 +117,37 @@ $ok('short title: the title is the link and the whole subject is on its hover', 
 $ok('B11: the last activity under Date, with its zone', (bool) preg_match('~<span class="sq-sub">Active \d{1,2}:\d{2} [AP]M UTC</span>~', $page()));
 
 // ---- private rows (#2525), when its functions are there ---------------------------------------------------------------------------------------
-if (method_exists($S, 'hiddenSql') && method_exists($S, 'masked')) echo "NOTE private rows: #2525's functions are present; list_status_private.php tests them\n";
-else echo "NOTE private rows: #2525 is not in this tree; the list reads every row in full (hiddenSql absent = '0')\n";
+// a staff login outside a restricted ticket (an Executive in Content, no task on it) and the Project Manager, who reads it (#2525's viewer, set for the test)
+$OUT = ['uid' => 602, 'names' => ['content editor'], 'dept' => 'con', 'level' => 'executive']; $PM = ['uid' => 604, 'pm' => true, 'names' => ['project manager'], 'dept' => 'ops', 'level' => 'manager'];
+$priv = function (string $status, int $pri, int $tier, string $subject) use ($mk, $pdo) { $id = $mk($status, $pri, $tier, $subject, ['category' => 'Account', 'assigned' => 'Support agent']);
+    $pdo->prepare("UPDATE support_tickets SET visibility = 'restricted', request = 'QUOKKA-REQUEST words' WHERE id = ?")->execute([$id]); return $id; };
+$XR = $priv('Resolving', 1, 5, 'Quokka secret matter. Only in its subject'); $XI = $priv('Incoming', 1, 5, 'Quokka second secret');
+$xno = (string) $pdo->query("SELECT ticket_no FROM support_tickets WHERE id = $XR")->fetchColumn();
+$S::$viewerTest = $OUT;
+$lastOk = true;
+foreach (['badge', 'ticket', 'subject', 'category', 'assigned', 'date', 'due'] as $so) foreach (['asc', 'desc'] as $dir) foreach (['Resolving', 'Incoming'] as $st) {
+    $ss = $secs($page(['sq_st' => $st, 'sq_sort' => $so, 'sq_dir' => $dir, 'sq_show' => '100'])); $rows = $ss[0]['rows'] ?? []; $pv = array_map(fn ($r) => (int) $r['private'], $rows);
+    $readOrder = !in_array($so, ['badge', 'ticket', 'subject', 'category'], true) || $inOrder($rows, $so, $dir);   // the readable rows keep their order (the words this test reads)
+    if (!$rows || end($pv) !== 1 || array_sum($pv) !== 1 || !$readOrder) { $lastOk = false; $ok("private last: $st $so $dir", false, $pv); } }
+$ok('private (outside): a restricted Critical V row sits last in its status, every column sorted both ways', $lastOk);
+$h = $page(['sq_st' => 'Resolving']); $sx = $secs($h); $pr = array_values(array_filter($sx[0]['rows'], fn ($r) => $r['private']))[0] ?? ['html' => '', 'title' => '', 'status' => '', 'id' => 0];
+preg_match('~<tr class="sq-det" id="sq-d' . $XR . '"[^>]*>(.*?)</tr>~s', $h, $det); $det = $det[1] ?? '';
+$ok('private (outside): the row shows its number (as its title), status, owner and the sentence, with the lock and data-private; no subject, category, date, badge or request', $pr['id'] === $XR && $pr['title'] === $xno && $pr['status'] === 'Resolving' && strpos($pr['html'], '<td class="c-a">Support agent</td>') !== false && strpos($pr['html'], $S::PRIVATE_LINE) !== false && strpos($pr['html'], '<rect x="5" y="11"') !== false && strpos($pr['html'], 'Account') === false && strpos($pr['html'], 'sq-date') === false && strpos($pr['html'], 'sq-badge') === false, $pr['html']);
+$ok('private (outside): opened in place, it shows the sentence, status and owner, never the request', strpos($det, $S::PRIVATE_LINE) !== false && strpos($det, '<b>Assigned</b> Support agent') !== false && strpos($det, 'QUOKKA') === false && strpos($det, 'Open ticket') === false, $det);
+$ok('private (outside): no hidden word anywhere on the list (subject, request, title attribute)', stripos($h, 'quokka') === false && stripos($page(), 'quokka') === false);
+$ok('private (outside): its section counts it and its split says "1 private" last', $sx[0]['n'] === 4 && substr($sx[0]['head'], -11) === ', 1 private', $sx[0]['head']);
+$sa = $secs($page()); $inc = array_values(array_filter($sa, fn ($s) => $s['status'] === 'Incoming'))[0] ?? ['head' => '', 'rows' => [], 'n' => 0];
+$ok('private (outside): on All open, Incoming\'s first 5 stay the most urgent readable rows (the private Critical one is last), and the heading reads "Incoming 10: …, 1 private"', $inc['n'] === 10 && strpos($inc['head'], 'Incoming 10: ') === 0 && substr($inc['head'], -11) === ', 1 private' && !array_filter($inc['rows'], fn ($r) => $r['private']), $inc['head']);
+$found = fn (array $get) => array_map(fn ($r) => (int) $r['id'], array_merge([], ...array_map(fn ($s) => $s['rows'], $secs($page($get)))));
+$ok('private (outside): a word only in its subject never matches Find a ticket, nor the Subject filter; its Category (Account) never matches', !in_array($XR, $found(['sq_q' => 'quokka']), true) && strpos($page(['sq_q' => 'quokka']), 'No open ticket has “quokka”.') !== false && !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_subject' => 'Quokka']), true) && !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_cat' => 'Account']), true));
+$ok('private (outside): Find a ticket finds it by its number, and the Assigned filter by its owner', in_array($XR, $found(['sq_q' => substr($xno, -5)]), true) && in_array($XR, $found(['sq_st' => 'Resolving', 'sq_assigned' => 'Support agent']), true));
+$S::$viewerTest = $PM;
+$h = $page(['sq_q' => 'quokka']); $sx = $secs($h); $rows = array_merge([], ...array_map(fn ($s) => $s['rows'], $sx));
+$ok('private (a login that reads it, the PM): found by its words and shown in full, its title from the subject, no private mark, sorted by its priority', count($rows) === 2 && !array_filter($rows, fn ($r) => $r['private']) && in_array('Quokka secret matter', array_column($rows, 'title'), true) && strpos($h, 'data-private="1"') === false && strpos($h, $S::PRIVATE_LINE) === false, array_column($rows, 'title'));
+$sx = $secs($page(['sq_st' => 'Resolving']));
+$ok('private (the PM): the Critical ticket is first in Resolving, and the split has no "private"', ($sx[0]['rows'][0]['id'] ?? 0) === $XR && strpos($sx[0]['head'], 'private') === false, $sx[0]['head'] ?? '');
+file_put_contents("$out/private-pm.html", $shell($page(['sq_st' => 'Resolving']))); $S::$viewerTest = $OUT; file_put_contents("$out/private.html", $shell($page(['sq_st' => 'Resolving'])));
+$S::$viewerTest = null; $pdo->exec("DELETE FROM support_tickets WHERE id IN ($XR, $XI)");   // the pages for list_status.mjs are drawn without them, as before
 
 // ---- the failed read ------------------------------------------------------------------------------------------------------------------------
 $broken = new class ('sqlite::memory:') extends PDO { public function prepare($q, $o = []): PDOStatement|false { throw new PDOException('gone away'); } public function query($q, $m = null, ...$a): PDOStatement|false { throw new PDOException('gone away'); } };

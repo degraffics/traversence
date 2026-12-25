@@ -1,0 +1,56 @@
+{
+ "ticket": 2526,
+ "title": "The support queue list by status (release 2a of 7)",
+ "why": "Design approved on #2487 (mockup v5, move 22429); Jason's rulings 22354 (the top row is the queue's statuses; priority then tier inside each) and 22402 (each status section folds). Covers 1219-00002 (short titles) and the list part of 1218-00003. ADR Go with conditions (22473); Planning Go on 2a (the Project Manager).",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/admin/support-console.php",
+  "app/ui/faq/180-work-queue/0130-support-list-by-status.md"
+ ],
+ "changes": [
+  {
+   "what": "The top row is the queue's statuses with their counts, 0 included: All open, the seven open statuses, then Resolved set apart. All open is grouped by status, the first 5 of each with See all; priority, then tier, then due inside a status; every column sort works inside the status; Status has only its filter",
+   "where": "SupportQueue::listByStatus, statusCounts, statusSplit, LIST_OPEN; support-console.php tv_support_status_list"
+  },
+  {
+   "what": "Each status heading folds (the whole heading is the button), Fold all and Unfold all; folds are kept for this login on this device as status names only; a search or filter opens a folded section with a match; the foot line says how many show and how many sections are folded",
+   "where": "tv_support_status_list (its script)"
+  },
+  {
+   "what": "Find a ticket searches the number and the subject; empty plus Enter clears it; every filter in force shows a tag whose x clears it; the Status filter adds Closed, Open and closed, and Pending: waiting for Jason (the stored pending_kind)",
+   "where": "SupportQueue::listByStatus; tv_support_status_list"
+  },
+  {
+   "what": "Short titles: the stored title or the subject's first sentence, at most 90 characters cut at a word with an ellipsis, in sentence case; the title is the link and the whole subject shows on hover (1219-00002)",
+   "where": "SupportQueue::shortTitle; tv_support_status_row"
+  },
+  {
+   "what": "Private rows (#2525) on the new list: last in their status in either direction, only number, status, owner and the sentence, counted as private in the split; search, filters and sort read only number, status and owner",
+   "where": "SupportQueue::listByStatus (hiddenSql, masked); tv_support_status_row"
+  },
+  {
+   "what": "The list page is one call to the new list; listPage stays for nextInOrder and today's callers",
+   "where": "support-console.php tv_admin_mod_support"
+  },
+  {
+   "what": "FAQ: how the list is laid out (R16)",
+   "where": "app/ui/faq/180-work-queue/0130-support-list-by-status.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/list_status.php",
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/ticket_tz.php",
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/test_support_visibility.php"
+ ],
+ "map": "handoffs/2526-map.json",
+ "high_risk": "privacy: private rows on the list (#2525's visibility) (Tier 4, the CTO)",
+ "evidence": "Built on the live mirror main 2f86cb9 (Sync: 2026-12-25 21:18 UTC). list_status.php 42/42 on MariaDB 10.11, PHP 8.3 (10 private-row checks with #2525's viewerTest); list_status.mjs 46/46 in Chromium at 1280 and 390; page.php 37/37 and page.mjs 32/32 (updated to the new markup, every kept behaviour moved, none dropped); ticket_tz.php 8/8, pause_allow.php 12/12, test_support_visibility.php 61/61 (list words updated; all three pass on the live code too). Compared with design/mockups/2487/shots/list-staff at 1280 and 390: the same layout; the row's waiting line, Late by, the Now and Next line and Create ticket are other releases'. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/list_status.php",
+   "what": "After each status is pressed and each column sorted both ways, every row is in its status and in order, read from the row's words; All open is the seven open statuses; headings match their rows and counts; private rows last and masked; a hidden word never matches"
+  }
+ ]
+}

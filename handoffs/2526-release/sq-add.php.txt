@@ -44,7 +44,8 @@
     public static function listByStatus(PDO $pdo, array $f, int $limit = 25, int $offset = 0, int $first = 5, ?array $viewer = null): array
     {
         self::ensure($pdo);
-        $hid = method_exists(self::class, 'hiddenSql') ? '(' . self::hiddenSql($pdo, $viewer) . ')' : '0';   // #2525: true for a row this login can't read in full
+        $viewer = $viewer ?? (is_array($f['viewer'] ?? null) ? $f['viewer'] : null);   // as listPage: a viewer passed, else the signed-in login (viewer())
+        $hid = self::hiddenSql($pdo, $viewer);   // #2525: true for a row this login can't read in full (already in brackets)
         $w = ['merged_into IS NULL']; $a = [];
         $st = (string) ($f['status'] ?? 'open');
         if ($st === 'founder') { $w[] = "status = 'Pending' AND pending_kind = ?"; $a[] = self::FOUNDER_KIND; $groups = ['Pending']; }
@@ -79,7 +80,7 @@
         $last = [];
         if ($ids) foreach ($pdo->query('SELECT th.* FROM support_thread th JOIN (SELECT ticket_id, MAX(id) m FROM support_thread WHERE ticket_id IN (' . implode(',', $ids) . ') GROUP BY ticket_id) x ON x.m = th.id')->fetchAll(PDO::FETCH_ASSOC) as $l) $last[(int) $l['ticket_id']] = $l;
         foreach ($sections as &$x) foreach ($x['rows'] as &$r) {
-            if ((int) $r['hidden_row']) { $r = (method_exists(self::class, 'masked') ? self::masked($r) : ['id' => $r['id'], 'ticket_no' => $r['ticket_no'], 'status' => $r['status'], 'assigned' => $r['assigned']]) + ['private' => 1]; $r['last'] = null; $r['active'] = ''; continue; }
+            if ((int) $r['hidden_row']) { $r = self::masked($r); $r['last'] = null; $r['active'] = ''; continue; }   // #2525: its number, status and owner; private => 1
             $r['private'] = 0; $r['last'] = $last[(int) $r['id']] ?? null; $r['active'] = self::lastActivity($pdo, $r);
         }
         unset($x, $r);
