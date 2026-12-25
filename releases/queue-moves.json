@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "level": "urgent",
-   "n": 21480,
-   "at": "2026-12-24T22:59:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2398,
    "level": "urgent",
    "n": 21481,
@@ -4639,7 +4632,24 @@
    },
    "n": 21879,
    "at": "2026-12-25T07:03:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "land.py's land_branch (land.py:502-507) reads the branch head from GitHub's API right after its own push, so the same API lag that deadlocked #2899 (#2448) can strike it",
+    "why": "Found by #2448's builder; left out of #2448 to keep it small.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "land_branch checks its own push against git's branch tip, not the API's lagging head; a test replays the lag and it proceeds",
+    "type": "issue",
+    "words": "Found by #2448's builder; left out of #2448 to keep it small.",
+    "refs": []
+   },
+   "n": 21880,
+   "at": "2026-12-25T07:03:45Z"
   }
  ],
- "last_n": 21879
+ "last_n": 21880
 }
