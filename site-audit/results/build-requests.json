@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:43:03.686Z",
+ "at": "2026-12-25T08:45:00.452Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -15423,19 +15423,14 @@
      "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2456 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2456 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: r2: CHANGES (commit 8fe55d7644). Round 1: 1, 2, 3, 4, 7 and 8 met; 5 met differently (the paragraph is gone, move 22054: good); 6 met differently (names Jason, true for every reader: good). README 6.1's departures from the list are right. Five new must-changes, each with the state that breaks it:\n1. FAQ 0080, \"While that task is open the ticket works that task and waits on the CEO, whatever its tier; nobody else needs to do anything.\" State: another task or question is open, or the reader is Jason, who can still answer. The page's top already drops the sentence there (fr_top); the FAQ still says it always. Replace with: \"While that task is open the ticket works that task and waits on the CEO, whatever its tier. Jason can still answer on the ticket.\"\n2. fr_task, \"the site's reminder about {what} wasn't delivered\". State: the CEO's hand message was taken over, then held too long or failed twice: it wasn't the site's. Replace with: \"the reminder about {what} wasn't delivered\".\n3. fr_held with $second, \"was sent once more, by email only, and it is not delivered yet: its email is held\". State: a resend that meets a pause: retryEmail only writes a held route (move 22046, 1), so nothing was sent. Replace the opening with: \"The reminder to Jason about {what} was due to go once more, by email only, and it is not delivered yet: its email is held ({why}).\"\n4. fr_hand_expired, \"The site sends its own reminder about {what}.\" State: he answered, or the brief was withdrawn, before the message expired or before the site's own send: none goes. Replace with: \"If the question still waits for him, the site sends its own reminder about {what}.\"\n5. fr_skipped. State: asked again, and the message carries the earlier asking's id: the question does wait, its new asking has no reminder yet, and the id does match a question, so all three reasons are untrue. Change 'none' to: \"its id is not for any question waiting on this ticket now\", and use it for an earlier asking's id as well as a mistyped one (-told ids too).\nNot a must: plan r8 (move 22047, 3) puts the CEO's task back after an Undo, and refuses the Undo of code's own withdrawal once he answered; words.php has no line for either."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)) for the simplicity veto and the brand's voice; record it: queue.py design 2456 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2456 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: r2: changes, one must-change (design/2456 at 8fe55d7644, the difference since 0be9a7fec). Round 1's seven: 1, 2 and 4 met; 3, 6 and 7 met differently and good enough; 5 no longer applies (move 22054 took the paragraph out).\nMust-change, new: FAQ 0080, \"While that task is open the ticket works that task and waits on the CEO, whatever its tier; nobody else needs to do anything.\" is untrue while another task or question on the ticket is open, and for Jason, who can still answer. The page's top (fr_top) already leaves the sentence out in both cases; the FAQ says it always. Replace that sentence with: \"While that task is open, the ticket waits on the CEO, whatever its tier. Jason can still answer. If no other task or question on the ticket is open, nobody else needs to do anything.\""
     },
     {
      "role": "adr-manager",
@@ -15448,9 +15443,9 @@
      "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)) for the page as a visitor signed out sees it; record it: queue.py design 2456 review --role advocate-guest --verdict pass|changes"
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 8fe55d7644; replaces 7e57a97019; the email in the branded card, thread lines, the CEO's task, the notice's row and three FAQ entries, 29 screens each at 1280 and 390)) for the admin page as staff see it; record it: queue.py design 2456 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: r2: changes, one must-change. Read at 8fe55d7644, the difference since 0be9a7fec. Round 1's five: (1) page top: met, word for word. (2) the task's opening: met differently, good enough (\"The CEO tells Jason another way: ...\" says who acts, in the row, the thread and on the phone). (3) settings: met differently, good enough. (4) FAQ 0930: met. (5) FAQ 0080: met differently, good enough (\"waits on the CEO, whatever its tier\"); the round 1 suggestion on times is in too.\nMust-change (1), new: ceo-task, ceo-task-jason, ceo-task-tier5, 1280 and 390, the task's fold (fr_task_note). \"The CEO can finish it sooner\" speaks of the CEO, then \"If Jason answers you, record his words as passed on, withdraw the brief\" speaks to the reader. Every staff login can open it, and in this release staff can record someone else's words and withdraw the brief (#503), so a staff member Jason speaks to could follow it and take his question away. The rule (move 22047) stays; only who it names changes. For a brief: \"If Jason answers the CEO, the CEO records his words as passed on, withdraws the brief and doesn't ask him again.\" At Tier V: \"If Jason answers the CEO, the CEO records his words as passed on and doesn't ask him again. The question stays open on the ticket.\"\nThe task text's last words, \"A reply to you approves nothing\", can stay: the text opens with the CEO and tells nobody to do anything there.\nSuggestion: FAQ 0080, \"nobody else needs to do anything\" becomes \"nobody else needs to do anything about it\": the page's top leaves that sentence out while other work is open, and the FAQ doesn't say so.\nREADME section 6: its departures from the list are fine for staff. New lines (hand held, expired, skipped, moot, late) say what happened and leave staff nothing to do; the greyed Withdraw still shows its reason and who has it."
     }
    ],
    "offered_utc": "",
@@ -16331,8 +16326,8 @@
   "totals": {
    "agent": 14792,
    "escalation": 144,
-   "substitution": 1286,
-   "person": 4026,
+   "substitution": 1287,
+   "person": 4031,
    "governance": 125
   },
   "agent_share": 0.912,
@@ -16445,8 +16440,8 @@
     "day": "2026-12-25",
     "agent": 114,
     "escalation": 0,
-    "substitution": 242,
-    "person": 115,
+    "substitution": 243,
+    "person": 120,
     "governance": 0
    }
   ],
@@ -16519,8 +16514,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 114,
-    "person": 1438,
+    "substitution": 115,
+    "person": 1442,
     "governance": 22
    },
    {
@@ -16552,7 +16547,7 @@
     "agent": 10491,
     "escalation": 121,
     "substitution": 914,
-    "person": 1430,
+    "person": 1431,
     "governance": 57
    },
    {
@@ -17774,8 +17769,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 61,
-    "person": 21,
+    "substitution": 62,
+    "person": 25,
     "governance": 0
    },
    {
@@ -17793,7 +17788,7 @@
     "agent": 34,
     "escalation": 0,
     "substitution": 175,
-    "person": 84,
+    "person": 85,
     "governance": 0
    },
    {
@@ -17825,6 +17820,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:44:55Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2456,
     "at_utc": "2026-12-25T08:42:53Z",
@@ -17989,13 +17991,6 @@
    {
     "ticket": 2456,
     "at_utc": "2026-12-25T08:11:11Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:09:03Z",
     "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
     "step": "result",
     "role": "Editorial Director"
