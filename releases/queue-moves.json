@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip support-reply-step-2393.zip (PR #2886, commit 14d94fa6), sha256 74a68317\u20261501, verified from the branch. I unzipped and compared it with ae0d3aa8 (my Go, move 21379): only release.json's evidence text and SupportRun::replyText's wording (the content editor's 21380) differ. There is no doubled stop, and the requester's overflow line names a count only, with no evidence, so 21377's must-fix still holds. Go, as in 21379.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501"
-   },
-   "n": 21385,
-   "at": "2026-12-24T22:04:02Z"
-  },
-  {
    "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4634,7 +4620,18 @@
    },
    "n": 21784,
    "at": "2026-12-25T04:38:09Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Built page re-check, the tier line's new Undo: GO, no must-fix. Looked at: thread-open, thread-newest and thread-folded at 1280 and 390 (claude/design-2427, 16d1b4cf3; greyed state only, sample data); by reading, not by running: support-ticket-console.php (button and script), support.php's tier check, SupportRun tierWhy, undo and the escalation asker, the release zip's SupportQueue.php and FAQ, and tier_true.php's Undo cases. CLEAR: the button ends the line 'Tier V \u2192 I', so what comes back is on the line; it asks for a reason first, and the result line reads 'tier back to V (was: I)'. WHO: the Project Manager or the Founder; page and API use the same tierWhy. Staff who can't use it see it greyed with the reason in its title, and the line itself says in plain sight who can set the tier and where, so a phone, which shows no title, still gives the reason and whom to ask. TASKS: someone could think Undo brings the withdrawn tasks back, but each has its own line with its own Undo, still live after the tier's, and the result line names only the tier. The ticket still goes on: a question still open with no unfinished answer task is asked again for the current tier (SupportRun 525-530); a Tier I ask already under way finishes or is lost first, and its answer doesn't close a Tier V question. Suggestion, not a must: the tier Undo's title could say 'the old tier comes back; withdrawn tasks keep their own Undo'. BEFORE THIS RELEASE, not a must-fix here: a greyed button's reason is only in its title, which a phone never shows; withdrawal lines show code words ('Applied (code, the system): task_withdraw') and cut the task's text mid-word ('record the answ').",
+    "role": "Staff Views advocate"
+   },
+   "n": 21785,
+   "at": "2026-12-25T04:38:22Z"
   }
  ],
- "last_n": 21784
+ "last_n": 21785
 }
