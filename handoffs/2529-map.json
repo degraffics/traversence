@@ -1,0 +1,176 @@
+{
+ "ticket": 2529,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-founder-answer-2529",
+ "checked_against": "degraffics/traverse-3way-sync main 04e0394",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:founderRuling"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:founderChangeTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:markBrief"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_brief_marks",
+   "access": "write",
+   "where": "zip",
+   "note": "CREATE TABLE IF NOT EXISTS in SupportQueue::BRIEF_MARKS_DDL, run by markBrief and briefMarks (live keeps no migrations)"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:founderRefusal",
+  "app/lib/SupportRun.php:ownRulings",
+  "app/lib/SupportRun.php:founderAsks",
+  "app/lib/SupportRun.php:task",
+  "app/lib/SupportRun.php:tierWhy",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:openBriefs",
+  "app/lib/SupportQueue.php:founderQuote",
+  "app/lib/SupportQueue.php:quoted",
+  "app/admin/Access.php:isFounder"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:founderChangeTask",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderChangeTask",
+     "change_task",
+     "Revise the Decision Brief",
+     "changes from Jason"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "Move 22186 (2): exactly one CEO task for his changes to a Tier V question; on a brief the brief's own task is re-queued as live."
+  },
+  {
+   "ref": "app/lib/SupportRun.php:mayWithdrawBrief",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "mayWithdrawBrief",
+     "withdraw a question",
+     "who may withdraw"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:tierWhy (the same shape, reused as the pattern)"
+    ]
+   },
+   "note": "Move 21931 (1)."
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:markBrief",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "markBrief",
+     "briefMarks",
+     "support_brief_marks",
+     "step marks"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "Move 22186 (1): stored apart from support_thread."
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:briefMarks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "briefMarks",
+     "support_brief_marks"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "founder",
+   "width": 1280,
+   "element": "Jason's answer on a ticket (applyActions 'ruling' with mine and choice), his step marks, and who may withdraw his question",
+   "expected": "Approve needs no typing; Change on a Tier V question makes exactly one CEO task whose revised brief waits on him again; change my answer withdraws an unstarted change task; marks make no thread line; no other login approves; only the CEO, the PM and Jason withdraw his question",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/founder_answer_flow.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "founder",
+   "width": 1280,
+   "element": "his answer from his own account only (#2481)",
+   "expected": "unchanged",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/founder_answer_guard.php"
+  }
+ ]
+}
