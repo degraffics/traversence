@@ -2,23 +2,6 @@
  "moves": [
   {
    "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "new": {
-    "gauge": "area:release",
-    "what": "A release that changes only app/lib/Database.php is sent without the end-to-end chain test, though every step of the chain uses that file",
-    "why": "Found by Release & QA's Build review of #2423 (move 21967). send.py and release_send.py run the chain test only when a zip carries a file on their PIPELINE list, and Database.php isn't on it. A zip that breaks it, with no listed file beside it, is never tried on the chain. The same before #2423. Beside it, small: with a wrong test-database password and PHP's log in a file, a named chain test reads",
-    "source": "#2423, queue moves 21967 and 22005",
-    "goal": "",
-    "level": "due",
-    "done_when": "release_send_test passes with a case where a zip carrying only Database.php runs the chain test",
-    "type": "issue",
-    "words": "Release gates: a zip that can break the whole chain is tried on the chain",
-    "refs": []
-   },
-   "n": 22024,
-   "at": "2026-12-25T08:16:28Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
     "kind": "result",
@@ -4590,7 +4573,18 @@
    },
    "n": 22423,
    "at": "2026-12-25T14:37:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): Jason confirmed 22417 (2026-12-25), from QuickBooks' current guidance: voiding a card authorization that was never captured creates no QuickBooks Payments processing fee, because no sale was settled, and voiding before batch processing avoids the processing fee. 22417 stands, now with Intuit's guidance and the Founder's confirmation as its sources. His nuance: fees can vary by pricing plan and transaction type, so an unexpected charge is checked in QuickBooks' Merchant Service Center. The system does that check by code: Reports match each deposit's fees to its charges, at the plan's rate (0098). A fee with no matching sale, or above the plan's rate, opens a ticket naming the transaction and pointing to the Merchant Service Center, with no wait on a person (21597). For 0098's note: 'No fee on voiding an uncaptured hold (QuickBooks: no sale settled; voids before batching aren't charged). Fees vary by pricing plan and transaction type; any unexpected fee is caught by the deposit-fee match.'",
+    "role": "cfo"
+   },
+   "n": 22424,
+   "at": "2026-12-25T14:37:14Z"
   }
  ],
- "last_n": 22423
+ "last_n": 22424
 }
