@@ -28,7 +28,7 @@ final class Response {
   public static function requireMethod(string $m): void {}
   public static function requireCsrf(): void {}
   public static function jsonBody(): array { $b = getenv("T_BODY"); return json_decode($b !== false && $b !== "" ? $b : (string) file_get_contents("php://input"), true) ?: []; }
-  public static function success($d = []) { echo json_encode(["ok" => true, "data" => $d]); exit; }
+  public static function success($d = []) { echo json_encode(["ok" => true] + $d); exit; }   // #2528: the real shape (app/lib/Response.php: data at the top level)
   public static function error(string $m, int $c = 400, string $k = "") { if (PHP_SAPI !== "cli") http_response_code($c); echo json_encode(["ok" => false, "error" => ["message" => $m, "code" => $k]]); exit; }
 }
 require_once __DIR__ . "/admin/Access.php"; require_once __DIR__ . "/lib/Workspaces.php";');
@@ -119,8 +119,8 @@ $id2 = $mk();
 $r = $call(['act' => 'actions', 'id' => $id2, 'one' => 1, 'actions' => [['type' => 'set_field', 'field' => 'tier', 'value' => 3, 'reason' => 'x']]], 'staff');
 $ok('api: a Back-Office person who is not the PM or the Founder is refused the tier, with the reason; nothing changes', !($r['ok'] ?? true) && strpos($r['error']['message'], 'Only the Project Manager or the Founder') !== false && (int) $tk($id2)['tier'] === 2, $r);
 $r = $call(['act' => 'actions', 'id' => $id2, 'one' => 1, 'actions' => [['type' => 'set_field', 'field' => 'tier', 'value' => 3, 'reason' => 'its area']]], 'pm');
-$ok('api: the Project Manager sets it', ($r['ok'] ?? false) && (int) $tk($id2)['tier'] === 3 && strpos($r['data']['message'], 'Undo is on its thread line') !== false, $r);
-$tl = (int) $r['data']['results'][0]['line_id'];
+$ok('api: the Project Manager sets it', ($r['ok'] ?? false) && (int) $tk($id2)['tier'] === 3 && strpos($r['message'], 'Undo is on its thread line') !== false, $r);
+$tl = (int) $r['results'][0]['line_id'];
 $r = $call(['act' => 'actions', 'id' => $id2, 'one' => 1, 'actions' => [['type' => 'undo', 'line_id' => $tl, 'reason' => 'x']]], 'staff');
 $ok('api: the Undo of a tier change is gated the same way', !($r['ok'] ?? true) && (int) $tk($id2)['tier'] === 3, $r);
 $r = $call(['act' => 'actions', 'id' => $id2, 'one' => 1, 'actions' => [['type' => 'set_field', 'field' => 'done_when', 'value' => 'It shows', 'cite' => 'move 1', 'reason' => 'asked']]], 'staff');

@@ -11,9 +11,9 @@ const b = await chromium.launch();
 const stub = `window.__posts=[];window.fetch=function(u,o){var s=String(u);if(s.indexOf('/api/auth/session.php')>-1)return Promise.resolve({json:function(){return Promise.resolve({csrf_token:'t'})}});
  if(s.indexOf('/api/support.php')>-1){var b=JSON.parse(o.body);window.__posts.push(b);var r;
   if(b.body==='REFUSE')r={ok:false,error:{code:'reply_held',message:'Not sent yet: it includes an email address. Remove it, then send.',held:'h'}};
-  else if(b.body==='BOUNCE')r={ok:true,data:{message:'Not delivered: No email address on the account. Escalated to Urgent IV.',delivered:false}};
-  else if(b.act==='inbound')r={ok:true,data:{message:'Recorded on the thread.'}};
-  else r={ok:true,data:{message:'Delivered: it is in their Pulse and the email went.',delivered:true}};
+  else if(b.body==='BOUNCE')r={ok:true,message:'Not delivered: No email address on the account. Escalated to Urgent IV.',delivered:false};
+  else if(b.act==='inbound')r={ok:true,message:'Recorded on the thread.'};
+  else r={ok:true,message:'Delivered: it is in their Pulse and the email went.',delivered:true};
   return Promise.resolve({json:function(){return Promise.resolve(r)}});}
  return Promise.reject(new Error('no'));};window.__reload=[];var _st=window.setTimeout;window.setTimeout=function(f,t){if(t===1000||t===2500||t===1200){window.__reload.push(t);return 0;}return _st.apply(window,arguments);};`;
 for (const w of [1280, 390]) {

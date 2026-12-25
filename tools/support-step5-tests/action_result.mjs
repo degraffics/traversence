@@ -25,7 +25,7 @@ const srv = spawn('php', ['-S', '127.0.0.1:' + port, cfg.root + '/router.php'], 
 await new Promise(r => setTimeout(r, 700));
 const base = 'http://127.0.0.1:' + port;
 const api = async (body) => (await fetch(base + '/api/support.php', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: 'T_ROLE=pm' }, body: JSON.stringify(body) })).json();
-const lines = async (id) => (await api({ act: 'stamp', id })).data.line;
+const lines = async (id) => (await api({ act: 'stamp', id })).line;
 const b = await chromium.launch();
 const shot = async (p, name) => { if (shots) { fs.mkdirSync(shots, { recursive: true }); await p.screenshot({ path: `${shots}/${name}.png`, fullPage: true }); } };
 const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
@@ -147,6 +147,15 @@ for (const [w, vp] of [['1280', { width: 1280, height: 900 }], ['390', { width: 
     const d = await p.locator('.tv-act-line.done').first().textContent().catch(() => '');
     ok(`${w} restart: done, back in Diagnosing; no Restart it is left`, /back in Diagnosing/.test(d) && await p.locator('[data-st=restart]').count() === 0, d);
   }
+  // 9. a delivered reply says it was sent, read from the real answer's shape ({ok, message, delivered} at the top, as app/lib/Response.php sends it)
+  await p.goto(base + '/ticket/' + cfg.reply); await settle(p);
+  if (w === '390') { await p.locator('#st-sbar details.more > summary').click(); await p.locator('#st-sbar .menu button[data-st=respond]').click(); } else await p.locator('.st-acts [data-st=respond]').click();
+  await p.locator('#rp-body').fill('Thanks, it is fixed now.');
+  await p.route('**/api/support.php', r => (r.request().postDataJSON() || {}).act === 'reply' ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, message: 'Delivered: it is in their Pulse and the email went.', delivered: true }) }) : r.continue());
+  await Promise.all([p.waitForEvent('load', { timeout: 8000 }), p.locator('[data-st=rpsend]').click()]); await settle(p);
+  const sent = await p.locator('.tv-act-line.done').first().textContent().catch(() => '');
+  ok(`${w} reply: a delivered reply says so ("Delivered: it is in their Pulse…"), never "It could not be sent"`, /Delivered: it is in their Pulse/.test(sent) && !/could not be sent/.test(await p.content()), sent);
+  await p.unroute('**/api/support.php');
   ok(`${w} no script errors`, errs.length === 0, errs);
   await ctx.close();
 }

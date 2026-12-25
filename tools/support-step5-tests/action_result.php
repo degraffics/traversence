@@ -32,7 +32,7 @@ $mk = fn (array $o = []) => $S::open($pdo, $o + ['channel' => 'Staff', 'category
 $th = fn (int $id) => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $id")->fetchColumn();
 $tk = fn (int $id) => $S::ticket($pdo, $id);
 $key = fn () => bin2hex(random_bytes(16));
-$msg = fn (array $r) => (string) (($r['data']['message'] ?? '') ?: ($r['error']['message'] ?? ''));
+$msg = fn (array $r) => (string) (($r['message'] ?? '') ?: ($r['error']['message'] ?? ''));
 
 // ---- 1. one press, one action ---------------------------------------------------------------------------------------------------------------
 $id = $mk(); $k = $key(); $n0 = $th($id);
@@ -40,14 +40,14 @@ $r = $call(['act' => 'move', 'id' => $id, 'event' => 'picked_up', 'reason' => 'm
 $n1 = $th($id);
 $ok('key: a move sent with its key is done once: Incoming → Diagnosing, its thread line', ($r['ok'] ?? false) && $tk($id)['status'] === 'Diagnosing' && $n1 > $n0, $r);
 $r2 = $call(['act' => 'move', 'id' => $id, 'event' => 'picked_up', 'reason' => 'mine', 'owner' => 'Sam', 'key' => $k]);
-$ok('key: the same key again returns the same answer and does nothing (no second line, no refusal for the new status)', ($r2['ok'] ?? false) && $msg($r2) === $msg($r) && !empty($r2['data']['replayed']) && $th($id) === $n1, $r2);
+$ok('key: the same key again returns the same answer and does nothing (no second line, no refusal for the new status)', ($r2['ok'] ?? false) && $msg($r2) === $msg($r) && !empty($r2['replayed']) && $th($id) === $n1, $r2);
 $l = $call(['act' => 'look', 'id' => $id, 'key' => $k]);
-$ok('look: Look now finds it done, with the words the page was told', ($l['data']['state'] ?? '') === 'done' && $l['data']['found'] === true && $l['data']['message'] === $msg($r), $l);
+$ok('look: Look now finds it done, with the words the page was told', ($l['state'] ?? '') === 'done' && $l['found'] === true && $l['message'] === $msg($r), $l);
 $l = $call(['act' => 'look', 'id' => $id, 'key' => $key()]);
-$ok('look: a key that never arrived: "It isn\'t there", so the page offers Try again with the same key', ($l['data']['state'] ?? '') === 'none' && $l['data']['found'] === false && strpos($l['data']['message'], 'It isn\'t there') === 0, $l);
+$ok('look: a key that never arrived: "It isn\'t there", so the page offers Try again with the same key', ($l['state'] ?? '') === 'none' && $l['found'] === false && strpos($l['message'], 'It isn\'t there') === 0, $l);
 $ok('look: and reading writes nothing (no key is kept for look or stamp)', (int) $pdo->query('SELECT COUNT(*) FROM support_action_keys')->fetchColumn() === 1);
 $l = $call(['act' => 'look', 'id' => $mk(), 'key' => $k]);
-$ok('look: a key is read only on its own ticket', ($l['data']['state'] ?? '') === 'none', $l);
+$ok('look: a key is read only on its own ticket', ($l['state'] ?? '') === 'none', $l);
 $k5 = $key(); $r = $call(['act' => 'diagnose', 'id' => $id, 'key' => $k5]); $n1 = $th($id); $r2 = $call(['act' => 'diagnose', 'id' => $id, 'key' => $k5]);
 $ok('key: the Diagnostic sent twice with one key runs once (its two lines, not four)', ($r['ok'] ?? false) && ($r2['ok'] ?? false) && $th($id) === $n1 && $msg($r2) === $msg($r), [$r, $r2]);
 $r = $call(['act' => 'diagnose', 'id' => $id]);
@@ -58,16 +58,16 @@ $k2 = $key(); $n0 = $th($id); $before = $tk($id);
 $r = $call(['act' => 'move', 'id' => $id, 'event' => 'cause_found', 'reason' => '', 'key' => $k2]);
 $ok('failed: a refusal changes nothing and says why', !($r['ok'] ?? true) && $th($id) === $n0 && $tk($id) == $before && stripos($msg($r), 'why') !== false, $r);
 $l = $call(['act' => 'look', 'id' => $id, 'key' => $k2]);
-$ok('failed: Look now reads it as failed, with the same reason', ($l['data']['state'] ?? '') === 'failed' && $l['data']['message'] === $msg($r), $l);
+$ok('failed: Look now reads it as failed, with the same reason', ($l['state'] ?? '') === 'failed' && $l['message'] === $msg($r), $l);
 $r2 = $call(['act' => 'move', 'id' => $id, 'event' => 'cause_found', 'reason' => 'found it', 'key' => $k2]);
 $ok('failed: the same key is not run again (the page sends Try again with a new key)', !($r2['ok'] ?? true) && $tk($id)['status'] === 'Diagnosing' && !empty($r2['error']), $r2);
 $k3 = $key(); $pdo->prepare("INSERT INTO support_action_keys (k, uid, ticket_id, act, state, at) VALUES (?, 7, ?, 'move', 'running', UTC_TIMESTAMP())")->execute([$k3, $id]);
 $r = $call(['act' => 'move', 'id' => $id, 'event' => 'cause_found', 'reason' => 'x', 'key' => $k3]);
 $ok('running: a key still running answers "still running" (409) and runs nothing', !($r['ok'] ?? true) && ($r['error']['code'] ?? '') === 'running' && $tk($id)['status'] === 'Diagnosing', $r);
 $l = $call(['act' => 'look', 'id' => $id, 'key' => $k3]);
-$ok('running: Look now says it is still running', ($l['data']['state'] ?? '') === 'running', $l);
+$ok('running: Look now says it is still running', ($l['state'] ?? '') === 'running', $l);
 $k4 = $key(); $r = $call(['act' => 'nonsense', 'id' => $id, 'key' => $k4]); $l = $call(['act' => 'look', 'id' => $id, 'key' => $k4]);
-$ok('failed: an unknown act is kept as failed under its key', ($l['data']['state'] ?? '') === 'failed', $l);
+$ok('failed: an unknown act is kept as failed under its key', ($l['state'] ?? '') === 'failed', $l);
 $pdo->exec("UPDATE support_action_keys SET at = UTC_TIMESTAMP() - INTERVAL 8 DAY WHERE k = '$k4'"); $call(['act' => 'diagnose', 'id' => $id, 'key' => $key()]);
 $ok('keep: a key older than 7 days is removed by the next press', (int) $pdo->query("SELECT COUNT(*) FROM support_action_keys WHERE k = '$k4'")->fetchColumn() === 0);
 $bad = $call(['act' => 'move', 'id' => $id, 'event' => 'cause_found', 'reason' => 'x', 'key' => 'not-a-key']);
@@ -91,7 +91,7 @@ $ok('conflict: the same value both ways is no conflict ("Nothing had changed")',
 
 // ---- 4. the stamp ---------------------------------------------------------------------------------------------------------------------------
 $s = $call(['act' => 'stamp', 'id' => $c]); $max = (int) $pdo->query("SELECT MAX(id) FROM support_thread WHERE ticket_id = $c")->fetchColumn();
-$ok('stamp: the ticket\'s newest thread line, when (ISO, UTC) and who', ($s['data']['line'] ?? 0) === $max && preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/', (string) ($s['data']['at'] ?? '')) && ($s['data']['by'] ?? '') !== '', $s);
+$ok('stamp: the ticket\'s newest thread line, when (ISO, UTC) and who', ($s['line'] ?? 0) === $max && preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/', (string) ($s['at'] ?? '')) && ($s['by'] ?? '') !== '', $s);
 
 // ---- 5. a late step and Restart it ----------------------------------------------------------------------------------------------------------
 $L = $mk(); foreach (['picked_up' => ['owner' => 'Sam']] as $ev => $x) $S::apply($pdo, $L, $ev, $x + ['reason' => 'test'], 'Code');
@@ -110,7 +110,7 @@ $r2 = $call(['act' => 'move', 'id' => $L, 'event' => 'higher_tier_acted', 'reaso
 $ok('restart: Restart it sends it back to Diagnosing at once; sent twice, once', ($r['ok'] ?? false) && ($r2['ok'] ?? false) && $tk($L)['status'] === 'Diagnosing' && !$A::lateStep($pdo, $tk($L)), [$r, $r2]);
 
 // ---- 6. the router for action_result.mjs ----------------------------------------------------------------------------------------------------
-$B = $mk(); $late = [];
+$B = $mk(); $late = []; $RP = $mk(); $pdo->exec("UPDATE support_tickets SET sender_uid = 7 WHERE id = $RP");   // a requester with an account: Respond is live
 foreach (['1280', '390'] as $w) { $L2 = $mk(); $S::apply($pdo, $L2, 'picked_up', ['owner' => 'Sam', 'reason' => 'test'], 'Code'); $S::apply($pdo, $L2, 'time_exceeded', ['reason' => '700 minutes in Diagnosing, 480 allowed'], 'Code'); $late[$w] = $L2; }
-file_put_contents($out . '/ar.json', json_encode(['root' => $tmp, 'ticket' => $B, 'late' => $late, 'b1' => json_decode((string) @file_get_contents($out . '/b1.json'), true)]));
+file_put_contents($out . '/ar.json', json_encode(['root' => $tmp, 'ticket' => $B, 'late' => $late, 'reply' => $RP, 'b1' => json_decode((string) @file_get_contents($out . '/b1.json'), true)]));
 echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);
