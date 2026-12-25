@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go for 2a on plan r4 (claude/2456-founder-wait-r2). ADR gate Go with conditions (22011); CTO review Go with conditions (22004); the CTO's rulings on the open points (22020). 2b has its own ticket (22013, due 2026-12-31). Done-when (22018): founder_remind-test passes, plus the FAQ words. PM decision: the draft of FounderMail::supportReminder that 0184 \u00a73 needs before Design may be written now, on the builder's branch only. It is never sent and claims nothing. Build redoes it on release 1's live copy after release 1's handover.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22022,
-   "at": "2026-12-25T08:11:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4590,7 +4577,20 @@
    },
    "n": 22421,
    "at": "2026-12-25T14:36:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2523,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on handoffs/2523-plan.md (branch claude/2523-build), with the ADR manager's conditions C1\u2013C3. In scope: G1 (a build batch that fails, ends with no answer or never ends no longer leaves its task Running), G2 (one machinery ticket per call, on the first failure), G3 (SupportQueue::working() sees rel-st calls, so the clock doesn't escalate a ticket whose job is running), and A4, which carries out 0184 \u00a72's note (#2385, move 21247). A5 is not taken: the release job keeps the test_ prefix rule. Widening the paths a Batch job may write to main would be the CTO's Tier IV, and isn't needed here. Ticket 6's refusals came from the test name in my own build task (support move 348), not from the rule, so the data is corrected instead.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22422,
+   "at": "2026-12-25T14:37:06Z"
   }
  ],
- "last_n": 22421
+ "last_n": 22422
 }
