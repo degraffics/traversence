@@ -14,7 +14,7 @@ ADR Go with conditions (22527), Planning Go (22529), design notpage (22530), Bui
 - **A placeholder note** ("YYYY-MM-DD HH:MM") is now named as one, with the fix.
 - **The PR's own push:** `release-send-kick.yml` runs on `pull_request` and starts release-send.yml on main with `gh workflow run` (actions: write
   only, no checkout, no secret). The `pull_request_target` trigger is gone. Its runs had ended in startup_failure 37 of 37 times, with no job.
-- Test: `tools/release-tests/release-send-refusal-test.py` (12).
+- Test: `tools/release-tests/release-send-refusal-test.py` (17).
 
 ## Open
 - **Why pull_request_target failed at startup was never read.** The run page's error isn't reachable from a session, and `actions/permissions` is refused.
