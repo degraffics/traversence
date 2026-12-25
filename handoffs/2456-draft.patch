@@ -1,0 +1,75 @@
+#2456 DRAFT, never sent: FounderMail::supportReminder and its notice kind, written before Design (0184 §3; moves 22020, 22022).
+Build redoes it on release 1's live copy. Against mirror ca0d3decfa.
+
+--- a/app/lib/FounderMail.php
++++ b/app/lib/FounderMail.php
+@@ -133,6 +133,59 @@
+             ['title' => ($stalled ? 'Unstick: ' : 'Fix: ') . mb_substr((string) $t['what'], 0, 150), 'body' => $body]) ? 'Emailed the Founder task #' . $id . ($stalled ? ' (stalled).' : '.') : '';
+     }
+ 
++    // ---- #2456: the one reminder of a support ticket that waits for his answer (0184 §2; support-queue-actions.md:348) ----
++
++    /** A reminder's key: the ticket, the brief's task (0 for a Tier V question with no brief) and the thread line it was asked on. $try 2 is the one resend. */
++    public static function supportKey(int $ticket, int $task, int $asked, int $try = 1): string
++    {
++        return 'support-remind:' . $ticket . ':' . $task . ':' . $asked . ($try > 1 ? ':' . $try : '');
++    }
++
++    /**
++     * Sends it once. $t: the ticket's row. $w: task (0: a Tier V question), asked (the line's id), name (the brief's), question, by (who escalated it), days
++     * (it has waited), others (the task ids of his other waiting briefs), turn (this ticket has the turn), try (1 or 2). Returns reminderState()'s array:
++     * what is known of its delivery, never what was hoped. Nothing goes from staging (state '').
++     */
++    public static function supportReminder(PDO $pdo, array $t, array $w): array
++    {
++        $id = (int) $t['id']; $no = (string) $t['ticket_no']; $task = (int) ($w['task'] ?? 0); $days = max(2, (int) ($w['days'] ?? 2));
++        $key = self::supportKey($id, $task, (int) ($w['asked'] ?? 0), (int) ($w['try'] ?? 1));
++        $was = self::reminderState($pdo, $key); if ($was['state'] !== '') return $was;
++        require_once __DIR__ . '/Staging.php'; if (Staging::here()) return $was;
++        $q = '"' . str_replace('"', '\'', trim((string) ($w['question'] ?? ''))) . '"';
++        $others = array_values(array_map('intval', (array) ($w['others'] ?? [])));
++        $list = array_map(fn ($i) => '#' . $i, $others); $last = (string) array_pop($list); $list = ($list ? implode(', ', $list) . ' and ' : '') . $last;
++        $link = 'https://traversence.com/admin/dashboard/support/' . $id . '#st-wait';
++        $body = 'Decision (nothing changes on the site yet): ' . ($task > 0 ? 'the CEO\'s brief on ticket ' . $no . ' has waited ' . $days . ' days for your answer.' : 'ticket ' . $no . ' (Tier V) has waited ' . $days . ' days for your ruling.')
++            . "\n\n" . ($task > 0 ? 'The CEO asks: ' : 'The question, as ' . trim((string) ($w['by'] ?? '')) . ' escalated it: ') . $q
++            . "\n\nAnswer on the ticket, with Record ruling. " . ($task > 0 ? 'The brief\'s task then runs with your words' . (!empty($w['turn']) ? '.' : ' when the ticket\'s turn comes.') : 'Your ruling closes the question.') . ' A reply to this email moves nothing.'
++            . ($others ? "\n\nThe ticket also waits for your answer to task" . (count($others) > 1 ? 's ' : ' ') . $list . (count($others) > 1 ? ', which each have their own reminder.' : ', which has its own reminder.') : '')
++            . "\n\nNothing is approved without your own answer. This is the only reminder for this question.";
++        // no thread: while an earlier message of a thread is unread, Notify adds to it and sends no second email
++        self::once($pdo, $key, 'founder.reminder', ['url' => '/admin/dashboard/support/' . $id . '#st-wait'], ['title' => 'Decide: ' . mb_substr(trim((string) ($w['name'] ?? $t['subject'])), 0, 150) . ' (reminder)', 'body' => self::withButton($body, 'Answer on the ticket', $link)]);
++        $why = (string) (self::$failed[$key] ?? ''); unset(self::$failed[$key]);   // its failure is this ticket's, never report()'s ticket
++        $now = self::reminderState($pdo, $key);   // read again: a clock that lost the race is told "reached nobody" though the other one's went
++        return $now['state'] !== '' ? $now : ['state' => 'failed', 'mid' => 0, 'why' => $why !== '' ? $why : 'there is no Founder login to write to'];
++    }
++
++    /**
++     * What is known of a reminder ($key: supportKey, or 'message:<that key>' for one the CEO sent by hand through releases/batch.json), from the newest email
++     * route of its message: 'sent' (the mail server took it: delivered), 'held' (a pause: Notify::retryEmail), 'failed' (also a stated policy hold, and no email
++     * route: neither ever sends) or '' (no such message: never sent; founder_mail_sent alone proves nothing, an expired one is kept there too).
++     */
++    public static function reminderState(PDO $pdo, string $key): array
++    {
++        $none = ['state' => '', 'mid' => 0, 'why' => '']; $best = $none; $rank = ['' => 0, 'failed' => 1, 'held' => 2, 'sent' => 3];
++        require_once __DIR__ . '/Notify.php';
++        $q = $pdo->prepare("SELECT id FROM comms_messages WHERE thing = ? AND kind IN ('founder.reminder', 'founder.message') ORDER BY id"); $q->execute([mb_substr($key, 0, 120)]);
++        foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $mid) {
++            $r = $pdo->prepare("SELECT stage, detail FROM comms_route WHERE message_id = ? AND via = 'email' ORDER BY id DESC LIMIT 1"); $r->execute([(int) $mid]); $l = $r->fetch(PDO::FETCH_ASSOC);
++            $st = !$l ? 'failed' : ((string) $l['stage'] === 'held' && Notify::isPolicyHold((string) $l['detail']) ? 'failed' : (in_array((string) $l['stage'], ['sent', 'held'], true) ? (string) $l['stage'] : 'failed'));
++            if ($rank[$st] > $rank[$best['state']]) $best = ['state' => $st, 'mid' => (int) $mid, 'why' => $l ? (string) $l['detail'] : 'it has no email: email is off for this notice'];
++        }
++        return $best;
++    }
++
+     /** Messages from releases/batch.json as it is on main now, then gauges.json's (older) copy; the first of an id wins. */
+     public static function allMessages(array $cfg, ?string $batchJson): array
+     {
+--- a/app/lib/Notify.php
++++ b/app/lib/Notify.php
+@@ -84,6 +84,7 @@
+         'support.reply'    => ['A reply from our team', 'Our team replied to your request for help.', 'alert', 'member', 'Messages', true, false, 'system', ''],
+         'founder.batch'    => ['Today\'s batch for your OK', 'The releases waiting for your approval today (decisions/0179 rule 1), with the link to approve them.', 'alert', 'staff', 'Team', true, false, 'system', ''],
+         'founder.decision' => ['A Founder ruling for you (Tier 5)', 'A 4-part Decision Brief waiting for your ruling (decisions/0180): the decision, why it needs you, the options and the recommendation.', 'urgent', 'staff', 'Team', true, false, 'system', ''],
++        'founder.reminder' => ['A decision still waiting for you', 'The one reminder, after 2 days, that a support ticket waits for your answer (decisions/0184 §2), with the link to answer on.', 'urgent', 'staff', 'Team', true, false, 'system', ''],
+         'founder.critical' => ['A Critical ticket', 'A Work-queue ticket set Critical (live harm, money or the site down), or one that has stalled past its hour (#609).', 'urgent', 'staff', 'Team', true, false, 'system', ''],
+         'founder.message'  => ['A message from the session manager', 'What the session manager needs you to know or answer, sent by the site.', 'alert', 'staff', 'Team', true, false, 'system', ''],
+         // staging's own news to whoever pressed (2026-11-26: "Staging is refreshed" had gone to a staff login's hidden address):
