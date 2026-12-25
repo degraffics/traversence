@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Live read of ticket 2 after #849 (PM's ask): live-read run https://github.com/degraffics/traversence/actions/runs/51678978093 (read=support, order_id=2) loaded /admin/dashboard/support/2 at 1280 and 390 (HTTP 200; at 1280 the task table is 1435 wide in 1280, an old sideways scroll), but its text sits only in the run's artifact, which this session can't fetch (the artifact host is outside its network), and a to_log re-run was blocked by this session's auto mode. So this rests on support moves 309-313 and the live code. (1) Task 293 is a session task: it ran as st-293 calls in support-task.yml, so its action is one of SESSION_ACTIONS (plan, build, verify, diagnose, task, decide), not 'reply'; it asks an agent to send the site email, which no agent can, so it stops No-go each run (310, 313). #849's runner handles only action 'reply' tasks in Verifying (or Escalated or Pending from it), so it does not touch 293: 293 keeps looping until the PM withdraws it. #849 drafts and records the Founder reply by itself at the next all-Go Verify (the Reply step, recordReply when sender_uid < 1 and no address). (2) Yes: on the cut 5-item Done-when the next all-Go Verify would resolve ticket 2 in one step (#849's Live voids the old Go, a fresh Verify reads the 5 items, autoReply records the reply, verify_pass). What holds it now: only an open question (Escalated by 293's stop) or a Verify not yet sent. The move that holds it until #2387: Pending \u00b7 Other ticket #2387, reachable from Resolving only; in one PM result: task_withdraw 293, move higher_tier_acted, move verify_fail (reason: the Done-when is cut, items 6-9 wait on #2387; 0184 \u00a73), move pend kind=ticket detail=#2387. On #2387 Live and the full 9 items re-saved: action_done, then all_tasks_done into Verifying; the Verify reads all 9 and the reply is recorded, Resolved.",
-    "role": "builder"
-   },
-   "n": 21412,
-   "at": "2026-12-24T22:34:56Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4634,7 +4623,18 @@
    },
    "n": 21811,
    "at": "2026-12-25T05:52:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "Release & QA's No-go on 8b6b2cba (21811) was on release.json's words. Round 3: sha256 dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744, PR #2907. data_reason now has F1 (what keeps the turn), F2 (the reply to the requester, by Pulse and email), F3 (stopped verify tasks withdrawn; refused calls run again at a Live event) and F4 (the clock's checks act on the ticket with the turn), and both smaller wordings. The five site files are unchanged since e9951c7a. zipcheck and map_check run again. Next: Release & QA, then Tier 4.",
+    "role": ""
+   },
+   "n": 21812,
+   "at": "2026-12-25T05:53:00Z"
   }
  ],
- "last_n": 21811
+ "last_n": 21812
 }
