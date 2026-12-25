@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "r2: Changes, one must-change with two lines to reword. My six r1 points (move 21471) are met, point 6 in its new form.\nMUST CHANGE: two lines tell the builder what to do before a push, but come after the push and don't say so (R23, one step after another).\n(a) The Sync line: states 01 to 06, 13, 14, 16, and \"The closing words\" in words.md. Now: End \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on. Want, in every record: If a file is rebuilt: before pushing, end \"note\" in releases/handover/{stem}.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on. Use the same line with several reasons (07, 08, 10), where it already has the \"If\" but still follows the push. Why: in 01, 02, 04, 05, 06 and 14 it has no \"If\", so it also reads as an order when nothing is rebuilt. State 14 is the worst: it gives two different times for the same \"note\" a few lines apart. And a builder who follows 03 or 13 line by line pushes with the old time, which the stale-base check reads and can refuse.\n(b) The resend line: state 16. Now: \"To change anything: remove releases/inbox/{stem}.zip ...\" Want: \"Before pushing any change: remove releases/inbox/{stem}.zip ...\", the rest as it is.\nPoint 6, measured: agreed. In the panel's own CSS at 390, all the site's files with long names fit, the vendored libraries included; of the test and map paths in this repo, only one old research test goes over, by 1px. At 360 the worst site file is 10px over and that research test 31px. Showing the name is better than hiding it, and the cure is the page's. No state scrolls sideways at 1280, 390 or 360. Lines 1 and 2 fit History's 300 characters for all 47 forms (longest 223), and for a made-up record with four owners (295).\nState 02's form (the four windows when the priority can't be read): agreed.\nSuggestions: state 02 could say why, and separate the windows better: \"The ticket's priority couldn't be read. Time allowed from this record: 45 minutes (Critical); 2 hours (Urgent); by its due date, or 1 day if none is set (Due); 1 day (Routine).\" State 05: a blank line after the Project Manager's due time, as after the first time line. words.md: say outright that a field with a run over 60 reads as \"not shown\", and that two old research paths in this repo are longer than 60."
-   },
-   "n": 21498,
-   "at": "2026-12-24T23:06:43Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4643,7 +4631,20 @@
    },
    "n": 21897,
    "at": "2026-12-25T07:10:56Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, handoffs/2445-plan.md r2 (fb67642b6), against move 21881's conditions, the CTO's move 21892 and the sources (mirror 241eda1): GO WITH CONDITIONS. Code and records read; live not read, no test run.\nMET: 1 (the set state is used and cited), 2 (the 7-day close), 7, 8, 9, 10. 4 is ruled by the CTO (R3): the ticket stays IV, the brief is the Tier V item. 6: first email dropped, the CEO sends the brief. The one suggested change is Tier IV, its Prior Ruling Check recorded in 21892; nothing here needs Jason.\nSTILL OPEN, each to be in the build and its tests:\n1. HIS NAME (old 5). His own login moving the ticket is right. The relay path isn't closed: any Back-Office staff can record \"Jason: yes\" (api/support.php), and any can press Run (task_run, api/support.php:97-99), not only the CEO or Project Manager as C5 says; rerun() writes no line naming who pressed. The packet then hands the CEO's run those words as a ruling (SupportRun.php:1720), and it could finish the brief as approved. So: (a) the server marks each ruling line as recorded on his own login or relayed, and by whom, and the packet carries the mark; (b) the brief's run is told a relayed line isn't his approval unless a session passed on his exact words to a sent brief (R20; FAQ 030/3050 is the precedent), else it asks again; (c) Run on a brief is held in code to the CEO, the Project Manager and the Founder, or C5's words change to say any staff, and either way the line names who pressed; (d) on his login, words he records as someone else's are not his answer. Test each.\n2. ADR CHECK BEFORE HIM (old 3). Accepted as a stated gap, not as met. The duty is the CEO's (R20; actions.md:323-334), no source makes code prove it, and this release adds no new way to ask him. But 0184 \u00a75 wants the four-part format enforced by code and the answer by button, and the support queue has neither. Open one ticket: a support brief carries its ADR result and four parts, and code refuses one without. Until then the CEO's brief cites its ADR check in its evidence.\n3. CLOSE AND REMINDER. Counting from the newest brief, one already over 7 days old when it enters Pending would be closed in the same run, unreminded. Count from the later of the brief and the entry into Pending, and never close until the reminder was delivered: it may be his only notice, since code no longer checks that the CEO's email went. It opens \"Decision (nothing changes on the site yet)\" (R20) with the full link (R21). Say what it quotes in case (b), where there is no \"Question to Jason\".\n4. AFTER THE CLOSE (R26). Reopen goes to Diagnosing (TRANSITIONS, reopen_same), not back to the brief. If he answers from the email on a Closed ticket, the page must offer the way on, and his words must reach the brief's task. The close note says where Reopen leads.\n5. THE RECORD (old 4). A dated 0184 note lands with the release: the change to \u00a71's note item 2 and \u00a72's table, the label, how a Tier IV ticket can wait on him, citing 21892. r2 doesn't list it.\n6. NOT COVERED: a question to Jason from another role still loops through paid CEO sessions. Open its ticket before release, not only tell the Project Manager.\n7. CITE: \"the CEO sends\" is actions.md:340; :338 is only the recorded answer.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21898,
+   "at": "2026-12-25T07:11:00Z"
   }
  ],
- "last_n": 21897
+ "last_n": 21898
 }
