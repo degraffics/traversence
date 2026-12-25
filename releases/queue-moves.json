@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "files",
-    "body": "Mockup r6 (move 21539) committed at ceecc9806: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. Only chain-test/fails changed (state 17), in the words of move 21537. All six roles confirm it now. No code written.",
-    "role": "Builder"
-   },
-   "n": 21540,
-   "at": "2026-12-24T23:43:37Z"
-  },
-  {
    "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4638,7 +4627,24 @@
    },
    "n": 21939,
    "at": "2026-12-25T07:33:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "A Work ticket's record text can't be read from outside the site: live-read's rows mode returns only each record's label (data.php action=rows), its verify mode only a record count, and the page artifact is on a host sessions can't reach. So the Intuit probe's result on #2372 (run qbprobe:run:42836, ~07:30 UTC) is unreadable to the CFO, CTO and Cart/Shop session who must act on it",
+    "why": "Evidence the system writes must be readable by the roles that judge it, or every result needs a person to fetch it (R0, R26). #2415 is live and ran; its output is stuck in the thread.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "live-read.yml can read one record's full text by id or by ticket and kind (data.php action=row through the reader), printed to the run log with to_log; reading #2372's probe result through it shows Intuit's raw codes; a test covers a long body",
+    "type": "issue",
+    "words": "Evidence the system writes must be readable by the roles that judge it, or every result needs a person to fetch it (R0, R26). #2415 is live and ran; its output is stuck in the thread.",
+    "refs": []
+   },
+   "n": 21940,
+   "at": "2026-12-25T07:35:49Z"
   }
  ],
- "last_n": 21939
+ "last_n": 21940
 }
