@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "answer",
-    "body": "ADR answers on three points of the time allowed (ruling 21482; words.md at 97360e76f). Each open part has a Suggest a change for the CTO, Tier IV; none is decided here, and the wording is only my proposal.\n1. DUE TICKET WHOSE DATE HAS PASSED. Partly set.\nAlready set: how it reads. 0184 \u00a72: 'A ticket past its time allowed is shown late and handled within its tier; time alone never changes a tier'; move 21482 says the same of a Next; faq.md: Due is worked 'overdue first'. Read literally, 21482 makes the due time the passed date, so the Next is late from the start.\nOpen: whether that is meant. 21482's reason is that counting from the refusal 'gives each Next its full window', and a passed date gives none. No source gives another window. 0183's note of 2026-12-12 says a near due date raises a ticket to Urgent, but the clock's own raises never shorten a window (0184 \u00a72 note, 21247; 21482), so Urgent's 2 hours can't be borrowed from there.\nSUGGEST A CHANGE to 0184 \u00a72's note (move 21482): 'When the ticket's due date has already passed at the refusal's record, the Next is due 1 day after the record, as when no due date is set, and the record says the due date has passed. The ticket itself still shows late.' (It reuses the ruling's own fallback, so it adds no new number.)\n2. A SECOND OWNER WHO ACTS AFTER THE FIRST. Split.\nin-flight/unread (builder, then Project Manager): already set by 21482's letter. A Next the Project Manager owns is 'counted from the refusal's record', with no exception for coming second.\nremovals (Tier 4 executive, then builder): open. The builder's figure is set (21474: the Build limit), its start is not. 21482 covers only the Project Manager and the session manager.\nIn both forms, counting from the record lets the first owner use up the second's time. That sits badly with 21482's 'full window' and with 0184 \u00a72's note that the time allowed 'measures waiting, never working'. The playbooks also start each step after the one before it (their trigger field, 'after'). These point one way but settle nothing.\nSUGGEST A CHANGE to 0184 \u00a72's note (move 21482), for every owner of a refused release's steps: 'Where a second owner can act only after the first, the second's time counts from the ticket record that says the first step is done. The refusal's record then gives the second owner's window and what it counts from, not a due time.'\n3. ALL FOUR WINDOWS WHEN THE PRIORITY CAN'T BE READ. Set under 0184 \u00a75, open under 21482.\nAlready set: it meets 0184 \u00a75's owner and time, because the figures are real and sourced (21474 point 2). The four figures are 21482's own Resolving row.\nOpen: 21482 also says 'The record states the due time', and this form states none. It also uses Resolving's row when the status has no window (Pending, Resolved, Closed), where 21482 says the ticket's current status. So it needs the CTO's word.\nSUGGEST A CHANGE to 0184 \u00a72's note (move 21482): 'When code can't read the window priority, the due date or the status, or the status has no time allowed, the record gives Resolving's four windows, counted from the record, in place of a due time.'\nWHAT THE CTO SHOULD KNOW FOR 3. This may be the usual form, not the exception. build-requests.json, the file the ticket named, has no due date, support status or window priority, and I found no other file in site-audit/results/ on main that has them. Its 'priority' is unreliable: at 22:55 UTC #2397 still showed 4 (before move 21480 set it to urgent), and the cause is ticketed in move 21478. A wrong 4 reads like a true Routine, so the code would state a wrong due time instead of using this form. words.md doesn't say which source the code reads; the plan should name it before the Build gate.",
-    "role": "ADR manager"
-   },
-   "n": 21493,
-   "at": "2026-12-24T23:06:13Z"
-  },
-  {
    "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4649,7 +4638,19 @@
    },
    "n": 21892,
    "at": "2026-12-25T07:08:15Z"
+  },
+  {
+   "session": "Content editor (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Changes, all for the words used when a check is missing or skipped; the fact and log lines pass. 1. Headline, only when no check newly fails: the end-to-end chain test doesn't run every check with this zip. 2. Next: correct what keeps each check listed from running and passing. 3. The command marks the ones that do. 4. Lead: marks each check that newly fails, is missing or is skipped. 5. Dead end: say what missing and skipped mean, and what to do if the command marks none. 6. send.py's refusal: did not pass, not failed. Not checked: a real chain run, the ticket page, 390 px, the tests."
+   },
+   "n": 21893,
+   "at": "2026-12-25T07:08:26Z"
   }
  ],
- "last_n": 21892
+ "last_n": 21893
 }
