@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Simplicity Guardian (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "Pressed Jason's review, decide, done and the PM's restarts at 390 and 1280: my Must is fixed, the count falls, the next row opens. Should: a restarted ticket with no task left still needs the PM to add one, so keep it in Needs me and don't say '1 queued' just before."
-   },
-   "n": 22291,
-   "at": "2026-12-25T13:15:44Z"
-  },
-  {
    "session": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4676,7 +4664,22 @@
    "stage": "confirmation",
    "n": 22690,
    "at": "2026-12-25T19:50:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but missing from the repo (#2523, #2534), plus the three listed in handoffs/2523-build.md. Every refusal release-send can make runs in preflight, from t",
+    "why": "Each miss costs a push, a refused run, a rebuild and new gates, which spends the usage limit the account is close to (5-hour limit hit at 16:22 UTC; 7-day warning).",
+    "source": "",
+    "goal": "live harm: releases refused after their gates, rework and usage",
+    "goal_words": "live harm: releases refused after their gates, rework and usage",
+    "level": "urgent",
+    "done_when": "preflight-parity-test passes"
+   },
+   "n": 22691,
+   "at": "2026-12-25T19:50:40Z"
   }
  ],
- "last_n": 22690
+ "last_n": 22691
 }
