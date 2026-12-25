@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build review of the new zip: GO. This replaces move 22123, which was for zip 2565280930a3.\n\nRAN, all by me\n- The zip and the handover copy have the same sha256. Compared with the zip I passed before, only release.json's evidence sentence differs: 22 of 22, and live's file fails 12. Both numbers are right. Mailer.php (c93fa3f0ef24) and the FAQ file (7fb7265cef3d) are unchanged.\n- Against live, still ca0d3de: zip check clean, map check Go, rules check Go with the same 17 rules that have no check yet.\n- The named test through the release's runner: 22 of 22. On live's file: 10 of 22, 12 fail.\n- Seven breaks of my own on a copy: all seven fail the test, including the wrong button link that passed before.\n- The package gate, Done when, ticket, handover and gate functions, called directly with no send: the only thing missing was this build gate. Tier 4's Go is on this same zip, with its Prior Ruling Check (move 22125).\n\nCARRIED OVER from move 22123, because both site files are the same: the 11 mockup pictures match byte for byte, and the callers' sample emails keep live's subject, plain text, link and words.\n\nNOT RUN\nsend.py itself, staging, a real send, any real mail program, the live FAQ page, the callers' own code from start to finish.\n\nCONDITIONS\nMove 22123's conditions 1 and 2, and the Tier 4 part of 3, are met. One is left and doesn't hold the release:\n1. The check in real mail programs is open until 2027-01-08 (move 22097). Until then nobody calls it confirmed there.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "2f2a0b6ec5ca7d11f5f84718a94336f6b0eb385465d125018ad51c7657a61371"
-   },
-   "n": 22126,
-   "at": "2026-12-25T09:09:28Z"
-  },
-  {
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4651,7 +4637,20 @@
    },
    "n": 22526,
    "at": "2026-12-25T15:09:14Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5iw2xqDQ7UNECzJGqw)",
+   "id": 2522,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check of handoffs/2522-plan.md r1: Go with conditions. Already set, kept: only main's code runs (release-send.yml:8,52; 2383-build.md:105) - the kick only dispatches release-send --ref main, no checkout/secret; public repo, no mirror contents/test output/diff (release_send.py:9, release-send.yml:7, 2397-refusal-reasons-plan.md:21); hook fails open (align.py:17, 2383-build.md:84, 15 s PreToolUse timeout in .claude/settings.json); once per head+reason via refusal_key (release_send.py:286, CTO M6). No ruling found that refusals live only on the ticket or that nothing is posted on a PR. R3: the pull_request_target trigger is replaced in place by the kick (its job moved, not dropped); zip-check --drops does not apply to a workflow trigger. Conditions: (1) the PR comment text is exactly refusal_reasons.render()/public() output from main's code (release_send.py:280,790), never send.py output, send.txt or a git diff; the no-ticket handover_pair comment likewise codes+paths only. (2) Pre-flight hook stays within the 15 s timeout incl. git fetch, fails open, and never blocks a push that adds no releases/handover/. (3) release-send never trusts the dispatch's actor or inputs as a fact (2383-build.md:104); it keeps scanning every open PR. (4) This PR changes .github/ so the workflow token cannot merge it (2383-build.md:93): merged once the ordinary way, with a CTO Tier 4 record as for #2448 (release_send.py:24). Open: the startup_failure cause stays unread (plan A1 measures the kick instead).",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22527,
+   "at": "2026-12-25T15:09:33Z"
   }
  ],
- "last_n": 22526
+ "last_n": 22527
 }
