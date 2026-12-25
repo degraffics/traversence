@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go. ADR check 20827. CTO Prior Ruling Check and integration map 21576, with the split R1 (money core and domains behind a switch, test_cart_hold), R2 (plans, packs, one-offs, GO Codes, held renewals), R3 (pages, emails, FAQ, Terms). CFO money-flow sign-off 21569 (20884 confirmed against 20881). Suggest-a-change items decided at Tier 4: CFO 21580-21583 (0098, 0154 note); CTO 21584-21586 (0169 \u00a71a, 0139, 0108). Jason's rulings 20743, 20755, 20765, 20768, 20854, 20865, 20878, 20880, 20895, 20898. Conditions, each checked before Build starts: (1) the CFO concurs on 21584-21586; (2) the sandbox runs first, partial capture included, and if Intuit can't do partial capture the fallback goes to Jason as Tier 5 (21584); (3) Intuit's app-security answers are updated before any hold code goes live (21582); (4) Build starts only on Jason's go, given in the Cart/Shop session.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21590,
-   "at": "2026-12-24T23:58:20Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4594,7 +4581,19 @@
    },
    "n": 21989,
    "at": "2026-12-25T08:00:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r3, first release: pass, with three wording conditions the build can take without new shots. (1) The Escalated line after he answers one of two, or after a task is added, must say his answer is still needed: end it \"Then the ticket waits for his answer to task #{other}\" / \"Then the ticket waits for Jason again\" (first-answered-top drops it). (2) Record ruling's staff note once he has answered every open brief or the question: \"Jason has already recorded his ruling on his own login. What you record here is kept with your name on it: it isn't his approval.\" F2 has only \"the ticket still needs his own ruling\", then untrue. (3) A brief's task can still be marked Done in this release (api/support.php task_done; the refusal is the second release's) and F4 has no line for that ending: \"The wait is over: {who} marked the CEO's brief (task #{task}) done. Since the CEO last asked, Jason has recorded no ruling on it on his own login, and nothing was approved in his name.\" My two r2 must-changes: the box outside Pending and the Withdraw limit are the second release's by decision (21970, 21976); (1) covers what this release needs. Box, relayed lines, Undo reason, Tier V and the three FAQ entries are clear for staff."
+   },
+   "n": 21990,
+   "at": "2026-12-25T08:00:42Z"
   }
  ],
- "last_n": 21989
+ "last_n": 21990
 }
