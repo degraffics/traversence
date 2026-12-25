@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "design": {
-    "kind": "name",
-    "role": "advocate-staff-views",
-    "note": "Named by the PM: refusal reasons are shown to staff on the ticket record."
-   },
-   "n": 21430,
-   "at": "2026-12-24T22:40:54Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2387,
    "record": {
@@ -4649,7 +4638,21 @@
    "note": "It blocks releases: release-send refused #2415 (move 21761) for a failure the zip didn't cause",
    "n": 21829,
    "at": "2026-12-25T06:25:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate round 3, Release & QA. GO (re-recorded on the rebuilt zip).\nZip sha256 0a741ff6\u20265930c29 confirmed (PR #2899, ed8558f7d). Its 8 app files are byte-identical (cmp) to round 2's zip fbc4bd23\u20263bf1, which I reviewed in move 21669; only release.json changed (evidence and why text). Mirror is now 065b93c (Sync 2026-12-25 04:50): between 5fead11 and 065b93c none of the 8 scoped files changed on live (only SupportQueue.php, a decisions note and sync state), so the zip drops nothing. The test qb-probe.php changed only at line 220 (CREATE TABLE IF NOT EXISTS before the DELETE, the CTO's N1); the stand-in is unchanged.\nRuns on mirror 065b93c (MariaDB 10.11, PHP 8.3): qb-probe.php 87 passed, 0 failed with the zip; it can't start without it (no QbProbe). hook-e2e through QueueDispatch::record: quoted words, an answer, another service, a start record and a word-boundary miss queue nothing; an anchored question (to #2372) and an anchored decision queue one ask each. donewhen.py tests --zip qb3.zip --test tools/batch-tests/e2e_chain_test.php (DB_DATABASE=lv_main): 34/36 steps, 7 checks failed (\"critical now\" 1, \"flow r3\" 6); donewhen's result: passes, every failing check fails on live without the zip too. So nothing new from this zip; I did not trace the cause myself (the flow r3 failures read the AI credit balance as unknown). Same before/after on 065b93c: r38_kinds 8/0, hourly_spread 9/0, founder_mail_tick 15/0, notify_release 15/0, scheduler_call 9/0, work_orders_tick 15/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, corrections_db all passed. php -l clean on all 8.\nRound 2's confirmations stand unchanged (same bytes): M1 QueueDispatch.php:477 + QbProbe.php:81; M2 :242/:251/:257; S1 QuickBooksPay.php:951; S2 QbProbe.php:73/:156; S3 :302; S4 :335; S5 and :287; cards QuickBooksPay.php:928/:964.\nMinor, not blocking (as round 2): early stop at 4a/a3/b2 leaves an earlier sandbox hold to lapse; a failed final entry update would later read as stuck; saveCard over payCallRaw is a follow-up.\nUntested: Intuit's real sandbox; the cards, capture and void paths against Intuit's docs.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29"
+   },
+   "n": 21830,
+   "at": "2026-12-25T06:27:32Z"
   }
  ],
- "last_n": 21829
+ "last_n": 21830
 }
