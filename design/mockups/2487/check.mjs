@@ -143,24 +143,32 @@ async function one(browser, url, [s, w], shots) {
     await p.screenshot({ fullPage: true, path: path.join(shots.dir, shotName(s, w)) });
     await p.setViewportSize({ width: w, height: phone ? 844 : 900 }); await p.evaluate(() => scrollTo(0, 0));
   }
-  const mix = await p.evaluate(() => { // the statuses in 0184's order, never mixed (Jason, move 22354)
-    const ORDER = ['incoming', 'diagnosing', 'evaluating', 'resolving', 'escalated', 'pending', 'verifying', 'resolved'], out = [], seen = e => e.getBoundingClientRect().height > 0;
-    const old = document.body.innerText.match(/Needs me|Running now \d|Changed since yesterday/); if (old) out.push(`still says "${old[0]}"`);
-    const top = [...document.querySelectorAll('.vw button')].filter(seen); if (!top.length) return out;
-    const names = top.map(b => b.dataset.st); if (names.join() !== ['all', ...ORDER].join()) out.push(`the top row is ${names.join(', ')}`);
-    const num = b => +(b.textContent.match(/\d+/) || [NaN])[0], n = Object.fromEntries(top.map(b => [b.dataset.st, num(b)])), sum = ORDER.reduce((a, k) => a + (k === 'resolved' ? 0 : n[k]), 0); // Resolved is done, not open (move 20669)
-    if (n.all !== sum) out.push(`All open is ${n.all}, and the statuses add up to ${sum}`);
-    const on = top.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.st, rows = [...document.querySelectorAll('#content [data-ticket]')].filter(seen);
-    let was = null;
-    for (const e of rows) {
-      const k = [ORDER.indexOf(e.dataset.status), +e.dataset.pri, -e.dataset.tier];
-      if (k[0] < 0 || !(k[1] >= 1 && k[1] <= 4) || !(k[2] <= -1 && k[2] >= -5)) { out.push(`${e.dataset.ticket} has no status, priority or tier`); continue; }
-      if (on === 'all' && e.dataset.status === 'resolved') out.push(`${e.dataset.ticket} is resolved, under all open`);
-      if (on && on !== 'all' && e.dataset.status !== on) out.push(`${e.dataset.ticket} is ${e.dataset.status}, under ${on}`);
-      if (was && (k[0] - was[0] || k[1] - was[1] || k[2] - was[2]) < 0) out.push(`${e.dataset.ticket} is out of order: status, then priority, then tier`);
-      was = k;
+  const mix = await mixed(p);
+  if (['list-staff', 'list-filter'].includes(s)) { // again after each status, each sort and each fold is pressed, as a person would
+    const press = sel => p.evaluate(sel => { const e = document.querySelector(sel); if (e) e.click(); return !!e; }, sel), shut = () => p.evaluate(() => {
+      const seen = e => e.getBoundingClientRect().height > 0, n = {}; document.querySelectorAll('#content [data-ticket]').forEach(e => { if (seen(e)) n[e.dataset.status] = (n[e.dataset.status] || 0) + 1; });
+      return { n, top: [...document.querySelectorAll('.vw button')].filter(seen).map(b => b.textContent.trim()).join() }; });
+    const say = async (what, sorted) => (await mixed(p, sorted)).forEach(x => mix.push(`after ${what}: ${x}`));
+    for (const st of ['incoming', 'diagnosing', 'evaluating', 'resolving', 'escalated', 'pending', 'verifying', 'resolved', 'all']) { await press(`.vw [data-st=${st}]`); await say(st); }
+    if (s === 'list-staff') {
+      const was = await shut();
+      for (const st of Object.keys(was.n)) {
+        const sel = `#content [data-fold=${st}]`;
+        if (!await press(sel)) { mix.push(`the ${st} section doesn't fold`); continue; }
+        const now = await shut(), rest = { ...was.n }; delete rest[st];
+        if (now.n[st] || JSON.stringify(now.n) !== JSON.stringify(rest)) mix.push(`folding ${st} doesn't hide just its own rows`);
+        if (now.top !== was.top) mix.push(`folding ${st} changes the counts`);
+        if (await p.evaluate(x => document.querySelector(x)?.getAttribute('aria-expanded'), sel) !== 'false') mix.push(`the folded ${st} section doesn't say it is folded`);
+        await press(sel);
+        if (JSON.stringify((await shut()).n) !== JSON.stringify(was.n)) mix.push(`${st} doesn't open again`);
+      }
+      await press('[data-fold=all]'); if (Object.keys((await shut()).n).length) mix.push('Fold all leaves rows');
+      await press('[data-fold=all]'); if (JSON.stringify((await shut()).n) !== JSON.stringify(was.n)) mix.push("Open all doesn't bring the rows back");
     }
-    return out; });
+    const sorts = await p.evaluate(() => document.querySelectorAll('[data-sort]').length); if (!sorts) mix.push('no sort choice has data-sort');
+    for (let k = 0; k < sorts; k++) { await p.evaluate(k => document.querySelectorAll('[data-sort]')[k]?.click(), k); await say(`sort ${k + 1}`, true); }
+    await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }).catch(() => {}); await p.goto('about:blank'); await p.goto(url + '#' + s); await p.evaluate(() => document.fonts.ready);
+  }
   mix.forEach(x => add('statuses', at, x));
   if (s === 'list-staff') { // whole rows, clear of the header above and the bar below
     const n = await p.evaluate(() => { const bar = document.querySelector('.bar'), end = Math.min(innerHeight, bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : innerHeight);
@@ -211,6 +219,29 @@ async function one(browser, url, [s, w], shots) {
   b.dead.forEach(x => add('dead buttons', at, `"${x}" does nothing`)); b.silent.forEach(x => add('greyed without a reason', at, `"${x}" says nothing`));
   await ctx.close();
 }
+
+/** What is wrong with the list's statuses as the page stands now; sorted: a column's order replaces priority and tier. */
+const mixed = (p, sorted = false) => p.evaluate(sorted => { // the statuses in 0184's order, never mixed (Jason, move 22354)
+    const ORDER = ['incoming', 'diagnosing', 'evaluating', 'resolving', 'escalated', 'pending', 'verifying', 'resolved'], out = [], seen = e => e.getBoundingClientRect().height > 0;
+    const old = document.body.innerText.match(/Needs me|Running now \d|Changed since yesterday/); if (old) out.push(`still says "${old[0]}"`);
+    const top = [...document.querySelectorAll('.vw button')].filter(seen); if (!top.length) return out;
+    const names = top.map(b => b.dataset.st); if (names.join() !== ['all', ...ORDER].join()) out.push(`the top row is ${names.join(', ')}`);
+    const num = b => +(b.textContent.match(/\d+/) || [NaN])[0], n = Object.fromEntries(top.map(b => [b.dataset.st, num(b)])), sum = ORDER.reduce((a, k) => a + (k === 'resolved' ? 0 : n[k]), 0); // Resolved is done, not open (move 20669)
+    if (n.all !== sum) out.push(`All open is ${n.all}, and the statuses add up to ${sum}`);
+    const on = top.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.st, rows = [...document.querySelectorAll('#content [data-ticket]')].filter(seen);
+    let was = null;
+    for (const e of rows) {
+      const hid = e.dataset.private !== undefined, words = e.innerText.toLowerCase(), st = ORDER.indexOf(e.dataset.status);
+      if (st >= 0 && !words.includes(e.dataset.status)) out.push(`${e.dataset.ticket} doesn't say ${e.dataset.status}`);
+      if (!hid && !words.includes(['', 'critical', 'urgent', 'due', 'routine'][+e.dataset.pri] || '?')) out.push(`${e.dataset.ticket} doesn't say its priority`);
+      const k = hid ? [st, 9, 0] : sorted ? [st, 1, -1] : [st, +e.dataset.pri, -e.dataset.tier];
+      if (k[0] < 0 || !hid && (!(k[1] >= 1 && k[1] <= 4) || !(k[2] <= -1 && k[2] >= -5))) { out.push(`${e.dataset.ticket} has no status, priority or tier`); continue; }
+      if (on === 'all' && e.dataset.status === 'resolved') out.push(`${e.dataset.ticket} is resolved, under all open`);
+      if (on && on !== 'all' && e.dataset.status !== on) out.push(`${e.dataset.ticket} is ${e.dataset.status}, under ${on}`);
+      if (was && (k[0] - was[0] || k[1] - was[1] || k[2] - was[2]) < 0) out.push(`${e.dataset.ticket} is out of order: status, then priority, then tier`);
+      was = k;
+    }
+    return out; }, sorted);
 
 /** Presses its way along one path, as a person would, and waits for the result. */
 async function follow(browser, url, [s, steps, end], w) {
@@ -283,6 +314,8 @@ async function self(browser, html, readme) {
     ['paths', /ends at t5-changes-sent/, h => h.replaceAll('data-then="t5-approved"', 'data-then="t5-changes-sent"'), ['t5-yes']], ['paths', /ends at t5-sending/, h => h.replaceAll('data-then="t5-approved"', ''), ['t5-yes']],
     ['paths', /no working button/, h => h.replaceAll("B('Approve the playbooks',{fill:1", "B('Approve the playbooks',{why:'Planted',fill:1"), ['t5-yes']],
     ['statuses', /still says/, put('<p>Needs me</p>')], ['statuses', /under escalated/, drawOn('list-escalated', `{const r=c.querySelector('[data-status=escalated]');if(r)r.dataset.status='pending'}`), ['list-escalated']],
+    ['statuses', /doesn't fold/, drawOn('list-staff', `c.querySelectorAll('[data-fold=escalated]').forEach(e=>e.remove())`), ['list-staff']],
+    ['statuses', /doesn't say its priority/, drawOn('list-escalated', `{const r=c.querySelector('[data-status=escalated]');if(r)r.dataset.pri=2}`), ['list-escalated']],
     ['statuses', /out of order/, drawOn('list-escalated', `{const r=[...c.querySelectorAll('[data-status=escalated]')].pop();if(r)r.dataset.pri=1,r.dataset.tier=5}`), ['list-escalated']],
     ['statuses', /add up to/, drawOn('list-staff', `{const b=h.querySelector('.vw [data-st=pending]');if(b)b.innerHTML=b.innerHTML.replace(/\\d+/,'999')}`), ['list-staff']],
     ['not drawn', /Planted undrawn/, button('Planted undrawn', 'data-undrawn="planted"')],
