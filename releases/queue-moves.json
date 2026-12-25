@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2496,
-   "due": "",
-   "n": 22234,
-   "at": "2026-12-25T11:52:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2497,
    "due": "",
    "n": 22235,
@@ -4582,7 +4575,22 @@
    },
    "n": 22633,
    "at": "2026-12-25T18:51:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "The zip check's in-flight test counts any claim on a file as a clash, even when the claims are on different functions. #2534's one line in SupportRun::fromGit was refused because #2523, #2525, #2529 and #2532 each held claims on other functions in SupportRun.php (release-send on 7c09f1add). The check should compare the functions the zip actually changes with the functions others claim, and refuse ",
+    "why": "Jason ruled on 2026-12-25 that the current work runs at once. Function-level claims exist so builders can share a file, but the zip check serializes them anyway, so releases stall and the 5-hour usage allowance is spent waiting.",
+    "source": "",
+    "goal": "live harm: parallel releases stall on false clashes",
+    "goal_words": "live harm: parallel releases stall on false clashes",
+    "level": "urgent",
+    "done_when": "zipcheck-function-claims-test passes"
+   },
+   "n": 22634,
+   "at": "2026-12-25T18:51:39Z"
   }
  ],
- "last_n": 22633
+ "last_n": 22634
 }
