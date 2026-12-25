@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), the money side of changing the customer at checkout (Jason, 2026-12-25; mockup round 30, #switchacct/#switched; ADR check 22350). Holds: nothing is held before Place order, Change is greyed from Place order on, and Undo only moves items back between carts, which is not money (R23). (a) Approved as proposed: after the move, the new account's wallet, billing address and sales-tax address (0166 \u00a76a; QuickBooks Automated Sales Tax on the GO Code lines from that address). Only accounts where Access::can() allows that account's billing are listed (0166 \u00a76a, privacy 20747). Every price is read again for the new account before Review: Billing::quote/previewAddon/previewChange, QrIssue's price, AccountDomains. Review shows the new totals before Place order (0098 price shown = price charged). (b) A promo code is re-checked against the new account (Promotions::check with the new owner, as checkout already re-checks it). If it's valid, it stays and the totals show it; if not, it's dropped with a line saying why ('SPRING10 is for personal accounts, so it was removed'). Never carried silently. (c) GO Codes for a business: allowed in this build only once 20740 point 7 is built, so a business's GO Code order is the business's own (its QuickBooks customer, billing address and wallet, through chargeCard and guardReal). With that, Garage sale may move and Brew House's Spring menu is valid; the release check tests both. If point 7 isn't in the release, GO Codes don't move: they stay in Sam's cart with 'GO Codes stay with you for now' and Brew House's own GO Codes aren't offered. (d) A storage pack moving to an account on Free or a trial shows as 'Waits for a plan', with the reason and 'Add a plan with it' (0154 Built: packs on a trial or Free wait for a plan; CartPlans card 'none' and why). It isn't charged and isn't in Today's total. It isn't shown as unable to go. Moving to a paid plan, the pack is charged for the rest of that plan's period (0108; Billing::previewAddon), and Review shows that prorated amount and that plan's renewal date, not the $5.95 list price. (e) Order number, receipts and email: the order is made only at Place order, for the account that pays, so a switch before then makes no order and moves no number. One order for Brew House, its receipt to its billing email (with the owner fallback said on the page), and the confirmation email to the person who placed it and to the billing email. Personal Plus stays in Sam's cart, as its own later checkout from his wallet. Money is never Undo after Place order.",
-    "role": "cfo"
-   },
-   "n": 22353,
-   "at": "2026-12-25T13:59:53Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4734,7 +4723,18 @@
    },
    "n": 22752,
    "at": "2026-12-25T20:27:20Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2967 qb-probe-2415-3.zip (sha256 81e7f5b0da14f5f10e802c71c5d91f9ce1ac454a4fa92b1201813e21cd554e95): qb-probe-2415-3.zip is in main (7ec1a2618, PR #2967), run https://github.com/degraffics/traversence/actions/runs/51842691866.",
+    "role": "release-send"
+   },
+   "n": 22753,
+   "at": "2026-12-25T20:27:32Z"
   }
  ],
- "last_n": 22752
+ "last_n": 22753
 }
