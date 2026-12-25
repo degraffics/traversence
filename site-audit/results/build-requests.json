@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:24:58.904Z",
+ "at": "2026-12-25T06:32:52.939Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -14232,12 +14232,12 @@
    "tier": 1,
    "build_brief": "",
    "done_when": "The cause is traced and recorded; the same zip gives the same chain-test result on repeated runs, and a test runs one zip three times and compares",
-   "session": "",
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -14245,7 +14245,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -14339,11 +14339,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "handoffs/2426-plan.md: the pause file stays the switch; whose turn it is lives in site_release_settings (support_turn), advanced by code in the queue's own badge order (0184 §1) at the Resolved/Closed event, the clock catching up",
    "done_when": "/admin/dashboard/support/2 shows 'Its turn is over'; /admin/dashboard/support/2 shows 'Next: TRV-'; tools/support-step5-tests/queue_turn.php passes",
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "session": "PM task call (2426-261225063109)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -14352,24 +14352,13 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2426 review --role adr-manager --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2426 review --role advocate-member --verdict pass|changes"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -15301,8 +15290,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 44,
+   "count": 46,
    "last_day": [
+    {
+     "record": 42744,
+     "ticket": 2426,
+     "kind": "incident",
+     "words": "0182: ticket #2426 · task #2426 · 2026-12-25 06:31 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 42741,
+     "ticket": 2397,
+     "kind": "incident",
+     "words": "0182: ticket #2397 · task #2397 · 2026-12-25 06:30 UTC · No activity for 4.3 hours at Planning (Priority 2: its stall t…"
+    },
     {
      "record": 42731,
      "ticket": 2377,
@@ -15410,18 +15411,6 @@
      "ticket": 2374,
      "kind": "incident",
      "words": "R6: PM task call (2374-261224160929) · task #2374 · 2026-12-25 04:10 UTC · claim held with no sign of work since Dec 24…"
-    },
-    {
-     "record": 42577,
-     "ticket": 2392,
-     "kind": "incident",
-     "words": "R6: Session (session_01CXLi5jsyRqhj3YC57oXJnR) · task #2392 · 2026-12-25 03:02 UTC · claim held after the session ended…"
-    },
-    {
-     "record": 42571,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-25 03:00 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -15454,10 +15443,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14753,
+   "agent": 14757,
    "escalation": 144,
-   "substitution": 1163,
-   "person": 3976,
+   "substitution": 1165,
+   "person": 3979,
    "governance": 125
   },
   "agent_share": 0.919,
@@ -15568,10 +15557,10 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 75,
+    "agent": 79,
     "escalation": 0,
-    "substitution": 119,
-    "person": 65,
+    "substitution": 121,
+    "person": 68,
     "governance": 0
    }
   ],
@@ -15644,7 +15633,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 90,
+    "substitution": 92,
     "person": 1418,
     "governance": 22
    },
@@ -15674,10 +15663,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10487,
+    "agent": 10489,
     "escalation": 121,
     "substitution": 816,
-    "person": 1400,
+    "person": 1403,
     "governance": 57
    },
    {
@@ -15754,7 +15743,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1005,
+    "agent": 1007,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16899,7 +16888,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 37,
+    "substitution": 39,
     "person": 1,
     "governance": 0
    },
@@ -16915,10 +16904,10 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 30,
+    "agent": 32,
     "escalation": 0,
     "substitution": 77,
-    "person": 54,
+    "person": 57,
     "governance": 0
    },
    {
@@ -16933,7 +16922,7 @@
    {
     "day": "2026-12-25",
     "role": "the deciding PM (#2035)",
-    "agent": 2,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16941,6 +16930,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T06:27:44Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T06:25:26Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2415,
     "at_utc": "2026-12-25T06:24:47Z",
@@ -17101,31 +17104,17 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T04:37:18Z",
-    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T04:33:26Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 244,
+  "planning": 243,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
-  "confirmation": 106,
+  "confirmation": 107,
   "stuck": 46,
-  "done": 137
+  "done": 136
  }
 }
