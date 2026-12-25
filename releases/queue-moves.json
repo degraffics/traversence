@@ -1,93 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning, round 3 (Prior Ruling Check and integration map): Changes. Kept: round-2 items 1-4 hold where the answer comes inside WAIT_HOURS (probe A bounce, D give-up: withdrawn into the escalation, one question after the answer, 1 email, tier stops); Tier V give-up one question; finish clears the stale wait; Issue playbook Reply input matches (the only playbook diff vs mirror); zip = working code; map_check Go; reply_step 46/46, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 (same 2 pre-existing); pause file restored byte-identical. Findings (MariaDB probe): 1) Re-send to a failed address: SupportRun.php:1215 scopes 'failed' to replies after the newest Verify. When the escalation is answered after the Go lapses (WAIT_HOURS, goStillStands :1174, or any site delivery Live), verifyOnEntry (SupportQueue.php:1268-1290) sends a fresh Verify; its Go -> passVerify -> autoReply sends again to the bounced/gave-up address and escalates again (probe B: 2 emails, Tier II->III). Key 'failed' to the last undelivered, non-held reply line (reset only by a person's Respond or a changed address), not to the Verify. 2) Two questions: load adds a new Reply task while an earlier one is still No-go with its question (probe E: #18 and #20; B: #8 and #10), after any later escalation's answer, time_exceeded included. Reuse or close the open one. 3) Tier IV 21337 not built as ruled: 'a requester with an account or an address is always sent the reply'; the build stops with a question (replyWhy SupportQueue.php:777; recordReply :473 refuses). The way on is not real: no path records a reply sent another way (Respond refuses without an account, recordReply with an address), so Resolved is unreachable and the only exit is verify_fail -> Pending \u00b7 Requester reply -> closed_no_reply at 7 days, a false wait (nobody was written to; no inbound channel). Send through the site's own mail to the address, or get the ruling amended at Tier IV. The question's words (replyWhy: 'add a task to reach the person, or escalate it') contradict REPLY_NEXT. 4) REPLY_NEXT (SupportRun.php:1238) after a bounce calls it waiting for a requester reply: say it closes at 7 days, nothing reached them. 5) The standing-Go line (SupportQueue.php:1269) names the call but not its time (21336). 6) Tests: late answer (no 2nd email, tier fixed), escalation after the question (one open Reply task), Founder with an address.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21343,
-   "at": "2026-12-24T21:33:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "CTO round 3 (move 21343) changes built on claude/reply-step-2393 (2efd73223): a failed address is never re-sent on the ticket; a later Reply copy is withdrawn when one already asks; a ticket with no account but a contact email gets its reply by email (SupportQueue::replyEmail, Tier IV 21337 as ruled); REPLY_NEXT and FAQ 0060 say what the 7-day close means when nothing reached them; the standing-Go line names the call and its time. reply_step.php 50/50; no new failures across the support suites vs the live mirror; map_check Go. Next: Planning round 4 (CTO, ADR manager).",
-    "role": "builder"
-   },
-   "n": 21344,
-   "at": "2026-12-24T21:36:40Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 4: Changes. Kept: 21341 words done (no 'Closed: no reply' left in SupportRun.php, 2393-plan.md, FAQ 0060); REPLY_NEXT's route is reachable (live TRANSITIONS: Verifying verify_fail->Resolving, pend requester->Pending, closed_no_reply at CLOSE_AFTER). Email-only reply (SupportQueue::replyEmail) fits Tier IV 21337 ('a requester with an account or an address is always sent the reply'): with no account there is no inbox, so the site's own email (R19, R36) is the only channel. Changes: 1) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 say the 7-day close 'notes the reply could not be delivered': untrue, tick's closed_no_reply reason is fixed 'No reply from the requester in 7 days' (SupportQueue.php:960; live :892). Make the close name an undelivered reply, or reword; test (j) only checks the constant. 2) remind (SupportQueue.php:1041-1054) at 2 days emails the address that bounced (sendReal), against FAQ 0060 'that address is never sent to again' and CTO 21343 item 1: skip its email when the ticket's last reply is undelivered. 3) replyWhy (:815) still says 'no account to write to: add a task to reach the person, or escalate it' for an address-only ticket: name the email reply. 4) Stale plan :85-86 'a Founder ticket with an address ... stops with its one question: Notify writes to accounts only': superseded by round 3. 5) 0184 \u00a75 names both channels and 21337's note is not yet in decisions/0184: Suggest a change to that note: 'with no account, the site's email alone is its delivery (marked email_only)'; the support-queue-actions.md Suggest to match.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21345,
-   "at": "2026-12-24T21:38:10Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning, round 4: Changes. Kept: round-3 items 1,2,3,5,6 built (draftReply's whole-ticket failed check SupportRun.php:1215-1219; later copy withdrawn naming the open question :1273-1279; replyEmail/contactEmail/noRequester SupportQueue.php:463-508 as Tier IV 21337 ruled; standing-Go line names call and time). reply_step 50/50, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 (same 2 pre-existing); pause file restored byte-identical (sha1 16c519db); map_check Go. Findings: 1) Resend to a failed address: REPLY_NEXT (SupportRun.php:1245) routes a bounced reply to Pending \u00b7 Requester reply, whose 2-day reminder (SupportQueue::remind, SupportQueue.php:1044-1054) sends through sendReal to the same account's Pulse and email, so the bounced address is written to again, against FAQ 0060's 'that address is never sent to again'. Skip the reminder's email (or the whole reminder, with a line) when the ticket's newest reply is undelivered and not held. 2) False statement: REPLY_NEXT and FAQ 0060 say the 7-day close 'notes the reply could not be delivered'; closed_no_reply's reason (SupportQueue.php:960) is only 'No reply from the requester in 7 days'. Make the close name the undelivered reply line, or say what is true. Add tests for both (reminder after a bounce sends nothing to it; the close's words). Note: /home/user/traverse-3way-sync has untracked sync-app/storage/ (created 21:35, before this round; not the pause file).",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21346,
-   "at": "2026-12-24T21:38:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Planning round 4 changes (ADR manager 21345, CTO 21346) built on claude/reply-step-2393 (dd439dacb): SupportQueue::remind sends no reminder to a ticket whose reply failed (one line says so); REPLY_NEXT and FAQ 0060 say only what the 7-day close does ('the thread already says the reply was not delivered'); replyWhy (Respond's title) tells the truth for an address with no account and for neither (r4b.mjs 48/48); the plan's stale Founder line fixed; the 0184 \u00a75 note words suggested for 21337. reply_step.php 52/52; no new failures across the support suites; map_check Go. Claims: SupportQueue::remind,replyWhy. Next: round 5 (CTO, ADR manager).",
-    "role": "builder"
-   },
-   "n": 21347,
-   "at": "2026-12-24T21:41:00Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR manager review, Planning, round 5: Go. All five round-4 items (21345) are done: 1) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 now say only what is true: the 7-day close's reason stays 'No reply from the requester in 7 days' (SupportQueue.php:960; live :892), and the thread already says 'The reply was not delivered' (:496/:874). 2) remind (:1048-1051) sends nothing after a failed reply and says so once, which matches FAQ 0060 and 0184 \u00a72. 3) replyWhy (:816) names the email reply for an address with no account. 4) Plan :85-86 is fixed. 5) The 0184 \u00a75 note words are suggested (plan :126-127). Carry to Build, not blocking: Suggest a change to claude-docs/support-queue-actions.md:234 ('code tries the other path'): with no account the site's email is the only path and it is never re-sent.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21348,
-   "at": "2026-12-24T21:42:05Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. CTO, Planning, round 5: Go. Round-4 items built: 1) SupportQueue::remind (SupportQueue.php:1041-1052) sends nothing to a ticket with an undelivered, non-held reply, one thread line saying so and naming the 7-day close; 2) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 now say only what closed_no_reply does. replyWhy (SupportQueue.php:812-818) is true for address-only and for neither; a person-verified ticket still reaches its Go through standingGo's task branch (SupportRun.php:1129-1140). reply_step 52/52, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, r4b.mjs 48/48; r4b.php 38/39, its one fail (subprocess PDO 1698 root denied) the same on the live mirror, environment not code. Pause files byte-identical (sha1 16c519db), both present. Build notes: a) remind's undelivered check takes any older failed reply even if a later reply was delivered: limit it to the newest reply line; b) give r4b.php's subprocess the suite's DB credentials so that case runs.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21349,
-   "at": "2026-12-24T21:42:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4649,7 +4562,86 @@
    },
    "n": 21742,
    "at": "2026-12-25T03:53:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 now at 24eed4ac: the tier shown on 00003 (I), 00004 (II), 00005 (IV), 00007 (IV) and 00008 (I) is part of the Done-when (CTO condition 7). The PM's own tier moves need the words 'time alone never changes a tier (decisions/0184 \u00a72)' in their reason, since the code writes no line on a ticket a person already set.",
+    "role": "Session"
+   },
+   "n": 21743,
+   "at": "2026-12-25T03:54:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go on the revised plan (24eed4ac). ADR manager Go (21731); CTO review 21734, whose conditions the revision answers. The CTO's Build review confirms the revised text; no separate re-read now. Answers: (2) the tier moves are made as the PM's support moves, each citing 'time alone never changes a tier (decisions/0184 \u00a72)': 327 (TRV-20261218-00004 to II), 328 (00005 to IV), 329 (00007 to IV). (3) PM ruling: 00006 and TRV-20261219-00001 stay at Tier IV, because the CEO's recorded ruling 'the ticket stays Tier 4' stands and the ADR manager reads IV. Support moves 330 and 331. Ticket 2's move to I (support move 233) was its own decision and doesn't override a standing executive ruling on another ticket. (4) Design applies; roles named below.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21744,
+   "at": "2026-12-25T03:56:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "ui-ux-reviewer",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21745,
+   "at": "2026-12-25T03:56:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "cognitive-load",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21746,
+   "at": "2026-12-25T03:56:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "editorial-director",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21747,
+   "at": "2026-12-25T03:56:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "content-editor",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21748,
+   "at": "2026-12-25T03:56:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "advocate-staff-views",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21749,
+   "at": "2026-12-25T03:56:45Z"
   }
  ],
- "last_n": 21742
+ "last_n": 21749
 }
