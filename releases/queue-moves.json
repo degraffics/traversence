@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2398,
-   "goal": "Handovers are refused only when a later sync really changed one of their files, so a good release isn't stopped by an unrelated sync; it blocks every handover now, #2387 (ticket 2) included.",
-   "n": 21448,
-   "at": "2026-12-24T22:48:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2399,
    "goal": "Every release-send run that dies or can't find its ticket leaves a record on the ticket, so no refusal or failure goes unseen.",
    "n": 21449,
@@ -4638,7 +4631,24 @@
    },
    "n": 21847,
    "at": "2026-12-25T06:46:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "The support ticket page scrolls sideways at 1280 with its folds open: ticket 2's page is 1404 wide, from the tasks table",
+    "why": "Found by #2426's builder on live; that release changed no markup or CSS there. R17: no sideways scroll on any page.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "/admin/dashboard/support/2 with every fold open has scrollWidth no wider than the window at 1280 and 390; a page test checks it",
+    "type": "issue",
+    "words": "Found by #2426's builder on live; that release changed no markup or CSS there. R17: no sideways scroll on any page.",
+    "refs": []
+   },
+   "n": 21848,
+   "at": "2026-12-25T06:46:28Z"
   }
  ],
- "last_n": 21847
+ "last_n": 21848
 }
