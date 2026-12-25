@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:02:13.887Z",
+ "at": "2026-12-25T14:04:38.693Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12453,24 +12453,24 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: UI/UX reviewer: changes, one item (round 31, 5b90a30). #switchacct and #switched at 1280, 390 and 360: no overflow, no script errors. The account list reads well: each account with what it can buy (✓ / ✕ with the reason in words), the prorated storage, the registrant named, one filled 'Check out as Brew House', and #switched's notice with Undo and the Acting-as band. Change: at 1280 #switchacct's Order summary still shows Sam's whole cart (four lines incl. Personal Plus, Subtotal $31.84) and 'Total today' has no amount, while Brew House is chosen and the button beside it says 'Check out as Brew House'. The summary must follow the choice: the three items that move, with the prorated storage ($3.84), and their subtotal, or say plainly it updates after the move; the same for the 390 'Show order summary' row, which now carries no amount (R7 the UI tells the truth; R23 a button's verb says what happens now). One panel role only."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2372 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: r31 #switchacct/#switched: (1) 1280 #switchacct: Order summary still lists all 4 items at Sam's prices with a blank Total today, while the list left says 3 go to Brew House (+50 GB at $3.84 to Jan 9). Make the summary follow the chosen account: Brew House's 3 moving items at its prices, Personal Plus greyed 'stays in your cart'; the Sales tax label also wraps to 'Sales / tax'. (2) #switched 390: the Undo notice runs 5 lines above Customer and Billing; cut to 'Moved 3 items to Brew House's cart. Personal Plus stayed in yours.' with Undo. (3) #switchacct 390: one clear action (Check out as Brew House); keep it."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: r31 #switchacct/#switched words (5b90a304). 1) Card head \"Check out as · your accounts\" -> \"Who is this order for?\". 2) \"Owner · 3 of your 4 items can go\" -> \"You own it · 3 of your 4 items can move here\". 3) \"Personal Plus is a plan for people, so it stays in your cart\" -> \"Personal Plus is a personal plan, so it stays in your own cart\". 4) \"The three items join Brew House's cart, beside its own; nothing is removed, and you can move them back.\" -> \"These three move into Brew House's cart, next to its own. Nothing is lost, and you can move them back.\" 5) \"Another login? Sign out and sign in with it; this cart stays with you.\" -> \"Using a different login? Sign out and sign in with it; your cart stays here.\" 6) #switched notice, three sentences to two: \"Garage sale, samrivera-photos.com and +50 GB storage are now in Brew House's cart, priced for its account. Personal Plus is waiting in your own cart.\" 7) One name for the plan: #switchacct says \"on Brew House's plan\", the summary says \"To Jan 9 with Core Partner\"; use \"on Brew House's Core Partner plan: $3.84 to Jan 9, then $5.95/month\" in both. 8) Fact: #switched summary shows Subtotal $45.72 but Order total and Held $21.35 (Brew House's old total) and \"held while brewhouse-shoplow.com registers\" though two domains are now in it; fix the total, the hold and the line (\"held while its domains register\")."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: r31 #switchacct/#switched: 1) storage $3.84 to Jan 9 doesn't fit Dec 24 (16/31 days of $5.95 = $3.07): use Billing's figure. 2) name the plan once: 'on Brew House's Core Partner plan: $X to Jan 9, then $5.95/month' in both places. 3) '3 of your 4 items can go' -> 'Owner · 3 of your 4 items can move here'. 4) 'Personal Plus is a plan for people' -> 'Personal Plus is a personal plan, so it stays in your cart'. 5) 'Another login? … this cart stays with you' -> 'Paying from another login? Sign out and sign in with it. This cart stays on your account.' 6) #switched: 'Prices are for Brew House's account.' -> 'Prices are now Brew House's: storage is prorated to its plan, and any promo code is checked again.' 7) R16 FAQ needed: 'Can I check out as my business instead of myself?' (wording in the panel reply)."
     },
     {
      "role": "adr-manager",
@@ -12478,24 +12478,19 @@
      "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2372 review --role adr-manager --verdict pass|changes"
     },
     {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Release & QA Engineering Lead's changes: r31 #switchacct/#switched at 390: no sideways scroll; stepper right (1 on, then 1 done and 2 on); Change, Edit and Edit cart locked from #placing and #unknown. Missing: (1) an account with nothing eligible (greyed with the reason, R14/R26); (2) a duplicate domain, already in or registered to the target; (3) a second plan refused (Brew House already has Core Partner); (4) the promo dropped on re-check, said on #switched (the comment says 'never carried silently' but nothing visible); (5) 'Waits for a plan' only in the HTML comment: draw the storage line for a Free or trial target. Focus not drawn or noted: on #switched, move it to the status notice or Undo; on #switchacct, to the checked account. Undo's result (items back, prices re-read) not drawn."
     },
     {
-     "role": "release-qa-lead",
-     "name": "Release & QA Engineering Lead",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Member advocate's changes: r31 #switchacct/#switched, Sam's side. Undo and the moved/stayed list are clear. Changes: (1) samrivera-photos.com becomes Brew House's name: say so before the switch ('This name will belong to Brew House, not you; non-refundable once registered') and let Sam keep it in his own cart instead. (2) +50 GB storage: say whose Gallery it adds to ('adds 50 GB to Brew House's Gallery, not yours'). (3) After Brew House's order, offer 'Check out Personal Plus next' so the item left in Sam's cart isn't forgotten. Small: order summary clips '$5.95/n' at 1280; wrap it."
     },
     {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-business-owner",
-     "name": "Business owner advocate",
-     "ask": "Review the mockup (design/2372-cart/switched-1280.png design/2372-cart/switched-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Business owner advocate's changes: r31 #switchacct/#switched, Brew House's side: items, wallet (Mastercard ··1881), billing address and 'registered to Brew House' are clear; storage proration $3.84 to Jan 9 adds up (subtotal $45.72). Changes: (1) #switched's Continue to review goes to #bizreview, which still shows the 2-item $21.35 order; draw the 5-item review ($45.72 + tax, both domains held on Mastercard ··1881, renewals on Brew House's card). (2) #switchacct: samrivera-photos.com 'registered to Brew House' needs one line that the name then belongs to the business and stays with it if the owner leaves or the business changes hands (0166 §6a owner change); say so before the move, or offer to keep it in Sam's cart. (3) Build: Undo on #switched must be refused once Brew House's order is placed (say why), and moved items' price change (Prices are for Brew House's account) should show old→new where it differs."
     },
     {
      "role": "ux-prototyper",
@@ -18365,7 +18360,7 @@
   "totals": {
    "agent": 14990,
    "escalation": 144,
-   "substitution": 1441,
+   "substitution": 1449,
    "person": 4089,
    "governance": 125
   },
@@ -18479,7 +18474,7 @@
     "day": "2026-12-25",
     "agent": 312,
     "escalation": 0,
-    "substitution": 397,
+    "substitution": 405,
     "person": 178,
     "governance": 0
    }
@@ -18585,7 +18580,7 @@
     "role": "Project Manager",
     "agent": 10518,
     "escalation": 121,
-    "substitution": 965,
+    "substitution": 973,
     "person": 1444,
     "governance": 57
    },
@@ -19835,7 +19830,7 @@
     "role": "Project Manager",
     "agent": 61,
     "escalation": 0,
-    "substitution": 226,
+    "substitution": 234,
     "person": 98,
     "governance": 0
    },
@@ -19877,6 +19872,62 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:03:27Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:58Z",
+    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:58Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:58Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:20Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:19Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:19Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:02:19Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-25T14:01:54Z",
@@ -19995,62 +20046,6 @@
     "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
     "step": "outcome",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:49:54Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:48:36Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:48:34Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:48:14Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:43:03Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:43:01Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:42:20Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T13:40:36Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
