@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:16:15.697Z",
+ "at": "2026-12-25T08:25:11.970Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -14232,8 +14232,8 @@
    "tier": 1,
    "build_brief": "handoffs/2423-plan.md on claude/chain-test-deterministic",
    "done_when": "chain_repeat_test passes (one broken zip run three times names the same checks and asks nothing outside; the cause is recorded in handoffs/2423-plan.md); chain_compare_test passes (a chain test that stops early is refused, #2405, and one that can't run is said as not run, never as a new failure)",
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 08:20 UTC: Builder (session_01CXLi5hwQFPeho9xyT5Uy5P) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14247,7 +14247,7 @@
    "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -15418,9 +15418,39 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2456 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2456 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2456 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for the simplicity veto and the brand's voice; record it: queue.py design 2456 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2456 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2456 review --role adr-manager --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for the page as a visitor signed out sees it; record it: queue.py design 2456 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)) for the admin page as staff see it; record it: queue.py design 2456 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -15598,7 +15628,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
@@ -15609,6 +15639,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2462,
+   "at_utc": "2026-12-25T08:16:42Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A release that changes only app/lib/Database.php is sent without the end-to-end chain test, though every step of the chain uses that file",
+   "what": "A release that changes only app/lib/Database.php is sent without the end-to-end chain test, though every step of the chain uses that file",
+   "was": "task",
+   "why": "Release gates: a zip that can break the whole chain is tried on the chain",
+   "source": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P), in Create new ticket, 2026-12-25 08:16 UTC · Create new ticket, draft #88",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "release_send_test passes with a case where a zip carrying only Database.php runs the chain test",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -16035,8 +16098,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 50,
+   "count": 51,
    "last_day": [
+    {
+     "record": 42938,
+     "ticket": 2423,
+     "kind": "incident",
+     "words": "R6: Builder (session_01CXLi5hwQFPeho9xyT5Uy5P) · task #2423 · 2026-12-25 08:20 UTC · claim held after the session ended…"
+    },
     {
      "record": 42915,
      "ticket": 2380,
@@ -16150,12 +16219,6 @@
      "ticket": 2185,
      "kind": "incident",
      "words": "0182: ticket #2185 · task #2185 · 2026-12-25 04:58 UTC · No activity for 11.9 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 42678,
-     "ticket": 2244,
-     "kind": "incident",
-     "words": "0182: ticket #2244 · task #2244 · 2026-12-25 04:58 UTC · No activity for 6 hours at Building (Priority 1: its stall tim…"
     }
    ]
   },
@@ -16188,9 +16251,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14787,
+   "agent": 14788,
    "escalation": 144,
-   "substitution": 1265,
+   "substitution": 1267,
    "person": 4012,
    "governance": 125
   },
@@ -16302,9 +16365,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 109,
+    "agent": 110,
     "escalation": 0,
-    "substitution": 221,
+    "substitution": 223,
     "person": 101,
     "governance": 0
    }
@@ -16312,7 +16375,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 189,
+    "agent": 190,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16378,7 +16441,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 104,
+    "substitution": 105,
     "person": 1427,
     "governance": 22
    },
@@ -16410,7 +16473,7 @@
     "role": "Project Manager",
     "agent": 10491,
     "escalation": 121,
-    "substitution": 903,
+    "substitution": 904,
     "person": 1427,
     "governance": 57
    },
@@ -17595,7 +17658,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 61,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17633,7 +17696,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 51,
+    "substitution": 52,
     "person": 10,
     "governance": 0
    },
@@ -17651,7 +17714,7 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 164,
+    "substitution": 165,
     "person": 81,
     "governance": 0
    },
@@ -17684,6 +17747,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:24:32Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "design:mockup",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T08:16:52Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2456,
     "at_utc": "2026-12-25T08:12:31Z",
@@ -17844,26 +17921,12 @@
     "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:50:07Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:49:22Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 262,
+  "planning": 263,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
