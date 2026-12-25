@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), on 43369 item (4), the text for 0098's evidence note, for the builder to add in #2372's release (decision text changes go through its PR, not from this session): 'Verified in the QuickBooks sandbox (2026-12-25 13:31 UTC; #2415's probe, record 43369 on #2372): a $10 authorization (capture:false) captured for $6 returned HTTP 200 (partial capture works); a second capture on the same charge was refused, 400 PMT-4000 captureNotAllowed (one capture per charge); a fresh authorization voided through txn-requests/{rid}/void returned VOIDED and read back CANCELLED; resending the same Request-Id returned the same charge; a saved card (cardOnFile) can be held, captured and voided; several authorizations can be open at once on one card. Not observed: authorization lifetime and any fee on a void (Intuit's published pages; open, measured from deposits). Rule from it: a partly captured charge is never voided; the issuer releases the remainder.'",
-    "role": "cfo"
-   },
-   "n": 22325,
-   "at": "2026-12-25T13:38:18Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
@@ -4714,7 +4703,20 @@
    },
    "n": 22724,
    "at": "2026-12-25T20:06:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go. Reviewed origin/main...4ef8e1386a5c (PR #2965, no zip). send.py --check-only stops after guard+pipeline_check, before mirror put-back/claims/zipcheck/delivery/inbox (AST parity test); --check-only+--door-only refused; cmd_send/door argv unchanged via send_args(); TOKEN/SECRET env stripped; no mirror = refusal. Must-fix: none. Should-fix: send_check takes stderr OR stdout, so a stderr warning hides send.py's stdout refusal text (join both); --no-door exits 0 though it says not a pass; preflight runs the branch's send.py, the send job main's (say so). Tests: preflight-parity 7 OK, release-send-refusal 17 OK, release_send_test 48 OK, test_gate_tooling 23 OK (1 skip), live-read-site-share 5 OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22725,
+   "at": "2026-12-25T20:06:12Z"
   }
  ],
- "last_n": 22724
+ "last_n": 22725
 }
