@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-qa-lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "1. Re-rendered from /home/user/wr/app: 16 of 16 PASS; the four shots match design/2393 (only times/call ids differ; account-390 is 42px shorter from one rewrap). 2. Delivery words match code: SupportQueue::deliveredWords ('In their Pulse; email accepted by the mail server.') and NO_REQUESTER + ' (it came in as Founder).'; the reply body matches SupportRun::replyText (count only for the account, items for the founder, no tail on the record). 3. Measured in the DOM: the reply row has no overflowing cell at 1280 or 390, so it reads whole. 4. Weak checks (follow-up, not blocking): 'no sideways scroll' reads documentElement only, and #st-thread is overflow:hidden. At 390 the pre-existing 'Applied (code\u2026' row is 511px wide (an unbroken run URL) and is clipped, yet the check passes. Add a check that no row is wider than its container, and break long URLs (overflow-wrap:anywhere). 'Ends with' uses includes(). 5. The 390 shots catch the sticky Save/Mark done bar over the Verify item rows (not the reply). 6. Founder: the task 'Delivered reply to the requester' sits beside 'not sent'. That is ruled a delivery (move 21337), so the content-editor should review the task name."
-   },
-   "n": 21364,
-   "at": "2026-12-24T21:47:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4643,7 +4631,24 @@
    },
    "n": 21763,
    "at": "2026-12-25T04:13:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "SupportRun::afterAnswered (SupportRun.php:625) doesn't check the answerer's authority: a Tier I task still running could close a question on a ticket since raised to Tier III or IV",
+    "why": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 \u00a72), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "afterAnswered refuses an answer from a role below the ticket's current tier and records why on the thread; a test raises a ticket mid-task and shows the lower task's answer refused",
+    "type": "issue",
+    "words": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 \u00a72), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
+    "refs": []
+   },
+   "n": 21764,
+   "at": "2026-12-25T04:13:03Z"
   }
  ],
- "last_n": 21763
+ "last_n": 21764
 }
