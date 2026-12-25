@@ -2,20 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_private_page",
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
-   "since": "2026-12-25T15:26:58Z",
-   "expires": "2026-12-25T23:26:25Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "MAKER_LINE",
@@ -146,98 +132,6 @@
    "since": "2026-12-25T19:26:25Z",
    "expires": "2026-12-26T01:15:05Z",
    "release": "support-visibility-2525.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/sections.php",
-   "functions": [
-    "tv_admin_mod_permissions"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
-   "since": "2026-12-25T19:26:25Z",
-   "expires": "2026-12-25T23:26:25Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/DocsRepo.php",
-   "functions": [
-    "saveSupportPrivate"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
-   "since": "2026-12-25T19:26:25Z",
-   "expires": "2026-12-25T23:26:25Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "ask_pm",
-    "merge",
-    "move"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
-   "since": "2026-12-25T19:26:25Z",
-   "expires": "2026-12-25T23:26:25Z",
-   "release": "support-visibility-2525",
-   "callers": {
-    "merge": [
-     "app/lib/DataCleanup.php",
-     "app/lib/ListingBulk.php",
-     "app/lib/ListingIdentity.php",
-     "app/lib/SuggestionActions.php",
-     "website/api/founder-pull.php"
-    ],
-    "move": [
-     "app/admin/DataMove.php",
-     "app/admin/Workflow.php",
-     "app/lib/DecidingPm.php",
-     "app/lib/DesignGate.php",
-     "app/lib/ExpectedTime.php",
-     "app/lib/FlowGuard.php",
-     "app/lib/GaugeTasks.php",
-     "app/lib/ItManager.php",
-     "app/lib/Mailboxes.php",
-     "app/lib/Pulse.php",
-     "app/lib/QueueDispatch.php",
-     "app/lib/QueueReview.php",
-     "app/lib/QueueTruth.php",
-     "app/lib/Releases.php",
-     "app/lib/Rescues.php",
-     "app/lib/SiteShare.php",
-     "app/lib/SupportRun.php",
-     "app/lib/Uploads.php",
-     "app/lib/crawler/IntakeClusters.php"
-    ]
-   }
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
-   "since": "2026-12-25T19:26:25Z",
-   "expires": "2026-12-25T23:26:25Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/130-privacy-and-your-account/0115-who-on-the-team-sees-my-support-request.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
-   "since": "2026-12-25T19:26:25Z",
-   "expires": "2026-12-25T23:26:25Z",
-   "release": "support-visibility-2525",
    "callers": {}
   },
   {
@@ -508,72 +402,6 @@
      "app/lib/SupportRun.php"
     ]
    }
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "release support-visibility-2525.zip",
-   "since": "2026-12-25T21:09:26Z",
-   "expires": "2026-12-26T01:15:05Z",
-   "release": "support-visibility-2525.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/sections.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "release support-visibility-2525.zip",
-   "since": "2026-12-25T21:09:26Z",
-   "expires": "2026-12-26T01:15:05Z",
-   "release": "support-visibility-2525.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/130-privacy-and-your-account/0115-who-on-the-team-sees-my-support-request.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "release support-visibility-2525.zip",
-   "since": "2026-12-25T21:09:26Z",
-   "expires": "2026-12-26T01:15:05Z",
-   "release": "support-visibility-2525.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "release support-visibility-2525.zip",
-   "since": "2026-12-25T21:09:26Z",
-   "expires": "2026-12-26T01:15:05Z",
-   "release": "support-visibility-2525.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/DocsRepo.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "release support-visibility-2525.zip",
-   "since": "2026-12-25T21:09:26Z",
-   "expires": "2026-12-26T01:15:05Z",
-   "release": "support-visibility-2525.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "release support-visibility-2525.zip",
-   "since": "2026-12-25T21:09:26Z",
-   "expires": "2026-12-26T01:15:05Z",
-   "release": "support-visibility-2525.zip",
-   "callers": {}
   }
  ],
  "lapsed": [
