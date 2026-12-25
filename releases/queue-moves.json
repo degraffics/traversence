@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager, Build check of PR #2901 at head bd397f4eb87a502e81fbdb3e1b2b9229bb585a83: GO, no open points before merge. This closes the open point in move 21682.\n- Difference from 483f1b55a87321acc29d21eae5c3db4ed8469ea9: one commit, two files. The plan (r3) records the change, and test_session_hooks.py drops GITHUB_ACTIONS from the environment one test passes to align.py. align.py and its exemption for GitHub's runs are unchanged. Nothing needs a 'Suggest a change'.\n- The PR's own run is green on this head (https://github.com/degraffics/traversence/actions/runs/51712734846): the registry step says Go, and the tests give 102 passed.\n- My own run on this head: rules_drift.py --base origin/main says Go; tools/rules-tests gives 102 passed, both with and without GITHUB_ACTIONS=true.\n- My five conditions (move 21677) still hold: the 0184 note, rules.json, the registry code and the inventory are the same as at 483f1b5. Main has since moved only in queue-moves.json.\nLeft for after the merge, already in the plan: run the two commands on main and put the main commit and raw output on the ticket.",
-    "role": "ADR manager"
-   },
-   "n": 21685,
-   "at": "2026-12-25T02:55:32Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO), second look: GO on bd397f4eb87a502e81fbdb3e1b2b9229bb585a83 (PR #2901, plan r3). It replaces my NO-GO on 483f1b55 (move 21683). No open defects.\n\nDifference from 483f1b55, read in full: two files. test_session_hooks.py: the one failing test drops GITHUB_ACTIONS from the environment it gives align.py, in both of its calls; its assertions are unchanged. handoffs/2392-plan.md: r3 states the cause and that both commands run with and without GITHUB_ACTIONS=true. align.py is not touched.\n\nDefect 1: fixed. PR run 51712734846, on this head, is green: the drift step says Go and the tests step ran and gives 102 passed (read from the job log).\n\nMy own runs in a separate copy: rules_drift Go; 102 passed with and without GITHUB_ACTIONS=true, on the head and again merged onto main d67ae72.\n\nConditions (move 21676): 1 to 5 met; the files they cover are unchanged since move 21683. 6: the PR's green run is met. Still due after the merge: on a fresh copy of main, the workflow's two commands, the tests with and without GITHUB_ACTIONS=true, with the main commit and raw output recorded here.\n\nThis GO is for this head only; a new commit needs a new look.",
-    "role": "CTO"
-   },
-   "n": 21686,
-   "at": "2026-12-25T02:55:41Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
    "id": 2392,
    "record": {
@@ -4753,7 +4731,21 @@
    },
    "n": 22100,
    "at": "2026-12-25T08:55:17Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go on this zip (support-founder-wait-2445.zip, live base ca0d3de, the newest mirror main when checked). I did not build it. Two faults, both run on my own copies and databases.\n\nMUST FIX\n1. Rulings with a tick or some letters are lost: the CTO's fault (22086), confirmed. A CTO ruling \"Go \u2705 now\" comes out of the packet as invalid text and is null in the packet as sent. The builder's new check in founder_wait.php fails on this zip: 1 of 133, in 7 of 7 runs.\n2. New: a waiting ticket can be taken out of the wait by someone other than code, and then ends in a Pending that names nothing. Input: ticket 5's shape (Escalated, Tier IV, two briefs) while Pending for Jason; an agent's result, or a direct page request, sends {\"type\":\"move\",\"event\":\"time_exceeded\",\"reason\":\"x\"}. It is applied. The ticket pends again, but the status it goes back to is now \"Pending\". Jason answers both briefs, both tasks are done, and code moves the ticket to Pending with no kind. 72 simulated hours of clock left it there; only a person's Status change gets it out. With one brief from Evaluating, the same move puts it in Escalated until he answers, off the wait. The page has no button for this event. Fix: apply() refuses time_exceeded on this kind of Pending (the clock never sends it there). Add the test.\n\nNOT BLOCKING\n3. A brief addressed \"Jason, the Founder\", \"the founder\", \"Founder\" or \"Jason via the CEO\" is not read as a brief to him, so that ticket keeps the turn. The match is as the CTO ruled (22000); worth a later look.\n4. founder_wait.php does not test the guard \"never while a Verify is under way\": with that line removed, no further check fails.\n\nRAN: sha256 confirmed. zipcheck, map_check and rules_check clean. The 11 named tests through donewhen.py, as the release check does: all pass (founder_wait.php as it was before the new check: 132/0). founder_wait.mjs 46/0 at 1280 and 390; 3 of its shots looked at. The support-queue tests in support-step5, support-step3 and support-tests, on live and with the zip: the same failing checks, except dispatch_ref.php, which was updated for the ruled change. Ten breaks of the code by me: nine caught, one not (4). WAY BACK tried: the live code for 9 simulated days on three waiting tickets changed nothing and sent nothing; \"the action is done\" then returned each, the Tier V one going on without his answer, and Escalate was refused at Tier V, as release.json says.\nRECORD: release.json's claims held where I tested them, except that only code ends the wait (2) and that every ruling reaches the packet (1). Not re-counted: its 54 breaks and its failures on the first zip.\nNOT RUN: PHP 8.0, MySQL 5.7, the live site, staging.\nA new zip needs a new verdict: I check the difference and rerun what it touches.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "274f2cae02ac1a71159d07a179ab1399906014a1c087518a77dc818d40c6cdb2"
+   },
+   "n": 22101,
+   "at": "2026-12-25T08:55:55Z"
   }
  ],
- "last_n": 22100
+ "last_n": 22101
 }
