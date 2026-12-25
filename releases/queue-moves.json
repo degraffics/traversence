@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on claude/refusal-reasons-2397 at head bfb62a02bf7a1611c6a67fc58a46bb6deefb2935 (repo tooling and release-send.yml, no zip).\n(1) Privacy, the widened public record: approved. I read the trust path. The send job (PR code) still writes only a marker, now up to 20,000 bytes, which land reads as data. read_marker parses it with refusal_reasons.read: only known codes, only each code's own fields, each of a fixed shape (paths by pattern, ints bounded, names by an identifier pattern, the tool from a fixed list). record_refusal then re-checks every fact with main's code (verify / Facts.holds), and a fact it can't find is dropped. A path must be a site file in the zip or the mirror; a line must be within that file's length; a function or constant name must be defined in that file (zipcheck.named, checkout.signatures); a rule id must be in audit.RULES; a sha must be a mirror commit; map items and rule titles come from main's public files; a chain check's words must be in main's chain test; the started time is clamped to this run. send.py's own output is no longer read for words at all, which also closes the old headline cut's leak (a 'Refused' line with no colon passed later lines). So a forged marker can publish only facts main's code confirms. The one thing it can do is ask whether a name exists in a private file, which a PR's tests could already learn from the send job's mirror, accepted in 21224. No file line, test output or diff is ever published. Fields added beyond the plan's list (C1, check names) are covered by the same check.\n(2) The merge: approved as planned. An ordinary claude/ PR pinned to this head, merged while no release-send run is in progress (it changes .github/ and tools/page-audit/, which no handover may carry). If it is blocked, the builder stops and tells the session manager.\nRan at this head: refusal_reasons_test 61 of 61; release_send_test OK; gates_test OK. Not run: release-send.yml on GitHub; the first refused handover after the merge is its real run.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21648,
-   "at": "2026-12-25T01:59:55Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2415,
    "record": {
     "kind": "decision",
@@ -4592,7 +4579,18 @@
    },
    "n": 22047,
    "at": "2026-12-25T08:31:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Plan r6 on claude/2456-founder-wait-r2 places the CTO's six conditions (move 22046) and the ADR gate's seven (move 22047). Open: the CTO's and the CMO's record that founder.reminder's email follows live's Founder emails until Work #81 (0172's note of 2026-11-27), before the design gate. The designer has round 2, with the added words. No site code sent.",
+    "role": ""
+   },
+   "n": 22048,
+   "at": "2026-12-25T08:32:23Z"
   }
  ],
- "last_n": 22047
+ "last_n": 22048
 }
