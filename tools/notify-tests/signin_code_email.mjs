@@ -70,6 +70,14 @@ for (const w of [390, 1280]) {
   const p = await open(before, 390); const got = await wide(p);
   ok('the check itself sees the fault: the email as it was is wider than 390', got > 390, got); await p.close();
 }
+// as Outlook for Windows reads it: its own parts switched on, max-width gone (the CTO, move 22090)
+const outlook = (html) => html.replace(/<!--\[if mso\]>(.*?)<!\[endif\]-->/g, '$1').replace(/max-width:[^;"]*;?/g, '');
+for (const [name, html] of [['sign-in', signin], ['claim, a very long name', claim]]) {
+  const p = await open(outlook(html), 1280);
+  const got = await p.evaluate(() => ({ card: document.querySelector('td[bgcolor="#3E2B1F"]').closest('table').getBoundingClientRect().width, back: document.querySelector('table').getBoundingClientRect().width, window: document.body.clientWidth }));
+  ok(`Outlook's parts on, no max-width, 1280: ${name}: the card is 480 wide and the background fills the window`, got.card === 480 && got.back === got.window - 16, got);
+  await p.close();
+}
 await b.close();
 
 // Outlook for Windows ignores max-width and a link's padding: its own 480 frame, whole and closed, and the button cell's padding
