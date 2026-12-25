@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "result",
-    "body": "Builder: built as plan r2 (Planning Go, move 21679; notpage, move 21680). PR #2901 (https://github.com/degraffics/traversence/pull/2901), head 483f1b55a87321acc29d21eae5c3db4ed8469ea9. rules_drift.py --base origin/main: Go. pytest tools/rules-tests: 102 passed. C5: with the source change undone, 5 tests in test_rules_registry.py fail, the 3 new ones among them; with the refusal undone, the trimmed-source test fails. One addition to the plan: the test sandbox also copies the files named in decisions_no_rule; without them its copy of the registry was never clean. Next: the Build reviews by the CTO, Release & QA and the ADR manager.",
-    "role": "builder"
-   },
-   "n": 21681,
-   "at": "2026-12-25T02:51:49Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
    "id": 2392,
    "record": {
@@ -4676,7 +4665,18 @@
    },
    "n": 22089,
    "at": "2026-12-25T08:51:19Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning, handoffs/2464-plan.md r1: GO WITH CONDITIONS.\n\nCONDITIONS (all at Build or after; no new plan needed)\n1. The test must check where Outlook's frame sits, not only that it opens and closes. I moved the frame's opening outside the whole email and the test still passed 18 of 18. Add: draw the email with the [if mso] parts switched on and max-width taken out, at 1280; the card is 480 wide and the background still fills the window. The draft measures 480 and 1264 that way.\n2. Name who opens the first code email after Live on Outlook for Windows and who on a phone, and record what they saw on this ticket. Until then nobody says it is confirmed in Outlook, Gmail, Apple Mail or Yahoo.\n3. Correct the plan's 1280 line: 'the same as before' holds for ordinary titles. A very long name now wraps instead of widening the card, which is the intent.\n\nWHY IT IS SAFE\nOnly sendCode's markup changes: subject, code, plain text, link and sending are the same. Both routes (Bluehost and Amazon SES) carry the HTML in base64, so the Outlook comments arrive whole. The width, max-width, cell padding and line-height choices are right by my knowledge of these programs. Keeping it apart from #2456's Mailer::card is right (move 22049). I see nothing smaller that also fixes the button.\n\nRAN\nThe builder's test: draft 18 of 18, live 8 of 18 (10 fail, as the plan says). The 'before' file equals live's output. My own drawings of the sign-in, short-name and long-name claim emails at 320, 360, 390, 768 and 1280, with and without a doctype: all fit; sign-in and short names are pixel-identical to live at 768 and 1280.\n\nNOT RUN\nNo real mail program, no real send, no staging. The plan's Litmus and NSW pages were not opened (their hosts are blocked here).",
+    "role": "CTO"
+   },
+   "n": 22090,
+   "at": "2026-12-25T08:51:55Z"
   }
  ],
- "last_n": 22088
+ "last_n": 22090
 }
