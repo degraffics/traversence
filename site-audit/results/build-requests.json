@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T11:06:23.323Z",
+ "at": "2026-12-25T11:21:02.183Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10644,7 +10644,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 4, counted 5). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 4, counted 5). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12355,7 +12355,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 10:03 PM UTC · last started Dec 24, 9:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6478. Opened by the system; ",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 24, 10:03 PM UTC · last started Dec 24, 9:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6478. Opened by the system; ",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16581,12 +16581,117 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2488 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2489,
+   "at_utc": "2026-12-25T11:10:49Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Build the 48 rule checks that playbook_check.py lists as 'GAP (tool to build)': one check per CLAUDE.md rule and decision line (R0-R38, D0164, D0184-7...) that the support playbooks name as their tool. Planning splits them into one ticket each, ordered by",
+   "what": "Build the 48 rule checks that playbook_check.py lists as 'GAP (tool to build)': one check per CLAUDE.md rule and decision line (R0-R38, D0164, D0184-7...) that the support playbooks name as their tool. Planning splits them into one ticket each, ordered by which playbook steps they unblock",
+   "was": "task",
+   "why": "Jason, 2026-12-25: ticket 5's playbook plan carried 48 unbuilt tools, and they must be built by the site through the queue, not signed off as a plan. Change 3 of the four he approved.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 11:10 UTC · Create new ticket, draft #101",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "playbook_check-test passes; each of the 48 GAP lines has its own Work ticket",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2490,
+   "at_utc": "2026-12-25T11:11:14Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A session can write 'Jason approves' into a ticket's Done-when when he never asked to approve: ticket 5's Done-when (queue move 20445, written by a session at 17:43 UTC on 2026-12-18) ended 'Jason approves the draft', which made a Tier IV plan wait on him",
+   "what": "A session can write 'Jason approves' into a ticket's Done-when when he never asked to approve: ticket 5's Done-when (queue move 20445, written by a session at 17:43 UTC on 2026-12-18) ended 'Jason approves the draft', which made a Tier IV plan wait on him as a Decision Brief",
+   "was": "task",
+   "why": "Jason, 2026-12-25: 'So I say we need this and you create a ticket... then make it tier 5 for me to approve the plan?' Only Tier V reaches Jason (R20), and his stated direction is the ruling. The same pattern as move 20808 (a session made him a gate). Change 4 of the four he approved.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 11:11 UTC · Create new ticket, draft #102",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "queue.py and SupportIntake refuse a Done-when naming Jason's (the Founder's) approval unless the ticket's source quotes him asking to approve it, naming the rule; a test covers both cases",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2491,
+   "at_utc": "2026-12-25T11:20:25Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2460: waits for the reminder's delivery), who may withdraw, finish or merge a brief, Undo of Jason's ruling, Reopen, 'Ask the Project Manager', and the remaining FAQ entries",
+   "what": "Split from task #2460: waits for the reminder's delivery), who may withdraw, finish or merge a brief, Undo of Jason's ruling, Reopen, 'Ask the Project Manager', and the remaining FAQ entries",
+   "was": "task",
+   "why": "Trimmed from task #2460 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: waits for the reminder's delivery), who may withdraw, finish or merge a brief, Undo of Jason's ruling, Reopen, 'Ask the Project Manager', and the remaining FAQ entries; Needs:; The ADR check (by the site): already set: 0184 (The support queue: a ticket is th",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2460)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2491 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -17171,10 +17276,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14911,
+   "agent": 14923,
    "escalation": 144,
-   "substitution": 1331,
-   "person": 4071,
+   "substitution": 1336,
+   "person": 4072,
    "governance": 125
   },
   "agent_share": 0.91,
@@ -17285,17 +17390,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 233,
+    "agent": 245,
     "escalation": 0,
-    "substitution": 287,
-    "person": 160,
+    "substitution": 292,
+    "person": 161,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 223,
+    "agent": 226,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17361,13 +17466,13 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 132,
-    "person": 1453,
+    "substitution": 136,
+    "person": 1454,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1369,
+    "agent": 1377,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17401,7 +17506,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 222,
+    "substitution": 223,
     "person": 585,
     "governance": 33
    },
@@ -17423,7 +17528,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 42,
+    "agent": 43,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18578,7 +18683,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 95,
+    "agent": 98,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18616,14 +18721,14 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 79,
-    "person": 36,
+    "substitution": 83,
+    "person": 37,
     "governance": 0
    },
    {
     "day": "2026-12-25",
     "role": "Guard rails",
-    "agent": 72,
+    "agent": 80,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18652,14 +18757,14 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 24,
+    "substitution": 25,
     "person": 31,
     "governance": 0
    },
    {
     "day": "2026-12-25",
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18685,6 +18790,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:14:52Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T11:14:49Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T11:13:44Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2263,
+    "at_utc": "2026-12-25T11:11:39Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:11:24Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2487,
     "at_utc": "2026-12-25T11:06:14Z",
@@ -18824,52 +18964,17 @@
     "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T09:18:15Z",
-    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T09:09:58Z",
-    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-    "step": "release",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T09:09:26Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T09:08:55Z",
-    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T09:06:29Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 286,
+  "planning": 289,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 100
+  "done": 98
  }
 }
