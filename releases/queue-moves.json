@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Design r1: all six reviews asked for changes (moves 21466, 21467, 21468, 21469, 21471, 21473). The UI/UX designer is making r2 from one consolidated brief; all six review it again. The time allowed follows the ADR manager's ruling (21474, corrected 21475): Builder and Tier 4 figures as ruled; the Project Manager's and session manager's are open, asked of the session manager for the CTO's Tier 4 decision, needed before the Build gate, and drawn as a marked placeholder until then. Also reported: build-requests.json shows priority 4 for #2396, #2397 and #2398 though their moves say urgent; cause not confirmed, no ticket opened by me. No code written.",
-    "role": "Builder"
-   },
-   "n": 21477,
-   "at": "2026-12-24T22:59:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:queue",
@@ -4638,7 +4627,20 @@
    },
    "n": 21876,
    "at": "2026-12-25T07:03:03Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session) on #2448's Suggest a change to #2383's CTO build item 2 and r5 ('a refused head waits for a new push', release_send.py cmd_next): APPROVED with five conditions. A plan ruling; the Tier 4 gate on the PR's head comes after Build.\nText for the #2383 record and release_send.py's docstring: \"A merge refused only for a passing reason gets ONE automatic retry, with no push, on a later run: GitHub's head read lagging the head this workflow just pushed, or main moving between the verify and the merge.\"\nConditions: (1) The passing reasons are a fixed list of codes in main's code (land.py's refusal kinds), never matched from GitHub's words or anything the PR wrote. Any other refusal still waits for a new push: a gate, check, door, conflict, missing test or claim. (2) Once per zip: the retry is recorded on the ticket, keyed by the zip's sha256 and the head it retries, before anything is sent. A second passing failure on the same key waits for a push and says so (Next and its time per 21482/21500). (3) Only on a head this workflow pushed itself (r6/r7: the last head in land's own pushed list, read again from GitHub and equal to it). A head anyone else pushed is never retried or keyed. (4) Not sooner than the next scheduled or event run, and at least 60 seconds after the refusal, so GitHub's read can settle. No loop inside one run. (5) The retry runs every gate and both send.py doors again, with the zip sha check, and the merge stays pinned (expect) to the verified sha. Tests: a stale read retried once and merged; a second stale read waits; a foreign push is never retried; a gate refusal is never retried.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 21877,
+   "at": "2026-12-25T07:03:34Z"
   }
  ],
- "last_n": 21876
+ "last_n": 21877
 }
