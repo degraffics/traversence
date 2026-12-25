@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "The Stop hook refuses turns that were properly recorded. tools/session-hooks/align.py git() strips its output (line 44), so the first line of 'git status --porcelain' (line 309) loses its leading space, the file name is cut, and changed_at() reads that file as changed now. It happens whenever the first file listed is changed but not staged.",
-    "why": "Found by #2487's reviewer, confirmed in the code. Each false refusal pushes a session into another needless record commit, which adds to the git and Actions usage measured in 22277.",
-    "source": "",
-    "goal": "live harm: needless commits and session cost",
-    "goal_words": "live harm: needless commits and session cost",
-    "level": "urgent",
-    "done_when": "align-porcelain-test passes"
-   },
-   "n": 22281,
-   "at": "2026-12-25T12:54:32Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4673,7 +4658,18 @@
    },
    "n": 22680,
    "at": "2026-12-25T19:13:48Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2534,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2956 support-site-share-2534.zip (sha256 ee7bfa3ec3e86d32e47db6de7be2e53ebf0b65e68d306b397e64048b31ea3ec0): support-site-share-2534.zip is in main (b0cd70dba, PR #2956), run https://github.com/degraffics/traversence/actions/runs/51833879590.",
+    "role": "release-send"
+   },
+   "n": 22681,
+   "at": "2026-12-25T19:14:07Z"
   }
  ],
- "last_n": 22680
+ "last_n": 22681
 }
