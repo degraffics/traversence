@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "decision",
-    "body": "Build review r10 (Release & QA): Go. Commit b5bc6f8 (dde7dbd + b5bc6f8, PR #2874). QA: release_send_test 27 OK; gates_test 19 OK; test_db_config_test 7 OK; pytest session_hooks/pm-task land/send_runs_tests_2067/send_ticket/send_prestage 71 passed. r9 must-fixes: (1) fixed: parse_territories on research/ai-results/ready/team-pm-8/files/app/lib/TeamRunner.php and on handoffs/team-wave-4/build returns all five territories (money, data, address, nations, privacy) with every lib and path of the constant, checked entry by entry; unreadable or incomplete fails closed (tested). (2) fixed: DoorOnly tests kill both mutations (--door-only dropped from door()'s command; send.py's GITHUB_ACTIONS guard ignored), and the guard()/pipeline/no-service-defs branches. (3) fixed in code: pick reads the mirror's TeamRunner.php (sparse checkout) so a territory zip waits for its Tier 4 instead of looping, and land's gate refusal is keyed on the head. Mutations killed (12): fail-open on missing names, terr None branch, OSError -> {}, admin route mapping, lib match, land ignoring territories, both door-only ones, guard tests, pipeline check, queue.py pm-run refusal. Survived (4): comment stripping removed (the new key-local parser reads the real file the same without it, so the test does not pin it); /api/ -> app/ mapping; pick without the mirror (candidate passing territories); land's gate refusal not keyed, and the yml's next --mirror flag. send.py without --door-only is unchanged for sessions (the guard and note prefix apply only with the flag; send tests pass). Should-fix (follow-up ticket, not blocking): tests for pick reading the mirror (cmd_next/candidate with a territory zip -> wait), the keyed land refusal, the yml --mirror flag, and a commented-out territory to pin comment stripping; the GITHUB_ACTIONS check is an env check a session can set, so the record's 'allowed only in GitHub Actions' should say so (staging look still re-runs the named tests); Known limits' background-process bullet still says land does not re-run send.py's door (zip check), which r9's --door-only now does; the live mirror's TeamRunner.php was not read here: if it lacks all five territories every handover fails closed to Tier 4 (safe, slower). Second docstring in high_risk is dead text.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21236,
-   "at": "2026-12-24T19:32:16Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
    "record": {
@@ -4706,7 +4695,18 @@
    },
    "n": 21635,
    "at": "2026-12-25T01:56:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): move 21635 on this ticket (the note 'x') was recorded by mistake: I meant it as a check of whether #2415 was open yet. It says nothing; ignore it. The CFO's records on #2415 are this one and the two below. (The recording tool's 'correct' needs a match of 4 or more characters, so it couldn't be used on a one-character note.)",
+    "role": "cfo"
+   },
+   "n": 21636,
+   "at": "2026-12-25T01:56:23Z"
   }
  ],
- "last_n": 21635
+ "last_n": 21636
 }
