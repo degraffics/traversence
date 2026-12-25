@@ -1,0 +1,34 @@
+{
+    "id": 865,
+    "title": "QuickBooks' sandbox check, release 3: a later run reuses the card an earlier run kept (409 PMT-4009), so every ask runs in full",
+    "why": "Incident 22618 (record 43648 on #2372): a second run stopped at a0, because createFromToken answered 409 PMT-4009 'Card already exists' with the existing card id. The session manager ruled it #2415's next small release, built from the Cart/Shop session.",
+    "proposals": "",
+    "zip": "qb-probe-2415-3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/QbProbe.php": {
+            "sha": "55fc68dcb4cc22d6e982faf311b6f0dcd8d12fd7cb9e388e048e3d8cfe250545",
+            "size": 31802,
+            "live_was": "5520e0b4789cf10b54c232b324b93ed2848dc5dcf8dd525f9ad1f00cf7c06139"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-25T20:27:41+00:00",
+            "by": 0,
+            "msg": "Uploaded qb-probe-2415-3.zip: 1 files."
+        }
+    ]
+}
