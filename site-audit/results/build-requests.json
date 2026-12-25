@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T19:48:11.896Z",
+ "at": "2026-12-25T19:52:22.079Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -18379,6 +18379,72 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2540,
+   "at_utc": "2026-12-25T19:51:18Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but mis",
+   "what": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but missing from the repo (#2523, #2534), plus the three listed in handoffs/2523-build.md. Every refusal release-send can make runs in preflight, from t",
+   "was": "task",
+   "why": "Each miss costs a push, a refused run, a rebuild and new gates, which spends the usage limit the account is close to (5-hour limit hit at 16:22 UTC; 7-day warning).",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "preflight-parity-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2541,
+   "at_utc": "2026-12-25T19:51:24Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other r",
+   "what": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other reads, using the test Executive login.",
+   "was": "task",
+   "why": "#2534 is live (19:14 UTC) but its measure can't be read; Jason's ~15:00 ruling depends on watching that number.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "live-read-site-share-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -18807,8 +18873,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 67,
+   "count": 69,
    "last_day": [
+    {
+     "record": 43793,
+     "ticket": 2508,
+     "kind": "incident",
+     "words": "0182: ticket #2508 · task #2508 · 2026-12-25 19:50 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 43791,
+     "ticket": 2507,
+     "kind": "incident",
+     "words": "0182: ticket #2507 · task #2507 · 2026-12-25 19:50 UTC · No activity for 4.7 hours at Planning (Priority 2: its stall t…"
+    },
     {
      "record": 43779,
      "ticket": 2500,
@@ -18916,18 +18994,6 @@
      "ticket": 2481,
      "kind": "incident",
      "words": "0182: ticket #2481 · task #2481 · 2026-12-25 14:14 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 43307,
-     "ticket": 2333,
-     "kind": "incident",
-     "words": "0182: ticket #2333 · task #2333 · 2026-12-25 12:53 UTC · No activity for 19.8 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 43233,
-     "ticket": 2456,
-     "kind": "incident",
-     "words": "0182: ticket #2456 · task #2456 · 2026-12-25 11:32 UTC · At Confirmation with no release named and no \"Landed on main\" …"
     }
    ]
   },
@@ -18960,9 +19026,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15056,
+   "agent": 15058,
    "escalation": 144,
-   "substitution": 1663,
+   "substitution": 1664,
    "person": 4128,
    "governance": 125
   },
@@ -19074,9 +19140,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 378,
+    "agent": 380,
     "escalation": 0,
-    "substitution": 619,
+    "substitution": 620,
     "person": 217,
     "governance": 0
    }
@@ -19180,9 +19246,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10555,
+    "agent": 10557,
     "escalation": 121,
-    "substitution": 1083,
+    "substitution": 1084,
     "person": 1476,
     "governance": 57
    },
@@ -20430,9 +20496,9 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 98,
+    "agent": 100,
     "escalation": 0,
-    "substitution": 344,
+    "substitution": 345,
     "person": 130,
     "governance": 0
    },
@@ -20483,6 +20549,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-25T19:50:40Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2525,
     "at_utc": "2026-12-25T19:47:43Z",
@@ -20650,19 +20723,12 @@
     "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2532,
-    "at_utc": "2026-12-25T19:01:13Z",
-    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 332,
+  "planning": 334,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
