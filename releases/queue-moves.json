@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on the change of customer (mockup r33, 22380, main 255972c1). It passed the ADR check (22350), the CTO, the CFO and all nine design reviewers (r32 22372\u201322378 plus UI/UX), and their notes are applied. Build waits for Jason's go, and #2415's void-after-partial-capture step comes first.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22398,
-   "at": "2026-12-25T14:20:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2481,
    "record": {
     "kind": "outcome",
@@ -4726,7 +4713,21 @@
    },
    "n": 22797,
    "at": "2026-12-25T21:53:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
+   "id": 2531,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate Go with conditions. Ran on the 2026-12-25 21:18 UTC live copy with the zip laid over it (MariaDB lv_qa, PHP 8.3, Chromium): support-reply-drafts.php 49/0, support-reply-drafts.mjs 84/0 at 1280 and 390, r4b.php 38/1 (the known root-child failure), r4b.mjs 48/0; php -l clean, and no PHP 8.1+ syntax in the added lines. Mutations: removing replyHeld from api reply was caught (6 fail; reply() still refuses the words through privacy(), so nothing is sent either way). Removing the data-why/aria-disabled guard was caught (4 fail). Removing the focus return was caught (2 fail). Three mutations were not caught: never() made to keep password fields, Cancel's data-bx=close removed from the harness page (r4b.mjs does check Cancel on the real page), and the sheet set to 0px (r4b.mjs does check 3px). Probed by hand: a debounce pending at the time of a send leaves no draft (drop clears the timer, and the fields are emptied before pagehide saves). TvAsk's Esc does not close the box. Another login gets a different key. rpclose and rpopen have no other callers. Every Respond behaviour is kept or moved: the button and the \u22ef menu item with replyWhy, in place at 1280 and a sheet at 390, \u00d7, Cancel, Esc, the backdrop, maxlength 2000, data-spell, empty refused, busy, a drop keeps the words, and the not-delivered say. They replied to us is now They replied another way on Pending \u00b7 requester; on other statuses it is now Record. FAQ 0135 and 0020 are true except for (4). Conditions: (1) At 390, closing by \u00d7, Esc or the backdrop does not give focus back: the opener is inside the closed \u22ef menu, and focus is left on the hidden \u00d7 or on the body (support-ticket-console.php:84 shut()). Focus the visible opener (the summary) instead, and test it on the real page. (2) Add a browser check that TvDraft never keeps type=password or autocomplete cc-* fields (tv-draft.js:17). (3) The not-delivered notice now reloads after 1.2s, where the old composer waited 2.5s (console.php:98). Give it time to be read. (4) FAQ 0135:6 says drafts 'never hold a password' and go 'when the ticket closes'. Only password fields are refused (words typed into a box are kept), and TvDraft.closed removes only this login's copy, and only when the Closed page loads (console.php:80, tv-draft.js:32). Change the words to match. (5) Design deviation for the PM: at 390 the mockup draws Record in flow with Keep this note in the bottom bar. The build keeps r4b's bottom sheet.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "3c79e8b9a5c25fc3285212d9c7725f75ec3946ebe99d9eaa7b9b34745c66e629"
+   },
+   "n": 22798,
+   "at": "2026-12-25T21:57:01Z"
   }
  ],
- "last_n": 22797
+ "last_n": 22798
 }
