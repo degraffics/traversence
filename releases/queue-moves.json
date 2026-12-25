@@ -5,17 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "mockup",
-    "ref": "design/2372-cart/cart-1280.png design/2372-cart/cart-390.png",
-    "note": "Round 27 (PR #2935, 7439195f, in main): the four 'your bank may show it as pending for a few days' lines now read 'released by your bank; how long that takes is up to your bank' (the CFO with the CTO, after 43369). All 30 states re-shot at 1280 and 390, and sent to Jason in the Cart/Shop session on his 'i have not seen mockups'. A wording change from the money reviewers only; the layout approval of round 26 (20935) stands."
-   },
-   "n": 22337,
-   "at": "2026-12-25T13:48:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
     "ref": "design/2372-cart/partial-1280.png design/2372-cart/partial-390.png",
     "note": "Round 28 (PR #2936, beddf7e9, in main): every release line (#partial's remainder, #timeout, #cancelled, #emailnone) now reads 'Your bank releases it; it usually leaves your statement within 10 business days, but your bank decides' (the CFO, from Intuit's answer, 22335; it replaces round 27's no-number line). Checked at 390 with no sideways scroll. The renewal emails and #regfail get the same line in Build's copy."
    },
@@ -4720,7 +4709,21 @@
    },
    "n": 22736,
    "at": "2026-12-25T20:15:33Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on 1a r3. Tier 4 (CTO, separate session) on support-visibility-2525.zip (PR #2964 at b5120cc), sha256 7b0c1ede\u20265103, which I hashed from the branch. I compared it with 5a7b446e (my Go, 22688): only SupportQueue::roundAlarm and release.json differ. $what goes through outWords once, at the top (only the private ticket's number reaches the alarm), and the ControlAlarms::raise call is the live line again, so rules_check sees the live call. outWords returns the same words for a ticket open to staff, so no other path changes. php -l is clean. The integration map handoffs/2525-map.json is named in release.json and kept out of the zip (R13). Everything else in 22685 and 22688 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "7b0c1edea30439c234f80b12acbd64a9b44288d85a686c09f30475945ba65103"
+   },
+   "n": 22737,
+   "at": "2026-12-25T20:16:31Z"
   }
  ],
- "last_n": 22736
+ "last_n": 22737
 }
