@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "decision",
-    "body": "Build review r2 (Release & QA): No-go on r2, commit c570b5aa729fe09000317e0ec9e7f46cbf3e526b (PR #2874, branch claude/stops-fix-2383; repo machinery, no site zip; not in main). Tests at c570b5a all pass: release_send_test 15/15, gates_test 15/15, test_db_config_test 7/7, pytest 70 passed (test_session_hooks 22, test_land 31, test_send_runs_tests_2067 4, test_send_ticket 11, test_send_prestage 2); php -l tools/test-db.php clean. r1 items: MF1 fixed (builder_problem, needs the builder's start on the ticket, tested). MF2 fixed (adr recorded, not required). MF3 fixed (handoff hands CTO M9 to Tier 4). SF(a) land.py, ./send.py and python3 -B -I are now refused; the gh pr merge from another checkout is stated as a limit. SF(b) stated in the handoff and the workflow. SF(c) fixed: pick/send/land are separate jobs and send has contents: read with persist-credentials false. SF(d) stated. With release_send_only false (rules.json:186) the hook is unchanged: release_problem returns '' and the refusal text still reads '(send.py, queue.py, support_move.py)' with the same next step. settings.json is untouched. MUST-FIX 1 (new in r2): the sent-PR recovery can be forged. sent_handover trusts a self-set git author 'release-send' and a 'Handover: {json}' line, and it never checks the PR's other files. Probe: a builder's commit with --author='release-send <a@b>' that adds releases/inbox/x.zip plus .github/evil.yml returned ('x', handover) and was taken as sent. cmd_send then writes 'earlier' and skips send.py (zip check, named tests, stale base, drops). land skips the claims and put_outputs and merges the head. The gates still apply, but send.py's door and EXTRA_OK are bypassed. Fix: take a head as sent only when main records it (land records 'release-send pushed <sha>' before land(); sent_handover requires recorded(sha)). Its parent must be a verified head, head^..head must be exactly the pair removed plus the three outputs, and the rest of the PR must pass EXTRA_OK. Add a forged-author test. MUST-FIX 2 (record truthfulness): handoffs/2383-build.md 'The way back' still says main's tools are restored after the tests, core.hooksPath is /dev/null, and the job fails if files outside send.py's outputs changed. r2 removed those steps: the send job is now thrown away, and hooksPath is set only in land. Rewrite the bullet for the three-job design. Its 'Not run here \u2026 no MariaDB in this session' gives the wrong reason: MariaDB ran in this review's r1, and what was missing was a site mirror. Also say that builder_problem and the planning/tier4 'another session' rule rest on queue.py's self-declared --as/QUEUE_AS session, and that the build role check rests on free-text --role, so both are conventions until Tier 4 rules. SHOULD-FIX: (a) cmd_land should check that sha256 of the send job's releases/inbox/<stem>.zip equals h['zsha'] before put_outputs. A PR test can rewrite ho/out, and this one check stops a swapped zip landing ungated (today it is only a stated limit). (b) The refused-head skip uses recorded(), which reads only the 6-hour trimmed file, so a refused head is re-picked with full setup every 6 h. Use moves_history, or state it. Done-when checks stay defined: 1 = release_send_test plus the ReleaseSendOnly hook tests; 2 = test_db_config_test; 3 = gates_test (role, adr-not-required and builder-start tests added) plus land's head-pin; 4 = no_person.py (live only, not run). 3's 'checked by code, never by the builder' holds only once must-fix 1 is in.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21189,
-   "at": "2026-12-24T18:36:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "decision",
-    "body": "Build review r2 (CTO): No-go on c570b5a (PR #2874). Tests pass at c570b5a: release_send_test 15, gates_test 15, test_db_config_test 7, test_session_hooks+test_land 53. r1 items: (2) refused head skipped, met. (3) rebuild refused when the head moved, met, but see S1. (4) pr_number passed, met. (5) builder_problem checks the start record, met. (6) build role checked as Release & QA, tier4 needs a role, met. (7) M8 territories beyond data_reason/drops/migration/PIPELINE and (9) M9 QueueDispatch, both stated as Tier 4 limits in handoffs/2383-build.md, accepted. (8) three jobs, the write token is out of the PR-test job, met, with the forgeable verdict stated. (10) put_outputs and recovery tested; cmd_send, claims_on_main and a successful cmd_land still untested (should-fix). (1) M6: NOT met, and the r2 fix opens a bypass. MUST-FIX A (release_send.py:324-341, 280, 395): sent_handover trusts the commit's author name 'release-send' and a 'Handover: {json}' line in its message, both set by anyone who commits (git commit --author). Probe: a builder commit adding releases/inbox/x.zip plus app/lib/Anything.php with that author and line returns ('x', json). Such a PR skips handover_pair/EXTRA_OK (any other file rides along), and cmd_send writes 'earlier', so send.py's door never runs: no zip check, no named tests, no delivery record, no claims. Gates still have to be Go, but done-when 1 (send.py's door by code) is bypassed. The sent state has to come from something only the workflow can make: a GitHub-verified commit made through the git data API (check verification.verified and the committer), or a check run on that head sha whose app is github-actions. Apply EXTRA_OK to the recovered PR's other files too, and add a test with a forged commit. MUST-FIX B (M6 still strands): when land() rebuilds (land.py:369, 390) and the merge then fails (TRIES exhausted, or closed and reopened), the head is the rebuild commit authored 'PM task call' with no Handover line, and no handover pair is left. candidate() returns 'skip' (release_send.py:290) and the PR is stranded again. The fix for A has to cover the rebuilt head, plus a test. MUST-FIX C (release-send.yml:130, release_send.py:490): land copies send's releases/inbox/<stem>.zip, which the PR's tests can write, and commits it to the branch without checking that its sha256 equals pick's zsha. A zip no gate approved can reach the inbox and the live site. The handoff's 'could forge the outputs' is broader than it needs to be: one sha check closes the dangerous part. Compare it with h['zsha'] and with ho/<stem>.zip in put_outputs, and refuse on a mismatch, with a test. SHOULD-FIX: S1 land.py:112/132: rebuild leases on the head it fetches itself, not on expect, so a push landing between the pushed_tip check and rebuild's fetch is still rebuilt in and merged. Pass expect into rebuild as the lease. S2: cmd_land doesn't re-read the gates, so a No-go recorded during send's 40 minutes is ignored. Re-run gates() in land (fetch-depth 0 is already there). S3: handoffs/2383-build.md:46-47 still says 'main's tools are restored afterwards' and 'the job fails if any file outside send.py's outputs changed'. r2 removed both. Correct it, and add to it that the 'sent' artifact (release-send.yml:92, path ho/) is writable by the PR's tests and public: the same mirror exposure as the log. S4: tests for cmd_send, claims_on_main and a successful cmd_land. Nits as in r1 (recorded() is 6 h only; the hook doesn't catch sudo or bash -c, and env/timeout with a send.py argument is a false positive). The rest of the hook broadening is fine. Next: the builder fixes A-C on the branch, then a CTO r3 review.",
-    "role": "cto"
-   },
-   "n": 21190,
-   "at": "2026-12-24T18:37:05Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
    "id": 2377,
    "record": {
@@ -4846,7 +4824,18 @@
    },
    "n": 21600,
    "at": "2026-12-25T00:36:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO) on the CTO's 21600 and my 21598 (one fallback for Jason's 21597): concur, with changes, and this text replaces both. (1) Order of steps: void first, then charge. The void is an authorization reversal, which frees the buyer's funds at once with most issuers. So the card never carries more than the buyer agreed to ($32.25 held, then $16.26 charged), never two pending amounts at once. Charge-then-void could show up to $48.51 pending and could be declined for want of available credit. Under the order's lock: stop or confirm the failed item isn't registered (20915); void with its Request-Id and read it back; charge the rest once on the wallet card (Request-Id rest-<oid>, guardReal first); books on capture. Both steps retry by their Request-Ids. (2) If that charge is declined: nothing is charged (the hold is void). The items stay in the cart with the reason and Try again, rather than a half-placed order with a pay link, because nothing was registered on this path (step 1 confirms it). The CTO's 'domain held until paid, loss at 7 days' belongs to the late-registration case only; see the next record.",
+    "role": "cfo"
+   },
+   "n": 21601,
+   "at": "2026-12-25T00:37:22Z"
   }
  ],
- "last_n": 21597
+ "last_n": 21601
 }
