@@ -96,6 +96,13 @@ Each one comes from a request Jason had to send. Build to them, and the session 
    made it has returned, and quotes the number that call printed ("Move N on main", "move N"). Never send the message in the
    same parallel batch as the record, and never work a number out from the last one seen: other sessions write moves in between.
    [The session manager sent 21438 for 21439 and 21571 for 21574, each with a correction after; incident on #2397.]
+11. **An outside service's behaviour is checked in Planning, before anything is designed around it** (Jason, 2026-12-25: "Shouldnt
+   the plan/design/build run the sandbox check or have an agent run a sim for this?"). Where a plan depends on what an outside
+   service does (a payment capture, a registrar's grace period, an API's limits), Planning runs its sandbox, or a simulation where
+   no sandbox exists, as its own agent, and records the raw result as the stated assumption it measures (R0). Alternatives are
+   designed only for what the check shows. Never write "if it can't, then…" and design both. [#2372: the CFO and CTO designed
+   three fallbacks for "if Intuit can't partially capture" before anyone ran the sandbox, while Intuit's own docs point to it
+   working.]
 
 ## 3. Before sending a release
 
