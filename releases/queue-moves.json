@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editor (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "Editor review, Build (FAQ 0060 and 0020 words), round 1: changes. Checked against handoffs/2385-plan.md Rounds 2-3 and 0184 \u00a72 note (move 21247). Both entries keep the rest true and consistent (0020 still says the clock raises priority and time never changes tier). Three fixes.\n(1) FAQ 0060, the parenthesis overclaims: it sits inside \"The same check also runs by itself\", so it reads as the Done-when check running on every open ticket. The code works out each open ticket's next step again (Pending excluded), and only one in Verifying is checked. Replace \"(a release that changes the support queue itself has every open ticket read again at once)\" with: \"(and when a release changes the support queue itself, every open ticket not waiting on someone has its next step worked out again at once, so one in Verifying is checked again)\".\n(2) FAQ 0060, \"from before this check\" is not the test the code makes (a stopped verify task on a ticket whose Done-when the check reads, whatever its age). Replace \"A verify task left on a ticket from before this check, which the check now covers, is withdrawn by itself, with the reason and an Undo on the thread.\" with: \"A verify task that stopped on a ticket whose Done-when this check reads is withdrawn by itself, because the check does that work now, with the reason and an Undo on the thread.\"\n(3) FAQ 0020, the long sentence is hard to follow, \"said lost\" is unclear, the lost-run rule omits its last step, and \"window\" is a new word for the time allowed. Replace from \"The time allowed counts only waiting\" through \"never shortens the time it is given.\" with: \"The time allowed counts only waiting, never work under way. It doesn't run while a task on the ticket is running or about to start, while the site's own check of its Done-when is reading (up to an hour), while a team member is reading an item the check couldn't (up to an hour and a half), or while the support queue's tasks are paused. A run that never reports back is marked lost on the thread and tried once more; if that fails too, one question is asked. The time allowed is always that of the priority a person set, or the ticket came in with: when the site raises a late ticket's priority, its time allowed doesn't get shorter.\""
-   },
-   "n": 21254,
-   "at": "2026-12-24T19:38:49Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4715,7 +4703,18 @@
    },
    "n": 21653,
    "at": "2026-12-25T02:02:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "files",
+    "body": "Claimed (checkout.py, release qb-probe-2415): change app/lib/QuickBooksPay.php::payCall, app/lib/service-defs.php::quickbooks, app/lib/Operations.php::KEYS (generated from service-defs), app/lib/Scheduler.php::JOBS,AUTO,OUTSIDE,QUIET,NOT_ON_STAGING, app/lib/Dispatcher.php::CLASS_OF, app/lib/QueueDispatch.php::record (the asking-record hook); add app/lib/QuickBooksPay.php (guardSandbox, payCallRaw, sandboxToken, authorize, capture, void, chargeById), app/lib/QbProbe.php, app/scripts/qb_probe_tick.php. Built on Sync 2026-12-24 22:51 UTC (5fead11).",
+    "role": ""
+   },
+   "n": 21654,
+   "at": "2026-12-25T02:05:32Z"
   }
  ],
- "last_n": 21653
+ "last_n": 21654
 }
