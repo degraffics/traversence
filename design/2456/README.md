@@ -1,6 +1,6 @@
 # #2456, release 2a: the one reminder to Jason (design gate mockup)
 
-Round 2, from the one list `handoffs/2456-design-r2.md` and `handoffs/2456-plan.md` r8 (claude/2456-founder-wait-r2, 2dc3d3b8ff). **Nothing is built and nothing was sent.** No new screen.
+Round 3: the one list `handoffs/2456-design-r2.md`, the last word fixes `handoffs/2456-design-r3.md` (17f03656ae), and `handoffs/2456-plan.md` r8 (claude/2456-founder-wait-r2, 2dc3d3b8ff). **Nothing is built and nothing was sent.** No new screen.
 
 **Real:** the support ticket page, its thread and task lines, the notice setting and the FAQ page, from a copy of live (mirror ca0d3de) with release 1's page on it (`design/2445` at 7fadf25a6, first release). The email is drawn by the draft's own `Mailer::card` (`handoffs/2456-draft.patch` at 2dc3d3b8ff), unchanged.
 **Sample data:** every person's name, date, ruling, task number (#452, #503, #504), message id, chat link, mail error and evidence. #503's question is ticket 5's own; #452's was made different here so two reminders can be told apart. The ticket's Done-when ("Jason has approved the draft") is ticket 5's own condition, not a statement.
@@ -52,7 +52,7 @@ Traversence
 | Held, then it went | The held reminder to Jason about {what} has now gone. In his Pulse; email accepted by the mail server. The site sends no other reminder unless he is asked again. | `fr_held_sent` | `thread-held-sent` |
 | First send failed | The reminder to Jason about {what} was not delivered: its email failed ({why}). {the Pulse sentence} If the question still waits for him, the site sends the email once more. If that isn't delivered either, the CEO gets a task to tell him another way. | `fr_failed` | `thread-failed` |
 | Sent again, delivered | The email of the reminder to Jason about {what} was sent once more, and this time it was delivered. In his Pulse; email accepted by the mail server. The site sends no other reminder unless he is asked again. | `fr_resent` | `thread-resent` |
-| Sent again, held | The reminder to Jason about {what} was sent once more, by email only, and it is not delivered yet: … (as Held) | `fr_held(…, second)` | none |
+| Sent again, held | The reminder to Jason about {what} was due to go once more, by email only, and it is not delivered yet: … (as Held) | `fr_held(…, second)` | none |
 | Not delivered: failed twice | The reminder to Jason about {what} was not delivered: its email failed twice ({why}). {the Pulse sentence} The site doesn't try it again. The CEO has task #{n}, to tell him another way. | `fr_undelivered` | `thread-task` |
 | …held too long | … its email was still held after 30 minutes, the time allowed ({why}). … | the same | `thread-held-task` |
 | …it can never go | … its email can't go ({why}). … | the same | none |
@@ -61,20 +61,21 @@ Traversence
 | Told, by a message the site sent | The CEO told Jason by a message the site sent, {when}, that {what} waits for him. Reference: message {key}-told. In his Pulse; email accepted by the mail server. He was told; this is not his answer. | `fr_told_message` | `thread-told-message` |
 | By hand, delivered | Reminder sent to Jason by the CEO, by hand (message {id}): {what} has waited for his answer since {since}. In his Pulse; email accepted by the mail server. It counts as the one reminder: the site sends no other reminder unless he is asked again. | `fr_hand` | `thread-hand` |
 | By hand, held or failed: the site takes it over | The reminder the CEO sent Jason by hand (message {id}) about {what} … (as Held, or First send failed); later lines as for the site's own | `fr_held`, `fr_failed`, with `$hand` | `thread-hand-held` |
-| By hand, expired | The reminder the CEO wrote for Jason by hand (message {id}) was never sent: it expired. The site sends its own reminder about {what}. | `fr_hand_expired` | `thread-hand-expired` |
-| By hand, skipped | The message {id} the CEO wrote for Jason was not sent: this question already has its reminder. (Or: the question no longer waits for him; its id matches no question on this ticket) | `fr_skipped` | `thread-hand-skipped` |
-| He answers while the CEO's task is open | Jason answered {what} on his own login, so nobody has to tell him about it any more. Task #{n} is withdrawn. | `fr_moot` | `thread-moot` |
-| …the brief is withdrawn | The CEO's brief (task #503) was withdrawn, so nobody has to tell Jason about it any more. Task #{n} is withdrawn. | the same | `thread-moot-withdrawn` |
-| …the ticket is merged or closed | The ticket was merged into {no}, so nobody has to tell Jason about {what} any more. Task #{n} is withdrawn. ("The ticket was closed, …") | the same | none |
+| By hand, expired | The reminder the CEO wrote for Jason by hand (message {id}) was never sent: it expired. If the question still waits for him, the site sends its own reminder about {what}. | `fr_hand_expired` | `thread-hand-expired` |
+| By hand, skipped | The message {id} the CEO wrote for Jason was not sent: this question already has its reminder. (Or: the question no longer waits for him; its id is not for any question waiting on this ticket now) | `fr_skipped` | `thread-hand-skipped` |
+| He answers while the CEO's task is open | Task #{n} is withdrawn: Jason answered {what} on his own login, so nobody has to tell him about it any more. | `fr_moot` | `thread-moot` |
+| …the brief is withdrawn | Task #{n} is withdrawn: the CEO's brief (task #503) was withdrawn, so nobody has to tell Jason about it any more. | the same | `thread-moot-withdrawn` |
+| …the ticket is merged or closed | Task #{n} is withdrawn: the ticket was merged into {no}, so nobody has to tell Jason about {what} any more. ("the ticket was closed, …") | the same | none |
+| An Undo of that brings the question back, its reminder undelivered | The question waits for Jason again, and his reminder is still not delivered. The CEO has task #{n}, to tell him another way. | `fr_back` | none |
 | The CEO's result comes after that | The CEO's result on task #{n} came after the task was withdrawn. It changed nothing. The CEO recorded: {how, when, reference} (the last sentence is left out if nothing was recorded) | `fr_late` | `thread-late` |
 
 {the Pulse sentence}: "The reminder is in his Pulse, but only its email counts as delivery." It is left out when there is no such message. `fr_told` and `fr_told_message` are also the task's evidence.
 
 ## 3. The CEO's task
 
-- **Name and what it asks** (394 characters at most, with 5-digit ids; live cuts a task at 400): "**The CEO tells Jason another way:** the site's reminder about {what} wasn't delivered. In chat, by Microsoft 365 email or in releases/batch.json, say it waits for his answer, given only on the ticket: {link}. Finish this task with how, when (UTC) and a reference (a link or message id). A reply to you approves nothing."
+- **Name and what it asks** (387 characters at most, with 5-digit ids; live cuts a task at 400): "**The CEO tells Jason another way:** the reminder about {what} wasn't delivered. In chat, by Microsoft 365 email or in releases/batch.json, say it waits for his answer, given only on the ticket: {link}. Finish this task with how, when (UTC) and a reference (a link or message id). A reply to you approves nothing."
 - **On the phone** live cuts a task's row to one line, so this task's fold opens with "**Task**" and the words whole. The link in it can be pressed.
-- **In the fold** (`fr_task_note`): "It runs when this ticket's turn comes. The CEO can finish it sooner. A message in releases/batch.json needs the id {key}-told." Then, for a brief: "If Jason answers you, record his words as passed on, withdraw the brief and don't ask him again." At Tier V (`ceo-task-tier5`): "If Jason answers you, record his words as passed on and don't ask him again. The question stays open on the ticket." With the turn, the first two sentences are "It runs now."; once it has started, "It is running now."
+- **In the fold** (`fr_task_note`): "It runs when this ticket's turn comes. The CEO can finish it sooner. A message in releases/batch.json needs the id {key}-told." Then, for a brief: "If Jason answers the CEO, the CEO records his words as passed on, withdraws the brief and doesn't ask him again." At Tier V (`ceo-task-tier5`): "If Jason answers the CEO, the CEO records his words as passed on and doesn't ask him again. The question stays open on the ticket." With the turn, the first two sentences are "It runs now."; once it has started, "It is running now."
 - **The page's top** (`fr_top`): "Waiting on: the CEO, to tell Jason another way that a question waits for his answer (task #504, which runs when this ticket's turn comes). Nobody else needs to do anything." The last sentence is left out on Jason's own login, and while another task or question is open.
 - **Withdraw**, for everyone but Jason, is greyed, with its reason beside it: "Only Jason (the Founder) can withdraw this task while his reminder is undelivered. The CEO finishes it by telling him; if the question is answered first, the site withdraws it."
 - **What the server answers** (not in a shot):
@@ -84,6 +85,7 @@ Traversence
 | Done without all three | Not marked Done: give how Jason was told, when (date and time, UTC) and a reference (a link or the message id). (Only what is missing is named) |
 | Done by a message that hasn't been delivered | Not marked Done: message {id} has not been delivered to Jason ({why}). Finish this task once it is, or tell him another way. |
 | Done by a message with the reminder's own id, which the site skipped | Not marked Done: message {id} was not sent, because that is the reminder's own id. Send it again with the id {key}-told, or tell him another way. |
+| Undo of the site's own withdrawal, after his answer | This can't be undone: Jason has answered, so nobody has to tell him. |
 | Done by anyone but the CEO | Only the CEO can finish this task: the CEO tells Jason, then records how, when and a reference. |
 | Withdraw by anyone but Jason | the reason above |
 
@@ -99,7 +101,7 @@ The last line replaces live's "it's about your account's safety", which isn't tr
 
 | File | Base | What changes |
 |---|---|---|
-| `180-work-queue/0080` | release 1's (`design/2445/first/0080`) | "A reminder to Jason and a closing date … are coming…" becomes two paragraphs, the first starting, word for word, "After 2 days, the site sends Jason one reminder", then "A timed close for this wait is coming. Until then the ticket keeps waiting for his answer." |
+| `180-work-queue/0080` | release 1's (`design/2445/first/0080`) | "A reminder to Jason and a closing date … are coming…" becomes three paragraphs, the first starting, word for word, "After 2 days, the site sends Jason one reminder", then "A timed close for this wait is coming. Until then the ticket keeps waiting for his answer." |
 | `180-work-queue/0020` | live's | Its second entry: "one waiting for Jason's (the Founder's) answer keeps waiting, and after 2 days the site sends him one reminder for each question" |
 | `030-the-directory-get-local/0930` | live's | "Three things are sent, each once" becomes "It sends the things below, each once except where this says otherwise"; the reminder, in its own paragraph, starting with the same words; and the two emails live already sends that the entry left out (a Critical Work-queue ticket, a GitHub key about to expire). "Four things" would still have been wrong |
 
@@ -108,8 +110,8 @@ The last line replaces live's "it's about your account's safety", which isn't tr
 1. **Words drawn otherwise than the list,** because the listed ones can't hold in some state (accepted by the builder; named here for the reviewers): `fr_moot` when the brief is withdrawn or the ticket is merged or closed ("the brief the CEO's brief", and an "it" that would have meant the merge); the fold's and the top's "runs when" once the ticket has the turn or the task has started; "Nobody else needs to do anything" on Jason's own login, and while other work is open; `fr_late`, which leaves out "The CEO recorded" when nothing was recorded; FAQ 0930's last sentence, which now has 0080's "and the question still waits for him". Both entries also say it of the second send.
 2. **"No address shows" can't be promised** if the question itself quotes one: his question is shown word for word. A mail program may also make a link of a file name such as `playbooks.md`.
 3. **`fr_need_told`** is true only of a message the site skipped. An id it did try (a hand message taken over, held or failed) gets the other refusal, "has not been delivered".
-4. **The fold's "you" is the CEO,** but every staff login and Jason can open it.
-5. **When he answers,** two lines in a row begin "Jason answered the CEO's brief (task #503) on his own login": release 1's, then this one.
+4. **When he answers,** two lines in a row say "Jason answered the CEO's brief (task #503) on his own login": release 1's, then this one.
+5. **Not true, or not clear, in some state** (drawn as listed): `fr_back` says "The question" without saying which, though two may wait; `fr_skipped`'s second and third reasons both fit a question that was asked, ended and asked again (the third is meant); the refused Undo has words only for "Jason has answered", not for a brief that is still withdrawn or a ticket still merged or closed.
 6. **The email's time zone.** Drawn as Arizona's. The site keeps his zone only if he has set quiet hours; without one, write UTC, labelled.
 7. **FAQ 0050** (withdrawing a task) isn't in the plan's list. Its general rule now has this exception; 0080 states it.
 

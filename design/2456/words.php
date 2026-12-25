@@ -48,7 +48,7 @@ function fr_open(array $b, string $hand): string { return $hand === '' ? 'The re
 /** Held by message control: not delivered yet. $second: it is the resend that is held. */
 function fr_held(array $b, string $why, string $until, bool $pulse = true, bool $second = false, string $hand = ''): string
 {
-    return fr_open($b, $hand) . ($second ? ' was sent once more, by email only, and it' : '') . ' is not delivered yet: its email is held (' . fr_stop($why) . ').' . fr_pulse($pulse)
+    return fr_open($b, $hand) . ($second ? ' was due to go once more, by email only, and it' : '') . ' is not delivered yet: its email is held (' . fr_stop($why) . ').' . fr_pulse($pulse)
         . ' The site tries the email again by itself until ' . $until . '. If it still hasn\'t gone then and the question still waits for him, the CEO gets a task to tell him another way.';
 }
 /** …and it went. */
@@ -82,21 +82,24 @@ function fr_hand(array $b, string $since, string $id): string
     return 'Reminder sent to Jason by the CEO, by hand (message ' . $id . '): ' . fr_what($b) . ' has waited for his ' . ($b ? 'answer' : 'ruling') . ' since ' . $since . '. ' . FR_SENT . ' It counts as the one reminder: ' . lcfirst(FR_ONLY);
 }
 /** …or it expired before it went (held or failed: fr_held and fr_failed, with $hand). */
-function fr_hand_expired(array $b, string $id): string { return 'The reminder the CEO wrote for Jason by hand (message ' . $id . ') was never sent: it expired. The site sends its own reminder about ' . fr_what($b) . '.'; }
+function fr_hand_expired(array $b, string $id): string { return 'The reminder the CEO wrote for Jason by hand (message ' . $id . ') was never sent: it expired. If the question still waits for him, the site sends its own reminder about ' . fr_what($b) . '.'; }
 /** By the site, right after the question is answered or ends another way while the CEO's task is open. $how: 'answered', 'withdrawn' (a brief only), 'merged' (into $no), 'closed'. Only the first says he answered. */
 function fr_moot(array $b, int $task, string $how = 'answered', string $no = ''): string
 {
-    $w = fr_what($b); $it = ', so nobody has to tell him about it any more.'; $named = ', so nobody has to tell Jason about ' . $w . ' any more.';
-    return ['answered' => 'Jason answered ' . $w . ' on his own login' . $it, 'withdrawn' => mb_strtoupper(mb_substr($w, 0, 1)) . mb_substr($w, 1) . ' was withdrawn, so nobody has to tell Jason about it any more.',
-        'merged' => 'The ticket was merged into ' . $no . $named, 'closed' => 'The ticket was closed' . $named][$how] . ' Task #' . $task . ' is withdrawn.';
+    $w = fr_what($b); $named = ', so nobody has to tell Jason about ' . $w . ' any more.';
+    return 'Task #' . $task . ' is withdrawn: ' . ['answered' => 'Jason answered ' . $w . ' on his own login, so nobody has to tell him about it any more.', 'withdrawn' => $w . ' was withdrawn, so nobody has to tell Jason about it any more.',
+        'merged' => 'the ticket was merged into ' . $no . $named, 'closed' => 'the ticket was closed' . $named][$how];
 }
-
+/** By the site: an Undo of what ended the question brings the CEO's task back, while the reminder is undelivered. */
+function fr_back(int $task): string { return 'The question waits for Jason again, and his reminder is still not delivered. The CEO has task #' . $task . ', to tell him another way.'; }
+/** Undo of the site's own withdrawal, refused once he has answered. */
+const FR_NO_UNDO = 'This can\'t be undone: Jason has answered, so nobody has to tell him.';
 /** The CEO's late result on a task the site has withdrawn. $rec: what the CEO recorded (how, when and a reference; or, when the CEO didn't tell him, the CEO's own words); '' if nothing. */
 function fr_late(int $task, string $rec): string { return 'The CEO\'s result on task #' . $task . ' came after the task was withdrawn. It changed nothing.' . (trim($rec) === '' ? '' : ' The CEO recorded: ' . trim($rec)); }
-/** A message by hand the site skipped, once each. $why: 'has' (the reminder's id, and the question has its reminder), 'over' (the reminder's id or a -told one, and the question no longer waits), 'none' (a mistyped key). */
+/** A message by hand the site skipped, once each. $why: 'has' (the reminder's id, and the question has its reminder), 'over' (the reminder's id or a -told one, and the question no longer waits), 'none' (a mistyped id, or an earlier asking's; -told ids too). */
 function fr_skipped(string $id, string $why): string
 {
-    return 'The message ' . $id . ' the CEO wrote for Jason was not sent: ' . ['has' => 'this question already has its reminder', 'over' => 'the question no longer waits for him', 'none' => 'its id matches no question on this ticket'][$why] . '.';
+    return 'The message ' . $id . ' the CEO wrote for Jason was not sent: ' . ['has' => 'this question already has its reminder', 'over' => 'the question no longer waits for him', 'none' => 'its id is not for any question waiting on this ticket now'][$why] . '.';
 }
 
 // ---- 3. the CEO's task ----
@@ -104,13 +107,13 @@ function fr_skipped(string $id, string $why): string
 /** Its text (400 characters at most, SupportQueue::addTask): the name, a colon, what it asks. */
 function fr_task(array $b, string $link): string
 {
-    return 'The CEO tells Jason another way: the site\'s reminder about ' . fr_what($b) . ' wasn\'t delivered. In chat, by Microsoft 365 email or in releases/batch.json, say it waits for his answer, given only on the ticket: ' . $link . '. Finish this task with how, when (UTC) and a reference (a link or message id). A reply to you approves nothing.';
+    return 'The CEO tells Jason another way: the reminder about ' . fr_what($b) . ' wasn\'t delivered. In chat, by Microsoft 365 email or in releases/batch.json, say it waits for his answer, given only on the ticket: ' . $link . '. Finish this task with how, when (UTC) and a reference (a link or message id). A reply to you approves nothing.';
 }
 /** Under it, in the task's fold, while it is open. $turn: this ticket has the turn. $running: the CEO's run has started. */
 function fr_task_note(array $b, string $key, bool $turn = false, bool $running = false): string
 {
     return ($running ? 'It is running now.' : ($turn ? 'It runs now.' : 'It runs when this ticket\'s turn comes. The CEO can finish it sooner.')) . ' A message in releases/batch.json needs the id ' . $key . '-told.'
-        . ($b ? ' If Jason answers you, record his words as passed on, withdraw the brief and don\'t ask him again.' : ' If Jason answers you, record his words as passed on and don\'t ask him again. The question stays open on the ticket.');
+        . ($b ? ' If Jason answers the CEO, the CEO records his words as passed on, withdraws the brief and doesn\'t ask him again.' : ' If Jason answers the CEO, the CEO records his words as passed on and doesn\'t ask him again. The question stays open on the ticket.');
 }
 /** What the page's top says it waits on, while this task is open. $alone: no other task is open and no other question waits. On Jason's own login it never says nobody else needs to act: he can still answer. */
 function fr_top(int $task, bool $turn = false, bool $running = false, bool $jason = false, bool $alone = true): string
