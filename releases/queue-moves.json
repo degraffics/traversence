@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "take": true,
-   "note": "Builder session: the sign-in code email fits a phone; Planning starts",
-   "n": 22082,
-   "at": "2026-12-25T08:50:05Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4632,7 +4624,20 @@
    },
    "n": 22481,
    "at": "2026-12-25T14:52:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
+   "id": 2531,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Planning ADR check, Go with conditions. Already set and cited correctly: privacy() refuses before anything is sent or written (0184 \u00a75; live SupportQueue::reply); Reply is Go only once delivered (0184 \u00a75); the held words match the mockup check table (README x-reply-held); the draft limits are 22274's stricter ones, which replace 22268's (0184 note of 2026-12-25 #2508/#2487 item 3; README Drafts): per login, ticket and box, on the device only; hidden after sign-out until the same login; dropped on send, discard, Closed or 7 days; tab-only for replies to members and Record on a member's ticket; never for passwords, secrets or payment. A held reply is edited, never overridden (22274; README Actions). The thread kind 'note' is new but fits: support_thread.kind is VARCHAR(10), no reader filters on it, it never counts as a delivered reply, and 0184's thread records every action with its agent. Conditions: (1) Keep 'They replied another way' as its own action on a ticket waiting for the member (README 'Kept from live', x-reply-sent; records.json 'kept: R3'), calling inbound() unchanged. The plan's 'replaced by Record' drops it. Record (note()) moves no status and writes exactly one line, so it doesn't call inbound(). (2) Record never ends a wait on Jason (Pending, founder kind): words passed on approve nothing (0184 #2445 note item 3). (3) A1: the server runs the privacy check on every send, with no override flag; the hash only tells the page the words changed. (4) new-draft is in scope, so J1 covers release 6's Create ticket form: its one-time key, choosing a member drops the device copy and switches to tab-only, and after a send with no answer the form shows 'We can't tell', never a plain draft (README Create ticket). Agree this with release 6's builder, or take new-draft out of scope. (5) Note lines on restricted tickets follow 22279 and 22313: no content in log lines, none shown to the maker or other staff, tested in each place. (6) Confirm visibilityFor with #2525 before building.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22482,
+   "at": "2026-12-25T14:52:59Z"
   }
  ],
- "last_n": 22481
+ "last_n": 22482
 }
