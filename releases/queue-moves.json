@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Go for this zip (fourth, support-founder-wait-2445.zip, live base ca0d3de, still the newest mirror main). I did not build it. It follows my No-go on 274f2cae (move 22101).\n\nMY POINTS\n1. Rulings with a tick or accents arrive whole: closed.\n2. \"time_exceeded\" on a ticket waiting for Jason is refused from the page and from an agent. My own inputs again: ticket 5's shape and one brief from Evaluating keep waiting, keep the status they go back to, and after his answers go on to Resolving, never into a Pending that names nothing. Closed.\n3. The forms I listed are read as briefs to him, except \"Jason Smith\", which rightly is not. The CTO ruled on that widening (22116).\n4. The guard on a Verify under way is now tested. Closed.\n\nRAN on my own copies and databases: sha256 confirmed; the difference from the third zip read in full (SupportQueue.php, SupportRun.php, release.json); zipcheck, map_check and rules_check clean; the 11 named tests through donewhen.py all pass (founder_wait.php 157/0); founder_wait.mjs 46/0 at 1280 and 390. The support-queue tests in support-step5, support-step3 and support-tests give the same failing checks on live and with this zip, except dispatch_ref.php, updated for the ruled change. Thirteen breaks of the code by me, all caught, one by crashing the test. WAY BACK again: live's old code for 9 simulated days on three waiting tickets changed nothing and sent nothing, and \"the action is done\" then returned each.\nRECORD: release.json's claims hold where I tested them. Not re-counted: its 58 breaks and its failures on the first zip. Its \"changes\" do not list the time_exceeded refusal or the wider address match; nothing in it is untrue for that.\n\nKNOWN, not blocking: \"Jason (the Founder), via the CEO\" is not read as his, so that ticket would keep the turn (also in 22116). This wait has no reminder until #2456 (due 2026-12-27 06:38 UTC for ticket 5) and no timed close until #2460 (due 2026-12-31 06:38 UTC).\nNOT RUN: PHP 8.0, MySQL 5.7, the live site, staging. Four tests with an empty database password written in (api, b1_actions, b2_verify, done_when_whole) ran as scratch copies with it filled in. The Done when on ticket 5 can only be read once live.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "21a9e850004c93cacad1b05fee9a27c5604cf08fd3cec6f3e62e2d157b7b3bb7"
-   },
-   "n": 22119,
-   "at": "2026-12-25T09:04:05Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4653,7 +4639,18 @@
    },
    "n": 22518,
    "at": "2026-12-25T15:06:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Privacy guard review of 1a (separate agent): Go with conditions, as fixes. Before the CTO's Tier 4: (1) rebuild the zip from the tested copy; (2) the API's multi-ticket acts (merge, unmerge, link, task_all) check access() on every listed ticket, and a merge carries restricted into the kept ticket; (3) SupportRun::toBuildJob holds restricted tickets the way toSession does; (4) verifyNow sends a restricted ticket's item numbers and paths only, or holds it; (5) packetFor refuses a restricted ticket; (6) moves from git on a restricted ticket carry number, status and outcome only, and support_move.py refuses free text; (7) alertMove, SupportIntake::noGo and ControlAlarms::raise use the logName rule. In this release, or ticketed before release 6: (8) code restricts Account and Billing tickets by category; (9) the maker sees the subject as sent; (10) a sender address outside staff counts as a member. Defaults: as drafted, plus Correction \u2192 Content.",
+    "role": "privacy guard"
+   },
+   "n": 22519,
+   "at": "2026-12-25T15:07:12Z"
   }
  ],
- "last_n": 22518
+ "last_n": 22519
 }
