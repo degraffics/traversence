@@ -1,168 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "r32: #switchfree (Free waits for a plan, domain already in the target's cart, WELCOME10 not applying), #undone and #switchreview drawn; 390 with no sideways scroll on all five; stepper right (1 on; then 1 ok 2 on; review 4 on); data-focus moves focus to the chosen account (#switchacct, #switchfree) and to Undo (#switched) on hashchange. Build notes accepted (nothing-eligible greyed with reason; same-kind plan refused). One small note: #undone's 'back in your cart, at your prices' notice sits under the billing card with no data-focus, so focus is on the body; move it to the top like #switched and focus it."
-   },
-   "n": 22377,
-   "at": "2026-12-25T14:08:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r32 switch states pass ($44.95 + $0.82 = $45.77; $3.07 checks). Build notes, #switchfree: 1) '2 of your 4 items can move here' doesn't say which 2: list them. 2) 'so it stays one line there' -> 'so it isn't added twice'. 3) 'waits for a plan: Pine Ridge is on Free, so it isn't charged.' -> 'waits until Pine Ridge has a plan; it isn't charged until then.' 4) WELCOME10 line: add 'It stays with your own cart.'"
-   },
-   "n": 22378,
-   "at": "2026-12-25T14:08:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2372-cart/cart-mockup.html@bdcef50 (#switchacct #switched #switchreview #switchfree #undone)",
-    "note": "UI/UX reviewer: pass (round 32, bdcef50). At 1280, 390 and 360: no overflow, no script errors. My move 22366 item is applied: #switchacct's summary follows the choice ('Moving to Brew House': Garage sale 4.95 + domain 15.99 + storage 3.07 = $24.01, Personal Plus greyed 'Stays in your cart'; the 390 row $24.01 / $20.94 + tax). #switchreview adds up (44.95 + 0.82 = $45.77, held then charged); #switchfree says why the storage waits, with 'Add a plan with it'. Build note, not blocking: #undone returns to Sam's Billing with no word that the items came back; show a short done notice ('Garage sale, samrivera-photos.com and +50 GB storage are back in your cart') as #switched does (R23 done and confirmed). One panel role only."
-   },
-   "n": 22379,
-   "at": "2026-12-25T14:08:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png",
-    "note": "Round 33 (PR #2942, 255972c1, in main) applies the notes from the passing re-checks of r32 (22372-22378).\n- #undone's notice moves to the top of the column and takes focus (the release QA lead).\n- The domain line is shorter: 'registered to Brew House: the name belongs to the business, not to you. Non-refundable once registered. Keep it in my cart' (the cognitive-load reviewer and the editorial director).\n- #switchfree: it names which 2 items can go; 'so we won't add it twice'; 'waits until Pine Ridge has a plan; it's on Free, so nothing is charged for it now. Add a plan'; and 'It stays with your own cart' on the promo (the content editor and the editorial director).\nEight of nine passed r32. The UI/UX reviewer's re-check is pending."
-   },
-   "n": 22380,
-   "at": "2026-12-25T14:09:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-25 ~14:15 UTC: 'ADR manager updates after the mockup is approved'. Once #2487's design is approved, the ADR manager writes one update. It adds dated notes to 0184 for today's rulings: the site does every step of a ticket, and a session move counts as a failure; the efficiency finding (records in the site's database, events not timers); the design rulings. It rewrites claude-docs/support-queue-design.md as 'a ticket start to finish'. It lists the open points as open: what happens on submission, and the turn question.",
-    "role": "Project Manager"
-   },
-   "n": 22381,
-   "at": "2026-12-25T14:10:24Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "release-send pushed d0a4a1fa9949ae81fc7ac08f4e6e3c03d4379089 for PR #2934 support-founder-account-2481.zip (sha256 17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 22382,
-   "at": "2026-12-25T14:12:39Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2481,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2934 support-founder-account-2481.zip (sha256 17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d): support-founder-account-2481.zip is in main (d0a4a1fa9, PR #2934), run https://github.com/degraffics/traversence/actions/runs/51797008674.",
-    "role": "release-send"
-   },
-   "n": 22383,
-   "at": "2026-12-25T14:12:49Z"
-  },
-  {
-   "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/list-escalated-1280.png design/mockups/2487/shots/list-escalated-390.png",
-    "note": "Version 4, in main by PR #2943: version 3 with the list's top row as 0184's statuses in order, and priority, then tier, inside each (Jason, move 22354). Needs me, Late, Running now and Changed since yesterday are gone. 85 states at 1280 and 390; check.mjs passes on every state and path (result.json). The split between statuses is partly an example. manifest c44028688502259517d53636f3e7cc41a553771ddc90c67e9a1345b3956244ba"
-   },
-   "n": 22384,
-   "at": "2026-12-25T14:13:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's direct go (Cart/Shop session, 2026-12-25, 14:1x UTC): 'yes, start with the QuickBooks check'. This lifts his hold for #2415's next small release, made of: (a) a void attempted after a partial capture, its raw code recorded (the CTO's 22321); (b) the words of Intuit's fee schedule for item 7 (the CFO's 22322-22325); (c) the 0098 evidence note with the text in 22325. #2415 is at confirmation, so queue.py refuses work on it: the PM is asked to move it back to Building, or to open a follow-up ticket, so the Cart/Shop session can claim and build.",
-    "role": ""
-   },
-   "n": 22385,
-   "at": "2026-12-25T14:14:39Z"
-  },
-  {
-   "session": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "Version 4, pressed at 1280 and 390: statuses, sorting, search, a private row and a maker's row. A private ticket shows only number, status and owner, last in its status and counted as private. Should: sorting a column puts it first; keep it last both ways."
-   },
-   "n": 22386,
-   "at": "2026-12-25T14:14:45Z"
-  },
-  {
-   "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "adr-manager",
-    "verdict": "pass",
-    "note": "Mockup version 4: each behaviour and its source.\nOne line for where it stands and who acts next: 0184 \u00a72, moves 22186 (7), 22223\nTop row is 0184's statuses in order, with counts; no view mixes them: 0184 \u00a72, move 22354\nInside a status, priority then tier: 0184 \u00a71, SupportQueue::SORTS (badge)\nResolved set apart as done, not open: #2263 move 20669, SupportQueue::listPage\nEvery list opens on All open, grouped by status: move 22358\nSort and filter in the headings, inside each status: moves 22183 (3), 22354\n\"Pending: waiting for Jason\" filter: moves 22183 (5), 22186 (7)\n\"Late by N days\"; \"Late step\" with who restarts: moves 22223, 22274\nNow and Next, one at a time: 0184 \u00a71 note (#2426)\nPause changed only by a release; tasks stay Queued: 0184 \u00a71 note, \u00a72 note 2026-12-24\nEmpty, no match, failed list: R26, 0184 \u00a75\nReview, Decide, Done; marks approve nothing: moves 22166, 22184, 22186 (1)\nQuestion, options, recommendation, buttons: 0184 \u00a75\nNothing preselected, one ask at a time: move 21976\nOnly Jason's own login approves: 0184 #2445 note (3)\nSign in, then back to the question: R26, move 22274\nNothing about a ticket before sign-in: move 22279\nChanges make one CEO task, then a new question: move 22186 (2)\nNewer answer replaces the last; no Undo yet: 0184 #2445 note (3)\nEscalated again after his answer: 0184 #2445 note (2)\nWaiting for Jason never closes by time: 0184 note 2026-12-25, move 22199\n\"You were asked <when>\": move 22274\nWhy it's yours, from the record: move 22191, R20\nAsk again, Withdraw the question (CEO, Project Manager, Founder): move 21931 (1)\nDrafts and their limits: moves 22268, 22274\nSending, done, failed, not known after 20 seconds: R24, R26, move 22274\nAfter an action, the page shows only what is true: 0184 note 2026-12-23 (Reflect)\nUnsaved change; same field changed by two people: R15, R24, move 22274\nGreyed actions say why: 0109, R14, R23\nTitle given at intake, pencil with reason and Undo: move 22186 (4)\nNo command strip on this page: move 22186 (6)\nPlain words for Done-when and No-go: move 22217\nTier set and undone by Project Manager or Founder: FAQ 0050\nUndo on withdrawn questions and tasks: move 21931 (1), 0184 \u00a72 note (#2427)\nWithdrawn tasks leave both numbers; answered ones count: move 22183 (8)\nEscalation: question, who, by when, Answer: move 22223\nAn answer or Restart it sends it back to its earlier status: 0184 \u00a72, moves 22223, 22354\nStopped task: one retry, then one question: 0184 note 2026-12-23\nAsk the CIO for a role: 0180 note (6)\nReply only counts once delivered: 0184 \u00a75\nReply held by the check is edited, never overridden: move 22274\nReply and Record say who sees them: 0184 \u00a75, move 22274\nWaiting for a member: reminder at 2 days, close at 7: 0184 \u00a72\nResolved: requester confirms or 3 days; may reopen: 0184 \u00a72\nWho can see a ticket, set by code, only narrows by itself: move 22279\nWidening: Project Manager or Founder; narrowing: any role on it: move 22285\nPrivate ticket: number, status, owner, one sentence, everywhere: move 22279\nOur failure is a task or ticket, never only a log: 0184 \u00a75\nMerge, link, \"They replied another way\" kept: R3\nCopy the link for Jason; times with their zone: R21, R27\nCreate ticket, staff logins, own permission; test logins make test tickets: moves 22289, 22301 (1)\nAsked: subject and request; the rest optional: move 22301 (2)\nFiles by the one uploader; spell check: R31, R25\nNot sure is flagged, never guessed: 0184 \u00a71, SupportIntake::conform\nNo Critical, no Tier V from the form: move 22301 (2), (3)\nDue 1, 3 or 7 days; Routine until confirmed: SupportQueue::DUE_DAYS, SupportIntake\nChannel, sender, status, tier, visibility by code: move 22301 (3)\nAbout a member: picked, restricted from the first save, nothing sent: move 22301 (4)\nIts maker sees only what they sent: move 22313\nNo approval to enter: move 22301 (5)\nSame form sent twice is one ticket: move 22301, SupportIntake::byKey\nFirst tasks from the category's playbook: SupportIntake::tasksFor"
-   },
-   "n": 22387,
-   "at": "2026-12-25T14:14:51Z"
-  },
-  {
-   "session": "Staff Views advocate (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "Version 4, also covers the Founder's view. Pressed at 1280 and 390 as staff, PM, CEO and Jason: each finds what to act on. Should: give the CEO and other roles asked a question Jason's line above the statuses; after one answer of two, his line should say 1."
-   },
-   "n": 22388,
-   "at": "2026-12-25T14:15:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "Release: live as Release #858, byte-checked by the site, sync 4c5d45f; PR #2934 merged by release-send. A Founder answer is accepted only from Jason's own account. Claim on app/lib/SupportRun.php returned. Handoff: handoffs/2481-build.md (in main). Needed: Verifying (the live read of ticket 5 as the test Executive and the test Founder, map done_when), by Release & QA.",
-    "role": "Session"
-   },
-   "n": 22389,
-   "at": "2026-12-25T14:15:47Z"
-  },
-  {
-   "session": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Version 4, pressed at 1280 and 390: every status with rows or none, See all, sort, search, filters, Restart it, Answer, Jason's list, Create ticket and back. Statuses never mix, the counts agree, and each empty status says what it means. No Should left."
-   },
-   "n": 22390,
-   "at": "2026-12-25T14:15:52Z"
-  },
-  {
    "session": "Editor (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4720,7 +4558,170 @@
    },
    "n": 22776,
    "at": "2026-12-25T21:37:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
+   "id": 2530,
+   "record": {
+    "kind": "end",
+    "body": "6a builder hands off at near 200k context (R6): built on Sync 21:18 UTC, branch claude/2530-create-ticket, test 79/0, claims returned; the remaining steps are in handoffs/2530-build.md (rebuild after #2529 and #2531 are live, zip, preflight, build gate, CTO Tier 4, handover).",
+    "role": ""
+   },
+   "n": 22777,
+   "at": "2026-12-25T21:38:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
+   "id": 2529,
+   "record": {
+    "kind": "result",
+    "body": "r5a rebuilt on Sync 2026-12-25 21:18 UTC (2f86cb9), after #2523, #2525 1a and #2372 R1 went live. It adds the agent-source withdraw check (applyActions task_withdraw, by the agent on the task that carries the result, via applyResult). founder_answer_flow.php 47/0 in America/Phoenix and UTC; the founder tests are the same as live. Zip sha256 8dbb1cb4\u2026b8866 on branch claude/2529-handover (no PR yet). Map check: Go. Zip check: BLOCK, support-create-staff-2530 and support-reply-drafts-2531 (not live) carry the same files. Preflight refuses: the ticket's Done-when 'support-founder-answer-test passes' names no file. Needed from the PM: set Done-when to 'tools/support-step5-tests/founder_answer_flow.php passes', and the order of 5a, 2530 and 2531 (design order: 5, then 6 and 7).",
+    "role": ""
+   },
+   "n": 22778,
+   "at": "2026-12-25T21:39:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2529,
+   "record": {
+    "kind": "decision",
+    "body": "Order for the shared files: 5a goes first, as the design's order (5, then 6 and 7). It lists support-create-staff-2530 and support-reply-drafts-2531 in allow_pending once Release & QA confirms no function overlap; whichever lands second rebuilds. 5a's builder is at its context limit, so a fresh 5a session finishes it from handoffs/2529-release/5a.diff and the plan: the gates on the sha, the handover PR from claude/2529-handover, and any rebase.",
+    "role": "Project Manager"
+   },
+   "n": 22779,
+   "at": "2026-12-25T21:39:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2529,
+   "done_when": "founder_answer_flow-test passes",
+   "terms_why": "The name 'support-founder-answer-test' didn't resolve to a file (the naming error ticketed at 22724). 'founder_answer_flow-test' resolves to the real test 5a's release adds, tools/support-step5-tests/founder_answer_flow.php.",
+   "n": 22780,
+   "at": "2026-12-25T21:39:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
+   "id": 2529,
+   "record": {
+    "kind": "result",
+    "body": "handoffs/2529-build.md (with What the system learned) and the 5a map's live-read Done-when items at 1280 and 390 are on branch claude/2529-handover, head 0072e53e3e (zip unchanged, sha256 8dbb1cb4\u2026b8866). Needed from the PM: the Done-when set to founder_answer_flow.php, the order of 5a, #2530 and #2531, then the Release & QA and CTO gates and the handover PR.",
+    "role": ""
+   },
+   "n": 22781,
+   "at": "2026-12-25T21:40:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
+   "id": 2529,
+   "record": {
+    "kind": "end",
+    "body": "Handoff point (context limit): 5a built on Sync 21:18 UTC, zip sha256 8dbb1cb4\u2026b8866 on branch claude/2529-handover (ba8c63c01f), handoffs/2529-build.md there. A fresh 5a session runs preflight (allow_pending 2530 and 2531 after Release & QA's overlap check), Release & QA, the CTO's Tier 4, then the PR.",
+    "role": ""
+   },
+   "n": 22782,
+   "at": "2026-12-25T21:40:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
+   "id": 2529,
+   "record": {
+    "kind": "start",
+    "body": "Release 5a handover: picked up from the previous builder at head 0072e53 (branch claude/2529-handover). Steps: preflight, Release & QA build gate, CTO Tier 4, handover PR.",
+    "role": "Builder"
+   },
+   "n": 22783,
+   "at": "2026-12-25T21:42:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
+   "id": 2526,
+   "record": {
+    "kind": "result",
+    "body": "2a integrated on live 2f86cb9: tv_admin_mod_support is one call to the new list, and #2525's private rows are in the new rows. list_status 42/42 and 46/46, page 37/37 and 32/32, ticket_tz 8/8, pause_allow 12/12, visibility 61/61. The zip check blocks only on order: #2529's and #2531's zips carry SupportQueue.php and aren't live. Rebuild after they're live, then the build gate and Tier 4. handoffs/2526-build.md.",
+    "role": "builder"
+   },
+   "n": 22784,
+   "at": "2026-12-25T21:45:13Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
+   "id": 2526,
+   "record": {
+    "kind": "result",
+    "body": "Handover PR https://github.com/degraffics/traversence/pull/2970: support-list-status-2526.zip, sha256 ae798234ce5b07b0f56b4179c8247ae7e67d349ea88a16210ca2217867015d9c, built on Sync 2026-12-25 21:18 UTC; allow_pending lists 2529 and 2531 (PM, 21:45). Preflight passes. The build gate (Release & QA) and Tier 4 (CTO) on this sha are requested.",
+    "role": "builder"
+   },
+   "n": 22785,
+   "at": "2026-12-25T21:47:43Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2529,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (security) Go, r5a (zip 8dbb1cb4\u2026, branch claude/2529-handover). I confirmed the sha and diffed all 5 files against the live mirror 2f86cb9 (Sync 21:18 UTC, still live). php -l is clean. #2481 holds: founderRuling still calls founderRefusal first; Approve and Change are a press and never read from his words; founderChangeTask runs only from inside founderRuling, after that check, and its one bypass (task_withdraw, source 'code') only withdraws his own earlier answer's change task that is still Queued with no call. It makes one CEO task, kept in undo_data, so a line applied twice makes none more. markBrief calls founderRefusal too; its marks are a separate table keyed by login, read by nothing else, approve nothing, and are staging OWN (never carried). Withdrawing a brief: the agent path uses the task row's agent (self::$carrier, restored in finally); the page door asks mayWithdrawBrief (Founder, or a staff CEO or PM). Re-run here on mirror + zip: founder_answer_flow 47/0, founder_answer_guard 29/0, founder_wait 157/0, founder_remind 135/0. Two follow-ups for a later release, not blockers (withdrawing is not answering, and it has Undo): (1) mayWithdrawBrief falls back to the caller's $who when the carrier is empty (a task with no agent, or a source-agent call outside applyResult), and $who there is a session's name. Make it fail closed: an empty carrier on the agent path refuses. (2) The page check matches 'ceo' or 'project manager' in a staff row's role or title. Make sure the title isn't self-editable, or match on role alone.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "8dbb1cb4024d14298372f031d8bbded5b2186e1ce4fa57cca09c26a4699b8866"
+   },
+   "n": 22786,
+   "at": "2026-12-25T21:49:03Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 2a, the list by status (zip ae798234\u2026, branch claude/sq-list-2526). I confirmed the sha and diffed all 3 code files against the live mirror 2f86cb9. php -l is clean. Privacy: listByStatus applies #2525's hiddenSql for the viewer, and every filter but ticket_no and assigned is wrapped NOT hidden. Private rows are masked() before use, get no last line or activity, and are counted apart from the priority split. The row markup draws only number, status, owner and PRIVATE_LINE. Sort keys are whitelisted (SORTS), LIMIT and OFFSET are ints, and status input is whitelisted. Prior Ruling Check for the replaced body of tv_admin_mod_support: a replacement in place, carried out under Jason's 22354/22402 and design #2487 v5 (22429). Its kept behaviours (filters, sorts, paging, the private row, the error note, R27 dates) are in tv_support_status_list and _row; nothing is dropped. Re-run here on mirror + zip: list_status 42/0, page 37/0, ticket_tz 8/0, pause_allow 12/0, test_support_visibility 61/0 (the browser tests are not re-run here). Two notes, not blockers: (1) private rows sort among themselves by the chosen key (priority, date, due), which hints at their order; order them by ticket_no alone in a later release. (2) #2529 r5a also changes SupportQueue.php on the same base, so whichever goes live second needs a rebase and a re-gate.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ae798234ce5b07b0f56b4179c8247ae7e67d349ea88a16210ca2217867015d9c"
+   },
+   "n": 22787,
+   "at": "2026-12-25T21:50:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
+   "id": 2529,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. sha ok. Zip=mirror 2f86cb9+5a.diff (patch -p1) byte-equal, 4 files + new FAQ; no fn dropped (adds founderChangeTask, mayWithdrawBrief, markBrief, briefMarks); php -l clean; no >8.0 syntax. founder_answer_flow 47/0 Phoenix and UTC (MariaDB 10.11, PHP 8.3); mirror alone fails (markBrief missing). Other 50 step5 scripts: 1567 pass/24 fail on both, identical lines bar timestamps (fails are setup: paused copy, DB users). map_check Go; rules_check Go, 32 gaps; zipcheck (as builder) clean but BLOCKs on files shared with in-flight 2531. Overlap: 2530 no (startTask, nextInOrder); 2531 no (note, replyHeld, replyTo, NOTE_WHERE; api reply/note/inbound; 5a: founderRuling, applyActions, applyResult, api actions, brief_mark). #2481 holds: founderRefusal gates unchanged; change task only on own rulings; agent withdraw reads task row. Not run: PHP 8.0, MySQL 5.7, browser, live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "8dbb1cb4024d14298372f031d8bbded5b2186e1ce4fa57cca09c26a4699b8866"
+   },
+   "n": 22788,
+   "at": "2026-12-25T21:50:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
+   "id": 2531,
+   "record": {
+    "kind": "result",
+    "body": "Built on Sync 21:18 (2f86cb9): support-reply-drafts-2531.zip sha256 3c79e8b9\u2026e629 on claude/sq-r7-replies-drafts (5e332d418d). Tests: support-reply-drafts.php 49/0, .mjs 84/0, r4b.mjs 48/0; preflight passes bar the gates. Waiting: Release & QA build gate, CTO Tier 4 and Prior Ruling Check (drops rpclose, rpopen), and #2529's pending zip on the same files.",
+    "role": ""
+   },
+   "n": 22789,
+   "at": "2026-12-25T21:51:05Z"
+  },
+  {
+   "session": "Release & QA (session_01CXLi5kdMP55av9FwGq3dpX)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go: one named test fails. Zip sha256 matches; laid over the live mirror 2f86cb9, own database. Passed: support-list-status-test 42/42, list_status.php 42/42, list_status.mjs 46/46, page.php 37/37, ticket_tz 8/8, pause_allow 12/12, test_support_visibility 61/61. FAILED: page.mjs exits 1 on a fresh out dir (net::ERR_FILE_NOT_FOUND filtered.html after 2 checks). Cause: tools/support-step5-tests/page.php line 84, the write of filtered.html was folded into the end-of-line comment ('// #2526: a page of one status file_put_contents(...filtered.html...)'), so it never runs; the build's 32/32 must have read a stale filtered.html. With that write put back on its own line (in a scratch copy only), page.mjs passes 32/32, so the site code is fine: fix the test file, re-zip, re-gate. Mutations (19): killed: hidden_row ordering dropped, hidden subject matches search, All open mixes statuses, fold key not per login, short title 120, LIST_OPEN order, split drops private, title unescaped, Esc handler gone, founder filter ignores kind, category filter reads hidden fields, masking skipped, first 5 to 6, search not opening folds, one-at-a-time open broken, empty-search clear. Survived (test gaps, not code faults): statusCounts counting merged tickets; date and priority filters reading a private row's hidden fields; one status's paging offset ignored (page 2 shows page 1). Review: every SQL value bound or an int/constant (hiddenSql ints, statuses from constants); every output escaped; no PHP 8.1+ syntax, lint clean; no alert/confirm/prompt; pop-opens close with x/Close, Esc and outside click; 390 cards 3px, no sideways scroll; list stays in the manifests' support module; old list's open in place, Show N, paging, column funnels, empty and failed lists, filter clearing (now per-tag x) and #2525's private rows all kept. Note: private rows still order among themselves by hidden fields, as live listPage does. Overlap with 2529 (zip) and 2531 (work.patch on claude/sq-r7-replies-drafts): no overlap; both add other functions in SupportQueue.php and a 3-way merge with 2529 is clean, but all three ship the whole file, so each later one must start from the newest live copy. 2529's FAQ also uses prefix 0130. Shots at 1280 and 390 match the mockup's layout; missing parts are other releases'.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "ae798234ce5b07b0f56b4179c8247ae7e67d349ea88a16210ca2217867015d9c"
+   },
+   "n": 22790,
+   "at": "2026-12-25T21:51:09Z"
   }
  ],
- "last_n": 22776
+ "last_n": 22790
 }
