@@ -1,34 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "live-read.yml runs aren't tied to who started them, so a session can read or delete another session's run log by taking 'the newest run' (#2445's builder deleted run 51742996701's log at ~06:55 UTC, started by another session)",
-    "why": "Several sessions read live in parallel now. A deleted log costs a read, and reading another's log mixes up evidence.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "live-read.yml takes a caller id input and puts it in the run name; the documented read-and-delete steps match runs by that id; a test or the workflow refuses a delete without it",
-    "type": "issue",
-    "words": "Several sessions read live in parallel now. A deleted log costs a read, and reading another's log mixes up evidence.",
-    "refs": []
-   },
-   "n": 21864,
-   "at": "2026-12-25T06:56:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
-    "body": "Claims renewed: all 12 of #2415's file claims, for 4 hours (checkout.py renew), while release-send's deadlock on PR #2899's head (the land step moved it after the check) is fixed under move 21863. No push to #2899 from here; the fix merges it without a push.",
-    "role": ""
-   },
-   "n": 21865,
-   "at": "2026-12-25T06:56:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
    "id": 2448,
    "take": true,
@@ -4806,7 +4778,18 @@
    "note": "Live harm: a Founder (Tier V) answer can be recorded from the test Founder login, which agents can use. Only Jason's own login may rule (R20). Held from building only by Jason's hold on new work (2026-12-25 ~12:20 UTC).",
    "n": 22283,
    "at": "2026-12-25T12:55:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2487,
+   "record": {
+    "kind": "decision",
+    "body": "Tier II, yes: 'Needs me' counts tickets whose next step belongs to this login: a question put to its role, an approval only it can give, and for the Project Manager an escalated ticket with no open question, to restart. It's worked out from the stored status and the open question, never from the 'Late step' label (22223). After 'Restart it', the row and the ticket stop saying 'You restart it'.",
+    "role": "Project Manager"
+   },
+   "n": 22284,
+   "at": "2026-12-25T12:57:09Z"
   }
  ],
- "last_n": 22283
+ "last_n": 22284
 }
