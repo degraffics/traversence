@@ -1,0 +1,54 @@
+{
+    "id": 852,
+    "title": "While the support queue is paused, the turn passes to the next open ticket in the queue's order by itself",
+    "why": "Queue move 21693 (support ticket TRV-20261225-00017; Jason, 2026-12-25: \"move forward one ticket at a time\"). The pause's allow list names one ticket; when that ticket finished, nothing ran until a person or a session edited the file. It names ticket 2, which is Resolved, so no support task runs on live now.",
+    "proposals": "",
+    "zip": "support-queue-turn-2426.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "b2a5db1176c5d18210f6e88212b09b1a802a2cc70f0bcdbe4912ad65f04615b1",
+            "size": 201008,
+            "live_was": "7e5a6426e53900f49ba418f58e2adebeb87cbf8caed3fa52c1756db56d22c47f"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "e421194cb2b642b5c8570f29bb8785cff47ad03bd8242662ef995d82022f8b6e",
+            "size": 172367,
+            "live_was": "e835e4bc67377308e96a290c0a6159f4054260224a1164ac2759e0b02d0a5665"
+        },
+        "app/admin/support-ticket-console.php": {
+            "sha": "6c3d5402a4298d33c003ce3b89496ce6fa3d877f439fa4c5fa9b15e4b3b657e8",
+            "size": 68102,
+            "live_was": "bd5d97a0e474e12f13769faacf136422a299ffc7f9a219700ed72c7b0c731ab1"
+        },
+        "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md": {
+            "sha": "a665534a9bf4a4301a3463d6c5c11316e78b7fc29f9d467e96e8201157b79708",
+            "size": 1657,
+            "live_was": "1ec492f06f9f08ef22aae63fd8d3c614f5e844e21d1b83a1e7100ce047044393"
+        },
+        "app/ui/faq/180-work-queue/0120-support-queue-turn.md": {
+            "sha": "533f1e73a1e811ec67afd9c35d969c0a8b271f8eb8d32b3964c6f8b2b9c1b062",
+            "size": 1106,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-25T06:29:08+00:00",
+            "by": 0,
+            "msg": "Uploaded support-queue-turn-2426.zip: 5 files."
+        }
+    ]
+}
