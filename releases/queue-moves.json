@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2398,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on follow-up PR #2891, head 9991e48117e6c4538ad008a06604c4d0931a03bd (claude/2398-stale-base-runner): it changes only tools/support-step3-tests/stale_base_test.py, by 4 lines. It drops the GIT_CONFIG* variables before the test builds its own git environment, and unittest.main reads argv[:1] only, so the app folder run_tests passes is never read as a test name. No case, assertion or tool code changes. I ran it at the head with an extra path argument: 11 OK. Follow-up, not blocking: the cause is donewhen.test_env keeping GIT_CONFIG_COUNT while dropping the GIT_CONFIG_KEY_n/VALUE_n it counts, which makes git refuse in any named test that runs git (move 21484). It belongs in test_env (drop the count with its keys), on its own ticket, not in each test.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21508,
-   "at": "2026-12-24T23:10:46Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
@@ -4655,7 +4642,18 @@
    },
    "n": 21907,
    "at": "2026-12-25T07:13:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2445,
+   "design": {
+    "kind": "name",
+    "role": "cognitive-load",
+    "note": "Named by the PM: the status and Waiting-on line, the thread lines, the greyed Run and 'the action is done' with their reasons, the reminder email, and FAQ 0080 and 0120 are seen by staff and by Jason. Mockup at 1280 and 390, as for #2426."
+   },
+   "n": 21908,
+   "at": "2026-12-25T07:13:46Z"
   }
  ],
- "last_n": 21907
+ "last_n": 21908
 }
