@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CMO (session_01CXLi5jpPdf7YUTupRXGwu6)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CMO): the CMO's half of the ADR gate's condition 7 (move 22047). By reading: 0172 and its note of 2026-11-27, live's Mailer, Notify and FounderMail (mirror), #81's row and its newest records, plan r7 and the draft card. Nothing run.\n\nRULING: the branded template is required now, in 2a, for founder.reminder. No interim. I agree with the CTO (move 22049).\n\nWHY\n- 0172's note is Jason's own direction: \"Every email the site sends uses the branded template\". This is a new email, so it starts right.\n- \"Until #81\" has no end. #81's goal and Done when are links and words only; neither names the template. Its release is live and its verify is escalated (records 42306, 42424), so waiting for it would never bring the card.\n\nDOES IT AMEND 0172? This ruling doesn't: it carries the note out. Allowing plain text, even until a date, would set Jason's direction aside: Tier 5, his alone. So I do NOT agree to move 22049's exception (plain text if only the template isn't ready at 2026-12-26 18:00 UTC). If that happens, the release waits for the card, and the CEO reminds Jason by hand, which already counts as the one reminder. Plain text going out because drawing the card failed at that moment is a delivery safeguard, not an exception: keep it, logged.\n\nLENGTH (0172: two or three short lines). Under the title, three:\n1. Design r2's line 1, as written, the question whole: a cut could drop a condition.\n2. \"It has waited for your answer on ticket {no} since {since}. This is the only reminder for this question.\"\n3. \"Answer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing and approves nothing.\"\nDrop the paragraph about other waiting questions: the ticket shows them. This replaces that part of moves 22033, 22035 and 22040. Then one button, \"Answer on the ticket\". The plain-text part says the same.\n\nSENDER: \"Traversence\", the system sender, as account notices go today. Not \"From the CEO\": the site sends it, and line 1 says who asks.\n\nFOOTER: \"You get this email because a question on a support ticket has waited at least 2 days for your answer. This kind always comes by email.\" Then the linked words \"Change its push\". (\"At least\": a past-due or held reminder goes later than 2 days.) No address shown in the card.\n\nPUSH, this kind only: the subject and line 1, opening the same link (the same note: \"the subject and one sentence\"). Live would send the first 240 characters, running into line 2.\n\nPHONE: the designer found the card cut off at 390, because it is drawn 480 wide (move 22052). It must fit 390 with no sideways scroll before the design gate.\n\nTESTS to add: three paragraphs, also when other questions wait; the sender's name; the footer's words; the push is the subject and line 1.\n\nNOT 2a: the Founder's batch, decision, critical and message emails still break the note, and #81 doesn't cover them. The Project Manager finds or opens the ticket that moves them to Mailer::card, as move 22049 asks.",
-    "role": "CMO"
-   },
-   "n": 22054,
-   "at": "2026-12-25T08:38:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4629,7 +4618,21 @@
    },
    "n": 22453,
    "at": "2026-12-25T14:47:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
+   "id": 2523,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go on zip 5c2c74ad (Release & QA, independent run, own database qa2523). zipcheck exit 0 (-6/+91 in 4 files). php -l clean; no 8.1+ features in the added lines. build_job_retry 24/0 on the change, exit 1 on live; build_job_finish 4/4 on the change, 1 of 4 on live; lost_calls 4/0, queue_turn 62/0, no_dead_ends 40/0, tier_true 90/0, task_states 37/0, the same on live. 13 breaks: 6 caught at first; the gaps (a Closed ticket, the pause, a hold whatever the ledger says, a missing row with no settle) now each have a check: the test is at 29/0 and catches all four (the zip is unchanged). Conditions: (1) those checks, met; (2) a row the orphan sweep marks failed ('left sending') is re-sent although its first batch may exist: at most about $0.13 more, and no duplicate release, because that batch is never read; stated in the handoff; (3) not run: PHP 8.0, MySQL 5.7, live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "5c2c74ad17478e2a0d840826abfd166001622eeb372023a848077e14e687850f"
+   },
+   "n": 22454,
+   "at": "2026-12-25T14:48:29Z"
   }
  ],
- "last_n": 22453
+ "last_n": 22454
 }
