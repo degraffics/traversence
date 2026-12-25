@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Build code review of the #2377 r2 rebase delta (Sync e9109d1): Go. Recomputed diff live e9109d1 sync-app/lib/SupportQueue.php vs w2380 is byte-identical to sq-delta.diff: only private addOnly() (tolerates 1060/1061 by errorInfo[1], rethrows others) and the five ADD COLUMN/ADD KEY execs in ensureTaskColumns routed through it; the MODIFY COLUMN status stays a plain exec; r2's after()/derive()/verify endStopTasks lines, roundAlarm split and STOP_TASK/endStopTasks are kept intact. SupportRun.php vs live differs only by #2380's hunks (onTask follow test, batchFailed id support-batch, watchdog wakeFollowers before the timeout and NOT LIKE 'waiting for Work #%', FOLLOW_WAIT/followed/wakeFollowers, onWork 'closed'). Interaction: r2 neither sets nor reads next_step 'waiting for %'; endStopTasks touches only tasks LIKE 'Verify by code stopped:%' and ends them Done/Withdrawn with next_step '' (a stop task parked as a follower via addTask->onTask is ended, not stuck; wakeFollowers only selects Queued, so it never re-runs one); derive's added endStopTasks precedes and does not change its 'under way' test (Queued waiting-for counts, unchanged); resumeWaiters/derive paths otherwise as before, so no follower is left stuck. Tests: no_dead_ends 38/38; session_door 115/115 (a first concurrent run showed 114/115 with table-race noise, clean on re-run).",
-    "role": "CTO"
-   },
-   "n": 21220,
-   "at": "2026-12-24T19:13:20Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:records",
@@ -4716,7 +4705,18 @@
    },
    "n": 21619,
    "at": "2026-12-25T01:35:39Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager, Build gate again, on claude/refusal-reasons-2397 at f8dff6545c4a39fe307e6263a379eebf0e29b20c (after move 21595). A review, not a --gate record.\n\nC5: NOT YET, on one line. My four rows are in, word for word, and they match the code. But the new test_env change makes an older row untrue. Plan line 89 says run_tests and test_env are \"unchanged for them, except that TV_REFUSALS is dropped\"; test_env now also drops every GIT_CONFIG_* variable for each of those callers. 0184 section 3's note has Build confirm the map, so the row must say so.\nReplace that row with: \"run_tests and test_env: send.py's guard and its chain test (pipeline_check), support_verify.py, beforeafter.yml and the rerun command. Changed for all of them: TV_REFUSALS is dropped, and so is every GIT_CONFIG_* variable. No workflow in .github sets one, so only a session's runs change. The GIT_CONFIG_* part is the second half of #2402 (move 21484).\"\nOnce that text is in, C5 is CONFIRMED with no further review by me, if nothing else changes.\n\nTHE OTHER CHANGES, against the map\n- test_env: the row above, and nothing more. No conflict with a decision: it drops more of the environment, never less. It was already ticketed: #2402 asks for this and suggests the same fix (\"drop GIT_CONFIG_COUNT and the values with the keys\"). So it isn't new work under R3, but #2402 must be told, or it is built twice. TO DO, the builder, once this merges: a record on #2402 that its git part is done by #2397, and that its first part (a plain unittest suite named by a Done when) and its unittest_runner_test are still open.\n- One keyed record after an unreadable zip or a failed look-up (move 21596): nothing more in the map. The marker, refusal_key, recorded() and the record keep their shape and their readers, which are listed; looked_up() and bare() are read only inside release_send.py and refusal_reasons.py. It fits 0184 section 5 (no dead ends). The public log gets the error's type only, never its words.\n- The count past eight held files: nothing more.\n- The suite in four parts: nothing more. It is the same file and command, and still prints one PASS line a clause, which support_verify.py reads. If a part dies, every clause fails.\n- The Editor's words and the playbook's \"can be\": no conflict.\n\nMy other conditions (A1-A8, F1-F6, G1, C1-C4, C6) stay CONFIRMED at this sha. C1's number is in the plan, and F4 now has its own test.\n\nSUGGESTION, not a condition: stale_base_test.py's comment (line 12) says run_tests keeps GIT_CONFIG_COUNT. After this merge it doesn't; #2402 can take that comment and its workaround out.\n\nRUN on a separate copy at this sha: refusal_reasons_test with GITHUB_ACTIONS=true and an app folder argument, 61 of 61 in 38 s, three PASS lines; release_send, gates, test_db_config, r12_sends, named_tests, send_runs_tests, stale_base, package_gate, no_dead_ends and checkout all pass. READ: the whole difference since 5bccc0be3 in tools/page-audit, the tests, the plan and the playbook.\nNOT CHECKED: release-send.yml on GitHub, the real chain test and a database, the private mirror. Whether 21596's and 21617's defects are closed is for the CTO and Release & QA.",
+    "role": "ADR manager"
+   },
+   "n": 21620,
+   "at": "2026-12-25T01:37:06Z"
   }
  ],
- "last_n": 21619
+ "last_n": 21620
 }
