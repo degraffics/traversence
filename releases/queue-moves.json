@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Built, plan r3 (Jason: the service's response triggers the action; A5 not taken). Zip support-build-retry-2523.zip sha256 5c2c74ad17478e2a0d840826abfd166001622eeb372023a848077e14e687850f: BatchRun, SupportRun, SupportQueue, ReleaseJob; record handoffs/2523-release/ on claude/2523-build. build_job_retry.php (with build_job_finish.php) 24/0, fails on live; 7 breaks caught; area tests unchanged. Waiting: Release & QA build gate (running), CTO Tier 4 (asked). Not handed over yet.",
-    "role": "Builder"
-   },
-   "n": 22439,
-   "at": "2026-12-25T14:44:53Z"
-  },
-  {
    "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
    "id": 2530,
    "record": {
@@ -4710,7 +4699,21 @@
    },
    "n": 22838,
    "at": "2026-12-25T23:54:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate (new session, not move 22813). Zip sha256 779cdad1\u2026 matches releases/handover on claude/sq-list-2526 (PR #2970). Laid over a fresh mirror at a3fcafc (Sync 2026-12-25 22:44 UTC): exit 0 on MariaDB, PHP 8.3 for support-list-status-test (45/45), list_status.php 46 PASS, page.php 37, ticket_tz 8/8, pause_allow 12/12, test_support_visibility 61/61; Chromium list_status.mjs 46/46 and page.mjs 32/32 at 1280 and 390 (no sideways scroll, cards 3px from the edges). support-list-status-test fails on the live code alone (exit 255), so it tests the change. Rebase: SupportQueue.php is adds only (0 lines removed: listByStatus, shortTitle, statusCounts, statusSplit, LIST_OPEN); support-console.php drops no function, only tv_admin_mod_support's old list body, replaced by tv_support_status_list as release.json says; listPage kept; nothing of #2529 removed. Code read: SQL is bound parameters; statuses from constants, ORDER from the SORTS whitelist, LIMIT/OFFSET and ids cast to int, hiddenSql as #2525; every printed value through tv_w_e; private rows show only number, status, owner and PRIVATE_LINE; localStorage folds filtered to /^[A-Z][a-z]+$/. No alert/confirm/prompt (R24). php -l clean; no readonly, enum, first-class callables or other post-8.0 syntax found (not run on PHP 8.0 itself). Not run: PHP 8.0, MySQL 5.7, live.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "779cdad117e0701b53cd00b66a7c64d84774bc51d4ebd19c0c0ce9b8cd18be9b"
+   },
+   "n": 22839,
+   "at": "2026-12-25T23:57:36Z"
   }
  ],
- "last_n": 22838
+ "last_n": 22839
 }
