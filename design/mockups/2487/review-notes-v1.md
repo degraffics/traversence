@@ -3,8 +3,9 @@
 **On hold (Jason, 2026-12-25, about 12:15 UTC, relayed by the session manager).** No redraw has started, and nothing here is a recorded review.
 These are working notes, gathered so the mockup is redrawn once. The formal reviews come after the redraw.
 
-Mockup v1 is recorded (move 22260). The ADR manager asked for changes (move 22267, `adr-review.md`). Six sets of notes are below, and none is a pass.
-The privacy notes went to the session manager by message. Release & QA's notes were not in when this was written.
+Mockup v1 is recorded (move 22260). The ADR manager asked for changes (move 22267, `adr-review.md`). Seven sets of notes are below, and none is a pass.
+The privacy notes went to the session manager by message. Release & QA's faults in `design_review_2487.py` and `check.mjs` are as reported:
+nothing is fixed yet, so a pass from either isn't proof until they are.
 
 ## What several roles found
 
@@ -204,3 +205,47 @@ I read the Escalate form as not drawn, so I haven't judged it. I left Jason's fl
 **Made worse:** only item 1.
 
 **Not tested:** a real phone keyboard, email or sign-in. I changed no repo files, recorded nothing and made no live requests.
+
+## release-qa-lead
+
+**#2487 v1, release-qa-lead: changes required (5 must, 4 should).**
+
+Now works: keyboard access, live waiting lines, filters kept on no match, and the four failure messages.
+
+**Mockup**
+1. **Must. `t5-fail-unknown`, 1280.** "Send my changes" stays live under "We can't tell if your answer arrived", so Jason can send twice. Remove it, as 390 does. After Look now, offer "It isn't there: send again".
+2. **Must. No state between press and result, both widths.** Draw the button off, reading "Sending…". After 20 seconds, go to `t5-fail-unknown`.
+3. **Must. Only Jason's answer has results and failures.** Run checks and Restart it do nothing in the mockup. Draw one shared pattern for every action:
+   - Done: "Checks run: go. 2 lines added below."
+   - Failed: "Not done. Nothing changed. Try again."
+   - Not known: "We can't tell if it was done. Look at What has happened first."
+4. **Must. No "changed while open" state.** Staff act on old facts, and the last save wins. Draw: "This ticket changed at 11:20 AM UTC. Show the changes". On Save: "Priority was changed to Urgent by the CEO. Keep theirs / Use mine".
+5. **Must. README gives no way to reach the rare states on a built page.** Add "How to reach it" and "Words to find" for the failures, `list-fail`, `list-empty`, `list-paused` and `t6-stopped`. Otherwise a release can't be checked against them.
+6. **Should. Failure after Approve isn't drawn.** All four failures show "Change something". For Approve, say "Your choice is kept", not "Your words are kept".
+7. **Should. `list-empty`.** "Every request has been resolved" is false for a new queue. Say "No open tickets. A new one shows here by itself."
+8. **Should. `t4-late`.** "Was due back 6:50 AM" sits beside "6 days late": two clocks. Say "4 hours over" there, and "Ticket 6 days late" separately.
+9. **Should. An empty Late view isn't drawn.** Say "Nothing is late."
+
+**`design_review_2487.py`**
+`--self` passes. Without it, it exits 1 with "no mockup is recorded", correctly. I fed it bad records, and it wrongly passed:
+- "changes" from a role that isn't named
+- an approval from any session, not only the Project Manager
+- a named role dropped by `unname`, with no reason checked
+- "TBD" as a fault's reason
+- `a-13905.png` as the 390 file; one state is enough
+
+From reading only:
+- Files are checked for existence, not content, so a redraw after approval still passes. Record each file's hash.
+- Moves aged out of the queue file are trusted from `records.json` unchecked.
+- Only F1 to F8 are checked, not audit A1 to C7, P1 and P2.
+
+**`check.mjs`**
+All 43 states pass. But on a scratch copy with two states deleted and the working Send, Try again and Restart buttons made dead, it still said "All pass".
+- It reads its state list from the page. Compare it with the README's table and `shots/`.
+- It doesn't press Send, Try again or Restart, or test Esc, though the README claims C5.
+- It tests only the first greyed button per state.
+- It never compares `shots/` with the page.
+- Its fault-injection run isn't saved as a repeatable test.
+- README says 1842 folds; it now counts 1888, so that output is out of date.
+
+I changed no repository files and recorded nothing.
