@@ -242,10 +242,12 @@ _code('team-ticket', PM, "check that the ticket's brief is on the build list and
 
 _NO_BLOCK = 'If it prints no BLOCK: the builder says so on this ticket, and the Project Manager has this release wait on the ticket below.'
 _TOOL_TICKET = {'new-ticket': 'A ticket was opened to fix the release tool: "{ticket_title}". Its number shows in the Work queue shortly.',
-                'no-ticket': 'No ticket could be opened to fix the release tool. The Project Manager opens one: "{ticket_title}".',
+                'no-ticket': ('The ticket to fix the release tool couldn\'t be opened. Whatever the command prints, the Project Manager opens it: '
+                              '"{ticket_title}".'),
                'open-ticket': 'A ticket to fix the release tool is already open: #{ticket_no} "{ticket_title}".'}
 for _k, _t in _TOOL_TICKET.items():
     _code('unclassified/' + _k, BUILDER, 'run the command below and correct each BLOCK it prints',
           ['If it prints a BLOCK and the zip changes: ' + PUSH_NEW, "If it prints a BLOCK and the zip doesn't change: " + RETRY,
            _NO_BLOCK + ' Once that ticket is done, ' + RETRY, _t], [_NO_BLOCK, _t],
-          later=[(PM, "the builder's ticket record"), (BUILDER, 'the record that closes that ticket')])
+          later=[(PM, "this record to open that ticket, and from the builder's ticket record to have this release wait on it" if _k == 'no-ticket' else "the builder's ticket record"),
+                 (BUILDER, 'the record that closes that ticket')])

@@ -385,7 +385,8 @@ class Unclassified(Case):
         finally:
             rs.subprocess.run = real
         self.assertEqual(r, {'code': 'unclassified/no-ticket', 'ticket_title': 'A refusal in zipcheck.py has no reason code'})
-        self.assertIn('No ticket could be opened', rr.render([r], REL))
+        self.assertIn("couldn't be opened. Whatever the command prints, the Project Manager opens it", rr.render([r], REL))
+        self.assertIn("Time allowed for the Project Manager, counted from this record to open that ticket, and from the builder's ticket record to have", rr.render([r], REL))
 
     def test_a_zip_check_that_crashes_names_the_zip_check(self):
         w = self.world({RUN: MINE_RUN})
@@ -461,6 +462,12 @@ class Words(Case):
                     self.assertFalse(re.search(r'\{\w+\}', t.replace('{intake}', '')), t)
                     self.assertIn('Time allowed', t)
             self.assertLess(len(rr.render([one(c) for c in rr.CODES], rel)), 3000)
+
+    def test_the_log_never_points_at_a_command_it_does_not_print(self):
+        for facts in ({}, EVERY):
+            for c in rr.CODES:
+                self.assertNotIn('command', '\n'.join(rr.log_lines([dict(facts, code=c)], REL)[1:-1]), c)
+        self.assertIn('  in-flight/unread: %s, held by not shown' % RUN, rr.log_lines([{'code': 'in-flight/unread', 'path': RUN}], REL))
 
     def test_a_very_long_release_name_never_cuts_the_key(self):
         for c in rr.CODES:
@@ -675,7 +682,8 @@ class Rerun(Case):
         for x in ('git', 'python3'):
             os.symlink(shutil.which(x), os.path.join(only, x))
         out, why = self.agree(w, only, 2)
-        self.assertIn('could not run here', out)
+        self.assertIn('  could not run here: ', out)
+        self.assertNotIn('it touches the pipeline', out)
         self.assertIn('could not run', why)
 
     def test_no_pipeline_file_means_the_check_never_ran_it(self):
@@ -718,7 +726,7 @@ class Rerun(Case):
     def test_the_chain_test_named_as_a_releases_own_test_gives_both_answers(self):
         w = self.chained('live-red', live='live-red', plan={'tests': [rr.CHAIN_TEST], 'done_when': [{'test': rr.CHAIN_TEST, 'what': 'x'}], 'no_tests_reason': None})
         rc, out = self.run_it(w, rr.CHAIN_TEST, PATH=self.bin(w, self.PHP))
-        self.assertIn('Chain check, with and without the zip: %s\n  passes' % rr.CHAIN_TEST, out)
+        self.assertIn('Chain check: %s\n  passes' % rr.CHAIN_TEST, out)
         self.assertIn("Named test, the zip's own check: %s\n  fails" % rr.CHAIN_TEST, out)   # that check has no run without the zip
         self.assertEqual(rc, 1)
 
@@ -730,6 +738,15 @@ class Rerun(Case):
         self.assertEqual(re.findall(r'^New failing check: FAIL  (.+?) — ', out, re.M), want)
         self.assertEqual(re.findall(r'^  New failing check: (.+)$', out.split('== Result')[1], re.M), want)
         self.assertEqual([x['check'] for x in self.reasons], want)   # the record's list is the marked list
+
+    def test_a_missing_module_is_said_of_this_machine(self):
+        w = self.world({RUN: MINE_RUN})
+        t = 'tools/x-tests/mod_test.py'
+        put(w.docs, {t: 'import not_here_2397\n'})
+        rc, out = self.run_it(w, t)
+        self.assertEqual(rc, 2, out)
+        self.assertEqual(out.count('could not run here: not_here_2397 is not installed on this machine'), 2, out)
+        self.assertNotIn('in the release check', out)
 
     def test_a_test_stopped_for_time_says_it_has_no_output(self):
         w = self.world({RUN: MINE_RUN})

@@ -33,6 +33,7 @@ TOOLS = ('send.py', 'zipcheck.py')
 MIRROR_DIRS = {'app/': 'sync-app/', 'website/': 'sync-storage/', 'trvgo/': 'sync-trvgo/'}
 
 BELOW, UNCHECKED, MARKED = 'not shown (the command below shows it)', "not shown (it couldn't be checked)", 'not shown (the command below marks it)'
+_HIDDEN = '|'.join(map(re.escape, (BELOW, UNCHECKED, MARKED)))   # the log prints no command, so it says only "not shown"
 NONE_NAMED = 'none named (the test stopped first)'
 
 # ------------------------------------------------------------------ the codes: headline, facts, the command that shows the rest
@@ -579,7 +580,7 @@ def log_lines(reasons, rel):
             if code == 'in-flight':
                 line = x.get('path') or 'file not shown'
             else:
-                line = _UNCLASSIFIED if code == 'unclassified' else r.one_line(code, x, 'not shown').replace(MARKED, 'not shown') or r.head(code)
+                line = _UNCLASSIFIED if code == 'unclassified' else re.sub(_HIDDEN, 'not shown', r.one_line(code, x, 'not shown')) or r.head(code)
             out.append('  %s: %s' % (code, line))
         if r.extra.get(code):
             out.append('  %s: and %d more like these' % (code, r.extra[code]))

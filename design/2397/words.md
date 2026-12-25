@@ -800,9 +800,10 @@ Codes marked "none" hold nothing back, so they carry no command.
 
 ### unclassified/no-ticket
 
-- **From:** any exit with no code, when opening its ticket failed (added at Build; for the content editor at the Build gate)
+- **From:** any exit with no code, when opening its ticket failed (added at Build; the content editor's words, move 21593)
 - As unclassified/new-ticket, with this last line in place of "A ticket was opened …":
-  - No ticket could be opened to fix the release tool. The Project Manager opens one: "{ticket_title}".
+  - The ticket to fix the release tool couldn't be opened. Whatever the command prints, the Project Manager opens it: "{ticket_title}".
+- Its first time line reads: `Time allowed for the Project Manager, counted from this record to open that ticket, and from the builder's ticket record to have this release wait on it: ` and the usual times.
 
 ### unclassified/open-ticket
 
@@ -832,8 +833,8 @@ Notes on the codes:
   - A name is printed as `[step] name`, and the test file holds the step and the name as two PHP strings, with `\'` for an apostrophe. Compare each part, with those escapes undone; the printed line as a whole is never in the file. All 172 checks in the file today pass this.
   - **The test stopped before it named any check:** there is one line, `New failing check: none named (the test stopped first)`, and these words change:
     - Next, the builder: `run the test (command below) and correct what stops it`
-    - the line `If the marked checks fail on live too …` is left out, and the lead sentence above the command ends `the way the release check does, with and without the zip:`
-    - after `[Closing Z]`: `If the test stops without the zip too: the builder says so on this ticket, and the session manager corrects the test. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.` With several reasons, only its first sentence, under the line about live.
+    - the line `The test can also print checks that fail on live without this zip. …` is left out, and the lead sentence above the command ends `the way the release check does, with and without the zip:`
+    - after `[Closing Z]`: `If the test stops without the zip too: the builder says so on this ticket, and the session manager corrects the test. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.` With several reasons, only its first sentence, under the facts.
     - time lines: the session manager, counted from the builder's ticket record; the builder, counted from the session manager's.
   - A blank line stands above `Then the builder pushes the new zip` when this is the only reason.
   - Today `send.py` stops at this test with no other reason, so the forms with other reasons are for a later change.
@@ -850,7 +851,7 @@ PR #{pr} ({stem}.zip) not sent (exit {rc}), {n} reason(s), {p} places
 Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=development#wq-{ticket}
 ```
 
-A fact the check can't confirm reads `not shown` and no more, since the log prints no command (added at Build; for the content editor at the Build gate).
+A fact the check can't confirm reads `not shown` and no more, since the log prints no command (added at Build; move 21593).
 
 `, {p} places` only when it is more than the reasons. The send job prints the same lines, before the holder is looked up on main.
 

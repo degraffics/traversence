@@ -598,6 +598,7 @@ RERUN_TEST = re.compile(r'tools/[\w-]+-tests/(?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:
 SAME_AS_MAIN = ('donewhen.py', 'layover.py', 'testdb.py')
 NEW_CHECK = 'New failing check: '   # the record's own words
 COULD_NOT = 'could not run here'
+NOT_THE_CAUSE = re.compile(r'^(?:could not run in the release check|it touches the pipeline and the end-to-end chain test could not run): ')   # the check's words, not a session's
 
 
 def rerun_refused(a, docs):
@@ -621,6 +622,11 @@ def rerun_refused(a, docs):
         return no_database(testdb.fill(os.environ, docs))
     except ValueError as e:
         return str(e)
+
+
+def not_run(why):
+    """Pure: why a test couldn't run, said of the machine the command ran on."""
+    return '%s: %s' % (COULD_NOT, NOT_THE_CAUSE.sub('', why).replace('is not installed where the check runs', 'is not installed on this machine'))
 
 
 def rerun(a, docs=DOCS):
@@ -649,7 +655,7 @@ def rerun(a, docs=DOCS):
         chain = t == CHAIN_TEST
         if chain:
             r = chain_compare(a.zip, a.mirror, PIPELINE, os.path.join(docs, t), docs)
-            label = 'Chain check, with and without the zip: %s' % t
+            label = 'Chain check: %s' % t
             print('\n== ' + label)
             for line in r['out'].splitlines():
                 print((NEW_CHECK if line.startswith('FAIL  [') and failed_checks(line)[0] in r['new'] else '') + line)
@@ -658,7 +664,7 @@ def rerun(a, docs=DOCS):
                 last.append('  not run: the zip touches no pipeline file, so the release check does not run this test for it')
                 results.append(None if not named_too(t) else True)
             elif r['ok'] is None:
-                last.append('  %s: %s' % (COULD_NOT, r['why']))
+                last.append('  ' + not_run(r['why']))
                 results.append(None)
             elif r['ok']:
                 last.append('  passes' if r['without'] is None else '  passes: every check that fails here fails on live without the zip too')
@@ -673,8 +679,8 @@ def rerun(a, docs=DOCS):
             r = run_tests([{'test': t, 'what': ''}], a.mirror, a.zip, docs=docs, strict_lay=strict)[0]
             label = "Named test, the zip's own check: %s" % t
             print('\n== ' + label)
-            print(r.get('output') or '(no output: %s)' % r['why'])
-            says = 'passes' if r['ok'] else COULD_NOT + ': ' + r['why'] if r['ok'] is None else 'fails: ' + r['why']
+            print(r.get('output') or '(no output: %s)' % (not_run(r['why']) if r['ok'] is None else r['why']))
+            says = 'passes' if r['ok'] else not_run(r['why']) if r['ok'] is None else 'fails: ' + r['why']
             last += [label, '  ' + says + ('. The check keeps no output of a test it stops, so there is none here' if r['ok'] is False and r['why'].startswith('timed out') else '')]
             results.append(r['ok'])
     print('\n== Result\n' + '\n'.join(last))
