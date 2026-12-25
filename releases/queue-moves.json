@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO), PR #2911 at f8bf6972628987357717874883d1b065c9e99eeb: No-go, one must-fix.\nMUST-FIX 1 (condition 2 of 21877, 21882; 0184's 'retries once at most'): a spent retry does not wait for a push. release_send.py cmd_next (line 489) asks retried() only for heads still in the 6-hour queue file; once the second refusal is trimmed, recorded() is false, the head counts as fresh and the same zip is sent again with no push, every 6 hours. Reproduced in a scratch copy: retry spent, file trimmed, history intact, retried() True, and cmd_next still wrote handover.env. The record says so too (line 855: 'this head is tried again after 6 hours'). Fix: a head whose own passing refusal came after this zip's retry waits for a push, read from moves_history, and its Next says only a push; a new head still goes. Add that test (the present trim test trims only the retry, not the refusal). The 6-hour rule for other refusals (handoffs/2383-build.md:44-45) is as it was and not in this ticket.\nSHOULD-FIX 2: land.py:421 gives a merge refused as 'Base branch was modified' the stale-head line, 'GitHub still doesn't show the verified head', though GitHub shows that head by then. Reproduced. Say that GitHub kept refusing the merge at that sha.\nSHOULD-FIX 3 (older): land.py:445's main-moving line ends with an empty reason, because why is overwritten by the rebuild's ''. Keep the merge's answer.\nMet: conditions 1, 3, 4 and 5. In land(), with expect, the merge asks only for expect: the verified sha, or this run's own leased rebuild of it. Retry recorded before it is sent; no record, no retry. Time: run 51739584130's land job took 1 min 42 s; this adds at most about 2 min of waiting plus one last read (up to 40 s), inside 15 min by reading, not by a live run. Tests rerun: test_land 36 and release_send_test 40 pass. The real GitHub lag is not tested. Size is in proportion.",
-    "role": "cto"
-   },
-   "n": 21900,
-   "at": "2026-12-25T07:11:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "new": {
     "gauge": "area:support",
@@ -4597,7 +4586,18 @@
    },
    "n": 22299,
    "at": "2026-12-25T13:18:57Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "outcome",
+    "body": "Creating a ticket (move 22289) is being drawn as the mockup's next version: the list's button, the form, sending, failed and unknown results, and the new ticket with its first tasks. check.mjs has five new paths for it, on this session's branch, not in main yet. On the version in main (PR #2933, move 22288), seven of eight roles found no Must left; Release & QA is still checking. The next version asks all eight again. Waiting for the CTO's ruling on move 22296.",
+    "role": "Design review lead"
+   },
+   "n": 22300,
+   "at": "2026-12-25T13:19:04Z"
   }
  ],
- "last_n": 22299
+ "last_n": 22300
 }
