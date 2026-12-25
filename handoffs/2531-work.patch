@@ -1,4 +1,4 @@
-From 1d76fa2b170d29df965c8a175388982bae27f2e2 Mon Sep 17 00:00:00 2001
+From bc4f4ec1fc6e5386648624140969b442c545a456 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 15:06:23 +0000
 Subject: [PATCH 1/3] r7 work (local only)
@@ -113,10 +113,10 @@ index 1bb3633..36b0030 100644
  /** #2445: what Jason is asked on this ticket, for the page: ['asks' => SupportRun::founderAsks, 'jason' => his own login, 'wait' => founderWait while Pending for him, 'turn', 'link', 'answered' => he has recorded a ruling, 'open']; null when he was never asked. */
  function tv_support_founder(PDO $pdo, array $t): ?array
 diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
-index c1fa281..9141444 100644
+index 735cd03..14c1d3c 100644
 --- a/sync-app/lib/SupportQueue.php
 +++ b/sync-app/lib/SupportQueue.php
-@@ -1161,6 +1161,53 @@ SQL;
+@@ -1197,6 +1197,53 @@ SQL;
          return '';
      }
  
@@ -194,10 +194,10 @@ index 0000000..b71ec2e
 +
 +What you write is kept as a draft on your device, under your login, one for each ticket and box. Nobody else signed in on that device sees it, and after you sign out it shows again only when you sign back in. A reply, and a note on a member's ticket, are kept only until you close the tab. Other notes are kept for 7 days. A draft is gone once it is sent or kept, when you press Throw it away, or when the ticket closes. A box closed with Esc or Cancel keeps its words and shows them when you open it again. Drafts never go in the page's address or a log, and never hold a password, a one-time code or payment details. Staff only: this is the team's page.
 diff --git a/sync-storage/api/support.php b/sync-storage/api/support.php
-index e422184..08e7af2 100644
+index 5a3828a..e71006b 100644
 --- a/sync-storage/api/support.php
 +++ b/sync-storage/api/support.php
-@@ -118,11 +118,15 @@ try {
+@@ -124,11 +124,15 @@ try {
          case 'mark_done':
              Response::success(['message' => SupportQueue::markDone($pdo, $id, $who, $tz)]);
          case 'reply':   // Respond (0184 §5): checked, sent through Notify, delivered only when Pulse has it and the email went; a bounce escalates
@@ -290,7 +290,7 @@ index 0000000..aa2d2d3
 2.43.0
 
 
-From a95e8728fd83283ecf0f90ca7fca83ee581ea18b Mon Sep 17 00:00:00 2001
+From c67eb1d66aedc7a03a0be88533a0a8ec56d843db Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 15:08:29 +0000
 Subject: [PATCH 2/3] r7: FAQ 0135; 0020 gets #2528's line
@@ -320,7 +320,7 @@ rename to sync-app/ui/faq/180-work-queue/0135-support-replies-and-drafts.md
 2.43.0
 
 
-From d9935a45f7088e4f0e24c2503e9dbff736871650 Mon Sep 17 00:00:00 2001
+From 2bfb66da7a92d07986d9905927a3fc5c696a7dde Mon Sep 17 00:00:00 2001
 From: b <x@x>
 Date: Fri, 25 Dec 2026 22:00:33 +0000
 Subject: [PATCH 3/3] r7: build gate conditions
