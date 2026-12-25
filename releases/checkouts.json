@@ -877,6 +877,110 @@
    "expires": "2026-12-25T19:10:01Z",
    "release": "support-site-share-2534",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "PRIVATE_CATEGORIES",
+    "carryRestricted",
+    "merge",
+    "outWords",
+    "privateTest",
+    "publishPrivate",
+    "roundAlarm"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "merge": [
+     "website/api/support.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "PRIVATE_VERIFY",
+    "alarm",
+    "alertMove",
+    "onSessionNew",
+    "packetFor",
+    "verifyWhy"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "packetFor": [
+     "website/api/support-packet.php"
+    ],
+    "verifyWhy": [
+     "app/admin/support-ticket-console.php",
+     "app/lib/SupportQueue.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/DocsRepo.php",
+   "functions": [
+    "saveSupportPrivate"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {}
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "merge",
+    "move"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "merge": [
+     "app/lib/DataCleanup.php",
+     "app/lib/ListingBulk.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/SuggestionActions.php",
+     "website/api/founder-pull.php"
+    ],
+    "move": [
+     "app/admin/DataMove.php",
+     "app/admin/Workflow.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DesignGate.php",
+     "app/lib/ExpectedTime.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/ItManager.php",
+     "app/lib/Mailboxes.php",
+     "app/lib/Pulse.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/QueueReview.php",
+     "app/lib/QueueTruth.php",
+     "app/lib/Releases.php",
+     "app/lib/Rescues.php",
+     "app/lib/SupportRun.php",
+     "app/lib/Uploads.php",
+     "app/lib/crawler/IntakeClusters.php"
+    ]
+   }
   }
  ],
  "lapsed": [
