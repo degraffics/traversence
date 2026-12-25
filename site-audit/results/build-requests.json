@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:58:22.589Z",
+ "at": "2026-12-25T07:04:56.954Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -15044,8 +15044,8 @@
    "ticket": "work",
    "stage": "planning",
    "tier": 2,
-   "build_brief": "",
-   "done_when": "When a ticket's only open item is a Decision Brief to the Founder, code sets it Pending (waiting on the Founder, naming the brief), the turn passes to the next ticket, and his answer resumes it into the order; a test runs it; ticket 5 shows it on live",
+   "build_brief": "handoffs/2445-plan.md: a fifth Pending sub-class, Founder ruling, set and ended by code when a brief to the Founder is the ticket's only open item; #2426 passes the turn",
+   "done_when": "/admin/dashboard/support/5 shows 'Pending · Founder ruling'; /admin/dashboard/support/5 shows 'Its turn is over (Pending: Founder ruling'; tools/support-step5-tests/founder_wait.php passes",
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "returned": "",
    "help": [],
@@ -15055,10 +15055,18 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2445 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
-   "shown_stage": "Planning",
+   "shown_stage": "Planning · design",
    "status": "In progress",
    "late": false
   },
@@ -15151,7 +15159,7 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "A head moved only by the system's own land step (its known author and files: deliveries/, releases/inbox/) is re-checked and merged by release-send without a new push; or land runs only after release-send's merge; a test replays the #2899 sequence and it merges; #2899 merges",
-   "session": "",
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -15164,7 +15172,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -15184,6 +15192,39 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "live-read.yml takes a caller id input and puts it in the run name; the documented read-and-delete steps match runs by that id; a test or the workflow refuses a delete without it",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2450,
+   "at_utc": "2026-12-25T07:04:10Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "land.py's land_branch (land.py:502-507) reads the branch head from GitHub's API right after its own push, so the same API lag that deadlocked #2899 (#2448) can strike it",
+   "what": "land.py's land_branch (land.py:502-507) reads the branch head from GitHub's API right after its own push, so the same API lag that deadlocked #2899 (#2448) can strike it",
+   "was": "task",
+   "why": "Found by #2448's builder; left out of #2448 to keep it small.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 07:04 UTC · Create new ticket, draft #80",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "land_branch checks its own push against git's branch tip, not the API's lagging head; a test replays the lag and it proceeds",
    "session": "",
    "returned": "",
    "help": [],
@@ -15772,13 +15813,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14769,
+   "agent": 14770,
    "escalation": 144,
-   "substitution": 1179,
-   "person": 3985,
+   "substitution": 1187,
+   "person": 3987,
    "governance": 125
   },
-  "agent_share": 0.918,
+  "agent_share": 0.917,
   "days": [
    {
     "day": "2026-12-12",
@@ -15886,17 +15927,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 91,
+    "agent": 92,
     "escalation": 0,
-    "substitution": 135,
-    "person": 74,
+    "substitution": 143,
+    "person": 76,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 175,
+    "agent": 176,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15994,8 +16035,8 @@
     "role": "Project Manager",
     "agent": 10490,
     "escalation": 121,
-    "substitution": 827,
-    "person": 1407,
+    "substitution": 835,
+    "person": 1409,
     "governance": 57
    },
    {
@@ -17179,7 +17220,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 47,
+    "agent": 48,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17235,8 +17276,8 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 88,
-    "person": 61,
+    "substitution": 96,
+    "person": 63,
     "governance": 0
    },
    {
@@ -17259,6 +17300,62 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:04:35Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:04:05Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:04:02Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:03:24Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T07:02:45Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:02:02Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T07:01:22Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T07:00:44Z",
+    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2415,
     "at_utc": "2026-12-25T06:57:06Z",
@@ -17377,68 +17474,12 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T06:24:02Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:23:18Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "release",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:08:22Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "files",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:08:20Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:07:37Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T05:59:20Z",
-    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T05:56:05Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "files",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T05:56:03Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 252,
+  "planning": 253,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,

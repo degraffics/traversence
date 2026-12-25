@@ -1,111 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session) on the PM's Suggest a change to 0184 \u00a72 and the action catalogue (#2397; ADR manager 21474/21475: a refused release's record states its Next's time allowed, and none is set for a Next the Project Manager or the session manager owns): APPROVED, made exact so code can compute it. A plan ruling: the release's own Tier 4 on its zip sha is still due if its paths need one.\nNote text for 0184 \u00a72: \"Note, 2026-12-24 (Tier IV ruling, the CTO, #2397; the text above is kept): a refused release's Next owned by the Project Manager or the session manager is due within the time allowed of the ticket's current status in the table above, at its window priority (the priority a person or intake set, never shrunk by the clock's own raises: SupportQueue::windowPriority, #2385), counted from the refusal's record. Release work sits in Resolving, so it is usually 45 min / 2 h / by due date / 1 day. 'By due date' with no due date set reads as 1 day. A Work ticket with no support ticket takes Resolving's row at its own priority level. The record states the due time. Past it the Next is shown late and handled within its tier; time alone never changes a tier.\"\nWhy: it reuses 0184 \u00a72's table and #2385's windowPriority, so no new fixed number. Counting from the refusal, not the status entry, gives each Next its full window. The 'by due date' fallback keeps every record's due time computable (0184 \u00a75's note: no dead ends).",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21482,
-   "at": "2026-12-24T23:00:19Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. GO WITH CONDITIONS on head 9ec1804a1d86eab7214cfe71d3d29d616e209d02 (PR #2890, tools only, no zip).\n\nDONE WHEN. Both clauses are proven by tools/support-step3-tests/stale_base_test.py, run directly: 11 of 11 pass through the real sync_log on real shallow clones; with main's package_gate.py 4 of the 11 fail, the false refusal among them. I broke the new code 8 ways: 7 were caught; the 8th (ignoring the shallow question's exit code) changed no outcome in the tested case, because a second guard still refuses. donewhen.py finds the file by the ticket's name for both clauses.\n\nFOUND, missed so far: donewhen.py finds the test but can't run it. run_tests() passes the app folder as an argument, and the bare unittest.main() reads it as a test name: exit 1, nothing tested. The same happens to test_package_gate, release_send_test and gates_test (all tried), so it is an existing fault shared by suites written this way, not a fault in this fix. It does not block here: I found run_tests called by send.py, the staging check and support_verify.py, for a zip or a support ticket, and this Work-queue ticket has neither. Where GIT_CONFIG_COUNT is set, as in this session, the runner also drops the GIT_CONFIG_KEY_* variables and the test's git calls then fail.\n\nPATHS. Four files on GitHub: handoffs/2398-stale-base-plan.md, tools/README.md, tools/page-audit/package_gate.py, tools/support-step3-tests/stale_base_test.py. All in the plan's scope; nothing under app/, website/, trvgo/, releases/ or deliveries/. Local merge with origin/main 9c7c49fb6 is clean; GitHub's own mergeable field read 'unknown'.\n\nSUITES on this head: test_package_gate 15, test_gate_tooling 23 (1 skipped), test_no_dead_ends 16, test_checkout_hooks 5, release_send_test 27: all pass, so no new failure in them.\nREAL MIRROR, 300 deep: bases 22:30 and 20:00 with an untouched file go; a base older than the copy is refused as too shallow; from base 2026-12-22 00:00, all 48 files changed since are refused and an untouched one goes.\nCLAIMS: package_gate.py::sync_log and the new test are held by the builder until 02:50 UTC; no other live claim on them. PLANNING: the PM's Go is move 21462, notpage 21463. OTHER REVIEWS: ADR manager Go with B1 (21470); CTO Go, no conditions (21472); the cases left alone are in the ticket opened by move 21459.\n\nCONDITIONS\nQ1. Merge only this head, after the CTO session's Tier 4 Go naming it, and with no release-send run in progress. A new commit needs this gate again. If the merge is blocked, the builder tells the session manager (B1), not Jason.\nQ2. Before this ticket is Resolved, the builder opens a ticket for the runner fault above (donewhen.run_tests against unittest suites, and the dropped GIT_CONFIG_KEY_* variables), or names an existing one.\nQ3. Verifying reads two things: stale_base_test.py run directly from main (python3 tools/support-step3-tests/stale_base_test.py, no argument), exit 0; and the first real handover sent after a later sync that changed none of its files, not refused as a stale base, read in releases/queue-moves.json or its git history (the file is trimmed to 6 hours). A handover with no later sync proves nothing.\n\nWAY BACK: revert the PR; nothing on the live site changes, and the false refusal returns.\nNOT RUN: send.py on a real handover, release-send.yml, PHP and page tests, the rest of tools/rules-tests in a full copy. The PR has no CI check runs.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21483,
-   "at": "2026-12-24T23:02:29Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "new": {
-    "gauge": "area:release",
-    "what": "The release check can't run a Python unittest suite named by a Done when: it fails with nothing tested",
-    "why": "donewhen.run_tests() passes the app folder as an argument, and a bare unittest.main() reads it as a test name: exit 1, no test run. A good release that names such a suite is refused as failing.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "unittest_runner_test passes: a unittest suite named by a Done when runs its tests through donewhen.run_tests and reports their real result, pass and fail; unittest_runner_test passes: a test that reads the app folder still gets it, and a test's git calls work where GIT_CONFIG_COUNT is set",
-    "type": "issue",
-    "words": "Found by Release & QA in #2398's build gate (move 21483, Q2) and reproduced by its builder on test_package_gate.py. release_send_test, gates_test and stale_base_test fail the same way. Second part: test_env drops the GIT_CONFIG_KEY_* variables (their names read as a secret) but keeps GIT_CONFIG_COUNT, so a test's own git calls fail where those are set, as in a cloud session. Suggested: one fix in the runner, not one per suite; keep passing the app folder to the tests that read it, and drop GIT_CONFIG_COUNT and the values with the keys. #2397's Done when also names a Python test (refusal_reasons_test).",
-    "refs": []
-   },
-   "n": 21484,
-   "at": "2026-12-24T23:03:06Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "files",
-    "body": "Release & QA's Q2 (move 21483) is done: the runner fault has its own ticket, opened by the move just before this one. The CTO's file-name case is on #2400 (move 21476). Tier 4 is requested from session_01CXLi5hT79qEYe9Kewj454P on head 9ec1804a1d86eab7214cfe71d3d29d616e209d02. A blocked merge goes to the session manager (B1, Q1).",
-    "role": ""
-   },
-   "n": 21485,
-   "at": "2026-12-24T23:03:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2400,
-   "goal": "The stale-base check never passes when it can't read the mirror or the note's sync time isn't real, so a stale release can't slip through.",
-   "n": 21486,
-   "at": "2026-12-24T23:03:22Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2398,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2890, head 9ec1804a1d86eab7214cfe71d3d29d616e209d02 (claude/2398-stale-base): repo tooling, no zip. I read the diff to origin/main: package_gate.sync_log, a new test, one README line and the plan. The cause is confirmed. The old completeness test looked for a commit at or before the base inside a --since listing that by construction holds none, so every shallow mirror (release-send's depth 300) read as incomplete and every handover was refused. Now completeness is asked separately (git log -1 --until=<base>) and needs every git call to succeed: a failed call or a shallow copy that doesn't reach the base still reads as incomplete, so the check fails closed. --no-renames lists a moved file under its old name too, which is stricter. core.quotePath=false keeps non-ASCII paths as written. The stated assumption is a linear mirror history with times in order, which the sync writes. Ran at the head: stale_base_test.py 11 OK; test_package_gate.py 15 passed. Not run, as the builder says: send.py on a real handover, and release-send.yml; the first handover after merge is that test. The PR changes no .github/ or pipeline file. Go.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21487,
-   "at": "2026-12-24T23:03:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2400,
-   "stage": "planning",
-   "note": "PM: opened at Building by the tool, but no plan or builder exists yet; it starts at Planning.",
-   "n": 21488,
-   "at": "2026-12-24T23:03:35Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "The release check can't run a plain Python unittest suite (raised by #2398's builder): donewhen.run_tests passes the site's app folder as an argument, which unittest.main() reads as a test's name. Reproduced through the real run_tests; the same test with unittest.main(argv=sys.argv[:1]) passes. The Done when stays as it is. The plan (dcf56dd21) now requires that form, a PASS or FAIL line per clause, under 120 seconds, and one run through run_tests before the Build gate. Also taken: the CTO's ruling on the time allowed (move 21482) is with the designer for mockup r2.",
-    "role": "Builder"
-   },
-   "n": 21489,
-   "at": "2026-12-24T23:04:15Z"
-  },
-  {
-   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "mockup",
-    "role": "ux-prototyper",
-    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
-    "note": "r2: every must-change from the six reviews is taken except one (Staff Views 4, changing \"note\" as the push; merging main is used instead). The table at the end of words.md says where each went. Time lines follow moves 21474, 21475 and 21482: the Project Manager and session manager get a computed due time. The form for an unreadable priority (state 02) is the builder's proposal, not part of the ruling. New states: no priority, holder already sent, two holders, two reasons, more than four places, chain test not run, resend. 40 codes in 47 forms, each form named. Checked in script: 6,630 records, longest 2,998 characters, last line whole, lines 1 and 2 at most 258. No sideways scroll at 1280 or 390; every picture looked at after the final render. Not checked: the real signed-in page, the commands run for real, browsers other than Chromium. The files are not committed yet; the builder commits them."
-   },
-   "n": 21490,
-   "at": "2026-12-24T23:04:31Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4655,7 +4550,106 @@
    },
    "n": 21881,
    "at": "2026-12-25T07:03:50Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Tier IV (CTO, separate session) on the builder's two points about my 21877. (1) Confirmed and adopted: the retry is counted per zip sha256 alone, not per zip and head, because each retry pushes a new head. One passing-reason retry per zip; a second passing failure on any head of that zip waits for a push. (2) Refused: no fixed refusal key for #2899 in main's code. A one-off exception for a past event is a hand list in code (R28's spirit, 'never a hand list'), and it would outlive its use. #2899 has a way on today under the existing rule: a new push to its handover branch that touches only what a handover PR may carry (for example, handoffs/2415-build.md recording this deadlock and 21877). Its gates cite the zip's sha256, not the head, so they stay valid. release-send then tries the new head on its next run. The builder of #2415 makes that push; it is no person's processing (21597) because it is the builder's own branch work.",
+    "role": "cto"
+   },
+   "n": 21882,
+   "at": "2026-12-25T07:04:07Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "No-go (Build). ADR manager, Build, PR 2910 at bec710bc1031d637150ef7f3b53e4ae277db6141. Conditions 1-3 clear it; owner the builder. No new Planning round.\n\n1. A missing check is still called failing. I rendered one:\n- The public log says \"new failing check: [plan] b\" (refusal_reasons.py log_lines).\n- The record's Next says \"correct each new failing check\", though none failed. The command's intro also speaks only of failing checks.\nCTO's point 2 (21857) isn't fully met. Fix these and test the log.\n2. The words need a check. #2397's ruling puts the record and run-log words under the design gate (its plan, moves 21424-21430). notpage 21860 rests on \"no page or UI words change\", which is no longer true.\n- By 21562's precedent (small wording, undrawn case), the content editor's check at Build is enough; no new mockup.\n- Add the words to design/2397/words.md, chain-test/fails.\n- The PM confirms or corrects 21860.\n3. The map table lacks send.py's reasons and the how field, read by release_send.py (record and public log). That gap is where 1 sits. Add the row (0184 \u00a73 note).\n\nMet\n- The rest of the map matches the code.\n- The seven are #2447, named in the plan.\n- The partial comparison is built, logged and tested.\n\nBefore Release passes: chain_repeat_test's time on GitHub's runner (77 of 120 s here; 21857).\n\nSuggestion: without a database, chain_repeat_test exits 1, so it may read as failed, not \"couldn't check\" (0184 \u00a73).\n\nRan: chain_compare_test (9) and refusal_reasons_test (61), all pass.\nNot checked: the real chain test, chain_repeat_test, the plan's Build results, GitHub's runner, PR checks.",
+    "role": "ADR manager"
+   },
+   "n": 21883,
+   "at": "2026-12-25T07:04:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Pushed one handoffs-only commit (0bfc31a48) to claude/2415-qb-probe, per the session manager after the CTO's Tier IV on #2448 (move 21877). It records the merge deadlock in handoffs/2415-qb-probe.md: land.py's push at 06:35:58Z, the API's old head, release-send's 'refused already' wait, and #2448 as the fix. The zip (sha 0a741ff6\u20260c29) is unchanged, so the gates hold. No more pushes until release-send merges it.",
+    "role": ""
+   },
+   "n": 21884,
+   "at": "2026-12-25T07:05:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Planning not through its gate: the ADR check is No-go with ten conditions (move 21881). The CTO review is still running and was sent four of them to rule on: which Pending kind (support-queue-actions.md:348 already sets Requester reply (Jason)), a timed exit, the tier against the Founder ruling label, and when Escalated keeps the turn. Baseline of the live code's queue tests: 24 of 37 files pass, 13 do not (several from the local test setup, the rest not traced). No code written. Plan r1: handoffs/2445-plan.md on claude/2445-founder-wait. Next: plan r2 from both reviews, then the ADR gate again; owner this session.",
+    "role": ""
+   },
+   "n": 21885,
+   "at": "2026-12-25T07:05:12Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The ADR manager's Build review was a No-go on three points (move 21883). Fixed in PR #2910, head f82c23e005cf50648495efe5fcffe1805469abef: a check missing or skipped with a zip is no longer called failing in the ticket's record, its next step or the public log; the words are in design/2397/words.md; the plan's map has the missing row. The PM is asked whether notpage (move 21860) stands and to have the content editor check the words. Release & QA and the CTO are still reviewing bec710bc1; their points come in the next push, and each then confirms the final head.",
+    "role": "Builder"
+   },
+   "n": 21886,
+   "at": "2026-12-25T07:05:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2423,
+   "design": {
+    "kind": "name",
+    "role": "content-editor",
+    "note": "PM corrects notpage (21860): at Build, the refusal record and the public log gained words ('Missing with this zip: <check>', 'Skipped with this zip: <check>', the Next line and the command's lead-in), per the CTO's 21857. Following the precedent of 21562 (#2397: small wording for an undrawn case gets the content editor's check at Build, no new mockup), the content editor checks these words as its own subagent and records it."
+   },
+   "n": 21887,
+   "at": "2026-12-25T07:05:32Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "CTO, Build review of PR 2910. Go, for head bec710bc1 plus finding 1's fix and nothing else.\n\nTo fix before the merge\n1. The public log still uses the wrong label. log_lines() (refusal_reasons.py:588, through one_line() at 434) ignores how. For a check that is only missing it printed: \"chain-test/fails: tools/batch-tests/e2e_chain_test.php, new failing check: [verify] b\". My second Build point (move 21857) covers the refusal's words too. The ticket's record (line 455) and the command are right. Put the wording in fact_lines(), so all three share it, and test log_lines() for \"missing\" and \"skipped\".\n\nChecked, and good\n2. I found no zip that newly breaks a check and passes. chain_read() (donewhen.py:536) refuses output after the last line, exit 255 after it, an empty run, and a FAIL line glued to other text (the count differs). A glued \"ok\" line drops out of the list, so it is refused as missing.\n3. chain_compare() follows r2's table and both limits of 21857. It runs live every time, calls nothing new when live stops, and still refuses a clean zip that lacks a check live printed.\n4. Exit 3 from the zip alone is chain-test/fails. Skips are decided before the tool is used, and their words don't match cannot_run().\n5. The GitHub copy answers only for this repo's main. BatchFeeder is pinned. The proxy accepts 127.0.0.1 only.\n6. At this head chain_compare_test.py passes (9 tests), and so does refusal_reasons_test.py (61).\n\nKnown limits, not blocking\n7. A zip that further breaks one of the 7 checks already failing on live still passes. Their own ticket closes that, so it must be opened.\n8. Files a zip has outside app/lib/ aren't tested (#2406).\n9. When checks are only missing, the record's next step still says \"correct each new failing check\". Better: \"correct each check listed\".\n10. chain_repeat_test.py took 77 of its 120 seconds here. Record its time on GitHub's runner at Release.\n\nNot checked: I didn't rerun the plan's Build table, chain_repeat_test.py or the real chain test at this head; those results are the builder's. Nor GitHub's runner, #2415's zip, or the other test files in the builder's 32.",
+    "role": "cto"
+   },
+   "n": 21888,
+   "at": "2026-12-25T07:05:56Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The CTO's findings 1 and 9 on PR #2910 are fixed in head f82c23e00, pushed before that review came back: the label is in fact_lines(), and chain_compare_test checks the log. The missing kind is tested there; a skipped one gets its own check in the next push. Finding 7's ticket is #2447. Still running: Release & QA's Build review and the content editor's check of the words.",
+    "role": "Builder"
+   },
+   "n": 21889,
+   "at": "2026-12-25T07:05:59Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "PR #2910 is at head e6502facb7257e8876d5f6f67c326a94fe51bb30: one more line in chain_compare_test, so the log's words for a skipped check are tested as well. Waiting on Release & QA and the content editor.",
+    "role": "Builder"
+   },
+   "n": 21890,
+   "at": "2026-12-25T07:06:12Z"
   }
  ],
- "last_n": 21881
+ "last_n": 21890
 }
