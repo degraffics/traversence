@@ -50,7 +50,8 @@ for (const w of [1280, 390]) {
   ok(`${w}: Esc closes it`, !(await p.locator('#st-reply').isVisible()));
   await openRespond(p); await p.locator('#st-reply [data-bx=close]', { hasText: 'Cancel' }).click(); await p.waitForTimeout(80);
   ok(`${w}: Cancel closes it`, !(await p.locator('#st-reply').isVisible()));
-  if (w === 390) { await openRespond(p); await p.mouse.click(190, 60); await p.waitForTimeout(100); ok('390: a click outside the sheet (on the backdrop) closes it', !(await p.locator('#st-reply').isVisible())); }
+  if (w === 390) { await openRespond(p); await p.mouse.click(190, 60); await p.waitForTimeout(100); ok('390: a click outside the sheet (on the backdrop) closes it', !(await p.locator('#st-reply').isVisible()));
+    ok('390: closed, focus goes back to the ⋯ menu it was opened from (its Reply button is folded away)', await p.evaluate(() => { const a = document.activeElement; return !!a && a.tagName === 'SUMMARY' && !!a.closest('#st-sbar') && a.getClientRects().length > 0; })); }
   else { await openRespond(p); await p.locator('.st-top').first().click({ position: { x: 3, y: 3 }, force: true }).catch(() => {}); await p.waitForTimeout(100); ok('1280: a click elsewhere on the page does not throw a draft away (it stays open in place)', await p.locator('#st-reply').isVisible()); }
   // held by the check: kept open with the words, Send off until they change
   if (!(await p.locator('#st-reply').isVisible())) await openRespond(p);
@@ -64,7 +65,7 @@ for (const w of [1280, 390]) {
   // not delivered
   await openRespond(p);
   await p.locator('#rpx-body').fill('BOUNCE'); await p.locator('#st-reply [data-bx=send]').click(); await p.waitForTimeout(200);
-  ok(`${w}: a reply that was not delivered says so and what happened, and the page reloads so the thread shows it`, (await note(p, 'Not delivered: No email address')) >= 1 && JSON.stringify(await p.evaluate(() => window.__reload)) === '[1200,1200]');
+  ok(`${w}: a reply that was not delivered says so and what happened, and the page reloads so the thread shows it`, (await note(p, 'Not delivered: No email address')) >= 1 && JSON.stringify(await p.evaluate(() => window.__reload)) === '[1200,2500]');
   ok(`${w}: no browser dialog was used`, p.__dlg() === 0);
   await p.close();
 

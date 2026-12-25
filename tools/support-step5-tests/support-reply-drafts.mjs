@@ -30,11 +30,12 @@ const base = 'http://127.0.0.1:' + srv.address().port;
 const stub = `window.__posts=[];window.fetch=function(u,o){var s=String(u);if(s.indexOf('/api/auth/session.php')>-1)return Promise.resolve({json:function(){return Promise.resolve({csrf_token:'t'})}});
  if(s.indexOf('/api/support.php')>-1){var b=JSON.parse(o.body);window.__posts.push(b);if(b.body==='DROP')return Promise.reject(new Error('offline'));var r;
   if(b.act==='reply'&&/@example\\.com/.test(b.body))r={ok:false,error:{code:'reply_held',message:'Not sent yet: it includes an email address. Remove it, then send.',held:'h'}};
+  else if(b.act==='reply'&&b.body==='BOUNCE')r={ok:true,message:'Not delivered: no email address on the account. Escalated.',delivered:false};
   else if(b.act==='reply')r={ok:true,message:'Delivered: In their Pulse; email accepted by the mail server.',delivered:true};
   else if(b.act==='note')r={ok:true,message:'The note is kept. Nothing was sent to anyone.'};
   else r={ok:true,message:'Recorded. The ticket is back in Resolving.'};
   return Promise.resolve({json:function(){return Promise.resolve(r)}});}
- return Promise.reject(new Error('no'));};window.__reload=0;var _st=window.setTimeout;window.setTimeout=function(f,t){if(t===1200){window.__reload++;return 0;}return _st.apply(window,arguments);};`;
+ return Promise.reject(new Error('no'));};window.__reload=[];var _st=window.setTimeout;window.setTimeout=function(f,t){if(t===1200||t===2500){window.__reload.push(t);return 0;}return _st.apply(window,arguments);};`;
 const HELD = 'Your new hours are saved. Or write to name@example.com.';
 const b = await chromium.launch();
 for (const w of [1280, 390]) {
@@ -78,6 +79,10 @@ for (const w of [1280, 390]) {
   const ps = await posts(p);
   ok(`${w}: the edited reply is sent once, with its own words`, ps.length === 2 && ps[1].act === 'reply' && ps[1].body.indexOf('@') < 0 && !('force' in ps[1]) && !('held' in ps[1]), ps);
   ok(`${w}: sent, the box closes, its answer is said, and the draft is gone`, !(await p.locator('#st-reply').isVisible()) && (await p.locator('.tv-note', { hasText: 'Delivered' }).count()) > 0 && Object.keys(await store(p, 'sessionStorage')).length === 0);
+
+  ok(`${w}: a delivered reply reloads after 1.2 s`, JSON.stringify(await p.evaluate(() => window.__reload)) === '[1200]', await p.evaluate(() => window.__reload));
+  p = await open('r7-member', p); await p.click('[data-bx-open=reply]'); await p.fill('#rpx-body', 'BOUNCE'); await p.click('#st-reply [data-bx=send]'); await p.waitForTimeout(200);
+  ok(`${w}: one not delivered says so in red and waits 2.5 s before the reload, so it can be read`, (await p.locator('.tv-note', { hasText: 'Not delivered' }).count()) > 0 && JSON.stringify(await p.evaluate(() => window.__reload)) === '[2500]', await p.evaluate(() => window.__reload));
 
   // ---- a cut-off answer keeps the words; Esc keeps a draft and says so; a new tab has none ----------------------------------------------------
   p = await open('r7-member', p);
@@ -144,6 +149,18 @@ for (const w of [1280, 390]) {
   ok(`${w}: one under 7 days stays`, (await o.inputValue('#rcx-body')) === 'Six days old.'); await o.close();
   o = await open('r7-closed');
   ok(`${w}: the ticket's page once Closed takes its drafts off the device`, Object.keys(await store(o, 'localStorage')).length === 0); await o.close();
+
+  // ---- fields that are never kept: a password, a one-time code, a card number, a hidden or data-no-draft field ------------------------------
+  o = await open('r7-staff');
+  await o.evaluate(() => { const bx = document.getElementById('st-record'), add = (h) => bx.insertAdjacentHTML('beforeend', h);
+    add('<input id="pw" type="password">'); add('<input id="otp" autocomplete="one-time-code">'); add('<input id="cc" autocomplete="cc-number">'); add('<input id="cardno" name="card_number">'); add('<input id="nd" data-no-draft>'); });
+  await o.evaluate(() => { const bx = document.getElementById('st-record'); window.__d = TvDraft.bind(bx, { login: 12, ticket: 'TRV-SECRET', box: 'record', tab: false }); });
+  await o.click('[data-bx-open=record]');
+  for (const id of ['pw', 'otp', 'cc', 'cardno', 'nd']) await o.evaluate((i) => { const f = document.getElementById(i); f.value = 'S3cret-' + i; f.dispatchEvent(new Event('input', { bubbles: true })); }, id);
+  await o.fill('#rcx-body', 'Words kept beside them.'); await o.waitForTimeout(350); await o.evaluate(() => window.__d.save());
+  const sv = JSON.stringify(await store(o, 'localStorage'));
+  ok(`${w}: a password, one-time code, card number, hidden or data-no-draft field is never kept; the words beside them are`, sv.indexOf('S3cret') < 0 && sv.indexOf('Words kept beside them.') > -1, sv);
+  await o.close();
 
   // ---- "They replied another way" on a ticket waiting for the member; the phone's backdrop ------------------------------------------------------
   p = await open('r7-waiting', p);
