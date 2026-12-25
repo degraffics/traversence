@@ -47,6 +47,14 @@
   {
    "kind": "table",
    "name": "site_release_settings"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:paused"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pauseSql"
   }
  ],
  "data": [
@@ -159,6 +167,46 @@
     "found": [
      "app/lib/SupportQueue.php onReleaseLive (reads tickets again at a release only; its per-ticket steps derive, nextVerify, unreadTasks are reused)",
      "app/lib/SupportRun.php sweep (starts ready tasks; reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:startTask",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onTask",
+     "GET_LOCK",
+     "already sent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php onTask (its body, now under a lock)",
+     "app/lib/ReleaseWatch.php:517 GET_LOCK (the same way of holding one process)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:startReady",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sweep",
+     "call_id = ''"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php sweep (its first part, taken out so one ticket's ready tasks can start alone)"
     ]
    }
   }

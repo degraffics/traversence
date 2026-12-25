@@ -1,4 +1,4 @@
-diff -ruN '--exclude=.DS_Store' site/app/admin/support-ticket-console.php new/app/admin/support-ticket-console.php
+diff -ruN site/app/admin/support-ticket-console.php new/app/admin/support-ticket-console.php
 --- site/app/admin/support-ticket-console.php	2026-12-25 03:12:12.989303695 +0000
 +++ new/app/admin/support-ticket-console.php	2026-12-25 03:29:33.968123833 +0000
 @@ -184,7 +184,7 @@
@@ -10,9 +10,9 @@ diff -ruN '--exclude=.DS_Store' site/app/admin/support-ticket-console.php new/ap
          $run = (string) $k['status'] === 'No-go' ? '<button class="st-b" type="button" data-st="trun" data-tid="' . (int) $k['id'] . '" title="Run this task again" style="padding:.1rem .6rem;min-height:26px">Run</button>' : '';
          $row .= '<tr class="trow"><td class="ck">' . ($isDone ? '<span aria-hidden="true">✓</span>' : '') . '</td><td><span class="tn"><span class="ts">' . $time((string) $k['at']) . '</span><span class="dash"> - </span>' . $e((string) $k['task']) . '</span></td>'
              . '<td class="ag">' . $e(trim((string) preg_replace('/:.*$/s', '', $line))) . $run . '</td><td class="stt"><span class="chip">' . $e((string) $k['status']) . '</span></td><td><button class="tg" type="button" data-st="tg" aria-expanded="false" aria-label="Task detail">' . $tgl . '</button></td></tr>'
-diff -ruN '--exclude=.DS_Store' site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
+diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
 --- site/app/lib/SupportQueue.php	2026-12-25 03:12:12.998343938 +0000
-+++ new/app/lib/SupportQueue.php	2026-12-25 03:29:33.967918005 +0000
++++ new/app/lib/SupportQueue.php	2026-12-25 03:41:55.880194165 +0000
 @@ -291,6 +291,44 @@
          'assigned' => 'assigned %d, id %d', 'status' => 'FIELD(status, \'Incoming\', \'Diagnosing\', \'Evaluating\', \'Resolving\', \'Escalated\', \'Pending\', \'Verifying\', \'Resolved\', \'Closed\') %d, id %d',
          'date' => 'at %d, id %d', 'due' => 'due_at %d, id %d'];
@@ -33,11 +33,11 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportQueue.php new/app/lib/Suppor
 +    private static bool $passing = false;
 +    /**
 +     * #2426: pass the queue's turn on if it has ended (SupportRun::advance) and start the ticket that got it: it is read again as a release's Live
-+     * event does (derive, its next Verify, its Unread items) and, with $sweep, its ready tasks are sent now (R38; the clock sweeps by itself). A
++     * event does (derive, its next Verify, its Unread items) and, with $start, its ready tasks are sent now (R38; the clock's own sweep does it there). A
 +     * ticket that finishes while it is being started passes the turn on in the same call, a few times at most; the clock takes the rest. Returns the
 +     * tickets that got the turn. Never throws: a failure is a recorded No-go and the clock tries again.
 +     */
-+    public static function passTurn(PDO $pdo, bool $sweep = true): array
++    public static function passTurn(PDO $pdo, bool $start = true): array
 +    {
 +        if (self::$passing) return [];
 +        self::$passing = true; $got = [];
@@ -48,7 +48,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportQueue.php new/app/lib/Suppor
 +                self::derive($pdo, $id, 'the system');
 +                SupportRun::nextVerify($pdo, $id, 'the system', $why);
 +                SupportRun::unreadTasks($pdo, $id, 'the system');
-+                if ($sweep) SupportRun::sweep($pdo);
++                if ($start) SupportRun::startReady($pdo, $id);   // its own only: the lost-call, retry and watchdog reads stay the clock's, one process
 +            }
 +        } catch (Throwable $x) { self::stopped($pdo, 'Passing the support queue\'s turn on stopped: ' . mb_substr($x->getMessage(), 0, 160), 'the clock tries again within 5 minutes'); }
 +        finally { self::$passing = false; }
@@ -148,9 +148,9 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportQueue.php new/app/lib/Suppor
                  $q = $pdo->prepare("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = ? AND status = 'Queued' AND call_id = '' AND next_step NOT LIKE 'waiting for %'"); $q->execute([(int) $t['id']]);
                  if ((int) $q->fetchColumn() > 0) return 'the support queue\'s pause holds its tasks';
              }
-diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportRun.php
+diff -ruN site/app/lib/SupportRun.php new/app/lib/SupportRun.php
 --- site/app/lib/SupportRun.php	2026-12-25 03:12:12.998384879 +0000
-+++ new/app/lib/SupportRun.php	2026-12-25 03:33:01.358769363 +0000
++++ new/app/lib/SupportRun.php	2026-12-25 03:41:55.879331888 +0000
 @@ -54,34 +54,142 @@
      /**
       * Jason, 2026-12-23 ~15:40 UTC: "We need all task activity to stop, so pause them." While app/data/support-paused.json is there no
@@ -302,16 +302,32 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          if ($d === null) return '';
          return $d['allow'] ? ' AND ' . $col . ' IN (' . implode(',', $d['allow']) . ')' : ' AND 1 = 0';
      }
-@@ -114,7 +222,7 @@
+@@ -111,10 +219,23 @@
+     /** The event: a task was created. Returns what happened in words. Never throws: a failure becomes a No-go (the stop rule: once more, then one question). */
+     public static function onTask(PDO $pdo, int $taskId, string $tz = ''): string
+     {
++        // #2426 (CTO, move 21738): one process at a time per task. A task being sent stays Queued until its run starts, so an event and the clock could
++        // both send it (a session, a Batch call or a paid build job). The lock ends with its connection; the other process leaves the task alone.
++        $lock = null;
++        try { $q = $pdo->prepare("SELECT GET_LOCK(CONCAT('tv-st-', LEFT(MD5(DATABASE()), 12), '-', ?), 0)"); $q->execute([$taskId]); $lock = (string) $q->fetchColumn(); } catch (Throwable $x) { /* no such lock here (a test's own database) */ }
++        if ($lock === '0') return 'another process is starting it';
++        try { return self::startTask($pdo, $taskId, $tz); }
++        finally { if ($lock === '1') { try { $pdo->prepare("SELECT RELEASE_LOCK(CONCAT('tv-st-', LEFT(MD5(DATABASE()), 12), '-', ?))")->execute([$taskId]); } catch (Throwable $x) { /* it ends with the connection */ } } }
++    }
++
++    /** onTask's work, under its lock: the task is read again here, so one that another process has just sent is left on its call. */
++    private static function startTask(PDO $pdo, int $taskId, string $tz): string
++    {
          $t = self::task($pdo, $taskId);
          if (!$t) return 'no such task';
          if ((string) $t['status'] !== 'Queued') return 'already ' . $t['status'];
 -        if (($pz = self::paused((int) $t['ticket_id'])) !== '') { $pdo->prepare("UPDATE support_tasks SET next_step = ? WHERE id = ? AND status = 'Queued'")->execute([mb_substr('Queued: the support queue is ' . $pz, 0, 400), $taskId]); return $pz; }
++        if ((string) ($t['call_id'] ?? '') !== '') return 'already sent (call ' . $t['call_id'] . ')';
 +        if (($pz = self::paused((int) $t['ticket_id'], $pdo)) !== '') { $pdo->prepare("UPDATE support_tasks SET next_step = ? WHERE id = ? AND status = 'Queued'")->execute([mb_substr('Queued: the support queue is ' . $pz, 0, 400), $taskId]); return $pz; }
          $ticket = SupportQueue::ticket($pdo, (int) $t['ticket_id']);
          if (!$ticket) return 'no ticket';
          try {
-@@ -339,7 +447,7 @@
+@@ -339,7 +460,7 @@
          if ($tries < self::RETRIES && (string) $ticket['status'] !== 'Closed') {
              $pdo->prepare("UPDATE support_tasks SET status = 'Queued', tries = tries + 1, call_id = '', next_step = ? WHERE id = ?")->execute([mb_substr('Queued: retry ' . ($tries + 1) . ' of ' . self::RETRIES . ' after ' . $line, 0, 400), (int) $t['id']]);
              SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'Retry ' . ($tries + 1) . ' of ' . self::RETRIES . ': task #' . (int) $t['id'] . ' runs once more (' . mb_substr($line, 0, 300) . ').', '', '', $tz);
@@ -320,7 +336,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
              return 'retried: ' . self::onTask($pdo, (int) $t['id'], $tz);
          }
          return 'stopped; ' . self::handOff($pdo, $t, $ticket, $why . ($next !== '' ? ' (suggested: ' . $next . ')' : ''), $tz);
-@@ -389,9 +497,9 @@
+@@ -389,11 +510,17 @@
      /** Catch-up: tasks still Queued and not sent (made before their runner existed, or a retry queued in a transaction) are run now. */
      public static function sweep(PDO $pdo, int $limit = 50): int
      {
@@ -328,11 +344,20 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
 +        $pz = self::pause($pdo); if ($pz !== null && !$pz['allow']) return 0;
          SupportQueue::ensure($pdo);
 -        $ids = $pdo->query("SELECT t.id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND k.status <> 'Closed' AND k.merged_into IS NULL" . self::pauseSql('k.id') . " ORDER BY t.id LIMIT " . (int) $limit)->fetchAll(PDO::FETCH_COLUMN);
-+        $ids = $pdo->query("SELECT t.id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND k.status <> 'Closed' AND k.merged_into IS NULL" . self::pauseSql('k.id', $pdo) . " ORDER BY t.id LIMIT " . (int) $limit)->fetchAll(PDO::FETCH_COLUMN);
++        return self::startReady($pdo, 0, $limit) + self::reclaim($pdo) + self::lostCalls($pdo) + self::watchdog($pdo);
++    }
++
++    /** Run the tasks that are Queued, not sent and not waiting for an event: every ticket's the pause allows, or one ticket's ($ticket: it has just got the turn, #2426). Returns how many. */
++    public static function startReady(PDO $pdo, int $ticket = 0, int $limit = 50): int
++    {
++        $ids = $pdo->query("SELECT t.id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND k.status <> 'Closed' AND k.merged_into IS NULL" . self::pauseSql('k.id', $pdo) . ($ticket > 0 ? ' AND k.id = ' . $ticket : '') . " ORDER BY t.id LIMIT " . (int) $limit)->fetchAll(PDO::FETCH_COLUMN);
          foreach ($ids as $id) self::onTask($pdo, (int) $id);
-         return count($ids) + self::reclaim($pdo) + self::lostCalls($pdo) + self::watchdog($pdo);
+-        return count($ids) + self::reclaim($pdo) + self::lostCalls($pdo) + self::watchdog($pdo);
++        return count($ids);
      }
-@@ -493,7 +601,7 @@
+ 
+     /**
+@@ -493,7 +620,7 @@
      public static function watchdog(PDO $pdo, int $limit = 30): int
      {
          $n = self::nextSteps($pdo, $limit); $day = gmdate('Y-m-d H:i:s', time() - self::WAIT_HOURS * 3600);
@@ -341,7 +366,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          foreach ($rows as $t) {
              $rs = self::resolvers($pdo, (int) $t['id']); $last = $rs ? end($rs) : null;   // a chain made before A2: its resolving task's answer runs it again
              if ($last && in_array((string) $last['status'], ['Queued', 'Running'], true)) continue;
-@@ -503,7 +611,7 @@
+@@ -503,7 +630,7 @@
              self::handOff($pdo, $t, $ticket, (string) $t['next_step'] ?: 'it stopped with no reason kept'); $n++;
          }
          // #2379: a task raised "no runner" because its workflow was off runs again once the workflow is active (no try spent)
@@ -350,7 +375,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          $w->execute(['%' . self::RUNNER_WAIT . self::TASK_RUNNER . '%']);
          $waiting = $w->fetchAll(PDO::FETCH_ASSOC);
          if ($waiting && self::runnerActive(self::TASK_RUNNER)) foreach ($waiting as $r) {   // #2379 (CTO 4): only on GitHub's word that it is active, never on an unknown state; its tries are kept
-@@ -515,7 +623,7 @@
+@@ -515,7 +642,7 @@
          // that ticket is no longer followed (cleared, withdrawn or undone, missing, or idle past WAIT_HOURS), by the one test onTask uses
          $n += self::wakeFollowers($pdo, 0, $limit);
          // 21005 (b): the timeout leaves a follower to the branch above (a follower of an active Work ticket is never timed out)
@@ -359,7 +384,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $t) {
              $ticket = SupportQueue::ticket($pdo, (int) $t['ticket_id']); if (!$ticket) continue;
              self::block($pdo, $t, $ticket, 'timed out: nothing was heard in ' . self::WAIT_HOURS . ' hours (' . self::one((string) $t['next_step']) . ')', '', ''); $n++;
-@@ -706,7 +814,7 @@
+@@ -706,7 +833,7 @@
      public static function lostCalls(PDO $pdo, int $limit = 20): int
      {
          $old = gmdate('Y-m-d H:i:s', time() - self::LOST_CALL_MIN * 60); $n = 0;
@@ -368,7 +393,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          $q->execute();
          foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) {
              $at = DateTime::createFromFormat('ymdHis', (string) substr((string) $r['call_id'], strrpos((string) $r['call_id'], '-') + 1), new DateTimeZone('UTC'));
-@@ -721,7 +829,7 @@
+@@ -721,7 +848,7 @@
  
      public static function reclaim(PDO $pdo, int $limit = 50): int
      {
@@ -377,7 +402,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          $n = 0;
          foreach ($rows as $r) {
              $id = (int) $r['id']; $task = self::task($pdo, $id); $ticket = SupportQueue::ticket($pdo, (int) $r['ticket_id']);
-@@ -741,15 +849,15 @@
+@@ -741,15 +868,15 @@
       * The Agent column's true state (never a bare role; #2263 A2): Queued with its reason (the pause's while paused), Running only once its start
       * is confirmed, Done with evidence, No-go with its question, Withdrawn with why.
       */
@@ -396,7 +421,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          return $role . ' · Queued: ' . ($why !== '' ? $why : 'starting');
      }
  
-@@ -791,7 +899,7 @@
+@@ -791,7 +918,7 @@
      public static function wakeFollowers(PDO $pdo, int $work = 0, int $limit = 30): int
      {
          SupportQueue::ensure($pdo);
@@ -405,7 +430,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          $q = $pdo->prepare($sql); $q->execute(['waiting for ' . self::FOLLOW_WAIT . ($work > 0 ? (int) $work . ' %' : '%')]);
          $n = 0; $seen = [];
          foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) {
-@@ -992,9 +1100,9 @@
+@@ -992,9 +1119,9 @@
              self::alertMove($pdo, $id, 'verify ' . $call, 'support-live-read was not started: ' . mb_substr($sent, 0, 200));
              throw new RuntimeException('Verify could not start: ' . $sent);
          }
@@ -417,7 +442,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
          return 'Verify sent: ' . $n . ' item' . ($n === 1 ? '' : 's') . ' (call ' . $call . '). The results come to the thread within minutes.';
      }
  
-@@ -1069,8 +1177,8 @@
+@@ -1069,8 +1196,8 @@
          } else {   // #2263 (ticket 2's stall: Unread left no task and no owner): each Unread item is one task to the role that reads it as a person (#2162)
              $moved = 'the status stays ' . $st . '; code couldn\'t read item ' . implode(', ', array_column($unread, 'n')) . ': ' . self::unreadTasks($pdo, $id, $who, $tz);
          }
@@ -428,7 +453,7 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
      }
  
      // ---- #2263, ticket 2's stall (2026-12-24): every ticket state has its next step queued by code --------------------------------------------
-@@ -1480,7 +1588,7 @@
+@@ -1480,7 +1607,7 @@
      public static function nextSteps(PDO $pdo, int $limit = 30): int
      {
          $n = 0;
@@ -437,14 +462,110 @@ diff -ruN '--exclude=.DS_Store' site/app/lib/SupportRun.php new/app/lib/SupportR
              $v = self::nextVerify($pdo, (int) $id, 'the system (watchdog)', 'its Done-when changed after its last Verify (the catch-up)');
              if (str_starts_with($v, 'Verify sent')) $n++;
              $u = self::unreadTasks($pdo, (int) $id, 'the system (watchdog)');
-diff -ruN '--exclude=.DS_Store' site/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md new/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md
+diff -ruN site/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a new/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a
+--- site/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a	2026-12-25 03:39:06.671966905 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"a675cfbbb295f1b9245bd107f729f35ceae363cee6f5aa9ce33ece52a568fa1c";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt new/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt
+--- site/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt	2026-12-25 03:39:06.023966882 +0000
++++ new/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"127285777a6322a52ca02662e3693524777b77ee73464b6293ba9c40d8b6d1e4";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e new/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e
+--- site/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e	2026-12-25 03:39:06.715966907 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"932b21d046e3137d814a6fc2ff704a17999d71b3d0c34bc9e1f742295634af60";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs new/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs
+--- site/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs	2026-12-25 03:39:06.959966916 +0000
++++ new/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"6da83f3ff4cbc60f36ea83b39bb74ed120f26c1734e3edbca7c39e8fa00163ee";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb new/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb
+--- site/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb	2026-12-25 03:39:07.067966920 +0000
++++ new/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"3c73b874f34f9413074214c4a577c1d6dbda911d0e77882bf867a2f22f1ea0a0";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va new/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va
+--- site/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va	2026-12-25 03:39:06.735966908 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"ee655c4a61c3172ffbc25d13d3f0fe5163d0a0b085af6742bddf9d9b60a64cb3";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3 new/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3
+--- site/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3	2026-12-25 03:39:06.651966905 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"7e8a043207f6e80f68c21499597e30c622203089b1bd98b8b131f51fee61852e";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761 new/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761
+--- site/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761	2026-12-25 03:39:06.755966908 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"ade446829dd2726b8c0c90520cf13275f13a67dd44a2aadc6387b2aa8a979c10";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9 new/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9
+--- site/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9	2026-12-25 03:39:06.691966906 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"2a6566585ad55e1e3eac366f710ce84def051d783f1d4e41a8f5aa7fc14015e1";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at new/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at
+--- site/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at	2026-12-25 03:39:07.003966917 +0000
++++ new/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"88bcdd63883d7e1d3a5149dcc07343e8100a40463737446061553bb576520ca7";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa new/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa
+--- site/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa	2026-12-25 03:39:05.559966866 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"f08ad0ec93ae3d2266e360aee1b6f1cac2d87821dd268ab04b58b16c7a6c6943";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n new/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n
+--- site/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n	2026-12-25 03:39:05.883966877 +0000
++++ new/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"578d056b45079e19753ddef0e88434823de01fdb6708128fc6234e2c802cc31e";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj new/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj
+--- site/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj	2026-12-25 03:39:06.979966916 +0000
++++ new/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"3c3e1961d0b42bb148c2934c31664c48a1786b3437f23648d73d861f6111c639";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl new/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl
+--- site/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl	1970-01-01 00:00:00.000000000 +0000
++++ new/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl	2026-12-25 03:39:05.703966871 +0000
+@@ -0,0 +1 @@
++csrf_token|s:64:"e74aeff7d416a0c5216b946525e5dce3d6eae4fc7188532cb872a6a0b59d5126";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb new/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb
+--- site/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb	2026-12-25 03:39:07.023966918 +0000
++++ new/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"fff91b0466224fbf5af87687600022ed3fa2ae57d9f6a7c090efb045cca42183";
+\ No newline at end of file
+diff -ruN site/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc new/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc
+--- site/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc	2026-12-25 03:39:07.043966919 +0000
++++ new/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc	1970-01-01 00:00:00.000000000 +0000
+@@ -1 +0,0 @@
+-csrf_token|s:64:"67bd7279c71c2e2f4cbb66b9de16812400bd1977599a31c52685d3432ccb3c55";
+\ No newline at end of file
+diff -ruN site/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md new/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md
 --- site/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-25 03:12:13.007413502 +0000
 +++ new/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-25 03:29:33.968200482 +0000
 @@ -1,2 +1,2 @@
  ### On a support ticket, who is it waiting on, and where is its Done-when?
 -If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so with the reason, and names the tickets still allowed to run. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.
 +If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so, with the reason and whose turn it is. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.
-diff -ruN '--exclude=.DS_Store' site/app/ui/faq/180-work-queue/0120-support-queue-turn.md new/app/ui/faq/180-work-queue/0120-support-queue-turn.md
+diff -ruN site/app/ui/faq/180-work-queue/0120-support-queue-turn.md new/app/ui/faq/180-work-queue/0120-support-queue-turn.md
 --- site/app/ui/faq/180-work-queue/0120-support-queue-turn.md	1970-01-01 00:00:00.000000000 +0000
 +++ new/app/ui/faq/180-work-queue/0120-support-queue-turn.md	2026-12-25 03:29:33.970329312 +0000
 @@ -0,0 +1,10 @@

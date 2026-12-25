@@ -17,6 +17,13 @@ $pdo = $con();
 if (!method_exists($R, 'advance')) { echo "FAIL the turn never passes by code: SupportRun::advance is missing\n"; exit(1); }
 $R::$staging = false; $S::$follow = false;
 
+if (($argv[2] ?? '') === 'send') {   // a process that starts ready tasks (the event's or the clock's), each send slow, written down
+    $R::$runnerState = fn (string $f): ?string => 'active';
+    $R::$sender = function (string $ev, array $p) use ($argv) { usleep(300000); file_put_contents($argv[5], ($p['task'] ?? 0) . "\n", FILE_APPEND | LOCK_EX); return ''; };
+    while (microtime(true) < (float) $argv[3]) usleep(200);
+    if ($argv[4] === 'event') $S::passTurn($pdo); else { usleep(150000); $R::sweep($pdo); }
+    exit(0);
+}
 if (($argv[2] ?? '') === 'child') {   // one of several processes that pass the turn at the same moment
     while (microtime(true) < (float) $argv[3]) usleep(200);
     try { echo $R::advance($pdo); } catch (Throwable $x) { echo 'x:' . $x->getMessage(); }
@@ -76,7 +83,7 @@ try {
 
     // ---- 2. the clock catches up an event that was missed ------------------------------------------------------------------------------------
     $fresh();
-    $a = $mk('A', 3, 1, $far); $b = $mk('B', 2, 1, $soon, true); $pause([$a]);
+    $a = $mk('A', 3, 1, $far); $b = $mk('B: no task of its own, so only the turn line is new', 2, 1, $soon); $pause([$a]);
     $pdo->exec("UPDATE support_tickets SET at = '2026-12-01 00:00:00', status_at = '2026-12-01 00:00:00' WHERE id = $b"); $pdo->exec("UPDATE support_thread SET at = '2026-12-01 00:00:00'"); $pdo->exec("UPDATE support_tasks SET at = '2026-12-01 00:00:00'");
     $set($a, 'Resolved', ', status_at = UTC_TIMESTAMP()');
     $o = $S::tick($pdo, null, fn () => 'sent', fn () => ['ok' => true]);
@@ -96,6 +103,22 @@ try {
         $ok('four processes at once, ' . $w . ': one pass, one line on each ticket', $allow() === [$b] && !array_filter($res, fn ($x) => !in_array($x, ['0', (string) $b], true)) && count(array_keys($res, (string) $b, true)) === 1 && $turnLines() === 2 && !$lines($c, 'It is this%'), $res);
     }
 
+    // the event and the clock at the same moment: a task is sent once (a sent task stays Queued until its run starts)
+    $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B', 2, 1, $soon); $pause([$a]); $set($a, 'Resolved');
+    for ($i = 0; $i < 4; $i++) $pdo->exec("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, call_id, next_step) VALUES ($b, UTC_TIMESTAMP(), 'Plan part $i', 'plan', 'Project Manager', 'Queued', '', '')");
+    $f = tempnam(sys_get_temp_dir(), 'turn'); $at = (string) (microtime(true) + 0.6); $ps = [];
+    foreach (['event', 'clock', 'clock'] as $k) $ps[] = popen(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' send ' . $at . ' ' . $k . ' ' . escapeshellarg($f) . ' 2>&1', 'r');
+    $res = []; foreach ($ps as $p) { $res[] = trim((string) stream_get_contents($p)); pclose($p); }
+    $was = array_map('intval', file($f, FILE_IGNORE_NEW_LINES)); unlink($f); sort($was); $want = array_map('intval', $pdo->query("SELECT id FROM support_tasks WHERE ticket_id = $b ORDER BY id")->fetchAll(PDO::FETCH_COLUMN));
+    $ok('the event and two clock runs at once: each ready task is sent once', $was === $want && count($want) === 4, [$was, $want, $res]);
+    // every lane goes through that one lock (a build job is paid for)
+    $pdo->exec("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, call_id, next_step) VALUES ($b, UTC_TIMESTAMP(), 'Build it', 'build', 'Builder', 'Queued', '', '')"); $tb = (int) $pdo->lastInsertId();
+    $other = $con(); $name = $other->query("SELECT CONCAT('tv-st-', LEFT(MD5(DATABASE()), 12), '-', $tb)")->fetchColumn(); $other->query("SELECT GET_LOCK('$name', 0)")->fetchColumn();
+    $r = $R::onTask($pdo, $tb); $row = $pdo->query("SELECT status, call_id, next_step, tries FROM support_tasks WHERE id = $tb")->fetch(PDO::FETCH_NUM);
+    $ok('a build task another process is starting is left alone', $r === 'another process is starting it' && $row[0] === 'Queued' && $row[1] === '' && $row[2] === '' && (int) $row[3] === 0, [$r, $row]);
+    $other = null; $pdo->exec("UPDATE support_tasks SET call_id = 'rel-st$tb-261225000000' WHERE id = $tb");
+    $ok('and one already on its call is not sent again', strpos($r = $R::onTask($pdo, $tb), 'already sent') === 0 && $pdo->query("SELECT call_id FROM support_tasks WHERE id = $tb")->fetchColumn() === "rel-st$tb-261225000000", $r);
+
     // ---- 4. where it must do nothing ------------------------------------------------------------------------------------------------------------
     $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B', 2, 1, $soon); $pause([$a]); $set($a, 'Resolved');
     $pdo->beginTransaction(); $r = $R::advance($pdo); $in = $pdo->inTransaction(); $pdo->rollBack();
@@ -106,6 +129,10 @@ try {
     $ok('staging is read from the site\'s own StagingGate', is_bool($here), $here);
     $pdo->exec('DROP TABLE IF EXISTS site_release_settings'); $pdo->exec('CREATE TABLE site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, other TEXT)');
     $threw = false; try { $R::advance($pdo); } catch (Throwable $x) { $threw = true; }
+    $pdo->exec('DROP TABLE site_release_settings'); $pdo->exec("CREATE TABLE site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL) ENGINE=InnoDB PARTITION BY LIST COLUMNS(k) (PARTITION p VALUES IN ('another key'))");
+    $gone = ''; try { $R::advance($pdo); } catch (Throwable $x) { $gone = $x->getMessage(); }   // the row can't be made, so it isn't there under the lock
+    $ok('no row under the lock: it throws, never the file\'s list in its place', $gone === 'the turn could not be read' && !$pdo->inTransaction() && $turnLines() === 0, $gone);
+    $pdo->exec('DROP TABLE site_release_settings'); $pdo->exec('CREATE TABLE site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, other TEXT)');
     $ok('a row that can\'t be read never passes the turn: it throws, no line is written', $threw && !$pdo->inTransaction() && $turnLines() === 0);
     $got = $S::passTurn($pdo);
     $ok('passTurn never throws on it, and works again once the row can be read', $got === [] && (function () use ($pdo, $S, $allow, $b) { $pdo->exec('DROP TABLE site_release_settings'); return $S::passTurn($pdo) === [$b] && $allow() === [$b]; })());
@@ -173,6 +200,8 @@ try {
     $fresh(); $a = $mk('A', 4, 1, $far); $pause([$a]);
     $ids = []; foreach ([[2, 1, $far], [1, 1, $far], [1, 4, $far], [1, 4, $soon], [1, 4, $soon], [3, 5, $soon], [1, 5, $soon]] as $x) $ids[] = $mk('T', $x[0], $x[1], $x[2]);
     $set(end($ids), 'Pending', ", pending_kind = 'requester', pending_detail = 'x'"); $set($a, 'Resolved');
+    $m = $mk('Merged, else first in the order', 1, 5, $soon); $pdo->exec("UPDATE support_tickets SET merged_into = {$ids[0]} WHERE id = $m");
+    $ok('a merged ticket is never the next one', (int) $S::nextInOrder($pdo)['id'] === $ids[3], $S::nextInOrder($pdo)['id']);
     $list = array_values(array_filter($S::listPage($pdo, ['status' => 'open'], 50, 0)['rows'], fn ($r) => $r['status'] !== 'Pending')); $S::passTurn($pdo);
     $ok('Critical first, then highest tier, then soonest due, then oldest', $allow() === [$ids[3]], [$allow(), $ids]);
     $ok('the pick is the queue list\'s own first row that isn\'t Pending', $allow() === [(int) $list[0]['id']]);
@@ -183,8 +212,28 @@ try {
     $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B', 2, 1, $soon, true); $pause([$a]); $set($a, 'Resolved');
     $S::onReleaseLive($pdo, ['id' => 900, 'state' => 'live', 'zip_name' => 'other.zip', 'files' => ['website/x.php' => 1]]);
     $r0 = $allow();
-    $S::onReleaseLive($pdo, ['id' => 901, 'state' => 'live', 'zip_name' => 'support-queue-turn-2426.zip', 'files' => ['app/lib/SupportRun.php' => 1]]);
+    $pdo->exec("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, call_id, next_step) VALUES ($b, UTC_TIMESTAMP(), 'Plan it', 'plan', 'Project Manager', 'No-go', '', 'No-go: no runner for Project Manager: the call to its session was refused: GitHub said 422 client_payload is too large')");
+    $live = $S::onReleaseLive($pdo, ['id' => 901, 'state' => 'live', 'zip_name' => 'support-queue-turn-2426.zip', 'files' => ['app/lib/SupportRun.php' => 1]]);
     $ok('a release of the queue\'s own code passes a turn that is over at its Live event; another release does not', $r0 === [$a] && $allow() === [$b], [$r0, $allow()]);
+    $ok('and that same event reads the ticket that got the turn (its machinery\'s stop is run again)', isset($live[$b]) && count($lines($b, 'Release #901 (support-queue-turn-2426) went live: the ticket was read again at once%')) === 1, $live);
+
+    // ---- 11b. the ticket that gets the turn is read again: derive, its next Verify, its Unread items -----------------------------------------
+    $R::$runnerState = fn (string $f): ?string => 'active'; $evs = []; $R::$sender = function (string $ev, array $p) use (&$evs) { $evs[] = $ev . ':' . ($p['ticket'] ?? 0); return ''; };
+    $done = fn (int $id) => $pdo->exec("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, call_id, next_step, evidence) VALUES ($id, UTC_TIMESTAMP(), 'Package, release and byte check', 'release', 'Release & QA Engineering Lead', 'Done', UTC_TIMESTAMP(), '', '', 'release #837 live, byte-checked')");
+    $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B: held before its steps were set', 2, 1, $soon); $done($b); $pause([$a]); $set($a, 'Resolved');
+    $S::$follow = true; $S::passTurn($pdo); $S::$follow = false;
+    $k = $pdo->query("SELECT task FROM support_tasks WHERE ticket_id = $b ORDER BY id")->fetchAll(PDO::FETCH_COLUMN);
+    $ok('read again: its status\'s own steps are on it at once (derive)', $allow() === [$b] && count($k) > 1, [$k, $S::ticket($pdo, $b)['status']]);
+    $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B: its Done-when changed while it was held', 2, 1, $soon); $done($b); $pause([$a]); $set($b, 'Escalated');
+    $R::applyActions($pdo, $b, [['type' => 'set_field', 'field' => 'done_when', 'value' => 'the hours page shows Monday', 'cite' => 'the plan', 'reason' => 'clearer']], 'test', 'agent');
+    $set($b, 'Verifying'); $set($a, 'Resolved'); $evs = []; $S::passTurn($pdo);
+    $ok('read again: a Done-when changed while it was held is verified at once (nextVerify)', in_array('support-verify:' . $b, $evs, true), [$evs, array_column($lines($b, '%'), 'body')]);
+    $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B: an item code could not read', 2, 1, $soon); $done($b); $pause([$a]); $set($b, 'Verifying'); $set($a, 'Resolved');
+    $S::line($pdo, $b, 'action', 'support-live-read (workflow run 5)', 'Verify item 1 of 1 (call sv-' . $b . '-261225000000): Unread: Item K · Evidence: not read');
+    $S::passTurn($pdo);
+    $ok('read again: an Unread item becomes its reader\'s task (unreadTasks)', (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $b AND task LIKE 'Read Done-when item 1 (Verify Unread%'")->fetchColumn() === 1);
+    $R::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = (int) ($p['ticket'] ?? 0); return ''; };
+    $fresh(); $a = $mk('A', 3, 1, $far); $b = $mk('B', 2, 1, $soon); $pause([$a]); $set($a, 'Resolved'); $S::passTurn($pdo);
 
     // ---- 12. what the ticket page says ----------------------------------------------------------------------------------------------------------------------------
     $ok('a ticket with the turn never shows the pause\'s stored reason', $R::agentLine(['agent' => 'Builder', 'status' => 'Queued', 'ticket_id' => $b, 'call_id' => '', 'next_step' => 'Queued: the support queue is paused: old words'], $pdo) === 'Builder · Queued: starting');
