@@ -54,3 +54,11 @@ didn't run send.py and doesn't merge.
 - **A decision note:** decisions/0173's note of 2026-12-25 (the CTO's 21649), on its own docs PR.
 - **References:** Intuit's "Process a payment" and "Test basic payment requests in Postman" pages (URLs in release.json's
   notes), found by search only; Automation::NOT_PAUSABLE holds quickbooks, so a QuickBooks hold comes only from ServiceHealth.
+
+## The merge deadlock (2026-12-25)
+
+- send.py passed this release on a retry (move 21839), but PR #2899 was not merged: its head moved after the check (21840).
+- The move was the system's own land step, not a builder: `tools/pm-task/land.py` pushed "Rebuilt on main for qb-probe-2415.zip: deliveries/README.md regenerated" at 06:35:58Z (head d3fd8513043e, author "PM task call", github-actions). That commit moved the zip to releases/inbox/ (sha 0a741ff6…0c29, unchanged) and added the delivery log.
+- The API still served the old head to release-send's check, and release-send then logged "head d3fd8513043e was refused already; waiting for a new push": a deadlock, since no builder push was due.
+- Fix: #2448 (the CTO's Tier IV ruling, move 21877). This handoffs-only commit is the one push that lets release-send run again; the gates cite the zip's sha, so they hold.
+- What the system learned: a land step that pushes after the send check must not leave the head looking refused; release-send should re-check a head moved by the system's own land step without waiting for a builder.
