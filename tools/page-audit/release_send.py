@@ -516,6 +516,16 @@ def facts_of(h, zp, mirror, cwd):
     return refusal_reasons.Facts(zp, mirror, cwd, h['head'], done_when)
 
 
+def looked_up(reasons, h, zp, mirror, cwd):
+    """(the reasons with the facts main's code finds, where it looked). An error on the way never loses the refusal: the codes are kept alone."""
+    try:
+        facts = facts_of(h, zp, mirror, cwd)
+        return refusal_reasons.verify(reasons, facts), facts
+    except Exception as e:   # its kind only: its words can quote a file
+        print('The facts could not be looked up (%s): the codes are kept alone.' % type(e).__name__)
+        return refusal_reasons.bare(reasons), None
+
+
 def rel_of(h, rc, facts=None):
     """What the words need of the release itself. A handover flag longer than a line of the record is named, not repeated."""
     ho, flags = h['ho'], []
@@ -640,38 +650,48 @@ def resolved(reasons, h, zp, at, cwd=DOCS, open_ticket=tool_ticket):
     """The reasons as the record gives them: who holds a file or a part, a rule's name, and the ticket for a refusal with no code."""
     import audit
     held, titles, out = None, None, []
-    for r in reasons:
+
+    def one(r):
+        nonlocal held, titles
         code = r['code']
-        if 'more' in r:
-            out.append(r)
-        elif code == 'in-flight':
+        if code == 'in-flight':
             held = holders(h, zp, at, cwd) if held is None else held
-            out += held.get(r.get('path')) or [dict(r, code='in-flight/unread')]
-        elif code == 'claimed':
-            out += claimed_by(r, h, zp, at, cwd)
-        elif code == 'new-failure' and r.get('rule'):
-            out.append(dict(r, title=re.sub(r' \(decisions/[^)]*\)$', '', audit.RULES[r['rule']][0])))
-        elif code == 'rules' and r.get('item'):
+            return held.get(r.get('path')) or [dict(r, code='in-flight/unread')]
+        if code == 'claimed':
+            return claimed_by(r, h, zp, at, cwd)
+        if code == 'new-failure' and r.get('rule'):
+            return [dict(r, title=re.sub(r' \(decisions/[^)]*\)$', '', audit.RULES[r['rule']][0]))]
+        if code == 'rules' and r.get('item'):
             titles = refusal_reasons.rule_titles(cwd) if titles is None else titles
-            out.append(dict(r, title=titles.get(r['item']) or {'kinds': 'the map names no kind of change', 'map': "the map can't be read"}.get(r['item'], '')))
-        elif code == 'unclassified':
-            out.append(open_ticket(r, cwd))
-        else:
-            out.append(r)
-    kept = {r['code'] for r in out if 'more' not in r}
-    return [r for r in out if 'more' not in r or r['code'] in kept]
+            return [dict(r, title=titles.get(r['item']) or {'kinds': 'the map names no kind of change', 'map': "the map can't be read"}.get(r['item'], ''))]
+        return [open_ticket(r, cwd)] if code == 'unclassified' else [r]
+
+    for r in (r for r in reasons if 'more' not in r):
+        try:
+            out += one(r)
+        except Exception as e:   # one reason that can't be looked up is still given, in the words for that
+            print('A reason could not be looked up (%s, %s).' % (r['code'], type(e).__name__))
+            out.append({'in-flight': dict(r, code='in-flight/unread'),
+                        'unclassified': {'code': 'unclassified/no-ticket', 'ticket_title': refusal_reasons.ticket_title(r)}}.get(r['code'], r))
+    for r in (r for r in reasons if 'more' in r):   # the files counted and not named go with the last form their code was given (in-flight/claim, ...)
+        form = next((x['code'] for x in reversed(out) if x['code'].split('/')[0] == r['code'] or x['code'] == r['code']), None)
+        if form:
+            out.append(dict(r, code=form))
+    return out
 
 
 def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS):
     """The refusal's record on the ticket and the run log, once for this head and these reasons. Every fact is looked up here, with main's code."""
-    facts = facts_of(h, zp, mirror, cwd)
-    reasons = refusal_reasons.verify(reasons, facts)
+    reasons, facts = looked_up(reasons, h, zp, mirror, cwd)
     key = refusal_key(h['head'], refusal_reasons.dump(reasons))
     if recorded(key, cwd):
         print(public(reasons, rel_of(h, rc)))
         return
     said = resolved(reasons, h, zp, at, cwd)
-    rel = dict(rel_of(h, rc, facts), key=key)
+    try:
+        rel = dict(rel_of(h, rc, facts), key=key)
+    except Exception:   # a file of the mirror that can't be read
+        rel = dict(rel_of(h, rc), key=key)
     print(public(said, rel))
     record(h['ticket'], 'result', refusal_reasons.render(said, rel), cwd)
 
@@ -695,7 +715,7 @@ def cmd_send(a, cwd=DOCS):
     rc, reasons = run_send(cmd, cwd, env)
     line = 'sent (exit 0)'
     if rc != 0:   # the marker and send.txt reach a public artifact: only facts looked up here, with main's code, go in (#2397)
-        reasons = refusal_reasons.verify(reasons, facts_of(h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, cwd))
+        reasons, _facts = looked_up(reasons, h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, cwd)
         line = public(reasons, rel_of(h, rc))
         with open(os.path.join(a.dir, 'refused'), 'w') as f:
             f.write(marker(rc, started, reasons))

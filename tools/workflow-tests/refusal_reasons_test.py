@@ -572,6 +572,77 @@ class Trust(Case):
         self.assertEqual(rs.read_marker(json.dumps({'rc': 1, 'started': '2099-01-01T00:00:00Z'}), now)[1], now)
         self.assertEqual(rs.read_marker(json.dumps({'rc': True, 'started': '2026-12-24T10:00:00'}), now)[:2], (1, now))   # no zone: not a moment
 
+    def damaged(self, how):
+        """A release whose release.json reads and whose other file doesn't."""
+        w = self.world({RUN: MINE_RUN * 20})
+        with zipfile.ZipFile(w.zip, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('release.json', json.dumps(w.plan))
+            z.writestr(RUN, MINE_RUN * 20)
+        with zipfile.ZipFile(w.zip) as z:
+            at = z.getinfo(RUN).header_offset
+        with open(w.zip, 'rb') as f:
+            b = bytearray(f.read())
+        if how == 'damaged':
+            i = at + 30 + len(RUN)
+            b[i:i + 2] = b'\xff\xff'
+        else:   # the encrypted flag, in its own header and in the index
+            b[at + 6] |= 1
+            b[b.rindex(b'PK\x01\x02') + 8] |= 1
+        with open(w.zip, 'wb') as f:
+            f.write(bytes(b))
+        return w
+
+    def test_a_zip_that_cannot_be_read_is_recorded_once_with_its_key(self):
+        """CTO's D1 (move 21596): the send job left no verdict, so the head was sent again every run."""
+        for how in ('damaged', 'encrypted'):
+            with self.subTest(how):
+                w = self.damaged(how)
+                self.assertEqual(rr.Facts(w.zip, w.mirror, w.docs).names, {'release.json', RUN})
+                self.assertEqual(w.send(), 1)
+                self.assertTrue(w.marker, 'the send job left its verdict')
+                w.land()
+                w.land()
+                self.assertEqual(len(w.records), 1)
+                self.assertIn('Reason code: ', w.record)
+                self.assertTrue(re.fullmatch(r'release-send %s [0-9a-f]{10}' % w.head[:12], w.record.split('\n')[-1]))
+                self.assertNotIn(PLANTED, w.public())
+
+    def test_an_error_while_looking_facts_up_never_loses_the_refusal(self):
+        def boom(*a, **k):
+            raise RuntimeError(PLANTED)
+        reasons = [{'code': 'in-flight', 'path': RUN}, {'code': 'claimed', 'path': RUN, 'name': 'onTask'}, {'code': 'unclassified', 'tool': 'send.py'}]
+        for name in ('facts_of', 'holders', 'claimed_by', 'tool_ticket'):
+            with self.subTest(name):
+                said, real, rec, seen, out = [], getattr(rs, name), rs.record, rs.recorded, io.StringIO()
+                setattr(rs, name, boom)
+                rs.record, rs.recorded = (lambda *a, **k: said.append(a[2])), (lambda *a, **k: False)
+                if name != 'tool_ticket':
+                    ticket, rs.tool_ticket = rs.tool_ticket, lambda r, c: {'code': 'unclassified/new-ticket', 'ticket_title': 'T'}
+                rs.resolved.__defaults__, keep_d = (rs.DOCS, rs.tool_ticket), rs.resolved.__defaults__
+                keep, sys.stdout = sys.stdout, out
+                try:
+                    rs.record_refusal(self.w.h, self.w.zip, self.w.mirror, 1, NOW, reasons, self.w.docs)
+                finally:
+                    sys.stdout, rs.record, rs.recorded, rs.resolved.__defaults__ = keep, rec, seen, keep_d
+                    if name != 'tool_ticket':
+                        rs.tool_ticket = ticket
+                    setattr(rs, name, real)
+                self.assertEqual(len(said), 1)
+                for s in ('(in-flight/', '(claimed)', '(unclassified/'):
+                    self.assertIn(s, said[0])
+                self.assertIn('\nrelease-send ' + self.w.head[:12], said[0])
+                self.assertNotIn(PLANTED, said[0] + out.getvalue())
+
+    def test_files_past_the_eight_named_are_still_counted(self):
+        """CTO's D2: the count was dropped when in-flight became in-flight/claim."""
+        paths = ['app/lib/Held%d.php' % i for i in range(12)]
+        w = self.world({p: '<?php\n' for p in paths}, claims=[claim(OTHER, p, ['x'], HOLDER + '.zip') for p in paths])
+        reasons = rr.verify(rr.read(''.join(json.dumps({'code': 'in-flight', 'path': p}) + '\n' for p in paths)), rr.Facts(w.zip, w.mirror, w.docs, w.head))
+        said = rs.resolved(reasons, w.h, w.zip, NOW, w.docs)
+        self.assertEqual({r['code'] for r in said}, {'in-flight/claim'})
+        self.assertIn('- and 8 more like these', rr.render(said, REL))
+        self.assertIn('12 places', rr.log_lines(said, REL)[0])
+
     def test_a_check_name_built_while_the_test_runs_is_held_back(self):
         """C1: only a step and a name that are both words of main's test file are shown."""
         T = dict(code='chain-test/fails', test=rr.CHAIN_TEST)
@@ -865,11 +936,37 @@ class Result(unittest.TextTestResult):
             self._fail(t)
 
 
+def names(suite):
+    for t in suite:
+        yield from names(t) if isinstance(t, unittest.TestSuite) else ['.'.join(t.id().split('.')[-2:])]
+
+
+PARTS = 4
+
+
+def in_parts(every):
+    """The suite in PARTS processes at once, so the release check's 120 seconds hold on a slower machine: (exit code, clauses run, clauses failed)."""
+    ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, RR_ONLY=' '.join(every[i::PARTS])), stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True) for i in range(PARTS)]
+    said = [p.communicate()[0] for p in ps]
+    for p, text in zip(ps, said):
+        print(re.sub(r'^(?:PASS|FAIL)  refusal_reasons_test: .*\n?', '', text, flags=re.M).strip())
+    ran = sum(int(n) for text in said for n in re.findall(r'^Ran (\d+) tests?', text, re.M))
+    print('In all: %d of %d tests ran' % (ran, len(every)))
+    got = lambda word: {n for n, words in CLAUSES.items() if any('%s  refusal_reasons_test: %s' % (word, words) in text for text in said)}
+    whole = ran == len(every) and not any(p.returncode for p in ps)
+    return 0 if whole else 1, got('PASS') | got('FAIL'), got('FAIL') if ran == len(every) else set(CLAUSES)   # a part that died fails them all
+
+
 if __name__ == '__main__':
-    # donewhen.run_tests calls a test with the app's folder as an argument, so the arguments aren't unittest's; a session names tests in RR_ONLY
-    p = unittest.main(argv=sys.argv[:1] + os.environ.get('RR_ONLY', '').split(), exit=False, testRunner=unittest.TextTestRunner(resultclass=Result))
+    # donewhen.run_tests calls a test with the app's folder as an argument, so the arguments aren't unittest's; RR_ONLY names the tests to run
+    if os.environ.get('RR_ONLY'):
+        r = unittest.main(argv=sys.argv[:1] + os.environ['RR_ONLY'].split(), exit=False, testRunner=unittest.TextTestRunner(resultclass=Result)).result
+        code, ran, bad = 0 if r.wasSuccessful() else 1, Result.ran, set(CLAUSES) if 0 in Result.bad else Result.bad
+    else:
+        code, ran, bad = in_parts(list(names(unittest.defaultTestLoader.loadTestsFromModule(sys.modules['__main__']))))
     sys.stderr.flush()
     for n, words in CLAUSES.items():
-        if n in Result.ran:
-            print('%s  refusal_reasons_test: %s' % ('FAIL' if n in Result.bad or 0 in Result.bad else 'PASS', words))
-    sys.exit(0 if p.result.wasSuccessful() else 1)
+        if n in ran:
+            print('%s  refusal_reasons_test: %s' % ('FAIL' if n in bad else 'PASS', words))
+    sys.exit(code)

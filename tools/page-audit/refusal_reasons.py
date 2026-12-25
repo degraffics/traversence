@@ -235,13 +235,18 @@ class Facts:
     def __init__(self, zip_path, mirror, docs, head='', done_when=''):
         import zipfile
         self.mirror, self.docs, self.head, self.done_when = mirror, docs, head, done_when
-        self.zip = {}
+        self.zip, self.names = {}, set()
         try:
             with zipfile.ZipFile(zip_path) as z:
                 self.names = {n for n in z.namelist() if not n.endswith('/')}
-                self.zip = {n: z.read(n).decode('utf-8', 'replace') for n in self.names if z.getinfo(n).file_size < 5000000}
+                for n in self.names:
+                    try:
+                        if z.getinfo(n).file_size < 5000000:
+                            self.zip[n] = z.read(n).decode('utf-8', 'replace')
+                    except Exception:   # damaged, encrypted or packed in a way Python can't read: this file is left out, its name stays
+                        pass
         except (OSError, zipfile.BadZipFile):
-            self.names = set()
+            pass
         self.zip_path, self._trees, self._changes = zip_path, {}, None
 
     def tree(self, ref):
@@ -360,6 +365,16 @@ def verify(reasons, facts):
         if key not in seen or r['code'] in ('chain-test/fails',):   # two held-back checks are two places
             seen.add(key)
             out.append(good)
+    return out
+
+
+def bare(reasons):
+    """The reasons when their facts couldn't be looked up: the codes alone, once each, and which tool has no code for a refusal."""
+    out = []
+    for r in reasons:
+        x = {'code': r['code'], **({'tool': r['tool']} if r.get('tool') in TOOLS else {})}
+        if x not in out:
+            out.append(x)
     return out
 
 
