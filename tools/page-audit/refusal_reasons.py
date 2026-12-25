@@ -119,6 +119,7 @@ COMMANDS = {
               'php tools/page-audit/service-defs.php --write "<that folder>/app"'],
     'test': [_TEST_PRIVATE + ' and runs each test the way the release check does, its 120-second limit included:', _RERUN],
     'chain': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each failing check that is new:', _RERUN],
+    'chain, gone': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each check that is new, missing or skipped:', _RERUN],
     'chain, stopped': [_TEST_PRIVATE + ' and runs the test the way the release check does, with and without the zip:', _RERUN],
     'map': [_PRIVATE, 'python3 tools/page-audit/map_check.py {map} --mirror "<mirror folder>" --zip {zip}'],
     'rules': [_PRIVATE, 'python3 tools/page-audit/rules_check.py {map} --mirror "<mirror folder>" --zip {zip}'],
@@ -411,8 +412,12 @@ class _Record:
     def stopped(self, code):
         return code == 'chain-test/fails' and any(r.get('check') == NONE_NAMED for r in self.groups[code])
 
+    def form(self, code):
+        """'' or which of the chain test's other words fit: it stopped, or a check is missing or skipped with the zip (#2423)."""
+        return ', stopped' if self.stopped(code) else ', gone' if any(r.get('how') for r in self.groups[code]) else ''
+
     def next(self, code):
-        return BY_CODE[code + (', stopped' if self.stopped(code) else '')]
+        return BY_CODE[code + self.form(code)]
 
     def head(self, code):
         return CODES[code][0]
@@ -429,7 +434,8 @@ class _Record:
 
     def fact_lines(self, code, r, hidden=None):
         """An unknown value takes its place alone: no "UTC" after a time that isn't shown."""
-        return [re.sub(r'(not shown(?: \([^)]*\))?) UTC$', r'\1', _fill(x, self.shown(code, r, hidden))) for x in CODES[code][1]]
+        lines = [x.replace('New failing check', HOW[r['how']], 1) if r.get('how') else x for x in CODES[code][1]]   # #2423: nothing failed, so it isn't called failing
+        return [re.sub(r'(not shown(?: \([^)]*\))?) UTC$', r'\1', _fill(x, self.shown(code, r, hidden))) for x in lines]
 
     def one_line(self, code, r, hidden=None):
         """A place on one line: 'app/lib/X.php, held by <release> (<session>), since <time> UTC'."""
@@ -452,7 +458,7 @@ class _Record:
         rest = len(rs) - 4 + extra if len(rs) > 4 else extra
         tail = ['- and %d more like these' % rest] if rest else []
         if code == 'chain-test/fails':   # one test, then one line for each check
-            return [self.fact_lines(code, rs[0])[0]] + [re.sub(r'^New failing check', HOW.get(r.get('how'), 'New failing check'), self.fact_lines(code, r)[1]) for r in rs[:4]] + tail
+            return [self.fact_lines(code, rs[0])[0]] + [self.fact_lines(code, r)[1] for r in rs[:4]] + tail
         if len(rs) == 1 and not rest:
             return self.fact_lines(code, rs[0])
         return ['- ' + self.one_line(code, r) for r in rs[:4]] + tail if CODES[code][1] else []
@@ -460,7 +466,7 @@ class _Record:
     def commands(self, codes):
         out, done = [], set()
         for code in codes:
-            kind = CODES[code][2] + (', stopped' if self.stopped(code) else '')
+            kind = CODES[code][2] + self.form(code)
             if not kind or kind in done:
                 continue
             done.add(kind)

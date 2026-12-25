@@ -136,6 +136,13 @@ class Words(unittest.TestCase):
                          dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=C, how='skipped')], rel)
         for line in ('New failing check: ' + A, 'Missing with this zip: ' + B, 'Skipped with this zip: ' + C):
             self.assertIn(line + '\n', str(rec))
+        gone = [dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=B, how='missing')]
+        rec, log = str(rr.render(gone, rel)), '\n'.join(rr.log_lines(gone, rel))
+        self.assertIn('correct each check listed', rec)
+        self.assertIn('marks each check that is new, missing or skipped:', rec)
+        self.assertIn(', missing with this zip: ' + B, log)
+        for words in (rec, log):
+            self.assertNotIn('failing check', words.replace('checks that fail on live', ''))   # nothing failed
         self.assertNotIn('how', rr.read(json.dumps(dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=A, how='x')))[0])   # a word of its own only
 
     def test_the_real_tests_skip_and_last_line_are_the_ones_read_here(self):

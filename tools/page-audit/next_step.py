@@ -193,6 +193,8 @@ _code('missing-tests', BUILDER, "add each test file listed to PR #{pr}'s branch,
 
 _MARKS = "The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones."
 _code('chain-test/fails', BUILDER, 'run the test (command below) and correct each new failing check', [_MARKS, '', '[Closing]'], [_MARKS], 'Z')
+# a check live runs is missing or skipped with the zip (#2423, move 21857): nothing failed, so it isn't called failing
+_code('chain-test/fails, gone', BUILDER, 'run the test (command below) and correct each check listed', [_MARKS, '', '[Closing]'], [_MARKS], 'Z')
 # the test stopped before it named a check (moves 21555 to 21558): there is nothing to mark, so the line about live is left out
 _STOPS = 'If the test stops without the zip too: the builder says so on this ticket, and the session manager corrects the test.'
 _code('chain-test/fails, stopped', BUILDER, 'run the test (command below) and correct what stops it', ['[Closing]', _STOPS + ' Then ' + RETRY], [_STOPS], 'Z',
