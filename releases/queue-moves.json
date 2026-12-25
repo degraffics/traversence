@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "PM decision: #2393 goes first. It has every gate Go on sha 74a68317 and can land now. #2387 releases its claim on app/lib/SupportRun.php, and after #2393's Sync rebuilds from the newest live copy for a new sha, with the CTO, Release & QA and Tier 4 re-checks. The reverse order would cost #2393 a rebuild and four re-checks; both are needed for ticket 2.",
-    "role": ""
-   },
-   "n": 21401,
-   "at": "2026-12-24T22:22:03Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2387,
    "record": {
     "kind": "decision",
@@ -4632,7 +4621,18 @@
    },
    "n": 21800,
    "at": "2026-12-25T04:48:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Live and read on live: Release #851 (PR #2904, sync 065b93c, byte-checked by the site). Done-when, every clause read on live by the builder: support_tickets tier 1 on ids 3 and 8, 2 on 4, 4 on 5, 6, 7 (and TRV-20261219-00001 keeps 4); support_thread lines 2081 (ticket 3) and 2088 (ticket 8) by the system say time alone never changes a tier, each with its Undo data; #st-tierv reads exactly those tiers at 1280 and 390 (live-read runs 51729444199 and 51730676479, logs deleted); tier_true.php passed at the door. The 0184 \u00a72 note is in main (PR #2905), and so is the hand-off, handoffs/2427-build.md (PR #2906). Claims returned. For the PM: Verify by its own reader, then the stage. Not tested: a real database deadlock.",
+    "role": "Session"
+   },
+   "n": 21801,
+   "at": "2026-12-25T05:28:20Z"
   }
  ],
- "last_n": 21800
+ "last_n": 21801
 }
