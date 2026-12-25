@@ -146,6 +146,12 @@ try {
     }
     $fresh(); [$id, $a] = $brief(); $kb = $k($a);
     foreach (['staff' => false, 'Project Manager' => true, 'CEO' => true, 'founder' => true] as $lv => $may) { $as($lv); $w = $R::mayWithdrawBrief($pdo, $kb); $as('staff'); $ok("5. withdraw his question as $lv: " . ($may ? 'allowed' : 'refused, with why'), $may ? $w === '' : strpos($w, 'Only the CEO, the Project Manager or Jason') === 0, $w); }
+    $res = function (int $id, int $carrier, int $target) use ($R) { try { return $R::applyResult($GLOBALS['pdo'], ['task' => $carrier, 'ticket' => $id, 'outcome' => 'done', 'evidence' => 'checked the brief', 'actions' => [['type' => 'task_withdraw', 'task_id' => $target, 'reason' => 'no longer needed']]], 'Session (sample)'); } catch (Throwable $x) { return 'thrown: ' . $x->getMessage(); } };
+    foreach (['Support agent' => false, 'CEO' => true] as $ag => $may) {
+        $fresh(); [$id, $a] = $brief(); $c = $task($id, 'Look at the brief', $ag, 'Running'); $res($id, $c, $a);
+        $ok("5. an agent's result from a $ag task withdrawing his question: " . ($may ? 'applied' : 'refused, with why'), $may ? $k($a)['status'] === 'Withdrawn' : $k($a)['status'] === 'No-go' && (bool) $lines($id, '%Only the CEO, the Project Manager or Jason withdraws%'), [$k($a)['status'], array_column($lines($id, 'Refused%'), 'body')]);
+    }
+    $fresh(); [$id, $a] = $brief();
     $other = $task($id, 'Something else', 'Support agent', 'Queued'); $ok('5. any other task is not held by this check', $R::mayWithdrawBrief($pdo, $k($other)) === '');
     $api = (string) file_get_contents($app . '/../website/api/support.php');
     $ok('5. the page\'s door asks the same check before a withdrawal', strpos($api, 'SupportRun::mayWithdrawBrief($pdo, $wk)') !== false && strpos($api, "case 'brief_mark'") !== false);

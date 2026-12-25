@@ -23,8 +23,8 @@
    "where": "SupportRun::founderChangeTask"
   },
   {
-   "what": "Only the CEO, the Project Manager and Jason withdraw a question that waits for him, checked at the page's door as the tier is; anyone else is refused with the reason",
-   "where": "SupportRun::mayWithdrawBrief, api/support.php 'actions'"
+   "what": "Only the CEO, the Project Manager and Jason withdraw a question that waits for him: checked at the page's door as the tier is, and in the one applier for an agent's result, by the agent on the task that carries it (read from its row, never the session's name); anyone else is refused with the reason. Code's own withdrawals are unchanged",
+   "where": "SupportRun::mayWithdrawBrief, applyActions ('task_withdraw'), applyResult; api/support.php 'actions'"
   },
   {
    "what": "Review and Decide marks for Jason's view only: a new table apart from support_thread (login, ticket, question line, step, time; no words), taken only from his own login; no thread line, packet or count reads them",
@@ -47,7 +47,7 @@
  ],
  "map": "handoffs/2529-map.json",
  "high_risk": "security: who may give and withdraw the Founder's answer (Tier 4, the CTO)",
- "evidence": "Built on the live mirror main 04e0394. founder_answer_flow.php 45/0 in America/Phoenix and in UTC on MariaDB 10.11, PHP 8.3; on the live code it fails (the functions are missing). founder_answer_guard.php 29/0, founder_wait.php 157/0, founder_remind.php 135/0, the same as on the live code. b1_actions.php, api.php and engine.php stop on this container's set-up the same way on the live code and with this release. Not run: PHP 8.0, MySQL 5.7, the browser tests, the live site. The api door's withdraw check is read by the test, not called over HTTP.",
+ "evidence": "Built on Sync 2026-12-25 21:18 UTC (traverse-3way-sync 2f86cb9), after #2523, #2525 1a and #2372 R1 went live. founder_answer_flow.php 47/0 in America/Phoenix and in UTC on MariaDB 10.11, PHP 8.3; on the live code it fails (the functions are missing). founder_answer_guard.php 29/0, founder_wait.php 157/0, founder_remind.php 135/0, the same as on the live code; lost_calls.php and no_dead_ends.php give the same counts on the live code and with this release; r5f.php stops on this container's set-up both ways. Not run: PHP 8.0, MySQL 5.7, the browser tests, the live site. The api door's withdraw check is read by the test, not called over HTTP.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/founder_answer_flow.php",
@@ -55,7 +55,6 @@
   }
  ],
  "switch": "",
- "needs": [
-  "#2523 (PR #2951) live first: rebuilt on its live copy before handover"
- ]
+ "needs": [],
+ "built_on": "Sync: 2026-12-25 21:18 UTC"
 }
