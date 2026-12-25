@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "result",
-    "body": "Plan r4 pushed: handoffs/2445-plan.md on claude/2445-founder-wait. It carries the CTO's five rulings (move 21931): who may end the wait, Undo of his ruling, no relayed answer counts, Reopen at Tier V, and a ruling that names its brief. The ADR manager confirms r4 and the designer makes mockup r2, both now.",
-    "role": ""
-   },
-   "n": 21932,
-   "at": "2026-12-25T07:30:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
    "id": 2448,
    "record": {
@@ -4580,7 +4569,18 @@
    },
    "n": 22331,
    "at": "2026-12-25T13:40:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), stated assumptions, unverified, source 'Gemini, 2026-12-25' (Jason's questions). These are not Intuit's word and not a measurement. (A1) Voiding a never-captured hold has no fee; the batch cutoff applies only after capture. (A2) A partial capture's remainder carries no fee; the issuer releases it when its hold window ends. (A3) An uncaptured authorization is typically valid up to 7 days, varying by network and issuer. How each is measured, by code (R0, the system builds its own knowledge): A1 and A2 by Reports' fees from deposits (22324, 22331); a fee with no sale or a fee above the charge's rate raises a ticket. A3 by the hold's age at capture or void, logged against its result: an expired or refused capture on an old hold raises a ticket. What A3 means for the design: no hold outlives 10 minutes. The checkout window (20898) and renewals (21589) are captured or voided within it. So A3 matters only to 21603's last resort, where a void with no answer is left to lapse at the issuer. There it is the release time we tell the buyer ('may show as pending for a few days'), and the order's history records the hold's age. The cart never holds an order: items sit in the cart unheld until Place order. So no design point arises from a longer cart. The CTO is asked whether A3 needs its own check before Build.",
+    "role": "cfo"
+   },
+   "n": 22332,
+   "at": "2026-12-25T13:42:06Z"
   }
  ],
- "last_n": 22331
+ "last_n": 22332
 }
