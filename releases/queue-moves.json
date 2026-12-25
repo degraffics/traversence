@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "The CTO ruled on the probe's results (43369), with the CFO asked to concur. 20854's single full-amount authorization, captured once (in full or for the rest), is the build, and 21614's fallback is dropped. The remainder after a partial capture needs no void and must never get one, because a void would cancel the capture; the issuer releases it, and the page and receipt say 'the rest of the hold is released by your bank'. Before Build, the probe also records a void attempted after a partial capture, which needs a small QbProbe addition: a new step on #2415's behaviour check and a new release. The first live orders are read back as the production check. Next: the CFO's concurrence, then Jason's go.",
-    "role": ""
-   },
-   "n": 22321,
-   "at": "2026-12-25T13:38:03Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4706,7 +4695,18 @@
    },
    "n": 22720,
    "at": "2026-12-25T20:04:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "result",
+    "body": "Built on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 4ef8e138, branch claude/2540-2541-preflight-site-share; record handoffs/2540-build.md. Tests pass: preflight-parity-test.py (7), live-read-site-share-test.py (5), release-send-refusal-test.py (17). Needed: Planning Go (session manager), Build (Release & QA, in review), Tier 4 (CTO, asked); then merge.",
+    "role": "builder"
+   },
+   "n": 22721,
+   "at": "2026-12-25T20:04:48Z"
   }
  ],
- "last_n": 22720
+ "last_n": 22721
 }
