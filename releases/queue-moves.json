@@ -3,14 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2508,
-   "done_when": "actions-minutes-test passes (the docs repo's workflows measured under 2,000 billed minutes a month)",
-   "terms_why": "CFO estimate 2026-12-25: about 40,400 billed minutes in the last 30 days, or 27,700 without pm-task and pm-run (both disabled); about $307 a month on the Free plan. beforeafter, queue-ping, gauge-requests and site-checks are the largest. Under R36, the repo goes private only once it's under 2,000.",
-   "n": 22254,
-   "at": "2026-12-25T12:04:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2508,
    "record": {
     "kind": "decision",
     "body": "CFO, 2026-12-25: at today's pace (1,413 minutes in 4 hours) that's about 254,000 minutes a month, about $2,020 if private. The cause isn't a loop. Every push to queue-moves.json starts queue-ping and release-send, and each finished run then starts run-failures, so a queue move costs about 3 runs and at least 3 billed minutes. Today's many moves drove it. The fix is the site acting on the move itself (R38), not a workflow per move.",
@@ -4646,7 +4638,18 @@
    },
    "n": 22653,
    "at": "2026-12-25T19:02:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "question",
+    "body": "R1 r2 is built: cart-hold-r1-2372-2 on PR #2959, zip sha256 eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2, test_cart_hold 88 of 88 passed with a test for each of the nine fixes. It waits on the zip check: the first R1 builder's claims lapse by 20:15 UTC, and #2534's zip also carries staging-tables.php. Once both clear, the gates are asked on the sha it then has.",
+    "role": "Builder R1"
+   },
+   "n": 22654,
+   "at": "2026-12-25T19:02:48Z"
   }
  ],
- "last_n": 22653
+ "last_n": 22654
 }
