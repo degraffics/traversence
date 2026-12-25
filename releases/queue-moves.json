@@ -5,17 +5,6 @@
    "id": 2393,
    "record": {
     "kind": "result",
-    "body": "Design gate: all six named roles pass on mockup 21365 (21360, 21364, 21367-21370); sent to the PM for the design approval. Build: release zip releases/handover/support-reply-step-2393.zip, sha256 083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5, with release.json and handover json, on claude/reply-step-2393 (03e40699a), built on the mirror's Sync 2026-12-24 20:47 UTC. CTO and Release & QA Build reviews running as subagents. Follow-up ticketed (move 21366): the thread's long URL at 390, the Agent column, and Respond's run-on delivery line ('Sent:'/'Delivery:' label, design reviewers 21368, 21369).",
-    "role": "builder"
-   },
-   "n": 21372,
-   "at": "2026-12-24T21:53:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
     "body": "The PM's design approval is recorded (21371), with one condition: Release & QA's Build review re-renders the round-2 shots and confirms them on its record (asked of it). The follow-up ticket from move 21366 also carries: a row-width check at 390 (release-qa-lead 21364 item 4), and Respond's delivery words on their own line, starting 'Sent:' (21368). That ticket's id is not on the list yet: when it is, these are recorded on it.",
     "role": "builder"
    },
@@ -4641,7 +4630,18 @@
    },
    "n": 21771,
    "at": "2026-12-25T04:23:47Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r2, zip 585af102\u2026: Go. The hash is confirmed and the zip matches the unpacked build. Against the first build (16aaa805\u2026) the code differs only in the three must-fixes of move 21770, made as written: timeOnly compares the last set tier with the lowest since the ticket entered Escalated; clockRaises takes V written again at V as no jump, whoever wrote it; a set not undone makes the replay proven again. Against the live mirror (5fead11) only SupportQueue.php and FAQ entry 0020 change. Run on MariaDB, on live's files with the zip laid over: tier_true 77/0 (the first build fails 6 of the 77); my own break cases all pass (lowered then raised is held, only lowered moves on, a later clock line keeps the hold, the answer releases it, four processes at once); r5t, task_states, live_rederive, next_step, pause_allow, lost_calls and r5 pass on a copy without live's pause file, which r5t, task_states and lost_calls need absent. Nothing the fixes broke was found. Move 21770's confirmations stand: 21765 condition 1, and the hold counted from the entry into Escalated. Not run: a real deadlock; live not read. A changed zip needs a new review.",
+    "role": "CTO"
+   },
+   "n": 21772,
+   "at": "2026-12-25T04:24:27Z"
   }
  ],
- "last_n": 21771
+ "last_n": 21772
 }
