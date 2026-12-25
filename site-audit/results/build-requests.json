@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T03:29:52.128Z",
+ "at": "2026-12-25T03:34:34.867Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -14334,7 +14334,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "handoffs/2426-plan.md: the pause file stays the switch; whose turn it is lives in site_release_settings (support_turn), advanced by code in the queue's own badge order (0184 §1) at the Resolved/Closed event, the clock catching up",
-   "done_when": "/admin/dashboard/support/3 shows 'It is this ticket's turn'; /admin/dashboard/support/2 shows 'Its turn is over'; tools/support-step5-tests/queue_turn.php passes",
+   "done_when": "/admin/dashboard/support/2 shows 'Its turn is over'; /admin/dashboard/support/2 shows 'Next: TRV-'; tools/support-step5-tests/queue_turn.php passes",
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "returned": "",
    "help": [],
@@ -14380,7 +14380,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "done_when": "Code sets each open ticket's tier from its real condition (0184 §2), never from time passing, with a thread line naming who set it and why; tickets 00002-00008 read their correct tier on live; a test shows a clock escalation never raises the tier",
+   "done_when": "/admin/dashboard/support/3 shows 'time alone never changes a tier'; /admin/dashboard/support/5 shows 'time alone never changes a tier'; /admin/dashboard/support/8 shows 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes",
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "returned": "",
    "help": [],
@@ -14390,10 +14390,16 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2427 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning",
+   "shown_stage": "Planning · design",
    "status": "In progress",
    "late": false
   },
@@ -15010,7 +15016,7 @@
   "totals": {
    "agent": 14718,
    "escalation": 144,
-   "substitution": 1115,
+   "substitution": 1116,
    "person": 3942,
    "governance": 125
   },
@@ -15124,7 +15130,7 @@
     "day": "2026-12-25",
     "agent": 40,
     "escalation": 0,
-    "substitution": 71,
+    "substitution": 72,
     "person": 31,
     "governance": 0
    }
@@ -15230,7 +15236,7 @@
     "role": "Project Manager",
     "agent": 10470,
     "escalation": 121,
-    "substitution": 773,
+    "substitution": 774,
     "person": 1367,
     "governance": 57
    },
@@ -16471,7 +16477,7 @@
     "role": "Project Manager",
     "agent": 13,
     "escalation": 0,
-    "substitution": 34,
+    "substitution": 35,
     "person": 21,
     "governance": 0
    },
@@ -16486,6 +16492,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2427,
+    "at_utc": "2026-12-25T03:33:47Z",
+    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2426,
     "at_utc": "2026-12-25T03:17:26Z",
@@ -16653,13 +16666,6 @@
     "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
     "step": "release",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2402,
-    "at_utc": "2026-12-25T02:06:44Z",
-    "who": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
