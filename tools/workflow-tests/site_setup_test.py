@@ -44,7 +44,8 @@ def read(p):
 act = read('.github/actions/site-test-setup/action.yml')
 ok('item 1: one setup lays out the mirror as <root>/app and <root>/website (real directories, a plain copy)',
    'sync-app:app' in act and 'sync-storage:website' in act and re.search(r'cp -a "\$src" "\$dst"', act) is not None and 'cp -al' not in act and 'ln -s' not in act)
-ok('item 1: it starts MariaDB and sets the test database for the steps after', 'mariadb:10.11' in act and 'MYSQL_TEST_DSN=' in act and 'DB_HOST=' in act)
+dbs = read('tools/page-audit/test-db-start.sh') if 'tools/page-audit/test-db-start.sh' in act else act   # #2403: the start moved to its script
+ok('item 1: it starts MariaDB and sets the test database for the steps after', 'mariadb-server' in dbs and 'mariadb:10.11' in dbs and 'MYSQL_TEST_DSN=' in dbs and 'DB_HOST=' in dbs)
 ok('item 1: it installs Chromium (Playwright)', 'pw-install.sh' in act and 'setup-node' in act)
 for wf, job in (('support-live-read.yml', 'ticket'), ('support-task.yml', None), ('live-read.yml', None), ('pm-run.yml', 'deliver')):
     text = read('.github/workflows/' + wf)

@@ -62,3 +62,11 @@ didn't run send.py and doesn't merge.
 - The API still served the old head to release-send's check, and release-send then logged "head d3fd8513043e was refused already; waiting for a new push": a deadlock, since no builder push was due.
 - Fix: #2448 (the CTO's Tier IV ruling, move 21877). This handoffs-only commit is the one push that lets release-send run again; the gates cite the zip's sha, so they hold.
 - What the system learned: a land step that pushes after the send check must not leave the head looking refused; release-send should re-check a head moved by the system's own land step without waiting for a builder.
+
+## Release 2 (2026-12-25): a void after a partial capture
+Jason's go (move 22385): steps 5v and 5w record what the sandbox does with a void sent after the $6.00 partial capture, and
+whether the capture survives it. The build never sends such a void (the CTO's 22321). Item 7 now cites Intuit's answer (the CFO's 22335).
+Zip qb-probe-2415-2.zip (QbProbe.php only), built on Sync 2026-12-25 14:14 UTC; qb-probe.php 89/0; the zip check is clean.
+The 0098 evidence note goes in its own docs PR.
+What the system learned: a handover PR carries only its pair, handoffs/ and tools/<area>-tests/, so a decision note
+for the same work goes in its own PR (release_send.py handover_pair).

@@ -211,10 +211,10 @@ def gh_problem(tk, c):
 HANDED = ('releases/inbox/', 'releases/handover/')
 
 
-def branch_adds_release(where):
-    """#2383: the checked-out branch adds a release (releases/inbox/ or releases/handover/) against origin/main: a local read, never
+def branch_adds_release(where, ref='HEAD'):
+    """#2383: the branch (ref) adds a release (releases/inbox/ or releases/handover/) against origin/main: a local read, never
     the network (the hook has 15 seconds and fails open)."""
-    p = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', 'origin/main...HEAD'], cwd=where, capture_output=True, text=True)
+    p = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', 'origin/main...' + ref], cwd=where, capture_output=True, text=True)
     return p.returncode == 0 and any(n.startswith(HANDED) for n in p.stdout.split())
 
 
@@ -235,6 +235,55 @@ def release_problem(tk, c, where):
         if merge and branch_adds_release(where):
             return 'a merge of a release PR by a session (release-send.yml merges it once its gates are Go)'
     return ''
+
+
+def push_sources(tk, root):
+    """#2522 (Release & QA must-fix 1): (the folder, the local refs) a `git push` sends: `git -C <dir>` honoured, each refspec's source,
+    the current branch when none is named; a delete (":branch") sends nothing."""
+    i = tk.index('push') if 'push' in tk else len(tk)
+    where, k = root, 0
+    while k < i:
+        if tk[k] == '-C' and k + 1 < len(tk):
+            where = os.path.join(root, tk[k + 1]); k += 1
+        k += 1
+    pos = [a for a in tk[i + 1:] if not a.startswith('-')]
+    if len(pos) <= 1:
+        return where, ['HEAD']
+    return where, [r.lstrip('+').split(':', 1)[0] for r in pos[1:] if r.lstrip('+').split(':', 1)[0]]
+
+
+PREFLIGHT_SECONDS = 8   # inside the hook's 15 (ADR condition 2, move 22527); past it the push goes ahead
+
+
+def handover_preflight(where, c, refs=('HEAD',)):
+    """#2522: a push of a branch that hands a release over is refused here for what release-send would refuse on it (release_send.preflight,
+    the same function the workflow's pick runs), so the builder sees it before the push, not on the ticket later. Only the refs the push
+    sends are checked. Fails open: an error, a failed fetch (origin/main could be stale: a start record not yet seen) or a slow check lets
+    the push through, and the PR's comment still says it (ADR condition 2, move 22527)."""
+    if not c.get('release_send_only'):
+        return ''
+    refs = [r for r in refs if branch_adds_release(where, r)]
+    if not refs:
+        return ''
+    import threading
+    out = {}
+
+    def run():
+        try:
+            f = subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=where, capture_output=True, timeout=5)   # the start record is on main
+            if f.returncode != 0:
+                out['skip'] = 'the fetch of origin/main failed'
+                return
+            import release_send
+            out['why'] = [w for r in refs for w in (release_send.preflight(where, r, fetch=False)[0] or [])]
+        except Exception as e:   # noqa: BLE001 (fail open)
+            out['skip'] = type(e).__name__
+    t = threading.Thread(target=run, daemon=True)
+    t.start(); t.join(PREFLIGHT_SECONDS)
+    if t.is_alive() or 'skip' in out or 'why' not in out:
+        sys.stderr.write('align.py: the handover pre-flight did not finish (%s); the push goes ahead.\n' % (out.get('skip') or 'out of time'))
+        return ''
+    return '; '.join(out['why'])[:1500]
 
 
 def site_problem(tk, c):
@@ -281,6 +330,12 @@ def pre(event, env, root=ROOT):
             why = push_problem(tk, event.get('cwd') or root, c)
             if why:
                 nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; %s, a ticket move through queue.py' % rel
+            else:
+                at, sends = push_sources(tk, event.get('cwd') or root)
+                pf = handover_preflight(at, c, sends)
+                if pf:
+                    return 2, ('Refused by the session-alignment hook (#2522): release-send would refuse this handover: %s. Next: fix it on the branch '
+                               '(python3 tools/page-audit/release_send.py preflight says the same), then push again; owner this session, now.' % pf)
         elif cmd == 'gh':
             why = gh_problem(tk, c)
             nxt = 'change files on a claude/<topic> branch and open a PR (R2); %s, a ticket move through queue.py' % rel
