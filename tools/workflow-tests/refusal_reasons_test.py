@@ -637,7 +637,12 @@ class Rerun(Case):
         """The command's result and send.py's pipeline_check on the same zip."""
         rc, out = self.run_it(w, rr.CHAIN_TEST, PATH=path)
         code = ("import sys; sys.path.insert(0, 'tools/page-audit'); import send; r = send.pipeline_check(sys.argv[1], sys.argv[2]); print('WHY:' + r)")
-        p = subprocess.run([sys.executable, '-c', code, w.zip, w.mirror], cwd=w.docs, env=dict(os.environ, PATH=path), capture_output=True, text=True)
+        told = os.path.join(w.t, 'told')
+        p = subprocess.run([sys.executable, '-c', code, w.zip, w.mirror], cwd=w.docs, env=dict(os.environ, PATH=path, TV_REFUSALS=told), capture_output=True, text=True)
+        self.reasons = []
+        if os.path.exists(told):
+            with open(told) as f:
+                self.reasons = rr.read(f.read())
         why = p.stdout.split('WHY:')[-1].strip()
         self.assertEqual(rc, want, out)
         self.assertEqual(bool(why), want != 0, why)
@@ -687,6 +692,61 @@ class Rerun(Case):
                 self.assertEqual((rc, same['ok']), (want, want == 0), out)
                 self.assertEqual('why ' + PLANTED in out, want == 1)   # a session sees the output; no public place does
                 self.assertIn("Don't put it in a ticket", out)
+
+    def test_the_exact_line_a_record_prints_runs(self):
+        """Release & QA's first: the command as a refused release's record gives it, run through a shell, with only the mirror's folder filled in."""
+        a, b = 'tools/x-tests/one_test.py', 'tools/x-tests/two_test.py'
+        for tests, code in (((a,), 'named-test'), ((a, b), 'named-test'), ((rr.CHAIN_TEST,), 'chain-test/fails')):
+            with self.subTest(tests=tests):
+                w = self.chained('both')
+                put(w.docs, {a: 'raise SystemExit(1)\n', b: 'raise SystemExit(1)\n'})
+                os.makedirs(os.path.join(w.docs, 'releases', 'handover'))
+                shutil.copyfile(w.zip, os.path.join(w.docs, 'releases', 'handover', STEM + '.zip'))
+                record = rr.render([dict(code=code, test=t, check='[verify] mine') for t in tests], REL)
+                line = [x for x in record.split('\n') if 'donewhen.py tests' in x]
+                self.assertEqual(len(line), 1, record)
+                e = {k: v for k, v in os.environ.items() if not re.match(r'GITHUB_|TV_|DB_|MYSQL_|BENCH_', k)}
+                p = subprocess.run(['sh', '-c', line[0].replace('<mirror folder>', w.mirror)], cwd=w.docs, env=dict(e, PATH=self.bin(w, self.PHP)), capture_output=True, text=True)
+                last = p.stdout.split('== Result')[-1]
+                self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+                for t in tests:
+                    self.assertIn(t, last)
+
+    def test_the_chain_test_named_as_a_releases_own_test_gives_both_answers(self):
+        w = self.chained('live-red', live='live-red', plan={'tests': [rr.CHAIN_TEST], 'done_when': [{'test': rr.CHAIN_TEST, 'what': 'x'}], 'no_tests_reason': None})
+        rc, out = self.run_it(w, rr.CHAIN_TEST, PATH=self.bin(w, self.PHP))
+        self.assertIn('Chain check, with and without the zip: %s\n  passes' % rr.CHAIN_TEST, out)
+        self.assertIn("Named test, the zip's own check: %s\n  fails" % rr.CHAIN_TEST, out)   # that check has no run without the zip
+        self.assertEqual(rc, 1)
+
+    def test_every_new_check_is_marked_however_far_up_it_failed(self):
+        w = self.chained('far')
+        php = 'if grep -q "// far" "$2/lib/TaskCall.php"; then echo "FAIL  [approve] the filled gate is approved — x"; i=0; while [ $i -lt 400 ]; do echo "PASS  a line of output"; i=$((i+1)); done; echo "FAIL  [verify] mine — y"; exit 1; fi\nexit 0\n'
+        out, _ = self.agree(w, self.bin(w, php), 1)
+        want = ['[approve] the filled gate is approved', '[verify] mine']
+        self.assertEqual(re.findall(r'^New failing check: FAIL  (.+?) — ', out, re.M), want)
+        self.assertEqual(re.findall(r'^  New failing check: (.+)$', out.split('== Result')[1], re.M), want)
+        self.assertEqual([x['check'] for x in self.reasons], want)   # the record's list is the marked list
+
+    def test_a_test_stopped_for_time_says_it_has_no_output(self):
+        w = self.world({RUN: MINE_RUN})
+        t = 'tools/x-tests/slow_test.py'
+        put(w.docs, {t: 'import time\nprint("%s", flush=True)\ntime.sleep(30)\n' % PLANTED})
+        p = os.path.join(w.docs, 'tools', 'page-audit', 'donewhen.py')
+        s = open(p, encoding='utf-8').read()
+        self.assertEqual(s.count('timeout=120'), 1)
+        put(w.docs, {'tools/page-audit/donewhen.py': s.replace('timeout=120', 'timeout=1')})   # this copy only
+        rc, out = self.run_it(w, t)
+        self.assertEqual(rc, 1, out)
+        self.assertIn('The check keeps no output of a test it stops', out)
+        self.assertIn('Note: donewhen.py differs from main.', out)
+
+    def test_a_map_lays_the_files_out_as_the_check_does(self):
+        m, t = 'app/migrations/2026-12-24_x.sql', 'tools/x-tests/mig_test.py'
+        for plan, want in (({}, 0), ({'map': 'handoffs/2393-map.json'}, 1)):
+            w = self.world({RUN: MINE_RUN, m: 'SELECT 1;'}, plan)
+            put(w.docs, {t: "import os, sys\nsys.exit(0 if os.path.isfile(os.path.join(sys.argv[1], 'migrations', '2026-12-24_x.sql')) else 1)\n"})
+            self.assertEqual(self.run_it(w, t)[0], want)
 
     def test_it_is_refused_before_anything_runs(self):
         w = self.chained('fine')
