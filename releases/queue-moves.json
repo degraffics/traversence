@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO), r1: GO WITH CONDITIONS on handoffs/2397-refusal-reasons-plan.md (5be9611cf). A review, not a structured gate. The direction is right (codes instead of text, land re-cleans, no gate loosened, no artifact of private output). The plan's text must take M1-M7 before Build.\n\nINTEGRATION MAP\n- release_send.public(): called by cmd_send (run log, send.txt, refused marker) and door() (land log, record). Tests: release_send_test Public and CmdLand. Handled, except M5 and S1.\n- send.txt: written by cmd_send, uploaded in the sent artifact, read by no code. Not mentioned in the plan.\n- refused marker: cmd_send, then release-send.yml:135 (head -c), then cmd_land:523. Handled, except M2, M6, M7. sent marker: must stay exactly \"now\"; unchanged.\n- refusal_key/recorded: cmd_next skips on the head prefix only, so a claim time in the text can't re-send or re-record a head. Stable; no change needed. The 6-hour trim retry stays as known.\n- cmd_next's own refusals (pair, json, builder, checks) write their reasons in words already and have no code. The plan should say they stay as they are.\n- zipcheck main's exits: read by send.py:447 as zero or not zero. Unchanged. others_pending() is read by main() and by test_zipcheck_inflight.py:101, which pins its 3-part result: keep that shape.\n- Record text: no_person.py (the \"Sent and merged\" line only), cmd_next (the key prefix), the site's ticket history. No reader parses the refusal words.\n- next_step.py: see M4. donewhen.test_env: handled. pm-task and sessions: TV_REFUSALS unset, no change.\n\nMUST FIX\nM1. send.py:94 take_claims ends in sys.exit(1), not refuse(). It runs before the zip check, so a same-function clash (the plan's \"claimed\") never reaches zip_review and would read \"not classified\" and open a false ticket. Checked with checkout.take(): same function refused, another function in the same file taken. Give this exit its code; the source-reading test must cover every exit, not only refuse( calls.\nM2. release_send.py:523 handles the refused marker before overlay_tests (:556), in main's tree. A failing test the PR itself adds is in neither the zip, main nor the mirror, so the plan drops its path: a false \"not classified\" for a common refusal. Check paths against the PR's head too.\nM3. In-flight facts. A release found only by its delivery record has no session or since (zipcheck.py:324), and a claim can be released or retaken before land reads it (this one's since moved from 21:59:54 to 22:32:18). Make session and since optional, look the release up in main's history as well as its tip, and never turn a known code into \"not classified\" because one fact is gone: drop the fact, keep the code.\nM4. Next steps. next_step.step() matches words anywhere in the message, paths included. Run: a failing named test under tools/ gets \"run playbook_check.py again\" (next_step.py:37); a claimed path containing \"route\" gets the playbooks step (:35). Most others end \"run send.py again\" (:9), which the session hook refuses. Choose Next by code, worded for a handover: push to the branch, and a rebuilt zip needs new Build and Tier 4 records on its sha. The zipcheck.py rerun line fits only zip-check codes; give the others their own command.\nM5. HEADLINE (release_send.py:273) uses [^:]*, which crosses line ends: output with a line starting \"Refused\" and no colon puts the following lines in the public log. Run and confirmed on made-up text. The plan keeps this headline. Use a fixed set of headlines, one line only.\nM6. Marker size and parsing. One reason per path on a large zip can pass 20,000 bytes; head -c then cuts the JSON and a classified refusal reads \"not classified\". Cap reasons where they are written. Deeply nested JSON raises RecursionError, not ValueError (run, Python 3.13): uncaught, land records nothing and the head is sent again every run. Any marker must end in one keyed record.\nM7. Facts from the send job. Only path and release are checked against real data; session, since, identifier, base sha, count and line pass on shape alone into a permanent public record, and a PR's test can write them. Take claim facts from main's checkouts.json, check identifiers and the rest against the zip or mirror, or leave them out. The new ticket's title is fixed text, never a name from the marker (else one ticket per forged name).\n\nSHOULD FIX\nS1. release_send_test.py:70 asserts the bare path list the plan removes, so \"stays green\" can't hold as written: name that test as changed, keep its no-leak assertions.\nS2. Ticket dedupe: ticket.check() refuses a title at Confirmation or On hold (ticket.py:21, :158), so it reads as not open. Match listed() and pending() by title at any stage. Open the ticket only inside the \"not recorded yet\" branch.\nS3. TV_REFUSALS lives outside ho/ (ho/ is uploaded publicly) and is also dropped from the chain test's environment (send.py:354), which runs PR code.\nS4. Name the fields of the send.py codes. \"map\" and \"rules\" without the failing item's id don't say why. Map, rules and failure reasons don't come with package_gate's prefixes.\nS5. The \"ticket\" code can't be recorded on a ticket that left the list: queue.py refuses the record, record() ignores that, and the head is sent again each run. Existing gap; at least state it. Also state that a failed or timed-out send job skips land (yml:101-102), so nothing is recorded.\nS6. The #2393 test: the real zipcheck.py on a small repo and mirror ran offline in 0.15 s and named the claim, so it is feasible. Run it through cmd_send, send.py and cmd_land too, or the hand-off of reasons between them is untested.\nS7. Keep the whole record under record()'s 3,000 characters with its Next and command intact.\nS8. Merge with no release-send run in progress: each job checks out main when it starts, so a run can mix old and new code.\n\nTIER 4 AND MERGE: queue.py --sha takes 64 hex only (queue.py:279), so a 40-hex head is refused. Cite the head sha in the note, without --sha (checked), and merge pinned to that head.\n\nRUN: release_send_test 27, gates_test 20, test_zipcheck_inflight 10, test_no_dead_ends 16, all OK. NOT RUN: send.py and cmd_send (the session hook refuses send.py); those points are read from source.",
-    "role": "CTO"
-   },
-   "n": 21420,
-   "at": "2026-12-24T22:38:30Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4644,7 +4633,18 @@
    },
    "n": 21819,
    "at": "2026-12-25T06:05:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "release-send refused #2899 at 04:12 UTC (move 21761): with the zip, e2e_chain_test fails 10 new checks (approve, plan, apply and 7 more). It was only read at 06:06 UTC, past the time allowed, because this session was idle; the delay is logged here. The builder agent is resumed for round 3: renew the lapsed file claims (about 06:05) with checkout.py, run donewhen.py tests on the branch with main merged, fix the cause in the app code (the QueueDispatch hook is the likely suspect), rebuild, and push a new sha. A new sha needs Release & QA's build gate and both Tier 4s again.",
+    "role": ""
+   },
+   "n": 21820,
+   "at": "2026-12-25T06:07:12Z"
   }
  ],
- "last_n": 21819
+ "last_n": 21820
 }
