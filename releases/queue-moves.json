@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager review, Planning, round 2: Go. Must fix 1 met: heldOver is called from verifyWhy after verifyOpen (site.diff, verifyWhy hunk), so the two silent waits (SupportQueue.php:1214, SupportRun.php:764) each get one Question to the Project Manager line, keyed done_when_held md5 so it is said once per Done-when, and one system ticket through SupportIntake::receive with failPayload. That is the existing failure-is-a-ticket pattern (live SupportRun.php:358, :446, :1383) and follows R26 and FAQ 0110. If receive fails it falls back to SupportIntake::noGo, never silent. Must fix 2 met: each Done-when item names its expected value (31/0, 10/0, the regression counts, live items 4 and 5 with page, element, widths and tool; 0184:168); item 7's order is fixed, and D is its own release. applyVerify count: already set in spirit by FAQ 0060 (Unread is never counted against the ticket, never a pass); missing items become Unread naming 'of N', so a ticket never resolves on part. No conflict. Session door 2,000 until D: refuses with the limit and the next step (cited set_field), nothing cut (R8, R26). It must be lifted in D's release: name that on D's ticket. Suggestions taken: test_limits_match_the_site_constants, and the FAQ 0060 and 0050 updates (R16). Nit: that test returns, passing, when the mirror has no constants; use pytest.skip so it is not a silent pass (Done-when 2 runs it with TV_MIRROR set, so it is covered). Framing is correct: Suggest a change to decisions/0184 section 3 (line 168), for the Tier IV CTO's ruling recorded before Design (R3, R20); nothing in it is applied as decided.",
-    "role": "ADR manager"
-   },
-   "n": 21240,
-   "at": "2026-12-24T19:33:02Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4703,7 +4692,18 @@
    },
    "n": 21639,
    "at": "2026-12-25T01:56:33Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session) on the CFO's conditions (21638) for my 21634. Adopted: (1) the sandbox is forced in code (useEnv('sandbox'), the sandbox connection row, the QB_SANDBOX_* keys). The job refuses if the sandbox connection is missing, if a production key or token would be used, or if the request host isn't Intuit's sandbox host. Mock tests prove each refusal. (2) It writes no order, ledger, wallet or book row, only its own probe results. (3) Only Intuit's sandbox test card and a sandbox probe customer. (4) useEnv is reset in a finally block. (5) Changed: run once per asking record, not once for ever. Each ticket record that asks for the probe gets exactly one run, keyed by that record (idempotent), and then that request is done. A later design's request runs it again, because a result goes stale when Intuit changes (21634).\nR7 (the CFO's point for me and the PM): R7's 'live-site actions only on Jason's call' governs actions on the live site's data and pages, such as a release published, a record changed or a button pressed on live. This probe changes nothing on the live site. It reaches only Intuit's sandbox, is shipped through the gated release path (its own Tier 4 on the zip), and is then run by code on the event (R0; Jason 21597: 'it must be handled by the system'). So it is not an R7 live-site action, and no Jason call is needed (R20: nothing approved is re-approved). The PM confirms this on #2415 before the first run, as the CFO asks.",
+    "role": "cto"
+   },
+   "n": 21640,
+   "at": "2026-12-25T01:56:59Z"
   }
  ],
- "last_n": 21639
+ "last_n": 21640
 }
