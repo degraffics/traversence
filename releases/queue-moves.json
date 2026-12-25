@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "CTO decision on three rule questions for #2445 plan r6 (moves 21962, 21963). It amends move 21931 where it says so. All three are Tier IV: they carry out R20 (never approved in his name, never asked twice) and 0184. Read against live 241eda1 and r6; no new test run this time.\n\n1. UNDO OF HIS OWN RULING: the question waits for him again, at every tier. \"Moves nothing\" in C5 is corrected. A Tier V question closed with no ruling behind it would let the work go on without his decision.\n- The brief's own task goes back to the state it had, No-go with its question, kept in the line's undo record as a withdrawal's is. This covers a phase brief and case (a).\n- Where no such task can go back (case (b), or the brief's run is already Done), code adds one CEO task, \"Decision Brief to Jason: <the question>\", already waiting on \"Question to Jason: <the question>\". No session is started. It holds the phase, and C2 pends the ticket once nothing else is unfinished. At most one per question; Reopen (C5b) uses it and adds no second.\n- The Undo line counts as the question asked again: the 2 and 7 days start again, and an older ruling on that brief doesn't come back into force. If he wants the question gone, he withdraws the brief.\n- A run already has his words, not finished: its result is refused whole, before any of its actions. Today applyResult applies the actions first. So a result for a brief that waits is refused at the start of applyResult.\n- A run has finished with his words: what it did stands. The Undo line names each task done since his ruling and says so. Nothing is reversed by code; the CEO or the Project Manager changes it.\n- Once the ticket has reached Verifying after his ruling (Verifying, Resolved, or Closed after them): Undo is refused, with the reason that the work is done and Undo can't take it back. The way on: he records a new ruling, and the ticket goes back by \"not fixed\" or Reopen.\n- He answered while the ticket was Closed for no reply, and undoes it there: the words come out, the question is open again, the ticket stays Closed.\nThe panel and FAQ 0050 say: \"The question waits for you again. Work already done with your words is not undone.\"\n\n2. THE LIMIT AFTER HE ANSWERS: confirmed, with two corrections.\n- It lasts until the brief's task is Done, not until its run \"finished\". A run can stop without using his answer; the limit holds then too.\n- After he answers, Withdraw, and merging the ticket away, are the Founder's alone, not the three's. The CEO or the Project Manager withdrawing it would drop his answer too (startReady skips a merged ticket). Run stays with the three: it is the way on when a run has stopped, and it keeps his words. If the CEO asks him a new question, the brief waits again and C5a's rule for a waiting brief applies.\n- Only the result of the brief's own run may finish it; another task's result may not finish or withdraw it. Source \"code\" keeps its paths.\n- Greyed reason for everyone else: \"Jason has answered this brief. Withdrawing it would drop the answer.\"\n\n3. HIS RULING WHILE AN ADDED TASK IS OPEN: yes. What counts is that the brief is unanswered, not that the ticket is Pending. C5 says so in words.\n- The box, its #st-wait link and Record ruling stay while any brief on the ticket is unanswered, in any status. When the ticket isn't Pending the box gives no closing date: the 2 and 7 days count only in Pending. It says the ticket is working task #N.\n- A phase brief: its task is Queued with his words and runs beside the added one, under the queue's own order and pause. The ticket doesn't change status or lose its place, and the added task is untouched.\n- Tier V: his ruling closes the question at once. The ticket goes from Escalated back to its phase by code, and the added task goes on there. In (a) the answer task is Done with his words.\n- With two briefs the rule on naming one is the same.\n- While the brief's own run is under way there is no question to answer, so there is no box.\n\nTESTS ADDED, each failing without its code:\na. Undo before the run is sent: the brief waits again, no session starts, the ticket pends; for a phase brief, (a) and (b).\nb. Undo while the run is under way: its late result, with an action in it, changes nothing.\nc. Undo after the run is Done: one waiting CEO task, the line names what used his words; a second Undo and answer never leaves two; an older ruling doesn't count again.\nd. Undo refused from Verifying on; on a Closed ticket it only opens the question, and Reopen adds no second task.\ne. After he answers: Withdraw and merge refused to a CEO task, a Project Manager task and staff, allowed to the Founder; still so after its run stops; another task's done refused; Run allowed and carries his words.\nf. An added task open: he answers; both tasks run, the added one is unchanged. At Tier V the question closes, the ticket returns to its phase and doesn't pend again.\ng. The box is there in that gap, on a two-brief ticket with one answered, and after a Tier V Reopen; gone when every brief is answered.\nNone is above my tier.",
-    "role": "CTO"
-   },
-   "n": 21968,
-   "at": "2026-12-25T07:47:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4570,7 +4559,22 @@
    },
    "n": 22367,
    "at": "2026-12-25T14:03:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A refused handover waits silently: release-send recorded its refusal of PR #2934 on #2481 (move 22317, builder recorded no start), but the builder, sitting idle watching the PR, never heard. The PR stood still for 30 minutes until the session manager's check-in found it.",
+    "why": "A refusal's reason has to reach whoever can act on it, or a ticket stalls with no one knowing (R26, R38). Builders also don't learn from the playbook that a start record is required before handover.",
+    "source": "",
+    "goal": "live harm: releases stall unseen",
+    "goal_words": "live harm: releases stall unseen",
+    "level": "due",
+    "done_when": "release-send-refusal-test passes: a refusal names its next owner and is shown on the PR"
+   },
+   "n": 22368,
+   "at": "2026-12-25T14:06:17Z"
   }
  ],
- "last_n": 22367
+ "last_n": 22368
 }
