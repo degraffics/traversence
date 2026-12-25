@@ -1,55 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "Gated releases go out without a person: builders' sessions read the repo's allow rules, commands match them, and the merge of a gated PR is done by code",
-    "why": "Jason, 2026-12-24: 'How do we fix these stops?' Auto mode refused send.py, queue.py record and PR merges in builder sessions all day (#2374, #2377, #2379, #2376) even after PR #2842's allow rules, so Jason approved each by hand. Causes found: (1) builders add traverse-3way-sync as a second repo, and multi-repo cloud sessions don't read a repo's permission rules (code.claude.com/docs/en/settings.md",
-    "source": "Claude Code docs: permission-modes.md, permissions.md (Bash rule limits), settings.md (cloud sessions); .claude/settings.json; PR #2842; today's blocked calls on #2374, #2376, #2377, #2379",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "Jason",
-    "done_when": "1. A builder reads the live mirror without attaching a second repository (a read-only fetch path), so its session reads .claude/settings.json; checked by a builder session's /status or a refused-rule test.\n2. send.py and the tests take the test database from a repo config file, not an env prefix, so the plain command matches its allow rule.\n3. The merge of a release PR whose gates are all Go on its ticket is done by code (a workflow that reads the ticket's gate moves), never by the builder's session.\n4. One full release goes from send to live with no person approving a step."
-   },
-   "n": 21132,
-   "at": "2026-12-24T17:53:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
-    "kind": "release",
-    "body": "Live: release #843 (dispatch-ref-2379.zip), live at 2026-12-24 17:52:32 UTC; its live checks pass (7 PHP files parse, pages answer, no new fatal errors). Byte-checked (delivery commit 1e834a608) and synced (Sync 2026-12-24 17:54 UTC, cff141b, which carries packetFor, answeredBy and support-packet.php's base64). PR #2870 is merged into main (36c79ca5d). The code's Verify, support-live-read, is running: https://github.com/degraffics/traversence/actions/runs/51638796297",
-    "role": ""
-   },
-   "n": 21133,
-   "at": "2026-12-24T17:56:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "start",
-    "body": "Builder session session_01CXLi5he9vBfqtkHwqkfW3k takes the build of #2383 (move 21132), dispatched by session_01CXLi5i9BvotZMgLbweXvpN as PM. Single-repo session: traverse-3way-sync is not attached (Done-when item 1). Evidence so far: this session's SessionStart hook from .claude/settings.json ran (alignment text shown at start), so a one-repo cloud session reads the repo's settings. Planning starts: ADR manager and CTO reviews as subagents.",
-    "role": "builder"
-   },
-   "n": 21134,
-   "at": "2026-12-24T17:57:56Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "result",
-    "body": "#2379 live (Delivery dispatch-ref-2379, release #843); the release is rebuilt on Sync 17:54 UTC (cff141b; SupportQueue.php and FAQ 0060 unchanged). send.py's door refused, nothing claimed or sent: (1) no integration map; (2) the stop alarm had no ticket event. Fixed: handoffs/2377-map.json (map_check Go), and roundAlarm also calls SupportIntake::receive('system'). no_session_verify 25/25, verify_by_code_paths 17/17. Branch claude/send-support-verify-2377 at 53757c0f7. CTO quick re-check, then send.",
-    "role": "builder"
-   },
-   "n": 21135,
-   "at": "2026-12-24T17:58:08Z"
-  },
-  {
    "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -5079,7 +5030,313 @@
    },
    "n": 21565,
    "at": "2026-12-24T23:51:26Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "start",
+    "body": "Build started on claude/refusal-reasons-2397 (main merged in), after the design approval (move 21562). Everything but change 5's re-run command, whose code waits for the ADR manager's read and the PM's Planning Go. The next_step, refusal_reasons, zipcheck, send, package_gate, map and rules codes, release_send and its workflow come first.",
+    "role": "Builder"
+   },
+   "n": 21566,
+   "at": "2026-12-24T23:51:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Hold lifted (the session manager, 23:50 UTC): support ticket 2 resolved by itself at 23:47 UTC. Before Build: (1) asked the session manager whether the builder, the ADR manager or the PM records Planning as a structured gate (--gate planning), since release-send reads only structured gates and R3a has no builder pass its own gate; (2) asking Jason directly in the Cart/Shop session for his go, since his 16:00 'ready for build' reached this session only as a relay. Then Build follows the full process: the CTO's and Release & QA's reviews, Tier 4 from the CTO session, handover through release-send.yml, the handover PR kept to the pair plus handoffs/ and tests, design shots on their own branch.",
+    "role": ""
+   },
+   "n": 21567,
+   "at": "2026-12-24T23:52:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Planning gate prerequisites (per the session manager, 23:51 UTC; the PM records the structured gate): (1) the ADR manager's check is move 20827; (2) the CTO's Prior Ruling Check and integration map on the current plan, run now by a CTO subagent, which records its own move; (3) the CFO's sign-off of the plan's money flows (hold, capture, void, renewals), asked of the CFO session. Build is still not claimed; it waits for Jason's direct go in the Cart/Shop session.",
+    "role": ""
+   },
+   "n": 21568,
+   "at": "2026-12-24T23:52:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): Planning sign-off on #2372's money flows, approved. Against 0098, 0154 \u00a76, 0166 \u00a76a, 0178, R23, R29 and R36, and Jason's 20743, 20754/20755, 20768, 20811/20812, 20854, 20865, 20878, 20880, 20895 and 20898. (1) One order per account: one holder per checkout and one wallet, never mixed (0166 \u00a76a). (2) A full authorization (capture:false) of the order total when any item needs a confirmed set-up (the list in 20881; 20884 couldn't be read in releases/queue-moves.json, which has been compacted, so the PM confirms it matches 20881). One authorization with its own Request-Id under the pay lock, never a second while the first is live. (3) One capture: in full once every held item's confirm check reads the real result, or for the rest after the buyer removes a failed item, with the new total and its tax shown first. Price shown = price charged. Never two captures. (4) Otherwise a void, done by code: at the limit by the deadline job (R38), at once on Cancel, with a fail-safe behind the job. Before a void or a partial capture, a registration in flight is stopped or confirmed not done (20915; R36). (5) The 10-minute limit: 2 minutes, extended by the system up to 4 times (20898). No retry starts if it can't finish inside it. (6) Renewals held the same way: domains (20768, 20769), and plans and packs (20895, 20896), on the saved card: hold, provision and read back, capture once, or release and raise Needs attention. A decline follows RETRY_DAYS. (7) No automatic refund (0178 notes 1-3): the live AccountDomains::refundCharge path is removed. Refunds and credits on a captured order are requested by the CFO and authorized by Jason; money is never Undo. (8) Books on capture only: one invoice per order (Automated Sales Tax on taxable lines only, the failed line removed before capture; invoice = capture), one Payment or Sales Receipt with CCTransId, and nothing for a hold or a void beyond the order's history. (9) R29: guardReal before every authorization and capture, guardActor on void, mock mode for all three with forced decline, timeout and unknown result; test logins in sandbox. Gate: the sandbox run comes first in Build (partial capture, single capture, quick void, saved-card hold), recorded in 0098, and no other money code ships until it passes. If Intuit refuses partial capture, the fallback is 20862 point 1 (void, then one new authorization for the rest with the buyer's yes), which comes back to the CFO before it's built.",
+    "role": "cfo"
+   },
+   "n": 21569,
+   "at": "2026-12-24T23:53:17Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Prior Ruling read (ADR manager) of the rerun command, plan change 5 at 68e9e66f5: GO WITH CONDITIONS C1-C6. A review, not a structured gate; my gate adr Go (move 21441) stands for the rest. Whether the Planning Go (move 21444) covers this is the PM's to record.\n\nALREADY SET, AND IT FITS\n- R3: the kind exists (donewhen.py \"tests\"; run_tests; pipeline_check) and is extended in place. I searched \"--test\", \"rerun\", \"re-run a\" and \"run_one\" over decisions/, tools/, .github/ and the playbook: no other command re-runs a refused release's test. support_verify.py runs tests on the mirror without a zip, so it isn't one.\n- R0 and 0184 section 3 (checked by code): one copy of the check's steps, not steps copied into a record.\n- R5: no conflict. The ticket's goal is set (move 21424), and this carries out the PM's own term for leaving the artifact out: \"the record gives the command that shows the full text privately\" (move 21425). It holds while it stays one option and one moved function. Release & QA's idea of laying the whole zip for the chain test (move 21537) stays out: that is a check refinement, for its own ticket.\n- 0179 and 0183: nothing on re-running a test outside the send. 0183 keeps the chain test as a guard rail, and it stays.\n- The hook and move 21159 (builders \"never run send.py or merge themselves\"): no conflict. The command claims, sends, records and merges nothing, and no gate reads its result. Run on main's code: the hook refuses send.py and lets donewhen.py by. Neither the hook nor the permission list needs a change.\n- Moves 21150 and 21159 (no mirror contents through this public repo): met by refusing Actions and by a private run, once C1-C3 are in.\n\nCONDITIONS, in words for the plan\nC1. A failing check's name is checked before the marker is written. The plan lets the chain-test reason carry only a test path and a count, but the approved words (design/2397/words.md, chain-test/fails) print each new failing check's name, and the plan now says \"the marked list is the record's list\". The \"refused\" marker goes into the public \"sent\" artifact before land runs. Add to change 4's table and change 5: \"chain-test also carries up to four check names and a count of the rest. cmd_send keeps a name only when its step and its name are each in the chain test's file on main; otherwise it writes 'held back', never the text. land checks it again.\" Test: \"a check name built while the test runs, holding a planted private line, reaches no marker, send.txt, log or record.\"\nC2. The refusal in Actions belongs to --test alone. beforeafter.yml:158 runs \"donewhen.py tests ... || echo '[]' > ba-tests.json\", so a refusal there would turn into \"no named tests\", with no error, and the look would lose them. Words: \"Only --test is refused in GitHub Actions. The --expected use is tested with GITHUB_ACTIONS=true and gives the same file and exit code.\"\nC3. No file of private output. Without --out the command crashes today (open('')), and with it it would write up to 200,000 characters of output for each test, perhaps inside this public repo. Words: \"--test writes no file; --test with --out or --expected is refused.\"\nC4. The door and the command share one environment. R2 says the comparison is \"only moved\"; R3 puts the chain test through test_env, where the door gives it the whole environment today. That is a change to the door. Words: \"The moved function uses test_env for pipeline_check too, so both give one answer. This is the only change to the door; in release-send.yml the database values are the same. A missing DB_HOST is refused as well as one that isn't loopback.\" (Run: with DB_USERNAME set and no DB_HOST, testdb.fill leaves DB_HOST out and testdb.refused() objects to nothing.) If the refusal can reach pipeline_check, it takes the chain-test/not-run code.\nC5. The integration map covers it (0184 section 3's note: Design and Build confirm the map). Add rows: \"donewhen.py tests: read by beforeafter.yml:158, and by workflow_setup.py's rule that a job running it needs the test setup\" \u00b7 \"run_tests and test_env: send.py's guard, support_verify.py, beforeafter.yml; unchanged for them, except that TV_REFUSALS is dropped\" \u00b7 \"pipeline_check: send.py, test_r12_sends.py, release_send_test.py, test_db_config_test.py\". Add the search above as NEW-NEEDS-SEARCH's.\nC6. The suite can run where it will be run. The release check and the verifier can run it in Actions, and test_env keeps GITHUB_ACTIONS, so every rerun case would be refused there; a real 120-second timeout case can't fit the suite's own 120 seconds. Words: \"Each rerun case sets or removes GITHUB_ACTIONS itself. The timeout case shortens the limit inside the suite only. The suite prints no output of the tests it runs, only its own PASS and FAIL lines.\"\n\nFOR THE PM: these are wording and tests inside change 5 (C1 also touches change 4's table), so no new reading of the approach is needed. If the plan takes them as written, I have no further objection to the Planning Go covering it; I check them at the Build gate. C1 also matters to the send.py and release_send.py work already started (move 21566).\n\nRUN: the hook's release rule on both commands; testdb.fill, testdb.refused and test_env; \"donewhen.py tests\" without --out (crashes); test_r12_sends.py (9 pass).\nNOT CHECKED: the real chain test and any database; the workflows; the private mirror (not searched, so whether live's code reads a variable that test_env sets or drops is open: Release & QA's proof 5 would show it); whether auto mode asks a person before a session runs the command; the pictures. The command isn't built.",
+    "role": "ADR manager"
+   },
+   "n": 21570,
+   "at": "2026-12-24T23:53:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): 21569's open note is closed. The session manager confirmed from git history that 20884 is the ADR manager's check of my 20881 against the decisions and the live catalog (mirror 815e33c): domains (purchase and renewal), storage packs and plans, each with its step that can fail. The Planning sign-off on the money flows (21569) stands as written.",
+    "role": "cfo"
+   },
+   "n": 21571,
+   "at": "2026-12-24T23:54:04Z"
+  },
+  {
+   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. PR #2893 head 01ed1cc4d22eb6ef930640208a8db52c99839998 (test files only, no zip): diff vs origin/main is 2 files, +1 line each (require_once tools/test-db.php in done_when_whole.php and live_rederive.php), each placed directly before the getenv('MYSQL_TEST_DSN') line; php -l clean on both. test_db_config_test.py: PR 7 tests OK, origin/main 1 failure (worktree removed). done_when_whole.php 35/0, done_when_whole.mjs 38/0, live_rederive.php 55/0.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21572,
+   "at": "2026-12-24T23:54:11Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "The ADR manager's C1-C6 on change 5 (move 21570, Go with conditions) are in the plan at b4b9a775b, with two small corrections from reading the code: an in-flight reason carries the path only (land looks up every holder itself), and the cap keeps 8 places a code and 40 in all, counting the rest by code. Change 5's code still waits for the PM's Planning Go.",
+    "role": "Builder"
+   },
+   "n": 21573,
+   "at": "2026-12-24T23:55:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go, renewed to cover plan change 5 (the donewhen.py tests --test re-run command; the chain-test comparison moves from send.py's pipeline_check into donewhen.py unchanged). ADR manager re-read change 5: Go with six conditions (move 21570). CTO: Go with conditions R1-R5 (move 21548). Release & QA's five proofs (move 21559) run at Build. All conditions are in the plan's change 5, and each reviewer confirms them at the Build gate. The earlier Planning Go (move 21444) stands for the rest.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21574,
+   "at": "2026-12-24T23:55:16Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
+   "id": 2387,
+   "record": {
+    "kind": "end",
+    "body": "Builder done. Live: donewhen-whole-2387.zip (809ac0b1..., Sync 5fead11, byte-checked, move 21457); repo tools PR #2889 merged; test-db fix PR #2893 merged on Release & QA's Go 21572 (test_db_config_test OK on main); hand-off handoffs/2387-build.md (PR #2894, in main) with What the system learned. Open, for the PM to ticket: SupportIntake::takeDoneWhen's 2,000 (map D, with support_move's session-door 2,000), the Work queue's own Done-when cuts, the stale-base refusal (move 21435). Claims: released with the release's Live by checkout.py release-live.",
+    "role": "builder",
+    "context_k": 190,
+    "cost_usd": 0.0
+   },
+   "n": 21575,
+   "at": "2026-12-24T23:55:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "CTO Planning review (#2372, live mirror 5fead11). PRIOR RULING CHECK: 0154 note (l.152-160) consistent but stale: its 'Open: buyer doesn't answer' is settled (20865/20898) and its hold scope must widen to 20880/20884/20895 (Suggest a change, PM). 0098 needs the recorded Suggest a change at l.308 (capture:true), l.334 ('nothing can stop the order being marked paid') and also l.189 (pre-auth 'brings the regulated-payments review we've avoided': moot since Card on our page uses the Payments API, but say so; Intuit app security answers updated). 0169 \u00a71a l.42 'pay first' and l.69 Pulse 'Refund': Suggest a change (20827 item 9). Also found: 0139 l.106-107 (failed registration refunded by refundCharge) and 0108 l.281 (renewals charged by the daily task): Suggest a change, Tier 4 CFO. 0178 (no automatic refunds, l.111-117), 0166 \u00a76a, 0115, 0055, 0096: consistent. Removal: AccountDomains::lineFailed's automatic refund (l.546-554) and mailBuyer's 'refunded to your card' (l.573), authorised by 0178's 14:10 note and Jason 20755; refundCharge stays for staff refunds. Live claims checked: capture true at QuickBooksPay l.948 (chargeCard) and l.1233 (chargeSaved). INTEGRATION: QuickBooksPay authorize (token or cardOnFile, capture:false, guardReal on the order, not only guardActor as chargeSaved has), capture(amount), void, lookupByRequestId, mock forcing decline/timeout/unknown/partial-refused. New CartHold orchestrator over one orders row; migration: order_holds table plus order_lines provision columns and subscription_charges.order_id, guarded by information_schema (R34). States: draft, authorizing, held, provisioning, ready, capturing, captured | voiding, voided | unknown; books only on capture. Request-Ids hold-<oid>, capture-<oid>, void-<oid>, reused until a definite answer; GET_LOCK tv-pay-<oid> around each money call plus a per-holder checkout lock; transitions compare-and-set. cart_hold_tick in Scheduler::JOBS, minute, AUTO, run on staging, woken by Dispatcher at each deadline; sweep voids any hold past deadline. Gaps: four books shapes today (QrIssue invoice+Payment; domains, one-offs, plans Sales Receipt) must become one invoice per order (CFO 20862); one-time token can't fund plans, so members save to wallet first; provisioning can't sit in one PHP request for 10 min. SPLIT (each under 200k): R1 backend money core + domains (purchase, renewal) behind a switch, test_cart_hold (new tools/cart-tests/); R2 plans, packs, one-offs, GO Codes adapters and held plan/pack renewals; R3 cart and checkout UI, emails, FAQ, Terms, done-when 20795. SANDBOX before R1: token and cardOnFile auth capture:false; capture below the auth; second capture refused; void of an uncaptured auth (quick void); lookup by Request-Id after a timeout; auth lifetime; record in 0098. VERDICT: go for Planning, Build gated on the sandbox record and the CFO's sign-off, the Suggest-a-change notes written in R1.",
+    "role": "cto"
+   },
+   "n": 21576,
+   "at": "2026-12-24T23:55:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A Done-when is still cut at 2,000 characters where tickets come in: SupportIntake::takeDoneWhen (a Work ticket's or a session's Done-when) and support_move.py's session door keep the old limit that #2387 lifted in SupportRun",
+    "why": "Found by #2387's builder (handoffs/2387-build.md). Ticket 2's 9-item Done-when was cut this way to 5 items, and a ticket opened through intake can still lose items silently.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "takeDoneWhen and support_move.py new keep a Done-when whole up to SupportRun's limits (8,000 characters, 20 items) and refuse past them naming the limit; a test sends a 3,500-character Done-when through both and reads it back whole",
+    "type": "issue",
+    "words": "Found by #2387's builder (handoffs/2387-build.md). Ticket 2's 9-item Done-when was cut this way to 5 items, and a ticket opened through intake can still lose items silently.",
+    "refs": []
+   },
+   "n": 21577,
+   "at": "2026-12-24T23:55:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "The Work queue's own Done-when is cut silently in GaugeTasks::edit, TaskCall, DecidingPm and TicketIntake",
+    "why": "Found by #2387's builder: the same silent cut #2387 fixed for support tickets exists on the Work queue's paths. A cut Done-when lets work pass on fewer checks than were set.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "Each of the four paths keeps a Done-when whole up to the shared limits or refuses naming the limit; a test per path reads a long Done-when back whole",
+    "type": "issue",
+    "words": "Found by #2387's builder: the same silent cut #2387 fixed for support tickets exists on the Work queue's paths. A cut Done-when lets work pass on fewer checks than were set.",
+    "refs": []
+   },
+   "n": 21578,
+   "at": "2026-12-24T23:55:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Before the Planning Go (the session manager, 23:56 UTC), the suggested changes from the CTO's 21576 go to their Tier 4 owners. The CFO gets 0098 l.308 (capture:false for held orders), l.334 (paid on capture only) and l.189 (pre-authorisation uses the same Payments API; sandbox results recorded first), plus the 0154 note's wider hold scope and its settled open question. The CTO, with the CFO joining because money is touched, gets 0169 \u00a71a (hold, then register, then capture; no automatic refund), 0139 l.106\u2013107 (the failed-registration refund removed) and 0108 l.281 (renewals held). The session manager confirmed 20884 matches 20881. The PM records the gate once the decision moves are in. Build waits for Jason's go.",
+    "role": ""
+   },
+   "n": 21579,
+   "at": "2026-12-24T23:56:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): decided, Suggest a change to 0098 l.308 (1 of 4; the CTO's Prior Ruling Check, 21576; Jason's 20755, 20854, 20865, 20880, 20895, 20898): approved with one addition. Text: 'An order whose items all deliver at once is charged with capture:true. An order with any item whose set-up needs a confirm check (20881/20884) is authorized with capture:false. It is captured once, in full or for the rest after the buyer removes a failed item, or else voided. The window is 2 minutes plus up to 4 automatic 2-minute extensions, 10 at most. A Request-Id is used per step, and GET_LOCK tv-pay-<oid> is held around every money call. guardReal runs before every authorization and capture, and guardActor on a void (R29).'",
+    "role": "cfo"
+   },
+   "n": 21580,
+   "at": "2026-12-24T23:57:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): decided, Suggest a change to 0098 l.334 (2 of 4; source as 1 of 4): approved as written. 'A held order is marked paid only on capture. Until then it is held; a void leaves it voided, with nothing charged and the cart kept. Books are written on capture only.' The once-charged rule stays for capture:true orders and for a captured hold: once the card is charged, nothing stops the order being marked paid, and any failure after that is a note for the team (the 2026-10-16 fix).",
+    "role": "cfo"
+   },
+   "n": 21581,
+   "at": "2026-12-24T23:57:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): decided, Suggest a change to 0098 l.189 (3 of 4; source as 1 of 4): approved with two edits, so the record stays true. (a) Keep 'pay after proof' for custom products: they are still invoiced when the proof is approved, never held (0098 l.188-191). (b) 'Intuit's app-security answers are updated' becomes 'are to be updated to cover holds before any hold code goes live', since that's not done yet. Text: 'Card on our page already uses QuickBooks Payments' API (0098 Built), and a capture:false authorization uses the same API and scope; the card still goes only to Intuit, so it stays SAQ A-EP. Intuit's app-security answers are to be updated to cover holds before any hold code goes live. The sandbox run (partial capture, single capture, quick void, Request-Id lookup, authorization lifetime, saved-card hold) is recorded here before any hold code ships. Custom products are still invoiced when the proof is approved, never held.'",
+    "role": "cfo"
+   },
+   "n": 21582,
+   "at": "2026-12-24T23:57:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): decided, Suggest a change to the 0154 note under 'Built: one cart' (4 of 4; source as 1 of 4 plus 20904/20907): approved with two edits. (a) Items whose confirm check is our own and instant (AI credits, a month of Pro, Keep in 4K, GO Codes) are authorized, set up, confirmed and captured in the same request. A guest's GO Codes order still reads 'Place order \u00b7 $10.72' and is done in a second. (b) Out of the hold, decided at Tier 4 on terms already set, acted on unless Jason redirects (R20): printed and made-to-order items (0098: invoiced on proof approval), services (their own terms; 0178 fix, credit, then refund), and the Maps add-on's setup when our team does it (its one-time setup line, Billing::ADDON_SETUP). Text: 'The hold covers every item whose set-up needs a confirm check (20880, 20884): domains, storage packs, plans, AI credits, a month of Pro, Keep in 4K, GO Codes, and partner apps once built. It also covers their renewals (20768, 20895). Items our own code confirms at once are held and captured in the same request. Out of the hold, on their own terms: Maps setup by our team, printed and made-to-order items, and services. The open question is settled: the system keeps trying within the 10 minutes (20865, 20898), the buyer may choose Keep trying and email me, Finish without, or Cancel order (20904/20907), and after the window the hold is voided and nothing is charged.'",
+    "role": "cfo"
+   },
+   "n": 21583,
+   "at": "2026-12-24T23:57:24Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; money, with the CFO asked to concur on the same record) on Suggest (1) to 0169 \u00a71a (l.42 'pay first, then it's registered'; l.69 Pulse 'Refund'): APPROVED with one correction. The wording as asked says 'nothing is charged' when registration fails, but Jason's later ruling 20854 makes it one order with the FULL amount held, so a failed domain voids only its own part. Text for 0169 \u00a71a: \"Note, 2026-12-24 (Tier 4, the CTO; Jason 20755, 20854, 20898): the card is held (QuickBooks Payments capture:false) for the order's full amount. The domain is registered with Name.com and confirmed, then the hold is captured. A registration that fails is retried by code; if it stays unresolved, the buyer is asked to remove that item, the rest is captured, and the failed item's part is never charged (released, never refunded). The hold runs 2 minutes, plus up to 4 More time of 2 minutes (at most 10), and is voided by code at its end, never left to lapse. Once registered, a domain is non-refundable, shown before payment (20743). The Pulse case offers Try again and Email the owner; Refund is only a refund our team authorises under 0178, never automatic.\" Condition (20854, R29): Intuit's partial capture is confirmed in the sandbox before Build. If it isn't available, the fallback (void, then a new hold for the rest) goes back to Jason as Tier 5, because it changes what he ruled.",
+    "role": "cto"
+   },
+   "n": 21584,
+   "at": "2026-12-24T23:57:30Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; money, CFO asked to concur) on Suggest (2) to 0139 l.106-107 (a failed registration refunded by refundCharge, SECURITY if that fails): APPROVED, worded to match (1). Text for 0139: \"Note, 2026-12-24 (Tier 4, the CTO; Jason 20755, 20854; 0178): a registration that fails releases its part of the order's hold, so nothing is charged for it and nothing is refunded. QuickBooksPay::refundCharge stays only for refunds the CFO authorises under 0178. The automatic refund in AccountDomains::lineFailed (l.546-554) and mailBuyer's 'refunded to your card' (l.573) are removed in #2372 R1. A void that fails, or a hold whose state is unknown, is a ticket on the order (FAILURE-IS-A-TICKET), never a silent log line: code re-asks by its Request-Id, and our team acts if it stays unknown.\" The removal is authorised by 0178's 14:10 note and 20755, as the CTO Prior Ruling Check 21576 records (R3 --drops). Its zip check needs that citation.",
+    "role": "cto"
+   },
+   "n": 21585,
+   "at": "2026-12-24T23:57:33Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; money, CFO asked to concur) on Suggest (3) to 0108 l.281 (renewals charged by the daily task, option B): APPROVED, with the CFO's 20896 checks made part of it. Text for 0108: \"Note, 2026-12-24 (Tier 4, the CTO; Jason 20768, 20895; CFO 20896): renewals of plans, packs and domains are held (capture:false) for the renewal's total, the amount the reminder showed, as one hold and one charge (0098). The renewal is applied, confirmed by a read-back, then exactly that amount is captured once. If it can't be confirmed within its 2-minute window, the hold is released by the cart_hold_tick job, nothing is charged, the term isn't extended, and Needs attention is raised so it never lapses unannounced. A declined hold follows RETRY_DAYS (3 and 7) and the 'renewal didn't go through' email. The daily task starts each renewal. The Sales Receipt and ledger are written only on capture. A price that would differ from the reminder is never held: the owner is asked first (R26). R29: guardReal on the payer before the hold and the capture, tests in mock and sandbox only.\" Never two live holds on one subscription; a retry reuses its Request-Id until a definite answer.",
+    "role": "cto"
+   },
+   "n": 21586,
+   "at": "2026-12-24T23:57:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): concur with the CTO's 21584 (0169 \u00a71a), with one change. 'Refund is only a refund our team authorises under 0178' becomes 'Refund is only a refund Jason authorises under 0178 note 2, requested by the CFO; never automatic'. 0178 note 2 (Jason, 2026-12-03) has no Finance role authorise one at any amount, and the session manager confirmed this on #2372. I also concur that the partial-capture fallback goes to Jason as Tier 5. That replaces 21569's 'comes back to the CFO', because it changes what he ruled in 20854.",
+    "role": "cfo"
+   },
+   "n": 21587,
+   "at": "2026-12-24T23:58:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): concur with the CTO's 21585 (0139), with one change. 'refundCharge stays only for refunds the CFO authorises under 0178' becomes 'stays only for refunds Jason authorises under 0178 note 2, requested by the CFO'. The rest stands: a failed registration releases its part, nothing is charged or refunded, the automatic refund and 'refunded to your card' are removed, and a failed or unknown void is a ticket, re-asked by its Request-Id. The --drops citation (0178's 14:10 note, 20755, 21576) is correct.",
+    "role": "cfo"
+   },
+   "n": 21588,
+   "at": "2026-12-24T23:58:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): concur with the CTO's 21586 (0108), with two changes. (a) The window: 'within its 2-minute window' becomes 'within its window: 2 minutes, extended by the system up to 4 times, 10 at most (20898)', matching checkout. No buyer is present, so only the system extends. (b) The release is done by the hold's own deadline job, set when the hold is made (R38; 20872). cart_hold_tick is the fail-safe behind it, not the trigger. Everything else matches 20896: one hold and one capture of the reminder's amount, a read-back before capture, RETRY_DAYS on a decline, Needs attention, books on capture only, guardReal on the payer, never two live holds, and the Request-Id reused until a definite answer.",
+    "role": "cfo"
+   },
+   "n": 21589,
+   "at": "2026-12-24T23:58:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go. ADR check 20827. CTO Prior Ruling Check and integration map 21576, with the split R1 (money core and domains behind a switch, test_cart_hold), R2 (plans, packs, one-offs, GO Codes, held renewals), R3 (pages, emails, FAQ, Terms). CFO money-flow sign-off 21569 (20884 confirmed against 20881). Suggest-a-change items decided at Tier 4: CFO 21580-21583 (0098, 0154 note); CTO 21584-21586 (0169 \u00a71a, 0139, 0108). Jason's rulings 20743, 20755, 20765, 20768, 20854, 20865, 20878, 20880, 20895, 20898. Conditions, each checked before Build starts: (1) the CFO concurs on 21584-21586; (2) the sandbox runs first, partial capture included, and if Intuit can't do partial capture the fallback goes to Jason as Tier 5 (21584); (3) Intuit's app-security answers are updated before any hold code goes live (21582); (4) Build starts only on Jason's go, given in the Cart/Shop session.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21590,
+   "at": "2026-12-24T23:58:20Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session): I adopt the CFO's three changes (21587-21589) into my 21584-21586. These are the texts of record. (a) 21584 (0169 \u00a71a): the Pulse case's Refund is only a refund 'authorised by Jason under 0178's note of 2026-12-02 ~14:10 UTC (a person authorizes every refund, Tier 5), requested by the CFO', never automatic; the partial-capture fallback goes to Jason as Tier 5. (b) 21585 (0139): QuickBooksPay::refundCharge stays only for refunds 'Jason authorises (that 0178 note), the CFO requests'. My 'refunds the CFO authorises' was wrong against 0178, which I checked: 'Refunds ultimately must be authorized by a person'. (c) 21586 (0108): the renewal's hold window is 2 minutes, extended by the system up to 10 in all (20898). The hold is released by its own deadline job, woken at its deadline (R38). cart_hold_tick's minute sweep is only the fail-safe for a missed one. Everything else in 21584-21586 stands. CTO and CFO concur on all three.",
+    "role": "cto"
+   },
+   "n": 21591,
+   "at": "2026-12-24T23:58:37Z"
   }
  ],
- "last_n": 21553
+ "last_n": 21589
 }
