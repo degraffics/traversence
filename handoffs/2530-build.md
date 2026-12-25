@@ -5,8 +5,8 @@
 `releases/support-intake-map.json` (already carrying the staff block, byte-equal). Branch `claude/2530-create-ticket`; **not in main**, no PR yet.
 
 ## Gates
-ADR Go with conditions (22490, 22491); Planning Go and design approval (the PM, 14:55 UTC; condition 6 on test tickets built). Build gate: Release & QA reviewing
-(no record yet; its Go must cite the final zip's sha). Tier 4: the CTO's own session (session_01CXLi5hT79qEYe9Kewj454P) records it on the final sha.
+ADR Go with conditions (22490, 22491); Planning Go and design approval (the PM, 14:55 UTC; condition 6 on test tickets built). Build gate: not recorded. A review this session
+started didn't finish before the handoff: the next session runs Release & QA's build gate on the final zip as its own agent. Tier 4: the CTO's own session (session_01CXLi5hT79qEYe9Kewj454P) records it on the final sha.
 
 ## What's left, in order
 1. `zipcheck.py` BLOCKs on files held by releases not yet live: support-founder-answer-2529 (SupportQueue.php, SupportRun.php) and support-reply-drafts-2531
@@ -15,7 +15,9 @@ ADR Go with conditions (22490, 22491); Planning Go and design approval (the PM, 
    rerun the test, zip, `zipcheck.py` (exit 0), `release_send.py preflight`.
 2. Release & QA's build gate and the CTO's Tier 4 on that zip's sha; handover `releases/handover/support-create-staff-2530.{zip,json}` on a claude/ PR
    (json: ticket 2530, note "... built on Sync: <time> UTC", session, drops "", allow_pending as needed).
-3. Claims (checkout.py list | grep 2530) are renewed to ~01:36 UTC; return them at the handoff point.
+3. Claims were returned at this handoff (21:40 UTC): claim again before rebuilding: SupportIntake.php::receive (change) and its new functions (add),
+   SupportRun.php::startTask, SupportQueue.php::nextInOrder, support-ticket-console.php::tv_support_private_page, app/data/support-intake-map.json,
+   website/api/support-create.php, the test.
 
 ## For 6b
 See the plan's "For 6b" and "r3" sections (the endpoint's acts, release 7's tv-draft.js, FAQ #526, the file target, Look now as release 4 draws it).
