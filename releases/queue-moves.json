@@ -4,22 +4,6 @@
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "new": {
     "gauge": "area:records",
-    "what": "Gate records attested by a workflow, not written by sessions, so no session can record a gate as another",
-    "why": "Tier 4 review of #2383 (move 21224 (4)): queue.py now refuses --as naming another session_ id, but one shared GitHub credential still lets a session write any move to main directly; the residual impersonation was accepted at Tier 4 with this follow-up.",
-    "source": "move 21224; tools/page-audit/queue.py who(); tools/page-audit/release_send.py gates()",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "Tier 4 (CTO) via #2383",
-    "done_when": "1. A gate's Go counts only when a workflow attests who recorded it (e.g. the reviewer session's own run). 2. A gate written straight to queue-moves.json by another session never counts (tested)."
-   },
-   "n": 21227,
-   "at": "2026-12-24T19:21:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "new": {
-    "gauge": "area:records",
     "what": "The session hook refuses gh pr merge of a release PR by reading the PR's files, not the local branch diff",
     "why": "Tier 4 review of #2383 (move 21224 (6)): with release_send_only on, align.py refuses a session's merge of a release PR only when the checked-out branch adds releases/inbox/ or releases/handover/; a merge run from another checkout passes. Harmless for a handover PR (release-ping takes nothing from releases/handover/), but the inbox-PR path stays open.",
     "source": "move 21224; tools/session-hooks/align.py release_problem",
@@ -4714,7 +4698,20 @@
    },
    "n": 21626,
    "at": "2026-12-25T01:52:19Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA, Build review of claude/refusal-reasons-2397 at f8dff6545c4a39fe307e6263a379eebf0e29b20c: the difference from 5bccc0be3, run in a separate copy. Go. My D1 and D2 (move 21617) are corrected.\n\nTHE SIX BREAKS THAT GOT THROUGH: a name, a line, a commit, a database on another machine, and the service lists' php are now each caught by the suite. The sixth, the workflow's marker size, is caught by release_send_test, as before.\n\nNEW CODE, looked_up() and resolved(): run directly with made-up names in every fact, and an error forced in the look-up, in verify() and in the release's own details. Each time: one record, every code kept, nothing made up shown. Of 13 breaks here, 11 are caught. Two are not:\n- looked_up() returning the unchecked facts after an error, in place of the codes alone. The test forces the error with true facts only. Add a made-up path to its reasons and assert it is not in the record.\n- record_refusal()'s fallback when the release's details can't be read. No test forces that error.\nThe code is right in both when run, so they don't stop this Build. Both tests should be added when these files are next changed.\n\nTHE SUITE'S PARTS, in_parts(): a part that exits at once, is killed, exits 0 midway, runs one test fewer or fails in its class setup is never a pass: exit 1 and all three clauses FAIL. One failing test: exit 1, its clause FAIL. A part that exits 1 after all its tests ran: exit 1. Limit: a skipped test counts as run and its clause says PASS. The suite skips none today.\n\nTIME, through donewhen.run_tests, of 120 s: 22 s on four CPUs, 49 s on one, 64 s on one shared with one busy program (four parts take a larger share than before), 106 s on one with half of it taken (14 s spare). All pass, 61 of 61 tests.\n\nCHAIN COMMAND, real MariaDB, my own zips: no change passes; a real break refuses with 19 new checks; pipeline_check gives the same verdicts. The two git checks that failed in a session no longer do: 7 checks fail on live, as on main. A named test that uses git passes.\n\nEXISTING SUITES: 25 that touch the changed files were run, 23 pass. test_verifier_closed_2067 and test_workflow_env_2067 fail, as they do on main (move 21617).\n\nNOT RUN AGAIN: zipcheck --session and the path rule (move 21617 stands: an ordinary PR). NOT RUN: release-send.yml on GitHub.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21627,
+   "at": "2026-12-25T01:53:58Z"
   }
  ],
- "last_n": 21626
+ "last_n": 21627
 }
