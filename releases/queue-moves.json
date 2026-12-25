@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Review of session_door's pause handling (33e7dab67) and the release's named tests: No-go. (1) session_door.php 115/115 with the pause file (withpause copy) and 115/115 without it (w2380); the pause file is put back byte-identical to the live mirror's (cmp), with the shutdown function as backup, as pause_allow.php does: this part is Go. (2) no_dead_ends.php on the live mirror alone: 7 FAILs (each task Queued 'the support queue is paused ... only ticket #2 runs') then a fatal at line 68 (SupportQueue::apply: Incoming can't take escalate), before section 10 (#2380, line 85): a pre-existing pause effect, confirmed; the withpause copy (w2380 plus only the pause file) fatals at the same line. (3) no_dead_ends.php 39/39 on w2380 (stderr notes 'control_gauge_tasks doesn't exist' twice, harmless). (4) Not acceptable as is: send.py and the staging look run only done_when tests (donewhen.checks_for/named_tests); release.json 'tests' is checked only for presence (missing_tests), so the follower's exits that 21006 (2) asks for are run by nothing automated on staging or at pre-stage, and under the live pause they never even reach section 10. Required: give no_dead_ends.php the same set-aside-and-put-back of app/data/support-paused.json as session_door.php (top of the file, shutdown backup), show it passes 39/39 on the withpause copy and the file comes back byte-identical, and name it in done_when beside session_door.php. Also correct release.json 'evidence': it says no_dead_ends.php 38/38 on the live mirror with the release laid over, but under the live pause it fatals there; and 38 vs 39 disagree.",
-    "role": "Release & QA Lead"
-   },
-   "n": 21262,
-   "at": "2026-12-24T19:41:58Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2385,
    "record": {
@@ -4716,7 +4705,18 @@
    },
    "n": 21661,
    "at": "2026-12-25T02:21:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "CTO build review, #2415 (plain review, not Tier 4; zip 7c358d3c..de65 matches; diffed vs mirror 5fead11).\nSOUND: guardSandbox (QuickBooksPay.php:937) runs in every new method; withEnv restores $forced in finally, nested modeStatus too; in sandbox paymentsApi/key/connId give sandbox host, QB_SANDBOX_* keys, row 2; api.intuit.com is reached only if env() is production, which the guard forbids. Reuses payCallRaw(905)->access/httpRetry/http->StagingGate::hold; payCall behaviour unchanged. Secrets: http log keeps no body; shape() redacts body; nothing secret in the run entry. Request-Ids qbp<record>-<step>, step 5a replays -1 with the same body: proper. One run per record via an INSERT on the PK (QbProbe.php:120). Fits 0173's 21649 entry (service-defs behaviour_checks, raw results to #2372, entry kept).\nDEVIATIONS: (2) hook QueueDispatch.php:477: one stripos a record (no cost); try/catch after insertRecord, so the record is always written; no transaction around record(). OK, but an ask fires on any start/decision/question/answer that QUOTES the ask words (handoffs, reviews and briefs quote them) -> runs and #2372 posts nobody meant. Anchor it. No role check needed (sandbox, no money) if anchored. (4) ~32 calls (8 tokens + 24) back to back: OK once per ask; stop after a failed precondition. (6) sandboxSaveCard: path right (/quickbooks/v4/customers/{id}/cards/createFromToken) but it duplicates saveCard(1287); the leading-'/' rule is harmless (no payCall caller passes '/'). Accept, follow-up: saveCard over payCallRaw.\nUNCHECKED vs Intuit (docs blocked here too): card 4111111111111111 is unconfirmed (Intuit's sandbox list, as I recall, has 4112344112344113); if wrong, step 1 shows NOT as expected (clear, no false pass). charges/{id}/capture and txn-requests/{rid}/void match what I know of the v4 API; refunds-as-void also exists. A wrong path gives a 404, which is honest at 2a/4b, BUT it is MISLEADING at: step 3 (ok = !2xx, so a 404 reads 'refused, as expected', proving single capture falsely); 4c (ok = 2xx only, 'voided' unchecked); 2b always 'as expected'.\nMUST-FIX: M1 ask only when the record opens with the ask words (or a dedicated kind); quoted text never asks. M2 step 3 ok only if 2a was CAPTURED and the code is an Intuit 4xx business error (not 404/405), else 'inconclusive'; 4c ok only if status is not AUTHORIZED/CAPTURED; 2b and the void steps marked 'measured', not 'as expected'.\nSHOULD-FIX: S1 guardSandbox refuses if $oneRow (row 1 = production: a 401 refresh with sandbox keys would mark production for reconnect). S2 lost-update race on qbprobe:ask (onRecord vs run, no lock): lock or one row per ask. S3 a run left 'running' (fatal) is never reported: the next tick posts it. S4 redact the error field too. S5 stop after the first failed token/hold (R38).\nRECOMMENDATION for Tier 4: No-go until M1, M2; the rest can ride with them. Builder session id in release.json is the coordinator's: Tier 4 should confirm separation.",
+    "role": "cto"
+   },
+   "n": 21662,
+   "at": "2026-12-25T02:25:35Z"
   }
  ],
- "last_n": 21661
+ "last_n": 21662
 }
