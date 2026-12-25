@@ -186,25 +186,7 @@
     "terms": [
      "FounderMail::",
      "function decision",
-     "founder.decision"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
-     "app/lib/SupportQueue.php:remind (the requester's own reminder: it writes to the customer, so it can't be used for Jason)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/Notify.php:founder.reminder",
-   "kind": "other",
-   "search": {
-    "terms": [
+     "founder.decision",
      "founder.decision",
      "founder.reminder",
      "still waiting for you"
@@ -216,12 +198,33 @@
      "live mirror"
     ],
     "found": [
+     "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
+     "app/lib/SupportQueue.php:remind (the requester's own reminder: it writes to the customer, so it can't be used for Jason)",
      "app/lib/Notify.php:86 founder.decision (its name says Founder ruling (Tier 5), kept for the Work queue's brief: 0180 Labels)"
     ]
    }
   }
  ],
- "done_when": [],
+ "done_when": [
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 1280,
+   "element": "the FAQ entry",
+   "expected": "After 2 days, the site sends Jason one reminder",
+   "stage": "Verify",
+   "tool": "smoke"
+  },
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "After 2 days, the site sends Jason one reminder",
+   "stage": "Verify",
+   "tool": "smoke"
+  }
+ ],
  "kinds": [
   "content"
  ]
