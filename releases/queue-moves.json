@@ -4822,6 +4822,20 @@
    },
    "n": 22568,
    "at": "2026-12-25T15:41:19Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO's own separate session, not a subagent of the builder) on releases/handover/support-site-share-2534.zip (PR #2956), sha256 a6821f1a\u20269a60, which I hashed from the branch. I diffed it against the live mirror 04e0394. GaugeTasks.php (PIPELINE) and SupportRun.php gain one line each: after their fromGit loop, SiteShare::afterMoves on up to 50 moves, behind is_file and try, with a failure becoming a system ticket. SiteShare.php, website/api/site-share.php and FAQ 0140 are new. php -l is clean.\nafterMoves flags only a real session's move (Rescues::bySession) that changed something on a ticket that isn't machinery work (the Tier IV meaning, 22539). It skips a session's new request and refused moves. Each move is flagged once (site_share_flags, keyed by source and move number, INSERT IGNORE), and one system ticket per kind of step is found again by its intake id, so the flood finding (22538) is answered. The flag's words name kinds and the ticket's number, area and status only, never its content (consistent with 22279). The endpoint is GET only, for signed-in staff with Back-Office (Access::canOpen), read-only, returns counts and percentages, and its failure is a ticket. The new table is CREATE TABLE IF NOT EXISTS (additive, R34). Should-fix, not blocking: release.json names no high_risk or data_reason, though GaugeTasks makes this gate required anyway. Add both: it writes site_share_flags rows and system tickets. Release & QA's build Go is 22548 (test_site_share 31/0).",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "a6821f1a1fbbd37cdd5066b19c447a699837231a682a6e4d280dcb7cb72a9a60"
+   },
+   "n": 22569,
+   "at": "2026-12-25T15:42:51Z"
   }
  ],
  "last_n": 22559
