@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. Release & QA, Build review of claude/refusal-reasons-2397 at 5bccc0be3805f1e651f90d2fefafad9d2880a0f1, run in a separate copy with my own zips. No-go: the code did what the plan says in every run but D2; two corrections are needed.\n\nD1 (tests). The plan asks for a test of a forged identifier. With the check of a name, a line or a commit in refusal_reasons.py Facts.holds() made to always answer yes, all 52 tests still pass: the forged marker gives its name with a path that doesn't exist, so the path check drops it first. The code itself is right (a made-up name on a real file, a line past the end and an unknown commit were each left out). Two more guards can go unnoticed: chain_compare's refusal of a DB_HOST that isn't loopback, and zipcheck's service-defs php not seeing TV_REFUSALS. Fix: one test for each of the five.\n\nD2 (rerun command). In a cloud session a named test that uses git fails, though it passes where git's settings aren't in the environment. test_env drops GIT_CONFIG_KEY_n (the name reads as a secret) and keeps GIT_CONFIG_COUNT, so git stops with \"missing config key\". The function did this before; the new command brings it to the sessions told to run it. The chain check now uses test_env too, so two of its git checks fail there with and without a zip. Fix: drop all GIT_CONFIG_* together, with a test.\n\nPROOFS (move 21559), MariaDB on loopback\n1 The record's own line ran as printed: one named test, two, and the chain test.\n2 The chain test named as the release's own: both answers, labelled.\n3 A real break: 19 new checks marked, the same list as the record's reasons.\n4 Stops with the zip only, stops both ways, tools that differ from main, the Sync, no pipeline file (exit 2) and no output after the time limit: each said. Actions, a host that isn't loopback, an unset host and an outside path: refused, nothing run.\n5 Command and pipeline_check agree: no change passes, a real break refuses, a lib that needs a new app/data file refuses, a PHP error refuses. main's pipeline_check agreed on the three I ran.\nWith a real break the chain test itself varies: 19 or 22 new checks for the same zip, so a record and a later rerun can differ. Main's environment varied too. Cause not traced; not this build's file.\n\nSUITE 52 pass: 61 s directly, 63 s through donewhen.run_tests (57 s spare of 120), 102 s on one CPU shared with a busy program (18 s spare). Of 28 breaks I made, 22 were caught, among them a refusal without its code and a forged path. 6 were not: the five in D1, and the workflow's marker size, which release_send_test checks.\n\nZIPCHECK --session, newest main (8cdeb14) with the branch merged, made-up zip: same output and exit as main's, each block with its code. PATH RULE: handover_pair refuses this diff (.github, tools/page-audit, design), so it goes by an ordinary PR.\n\nEXISTING SUITES 50 run on both. test_verifier_closed_2067 and test_workflow_env_2067 fail on origin/main too: claim confirmed. Four more fail on both in my copy. None fails only on the branch.\n\nNOT RUN: release-send.yml on GitHub, and the #2393 replay.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "nogo"
-   },
-   "n": 21617,
-   "at": "2026-12-25T01:31:01Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4609,7 +4596,18 @@
    },
    "n": 22016,
    "at": "2026-12-25T08:09:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2456,
+   "design": {
+    "kind": "name",
+    "role": "advocate-staff-views",
+    "note": "Named by the PM for 2a: no new screen. The reminder email, its thread lines, a new notice kind in the notice settings, and FAQ 0020, 0080 and 0930 are words people see; mock the email and the thread lines at 1280 and 390."
+   },
+   "n": 22017,
+   "at": "2026-12-25T08:09:23Z"
   }
  ],
- "last_n": 22016
+ "last_n": 22017
 }
