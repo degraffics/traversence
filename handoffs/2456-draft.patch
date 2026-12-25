@@ -90,18 +90,18 @@ Build redoes it on release 1's live copy. Against mirror ca0d3decfa.
 +            $ours = fn (string $u): bool => (bool) preg_match('~^https://traversence\.com/[^\s"<>]*$~D', $u);
 +            if (!$ours($url) || ($moreUrl !== '' && !$ours($moreUrl)) || trim($title) === '' || trim($button) === '') return '';
 +            $e = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-+            $font = 'font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;';
++            $font = 'font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;'; $wrap = 'overflow-wrap:anywhere;word-break:break-word;';
 +            $p = '';
 +            foreach (preg_split('/\n{2,}/', trim($text)) ?: [] as $para) {
-+                if (trim($para) !== '') $p .= '<p style="margin:0 0 14px;' . $font . 'font-size:16px;line-height:24px;color:#3E2B1F">' . nl2br($e(trim($para))) . '</p>';
++                if (trim($para) !== '') $p .= '<p style="margin:0 0 14px;' . $wrap . $font . 'font-size:16px;line-height:24px;color:#3E2B1F">' . nl2br($e(trim($para))) . '</p>';
 +            }
 +            $foot = $e($footer) . ($more !== '' && $moreUrl !== '' ? ' <a href="' . $e($moreUrl) . '" style="color:#92400E">' . $e($more) . '</a>' : '');
 +            return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EFE3C8" style="background:#EFE3C8"><tr><td align="center" style="padding:24px 12px">'
-+                 . '<table role="presentation" width="480" cellpadding="0" cellspacing="0" bgcolor="#FFFBF2" style="width:480px;max-width:100%;background:#FFFBF2;border:1px solid #CBB98D;border-radius:12px">'
++                 . '<table role="presentation" width="480" cellpadding="0" cellspacing="0" bgcolor="#FFFBF2" style="width:100%;max-width:480px;background:#FFFBF2;border:1px solid #CBB98D;border-radius:12px">'
 +                 . '<tr><td bgcolor="#3E2B1F" style="padding:14px 28px;border-radius:12px 12px 0 0;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#F7EFDC">Traversence</td></tr>'
-+                 . '<tr><td style="padding:24px 28px 12px;' . $font . 'font-size:17px;font-weight:700;color:#3E2B1F">' . $e($title) . '</td></tr>'
++                 . '<tr><td style="padding:24px 28px 12px;' . $wrap . $font . 'font-size:17px;font-weight:700;color:#3E2B1F">' . $e($title) . '</td></tr>'
 +                 . '<tr><td style="padding:0 28px 6px">' . $p . '</td></tr>'
-+                 . '<tr><td align="center" style="padding:6px 28px 26px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#92400E" style="border-radius:8px;padding:12px 28px;mso-padding-alt:12px 28px"><a href="' . $e($url) . '" style="display:inline-block;' . $font . 'font-size:16px;font-weight:700;color:#FFFBF2;text-decoration:none"><span style="color:#FFFBF2;text-decoration:none">' . $e($button) . '</span></a></td></tr></table></td></tr>'
++                 . '<tr><td align="center" style="padding:6px 28px 26px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#92400E" style="border-radius:8px;mso-padding-alt:12px 28px"><a href="' . $e($url) . '" style="display:inline-block;padding:12px 28px;' . $font . 'font-size:16px;font-weight:700;color:#FFFBF2;text-decoration:none"><span style="color:#FFFBF2;text-decoration:none">' . $e($button) . '</span></a></td></tr></table></td></tr>'
 +                 . ($foot !== '' ? '<tr><td style="padding:12px 28px;border-top:1px solid #EADFC4;' . $font . 'font-size:12px;line-height:18px;color:#6B5638">' . $foot . '</td></tr>' : '')
 +                 . '</table></td></tr></table>';
 +        } catch (Throwable $x) { error_log('Mailer::card: ' . $x->getMessage()); return ''; }
