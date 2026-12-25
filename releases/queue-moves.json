@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2456,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed 6371c8d6f1e50970a3a3a80d0690e233fd24baf7 for PR #2927 support-reminder-words-2456.zip (sha256 1ca85e2d6c27f62d98a3db71b57830a229bb279f90da7643aea626d25c2a750f): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 22264,
-   "at": "2026-12-25T12:11:49Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2456,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2927 support-reminder-words-2456.zip (sha256 1ca85e2d6c27f62d98a3db71b57830a229bb279f90da7643aea626d25c2a750f): support-reminder-words-2456.zip is in main (6371c8d6f, PR #2927), run https://github.com/degraffics/traversence/actions/runs/51782347895.",
     "role": "release-send"
@@ -4657,7 +4646,21 @@
    },
    "n": 22663,
    "at": "2026-12-25T19:05:51Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go, replacing my Go 22660 on the same sha. I concur with the CFO's 22659, which came before my Go in the queue, so the latest tier4 record is the one that stands. The finding I missed: on a partial capture, capture() takes the replacement invoice's own total, with its tax worked out again by QuickBooks, not the figure the buyer was shown on 'Finish without \u00b7 $X'. The builder's own test shows $5.38 captured against $5.36 shown. That breaks 'price shown = price charged' (CFO 20896 (3)). Fix: the replacement invoice's TxnTaxDetail.TotalTax is set to the kept lines' own allotted tax, as refundReceipt and creditMemo do, so the invoice, the figure shown and the capture are equal. If QuickBooks won't take that, nothing is captured and the buyer is shown the new figure first. Add a test that the shown figure equals the captured amount equals the invoice total. Everything else in 22660 holds, and both Tier 4s are given again on the rebuilt sha.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2"
+   },
+   "n": 22664,
+   "at": "2026-12-25T19:06:01Z"
   }
  ],
- "last_n": 22663
+ "last_n": 22664
 }
