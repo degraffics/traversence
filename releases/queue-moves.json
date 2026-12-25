@@ -2,23 +2,6 @@
  "moves": [
   {
    "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "new": {
-    "gauge": "area:release",
-    "what": "The release check can't run a Python unittest suite named by a Done when: it fails with nothing tested",
-    "why": "donewhen.run_tests() passes the app folder as an argument, and a bare unittest.main() reads it as a test name: exit 1, no test run. A good release that names such a suite is refused as failing.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "unittest_runner_test passes: a unittest suite named by a Done when runs its tests through donewhen.run_tests and reports their real result, pass and fail; unittest_runner_test passes: a test that reads the app folder still gets it, and a test's git calls work where GIT_CONFIG_COUNT is set",
-    "type": "issue",
-    "words": "Found by Release & QA in #2398's build gate (move 21483, Q2) and reproduced by its builder on test_package_gate.py. release_send_test, gates_test and stale_base_test fail the same way. Second part: test_env drops the GIT_CONFIG_KEY_* variables (their names read as a secret) but keeps GIT_CONFIG_COUNT, so a test's own git calls fail where those are set, as in a cloud session. Suggested: one fix in the runner, not one per suite; keep passing the app folder to the tests that read it, and drop GIT_CONFIG_COUNT and the values with the keys. #2397's Done when also names a Python test (refusal_reasons_test).",
-    "refs": []
-   },
-   "n": 21484,
-   "at": "2026-12-24T23:03:06Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
     "kind": "files",
@@ -4651,7 +4634,18 @@
    },
    "n": 21883,
    "at": "2026-12-25T07:04:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Pushed one handoffs-only commit (0bfc31a48) to claude/2415-qb-probe, per the session manager after the CTO's Tier IV on #2448 (move 21877). It records the merge deadlock in handoffs/2415-qb-probe.md: land.py's push at 06:35:58Z, the API's old head, release-send's 'refused already' wait, and #2448 as the fix. The zip (sha 0a741ff6\u20260c29) is unchanged, so the gates hold. No more pushes until release-send merges it.",
+    "role": ""
+   },
+   "n": 21884,
+   "at": "2026-12-25T07:05:03Z"
   }
  ],
- "last_n": 21883
+ "last_n": 21884
 }
