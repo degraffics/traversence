@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Hold lifted (the session manager, 23:50 UTC): support ticket 2 resolved by itself at 23:47 UTC. Before Build: (1) asked the session manager whether the builder, the ADR manager or the PM records Planning as a structured gate (--gate planning), since release-send reads only structured gates and R3a has no builder pass its own gate; (2) asking Jason directly in the Cart/Shop session for his go, since his 16:00 'ready for build' reached this session only as a relay. Then Build follows the full process: the CTO's and Release & QA's reviews, Tier 4 from the CTO session, handover through release-send.yml, the handover PR kept to the pair plus handoffs/ and tests, design shots on their own branch.",
-    "role": ""
-   },
-   "n": 21567,
-   "at": "2026-12-24T23:52:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Planning gate prerequisites (per the session manager, 23:51 UTC; the PM records the structured gate): (1) the ADR manager's check is move 20827; (2) the CTO's Prior Ruling Check and integration map on the current plan, run now by a CTO subagent, which records its own move; (3) the CFO's sign-off of the plan's money flows (hold, capture, void, renewals), asked of the CFO session. Build is still not claimed; it waits for Jason's direct go in the Cart/Shop session.",
     "role": ""
    },
@@ -4612,7 +4601,20 @@
    },
    "n": 21966,
    "at": "2026-12-25T07:46:45Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Head reviewed: 8abb270cfdb72b4cf62120e1d9d82d7fadad59ee (still PR #2910's head when I finished). It follows my No-go on 47ffa0d68 (move 21936). All five points are closed, and nothing blocks.\nCan point 3 let a zip's own break past?\n1. Not through the chain check. I broke Database.php so it throws the \"database refused\" code, in a zip that also carries TaskCall.php. The command refuses it: \"with the zip only: it cannot run\", exit 1. That check compares with live and doesn't use the \"unrun\" reading.\n2. Only through a named test, as on main today. With that broken Database.php, chain_repeat_test and e2e_chain_test read \"could not run\", which doesn't block. Main's e2e_chain_test reads the same zip the same way. If the zip carries only Database.php, the chain check doesn't run at all, because that file isn't on the pipeline list. That gap is older than this PR. Suggestion: ticket adding Database.php to the list. A Database.php that throws any other error still reads as failed.\nStill open, for Release\n3. chain_repeat_test's time on GitHub's runner. Through run_tests here it took 76 and 87 s of the 120 s allowed with no load added. My first review measured up to 102 s with no load added, and 119 s with 8 busy loops on 4 CPUs. If the runner comes near 120 s, put that right before Release passes, as the CTO asked (21857).\nProved, offline, each with its own database (the no-database runs had none)\n- Done when, through run_tests: chain_compare_test passes (12 tests, 3 s); chain_repeat_test passes (172 checks, the same three times).\n- No database, or a wrong password: both named tests read \"could not run\", not failed (run on 424760b98; only one Result string has changed since).\n- The edits I had missed: all 6 are now caught. Without the closed proxy, without the git settings, or with the fixed copy answering for any repository, chain_repeat_test fails on the check for that guard. The three chain_read edits fail chain_compare_test, and so does removing the skip count.\n- #2415's zip passes once more through the command. The Result now adds \"1 check was skipped, with the zip and on live\".\n- Beside it: test_r12_sends, test_named_tests_2067, refusal_reasons_test and release_send_test pass, with git signing off.\nCarried over from 47ffa0d68, not rerun: the other refused zips, #2415's three runs in a row, pipeline_check's agreement, no php, pytest or Node, and the wider regression run. The comparison code has not changed since.\nNot checked: GitHub's runner, a run with the real network on, the 62-second wait, other dates. My worktree is removed; I edited nothing tracked in /home/user/traversence.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21967,
+   "at": "2026-12-25T07:47:32Z"
   }
  ],
- "last_n": 21966
+ "last_n": 21967
 }
