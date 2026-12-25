@@ -5047,6 +5047,20 @@
    },
    "n": 22258,
    "at": "2026-12-25T12:04:58Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA, Build gate for the wording zip (PR 2927, head b67e74a6), against live mirror a453927, the newest. It replaces the no-go in move 22249: the CTO's check of earlier rulings is move 22250, and the handover names ONLY in drops. Same zip.\nRUN NOW, each by its own tool, as send.py itself is not called from a session: zipcheck with --drops ONLY exits 0; the ticket check passes (Building); the package check, map_check, rules_check, the failure-path check, the Done-when form and the named test's presence all pass; no pipeline file, no switch, a name not sent before; both files claimed for this release; the handover's files and json are in order; the branch merges cleanly. release_send.py's gate check, on the ticket's whole history, named only this gate as missing.\nFROM BEFORE, not run again: FounderMail.php is byte for byte the file tested for move 22244 (founder_remind.php 134/0 in both time zones, my own 30 checks 30/0); only words changed, not when a reminder goes or to whom.\nNOT CHECKED: send.py run whole, GitHub's runner, staging, a real send, a mail program, PHP 8.0, MySQL 5.7.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "1ca85e2d6c27f62d98a3db71b57830a229bb279f90da7643aea626d25c2a750f"
+   },
+   "n": 22259,
+   "at": "2026-12-25T12:05:50Z"
   }
  ],
  "last_n": 22249
