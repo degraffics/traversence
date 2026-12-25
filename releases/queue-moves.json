@@ -4758,6 +4758,17 @@
    },
    "n": 21611,
    "at": "2026-12-25T00:54:52Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; CFO asked to concur on this record) under Jason's 21611 ('Registration can't be processed if declined'), with 20854, 21597 and 20881. Proposed one text, replacing the fallback in 21606/21607 (and 21609/21610) wherever partial capture isn't available:\n\"If Intuit can't capture less than an authorization, the order's full amount is held as one authorization per item that needs registering (each domain, each renewal) plus one for the rest of the order, all made together under the order's lock before anything is registered. Each item is registered only after its own authorization is approved. A declined authorization means that item is never registered, and the buyer is told at once. On success each authorization is captured in full. An item that fails and can't be resolved has only its own authorization voided (read back, by Request-Id), so its part is never charged; the others are captured. One order, one invoice; each capture is a payment on it. Books only on capture. A late registration after a void is deleted within Name.com's grace period (21602's first step). Nothing is registered or delivered without an approved payment behind it, and nothing is refunded or handed to a person.\"\nWhy each other path fails 21611: charge-the-rest-first (my 21600) still leaves registered items unbacked when that charge is declined, because the original hold can't be captured partly and capturing it whole charges the failed item. Void-first (21606) leaves them unbacked from the void on. Separate authorizations per item make every registration conditional on its own approved payment, from the start. They hold the same total as one hold (20854's full amount), so the card never carries more than the order. If partial capture is confirmed in the sandbox, one hold with partial capture stays the path, and this becomes the fallback. R29: mock and sandbox only, recorded in 0098.",
+    "role": "cto"
+   },
+   "n": 21612,
+   "at": "2026-12-25T00:55:31Z"
   }
  ],
  "last_n": 21611
