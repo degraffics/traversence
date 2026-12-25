@@ -4735,6 +4735,19 @@
    },
    "n": 22560,
    "at": "2026-12-25T15:34:19Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2522,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on PR #2955 at head fdd261a73c8ff19509a74731ff13a8b4295a8f08: docs-repo tooling and two workflows, no zip.\n(a) tell_pr posts a refusal once per refusal_key (it checks the PR's comments first), with the text main's code wrote on the ticket. It never fails the run. told_again re-tells a head from release-send's own records within the queue file's window. pick goes from pull-requests: read to write, which is needed for the comment and nothing else.\n(b) handover_refusals() is the one function for candidate()'s pre-door checks, used by preflight and by align.py's push hook. The hook checks only pushed refs that add releases/handover/, within 8 s, and fails open, so it adds a warning, never a gate. release-send's door stays the authority.\n(c) release-send-kick.yml runs on pull_request for same-repo claude/ heads only, with actions: write only. It has no checkout, no secret and no PR code, and only dispatches release-send.yml on main, which scans every open PR with main's code and trusts no dispatcher. It replaces the pull_request_target trigger that never started (37 of 37 startup_failure), measured in kick 51805548984, which started 51805570967. That is a replacement in place, not a drop, and the 15-minute schedule remains the backstop.\nRan at this head: release-send-refusal-test OK, release_send_test OK, test_session_hooks 22 passed. Noted, not blocking: because a record under 'release-send (workflow)' can be written by a session (21224), told_again could post a forged text as a PR comment. A session can already comment on a PR, so this adds nothing. The cure is the workflow attestation follow-up. Merged once the old way (.github/ changes), when no release-send run is in progress.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22561,
+   "at": "2026-12-25T15:34:22Z"
   }
  ],
  "last_n": 22559
