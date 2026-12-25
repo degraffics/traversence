@@ -4726,6 +4726,20 @@
    },
    "n": 22547,
    "at": "2026-12-25T15:24:21Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go (r2, after 22540). Zip files match the site copy byte for byte; hooks are still the only lines that differ from live 04e0394 (one hook line each, is_file guarded, plus a comment in GaugeTasks); nothing dropped; php -l clean; no PHP 8.1+ features; SQL REGEXP is gone, information_schema check is fine on MySQL 5.7 and MariaDB. Test 31/31. All five No-go points are fixed and checked with planted faults in a copy: neutered GaugeTasks hook fails 4b; session-door area exempt fails 3c4; a bad column in the queue count fails 1d/1e/1g/2c3/4c and now raises ticketEvent (SiteShare.php:106,151) instead of being silent; FAQ says coming; session-opened tickets are not exempt (SiteShare.php:88). Advisory, not blocking: SiteShare::$held (:28) is per request, so a fault the door can't take, with no later fault in the same request, reaches only error_log; the docblock at SiteShare.php:12 still says one ticket per ticket (it is per step kind now); a newly created machinery ticket gets the receive detail plus a 'Session move:' line (:201), a near-duplicate.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "a6821f1a1fbbd37cdd5066b19c447a699837231a682a6e4d280dcb7cb72a9a60"
+   },
+   "n": 22548,
+   "at": "2026-12-25T15:24:27Z"
   }
  ],
  "last_n": 22545
