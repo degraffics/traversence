@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "result",
-    "body": "Build ready again: commit b5bc6f8bf8b970efde6a44dc9fa45c4e1c38450f on PR https://github.com/degraffics/traversence/pull/2874 (repo machinery, no site zip), with the Tier 4 must-fixes of move 21224 in (r9 07813c2, r10 dde7dbd + b5bc6f8). Build Go: CTO r10 (21235), Release & QA r10 (21236). Follow-ups ticketed: moves 21226, 21227, 21228 (Tier 4's), 21237 (env-prefix bypasses, admin-section territories, surviving mutations). Next: the Tier 4 session re-checks its three fixes.",
-    "role": "builder"
-   },
-   "n": 21239,
-   "at": "2026-12-24T19:32:53Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
    "record": {
@@ -4701,7 +4690,20 @@
    },
    "n": 21638,
    "at": "2026-12-25T01:56:29Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build review 3 by the CTO, of the difference from f8dff6545 (my Go, move 21621) to claude/refusal-reasons-2397 at bfb62a02bf7a1611c6a67fc58a46bb6deefb2935. Go.\nTwo files changed, and no tool or workflow code. The plan's map row for run_tests and test_env is the ADR manager's text (move 21620) and matches the code. The test of a failed look-up now also carries a made-up path and name, and a failure of rel_of, the two gaps in move 21627. I put each break in a separate copy: unchecked facts returned after an error, and no fallback when rel_of fails. The test fails on each and passes without them.\nRun at this head: refusal_reasons_test 61 of 61, release_send_test OK. It merges with main at 8038667dd with no conflict. The rest of move 21621 stands, with what it says was not run. S8 stands for the merge: no release-send run in progress. A later change to tools or .github needs a new Build record.",
+    "role": "CTO",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21639,
+   "at": "2026-12-25T01:56:33Z"
   }
  ],
- "last_n": 21638
+ "last_n": 21639
 }
