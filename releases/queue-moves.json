@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. Release & QA, Build gate for the rebuilt wording zip (PR 2927, commit ca3d196e), against live mirror a453927, the newest. Both faults of move 22244 are fixed. One fault is left, in the handover and not in the zip.\nFAULT: zipcheck.py exits 1 on a fresh main, with the ticket at Building: 'BLOCK earlier work this zip would remove (1): app/lib/FounderMail.php: ONLY'. The line 'Checked clean: no new failures' is printed under it all the same, so read the exit code. send.py runs the same check, and releases/handover/support-reminder-words-2456.json has drops ''. I missed this in move 22244: the stage refusal then stopped zipcheck before it got here.\nFIX, with no new zip: the Tier 4 executive records R3's check of earlier rulings for removing the constant FounderMail::ONLY, citing Jason's ruling in the 0184 section 2 note of 2026-12-25; then the handover json gets drops 'ONLY'. With --drops ONLY zipcheck exits 0 on this very zip. The constant is private and used only in the three lines this zip rewords. Then this gate can be recorded again on the same sha.\nRIGHT: FounderMail.php is byte for byte the file tested for move 22244 (founder_remind.php 134/0); the FAQ sentence is the content editor's of move 22230, word for word; the new live proof can be seen; the assembled FAQ holds the sentence the map expects; map_check Go; rules_check exit 0; send.py's package check gives no problem.\nNOT RUN AGAIN: the tests, as their code is unchanged. NOT CHECKED: a real send, a mail program, the live site.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "1ca85e2d6c27f62d98a3db71b57830a229bb279f90da7643aea626d25c2a750f"
-   },
-   "n": 22249,
-   "at": "2026-12-25T12:02:33Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2456,
    "record": {
@@ -4637,7 +4623,18 @@
    },
    "n": 22648,
    "at": "2026-12-25T19:00:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "allow_pending checked: the five zips' claimed functions (2523 SupportRun onBuildAnswer/sweep/toBuildJob/build*, SupportQueue working [its whole-file add claim's only hunk, read from its zip]; 2530 startTask; 2529 founderAsks/founderRuling/founderChangeTask/mayWithdrawBrief, briefMarks/markBrief; 2534 fromGit; 2525 applyActions/passVerify/toSession/undo/alarm/alertMove/onSessionNew/packetFor/verifyWhy/setVisibility\u2026, SupportQueue diagnose\u2026save/merge/privacy set) vs #2532's (advance, pause, paused, offList, nextInOrder; diff vs sync-app a0c5019 touches only those): no overlap; zip sha unchanged (877597d9\u2026167a)",
+    "role": "Release & QA"
+   },
+   "n": 22649,
+   "at": "2026-12-25T19:00:34Z"
   }
  ],
- "last_n": 22648
+ "last_n": 22649
 }
