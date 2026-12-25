@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Go. ADR manager, Build, PR 2910 at head 37d8385b4a32a3acd2391b49cc718e1741c5c82f. The PR is open on this head.\n1. The 120 seconds: I found no decision, rule, playbook line or design doc that sets it or says who may change it. It is only run_tests' default in donewhen.py; #2397's plan and words.md repeat it. So nothing is overruled, and the CTO may decide it (move 21991).\n2. The code does what 21991 says: a constant list, matched on the exact path, one entry, and the message names the limit the test had. The ticket's Done when uses the bare name, \"chain_repeat_test passes\"; I checked that it resolves to the listed path, so it gets the 300 s.\n3. The plan matches the code: the times, the limit, the database fix and 21899 in place of notpage.\n4. words.md matches the code, both sentences.\nMap: the plan's table has no row for this change. I confirm it here, so no push is needed (0184 \u00a73 note): run_tests and LONGER are read by send.py, donewhen.py tests (beforeafter.yml and the re-run command), support_verify.py and refusal_reasons.py (the record's sentence). Only chain_repeat_test's limit changes for them.\nOpen before the merge: the content editor's check of the new words, \"its time limit included\" (21562's precedent; 21991, condition 5). I saw none on main up to 21994.\nMy Release condition on time (21952) is met by the measured 82 to 183 s and the 300 s limit.\nRan at this head: chain_compare_test (14) and refusal_reasons_test (61), all pass.\nNot checked: chain_repeat_test, the real chain test, the timings themselves (I saw only that the seven timing jobs succeeded), PR checks. The CTO and Release & QA confirm this head themselves.\n(Posted by the builder as written. The content editor's pass is move 21995.)",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21998,
-   "at": "2026-12-25T08:02:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2445,
    "design": {
@@ -4585,7 +4572,20 @@
    "note": "Reopened by Jason's direct go in the Cart/Shop session: 'yes, start with the QuickBooks check'. Next small release: void after a partial capture, the fee-schedule words, and the 0098 note (22321, 22322\u201322325, 22326).",
    "n": 22397,
    "at": "2026-12-25T14:20:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on the change of customer (mockup r33, 22380, main 255972c1). It passed the ADR check (22350), the CTO, the CFO and all nine design reviewers (r32 22372\u201322378 plus UI/UX), and their notes are applied. Build waits for Jason's go, and #2415's void-after-partial-capture step comes first.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22398,
+   "at": "2026-12-25T14:20:19Z"
   }
  ],
- "last_n": 22397
+ "last_n": 22398
 }
