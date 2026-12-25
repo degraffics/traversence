@@ -1,0 +1,65 @@
+{
+ "ticket": 2456,
+ "title": "A question that waits for Jason on a support ticket reminds him once after 2 days, and the ticket proves it was delivered",
+ "why": "decisions/0184 §2; CTO moves 21892 and 22013, CMO move 22054. Since #2445 a ticket that waits only for Jason's answer is Pending, but nothing reminds him. The second of its releases: the 7-day close is #2460.",
+ "scope": [
+  "app/admin/support-ticket-console.php",
+  "app/lib/FounderMail.php",
+  "app/lib/Mailer.php",
+  "app/lib/Notify.php",
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportRun.php",
+  "app/ui/faq/030-the-directory-get-local/0930-i-m-on-the-traversence-team-how-does-the-founder-hear-about.md",
+  "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+  "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md"
+ ],
+ "changes": [
+  {
+   "what": "One reminder for each question, 2 days after he was asked, while the ticket is Pending for him; its delivery is read from the email's own route, kept on the ticket, and sent once more if it failed. A held email is tried until the time allowed for the ticket's priority. If it breaks, one system ticket says so",
+   "where": "FounderMail::supportReminder, remind, reminderState, supportClock; SupportQueue::founderQuestions, founderAskedOn, tick; FounderMail::broke"
+  },
+  {
+   "what": "When it can't be delivered, the CEO gets a task to tell him another way. Only the CEO can finish it, with how, when and a reference; only Jason can withdraw it; the site withdraws it when the question ends and brings it back when it waits again",
+   "where": "FounderMail::giveUp, told, supportSync, undoWhy, late; SupportRun::applyActions, applyResult, onCannot, undo, rerun, founderRuling; SupportQueue::merge, unmerge, after, waitingOn"
+  },
+  {
+   "what": "A message the CEO writes in releases/batch.json with the reminder's own id counts as the one reminder, under the same lock; a mistyped, late or expired one is named on the ticket",
+   "where": "FounderMail::messages, messageOf, handMessage"
+  },
+  {
+   "what": "The kind founder.reminder: urgent, always by email, with the branded card beside the text; its push carries the first paragraph. Every other kind is sent as before",
+   "where": "Notify KINDS, REMIND_FOOT, deliverEmail, deliverPush, settings, retryEmail; Mailer::card"
+  },
+  {
+   "what": "The page: who the ticket waits on, the ticket's address as a link in the CEO's task, Withdraw greyed with its reason",
+   "where": "app/admin/support-ticket-console.php"
+  },
+  {
+   "what": "FAQ: the reminder, its delivery and the CEO's task (R16)",
+   "where": "app/ui/faq/180-work-queue/0020, 0080; 030-the-directory-get-local/0930"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/founder_remind.php",
+  "tools/support-step5-tests/founder_wait.php",
+  "tools/support-step5-tests/queue_turn.php",
+  "tools/support-step5-tests/tier_true.php",
+  "tools/support-step5-tests/no_dead_ends.php",
+  "tools/support-step5-tests/dispatch_ref.php",
+  "tools/support-step5-tests/session_door.php",
+  "tools/support-step5-tests/reply_step.php",
+  "tools/support-step5-tests/next_step.php",
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/r5.php"
+ ],
+ "map": "handoffs/2456-map.json",
+ "evidence": "Built on the live mirror main b550188 (Mailer.php rebuilt after #2464). founder_remind.php 134/0 on MariaDB, with PHP in live's zone (UTC-7) and in UTC, with a mail server of its own that takes the real message. 51 deliberate breaks of the code (founder_remind_without.py): each one makes it fail. founder_remind.mjs in Chromium at 1280 and 390: 40/0. The area's other PHP tests give the same pass and fail counts on the live code and with this release; so do the notify and dispatcher tests, except notify-founder-tests/founder.php, whose list of kinds is updated here. Failing or not able to run on the live code too, in the builder's setup: api, b1_actions, b2_verify, done_when_whole, engine, lost_calls, no_session_verify (in one of two runs), page, r4a, r4b, r5a, r5c, r5f, r5f3, r5h, r5t, related, route, task_states, ticket; notify-founder founder (3 checks), notify, comms-engine, push (1 check), push-pace, dispatcher r2 and r4. Not run: a real send, Gmail or Outlook, a push on a device, PHP 8.0 (8.3 here), MySQL 5.7 (MariaDB here).",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/founder_remind.php",
+   "what": "A question that waits for Jason reminds him once after 2 days, the ticket says whether it was delivered, and the CEO is asked to tell him when it was not"
+  }
+ ],
+ "done_when_live": "On live, once ticket 5's question has waited 2 days (its first due reminder), its thread says 'Reminder sent to Jason' with 'email accepted by the mail server', or that it is held or failed and what happens next; /faq.php carries 'After 2 days, the site sends Jason one reminder'.",
+ "data_reason": "Live code, not a migration, writes these rows, and only for a question that waits for Jason. (1) The reminder: one comms_messages row to the Founder with its comms_route rows, one founder_mail_sent row, and thread lines on the ticket (support_thread) that say what became of it. (2) Not delivered: one support_tasks row for the CEO, which the queue starts under its existing rules and limits. (3) The question ends or waits again: that task's status, done_at, call_id and next_step, and one thread line. (4) A batch.json message with a reminder's id that isn't sent: one founder_mail_sent row (expired or superseded) and one thread line; one that was sent but whose record was lost gets that record. (5) Something in this breaks: one system ticket for each kind of failure while it is open. It sends at most two emails and one push a question, to the Founder only, through the site's own mail; no money. No row is deleted. Ticket 5's reminder is due when its question has waited 2 days. Withdrawing the release stops the reminders; the lines stay as the record, and an open CEO's task becomes an ordinary task that anyone may finish or withdraw."
+}
