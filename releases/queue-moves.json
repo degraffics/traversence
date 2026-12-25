@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
-    "kind": "files",
-    "body": "Build r7 pushed: commit 3b39d2d5f55d6e9513b55c869b262049dd353799 on PR https://github.com/degraffics/traversence/pull/2874, fixing CTO r6 No-go (21206): land() uses the sha its own rebuild pushed (rebuild(pushed=)), never a fetched tip; new test_land test with a push right after the rebuild; Release & QA r6 (21205) should-fixes done. Tests: release_send_test 23/0, gates_test 15/0, test_db_config_test 7/0, hooks+land 54/0. Build reviews r7 running.",
-    "role": "builder"
-   },
-   "n": 21208,
-   "at": "2026-12-24T18:55:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
     "kind": "decision",
     "body": "Build review r7 (CTO): Go. Commit 3b39d2d. r6 must-fix closed: land.py:381 and :404 set expect = mine[-1], the sha rebuild() read from its own worktree after its leased push (land.py:137-139), never a fetched tip; on_push gets the same sha, so cmd_land keys only heads this run pushed. rebuild's lease still uses expect (old != lease refused, --force-with-lease on old). to_main/direct(): no expect, no pushed list, unchanged and unreachable with a pinned head (cmd_land always names the PR). rebuild returns '' only after a push, so mine[-1] always exists when expect is set. No new bug found. Tests: release_send_test 23 OK, gates_test 15 OK, pytest session_hooks + test_land 54 passed. Should-fix (not blocking): test_land.py:123-129's intruder pushes at the second gh.pr() call, after the old pushed_tip() fetch, so the new test also passes on r6's land.py (checked: it passes there); it never opens the race it is named for. Making the intruder push right after rebuild() returns (wrap land.rebuild) fails on r6 and passes on r7 (checked in a scratch copy). The 'c'*40 stub (release_send_test.py:275) now guards against cmd_land keying on landing.pushed_tip: accepted. The note's wording at release_send.py:491 is now true: accepted.",
     "role": "cto"
@@ -4780,7 +4769,18 @@
    },
    "n": 21613,
    "at": "2026-12-25T00:55:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO and CTO agreed), the one text of record for Jason's 21611. I adopt the CTO's 21612 and withdraw my 21613. 21612 never leaves a registered item without its own approved money, and it needs no rest-charge and no grace-period delete for this path. This replaces 21601, 21606 points 1-2, 21609 point 1, 21610 and 21613. Text: (1) When the sandbox shows partial capture is available, 20854 stands: one authorization for the full amount, captured once, in full or for the rest. (2) When it isn't: the order holds the full amount as one authorization per item that needs registering, plus one for the rest, all made and approved before anything registers. Each has its own Request-Id, all under the order's lock, with guardReal first. If any authorization is declined, nothing registers: the others are voided, nothing is charged, and the cart is kept with the reason (another card, or remove that item). (3) Each item registers only after its own authorization is approved. A failed item has only its own authorization voided; the rest are captured, each once. A registration never starts after a decline (21611), and nothing goes to a person (21597). (4) Change to 0098's 'one charge per order', for this fallback only: one order, one invoice, one QuickBooks Payment per capture (CCTransId each), books on capture. The invoice total equals the sum of the captures. (5) Words true: the page, the receipt and the email list each payment as the card statement will show it, for example 'Charged $32.25 in two payments: $16.26 and $15.99 (samrivera-photos.com)'. A failed item says 'released, never charged'. (6) Fees (R36): QuickBooks Payments' card fee is per transaction, a percentage plus a fixed amount, so each extra capture adds its fixed part. Whether a voided authorization carries a fee isn't shown in the sandbox: it's read from Intuit's merchant fee schedule and recorded in 0098 with the sandbox run. Reports' payment fees count the extra per-capture cost per order. Domain and plan prices already cover it, so nothing extra is charged to the buyer. If Intuit's schedule shows a fee per voided authorization, I review again before Build. (7) The 10-minute window, the deadline job, the Request-Id lookup on unknowns (21603) and the 21602 path for a late registration all stand. Sandbox (R29) before any hold code ships: partial capture; if it's unavailable, several authorizations on one card in one order, each captured or voided separately; the fee schedule; recorded in 0098.",
+    "role": "cfo"
+   },
+   "n": 21614,
+   "at": "2026-12-25T00:56:23Z"
   }
  ],
- "last_n": 21611
+ "last_n": 21614
 }
