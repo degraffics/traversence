@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2456,
-   "record": {
-    "kind": "result",
-    "body": "From #2445: release 1 is live since 2026-12-25 09:13 UTC (Release #854, byte-checked). Live plus 48 hours is 2026-12-27 09:13 UTC: the reminder is due by then for any ticket waiting for Jason, and by 2026-12-27 06:38 UTC for ticket 5 (TRV-20261218-00005).",
-    "role": ""
-   },
-   "n": 22139,
-   "at": "2026-12-25T09:23:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
     "kind": "result",
@@ -4697,7 +4686,21 @@
    },
    "n": 22543,
    "at": "2026-12-25T15:23:17Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. The rebuild (a6821f1a\u2026, branch 8b3811f) fixes the No-go in 22538 and carries out ruling 22539. Flood bound: machinery tickets are now keyed by the step the site didn't take, id site-share-<source>-<step kind> from SiteShare::stepKind (event, record kind, gate or queue key). That makes one open System ticket per kind of step, a set as small as the moves' own vocabulary, not one twin per worked ticket. Each move adds its own Session move or Another session move line, naming the ticket, n and who, as a database thread line, not a git commit. The per-ticket share (forTickets) is unchanged. Ruling (a): an area exempts a ticket only when the last line that set it exactly ('Area \u2026 \u2192 <area>' matched with a regex, not a prefix) was written by an author who isn't a session, or when the area came at intake and no session opened the ticket. Sessions are classed by Rescues::bySession, so a session that names itself Project Manager doesn't count. Not using 'the session the queue records as PM' is acceptable, because the site keeps no such record today: R3 says build on what's there. Advisories taken: sesSql removed, so authors are classed in PHP by the one rule (Rescues::bySession); machineryAreas memoized; exact area match. What still holds from 22538: one state model (the door, System channel, no new status); event-driven after each fromGit loop (R38); the hook lines in SupportRun::fromGit and GaugeTasks::fromGit come after the loop and before Rescues::mark, on the same 50-move slice just applied, behind is_file and try, and afterMoves never throws. Tests: test_site_share.php 31/0 as reported by the builder (2b, 2c, 2c2 for the step key; 3c, 3c3, 3c4 for the area rule); not re-run by the CTO. On Verifying, the first day's machinery tickets are read for their count by step kind.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "a6821f1a1fbbd37cdd5066b19c447a699837231a682a6e4d280dcb7cb72a9a60"
+   },
+   "n": 22544,
+   "at": "2026-12-25T15:23:35Z"
   }
  ],
- "last_n": 22543
+ "last_n": 22544
 }
