@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Version 4, pressed at 1280 and 390: every status with rows or none, See all, sort, search, filters, Restart it, Answer, Jason's list, Create ticket and back. Statuses never mix, the counts agree, and each empty status says what it means. No Should left."
-   },
-   "n": 22390,
-   "at": "2026-12-25T14:15:52Z"
-  },
-  {
    "session": "Editor (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4719,7 +4707,21 @@
    },
    "n": 22789,
    "at": "2026-12-25T21:51:05Z"
+  },
+  {
+   "session": "Release & QA (session_01CXLi5kdMP55av9FwGq3dpX)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go: one named test fails. Zip sha256 matches; laid over the live mirror 2f86cb9, own database. Passed: support-list-status-test 42/42, list_status.php 42/42, list_status.mjs 46/46, page.php 37/37, ticket_tz 8/8, pause_allow 12/12, test_support_visibility 61/61. FAILED: page.mjs exits 1 on a fresh out dir (net::ERR_FILE_NOT_FOUND filtered.html after 2 checks). Cause: tools/support-step5-tests/page.php line 84, the write of filtered.html was folded into the end-of-line comment ('// #2526: a page of one status file_put_contents(...filtered.html...)'), so it never runs; the build's 32/32 must have read a stale filtered.html. With that write put back on its own line (in a scratch copy only), page.mjs passes 32/32, so the site code is fine: fix the test file, re-zip, re-gate. Mutations (19): killed: hidden_row ordering dropped, hidden subject matches search, All open mixes statuses, fold key not per login, short title 120, LIST_OPEN order, split drops private, title unescaped, Esc handler gone, founder filter ignores kind, category filter reads hidden fields, masking skipped, first 5 to 6, search not opening folds, one-at-a-time open broken, empty-search clear. Survived (test gaps, not code faults): statusCounts counting merged tickets; date and priority filters reading a private row's hidden fields; one status's paging offset ignored (page 2 shows page 1). Review: every SQL value bound or an int/constant (hiddenSql ints, statuses from constants); every output escaped; no PHP 8.1+ syntax, lint clean; no alert/confirm/prompt; pop-opens close with x/Close, Esc and outside click; 390 cards 3px, no sideways scroll; list stays in the manifests' support module; old list's open in place, Show N, paging, column funnels, empty and failed lists, filter clearing (now per-tag x) and #2525's private rows all kept. Note: private rows still order among themselves by hidden fields, as live listPage does. Overlap with 2529 (zip) and 2531 (work.patch on claude/sq-r7-replies-drafts): no overlap; both add other functions in SupportQueue.php and a 3-way merge with 2529 is clean, but all three ship the whole file, so each later one must start from the newest live copy. 2529's FAQ also uses prefix 0130. Shots at 1280 and 390 match the mockup's layout; missing parts are other releases'.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "ae798234ce5b07b0f56b4179c8247ae7e67d349ea88a16210ca2217867015d9c"
+   },
+   "n": 22790,
+   "at": "2026-12-25T21:51:09Z"
   }
  ],
- "last_n": 22789
+ "last_n": 22790
 }
