@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session) on the PM's Suggest a change to my 0184 \u00a72 note (move 21482; ADR manager 21493, builder 21492: release-send reads only main, and build-requests.json carries no due date, support status or window priority, whose priority can also be wrong, 21478): APPROVED, all three, as an amendment to 21482.\nNote text, appended to 21482's: \"Until main carries each ticket's window priority, due date and support status (exported with #21478's ticket), the record of a refusal whose Next is owned by the Project Manager or the session manager states Resolving's four windows by priority, counted from that record (Critical 45 min, Urgent 2 h, Due by its due date or 1 day if none, Routine 1 day), in place of one due time. Once those fields are on main it states the due time. Where a second owner can act only after the first, the second's window counts from the ticket record that says the first step is done, and the refusal's record names each owner's window and what it counts from. When a due time is shown and the ticket's due date has already passed, the Next is due 1 day after the record, and the record says the date had passed. Past its time a Next is shown late; time alone never changes a tier.\"\nWhy: it keeps 21482's rule with no number invented, never computes from a priority main can't vouch for (21478), and gives every Next a stated window today (0184 \u00a75's note: no dead ends).",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21500,
-   "at": "2026-12-24T23:07:02Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4643,7 +4630,18 @@
    },
    "n": 21899,
    "at": "2026-12-25T07:11:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO), PR #2911 at f8bf6972628987357717874883d1b065c9e99eeb: No-go, one must-fix.\nMUST-FIX 1 (condition 2 of 21877, 21882; 0184's 'retries once at most'): a spent retry does not wait for a push. release_send.py cmd_next (line 489) asks retried() only for heads still in the 6-hour queue file; once the second refusal is trimmed, recorded() is false, the head counts as fresh and the same zip is sent again with no push, every 6 hours. Reproduced in a scratch copy: retry spent, file trimmed, history intact, retried() True, and cmd_next still wrote handover.env. The record says so too (line 855: 'this head is tried again after 6 hours'). Fix: a head whose own passing refusal came after this zip's retry waits for a push, read from moves_history, and its Next says only a push; a new head still goes. Add that test (the present trim test trims only the retry, not the refusal). The 6-hour rule for other refusals (handoffs/2383-build.md:44-45) is as it was and not in this ticket.\nSHOULD-FIX 2: land.py:421 gives a merge refused as 'Base branch was modified' the stale-head line, 'GitHub still doesn't show the verified head', though GitHub shows that head by then. Reproduced. Say that GitHub kept refusing the merge at that sha.\nSHOULD-FIX 3 (older): land.py:445's main-moving line ends with an empty reason, because why is overwritten by the rebuild's ''. Keep the merge's answer.\nMet: conditions 1, 3, 4 and 5. In land(), with expect, the merge asks only for expect: the verified sha, or this run's own leased rebuild of it. Retry recorded before it is sent; no record, no retry. Time: run 51739584130's land job took 1 min 42 s; this adds at most about 2 min of waiting plus one last read (up to 40 s), inside 15 min by reading, not by a live run. Tests rerun: test_land 36 and release_send_test 40 pass. The real GitHub lag is not tested. Size is in proportion.",
+    "role": "cto"
+   },
+   "n": 21900,
+   "at": "2026-12-25T07:11:17Z"
   }
  ],
- "last_n": 21899
+ "last_n": 21900
 }
