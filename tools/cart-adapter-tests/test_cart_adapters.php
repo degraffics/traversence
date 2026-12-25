@@ -67,10 +67,11 @@ $line = function (int $uid, string $type, int $id, string $item, int $qty = 1, s
     $st = $pdo->prepare('SELECT * FROM cart_plans WHERE id = ?'); $st->execute([(int) $pdo->lastInsertId()]); return $st->fetch(PDO::FETCH_ASSOC);
 };
 $holdNo = 0;
-$hold = function (int $uid, string $type, int $id) use (&$holdNo): array { $holdNo++; return ['id' => $holdNo, 'user_id' => $uid, 'holder_type' => $type, 'holder_id' => $id, 'order_id' => 0, 'wallet_card_id' => $type === 'listing' ? 2 : 1, 'charge_id' => '', 'state' => 'held']; };
+$hold = function (int $uid, string $type, int $id) use (&$holdNo): array { $holdNo++; return ['id' => $holdNo, 'user_id' => $uid, 'holder_type' => $type, 'holder_id' => $id, 'order_id' => 0, 'card_id' => $type === 'listing' ? 2 : 1, 'charge_id' => '', 'state' => 'held']; };
 $captured = fn (array $h): array => array_merge($h, ['state' => 'captured', 'charge_id' => 'HOLDCH-' . $h['id']]);
 $item = fn (array $l, int $cents): array => ['id' => (int) $l['id'], 'kind' => (string) $l['item'], 'ref' => (int) $l['id'], 'cents' => $cents, 'state' => 'waiting'];
 $q = fn (string $sql) => $pdo->query($sql)->fetchColumn();
+$ditem = fn (array $l, int $cents): array => ['id' => (int) $l['id'], 'kind' => 'domain', 'ref' => (string) $l['owner_id'], 'cents' => $cents, 'state' => 'waiting'];   // a domain's ref is its domain_cart id
 
 // ---- the contract: every kind has its adapter, held as the hand-off says --------------------------------------------------------
 foreach (['domain' => true, 'plan_renewal' => true, 'plan' => false, 'pack' => false, 'oneoff' => false] as $k => $held) {
@@ -157,37 +158,37 @@ $p = $dom->price($pdo, $ld, ['type' => 'user', 'id' => 1]);
 ok($p['cents'] === 1299 + 500 && $p['why'] === '' && $p['privacy'] === true && $p['registrant'] === 'Sam Rivera', 'domain: priced again for its holder, registered to Sam, with WHOIS privacy', $p);
 ok(strpos($p['note'], 'held while it registers, then charged') !== false && strpos($p['note'], 'Non-refundable once registered') !== false, 'domain: Review\'s words, as round 33 draws them', $p['note']);
 $h = $hold(1, 'user', 1);
-$r1 = $dom->confirm($pdo, $item($ld, $p['cents']), $h);
+$r1 = $dom->confirm($pdo, $ditem($ld, $p['cents']), $h);
 $did = (int) $q("SELECT id FROM account_domains WHERE domain = 'samrivera-photos.com'");
 ok($r1['state'] === 'done' && $did > 0 && $q("SELECT status FROM account_domains WHERE id = $did") === 'active', 'domain confirm: registered at Name.com (mock) before the capture', $r1);
 ok((int) $q("SELECT card_id FROM wallet_assignments WHERE item_type = 'domain' AND item_id = $did AND ended_at IS NULL") === 1, 'domain confirm: renews on the hold\'s card');
 ok(strpos((string) $q("SELECT note FROM domain_events WHERE domain_id = $did AND kind = 'bought'"), 'with WHOIS privacy') !== false, 'domain confirm: with WHOIS privacy');
-$r2 = $dom->status($pdo, $item($ld, $p['cents']), $h);
+$r2 = $dom->status($pdo, $ditem($ld, $p['cents']), $h);
 ok($r2['state'] === 'done' && (int) $q("SELECT COUNT(*) FROM domain_events WHERE domain_id = $did AND kind = 'bought'") === 1, 'domain status: asked again, the same registration, never a second');
-$dom->fulfil($pdo, $item($ld, $p['cents']), $captured($h));
+$dom->fulfil($pdo, $ditem($ld, $p['cents']), $captured($h));
 ok(strpos((string) $q("SELECT note FROM domain_events WHERE domain_id = $did AND kind = 'paid'"), 'charged once, after it registered') !== false, 'domain fulfil: paid after the capture, on its record');
 // refused: a failed item, never charged; no answer: pending, then done on the retry
 putenv('DOMAINS_MOCK_FAIL=["brewhouse-fail.com"]');
 $lf = $dl('brewhouse-fail.com', 'listing', 1);
-$rf = $dom->confirm($pdo, $item($lf, 1799), $hold(1, 'listing', 1));
+$rf = $dom->confirm($pdo, $ditem($lf, 1799), $hold(1, 'listing', 1));
 ok($rf['state'] === 'failed' && $rf['why'] !== '' && !$q("SELECT id FROM account_domains WHERE domain = 'brewhouse-fail.com'"), 'domain confirm: Name.com refuses: failed, with its words, nothing registered', $rf);
 putenv('DOMAINS_MOCK_SLOW=["brewhouse-slow.com"]');
 $ls = $dl('brewhouse-slow.com', 'listing', 1);
 $hs = $hold(1, 'listing', 1);
-$rs = $dom->confirm($pdo, $item($ls, 1799), $hs);
+$rs = $dom->confirm($pdo, $ditem($ls, 1799), $hs);
 ok($rs['state'] === 'pending' && !$q("SELECT id FROM account_domains WHERE domain = 'brewhouse-slow.com'"), 'domain confirm: no answer: pending (asked again within the window)', $rs);
 putenv('DOMAINS_MOCK_SLOW=[]');
-$rs = $dom->status($pdo, $item($ls, 1799), $hs);
+$rs = $dom->status($pdo, $ditem($ls, 1799), $hs);
 ok($rs['state'] === 'done' && $q("SELECT CONCAT(owner_type, ':', owner_id) FROM account_domains WHERE domain = 'brewhouse-slow.com'") === 'listing:1', 'domain status: answered on the retry: registered to Brew House', $rs);
 // timed out or cancelled before it registered: nothing registered, the line stays in the cart
 $lt = $dl('brewhouse-later.com', 'listing', 1);
-$dom->cancel($pdo, $item($lt, 1799), $hold(1, 'listing', 1));
+$dom->cancel($pdo, $ditem($lt, 1799), $hold(1, 'listing', 1));
 ok(!$q("SELECT id FROM account_domains WHERE domain = 'brewhouse-later.com'") && (int) $q("SELECT COUNT(*) FROM cart_plans WHERE id = " . (int) $lt['id']) === 1, 'domain cancel: nothing registered, the line stays in the cart, the name not held');
-$dom->cancel($pdo, array_merge($item($ls, 1799), ['state' => 'done']), $hs);
+$dom->cancel($pdo, array_merge($ditem($ls, 1799), ['state' => 'done']), $hs);
 ok(strpos((string) $q("SELECT note FROM domain_events WHERE kind = 'attention' ORDER BY id DESC LIMIT 1"), 'our team settles it') !== false, 'domain cancel after it registered (never done by the contract): Needs attention recorded');
 // a price that rose above the held amount: failed, never registered
 $lr = $dl('brewhouse-dear.com', 'listing', 1);
-$rr = $dom->confirm($pdo, $item($lr, 100), $hold(1, 'listing', 1));
+$rr = $dom->confirm($pdo, $ditem($lr, 100), $hold(1, 'listing', 1));
 ok($rr['state'] === 'failed' && strpos($rr['why'], 'price changed') !== false && !$q("SELECT id FROM account_domains WHERE domain = 'brewhouse-dear.com'"), 'domain confirm: a price above the held amount: failed, nothing registered', $rr);
 // privacy off is kept and sent
 $lx = $dl('sam-noprivacy.com', 'user', 1, false);
@@ -196,12 +197,15 @@ ok($px['privacy'] === false && strpos($px['note'], 'without WHOIS privacy') !== 
 
 // ---- the change of customer: the registrant becomes the account, privacy kept, Undo reverts it ------------------------------------------
 $lmv = $dl('samsbrew.com', 'user', 1, false);
-$undo = $dom->moved($pdo, $lmv, ['type' => 'user', 'id' => 1], ['type' => 'listing', 'id' => 1], 'mv-1');
+$mrow = ['table' => 'domain_cart', 'id' => (int) $lmv['owner_id'], 'line' => (int) $lmv['id'], 'kind' => 'domain', 'item' => 'domain_purchase', 'title' => 'samsbrew.com', 'cents' => 1799, 'row' => AccountDomains::cartRow($pdo, (int) $lmv['owner_id'])];
+$pdo->prepare("UPDATE domain_cart SET owner_type = 'listing', owner_id = 1 WHERE id = ?")->execute([(int) $lmv['owner_id']]);   // CartMove moved the row's owner first
+$undo = $dom->moved($pdo, $mrow, ['type' => 'user', 'id' => 1], ['type' => 'listing', 'id' => 1], 41);
+ok($dom instanceof CartMoveAware, 'move: the domain adapter is CartMoveAware (CartMove calls it inside its transaction)');
 $r = AccountDomains::cartRow($pdo, (int) $lmv['owner_id']);
 [$org, $person, $priv] = AccountDomains::registrantOf($r);
 ok($r['owner_type'] === 'listing' && (int) $r['owner_id'] === 1 && $org === 'Brew House' && $person === 'Sam Rivera' && $priv === false, 'move: the registrant becomes Brew House (Sam the contact), WHOIS privacy kept as it was (off)', [$org, $person, $priv]);
-ok($dom->price($pdo, $lmv, ['type' => 'listing', 'id' => 1])['registrant'] === 'Brew House', 'move: Review shows the new registrant before Place order');
-$dom->unmoved($pdo, $lmv, $undo);
+ok($dom->price($pdo, ['kind' => 'domain', 'ref' => (string) $lmv['owner_id'], 'title' => 'samsbrew.com', 'cents' => 1799], ['type' => 'listing', 'id' => 1])['registrant'] === 'Brew House', 'move: Review shows the new registrant before Place order');
+$dom->unmoved($pdo, $mrow, $undo);
 $r = AccountDomains::cartRow($pdo, (int) $lmv['owner_id']);
 [$org, , $priv] = AccountDomains::registrantOf($r);
 ok($r['owner_type'] === 'user' && $org === '' && $priv === false, 'move Undo: the registrant and the account as they were, before anything registered', [$r['owner_type'], $org, $priv]);
@@ -211,8 +215,8 @@ $pdo->prepare('UPDATE cart_plans SET owner_id = ? WHERE id = ?')->execute([(int)
 ok(strpos(CartHold::adapter('domain')->price($pdo, $lrn, ['type' => 'listing', 'id' => 1])['why'], 'another account') !== false, 'move: a renewal stays with its domain\'s account, with its reason');
 $hr = $hold(1, 'user', 1);
 $exp = (string) $q("SELECT expires_at FROM account_domains WHERE id = $did");
-ok(CartHold::adapter('domain')->confirm($pdo, $item($lrn, 1799), $hr)['state'] === 'done', 'domain renewal confirm: renewed at Name.com before the capture');
-CartHold::adapter('domain')->status($pdo, $item($lrn, 1799), $hr);
+ok(CartHold::adapter('domain')->confirm($pdo, $ditem($lrn, 1799), $hr)['state'] === 'done', 'domain renewal confirm: renewed at Name.com before the capture');
+CartHold::adapter('domain')->status($pdo, $ditem($lrn, 1799), $hr);
 ok((string) $q("SELECT expires_at FROM account_domains WHERE id = $did") === date('Y-m-d H:i:s', strtotime($exp . ' +1 year')), 'domain renewal status: asked again, a year added once, never twice');
 
 // ---- the scheduled renewal, held: extended, released, or captured once ---------------------------------------------------------------

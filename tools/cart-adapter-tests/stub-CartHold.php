@@ -13,6 +13,12 @@ interface CartHoldAdapter
     public function fulfil(PDO $pdo, array $item, array $hold): void;
 }
 
+interface CartMoveAware
+{
+    public function moved(PDO $pdo, array $row, array $from, array $to, int $moveId): array;
+    public function unmoved(PDO $pdo, array $row, array $undo): void;
+}
+
 final class CartHold
 {
     public const ON = false;
@@ -20,4 +26,5 @@ final class CartHold
     private static array $a = [];
     public static function adapt(string $kind, CartHoldAdapter $x): void { self::$a[$kind] = $x; }
     public static function adapter(string $kind): ?CartHoldAdapter { return self::$a[$kind] ?? null; }
+    public static function on(): bool { return self::ON; }
 }
