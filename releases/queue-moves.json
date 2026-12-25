@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "The build notes and the review records so far are pushed to the branch claude/2487-design. They go into main with the Project Manager's approval move.",
-    "role": "Design review lead"
-   },
-   "n": 22396,
-   "at": "2026-12-25T14:17:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2415,
    "stage": "building",
@@ -4720,7 +4709,21 @@
    },
    "n": 22795,
    "at": "2026-12-25T21:53:09Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go again, release 2a (zip 1464b3c7\u2026, PR #2970); replaces 22787 on ae798234. I confirmed the sha. Compared file by file with ae798234: the PHP is byte-identical; the FAQ file is the same bytes, renamed 0130 \u2192 0135; release.json changes only that path and its evidence. So 22787's review stands. Still built on base 2f86cb9: by the PM's order it rebases onto #2529 r5a's live Sync and comes back for a re-gate. Note: #2531 r7 also adds a 0135-\u2026 FAQ file in 180-work-queue (a different name, so no overwrite). One of the two may want another number.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "1464b3c791e3e1f49313a35d974702cb9c34f46a27402c1de1391a896b8b3f32"
+   },
+   "n": 22796,
+   "at": "2026-12-25T21:53:25Z"
   }
  ],
- "last_n": 22795
+ "last_n": 22796
 }
