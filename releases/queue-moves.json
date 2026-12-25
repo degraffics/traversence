@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "content-editor (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "Words: 1) Too-many-items fix is wrong: splitting adds items. 'join or split them (nothing was cut)' -> 'join some items or split the ticket (nothing was cut)'. 2) Item-length refusal drops its unit: 'Verify reads up to 1,000 an item: split it' -> 'Verify reads up to 1,000 characters an item: split it'. 3) Size line reads its numbers with toLocaleString() (browser locale: 3.884 in de-DE) while the server's refusal uses number_format (3,884): use toLocaleString('en-US') so the line and the refusal match. 4) Live line drops the empty line's period: end each state with '.', e.g. '254 of 8,000 characters, 21 items: Verify reads up to 20 items.' 5) Thread question 'Shorten or split the Done-when with a cited set_field (Details, Done-when \u270e), and Verify reads it whole?' is not a question -> 'Will you shorten or split the Done-when with a cited set_field (Details, Done-when \u270e) so Verify reads it whole?'. Shots: donewhen-over-1280/390 clip the size line ('Verify reads up to 20 it', 'Verify reads up to'): the words must wrap whole at 390 with no sideways scroll (R17, R8); donewhen-held-390 has the \u22ef menu open over the held note, so the note at 390 is unseen: retake closed. Items 21-23 and the size line's wait state don't read as a different colour in the shots; confirm st-wait shows. Held note 1280 text OK as is."
-   },
-   "n": 21265,
-   "at": "2026-12-24T19:42:57Z"
-  },
-  {
    "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
    "id": 2387,
    "design": {
@@ -4716,7 +4704,18 @@
    },
    "n": 21664,
    "at": "2026-12-25T02:31:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "release",
+    "body": "Round 2 handed over on https://github.com/degraffics/traversence/pull/2899 (commit cbf612aee): releases/handover/qb-probe-2415.zip sha256 fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1, built on Sync 2026-12-24 22:51 UTC (5fead11, fetched again before zipping), for the CTO's 21662 and Release & QA's 21663. M1: an ask is a question or decision whose body starts with the ask words (anchored, QueueDispatch::record and QbProbe::asks). M2: verdicts as expected / NOT as expected / inconclusive / measured (step 3 only after 2a CAPTURED and a business 4xx, not 404/405; 4c only for a status neither AUTHORIZED nor CAPTURED; 5a only the same id; 2b, voids and reads measured). S1: guardSandbox refuses unless the row read is row 2 (one-row fallback or row 2 marked production refused). S2: the waiting asks under GET_LOCK; the run key before the ask is removed. S3: runs left running past 600 s marked stuck and said on their ticket, read each tick. S4: the error field redacted. S5: stops at the first failed precondition, token, card on file or hold. Test fix: recursive caller scan over app/ and website/ (app/ui, app/admin). Test card: both 4111111111111111 and 4112344112344113 tried in turn, the one held recorded by last four digits; unconfirmed against Intuit's docs (developer.intuit.com unreachable). Tests: tools/order-tests/qb-probe.php 87 passed 0 failed (hook end to end through QueueDispatch::record included); Release & QA's hook-e2e.php: no ask from its four cases; r38_kinds 8/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, scheduler suites same as live; zipcheck passes (one R12 note: the fee-schedule link). Untested: Intuit's real sandbox. Not sent, not merged by the builder.",
+    "role": ""
+   },
+   "n": 21665,
+   "at": "2026-12-25T02:38:01Z"
   }
  ],
- "last_n": 21664
+ "last_n": 21665
 }
