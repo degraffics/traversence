@@ -91,10 +91,11 @@ class PreToolUse(unittest.TestCase):
         self.assertEqual(pre('git push origin main', tool='Read')[0], 0)
 
     def test_a_hook_that_breaks_fails_open_and_says_so(self):
-        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'session-hooks', 'align.py'), 'pre'], input='{"tool_name": "Bash", "tool_input": 5}', capture_output=True, text=True, env={**os.environ, **CLOUD})
+        env = {k: v for k, v in {**os.environ, **CLOUD}.items() if k != 'GITHUB_ACTIONS'}   # a session's environment, on GitHub's runner too (#2392)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'session-hooks', 'align.py'), 'pre'], input='{"tool_name": "Bash", "tool_input": 5}', capture_output=True, text=True, env=env)
         self.assertEqual(r.returncode, 0)
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'session-hooks', 'align.py'), 'pre'], input=json.dumps({'tool_name': 'Bash', 'tool_input': {'command': 'git push origin main'}, 'cwd': REPO}),
-                           capture_output=True, text=True, env={**os.environ, **CLOUD})
+                           capture_output=True, text=True, env=env)
         self.assertEqual((r.returncode, r.stdout), (2, '')); self.assertIn('Refused by the session-alignment hook', r.stderr)
 
 
