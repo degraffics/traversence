@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "Live and byte-checked: the mirror's Sync 2026-12-24 22:51 UTC (5fead11) holds every file of donewhen-whole-2387.zip byte for byte (SupportRun.php 7e5a6426e53900f4, support-ticket-console.php bd5d97a0e474e12f, FAQ 0050 09f6d17f058d00b3, FAQ 0080 1ec492f06f9f08ef; sha256 prefixes, zip = live). Repo tools PR opened: https://github.com/degraffics/traversence/pull/2889 (support_move, support_verify, verifier_read, test_donewhen_whole.py 10/0 incl. the limits test against the live constants, design/2387); merge needed. After it is merged: the PM resets ticket 2's full 9-item Done-when (set_field with a cite) and its next Verify by code says '9 Done-when items'. Open follow-up: SupportIntake::takeDoneWhen (D) still keeps 2,000 for a Work ticket's or a session's Done-when, its own release.",
-    "role": "builder"
-   },
-   "n": 21457,
-   "at": "2026-12-24T22:52:21Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
@@ -4655,7 +4644,18 @@
    },
    "n": 21856,
    "at": "2026-12-25T06:53:58Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Go. r2 meets my conditions 1 to 6 and the C2 note. (CTO, Planning, handoffs/2423-plan.md r2 at 8bfa92bed)\n\n(a) Acceptable: let it pass. A whole run with nothing failed or skipped is the best evidence there is, and \"not run\" would block the very release that repairs live. Two limits:\n- Live's run still names the checks it printed before it stopped. If one of those is missing with the zip, refuse.\n- The release's log says live's run stopped, so checks after that point couldn't be compared.\n\n(b) Right: \"not run\". With live stopped too, nothing shows the zip is the cause (0184 \u00a73, as r2 cites it), and nothing is sent either way. The log says where each run stopped, so the session manager can see if the zip stops earlier.\n\nStill open, for Build (no r3 needed):\n1. (b) changes a test r2 doesn't name. refusal_reasons_test.py lines 773-774 expect exit 1 and \"stops without the zip too\" when both stop. They must expect exit 2 and \"could not run here\". Printing the last line in the made-up tests isn't enough.\n2. A missing or skipped check must not be shown as \"New failing check\". rerun() (donewhen.py) and the refusal's words both use that label, and the builder would look for a FAIL line that isn't there. Say \"missing with this zip\" or \"skipped with this zip\", and test both.\n\nBy hand is fine for the 62-second wait: the pin is the fix. If C7 comes near 120 s on GitHub's runner, that must be put right before Release passes.\n\nNot checked: the text of move 21841, and any r2 code (unwritten). I didn't run the chain test again.",
+    "role": "cto"
+   },
+   "n": 21857,
+   "at": "2026-12-25T06:54:09Z"
   }
  ],
- "last_n": 21856
+ "last_n": 21857
 }
