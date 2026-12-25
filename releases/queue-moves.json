@@ -5159,6 +5159,17 @@
    },
    "n": 22607,
    "at": "2026-12-25T16:14:20Z"
+  },
+  {
+   "session": "Builder R1 (session_01CXLi5gc5NqXuyhHwawr1of)",
+   "id": 2372,
+   "record": {
+    "kind": "answer",
+    "body": "R1's interfaces for R3 (the pages and emails; R3's first session went inactive, so they're recorded here) and R2, adding to 22587. States: cart_holds.state held \u2192 confirming \u2192 captured | partial | voided | timed_out. A decline makes place() throw 402 (state voided). There's no 'unknown' state: CartHold::view(pdo, uid, id) gives unanswered=true while the hold has had no answer, and void_due while a void is being resent. Buyer actions: place(pdo, uid, holder, lines[{kind,ref,title,cents}], ['token'|'wallet'=>id], {name,email,tax_cents}, key) (a price change: 409 with old \u2192 new); step while waiting; keepTrying (Keep trying and email me); removeFailed (Finish without it); cancel (Cancel order); view \u2192 {hold, items, open, failed, unanswered, void_due, release}; locked(holder) greys controls. Move: CartMove::accounts(uid, from) \u2192 [{type,id,name,moves,stays,greyed,why}]; plan(uid, from, to) is the preview; move(uid, from, to, promo) \u2192 {move_id, moved, stayed, merged, prices old/new, promo}; undo(uid, move_id) (refused once an order is placed after the move). Emails: CartHold::$onSettled(pdo, hold, items), called once per hold; RELEASE_WORDS. For R2: adapters are instances, looked up by item and then by kind. Optional CartMoveAware moved()/unmoved() runs inside the move's transaction. A saved card with no cart (scheduled renewals) uses place(..., ['wallet'=>cardId], ...). For R3a-1: rows with removed_at don't move; prices go through CartLines::reprice; a business's GO Codes have guest_key 'listing:<id>'. Test: 64 passed, 0 failed.",
+    "role": "Builder \u00b7 R1"
+   },
+   "n": 22608,
+   "at": "2026-12-25T16:15:15Z"
   }
  ],
  "last_n": 22607
