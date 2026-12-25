@@ -106,6 +106,58 @@ class ToldOnThePR(Fixture):
         self.assertIn(rs.TOLD % rs.refusal_key(self.head, rs.refusal_reasons.dump([{'code': 'ticket', 'tool': 'send.py'}])), self.told(gh)[0])
 
 
+class ToldLater(Fixture):
+    """Release & QA must-fixes and untested paths (move 22546)."""
+
+    def as_moves(self):
+        return [{'n': i, 'id': t, 'session': rs.WORKFLOW, 'record': {'kind': k, 'body': n}} for i, (t, k, n) in enumerate(self.recorded)]
+
+    def test_a_refusal_whose_comment_failed_is_told_on_a_later_run(self):
+        class Down(CommentingGH):
+            def comment(self, n, body):
+                return False
+        self.handover(note=PLACEHOLDER)
+        down = Down([self.pr], self.fs)
+        self.run_next(down)
+        self.assertEqual(len(self.recorded), 1); self.assertEqual(self.told(down), [])
+        saved = rs.main_moves
+        self.addCleanup(lambda: setattr(rs, 'main_moves', saved))
+        rs.main_moves = lambda cwd=None: self.as_moves()
+        gh = CommentingGH([self.pr], self.fs)
+        self.run_next(gh); self.run_next(gh)
+        self.assertEqual(len(self.told(gh)), 1, 'told once, from the record')
+        self.assertIn(self.recorded[0][2].strip()[:200], self.told(gh)[0]); self.assertEqual(len(self.recorded), 1, 'no second record')
+        self.handover(note='The fix, built on Sync: 2026-12-25 15:00 UTC', session=gt.PM)   # another head's record is not this one's
+        rs.main_moves = lambda cwd=None: self.as_moves()[:1]
+        before = len(self.told(gh)); rs.told_again(gh, 7, self.head, self.c)
+        self.assertEqual(len(self.told(gh)), before)
+
+    def test_an_already_recorded_door_refusal_is_told(self):
+        saved = {k: getattr(rs, k) for k in ('looked_up', 'resolved')}
+        self.addCleanup(lambda: [setattr(rs, k, v) for k, v in saved.items()])
+        rs.looked_up = lambda reasons, *a, **k: (reasons, None)
+        rs.resolved = lambda reasons, *a, **k: reasons
+        h = {'pr': 7, 'head': self.head, 'ticket': 2379, 'stem': 'x', 'zsha': self.zsha, 'ho': rst.HO, 'branch': 'claude/x-2379'}
+        reasons = [{'code': 'ticket', 'tool': 'send.py'}]
+        rs.record_refusal(h, '', '', 1, None, reasons, self.c, None)   # recorded with no comment (before #2522)
+        gh = CommentingGH([], [])
+        rs.record_refusal(h, '', '', 1, None, reasons, self.c, gh)
+        self.assertEqual(len(self.recorded), 1); self.assertEqual(len(self.told(gh)), 1)
+
+    def test_lands_missing_gate_is_told(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        h = {'pr': 7, 'head': self.head, 'ticket': 2379, 'stem': 'x', 'zsha': self.zsha, 'ho': rst.HO, 'branch': 'claude/x-2379'}
+        json.dump(h, open(os.path.join(d, 'handover.json'), 'w')); open(os.path.join(d, 'sent'), 'w').write('now')
+        open(os.path.join(d, 'x.zip'), 'wb').write(self.zb)
+        saved = {k: getattr(rs, k) for k in ('territories', 'moves_history')}
+        self.addCleanup(lambda: [setattr(rs, k, v) for k, v in saved.items()])
+        rs.territories = lambda m: (); rs.moves_history = lambda t, cwd=None, **k: []
+        gh = CommentingGH([], [])
+        self.assertEqual(rs.cmd_land(type('A', (), {'dir': d, 'mirror': ''})(), gh, self.c, landing=object()), 1)
+        self.assertEqual(len(self.told(gh)), 1); self.assertIn('not merged', self.told(gh)[0]); self.assertIn('no gate record', self.told(gh)[0])
+
+
 class CaughtBeforeThePush(Fixture):
     def reasons_of_candidate(self):
         return rs.candidate(self.pr, rst.FakeGH([self.pr], self.fs), self.c)
@@ -142,6 +194,36 @@ class CaughtBeforeThePush(Fixture):
         env = {'CLAUDE_CODE_REMOTE': 'true', 'CLAUDE_CODE_REMOTE_SESSION_ID': 'cse_01TESTSESSION'}
         code, msg = align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'git push -u origin claude/x-2379'}, 'cwd': self.c}, env, root)
         self.assertEqual(code, 2); self.assertIn('#2522', msg); self.assertIn('YYYY-MM-DD', msg)
+
+    def hook(self, cmd, cwd):
+        root = self.o
+        d = json.load(open(os.path.join(DOCS, 'releases', 'rules.json'))); d['session_hooks']['release_send_only'] = True
+        json.dump(d, open(os.path.join(root, 'releases', 'rules.json'), 'w'))
+        env = {'CLAUDE_CODE_REMOTE': 'true', 'CLAUDE_CODE_REMOTE_SESSION_ID': 'cse_01TESTSESSION'}
+        return align.pre({'tool_name': 'Bash', 'tool_input': {'command': cmd}, 'cwd': cwd}, env, root)
+
+    def test_the_hook_checks_the_branch_the_push_sends_not_the_one_checked_out(self):
+        self.handover(note=PLACEHOLDER)
+        rst.sh('git', 'branch', 'claude/docs-only', 'origin/main', cwd=self.c)
+        self.assertEqual(self.hook('git push origin claude/docs-only', self.c)[0], 0, 'a docs-only push is never blocked (ADR condition 2)')
+        self.assertEqual(self.hook('git push origin :claude/old', self.c)[0], 0, 'a delete sends nothing')
+        rst.sh('git', 'checkout', '-q', 'claude/docs-only', cwd=self.c)
+        self.assertEqual(self.hook('git push origin claude/x-2379', self.c)[0], 2, 'the refused handover named, from another branch')
+        self.assertEqual(self.hook('git push', self.c)[0], 0)
+        rst.sh('git', 'checkout', '-q', 'claude/x-2379', cwd=self.c)
+        self.assertEqual(self.hook('git -C %s push -u origin claude/x-2379' % self.c, DOCS)[0], 2, 'git -C is honoured')
+
+    def test_the_hook_gives_up_in_time_and_on_a_failed_fetch(self):
+        import time
+        self.handover(note=PLACEHOLDER)
+        saved = (rs.preflight, align.PREFLIGHT_SECONDS)
+        self.addCleanup(lambda: (setattr(rs, 'preflight', saved[0]), setattr(align, 'PREFLIGHT_SECONDS', saved[1])))
+        rs.preflight = lambda *a, **k: (time.sleep(3), (['slow'], []))[1]
+        align.PREFLIGHT_SECONDS = 0.5
+        t = time.time(); self.assertEqual(align.handover_preflight(self.c, {'release_send_only': True}), ''); self.assertLess(time.time() - t, 2)
+        rs.preflight, align.PREFLIGHT_SECONDS = saved
+        rst.sh('git', 'remote', 'set-url', 'origin', '/nonexistent', cwd=self.c)   # origin/main can't be read fresh: a stale start record never refuses
+        self.assertEqual(align.handover_preflight(self.c, {'release_send_only': True}), '')
 
     def test_the_hook_fails_open(self):
         saved = rs.preflight

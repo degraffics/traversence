@@ -461,6 +461,18 @@ def tell_pr(gh, pr, key, text):
         return False
 
 
+KEY_RE = re.compile(r'^(release-send [0-9a-f]{12} [0-9a-f]{10})\b')
+
+
+def told_again(gh, pr, head, cwd=DOCS):
+    """#2522 (Release & QA must-fix 2): a head refused on an earlier run whose comment never reached the PR (GitHub down, or a refusal from before
+    #2522) is told now, from the record main's code wrote then (its own text, ADR condition 1). Only the queue file's last 6 hours are read."""
+    for m in main_moves(cwd):
+        k = KEY_RE.match(body_of(m))
+        if k and k.group(1).split()[1] == head[:12] and (m.get('record') or {}).get('kind') in ('result', 'question'):
+            tell_pr(gh, pr, k.group(1), body_of(m))
+
+
 def show(sha, path, cwd=DOCS):
     p = subprocess.run(['git', 'show', '%s:%s' % (sha, path)], cwd=cwd, capture_output=True)
     return p.stdout if p.returncode == 0 else None
@@ -571,6 +583,7 @@ def cmd_next(a, gh=None, cwd=DOCS):
         elif r:
             again.append((pr, r))
         else:
+            told_again(gh, pr['number'], head, cwd)
             print('PR #%d: head %s was refused already; waiting for a new push.' % (pr['number'], head[:12]))
     for pr, r in fresh + again:
         state, info = candidate(pr, gh, cwd, getattr(a, 'mirror', '') or '')
