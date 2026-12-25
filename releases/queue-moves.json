@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "Rebased on #2380 (release #847, Sync 2026-12-24 20:03 UTC); claims taken again. Handover PR #2882 (https://github.com/degraffics/traversence/pull/2882): releases/handover/support-live-rederive-2385.zip sha256 22ecd9a43afa98ba9b1e7ad21f5568ffbba7b96f7a23769b662a3958b1e01178. live_rederive 52/0; regression lines identical before and after with and without the pause file (no_dead_ends 39/0, session_door 114/115 on both sides); map_check Go; rules_check none. Needed: the build gate (Release & QA) and tier4 (session_01CXLi5hT79qEYe9Kewj454P) on this sha; the 0184 \u00a72 note goes in its own docs PR after the handover lands.",
-    "role": "builder"
-   },
-   "n": 21309,
-   "at": "2026-12-24T20:08:07Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2385,
    "record": {
@@ -4692,7 +4681,24 @@
    },
    "n": 21708,
    "at": "2026-12-25T03:17:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "The support tickets' tier is never corrected by code: tickets 00002-00008 (TRV-20261218-\u2026) show Tier V from the old time rule, though 0184 \u00a72 says time never makes a ticket Tier V. The re-tiering planned on TRV-20261219-00001 (support moves 132, 149, 165) has no code",
+    "why": "Found by #2426's reviewers. Under one ticket at a time (Jason, 2026-12-25), TRV-20261218-00003 gets the turn next while Escalated at Tier V from the clock. Nothing below Tier V can act on a Tier V ticket, so the queue would stall on a wrong tier. A wrong tier also sends a ticket to Jason that shouldn't reach him (R20).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "Code sets each open ticket's tier from its real condition (0184 \u00a72), never from time passing, with a thread line naming who set it and why; tickets 00002-00008 read their correct tier on live; a test shows a clock escalation never raises the tier",
+    "type": "issue",
+    "words": "Found by #2426's reviewers. Under one ticket at a time (Jason, 2026-12-25), TRV-20261218-00003 gets the turn next while Escalated at Tier V from the clock. Nothing below Tier V can act on a Tier V ticket, so the queue would stall on a wrong tier. A wrong tier also sends a ticket to Jason that shouldn't reach him (R20).",
+    "refs": []
+   },
+   "n": 21709,
+   "at": "2026-12-25T03:17:34Z"
   }
  ],
- "last_n": 21708
+ "last_n": 21709
 }
