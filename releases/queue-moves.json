@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Simulation (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "result",
-    "body": "behaviour-check: mail programs for #2464 (a simulation): our own markup, live's Mailer.php and the draft's, drawn in Chromium with each program's said behaviour put on by hand. No mail program was run and nothing was sent.\n\nWidths in px. \"Page\" is how wide the email is; wider than the window means sideways scroll. \"Link\" is what can be pressed. Name = a claim email with a very long business name (it has no button).\n\nCASE | WINDOW | LIVE page, card, link | DRAFT page, card, link\na as it is | 320 | 512, 480, 166x20, scrolls | 320, 280, 222x44\na as it is | 390 | 512, 480, 166x20, scrolls | 390, 350, 222x44\na as it is | 1280 | 1280, 480, 166x20 | 1280, 480, 222x44\na name | 320 / 390 | 611, 579, scrolls | 320 / 390, card 280 / 350\na name | 1280 | card 579 | card 480\nb doctype; doctype + viewport tag | all | same as a | same as a\nb phone, no viewport tag | 320, 390 | drawn 980 wide, card 480 (name 579) | drawn 980 wide, card 480 (name 480)\nc Word's way | 1280 | card 480, link 166x20 in a 222x44 cell; name 579 | card 480, link 166x20 in a 222x44 cell; name 480\nc Word's way | 320, 390 | 512, scrolls; name 611 | 512, scrolls; name 512\nc Word's way, no word breaking, name | 1280 | card 579 | card 579\nd comments taken out | all | same as a | same as a\ne max-width gone | 320, 390 | same as a | same as a\ne max-width gone | 1280 | card 480 (name 579) | card 1240\nf both breaking rules gone, name | 320, 390 | 611, scrolls | 611, scrolls\nf both breaking rules gone, name | 1280 | card 579 | card 579\nf only one of the two gone | all | same as a | same as a\ng five link fonts, line height not set | 390 | link 16 to 20 high | link 40 to 44 high\ng five link fonts, line height 20px | 390 | link 20 high | link 44 high\nh underlined, recoloured or wrapped | all | same as a | same as a\nh link's inline-block taken off | all | brown button 44 high | brown button 20 high, link area still 44\ni 200% text, line height not grown | 320, 390 | 512, scrolls; button 63 high, one line | 418, scrolls; button 64 high, two lines that overlap\ni 200% text, line height grown too | 320, 390 | 512, scrolls; one line | 418, scrolls; button 104 high, two clear lines\ni 200% text, name | 320, 390 | 1132, scrolls | 418, scrolls\nWindow 320 with a wide link font (DejaVu Sans Mono): the draft's button takes two lines, 254x64, no scroll.\n\nWORSE ON THE DRAFT THAN ON LIVE (three)\n1. 200% text where the line height stays: the button's two lines overlap and are hard to read. Live's stays on one line. (The \"It works for 10 minutes\" lines overlap on both.) With line-height:1.25 in place of 20px, tried here, the button is still 222x44 at normal size and 104 high with clear lines at 200%.\n2. inline-block taken off the link: the brown shrinks to 20 high behind the words.\n3. max-width gone without the Outlook part: the card is 1240 wide at 1280. The plan already says this.\n\nWHAT IT SHOWS: in the other cases the draft is as good as live or better. At normal text size it fits 320 and 390 in every case but Word's way and with both breaking rules gone. At 200% it still scrolls, less than live.\nWHAT IT DOESN'T: how any real program draws it. The Word case is Chromium with rules switched, not Word's engine. The 200% cases double the font sizes in the markup; no phone's own text setting was used.\n\nWHICH PROGRAM EACH STANDS FOR (knowledge, not checked): c is classic Outlook for Windows, a desktop program, so its 320 and 390 rows are only a narrow window. d is Gmail and others that remove comments. b is programs that put the email in their own page. h is programs that restyle links. For e, f, inline-block taken off and 200% with a fixed line height, I know of no particular program that does exactly that.",
-    "role": "UI/UX reviewer"
-   },
-   "n": 22093,
-   "at": "2026-12-25T08:54:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4658,7 +4647,18 @@
    },
    "n": 22492,
    "at": "2026-12-25T14:54:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2529,
+   "design": {
+    "kind": "approve",
+    "role": "Project Manager",
+    "note": "Approved on #2487 (move 22429)."
+   },
+   "n": 22493,
+   "at": "2026-12-25T14:54:17Z"
   }
  ],
- "last_n": 22492
+ "last_n": 22493
 }
