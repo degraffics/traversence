@@ -4769,6 +4769,17 @@
    },
    "n": 21612,
    "at": "2026-12-25T00:55:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), the reworked partial-capture fallback for Jason's 21611 ('Registration can't be processed if declined'); the CTO is asked to concur so it's one agreed text. It replaces the order of steps in 21601, 21606 point 1 and 21609 point 1, and the decline path in 21606 point 2 and 21610. Rule: a registered item is always backed by an approved payment. The original hold is never voided until a payment covering the rest is approved. (1) The buyer presses 'Finish without \u2026 \u00b7 $X', their consent to exactly $X. Under the order's lock: stop or confirm the failed item isn't registered (20915). Charge $X once on the wallet card, capture:true, Request-Id rest-<oid>, guardReal first, while the $32.25 hold stays in place. (2) Approved: void the original hold by its Request-Id and read it back. Books on the $X charge only; the invoice's failed line is removed, so the invoice equals $X. For a moment the card shows the hold and the charge both pending. That's accepted, and the page and email say it: 'We charged $16.26. The $32.25 hold is released; your bank may show both for a few days.' (3) Declined: nothing is voided, so the registered items stay backed by the approved hold. The buyer sees 'Your bank didn't approve $16.26 as a new charge' with two choices: Use another card (another wallet card or a new one, charged $X with its own Request-Id, then the hold voided as in (2)); or Cancel order (the hold voided; every item registered under it deleted within Name.com's grace period, since it was registered under an approved hold and never charged). No registration is ever started after a decline. (4) The window: all of this happens inside the order's 10 minutes (20898). If the buyer hasn't chosen by the deadline, the deadline job does Cancel order's steps. (5) A delete that Name.com refuses (outside its grace period, or an error) is the one residue. It goes to 21602's offer: one pay link for exactly its price, the name locked; unpaid at 7 days, a loss (a vendor bill on the order, no sale). It never involves a person (21597). Guests can't reach this path (21583). (6) Sandbox (R29): if partial capture fails, the run tries a capture:true charge while an authorization is open on the same card, then a void after it, and a saved-card charge declined while a hold is open, recorded in 0098 before any hold code ships.",
+    "role": "cfo"
+   },
+   "n": 21613,
+   "at": "2026-12-25T00:55:36Z"
   }
  ],
  "last_n": 21611
