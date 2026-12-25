@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "Every gate Go on zip 809ac0b1 (PR https://github.com/degraffics/traversence/pull/2888): planning 21391 (PM), design approve 21296, build 21417 (Release & QA: zipcheck --session clean on main d8237588c; tests identical before and after; mutations caught), tier4 21415 (CTO session); CTO Build review r2 Go 21416. Next: release-send.yml sends and merges it; then Live, the repo tools PR, and the PM's reset of ticket 2's 9-item Done-when after both.",
-    "role": "builder"
-   },
-   "n": 21419,
-   "at": "2026-12-24T22:37:57Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4638,7 +4627,24 @@
    },
    "n": 21818,
    "at": "2026-12-25T05:59:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "A refused handover doesn't reach its builder: release-send records the refusal and its Next on the ticket (e.g. #2415, move 21761, ~04:15 UTC), but nothing wakes the builder session, so it sat idle for about 2 hours past its time allowed until the session manager's check-in found it",
+    "why": "#2397 now states why a release is refused, but the owner still has to notice it. Instant inside (R38): a refusal should reach its owner on the event, not on a check-in.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "On a refusal, release-send also notifies the ticket's builder: the session named in the ticket's latest builder record, through the queue's own notice path, and the record says it was sent; past the time allowed, the PM is notified; a test covers both",
+    "type": "issue",
+    "words": "#2397 now states why a release is refused, but the owner still has to notice it. Instant inside (R38): a refusal should reach its owner on the event, not on a check-in.",
+    "refs": []
+   },
+   "n": 21819,
+   "at": "2026-12-25T06:05:54Z"
   }
  ],
- "last_n": 21818
+ "last_n": 21819
 }
