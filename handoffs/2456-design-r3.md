@@ -15,5 +15,10 @@ From round 2's reviews of `design/2456` at 8fe55d7644: cognitive load passes (mo
 
 **Settled after the designer's round 3 (move 22072), words only, for Build:**
 - The task is back after an Undo names its question: `{What} waits for Jason again, and his reminder is still not delivered. The CEO has task #{n}, to tell him another way.`
-- Undo of the site's withdrawal while the question isn't waiting for another reason (brief still withdrawn, ticket merged or closed): `This can't be undone while {what} isn't waiting for Jason's answer.` After his answer, the line in 8 stays.
+- Undo of the site's withdrawal, refused, in this order (moves 22077, 22075):
+  1. the withdrawn task's reminder isn't for the newest asking: `This can't be undone: Jason has been asked again since.`
+  2. he has answered: `This can't be undone: Jason has answered, so nobody has to tell him.`
+  3. it isn't waiting for another reason: `This can't be undone while {what} isn't waiting for Jason's answer.` and, where the brief was withdrawn or the ticket merged, ` Undo that first, and the site brings this task back by itself if his reminder is still not delivered.`
 - `fr_skipped`, in this order: an id that isn't the newest asking of a question on this ticket (mistyped, or an earlier asking's): the third reason; the newest asking, but it no longer waits: the second; it waits and has its reminder: the first.
+
+**Reviews:** cognitive load passes (22065), content editor (22074), staff views (22075); the editorial director passes with the order above placed (22077). Build takes these lines from here, not from `words.php`, and tests each refusal, in this order.
