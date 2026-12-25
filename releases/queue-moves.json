@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "A refused handover waits silently: release-send recorded its refusal of PR #2934 on #2481 (move 22317, builder recorded no start), but the builder, sitting idle watching the PR, never heard. The PR stood still for 30 minutes until the session manager's check-in found it.",
-    "why": "A refusal's reason has to reach whoever can act on it, or a ticket stalls with no one knowing (R26, R38). Builders also don't learn from the playbook that a start record is required before handover.",
-    "source": "",
-    "goal": "live harm: releases stall unseen",
-    "goal_words": "live harm: releases stall unseen",
-    "level": "due",
-    "done_when": "release-send-refusal-test passes: a refusal names its next owner and is shown on the PR"
-   },
-   "n": 22368,
-   "at": "2026-12-25T14:06:17Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kf36ZhPB8TF6qocVd)",
    "id": 2481,
    "record": {
@@ -4732,7 +4717,18 @@
    },
    "n": 22767,
    "at": "2026-12-25T21:03:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "All gates Go on r4 (sha 8db2100713f9\u2026268a): CTO Tier 4 22766, Release & QA build 22767. Preflight passes with send.py's checks; PR #2964 (https://github.com/degraffics/traversence/pull/2964) merged up with main and pushed for release-send.",
+    "role": "builder"
+   },
+   "n": 22768,
+   "at": "2026-12-25T21:04:49Z"
   }
  ],
- "last_n": 22767
+ "last_n": 22768
 }
