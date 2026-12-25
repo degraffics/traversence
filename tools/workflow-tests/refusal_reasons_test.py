@@ -17,9 +17,6 @@ import next_step  # noqa: E402
 import refusal_reasons as rr  # noqa: E402
 import release_send as rs  # noqa: E402
 
-for k in [k for k in os.environ if k.startswith('GIT_CONFIG_')]:   # donewhen.test_env drops a part of a session's set, and git then refuses the rest
-    del os.environ[k]
-
 ME, OTHER = 'session_01CXLi5i2iF2ayR9akzNhTjQ', 'session_01CXLi5jkxGNj998PySqXg77'
 STEM, HOLDER = 'support-reply-step-2393', 'donewhen-whole-2387'
 RUN = 'app/lib/SupportRun.php'
@@ -643,6 +640,20 @@ class Trust(Case):
         self.assertIn('- and 8 more like these', rr.render(said, REL))
         self.assertIn('12 places', rr.log_lines(said, REL)[0])
 
+    def test_each_fact_is_kept_when_true_and_left_out_when_not(self):
+        """A true fact beside a made-up one of the same kind, on a real file: only the made-up one goes (Release & QA's D1, move 21617)."""
+        sha = sh('git', 'rev-parse', '--short', 'HEAD', cwd=self.w.mirror)
+        lines = len(MINE_RUN.splitlines())
+        for code, base, field, true, false in (
+                ('drop/name', {'path': RUN}, 'name', 'applyVerify', 'madeUpName'), ('new-failure', {'path': RUN, 'rule': 'R01'}, 'line', lines, lines + 1),
+                ('new-failure', {'path': RUN}, 'rule', 'R01', 'R99'), ('stale-mirror', {}, 'sha', sha, 'abcdef1'), ('removals', {}, 'path', RUN, 'app/lib/MadeUp.php'),
+                ('missing-tests', {}, 'test', rr.CHAIN_TEST, 'tools/x-tests/made_up.php'), ('unclassified', {'tool': 'send.py'}, 'function', 'guard', 'madeUp')):
+            for v, kept in ((true, True), (false, False)):
+                with self.subTest(code=code, field=field, kept=kept):
+                    r = dict(base, code=code, **{field: v})
+                    self.assertEqual(rr.read(json.dumps(r)), [r], 'its shape is right, so only the look-up can refuse it')
+                    self.assertEqual(rr.verify([r], self.f), [r if kept else dict(base, code=code)])
+
     def test_a_check_name_built_while_the_test_runs_is_held_back(self):
         """C1: only a step and a name that are both words of main's test file are shown."""
         T = dict(code='chain-test/fails', test=rr.CHAIN_TEST)
@@ -773,6 +784,28 @@ class Rerun(Case):
         self.assertIn('  could not run here: ', out)
         self.assertNotIn('it touches the pipeline', out)
         self.assertIn('could not run', why)
+
+    def test_the_check_itself_never_uses_a_database_on_another_machine(self):
+        w = self.chained('fine')
+        seen = os.path.join(w.t, 'ran')
+        code = "import sys; sys.path.insert(0, 'tools/page-audit'); import send; print('WHY:' + send.pipeline_check(sys.argv[1], sys.argv[2]))"
+        for db in ({'DB_HOST': 'db.example.com'}, {'DB_DATABASE': 'x'}):
+            e = {k: v for k, v in os.environ.items() if not re.match(r'DB_|MYSQL_|BENCH_', k)}
+            p = subprocess.run([sys.executable, '-c', code, w.zip, w.mirror], cwd=w.docs, env=dict(e, PATH=self.bin(w, 'touch %s\n' % seen), TV_REFUSALS=os.path.join(w.t, 'told'), **db),
+                               capture_output=True, text=True)
+            self.assertIn('could not run: ', p.stdout, p.stderr)
+        self.assertFalse(os.path.exists(seen))
+        with open(os.path.join(w.t, 'told')) as f:
+            self.assertEqual({r['code'] for r in rr.read(f.read())}, {'chain-test/not-run'})
+
+    def test_a_named_test_can_use_git_in_a_session(self):
+        """Release & QA's D2: a session sets git up by variables, and half of them were dropped as if they were secrets."""
+        w = self.world({RUN: MINE_RUN})
+        t = 'tools/x-tests/git_test.py'
+        put(w.docs, {t: "import subprocess, sys\nsys.exit(subprocess.run(['git', 'log', '-1'], stdout=subprocess.DEVNULL).returncode)\n"})
+        rc, out = self.run_it(w, t, GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='x.y', GIT_CONFIG_VALUE_0=PLANTED)
+        self.assertEqual(rc, 0, out)
+        self.assertFalse([k for k in donewhen.test_env({'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'a', 'GIT_CONFIG_VALUE_0': 'b'}, '/x/app') if k.startswith('GIT_')])
 
     def test_no_pipeline_file_means_the_check_never_ran_it(self):
         w = self.world({RUN: MINE_RUN})

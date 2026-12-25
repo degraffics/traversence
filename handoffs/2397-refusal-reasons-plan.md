@@ -175,6 +175,8 @@ in releases/queue-moves.json on main.
 - A refusal whose ticket for the tool couldn't be opened has its own form, `unclassified/no-ticket`.
 - A chain-test marker keeps up to 8 check names, each looked up in main's file; the record shows four, then "and N more like these".
 - On a mirror too shallow to reach the base, a stale-base hit reads `base-not-provable`: the oldest commit such a copy holds lists every file as new, so the hit may not be a change.
+- `test_env` drops every `GIT_CONFIG_*` variable together, for every caller. It dropped only `GIT_CONFIG_KEY_n`, so in a cloud session any test that used git failed (move 21617).
+- An unreadable zip entry or a failed look-up still ends in one keyed record, with the codes alone (move 21596).
 - The rerun command says whether the test stops without the zip too, or runs on and fails checks of its own there.
 
 ## Known limits

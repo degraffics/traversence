@@ -429,7 +429,8 @@ def test_env(env, app):
     variable whose name reads as one is dropped (CHECK_ACCOUNTS, MIRROR_READ_TOKEN, GH_TOKEN, ACTIONS_RUNTIME_TOKEN…), except the
     local test database's own (DB_PASSWORD / BENCH_DB_PASS = 'tv', set by beforeafter.yml's tests step, never a live one)."""
     keep = ('DB_PASSWORD', 'BENCH_DB_PASS')
-    out = {k: v for k, v in env.items() if k in keep or not SECRET.search(k)}
+    # git's settings by variable go as a set: a GIT_CONFIG_COUNT without its GIT_CONFIG_KEY_n makes every git command fail (#2397)
+    out = {k: v for k, v in env.items() if k in keep or not (SECRET.search(k) or k.startswith('GIT_CONFIG_'))}
     out.pop('TV_REFUSALS', None)   # #2397: a test never writes the reasons its own release is refused for
     out['TV_APP'] = app
     out['SITE_APP'] = app   # #2377 (CTO round 1): the site test setup's SITE_APP/SITE_ROOT name the live layout; a release's test reads the layover
