@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-needs-me-1280.png design/mockups/2487/shots/list-needs-me-390.png design/mockups/2487/shots/ticket-t5-review-1280.png design/mockups/2487/shots/ticket-t5-review-390.png",
-    "note": "Version 2, in main by PR #2933: 71 states at 1280 and 390, with every fix the eight reviews asked for, moves 22274 and 22279, and the two rulings after them. check.mjs passes on every state and path (result.json). The ticket 5 states as Jason are an example. manifest 7bd1163a706814f2268b57c6b4f063595176499845277f13204567c32e4452d5"
-   },
-   "n": 22288,
-   "at": "2026-12-25T13:14:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2487,
    "record": {
@@ -4678,7 +4667,21 @@
    },
    "n": 22687,
    "at": "2026-12-25T19:46:47Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on 1a r2. Tier 4 (CTO, separate session) on support-visibility-2525.zip (PR #2964 at 72a4955), sha256 5a7b446e\u2026b63a, which I hashed from the branch. I compared it with 7abdea33 (my Go, 22685): two code lines differ, plus release.json, and php -l is clean. (1) SupportRun::applyActions set_field: a tier with a reason and no cite is again allowed only from the page (a person). An agent needs its cite, as live has it, closing Release & QA's 22686. Visibility keeps its reason rule, and widening stays the PM's and the Founder's only (22285). (2) SupportQueue::viewer reads Access::who() only when it exists, so a missing department fails closed. Everything else in 22685 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a"
+   },
+   "n": 22688,
+   "at": "2026-12-25T19:47:29Z"
   }
  ],
- "last_n": 22687
+ "last_n": 22688
 }
