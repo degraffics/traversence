@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "r5: Pass. State 17 at 1280 and 390, and every line changed since r4. My r4 suggestion (21522) is answered in full: the held-back check says where it is, and the reader is told how to tell a new failing check from one that already fails on live. A staff member still sees in the first two lines what stopped the release and that the builder acts; the added lines sit below that. No text is cut off or runs past the panel. One run line for each named test that fails is right: \"run each test listed (commands below)\" is only true that way. The rest of what I passed in r4 stands. Not checked: I didn't run the commands (the brief says they were run), nor see the live admin page. Suggestion: in state 17 \"Give the test the layover folder, never the mirror itself\" is followed by a command that gives it the second folder; where the last two commands show, say \"Give the test one of these copies, never the mirror itself\"."
-   },
-   "n": 21535,
-   "at": "2026-12-24T23:29:22Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
@@ -4641,7 +4629,20 @@
    },
    "n": 21934,
    "at": "2026-12-25T07:30:36Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, handoffs/2445-plan.md r4 (47dfccc68d) and the CTO's rulings (move 21931), against move 21898 and the sources (mirror 241eda1): GO WITH CONDITIONS. Code and records read; live not read, no test run.\nRULING 3 CONFIRMED. Nothing set requires the support queue to take a relayed answer as his approval. The relay in FAQ 030/3050 is GaugeTasks::answerRelayed, for a Work-queue Resolution with a sent brief only. For support tickets the sources point to him on the page: 0184 \u00a77 note (\"he acts on the ticket page like any owner\"), \u00a75 and actions.md:338 (answer by button). It replaces my 1(b).\nALSO CONFIRMED: C5a's limits carry out R20 and actions.md:348, so Tier IV; Undo of his ruling his alone; a ruling that names its brief; the 7-day close (21913); one CEO task on Reopen (0184's no-dead-ends note; actions.md:340). 21898's 2, 3, 6 and 7 are placed (tickets at moves 21901, 21903).\nCONDITIONS, for the build and its tests:\n1. NOT ASKED TWICE. R20's full text: when Jason states a direction, the CEO \"records it and proceeds, never asking him to confirm what he's said\". So if he answered the CEO directly, the CEO's way on must cover it, though the brief is a Tier V item: the CEO records his words as relayed, withdraws the brief citing them, and proceeds in the CEO's own name. C5's \"own name and authority\" must say so, or it reads as barring it. This is the CEO's act only, never code's or another role's, and no line says he approved on the ticket.\n2. A WAY ROUND HIS RULING. On an Escalated ticket any Back-Office staff can take \"the higher tier acted\" (moves(), SupportQueue.php:369-384; api/support.php 'move'; the applier's 'move' too). It writes question \"answered\" (:1224) with no tier check. In (b), or (a) at Tier V, staff add a task, the ticket returns to Escalated (C4), and that press closes his question. Refuse it at Tier V while the question is open, from page and agent, except his own ruling or code's paths. Test it.\n3. A WAY ON FOR STAFF AND THE CEO (R26). \"Ask the Project Manager on the ticket\" has no button: a page task always goes to \"Support agent\" (api/support.php, task_add), and Escalate isn't open from Pending. When the brief is the only open task, no CEO or Project Manager task may be there to carry a withdrawal either. Name the exact step and build it, for example a page task given to the Project Manager.\n4. FAQ (R16). C8 lists 0080 and 0120. Also untrue after this release: 180/0050 (anyone withdraws a task; every line has Undo) and 030/3050 (its title says any brief can be answered in a session: limit it to the Work queue). Check 180/0020 on Run, Reopen and the 7-day close.\n5. REOPEN'S WORDS. 0184 \u00a72 lets a Closed ticket reopen \"only if the same problem is reported again\", and the event's words say that. Reopening because he answered, or still must, is a different reason: the line says the real one, and C9's note adds this case to the suggested change (Tier IV: it carries out \"never auto-approved\").\n6. SAY WHERE HE ANSWERS. The brief already sent on ticket 5 says \"Yes closes the ticket\", and Work-queue briefs invite an email reply. Here a reply moves nothing. The reminder and the waiting box say so, with the full link (R21).\nNothing here needs Jason. A door that takes relayed answers here would be a new suggested change on its own ticket.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21935,
+   "at": "2026-12-25T07:31:45Z"
   }
  ],
- "last_n": 21934
+ "last_n": 21935
 }
