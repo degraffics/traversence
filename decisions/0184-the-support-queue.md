@@ -276,7 +276,8 @@ move 21970; the text above is kept):** a wait on Jason is a wait on a named pers
 4. *What is refused while it waits.* "The action is done" by anyone but code, and Done on a brief he hasn't answered. While a Tier V question is
    open, "The higher tier acted" is refused too.
 5. *How a Tier IV ticket can wait for him.* When the CEO's brief on it asks him. The ticket's tier doesn't change.
-6. *The gap, dated.* This wait has no reminder and no timed close until the second release (#2456, move 21971), due 2026-12-27 06:38 UTC for
-   TRV-20261218-00005 and 48 hours after the first release's Live for any other ticket. If it is late, the CEO sends him the one reminder, with the
-   ticket's full link, and records it. That release brings §2's reminder at 2 days and close at 7, and Undo of his ruling. A ticket closed with
-   no answer from him may be reopened for that reason, beyond §2's "only if the same problem is reported again" (Tier IV).
+6. *The gap, dated.* This wait has no reminder and no timed close yet. The reminder at 2 days is #2456 (move 21971), due 2026-12-27 06:38 UTC for
+   TRV-20261218-00005 and 48 hours after this release's Live for any other ticket. The close at 7 days and Undo of his ruling are the ticket of move
+   22013 (the split: moves 22004 and 22011), due 2026-12-31 06:38 UTC, before any such wait reaches day 7. If the reminder is late, the CEO sends him
+   the one reminder, with the ticket's full link, and records it. A ticket closed with no answer from him may be reopened for that reason, beyond
+   §2's "only if the same problem is reported again" (Tier IV).
