@@ -143,6 +143,10 @@
   {
    "kind": "library",
    "name": "app/lib/FounderMail.php:messages"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Mailer.php:send"
   }
  ],
  "data": [
@@ -265,6 +269,28 @@
     "found": [
      "app/lib/FounderMail.php:sent (only that a key was recorded, not that its email was delivered)",
      "app/lib/Notify.php:retryEmail (returns one message's stage, but tries to send)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/Mailer.php:card",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Mailer::",
+     "sendCode",
+     "font-family",
+     "<table role=",
+     "$html"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Mailer.php:51 sendCode (draws its card inline, for a sign-in code only; left alone so sign-in isn't at risk)"
     ]
    }
   }

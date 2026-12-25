@@ -1,4 +1,4 @@
-#2456 DRAFT, never sent: FounderMail::supportReminder and its notice kind, written before Design (0184 §3; moves 22020, 22022).
+#2456 DRAFT, never sent: FounderMail::supportReminder and its notice kind, and Mailer::card, written before Design (0184 §3; moves 22020, 22022).
 Build redoes it on release 1's live copy. Against mirror ca0d3decfa.
 
 --- a/app/lib/FounderMail.php
@@ -73,3 +73,40 @@ Build redoes it on release 1's live copy. Against mirror ca0d3decfa.
          'founder.critical' => ['A Critical ticket', 'A Work-queue ticket set Critical (live harm, money or the site down), or one that has stalled past its hour (#609).', 'urgent', 'staff', 'Team', true, false, 'system', ''],
          'founder.message'  => ['A message from the session manager', 'What the session manager needs you to know or answer, sent by the site.', 'alert', 'staff', 'Team', true, false, 'system', ''],
          // staging's own news to whoever pressed (2026-11-26: "Staging is refreshed" had gone to a staff login's hidden address):
+--- a/app/lib/Mailer.php
++++ b/app/lib/Mailer.php
+@@ -74,6 +74,34 @@
+         self::send($toEmail, $code . ' is your Traversence ' . $what, $textBody . ($url !== '' ? "\n\nOr sign in with this code, on the device where you started:\n" . $url : ''), $toName, '', $html);
+     }
+ 
++    /**
++     * The branded card for one notice (0172's note of 2026-11-27; #2456, move 22049), in sendCode's layout and colours: a title, the text, one
++     * button and a footer. It shows no address: the button and the footer's link carry theirs. '' when a link isn't a page of ours or anything
++     * fails: the plain text then goes alone.
++     */
++    public static function card(string $title, string $text, string $button, string $url, string $footer = '', string $more = '', string $moreUrl = ''): string
++    {
++        try {
++            $ours = fn (string $u): bool => (bool) preg_match('~^https://traversence\.com/[^\s"<>]*$~D', $u);
++            if (!$ours($url) || ($moreUrl !== '' && !$ours($moreUrl)) || trim($title) === '' || trim($button) === '') return '';
++            $e = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
++            $font = 'font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;';
++            $p = '';
++            foreach (preg_split('/\n{2,}/', trim($text)) ?: [] as $para) {
++                if (trim($para) !== '') $p .= '<p style="margin:0 0 14px;' . $font . 'font-size:16px;line-height:24px;color:#3E2B1F">' . nl2br($e(trim($para))) . '</p>';
++            }
++            $foot = $e($footer) . ($more !== '' && $moreUrl !== '' ? ' <a href="' . $e($moreUrl) . '" style="color:#92400E">' . $e($more) . '</a>' : '');
++            return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EFE3C8" style="background:#EFE3C8"><tr><td align="center" style="padding:24px 12px">'
++                 . '<table role="presentation" width="480" cellpadding="0" cellspacing="0" bgcolor="#FFFBF2" style="width:480px;max-width:100%;background:#FFFBF2;border:1px solid #CBB98D;border-radius:12px">'
++                 . '<tr><td bgcolor="#3E2B1F" style="padding:14px 28px;border-radius:12px 12px 0 0;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#F7EFDC">Traversence</td></tr>'
++                 . '<tr><td style="padding:24px 28px 12px;' . $font . 'font-size:17px;font-weight:700;color:#3E2B1F">' . $e($title) . '</td></tr>'
++                 . '<tr><td style="padding:0 28px 6px">' . $p . '</td></tr>'
++                 . '<tr><td align="center" style="padding:6px 28px 26px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#92400E" style="border-radius:8px;padding:12px 28px;mso-padding-alt:12px 28px"><a href="' . $e($url) . '" style="display:inline-block;' . $font . 'font-size:16px;font-weight:700;color:#FFFBF2;text-decoration:none"><span style="color:#FFFBF2;text-decoration:none">' . $e($button) . '</span></a></td></tr></table></td></tr>'
++                 . ($foot !== '' ? '<tr><td style="padding:12px 28px;border-top:1px solid #EADFC4;' . $font . 'font-size:12px;line-height:18px;color:#6B5638">' . $foot . '</td></tr>' : '')
++                 . '</table></td></tr></table>';
++        } catch (Throwable $x) { error_log('Mailer::card: ' . $x->getMessage()); return ''; }
++    }
++
+     /** What send() returns when it sent nothing on purpose (#2263 r5): the words a route and a thread line carry. 'sent' is returned only when a mail server took it. */
+     public const SENT = 'sent';
+     public const HELD_STAGING = 'held: staging';

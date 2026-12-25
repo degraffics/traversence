@@ -15,7 +15,7 @@ Gone: "The brief's task then runs…", "Your ruling closes the question.", and s
 **Subject:** a question cut at brackets shows `(…)` there, as `fw_short` does, so a condition isn't dropped silently.
 **Footer, this kind only:** `You get this email because a question on a support ticket waited 2 days for your answer. This kind always comes by email. Change its push: https://traversence.com/admin/dashboard/comms`
 
-(The raw address follows live's emails; the CTO and the CMO are asked to record that, move 22047, 7. Draw it as it is.)
+**The template** (move 22049; replaces "draw the raw address as it is"): the email is drawn in the branded card, with `Mailer::card` in `handoffs/2456-draft.patch`: title (the subject), the paragraphs above, one button, the footer. No address shows anywhere in it. The footer's last sentence becomes the linked words `Change its push` to `/admin/dashboard/comms`. The plain-text part keeps the addresses; show it once in the README, not as a shot. The CMO still rules on length, the sender's name and the footer's words.
 
 ## 2. Thread lines
 
