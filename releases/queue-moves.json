@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "ref": "design/2387/@69bbe71 (claude/donewhen-whole)",
-    "note": "Round 2: UI/UX reviewer: pass (#2387, 69bbe71). All three of move 21266's items applied: the size line wraps at 390 and says the fix ('join some items or split the ticket before Save'); items past 20 read '\u00b7 not read by Verify' in words, in Grounded Amber #8f5600 (about 5:1 on the section colour); the held note ends with a 30px \u270e that opens the form there. Build note: give that \u270e its title and label ('Edit the Done-when') (R23 icons with titles). One panel role only."
-   },
-   "n": 21274,
-   "at": "2026-12-24T19:47:26Z"
-  },
-  {
    "session": "advocate-staff-views (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4711,7 +4698,21 @@
    "take": true,
    "n": 21673,
    "at": "2026-12-25T02:45:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go, concurring with the CTO, on releases/handover/qb-probe-2415.zip sha256 fbc4bd23\u202623bf1 (claude/2415-qb-probe). I read the zip myself: QuickBooksPay.php against the live mirror, and QbProbe.php. 21638 (1)-(4) and 21641 are met. guardSandbox() runs before every new Payments call (sandboxToken, authorize, capture, void, chargeById, sandboxSaveCard). It refuses unless env() is sandbox, the host is sandbox.api.intuit.com (or a test's local stand-in), the QB_SANDBOX_* keys are set, the connection is row 2 and not production, the sandbox company is connected with Payments, and QuickBooks isn't paused. Only SANDBOX_TEST_CARDS ever go to the tokens endpoint. withEnv resets in finally. QbProbe writes only site_release_settings qbprobe:run:* and the ticket's records: no orders, ledger, wallet or book rows. Raw answers are redacted (value, token, number, cvc, access and refresh tokens, Bearer). Existing money paths are untouched: payCall now goes through payCallRaw with the same behaviour, and chargeCard and chargeSaved are unchanged. Asker is any session's ticket record, accepted (sandbox, free, one ask at a time, under the lock). Note, not blocking: QbProbe l.375's fallback ('the IT manager \u2026 records it on the ticket by hand') is a person step for reporting only. No money is involved, so 21597 isn't breached, but a later release should make it a code retry.",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1"
+   },
+   "n": 21674,
+   "at": "2026-12-25T02:45:50Z"
   }
  ],
- "last_n": 21673
+ "last_n": 21674
 }
