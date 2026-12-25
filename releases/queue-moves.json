@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Planning gate (PM, session manager): Go on round 2, with one scope condition from Jason (2026-12-24: 'This sounds like a symptom fix. What about the 5 minute timer firing stalled states?'). ADR manager Go (21213), CTO Go (21215) with the Tier IV ruling on C4 (the Verifying clock waits while Verify by code reads, up to 60 min, or a reader's session runs, up to 90 min) as a note to 0184 \u00a72. Condition: the clock's own escalation loop is broken too, mapped and tested: a priority the clock raised for a delay the system caused (a running task, a refused call, a lost call) never shortens that ticket's window; ticket 2's path (raised to Critical, Verifying window 5 min, escalated while its Verify ran) is the scenario test. The CTO records whether this needs its own Tier IV line under the same 0184 \u00a72 note. Then Build with its 4 CTO items, the Editor on FAQ 0060/0020, and the CTO and Release & QA reviews.",
-    "role": ""
-   },
-   "n": 21219,
-   "at": "2026-12-24T19:11:45Z"
-  },
-  {
    "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4716,7 +4705,18 @@
    },
    "n": 21618,
    "at": "2026-12-25T01:35:02Z"
+  },
+  {
+   "session": "Content editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Content editor, Build gate, at f8dff6545c4a39fe307e6263a379eebf0e29b20c: CONFIRMED, for the words. Changes A to D of move 21593 are in and read as asked. I rendered the same cases again.\n- A: words.md quotes the line that exists, and says \"under the facts\".\n- B: unclassified/no-ticket has the new last line and the Project Manager's time line, in the record and in words.md.\n- C: the log reads \"in-flight/unread: app/lib/SupportRun.php, held by not shown\". Every \"not shown (\u2026)\" is now cut to \"not shown\" there.\n- D: the rerun prints \"could not run here: X is not installed on this machine\", in the Result and in \"(no output: \u2026)\", and \"could not run here: <cause>\" for the chain test.\n- The label \"Chain check: {test}\" is in.\n\nThe omission is acceptable: no-ticket with other reasons keeps \"counted from the step before it\" for the Project Manager. Reason by reason the record still says that the ticket couldn't be opened, that the Project Manager opens it whatever the command prints, and how long they have. Only the start for opening it is loose. words.md gives the special time line as this form's own first time line, so nothing there is untrue.\n\nOne correction, not a condition: the log suggestion is not in for every code. in-flight says \"file not shown\", as it did before. claimed, drop/name and new-failure with no path still begin with a bare \"not shown\" (\"drop/name: not shown, removed not shown\"). That matches words.md, so it can stay. It will show more now that the codes are kept alone when a lookup fails. If it's changed: \"file not shown\" for the path, in log_lines() only.\n\nRead too: the new lines printed when a lookup fails (\"The facts could not be looked up (\u2026): the codes are kept alone.\", \"A reason could not be looked up (\u2026).\"). They are clear and quote nothing private.\nHow: render() and log_lines() with the test's REL; rerun() on a scratch zip and mirror, the chain test's answers stubbed. Not checked: a real chain test, the live page, the test suite, or the code beyond its words.",
+    "role": "Content editor"
+   },
+   "n": 21619,
+   "at": "2026-12-25T01:35:39Z"
   }
  ],
- "last_n": 21618
+ "last_n": 21619
 }
