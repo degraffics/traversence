@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T18:47:42.470Z",
+ "at": "2026-12-25T18:54:17.925Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -18346,6 +18346,39 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2539,
+   "at_utc": "2026-12-25T18:52:21Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "The zip check's in-flight test counts any claim on a file as a clash, even when the claims are on different functions. #2534's one line in SupportRun::fromGit was refused because #2523, #2525, #2529 and #2532 each held claims on other functions in Support",
+   "what": "The zip check's in-flight test counts any claim on a file as a clash, even when the claims are on different functions. #2534's one line in SupportRun::fromGit was refused because #2523, #2525, #2529 and #2532 each held claims on other functions in SupportRun.php (release-send on 7c09f1add). The check should compare the functions the zip actually changes with the functions others claim, and refuse",
+   "was": "task",
+   "why": "Jason ruled on 2026-12-25 that the current work runs at once. Function-level claims exist so builders can share a file, but the zip check serializes them anyway, so releases stall and the 5-hour usage allowance is spent waiting.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "zipcheck-function-claims-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -18623,6 +18656,27 @@
     "reopened": 0
    },
    {
+    "type": "draft-staging-tables",
+    "label": "A draft makes a table without classing it in staging-tables.php",
+    "step": "draft",
+    "role": "release-qa-lead",
+    "total": 3,
+    "new_since_last_audit": 0,
+    "trend": "same",
+    "by": {
+     "batch draft": 1,
+     "Builder": 1,
+     "builder session": 1
+    },
+    "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
+    "ticket": {
+     "id": 890,
+     "state": "done",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
+    },
+    "reopened": 0
+   },
+   {
     "type": "draft-folder-scope",
     "label": "A folder in a ticket's scope (the plan loops)",
     "step": "collect",
@@ -18639,26 +18693,6 @@
      "id": 2459,
      "state": "planning",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-2459"
-    },
-    "reopened": 0
-   },
-   {
-    "type": "draft-staging-tables",
-    "label": "A draft makes a table without classing it in staging-tables.php",
-    "step": "draft",
-    "role": "release-qa-lead",
-    "total": 2,
-    "new_since_last_audit": 0,
-    "trend": "same",
-    "by": {
-     "batch draft": 1,
-     "builder session": 1
-    },
-    "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
-    "ticket": {
-     "id": 890,
-     "state": "done",
-     "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
     },
     "reopened": 0
    },
@@ -18742,6 +18776,7 @@
    "builder (handover PR); #2383 handover rules": 1,
    "collect (DraftCheck::scopeFor)": 1,
    "builder (Cart/Shop session)": 1,
+   "Builder": 1,
    "builder session": 1,
    "Builder #2290 release 2 / senior CEO go": 1,
    "Design reviewer and the builder's prep reviewer": 1,
@@ -18909,8 +18944,8 @@
    "draft-guessed-api (4): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 done",
-   "draft-folder-scope (2): DraftCheck::scopeFor: files and functions only, never a folder; the same plan refused twice escalates · #2459 planning",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done"
+   "draft-staging-tables (3): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 done",
+   "draft-folder-scope (2): DraftCheck::scopeFor: files and functions only, never a folder; the same plan refused twice escalates · #2459 planning"
   ]
  },
  "steps": {
@@ -18927,11 +18962,11 @@
   "totals": {
    "agent": 15040,
    "escalation": 144,
-   "substitution": 1625,
+   "substitution": 1631,
    "person": 4116,
    "governance": 125
   },
-  "agent_share": 0.895,
+  "agent_share": 0.894,
   "days": [
    {
     "day": "2026-12-12",
@@ -19041,7 +19076,7 @@
     "day": "2026-12-25",
     "agent": 362,
     "escalation": 0,
-    "substitution": 581,
+    "substitution": 587,
     "person": 205,
     "governance": 0
    }
@@ -19147,7 +19182,7 @@
     "role": "Project Manager",
     "agent": 10541,
     "escalation": 121,
-    "substitution": 1056,
+    "substitution": 1062,
     "person": 1464,
     "governance": 57
    },
@@ -20397,7 +20432,7 @@
     "role": "Project Manager",
     "agent": 84,
     "escalation": 0,
-    "substitution": 317,
+    "substitution": 323,
     "person": 118,
     "governance": 0
    },
@@ -20448,6 +20483,48 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2523,
+    "at_utc": "2026-12-25T18:53:05Z",
+    "who": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T18:52:26Z",
+    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T18:51:41Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2403,
+    "at_utc": "2026-12-25T18:51:39Z",
+    "who": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2403,
+    "at_utc": "2026-12-25T18:50:58Z",
+    "who": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-25T18:50:56Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-25T16:22:48Z",
@@ -20580,54 +20657,12 @@
     "who": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T16:13:13Z",
-    "who": "Builder R1 (session_01CXLi5gc5NqXuyhHwawr1of)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T16:13:11Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T16:12:31Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T16:11:48Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2403,
-    "at_utc": "2026-12-25T16:07:30Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2403,
-    "at_utc": "2026-12-25T16:06:30Z",
-    "who": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 332,
+  "planning": 333,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
