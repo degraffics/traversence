@@ -593,6 +593,23 @@ class Trust(Case):
         with open(os.path.join(w.t, 'seen')) as f:
             self.assertEqual(set(f.read().split('\n')) - {''}, {'reasons: .'})   # the zip's code never learns where its reasons go
 
+    def test_the_service_lists_php_never_learns_where_reasons_go(self):
+        """F4: that check runs the zip's own service-defs.php; what it prints stays private."""
+        import zipcheck
+        app = os.path.join(self.w.t, 'laid')
+        put(app, {'lib/service-defs.php': '<?php\n'})
+        b = os.path.join(self.w.t, 'bin')
+        put(b, {'php': '#!/bin/sh\necho "reasons: $TV_REFUSALS."\nexit 1\n'})
+        os.chmod(os.path.join(b, 'php'), 0o755)
+        keep = dict(os.environ)
+        os.environ.update(TV_REFUSALS=PLANTED, PATH=b + os.pathsep + os.environ['PATH'])
+        try:
+            said = zipcheck.service_defs_check(self.w.docs, app, ['app/lib/' + sorted(zipcheck.SERVICE_DEFS)[0]])
+        finally:
+            os.environ.clear()
+            os.environ.update(keep)
+        self.assertEqual(said, 'reasons: .')
+
     def test_each_map_item_a_check_can_give_is_known(self):
         import map_check
         m = {'path': [{'kind': 'table', 'name': ' t '}, {'kind': 'x'}, 'no'], 'data': [{'kind': 'file', 'name': 'app/a.php'}, {}, 'no'], 'reuse': ['app/a.php:f'],

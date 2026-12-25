@@ -132,7 +132,7 @@ def stale_base(note, names, mirror, log=sync_log):
         if complete:
             for p in hit:
                 why.add('stale-base', path=p)
-        else:   # the oldest commit a shallow mirror holds lists every file as new, so a hit proves nothing there
+        else:   # the oldest commit a shallow mirror holds lists every file as new, so this hit may not be a change
             why.add('base-not-provable')
         return ['stale base: built on Sync %s, and %d later sync%s changed %s, which this zip carries. Pull the mirror and rebuild those files on the newest live copy (R10)'
                 % (base.strftime('%Y-%m-%d %H:%M'), len(syncs), '' if len(syncs) == 1 else 's', ', '.join(hit[:4]))]

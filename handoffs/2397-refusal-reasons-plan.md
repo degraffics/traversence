@@ -78,7 +78,7 @@ The zip needed no fix; the PM had to choose an order (move 21401).
      - **R5.** It gives the check's own answer: the layover choice comes from release.json's `map`; it says when `donewhen.py`, `layover.py` or `testdb.py` differ from main, and prints the mirror's Sync; "could not run
        here" is never shown as a pass; it says when the zip touches no pipeline file, and when a timed-out test gave no output.
      - **The ADR manager's C1-C6** (move 21570, Go with conditions):
-       - **C1.** chain-test also carries up to four check names and a count of the rest. `cmd_send` keeps a name only when its step and its name are each in the chain test's file on main; otherwise it writes
+       - **C1.** chain-test also carries check names. The marker keeps up to 8 check names, each looked up in main's file; the record shows four, then "and N more like these". `cmd_send` keeps a name only when its step and its name are each in the chain test's file on main; otherwise it writes
          "held back", never the text. `land` checks it again.
        - **C2.** Only `--test` is refused in GitHub Actions. The `--expected` use is tested with `GITHUB_ACTIONS=true` and gives the same file and exit code.
        - **C3.** `--test` writes no file; `--test` with `--out` or `--expected` is refused.
@@ -88,6 +88,10 @@ The zip needed no fix; the PM had to choose an order (move 21401).
          - `donewhen.py tests`: read by beforeafter.yml:158, and by workflow_setup.py's rule that a job running it needs the test setup.
          - `run_tests` and `test_env`: send.py's guard, support_verify.py, beforeafter.yml; unchanged for them, except that `TV_REFUSALS` is dropped.
          - `pipeline_check`: send.py, test_r12_sends.py, release_send_test.py, test_db_config_test.py.
+         - `checkout.take()` returns 'parts' and `zip_review()` takes parts=: read by send.py's `take_claims` and zipcheck.py; checkout.py's own claim command and test_checkout.py are unchanged.
+         - `failure_problems` (rules_check.py) adds its reasons: read by send.py.
+         - `ticket_done_when` moved to donewhen.py: read by send.py, release_send.py and the rerun command; tools/pm-task/land.py has its own function of that name.
+         - `release_send.PIPELINE`: now also read by donewhen.py's rerun command; gates_test.py keeps it equal to send.py's.
        - **C6.** Each rerun case sets or removes `GITHUB_ACTIONS` itself. The timeout case shortens the limit inside the suite only. The suite prints no output of the tests it runs, only its own PASS and FAIL lines.
      - **The chain test named as a release's own test** (move 21559): the command gives the named-test answer as well as the chain check's, each labelled, because the check runs that file both ways.
      - It marks each new check with the record's own words, "New failing check:", and prints the marked ones again as its last lines (moves 21557, 21559).
@@ -169,7 +173,8 @@ in releases/queue-moves.json on main.
 - `clean()` is two functions: `read()` (shape and size, in the send job) and `verify()` (each fact looked up, in both jobs).
 - `ticket_done_when()` moved from send.py to donewhen.py with the chain comparison, so the rerun command reads the Done when without loading send.py. send.py imports it.
 - A refusal whose ticket for the tool couldn't be opened has its own form, `unclassified/no-ticket`.
-- On a shallow mirror a stale-base hit reads `base-not-provable`: the oldest commit such a copy holds lists every file as new, so a hit proves nothing there.
+- A chain-test marker keeps up to 8 check names, each looked up in main's file; the record shows four, then "and N more like these".
+- On a mirror too shallow to reach the base, a stale-base hit reads `base-not-provable`: the oldest commit such a copy holds lists every file as new, so the hit may not be a change.
 - The rerun command says whether the test stops without the zip too, or runs on and fails checks of its own there.
 
 ## Known limits
