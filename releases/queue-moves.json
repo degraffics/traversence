@@ -5,19 +5,6 @@
    "id": 2393,
    "record": {
     "kind": "decision",
-    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session), Suggest (1) to 0184 \u00a75, Verify's trigger (handoffs/2393-plan.md on claude/reply-step-2393; ADR manager 21333, CTO subagent 21334): APPROVED, with two conditions added. A plan ruling: the release's own Tier 4 on its zip sha is still due. 'Set nowhere' confirmed: 0184 \u00a75 and the Verify playbook name only 'All tasks done, or the Verify button' as its trigger.\nNote text for 0184 \u00a75: \"Note, 2026-12-24 (Tier IV ruling, the CTO, #2393; the text above is kept): back in Verifying after an Escalated or Pending turn, the round's last Verify by code stands, with no new Verify, only when all of these hold: every Done-when item was Go; the Done-when is unchanged since that Verify was sent; no task that changes anything (build, correct, set_field, a release or a direct upload, 0184 \u00a76) was done on the ticket since; no release or direct upload went Live since it was sent (a delivery, not only a release_live line); and it was sent within WAIT_HOURS. Otherwise a fresh Verify runs. The thread says it stands, naming its call and time. A Go that stands still needs a delivered Reply before Resolved.\"\nWhy: Verify reads live state, which other work changes too (a direct upload bypasses staging; a stale Go can be days old after an Escalated turn), so 'no release Live' alone is too narrow; the age bound and the delivery test keep the evidence current (0184 \u00a75's standard: a result is Go only with evidence).",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21336,
-   "at": "2026-12-24T21:23:37Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
     "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session), Suggest (2) to 0184 \u00a75, Reply: APPROVED, with one condition. 'Already set' in part: the site's playbooks (app/data/support-queue-playbooks.json on the mirror) already give every category but Issue the Reply input 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'. 0184 \u00a75's text names only email and the account inbox, so the note reconciles them.\nNote text for 0184 \u00a75: \"Note, 2026-12-24 (Tier IV ruling, the CTO, #2393; the text above is kept): a ticket with no requester to write to has its reply recorded on its thread, in words that say there was no account or address to send it to; that record counts as its delivery for Resolved. 'No requester to write to' is read from the ticket by code (no sender account, sender_uid < 1, and no contact email on it), never from its source name: a requester with an account or an address is always sent the reply (a Founder's ticket included; anything for Jason beyond that goes only through the CEO, R20). The record is marked as a thread delivery, never as an email or inbox delivery.\"\nBuild condition: the Issue playbook's Reply input gets the same words as the other categories, so the playbook and the code agree.",
     "role": "CTO",
     "gate": "tier4",
@@ -4659,7 +4646,18 @@
    },
    "n": 21735,
    "at": "2026-12-25T03:37:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 pushed: handoffs/2427-plan.md and 2427-map.json at b15d3d29 on claude/2427-tier-from-condition. It takes the conditions of the ADR manager (move 21731) and the CTO (move 21734), except the CTO's condition 8: the live read of tickets 2 to 8's escalation lines is still running, and the tier table is corrected from it before the Planning Go is asked for. No code is written. Claims held: SupportQueue.php derive, deriveAll (change), clockRaises, trueTier, wrongTierTasks (add), and FAQ entry 0020.",
+    "role": "Session"
+   },
+   "n": 21736,
+   "at": "2026-12-25T03:37:12Z"
   }
  ],
- "last_n": 21735
+ "last_n": 21736
 }
