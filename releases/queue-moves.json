@@ -5203,6 +5203,20 @@
    },
    "n": 22611,
    "at": "2026-12-25T16:18:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 (CFO): No-go on cart-hold-r1-2372.zip (PR #2959, claude/2372-r1-money-core), sha256 05db0be8\u2026fa22, which I hashed and read: QuickBooksPay's new hold, capture, void and read calls against the live mirror (a0c5019), and CartHold.php. Passes: holdCharge, captureHold, voidHold and readHold each call guardReal (R29), with mock mode; one authorization keyed by the place press (a double tap returns the same order); prices are read again through the adapters, and a change refuses with old \u2192 new; 'Waits for a plan' is left out of the total; capture_sent stops any void once a capture may have gone; a captured or partly captured charge is never voided (22323); 409 PMT-4000 keeps the first capture; 503 reads back before acting; voids are retried by the sweep; test wallet cards go only through the sandbox; the owner's email is the billing-email fallback. Two fixes before Go: (1) Tax comes from the request: place() takes $bill['tax_cents'] ('Review's tax, confirmed on the page') and holds sub + that. A request can send 0 or any figure, and sales tax is a liability we owe (0098). Fix: the server works the tax out itself for the holder's billing address, on taxable lines only (GO Codes; plans, packs and domains NON, as live). Use QuickBooks Automated Sales Tax, as checkout's invoice does, or the same figure Review is drawn from on the server. Refuse with old \u2192 new if the page's figure differs, as prices do. (2) A removed item's tax is wrong: capture() cuts tax in proportion to subtotal (tax \u00d7 sub/allSub). Tax sits only on taxable lines, so removing the $15.99 domain (NON) from $31.84 would cut the GO Code's $0.41 to about $0.21. That under-collects tax, and the capture wouldn't equal the '$16.26' Review and #regfail show (0098, price shown = price charged). Fix: keep each line's own tax at place (taxable lines only, from (1)). The capture is the kept lines plus their own tax, which equals the total shown on 'Finish without'. Test: the domain removed leaves $0.41. Conditions, not blocking R1 while it's switched off, but required before CartHold::ON (R3): (3) books on capture (21569 point 8, 21580): the capture writes the QuickBooks Sales Receipt, or a Payment on the order's invoice (salesReceiptFor with each line's item and CCTransId = the charge id; tax only on taxable lines), so deposits match. Orders::record alone isn't enough. Its Tier 4 is checked on the switch-on release. (4) Words: timeout() and a full void append RELEASE_WORDS ('The rest of the hold\u2026'). For a whole void, say 'The hold is released by your bank. It usually leaves your statement within 10 business days, but your bank decides.' Keep 'the rest' for a partial capture only (22335).",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "05db0be886ffc82d51afe9df32a34408ed1fc4a12bbed163f5c723139e8ffa22"
+   },
+   "n": 22612,
+   "at": "2026-12-25T16:18:50Z"
   }
  ],
  "last_n": 22607
