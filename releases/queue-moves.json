@@ -1,91 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go on plan r2 (b1bcf56d0). CTO Go with conditions (21699); ADR manager Go with conditions (21700). r2 takes them (21702), and both reviewers confirm the r2 text at the Build gate. Done-when addition, ruled by the CTO: a ticket going Pending also ends its turn. PM condition: a Pending ticket that resumes rejoins the queue's order, and the queue never skips it for good. Order cited: 0184 \u00a71 (Critical first, then highest tier), then due date, then oldest (0183 \u00a73). Ticket 3's clearing is the site's job, not a session's: the queue's own PM task answers its escalation (tasks #92 and #106), as the site's PM runs did on ticket 2 (support moves 285-308). The tier fix (TRV-20261219-00001, 0184 \u00a72: time never makes a ticket Tier V) is ticketed next, not in this release.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21703,
-   "at": "2026-12-25T03:17:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "name",
-    "role": "ui-ux-reviewer",
-    "note": "Named by the PM: the new thread lines, the 'only ticket #N runs' wording and the FAQ entry are words people see (Jason: anything people see, FAQ wording included, passes the design gate)."
-   },
-   "n": 21704,
-   "at": "2026-12-25T03:17:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "name",
-    "role": "cognitive-load",
-    "note": "Named by the PM: the new thread lines, the 'only ticket #N runs' wording and the FAQ entry are words people see (Jason: anything people see, FAQ wording included, passes the design gate)."
-   },
-   "n": 21705,
-   "at": "2026-12-25T03:17:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "name",
-    "role": "editorial-director",
-    "note": "Named by the PM: the new thread lines, the 'only ticket #N runs' wording and the FAQ entry are words people see (Jason: anything people see, FAQ wording included, passes the design gate)."
-   },
-   "n": 21706,
-   "at": "2026-12-25T03:17:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "name",
-    "role": "content-editor",
-    "note": "Named by the PM: the new thread lines, the 'only ticket #N runs' wording and the FAQ entry are words people see (Jason: anything people see, FAQ wording included, passes the design gate)."
-   },
-   "n": 21707,
-   "at": "2026-12-25T03:17:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "name",
-    "role": "advocate-staff-views",
-    "note": "Named by the PM: the new thread lines, the 'only ticket #N runs' wording and the FAQ entry are words people see (Jason: anything people see, FAQ wording included, passes the design gate)."
-   },
-   "n": 21708,
-   "at": "2026-12-25T03:17:21Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "The support tickets' tier is never corrected by code: tickets 00002-00008 (TRV-20261218-\u2026) show Tier V from the old time rule, though 0184 \u00a72 says time never makes a ticket Tier V. The re-tiering planned on TRV-20261219-00001 (support moves 132, 149, 165) has no code",
-    "why": "Found by #2426's reviewers. Under one ticket at a time (Jason, 2026-12-25), TRV-20261218-00003 gets the turn next while Escalated at Tier V from the clock. Nothing below Tier V can act on a Tier V ticket, so the queue would stall on a wrong tier. A wrong tier also sends a ticket to Jason that shouldn't reach him (R20).",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "Code sets each open ticket's tier from its real condition (0184 \u00a72), never from time passing, with a thread line naming who set it and why; tickets 00002-00008 read their correct tier on live; a test shows a clock escalation never raises the tier",
-    "type": "issue",
-    "words": "Found by #2426's reviewers. Under one ticket at a time (Jason, 2026-12-25), TRV-20261218-00003 gets the turn next while Escalated at Tier V from the clock. Nothing below Tier V can act on a Tier V ticket, so the queue would stall on a wrong tier. A wrong tier also sends a ticket to Jason that shouldn't reach him (R20).",
-    "refs": []
-   },
-   "n": 21709,
-   "at": "2026-12-25T03:17:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "take": true,
@@ -4913,7 +4828,18 @@
    },
    "n": 22130,
    "at": "2026-12-25T09:16:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Why the release was refused (move 22130): the test's 'same at 1280' checks fail on release-send's machine, and the fault is in my claim, not only the test. 'Pixel for pixel the same at 1280' was true only with the font on this machine. Live's button height follows the reader's font: 42 px in Liberation Sans (Arial's twin, likely what that machine draws), 43 in others, 44 here. The new button is always 44, so there it is 1 to 2 px taller and what is under it moves down as much. Reproduced here with that font: 20 of 22. The email itself needs no change: 44 px can't be promised otherwise. release.json, the plan and the reviews (22114, 22121, 22125, 22126) carry the too-strong words. Next: words and test corrected, the Project Manager rules on 'unchanged at 1280', then new gates on the new zip.",
+    "role": ""
+   },
+   "n": 22131,
+   "at": "2026-12-25T09:17:51Z"
   }
  ],
- "last_n": 22130
+ "last_n": 22131
 }
