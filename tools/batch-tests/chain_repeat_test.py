@@ -3,9 +3,11 @@
 
     python3 tools/batch-tests/chain_repeat_test.py [<live copy>/app]     (else $TV_APP, else $TV_MIRROR/sync-app)
 
-The runs go one after another: they share the test database (lv_main, tools/test-db.json). About 25 s each; donewhen.py stops a named test at 120 s.
+The runs go one after another: they share the test database (lv_main, tools/test-db.json), and the site's own locks are the whole server's, so runs side by
+side would change each other's results. About 25 s each; donewhen.py stops a named test at 120 s.
+Each run also carries a probe in the broken zip: it asks an outside address, git's settings and the fixed copy of GitHub, so each guard is seen to hold.
 """
-import os, re, shutil, socket, subprocess, sys, tempfile, threading, time, zipfile
+import json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, zipfile
 
 DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
@@ -13,6 +15,17 @@ import donewhen, testdb  # noqa: E402
 
 TEST = os.path.join(DOCS, 'tools', 'batch-tests', 'e2e_chain_test.php')
 BROKEN = '[tools-only] landed on main → Confirmation and its verify call'   # a zip whose verify call never starts fails this one
+
+# Runs inside the chain test, once it ends: what a zip's code would meet there
+PROBE = r'''
+register_shutdown_function(function () {
+    if (!getenv('CHAIN_PROBE') || !class_exists('DocsRepo', false) || !DocsRepo::$fake) return;
+    $c = curl_init('http://chain-probe.invalid/'); curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]); curl_exec($c);
+    $raw = 'https://raw.githubusercontent.com/%s/main/decisions/index.md'; $docs = fn (string $repo) => (DocsRepo::$fake)('GET', sprintf($raw, $repo), null)[0];
+    file_put_contents(getenv('CHAIN_PROBE'), json_encode(['web' => [curl_errno($c), curl_getinfo($c, CURLINFO_HTTP_CODE)],
+        'git' => trim((string) shell_exec('git config --get commit.gpgsign')), 'docs' => [$docs('degraffics/traversence'), $docs('someone/else')]]));
+});
+'''
 
 
 def stop(why):
@@ -56,10 +69,15 @@ def main():
         src, n = re.subn(r"(public static function start\(PDO \$pdo, int \$id, string \$kind[^\n]*\n    \{\n)", r"\1        if ($kind === 'verify') return 'broken on purpose';\n", src)
         if n != 1:
             stop('TaskCall::start is no longer written as this test breaks it')
+        src, n = re.subn(r'(?m)^declare\(strict_types=1\);\n', lambda m: m.group(0) + PROBE, src, count=1)
+        if n != 1:
+            stop('TaskCall.php no longer declares strict_types, where the probe goes in')
         with zipfile.ZipFile(os.path.join(t, 'broken.zip'), 'w') as z:
             z.writestr('app/lib/TaskCall.php', src)
+        with open(os.path.join(t, 'gitconfig'), 'w') as f:   # a machine that signs every commit: git's settings here must not reach the tests started
+            f.write('[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = /bin/false\n')
         url, asked = listener()
-        runs, ok = [], True
+        runs, probes, ok = [], [], True
         for name, proxy in (('the network as it is', None), ('a listener for anything outside', url), ('a closed port', 'http://127.0.0.1:9')):
             root = os.path.join(t, str(len(runs)))
             for d in ('lib', 'admin'):   # what donewhen.py chain_compare() lays out
@@ -70,12 +88,18 @@ def main():
             e.pop('TV_OUTSIDE_PROXY', None)
             if proxy:
                 e['TV_OUTSIDE_PROXY'] = proxy
+            e.update(CHAIN_PROBE=os.path.join(t, 'probe%d' % len(runs)), GIT_CONFIG_GLOBAL=os.path.join(t, 'gitconfig'))
             at = time.time()
             p = subprocess.run(['php', TEST, os.path.join(root, 'app')], capture_output=True, text=True, env=e)
             r = donewhen.chain_read(p.returncode, p.stdout)
             if p.returncode == 3:
-                stop(r['end'])
+                stop(' '.join([r['end']] + p.stderr.split('\n')[-2:-1]))   # the database's own code, which donewhen.py reads as unrun
             runs.append(r)
+            try:
+                with open(e['CHAIN_PROBE']) as f:
+                    probes.append(json.load(f))
+            except (OSError, ValueError):
+                probes.append({})
             print('run %d (%s): %d checks, %d failed, %d skipped, %.0f s%s' % (len(runs), name, len(r['seen']), len(r['failed']), len(r['skipped']), time.time() - at, '; ' + r['end'] if r['end'] else ''))
 
         def check(what, good, got=''):
@@ -87,7 +111,10 @@ def main():
         for i in (1, 2):
             check('run %d gives run 1\'s answer, check by check' % (i + 1), all(runs[i][k] == runs[0][k] for k in ('seen', 'failed', 'skipped')),
                   sorted(set(runs[i]['failed']) ^ set(runs[0]['failed'])) or sorted(set(runs[i]['seen']) ^ set(runs[0]['seen'])))
-        check('nothing outside was asked', not asked, asked)
+        check('nothing outside was asked, but for the probe', asked == ['GET http://chain-probe.invalid/ HTTP/1.1'], asked)
+        check('a web request nobody stubbed meets a closed port', [x.get('web') for x in probes] == [[7, 0], [0, 403], [7, 0]], probes)
+        check("this machine's git settings don't reach it", [x.get('git') for x in probes] == [''] * 3, probes)
+        check("the fixed copy answers for this repository's main only", [x.get('docs') for x in probes] == [[200, 404]] * 3, probes)
         return 0 if ok else 1
     finally:
         shutil.rmtree(t, ignore_errors=True)

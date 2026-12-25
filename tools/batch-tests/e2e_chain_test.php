@@ -58,7 +58,10 @@ putenv('GIT_CONFIG_GLOBAL=/dev/null'); putenv('GIT_CONFIG_NOSYSTEM=1');
 require_once $app . '/lib/Database.php';
 if (is_file($app . '/lib/BatchRun.php')) { require_once $app . '/lib/BatchRun.php'; if (property_exists('BatchRun', 'oldQueueOff')) BatchRun::$oldQueueOff = '';   // the old queue's batch flows stay checked (#2263, 2026-12-18: stopped on live by BatchRun::$oldQueueOff)
 }
-try { $pdo = Database::connection(); } catch (Throwable $x) { echo "cannot run: the test database didn't answer\n"; exit(3); }   // #2423: not a failed check; donewhen.py asks live's copy too
+try { $pdo = Database::connection(); } catch (Throwable $x) {   // #2423: not a failed check; donewhen.py asks live's copy too
+    if (preg_match('/SQLSTATE\[\w+\] \[\d+\]/', $x->getMessage(), $m)) fwrite(STDERR, $m[0] . "\n");   // the code alone: donewhen.py cannot_run() reads it when the test is named
+    echo "cannot run: the test database didn't answer\n"; exit(3);
+}
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('DROP DATABASE IF EXISTS lv_main'); $pdo->exec('CREATE DATABASE lv_main CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); $pdo->exec('USE lv_main');
 $pdo->exec("CREATE TABLE team_roster (id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(60))");

@@ -129,6 +129,29 @@ class Table(unittest.TestCase):
         self.assertEqual({k: v + ': ' for k, v in rr.HOW.items()}, donewhen.GONE)
 
 
+    def test_a_pass_says_how_many_checks_were_skipped(self):
+        self.compare(run([A], skip=[C]), run([A], skip=[C]))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, GITHUB_ACTIONS=''):
+            rc = donewhen.main(['tests', '--zip', self.zip, '--mirror', self.mirror, '--test', rr.CHAIN_TEST])
+        self.assertEqual(rc, 0)
+        self.assertIn('  passes\n  1 check was skipped, with the zip and on live: ', out.getvalue().split('== Result')[1])
+
+
+class Read(unittest.TestCase):
+    def test_only_the_tests_own_last_line_proves_it_finished(self):
+        good, last = '  ok  %s\n' % A, 'e2e chain: 1/1 steps pass, 0 checks failed'
+        self.assertTrue(donewhen.chain_read(0, good + last + '\n')['whole'])
+        for out in (good + last + '\nPHP Fatal error: x\n', good + last + ', and more\n', good + 'x ' + last + '\n', good, last.replace('0', '1', 1), ''):
+            self.assertFalse(donewhen.chain_read(0, out)['whole'], out)
+
+    def test_cannot_run_is_believed_only_with_its_own_exit_code(self):
+        out = "cannot run: the test database didn't answer\n"
+        self.assertEqual(donewhen.chain_read(3, out)['end'], out.strip())
+        for rc in (0, 1, 2, 255):
+            self.assertEqual(donewhen.chain_read(rc, out)['end'], 'stops before its first check (exit %d)' % rc)
+
+
 class Words(unittest.TestCase):
     def test_the_ticket_record_names_each_kind(self):
         rel = dict(stem='x-2423', pr=1, ticket=2423, key='k', rc=1, me='session_x', flags=[])
@@ -163,4 +186,4 @@ class Words(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    unittest.main(argv=sys.argv[:1])   # run_tests adds the laid-out app's folder, which isn't a test's name
