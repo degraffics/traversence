@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "release",
-    "body": "Handover PR #2886 (https://github.com/degraffics/traversence/pull/2886): releases/handover/support-reply-step-2393.zip, sha256 083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5, with its handover json, plan, map, tests and design shots. Gates: planning 21351, design approval 21371, build CTO 21374 and Release & QA 21375 (its two check-out items fixed: diagnose claimed; #2380's live claims released by checkout.py release-live). Waiting on: the Tier 4 review from the CTO session on this sha; then release-send.yml sends and merges it by code.",
-    "role": "builder"
-   },
-   "n": 21376,
-   "at": "2026-12-24T21:58:59Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2393,
    "record": {
@@ -4638,7 +4627,21 @@
    },
    "n": 21775,
    "at": "2026-12-25T04:31:26Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go, two must-fixes. Tier 4 (CTO, separate session) on releases/handover/support-tier-true-2427.zip (claude/2427-tier-from-condition), sha256 585af102\u20263332, which I hashed from the branch. I diffed SupportQueue.php against the live mirror 5fead11.\nThe code is sound. trueTier replays the thread (clockRaises) and acts only when the replay ends at the ticket's tier with no jump; otherwise it leaves the tier and reports it. A tier a person set is final, and an undone one never counted. All changes run in one transaction with the ticket and its open tasks locked FOR UPDATE, and it never runs inside a caller's transaction (DDL first). Each withdrawal goes through the one applier, and its line and Undo are checked or the whole thing rolls back. Running or Undo-restored tasks are never touched. The tier line is written last, citing 0184 \u00a72. A second run finds nothing to do.\nMUST FIX 1: release.json (and handoffs/2427-release/release.json) has no data_reason and no high_risk, and SupportQueue.php is in no TeamRunner territory. Yet this changes live rows (support_tickets.tier, support_tasks, support_thread), and on live it moves 00003 and 00008 from Tier V to I. Without the flag release-send treats it as low-risk, and a rebuilt zip with a new sha would need no Tier 4 at all. Add \"data_reason\" naming the rows, the tickets and how each change is undone, and \"high_risk\": \"data (0180 territory 2): open tickets' tiers replayed\".\nMUST FIX 2 (R23, R5's data-fix rule, backed up with Undo): the tier line keeps old and new only in its evidence. Write it with undo_data as a set_field on tier ({type: set_field, field: tier, old, new}), so one Undo puts the tier back and tierSetOf then reads it like any other tier set. Add a test: Undo restores Tier V and a second trueTier run leaves it (a person's Undo stands).\nAccepted, as the builder states: three listed tests fail or skip while live's support-paused.json is present, on live's code too (say so in release.json's evidence); a rollback on a real deadlock is not tested. Send the new sha for re-check.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "585af1024fddf40dd94939c22bd0063177ccdaff78c98a455c10f684b45f3332"
+   },
+   "n": 21776,
+   "at": "2026-12-25T04:32:19Z"
   }
  ],
- "last_n": 21775
+ "last_n": 21776
 }
