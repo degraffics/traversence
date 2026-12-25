@@ -58,17 +58,6 @@
    "callers": {}
   },
   {
-   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
-   "why": "#2531 \u00b7 #2531 r7: words stay true: Respond's held reply and \"They replied another way\"",
-   "since": "2026-12-25T15:04:35Z",
-   "expires": "2026-12-25T19:04:35Z",
-   "release": "support-reply-drafts-2531",
-   "callers": {}
-  },
-  {
    "path": "app/ui/faq/180-work-queue/0130-support-action-results.md",
    "functions": [],
    "kind": "add",
@@ -709,19 +698,29 @@
   },
   {
    "path": "app/lib/staging-tables.php",
-   "functions": [
-    "OWN"
-   ],
+   "functions": [],
    "kind": "change",
    "session": "session_01CXLi5hzEfYAs67NkA2arqY",
-   "why": "#2534 \u00b7 #2534: site_share_flags in StagingTables::OWN (site check R14)",
+   "why": "#2534 \u00b7 #2534: site_share_flags in StagingTables::OWN (the zip check reads the constant as the file's top)",
    "since": "2026-12-25T19:04:00Z",
-   "expires": "2026-12-25T23:04:00Z",
+   "expires": "2026-12-25T23:04:55Z",
    "release": "support-site-share-2534",
    "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
+   "why": "#2531 \u00b7 #2531 r7: words stay true: Respond's held reply and \"They replied another way\"",
+   "since": "2026-12-25T15:04:35Z",
+   "expires": "2026-12-25T19:04:35Z",
+   "release": "support-reply-drafts-2531",
+   "callers": {},
+   "lapsed": "2026-12-25T19:04:55Z"
+  },
   {
    "path": "app/lib/SupportRun.php",
    "functions": [
@@ -1501,41 +1500,6 @@
     "KEYS": [
      "app/lib/EnvSettings.php",
      "app/lib/service-defs.php"
-    ]
-   },
-   "lapsed": "2026-12-25T06:07:37Z"
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [
-    "record"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
-   "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:05:08Z",
-   "release": "qb-probe-2415",
-   "callers": {
-    "record": [
-     "app/lib/AdrCheck.php",
-     "app/lib/AlertEscalate.php",
-     "app/lib/BatchFeeder.php",
-     "app/lib/BatchRun.php",
-     "app/lib/BeforeAfter.php",
-     "app/lib/ChainTest.php",
-     "app/lib/DecidingPm.php",
-     "app/lib/DirectUpload.php",
-     "app/lib/DraftCheck.php",
-     "app/lib/FlowGuard.php",
-     "app/lib/GaugeTasks.php",
-     "app/lib/PmAsk.php",
-     "app/lib/PmCommand.php",
-     "app/lib/QueueReview.php",
-     "app/lib/ReleaseWatch.php",
-     "app/lib/Releases.php",
-     "app/lib/TaskCall.php",
-     "app/lib/TeamRunner.php"
     ]
    },
    "lapsed": "2026-12-25T06:07:37Z"
