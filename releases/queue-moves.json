@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. CTO, Planning, round 5: Go. Round-4 items built: 1) SupportQueue::remind (SupportQueue.php:1041-1052) sends nothing to a ticket with an undelivered, non-held reply, one thread line saying so and naming the 7-day close; 2) REPLY_NEXT (SupportRun.php:1245) and FAQ 0060 now say only what closed_no_reply does. replyWhy (SupportQueue.php:812-818) is true for address-only and for neither; a person-verified ticket still reaches its Go through standingGo's task branch (SupportRun.php:1129-1140). reply_step 52/52, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, r4b.mjs 48/48; r4b.php 38/39, its one fail (subprocess PDO 1698 root denied) the same on the live mirror, environment not code. Pause files byte-identical (sha1 16c519db), both present. Build notes: a) remind's undelivered check takes any older failed reply even if a later reply was delivered: limit it to the newest reply line; b) give r4b.php's subprocess the suite's DB credentials so that case runs.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21349,
-   "at": "2026-12-24T21:42:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4643,7 +4630,18 @@
    },
    "n": 21748,
    "at": "2026-12-25T03:56:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "name",
+    "role": "advocate-staff-views",
+    "note": "Named by the PM: the new thread line, the amended FAQ sentence and the tier badge's numeral are what staff see."
+   },
+   "n": 21749,
+   "at": "2026-12-25T03:56:45Z"
   }
  ],
- "last_n": 21748
+ "last_n": 21749
 }
