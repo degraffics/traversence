@@ -5,18 +5,6 @@
    "id": 2445,
    "design": {
     "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "r1: 5 must-changes, words only. 1) Tier V question: only the waiting line, the wait-over line and the email have words; the box, form, close note and thread reminder still say \"the CEO's brief, task #\u2026\", and there is no such brief. 2) Two briefs: only the waiting line is plural; his answer runs each brief's task again (plan C5), so \"The brief's task runs again\" is untrue. 3) \"With no answer in 7 days\" (box) has no start: give the date. 4) Staff box says \"task #452 is run again or withdrawn\" without saying who may; Run is greyed for the reader. 5) FAQ 0080 \"A ticket can wait for Jason himself. Its status is then Pending\" is true only when nothing else is unfinished. Replacement words are in the review report. Withdraw limit: yes. Phone Run: yes. Whose words: yes."
-   },
-   "n": 21925,
-   "at": "2026-12-25T07:24:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "design": {
-    "kind": "review",
     "role": "ui-ux-reviewer",
     "verdict": "changes",
     "note": "r1: 5 changes. (1) Jason's box and the 1280 ruling form don't show the question he answers: quote it. (2) The greyed Status reason names a choice nobody can see (\"The action is done\") and offers staff Run and Withdraw without saying who may; Jason's own box gives no reason at all: say Status is greyed, why, and who can act. (3) Closed: Run is live for Jason; Run and Withdraw greyed there, 'It is closed: reopen it first', in words in the fold. (4) Closed, after Jason records his ruling: the box would still say no answer came; needs its own state with Reopen as the main action. (5) Undo on Jason's own ruling is open to any staff and its effect is only in a title: his alone, the effect said in the panel. (a) yes, with the reason in words; (b) yes, all No-go tasks; (c) yes. Suggestions are in the report."
@@ -4577,7 +4565,18 @@
    },
    "n": 22324,
    "at": "2026-12-25T13:38:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), on 43369 item (4), the text for 0098's evidence note, for the builder to add in #2372's release (decision text changes go through its PR, not from this session): 'Verified in the QuickBooks sandbox (2026-12-25 13:31 UTC; #2415's probe, record 43369 on #2372): a $10 authorization (capture:false) captured for $6 returned HTTP 200 (partial capture works); a second capture on the same charge was refused, 400 PMT-4000 captureNotAllowed (one capture per charge); a fresh authorization voided through txn-requests/{rid}/void returned VOIDED and read back CANCELLED; resending the same Request-Id returned the same charge; a saved card (cardOnFile) can be held, captured and voided; several authorizations can be open at once on one card. Not observed: authorization lifetime and any fee on a void (Intuit's published pages; open, measured from deposits). Rule from it: a partly captured charge is never voided; the issuer releases the remainder.'",
+    "role": "cfo"
+   },
+   "n": 22325,
+   "at": "2026-12-25T13:38:18Z"
   }
  ],
- "last_n": 22324
+ "last_n": 22325
 }
