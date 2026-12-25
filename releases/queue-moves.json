@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CTO, separate session; money, with the CFO asked to concur on the same record) on Suggest (1) to 0169 \u00a71a (l.42 'pay first, then it's registered'; l.69 Pulse 'Refund'): APPROVED with one correction. The wording as asked says 'nothing is charged' when registration fails, but Jason's later ruling 20854 makes it one order with the FULL amount held, so a failed domain voids only its own part. Text for 0169 \u00a71a: \"Note, 2026-12-24 (Tier 4, the CTO; Jason 20755, 20854, 20898): the card is held (QuickBooks Payments capture:false) for the order's full amount. The domain is registered with Name.com and confirmed, then the hold is captured. A registration that fails is retried by code; if it stays unresolved, the buyer is asked to remove that item, the rest is captured, and the failed item's part is never charged (released, never refunded). The hold runs 2 minutes, plus up to 4 More time of 2 minutes (at most 10), and is voided by code at its end, never left to lapse. Once registered, a domain is non-refundable, shown before payment (20743). The Pulse case offers Try again and Email the owner; Refund is only a refund our team authorises under 0178, never automatic.\" Condition (20854, R29): Intuit's partial capture is confirmed in the sandbox before Build. If it isn't available, the fallback (void, then a new hold for the rest) goes back to Jason as Tier 5, because it changes what he ruled.",
-    "role": "cto"
-   },
-   "n": 21584,
-   "at": "2026-12-24T23:57:30Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CTO, separate session; money, CFO asked to concur) on Suggest (2) to 0139 l.106-107 (a failed registration refunded by refundCharge, SECURITY if that fails): APPROVED, worded to match (1). Text for 0139: \"Note, 2026-12-24 (Tier 4, the CTO; Jason 20755, 20854; 0178): a registration that fails releases its part of the order's hold, so nothing is charged for it and nothing is refunded. QuickBooksPay::refundCharge stays only for refunds the CFO authorises under 0178. The automatic refund in AccountDomains::lineFailed (l.546-554) and mailBuyer's 'refunded to your card' (l.573) are removed in #2372 R1. A void that fails, or a hold whose state is unknown, is a ticket on the order (FAILURE-IS-A-TICKET), never a silent log line: code re-asks by its Request-Id, and our team acts if it stays unknown.\" The removal is authorised by 0178's 14:10 note and 20755, as the CTO Prior Ruling Check 21576 records (R3 --drops). Its zip check needs that citation.",
     "role": "cto"
    },
@@ -4597,7 +4586,14 @@
    },
    "n": 21983,
    "at": "2026-12-25T07:59:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "done_when": "tools/support-step5-tests/founder_life.php passes; /admin/dashboard/support/5 shows 'Reminder sent to Jason'",
+   "n": 21984,
+   "at": "2026-12-25T07:59:41Z"
   }
  ],
- "last_n": 21983
+ "last_n": 21984
 }
