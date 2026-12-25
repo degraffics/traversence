@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO): GO WITH CONDITIONS, on handoffs/2392-plan.md r1 at 7c859c3.\n\nChecked: (a) Cause is right. rules_drift.py gives exactly the two refusals; tools/rules-tests 6 failed, 93 passed. The file now starts at move 21271. CI run 51708643499 (PR branch claude/2415-0173-note) fails on the same two only. (b) Both quotes are real: I read moves 20500 and 20505 at the plan's two commits through GitHub's API; both are Senior CEO \"Decision (Tier IV)\" records on #2276. (c) The fix works: in a scratch copy with the note, the re-pointed sources, the refusal and the regenerated inventory, rules_drift says Go and 99 tests pass. (d) Nothing else goes stale: only two lines of claude-docs/rules-enforcement.md change; rules_gen.py and rules-brief.json don't read these entries. No other rule cites a trimmed or generated file.\n\nDecision over git history: agreed. A standing ruling belongs in the decision (playbook \u00a73), and the check stays a pure file read. The plan undersells history, though: one pinned commit can be read cheaply, so clone time isn't the main reason. Done when 1 allows either.\n\nScope (R5): agreed. The refusal in change 3 is a few lines and stops the same fault coming back. Accuracy: the workflow runs only on PRs that touch its listed paths, not every PR.\n\nConditions:\n1. The 0184 note names both as the Senior CEO's Tier IV rulings with their dates, never as Jason's words (only what the moves quote from Jason is Jason's). Text is exact, cuts shown as \"\u2026\". Dated work orders inside the moves (r5h, the audit, \"Next\", \"Done when\") are left out or marked as of 2026-12-18, so they don't read as standing rules.\n2. The refusal test puts the real quote in the sandbox's queue-moves.json, points a rule at it, and asserts the new refusal's own words and its Next. A \"file is not here\" or \"quote is not in\" error must not satisfy it: the sandbox stops copying that file once no rule cites it.\n3. The trimmed-move test finds both rules by id, asserts their source is not queue-moves.json, and passes with that file emptied. The made-up-quote test runs on each of the two.\n4. rules_registry.py's docstring lists the new refusal in the same PR.\n5. Build evidence: show the new tests fail with the source change undone, and again with the refusal undone.\n6. \"Passes on main\": after the merge, record the main commit and the raw output of the workflow's two commands on a fresh copy, plus the PR's own green rules run. With that, no workflow change is needed.",
-    "role": "CTO"
-   },
-   "n": 21676,
-   "at": "2026-12-25T02:49:35Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
    "id": 2392,
    "record": {
@@ -4636,7 +4625,18 @@
    },
    "n": 22079,
    "at": "2026-12-25T08:49:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "The design approval's two conditions are in plan r8. One is open: Verifying asks for the card in Gmail and Outlook and a push on a device, but the reminder goes to Jason alone, no agent reads his inbox (R19), and test accounts are sent no email. Asked the Project Manager who looks. Build waits for release 1's handover.",
+    "role": ""
+   },
+   "n": 22080,
+   "at": "2026-12-25T08:49:44Z"
   }
  ],
- "last_n": 22075
+ "last_n": 22080
 }
