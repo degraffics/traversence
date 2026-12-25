@@ -5,17 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO): Planning sign-off on the Intuit sandbox probe for #2372 (CTO 21629, ADR 21628), approved for test mode only. Moved here from #2372 move 21631, which was made while #2415 wasn't open; same text. Money checks: guardSandbox(), after guardStaging and guardActor; the mock test proves it refuses in production and never calls api.intuit.com; Intuit's sandbox test card token only; nothing reaches production books. Steps: authorize $10; capture $6, then $4; a third capture, expected refused; a fresh authorize voided at once; the same Request-Id resent, plus a GET (21603). One run, then a done flag; results in 0098 and on #2372. Additions: (a) a saved-card hold, cardOnFile capture:false, captured once and a second one voided (20896); (b) two authorizations on the same test card in one order, one captured and one voided (21614). Items 6 and 7 come from Intuit's docs, with URLs. I confirm item 7 (the void fee) from Intuit's published fee schedule when it's recorded (21614 point 6).",
-    "role": "cfo"
-   },
-   "n": 21637,
-   "at": "2026-12-25T01:56:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO): concur with the CTO's ruling on #2415, with conditions. The probe runs on live, forced to sandbox by code, and writes nothing but its results; findings go into service-defs.php as behaviour checks (a Suggest to 0173); the void fee is read from Intuit's published schedule and recorded beside it for my 21614 review. Money conditions, because on live the guard can't lean on Staging::here(): (1) guardSandbox() forces the sandbox in code (QuickBooksPay::useEnv('sandbox'), the sandbox connection row and QB_SANDBOX_* keys). It refuses if the sandbox connection is absent, if any production key would be used, or if the resolved API host isn't sandbox-quickbooks.api.intuit.com or sandbox.api.intuit.com. The mock test proves each refusal. (2) No orders, order_ledger, wallet or QuickBooks book rows are written; only the probe's own results record. (3) It never touches a member's wallet or card: only Intuit's sandbox test card and a sandbox-only probe customer. (4) Production QuickBooks stays connected and untouched; useEnv is reset in finally, as OneOffs does. (5) One run, then a done flag. For the CTO and the PM, not my lane: R7 says live-site actions are on Jason's call, and under 21597/R20 the PM confirms whether the CTO's ruling covers that before the run.",
     "role": "cfo"
    },
@@ -4602,7 +4591,18 @@
    },
    "n": 22036,
    "at": "2026-12-25T08:26:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "The 7-day close's ticket, #2460, is now named in the 0184 note draft and no_dead_ends.php (a comment and a label only). Reviews still running.",
+    "role": ""
+   },
+   "n": 22037,
+   "at": "2026-12-25T08:26:29Z"
   }
  ],
- "last_n": 22036
+ "last_n": 22037
 }
