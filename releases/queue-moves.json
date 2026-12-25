@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2503,
-   "due": "",
-   "n": 22241,
-   "at": "2026-12-25T11:53:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2504,
    "due": "",
    "n": 22242,
@@ -4619,7 +4612,21 @@
    },
    "n": 22640,
    "at": "2026-12-25T18:56:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go. Zip sha 8775\u2026167a laid over live mirror a0c5019 (4 files; pause file = the 15 tickets [5,6,169,58,125,171-177,168,180,178], together:true). Own MariaDB db rq2532, PHP 8.3: test_support_allow_list 28/28, queue_turn 62/62, pause_allow 12/12; allow-list test on live code with the release file: 21/28 fail. Break tests (12 mutants): caught - advance $skip=[] (4 fail), together truthy (2), offList no array_diff (1), in-lock turnOf (12), pause drops turn (8), nextInOrder ignores $skip (3), list end pulls a ticket (12), precheck ignores together (12), wrong count in words (2). Not caught by the allow-list test: FOR UPDATE removed (queue_turn catches it only for the one-ticket file); my own 6-process race test in together mode passes on the release (one pass, one line) and fails on that mutant, so the lock holds. Equivalent/unreachable: offList slice, ended=[] form. No defects found: no list ticket gets the turn, no off-list ticket runs without it, lock/transaction unchanged. Non-blocking: (1) first pass with no prior off-list holder writes 'The turn before it is over' - no turn was before; (2) pauseDigest omits 'together', so a release that only deletes the key keeps the off-list holder instead of the file's list (the plan's Undo restores the old file, which differs, so fine); (3) no together-mode race test in the suite; (4) release.json says 23 of 28 fail on live, I got 21; (5) PHP 8.0 not run (no new syntax past 7.4). Zipcheck: only BLOCK = other sessions' unsent zips on SupportRun/SupportQueue (2530, 2529, 2534, 2525), PM-ordered, not this gate's.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "877597d9c70bbeeaeba77a16c7312cbe6486d87d69726cfa2fb3d7d7e931167a"
+   },
+   "n": 22641,
+   "at": "2026-12-25T18:56:19Z"
   }
  ],
- "last_n": 22640
+ "last_n": 22641
 }
