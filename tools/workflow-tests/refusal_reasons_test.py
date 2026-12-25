@@ -607,11 +607,13 @@ class Trust(Case):
     def test_an_error_while_looking_facts_up_never_loses_the_refusal(self):
         def boom(*a, **k):
             raise RuntimeError(PLANTED)
-        reasons = [{'code': 'in-flight', 'path': RUN}, {'code': 'claimed', 'path': RUN, 'name': 'onTask'}, {'code': 'unclassified', 'tool': 'send.py'}]
-        for name in ('facts_of', 'holders', 'claimed_by', 'tool_ticket'):
+        reasons = [{'code': 'in-flight', 'path': RUN}, {'code': 'claimed', 'path': RUN, 'name': 'onTask'}, {'code': 'unclassified', 'tool': 'send.py'},
+                   {'code': 'drop/name', 'path': 'app/lib/%s.php' % PLANTED, 'name': PLANTED}]   # made up: never published, whichever look-up fails
+        for name in ('facts_of', 'holders', 'claimed_by', 'tool_ticket', 'rel_of'):
             with self.subTest(name):
                 said, real, rec, seen, out = [], getattr(rs, name), rs.record, rs.recorded, io.StringIO()
-                setattr(rs, name, boom)
+                # rel_of is asked again without the facts, so it fails only when it is given them
+                setattr(rs, name, boom if name != 'rel_of' else lambda h, rc, facts=None: boom() if facts else real(h, rc))
                 rs.record, rs.recorded = (lambda *a, **k: said.append(a[2])), (lambda *a, **k: False)
                 if name != 'tool_ticket':
                     ticket, rs.tool_ticket = rs.tool_ticket, lambda r, c: {'code': 'unclassified/new-ticket', 'ticket_title': 'T'}
@@ -625,7 +627,7 @@ class Trust(Case):
                         rs.tool_ticket = ticket
                     setattr(rs, name, real)
                 self.assertEqual(len(said), 1)
-                for s in ('(in-flight/', '(claimed)', '(unclassified/'):
+                for s in ('(in-flight/', '(claimed)', '(unclassified/', '(drop/name)'):
                     self.assertIn(s, said[0])
                 self.assertIn('\nrelease-send ' + self.w.head[:12], said[0])
                 self.assertNotIn(PLANTED, said[0] + out.getvalue())
