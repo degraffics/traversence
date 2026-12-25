@@ -1,0 +1,233 @@
+{
+ "ticket": 2543,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-visibility-1b-2543",
+ "checked_against": "degraffics/traverse-3way-sync main a3fcafc",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/admin/support-ticket.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-visibility.php:tv_support_ticket_page_1b"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:logRead"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:maskCards"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "table",
+   "name": "support_reads"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_reads",
+   "access": "write",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/admin/support-ticket-console.php:tv_support_ticket_page",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportQueue.php:viewer",
+  "app/lib/SupportQueue.php:seeLine",
+  "app/lib/SupportQueue.php:readRule",
+  "app/lib/SupportQueue.php:parseVisibility",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportRun.php:visibilityWhy",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:doneWhenOf",
+  "app/lib/SupportRun.php:doneWhenLines"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:maskCards",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "luhn",
+     "maskCard",
+     "card number",
+     "card ending",
+     "redact"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/QbProbe.php:362 (redact: any 13-19 digits to [card], for QuickBooks probe output; not Luhn, so in a ticket it would also hide order numbers)",
+     "app/lib/QbProbe.php:233 (the last four kept)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:logRead",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "support_reads",
+     "read log",
+     "full read",
+     "logRead"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:readsShown",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "readsShown",
+     "CFO"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:readsOf",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "readsOf"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:ensureReads",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ensureReads",
+     "support_reads"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/admin/support-ticket-visibility.php:tv_support_ticket_page_1b",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Who can see it",
+     "visedit",
+     "Check each Done-when item"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/2525-plan.md:20 (item 7, the Details line: planned for 1b)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/support-visibility-details-test.php on MariaDB",
+   "expected": "33 checks, 0 failed",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support-visibility-details-test.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/test_support_visibility.php on MariaDB",
+   "expected": "61 checks, 0 failed",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/test_support_visibility.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the support list",
+   "expected": "the list loads; a ticket open to staff shows its subject as before",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the support list",
+   "expected": "the list loads with no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

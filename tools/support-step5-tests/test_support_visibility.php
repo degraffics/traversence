@@ -81,7 +81,7 @@ try {
     // ---- who reads it -------------------------------------------------------------------------------------------------------------------------
     $acc = function (int $id, ?string $who) use ($S, $pdo, $tk, $as) { $as($who); return $S::access($pdo, $tk($id)); };
     $ok('inside (holds a task) and the PM read A in full; outside staff (an Executive) do not; signed out, nothing', $acc($A, 'inside') === 'full' && $acc($A, 'pm') === 'full' && $acc($A, 'outside') === 'outside' && $acc($A, null) === 'outside');
-    $ok('the category\'s department reads it (Account → Service); the other department does not; Billing has no department reader until the CFO\'s conditions are built (1b)', $acc($A, 'service') === 'full' && $acc($B, 'finance') === 'outside' && $acc($A, 'finance') === 'outside' && $acc($B, 'service') === 'outside');
+    $ok('the category\'s department reads it (Account → Service; Billing → Finance since 1b, #2543, with the CFO\'s conditions built); the other department does not', $acc($A, 'service') === 'full' && $acc($B, 'finance') === 'full' && $acc($A, 'finance') === 'outside' && $acc($B, 'service') === 'outside');
     $ok('the maker of M sees it as its maker; a staff ticket is open to everyone', $acc($M, 'maker') === 'maker' && $acc($M, 'outside') === 'outside' && $acc($P, 'outside') === 'full' && $acc($P, null) === 'full');
     $ok('Permissions lists who reads each category and who widens', count(array_filter($S::permRows(), fn ($r) => strpos($r[0], 'support.read.') === 0)) === count($S::CATEGORIES) && in_array('support.visibility', array_column($S::permRows(), 0), true));
 
@@ -153,8 +153,8 @@ try {
     $ok('Undo of who can see it: refused for a working role', !$u['ok'] && (string) $tk($A)['visibility_also'] === 'fin', $u);
     $as('pm'); $u = $act($A, ['type' => 'undo', 'line_id' => (int) $r['line_id'], 'reason' => 'Finance no longer needed'], 'Sample PM');
     $ok('Undo by the PM narrows it back, its own line', $u['ok'] && (string) $tk($A)['visibility_also'] === '' && $vis($A) === 'restricted', $u);
-    $as('outside'); $ok('Details reads "the people working on it" again', $S::seeLine($tk($A)) === 'the people working on it');
-    $as('finance'); $ok('Finance no longer reads A', $S::access($pdo, $tk($A)) === 'outside');
+    $as('outside'); $ok('Details reads "the people working on it" again, with Billing\'s own reader named (1b, #2543)', $S::seeLine($tk($A)) === 'the people working on it, and Finance (reads Billing)', $S::seeLine($tk($A)));
+    $as('finance'); $ok('Finance still reads A: by its category, Billing (1b), not by the widening', $S::access($pdo, $tk($A)) === 'full' && (string) $tk($A)['visibility_also'] === '');
     $r = $R::applyActions($pdo, $A, [['type' => 'set_field', 'field' => 'visibility', 'value' => 'staff', 'reason' => 'an agent', 'cite' => 'x']], 'Support agent', 'agent')[0];
     $r2 = $R::applyActions($pdo, $P, [['type' => 'set_field', 'field' => 'tier', 'value' => 3, 'reason' => 'an agent, no cite']], 'Support agent', 'agent')[0];
     $ok('an agent still sets a tier only with its cite (only a person on the page sets it with a reason)', !$r2['ok'], $r2);

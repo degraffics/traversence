@@ -1,0 +1,20 @@
+# #2543: support queue release 1b (who can see it on the page, the person's check, Billing → Finance)
+
+- Scope (from `handoffs/2525-build.md`, "Left for later"): the Details line and ✎ (plan item 7: narrow or widen, a reason, Undo on the thread line); the page form for a person's per-item Verify on a private ticket (22519 (4)); Billing → Finance with the CFO's conditions 1 and 3 (22517).
+- Design: `design/support-1b-mockup.html`, `design/support-1b/mockup-1280.png`, `mockup-390.png` (move 22819). Build shots of the real page (sample data): `design/support-1b/build-{pm,inside,cfo}-{1280,390}.png`, no sideways scroll at 390.
+- Zip: `releases/handover/support-visibility-1b-2543.zip`, built on live Sync 22:44 UTC (a3fcafc). Map `handoffs/2543-map.json` (map_check Go).
+- Tests: `tools/support-step5-tests/support-visibility-details-test.php` (the Done-when; runs `test_support_visibility_details.php`), 33/0; four planted faults each fail it (no mask in `line()`, no `logRead`, widening not greyed, no Billing reader). `test_support_visibility.php` 61/0 (three of 1a's checks changed with the default: Finance now reads Billing by category, and the Details line names it). page.php 36/0 and related.php equal to the live mirror's own run here.
+
+## What it does
+- `app/lib/SupportQueue.php`: `READ_DEFAULTS` adds Billing → Finance. `maskCards()` (Luhn, 13 to 19 digits, spaces or dashes) turns a card number into "[card ending 1234, masked]"; `open()` (subject, request), `save()` (subject) and `line()` (every thread line's body and evidence) store it masked. `logRead()` writes `support_reads` (who, department, when, zone) for every full read of a private Billing ticket; `readsShown()` is the Founder and the CFO (role or title "CFO" / "Chief Financial Officer"); `readsOf()`; `ensureReads()` (CREATE TABLE IF NOT EXISTS, safe twice). `seeLine()` names the category's own reader ("…, and Finance (reads Billing)").
+- `app/admin/support-ticket-visibility.php` (new): `tv_support_ticket_page_1b()` draws `tv_support_ticket_page()` and adds, for full readers only, the Details rows (Who can see it + ✎; Full reads for the CFO and the Founder), the ✎ form (widening greyed with `visibilityWhy()` for anyone but the PM and the Founder; the category's reader shown fixed), and "Check each Done-when item" before the tasks while a private ticket is in Verifying. It posts the existing acts: `set_field visibility` through `actions`, and `move verify_pass` (items) / `verify_fail` (reason). A full read is the page drawn in full; the API's acts return no ticket's words.
+- `website/admin/support-ticket.php` calls the 1b page. FAQ `0125` updated (the form is no longer "coming"; card masking; the read log).
+
+## Left for later
+- **Fold into `tv_support_ticket_page`.** It was claimed by #2531 r7 (until 01:47 UTC), so 1b is built beside it, at the page's own ids (`st-sum`'s table end, `st-tasks`). Once r7 is live and the claim is back: move the three parts into the page function, call it from `support-ticket.php` again and delete the wrapper. If r7 moves those ids, the 1b test fails (it checks the row sits in `st-sum`'s table and the check block before `st-tasks`).
+- The CFO's condition 2 (a refund or credit is only a request, Jason authorizes under 0178 note 2) is policy here, not code; the FAQ says so.
+- Task evidence (`support_tasks.evidence`) is written by agents and not masked; a later release can run it through `maskCards()` too.
+
+## What the system learned
+- **A function-level claim can block a small change to a big page function for hours.** Building beside it (a wrapper at the page's stable ids, tested to fail if they move) kept the release moving without touching the claim; the fold-in is a named follow-up, not a silent leftover.
+- **A default that changes who reads something changes the words that describe it.** 1a's line said "the people working on it" for Billing; once Finance reads Billing by category, the line must say so, or it doesn't tell the truth (R7).
