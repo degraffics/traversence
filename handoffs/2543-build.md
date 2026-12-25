@@ -1,7 +1,7 @@
 # #2543: support queue release 1b (who can see it on the page, the person's check, Billing → Finance)
 
 - Scope (from `handoffs/2525-build.md`, "Left for later"): the Details line and ✎ (plan item 7: narrow or widen, a reason, Undo on the thread line); the page form for a person's per-item Verify on a private ticket (22519 (4)); Billing → Finance with the CFO's conditions 1 and 3 (22517).
-- Design: `design/support-1b-mockup.html`, `design/support-1b/mockup-1280.png`, `mockup-390.png` (move 22819). Build shots of the real page (sample data): `design/support-1b/build-{pm,inside,cfo}-{1280,390}.png`, no sideways scroll at 390.
+- Design: `handoffs/2543-design/mockup.html`, `mockup-1280.png`, `mockup-390.png` (first committed under design/, move 22819) (move 22819). Build shots of the real page (sample data): `handoffs/2543-design/build-{pm,inside,cfo}-{1280,390}.png`, no sideways scroll at 390.
 - Zip: `releases/handover/support-visibility-1b-2543.zip`, built on live Sync 22:44 UTC (a3fcafc). Map `handoffs/2543-map.json` (map_check Go).
 - Tests: `tools/support-step5-tests/support-visibility-details-test.php` (the Done-when; runs `test_support_visibility_details.php`), 33/0; four planted faults each fail it (no mask in `line()`, no `logRead`, widening not greyed, no Billing reader). `test_support_visibility.php` 61/0 (three of 1a's checks changed with the default: Finance now reads Billing by category, and the Details line names it). page.php 36/0 and related.php equal to the live mirror's own run here.
 
