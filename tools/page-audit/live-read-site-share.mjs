@@ -12,10 +12,10 @@ export function hoursOf(v) {   // -> 1..720, or null for anything else ('' is th
   return n >= 1 && n <= 720 ? n : null;
 }
 
-// run in the signed-in page (fetch is the page's: its cookie is the test Executive's): -> { status, json } or { status, error }
+// run in the signed-in page from its source alone (live-read.mjs evals toString()): it names no module constant (Release & QA, move 22726); fetch is the page's: its cookie is the test Executive's): -> { status, json } or { status, error }
 export async function readSiteShare(hours, f = fetch) {
   let r;
-  try { r = await f(`${ENDPOINT}?hours=${hours}`, { method: 'GET', credentials: 'same-origin', headers: { Accept: 'application/json' } }); } catch (e) { return { status: 0, error: String(e) }; }
+  try { r = await f(`/api/site-share.php?hours=${hours}`, { method: 'GET', credentials: 'same-origin', headers: { Accept: 'application/json' } }); } catch (e) { return { status: 0, error: String(e) }; }
   const text = await r.text();
   try { return { status: r.status, json: JSON.parse(text) }; } catch { return { status: r.status, error: `not JSON (${text.slice(0, 80).replace(/\s+/g, ' ')})` }; }
 }

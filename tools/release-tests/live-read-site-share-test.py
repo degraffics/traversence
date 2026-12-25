@@ -57,6 +57,13 @@ class Read(unittest.TestCase):
         b = ''.join(l.split(' ', 2)[2] for l in loud if l.startswith('SITESHAREB64 '))
         self.assertEqual(json.loads(base64.b64decode(b))['tickets'], [{'id': 5}], 'the whole JSON, readable from the log')
 
+    def test_the_read_runs_from_its_source_alone_as_the_page_runs_it(self):
+        got = node("""import { readSiteShare } from './live-read-site-share.mjs';
+            const f = async (u) => ({ status: 200, text: async () => JSON.stringify({ ok: true, url: u }) });
+            const alone = (0, eval)('(' + readSiteShare.toString() + ')');   // as live-read.mjs's p.evaluate runs it: no module scope
+            console.log(JSON.stringify(await alone(3, f)));""")
+        self.assertEqual(got, {'status': 200, 'json': {'ok': True, 'url': '/api/site-share.php?hours=3'}})
+
     def test_a_refusal_or_a_page_that_is_not_json_fails_the_read(self):
         got = node("""import { readSiteShare, logLines } from './live-read-site-share.mjs';
             const html = async () => ({ status: 200, text: async () => '<html>sign in</html>' });

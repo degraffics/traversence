@@ -2,7 +2,7 @@
 
 **Release:** docs-repo tooling, one PR on branch `claude/2540-2541-preflight-site-share`. No site zip. Plan: `2540-plan.md` r1. Made by queue moves
 22691 and 22692, expedited (0184 §8). Gates: start (22702, 22703), ADR Go with conditions (22715, 22716; all met), design notpage (22709, 22710),
-Planning (the session manager), Build (Release & QA), Tier 4 (the CTO).
+Planning Go (the session manager), Build: #2540 Go (22725), #2541 No-go r1 (22726): the page ran `readSiteShare`'s source without its module's `ENDPOINT`, fixed in r2 with a test that runs the source alone; Tier 4 Go (the CTO) on r1, asked again on r2.
 
 ## What it does
 - **#2540:** `send.py --check-only` runs `main()` as release-send's send job does, through the guard, the named tests and the chain test. It stops
@@ -25,9 +25,11 @@ Planning (the session manager), Build (Release & QA), Tier 4 (the CTO).
 - Codes made at or after the claims (the zip check's own, delivery-log, team-ticket's fence) stay with `zipcheck.py`, which preflight's pass line names.
   It holds claims, so it doesn't run inside preflight.
 - The named tests run inside preflight, as the send job runs them, so a slow test makes preflight slow.
+- Release & QA's should-fixes: `--no-door` exits 0 (it prints that it isn't a pass); preflight runs the branch's send.py where the send job runs main's. stderr and stdout are now read together.
 - Not run against the live site: the site-share read needs a dispatch once merged.
 
 ## What the system learned
+- **A function sent into a page by `toString()` loses its module.** Test it the way the page runs it (eval of its source alone), not by import.
 - **Parity by construction beats parity by list.** Two callers of "the same checks" drift. One code path (`send.py --check-only`, `send_args()`)
   with an AST test of where it stops catches a new refusal added after the stop.
 - **A test the ticket's Done-when names is run by send.py itself.** A parity test that builds a clean zip for that ticket gets run inside its own

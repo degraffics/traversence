@@ -1056,7 +1056,7 @@ def send_check(stem, zb, ho, mirror, cwd=DOCS):
             return []
         with open(path, encoding='utf-8', errors='replace') as f:
             codes = sorted({r['code'] for r in refusal_reasons.read(f.read(refusal_reasons.READ_MAX))}) or ['unclassified']
-        said = (p.stderr or p.stdout or '').strip().splitlines()
+        said = ((p.stdout or '') + '\n' + (p.stderr or '')).strip().splitlines()   # both: a warning on one never hides the refusal (Release & QA, 22725)
         return ['send.py (%s): %s' % (', '.join(codes), ' '.join(said[-12:])[:1500] or 'exit %d' % p.returncode)]
     finally:
         shutil.rmtree(d, ignore_errors=True)
