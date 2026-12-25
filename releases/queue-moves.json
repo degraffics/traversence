@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "All eight looks at Create ticket are in (working notes, not recorded verdicts). UI/UX has no Must; the other roles' Musts and Shoulds are with the designer as one set. The main ones: say before sending that all staff will see the ticket; keep the person's view when the form opens and closes; no second ticket after a send with no answer; show a restricted ticket's maker only what they sent (move 22313). check.mjs has ten more paths for these, on this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22316,
-   "at": "2026-12-25T13:35:17Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2481,
    "record": {
@@ -4704,7 +4693,20 @@
    },
    "n": 22715,
    "at": "2026-12-25T19:57:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check #2541 (plan r1): already set: /api/site-share.php, Back-Office staff, read-only, ?hours=N (#2534, handoffs/2534-build.md); live-read's GET-only signed-in reads as the test Executive (live-read.mjs); the options registry check-tools.json live_read, kept equal to the workflow by test_gate_tooling's test_live_read_options_match_the_workflow (map_check.py's note names test_map_check.py: either way the registry must gain site-share). Partial overlap: handoffs/2534-build.md says the session manager's check-in reads site-share through live-read option verify; verify reads pages as rendered text, not JSON, so a dedicated site-share option is a fair gap fill. Conditions: (1) the build handoff states that 2534's 'option verify' route is replaced by read=site-share and tells the session manager (the check-in prompt is theirs to change, not the builder's). (2) The repo's Actions logs are public: the base64 copy bypasses GitHub's secret masking, so the JSON is printed to the log only when the existing print input is set (as the other reads do), the ::notice summary carries counts only, and the session deletes the run log once read; site-share.json stays the one-day artifact. (3) hours validated 1-720 in both the workflow and the mjs. Verdict: go with these conditions.",
+    "role": "adr-manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22716,
+   "at": "2026-12-25T19:57:24Z"
   }
  ],
- "last_n": 22715
+ "last_n": 22716
 }
