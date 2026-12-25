@@ -129,8 +129,9 @@ class ToldLater(Fixture):
         self.assertIn(self.recorded[0][2].strip()[:200], self.told(gh)[0]); self.assertEqual(len(self.recorded), 1, 'no second record')
         self.handover(note='The fix, built on Sync: 2026-12-25 15:00 UTC', session=gt.PM)   # another head's record is not this one's
         rs.main_moves = lambda cwd=None: self.as_moves()[:1]
-        before = len(self.told(gh)); rs.told_again(gh, 7, self.head, self.c)
-        self.assertEqual(len(self.told(gh)), before)
+        fresh = CommentingGH([], [])   # a PR with no comments yet, so the once-per-key check can't hide a wrong match (Release & QA r2)
+        rs.told_again(fresh, 7, self.head, self.c)
+        self.assertEqual(self.told(fresh), [])
 
     def test_an_already_recorded_door_refusal_is_told(self):
         saved = {k: getattr(rs, k) for k in ('looked_up', 'resolved')}

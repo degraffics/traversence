@@ -1,7 +1,7 @@
 # #2522: a refused handover is told on its PR and caught before the push (built, 2026-12-25)
 
 **Release:** docs-repo tooling, PR #2955 (branch `claude/2522-refusal-visible`). No site zip. Plan: `2522-plan.md` r1. Gates: start (move 22514),
-ADR Go with conditions (22527), Planning Go (22529), design notpage (22530), Build No-go r1 (Release & QA, 22546: the hook read HEAD, not the pushed ref; a refusal whose comment failed was never told), fixed in r2; Build r2, Tier 4 (CTO). A1 measured (22537).
+ADR Go with conditions (22527), Planning Go (22529), design notpage (22530), Build No-go r1 (Release & QA, 22546: the hook read HEAD, not the pushed ref; a refusal whose comment failed was never told), fixed in r2; Build Go r2 (Release & QA, 22556, at a7f561b; its should-fix, told_again's head match untested, tightened after in the test only), Tier 4 (CTO). A1 measured (22537).
 
 ## What it does
 - **On the PR:** each release-send refusal is posted on the handover PR as a comment, once per head and reason. It is posted from pick (the PR's files,
