@@ -171,6 +171,207 @@
      "app/lib/SupportQueue.php"
     ]
    }
+  },
+  {
+   "path": "app/lib/QuickBooksPay.php",
+   "functions": [
+    "payCall"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/service-defs.php",
+   "functions": [
+    "quickbooks"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Operations.php",
+   "functions": [
+    "KEYS"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "KEYS": [
+     "app/lib/EnvSettings.php",
+     "app/lib/service-defs.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Scheduler.php",
+   "functions": [
+    "AUTO",
+    "JOBS",
+    "NOT_ON_STAGING",
+    "OUTSIDE",
+    "QUIET"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "JOBS": [
+     "app/lib/ControlAlarms.php",
+     "app/lib/ControlMaintenance.php",
+     "app/lib/ControlRegister.php",
+     "app/lib/Dispatcher.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/OutsideServices.php",
+     "app/lib/Preflight.php",
+     "app/lib/SystemStart.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php",
+     "app/lib/TicketIntake.php",
+     "app/scripts/batch_tick.php",
+     "app/scripts/control_tick.php",
+     "app/scripts/dispatch_fast.php",
+     "app/scripts/dispatch_heavy.php",
+     "app/scripts/dispatch_routine.php",
+     "app/scripts/founder_mail_tick.php",
+     "app/scripts/queue_drain_tick.php",
+     "app/scripts/scheduler_call.php",
+     "app/scripts/team_audit_tick.php",
+     "app/scripts/team_tick.php",
+     "app/scripts/team_vet_tick.php",
+     "app/ui/admin-dashboard.php",
+     "website/api/health.php"
+    ],
+    "AUTO": [
+     "app/lib/ControlMaintenance.php",
+     "app/lib/Dispatcher.php",
+     "app/lib/Preflight.php",
+     "app/lib/SystemStart.php",
+     "app/scripts/audit_clock_tick.php",
+     "app/scripts/booking_remind.php",
+     "app/scripts/daily_report.php",
+     "app/scripts/data_cleanup_tick.php",
+     "app/scripts/domains_tick.php",
+     "app/scripts/earned_storage_tick.php",
+     "app/scripts/frontier_tick.php",
+     "app/scripts/got_it_tick.php",
+     "app/scripts/guest_tick.php",
+     "app/scripts/guide_finds_tick.php",
+     "app/scripts/guide_live_tick.php",
+     "app/scripts/heritage_tick.php",
+     "app/scripts/identity_recheck_tick.php",
+     "app/scripts/ladder_report.php",
+     "app/scripts/landmark_photos_tick.php",
+     "app/scripts/like_watch_tick.php",
+     "app/scripts/listing_messages_tick.php",
+     "app/scripts/listings_tick.php",
+     "app/scripts/mail_keep.php",
+     "app/scripts/mail_sync.php",
+     "app/scripts/market_tick.php",
+     "app/scripts/moments_tick.php",
+     "app/scripts/notice_digest.php",
+     "app/scripts/notify_release.php",
+     "app/scripts/page_read_tick.php",
+     "app/scripts/pay_wait_tick.php",
+     "app/scripts/preflight_tick.php",
+     "app/scripts/pulse_followup.php",
+     "app/scripts/qb_orders_tick.php",
+     "app/scripts/region_tick.php",
+     "app/scripts/releases_tick.php",
+     "app/scripts/services_tick.php",
+     "app/scripts/ses_setup_tick.php",
+     "app/scripts/staging_carry_tick.php",
+     "app/scripts/supabase_keepalive.php",
+     "app/scripts/support_tick.php",
+     "app/scripts/system_start_tick.php",
+     "app/scripts/takedowns_tick.php",
+     "app/scripts/vault_digest_tick.php",
+     "app/scripts/vectors_tick.php",
+     "app/scripts/work_orders_tick.php"
+    ],
+    "QUIET": [
+     "app/lib/ControlAlarms.php",
+     "app/lib/TeamRunner.php",
+     "app/scripts/team_audit_tick.php",
+     "app/ui/admin-dashboard.php",
+     "website/api/health.php"
+    ],
+    "NOT_ON_STAGING": [
+     "app/lib/TeamRunner.php",
+     "app/scripts/batch_tick.php",
+     "app/scripts/founder_mail_tick.php",
+     "app/scripts/queue_drain_tick.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Dispatcher.php",
+   "functions": [
+    "CLASS_OF"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "CLASS_OF": [
+     "app/lib/ControlAlarms.php",
+     "app/lib/Scheduler.php",
+     "app/lib/TaskCall.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "record"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "record": [
+     "app/lib/AdrCheck.php",
+     "app/lib/AlertEscalate.php",
+     "app/lib/BatchFeeder.php",
+     "app/lib/BatchRun.php",
+     "app/lib/BeforeAfter.php",
+     "app/lib/ChainTest.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DirectUpload.php",
+     "app/lib/DraftCheck.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/PmAsk.php",
+     "app/lib/PmCommand.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php"
+    ]
+   }
   }
  ],
  "lapsed": [
