@@ -4873,6 +4873,33 @@
    "run": "51850784204",
    "evidence": "Actions run 51850784204 started (call st-818-261225213003)",
    "session": "st-818-261225213003"
+  },
+  {
+   "n": 380,
+   "task": 818,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: 'ok migrations only not marked' but FAIL no migration still marked (and mirrored+migration) because the evaluated ReleaseWatch source runs require_once __DIR__.'/DocsRepo.php' (test line 14 strip list omits it). ReleaseWatch.php lines 384-392 already hold the fix (migrations skipped with continue, matched<1 stays pending), so the code is done; only the test file is wrong. Task 725 (rewrite the big ReleaseWatch.php) failed twice with no FILE/RELEASE block; machinery ticket TRV-20261225-00139 owns that build-job fault.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): Tier IV, no Decision Brief to Jason. ReleaseWatch::markDelivery already has the fix in main, so task 725 is withdrawn (it asked the builder to resend a 46 KB file and the job twice returned no release). The one remaining defect is in tools/release-gate-tests/test_markdelivery_migration.php: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14. One small build task returns that whole file as a FILE block; then verify re-runs the test with $SITE_APP. The build-job fault itself belongs to machinery ticket TRV-20261225-00139.",
+     "cite": "ReleaseWatch.php:384-392; test run 2026-12-25; thread task #725 no-go"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 725,
+     "reason": "The ReleaseWatch fix is already in main (lines 384-392); only the test file needs a change, covered by the small build task."
+    },
+    {
+     "type": "task_add",
+     "task": "Return the whole corrected tools/release-gate-tests/test_markdelivery_migration.php as one FILE block: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14 (so the stub DocsRepo is used); nothing else changes. Re-run it with $SITE_APP until all 5 checks print ok.",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "st-818-261225213003"
   }
  ]
 }
