@@ -1,0 +1,204 @@
+{
+ "ticket": 2445,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-founder-wait-2445",
+ "checked_against": "degraffics/traverse-3way-sync main 241eda1 (#852 live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:deriveAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:moves"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingOn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:passTurn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:rerun"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:advance"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:briefSent"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/FounderMail.php:once"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "founder_mail_sent",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportQueue.php:passTurn",
+  "app/lib/SupportQueue.php:questionOpen",
+  "app/lib/SupportQueue.php:working",
+  "app/lib/SupportRun.php:briefSent",
+  "app/lib/SupportRun.php:rerun",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/FounderMail.php:once"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:founderWait",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderWait",
+     "Question to Jason",
+     "briefSent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:675 briefSent (Tier V with its brief sent: reused)",
+     "app/lib/SupportRun.php:1893 question (writes 'Question to <owner>: …' as the task's next step: what this reads)",
+     "app/lib/SupportQueue.php:1536 questionOpen (reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/FounderMail.php:supportBrief",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "FounderMail::",
+     "function decision",
+     "founder.decision"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
+     "no caller in the support queue: 0184 §7's note of 2026-12-18 (the escalation notifies him) is not built there"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the status",
+   "expected": "Pending · Founder ruling",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the status",
+   "expected": "Pending · Founder ruling",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Its turn is over (Pending: Founder ruling",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Its turn is over (Pending: Founder ruling",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
