@@ -29,6 +29,22 @@
    "name": "app/lib/SupportQueue.php:onReleaseLive"
   },
   {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md"
+  },
+  {
    "kind": "table",
    "name": "support_tickets"
   },
@@ -71,7 +87,9 @@
   "app/lib/SupportRun.php:resolvers",
   "app/lib/SupportRun.php:watchdog",
   "app/lib/SupportRun.php:afterAnswered",
-  "app/lib/SupportRun.php:onTask"
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportQueue.php:supersededVerifyTasks",
+  "app/lib/SupportQueue.php:windowPriority"
  ],
  "new": [
   {
@@ -123,6 +141,28 @@
      "app/lib/SupportQueue.php:1143 escalate (+1)",
      "app/lib/SupportQueue.php:1148 time_exceeded (priority only since #2263 A2)",
      "tools/support-step5-tests/task_states.php:126 (the clock writes no tier change)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:wrongTierTasks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Answer the escalation",
+     "task_withdraw",
+     "superseded",
+     "Resolve task #"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1537 supersededVerifyTasks (the same way, for session verify tasks only)",
+     "app/lib/SupportRun.php:530 watchdog (makes the task; never ends one asked at another tier)"
     ]
    }
   }
@@ -238,6 +278,7 @@
   }
  ],
  "kinds": [
-  "content"
+  "content",
+  "data_fix"
  ]
 }
