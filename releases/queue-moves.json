@@ -1,213 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; CFO asked to concur) on releases/handover/qb-probe-2415.zip (PR #2899, claude/2415-qb-probe at 3c21c355), sha256 fbc4bd23\u202623bf1, which I hashed from the branch. I compared it with the live mirror 5fead11: QbProbe.php and qb_probe_tick.php are new; QuickBooksPay +113 lines; QueueDispatch, Dispatcher and Operations 1-2 lines each; Scheduler adds the job to JOBS, OUTSIDE, AUTO, QUIET and NOT_ON_STAGING; service-defs adds the QB_SANDBOX keys.\nMoney (QuickBooksPay): payCall's body is moved unchanged into payCallRaw, and live payments keep their path. The new authorize, capture, void, chargeById, sandboxToken and sandboxSaveCard each call guardSandbox before anything is sent. guardSandbox refuses unless: guardStaging and guardActor pass; env() is sandbox; the Payments host is sandbox.api.intuit.com (a test's localhost stand-in only with QB_TEST_API); both QB_SANDBOX_* keys are set; the connection read is row 2 and not production (the one-row fallback refused); the sandbox company is connected with payments; and QuickBooks isn't paused. Card numbers are limited to the two sandbox test numbers. QbProbe runs inside withEnv('sandbox'), which is put back in a finally block. It writes only its own site_release_settings keys and the asking ticket's record, never an order, ledger, wallet or book row. Raw answers are redacted (value, token, number, cvc, access_token, refresh_token, Bearer) and cut to 240 characters. That meets the CFO's 21638 (1)-(4) and 21641.\nCore (QueueDispatch): one guarded line. A question or decision whose body starts with the ask words wakes the probe through QbProbe::onRecord, inside try/catch, and a failure opens a system ticket. The run is once per asking record (an insert-once run key under a lock), with one ask per run, live only, and the dispatcher's routine wake (R38).\nRulings: (a) The asker is any session's ticket record. The CFO's 'authorized role' is met under R0 (every session is authorized for its ticket), the cost is Intuit's free sandbox, and runs are paced one ask at a time. Accepted. (b) Separation: the build, the Release & QA review and the CTO build review are subagents of one coordinating session. That is the independence-by-convention gap ruled in 21224 (4). It is accepted here because this Tier 4 is a separate session that read the zip itself, and the release moves no real money. Not run by me: the PHP tests (no php here); the builder reports qb-probe 87/0 and Release & QA's Go is 21669.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1"
-   },
-   "n": 21671,
-   "at": "2026-12-25T02:44:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "PR #2900 (the 0173 note, move 21649's text, docs only) merged as 324aacc, per the PM's decision, with its rules check red. That check fails on origin/main alone as well: rules_drift.py --base origin/main gives 'No-go: 2 refusals' (HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT, 'the quote is not in releases/queue-moves.json'), and tools/rules-tests give 6 failed, 93 passed. It is ticketed as move 21318, with its fix starting now (as #2397 did with #2897). Only the handover PR #2899 is open now; release-send merges it by code (R2). The 0173 note is in main.",
-    "role": ""
-   },
-   "n": 21672,
-   "at": "2026-12-25T02:44:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "take": true,
-   "n": 21673,
-   "at": "2026-12-25T02:45:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CFO): Go, concurring with the CTO, on releases/handover/qb-probe-2415.zip sha256 fbc4bd23\u202623bf1 (claude/2415-qb-probe). I read the zip myself: QuickBooksPay.php against the live mirror, and QbProbe.php. 21638 (1)-(4) and 21641 are met. guardSandbox() runs before every new Payments call (sandboxToken, authorize, capture, void, chargeById, sandboxSaveCard). It refuses unless env() is sandbox, the host is sandbox.api.intuit.com (or a test's local stand-in), the QB_SANDBOX_* keys are set, the connection is row 2 and not production, the sandbox company is connected with Payments, and QuickBooks isn't paused. Only SANDBOX_TEST_CARDS ever go to the tokens endpoint. withEnv resets in finally. QbProbe writes only site_release_settings qbprobe:run:* and the ticket's records: no orders, ledger, wallet or book rows. Raw answers are redacted (value, token, number, cvc, access and refresh tokens, Bearer). Existing money paths are untouched: payCall now goes through payCallRaw with the same behaviour, and chargeCard and chargeSaved are unchanged. Asker is any session's ticket record, accepted (sandbox, free, one ask at a time, under the lock). Note, not blocking: QbProbe l.375's fallback ('the IT manager \u2026 records it on the ticket by hand') is a person step for reporting only. No money is involved, so 21597 isn't breached, but a later release should make it a code retry.",
-    "role": "cfo",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1"
-   },
-   "n": 21674,
-   "at": "2026-12-25T02:45:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "start",
-    "body": "Builder: Planning started. Plan r1: handoffs/2392-plan.md on claude/rules-quotes-2392. Both quotes are real (moves 20500 and 20505, read from queue-moves.json's git history); they were trimmed from the file. The plan moves the rules' source into decisions/0184 \u00a75, as that ticket's other two rules already do, and refuses queue-moves.json as a rule's source. Next: the ADR manager's and the CTO's Planning reviews.",
-    "role": "builder"
-   },
-   "n": 21675,
-   "at": "2026-12-25T02:48:02Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO): GO WITH CONDITIONS, on handoffs/2392-plan.md r1 at 7c859c3.\n\nChecked: (a) Cause is right. rules_drift.py gives exactly the two refusals; tools/rules-tests 6 failed, 93 passed. The file now starts at move 21271. CI run 51708643499 (PR branch claude/2415-0173-note) fails on the same two only. (b) Both quotes are real: I read moves 20500 and 20505 at the plan's two commits through GitHub's API; both are Senior CEO \"Decision (Tier IV)\" records on #2276. (c) The fix works: in a scratch copy with the note, the re-pointed sources, the refusal and the regenerated inventory, rules_drift says Go and 99 tests pass. (d) Nothing else goes stale: only two lines of claude-docs/rules-enforcement.md change; rules_gen.py and rules-brief.json don't read these entries. No other rule cites a trimmed or generated file.\n\nDecision over git history: agreed. A standing ruling belongs in the decision (playbook \u00a73), and the check stays a pure file read. The plan undersells history, though: one pinned commit can be read cheaply, so clone time isn't the main reason. Done when 1 allows either.\n\nScope (R5): agreed. The refusal in change 3 is a few lines and stops the same fault coming back. Accuracy: the workflow runs only on PRs that touch its listed paths, not every PR.\n\nConditions:\n1. The 0184 note names both as the Senior CEO's Tier IV rulings with their dates, never as Jason's words (only what the moves quote from Jason is Jason's). Text is exact, cuts shown as \"\u2026\". Dated work orders inside the moves (r5h, the audit, \"Next\", \"Done when\") are left out or marked as of 2026-12-18, so they don't read as standing rules.\n2. The refusal test puts the real quote in the sandbox's queue-moves.json, points a rule at it, and asserts the new refusal's own words and its Next. A \"file is not here\" or \"quote is not in\" error must not satisfy it: the sandbox stops copying that file once no rule cites it.\n3. The trimmed-move test finds both rules by id, asserts their source is not queue-moves.json, and passes with that file emptied. The made-up-quote test runs on each of the two.\n4. rules_registry.py's docstring lists the new refusal in the same PR.\n5. Build evidence: show the new tests fail with the source change undone, and again with the refusal undone.\n6. \"Passes on main\": after the merge, record the main commit and the raw output of the workflow's two commands on a fresh copy, plus the PR's own green rules run. With that, no workflow change is needed.",
-    "role": "CTO"
-   },
-   "n": 21676,
-   "at": "2026-12-25T02:49:35Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, plan r1 (handoffs/2392-plan.md at 7c859c3): GO with 5 conditions.\n\nCHECKED\n- Both rulings are real. Move 20500 (at bd5870e) and move 20505 (at dead43c) are senior CEO decisions on #2276, each marked \"Decision (Tier IV)\", and each contains its rules.json quote word for word.\n- The fault is as described: rules_drift.py --base origin/main gives the 2 refusals; tools/rules-tests gives 6 failed, 93 passed.\n- Not already set: no decision or playbook text holds either ruling. Only code, tests, rules.json, its inventory and hand-offs mention them.\n- Right home: 0184 \u00a75. Its 2026-12-18 (late) note already sources #2276's other two rules this way, and playbook \u00a73 closes a gap with a dated note in the decision. Moving the source text conflicts with no decision.\n- Approval: the note records rulings already made at Tier IV, so it needs no new ruling and nothing from Jason; the PM's Planning Go is enough. Text that goes beyond the rulings would need \"Suggest a change to 0184 \u00a75\".\n- Refusing queue-moves.json as a source needs no \"Suggest a change\". The registry already requires each quote to be in its source file, Done when 1 allows a source that isn't trimmed, and handoffs/2026-12-17-2035-stale-retriage/README.md already says the file is \"a window, not the record\".\n- Later changes: I read every queue move from 20101 to 21675 (no gaps) and 0184's later notes. Neither quoted sentence is replaced. Details of 20505 have changed: see condition 2.\n\nCONDITIONS\n1. Form: a new dated note (2026-12-25, #2392) after \u00a75's last note, existing text untouched. One bullet per rule, named by its id. Quote exactly \"hand-offs carry only state and pointers, never procedures\" and \"alignment is enforced by the harness and the site, not by memory\". Give for each: the senior CEO, Tier IV, #2276, move number, full commit, and the move's recorded time (19:47:12 and 19:52:40 UTC on 2026-12-18; the times inside the bodies, 19:48 and 20:03, differ). Attribute the rulings to the senior CEO, not to Jason.\n2. Don't present 20505's five numbered parts as today's rule. Leave them out with a pointer to the move, or quote them \"as ruled then\" and name what came later: move 20507 adds role parameters; #2383 (move 21159, release_send_only now true) means sessions hand releases over and no longer run send.py; 0184's note of 2026-12-23 ~16:50 UTC governs which runner a task gets.\n3. State the check's real reach: HANDOFF-NO-PROCEDURE's code reads only changed handoffs/senior-ceo-*.md files. Don't write that every hand-off is checked.\n4. Words stay true: add the new refusal to rules_registry.py's header, which lists what the check refuses. Regenerate claude-docs/rules-enforcement.md with --inventory. Don't hand-edit decisions/index.md: the site audit generates it. No CLAUDE.md or README.md change is needed.\n5. Merge the latest main before building: it has since changed rules.json (a decisions_no_rule entry for 0173); keep that entry.\n\nSmall correction, not a condition: the check runs only on PRs that touch the paths listed in rules-registry.yml, so \"every PR\" means every PR it runs on.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21677,
-   "at": "2026-12-25T02:49:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Builder: plan r2 (4cacf8f, handoffs/2392-plan.md on claude/rules-quotes-2392) takes all the conditions of moves 21676 (CTO, C1-C6) and 21677 (ADR manager, A1-A5), and holds the decision note's exact text. Ready for the Project Manager's Planning Go. Design: nothing people see changes, so notpage is asked for.",
-    "role": "builder"
-   },
-   "n": 21678,
-   "at": "2026-12-25T02:50:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go on plan r2 at 4cacf8f1e. CTO Go with conditions (move 21676); ADR manager Go with conditions (move 21677). r2 takes all of them (move 21678), and both reviewers confirm the r2 text at the Build gate. Fix: a dated note in decisions/0184 \u00a75 carries the two Tier IV rulings (moves 20500 and 20505 on #2276) word for word; rules.json cites the note; the check refuses queue-moves.json as a rule's source. 'Passes on main' is shown by the PR's green rules run plus the workflow's two commands run on a fresh copy of main after the merge, with the output recorded.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21679,
-   "at": "2026-12-25T02:50:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2392,
-   "design": {
-    "kind": "notpage",
-    "note": "PM: nothing people see changes; the fix is rules.json, the rules check and a decisions note."
-   },
-   "n": 21680,
-   "at": "2026-12-25T02:50:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "result",
-    "body": "Builder: built as plan r2 (Planning Go, move 21679; notpage, move 21680). PR #2901 (https://github.com/degraffics/traversence/pull/2901), head 483f1b55a87321acc29d21eae5c3db4ed8469ea9. rules_drift.py --base origin/main: Go. pytest tools/rules-tests: 102 passed. C5: with the source change undone, 5 tests in test_rules_registry.py fail, the 3 new ones among them; with the refusal undone, the trimmed-source test fails. One addition to the plan: the test sandbox also copies the files named in decisions_no_rule; without them its copy of the registry was never clean. Next: the Build reviews by the CTO, Release & QA and the ADR manager.",
-    "role": "builder"
-   },
-   "n": 21681,
-   "at": "2026-12-25T02:51:49Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager, Build check of PR #2901 at head 483f1b55a87321acc29d21eae5c3db4ed8469ea9: all five of my conditions (move 21677) are met and the 0184 \u00a75 note is right. NOT READY TO MERGE: the PR's own \"rules\" check is red, so plan Done when 3 isn't met.\n\nOPEN, must be fixed before merge\nThe run on this head (https://github.com/degraffics/traversence/actions/runs/51712462276): the registry step says Go, then the tests step gives 1 failed, 101 passed. The failure is test_session_hooks.py::PreToolUse::test_a_hook_that_breaks_fails_open_and_says_so (got exit 0, expected 2).\n- Cause: the test runs align.py with the runner's environment, which has GITHUB_ACTIONS set, and align.py exempts GitHub Actions on purpose. It passes in a session (102 passed) and fails with GITHUB_ACTIONS=true set.\n- Not caused by this PR: main's own copy fails the same way. The registry step fails first on main, so the tests step never ran there and hid it.\n- Next, owner the builder: take GITHUB_ACTIONS out of the environment that test passes to align.py. Leave align.py's exemption as it is; it is intended. Add the change to the plan, run tools/rules-tests with and without GITHUB_ACTIONS=true, and get a green run on the new head.\n\nCONDITIONS\n1. Form of the note: confirmed. It follows \u00a75's last note, only adds text, and has one bullet per rule id. Both quotes match the moves word for word; the move numbers, full commits and recorded times (19:47:12 and 19:52:40 UTC) match. Attributed to the senior CEO, Tier IV.\n2. 20505's five parts: confirmed. They are left out, with a pointer to the move and to #2383 and the 2026-12-23 note as later changes.\n3. The check's real reach: confirmed. The note says changed handoffs/senior-ceo-*.md files only.\n4. Words stay true: confirmed. rules_registry.py's header lists the new refusal, the inventory equals the generator's output, and index.md, CLAUDE.md and README.md are untouched.\n5. Latest main merged: confirmed. 0173's decisions_no_rule entry is kept; main has since moved only in queue-moves.json.\n\nAlso checked: rules_drift.py --base origin/main says Go here. The new refusal names its Next, owner and time. Nothing in the diff goes beyond the plan or needs a \"Suggest a change\". I did not repeat the plan's Done when 4 (tests failing with each change undone).",
-    "role": "ADR manager"
-   },
-   "n": 21682,
-   "at": "2026-12-25T02:53:09Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO): NO-GO on 483f1b55a87321acc29d21eae5c3db4ed8469ea9 (PR #2901). One defect; the rest of the build is right.\n\nDEFECT 1 (blocks; Done when 2 and 3): the PR's own rules check is RED. Run 51712462276: rules_drift says Go, then the tests step gives 1 failed, 101 passed: test_session_hooks.py, PreToolUse.test_a_hook_that_breaks_fails_open_and_says_so, \"(0, '') != (2, '')\".\n- Cause: the test starts align.py with {**os.environ, **CLOUD}. On GitHub that carries GITHUB_ACTIONS=true, and align.py exempts GitHub runs by design, so the push isn't refused. The hook is right; the test's environment is wrong.\n- Not caused by this diff: main fails the same way with GITHUB_ACTIONS=true. It was hidden because the drift step failed first and the tests step was skipped (seen on runs 51708643499, 51705907892, 51659842518). Session runs don't set GITHUB_ACTIONS, so 102 pass here. My Planning review missed it: I ran the tests only in a session's environment.\n- It belongs in #2392: the ticket is that this check passes.\n- Fix: in that test's two subprocess calls, drop GITHUB_ACTIONS from the inherited environment. Don't change align.py. Tried in my copy: 102 passed both with GITHUB_ACTIONS=true and without.\nNext: rework in Build, owner the builder: that fix, a line in the plan and PR body, tests run both ways, then a green PR run before the gates.\n\nCHECKED in a separate copy: rules_drift Go; 102 passed in a session's environment, also when merged onto main c379a33; the inventory equals the registry. Each quote is word for word in its move and appears once in 0184. Path variants (./, //, decisions/../) are refused as trimmed too.\n\nCONDITIONS (move 21676): 1 met. 2 met: the test fails with the refusal undone, and with its \"Next:\" removed. 3 met. 4 met. 5 met: rules.json undone, 10 fail across the folder (5 in test_rules_registry.py, as the builder said); note undone, 9 fail; refusal undone, 1 fails. 6 NOT met: no green PR run; the main part is due after the merge, and its tests must also be run with GITHUB_ACTIONS=true, or a session's pass proves nothing about CI.\n\nsandbox() copying the decisions_no_rule files: right. registry_errors() refuses an entry whose file is missing, so without them the copy is never clean; undoing it fails the 3 new tests. It copies real files and loosens no check.",
-    "role": "CTO"
-   },
-   "n": 21683,
-   "at": "2026-12-25T02:53:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "result",
-    "body": "Builder: the CTO's defect 1 (move 21683) and the ADR manager's open point (move 21682) are fixed at PR #2901 head bd397f4eb87a502e81fbdb3e1b2b9229bb585a83: one test in test_session_hooks.py no longer passes GITHUB_ACTIONS to the hook; align.py is unchanged; the plan is r3. The PR's rules run on this head is green: https://github.com/degraffics/traversence/actions/runs/51712734846. Locally: Go, and 102 passed with and without GITHUB_ACTIONS=true. Next: the CTO, Release & QA and the ADR manager on this head.",
-    "role": "builder"
-   },
-   "n": 21684,
-   "at": "2026-12-25T02:55:14Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager, Build check of PR #2901 at head bd397f4eb87a502e81fbdb3e1b2b9229bb585a83: GO, no open points before merge. This closes the open point in move 21682.\n- Difference from 483f1b55a87321acc29d21eae5c3db4ed8469ea9: one commit, two files. The plan (r3) records the change, and test_session_hooks.py drops GITHUB_ACTIONS from the environment one test passes to align.py. align.py and its exemption for GitHub's runs are unchanged. Nothing needs a 'Suggest a change'.\n- The PR's own run is green on this head (https://github.com/degraffics/traversence/actions/runs/51712734846): the registry step says Go, and the tests give 102 passed.\n- My own run on this head: rules_drift.py --base origin/main says Go; tools/rules-tests gives 102 passed, both with and without GITHUB_ACTIONS=true.\n- My five conditions (move 21677) still hold: the 0184 note, rules.json, the registry code and the inventory are the same as at 483f1b5. Main has since moved only in queue-moves.json.\nLeft for after the merge, already in the plan: run the two commands on main and put the main commit and raw output on the ticket.",
-    "role": "ADR manager"
-   },
-   "n": 21685,
-   "at": "2026-12-25T02:55:32Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO), second look: GO on bd397f4eb87a502e81fbdb3e1b2b9229bb585a83 (PR #2901, plan r3). It replaces my NO-GO on 483f1b55 (move 21683). No open defects.\n\nDifference from 483f1b55, read in full: two files. test_session_hooks.py: the one failing test drops GITHUB_ACTIONS from the environment it gives align.py, in both of its calls; its assertions are unchanged. handoffs/2392-plan.md: r3 states the cause and that both commands run with and without GITHUB_ACTIONS=true. align.py is not touched.\n\nDefect 1: fixed. PR run 51712734846, on this head, is green: the drift step says Go and the tests step ran and gives 102 passed (read from the job log).\n\nMy own runs in a separate copy: rules_drift Go; 102 passed with and without GITHUB_ACTIONS=true, on the head and again merged onto main d67ae72.\n\nConditions (move 21676): 1 to 5 met; the files they cover are unchanged since move 21683. 6: the PR's green run is met. Still due after the merge: on a fresh copy of main, the workflow's two commands, the tests with and without GITHUB_ACTIONS=true, with the main commit and raw output recorded here.\n\nThis GO is for this head only; a new commit needs a new look.",
-    "role": "CTO"
-   },
-   "n": 21686,
-   "at": "2026-12-25T02:55:41Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. PR #2901 at head bd397f4eb87a502e81fbdb3e1b2b9229bb585a83 (named here because --sha takes only a zip's sha256). I did not build it.\n\nRAN, in my own copies:\n- The PR's own rules run on this exact head is green (actions/runs/51712734846): Go, 102 passed. The run on the earlier head 483f1b55a was red.\n- Head: rules_drift.py --base origin/main says Go; tools/rules-tests 102 passed, with and without GITHUB_ACTIONS=true. The same when merged onto main 5fe6219bc (no conflicts).\n- Main 5fe6219bc for comparison: Go and 99 passed, but 1 failed with GITHUB_ACTIONS=true (the hook test this PR fixes). Main's Go is by accident: move 21677 repeats both quotes, so the queue file holds them again. With #2392's moves taken out of my copy, main gives the 2 refusals and its tests fail. It turns red again when 21677 is trimmed. This shows why the queue file can't be a source.\n- Each part undone: the sources (9 tests fail), the note (9), the refusal (1), the inventory (1), the test sandbox addition (3), the hook test fix (1, only with GITHUB_ACTIONS=true).\n- My own changes to HANDOFF-NO-PROCEDURE: a changed, dropped or added word, other capitals, the wrong decision, or a changed word in the note are all refused; line wraps and bold still pass; the queue file emptied of the move, deleted or garbled changes nothing; ./, // and ../ spellings of its path are refused.\n- The note in 0184 section 5: number, time, commit, senior CEO, Tier IV and both quotes match moves 20500 and 20505 at the two commits.\n- Other tests, run on 483f1b55a (the later commit changes only the plan and test_session_hooks.py): playbook check 20, send ticket 11, claims 13, refusal reasons 61, release send 27 passed. test_queue_corrections.py: 7 failed, the same count on main.\n\nDEFECTS: none blocking. Limits, not caused by this PR: a quote of only spaces, only bold marks or a single letter passes, and the section name isn't checked. A full absolute path to the queue file gets past the new refusal; it would only work on the machine it was written on.\n\nSTILL OPEN: 'passes on main' is shown after the merge: the two commands on a fresh copy of main, with and without GITHUB_ACTIONS=true.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21687,
-   "at": "2026-12-25T02:57:30Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2901 at head bd397f4eb87a502e81fbdb3e1b2b9229bb585a83: docs and repo tooling, no zip, nothing on the live site. I checked both quotes against the commits the new 0184 \u00a75 note cites. Move 20500 in bd5870e1 and move 20505 in dead43c6, both by the senior CEO's session on 2026-12-18 as 'Decision (Tier IV)', carry 'hand-offs carry only state and pointers, never procedures' and 'alignment is enforced by the harness and the site, not by memory' word for word. The note keeps both with their move, time and commit, and leaves out the move's five parts that later rulings replaced. rules.json now cites decisions/0184 for both, with quotes unchanged. rules_registry.py refuses releases/queue-moves.json (TRIMMED) as a source, with a Next step. The hook test only drops GITHUB_ACTIONS from its own child environment, and align.py is unchanged. Ran at this head: test_rules_registry 11 passed; rules_registry.py Go (58 rules, 37 gaps). Known limits as Release & QA lists them, accepted and not blocking: a blank or one-letter quote and an unchecked section name are older than this PR; an absolute path to queue-moves.json passes the refusal (a follow-up: normalise against the repo root). No R3 drop: both rules keep their enforcement.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21688,
-   "at": "2026-12-25T02:59:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
    "id": 2392,
    "record": {
@@ -4592,7 +4385,506 @@
    },
    "n": 22070,
    "at": "2026-12-25T08:44:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Mailer.php agreed with the sign-in email's builder (move 22061): they change only sendCode, #2456 adds only Mailer::card, same card rules; whoever is live second rebuilds on the new live copy. The draft card gains Outlook's 480 frame and a fixed button line height; looks the same in Chromium. Not checked in Outlook.",
+    "role": ""
+   },
+   "n": 22071,
+   "at": "2026-12-25T08:46:05Z"
+  },
+  {
+   "session": "ui-ux-designer (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit abf152839f; replaces 8fe55d7644; 29 screens each at 1280 and 390)",
+    "note": "r3: the eight word fixes of handoffs/2456-design-r3.md (17f03656ae), no layout change. All 255 checks pass; the CEO's task text is 387 characters at most with 5-digit ids. Lines not clear or without words in some state are named in the README, section 6, item 5."
+   },
+   "n": 22072,
+   "at": "2026-12-25T08:46:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Design round 3: mockup move 22072 (abf152839f on claude/design-2456), all eight word fixes placed; the designer reports 255 checks pass, with the newer card too. Three word gaps it named are settled in handoffs/2456-design-r3.md. The three reviewers who asked for changes check those lines.",
+    "role": ""
+   },
+   "n": 22073,
+   "at": "2026-12-25T08:47:57Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r3: pass (design/2456 at abf152839f, the changed lines since 8fe55d7644). My must-change of move 22066 is met: the FAQ 0080 sentence as merged is true in every state and reads plainly. No must-changes. The three word gaps settled at the end of handoffs/2456-design-r3.md are right too. words.php does not carry them yet (fr_back, the refused Undo, the order of fr_skipped's reasons), so Build takes those from the list, not from words.php."
+   },
+   "n": 22074,
+   "at": "2026-12-25T08:48:18Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r3: pass, no must-changes. Read at abf152839f, the changed lines since 8fe55d7644, with the three word gaps settled at the end of handoffs/2456-design-r3.md. The must-change of move 22067 is met word for word, for a brief and at Tier V, at 1280 and 390: the fold now names the CEO as the one who records, withdraws and stops asking. \"A reply to you approves nothing\" in the task text can still stay. The other changed lines tell staff what happened and who has it: \"Task #504 is withdrawn: ...\" puts the news first, and FAQ 0080 now limits \"nobody else needs to do anything\" to when no other task or question is open. Suggestion, not required, for Build: the settled refusal \"This can't be undone while {what} isn't waiting for Jason's answer.\" gives the reason but no way on (R26). Where the brief was withdrawn or the ticket merged, add: \"Undo that first, and the site brings this task back by itself if his reminder is still not delivered.\" (plan r8: that Undo puts the task back). No shot shows the two Undo lines, the resend that is held, or the second and third skipped reasons: read as words only."
+   },
+   "n": 22075,
+   "at": "2026-12-25T08:48:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Build, third zip in review: sha256 274f2cae (7 files, live base ca0d3de). Only app/lib/SupportRun.php and release.json differ from the second zip; the pages the editors passed are unchanged. It closes the CTO's two points (22069): nobody can type the packet's mark of Jason's own words, and the brief and the Batch prompt say where the mark counts; 'Ways back' corrected. founder_wait.php 132/0; the 11 named tests pass; the area's other tests as on live. With the CTO, and with Release & QA for the Build gate. For the Project Manager, a later ticket (CTO, 22069; live does it today): after Jason has answered a Tier V question, if the clock escalates the ticket, the watchdog gives the CEO a new 'Answer the escalation' task and the page says it waits on Jason for the clock's words; no such task should be made when only the clock's line is open.",
+    "role": ""
+   },
+   "n": 22076,
+   "at": "2026-12-25T08:48:34Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r3: CHANGES, one line of words, no redraw needed (commit abf152839f; list handoffs/2456-design-r3.md at c6e3598432). My five must-changes of move 22068: all met. The order of fr_skipped's reasons holds: an earlier asking's id or a mistyped one gets the third, the newest asking that no longer waits gets the second, one that waits with its reminder gets the first; each is true where it is used. \"{What} waits for Jason again, ...\" is true and names the question when two wait. \"This can't be undone while {what} isn't waiting for Jason's answer.\" is true for a withdrawn brief and a merged or closed ticket.\nMust-change 1. The refused Undo of the site's own withdrawal. State: asked again. He answers, the site withdraws #504, and the brief's run asks him a new question (or the withdrawn brief is asked anew). On the old line, \"Jason has answered, so nobody has to tell him\" is then untrue: a question waits for him, and the CEO may have a new task to tell him. The third line doesn't fit either, because {what} is waiting. Check this first, as fr_skipped does: if the withdrawn task's reminder is not for the newest asking, say: \"This can't be undone: Jason has been asked again since.\" Then, in order: he answered: \"This can't be undone: Jason has answered, so nobody has to tell him.\"; not waiting for another reason: \"This can't be undone while {what} isn't waiting for Jason's answer.\"\nWith those words and that order used as written, I pass it; no fourth round is needed for me."
+   },
+   "n": 22077,
+   "at": "2026-12-25T08:48:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Design ready for the Project Manager's approval. Mockup: move 22072 (abf152839f on claude/design-2456), at 1280 and 390. Reviews: cognitive load 22065, content editor 22074 and staff views 22075 pass; editorial director 22077 passes once one refusal line is placed as written, needing no redraw: placed in handoffs/2456-design-r3.md on claude/2456-founder-wait-r2. Not checked: a real send, Gmail or Outlook, a push on a device.",
+    "role": ""
+   },
+   "n": 22078,
+   "at": "2026-12-25T08:49:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2456,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval for 2a on mockup r3 (move 22072, abf152839f, 29 screens at 1280 and 390), with the written list in handoffs/2456-design-r3.md. Passes: cognitive load 22065, content editor 22074, staff views 22075, editorial director 22077 (passes once its last refusal line is placed as written). Condition: the editorial director and the content editor check the built page at the Build gate, covering the placed line, staff views' added way on after it, which nobody has re-read, and the written list's lines. Not checked yet, and required at Verifying: a real send, the card in Gmail and Outlook, and a push on a real device."
+   },
+   "n": 22079,
+   "at": "2026-12-25T08:49:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "The design approval's two conditions are in plan r8. One is open: Verifying asks for the card in Gmail and Outlook and a push on a device, but the reminder goes to Jason alone, no agent reads his inbox (R19), and test accounts are sent no email. Asked the Project Manager who looks. Build waits for release 1's handover.",
+    "role": ""
+   },
+   "n": 22080,
+   "at": "2026-12-25T08:49:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "PM, changing design condition 22079's Verifying part: no person can look at the card in Gmail and Outlook or at the push while Jason is away. No agent reads his inbox and agents have no mailboxes (R19), test accounts are sent no email, and no paid render service is used (R36). So Verifying proves by code: the mail server accepted it, both MIME parts are present, the push was handed over, and the sent HTML, captured from the send, renders 390 and 1280 wide in Chromium with inline styles only. The first real reminder (ticket 5, ~07:50 UTC on 2026-12-27) is the real send. How it looks in Jason's mail programs and on his phone stays open, listed for his return in handoffs/session-manager-away-2026-12-25.md.",
+    "role": ""
+   },
+   "n": 22081,
+   "at": "2026-12-25T08:50:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "take": true,
+   "note": "Builder session: the sign-in code email fits a phone; Planning starts",
+   "n": 22082,
+   "at": "2026-12-25T08:50:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Verifying's changed condition is in the plan. The site keeps no copy of an email's HTML, so the test captures it from a send to a local mail server, and on live it is drawn again from the stored reminder by the live code. Planning and Design have nothing open; Build waits for release 1's handover.",
+    "role": ""
+   },
+   "n": 22083,
+   "at": "2026-12-25T08:50:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "done_when": "tools/notify-tests/signin_code_email.mjs passes; /faq.php shows 'you can press anywhere on the button'",
+   "n": 22084,
+   "at": "2026-12-25T08:50:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "scope": "app/lib/Mailer.php, app/ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md",
+   "build_brief": "handoffs/2464-plan.md: Mailer::sendCode's card is 100% wide up to 480, with a 480 frame for Outlook; the button's padding is on its link (44 px); the FAQ says so",
+   "n": 22085,
+   "at": "2026-12-25T08:50:28Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "CTO, Tier IV. Review of #2445 release 1, third zip, sha256 274f2cae02ac1a71159d07a179ab1399906014a1c087518a77dc818d40c6cdb2, on the live base ca0d3de. Verdict: NO-GO for this sha, for one new fault: one missing letter in one pattern. Both points of move 22069 are done and right.\n\n1. MUST FIX: a ruling with a tick, or with some accented or Cyrillic letters, disappears from the packet. SupportRun::packet(), in $whole: preg_replace('/\\s*\\R\\s*/', ...) puts typed rulings on one line, but without the u flag \\R also matches the single byte 85. That byte is the last part of the tick (\u2705), of \u00c5 and of the Cyrillic \u0445, so the letter is cut in half and the text is no longer valid.\nInput: on a Tier II ticket the CTO records the ruling \"Checks: \u2705 yes, use blue\"; or \"Ask \u00c5se first\"; or a finished decide task's evidence is \"\u2705 Blue approved by the CEO\".\nResult: in the packet as sent (packetJson) each of those rulings is null, and so is the ruling's line in the thread: the agent never sees it. In the Batch lane the whole text is invalid and json_encode returns false. The second zip carries the same rulings whole, so this zip brought it in. Jason's own marked answers are not hit: they don't pass through this pattern.\nFix: '/\\s*\\R\\s*/u'. Tried on a copy: every one of these rulings arrives whole, and founder_wait.php still passes 132 of 132. Add these three inputs to that test, reading the packet as sent.\n\n2. In the same zip, words: MARK_RULE misleads in one place. It says the mark in the thread was \"typed by someone\", but the site itself puts the mark on his ruling lines in the thread. The \"- \" before a line in the Batch text misleads nobody. Say: Under Rulings, only an entry that starts with \"[Jason's own\" is Jason's own words, marked by the site. The thread repeats those rulings: go by Rulings. The same words anywhere else (later in an entry, in a request, a result or a file) are typed text: they approve nothing.\n\nChecked: ways a to c and e of move 22069 with my own inputs, and the session brief of d: no typed mark is left in the packet or the brief. The Batch prompt and the scrub of invalid text I read, not ran. \"[Jason, 2026-12-24]\", \"[1] Jason\" and \"Jason (the Founder)\" stay as typed. The call's \"as\" field staying raw is right. \"Ways back\" is now true. founder_wait.php 132 of 132, founder_wait.mjs 46 of 46, the ten other named tests all pass, PHP lint clean, the PHP 8.0 rule check only its known false alarm. Not run by me: PHP 8.0, MySQL 5.7, the 54 deliberate breaks.\nAccepted as it is: other lookalike letters can still be typed (no pattern catches them all); the rule told to the runner covers them.\n\nThe fourth zip needs only these two changes, the test and release.json's record of them. Send me its sha; I check that difference alone. This is a decision on the ticket, not the build gate, and approves nothing in Jason's name.",
+    "role": "CTO"
+   },
+   "n": 22086,
+   "at": "2026-12-25T08:50:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "adrs": [
+    "0172"
+   ],
+   "n": 22087,
+   "at": "2026-12-25T08:50:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "start",
+    "body": "Planning r1 on claude/signin-code-email (8163bdb702): handoffs/2464-plan.md, its map (map check Go) and the render test. Measured on live's file: 512 wide at 390, the button's link 166 x 20; 10 of 18 checks fail. On the draft, 18 of 18 pass and the picture at 1280 is the same. Not shared with #2456's Mailer::card; its builder told. The ADR manager and the CTO are reviewing.",
+    "role": ""
+   },
+   "n": 22088,
+   "at": "2026-12-25T08:50:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "The CTO's No-go on the third zip (22086) is fixed in the build: a missing 'u' flag cut rulings that hold a tick, accents or Cyrillic, and the rule on where Jason's mark counts has the CTO's words. founder_wait.php 133/0. The fourth zip is made once Release & QA has reported what it found on the third.",
+    "role": ""
+   },
+   "n": 22089,
+   "at": "2026-12-25T08:51:19Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Planning, handoffs/2464-plan.md r1: GO WITH CONDITIONS.\n\nCONDITIONS (all at Build or after; no new plan needed)\n1. The test must check where Outlook's frame sits, not only that it opens and closes. I moved the frame's opening outside the whole email and the test still passed 18 of 18. Add: draw the email with the [if mso] parts switched on and max-width taken out, at 1280; the card is 480 wide and the background still fills the window. The draft measures 480 and 1264 that way.\n2. Name who opens the first code email after Live on Outlook for Windows and who on a phone, and record what they saw on this ticket. Until then nobody says it is confirmed in Outlook, Gmail, Apple Mail or Yahoo.\n3. Correct the plan's 1280 line: 'the same as before' holds for ordinary titles. A very long name now wraps instead of widening the card, which is the intent.\n\nWHY IT IS SAFE\nOnly sendCode's markup changes: subject, code, plain text, link and sending are the same. Both routes (Bluehost and Amazon SES) carry the HTML in base64, so the Outlook comments arrive whole. The width, max-width, cell padding and line-height choices are right by my knowledge of these programs. Keeping it apart from #2456's Mailer::card is right (move 22049). I see nothing smaller that also fixes the button.\n\nRAN\nThe builder's test: draft 18 of 18, live 8 of 18 (10 fail, as the plan says). The 'before' file equals live's output. My own drawings of the sign-in, short-name and long-name claim emails at 320, 360, 390, 768 and 1280, with and without a doctype: all fit; sign-in and short names are pixel-identical to live at 768 and 1280.\n\nNOT RUN\nNo real mail program, no real send, no staging. The plan's Litmus and NSW pages were not opened (their hosts are blocked here).",
+    "role": "CTO"
+   },
+   "n": 22090,
+   "at": "2026-12-25T08:51:55Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Planning r1 (8163bdb702): go, with six conditions, all placed in the plan before Build. Nothing already set forbids the fix. It keeps 0172's note of 2026-11-27 (the branded template), and the parts of Jason's 2026-11-11 words that Mailer.php keeps. R17 and playbook section 3 back the 390 fit. No new behaviour beyond the ticket's (move 22061).\n1. TIER 4. The change touches the sign-in email: 0180 section 4, territory 5 (authentication). The plan doesn't say so. Name it, and get the Tier 4 review with its Prior Ruling Check recorded before live. That record must also answer move 22049's words 'Leave sendCode alone: sign-in isn't put at risk for this'. They were about #2456, but the plan leaves the reason out.\n2. FAQ WORDS. 'You can press anywhere on the button' is untrue in Outlook for Windows, where the plan itself says only the words are pressable. Say for example 'On a phone, the email fits the screen, and you can press anywhere on the button'. The Done when's words still match.\n3. PRINCIPLE 11. The assumption is stated honestly as not seen in a real mail program, and it says the sources were search summaries. But the principle asks for a simulation where there is no sandbox, run as its own agent, with the raw result recorded. Do that: draw the email in Chromium as Outlook for Windows is said to treat it (its frame shown, max-width and the link's padding ignored, the cell's mso padding used), and once with max-width ignored alone. Say that it tests our markup, not Outlook. Also say 'no free sandbox we can reach' unless 'there is none' is shown.\n4. THE MEASURE is not good enough: 'the first code email a person opens' has no owner, date, pass or fail, or record. Name a staff role to open one on Outlook for Windows and one on a phone, by a date, and record what they saw on #2464 (card 480 wide and not stretched; whole card on the phone; button works), with what happens if it fails. Not Jason by default (R0, R20): the Admin's test line names him, so make it what he would see, not a step the release waits on.\n5. DESIGN GATE. The email is something people see, so R7 needs the designer's mockup at 1280 and 390 and the named reviews before Build. The plan doesn't mention it.\n6. CITE: 0097 (the emailed code), 0180 section 4, R7, and signin-3f A12 (the 'Tap or click the code' line, kept). Give the 44 px its source: the ticket. I found no decision setting 44 px for email buttons.\nDONE WHEN holds. The queue's short form keeps the original through the test: 390 wide at 390, link at least 44 px high, same boxes, text and picture at 1280. Limit: the FAQ line on live proves the FAQ, not the email. Verifying should also draw live's synced Mailer.php with the same test.\nREAD: CLAUDE.md, the plan, map and test; Mailer.php and its callers in StaffLogin and TwoStep; FAQ 0590; 0172's note, 0180 section 4, parts of 0097; playbook principles 8 to 11; signin-3f by search; moves 22049, 22054, 22061 and 22082 to 22088. Other decisions by word search only.\nRUN: the test on the builder's draft, 18 of 18 pass; on live's file (ca0d3de), 8 of 18 pass, 10 fail as the plan says. Map check: Go.\nNOT RUN: any mail program, any real send, staging, the live site. The cited pages were blocked from here, so I did not confirm what they say about Outlook.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22091,
+   "at": "2026-12-25T08:52:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 on claude/signin-code-email at d9ea7ec8cb (https://github.com/degraffics/traversence/blob/claude/signin-code-email/handoffs/2464-plan.md). It places the CTO's three conditions (move 22090) and the ADR gate's six (move 22091). The render test now also draws the card as Outlook for Windows is said to read it: 20 of 20 on the draft; live's file fails 11; two deliberate breaks fail. Needed: the simulation's record (running), then the Project Manager's Planning Go, the design roles, and who opens a code email on Outlook for Windows and on a phone by 2027-01-08.",
+    "role": ""
+   },
+   "n": 22092,
+   "at": "2026-12-25T08:52:59Z"
+  },
+  {
+   "session": "Simulation (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "behaviour-check: mail programs for #2464 (a simulation): our own markup, live's Mailer.php and the draft's, drawn in Chromium with each program's said behaviour put on by hand. No mail program was run and nothing was sent.\n\nWidths in px. \"Page\" is how wide the email is; wider than the window means sideways scroll. \"Link\" is what can be pressed. Name = a claim email with a very long business name (it has no button).\n\nCASE | WINDOW | LIVE page, card, link | DRAFT page, card, link\na as it is | 320 | 512, 480, 166x20, scrolls | 320, 280, 222x44\na as it is | 390 | 512, 480, 166x20, scrolls | 390, 350, 222x44\na as it is | 1280 | 1280, 480, 166x20 | 1280, 480, 222x44\na name | 320 / 390 | 611, 579, scrolls | 320 / 390, card 280 / 350\na name | 1280 | card 579 | card 480\nb doctype; doctype + viewport tag | all | same as a | same as a\nb phone, no viewport tag | 320, 390 | drawn 980 wide, card 480 (name 579) | drawn 980 wide, card 480 (name 480)\nc Word's way | 1280 | card 480, link 166x20 in a 222x44 cell; name 579 | card 480, link 166x20 in a 222x44 cell; name 480\nc Word's way | 320, 390 | 512, scrolls; name 611 | 512, scrolls; name 512\nc Word's way, no word breaking, name | 1280 | card 579 | card 579\nd comments taken out | all | same as a | same as a\ne max-width gone | 320, 390 | same as a | same as a\ne max-width gone | 1280 | card 480 (name 579) | card 1240\nf both breaking rules gone, name | 320, 390 | 611, scrolls | 611, scrolls\nf both breaking rules gone, name | 1280 | card 579 | card 579\nf only one of the two gone | all | same as a | same as a\ng five link fonts, line height not set | 390 | link 16 to 20 high | link 40 to 44 high\ng five link fonts, line height 20px | 390 | link 20 high | link 44 high\nh underlined, recoloured or wrapped | all | same as a | same as a\nh link's inline-block taken off | all | brown button 44 high | brown button 20 high, link area still 44\ni 200% text, line height not grown | 320, 390 | 512, scrolls; button 63 high, one line | 418, scrolls; button 64 high, two lines that overlap\ni 200% text, line height grown too | 320, 390 | 512, scrolls; one line | 418, scrolls; button 104 high, two clear lines\ni 200% text, name | 320, 390 | 1132, scrolls | 418, scrolls\nWindow 320 with a wide link font (DejaVu Sans Mono): the draft's button takes two lines, 254x64, no scroll.\n\nWORSE ON THE DRAFT THAN ON LIVE (three)\n1. 200% text where the line height stays: the button's two lines overlap and are hard to read. Live's stays on one line. (The \"It works for 10 minutes\" lines overlap on both.) With line-height:1.25 in place of 20px, tried here, the button is still 222x44 at normal size and 104 high with clear lines at 200%.\n2. inline-block taken off the link: the brown shrinks to 20 high behind the words.\n3. max-width gone without the Outlook part: the card is 1240 wide at 1280. The plan already says this.\n\nWHAT IT SHOWS: in the other cases the draft is as good as live or better. At normal text size it fits 320 and 390 in every case but Word's way and with both breaking rules gone. At 200% it still scrolls, less than live.\nWHAT IT DOESN'T: how any real program draws it. The Word case is Chromium with rules switched, not Word's engine. The 200% cases double the font sizes in the markup; no phone's own text setting was used.\n\nWHICH PROGRAM EACH STANDS FOR (knowledge, not checked): c is classic Outlook for Windows, a desktop program, so its 320 and 390 rows are only a narrow window. d is Gmail and others that remove comments. b is programs that put the email in their own page. h is programs that restyle links. For e, f, inline-block taken off and 200% with a fixed line height, I know of no particular program that does exactly that.",
+    "role": "UI/UX reviewer"
+   },
+   "n": 22093,
+   "at": "2026-12-25T08:54:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Plan r3 on claude/signin-code-email at b4b7657ad1. It takes the simulation's one finding (move 22093): with large text on a phone, the button's two lines overlapped at a fixed 20 px line height; 1.25 fixes it and is the same 44 px at normal size. Render test 21 of 21 on the draft. Ready for the Project Manager's Planning gate: ADR gate Go (22091), CTO go with conditions (22090), all placed. Needed: the Planning Go, the design roles, and who opens a code email on Outlook for Windows and on a phone by 2027-01-08.",
+    "role": ""
+   },
+   "n": 22094,
+   "at": "2026-12-25T08:54:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Draft card: the button's line height is 1.25, not a fixed 20px, so large text on a phone doesn't overlap (from #2464's builder). Same 44 px at normal size; the 9 card checks pass.",
+    "role": ""
+   },
+   "n": 22095,
+   "at": "2026-12-25T08:55:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2464,
+   "level": "urgent",
+   "n": 22096,
+   "at": "2026-12-25T08:55:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go on plan r3 (b4b7657ad1; record 22094). ADR gate Go (22091); CTO Go with conditions (22090), all placed; principle 11's simulation (22093). Only sendCode changes, plus one FAQ line. Sign-in is high-risk (0180 \u00a74), so Tier 4 comes from the CTO session before Live. The real-mail-program check (Outlook for Windows, and a phone): no agent has an inbox (R19), so it's Jason's own next code email after his return. It's listed for him in handoffs/session-manager-away-2026-12-25.md, owner Release & QA, by 2027-01-08; the release doesn't wait on it. Priority set to urgent (the site's routine was the known fault 21478).",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22097,
+   "at": "2026-12-25T08:55:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2464,
+   "design": {
+    "kind": "name",
+    "role": "ui-ux-reviewer",
+    "note": "Named by the PM: the sign-in code email at 1280 and 390, and its FAQ line."
+   },
+   "n": 22098,
+   "at": "2026-12-25T08:55:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2464,
+   "design": {
+    "kind": "name",
+    "role": "content-editor",
+    "note": "Named by the PM: the sign-in code email at 1280 and 390, and its FAQ line."
+   },
+   "n": 22099,
+   "at": "2026-12-25T08:55:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2464,
+   "design": {
+    "kind": "name",
+    "role": "editorial-director",
+    "note": "Named by the PM: the sign-in code email at 1280 and 390, and its FAQ line."
+   },
+   "n": 22100,
+   "at": "2026-12-25T08:55:17Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go on this zip (support-founder-wait-2445.zip, live base ca0d3de, the newest mirror main when checked). I did not build it. Two faults, both run on my own copies and databases.\n\nMUST FIX\n1. Rulings with a tick or some letters are lost: the CTO's fault (22086), confirmed. A CTO ruling \"Go \u2705 now\" comes out of the packet as invalid text and is null in the packet as sent. The builder's new check in founder_wait.php fails on this zip: 1 of 133, in 7 of 7 runs.\n2. New: a waiting ticket can be taken out of the wait by someone other than code, and then ends in a Pending that names nothing. Input: ticket 5's shape (Escalated, Tier IV, two briefs) while Pending for Jason; an agent's result, or a direct page request, sends {\"type\":\"move\",\"event\":\"time_exceeded\",\"reason\":\"x\"}. It is applied. The ticket pends again, but the status it goes back to is now \"Pending\". Jason answers both briefs, both tasks are done, and code moves the ticket to Pending with no kind. 72 simulated hours of clock left it there; only a person's Status change gets it out. With one brief from Evaluating, the same move puts it in Escalated until he answers, off the wait. The page has no button for this event. Fix: apply() refuses time_exceeded on this kind of Pending (the clock never sends it there). Add the test.\n\nNOT BLOCKING\n3. A brief addressed \"Jason, the Founder\", \"the founder\", \"Founder\" or \"Jason via the CEO\" is not read as a brief to him, so that ticket keeps the turn. The match is as the CTO ruled (22000); worth a later look.\n4. founder_wait.php does not test the guard \"never while a Verify is under way\": with that line removed, no further check fails.\n\nRAN: sha256 confirmed. zipcheck, map_check and rules_check clean. The 11 named tests through donewhen.py, as the release check does: all pass (founder_wait.php as it was before the new check: 132/0). founder_wait.mjs 46/0 at 1280 and 390; 3 of its shots looked at. The support-queue tests in support-step5, support-step3 and support-tests, on live and with the zip: the same failing checks, except dispatch_ref.php, which was updated for the ruled change. Ten breaks of the code by me: nine caught, one not (4). WAY BACK tried: the live code for 9 simulated days on three waiting tickets changed nothing and sent nothing; \"the action is done\" then returned each, the Tier V one going on without his answer, and Escalate was refused at Tier V, as release.json says.\nRECORD: release.json's claims held where I tested them, except that only code ends the wait (2) and that every ruling reaches the packet (1). Not re-counted: its 54 breaks and its failures on the first zip.\nNOT RUN: PHP 8.0, MySQL 5.7, the live site, staging.\nA new zip needs a new verdict: I check the difference and rerun what it touches.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "274f2cae02ac1a71159d07a179ab1399906014a1c087518a77dc818d40c6cdb2"
+   },
+   "n": 22101,
+   "at": "2026-12-25T08:55:55Z"
+  },
+  {
+   "session": "ui-ux-designer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 432347d83; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)",
+    "note": "r1, from handoffs/2464-plan.md r3: draft fits 390 (live 512), button link 222 x 44 (was 166 x 20), 1280 identical to live. Problems, in the README: at doubled text the paragraph lines overlap (live too), the button words sit left, 28 px side scroll stays; the FAQ sentence splits \"Sign in with this code\" from \"It works in the browser\"."
+   },
+   "n": 22102,
+   "at": "2026-12-25T08:57:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Design: the mockup (move 22102, claude/design-2464) found three things, now in the draft (plan and test at a691c1cf41 on claude/signin-code-email): with large text the paragraph's lines overlapped and the button's sat left; the FAQ sentence moves after 'sends a new code.' Test 21 of 21. The designer is redrawing; the three named reviews follow. Outside this ticket, already live: the email's small brown text has 4.36:1 contrast, under 4.5; for the Project Manager.",
+    "role": ""
+   },
+   "n": 22103,
+   "at": "2026-12-25T08:57:27Z"
+  },
+  {
+   "session": "ui-ux-designer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 1011955c7e; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)",
+    "note": "r2, replaces move 22102's 432347d83f. Redrawn from the draft with r1's fixes: at doubled text the paragraph lines are clear and the button words centred; the FAQ sentence follows \"sends a new code.\" 390 fits, link 222 x 44, 1280 sign-in identical to live. Left: 28 px side scroll at doubled text, as the plan says."
+   },
+   "n": 22104,
+   "at": "2026-12-25T08:57:47Z"
+  },
+  {
+   "session": "ui-ux-reviewer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r2 (1011955c7e): pass, no must-changes. At 390 the sign-in and claim cards show whole; README measures no side scroll and a 222x44 link. Live and draft sign-in shots at 1280 are byte-identical. Not blocking: 28 px scroll at doubled text (live 122); 'started.' alone on a line at 390. Already live: 12 px brown text 4.36:1; digits about 5 px left of centre. No real mail program seen."
+   },
+   "n": 22105,
+   "at": "2026-12-25T08:58:23Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r2 (1011955c7e): PASS, no must-changes. The FAQ sentence is plain, true at normal text size in the drawings, and sits in the sign-in code's part, so 'the button' reads as Sign in with this code. 'On a phone' leaves out Outlook for Windows. Not blocking: very large text still scrolls a little; no real mail program tried, so the plan's check by 2027-01-08 stands."
+   },
+   "n": 22106,
+   "at": "2026-12-25T08:58:29Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r2 (1011955c7e): changes, one, FAQ only; the email passes. 1. FAQ 130/0590: \"fits the screen\" is untrue at large text (your measure: 28 px sideways). Make the new sentence exactly: \"On a phone at its usual text size, the email fits the screen's width, and you can press anywhere on the button.\""
+   },
+   "n": 22107,
+   "at": "2026-12-25T08:58:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Design reviews of mockup r2: ui-ux-reviewer pass (22105), content-editor pass (22106), editorial-director changes (22107), one FAQ sentence. Its exact words are in the draft and the plan (8501041cb7). The designer redraws the FAQ shots, then the editorial-director looks again.",
+    "role": ""
+   },
+   "n": 22108,
+   "at": "2026-12-25T08:58:50Z"
+  },
+  {
+   "session": "ui-ux-designer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit e6384605b6; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)",
+    "note": "r3, replaces 1011955c7e (move 22104): the FAQ sentence only, as the editorial-director worded it (move 22107). The other nine shots are byte-identical to r2; the emails didn't change."
+   },
+   "n": 22109,
+   "at": "2026-12-25T08:59:08Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r3 (e6384605b6): pass, no must-changes. FAQ 130/0590 has my sentence word for word, with the Done-when words \"you can press anywhere on the button\", and is true at usual text size. Only the README, draw.mjs and the two FAQ shots changed since 1011955c7e; the email, passed at r2, is the same."
+   },
+   "n": 22110,
+   "at": "2026-12-25T08:59:32Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r3 (e6384605b6): PASS, no must-changes. The new FAQ sentence matches the draft file and both FAQ shots, and is the only FAQ change. 'At its usual text size' and 'the screen's width' make it true to the drawings; it is plain, in the right place, and keeps the Done-when words. Not blocking: no real mail program tried, so the plan's check by 2027-01-08 stands."
+   },
+   "n": 22111,
+   "at": "2026-12-25T08:59:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Build, fourth zip in review: sha256 21a9e850 (7 files, live base ca0d3de). It closes the CTO's No-go (22086) and Release & QA's (22101): rulings with ticks or accents arrive whole; 'Time allowed passed' is refused while the ticket waits for Jason; a brief addressed 'Jason, the Founder', 'the founder' or 'Jason via the CEO' is read as his (the CTO is asked to rule on that widening of 22000). founder_wait.php 157/0; the 11 named tests pass; the area's other tests as on live. With the CTO for the difference and Release & QA for the Build gate.",
+    "role": ""
+   },
+   "n": 22112,
+   "at": "2026-12-25T08:59:39Z"
+  },
+  {
+   "session": "ui-ux-reviewer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r3 (e6384605b6): pass, no must-changes. git diff from 1011955c7e: of the 11 shots only the two FAQ ones changed; the nine email shots are byte-identical, so my r2 findings (move 22105) stand. The FAQ sentence now says 'at its usual text size' and 'the screen's width', which matches the 28 px scroll at doubled text; it reads clearly at 1280 and 390. Not blocking: the r2 points."
+   },
+   "n": 22113,
+   "at": "2026-12-25T08:59:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2464,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval on mockup r3 (move 22109, e6384605b6). Passes with no must-changes: editorial-director 22110, content-editor 22111, ui-ux-reviewer 22113. Accepted: at doubled text the email still scrolls 28 px sideways (live: 122). The rest fits at 390, and 1280 is byte-identical to live."
+   },
+   "n": 22114,
+   "at": "2026-12-25T09:00:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:email",
+    "what": "The sign-in code email's small brown text has 4.36:1 contrast, under the 4.5:1 standard, and the code's digits sit about 5 px left of centre; at doubled text it still scrolls 28 px sideways",
+    "why": "Found by #2464's builder and reviewers, on live and pre-existing. Readable text for everyone (0058 \u00a711 visual standard; WCAG AA 4.5:1).",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "A mail render test measures the small text at or above 4.5:1, the digits centred within 1 px, and no sideways scroll at 390 with doubled text",
+    "type": "issue",
+    "words": "Found by #2464's builder and reviewers, on live and pre-existing. Readable text for everyone (0058 \u00a711 visual standard; WCAG AA 4.5:1).",
+    "refs": []
+   },
+   "n": 22115,
+   "at": "2026-12-25T09:00:12Z"
   }
  ],
- "last_n": 22070
+ "last_n": 22110
 }
