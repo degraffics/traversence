@@ -1,4 +1,6 @@
-# #2464: the sign-in code email fits a phone (mockup r2)
+# #2464: the sign-in code email fits a phone (mockup r3)
+
+r3 replaces r2 (move 22104, commit 1011955c7e). Only the FAQ sentence changed (the editorial-director, move 22107): "On a phone at its usual text size, the email fits the screen's width, and you can press anywhere on the button." The other nine shots are byte for byte r2's.
 
 r2 replaces r1 (move 22102, commit 432347d83f). The draft took r1's three suggestions: the paragraph's line height grows with the text, the button's words are centred when they wrap, and the FAQ sentence comes after "…sends a new code." Only the large-text and FAQ shots changed; the other eight are byte for byte r1's.
 
@@ -41,6 +43,5 @@ The drawn button is 222 x 44 in both; in the draft all of it is the link.
 ## Still open
 At normal text size I see nothing wrong.
 
-1. **Large text still scrolls 28 px sideways** (live: 122), because the code box can't shrink. All six digits show. The plan states it and leaves it.
-2. So the FAQ's "fits the screen" isn't quite true at very large text. The content editor's call.
-3. Already on live, outside this ticket: the 12 px brown lines (`#8A7355` on `#FFFBF2`) have a contrast of 4.36 to 1, just under the usual 4.5 (going to the Project Manager as its own item); the digits sit about 5 px left of centre, from the spacing after the last one.
+1. **Large text still scrolls 28 px sideways** (live: 122), because the code box can't shrink. All six digits show. The plan states it and leaves it. The FAQ sentence now says "at its usual text size", so it's true as written.
+2. Already on live, outside this ticket: the 12 px brown lines (`#8A7355` on `#FFFBF2`) have a contrast of 4.36 to 1, just under the usual 4.5 (going to the Project Manager as its own item); the digits sit about 5 px left of centre, from the spacing after the last one.

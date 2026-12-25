@@ -33,7 +33,7 @@ function emails(app) {
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const faqFile = readFileSync(join(draft, 'ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md'), 'utf8').trim();
 const [q, ...a] = faqFile.split('\n');
-const NEW = 'On a phone, the email fits the screen and you can press anywhere on the button.';
+const NEW = "On a phone at its usual text size, the email fits the screen's width, and you can press anywhere on the button.";
 if (!faqFile.includes(NEW)) throw new Error('the FAQ file lacks the new sentence');
 const faq = `<body style="margin:0;padding:24px 16px;background:#FFFBF2;color:#3E2B1F;font:16px/1.55 Segoe UI,Roboto,Helvetica,Arial,sans-serif"><div style="max-width:720px;margin:auto">
 <p style="font-size:12px;color:#6B5238">Plain render of the FAQ file's text, not the site's FAQ page. The new sentence is marked for reviewers only.</p>
