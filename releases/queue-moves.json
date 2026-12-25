@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on the rebuilt zip support-tier-true-2427.zip (commit 4dec5ab2), sha256 949a1bef\u20260c6, which I hashed from the branch. It replaces my Go 21781 on d3a15019, which carried the fault the CTO role (21787) and Release & QA (21790) found. I compared it with d3a15019: only SupportQueue.php and release.json's evidence differ, and php -l is clean.\nThe fix is right. tierSetAt places an undone trueTier line at its Undo's line id. I checked that live's SupportRun Undo writes 'undone' as that line's id, or -1 when it has none; with -1 the line keeps its own place, the old behaviour, a narrow edge case. clockRaises replays in that order. timeOnly now compares the ticket's current tier with the lowest tier set since it entered Escalated, read in effect order. So a ticket put back to Tier V can't leave Escalated until Tier V answers, in either order the reviewers named. The builder reports tier_true.php 90 of 90, and three new checks fail on d3a15019. Everything else in 21781 stands.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6"
-   },
-   "n": 21795,
-   "at": "2026-12-25T04:41:38Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4610,7 +4596,21 @@
    },
    "n": 22194,
    "at": "2026-12-25T11:14:44Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA, Build gate for 2a, on the handover zip (same sha256 in PR 2923's branch), against live mirror b550188, still the newest.\nRAN: zipcheck clean; map_check Go, rules_check exit 0; send.py's package check gives no problem. The zip is 9 files, all changed from live, matching the scope; no drops.\nfounder_remind.php, the one test release-send.yml runs, as send.py runs it (live mirror with the zip laid over, 120 s limit) on a new, empty MariaDB 10.11 of my own with a bare environment: 134/0 in PHP's live zone and 134/0 in UTC, 33 to 34 s each, and 34 s on one processor core. It needs no path or font of this machine. It has not run on GitHub's own runner.\nfounder_remind.mjs on pages I made: 40/0 at 1280 and 390; two pictures looked at.\nThe other 10 named tests give the same counts on live and with the zip: 9 pass; next_step.php is 24/2 on both on an empty database (26/0 on the builder's), so it is not this release's. notify-founder founder.php: 3 fail with the zip, 4 on live.\nMy own 30 checks pass: the 2-day edge, quiet hours and email switched off, a 3,000-character question, line breaks in it, the time allowed at all four priorities, a week of clock runs, who may finish the CEO's task and with what, his answer after it.\nWay back: live's code, run on the rows this release leaves, draws the ticket, runs its clock without error, and anyone may finish the CEO's task, as release.json says.\n5 deliberate breaks of my own: 4 make the test fail. The fifth does not: the last read of the question just before a resend (FounderMail::remind, before Notify::retryEmail) has no test of its own; an earlier read in the same run covers it but for an instant. Not blocking.\nAlso not blocking: data_reason's 'at most two emails a question' leaves out the CEO's own -told message, which the site also sends.\nNOT CHECKED: a real send, Gmail or Outlook, a push on a device, PHP 8.0, MySQL 5.7, the live site or staging, and the builder's 51 breaks (not run again).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "f52a0a75ee54605507046609ffcb542c505b6cb30fcb512287b17d74b328e3c6"
+   },
+   "n": 22195,
+   "at": "2026-12-25T11:22:49Z"
   }
  ],
- "last_n": 22194
+ "last_n": 22195
 }
