@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2501,
-   "due": "",
-   "n": 22239,
-   "at": "2026-12-25T11:53:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2502,
    "due": "",
    "n": 22240,
@@ -4608,7 +4601,21 @@
    },
    "n": 22638,
    "at": "2026-12-25T18:53:44Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; the support queue's pause) on releases/handover/support-current-work-2532.zip (claude/support-current-work-2532 at 7c7dd3d), sha256 877597d9\u2026167a, which I hashed from the branch. I diffed it against the live mirror a0c5019, and php -l is clean. It carries out Jason's direction (~14:55 UTC, 'Only the current work weve discussed should be allowed to go simultaneous'; 0184's note, item 2) and the PM's rulings 22549/22560. support-paused.json gains 'together': true and the 15-ticket list, each named with its source in allow_why. Only a literal true switches it on, and an empty list stays a full stop. pause() reports the list plus one off-list turn, read from the support_turn row through offList (never a list ticket). advance() passes that turn only among off-list tickets (nextInOrder's $skip, intval'd), under #2426's lock and FOR UPDATE, and does nothing in the common case. A list ticket that ends pulls nobody in. A restricted ticket on the list still runs only under #2525's rule. Should-fix, not blocking: release.json has no data_reason, though its high_risk names the pause. Add one saying that at Live the 15 listed tickets' ready tasks start at once (sessions, Batch or paid build jobs, within the existing limits), and the support_turn row may change. The builder reports test_support_allow_list 28/28 (fails 23 on live), queue_turn 62/62 and pause_allow 12/12; Release & QA's build gate is running.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "877597d9c70bbeeaeba77a16c7312cbe6486d87d69726cfa2fb3d7d7e931167a"
+   },
+   "n": 22639,
+   "at": "2026-12-25T18:54:35Z"
   }
  ],
- "last_n": 22638
+ "last_n": 22639
 }
