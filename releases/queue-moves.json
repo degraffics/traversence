@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Build review r3, zip sha256 d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0 (0f0eb068d): No-go for this zip. The Undo on the tier line is right, and an undone line is never taken back again; the fault is where it counts. An undone true_tier line is read at the line's own place on the thread, not at the Undo's. Reproduced on MariaDB: (1) the code sets V to I, the ticket leaves Escalated, the clock escalates it again, a person presses Undo (Tier V), a task is done: timeOnly doesn't see the raise and the ticket leaves Escalated for Resolving with Tier V never asked, against 21759 D; 00003 and 00008 can reach this. (2) V to I by the code, a person sets IV, then I, then Undo: the same wrong release, and a false No-go ('its thread does not account for it'). MUST FIX, SupportQueue.php only: a) new tierSetAt(line): the line's id, or for a true_tier line undone by a person the id of the Undo's line (undo_data.undone) when that is higher; b) clockRaises replays its lines sorted by tierSetAt; c) timeOnly reads every set-tier and true_tier line whose tierSetAt is after the entry into Escalated, keeps the lowest tier among them ($low, from 5), and returns the ticket's own tier <= $low, in place of the last set's. A test for (1) and for (2). With that change tried on a copy, tier_true is 86/0, the seven area tests and all my cases pass. PASSED on this zip as it is: tier_true 86/0; Undo then clock runs; a set after the Undo, and its Undo; a set undone, then the Undo; Escalate after the line and after the Undo; Pending; Resolved then reopened; the seven area tests, on a copy without live's pause file. FOUND, not this ticket's (SupportRun::briefSent, the same on a plain set to V): a Project Manager's answer to a Tier I question that comes in after the tier is raised to V counts as the Decision Brief sent, so no brief is asked for and the ticket waits; it needs its own ticket. Live not read.",
-    "role": "CTO"
-   },
-   "n": 21787,
-   "at": "2026-12-25T04:38:48Z"
-  },
-  {
    "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "design": {
@@ -4611,7 +4600,24 @@
    },
    "n": 22186,
    "at": "2026-12-25T11:06:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "Build the 48 rule checks that playbook_check.py lists as 'GAP (tool to build)': one check per CLAUDE.md rule and decision line (R0-R38, D0164, D0184-7...) that the support playbooks name as their tool. Planning splits them into one ticket each, ordered by which playbook steps they unblock",
+    "why": "Jason, 2026-12-25: ticket 5's playbook plan carried 48 unbuilt tools, and they must be built by the site through the queue, not signed off as a plan. Change 3 of the four he approved.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "playbook_check-test passes; each of the 48 GAP lines has its own Work ticket",
+    "type": "issue",
+    "words": "Jason, 2026-12-25: ticket 5's playbook plan carried 48 unbuilt tools, and they must be built by the site through the queue, not signed off as a plan. Change 3 of the four he approved.",
+    "refs": []
+   },
+   "n": 22187,
+   "at": "2026-12-25T11:10:45Z"
   }
  ],
- "last_n": 22186
+ "last_n": 22187
 }
