@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "Version 4, pressed at 1280 and 390: statuses, sorting, search, a private row and a maker's row. A private ticket shows only number, status and owner, last in its status and counted as private. Should: sorting a column puts it first; keep it last both ways."
-   },
-   "n": 22386,
-   "at": "2026-12-25T14:14:45Z"
-  },
-  {
    "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4713,7 +4701,21 @@
    },
    "n": 22785,
    "at": "2026-12-25T21:47:43Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2529,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (security) Go, r5a (zip 8dbb1cb4\u2026, branch claude/2529-handover). I confirmed the sha and diffed all 5 files against the live mirror 2f86cb9 (Sync 21:18 UTC, still live). php -l is clean. #2481 holds: founderRuling still calls founderRefusal first; Approve and Change are a press and never read from his words; founderChangeTask runs only from inside founderRuling, after that check, and its one bypass (task_withdraw, source 'code') only withdraws his own earlier answer's change task that is still Queued with no call. It makes one CEO task, kept in undo_data, so a line applied twice makes none more. markBrief calls founderRefusal too; its marks are a separate table keyed by login, read by nothing else, approve nothing, and are staging OWN (never carried). Withdrawing a brief: the agent path uses the task row's agent (self::$carrier, restored in finally); the page door asks mayWithdrawBrief (Founder, or a staff CEO or PM). Re-run here on mirror + zip: founder_answer_flow 47/0, founder_answer_guard 29/0, founder_wait 157/0, founder_remind 135/0. Two follow-ups for a later release, not blockers (withdrawing is not answering, and it has Undo): (1) mayWithdrawBrief falls back to the caller's $who when the carrier is empty (a task with no agent, or a source-agent call outside applyResult), and $who there is a session's name. Make it fail closed: an empty carrier on the agent path refuses. (2) The page check matches 'ceo' or 'project manager' in a staff row's role or title. Make sure the title isn't self-editable, or match on role alone.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "8dbb1cb4024d14298372f031d8bbded5b2186e1ce4fa57cca09c26a4699b8866"
+   },
+   "n": 22786,
+   "at": "2026-12-25T21:49:03Z"
   }
  ],
- "last_n": 22785
+ "last_n": 22786
 }
