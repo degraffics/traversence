@@ -58,119 +58,16 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "PRIVATE_CATEGORIES",
-    "carryRestricted",
-    "merge",
-    "outWords",
-    "privateTest",
-    "publishPrivate",
-    "roundAlarm"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
-   "since": "2026-12-25T15:23:54Z",
-   "expires": "2026-12-25T19:23:54Z",
-   "release": "support-visibility-2525",
-   "callers": {
-    "merge": [
-     "website/api/support.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "PRIVATE_VERIFY",
-    "alarm",
-    "alertMove",
-    "onSessionNew",
-    "packetFor",
-    "verifyWhy"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
-   "since": "2026-12-25T15:23:54Z",
-   "expires": "2026-12-25T19:23:54Z",
-   "release": "support-visibility-2525",
-   "callers": {
-    "packetFor": [
-     "website/api/support-packet.php"
-    ],
-    "verifyWhy": [
-     "app/admin/support-ticket-console.php",
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/DocsRepo.php",
-   "functions": [
-    "saveSupportPrivate"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
-   "since": "2026-12-25T15:23:54Z",
-   "expires": "2026-12-25T19:23:54Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "merge",
-    "move"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
-   "since": "2026-12-25T15:23:54Z",
-   "expires": "2026-12-25T19:23:54Z",
-   "release": "support-visibility-2525",
-   "callers": {
-    "merge": [
-     "app/lib/DataCleanup.php",
-     "app/lib/ListingBulk.php",
-     "app/lib/ListingIdentity.php",
-     "app/lib/SuggestionActions.php",
-     "website/api/founder-pull.php"
-    ],
-    "move": [
-     "app/admin/DataMove.php",
-     "app/admin/Workflow.php",
-     "app/lib/DecidingPm.php",
-     "app/lib/DesignGate.php",
-     "app/lib/ExpectedTime.php",
-     "app/lib/FlowGuard.php",
-     "app/lib/GaugeTasks.php",
-     "app/lib/ItManager.php",
-     "app/lib/Mailboxes.php",
-     "app/lib/Pulse.php",
-     "app/lib/QueueDispatch.php",
-     "app/lib/QueueReview.php",
-     "app/lib/QueueTruth.php",
-     "app/lib/Releases.php",
-     "app/lib/Rescues.php",
-     "app/lib/SupportRun.php",
-     "app/lib/Uploads.php",
-     "app/lib/crawler/IntakeClusters.php"
-    ]
-   }
-  },
-  {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
-    "tv_support_private_page"
+    "tv_support_private_page",
+    "tv_support_ticket_page"
    ],
    "kind": "change",
    "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
-   "why": "#2525 \u00b7 #2525 1a: Release & QA's No-go (move 22552)",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
    "since": "2026-12-25T15:26:58Z",
-   "expires": "2026-12-25T19:26:58Z",
+   "expires": "2026-12-25T23:26:25Z",
    "release": "support-visibility-2525",
    "callers": {}
   },
@@ -612,9 +509,342 @@
    "expires": "2026-12-25T23:13:28Z",
    "release": "support-site-share-2534.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "MAKER_LINE",
+    "MEMBER_CHANNELS",
+    "PRIVATE_CATEGORIES",
+    "PRIVATE_LINE",
+    "READ_DEFAULTS",
+    "access",
+    "askToSee",
+    "carryRestricted",
+    "diagnose",
+    "duplicates",
+    "ensureTaskColumns",
+    "hiddenSql",
+    "listPage",
+    "logName",
+    "masked",
+    "merge",
+    "narrowByCode",
+    "open",
+    "outWords",
+    "parseVisibility",
+    "privateTest",
+    "publishPrivate",
+    "readRule",
+    "readableIds",
+    "related",
+    "roundAlarm",
+    "save",
+    "seeLine",
+    "viewer",
+    "visibilityFor",
+    "visibilityReady",
+    "widens"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "diagnose": [
+     "app/lib/SupportRun.php",
+     "website/api/support.php"
+    ],
+    "merge": [
+     "website/api/support.php"
+    ],
+    "save": [
+     "website/api/support.php"
+    ],
+    "related": [
+     "app/admin/support-ticket-console.php"
+    ],
+    "listPage": [
+     "app/admin/support-console.php"
+    ],
+    "open": [
+     "app/lib/SupportIntake.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "PRIVATE_HOLD",
+    "PRIVATE_VERIFY",
+    "SET_FIELDS",
+    "alarm",
+    "alertMove",
+    "applyActions",
+    "onSessionNew",
+    "packetFor",
+    "passVerify",
+    "setVisibility",
+    "toBuildJob",
+    "toSession",
+    "undo",
+    "verifyWhy",
+    "visibilityWhy"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "packetFor": [
+     "website/api/support-packet.php"
+    ],
+    "applyActions": [
+     "app/lib/SupportQueue.php",
+     "website/api/support.php"
+    ],
+    "verifyWhy": [
+     "app/admin/support-ticket-console.php",
+     "app/lib/SupportQueue.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportIntake.php",
+   "functions": [
+    "record"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "record": [
+     "app/lib/SupportRun.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/support-console.php",
+   "functions": [
+    "tv_admin_mod_support"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/sections.php",
+   "functions": [
+    "tv_admin_mod_permissions"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/DocsRepo.php",
+   "functions": [
+    "saveSupportPrivate"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {}
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "ask_pm",
+    "merge",
+    "move"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "merge": [
+     "app/lib/DataCleanup.php",
+     "app/lib/ListingBulk.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/SuggestionActions.php",
+     "website/api/founder-pull.php"
+    ],
+    "move": [
+     "app/admin/DataMove.php",
+     "app/admin/Workflow.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DesignGate.php",
+     "app/lib/ExpectedTime.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/ItManager.php",
+     "app/lib/Mailboxes.php",
+     "app/lib/Pulse.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/QueueReview.php",
+     "app/lib/QueueTruth.php",
+     "app/lib/Releases.php",
+     "app/lib/Rescues.php",
+     "app/lib/SiteShare.php",
+     "app/lib/SupportRun.php",
+     "app/lib/Uploads.php",
+     "app/lib/crawler/IntakeClusters.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/130-privacy-and-your-account/0115-who-on-the-team-sees-my-support-request.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: who can see a ticket (rebuilt on 1c5349b)",
+   "since": "2026-12-25T19:26:25Z",
+   "expires": "2026-12-25T23:26:25Z",
+   "release": "support-visibility-2525",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "PRIVATE_CATEGORIES",
+    "carryRestricted",
+    "merge",
+    "outWords",
+    "privateTest",
+    "publishPrivate",
+    "roundAlarm"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "merge": [
+     "website/api/support.php"
+    ]
+   },
+   "lapsed": "2026-12-25T19:26:25Z"
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "PRIVATE_VERIFY",
+    "alarm",
+    "alertMove",
+    "onSessionNew",
+    "packetFor",
+    "verifyWhy"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "packetFor": [
+     "website/api/support-packet.php"
+    ],
+    "verifyWhy": [
+     "app/admin/support-ticket-console.php",
+     "app/lib/SupportQueue.php"
+    ]
+   },
+   "lapsed": "2026-12-25T19:26:25Z"
+  },
+  {
+   "path": "app/lib/DocsRepo.php",
+   "functions": [
+    "saveSupportPrivate"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {},
+   "lapsed": "2026-12-25T19:26:25Z"
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "merge",
+    "move"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kBHjmKS2Yf2AUXE3Z",
+   "why": "#2525 \u00b7 #2525 1a: the privacy guard's conditions (22519)",
+   "since": "2026-12-25T15:23:54Z",
+   "expires": "2026-12-25T19:23:54Z",
+   "release": "support-visibility-2525",
+   "callers": {
+    "merge": [
+     "app/lib/DataCleanup.php",
+     "app/lib/ListingBulk.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/SuggestionActions.php",
+     "website/api/founder-pull.php"
+    ],
+    "move": [
+     "app/admin/DataMove.php",
+     "app/admin/Workflow.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DesignGate.php",
+     "app/lib/ExpectedTime.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/ItManager.php",
+     "app/lib/Mailboxes.php",
+     "app/lib/Pulse.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/QueueReview.php",
+     "app/lib/QueueTruth.php",
+     "app/lib/Releases.php",
+     "app/lib/Rescues.php",
+     "app/lib/SupportRun.php",
+     "app/lib/Uploads.php",
+     "app/lib/crawler/IntakeClusters.php"
+    ]
+   },
+   "lapsed": "2026-12-25T19:26:25Z"
+  },
   {
    "path": "app/ui/faq/180-work-queue/0130-support-action-results.md",
    "functions": [],
@@ -1323,61 +1553,6 @@
    "since": "2026-12-25T14:48:49Z",
    "expires": "2026-12-25T18:48:49Z",
    "release": "support-list-status-2526",
-   "callers": {},
-   "lapsed": "2026-12-25T18:53:34Z"
-  },
-  {
-   "path": "tools/support-step5-tests/list_status.mjs",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
-   "why": "#2526 \u00b7 #2526 r2: the list by status, beside listPage (held by #2523)",
-   "since": "2026-12-25T14:48:49Z",
-   "expires": "2026-12-25T18:48:49Z",
-   "release": "support-list-status-2526",
-   "callers": {},
-   "lapsed": "2026-12-25T18:53:34Z"
-  },
-  {
-   "path": "app/admin/support-console.php",
-   "functions": [
-    "tv_support_status_list",
-    "tv_support_status_row"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
-   "why": "#2526 \u00b7 #2526 r2: the list by status, beside tv_admin_mod_support (held by #2525); the one-line switch is claimed once #2525 is live",
-   "since": "2026-12-25T14:49:01Z",
-   "expires": "2026-12-25T18:49:01Z",
-   "release": "support-list-status-2526",
-   "callers": {},
-   "lapsed": "2026-12-25T18:53:34Z"
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "inbound",
-    "note",
-    "reply"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
-   "why": "#2531 \u00b7 #2531 r7: Reply and Record as two actions (audit item 6)",
-   "since": "2026-12-25T14:49:37Z",
-   "expires": "2026-12-25T18:49:37Z",
-   "release": "support-reply-drafts-2531",
-   "callers": {},
-   "lapsed": "2026-12-25T18:53:34Z"
-  },
-  {
-   "path": "website/js/tv-draft.js",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
-   "why": "#2531 \u00b7 #2531 r7: the Reply and Record boxes, beside the page; drafts and their limits (22268, 22274)",
-   "since": "2026-12-25T14:49:40Z",
-   "expires": "2026-12-25T18:49:40Z",
-   "release": "support-reply-drafts-2531",
    "callers": {},
    "lapsed": "2026-12-25T18:53:34Z"
   }

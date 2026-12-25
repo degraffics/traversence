@@ -3,47 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2481,
-   "level": "urgent",
-   "note": "Live harm: a Founder (Tier V) answer can be recorded from the test Founder login, which agents can use. Only Jason's own login may rule (R20). Held from building only by Jason's hold on new work (2026-12-25 ~12:20 UTC).",
-   "n": 22283,
-   "at": "2026-12-25T12:55:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier II, yes: 'Needs me' counts tickets whose next step belongs to this login: a question put to its role, an approval only it can give, and for the Project Manager an escalated ticket with no open question, to restart. It's worked out from the stored status and the open question, never from the 'Late step' label (22223). After 'Restart it', the row and the ticket stop saying 'You restart it'.",
-    "role": "Project Manager"
-   },
-   "n": 22284,
-   "at": "2026-12-25T12:57:09Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV (CTO, separate session), adding to my 22279 on who may widen a ticket's visibility: YES, the Project Manager and the Founder only, the same pair who set a ticket's tier. The check is enforced in Access::can() as its own action, and each widening is a cited set_field with its reason and Undo. Narrowing stays code's, or any role working the ticket may narrow it.",
-    "role": "cto"
-   },
-   "n": 22285,
-   "at": "2026-12-25T12:57:15Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "All eight version 2 reviews are in (working notes, not recorded verdicts). Content editor: pass. ADR manager, UI/UX, cognitive load, Editorial Director, Release & QA, Staff Views with the Founder's view, and privacy: changes, all small. The designer is making them in one last set, with the Project Manager's Needs me rule and the CTO's rule on who may widen. Both checks are stricter again: check.mjs presses 18 real paths to their results, and design_review_2487.py reads the design moves from main's own commits, so an invented or lost record fails, and a review counts only under its own role's name. Self-tests pass. On this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22286,
-   "at": "2026-12-25T13:01:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2481,
    "record": {
     "kind": "decision",
     "body": "Jason, 2026-12-25 ~13:00 UTC: build #2481 now, as an exception to his hold on new work. A builder starts through the usual gates: Planning (ADR check), design (notpage unless something visible changes), build, Release & QA, the CTO's Tier 4 (security), then handover through release-send.",
@@ -4669,7 +4628,57 @@
    },
    "n": 22682,
    "at": "2026-12-25T19:17:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "start",
+    "body": "Builder 2 (session_01CXLi5kBHjmKS2Yf2AUXE3Z) took over 1a from session_01CXLi5jBmyLrJmsHZRXthnp at 15:10 UTC (the PM's hand-off): the privacy guard's conditions, Release & QA's No-go, the rebuild on the live copy and the handover.",
+    "role": "builder"
+   },
+   "n": 22683,
+   "at": "2026-12-25T19:28:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "1a rebuilt on live Sync 19:16 UTC (1c5349b, after #2523 and #2534; three-way merge, no conflicts) with toBuildJob's hold (22519 (3)): zip support-visibility-2525.zip sha256 7abdea331adf0ee8a2084e0d2e2ac05543503dde27bf5be66e1e83c299d21eea, handed over on PR #2964 (https://github.com/degraffics/traversence/pull/2964), allow_pending support-current-work-2532; zip check clean, preflight passed. test_support_visibility.php 60/0. support_move.py's refusal on its own PR #2963 (https://github.com/degraffics/traversence/pull/2963), since a handover may not change tools/page-audit/. Waiting: Release & QA's gate (running) and the CTO's Tier 4 (asked).",
+    "role": "builder"
+   },
+   "n": 22684,
+   "at": "2026-12-25T19:29:34Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; privacy and access) on releases/handover/support-visibility-2525.zip (PR #2964, claude/support-visibility-r1), sha256 7abdea33\u2026eea, which I hashed from the branch. I diffed it against the live mirror 1c5349b (after #2523 and #2534), and php -l is clean on all PHP files. It carries out 22279/22285/22313 and my message ruling (22475): visibility is set by code (visibilityFor) and fails closed. A row without the value reads as restricted, and the column defaults to restricted. The one-time backfill opens only tickets with no member channel, no sender_uid (ADR condition 1) and not Account or Billing. Full reading is limited to the task roles, the owner, the PM, the Founder (Access::isFounder, never the test Founder), widened departments, and the category's department matched exactly, with no Executive rank bypass (readsInFull, rules in Access::rule/Permissions). Everyone else gets masked rows (number, status, owner) and the sentence. The maker sees only what they sent. support.php refuses every act on a ticket the login can't read in full, including the multi-ticket acts, each named ticket checked. A private ticket's tasks are held from the public workflow (toSession, toBuildJob, packetFor) and from Verify by code; a person who isn't its builder records verify_pass with per-item evidence. Outbound words (alarms, No-go lines, system tickets) carry only the number. releases/support-private.json holds ids and session intake keys only, never a word, for support_move.py's refusal (#2963). Accepted as stated: Billing has no department reader until 1b, so the Founder and PM read it meanwhile. The builder reports test_support_visibility 60/0, with planted faults caught.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "7abdea331adf0ee8a2084e0d2e2ac05543503dde27bf5be66e1e83c299d21eea"
+   },
+   "n": 22685,
+   "at": "2026-12-25T19:30:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. No-go. PASSED: sha matches; the 10 files are byte-identical to handoffs/2525-release/build/; built on the mirror 1c5349b; test_support_visibility 60/0; 4 faults I planted are each caught (toBuildJob guard removed, the API's others check removed, the backfill's sender_uid condition removed, verifyWhy's hold removed); the earlier No-go's (1)-(3) and minors are fixed (toBuildJob holds; the backfill keeps sender_uid>0 restricted; TvTime.fmt; the maker's Next line and Back; Status and Assigned stack at 390); R37/R34/R11/R24 clean, php -l clean, FAQ 0115 and 0125 added. FAILED: (1) SupportRun::applyActions set_field (zip line 2173) drops the old rule that only a person on the page may set a tier with a reason in place of a cite: $source==='page' was removed, so an agent's tier change with a reason and no cite is now Applied. A check added to a copy of b1_actions: mirror PASS, zip \"Applied (agent, the Project Manager): set_field: set tier II -> III\". Fix: (($f==='tier' && $source==='page') || $f==='visibility') && $why!==''. (2) Tests worse with the zip than on the mirror (MariaDB by socket, root): b1_actions 35/0 -> fatal, b2_verify 31/2 -> fatal, done_when_whole 35/0 -> fatal, each \"Call to undefined method Access::who()\" at SupportQueue::viewer line 307 (their Access stubs have no who(): guard it with method_exists as staff() is, or add who() to the stubs). api.php 5 -> 8 failed (reply, the privacy check and inbound now 403 private on its Customer sample ticket); lost_calls 0 -> 1 failed (its Customer ticket's retry is held). Update those tests to a staff ticket or an inside viewer, as reply_step was. The release's evidence that every other test matched the mirror does not hold.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "7abdea331adf0ee8a2084e0d2e2ac05543503dde27bf5be66e1e83c299d21eea"
+   },
+   "n": 22686,
+   "at": "2026-12-25T19:36:18Z"
   }
  ],
- "last_n": 22682
+ "last_n": 22686
 }
