@@ -741,6 +741,36 @@
    "expires": "2026-12-25T18:59:17Z",
    "release": "support-visibility-2525",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "nextInOrder"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
+   "why": "#2530 \u00b7 #2530 r6a (PM condition 6, 14:55 UTC): a test ticket never takes the queue's turn and never starts agent runs on live",
+   "since": "2026-12-25T15:01:59Z",
+   "expires": "2026-12-25T19:01:59Z",
+   "release": "support-create-staff-2530",
+   "callers": {
+    "nextInOrder": [
+     "app/lib/SupportRun.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "startTask"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
+   "why": "#2530 \u00b7 #2530 r6a (PM condition 6, 14:55 UTC): a test ticket never takes the queue's turn and never starts agent runs on live",
+   "since": "2026-12-25T15:01:59Z",
+   "expires": "2026-12-25T19:01:59Z",
+   "release": "support-create-staff-2530",
+   "callers": {}
   }
  ],
  "lapsed": [
