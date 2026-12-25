@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Build code review of the send-refusal delta (failure tickets, map live-read Done-when): Go. GaugeTasks::supportClosed, SupportIntake::receive's RELEASE_LOCK finally and SupportRun::followed each wrap receive('system', stable ids support-closed-wake / support-intake-lock / support-follow-test) in try with noGo (itself never throws) as fallback, so no never-throws function can throw; recursion bounded: system tickets carry no legacy_task_id so followed() returns 0 before any query, the lock is released before addTask, the static lockAlarm flag (reset in finally) stops a nested lock alarm, byKey dedupes system:<id> while open; no transaction held (SupportQueue::open's beginTransaction inside a caller's transaction throws into the noGo fallback). php -l clean, PHP 8.0-safe (typed static prop, str_starts_with). no_dead_ends.php 39/39 (one system:support-follow-test ticket over two failing calls), session_door.php 115/115, rules_check Go (32 gaps, none blocking); map adds two live-read:support Done-when items (executive, 1280 and 390).",
-    "role": "CTO"
-   },
-   "n": 21249,
-   "at": "2026-12-24T19:36:08Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4713,7 +4702,18 @@
    },
    "n": 21648,
    "at": "2026-12-25T01:59:55Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 3 decision (CTO, separate session; the CFO's concurrence is 21638/21641 on #2415, with this text sent to the CFO): the Suggest a change to 0173 is APPROVED, in the session's wording with two additions in brackets. Note text for 0173: \"Note, 2026-12-25 (Tier 3, the CTO, #2415; CFO concurring): each outside service in service-defs.php may carry a behaviour-checks entry. It is a check of the service's own behaviour that a plan depends on, run only against the service's sandbox and never its production, on request (one run per asking record, a ticket record by an authorized role, never a schedule). Its raw results are posted to the asking ticket through QueueDispatch::record, so the system measures its stated assumptions (R0, playbook principle 11) [and, for a money service, each run is also its own entry in 0098, never overwriting an earlier one (CFO 21641)]. The first entry is quickbooks: the hold, partial capture, single capture, void, Request-Id and saved-card checks [and several authorizations open at once on one card, which 21614's fallback needs] (#2415, for #2372).\"",
+    "role": "cto"
+   },
+   "n": 21649,
+   "at": "2026-12-25T02:00:27Z"
   }
  ],
- "last_n": 21648
+ "last_n": 21649
 }
