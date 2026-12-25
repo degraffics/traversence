@@ -1,0 +1,55 @@
+{
+ "ticket": 2426,
+ "title": "While the support queue is paused, the turn passes to the next open ticket in the queue's order by itself",
+ "why": "Queue move 21693 (support ticket TRV-20261225-00017; Jason, 2026-12-25: \"move forward one ticket at a time\"). The pause's allow list names one ticket; when that ticket finished, nothing ran until a person or a session edited the file. It names ticket 2, which is Resolved, so no support task runs on live now.",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/lib/SupportQueue.php",
+  "app/admin/support-ticket-console.php",
+  "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md",
+  "app/ui/faq/180-work-queue/0120-support-queue-turn.md"
+ ],
+ "changes": [
+  {
+   "what": "Passes the turn when the ticket that has it is Resolved, Closed, merged or Pending: the next open, not Pending ticket in the queue list's own order gets it, with one line on each thread. One transaction, the row locked, never on staging",
+   "where": "SupportRun::advance, turnEnds, pause, paused, pauseSql; SupportQueue::nextInOrder, orderBy"
+  },
+  {
+   "what": "Does it at the event (a move, a merge, a release of the queue's code going live), else on the clock's next run, and reads the ticket that got the turn again and starts its ready tasks",
+   "where": "SupportQueue::passTurn, after, merge, tick, onReleaseLive"
+  },
+  {
+   "what": "A task is started by one process at a time: a lock per task, and the task read again under it, so an event and the clock never send one twice",
+   "where": "SupportRun::onTask, startTask, startReady, sweep"
+  },
+  {
+   "what": "A held task says whose turn it is; a ticket with the turn no longer shows the pause's old reason",
+   "where": "SupportRun::paused, agentLine, verifyNow, applyVerify; app/admin/support-ticket-console.php"
+  },
+  {
+   "what": "FAQ: how the turn passes (new), and what a held task says (R16)",
+   "where": "app/ui/faq/180-work-queue/0120, 0080"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/queue_turn.php",
+  "tools/support-step5-tests/tier_true.php",
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/next_step.php",
+  "tools/support-step5-tests/live_rederive.php",
+  "tools/support-step5-tests/session_door.php",
+  "tools/support-step5-tests/no_dead_ends.php",
+  "tools/support-step5-tests/dispatch_ref.php",
+  "tools/support-step5-tests/r5.php"
+ ],
+ "map": "handoffs/2426-map.json",
+ "evidence": "Built on the live mirror main 065b93c (Sync 2026-12-25 04:50 UTC, #2427 live). queue_turn.php 63/0 on MariaDB, on a copy that holds live's own support-paused.json; ten deliberate breaks of the code each made it fail (tried on the build before #2427, the same change). tier_true.php 90/0. The area's other PHP tests, each on its own copy and database, give the same results on the live code and with this release, except three whose checks quote the pause's old words (pause_allow, task_states, b2_verify), updated here. Failing on the live code too, in the builder's setup: r4a, r4b, r5f, r5f3, route, no_session_verify, ticket, b2_verify (one check) and engine. The built page at 1280 and 390, sample data: design/2426/built on claude/design-2426, drawn from this build. Not tried: MySQL 5.7 itself (MariaDB here); PHP 8.0 itself (8.3 here).",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/queue_turn.php",
+   "what": "When the ticket with the turn is Resolved, Closed, merged or Pending, the first open, not Pending ticket in the queue list's own order gets it by code, with a line on both threads, never one a session names"
+  }
+ ],
+ "done_when_live": "The two lines on /admin/dashboard/support/2 are written by the live site when this release goes live; staging never passes the turn.",
+ "data_reason": "Live code, not a migration, writes: one row in site_release_settings (support_turn: whose turn it is), and one support_thread line on each ticket whose turn ends or begins. On live it runs once at this release's Live event: ticket 2 is Resolved, so the first open, not Pending ticket in the queue's order gets the turn (read at 05:35 UTC: TRV-20261218-00005, Critical IV) and its ready tasks run, which can start sessions within the queue's existing limits. Put back: a release that edits app/data/support-paused.json starts the turn again from its own list, and an empty list stops every support task."
+}

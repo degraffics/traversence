@@ -65,7 +65,7 @@ if (!$had) {
     $tp = $S::addTask($pdo, $a, 'Paused one', 'plan', 'Project Manager', 'test');
     $p = $task($tp);
     $ok('(c) paused: a new task is Queued with the pause\'s reason, nothing sent', $p['status'] === 'Queued' && (string) $p['call_id'] === '' && strpos((string) $p['next_step'], 'Queued: the support queue is paused: all task activity stops (test)') === 0, $p);
-    $ok('(c) paused: its Agent line says Queued and the pause\'s reason', $R::agentLine($p) === 'Project Manager · Queued: the support queue is paused: all task activity stops (test)', $R::agentLine($p));
+    $ok('(c) paused: its Agent line says Queued and the pause\'s reason', $R::agentLine($p) === 'Project Manager · Queued: the support queue is paused: all task activity stops (test). No ticket has a turn; a ticket\'s tasks run once a release names it or ends the pause.', $R::agentLine($p));
     $ok('(c) paused: a task sent before the pause shows Queued and the pause\'s reason too', strpos($R::agentLine(['agent' => 'CEO', 'status' => 'Queued', 'next_step' => 'Queued: sent to its session (call st-1-1)', 'call_id' => 'st-1-1']), 'CEO · Queued: the support queue is paused') === 0);
     unlink($pf);
     $R::sweep($pdo);
