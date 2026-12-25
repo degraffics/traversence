@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T10:55:26.800Z",
+ "at": "2026-12-25T11:03:43.657Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2682,8 +2682,8 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
-   "session": "PM task call (138-261224225743)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 10:59 UTC: PM task call (138-261224225743) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5694,8 +5694,8 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "PM task call (741-261224225746)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 10:59 UTC: PM task call (741-261224225746) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8264,7 +8264,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (35 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (36 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16533,7 +16533,7 @@
    "stage": "planning",
    "tier": 1,
    "build_brief": "",
-   "done_when": "A corrected mockup of both pages at 1280 and 390 is recorded with queue.py design <id> mockup, and every named role passes it; each folded-in fault is mapped to a change in the mockup or to a reason it stays; the build is then split into releases, each its own ticket",
+   "done_when": "design_review_2487-test passes",
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "returned": "",
    "help": [],
@@ -16545,9 +16545,9 @@
    "hold": "",
    "design_due": [
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2487 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2487 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -16979,8 +16979,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 55,
+   "count": 59,
    "last_day": [
+    {
+     "record": 43185,
+     "ticket": 138,
+     "kind": "incident",
+     "words": "R6: PM task call (138-261224225743) · task #138 · 2026-12-25 10:59 UTC · claim held with no sign of work since Dec 24, …"
+    },
+    {
+     "record": 43184,
+     "ticket": 138,
+     "kind": "incident",
+     "words": "0182: ticket #138 · task #138 · 2026-12-25 10:59 UTC · No activity for 12 hours at Confirmation (Priority 2: its stall …"
+    },
+    {
+     "record": 43183,
+     "ticket": 741,
+     "kind": "incident",
+     "words": "R6: PM task call (741-261224225746) · task #741 · 2026-12-25 10:59 UTC · claim held with no sign of work since Dec 24, …"
+    },
+    {
+     "record": 43182,
+     "ticket": 741,
+     "kind": "incident",
+     "words": "0182: ticket #741 · task #741 · 2026-12-25 10:59 UTC · No activity for 18 hours at Confirmation (Priority 4: its stall …"
+    },
     {
      "record": 43172,
      "ticket": 2387,
@@ -17076,30 +17100,6 @@
      "ticket": 731,
      "kind": "incident",
      "words": "0182: ticket #731 · task #731 · 2026-12-25 05:10 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 42692,
-     "ticket": 734,
-     "kind": "incident",
-     "words": "0182: ticket #734 · task #734 · 2026-12-25 05:10 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 42691,
-     "ticket": 736,
-     "kind": "incident",
-     "words": "0182: ticket #736 · task #736 · 2026-12-25 05:10 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 42690,
-     "ticket": 2376,
-     "kind": "incident",
-     "words": "R6: PM task call (2376-261224170608) · task #2376 · 2026-12-25 05:10 UTC · claim held with no sign of work since Dec 24…"
-    },
-    {
-     "record": 42687,
-     "ticket": 738,
-     "kind": "incident",
-     "words": "0182: ticket #738 · task #738 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -17132,9 +17132,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14903,
+   "agent": 14910,
    "escalation": 144,
-   "substitution": 1324,
+   "substitution": 1325,
    "person": 4071,
    "governance": 125
   },
@@ -17246,9 +17246,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 225,
+    "agent": 232,
     "escalation": 0,
-    "substitution": 280,
+    "substitution": 281,
     "person": 160,
     "governance": 0
    }
@@ -17322,7 +17322,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 126,
+    "substitution": 127,
     "person": 1453,
     "governance": 22
    },
@@ -17352,7 +17352,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10497,
+    "agent": 10504,
     "escalation": 121,
     "substitution": 922,
     "person": 1439,
@@ -18577,7 +18577,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 73,
+    "substitution": 74,
     "person": 36,
     "governance": 0
    },
@@ -18602,7 +18602,7 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 40,
+    "agent": 47,
     "escalation": 0,
     "substitution": 183,
     "person": 93,
@@ -18646,6 +18646,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T11:03:06Z",
+    "who": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2484,
     "at_utc": "2026-12-25T10:46:27Z",
@@ -18813,13 +18820,6 @@
     "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T08:55:15Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
@@ -18831,6 +18831,6 @@
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 101
+  "done": 100
  }
 }
