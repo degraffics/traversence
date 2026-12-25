@@ -35,13 +35,14 @@ $tz = (string) ($in['tz'] ?? '');
 try {
     if ((string) ($in['act'] ?? '') === 'standing') {   // #2527 (ADR D, move 22470): read only, before the one-ticket lookup: each ticket's line, lateness, count and wheel, for the page's redraw (#2333)
         require_once __DIR__ . '/../../app/lib/SupportRun.php'; require_once __DIR__ . '/../../app/admin/support-console.php';
-        $ids = is_array($in['ids'] ?? null) ? array_values(array_unique(array_map('intval', $in['ids']))) : [];
-        if (!$ids || count($ids) > 100) Response::error('Send from 1 to 100 ticket ids.', 422, 'ids');
+        $raw = is_array($in['ids'] ?? null) ? array_values($in['ids']) : [];
+        $ids = array_values(array_unique(array_map('intval', array_filter($raw, fn ($v) => is_int($v) || (is_string($v) && ctype_digit($v))))));   // Release & QA 4: a junk id is never read as another ticket
+        if (!$raw || count($raw) > 100 || count($ids) !== count(array_unique(array_map('strval', $raw)))) Response::error('Send from 1 to 100 ticket ids, each a number.', 422, 'ids');
         $viewer = tv_support_viewer(); $out = [];
         foreach ($ids as $i) {
             if ($i < 1 || !($k = SupportQueue::ticket($pdo, $i))) continue;   // a ticket that isn't here is left out, never an error for the rest
             $s = SupportQueue::standing($pdo, $k, $viewer);   // masked per ticket for staff outside a restricted one (#2525)
-            $out[$i] = ['kind' => $s['kind'], 'line' => $s['line'], 'over' => $s['over'], 'late' => $s['late'], 'running' => (bool) $s['running'], 'count' => tv_support_count_words($s['tasks'])];
+            $out[$i] = ['kind' => $s['kind'], 'line' => $s['line'], 'over' => $s['over'], 'late' => $s['late'], 'running' => (bool) $s['running'], 'count' => tv_support_count_words($s['tasks'] ?? null)];
         }
         Response::success(['standing' => (object) $out]);
     }

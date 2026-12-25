@@ -35,12 +35,13 @@
  "tests": [
   "tools/support-step5-tests/one_line.php",
   "tools/support-step5-tests/one_line.mjs",
+  "tools/support-step5-tests/one_line_mask.php",
   "tools/support-step5-tests/ticket_true.php",
   "tools/support-step5-tests/page.php",
   "tools/support-step5-tests/founder_wait.php"
  ],
  "high_risk": "privacy: what a restricted ticket's line and the new API read show to staff outside it (Tier 4, the CTO)",
- "evidence": "Built on the live mirror main a3fcafc (Sync 2026-12-25 22:44 UTC). one_line.php 100/0 (America/Phoenix and UTC), one_line.mjs 11/0, ticket_true 15/0, page 36/0, ticket 27/0, founder_wait 157/0, support-visibility-test 61/0, test_support_visibility 61/0, founder_answer_flow 47/0, related 34/0, reply_step 57/0, no_dead_ends 40/0, on MariaDB 10.11, PHP 8.3. Release & QA's review of the draft: Go, no blocking finding; its findings fixed (8782247). Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "evidence": "Built on the live mirror main a3fcafc (Sync 2026-12-25 22:44 UTC). one_line.php 99/0, one_line_mask.php 30/0 (12 fail with the mask planted out) (America/Phoenix and UTC), one_line.mjs 11/0, ticket_true 15/0, page 36/0, ticket 27/0, founder_wait 157/0, support-visibility-test 61/0, test_support_visibility 61/0, founder_answer_flow 47/0, related 34/0, reply_step 57/0, no_dead_ends 40/0, on MariaDB 10.11, PHP 8.3. Release & QA's review of the draft: Go, no blocking finding; its findings fixed (8782247). Not run: PHP 8.0, MySQL 5.7, the live site. Release & QA's re-review on a3fcafc: Go, its findings 1-6 fixed. founder_wait and founder_answer_flow need DB_* set to the test database and the website beside the app.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/one_line.php",
@@ -49,6 +50,10 @@
   {
    "test": "tools/support-step5-tests/one_line.mjs",
    "what": "The page keeps the line and the wheel true without a reload: 15 s while running, 60 s otherwise, none while hidden, at once when shown, backing off"
+  },
+  {
+   "test": "tools/support-step5-tests/one_line_mask.php",
+   "what": "With release 1's real access(), staff outside a restricted ticket, its maker and a signed-out reader get only its status and owner (and the wheel) from standing() and the API; full readers get the whole line; junk ids are refused"
   }
  ],
  "done_when_live": "On live, a ticket page read by the test Executive (live-read support) shows the one line at the top (#st-wait or #st-one, data-sq-line) with its task count, and the list's rows show the same line once release 2 places it."

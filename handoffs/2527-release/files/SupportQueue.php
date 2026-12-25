@@ -1923,12 +1923,24 @@ SQL;
      */
     public static function standing(PDO $pdo, array $t, string $viewer = ''): array
     {
-        $s = self::standingFull($pdo, $t, $viewer);
-        if (method_exists(self::class, 'access')) {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only
+        if (method_exists(self::class, 'access')) {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5)
             try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; }
-            if ($a !== 'full') $s = ['kind' => 'private', 'line' => (string) ($t['status'] ?? '') . ' · ' . ((string) ($t['assigned'] ?? '') !== '' ? (string) $t['assigned'] : 'Unassigned'), 'who' => '', 'over' => '', 'next' => '', 'late' => '', 'since' => '', 'tasks' => [0, 0]] + $s;   // the wheel stays: it carries no words (#2525)
+            if ($a !== 'full') return ['kind' => 'private', 'line' => (string) ($t['status'] ?? '') . ' · ' . ((string) ($t['assigned'] ?? '') !== '' ? (string) $t['assigned'] : 'Unassigned'),
+                'who' => '', 'since' => '', 'over' => '', 'late' => '', 'next' => '', 'tasks' => null, 'running' => self::liveCall($pdo, (int) ($t['id'] ?? 0))];   // the wheel stays: it carries no words (#2525); no count, never "No tasks yet" (Release & QA 1)
         }
-        return $s;
+        return self::standingFull($pdo, $t, $viewer);
+    }
+
+    /** A task on the ticket whose call is live: working()'s first clause (ADR C, move 22470), the wheel's one rule. Never throws. */
+    private static function liveCall(PDO $pdo, int $id): bool
+    {
+        try {
+            require_once __DIR__ . '/SupportRun.php';
+            $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status IN ('Queued', 'Running') AND call_id LIKE 'st-%'"); $q->execute([$id]);
+            $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
+            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) > $old) return true;
+        } catch (Throwable $x) { }
+        return false;
     }
 
     private static function standingFull(PDO $pdo, array $t, string $viewer): array

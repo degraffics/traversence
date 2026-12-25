@@ -226,9 +226,11 @@ function tv_support_late(array $s, int $id): string
 /** "2 of 3 tasks done" (taskCounts: a withdrawn task leaves both numbers, move 22183 (8)). */
 function tv_support_count(array $s, int $id): string
 {
-    return '<span data-sq-count="' . $id . '">' . tv_w_e(tv_support_count_words($s['tasks'])) . '</span>';
+    $w = tv_support_count_words($s['tasks'] ?? null);
+    return '<span data-sq-count="' . $id . '"' . ($w === '' ? ' hidden' : '') . '>' . tv_w_e($w) . '</span>';
 }
-function tv_support_count_words(array $c): string { [$n, $d] = $c; return $n < 1 ? 'No tasks yet' : $d . ' of ' . $n . ' task' . ($n === 1 ? '' : 's') . ' done'; }
+/** '' when the count isn't the reader's to see (a masked ticket: tasks null), never a false "No tasks yet". */
+function tv_support_count_words(?array $c): string { if ($c === null) return ''; [$n, $d] = $c; return $n < 1 ? 'No tasks yet' : $d . ' of ' . $n . ' task' . ($n === 1 ? '' : 's') . ' done'; }
 
 function tv_support_line_css(): string
 {
@@ -251,7 +253,7 @@ function tv_support_line_script(): string
         . 'put("data-sq-line",id,function(x){x.textContent=s.line;x.setAttribute("data-sq-kind",s.kind);});'
         . 'put("data-sq-over",id,function(x){x.textContent=" · "+s.over;x.hidden=!s.over;});'
         . 'put("data-sq-late",id,function(x){x.textContent=s.late;x.hidden=!s.late;x.classList.toggle("on",/^Late/.test(s.late));});'
-        . 'put("data-sq-count",id,function(x){x.textContent=s.count;});'
+        . 'put("data-sq-count",id,function(x){x.textContent=s.count;x.hidden=!s.count;});'
         . 'put("data-sq-wheel",id,function(x){x.hidden=!s.running;});});}'
         . 'function running(){return !!document.querySelector("[data-sq-wheel]:not([hidden])");}'
         . 'function next(){clearTimeout(timer);if(document.hidden)return;timer=setTimeout(ask,fails?Math.min(300000,60000*Math.pow(2,fails)):(running()?15000:60000));}'
