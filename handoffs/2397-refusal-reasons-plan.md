@@ -86,7 +86,8 @@ The zip needed no fix; the PM had to choose an order (move 21401).
          refused as well as one that isn't loopback. If that refusal reaches `pipeline_check`, its code is chain-test/not-run.
        - **C5.** Integration map (0184 §3). Search terms "--test", "rerun", "re-run a", "run_one" over decisions/, tools/, .github/ and the playbook: no other command re-runs a refused release's test.
          - `donewhen.py tests`: read by beforeafter.yml:158, and by workflow_setup.py's rule that a job running it needs the test setup.
-         - `run_tests` and `test_env`: send.py's guard, support_verify.py, beforeafter.yml; unchanged for them, except that `TV_REFUSALS` is dropped.
+         - `run_tests` and `test_env`: send.py's guard and its chain test (`pipeline_check`), support_verify.py, beforeafter.yml and the rerun command. Changed for all of them: `TV_REFUSALS` is dropped, and so is every
+           `GIT_CONFIG_*` variable. No workflow in .github sets one, so only a session's runs change. The `GIT_CONFIG_*` part is the second half of #2402 (move 21484).
          - `pipeline_check`: send.py, test_r12_sends.py, release_send_test.py, test_db_config_test.py.
          - `checkout.take()` returns 'parts' and `zip_review()` takes parts=: read by send.py's `take_claims` and zipcheck.py; checkout.py's own claim command and test_checkout.py are unchanged.
          - `failure_problems` (rules_check.py) adds its reasons: read by send.py.
