@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "mockup",
-    "role": "ux-prototyper",
-    "ref": "design/2397/mockup.html, words.md and 44 PNGs (22 states at 1280 and 390), on branch claude/refusal-reasons-2397",
-    "note": "r4: both 21518 command fixes (flag values quoted with shlex.quote; chain-test/fails names each new failing check, with the safety rule and the line on checks that already fail on live) and the requested suggestions. Changed states: 01 to 06, 10 to 13, 15 to 20. State 17 now draws chain-test/fails, one name held back, in place of 'a field left out'. Unchanged: 00, 07, 08, 09, 14, 21. The table at the end of words.md lists every change by move, code and state. Longest record 2,998 characters; no sideways scroll at 1280 or 390."
-   },
-   "n": 21520,
-   "at": "2026-12-24T23:23:13Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4644,7 +4632,18 @@
    },
    "n": 21919,
    "at": "2026-12-25T07:18:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO), PR #2911 at 9f7db0f53e0ed2388bab391aff3fd260b831c15b: Go, no must-fix. It replaces my No-go at f8bf6972 (21900); its three items are fixed.\nCondition 2 (21877, 21882) now holds: with the zip's retry spent, a head this workflow made waits for a push, past the 6-hour trim and after a killed run. The commit subject (own_head) is a safe signal here: it only decides whether to wait, never approves or merges, and it is asked only when moves_history says the retry is spent. Copying the words only makes that head wait. An own head whose zip was never retried is still recovered. The merge is still pinned to the verified sha or this run's own leased rebuild.\nSHOULD-FIX 1: release_send.py ask_spent (line 400) says one question 'once for this head', but recorded() reads the 6-hour queue file, so after each trim the same question is asked again (reproduced). 0184 says one question. Look the key up in moves_history.\nSHOULD-FIX 2: a real push whose tip keeps the workflow's subject (a rebase or amend of its commit) also waits, though the record says 'a new push' is enough (reproduced; an ordinary new commit on top is sent). Say 'a new commit on the branch' in ask_spent's Next, ONCE and cmd_land's line. Never a dead end: the ticket has the question.\nKnown and accepted: if a builder's push after a spent retry is itself killed after put_outputs, that head waits too, with the question. Safe side.\nTests rerun in a scratch copy: test_land 39 and release_send_test 46 pass. Real GitHub lag and a live run are untested. This is a plain review record; Release & QA's build gate is its own.",
+    "role": "cto"
+   },
+   "n": 21920,
+   "at": "2026-12-25T07:19:56Z"
   }
  ],
- "last_n": 21919
+ "last_n": 21920
 }
