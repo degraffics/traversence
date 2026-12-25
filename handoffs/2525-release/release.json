@@ -60,8 +60,8 @@
    "where": "SupportRun::verifyWhy, PRIVATE_VERIFY, packetFor; api/support.php move"
   },
   {
-   "what": "The private tickets' ids and session keys are kept in releases/support-private.json on main, written by the site when the set changes, so support_move.py refuses a session's words on one before they are committed (22519 (6))",
-   "where": "SupportQueue::publishPrivate; DocsRepo::saveSupportPrivate; SupportRun::onSessionNew; tools/page-audit/support_move.py"
+   "what": "The private tickets' ids and session keys are kept in releases/support-private.json on main, written by the site when the set changes, so support_move.py refuses a session's words on one before they are committed (22519 (6)) (support_move.py's refusal goes in by its own PR, #2963)",
+   "where": "SupportQueue::publishPrivate; DocsRepo::saveSupportPrivate; SupportRun::onSessionNew"
   },
   {
    "what": "Alarms, No-go lines and the system tickets raised about a private ticket carry its number and the kind of stop only (22519 (7))",
@@ -80,9 +80,23 @@
   "tools/support-step5-tests/task_contract.php",
   "tools/support-step5-tests/no_dead_ends.php",
   "tools/support-step5-tests/r5t.php",
-  "tools/support-step5-tests/reply_step.php",
-  "tools/support-step5-tests/test_support_move_private.py"
+  "tools/support-step5-tests/reply_step.php"
  ],
  "high_risk": "privacy and access: who can see a member's ticket (Tier 4, the CTO, with the privacy guards' review)",
- "evidence": "Built on the live mirror main 04e0394. test_support_visibility.php 47/0 on MariaDB 10.11, PHP 8.3, each fix with a login inside and one outside; four planted faults (the API gate, the list's masking, the log rule, the maker's view) each fail it. The area's other PHP tests give the baseline's counts (handoffs/2525-baseline.txt); five tests read a member's ticket as nobody and were updated to read as the PM or to open their sample ticket to staff. Pages compared with the mockup at 1280 and 390, no sideways scroll. Not run: PHP 8.0, MySQL 5.7, the live site."
+ "evidence": "Built on the live mirror main 1c5349b (Sync 2026-12-25 19:16 UTC, after #2523 and #2534), three-way merged from the build on 04e0394 with no conflicts. test_support_visibility.php 60/0 on MariaDB, PHP 8.3, each fix with a login inside and one outside, plus the privacy guard's conditions 2-8 (22519); planted faults (the API gate, the list's masking, the log rule, the maker's view, the multi-ticket API, the merge, the packet, the alarm words, the build-job hold) each fail it. Every other support-step5 test gives the same result on this copy as on the live mirror itself (reply_step opens its sample ticket to staff: a Customer ticket is no longer verified by code). The private and maker pages at 390 and 1280: no sideways scroll; Status and Owner stack at 390. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/test_support_visibility.php",
+   "what": "test_support_visibility passes: fixes (a) to (d) with one login inside the ticket and one outside, on the page, the list, search, related tickets, the API and the logs; narrowing, widening and Undo; the privacy guard's conditions 2 to 8 (22519)"
+  },
+  {
+   "test": "tools/support-step5-tests/reply_step.php",
+   "what": "reply_step passes: the reply step on a ticket open to staff, unchanged"
+  },
+  {
+   "test": "tools/support-step5-tests/ticket.php",
+   "what": "ticket passes, read as the Project Manager"
+  }
+ ],
+ "done_when_live": "No member-facing intake exists yet (release 6), so no member's ticket is made on live by this release; old tickets are set once by the backfill. The live check: the test Executive's live read of a private ticket's page shows the private view (number, Status, Assigned, the sentence), and an open ticket's page is unchanged (live-read.yml)."
 }

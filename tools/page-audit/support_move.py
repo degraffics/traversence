@@ -31,49 +31,7 @@ FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'support-
 REL = 'releases/support-moves.json'
 
 
-# #2525 (the privacy guard's 22519 (6)): this repository is public. A private support ticket (its ids and session keys in
-# releases/support-private.json, written by the site) takes a move's number, kind and outcome only: any words are refused here,
-# before they are committed, and the move carries PRIVATE_WORDS instead. Its words are written on the ticket's own page.
-PRIVATE_FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'support-private.json')
-PRIVATE_WORDS = 'private ticket: its words are on its page'
-
-
-def private_list():
-    """The private tickets' ids and keys: main's copy where git has it (the newest), else the working file; none when neither is there."""
-    txt = None
-    try:
-        import subprocess
-        r = subprocess.run(['git', 'show', 'origin/main:releases/support-private.json'], cwd=os.path.dirname(os.path.abspath(__file__)),
-                           capture_output=True, text=True, timeout=20)
-        if r.returncode == 0:
-            txt = r.stdout
-    except Exception:
-        txt = None
-    if txt is None and os.path.exists(PRIVATE_FILE):
-        txt = open(PRIVATE_FILE).read()
-    try:
-        d = json.loads(txt) if txt else {}
-    except ValueError:
-        d = {}
-    return set(int(x) for x in d.get('tickets', []) if str(x).isdigit()), set(str(x) for x in d.get('keys', []))
-
-
-def private_words(ticket, key, texts, actions=None):
-    """Refuses words on a private ticket (texts: {flag: value}); returns True when the ticket is private (the move then carries PRIVATE_WORDS)."""
-    ids, keys = private_list()
-    if not ((int(ticket or 0) and int(ticket) in ids) or (str(key or '').strip() and str(key).strip() in keys)):
-        return False
-    said = [f for f, v in texts.items() if str(v or '').strip() and str(v).strip() != PRIVATE_WORDS]
-    if said or actions:
-        raise SystemExit('refused: support ticket %s is private: this public repository takes its number, kind and outcome only (%s).'
-                         ' Write the words on the ticket\'s own page; leave %s empty here.'
-                         % (ticket or key, 'its actions' if actions and not said else ', '.join(said), ', '.join(said) or '--actions'))
-    return True
-
-
 def add_cannot(path, task, ticket, why, session):
-    if private_words(ticket, '', {'--why': why}):
-        why = PRIVATE_WORDS
     if len(why.strip()) < 10:
         raise SystemExit('refused: say why it cannot be done and what it needs (at least a few words)')
     if not session.strip():
@@ -88,8 +46,6 @@ def add_cannot(path, task, ticket, why, session):
 
 
 def add(path, task, ticket, evidence, session):
-    if private_words(ticket, '', {'--evidence': evidence}):
-        evidence = PRIVATE_WORDS
     if not evidence.strip():
         raise SystemExit('refused: a task is done with its evidence (what was checked and the proof)')
     if not session.strip():
@@ -147,10 +103,6 @@ def add_result(d, task, ticket, outcome, evidence, session, actions=None, to='',
     """#2263 Release A: one result move {n, task, ticket, event: result, outcome, evidence, actions, session[, to, question]}. Pure: edits d, returns n."""
     if outcome not in OUTCOMES:
         raise SystemExit('refused: the outcome is done, nogo or question')
-    if private_words(ticket, '', {'--evidence': evidence, '--question': question}, actions):
-        evidence = PRIVATE_WORDS
-        if outcome == 'question':
-            raise SystemExit('refused: support ticket %s is private: ask its question on the ticket\'s own page' % ticket)
     if not str(evidence).strip():
         raise SystemExit('refused: a result carries its evidence (what was checked and the proof)')
     if not str(session).strip():
@@ -319,8 +271,6 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
     Pure: edits d, returns n."""
     if kind not in RECORD_KINDS:
         raise SystemExit('refused: a record is one of ' + ', '.join(RECORD_KINDS))
-    if private_words(ticket, key, {'--note': note}):
-        note = PRIVATE_WORDS
     if not str(note).strip():
         raise SystemExit('refused: a record says what happened (--note)')
     if not str(role).strip() or not str(session).strip():
