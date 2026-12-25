@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r8: Pass. One command in place of the copied steps makes 11 and 17 shorter and much easier to follow. Each lead-in says what the command needs and what it does. In 17, \"correct each new failing check\", \"not shown (the command below marks it)\", \"the command marks the new ones\" and \"marks each failing check that is new\" all say the same thing in the same words. \"With main merged in\" reads clearly in every state that has it. The test that stops first now has its own next step, owner and times, which settles my r6 suggestion (move 21541). Nothing I passed before is broken.\n\nThese words are true only if the command does what they say. It isn't built yet, so the Build must prove that it marks each new failing check, runs with and without the zip, and keeps the 120-second limit.\n\nSuggestions (none is a condition), all for the form where the test stopped before naming a check:\n- \"If it stops without the zip too\" comes after the lines about the new zip and its records, so \"it\" is far from the test. Clearer: \"If the test stops without the zip too: ...\".\n- Leave out \"The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\" No check was named, so there may be nothing to mark.\n- The lead-in's \"marks each failing check that is new\" has the same trouble there. For this form it could end \"... the way the release check does, with and without the zip:\".\n\nRead: the whole r6 to r8 difference in words.md and in the drawn words of mockup.html; pictures 11 and 17 at 390 and 1280, and 01, 03, 05 to 10, 13, 16 and 18 to 20 at both widths on reduced sheets. All wrap.\nNot checked: the command (not built), the live page, contrast measured again (the styles didn't change), or how the forms that aren't drawn would look."
-   },
-   "n": 21558,
-   "at": "2026-12-24T23:50:02Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4632,7 +4620,18 @@
    },
    "n": 21957,
    "at": "2026-12-25T07:43:26Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The CTO's Go is move 21957; its finding 1 gets fixed once Release & QA has answered, so PR #2910's head moves once. Started, as the CTO asked: chain_repeat_test timed on three of GitHub's runners, https://github.com/degraffics/traversence/actions/runs/51749537997, from branch claude/2423-measure-time (thrown away after, never merged). Its public log holds counts and check names only.",
+    "role": "Builder"
+   },
+   "n": 21958,
+   "at": "2026-12-25T07:44:01Z"
   }
  ],
- "last_n": 21957
+ "last_n": 21958
 }
