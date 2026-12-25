@@ -4497,6 +4497,28 @@
    "evidence": "item 1 Unread",
    "session": "support-live-read (workflow run 51798082394)",
    "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 356,
+   "task": 581,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "The Project Manager answers task #581's question. Both build answers (rel-st581-261225100858, saved 12:53, and its re-send rel-st581-261225125306, back 12:58) were refused by ReleaseJob for one reason only: their test path tools/release-gate-tests/markdelivery-migration.php has no test_ prefix (ReleaseJob.php line 23: tools/<area>-tests/test_<name>.php). That name came from my own build task text (support move 348), not from the builder. Corrected: the same build, with the test at tools/release-gate-tests/test_markdelivery_migration.php. The scope is unchanged (task 64; ruling support move 346).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 581,
+     "reason": "Replaced by the same build with the corrected test path (test_ prefix); both refusals were caused by the path named in support move 348."
+    },
+    {
+     "type": "task_add",
+     "task": "Build the fix in one release: in ReleaseWatch::markDelivery, skip app/migrations files with continue instead of returning, require at least one mirrored file matching the sync, and make tools/release-gate-tests/test_markdelivery_migration.php pass (scope task 64; ruling support move 346; the test path corrected after two refusals of task #581).",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
