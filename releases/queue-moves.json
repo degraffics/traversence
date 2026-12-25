@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2393,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed b8795695d4e05c876ea668c46f8aee365e33b0fd for PR #2886 support-reply-step-2393.zip (sha256 74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 21406,
-   "at": "2026-12-24T22:28:13Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2393,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2886 support-reply-step-2393.zip (sha256 74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501): support-reply-step-2393.zip is in main (b8795695d, PR #2886), run https://github.com/degraffics/traversence/actions/runs/51677814639.",
     "role": "release-send"
@@ -4629,7 +4618,21 @@
    },
    "n": 21805,
    "at": "2026-12-25T05:35:12Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Judged on PR #2907 head 11ad13ec6, handover merged onto main 2bdd3ce8f, mirror main still 065b93c, nothing in flight on its files. RAN: zipcheck exit 0 (clean); map_check Go; the PR carries only the pair, handoffs/ and tools/support-step5-tests/. The nine named tests as the door runs them (strict_lay): all pass, queue_turn 63/63, tier_true 90/90. The area's PHP tests, own database and copy, with and without the pause file, live against live plus the zip: no check that passes on live fails with it, except those quoting the pause's old words (pause_allow, task_states, b2_verify) and related.php's last-line read, all four updated here; the edits don't weaken a check. session_door failed once on each side only while two copies ran at once (a server-wide lock); alone, 3 of 3 pass on both. Browser tests: b1_actions, done_when_whole, ticket, ticket_true, ticket_tz, related, r4b, page the same on both; b2_verify and reply_shots fail the same way on both here. I broke the code 26 ways: queue_turn.php failed on 24; the other two change no behaviour. LIVE EVENT, simulated with live's own pause file and sample tickets in the 05:35 order (live itself not read): ticket 2's line, ticket 5's line, one support_turn row, ticket 5's ready task sent once and no other ticket's; the byte check's second event and the clock add nothing. WAY BACK tried: allow [7] gives 7 the turn at once (its ready tasks start on the clock's next run), allow [] stops all, and the old code over the new row returns to ticket 2 only. NO BLOCKING FAULT. Notes: (1) release.json's evidence names three updated tests and leaves out the fourth, related.php:57. (2) its data_reason names the turn row and lines; the ticket that gets the turn is also read again (derive, nextVerify, unreadTasks), which can add its own steps, tasks and lines, as release.json's changes say. (3) the 0184 note is still only on claude/0184-queue-turn-2426 and must merge with the release. Not tried: MySQL 5.7, PHP 8.0. Still needed: Tier 4 on this sha (data_reason).",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "e9951c7a7f5407849f71c7aa34a612f1f1ad0ca0ac8f85d3a1f043dc60f7e7b1"
+   },
+   "n": 21806,
+   "at": "2026-12-25T05:46:23Z"
   }
  ],
- "last_n": 21805
+ "last_n": 21806
 }
