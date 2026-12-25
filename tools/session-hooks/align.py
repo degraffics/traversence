@@ -237,6 +237,22 @@ def release_problem(tk, c, where):
     return ''
 
 
+def handover_preflight(where, c):
+    """#2522: a push of a branch that hands a release over is refused here for what release-send would refuse on it (release_send.preflight,
+    the same function the workflow's pick runs), so the builder sees it before the push, not on the ticket later. Fails open: an error or a
+    slow fetch lets the push through, and the PR's comment still says it (ADR condition 2, move 22527)."""
+    if not c.get('release_send_only') or not branch_adds_release(where):
+        return ''
+    try:
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=where, capture_output=True, timeout=6)   # the start record is on main
+        import release_send
+        why, _waits = release_send.preflight(where, 'HEAD', fetch=False)
+    except Exception as e:   # noqa: BLE001 (fail open)
+        sys.stderr.write('align.py: the handover pre-flight did not run (%s); the push goes ahead.\n' % type(e).__name__)
+        return ''
+    return '; '.join(why or [])[:1500]
+
+
 def site_problem(tk, c):
     cmd = os.path.basename(tk[0]) if tk else ''
     hosts = c.get('live_hosts', [])
@@ -281,6 +297,11 @@ def pre(event, env, root=ROOT):
             why = push_problem(tk, event.get('cwd') or root, c)
             if why:
                 nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; %s, a ticket move through queue.py' % rel
+            else:
+                pf = handover_preflight(event.get('cwd') or root, c)
+                if pf:
+                    return 2, ('Refused by the session-alignment hook (#2522): release-send would refuse this handover: %s. Next: fix it on the branch '
+                               '(python3 tools/page-audit/release_send.py preflight says the same), then push again; owner this session, now.' % pf)
         elif cmd == 'gh':
             why = gh_problem(tk, c)
             nxt = 'change files on a claude/<topic> branch and open a PR (R2); %s, a ticket move through queue.py' % rel

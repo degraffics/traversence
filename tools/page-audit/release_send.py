@@ -29,6 +29,8 @@ gate wins (a later No-go undoes a Go):
 - design: the ticket's latest DesignGate record is approve or notpage;
 - tier4 is required when the release is high-risk: a data_reason, drops, a migration, a pipeline file (send.py PIPELINE), or release.json's
   "high_risk": true for one of 0180's seven territories; drops also need a Prior Ruling Check record.
+#2522: a refusal is also told on the PR (tell_pr, once per head and reason), and a builder's `release_send.py preflight` (and the git-push hook)
+runs the same pre-door refusals (handover_refusals) before the push. Its test: tools/release-tests/release-send-refusal-test.py.
 Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -93,7 +95,10 @@ def handover_problems(pr, ho, plan):
         out.append('the handover json names its ticket as a number ("ticket": 2383)')
     elif plan.get('ticket') != t and str(plan.get('ticket')) != str(t):
         out.append('the zip\'s release.json names ticket %r, the handover %r' % (plan.get('ticket'), t))
-    if not NOTE_END.search(str(ho.get('note') or '')):
+    if re.search(r'YYYY|HH:MM', str(ho.get('note') or '')):   # #2951 (#2522): the template's placeholder left in
+        out.append('the handover\'s note still holds the placeholder "YYYY-MM-DD HH:MM": put the mirror\'s last sync time in its place, '
+                   'e.g. "built on Sync: 2026-12-25 13:21 UTC" (send.py\'s --note)')
+    elif not NOTE_END.search(str(ho.get('note') or '')):
         out.append('the handover\'s note ends "built on Sync: YYYY-MM-DD HH:MM UTC" (send.py\'s --note)')
     if not SESSION.fullmatch(str(ho.get('session') or '')):
         out.append('the handover names the builder\'s session ("session": "session_…"): its files are claimed for it (R10)')
@@ -323,6 +328,13 @@ class GH:
     def dispatch(self, wf):
         self.api('actions/workflows/%s/dispatches' % wf, 'POST', {'ref': 'main'})
 
+    def comments(self, n):
+        ok, cs = self.api('issues/%d/comments?per_page=100' % n)
+        return [c.get('body') or '' for c in cs] if ok and isinstance(cs, list) else None
+
+    def comment(self, n, body):
+        return self.api('issues/%d/comments' % n, 'POST', {'body': body})[0]
+
 
 def moves_history(ticket, cwd=DOCS, limit=300):
     """Every move on the ticket that main's releases/queue-moves.json has ever held (the file is trimmed; its history isn't)."""
@@ -422,12 +434,64 @@ def record(ticket, kind, note, cwd=DOCS):
                           cwd=cwd, env=env, check=False).returncode == 0
 
 
+TOLD = '<!-- %s -->'   # the refusal key a PR comment carries (#2522): one comment per head and reason
+
+
+def told_text(key, pr, text):
+    """Pure (#2522): the PR comment for a refusal. text is what main's code wrote on the ticket (its reasons and their fix, already public
+    in releases/queue-moves.json), never send.py's output, a test's or a diff (ADR condition 1, move 22527)."""
+    return ('**release-send did not send this handover** (head %s).\n\n%s\n\nFix it, then push a new commit to this branch: a refused head '
+            'is never tried again (`python3 tools/page-audit/release_send.py preflight` runs the same checks before the push).\n\n%s') % (
+        key.split()[1] if len(key.split()) > 1 else '?', text.strip()[:6000], TOLD % key)
+
+
+def tell_pr(gh, pr, key, text):
+    """The refusal on the PR itself (#2522), once for its key: the builder watching the PR sees it. -> posted. Never fails the run."""
+    if not pr or not hasattr(gh, 'comment'):
+        return False
+    try:
+        have = gh.comments(int(pr))
+        if have is None or any(TOLD % key in b for b in have):
+            return False
+        ok = gh.comment(int(pr), told_text(key, pr, text))
+        print('PR #%d: refusal %s %s on the PR.' % (int(pr), key, 'posted' if ok else 'could not be posted'))
+        return bool(ok)
+    except Exception as e:   # a comment is a courtesy: the ticket's record stands
+        print('PR #%s: refusal not posted (%s).' % (pr, type(e).__name__))
+        return False
+
+
 def show(sha, path, cwd=DOCS):
     p = subprocess.run(['git', 'show', '%s:%s' % (sha, path)], cwd=cwd, capture_output=True)
     return p.stdout if p.returncode == 0 else None
 
 
 # ------------------------------------------------------------------ commands
+
+def handover_refusals(pr, files, zb, jb, moves_of, sent=False):
+    """Pure but for moves_of(ticket) (#2522): the refusals before send.py's door, the same for the workflow's candidate() and a builder's
+    preflight, so the two can't drift. -> (stem, facts, why): facts {ho, plan, names, zsha} when why is []; stem '' when the pair can't be named."""
+    if not sent:
+        stem, probs = handover_pair(files)
+        if probs:
+            return stem, None, probs
+    else:
+        stem = sent
+    try:
+        ho = json.loads(jb or b'')
+        import io
+        with zipfile.ZipFile(io.BytesIO(zb or b'')) as z:
+            plan = json.loads(z.read('release.json'))
+            names = [x for x in z.namelist() if not x.endswith('/')]
+    except (ValueError, KeyError, zipfile.BadZipFile) as e:
+        return stem, None, ['the handover\'s zip or json can\'t be read (%s)' % type(e).__name__]
+    facts = {'ho': ho, 'plan': plan, 'names': names, 'zsha': hashlib.sha256(zb).hexdigest()}
+    probs = handover_problems(pr, ho, plan)
+    if probs:
+        return stem, facts, probs
+    why = builder_problem(moves_of(ho['ticket']), ho['ticket'], ho['session'])
+    return stem, facts, [why] if why else []
+
 
 def candidate(pr, gh, cwd=DOCS, mirror=''):
     """-> (state, info): state 'ready' with the handover's facts, 'wait' (checks pending, gates not yet Go) or 'refused'."""
@@ -437,33 +501,21 @@ def candidate(pr, gh, cwd=DOCS, mirror=''):
     sent = sent_handover(files, head, cwd)   # CTO build item 1: sent on an earlier run, not merged: landed, never stranded
     if sent:
         stem, jb = sent
-        zb, path = show(head, INBOX + stem + '.zip', cwd), INBOX
+        zb = show(head, INBOX + stem + '.zip', cwd)
     elif any(f.get('filename', '').startswith(HANDOVER) for f in files):
-        stem, probs = handover_pair(files)
-        if probs:
-            return 'refused', {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem, 'why': probs}
-        zb, jb, path = show(head, HANDOVER + stem + '.zip', cwd), show(head, HANDOVER + stem + '.json', cwd), HANDOVER
+        stem, _ = handover_pair(files)
+        zb, jb = (show(head, HANDOVER + stem + '.zip', cwd), show(head, HANDOVER + stem + '.json', cwd)) if stem else (b'', b'')
     else:
         return 'skip', {}
     info = {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem, 'sent': bool(sent)}
-    try:
-        ho = json.loads(jb or b'')
-        import io
-        with zipfile.ZipFile(io.BytesIO(zb or b'')) as z:
-            plan = json.loads(z.read('release.json'))
-            names = [x for x in z.namelist() if not x.endswith('/')]
-    except (ValueError, KeyError, zipfile.BadZipFile) as e:
-        return 'refused', dict(info, why=['the handover\'s zip or json can\'t be read (%s)' % type(e).__name__])
-    probs = handover_problems(pr, ho, plan)
-    if probs:
-        return 'refused', dict(info, why=probs, ticket=ho.get('ticket'))
-    zsha = hashlib.sha256(zb).hexdigest()
-    risky = high_risk(names, plan, ho, territories(mirror) if mirror else ())   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
-    moves = moves_history(ho['ticket'], cwd)
-    why = builder_problem(moves, ho['ticket'], ho['session'])
+    moves = {}
+    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)), stem if sent else False)
     if why:
-        return 'refused', dict(info, why=[why], ticket=ho['ticket'])
-    ok, missing = gates(moves, ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()))
+        t = ((facts or {}).get('ho') or {}).get('ticket')
+        return 'refused', dict(info, why=why, **({'ticket': t} if t is not None else {}))
+    ho, zsha = facts['ho'], facts['zsha']
+    risky = high_risk(facts['names'], facts['plan'], ho, territories(mirror) if mirror else ())   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
+    ok, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()))
     info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky)
     if not ok:
         return 'wait', dict(info, why=missing)
@@ -527,13 +579,18 @@ def cmd_next(a, gh=None, cwd=DOCS):
         if state in ('refused', 'wait') and info.get('ticket'):
             why = '; '.join(info['why'])
             key = refusal_key(info['head'], why)
-            if state == 'refused' and not recorded(key, cwd):
-                record(info['ticket'], 'result', '%s: PR #%d (%s) not sent: %s. Next: the builder fixes it on the branch; the workflow runs again on '
-                       'its next push.' % (key, info['pr'], info['stem'], why), cwd)
+            if state == 'refused':
+                text = '%s: PR #%d (%s) not sent: %s. Next: the builder fixes it on the branch; the workflow runs again on its next push.' % (
+                    key, info['pr'], info['stem'], why)
+                tell_pr(gh, info['pr'], key, text)
+                if not recorded(key, cwd):
+                    record(info['ticket'], 'result', text, cwd)
             print('PR #%d %s: %s' % (info['pr'], state, why[:400]))
             continue
-        if state == 'refused':
-            print('PR #%d refused: %s' % (info['pr'], '; '.join(info['why'])[:400]))
+        if state == 'refused':   # no ticket to record on (the PR's files): the PR is the only place it can be told
+            why = '; '.join(info['why'])
+            tell_pr(gh, info['pr'], refusal_key(info['head'], why), 'PR #%d not sent: %s.' % (info['pr'], why))
+            print('PR #%d refused: %s' % (info['pr'], why[:400]))
             continue
         past = moves_history(info['ticket'], cwd) if not r and own_head(info['head'], cwd) else []
         if retried(past, info['zsha']):
@@ -774,12 +831,14 @@ def resolved(reasons, h, zp, at, cwd=DOCS, open_ticket=tool_ticket):
     return out
 
 
-def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS):
-    """The refusal's record on the ticket and the run log, once for this head and these reasons. Every fact is looked up here, with main's code."""
+def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
+    """The refusal's record on the ticket, the run log and the PR (#2522), once for this head and these reasons. Every fact is looked up
+    here, with main's code."""
     reasons, facts = looked_up(reasons, h, zp, mirror, cwd)
     key = refusal_key(h['head'], refusal_reasons.dump(reasons))
     if recorded(key, cwd):
         print(public(reasons, rel_of(h, rc)))
+        tell_pr(gh, h.get('pr'), key, public(reasons, rel_of(h, rc)))   # recorded on an earlier run whose comment failed: told now
         return
     said = resolved(reasons, h, zp, at, cwd)
     try:
@@ -787,7 +846,9 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS):
     except Exception:   # a file of the mirror that can't be read
         rel = dict(rel_of(h, rc), key=key)
     print(public(said, rel))
-    record(h['ticket'], 'result', refusal_reasons.render(said, rel), cwd)
+    text = refusal_reasons.render(said, rel)
+    tell_pr(gh, h.get('pr'), key, text)
+    record(h['ticket'], 'result', text, cwd)
 
 
 def cmd_send(a, cwd=DOCS):
@@ -831,7 +892,7 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     if os.path.exists(os.path.join(a.dir, 'refused')):
         with open(os.path.join(a.dir, 'refused'), encoding='utf-8', errors='replace') as f:
             rc, at, reasons = read_marker(f.read())
-        record_refusal(h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, rc, at, reasons, cwd)
+        record_refusal(h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, rc, at, reasons, cwd, gh)
         return 1
     zipname = h['stem'] + '.zip'
     if not os.path.exists(os.path.join(a.dir, 'sent')):
@@ -856,8 +917,10 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     if not ok:
         why = '%s%s' % (('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600])
         key = refusal_key(h['head'], why)   # keyed on the head (CTO r9 M3): skipped until a new push, never re-sent every run
+        text = '%s: PR #%d (%s) not merged: %s. Next: record the missing gate, then push to the branch.' % (key, h['pr'], zipname, why)
+        tell_pr(gh, h['pr'], key, text)
         if not recorded(key, cwd):
-            record(h['ticket'], 'result', '%s: PR #%d (%s) not merged: %s. Next: record the missing gate, then push to the branch.' % (key, h['pr'], zipname, why), cwd)
+            record(h['ticket'], 'result', text, cwd)
         return 1
     # Tier 4 (1): send.py's data-only door again, here, with main's code and no PR code: the package gate, map and failure checks,
     # guard's static checks, the zip check (no service-defs php), the claims (main's checkout.py) and main's own delivery record
@@ -865,7 +928,7 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     at = datetime.datetime.now(UTC)
     rc, reasons = door(h, zp, a.mirror, cwd)
     if rc != 0:
-        record_refusal(h, zp, a.mirror, rc, at, reasons, cwd)
+        record_refusal(h, zp, a.mirror, rc, at, reasons, cwd, gh)
         return 1
     expect = put_outputs(h, cwd)   # send.py's outputs on the PR's branch, pushed onto the verified head with a lease
     if not expect:
@@ -940,14 +1003,63 @@ def put_outputs(h, cwd=DOCS):
         git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
 
 
+# ------------------------------------------------------------------ the builder's pre-flight (#2522)
+
+def branch_files(cwd=DOCS, ref='HEAD'):
+    """The PR's files as GitHub will list them: what ref changes against origin/main (merge base), with its status."""
+    out = git('diff', '--name-status', '--no-renames', 'origin/main...' + ref, cwd=cwd)
+    st = {'A': 'added', 'M': 'modified', 'D': 'removed'}
+    return [{'filename': ln.split('\t', 1)[1], 'status': st.get(ln[:1], 'changed')} for ln in out.splitlines() if '\t' in ln]
+
+
+def preflight(cwd=DOCS, ref='HEAD', fetch=True):
+    """-> (refusals, waits) for the branch as release-send will read it once pushed: the same handover_refusals() candidate() runs, on
+    the branch's files and the ticket's moves on origin/main. (None, []) when the branch hands nothing over. Gates not yet Go are waits."""
+    if fetch:
+        git('fetch', '-q', 'origin', 'main', cwd=cwd, check=False)
+    files = branch_files(cwd, ref)
+    if not any(f['filename'].startswith(HANDOVER) for f in files):
+        return None, []
+    branch = git('rev-parse', '--abbrev-ref', ref, cwd=cwd, check=False).strip()
+    me = {'full_name': REPO}
+    pr = {'number': 0, 'head': {'ref': branch, 'sha': '', 'repo': me}, 'base': {'ref': 'main', 'repo': me}}
+    stem, _ = handover_pair(files)
+    zb, jb = (show(ref, HANDOVER + stem + '.zip', cwd), show(ref, HANDOVER + stem + '.json', cwd)) if stem else (b'', b'')
+    moves = {}
+    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)))
+    if why:
+        return why, []
+    ho = facts['ho']
+    risky = high_risk(facts['names'], facts['plan'], ho)   # without the mirror's territories: a high-risk wait can still show only on GitHub
+    _, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], facts['zsha'], bool(risky), bool((ho.get('drops') or '').strip()))
+    return [], missing
+
+
+def cmd_preflight(a, cwd=DOCS):
+    why, waits = preflight(cwd, a.ref, not a.no_fetch)
+    if why is None:
+        print('This branch hands nothing over (no releases/handover/ file against origin/main).')
+        return 0
+    for w in why:
+        print('Refused (release-send would refuse this push): ' + w)
+    for w in waits:
+        print('Will wait for: ' + w)
+    if not why:
+        print('Pre-flight passed: release-send refuses nothing here before send.py\'s door. Run the door first: '
+              'python3 tools/page-audit/zipcheck.py releases/handover/<stem>.zip --mirror "<mirror folder>" --session <your session>.')
+    return 1 if why else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest='cmd', required=True)
     n = sp.add_parser('next'); n.add_argument('--out', required=True); n.add_argument('--mirror', default='')
     s = sp.add_parser('send'); s.add_argument('--dir', required=True); s.add_argument('--mirror', required=True)
     l = sp.add_parser('land'); l.add_argument('--dir', required=True); l.add_argument('--mirror', required=True)
+    f = sp.add_parser('preflight', help='#2522: what release-send would refuse on this branch, before the push')
+    f.add_argument('--ref', default='HEAD'); f.add_argument('--no-fetch', action='store_true')
     a = ap.parse_args(argv)
-    return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land}[a.cmd](a)
+    return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land, 'preflight': cmd_preflight}[a.cmd](a)
 
 
 if __name__ == '__main__':
