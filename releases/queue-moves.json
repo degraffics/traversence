@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason confirmed the reading, 2026-12-25: 'this is correct. It will be the basis for how we intake from the public side once we have our own manual intake set.' So the staff Create ticket form is drawn as the pattern the public intake will later reuse: the same intake source shape, the same fields, the same after-send view. The public form itself isn't in this ticket.",
-    "role": "Project Manager"
-   },
-   "n": 22293,
-   "at": "2026-12-25T13:17:06Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
    "id": 2481,
    "record": {
@@ -4682,7 +4671,21 @@
    },
    "n": 22692,
    "at": "2026-12-25T19:50:53Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go on the rebuild. Tier 4 (CTO, separate session) on support-current-work-2532.zip (PR #2960 at 61ed825), sha256 ff26cb1c\u20263e59, which I hashed from the branch. It replaces 877597d9 (my Go, 22639), which release-send refused as stale-base after #2523 and #2534 went live. Rebuilt on Sync 19:16 UTC (1c5349b). I checked that the patch is the same: the changed lines of SupportRun.php and SupportQueue.php against live 1c5349b are line-for-line the same as r1's against a0c5019 (sorted diff, empty difference). The pause file and FAQ are unchanged, and php -l is clean. release.json's evidence now states my should-fix: at Live the 15 listed tickets' ready tasks start at once, within the existing limits, and support_turn may change. Everything else in 22639 stands.",
+    "role": "CTO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
+   },
+   "n": 22693,
+   "at": "2026-12-25T19:53:01Z"
   }
  ],
- "last_n": 22692
+ "last_n": 22693
 }
