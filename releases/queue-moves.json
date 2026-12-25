@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning, round 3 (Prior Ruling Check and integration map): Changes. Kept: round-2 items 1-4 hold where the answer comes inside WAIT_HOURS (probe A bounce, D give-up: withdrawn into the escalation, one question after the answer, 1 email, tier stops); Tier V give-up one question; finish clears the stale wait; Issue playbook Reply input matches (the only playbook diff vs mirror); zip = working code; map_check Go; reply_step 46/46, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 (same 2 pre-existing); pause file restored byte-identical. Findings (MariaDB probe): 1) Re-send to a failed address: SupportRun.php:1215 scopes 'failed' to replies after the newest Verify. When the escalation is answered after the Go lapses (WAIT_HOURS, goStillStands :1174, or any site delivery Live), verifyOnEntry (SupportQueue.php:1268-1290) sends a fresh Verify; its Go -> passVerify -> autoReply sends again to the bounced/gave-up address and escalates again (probe B: 2 emails, Tier II->III). Key 'failed' to the last undelivered, non-held reply line (reset only by a person's Respond or a changed address), not to the Verify. 2) Two questions: load adds a new Reply task while an earlier one is still No-go with its question (probe E: #18 and #20; B: #8 and #10), after any later escalation's answer, time_exceeded included. Reuse or close the open one. 3) Tier IV 21337 not built as ruled: 'a requester with an account or an address is always sent the reply'; the build stops with a question (replyWhy SupportQueue.php:777; recordReply :473 refuses). The way on is not real: no path records a reply sent another way (Respond refuses without an account, recordReply with an address), so Resolved is unreachable and the only exit is verify_fail -> Pending \u00b7 Requester reply -> closed_no_reply at 7 days, a false wait (nobody was written to; no inbound channel). Send through the site's own mail to the address, or get the ruling amended at Tier IV. The question's words (replyWhy: 'add a task to reach the person, or escalate it') contradict REPLY_NEXT. 4) REPLY_NEXT (SupportRun.php:1238) after a bounce calls it waiting for a requester reply: say it closes at 7 days, nothing reached them. 5) The standing-Go line (SupportQueue.php:1269) names the call but not its time (21336). 6) Tests: late answer (no 2nd email, tier fixed), escalation after the question (one open Reply task), Founder with an address.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21343,
-   "at": "2026-12-24T21:33:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4649,7 +4636,18 @@
    },
    "n": 21742,
    "at": "2026-12-25T03:53:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 now at 24eed4ac: the tier shown on 00003 (I), 00004 (II), 00005 (IV), 00007 (IV) and 00008 (I) is part of the Done-when (CTO condition 7). The PM's own tier moves need the words 'time alone never changes a tier (decisions/0184 \u00a72)' in their reason, since the code writes no line on a ticket a person already set.",
+    "role": "Session"
+   },
+   "n": 21743,
+   "at": "2026-12-25T03:54:53Z"
   }
  ],
- "last_n": 21742
+ "last_n": 21743
 }
