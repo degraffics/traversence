@@ -91,6 +91,11 @@ Each one comes from a request Jason had to send. Build to them, and the session 
    a session's own plan with him), follow it; where it doesn't, offer the choice or ask once, stated as your judgment. [The
    session manager told the Cart/Shop session "Jason has asked not to be made a gate", which he never said, and Build nearly
    skipped his look at the screens: incident on #2372, move 20808.]
+10. **A record's number comes from its tool's output, never ahead of it** (Jason, 2026-12-25: "youve done this multiple times stop
+   it and make it not happen any more"). A message that cites a move, ticket or task number is sent only after the call that
+   made it has returned, and quotes the number that call printed ("Move N on main", "move N"). Never send the message in the
+   same parallel batch as the record, and never work a number out from the last one seen: other sessions write moves in between.
+   [The session manager sent 21438 for 21439 and 21571 for 21574, each with a correction after; incident on #2397.]
 
 ## 3. Before sending a release
 
