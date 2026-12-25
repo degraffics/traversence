@@ -263,7 +263,7 @@ refused with a thread line. A No-go or a timeout retries once at most, then stop
 Task states: Queued (with its reason), Running (only once the run's start is confirmed), Done, No-go, Withdrawn. The clock raises
 priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 note above where they differ.
 
-**Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976, 22000 and 22045; the ADR manager, moves
+**Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976, 22000, 22045 and 22116; Tier 4, move 22122; the ADR manager, moves
 21881, 21898, 21935, 21975, 22011, 22041 and 22059; the releases, moves 21970 and 22013; the text above is kept):** a wait on Jason is a wait on a named person, and the queue's turn passes on. It carries out the
 rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswered: "Pending · Requester reply (Jason); never auto-approved").
 1. *The status.* Pending's sub-class *Requester reply* is also used for a wait on Jason, shown as *Requester reply (Jason)*. Code keeps its own key for it,
@@ -279,11 +279,11 @@ rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswe
    If he answers the CEO directly, the CEO records it as passed on, withdraws the brief citing it and goes on in the CEO's own name: he is never asked twice (R20).
    His newer answer replaces the older one for work that hasn't started. Undo of his ruling is refused to everyone until #2460.
    What he directs on his own login without being asked stays a ruling, and is acted on (R20).
-4. *What is refused while it waits.* "The action is done" by anyone but code, and Done on a brief he hasn't answered. While a Tier V question is
+4. *What is refused while it waits.* "The action is done" by anyone but code, "Time allowed passed" (move 22101), and Done on a brief he hasn't answered. While a Tier V question is
    open, "The higher tier acted" is refused too.
 5. *How a Tier IV ticket can wait for him.* When the CEO's brief on it asks him. The ticket's tier doesn't change.
 6. *The gap, dated.* This wait has no reminder and no timed close yet. The reminder at 2 days is #2456 (move 21971), due 2026-12-27 06:38 UTC for
-   TRV-20261218-00005 and 48 hours after this release's Live for any other ticket. The close at 7 days, Undo of his ruling and Reopen for this reason are #2460 (move
+   TRV-20261218-00005 and 2026-12-27 09:13 UTC for any other ticket (48 hours after this release went live, #854, 2026-12-25 09:13 UTC). The close at 7 days, Undo of his ruling and Reopen for this reason are #2460 (move
    22013; the split: moves 22004 and 22011), due 2026-12-31 06:38 UTC, before any such wait reaches day 7. If the reminder is late, the CEO sends him
    the one reminder, with the ticket's full link, and records it. If the close will be late, #2460's builder tells the Project Manager and the
    CEO by 2026-12-30 06:38 UTC; until it has a builder, the Project Manager tells the CEO. The CEO then puts the change to §2 to Jason before day 7: a wait running past day 7 with no close would change §2, which only a Founder ruling can do. A ticket closed with no answer from him may be reopened for that reason, beyond
