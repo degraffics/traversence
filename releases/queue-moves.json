@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "advocate-staff-views (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "changes",
-    "note": "r1: changes. Read at 0be9a7fec, all shots. Must-changes, with the exact words:\n(1) ceo-task-top 1280+390: the top line names a task number, not who has it or whether staff must act. Replace with: \"Waiting on: the CEO, to tell Jason another way that a question waits for his answer (task #504, which runs when this ticket's turn comes). Nobody else needs to do anything.\" (The turn words follow the CTO's ruling.) Only for this task; release 1's line stays for other tasks.\n(2) thread-task, thread-held-task, thread-told, thread-told-message, ceo-task (1280+390): the task's text gives orders to whoever reads it (tell him, use releases/batch.json, finish this task), and only the CEO may do them. Its opening \"Tell Jason another way: the site's reminder\" becomes \"CEO: tell Jason another way: the site's reminder\"; the rest is unchanged (392 characters, under the 400 limit).\n(3) settings 1280+390: every staff login sees this row, and \"a ticket is waiting for you\" is untrue for all but Jason. Replace the last line with: \"Only Jason (the Founder) gets this one, and it always comes by email.\"\n(4) faq-0930 1280+390: the required sentence is missing, and it stops at \"sent once more\". Replace from \"A reminder goes out when\" to \"it is sent once more.\" with: \"After 2 days, the site sends Jason one reminder (Jason is the Founder) for each question on a support ticket that still waits for his answer, with the link to answer on the ticket; a reply to that email moves nothing. If the reminder's email fails, it is sent once more. If it still isn't delivered, the CEO gets a task to tell him another way.\"\n(5) faq-0080 1280+390: it says an Escalated ticket at Tier IV waits on the Tier IV executive, untrue while the CEO has this task. After \"and records how, when and a reference.\" add: \"While that task is open the ticket is Escalated and says it waits on the CEO, whatever its tier; nobody else needs to do anything.\"\nSuggestion: FAQ 0080, \"for the time an Escalated ticket is allowed at its priority\" add \"(30 minutes for Critical, 2 hours for Urgent, 24 hours for Due and Routine)\".\nPassed: sent, held, failed, resent, told and hand lines say what happened and what comes next; greyed Withdraw shows its reason and who finishes the task, at both widths; nothing points to Ask the Project Manager."
-   },
-   "n": 22034,
-   "at": "2026-12-25T08:26:15Z"
-  },
-  {
    "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "design": {
@@ -4599,7 +4587,22 @@
    },
    "n": 22433,
    "at": "2026-12-25T14:40:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "Support queue release 4 of 7: every action ends in a result. Sending, done, failed and not known on every button; Restart it; unsaved changes and conflicts; greyed buttons with their reasons. Needs release 3.",
+    "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25).",
+    "source": "",
+    "goal": "launch checklist: the support queue works for staff",
+    "goal_words": "launch checklist: the support queue works for staff",
+    "level": "due",
+    "done_when": "support-action-result-test passes"
+   },
+   "n": 22434,
+   "at": "2026-12-25T14:40:41Z"
   }
  ],
- "last_n": 22433
+ "last_n": 22434
 }
