@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support ticket 1b (#2543): who can see it, the per-item check, the Billing read log</title>
+<style>
+body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}
+.st{--st-card:#F6F1E4;--st-sec:#EDE6D5;--st-edge:#DBD2BA;--st-ink:#2A1D14;--st-meta:#5E4F3C;--st-brown:#92400E;--st-red:#a62b2b;max-width:1180px;margin:0 auto;padding:1rem}
+.st *{box-sizing:border-box}
+h1{font-size:1rem;margin:.2rem 0 .8rem}.note{font-size:.82rem;color:#5E4F3C;margin:0 0 1rem}
+.cols{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:1rem}
+@media(max-width:767px){.cols{grid-template-columns:1fr}.st{padding:3px}}
+.blk{border:1px solid var(--st-edge);background:var(--st-card);margin-bottom:.7rem;border-radius:.5rem;overflow:hidden}
+.blk>.hd{background:var(--st-edge);padding:.45rem .7rem;font-weight:700;text-transform:uppercase;font-size:.82rem}
+.sum{width:100%;border-collapse:collapse}
+.sum th{background:var(--st-edge);text-align:right;text-transform:uppercase;font-size:.78rem;font-weight:600;padding:.4rem .7rem;width:1%;white-space:nowrap}
+.sum td{padding:.4rem .7rem;border:1px solid var(--st-edge)}
+.sum td.vr{display:flex;align-items:center;gap:.3rem}.sum td.vr .tv{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.st-ic{background:none;border:0;color:var(--st-brown);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;cursor:pointer;padding:0;flex:none}
+.st-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.st-rf{padding:.6rem .7rem;border-top:1px solid var(--st-edge);background:var(--st-card)}
+.st-rf label,.st-rf .lb{display:block;font-size:.8rem;color:var(--st-meta);margin:.3rem 0 .15rem}
+.st-rf input[type=text]{width:100%;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.3rem .5rem;background:var(--st-card);min-height:34px}
+.st-rf .row{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.vo{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0;font-size:.9rem;min-height:34px}
+.vo input{margin:.2rem 0 0;width:18px;height:18px;flex:none}
+.vo.off{opacity:.55}.vo small{display:block;color:var(--st-meta);font-size:.76rem}
+.dp{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0 .6rem;margin-left:1.6rem}
+.st-b{display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--st-brown);background:transparent;color:var(--st-brown);padding:.25rem .9rem;min-height:34px;font:600 .78rem Inter,system-ui,sans-serif;text-transform:uppercase;cursor:pointer}
+.st-b.fill{background:var(--st-brown);color:#E4DCC5}.st-b[disabled]{opacity:.5;cursor:not-allowed}
+.ak-note{font-size:.84rem;color:var(--st-red);margin:.4rem 0 0}
+.why{font-size:.78rem;color:var(--st-meta)}
+.rd{font-size:.84rem;margin:.2rem 0 0;padding-left:1rem}
+.vf{padding:.6rem .7rem}.vf p.lead{margin:0 0 .5rem;font-size:.88rem}
+.vi{border-top:1px solid var(--st-edge);padding:.5rem 0}
+.vi .it{font-size:.9rem;margin:0 0 .3rem}.vi .it b{color:var(--st-meta)}
+.seg{display:inline-flex;border:1px solid var(--st-brown);border-radius:99px;overflow:hidden;margin-bottom:.3rem}
+.seg label{margin:0;padding:.2rem .9rem;min-height:30px;display:inline-flex;align-items:center;font:600 .76rem Inter,system-ui,sans-serif;text-transform:uppercase;color:var(--st-brown);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg .on{background:var(--st-brown);color:#E4DCC5}
+.vi input[type=text]{width:100%;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.3rem .5rem;background:var(--st-card);min-height:34px}
+.cap{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#5E4F3C;margin:1.2rem 0 .3rem}
+</style></head><body><div class="st">
+<h1>Support ticket TRV-20261225-00012 · release 1b (#2543)</h1>
+<p class="note">Mockup at 1280 and 390. A: Details for the Project Manager, the pencil open. B: the same form for someone else working on it (widening greyed with its reason). C: the per-item check on a private ticket in Verifying. D: the full-read log row, seen only by the CFO and the Founder, on a private Billing ticket.</p>
+<div class="cols">
+<div>
+<p class="cap">A · Project Manager, the pencil open</p>
+<div class="blk"><div class="hd">Details</div><table class="sum"><tbody>
+<tr><th>Ticket #</th><td>TRV-20261225-00012</td></tr>
+<tr><th>Category</th><td>Billing</td></tr>
+<tr><th>Tier</th><td>I</td></tr>
+<tr><th>Who can see it</th><td class="vr"><span class="tv">The people working on it, Finance (reads Billing), and Service</span><button class="st-ic" type="button" title="Change who can see it" aria-label="Change who can see it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></td></tr>
+<tr><th>Full reads</th><td>3 · logged for the CFO and the Founder ▾<ul class="rd"><li>Sample finance (Finance), 12/25/26 3:04 PM MST</li><li>Project Manager, 12/25/26 2:51 PM MST</li><li>Support agent, 12/25/26 2:40 PM MST</li></ul></td></tr>
+</tbody></table>
+<div class="st-rf"><span class="lb">Who can see it</span>
+<label class="vo"><input type="radio" name="va" checked><span>The people working on it<small>Its owner, the roles holding its tasks, the Project Manager, the Founder, and the department named for Billing (Finance)</small></span></label>
+<div class="dp"><label class="vo"><input type="checkbox">Operations</label><label class="vo off" title="Finance reads every private Billing ticket (Permissions)"><input type="checkbox" checked disabled>Finance <small>reads Billing</small></label><label class="vo"><input type="checkbox">Sales</label><label class="vo"><input type="checkbox" checked>Service</label><label class="vo"><input type="checkbox">Content</label><label class="vo"><input type="checkbox">Engineering</label></div>
+<label class="vo"><input type="radio" name="va"><span>All staff</span></label>
+<label for="m-why">Why (kept on the thread)</label><input type="text" id="m-why" value="Service answers the account half of it">
+<p class="why">Undo is on its thread line.</p>
+<div class="row"><button class="st-b fill" type="button">Save who can see it</button><button class="st-b" type="button">Cancel</button></div></div></div>
+
+<p class="cap">B · someone else working on it (narrowing only)</p>
+<div class="blk"><div class="hd">Details</div><table class="sum"><tbody>
+<tr><th>Who can see it</th><td class="vr"><span class="tv">The people working on it, Finance (reads Billing), and Service</span><button class="st-ic" type="button" title="Change who can see it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></td></tr>
+</tbody></table>
+<div class="st-rf"><span class="lb">Who can see it</span>
+<label class="vo"><input type="radio" name="vb" checked><span>The people working on it<small>Its owner, the roles holding its tasks, the Project Manager, the Founder, and the department named for Billing (Finance)</small></span></label>
+<div class="dp"><label class="vo off" title="Only the Project Manager or the Founder lets more people see a ticket"><input type="checkbox" disabled>Operations</label><label class="vo off" title="Finance reads every private Billing ticket (Permissions)"><input type="checkbox" checked disabled>Finance <small>reads Billing</small></label><label class="vo off"><input type="checkbox" disabled>Sales</label><label class="vo"><input type="checkbox" checked>Service</label><label class="vo off"><input type="checkbox" disabled>Content</label><label class="vo off"><input type="checkbox" disabled>Engineering</label></div>
+<label class="vo off" title="Only the Project Manager or the Founder lets more people see a ticket"><input type="radio" name="vb" disabled><span>All staff<small>Only the Project Manager or the Founder lets more people see a ticket.</small></span></label>
+<label for="m-why2">Why (kept on the thread)</label><input type="text" id="m-why2">
+<div class="row"><button class="st-b fill" type="button">Save who can see it</button><button class="st-b" type="button">Cancel</button></div></div></div>
+</div>
+
+<div>
+<p class="cap">C · Verifying, private: the check, item by item</p>
+<div class="blk"><div class="hd">Check each Done-when item</div><div class="vf">
+<p class="lead">A private ticket isn't verified by code: its Done-when would go to a public run. Someone working on it, not its builder, reads each item and records it Go or No-go with the evidence.</p>
+<div class="vi"><p class="it"><b>1.</b> The refund request is answered with the 0178 route</p>
+<div class="seg"><label class="on"><input type="radio" name="i1" checked>Go</label><label><input type="radio" name="i1">No-go</label></div>
+<input type="text" aria-label="Evidence for item 1" value="Reply delivered 12/25 3:10 PM, thread line 41"></div>
+<div class="vi"><p class="it"><b>2.</b> No card number is stored on the ticket</p>
+<div class="seg"><label><input type="radio" name="i2">Go</label><label class="on"><input type="radio" name="i2" checked>No-go</label></div>
+<input type="text" aria-label="Evidence for item 2" value="Thread line 38 shows the number masked; the attachment isn't checked yet"></div>
+<p class="ak-note">One item is No-go: Record the check sends it back to Resolving with its evidence.</p>
+<div class="st-rf" style="border:0;padding:.4rem 0 0"><div class="row"><button class="st-b fill" type="button">Record the check</button></div></div>
+</div></div>
+<p class="cap">Outside staff and the maker see none of this: their view is the private sentence (1a).</p>
+</div>
+</div></div></body></html>
