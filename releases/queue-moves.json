@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. CTO, Build review on zip 74a68317: diff against ae0d3aa8 is only replyText (doubled-stop guard; requester-only overflow wording, mb_strlen 1900 cap kept, evidence still never in an outside reply per 21377) and release.json evidence. Overlaid on live mirror sync-app: reply_step 57/57, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, reply_shots 16/16. PHP 8.0-safe. Go.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "74a683175096cd632e21a8bb6c8019ebf4c0d32aced24b74e7c44c2a92b01501"
-   },
-   "n": 21387,
-   "at": "2026-12-24T22:04:28Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4630,7 +4616,18 @@
    },
    "n": 21786,
    "at": "2026-12-25T04:38:28Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Build review r3, zip sha256 d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0 (0f0eb068d): No-go for this zip. The Undo on the tier line is right, and an undone line is never taken back again; the fault is where it counts. An undone true_tier line is read at the line's own place on the thread, not at the Undo's. Reproduced on MariaDB: (1) the code sets V to I, the ticket leaves Escalated, the clock escalates it again, a person presses Undo (Tier V), a task is done: timeOnly doesn't see the raise and the ticket leaves Escalated for Resolving with Tier V never asked, against 21759 D; 00003 and 00008 can reach this. (2) V to I by the code, a person sets IV, then I, then Undo: the same wrong release, and a false No-go ('its thread does not account for it'). MUST FIX, SupportQueue.php only: a) new tierSetAt(line): the line's id, or for a true_tier line undone by a person the id of the Undo's line (undo_data.undone) when that is higher; b) clockRaises replays its lines sorted by tierSetAt; c) timeOnly reads every set-tier and true_tier line whose tierSetAt is after the entry into Escalated, keeps the lowest tier among them ($low, from 5), and returns the ticket's own tier <= $low, in place of the last set's. A test for (1) and for (2). With that change tried on a copy, tier_true is 86/0, the seven area tests and all my cases pass. PASSED on this zip as it is: tier_true 86/0; Undo then clock runs; a set after the Undo, and its Undo; a set undone, then the Undo; Escalate after the line and after the Undo; Pending; Resolved then reopened; the seven area tests, on a copy without live's pause file. FOUND, not this ticket's (SupportRun::briefSent, the same on a plain set to V): a Project Manager's answer to a Tier I question that comes in after the tier is raised to V counts as the Decision Brief sent, so no brief is asked for and the ticket waits; it needs its own ticket. Live not read.",
+    "role": "CTO"
+   },
+   "n": 21787,
+   "at": "2026-12-25T04:38:48Z"
   }
  ],
- "last_n": 21786
+ "last_n": 21787
 }
