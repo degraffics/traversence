@@ -4737,6 +4737,19 @@
    },
    "n": 22557,
    "at": "2026-12-25T15:32:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Go with conditions (plan r2). Met: No-go cond 1 (pause() together: allow = list + one off-list turn; advance() passes it via nextInOrder($skip) skipping the list; a list ticket ending pulls none, turnEnds reads only the turn); 2 (offList(): row holder kept if off the list, else first in #2426 order, PM move 22549); 3 (paused() line names both; FAQ new paragraph); 4 (test_support_allow_list.php: 28 of 28 passed, run by me on a copy, MariaDB). List = 22549 (12 read on live + 168, 180, 178); #2372 named, not invented. No conflict found (git grep decisions, claude-docs, faq.md, handoffs; support-queue-design.md section 3 agrees). Conditions: 1. FAQ 0120 paragraph 3 still says \"only the ticket whose turn it is runs its tasks\", false with the list: amend it in place. 2. FAQ \"Since 25 December 2026\" must be the go-live date (set at Release), or worded as the ruling date. 3. Plan item 5 and test line 88 (a later release editing the list keeps the holder) go beyond 22549 (\"at the switch\") and read against 0184 #2426 note item 3 (\"changing it starts the turn again from its list\"): PM records it (Tier II) on the ticket before Build, else a later edit restarts at the first off-list ticket. Notes: the held line repeats the why (says \"only the current work runs at once\" twice): shorten why; with no off-list holder advance() locks the row each call: acceptable.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22558,
+   "at": "2026-12-25T15:32:58Z"
   }
  ],
  "last_n": 22557
