@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "pass",
-    "note": "Pressed at 1280 and 390: create about a member, its maker's page and list row, drafts, sign-in, reply, note, search. The form says who will see the ticket before sending; the maker keeps only what they sent (move 22313). No Should left."
-   },
-   "n": 22344,
-   "at": "2026-12-25T13:54:12Z"
-  },
-  {
    "session": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4722,7 +4710,21 @@
    },
    "n": 22743,
    "at": "2026-12-25T20:20:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate, release 3 (qb-probe-2415-3), Release & QA. GO. Zip sha256 81e7f5b0\u20264e95 confirmed (PR #2967, 4892bd09a); scope app/lib/QbProbe.php only, as release.json says. Mirror 2cd8699 (Sync 20:18 UTC): live QbProbe.php equals release 2's bytes. Diff read: at a0 the createFromToken answer goes through the new QbProbe::existingCard (only for a 409 with code PMT-4009 whose message or detail says 'Existing Card id is <4-64 safe chars>', else ''). The verdict is as expected for a 2xx with an id or for that 409, and the named card is used for a1-a4. Nothing else changed: no new call, host or write, sandbox only (R29). php -l clean. Runs (MariaDB 10.11, PHP 8.3, the zip over the mirror's sync-app as app/): qb-probe.php from the branch 93 passed, 0 failed. On the mirror alone the second run in a row stops at a0 ('the card wasn't kept on file'), the incident 22618 case, and the test stops there, so the test measures the fix. hook-e2e: still only the two anchored records ask. Untested: Intuit's real 409 wording (the regex expects 'Existing Card id is', from record 43648).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "81e7f5b0da14f5f10e802c71c5d91f9ce1ac454a4fa92b1201813e21cd554e95"
+   },
+   "n": 22744,
+   "at": "2026-12-25T20:21:39Z"
   }
  ],
- "last_n": 22743
+ "last_n": 22744
 }
