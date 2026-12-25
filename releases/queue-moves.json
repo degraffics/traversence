@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2263,
-   "record": {
-    "kind": "incident",
-    "body": "R10: the zip check reported support-live-rederive-2385.zip as 'sent but not live' when nothing was sent; it read check-out claims carrying a release name (releases/checkouts.json) as a send, blocking #2380. Folded into the claims-and-zip-check ticket (queue move 21090): a claim is never reported as a sent release; the refusal names the claim, its holder and its functions.",
-    "role": "",
-    "etype": "stale-claim",
-    "eby": "zipcheck / checkout.py"
-   },
-   "n": 21282,
-   "at": "2026-12-24T19:49:13Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4710,7 +4697,18 @@
    },
    "n": 21681,
    "at": "2026-12-25T02:51:49Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
+   "id": 2392,
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager, Build check of PR #2901 at head 483f1b55a87321acc29d21eae5c3db4ed8469ea9: all five of my conditions (move 21677) are met and the 0184 \u00a75 note is right. NOT READY TO MERGE: the PR's own \"rules\" check is red, so plan Done when 3 isn't met.\n\nOPEN, must be fixed before merge\nThe run on this head (https://github.com/degraffics/traversence/actions/runs/51712462276): the registry step says Go, then the tests step gives 1 failed, 101 passed. The failure is test_session_hooks.py::PreToolUse::test_a_hook_that_breaks_fails_open_and_says_so (got exit 0, expected 2).\n- Cause: the test runs align.py with the runner's environment, which has GITHUB_ACTIONS set, and align.py exempts GitHub Actions on purpose. It passes in a session (102 passed) and fails with GITHUB_ACTIONS=true set.\n- Not caused by this PR: main's own copy fails the same way. The registry step fails first on main, so the tests step never ran there and hid it.\n- Next, owner the builder: take GITHUB_ACTIONS out of the environment that test passes to align.py. Leave align.py's exemption as it is; it is intended. Add the change to the plan, run tools/rules-tests with and without GITHUB_ACTIONS=true, and get a green run on the new head.\n\nCONDITIONS\n1. Form of the note: confirmed. It follows \u00a75's last note, only adds text, and has one bullet per rule id. Both quotes match the moves word for word; the move numbers, full commits and recorded times (19:47:12 and 19:52:40 UTC) match. Attributed to the senior CEO, Tier IV.\n2. 20505's five parts: confirmed. They are left out, with a pointer to the move and to #2383 and the 2026-12-23 note as later changes.\n3. The check's real reach: confirmed. The note says changed handoffs/senior-ceo-*.md files only.\n4. Words stay true: confirmed. rules_registry.py's header lists the new refusal, the inventory equals the generator's output, and index.md, CLAUDE.md and README.md are untouched.\n5. Latest main merged: confirmed. 0173's decisions_no_rule entry is kept; main has since moved only in queue-moves.json.\n\nAlso checked: rules_drift.py --base origin/main says Go here. The new refusal names its Next, owner and time. Nothing in the diff goes beyond the plan or needs a \"Suggest a change\". I did not repeat the plan's Done when 4 (tests failing with each change undone).",
+    "role": "ADR manager"
+   },
+   "n": 21682,
+   "at": "2026-12-25T02:53:09Z"
   }
  ],
- "last_n": 21681
+ "last_n": 21682
 }
