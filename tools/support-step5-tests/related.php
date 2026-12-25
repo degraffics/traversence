@@ -12,6 +12,7 @@ require_once $app . '/admin/widgets.php'; require_once $app . '/admin/support-ti
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 SupportQueue::reset(); SupportQueue::$follow = false;   // r5t: one engine move at a time in this test
+if (property_exists('SupportQueue', 'viewerTest')) SupportQueue::$viewerTest = ['pm' => true];   // #2525: read by the Project Manager, who reads every ticket (these tickets are a member's, so restricted)
 $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 300) : '') . "\n"; if (!$c) $fails++; };
 $S = 'SupportQueue';
