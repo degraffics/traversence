@@ -1,7 +1,7 @@
 {
  "ticket": 2445,
  "title": "A support ticket that waits only for Jason's answer goes Pending by code, and the queue's turn passes on",
- "why": "Queue move 21847 (support ticket TRV-20261225-00036). Since #2426 one ticket has the queue's turn. Ticket 5 (TRV-20261218-00005) waits for Jason's answer to the CEO's Decision Brief and keeps the turn, so every other support ticket has waited since 06:38 UTC on 2026-12-25. First of two releases (move 21970); the second is #2456.",
+ "why": "Queue move 21847 (support ticket TRV-20261225-00036). Since #2426 one ticket has the queue's turn. Ticket 5 (TRV-20261218-00005) waits for Jason's answer to the CEO's Decision Brief and keeps the turn, so every other support ticket has waited since 06:38 UTC on 2026-12-25. The first of its releases (moves 21970, 22013): the reminder is #2456, the 7-day close #2460.",
  "scope": [
   "app/admin/support-ticket-console.php",
   "app/lib/SupportQueue.php",
@@ -13,7 +13,7 @@
  ],
  "changes": [
   {
-   "what": "Pending gains the code's own kind, Requester reply (Jason): set when every unfinished task is the CEO's brief to him, or a Tier V question's brief was sent and nothing else is unfinished. An Escalated ticket may go Pending for this only (CTO, moves 21892, 22000)",
+   "what": "Pending gains the code's own kind, Requester reply (Jason): set when every unfinished task is the CEO's brief to him, or a Tier V question's brief was sent and nothing but such briefs is unfinished. An Escalated ticket may go Pending for this only (CTO, moves 21892, 22000, 22045)",
    "where": "SupportQueue PENDING, TRANSITIONS, asksFounder, founderWait, openBriefs, founderAsked, apply, derive, deriveAll, moves"
   },
   {
@@ -21,12 +21,20 @@
    "where": "SupportQueue::endFounderWait, addTask, addTaskAll, entry, timeOnly, notTheBuilder, waitingOn; SupportRun::rerun, standingGo"
   },
   {
-   "what": "Only a ruling from his own login answers it, naming its brief; relayed words are kept, marked, and never his approval in a packet. His ruling closes a Tier V question. Its Undo is refused until the second release",
+   "what": "Only a ruling from his own login answers it, naming its brief; relayed words are kept, marked, and never his approval in a packet. His ruling closes a Tier V question. Its Undo is refused until a later release (#2460)",
    "where": "SupportRun::founderRuling, founderAsks, ownRulings, questionLine, founderUndoWhy, packet, applyActions, undo; website/api/support.php"
   },
   {
    "what": "Refused: \"The action is done\" while it waits, \"The higher tier acted\" while a Tier V question is open, and Done on a brief he hasn't answered",
    "where": "SupportQueue::apply; SupportRun::applyActions"
+  },
+  {
+   "what": "A Tier V question is read in one place: the clock's line on top of it, or a result that quotes its mark, never hides, passes or closes it, and never asks him twice (live does this today)",
+   "where": "SupportQueue::questionMarks, founderAsked, askedSent, questionOpen, timeOnly; SupportRun::briefSent, answerOf"
+  },
+  {
+   "what": "His words reach the task whole; his direction given unasked on his own login stays a ruling (R20); Run or Withdraw at the moment he rules is refused",
+   "where": "SupportRun::packet, packetJson, rulingNotes, questionLine, rulingCounts, rerun, applyActions"
   },
   {
    "what": "The page: a box with each question, his own answer form, the greyed Status with its reason",
@@ -51,7 +59,7 @@
   "tools/support-step5-tests/r5.php"
  ],
  "map": "handoffs/2445-map.json",
- "evidence": "Built on the live mirror main ca0d3de. founder_wait.php 98/0 on MariaDB; 37 deliberate breaks of the code, each made it fail (three needed checks added first). founder_wait.mjs 40/0 in Chromium at 1280 and 390. The area's other PHP tests, each on its own copy and database, give the same results on the live code and with this release, except one assertion updated in dispatch_ref.php: a Tier V ticket whose brief was sent is now Pending for Jason with its question still open, where it was Escalated (the ruled change, move 21892). Failing on the live code too, in the builder's setup: b2_verify (one check), engine, lost_calls, no_session_verify, r4a, r4b, r5f, r5f3, r5h, r5t, route, task_states, ticket. Live's old code, run for 9 simulated days on both shapes this release leaves, changed nothing and sent nothing. Not tried: PHP 8.0 (8.3 here), MySQL 5.7 (MariaDB here).",
+ "evidence": "Built on the live mirror main ca0d3de. Second zip: the first (sha 3eccad5e) was reviewed and changed (moves 22038, 22039, 22041, 22045). founder_wait.php 125/0 on MariaDB; run on the first zip, 20 of the same checks fail, the CTO's inputs among them. 49 deliberate breaks of the code each made it fail; one of them, two processes at once, is caught in most runs, not all. founder_wait.mjs in Chromium at 1280 and 390: all pass. The area's other PHP tests, each on its own copy and database, give the same pass and fail counts and the same failing checks on the live code and with this release, except two tests updated here: dispatch_ref.php (a Tier V ticket whose brief was sent is now Pending for Jason with its question still open, where it was Escalated: the ruled change, move 21892) and no_dead_ends.php (one check added: every kind of Pending names its exit). Failing on the live code too, in the builder's setup: b2_verify (one check), engine, lost_calls, no_session_verify, r4a, r4b, r5f, r5f3, r5h, r5t, route, task_states, ticket. Live's old code, run for 9 simulated days on both shapes the first zip left, changed nothing and sent nothing. Not run: PHP 8.0 (8.3 here), MySQL 5.7 (MariaDB here).",
  "done_when": [
   {
    "test": "tools/support-step5-tests/founder_wait.php",
@@ -59,5 +67,5 @@
   }
  ],
  "done_when_live": "On live, /admin/dashboard/support/5 shows Pending · Requester reply (Jason) and its thread 'Its turn is over (Pending: Requester reply (Jason)', written by the live site when this release goes live or at the clock's next run (within 5 minutes); staging never passes the turn.",
- "data_reason": "Live code, not a migration, writes these rows. (1) A ticket that waits only for Jason: support_tickets status, status_at, pending_kind, pending_detail (and resume_status, except from Escalated), one status line in support_thread, and, where it had the turn, #2426's own writes: the support_turn row, one line on each of two tickets, and the next ticket's ready tasks started (sessions, Batch calls or paid build jobs within their existing limits; this release changes no limit). (2) Its return: the same ticket fields cleared and one status line; then the queue's existing rules act on the status it is back in. (3) His ruling, from his own login only: one support_thread line with its undo_data, the brief's task Queued (support_tasks), or, for a Tier V question, its unfinished 'Answer the escalation' tasks Done with his words and the question closed. On live at the release: ticket 5 (TRV-20261218-00005) goes Pending and the next open ticket in the queue's order gets the turn; any other ticket in this state goes Pending too, with or without the turn. No row is deleted. Until the second release (#2456) this wait has no reminder and no timed close: due 2026-12-27 06:38 UTC for ticket 5. Ways back: withdrawing the release puts the old code back, which leaves such a ticket Pending and never closes it (tried); before that, each is listed and returned by hand with 'the action is done', Tier V ones to Escalated. Thread lines stay as the record."
+ "data_reason": "Live code, not a migration, writes these rows. (1) A ticket that waits only for Jason: support_tickets status, status_at, pending_kind, pending_detail (and resume_status, except from Escalated), one status line in support_thread, and, where it had the turn, #2426's own writes: the support_turn row, one line on each of two tickets, and the next ticket's ready tasks started (sessions, Batch calls or paid build jobs within their existing limits; this release changes no limit). (2) Its return: the same ticket fields cleared and one status line; then the queue's existing rules act on the status it is back in. (3) His ruling, from his own login only: one support_thread line with its undo_data, the brief's task Queued (support_tasks), or, for a Tier V question, its unfinished 'Answer the escalation' tasks Done with his words and the question closed. On live at the release: ticket 5 (TRV-20261218-00005) goes Pending and the next open ticket in the queue's order gets the turn; any other ticket in this state goes Pending too, with or without the turn. No row is deleted. Until later releases this wait has no reminder (#2456, due 2026-12-27 06:38 UTC for ticket 5) and no timed close (#2460, due 2026-12-31 06:38 UTC). Ways back: withdrawing the release puts the old code back, which leaves such a ticket Pending and never closes it (tried). Only then can each be returned by hand, with 'the action is done' (this release refuses that while the ticket waits); a Tier V one then goes on without his answer unless it is Escalated again. Thread lines stay as the record."
 }
