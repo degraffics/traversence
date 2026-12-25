@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "CTO: rulings on the mockup's four questions (move 22029), against plan r4 and live ca0d3de. By reading; nothing run. Two change my earlier rulings (points 3 and 4). r5 places them before Build.\n\n1. THE CEO'S TASK WAITS FOR ITS TURN. No exception in code: the pause and one ticket at a time are Jason's words. The quick way exists: results are applied during the pause, so a CEO session can tell him at once and finish the task with support_move.py result --session, giving how, when and a reference. The run at the ticket's turn is the backstop. The page's words stay; add \"The CEO can finish it sooner.\" Told late, 2b's close only comes later, never sooner. Leaving Pending fits: \"only while Pending\" governs a reminder's FIRST send. Retries and the one resend of a reminder already begun go on in any open status while its question waits. Another brief's reminder that falls due meanwhile goes when the ticket is Pending again. The first entry into Pending is kept, so neither count moves.\n\n2. HE ANSWERS FIRST. Yes: code withdraws the task (source: code) with its own line, right after his ruling is saved, the clock as catch-up. Only that question's task, found by the reminder's key kept as data, never by words. The same when the question ends another way (brief withdrawn, question_withdraw, merged, closed), in words that say what happened; \"Jason answered\" only when he did. If the CEO's run has started, its late result changes nothing and raises no alarm. Held and failed emails stop too: the one function that sends reads the question again from the database just before every first send, retry and resend. Don't hold the ticket's lock while mailing: his ruling would wait on the mail server. An answer in those few seconds can still cross the email; accepted, as the link shows his answer recorded.\n\n3. RESEND: EMAIL ONLY, on the same message. This replaces \"under a new key\" (22004 point 4, A4). Notify::retryEmail tries only a held email today and returns \"failed\" unchanged. Give it an option, off by default so customer replies stay as they are, that tries a failed one once more. Same Pulse message, same key, no second push. The newest email route decides delivery. One resend at most, counted from the routes. \"The only reminder for this question\" then stays true.\n\n4. THE HAND MESSAGE. The site takes it over instead of sending its own; this replaces A5's \"doesn't count, so the site sends its own\". If message:<key> is a real message whose email is held or failed, code treats it as this wait's reminder: same retry limit, one resend, then the CEO's task. One that expired unsent was never a message: the site sends its own. On live nothing emails a paused founder message later (retryEmail's only caller is for customer replies), so a double could come only from new code or a hand message merged late. So FounderMail::messages() skips, and stores as superseded, an id equal to a reminder key whose question already has a reminder or no longer waits. The two clock jobs (support_tick, founder_mail_tick) are separate processes: check and send under one named lock per key (GET_LOCK, as SupportRun::onTask). A message the CEO sends to finish the task needs another id (the key plus \"-told\"), or it would be skipped. fr_hand_not and A5's words change to match.\n\nTESTS, each failing without its code: pause on, a CEO session's result taken without the turn; code doesn't run the task out of turn; another brief's reminder waits, then goes; his answer while the task is Queued, and Running; his answer before a retry, and before a resend; two briefs, only one task withdrawn; one Pulse message and no second push after a resend; customer-reply retries unchanged; a held hand message, pause lifted, one email; a late hand message skipped; the \"-told\" message sent; both jobs at once on MariaDB, one email.\n\nStill 2a, still by 2026-12-27 06:38 UTC. The changed signature (retryEmail) and the change to messages() go on the plan's list and map.",
-    "role": "CTO"
-   },
-   "n": 22036,
-   "at": "2026-12-25T08:26:25Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4605,7 +4594,22 @@
    },
    "n": 22435,
    "at": "2026-12-25T14:40:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "Support queue release 6 of 7: Create ticket for staff. The 'staff' intake source, the form and its one-time key, the new ticket's page, the PM's view of it. A ticket about a member is restricted from its first save; the member's account link is kept; the first thread line holds only what is needed. Needs releases 1 and 2.",
+    "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25). CTO ruling 22301.",
+    "source": "",
+    "goal": "launch checklist: the support queue intake",
+    "goal_words": "launch checklist: the support queue intake",
+    "level": "due",
+    "done_when": "support-create-ticket-test passes"
+   },
+   "n": 22436,
+   "at": "2026-12-25T14:40:47Z"
   }
  ],
- "last_n": 22435
+ "last_n": 22436
 }
