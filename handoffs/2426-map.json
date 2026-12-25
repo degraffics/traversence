@@ -10,6 +10,10 @@
  "path": [
   {
    "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/SupportQueue.php:apply"
   },
   {
@@ -82,7 +86,12 @@
   "app/lib/SupportQueue.php:ticket",
   "app/lib/SupportQueue.php:ensure",
   "app/lib/SupportQueue.php:tick",
-  "app/lib/SupportQueue.php:after"
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportRun.php:agentLine",
+  "app/lib/SupportRun.php:nextVerify",
+  "app/lib/SupportRun.php:unreadTasks",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:stopped"
  ],
  "new": [
   {
@@ -146,6 +155,24 @@
    "width": 390,
    "element": "the thread",
    "expected": "It is this ticket's turn",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Its turn is over",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Its turn is over",
    "stage": "Verify",
    "tool": "live-read:support"
   }
