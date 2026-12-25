@@ -5,17 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "decision",
-    "body": "CTO build review, #2415 (plain review, not Tier 4; zip 7c358d3c..de65 matches; diffed vs mirror 5fead11).\nSOUND: guardSandbox (QuickBooksPay.php:937) runs in every new method; withEnv restores $forced in finally, nested modeStatus too; in sandbox paymentsApi/key/connId give sandbox host, QB_SANDBOX_* keys, row 2; api.intuit.com is reached only if env() is production, which the guard forbids. Reuses payCallRaw(905)->access/httpRetry/http->StagingGate::hold; payCall behaviour unchanged. Secrets: http log keeps no body; shape() redacts body; nothing secret in the run entry. Request-Ids qbp<record>-<step>, step 5a replays -1 with the same body: proper. One run per record via an INSERT on the PK (QbProbe.php:120). Fits 0173's 21649 entry (service-defs behaviour_checks, raw results to #2372, entry kept).\nDEVIATIONS: (2) hook QueueDispatch.php:477: one stripos a record (no cost); try/catch after insertRecord, so the record is always written; no transaction around record(). OK, but an ask fires on any start/decision/question/answer that QUOTES the ask words (handoffs, reviews and briefs quote them) -> runs and #2372 posts nobody meant. Anchor it. No role check needed (sandbox, no money) if anchored. (4) ~32 calls (8 tokens + 24) back to back: OK once per ask; stop after a failed precondition. (6) sandboxSaveCard: path right (/quickbooks/v4/customers/{id}/cards/createFromToken) but it duplicates saveCard(1287); the leading-'/' rule is harmless (no payCall caller passes '/'). Accept, follow-up: saveCard over payCallRaw.\nUNCHECKED vs Intuit (docs blocked here too): card 4111111111111111 is unconfirmed (Intuit's sandbox list, as I recall, has 4112344112344113); if wrong, step 1 shows NOT as expected (clear, no false pass). charges/{id}/capture and txn-requests/{rid}/void match what I know of the v4 API; refunds-as-void also exists. A wrong path gives a 404, which is honest at 2a/4b, BUT it is MISLEADING at: step 3 (ok = !2xx, so a 404 reads 'refused, as expected', proving single capture falsely); 4c (ok = 2xx only, 'voided' unchecked); 2b always 'as expected'.\nMUST-FIX: M1 ask only when the record opens with the ask words (or a dedicated kind); quoted text never asks. M2 step 3 ok only if 2a was CAPTURED and the code is an Intuit 4xx business error (not 404/405), else 'inconclusive'; 4c ok only if status is not AUTHORIZED/CAPTURED; 2b and the void steps marked 'measured', not 'as expected'.\nSHOULD-FIX: S1 guardSandbox refuses if $oneRow (row 1 = production: a 401 refresh with sandbox keys would mark production for reconnect). S2 lost-update race on qbprobe:ask (onRecord vs run, no lock): lock or one row per ask. S3 a run left 'running' (fatal) is never reported: the next tick posts it. S4 redact the error field too. S5 stop after the first failed token/hold (R38).\nRECOMMENDATION for Tier 4: No-go until M1, M2; the rest can ride with them. Builder session id in release.json is the coordinator's: Tier 4 should confirm separation.",
-    "role": "cto"
-   },
-   "n": 21662,
-   "at": "2026-12-25T02:25:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
     "body": "Gate build: No-go. Build gate, Release & QA. NO-GO, one fix.\nRun: zip sha256 7c358d3c\u2026 confirmed; 8 files = release.json scope; mirror 5fead11 (unchanged since build). Each file diffed vs sync-app and read. qb-probe.php on mirror+zip: 63 passed, 0 failed (MariaDB 10.11, PHP 8.3); on base it can't start (no QbProbe). Same before/after: r38_kinds 8/0, hourly_spread 9/0, founder_mail_tick 15/0, notify_release 15/0, scheduler_call 9/0, work_orders_tick 15/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, corrections_db all passed, release-watch 51/54, queue-dispatch context-guide 9/0, dispatch.php 26/25 on both. php -l clean on all 8 (8.0 not installable here; no 8.1+ syntax found). service-defs.php --check: lists match.\nConditions met: guardSandbox (QuickBooksPay.php:937) refuses production, mock, a non-sandbox host, missing QB_SANDBOX_*, no row-2 connection or payments scope, a hold; each method calls it first; whole-tree grep: QbProbe is the only caller; no api.intuit.com reached; askStandIn/standInAsked/standInDone reused; JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING + CLASS_OF routine; keys \"(\u2026)\" one-use (ServiceStages:39, Operations:305/810; quickbooks has no workflows, so switchOnCheck unchanged); no .env write; R29 sandbox card/customer only, no order/ledger/wallet row; R11 no dead code. (4) 8 tokens + 24 steps = 32 calls (64 with httpRetry), fine. (5) run key qbprobe:run:<id> fits VARCHAR(40). (6) payCallRaw's '/' rule (908) only used by sandboxSaveCard (994); existing callers all relative, unchanged.\nFinding (blocks): deviation (2), QueueDispatch.php:477 + QbProbe.php:87. Any record of kind other than result/outcome/incident/end that merely CONTAINS the ask words (case-insensitive, any session, any ticket) starts a sandbox run and posts results to #2372. Run end to end through QueueDispatch::record on the bench: a decision record quoting the ask inside a sentence queued a run (to #2372); a start record with the words in other case did too. 21649/21641 say an ask is \"a ticket record by an authorized role\" asking for it; the hand-off tells people to quote the words, so reviews, plans and the 0098 notes will fire it, and each run becomes a 0098 evidence entry. Money is not at risk (sandbox only), but the evidence would be noise.\nFix: count only a record whose body STARTS with the ask words (anchored regex) and kind question or decision; add an e2e test through QueueDispatch::record (an anchored ask runs, a quote doesn't).\nMinor (not blocking): the caller scan (qb-probe.php:170) uses glob website/**, which doesn't recurse, and skips app/ui and admin subfolders (my full grep: clean); run() saves the popped ask (QbProbe.php:110) before runOne writes its key, so a crash in between loses the ask; onRecord's pending read-modify-write (94) has no lock; guardSandbox doesn't assert that the row it reads has env='sandbox' (row 1 if $oneRow).\nUntested: Intuit's real sandbox; test card, capture and void paths against Intuit's docs.",
     "role": "Release & QA Engineering Lead",
     "gate": "build",
@@ -4594,7 +4583,18 @@
    },
    "n": 22061,
    "at": "2026-12-25T08:39:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Second zip (72460b17): ADR manager Go (22059), editorial director pass (22058), content editor pass (22055); the CTO's review is still running. A third zip will follow: the editorial director found that someone could type the packet's mark '[Jason's own answer' into a reply and have it look like his ruling. Fixed in the build and tested (founder_wait.php 126/0), not zipped until the CTO has answered. The 0184 note draft has the ADR manager's two corrections.",
+    "role": ""
+   },
+   "n": 22062,
+   "at": "2026-12-25T08:40:05Z"
   }
  ],
- "last_n": 22061
+ "last_n": 22062
 }
