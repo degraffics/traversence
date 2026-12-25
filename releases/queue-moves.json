@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "r1: CHANGES (commit 0be9a7fec). Must-changes, each with the state that breaks it:\n1. FAQ 0930, the reminder's sentences (\"A reminder goes out when ... it is sent once more.\"). It lacks the fixed sentence, and \"each once\" is untrue when he is asked again. Replace with: \"After 2 days, the site sends Jason one reminder (Jason is the Founder) for each question on a support ticket that still waits for his answer, with the link to answer on the ticket; a reply to that email moves nothing. If he is asked again later, the 2 days start again. If the reminder's email fails, it is sent once more.\"\n2. FAQ 0930, \"So does a notice that one of the site's GitHub keys is about to expire.\" It follows \"at once, and again if it stalls\"; live sends it once per key and expiry date (FounderMail::tokenExpiry). Replace with: \"A notice that one of the site's GitHub keys is about to expire goes out once for each key and expiry date.\"\n3. FR_ONLY (fr_sent, fr_held_sent, fr_resent, fr_hand). State: asked again (a new question line, Reopen): a second reminder goes, and the old line stays on the thread. Replace with: \"The site sends no other reminder unless he is asked again.\" The email's fixed sentence is not touched.\n4. fr_held, fr_failed and FAQ 0080. State: he answers, or the brief is withdrawn, before the next try: no resend and no CEO task is due. fr_held's last sentence: \"If it still hasn't gone then and the question still waits for him, the CEO gets a task to tell him another way.\" fr_failed's end: \"If the question still waits for him, the site sends it once more. If that isn't delivered either, the CEO gets a task to tell him another way.\" 0080: \"If it still isn't delivered and the question still waits for him, the CEO gets a task on the ticket to tell him another way, and records how, when and a reference.\"\n5. Email, the other-briefs paragraph. State: held up to 24 h, then sent with its stored words after he answered #452 (then it no longer waits); or #452 answered inside its 2 days (then it has no reminder). Replace with: \"When this reminder was written, the ticket also waited for your answer to task #452. This reminder isn't about that one.\" Several: \"... to tasks #452 and #470. This reminder isn't about those.\"\n6. FR_KIND_EMAIL (settings). State: the settings page read when no ticket waits. Replace with: \"This one always comes by email: it is sent only when a ticket waits for your answer.\"\n7. The email's footer, for founder.reminder. Untrue in every state: this email can't be turned off, so it isn't \"because of your choices\". Replace with: \"You get this email because a question on a support ticket waited 2 days for your answer. This kind always comes by email. Change its push: https://traversence.com/admin/dashboard/comms\"\n8. FAQ 0080, \"for the time an Escalated ticket is allowed at its priority\". State: the clock raised the priority; windowPriority uses the one a person set or it came in with. Replace with: \"for the time an Escalated ticket is allowed, by the priority a person set or the ticket came in with (30 minutes if Critical, 2 hours if Urgent, 24 hours if Due or Routine)\".\nFor the CTO, not ruled on: lines the open conflicts make untrue. (1) fw_over and \"Waiting on\" say \"when this ticket's turn comes\": untrue if the task runs at once. (2) After he answers, or the brief is withdrawn: fr_task \"Tell him it waits for his answer\", FR_TASK_OFF, 0080 \"only Jason can withdraw it\" (if code withdraws it), and the email's \"has waited for your answer\" if it goes late; fr_moot has no words for a withdrawn brief. (3) The fixed sentence, on a resend. (4) fr_hand_not, then fr_sent's \"no other reminder\", if the held hand message goes later."
-   },
-   "n": 22040,
-   "at": "2026-12-25T08:27:00Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4615,7 +4603,18 @@
    },
    "n": 22439,
    "at": "2026-12-25T14:44:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
+   "id": 2530,
+   "record": {
+    "kind": "start",
+    "body": "Builder for support queue release 6 of 7 (Create ticket for staff); parent session_01CXLi5i9BvotZMgLbweXvpN; reading design, playbook and live code",
+    "role": ""
+   },
+   "n": 22440,
+   "at": "2026-12-25T14:45:26Z"
   }
  ],
- "last_n": 22439
+ "last_n": 22440
 }
