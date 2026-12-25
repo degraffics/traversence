@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r4: pass. Mockup r4 at e343d0a45. My four r3 suggestions (21517) are taken: the resend words stand on four lines and say \"The handover zip and json are in git\" (16), the Tier 4 executive's time says \"if a removal is meant\" (20) and is gone from 10, and the time lines for steps that wait have a blank line above them (01, 05, 06, 12, 15, 18, 19).\nLooked at: the text difference of every state against r3, and the 1280 and 390 PNGs of all 16 changed states as contact sheets. The PNGs of 00, 07, 08, 09, 14 and 21 are the same files as in r3. The new words in 02, 03, 04, 10, 11, 13 and 20 read in order and name who acts. State 17, new, shows the test once, then each new failing check on its own line, and wraps cleanly at 390.\nMeasured again (Chromium), all 22 states: no sideways scroll at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS. Lines 1 and 2 are unchanged: at most 234 characters over the 47 single forms, under History's cut at 300. The longest drawn record is 2,781 characters.\nNot checked: the real signed-in page; browsers other than Chromium; the commands run for real; that all 172 check names pass the safety rule (the designer's count).\nSuggestions:\n1. State 17, a new failing check that is \"not shown\": the command prints every failing check and doesn't mark which are new. If some also fail on live, the builder can't tell which one is the hidden one, and \"only the new failing checks listed here do\" could lead them to skip it. By the designer's count no check name is hidden today, so this doesn't hold the pass. When a name is hidden, add after that sentence: \"One new failing check is not shown here: treat any failing check that isn't listed as new, unless it also fails on live without this zip.\"\n2. Same line: \"the command below shows it\" could read \"the commands below show it\", since the heading says \"commands below\" and there are three."
-   },
-   "n": 21526,
-   "at": "2026-12-24T23:24:37Z"
-  },
-  {
    "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4644,7 +4632,19 @@
    },
    "n": 21925,
    "at": "2026-12-25T07:24:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "note": "r1: 5 changes. (1) Jason's box and the 1280 ruling form don't show the question he answers: quote it. (2) The greyed Status reason names a choice nobody can see (\"The action is done\") and offers staff Run and Withdraw without saying who may; Jason's own box gives no reason at all: say Status is greyed, why, and who can act. (3) Closed: Run is live for Jason; Run and Withdraw greyed there, 'It is closed: reopen it first', in words in the fold. (4) Closed, after Jason records his ruling: the box would still say no answer came; needs its own state with Reopen as the main action. (5) Undo on Jason's own ruling is open to any staff and its effect is only in a title: his alone, the effect said in the panel. (a) yes, with the reason in words; (b) yes, all No-go tasks; (c) yes. Suggestions are in the report."
+   },
+   "n": 21926,
+   "at": "2026-12-25T07:25:00Z"
   }
  ],
- "last_n": 21925
+ "last_n": 21926
 }
