@@ -17,7 +17,7 @@ CASES = [
  ('a failure is resent', F, "Notify::retryEmail($pdo, $s['mid'], true); $was", "Notify::retryEmail($pdo, $s['mid']); $was"),
  ('two failures end it', N, "$again = (int) $f->fetchColumn() < 2;", "$again = true;"),
  ('a stated hold is not retried', F, "if ($s['state'] === 'never') return self::giveUp(", "if (false) return self::giveUp("),
- ('the CEO\'s task is made', F, "$n = SupportQueue::addTask($pdo, $ticket, 'The CEO tells", "$n = (fn (...$x) => 0)($pdo, $ticket, 'The CEO tells"),
+ ('the CEO\'s task is made', F, "if ($n < 1) $n = SupportQueue::addTask($pdo, $ticket, $words, 'task', 'CEO', 'the system');", ""),
  ('withdrawn when the question ends', F, "if (!$waits && (string) $k['status'] !== 'Withdrawn') {", "if (false) {"),
  ('back when it waits again', F, "} elseif ($waits && (string) $k['status'] === 'Withdrawn'", "} elseif (false && (string) $k['status'] === 'Withdrawn'"),
  ('Jason\'s own withdrawal is left', F, "if ($moot === null || $moot['undone']) continue;", "$moot = $moot ?? ['line' => 0, 'undone' => 0];"),
@@ -44,6 +44,14 @@ CASES = [
  ('the push says the first paragraph', N, "? explode(\"\\n\\n\", $pbody)[0] : mb_substr($pbody, 0, 240)", "? mb_substr($pbody, 0, 60) : mb_substr($pbody, 0, 240)"),
  ('the footer says why', N, "((string) $m['kind'] === 'founder.reminder' ? self::REMIND_FOOT[0]", "(false ? self::REMIND_FOOT[0]"),
  ('a failure opens a ticket', F, "SupportIntake::receive('system', ['id' => 'founder-reminder-'", "(fn (...$x) => 0)('system', ['id' => 'founder-reminder-'"),
+ ('PHP\'s own zone read as UTC', F, "gmdate('Y-m-d H:i:s', (int) strtotime((string) $r['happened_at']));", "(string) $r['happened_at'];"),
+ ('told is checked before the actions', R, "if ($outcome === 'done' && (string) $t['status'] !== 'Done' && ($rk = FounderMail::taskKey($pdo, $t)) !== '')", "if (false)"),
+ ('its own action withdrew it', R, "if (FounderMail::late($pdo, $t, $rec, true)) return", "if (false) return"),
+ ('marks only the site writes', F, "delivery = \\'' . self::OWN . '\\' AND ", ""),
+ ('a failed hand message is caught', F, "'Each run tries again. ' . $x->getMessage()); $out[]", "''); throw $x; $out[]"),
+ ('a sent hand message without its record', F, "if (!$told && self::reminderState($pdo, $key)['hand']) {", "if (false) {"),
+ ('the CEO\'s task is found again', F, "if (self::taskKey($pdo, $k) === '') { $n = (int) $k['id']; break; }", ""),
+ ('a -told that can\'t go opens a ticket', F, "if (!$ok) self::broke(", "if (false) self::broke("),
  ('the settings row', N, "($k === 'founder.reminder' ? 'Only Jason", "(false ? 'Only Jason"),
 ]
 bad = 0
