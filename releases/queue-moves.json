@@ -5,17 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "decision",
-    "body": "ADR check (Planning, #2415). ALREADY SET: (1) Check itself is required: playbook principle 11 (Jason 2026-12-25) and decisions/0154 ('Intuit's partial capture, proved in the sandbox before Build, 0098'). (2) R11 (playbook appendix R11): one-off scripts never go in website/ or app/ and are deleted once used; dead code is deleted. So a switch-off left in app/ needs a caller or it is dead code: the plan's reusable form is the allowed one, a one-off is not. (3) Registry: service-defs.php 'quickbooks' staging='sandbox' (StagingGate::ANSWERS; StagingGate::hold in QuickBooksPay::call; 0165 s1; 0173 one definition per service). (4) R29: testHere() is true for everyone on staging; guardStaging() refuses if a live payment key is in staging's .env. (5) payCall() already sends Request-Id (/quickbooks/v4/payments/); charges use capture:true today. (6) Thread write: QueueDispatch::record(pdo,id,session,'result',body,role) into control_ticket_sessions + History; on staging it reaches live only at Publish (staging-tables.php: carried with the queue). (7) Existing patterns: Preflight::serviceTest (read-only, no call) and ServiceHealth PROBES (reachability only); neither moves sandbox money. OPEN: (a) R35: staging cron runs only AUTO jobs live also runs, and only while 'Staging runs its own jobs' is on (shipped off; Scheduler::syncStaging); a staging-only job isn't supported. Suggest: an admin action on staging (E-Commerce > Payments, Access::can, R14), not a Scheduler job. (b) guardReal() returns with no throw in production for an order-less call; the probe needs its own refusal unless env()==='sandbox' (withEnv('sandbox') + testHere()), and a test of that. (c) Reuse: Suggest a change to 0173: a 'behaviour check' entry in service-defs.php (sandbox only, results to a ticket via QueueDispatch::record), so the probe isn't dead code after its run. Tier 3 (CTO lane); money area so Tier 4 CFO recorded (R5). (d) That staging's sandbox connection (row 2) is connected: read Preflight's QuickBooks line first. (e) Fold Planning's 0098 s189 note (auth/capture needs the Payments API) into #2372. VERDICT: go for Planning with (a)-(d) in the plan; no Tier 5.",
-    "role": "ADR manager"
-   },
-   "n": 21628,
-   "at": "2026-12-25T01:54:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
     "body": "CTO Planning review #2415 (Tier 4 PRC + integration map). PRC: R29 consistent: new guardSandbox() refuses unless env()==='sandbox' AND Staging::here() (mock runs its own path); guardStaging()+guardActor() first. R11 consistent: a reusable QbProbe class, no one-off script; one-shot by a done flag, not dead code. R35 consistent: job in Scheduler::JOBS+AUTO+OUTSIDE (quickbooks, 7 calls once). R38 consistent: event-started via Dispatcher::askStandIn('qb_probe_tick')+wake, timer only backstop (team_vet_tick pattern). 0098 needs a change: its Collection note avoids pre-auth/holds; #2372's CFO Tier 4 already set auth+capture and says the sandbox result is recorded in 0098 - that note is #2372's, not this probe's; the probe moves no real money so it is consistent. Registry: OutsideServices 'quickbooks' hosts and StagingGate SANDBOX_HOSTS already hold sandbox.api.intuit.com: no change. MAP: QuickBooksPay.php adds payCallRaw() (payCall's body, returns [code,json,raw,tid] so Intuit's raw codes survive errors; payCall wraps it), sandboxToken() (POST tokens, Intuit sandbox Visa 4111111111111111, exp future, sandbox only), authorize(capture:false), capture(id,amount) POST charges/{id}/capture, voidTxn(requestId) POST txn-requests/{rid}/void, chargeById() GET charges/{id}; all through payCall/httpRetry, no new client. New app/lib/QbProbe.php: run() items 1-5 (auth $10; capture $6 then $4; 3rd capture expect refusal; new auth+quick void; replay same Request-Id + GET), raw code/status/intuit_tid per item; 6-7 'from Intuit docs, not observed in sandbox' with doc URL and sandbox fields seen; CFO confirms 7. Scheduler.php: qb_probe_tick (no-op unless asked; staging only; sets qb_probe:done and refuses a 2nd run). Result to #2372: staging's DB is not live's, so live's half (standInLive pattern) reads staging's answer and writes QueueDispatch::record(2372,'result',role cfo) on live; ask cleared = switched off. Test: tools/order-tests/qb-probe.php, QB_ENV=mock + QB_TEST_API stand-in: payload has capture:false, Request-Id set; items 1-7 shaped; refuses on production/mode prod/not staging; no call to api.intuit.com; second run refused. RISKS: staging's sandbox qb_connection (row 2) may lack payments scope (canRefundCards) - a staff reconnect, the probe says so (R26); server-side token needs test card only; void-by-request path to confirm in Intuit docs; partial capture may be refused (then #2372's 20862 fallback, back to CFO). SIZE: one release, ~4 files + FAQ note none (no visitor change). VERDICT: GO for Planning.",
     "role": "cto"
    },
@@ -4596,7 +4585,20 @@
    "note": "PM: the early-stopped chain test is fixed in #2423 (PR #2910, 5c49d5f7de), with a test. Verified with #2423, by the same first real pipeline release.",
    "n": 22027,
    "at": "2026-12-25T08:17:48Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "end",
+    "body": "Ended. Hand-off in main: https://github.com/degraffics/traversence/blob/main/handoffs/2423-handoff.md (PR #2916). No claims held, nothing unmerged but claude/2423-measure-time, which is never to be merged. #2423 and #2405 stay at Verifying until the first real pipeline release after PR #2910 names no check it didn't break; verifier Release & QA. This session went over the 200k context limit: get_session showed 276k tokens and 31.80 USD just before the hand-off, rounded up here for the last steps.",
+    "role": "",
+    "context_k": 280,
+    "cost_usd": 33.0
+   },
+   "n": 22028,
+   "at": "2026-12-25T08:19:39Z"
   }
  ],
- "last_n": 22027
+ "last_n": 22028
 }
