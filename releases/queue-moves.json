@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/ticket-t5-review-1280.png design/mockups/2487/shots/ticket-t5-review-390.png",
-    "note": "The corrected list and ticket page, drawn from the open audit (move 22203): 43 states at 1280 and 390 in shots/, and README.md maps every finding and earlier fault. check.mjs passes on every state. Example text (the CEO's recommendation, ticket 7's question, the failures) is marked in the README."
-   },
-   "n": 22260,
-   "at": "2026-12-25T12:08:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2508,
    "record": {
@@ -4650,7 +4639,21 @@
    },
    "n": 22659,
    "at": "2026-12-25T19:05:17Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go (CTO's side; the CFO's own Tier 4 is separate). Tier 4 (CTO, separate session) on R1 r2 cart-hold-r1-2372-2.zip (PR #2959, claude/2372-r1-money-core), sha256 eef31571\u202605cd2, which I hashed from the branch. Compared with r1 05db0be8 (my No-go, 22613), CartHold, CartHoldGoCodes, CartMove, QuickBooksPay and release.json differ, and php -l is clean.\nMy must-fix is closed. After a capture refusal the hold is read back first. If it is still AUTHORIZED after a 402, capture_sent and capture_due are cleared and it is voided once, from a fresh row. CAPTURED or SETTLED stands as captured. Anything else is kept, and the same Request-Id next time is the same capture. 22619's item is closed: holdAnswer treats PMT-6000 as 503 (read back, retry), not a refusal, and a void is refused in code on a captured or partly captured charge. The CFO's 22612 items as I read them: tax is worked out on the server by the order's QuickBooks invoice (Automated Sales Tax, taxable lines only), and a tax that differs from the page refuses with old \u2192 new (409). Tax is allotted to taxable lines only (allot), so a partial capture keeps the kept lines' own tax, with a new invoice for the kept lines, and the capture is never above the hold. One order per cart (cart_locks FOR UPDATE through CartMove::lock). cancel() refuses after a capture was sent, and the sweep returns at once while switched off.\nFor the CFO, before ON (not blocking R1, which ships switched off): a failed QuickBooksPay::voidInvoice of the replaced invoice records 'Void QuickBooks invoice \u2026 by hand'. That is a person processing the books (21597), so it needs code's own retry (21603's backoff) or a ticket the CFO's lane works by code. My three conditions in 22613 (an event-driven window end, the void backoff, 5v/5w recorded, now met in 22619) stay R3's before ON. The builder reports test_cart_hold 88/88.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2"
+   },
+   "n": 22660,
+   "at": "2026-12-25T19:05:30Z"
   }
  ],
- "last_n": 22659
+ "last_n": 22660
 }
