@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:51:11.548Z",
+ "at": "2026-12-25T08:56:26.894Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10644,7 +10644,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 2, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It stays down: open since Dec 25, 08:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 4, counted 5). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15726,7 +15726,7 @@
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -15743,6 +15743,84 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "In progress",
+   "late": false
+  },
+  {
+   "id": 2465,
+   "at_utc": "2026-12-25T08:55:34Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2446: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request",
+   "what": "Split from task #2446: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request",
+   "was": "task",
+   "why": "Trimmed from task #2446 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request; development is one kind of task), decisions/0184-the-support-queue.md; 0080 (UX review: one sc",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2446)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2465 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2466,
+   "at_utc": "2026-12-25T08:55:42Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2447: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. Does the release check test a tic",
+   "what": "Split from task #2447: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. Does the release check test a tic",
+   "was": "task",
+   "why": "Trimmed from task #2447 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. Does the release check test a ticket's \"Done when\" befor; 0123 (Every file the site keeps lives in S3), decisions/",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2447)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2466 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -16321,10 +16399,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14793,
+   "agent": 14795,
    "escalation": 144,
-   "substitution": 1295,
-   "person": 4036,
+   "substitution": 1300,
+   "person": 4040,
    "governance": 125
   },
   "agent_share": 0.911,
@@ -16435,17 +16513,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 115,
+    "agent": 117,
     "escalation": 0,
-    "substitution": 251,
-    "person": 125,
+    "substitution": 256,
+    "person": 129,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 194,
+    "agent": 196,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16511,7 +16589,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 121,
+    "substitution": 122,
     "person": 1446,
     "governance": 22
    },
@@ -16543,16 +16621,16 @@
     "role": "Project Manager",
     "agent": 10492,
     "escalation": 121,
-    "substitution": 915,
-    "person": 1432,
+    "substitution": 916,
+    "person": 1433,
     "governance": 57
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 205,
-    "person": 564,
+    "substitution": 208,
+    "person": 567,
     "governance": 33
    },
    {
@@ -17728,7 +17806,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 66,
+    "agent": 68,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17766,7 +17844,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 68,
+    "substitution": 69,
     "person": 29,
     "governance": 0
    },
@@ -17784,8 +17862,8 @@
     "role": "Project Manager",
     "agent": 35,
     "escalation": 0,
-    "substitution": 176,
-    "person": 86,
+    "substitution": 177,
+    "person": 87,
     "governance": 0
    },
    {
@@ -17793,8 +17871,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 7,
-    "person": 10,
+    "substitution": 10,
+    "person": 13,
     "governance": 0
    },
    {
@@ -17817,6 +17895,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T08:55:15Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:55:15Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T08:55:15Z",
+    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T08:53:38Z",
+    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:51:39Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2464,
     "at_utc": "2026-12-25T08:50:41Z",
@@ -17862,13 +17975,6 @@
    {
     "ticket": 2456,
     "at_utc": "2026-12-25T08:48:15Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:46:17Z",
     "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
     "step": "result",
     "role": "Editorial Director"
@@ -17963,47 +18069,12 @@
     "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:29:57Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:29:53Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:29:09Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:27:40Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T08:27:00Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 265,
+  "planning": 267,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
