@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "chain_repeat_test passes through the release check's own code (run_tests, 300 s) on four of GitHub's runners, at PR #2910's head 37d8385b4a32a3acd2391b49cc718e1741c5c82f: 97, 177, 177 and 181 s. https://github.com/degraffics/traversence/actions/runs/51752038677. Three of the four would have been stopped at 120 s. The throwaway branch claude/2423-measure-time is deleted. Waiting on Tier 4 (22006).",
-    "role": "Builder"
-   },
-   "n": 22008,
-   "at": "2026-12-25T08:07:46Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2423,
    "record": {
@@ -4582,7 +4571,21 @@
    },
    "n": 22407,
    "at": "2026-12-25T14:28:29Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on qb-probe-2415-2.zip (PR #2944), sha256 d3b6465c\u20268541, which I hashed from the branch. I diffed it against the live mirror 4c5d45f. Only app/lib/QbProbe.php changes, and php -l is clean. It adds steps 5v and 5w, as I asked in 22320: a void tried on the $6 partially captured hold (QuickBooksPay::void), then a GET by id (chargeById). The verdict is as expected only if the charge is still CAPTURED; not as expected if the void cancelled it; inconclusive if it can't be read. Item 7 cites Intuit's answer (CFO, 22335). It adds no new method: every call is one of the existing sandbox-only methods, each behind guardSandbox, inside withEnv('sandbox'). There is no production path. The builder reports qb-probe.php 89/0 and a clean zipcheck.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
+   },
+   "n": 22408,
+   "at": "2026-12-25T14:28:42Z"
   }
  ],
- "last_n": 22407
+ "last_n": 22408
 }
