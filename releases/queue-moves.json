@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; security) on releases/handover/support-founder-account-2481.zip (PR #2934, claude/2481-founder-account at 82ebfb46), sha256 17ffacf9\u2026d9d, which I hashed from the branch. I diffed it against the live mirror df8ec59 (the base is present). Only app/lib/SupportRun.php changes, and php -l is clean. It carries out my should-fix from 22122.\nonFounderLogin() is now founderRefusal() === ''. A login is refused if it is the test Founder (by either flag) or any test login, if it fails Access::isFounder(), or if its staff id and user id are not a pair in founderAccounts(). founderAccounts() is read from staff_accounts, never from the session: active rows with a user, at the Founder level on the stored row (Workspaces::levelOf), not a test login, with users.is_test = 0. A failed read gives none, so the check fails closed, and more than one such row opens one system ticket by code. The applier refuses an own-answer ruling from any other login, with the reason on the thread, and founderRuling checks the same door again where the answer is written. Accepted as stated: the stated assumption that an active, non-test Founder-level row is Jason's own, watched by that system ticket, and the test gaps Release & QA lists as non-blocking. Release & QA's build Go is 22327.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d"
-   },
-   "n": 22330,
-   "at": "2026-12-25T13:39:51Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4715,7 +4701,20 @@
    },
    "n": 22729,
    "at": "2026-12-25T20:07:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go on r2, commit 2df54b24 (PR #2965). Should-fix 1 done: send_check joins stdout and stderr. Should-fixes 2-3 noted in handoffs/2540-build.md. Must-fix: none. Tests: preflight-parity-test.py OK, live-read-site-share-test.py OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22730,
+   "at": "2026-12-25T20:07:20Z"
   }
  ],
- "last_n": 22729
+ "last_n": 22730
 }
