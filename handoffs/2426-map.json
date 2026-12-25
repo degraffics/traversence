@@ -6,7 +6,7 @@
   "quote": "Real-time operational task queues, urgent platform alerts"
  },
  "release": "support-queue-turn-2426",
- "checked_against": "degraffics/traverse-3way-sync main 5fead11 (Sync: 2026-12-24 22:51 UTC, #850 live)",
+ "checked_against": "degraffics/traverse-3way-sync main 065b93c (Sync: 2026-12-25 04:50 UTC, #851 live)",
  "path": [
   {
    "kind": "library",
@@ -123,7 +123,7 @@
     ],
     "found": [
      "app/lib/SupportRun.php:72 pause (reads the allow list from the file; nothing writes it)",
-     "app/lib/SupportQueue.php:1655 deriveAll (moves statuses, never the allow list)"
+     "app/lib/SupportQueue.php:1820 deriveAll (moves statuses, never the allow list)"
     ]
    }
   },
@@ -165,8 +165,8 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/SupportQueue.php onReleaseLive (reads tickets again at a release only; its per-ticket steps derive, nextVerify, unreadTasks are reused)",
-     "app/lib/SupportRun.php sweep (starts ready tasks; reused)"
+     "app/lib/SupportQueue.php:1863 onReleaseLive (reads tickets again at a release only; its per-ticket steps derive, nextVerify, unreadTasks are reused)",
+     "app/lib/SupportRun.php:390 sweep (starts ready tasks; reused)"
     ]
    }
   },
@@ -186,7 +186,7 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/SupportRun.php onTask (its body, now under a lock)",
+     "app/lib/SupportRun.php:112 onTask (its body, now under a lock)",
      "app/lib/ReleaseWatch.php:517 GET_LOCK (the same way of holding one process)"
     ]
    }
@@ -206,7 +206,7 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/SupportRun.php sweep (its first part, taken out so one ticket's ready tasks can start alone)"
+     "app/lib/SupportRun.php:390 sweep (its first part, taken out so one ticket's ready tasks can start alone)"
     ]
    }
   }

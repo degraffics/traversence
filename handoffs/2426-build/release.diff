@@ -1,6 +1,5 @@
-diff -ruN site/app/admin/support-ticket-console.php new/app/admin/support-ticket-console.php
---- site/app/admin/support-ticket-console.php	2026-12-25 03:12:12.989303695 +0000
-+++ new/app/admin/support-ticket-console.php	2026-12-25 03:29:33.968123833 +0000
+--- site2/app/admin/support-ticket-console.php	2026-12-25 05:28:29.333992530 +0000
++++ new2/app/admin/support-ticket-console.php	2026-12-25 05:28:38.943660564 +0000
 @@ -184,7 +184,7 @@
          $isLeft = $left($k); if ($isLeft) $nLeft++;
          $row = '';
@@ -10,9 +9,8 @@ diff -ruN site/app/admin/support-ticket-console.php new/app/admin/support-ticket
          $run = (string) $k['status'] === 'No-go' ? '<button class="st-b" type="button" data-st="trun" data-tid="' . (int) $k['id'] . '" title="Run this task again" style="padding:.1rem .6rem;min-height:26px">Run</button>' : '';
          $row .= '<tr class="trow"><td class="ck">' . ($isDone ? '<span aria-hidden="true">✓</span>' : '') . '</td><td><span class="tn"><span class="ts">' . $time((string) $k['at']) . '</span><span class="dash"> - </span>' . $e((string) $k['task']) . '</span></td>'
              . '<td class="ag">' . $e(trim((string) preg_replace('/:.*$/s', '', $line))) . $run . '</td><td class="stt"><span class="chip">' . $e((string) $k['status']) . '</span></td><td><button class="tg" type="button" data-st="tg" aria-expanded="false" aria-label="Task detail">' . $tgl . '</button></td></tr>'
-diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
---- site/app/lib/SupportQueue.php	2026-12-25 03:12:12.998343938 +0000
-+++ new/app/lib/SupportQueue.php	2026-12-25 03:41:55.880194165 +0000
+--- site2/app/lib/SupportQueue.php	2026-12-25 05:28:29.994235938 +0000
++++ new2/app/lib/SupportQueue.php	2026-12-25 05:28:38.943906063 +0000
 @@ -291,6 +291,44 @@
          'assigned' => 'assigned %d, id %d', 'status' => 'FIELD(status, \'Incoming\', \'Diagnosing\', \'Evaluating\', \'Resolving\', \'Escalated\', \'Pending\', \'Verifying\', \'Resolved\', \'Closed\') %d, id %d',
          'date' => 'at %d, id %d', 'due' => 'due_at %d, id %d'];
@@ -91,7 +89,7 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
      }
  
      // ---- r5t: the status follows the work ----
-@@ -1531,7 +1572,7 @@
+@@ -1537,7 +1578,7 @@
          $id = (int) $t['id']; $out = [];
          try {
              require_once __DIR__ . '/SupportRun.php';
@@ -100,7 +98,7 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
              $q = $pdo->prepare("SELECT id, task FROM support_tasks WHERE ticket_id = ? AND action = 'verify' AND status = 'No-go' ORDER BY id"); $q->execute([$id]);
              $rows = $q->fetchAll(PDO::FETCH_ASSOC); if (!$rows) return [];
              $last = (string) $t['status'] === 'Verifying' ? (SupportRun::lastVerify($pdo, $id)['call'] ?? '') : '';
-@@ -1565,7 +1606,7 @@
+@@ -1571,7 +1612,7 @@
      private static function rerunMachineStops(PDO $pdo, int $id, int $rel): array
      {
          require_once __DIR__ . '/SupportRun.php';
@@ -109,7 +107,7 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
          $q = $pdo->prepare("SELECT * FROM support_tasks WHERE ticket_id = ? AND status = 'No-go' ORDER BY id"); $q->execute([$id]); $out = [];
          foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $k) {
              if (!preg_match('/session (?:did not start \((.+?)\)|was refused: ([^·]+))/su', (string) $k['next_step'], $m)) continue;
-@@ -1687,7 +1728,7 @@
+@@ -1853,7 +1894,7 @@
       * every one when it changes the support queue's engine (touchesEngine: its code decides each ticket's next step; as FlowGuard::sweep, #1126 r8),
       * else those whose open task or Work ticket names it or its Work tickets ($work: ReleaseWatch::ticketsOf); Pending waits on its named action, as in
       * deriveAll. An engine release also runs once more each No-go task its machinery stopped (rerunMachineStops). While the queue is paused, only its
@@ -118,7 +116,7 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
       * (its status's steps, its moves, in Verifying the round's Verify by code), then the catch-up's per-ticket body (nextVerify, unreadTasks); a line
       * names the release where anything moved. Returns [ticket id => what moved] (+ 'left': those past LIVE_BUDGET). Never throws: the clock's deriveAll catches up a missed one.
       */
-@@ -1701,8 +1742,9 @@
+@@ -1867,8 +1908,9 @@
          try {
              self::ensure($pdo); require_once __DIR__ . '/SupportRun.php';
              $zip = (string) preg_replace('/\.zip$/i', '', basename(trim((string) ($r['zip_name'] ?? ''))));
@@ -130,7 +128,7 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
              $until = microtime(true) + self::LIVE_BUDGET; $left = 0;
              foreach ($ids as $id) {
                  $id = (int) $id;
-@@ -1732,7 +1774,7 @@
+@@ -1898,7 +1940,7 @@
       * #2385, the 0184 §2 note (Tier IV ruling move 21247; its trigger move 21219): a status's time allowed measures waiting, never working.
       * Why the clock must not fire now ('' when it may): a task on the ticket is running (Running, or Queued with its call sent and its start not yet
       * confirmed: the system's own dispatch), on a call younger than SupportRun::LOST_CALL_MIN, its Verify by code or a reader's session is reading (verifyRunning), or the support queue's pause holds
@@ -139,7 +137,7 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
       */
      public static function working(PDO $pdo, array $t): string
      {
-@@ -1742,7 +1784,7 @@
+@@ -1908,7 +1950,7 @@
              $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
              foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) > $old) return 'a task is running';   // within its lost-call window (then SupportRun::lostCalls takes it)
              if (self::verifyRunning($pdo, $t)) return 'Verify by code is reading';
@@ -148,9 +146,8 @@ diff -ruN site/app/lib/SupportQueue.php new/app/lib/SupportQueue.php
                  $q = $pdo->prepare("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = ? AND status = 'Queued' AND call_id = '' AND next_step NOT LIKE 'waiting for %'"); $q->execute([(int) $t['id']]);
                  if ((int) $q->fetchColumn() > 0) return 'the support queue\'s pause holds its tasks';
              }
-diff -ruN site/app/lib/SupportRun.php new/app/lib/SupportRun.php
---- site/app/lib/SupportRun.php	2026-12-25 03:12:12.998384879 +0000
-+++ new/app/lib/SupportRun.php	2026-12-25 03:41:55.879331888 +0000
+--- site2/app/lib/SupportRun.php	2026-12-25 05:28:29.994590914 +0000
++++ new2/app/lib/SupportRun.php	2026-12-25 05:28:38.944276340 +0000
 @@ -54,34 +54,142 @@
      /**
       * Jason, 2026-12-23 ~15:40 UTC: "We need all task activity to stop, so pause them." While app/data/support-paused.json is there no
@@ -462,112 +459,14 @@ diff -ruN site/app/lib/SupportRun.php new/app/lib/SupportRun.php
              $v = self::nextVerify($pdo, (int) $id, 'the system (watchdog)', 'its Done-when changed after its last Verify (the catch-up)');
              if (str_starts_with($v, 'Verify sent')) $n++;
              $u = self::unreadTasks($pdo, (int) $id, 'the system (watchdog)');
-diff -ruN site/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a new/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a
---- site/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_34p9i8ep5p3iiq8ldvmn2bsh3a	2026-12-25 03:39:06.671966905 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"a675cfbbb295f1b9245bd107f729f35ceae363cee6f5aa9ce33ece52a568fa1c";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt new/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt
---- site/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt	2026-12-25 03:39:06.023966882 +0000
-+++ new/app/storage/sessions/sess_4ikp0970fu63o5812nd7drdmvt	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"127285777a6322a52ca02662e3693524777b77ee73464b6293ba9c40d8b6d1e4";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e new/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e
---- site/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_6c76vgrhqhe7o7p6abg9cptk1e	2026-12-25 03:39:06.715966907 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"932b21d046e3137d814a6fc2ff704a17999d71b3d0c34bc9e1f742295634af60";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs new/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs
---- site/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs	2026-12-25 03:39:06.959966916 +0000
-+++ new/app/storage/sessions/sess_6l7r24771p1a9qqad842s0k9qs	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"6da83f3ff4cbc60f36ea83b39bb74ed120f26c1734e3edbca7c39e8fa00163ee";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb new/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb
---- site/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb	2026-12-25 03:39:07.067966920 +0000
-+++ new/app/storage/sessions/sess_891fgek6020pbtsgbsdoe5a4fb	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"3c73b874f34f9413074214c4a577c1d6dbda911d0e77882bf867a2f22f1ea0a0";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va new/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va
---- site/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_92m0ea8qun6r3jtdovhu1mt2va	2026-12-25 03:39:06.735966908 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"ee655c4a61c3172ffbc25d13d3f0fe5163d0a0b085af6742bddf9d9b60a64cb3";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3 new/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3
---- site/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_b7vj6femgjetm18j0m2tkvvgb3	2026-12-25 03:39:06.651966905 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"7e8a043207f6e80f68c21499597e30c622203089b1bd98b8b131f51fee61852e";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761 new/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761
---- site/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_cgprvdu7dv5dggmgd5u4is0761	2026-12-25 03:39:06.755966908 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"ade446829dd2726b8c0c90520cf13275f13a67dd44a2aadc6387b2aa8a979c10";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9 new/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9
---- site/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_d7vs6v7o91h1q4k0alkd6vmaf9	2026-12-25 03:39:06.691966906 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"2a6566585ad55e1e3eac366f710ce84def051d783f1d4e41a8f5aa7fc14015e1";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at new/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at
---- site/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at	2026-12-25 03:39:07.003966917 +0000
-+++ new/app/storage/sessions/sess_ece6c689rmnhbcb5ljlfjt57at	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"88bcdd63883d7e1d3a5149dcc07343e8100a40463737446061553bb576520ca7";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa new/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa
---- site/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_ed7hd13ov90haqt0s7l7po99qa	2026-12-25 03:39:05.559966866 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"f08ad0ec93ae3d2266e360aee1b6f1cac2d87821dd268ab04b58b16c7a6c6943";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n new/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n
---- site/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n	2026-12-25 03:39:05.883966877 +0000
-+++ new/app/storage/sessions/sess_nlh1p9ms5mkmsf74sdlrbtgt9n	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"578d056b45079e19753ddef0e88434823de01fdb6708128fc6234e2c802cc31e";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj new/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj
---- site/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj	2026-12-25 03:39:06.979966916 +0000
-+++ new/app/storage/sessions/sess_qa56dbe347h6vakcipf58ckojj	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"3c3e1961d0b42bb148c2934c31664c48a1786b3437f23648d73d861f6111c639";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl new/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl
---- site/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/storage/sessions/sess_r93kil97qatqc7dlp6grfjj2nl	2026-12-25 03:39:05.703966871 +0000
-@@ -0,0 +1 @@
-+csrf_token|s:64:"e74aeff7d416a0c5216b946525e5dce3d6eae4fc7188532cb872a6a0b59d5126";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb new/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb
---- site/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb	2026-12-25 03:39:07.023966918 +0000
-+++ new/app/storage/sessions/sess_te0njbkk5hh4th7ksng6o31ahb	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"fff91b0466224fbf5af87687600022ed3fa2ae57d9f6a7c090efb045cca42183";
-\ No newline at end of file
-diff -ruN site/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc new/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc
---- site/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc	2026-12-25 03:39:07.043966919 +0000
-+++ new/app/storage/sessions/sess_vh13ia7hbo503ennrjchhgmkvc	1970-01-01 00:00:00.000000000 +0000
-@@ -1 +0,0 @@
--csrf_token|s:64:"67bd7279c71c2e2f4cbb66b9de16812400bd1977599a31c52685d3432ccb3c55";
-\ No newline at end of file
-diff -ruN site/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md new/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md
---- site/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-25 03:12:13.007413502 +0000
-+++ new/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-25 03:29:33.968200482 +0000
+--- site2/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-25 05:28:30.171116721 +0000
++++ new2/app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md	2026-12-25 05:28:38.944544182 +0000
 @@ -1,2 +1,2 @@
  ### On a support ticket, who is it waiting on, and where is its Done-when?
 -If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so with the reason, and names the tickets still allowed to run. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.
 +If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Only a Tier V question names Jason (the Founder), and it reaches him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so, with the reason and whose turn it is. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it. Staff only: this is the team's page.
-diff -ruN site/app/ui/faq/180-work-queue/0120-support-queue-turn.md new/app/ui/faq/180-work-queue/0120-support-queue-turn.md
---- site/app/ui/faq/180-work-queue/0120-support-queue-turn.md	1970-01-01 00:00:00.000000000 +0000
-+++ new/app/ui/faq/180-work-queue/0120-support-queue-turn.md	2026-12-25 03:29:33.970329312 +0000
+--- site2/app/ui/faq/180-work-queue/0120-support-queue-turn.md	1970-01-01 00:00:00.000000000 +0000
++++ new2/app/ui/faq/180-work-queue/0120-support-queue-turn.md	2026-12-25 05:28:38.944605619 +0000
 @@ -0,0 +1,10 @@
 +### While the support queue is paused, which ticket gets the next turn?
 +The next one in the queue's order: Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest. The turn passes by itself, so staff don't need to pass it on.
