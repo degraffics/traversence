@@ -22,7 +22,13 @@ if (preg_match('#/quickbooks/v4/payments/tokens$#', $path)) {
     $tok = 'tok' . $state['n'] . str_repeat('x', 8); $state['tokens'][$tok] = (string) ($j['card']['number'] ?? '');
     $say(200, $keep(['value' => $tok]));
 }
-if (preg_match('#/quickbooks/v4/customers/([^/]+)/cards/createFromToken$#', $path)) $say(201, $keep(['id' => 'CARD-' . $state['n'], 'number' => 'xxxxxxxxxxxx1111', 'cardType' => 'Visa']));
+if (preg_match('#/quickbooks/v4/customers/([^/]+)/cards/createFromToken$#', $path, $m)) {
+    // as the sandbox did on a second run (record 43648 on #2372): the same card kept again is a 409 PMT-4009 naming the card already on file
+    $num = (string) ($state['tokens'][$j['value'] ?? ''] ?? ''); $key = $m[1] . '|' . $num;
+    if ($num !== '' && isset($state['cards'][$key])) $say(409, ['errors' => [['code' => 'PMT-4009', 'type' => 'invalid_request', 'message' => 'Card already exists.', 'detail' => 'Existing Card id is ' . $state['cards'][$key] . '.']]]);
+    $id = 'CARD' . $state['n']; if ($num !== '') { $state['cards'][$key] = $id; }
+    $say(201, $keep(['id' => $id, 'number' => 'xxxxxxxxxxxx1111', 'cardType' => 'Visa']));
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && preg_match('#/quickbooks/v4/payments/charges$#', $path)) {
     $id = 'EZ' . $state['n'];
     $num = (string) ($state['tokens'][$j['token'] ?? ''] ?? '');
