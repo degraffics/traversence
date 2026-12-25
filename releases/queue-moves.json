@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2398,
-   "design": {
-    "kind": "notpage",
-    "note": "PM: nothing people see changes; the fix is only sync_log() in tools/page-audit/package_gate.py, with no page and no words."
-   },
-   "n": 21463,
-   "at": "2026-12-24T22:54:04Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4647,7 +4637,24 @@
    },
    "n": 21862,
    "at": "2026-12-25T06:55:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "release-send and the PM task's land step deadlock a handover PR: after release-send's send.py passed #2415's zip (move 21839), tools/pm-task/land.py (via 'PM task call', github-actions[bot]) pushed d3fd851304 to PR #2899's head at 06:35:58Z ('Rebuilt on main\u2026: deliveries/README.md regenerated'). release-send then refused to merge a moved head (21840), and now says 'head d3fd8513043e was refused al",
+    "why": "Two of the system's own steps act on the same PR head out of order, so a fully gated release can never merge, and the way out would be a meaningless push. Found by #2423's builder and #2415's session.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "A head moved only by the system's own land step (its known author and files: deliveries/, releases/inbox/) is re-checked and merged by release-send without a new push; or land runs only after release-send's merge; a test replays the #2899 sequence and it merges; #2899 merges",
+    "type": "issue",
+    "words": "Two of the system's own steps act on the same PR head out of order, so a fully gated release can never merge, and the way out would be a meaningless push. Found by #2423's builder and #2415's session.",
+    "refs": []
+   },
+   "n": 21863,
+   "at": "2026-12-25T06:55:46Z"
   }
  ],
- "last_n": 21862
+ "last_n": 21863
 }
