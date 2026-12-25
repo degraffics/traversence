@@ -67,6 +67,7 @@ $ok('a jump is not proven, and a person\'s set settles it: no No-go after it', $
 
 // ---- the tier line's own Undo (R23) ---------------------------------------------------------------------------------------------------------
 $a = $mk(1); $clock($a, 4); $S::derive($pdo, $a); $l = $mine($a)[0]; $R::watchdog($pdo); $k = (int) $pdo->query("SELECT MAX(id) FROM support_tasks WHERE ticket_id = $a")->fetchColumn();
+$pdo->exec("UPDATE support_tasks SET call_id = '" . $call(1) . "' WHERE id = $k");   // just sent, also on a copy that holds live's pause file, where nothing is sent
 $ok('the tier line keeps its Undo: old V, new I', json_decode((string) $l['undo_data'], true) === ['type' => 'set_field', 'field' => 'tier', 'old' => 5, 'new' => 1], $l);
 $u = $undo($a, (int) $l['id']); $ok('one Undo puts Tier V back', !empty($u['ok']) && $tier($a) === 5, $u);
 $x = $S::trueTier($pdo, $a); $S::deriveAll($pdo); $S::trueTier($pdo, $a); $ok('and it stays V: a person\'s Undo is final', $tier($a) === 5 && count($mine($a)) === 1, $tk($a));
@@ -75,6 +76,17 @@ $pdo->exec("UPDATE support_tasks SET call_id = '" . $call(200) . "' WHERE id = $
 $S::$follow = false; $d = $task($a, 'Write the note', 'Project Manager', 'Done'); $pdo->exec("UPDATE support_tasks SET done_at = UTC_TIMESTAMP() WHERE id = $d"); $S::$follow = true; $S::derive($pdo, $a); $ok('work done since doesn\'t end the escalation: Tier V is asked first', $tk($a)['status'] === 'Escalated', $tk($a)['status']);
 $b = $mk(1); $clock($b, 4); $S::derive($pdo, $b); $set($b, 3); $u = $undo($b, (int) $mine($b)[0]['id']); $ok('an old Undo never overwrites a tier set since', empty($u['ok']) && $tier($b) === 3, $u);
 $set($a, 2); $S::derive($pdo, $a); $ok('a tier set after the Undo is final too', $tier($a) === 2 && count($mine($a)) === 1);
+
+// an Undo counts from when it was pressed, not from where its line stands (CTO 21787, Release & QA 21790)
+$done = function (int $id) use ($task, $pdo, $S) { $S::$follow = false; $d = $task($id, 'Write the note', 'Project Manager', 'Done'); $pdo->exec("UPDATE support_tasks SET done_at = UTC_TIMESTAMP() WHERE id = $d"); $S::$follow = true; $S::derive($pdo, $id); };
+$left = fn (int $id) => (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE '%The tier of ticket #$id was left at%'")->fetchColumn();
+$a = $mk(1); $clock($a, 4); $S::trueTier($pdo, $a); $l = (int) $mine($a)[0]['id'];
+$S::line($pdo, $a, 'status', 'the system', 'Back to work', 'Escalated', 'Resolving'); $S::line($pdo, $a, 'status', 'the clock', 'Time allowed passed: 120 minutes in Resolving, 120 allowed (now Urgent; the tier stays I)', 'Resolving', 'Escalated', '', null, '', '{"question":"open","to":"x"}');
+$pdo->exec("UPDATE support_thread SET at = '$old' WHERE ticket_id = $a"); $u = $undo($a, $l); $done($a);
+$ok('Undo after the clock escalated it anew: Tier V holds the ticket until it is asked', !empty($u['ok']) && $tier($a) === 5 && $tk($a)['status'] === 'Escalated' && $left($a) === 0, [$u, $tk($a)['status'], $left($a)]);
+foreach ([4, 3] as $v) { $a = $mk(1); $clock($a, 4); $S::trueTier($pdo, $a); $l = (int) $mine($a)[0]['id']; $set($a, $v); $set($a, 1); $u = $undo($a, $l); $done($a);
+    $ok("Undo after a person set Tier $N[$v], then I: Tier V holds the ticket, and nothing is logged as unproven", !empty($u['ok']) && $tier($a) === 5 && $tk($a)['status'] === 'Escalated' && $left($a) === 0, [$u, $tk($a)['status'], $left($a)]); }
+$a = $mk(1); $clock($a, 4); $S::trueTier($pdo, $a); $l = (int) $mine($a)[0]['id']; $undo($a, $l); $set($a, 1); $done($a); $ok('Tier I set again after the Undo: work done since moves the ticket on', $tier($a) === 1 && $tk($a)['status'] !== 'Escalated', $tk($a)['status']);
 
 // ---- time never raises a tier ---------------------------------------------------------------------------------------------------------------
 foreach (['Incoming', 'Diagnosing', 'Evaluating', 'Resolving', 'Verifying', 'Escalated'] as $x) { $a = $mk(2); $pdo->exec("UPDATE support_tickets SET status = '$x', status_at = '$old', resume_status = 'Resolving' WHERE id = $a"); $S::$follow = false; for ($i = 0; $i < 4; $i++) { $S::tick($pdo, gmdate('Y-m-d H:i:s', time() + 86400 * 9 * ($i + 1))); } $S::$follow = true; $ok('the clock escalates from ' . $x . ' and the tier stays', $tier($a) === 2 && count(preg_grep('/^Time allowed passed/', $bodies($a))) > 0, $bodies($a)); $pdo->exec("UPDATE support_tickets SET status = 'Closed' WHERE id = $a"); }
