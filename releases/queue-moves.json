@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5i2iF2ayR9akzNhTjQ starts #2393 (move 21328; machinery, move 20950; support TRV-20261224-00018). Planning: handoffs/2393-plan.md, handoffs/2393-map.json (map_check Go) on claude/reply-step-2393. Claims: SupportRun.php::onTask,passVerify; SupportQueue.php::verifyOnEntryLocked,passAfterReply; FAQ 180-work-queue/0060. #2387 (session_01CXLi5jkxGNj998PySqXg77) told; no shared function.",
-    "role": "builder"
-   },
-   "n": 21332,
-   "at": "2026-12-24T21:21:16Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4664,7 +4653,18 @@
    },
    "n": 21731,
    "at": "2026-12-25T03:36:11Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Build gate, built words: PASS. The three edits: (1) FAQ 0120 'so staff don't need to pass it on': confirmed, file and shots. (2) FAQ 0080 'a task says so, with the reason and whose turn it is': confirmed, file and shots. (3) No-ticket pause line 'a ticket's tasks run once a release names it or ends the pause': confirmed in SupportRun::paused by running it (no shot shows this state). Built words run against the approved words.php, 46 comparisons (pause line; the finished and next tickets' lines for Resolved, Closed, merged and each Pending kind): 40 identical, the other 6 are edit (3) alone. The several-tickets and none-known forms of the next line, and Verify's two messages, match by reading the code. Both FAQ files differ from the design's only by edits (1) and (2), and their turn and pause statements are true of the built code. Differs, not a fault: the next ticket's ready task is really sent, so its 'Queued: ... sent' line is newest. The next-task shots, labelled 'before it is sent', show the sent state; 'Queued: starting' was confirmed by running agentLine, not by a shot. Suggestion: relabel or retake those two shots.",
+    "role": "Editor"
+   },
+   "n": 21732,
+   "at": "2026-12-25T03:36:15Z"
   }
  ],
- "last_n": 21731
+ "last_n": 21732
 }
