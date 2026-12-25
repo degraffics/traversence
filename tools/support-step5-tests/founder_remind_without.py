@@ -52,6 +52,9 @@ CASES = [
  ('a sent hand message without its record', F, "if (!$told && self::reminderState($pdo, $key)['hand']) {", "if (false) {"),
  ('the CEO\'s task is found again', F, "if (self::taskKey($pdo, $k) === '') { $n = (int) $k['id']; break; }", ""),
  ('a -told that can\'t go opens a ticket', F, "if (!$ok) self::broke(", "if (false) self::broke("),
+ ('the evidence kept whole on Done', R, "if ($told !== '') $pdo->prepare('UPDATE support_thread SET evidence", "if (false) $pdo->prepare('UPDATE support_thread SET evidence"),
+ ('the late evidence kept whole', F, "'', '', '', null, '', $whole)", "'', '', '', null, '', $rec)"),
+ ('only an open task is taken over', F, "AND task = ? AND status NOT IN ('Done', 'Withdrawn')", "AND task = ?"),
  ('the settings row', N, "($k === 'founder.reminder' ? 'Only Jason", "(false ? 'Only Jason"),
 ]
 bad = 0
