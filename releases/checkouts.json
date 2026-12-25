@@ -2,60 +2,20 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/QuickBooksPay.php",
-   "functions": [
-    "payCall"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
-   "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:05:08Z",
-   "release": "qb-probe-2415",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/service-defs.php",
-   "functions": [
-    "quickbooks"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
-   "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:05:08Z",
-   "release": "qb-probe-2415",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Operations.php",
-   "functions": [
-    "KEYS"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
-   "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:05:08Z",
-   "release": "qb-probe-2415",
-   "callers": {
-    "KEYS": [
-     "app/lib/EnvSettings.php",
-     "app/lib/service-defs.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/Scheduler.php",
    "functions": [],
    "kind": "change",
    "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415: Scheduler's constants (OUTSIDE/QUIET/NOT_ON_STAGING lines the check reads under top and run) and Dispatcher's CLASS_OF line (top)",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
    "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:17:10Z",
+   "expires": "2026-12-25T10:07:37Z",
    "release": "qb-probe-2415",
    "callers": {
     "JOBS": [
+     "app/admin/automation-console.php",
+     "app/admin/job-line.php",
+     "app/admin/operations-console.php",
+     "app/admin/sections.php",
      "app/lib/ControlAlarms.php",
      "app/lib/ControlMaintenance.php",
      "app/lib/ControlRegister.php",
@@ -129,6 +89,8 @@
      "app/scripts/work_orders_tick.php"
     ],
     "QUIET": [
+     "app/admin/job-line.php",
+     "app/admin/sections.php",
      "app/lib/ControlAlarms.php",
      "app/lib/TeamRunner.php",
      "app/scripts/team_audit_tick.php",
@@ -213,84 +175,18 @@
    "functions": [],
    "kind": "change",
    "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415: Scheduler's constants (OUTSIDE/QUIET/NOT_ON_STAGING lines the check reads under top and run) and Dispatcher's CLASS_OF line (top)",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
    "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:17:10Z",
+   "expires": "2026-12-25T10:07:37Z",
    "release": "qb-probe-2415",
    "callers": {
     "CLASS_OF": [
+     "app/admin/sections.php",
      "app/lib/ControlAlarms.php",
      "app/lib/Scheduler.php",
      "app/lib/TaskCall.php"
     ]
    }
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [
-    "record"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
-   "since": "2026-12-25T02:05:08Z",
-   "expires": "2026-12-25T06:05:08Z",
-   "release": "qb-probe-2415",
-   "callers": {
-    "record": [
-     "app/lib/AdrCheck.php",
-     "app/lib/AlertEscalate.php",
-     "app/lib/BatchFeeder.php",
-     "app/lib/BatchRun.php",
-     "app/lib/BeforeAfter.php",
-     "app/lib/ChainTest.php",
-     "app/lib/DecidingPm.php",
-     "app/lib/DirectUpload.php",
-     "app/lib/DraftCheck.php",
-     "app/lib/FlowGuard.php",
-     "app/lib/GaugeTasks.php",
-     "app/lib/PmAsk.php",
-     "app/lib/PmCommand.php",
-     "app/lib/QueueReview.php",
-     "app/lib/ReleaseWatch.php",
-     "app/lib/Releases.php",
-     "app/lib/TaskCall.php",
-     "app/lib/TeamRunner.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/QuickBooksPay.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: new QuickBooksPay sandbox-only methods, QbProbe, its job script",
-   "since": "2026-12-25T02:05:28Z",
-   "expires": "2026-12-25T06:05:28Z",
-   "release": "qb-probe-2415",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QbProbe.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: new QuickBooksPay sandbox-only methods, QbProbe, its job script",
-   "since": "2026-12-25T02:05:28Z",
-   "expires": "2026-12-25T06:05:28Z",
-   "release": "qb-probe-2415",
-   "callers": {}
-  },
-  {
-   "path": "app/scripts/qb_probe_tick.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
-   "why": "#2415 \u00b7 #2415 sandbox probe: new QuickBooksPay sandbox-only methods, QbProbe, its job script",
-   "since": "2026-12-25T02:05:28Z",
-   "expires": "2026-12-25T06:05:28Z",
-   "release": "qb-probe-2415",
-   "callers": {}
   },
   {
    "path": "app/lib/SupportRun.php",
@@ -376,9 +272,240 @@
    "expires": "2026-12-25T09:33:13Z",
    "release": "support-queue-turn-2426",
    "callers": {}
+  },
+  {
+   "path": "app/lib/QuickBooksPay.php",
+   "functions": [
+    "payCall"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:37Z",
+   "expires": "2026-12-25T10:07:37Z",
+   "release": "qb-probe-2415",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/service-defs.php",
+   "functions": [
+    "quickbooks"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:37Z",
+   "expires": "2026-12-25T10:07:37Z",
+   "release": "qb-probe-2415",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Operations.php",
+   "functions": [
+    "KEYS"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:37Z",
+   "expires": "2026-12-25T10:07:37Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "KEYS": [
+     "app/admin/module-cards.php",
+     "app/admin/operations-console.php",
+     "app/lib/EnvSettings.php",
+     "app/lib/service-defs.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "record"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:37Z",
+   "expires": "2026-12-25T10:07:37Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "record": [
+     "app/lib/AdrCheck.php",
+     "app/lib/AlertEscalate.php",
+     "app/lib/BatchFeeder.php",
+     "app/lib/BatchRun.php",
+     "app/lib/BeforeAfter.php",
+     "app/lib/ChainTest.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DirectUpload.php",
+     "app/lib/DraftCheck.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/PmAsk.php",
+     "app/lib/PmCommand.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QuickBooksPay.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:51Z",
+   "expires": "2026-12-25T10:07:51Z",
+   "release": "qb-probe-2415",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QbProbe.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:51Z",
+   "expires": "2026-12-25T10:07:51Z",
+   "release": "qb-probe-2415",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/qb_probe_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 round 3: renewed (lapsed 06:05 UTC)",
+   "since": "2026-12-25T06:07:51Z",
+   "expires": "2026-12-25T10:07:51Z",
+   "release": "qb-probe-2415",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/QuickBooksPay.php",
+   "functions": [
+    "payCall"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {},
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
+  {
+   "path": "app/lib/service-defs.php",
+   "functions": [
+    "quickbooks"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {},
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
+  {
+   "path": "app/lib/Operations.php",
+   "functions": [
+    "KEYS"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "KEYS": [
+     "app/lib/EnvSettings.php",
+     "app/lib/service-defs.php"
+    ]
+   },
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "record"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: payCall wraps payCallRaw; quickbooks behaviour_checks and keys; KEYS regenerated; qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING/EVENTS and CLASS_OF; record() asks the probe",
+   "since": "2026-12-25T02:05:08Z",
+   "expires": "2026-12-25T06:05:08Z",
+   "release": "qb-probe-2415",
+   "callers": {
+    "record": [
+     "app/lib/AdrCheck.php",
+     "app/lib/AlertEscalate.php",
+     "app/lib/BatchFeeder.php",
+     "app/lib/BatchRun.php",
+     "app/lib/BeforeAfter.php",
+     "app/lib/ChainTest.php",
+     "app/lib/DecidingPm.php",
+     "app/lib/DirectUpload.php",
+     "app/lib/DraftCheck.php",
+     "app/lib/FlowGuard.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/PmAsk.php",
+     "app/lib/PmCommand.php",
+     "app/lib/QueueReview.php",
+     "app/lib/ReleaseWatch.php",
+     "app/lib/Releases.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php"
+    ]
+   },
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
+  {
+   "path": "app/lib/QuickBooksPay.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: new QuickBooksPay sandbox-only methods, QbProbe, its job script",
+   "since": "2026-12-25T02:05:28Z",
+   "expires": "2026-12-25T06:05:28Z",
+   "release": "qb-probe-2415",
+   "callers": {},
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
+  {
+   "path": "app/lib/QbProbe.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: new QuickBooksPay sandbox-only methods, QbProbe, its job script",
+   "since": "2026-12-25T02:05:28Z",
+   "expires": "2026-12-25T06:05:28Z",
+   "release": "qb-probe-2415",
+   "callers": {},
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
+  {
+   "path": "app/scripts/qb_probe_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5heu59kLvKgXXmErQ8",
+   "why": "#2415 \u00b7 #2415 sandbox probe: new QuickBooksPay sandbox-only methods, QbProbe, its job script",
+   "since": "2026-12-25T02:05:28Z",
+   "expires": "2026-12-25T06:05:28Z",
+   "release": "qb-probe-2415",
+   "callers": {},
+   "lapsed": "2026-12-25T06:07:37Z"
+  },
   {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
@@ -1140,94 +1267,6 @@
    "release": "support-step5-r5d.zip",
    "callers": {},
    "lapsed": "2026-12-18T23:11:50Z"
-  },
-  {
-   "path": "app/ui/faq/140-how-the-site-works/0190-how-do-you-check-that-a-fix-is-really-finished.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hWTpmCTFAagV6vs4L",
-   "why": "#2067 \u00b7 #2067 r6c: confirmOne closes a no-site-files ticket on its verifier's pass, citing its commit or PR in main; verifyVerdict reads a final Verify line",
-   "since": "2026-12-17T20:46:56Z",
-   "expires": "2026-12-18T00:46:56Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-18T00:47:04Z"
-  },
-  {
-   "path": "app/ui/faq/030-the-directory-get-local/3040-i-m-on-the-traversence-team-what-do-the-work-queue-s-numbe.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
-   "why": "release wq-true-735.zip",
-   "since": "2026-12-17T13:05:15Z",
-   "expires": "2026-12-17T17:05:15Z",
-   "release": "wq-true-735.zip",
-   "callers": {},
-   "lapsed": "2026-12-17T17:08:32Z"
-  },
-  {
-   "path": "app/lib/QueueTruth.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
-   "why": "#735 \u00b7 #735: records, timeCounts, closedWeek, shown, plans/after/count",
-   "since": "2026-12-17T13:02:49Z",
-   "expires": "2026-12-17T17:02:49Z",
-   "release": "wq-true-735.zip",
-   "callers": {},
-   "lapsed": "2026-12-17T17:04:25Z"
-  },
-  {
-   "path": "app/lib/Rescues.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hMES5sTiuFfcG1SnL",
-   "why": "#735 \u00b7 #735: records, timeCounts, closedWeek, shown, plans/after/count",
-   "since": "2026-12-17T13:02:49Z",
-   "expires": "2026-12-17T17:02:49Z",
-   "release": "wq-true-735.zip",
-   "callers": {},
-   "lapsed": "2026-12-17T17:04:25Z"
-  },
-  {
-   "path": "sync-app/lib/QueueDispatch.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49960837285, group 000)",
-   "why": "#151 \u00b7 count untaken Planning tickets whose gate passes",
-   "since": "2026-12-17T02:44:23Z",
-   "expires": "2026-12-17T06:44:23Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-17T06:46:17Z"
-  },
-  {
-   "path": "tools/page-audit/paths.mjs",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49952276683, group 000)",
-   "why": "#82 \u00b7 path checker: staff two-step sign-in measured every run",
-   "since": "2026-12-17T01:45:01Z",
-   "expires": "2026-12-17T05:45:01Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-17T06:02:49Z"
-  },
-  {
-   "path": "app/lib/BatchRun.php",
-   "functions": [],
-   "kind": "change",
-   "session": "Builder (pm-run 49947297846, group 000)",
-   "why": "#2033 \u00b7 Tier 4 changes: batch+AI month under the shared Console limit, range max 109, standing note, wording",
-   "since": "2026-12-17T01:12:07Z",
-   "expires": "2026-12-17T05:13:33Z",
-   "release": "batch-limit-2033-r2.zip",
-   "callers": {
-    "fastDraft": [
-     "app/lib/TeamRunner.php"
-    ]
-   },
-   "lapsed": "2026-12-17T05:19:57Z"
   }
  ],
  "freed": [
