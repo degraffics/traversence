@@ -59,7 +59,7 @@ require_once $app . '/lib/Database.php';
 if (is_file($app . '/lib/BatchRun.php')) { require_once $app . '/lib/BatchRun.php'; if (property_exists('BatchRun', 'oldQueueOff')) BatchRun::$oldQueueOff = '';   // the old queue's batch flows stay checked (#2263, 2026-12-18: stopped on live by BatchRun::$oldQueueOff)
 }
 try { $pdo = Database::connection(); } catch (Throwable $x) {   // #2423: not a failed check; donewhen.py asks live's copy too
-    if (preg_match('/SQLSTATE\[\w+\] \[\d+\]/', $x->getMessage(), $m)) fwrite(STDERR, $m[0] . "\n");   // the code alone: donewhen.py cannot_run() reads it when the test is named
+    if (preg_match('/SQLSTATE\[\w+\] \[\d+\]/', ($x->getPrevious() ?? $x)->getMessage(), $m)) fwrite(STDERR, $m[0] . "\n");   // the code alone (Database.php keeps the real error as the previous one): donewhen.py cannot_run() reads it when the test is named
     echo "cannot run: the test database didn't answer\n"; exit(3);
 }
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
