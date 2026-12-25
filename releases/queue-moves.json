@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "r3: changes. Two small ones, both in the commands; the r2 points are fixed. All 22 states viewed at both sizes.\n\nMust change:\n1. Flag values (words.md, The command lines). \"Its value in double quotes\" stops the command when an FAQ question has double quotes in it. 67 of 728 live questions do, and 55 of those have no comma, so \"drops\" can name them. Tried with one of them: zipcheck.py ended with \"unrecognized arguments\". In single quotes the same value worked and the removal was allowed. Replace \"its value in double quotes: an FAQ question has spaces\" with: \"its value quoted by code for the shell (Python's shlex.quote): an FAQ question can have spaces, apostrophes and double quotes\".\n2. chain-test/fails. The command runs, but it also prints checks that fail on live without this zip. For #2393's zip it printed 7 failures, and the live copy alone printed the same 7. send.py ignores those; the record gives only a count, so the builder can't tell which ones to correct. Name them, as send.py already does (its \"new\" list; the names come from the test file in this public repo). Facts: `Test: {test}` / `New failing check: {check}`, one line for each. First after line, above [Closing Z]: \"The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.\"\n\nThe withdrawn holder's missing starting point: it doesn't mislead or stop anyone, so it is a suggestion. The step is clear, and only the builder's clock has no start. The site writes a \"Release withdrawn\" decision on a Work ticket at Building or Implementation that names the zip, so there is usually a record to count from.\n\nChecked, run in scratch copies:\n- Test commands, with a local MariaDB: without the export line the chain test stops at \"Database configuration missing\"; with it, it runs to the end. reply_step.php: 57 checks, 0 failed.\n- Service lists, both commands: with one list line taken out of the layover, --check named the list, --write put it back, and the file matched live again.\n- Resend, \"before any push\": merged a later main, README conflict, took main's copy: sent_handover() accepts it. \"Before changing the zip or its json\": removed the two outputs, main's README, pair back from the commit before the send commit: handover_pair() accepts it with no problems.\n- Sync line: a note ending that way passes the release tool's own check and reads as the right time. It comes before the push in every state drawn.\n- Step order: rebuild, note, push fits the code. The holder, removal and drop steps each name an owner who can do them.\n\nNot checked: send.py and the workflow itself (not run), the new refusal code (not built), service-lists in a real refusal, --callers-checked and --allow-pending values beyond the flags existing, and the claim command (run in r2, unchanged).\n\nSuggestions:\n- in-flight/sent: \"Time allowed, counted from that Sync, as the byte-check record on that release's ticket names it, or from the record that it was withdrawn: ...\" Several: \"The builder's time for this reason counts from that Sync, or from the record that the release was withdrawn.\"\n- Test the flag quoting with a question that has both an apostrophe and double quotes.\n- Tell the reader to give the test a layover folder, never the mirror itself: run on the mirror, the chain test left a storage folder in it."
-   },
-   "n": 21518,
-   "at": "2026-12-24T23:20:37Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4645,7 +4633,18 @@
    },
    "n": 21917,
    "at": "2026-12-25T07:16:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Tier V Suggest sent once to Jason through the site's own email (PR #2912, message ceo-suggest-0184-founder-wait-2026-12-25): 'Suggest a change to 0184 \u00a72: a Decision Brief to the Founder never closes by time; reminded at 2 days, then weekly, while Pending \u00b7 Requester reply (Jason), until he answers or withdraws it.' Today: closed with a note at 7 days (claude-docs/support-queue-actions.md, Decision Brief On failure). CTO ruled it Tier V (21892). #2445 builds the rule as set until he answers.",
+    "role": "Senior CEO"
+   },
+   "n": 21918,
+   "at": "2026-12-25T07:17:08Z"
   }
  ],
- "last_n": 21917
+ "last_n": 21918
 }
