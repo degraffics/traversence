@@ -1,0 +1,243 @@
+{
+ "ticket": 2427,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-tier-true-2427",
+ "checked_against": "degraffics/traverse-3way-sync main 5fead11 (Sync 2026-12-24 22:51 UTC, #850 live)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/scripts/support_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:deriveAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:onReleaseLive"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:stopped",
+  "app/lib/SupportQueue.php:roleAt",
+  "app/lib/SupportQueue.php:waitingOn",
+  "app/lib/SupportQueue.php:timeOnly",
+  "app/lib/SupportQueue.php:badge",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:undoOf",
+  "app/lib/SupportRun.php:resolvers",
+  "app/lib/SupportRun.php:watchdog",
+  "app/lib/SupportRun.php:afterAnswered",
+  "app/lib/SupportRun.php:onTask"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:clockRaises",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SET tier",
+     "now tier",
+     "set_field",
+     "retier",
+     "time_exceeded"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:1715 set_field tier (a person's or an agent's action, one ticket, with its cite; no code calls it for the clock's raises)",
+     "app/lib/SupportRun.php:1808 undo of set_field tier",
+     "app/lib/SupportQueue.php:1143 escalate (+1)",
+     "app/lib/SupportQueue.php:1148 time_exceeded (priority only since #2263 A2)",
+     "tools/support-step5-tests/task_states.php (the clock writes no tier change)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:trueTier",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SET tier",
+     "now tier",
+     "set_field",
+     "retier",
+     "time_exceeded"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:1715 set_field tier (a person's or an agent's action, one ticket, with its cite; no code calls it for the clock's raises)",
+     "app/lib/SupportRun.php:1808 undo of set_field tier",
+     "app/lib/SupportQueue.php:1143 escalate (+1)",
+     "app/lib/SupportQueue.php:1148 time_exceeded (priority only since #2263 A2)",
+     "tools/support-step5-tests/task_states.php (the clock writes no tier change)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/4",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/4",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/6",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/6",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/7",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/7",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/8",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/8",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
