@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "start",
-    "body": "Planning started (taken: move 21411). Plan r1: handoffs/2397-refusal-reasons-plan.md on branch claude/refusal-reasons-2397 (5be9611cf), a Suggest a change to #2383's public(). Cause of the blank refusal: zipcheck's in-flight BLOCK (claim of donewhen-whole-2387 on app/lib/SupportRun.php) was public in checkouts.json already, but public() kept only a headline and names. The ADR manager and the CTO review it now as separate subagents. No code changes until the PM's Planning Go.",
-    "role": "builder"
-   },
-   "n": 21418,
-   "at": "2026-12-24T22:37:37Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4632,7 +4621,24 @@
    },
    "n": 21817,
    "at": "2026-12-25T05:59:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "live-read.yml can't show a folded element's text: at 390 the ticket page folds Details, and the page HTML is only in the run's artifact, which sessions can't download, so a check like #st-tierv's exact text at 390 can't be read (#2427's Verifying)",
+    "why": "Release & QA's Verifying read of #2427 (CTO session, ~05:59 UTC) passed every clause except #st-tierv at 390, which was left unread, not passed. A verify the system can't run is a dead end (R26).",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "live-read.yml with to_log prints a named selector's text even when folded (or the page's HTML for that selector) in the run log; #2427's #st-tierv check at 390 reads 'I' on ticket 3 through it",
+    "type": "issue",
+    "words": "Release & QA's Verifying read of #2427 (CTO session, ~05:59 UTC) passed every clause except #st-tierv at 390, which was left unread, not passed. A verify the system can't run is a dead end (R26).",
+    "refs": []
+   },
+   "n": 21818,
+   "at": "2026-12-25T05:59:25Z"
   }
  ],
- "last_n": 21817
+ "last_n": 21818
 }
