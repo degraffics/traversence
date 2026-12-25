@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Re-check of 21262's four items (commit 237d89798, release.json): Go. (1) no_dead_ends.php lines 12-14, right after the requires and before the PDO/tables: reads app/data/support-paused.json, unlinks it, register_shutdown_function puts it back if missing; restored again before the summary line. (2) local MariaDB: no_dead_ends.php 39 checks, 0 failed (exit 0) on the withpause copy and on /home/user/w2380/app; session_door.php 115 of 115 on both; afterwards cmp withpause/app/data/support-paused.json vs traverse-3way-sync/sync-app/data/support-paused.json identical (sha256 834bb353...), and w2380/app has no pause file. Section 10 still tests both halves: with the file set aside at the top, keptPause is null on both copies, so the check requires not woken while paused AND woken by the watchdog after the pause is removed. (3) done_when names tools/support-step5-tests/no_dead_ends.php beside session_door.php (and it is in tests). (4) evidence now reads session_door 115/115 and no_dead_ends 39/39 with and without the live pause file, each test setting it aside and putting it back byte-identical: matches what was run. html cleaned.",
-    "role": "Release & QA Lead"
-   },
-   "n": 21270,
-   "at": "2026-12-24T19:43:49Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4713,7 +4702,18 @@
    },
    "n": 21669,
    "at": "2026-12-25T02:42:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Build round 2 is Go: Release & QA's build gate is move 21669 (zip sha fbc4bd23\u20263bf1), and the CTO's build review (21666) recommends Go on design and code. The test fix (3c21c3559, test only, zip unchanged) gives 87/0 on a clean database (21668). Tier 4 is asked of the CTO session with the CFO; then release-send.yml sends it. PR #2900 (the 0173 note, docs only) is blocked by rules-check failures that are already on main, and the session manager is asked how to handle it.",
+    "role": ""
+   },
+   "n": 21670,
+   "at": "2026-12-25T02:43:18Z"
   }
  ],
- "last_n": 21669
+ "last_n": 21670
 }
