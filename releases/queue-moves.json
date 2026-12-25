@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "done_when": "/admin/dashboard/support/3 shows 'time alone never changes a tier'; /admin/dashboard/support/5 shows 'time alone never changes a tier'; /admin/dashboard/support/8 shows 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes",
-   "n": 21727,
-   "at": "2026-12-25T03:33:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Plan r1: handoffs/2427-plan.md and 2427-map.json on claude/2427-tier-from-condition. The ADR manager's and the CTO's Planning reviews are running as separate subagents; the tickets' escalation lines are being read on live.",
-    "role": "Session"
-   },
-   "n": 21728,
-   "at": "2026-12-25T03:33:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "scope": "app/lib/SupportRun.php, app/lib/SupportQueue.php, app/admin/support-ticket-console.php, app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md, app/ui/faq/180-work-queue/0120-support-queue-turn.md, decisions/0184-the-support-queue.md",
@@ -4861,7 +4843,18 @@
    "note": "PM: live as Release #855 (09:27 UTC), byte-checked, sync b550188. Verifying: Release & QA, apart from the builder, reruns signin_code_email.mjs on the synced live file in two font setups and reads the FAQ sentence on /faq.php. The real-mail-program check stays open, owned by Release & QA, by 2027-01-08 (22097).",
    "n": 22149,
    "at": "2026-12-25T09:32:02Z"
+  },
+  {
+   "session": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Verifying read on live (Release & QA, run as its own subagent of the CTO's separate session; not the builder) for #2464, live as Release #855, mirror b550188 (Sync 2026-12-25 09:29 UTC). The zip (88864ea1, sha256 0144e72c\u20267ac4) matches; the mirror's sync-app/lib/Mailer.php (c93fa3f0\u2026) and FAQ 0590 (7fb7265c\u2026) are byte-identical to it. Both Done-when clauses are Go.\n(1) tools/notify-tests/signin_code_email.mjs on the synced Mailer.php: 23/23 with Inter only, 23/23 with Liberation Sans only (each its own fontconfig), and 23/23 with the system default. The setups really differ: the old email's button measured 44 px in Inter and 42 px in Liberation Sans. The email is 390 wide at 390, the button is at least 44 px, and at 1280 only the button height differs, within 3 px. Go.\n(2) https://traversence.com/faq.php (GET, 200) holds exactly: 'On a phone at its usual text size, the email fits the screen's width, and you can press anywhere on the button.' (the apostrophe as &#039;, shown as the zip's sentence). Go.\nSide note, older than this release: the FAQ page's search attribute double-encodes apostrophes (&amp;#039;) 2,811 times; a follow-up for the FAQ owner. Open by design: a real mail program, Jason's next code email by 2027-01-08 (22097). No live-read run was started, so there were no logs to delete. Nothing was changed on live or in git.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22150,
+   "at": "2026-12-25T09:33:54Z"
   }
  ],
- "last_n": 22144
+ "last_n": 22150
 }
