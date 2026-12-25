@@ -7,15 +7,14 @@ From the four reviews of `design/2456` at 0be9a7fec (moves 22033 cognitive load,
 1. (a), a brief: `Decision (nothing changes on the site yet): the CEO asks, "{question}"`
    (b), Tier V: `Decision (nothing changes on the site yet): only you can decide this (Tier V). {who} escalated it: "{question}"`
 2. `It has waited for your answer on ticket {no} since {since}. This is the only reminder for this question.`
-3. Only if others wait. One: `When this was written, another question on this ticket also waited for your answer. This reminder isn't about that one.` Several: `When this was written, {n} other questions on this ticket also waited for your answer. This reminder isn't about those.`
-   (No task numbers: 22033, 22035. True when a held email goes late, or he answers the other within its 2 days: 22040.)
-4. Directly above the button: `Answer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing, and nothing is approved until you record your answer on the ticket.`
+3. (Gone, move 22054: nothing about other waiting questions; the ticket shows them.)
+4. Directly above the button: `Answer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing and approves nothing.`
 
 Gone: "The brief's task then runs…", "Your ruling closes the question.", and so `$turn`.
 **Subject:** a question cut at brackets shows `(…)` there, as `fw_short` does, so a condition isn't dropped silently.
-**Footer, this kind only:** `You get this email because a question on a support ticket waited 2 days for your answer. This kind always comes by email. Change its push: https://traversence.com/admin/dashboard/comms`
+**Footer, this kind only** (move 22054): `You get this email because a question on a support ticket has waited at least 2 days for your answer. This kind always comes by email.` then the linked words `Change its push`. **Sender:** Traversence. **Push:** the subject and paragraph 1 only.
 
-**The template** (move 22049; replaces "draw the raw address as it is"): the email is drawn in the branded card, with `Mailer::card` in `handoffs/2456-draft.patch`: title (the subject), the paragraphs above, one button, the footer. No address shows anywhere in it. The footer's last sentence becomes the linked words `Change its push` to `/admin/dashboard/comms`. The plain-text part keeps the addresses; show it once in the README, not as a shot. The CMO still rules on length, the sender's name and the footer's words.
+**The template** (move 22049; replaces "draw the raw address as it is"): the email is drawn in the branded card, with `Mailer::card` in `handoffs/2456-draft.patch`: title (the subject), the paragraphs above, one button, the footer. No address shows anywhere in it. The footer's last sentence becomes the linked words `Change its push` to `/admin/dashboard/comms`. The plain-text part keeps the addresses; show it once in the README, not as a shot.
 
 ## 2. Thread lines
 
