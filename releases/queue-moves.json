@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), decided with the CTO asked to concur: the system-run fallback for when the sandbox shows that QuickBooks Payments can't partially capture. Jason's 21597 ('a transaction can not come to a person for processing'); it replaces 21584's and 21589's Tier 5 fallback, and 20862 point 1's 'with the buyer's yes' is met by the buyer's own button. The fallback is: void the whole hold, then charge the reduced amount once, by code, inside the window. (1) When it runs: only when the buyer presses 'Finish without \u2026 \u00b7 $X'. That press is their consent to exactly $X, shown with its tax before they press it (0098). The timeout and Cancel order never need it: they void the whole hold and nothing is charged (20865). (2) Steps, all under GET_LOCK tv-pay-<oid>: (a) stop or confirm the failed item isn't registered (20915); (b) void the whole hold with its Request-Id, and read it back as voided; (c) charge $X once on the same wallet card (cardOnFile, capture:true, a new Request-Id for the order's second attempt), with guardReal first (R29); (d) on success, books on capture only, with the invoice's failed line removed so the invoice equals $X, and the order is paid. (3) The card: members' and businesses' cards are already in their wallet (Billing::cardFrom; 0166 \u00a76a). Guests can't reach this path: their carts hold only GO Codes, which are set up and captured in the same request (21583), so no guest order is ever held. If a member's card wasn't kept, the order uses the wallet card made from its token at authorization; the build keeps the card in the wallet before the hold. (4) If the new charge is declined or has no answer: nothing was charged (the hold is already void), everything stays in the cart with the reason and Try again, and an unknown result is looked up by its Request-Id, never sent again (20879). No step goes to a person; a void that fails is retried by code until its deadline, then the deadline job voids it, and the order's ticket records it (21585 FAILURE-IS-A-TICKET). (5) Wording: the page and the email say 'We charged $16.26. The $32.25 hold is released; your bank may show it as pending for a few days.' (6) Sandbox (R29): if partial capture fails there, this path is what gets tried and recorded in 0098 before Build: void, read back, then a saved-card charge of the reduced amount. Refusing the checkout was considered and rejected: it loses a sale the system can complete with the buyer's own consent.",
-    "role": "cfo"
-   },
-   "n": 21598,
-   "at": "2026-12-25T00:36:25Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4593,7 +4582,20 @@
    },
    "n": 21997,
    "at": "2026-12-25T08:02:02Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Go. ADR manager, Build, PR 2910 at head 37d8385b4a32a3acd2391b49cc718e1741c5c82f. The PR is open on this head.\n1. The 120 seconds: I found no decision, rule, playbook line or design doc that sets it or says who may change it. It is only run_tests' default in donewhen.py; #2397's plan and words.md repeat it. So nothing is overruled, and the CTO may decide it (move 21991).\n2. The code does what 21991 says: a constant list, matched on the exact path, one entry, and the message names the limit the test had. The ticket's Done when uses the bare name, \"chain_repeat_test passes\"; I checked that it resolves to the listed path, so it gets the 300 s.\n3. The plan matches the code: the times, the limit, the database fix and 21899 in place of notpage.\n4. words.md matches the code, both sentences.\nMap: the plan's table has no row for this change. I confirm it here, so no push is needed (0184 \u00a73 note): run_tests and LONGER are read by send.py, donewhen.py tests (beforeafter.yml and the re-run command), support_verify.py and refusal_reasons.py (the record's sentence). Only chain_repeat_test's limit changes for them.\nOpen before the merge: the content editor's check of the new words, \"its time limit included\" (21562's precedent; 21991, condition 5). I saw none on main up to 21994.\nMy Release condition on time (21952) is met by the measured 82 to 183 s and the 300 s limit.\nRan at this head: chain_compare_test (14) and refusal_reasons_test (61), all pass.\nNot checked: chain_repeat_test, the real chain test, the timings themselves (I saw only that the seven timing jobs succeeded), PR checks. The CTO and Release & QA confirm this head themselves.\n(Posted by the builder as written. The content editor's pass is move 21995.)",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21998,
+   "at": "2026-12-25T08:02:17Z"
   }
  ],
- "last_n": 21997
+ "last_n": 21998
 }
