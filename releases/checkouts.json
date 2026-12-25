@@ -319,6 +319,45 @@
    "expires": "2026-12-25T18:50:37Z",
    "release": "support-create-staff-2530",
    "callers": {}
+  },
+  {
+   "path": "app/data/support-intake-map.json",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
+   "why": "#2530 \u00b7 #2530 r6a: the staff block in the intake map; receive's first line for the staff source",
+   "since": "2026-12-25T14:50:49Z",
+   "expires": "2026-12-25T18:50:49Z",
+   "release": "support-create-staff-2530",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportIntake.php",
+   "functions": [
+    "receive"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
+   "why": "#2530 \u00b7 #2530 r6a: the staff block in the intake map; receive's first line for the staff source",
+   "since": "2026-12-25T14:50:49Z",
+   "expires": "2026-12-25T18:50:49Z",
+   "release": "support-create-staff-2530",
+   "callers": {
+    "receive": [
+     "app/lib/Database.php",
+     "app/lib/DesignGate.php",
+     "app/lib/FounderMail.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/QbProbe.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/ReleaseJob.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/SupportRun.php",
+     "app/lib/TestAccounts.php",
+     "website/api/queue-pull.php",
+     "website/api/support-packet.php"
+    ]
+   }
   }
  ],
  "lapsed": [
