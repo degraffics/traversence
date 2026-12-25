@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt handover zip support-live-rederive-2385.zip (PR #2882), sha256 d05aad81\u202676d3, verified from claude/live-rederive-2385. I unzipped and compared it with 22ecd9a4 (my No-go, move 21310): only app/lib/ReleaseWatch.php and release.json (where and evidence text) differ. The must-fix is closed. onLive now runs liveSync first: the old block moved unchanged (syncScheduler, probe, the ticket or askSync, put() on every path). Only then does supportOnLive call SupportQueue::onReleaseLive, which catches and reports its own failures. A re-fired Live (state already recorded) only re-reads the support tickets, which is idempotent, and the comment now matches the code. Everything else as ruled in 21310. Go.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3"
-   },
-   "n": 21313,
-   "at": "2026-12-24T20:11:50Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4689,7 +4675,19 @@
    },
    "n": 21712,
    "at": "2026-12-25T03:23:47Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r1: Pass. Each line opens with the fact (whose turn, why it ended, what is next) and holds folded at 390; nobody has to act, and nothing implies they do. Carry into the build: README open item 1 (a task on the ticket that just got the turn must not still say the queue is paused and name the old turn; it contradicts \"Its tasks can run now\"). Suggestions, not blocking: (1) the next ticket's line: \"It is this ticket's turn, and its tasks can run now. {no}'s turn is over ({end}), and this is next in the queue's order.\" The FAQ keeps the order rule. (2) The FAQ is one block of about 290 words: cut the how-it-is-caught-up, release-names-several and Verify now sentences."
+   },
+   "n": 21713,
+   "at": "2026-12-25T03:23:53Z"
   }
  ],
- "last_n": 21712
+ "last_n": 21713
 }
