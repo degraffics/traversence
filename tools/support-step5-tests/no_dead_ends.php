@@ -33,8 +33,8 @@ $ok('every ticket status has a named exit', array_diff(SupportQueue::STATUSES, a
 // #2445: each kind of Pending has its exit too (a new kind fails this until its exit is named here and built).
 $pex = ['requester' => 'the reply; reminder at 2 days, closed at 7', 'ticket' => 'the other ticket closes', 'service' => 'the answer; flagged when it is late', 'date' => 'the date',
     // The dated gap (decisions/0184, note of 2026-12-25 on #2445): this wait has no reminder until #2456, due 2026-12-27 06:38 UTC for ticket 5 and 48 hours after the first release's
-    // Live for any other, and no 7-day close until the ticket of queue move 22013, due 2026-12-31 06:38 UTC. Until then: his own ruling, the brief run again or withdrawn, or a task added.
-    'founder' => 'his own ruling; the reminder comes with #2456, the close with the ticket of move 22013'];
+    // Live for any other, and no 7-day close until #2460 (queue move 22013), due 2026-12-31 06:38 UTC. Until then: his own ruling, the brief run again or withdrawn, or a task added.
+    'founder' => 'his own ruling; the reminder comes with #2456, the close with #2460'];
 $ok('every kind of Pending has a named exit', array_diff(array_keys(SupportQueue::PENDING), array_keys($pex)) === [], array_keys(SupportQueue::PENDING));
 
 // 1. a stop runs the task once more; 2. a second stop asks ONE question to the Project Manager, and no task is made
