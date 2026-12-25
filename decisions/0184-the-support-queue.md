@@ -264,9 +264,10 @@ Task states: Queued (with its reason), Running (only once the run's start is con
 priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 note above where they differ.
 
 **Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976, 22000 and 22045; the ADR manager, moves
-21881, 21898, 21935, 21975, 22011 and 22041; the releases, moves 21970 and 22013; the text above is kept):** a wait on Jason is a wait on a named person, and the queue's turn passes on. It carries out the
+21881, 21898, 21935, 21975, 22011, 22041 and 22059; the releases, moves 21970 and 22013; the text above is kept):** a wait on Jason is a wait on a named person, and the queue's turn passes on. It carries out the
 rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswered: "Pending · Requester reply (Jason); never auto-approved").
-1. *The status.* Pending has a fifth kind, *Requester reply (Jason)*, set and ended only by code. It is set when every unfinished task on the ticket is
+1. *The status.* Pending's sub-class *Requester reply* is also used for a wait on Jason, shown as *Requester reply (Jason)*. Code keeps its own key for it,
+   and only code sets and ends it. It is set when every unfinished task on the ticket is
    a Decision Brief to him, or when a Tier V question's brief was sent and nothing but such briefs is unfinished (move 22045). A brief is the CEO's stopped task whose next step
    asks Jason (the Founder) exactly one question.
 2. *What it changes above.* §2's table: Escalated may also go Pending, for this wait only, and returns to Escalated. §1's note of 2026-12-25 on #2426,
@@ -285,5 +286,5 @@ rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswe
    TRV-20261218-00005 and 48 hours after this release's Live for any other ticket. The close at 7 days, Undo of his ruling and Reopen for this reason are #2460 (move
    22013; the split: moves 22004 and 22011), due 2026-12-31 06:38 UTC, before any such wait reaches day 7. If the reminder is late, the CEO sends him
    the one reminder, with the ticket's full link, and records it. If the close will be late, #2460's builder tells the Project Manager and the
-   CEO by 2026-12-30 06:38 UTC: a wait running past day 7 with no close would change §2, which only a Founder ruling can do. A ticket closed with no answer from him may be reopened for that reason, beyond
+   CEO by 2026-12-30 06:38 UTC; until it has a builder, the Project Manager tells the CEO. The CEO then puts the change to §2 to Jason before day 7: a wait running past day 7 with no close would change §2, which only a Founder ruling can do. A ticket closed with no answer from him may be reopened for that reason, beyond
    §2's "only if the same problem is reported again" (Tier IV).
