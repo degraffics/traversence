@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. No-go on this zip (support-founder-wait-2445.zip, live base ca0d3de, the newest mirror main when checked). I did not build it. Two faults, both run on my own copies and databases.\n\nMUST FIX\n1. Rulings with a tick or some letters are lost: the CTO's fault (22086), confirmed. A CTO ruling \"Go \u2705 now\" comes out of the packet as invalid text and is null in the packet as sent. The builder's new check in founder_wait.php fails on this zip: 1 of 133, in 7 of 7 runs.\n2. New: a waiting ticket can be taken out of the wait by someone other than code, and then ends in a Pending that names nothing. Input: ticket 5's shape (Escalated, Tier IV, two briefs) while Pending for Jason; an agent's result, or a direct page request, sends {\"type\":\"move\",\"event\":\"time_exceeded\",\"reason\":\"x\"}. It is applied. The ticket pends again, but the status it goes back to is now \"Pending\". Jason answers both briefs, both tasks are done, and code moves the ticket to Pending with no kind. 72 simulated hours of clock left it there; only a person's Status change gets it out. With one brief from Evaluating, the same move puts it in Escalated until he answers, off the wait. The page has no button for this event. Fix: apply() refuses time_exceeded on this kind of Pending (the clock never sends it there). Add the test.\n\nNOT BLOCKING\n3. A brief addressed \"Jason, the Founder\", \"the founder\", \"Founder\" or \"Jason via the CEO\" is not read as a brief to him, so that ticket keeps the turn. The match is as the CTO ruled (22000); worth a later look.\n4. founder_wait.php does not test the guard \"never while a Verify is under way\": with that line removed, no further check fails.\n\nRAN: sha256 confirmed. zipcheck, map_check and rules_check clean. The 11 named tests through donewhen.py, as the release check does: all pass (founder_wait.php as it was before the new check: 132/0). founder_wait.mjs 46/0 at 1280 and 390; 3 of its shots looked at. The support-queue tests in support-step5, support-step3 and support-tests, on live and with the zip: the same failing checks, except dispatch_ref.php, which was updated for the ruled change. Ten breaks of the code by me: nine caught, one not (4). WAY BACK tried: the live code for 9 simulated days on three waiting tickets changed nothing and sent nothing; \"the action is done\" then returned each, the Tier V one going on without his answer, and Escalate was refused at Tier V, as release.json says.\nRECORD: release.json's claims held where I tested them, except that only code ends the wait (2) and that every ruling reaches the packet (1). Not re-counted: its 54 breaks and its failures on the first zip.\nNOT RUN: PHP 8.0, MySQL 5.7, the live site, staging.\nA new zip needs a new verdict: I check the difference and rerun what it touches.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "274f2cae02ac1a71159d07a179ab1399906014a1c087518a77dc818d40c6cdb2"
-   },
-   "n": 22101,
-   "at": "2026-12-25T08:55:55Z"
-  },
-  {
    "session": "ui-ux-designer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "design": {
@@ -4679,7 +4665,18 @@
    },
    "n": 22501,
    "at": "2026-12-25T14:55:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Added to release 4's scope (a live harm in its area, found by #2531's builder in code, sync 04e0394). Response::success() returns {ok, message, \u2026} at the top level, but the support ticket page's script reads j.data.message and j.data.delivered, and the tests' stubs (support-step5-tests/api.php, r4b.mjs) fake {ok, data:{\u2026}}. So on live an action's own words never show, and a delivered reply shows 'It could not be sent. Try again.' in red. Release 4 reads the real response shape, and its tests use the real Response shape, not a stub that hides this.",
+    "role": "Project Manager"
+   },
+   "n": 22502,
+   "at": "2026-12-25T14:56:15Z"
   }
  ],
- "last_n": 22500
+ "last_n": 22502
 }
