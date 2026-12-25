@@ -3,23 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
-    "gauge": "area:release",
-    "what": "send.py's pipeline_check refuses a good release whose app/lib file needs an app/data or admin file from the same zip: it runs the chain test with live's lib and admin folders and only the zip's app/lib files",
-    "why": "Found by #2397's Release & QA review, reproduced with a made-up zip. By their count, 103 of 296 delivered pipeline releases also carried other app/ files; how many would really have been refused isn't known. Suggested fix: lay the whole zip over, as layover.py does.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "pipeline_check lays the whole zip over the live copy before the chain test; a test zip whose lib file needs a new app/data file from the same zip passes; one that breaks the chain still fails",
-    "type": "issue",
-    "words": "Found by #2397's Release & QA review, reproduced with a made-up zip. By their count, 103 of 296 delivered pipeline releases also carried other app/ files; how many would really have been refused isn't known. Suggested fix: lay the whole zip over, as layover.py does.",
-    "refs": []
-   },
-   "n": 21564,
-   "at": "2026-12-24T23:51:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
     "gauge": "area:support",
     "what": "tools/workflow-tests/test_db_config_test.py fails on main: #2387's tools/support-step5-tests/done_when_whole.php reads MYSQL_TEST_DSN without loading test-db.php",
     "why": "Found by #2397's builder. Until it's corrected, this suite fails for every build that runs it, which hides real failures. A correction to Work #2387's test, not new work.",
@@ -4622,7 +4605,19 @@
    },
    "n": 21963,
    "at": "2026-12-25T07:46:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r2: pass. All five r1 must-changes (21925) are met, checked in the shots and by filling words.php with one, two and three briefs and a Tier V question: Tier V words, several briefs, a closing date, no greyed way offered in the staff box, FAQ 0080. The new words read plainly: Ask the Project Manager, the brief chooser, closed after he answered, Reopen, FAQ 0020, 0050, 3050. Not blocking, for the build: plural words when two briefs are answered on a Closed ticket or three wait; put \"A reply to this email moves nothing\" last in its paragraph; keep a ruling's own quote marks as typed; answered-task still shows Withdraw open, which plan r6 (C5a) limits until the run has finished. Replacement words are in the review report."
+   },
+   "n": 21964,
+   "at": "2026-12-25T07:46:14Z"
   }
  ],
- "last_n": 21963
+ "last_n": 21964
 }
