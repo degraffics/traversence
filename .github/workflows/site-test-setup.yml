@@ -32,6 +32,10 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/site-test-setup
@@ -43,13 +47,11 @@ jobs:
           test -f "$SITE_APP/../website/index.php" || test -d "$SITE_APP/../website/api" || { echo "::error::\$app/../website doesn't resolve to the mirror's sync-storage"; exit 1; }
           php -r '$p = new PDO(getenv("MYSQL_TEST_DSN"), getenv("MYSQL_TEST_USER"), "tv"); $p->exec("CREATE DATABASE IF NOT EXISTS tv_smoke"); echo "MariaDB ", $p->query("SELECT VERSION()")->fetchColumn(), "\n";'
           node -e "require('playwright'); console.log('playwright: found')"
-      - name: Ticket 2's tests (page.php, gate.php, page.mjs), as support-task.yml's session runs them
+      - name: How long chain_repeat_test takes here (ticket #2423; a throwaway branch, never merged)
         run: |
-          set -o pipefail
-          fails=0
-          for t in "php tools/support-step3-tests/page.php" "php tools/support-step3-tests/gate.php" "node tools/support-step3-tests/page.mjs"; do
-            echo "== $t \$SITE_APP"
-            $t "$SITE_APP" 2>&1 | tail -4 || { echo "::error::$t failed"; fails=$((fails+1)); }
-          done
-          [ "$fails" = 0 ] && echo "::notice title=Ticket 2's tests::page.php, gate.php and page.mjs ran and passed in the one setup (#2377)"
-          exit "$fails"
+          # the log is public: only each run's counts and each check's name, never what a failure read
+          rc=0; s=$(date +%s); python3 tools/batch-tests/chain_repeat_test.py "$SITE_APP" > "$RUNNER_TEMP/out.txt" 2>/dev/null || rc=$?
+          t=$(( $(date +%s) - s ))
+          grep -E '^(run |PASS|FAIL|could not run)' "$RUNNER_TEMP/out.txt" | sed -E 's/^(FAIL  [^:]*):.*/\1/' | cut -c1-160
+          echo "::notice title=chain_repeat_test on runner ${{ matrix.n }}::$t seconds of the 120 allowed, exit $rc"
+          exit "$rc"
