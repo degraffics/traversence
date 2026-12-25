@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. Head reviewed: 47ffa0d68e811de9cbe64c071efc7d47ffb6d72a (bec710bc1031d637150ef7f3b53e4ae277db6141 plus the wording commits, diff read). Finding 1 is in both.\nBlocking\n1. chain_compare_test.py fails through the release check, so the Done when isn't met there. run_tests passes the app folder as an argument, and bare unittest.main() reads it as a test name: exit 1 in 0.2 s, every time. By hand, 9 of 9 pass. See: donewhen.run_tests, or add any path after the command. Fix: unittest.main(argv=sys.argv[:1]). I tried it: passes through run_tests in 3 s.\nNot blocking\n2. chain_repeat_test has little time spare. Through run_tests (limit 120 s): 84, 94 and 102 s with no load added; 108 s with 4 busy loops on 4 CPUs; 119 s with 8. Measure it on GitHub's runner before Release passes, as the CTO asked (21857).\n3. With no database, chain_repeat_test says \"could not run\", but run_tests reports it failed (exit 1). Fix: words or an exit code run_tests reads as unrun.\n4. When both runs skip checks, the command's Result says only \"passes\"; the skips show higher up (7 without pytest). Fix: add the skip count to Result.\n5. Some new code can break with no test failing. chain_repeat_test still passed without the closed proxy, without the git settings, and with the fixed copy answering for any repository. chain_compare_test missed three edits to chain_read: any line taken as the last one, a looser match, and \"cannot run\" accepted at any exit code. Fix: one case each.\nProved offline, each run with its own database\n- Done when by hand: chain_repeat_test 84 s, chain_compare_test 5 s, both pass.\n- #2415's zip: three command runs pass with the same list, check by check. send.py's pipeline_check agrees each time.\n- Refused by both the command and pipeline_check: a real break (35 new failing), a renamed function (3 missing), an exception, exit(0), exit(3) with \"cannot run:\", a fake last line (155 missing), a syntax error, Database.php broken two ways, a crash after the last line, and stray output. An unchanged copy passes.\n- No real break I made got through. Known gaps, from the code: a break inside the 7 checks already failing on live (#2447), and files outside app/lib (#2406).\n- Can't run: no database and no php each give \"could not run here\", exit 2, chain-test/not-run, nothing called new. No pytest or no Node: those checks are skipped by name, and the zip passes because live skips them too, as planned.\n- Tests bite: 14 of 17 edits to the comparison and record code were caught, and 4 of 7 to the chain test. One of those 4 only crashed the test, so it proves little.\n- Regressions: 24 existing test files, main beside this head, same results. 20 pass. 4 fail alike on both: batchrun_run_test, fence_test, test_r2e_2061, test_support_batch_lane. Three more needed git signing off, then passed on both.\n- Record: new, missing, stopped and not-run read plainly and truly from real refusals; skipped from a made-up one.\nNot checked: GitHub's runner, a run with the real network on, the 62-second wait, other dates, the plan's count of 32 test files. My worktree is removed.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "nogo"
-   },
-   "n": 21936,
-   "at": "2026-12-25T07:32:11Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4576,7 +4563,18 @@
    },
    "n": 22335,
    "at": "2026-12-25T13:48:01Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session): I accept the CFO's release wording, based on Intuit's own answer (move 22336), in place of my 'no number' condition in 22333: 'usually leaves your statement within 10 business days, but your bank decides.' It cites the source, promises nothing firmer than Intuit says, and never says 'at once'. If a later Intuit answer or our own measurement differs, the words follow it.",
+    "role": "cto"
+   },
+   "n": 22336,
+   "at": "2026-12-25T13:48:20Z"
   }
  ],
- "last_n": 22335
+ "last_n": 22336
 }
