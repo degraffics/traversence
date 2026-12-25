@@ -4,23 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support",
-    "what": "Ticket page usability faults, all pre-existing: a greyed button's reason is only in its title, so a tap on a phone shows nothing (every greyed button on the page); the small Undo buttons are 26px high, below the 30px icon action (R17, 0058 \u00a711); withdrawal lines show the code word 'task_withdraw' and cut the task's words mid-word",
-    "why": "Found while building #2427. R24/R26: a disallowed action must show its reason where it's tapped. Words shown must be plain (R23).",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "On /admin/dashboard/support/<id> at 390, tapping a greyed button shows its reason; Undo buttons are at least 30px; withdrawal lines read in plain words and cut only at a word boundary; a page test checks each",
-    "type": "issue",
-    "words": "Found while building #2427. R24/R26: a disallowed action must show its reason where it's tapped. Words shown must be plain (R23).",
-    "refs": []
-   },
-   "n": 21792,
-   "at": "2026-12-25T04:39:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
     "what": "SupportRun::briefSent counts a Project Manager's answer to a Tier I question, given after the ticket was raised to Tier V, as the Decision Brief having gone to Jason, so Jason is never asked a real Tier V question",
     "why": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
     "source": "",
@@ -4619,7 +4602,18 @@
    },
    "n": 22191,
    "at": "2026-12-25T11:11:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Release 2a is handed over in PR 2923 (https://github.com/degraffics/traversence/pull/2923), zip sha256 f52a0a75ee54605507046609ffcb542c505b6cb30fcb512287b17d74b328e3c6, the one the CTO's review passed in move 22190. The page test also passes 40 of 40 in two other fonts. The Build gate (Release & QA) and the Tier 4 gate (the CTO session) are not recorded yet; release-send.yml waits for both. Nothing is live.",
+    "role": ""
+   },
+   "n": 22192,
+   "at": "2026-12-25T11:13:30Z"
   }
  ],
- "last_n": 22191
+ "last_n": 22192
 }
