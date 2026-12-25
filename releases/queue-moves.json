@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "result",
-    "body": "Jason: 'QB_ENV=production so the site is set to production but the keys are in env correctly.' QB_ENV=production is right: the probe switches to sandbox only for its own calls (withEnv('sandbox')), so the site stays on production. Why QB_SANDBOX_CLIENT_ID still reads empty: Database::loadEnv (Database.php:101-129) keeps the FIRST value it sees for a name (it sets a name only while getenv is false). So an earlier blank 'QB_SANDBOX_CLIENT_ID=' line in .env, or the same name set empty in the server's own environment (cPanel or PHP), wins over the correct line below it. The SECRET reads fine, so only that one name is affected. Asked Jason to look for an earlier or duplicate QB_SANDBOX_CLIENT_ID line.",
-    "role": ""
-   },
-   "n": 22305,
-   "at": "2026-12-25T13:26:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
     "body": "Rechecked on Jason's word: the live QuickBooks card now shows QB_SANDBOX_CLIENT_ID 'in place' and QB_SANDBOX_CLIENT_SECRET 'in place' (Stage 5 of 8, Operational). The earlier 'missing' (move 22304) is cleared; Jason confirms the name appears once in .env. The probe can be asked again: the PM records a new decision on #2372 that opens with the ask words, and the result comes back as a QbProbe result record.",
     "role": ""
    },
@@ -4696,7 +4685,18 @@
    },
    "n": 22704,
    "at": "2026-12-25T19:55:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R1 r2: staging-tables.php claimed for cart-hold-r1-2372-2 after #2534's release; the zip check on zip 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc against Sync 19:16 is clean (no BLOCK). Waiting on the build and Tier 4 (CFO, CTO) records on this sha.",
+    "role": "Builder R1"
+   },
+   "n": 22705,
+   "at": "2026-12-25T19:55:30Z"
   }
  ],
- "last_n": 22704
+ "last_n": 22705
 }
