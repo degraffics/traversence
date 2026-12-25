@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
-    "kind": "decision",
-    "body": "CTO build review, #2415 round 2 (plain review, not Tier 4). Commit cbf612aee, zip fbc4bd23..3bf1 (sha matches); diffed vs round 1 and mirror 5fead11; Dispatcher.php and Operations.php unchanged, Scheduler and service-defs only reworded.\nCONFIRMED: M1 QueueDispatch.php:477 hands on only question/decision records whose body starts with the ask prefix; QbProbe.php:81 asks() anchors the full words, :111 onRecord. A quote mid-sentence, start, answer and another service's words queue nothing (end-to-end via QueueDispatch::record). M2 :240 step 3 'as expected' only after a CAPTURED 2a and a 4xx other than 404/405, else inconclusive; :251 4c only on a read-back status that is neither AUTHORIZED nor CAPTURED; :257 5a only on the same id; 2b, 4b, 5b, voids 'measured'. A wrong capture or void path can no longer read as proof. S1 QuickBooksPay.php:951 refuses the one-row layout, a row other than 2, or a row whose env is production, before any token refresh. S2 :73 GET_LOCK around the ask list in onRecord and run; :156 run key claimed before the ask comes off. S3 :302 stuck() after STUCK_AFTER 600 s (Routine kill timer 300 s, Dispatcher::CLASSES), reported once on the ticket plus a system ticket; read each tick. S4 :335 error field redacted, plus tok* tokens. S5 early stop after a failed token, card on file or hold; every c-hold opened is voided (:287). Test cards: QuickBooksPay.php:928 tries both numbers, :964 refuses any other number, records only the last four.\nTEST: re-run here on mirror plus zip: unpatched it dies at qb-probe.php:220 (DELETE on site_release_settings before that table exists in the hook section). With a one-line CREATE TABLE IF NOT EXISTS guard: 87 passed, 0 failed, hook end to end included.\nREMAINING (none blocking): N1 fix the test's line 220 so it runs as shipped (a test-only change; no app file changes). N2 an early stop at 4a/a3/b2 leaves an earlier sandbox hold open (lapses by itself; sandbox, no money). N3 saveCard over payCallRaw later (round-1 follow-up). Endpoints and cards are still unconfirmed against Intuit's docs; the run measures them and its verdicts are now honest.\nMUST-FIX: none in app code.\nRECOMMENDATION for Tier 4: Go on design and code, provided N1 is fixed in the test before Release & QA's gate (or that gate re-runs it with the guard). Tier 4 should still confirm builder/reviewer separation (release.json names the coordinator's session).",
-    "role": "cto"
-   },
-   "n": 21666,
-   "at": "2026-12-25T02:40:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
     "kind": "result",
     "body": "Build round 2 (PR #2899, cbf612aee, zip sha256 fbc4bd23\u20263bf1; builder move 21665). The CTO's round-2 build review (move 21666) recommends Go on design and code to Tier 4: M1, M2 and S1-S5 confirmed at file:line. One test-only fix is open (N1): qb-probe.php:220 must create site_release_settings before deleting from it; with that it's 87/0, including the end-to-end hook test. The builder has been asked for it; the zip won't change. Release & QA's round-2 build gate is still running. Then Tier 4 from the CTO session with the CFO, and release-send.",
     "role": ""
@@ -4592,7 +4581,19 @@
    },
    "n": 22065,
    "at": "2026-12-25T08:43:12Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "r2: changes, one must-change (design/2456 at 8fe55d7644, the difference since 0be9a7fec). Round 1's seven: 1, 2 and 4 met; 3, 6 and 7 met differently and good enough; 5 no longer applies (move 22054 took the paragraph out).\nMust-change, new: FAQ 0080, \"While that task is open the ticket works that task and waits on the CEO, whatever its tier; nobody else needs to do anything.\" is untrue while another task or question on the ticket is open, and for Jason, who can still answer. The page's top (fr_top) already leaves the sentence out in both cases; the FAQ says it always. Replace that sentence with: \"While that task is open, the ticket waits on the CEO, whatever its tier. Jason can still answer. If no other task or question on the ticket is open, nobody else needs to do anything.\""
+   },
+   "n": 22066,
+   "at": "2026-12-25T08:43:25Z"
   }
  ],
- "last_n": 22065
+ "last_n": 22066
 }
