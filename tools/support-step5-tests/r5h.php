@@ -13,7 +13,8 @@ SupportQueue::reset(); $S = 'SupportQueue';
 $area = SupportQueue::areas()[0];
 $calls = []; SupportRun::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] = $p; return ''; };
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
-$mk = fn (string $subj, string $cat, array $o = []) => $S::open($pdo, $o + ['channel' => 'Customer', 'category' => $cat, 'area' => $area, 'subject' => $subj, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 1], 'test');
+// #2525: a Customer ticket is private, and a private ticket's task is held from the public job (22519); this test's tickets are staff ones
+$mk = fn (string $subj, string $cat, array $o = []) => $S::open($pdo, $o + ['channel' => 'Staff', 'category' => $cat, 'area' => $area, 'subject' => $subj, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 1], 'test');
 $row = fn (int $i) => $S::ticket($pdo, $i);
 $st = fn (int $i) => (string) $row($i)['status'];
 $tasks = fn (int $i) => $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $i ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);

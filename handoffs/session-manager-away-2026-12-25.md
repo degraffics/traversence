@@ -38,3 +38,14 @@ or deleting its log (move 21864).
 - The sign-in code email (#2464): open your next code email in Outlook for Windows and on your phone, and tell Release & QA how it looks (by 2027-01-08).
 - Decision Briefs sent by the CEO: ticket 5's playbooks approval, and the Suggest to 0184 §2 (a brief to the Founder
   never closes by time).
+
+## Update, 2026-12-25 ~15:10 UTC (Jason offline again: "keep things moving, so when I return I see our success!")
+Rulings today, all recorded (0184 §8 notes, PRs #2948 and #2950; the third is being added):
+- The seven submission steps are the rule (move 22451).
+- Only the current work runs at once (22452).
+- The site does the work; monitoring it and machinery fixes are expedited and are the only work that may bypass the site's functions (~15:00).
+- The cart goes on in its sessions; otherwise start no new sessions and harness the site (22471).
+
+In flight: #2523 (Batch build-job fix, PR #2951, all gates Go); the support queue releases 1a (#2525), 2 (#2526), 3a (#2527), 4 (#2528), 5 (#2529), 6a (#2530) and 7 (#2531), each with its own builder; the allow-list release (22452); #2415 and the cart (#2372: R1 to R3); the site-share measure (22459, not started).
+Later, each in a fresh session once its first half is live: 1b, 3b, 6b.
+The hourly check-in (trig_01J1tm3sdp7gKyikRiuKVUUb): monitor the site first; a step the site didn't take gets an urgent machinery ticket and a builder; nothing else gets a new session.

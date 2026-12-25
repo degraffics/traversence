@@ -538,7 +538,8 @@ class Workflow(unittest.TestCase):
         import yaml
         y = yaml.safe_load(open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')))
         on = y.get('on', y.get(True))
-        self.assertIn('pull_request_target', on); self.assertEqual(y['concurrency'], {'group': 'release-send', 'cancel-in-progress': False})
+        # #2522: the PR's push arrives through release-send-kick.yml's dispatch (pull_request_target never started here)
+        self.assertNotIn('pull_request_target', on); self.assertIn('workflow_dispatch', on); self.assertEqual(y['concurrency'], {'group': 'release-send', 'cancel-in-progress': False})
         self.assertEqual(y['permissions'], {'contents': 'read'})
         send, land, pick = y['jobs']['send'], y['jobs']['land'], y['jobs']['pick']
         self.assertEqual(send['permissions'], {'contents': 'read'})

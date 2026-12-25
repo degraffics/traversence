@@ -4,13 +4,15 @@
 #   smoke: the setup itself, as support-task.yml takes it, runs ticket 2's tests (tools/support-step3-tests/page.php, page.mjs, gate.php:
 #          the three task #191 couldn't, support move 249) against the live mirror laid out as site/app and site/website, with the test
 #          MariaDB answering. Reads only: nothing on the site or in the repo changes.
+#   db:    #2403's Done-when: tools/release-tests/test-db-start-test.py starts the test database again with every container registry
+#          unreachable (a fake docker), from apt, and runs the existing MariaDB tests on it; with apt skipped, the error names each registry.
 name: Site test setup
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh']
+    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh', 'tools/page-audit/test-db-start.sh', 'tools/release-tests/test-db-start-test.py']
   pull_request:
-    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh']
+    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh', 'tools/page-audit/test-db-start.sh', 'tools/release-tests/test-db-start-test.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,3 +55,5 @@ jobs:
           done
           [ "$fails" = 0 ] && echo "::notice title=Ticket 2's tests::page.php, gate.php and page.mjs ran and passed in the one setup (#2377)"
           exit "$fails"
+      - name: The test database with no container registry (#2403)
+        run: python3 tools/release-tests/test-db-start-test.py

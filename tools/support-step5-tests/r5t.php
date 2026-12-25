@@ -15,7 +15,7 @@ SupportQueue::reset(); $S = 'SupportQueue';
 $area = SupportQueue::areas()[0];
 $calls = []; SupportRun::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] = $p; return ''; };
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
-$mk = fn (string $subj, string $cat, array $o = []) => $S::open($pdo, $o + ['channel' => 'Customer', 'category' => $cat, 'area' => $area, 'subject' => $subj, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 1], 'test');
+$mk = function (string $subj, string $cat, array $o = []) use ($S, $pdo, $area) { $id = $S::open($pdo, $o + ['channel' => 'Customer', 'category' => $cat, 'area' => $area, 'subject' => $subj, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 1], 'test'); if (method_exists('SupportQueue', 'access')) $pdo->exec('UPDATE support_tickets SET visibility = \'staff\' WHERE id = ' . (int) $id); return $id; };   // #2525: a member's ticket is restricted from its first save; this test reads the runners, so it is opened to staff (as the PM would)
 $row = fn (int $i) => $S::ticket($pdo, $i);
 $st = fn (int $i) => (string) $row($i)['status'];
 $tasks = fn (int $i) => $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $i ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);

@@ -1,0 +1,88 @@
+{
+    "id": 865,
+    "title": "QuickBooks' sandbox check, release 3: a later run reuses the card an earlier run kept (409 PMT-4009), so every ask runs in full",
+    "why": "Incident 22618 (record 43648 on #2372): a second run stopped at a0, because createFromToken answered 409 PMT-4009 'Card already exists' with the existing card id. The session manager ruled it #2415's next small release, built from the Cart/Shop session.",
+    "proposals": "",
+    "zip": "qb-probe-2415-3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-25 20:27:42",
+    "staged_at": "2026-12-25 20:27:44",
+    "vetted_at": "2026-12-25 20:27:47",
+    "live_at": "2026-12-25 20:27:47",
+    "files": {
+        "app/lib/QbProbe.php": {
+            "sha": "55fc68dcb4cc22d6e982faf311b6f0dcd8d12fd7cb9e388e048e3d8cfe250545",
+            "size": 31802,
+            "live_was": "5520e0b4789cf10b54c232b324b93ed2848dc5dcf8dd525f9ad1f00cf7c06139",
+            "existed": true,
+            "old_sha": "5520e0b4789cf10b54c232b324b93ed2848dc5dcf8dd525f9ad1f00cf7c06139"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-25T20:27:50+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-25T20:27:41+00:00",
+            "by": 0,
+            "msg": "Uploaded qb-probe-2415-3.zip: 1 files."
+        },
+        {
+            "at": "2026-12-25T20:27:42+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/qb-probe-2415-3.zip (git 985005d2ca)."
+        },
+        {
+            "at": "2026-12-25T20:27:42+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-25T20:27:45+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-25T20:27:47+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-25T20:27:47+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-25T20:27:50+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

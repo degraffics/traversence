@@ -32,6 +32,8 @@ class Config(unittest.TestCase):
         v = testdb.load()
         self.assertEqual((v['MYSQL_TEST_DSN'], v['MYSQL_TEST_USER'], v['DB_HOST'], v['DB_DATABASE']), ('mysql:host=127.0.0.1;dbname=lv_main', 'tv', '127.0.0.1', 'lv_main'))
         act = open(os.path.join(DOCS, '.github', 'actions', 'site-test-setup', 'action.yml')).read()
+        if 'tools/page-audit/test-db-start.sh' in act:   # #2403: the setup's database start is its script
+            act = open(os.path.join(DOCS, 'tools', 'page-audit', 'test-db-start.sh')).read()
         for k in DB_VARS:
             self.assertIn('echo "%s=%s"' % (k, v[k]), act, k)
 

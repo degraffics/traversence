@@ -160,9 +160,9 @@ jobs:
         run: |
           if [ ! -s live-read/schema.sql ]; then echo "::warning::no live schema was read (live-read/schema.json says why); tests that need tables make their own"; exit 0; fi
           for db in lv_main tvh; do
-            docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
-              && docker exec -i "$TV_DB_CONTAINER" mariadb -uroot -proot --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
-              && echo "$db: $(docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
+            $TV_DB_ROOT -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
+              && $TV_DB_ROOT --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
+              && echo "$db: $($TV_DB_ROOT -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
             [ -s "schema-$db.err" ] && head -5 "schema-$db.err"
           done
           echo "schema=1" >> live-read/schema.ok

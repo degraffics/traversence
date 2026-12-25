@@ -16,6 +16,7 @@ $calls = []; SupportRun::$sender = function (string $ev, array $p) use (&$calls)
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 $pdo->exec('CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL DEFAULT \'\', display_name VARCHAR(120) NOT NULL DEFAULT \'\', is_suspended TINYINT NOT NULL DEFAULT 0)');
 $id = $S::open($pdo, ['channel' => 'Customer', 'category' => 'Request', 'area' => SupportQueue::areas()[0], 'subject' => 'Lost call', 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 2], 'test');
+try { $pdo->prepare("UPDATE support_tickets SET visibility = 'staff' WHERE id = ?")->execute([$id]); } catch (Throwable $x) { }   // #2525: a private ticket's task is held from the public job (22519); this test is the lost call's retry
 $tid = $S::addTask($pdo, $id, 'Write the plan', 'plan', 'Project Manager', 'test');
 $set = function (string $call, string $status = 'Running') use ($pdo, $tid) { $pdo->prepare("UPDATE support_tasks SET status = ?, call_id = ? WHERE id = ?")->execute([$status, $call, $tid]); };
 $st = fn () => $pdo->query("SELECT status, call_id, next_step, tries FROM support_tasks WHERE id = $tid")->fetch(PDO::FETCH_ASSOC);

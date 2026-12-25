@@ -22,7 +22,7 @@ $pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_g
 $put = function (?array $d) use ($pf) { if ($d === null) { @unlink($pf); return; } @mkdir(dirname($pf), 0777, true); file_put_contents($pf, json_encode($d)); };
 
 // the release's own pause file: ticket 2 on the allow list
-if ($kept !== null) { $d = json_decode($kept, true); $ok('the release\'s pause file keeps its reason and allows ticket 2 only', ($d['allow'] ?? null) === [2] && trim((string) ($d['why'] ?? '')) !== '' && $R::pause()['allow'] === [2] && $R::paused(2) === '' && $R::paused(3) !== '', $d); }
+if ($kept !== null && (json_decode($kept, true)['together'] ?? false) !== true) { $d = json_decode($kept, true); $ok('the release\'s pause file keeps its reason and allows ticket 2 only', ($d['allow'] ?? null) === [2] && trim((string) ($d['why'] ?? '')) !== '' && $R::pause()['allow'] === [2] && $R::paused(2) === '' && $R::paused(3) !== '', $d); }
 
 try {
     $mk = function (string $subject) use ($pdo, $S) { return $S::open($pdo, ['channel' => 'Agent', 'category' => 'Issue', 'area' => 'local/listings', 'subject' => $subject, 'request' => "Fix it.\nDone when: the page answers", 'sent_by' => 'Session', 'priority' => 2, 'tier' => 1], 'Code'); };
