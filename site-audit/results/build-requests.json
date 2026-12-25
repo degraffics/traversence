@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T10:26:21.645Z",
+ "at": "2026-12-25T10:40:43.333Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -13148,8 +13148,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. The Reply step's runner (Customer Support Specialists) drafts the reply from the ticket's request, Done-when and Verify evidence, recorded on the thread; a ticket with no requester to notify records that instead.\n2. A ticket whose latest Verify is all Go is not re-verified while only the Reply step is open; the Reply finishing moves it to Resolved.\n3. Tests; ticket 2 resolves once its full Done-when (Work #2387) reads all Go.",
-   "session": "PM task call (2393-261224223044)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 10:40 UTC: PM task call (2393-261224223044) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -16386,12 +16386,51 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2483 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2484,
+   "at_utc": "2026-12-25T10:40:09Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A Decision Brief can't be read from its ticket: ticket 5's page shows only the one-line question ('Approve the playbooks draft (claude-docs/support-queue-playbooks.md, releases/support-queue-playbooks.json, both in main) as the Done-when asks?') with repo",
+   "what": "A Decision Brief can't be read from its ticket: ticket 5's page shows only the one-line question ('Approve the playbooks draft (claude-docs/support-queue-playbooks.md, releases/support-queue-playbooks.json, both in main) as the Done-when asks?') with repo paths as plain text. There's no summary of what's being approved, no evidence (checks run, results), no options, no recommendation and no links",
+   "was": "task",
+   "why": "Jason, 2026-12-25, on ticket 5: 'how i am supposed to read the brief from the ticket?' A Founder decision must be readable where he answers it (R20's Decision Brief; R21: a link for every place he acts; R26: no dead end). Related: move 21903 (code doesn't check a brief's four parts).",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 10:40 UTC · Create new ticket, draft #99",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "On /admin/dashboard/support/<id>#st-wait a waiting brief shows its four parts (what's asked, the evidence with its sources, the options with their effects, the recommendation) and a working link to each file or page it names; ticket 5 shows its brief that way at 1280 and 390; a page test checks the parts and links",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2484 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -16823,8 +16862,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 53,
+   "count": 54,
    "last_day": [
+    {
+     "record": 43161,
+     "ticket": 2393,
+     "kind": "incident",
+     "words": "R6: PM task call (2393-261224223044) · task #2393 · 2026-12-25 10:40 UTC · claim held with no sign of work since Dec 24…"
+    },
     {
      "record": 43044,
      "ticket": 2464,
@@ -16938,12 +16983,6 @@
      "ticket": 751,
      "kind": "incident",
      "words": "0182: ticket #751 · task #751 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 42685,
-     "ticket": 707,
-     "kind": "incident",
-     "words": "0182: ticket #707 · task #707 · 2026-12-25 05:05 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -16976,7 +17015,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14897,
+   "agent": 14899,
    "escalation": 144,
    "substitution": 1322,
    "person": 4069,
@@ -17090,7 +17129,7 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 219,
+    "agent": 221,
     "escalation": 0,
     "substitution": 278,
     "person": 158,
@@ -17100,7 +17139,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 216,
+    "agent": 218,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18383,7 +18422,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 88,
+    "agent": 90,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18669,12 +18708,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 281,
+  "planning": 282,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 103
+  "done": 102
  }
 }
