@@ -1,69 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2392,
-   "stage": "confirmation",
-   "note": "PM: merged as PR #2901 (c8918dd56) after the CTO session's Tier 4 (21688). Verifying: Release & QA, run apart from the builder. It passes when the next PR's rules run is green on its quote checks with queue-moves.json trimmed, and a made-up quote is refused.",
-   "n": 21690,
-   "at": "2026-12-25T03:01:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "A rule that cites queue-moves.json by an absolute path gets past #2392's refusal of queue-moves.json as a rule's source",
-    "why": "Named by the CTO at Tier 4 (move 21688). Low risk, since that path fails as 'not here' on any other machine, but the refusal should be total.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "The rules check refuses queue-moves.json as a rule's source whatever the path form; a test with an absolute path is refused",
-    "type": "issue",
-    "words": "Named by the CTO at Tier 4 (move 21688). Low risk, since that path fails as 'not here' on any other machine, but the refusal should be total.",
-    "refs": []
-   },
-   "n": 21691,
-   "at": "2026-12-25T03:01:39Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "end",
-    "body": "Hand-off: handoffs/2392-handoff.md (What the system learned) in main via PR #2902 (https://github.com/degraffics/traversence/pull/2902). The fix is in main via PR #2901 (c8918dd56b0ac390eaccb2adc1b41fea9bb98e2f). Verifying is with Release & QA. No claims held. The cost is get_session's figure just before this hand-off was written.",
-    "role": "builder",
-    "context_k": 216,
-    "cost_usd": 7.55
-   },
-   "n": 21692,
-   "at": "2026-12-25T03:02:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "The support queue advances one ticket at a time by itself: when the ticket on the pause allow list (app/data/support-paused.json) reaches Resolved or Closed, the next open ticket in queue order becomes the allowed one, by code, with a thread line on both; a session never picks the next ticket or edits the allow list",
-    "why": "Jason, 2026-12-25: 'move forward one ticket at a time following how the process and success was achieved today while replacing session work with real site work and pushing machine fixes as needed to achieve success. We must have a fast, effective, and capable site with session support!' Today a session (the PM) chose the ticket, and changing the allow list needs a release. Ticket 2 resolved at 23:",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "When the allowed ticket is Resolved or Closed, the next open ticket in queue order is allowed within one clock tick, and both threads say so; a test runs two tickets through; the queue's order rule is cited from 0184; the allow list starts at TRV-20261218-00003 on release",
-    "type": "issue",
-    "words": "Jason, 2026-12-25: 'move forward one ticket at a time following how the process and success was achieved today while replacing session work with real site work and pushing machine fixes as needed to achieve success. We must have a fast, effective, and capable site with session support!' Today a session (the PM) chose the ticket, and changing the allow list needs a release. Ticket 2 resolved at 23:47 UTC on 2026-12-24 (with eight PM moves made by hand), so next in queue order is TRV-20261218-00003.",
-    "refs": []
-   },
-   "n": 21693,
-   "at": "2026-12-25T03:03:28Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "take": true,
-   "note": "Builder session: the support queue advances one ticket at a time by code; Planning starts",
-   "n": 21694,
-   "at": "2026-12-25T03:07:23Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "done_when": "/admin/dashboard/support/3 shows 'It is this ticket's turn'; /admin/dashboard/support/2 shows 'Its turn is over'; tools/support-step5-tests/queue_turn.php passes",
@@ -4884,7 +4821,132 @@
    },
    "n": 22116,
    "at": "2026-12-25T09:01:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Built: releases/handover/signin-code-email-2464.zip on claude/signin-code-email, sha256 2565280930a303c57a76db094d36f7992cd42b9d5250ab319fde2122dde7339e, base ca0d3de. Mailer::sendCode and one FAQ sentence. Render test 21 of 21 through the release's own runner; zip check, map check and rules check pass. The CTO and Release & QA review next, then Tier 4 from the CTO session.",
+    "role": ""
+   },
+   "n": 22117,
+   "at": "2026-12-25T09:03:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "The handover's json now names its sync (2026-12-25 07:14 UTC), as release_send.py asks. The zip is unchanged (sha256 2565280930a3\u2026). Build reviews are running.",
+    "role": ""
+   },
+   "n": 22118,
+   "at": "2026-12-25T09:03:55Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go for this zip (fourth, support-founder-wait-2445.zip, live base ca0d3de, still the newest mirror main). I did not build it. It follows my No-go on 274f2cae (move 22101).\n\nMY POINTS\n1. Rulings with a tick or accents arrive whole: closed.\n2. \"time_exceeded\" on a ticket waiting for Jason is refused from the page and from an agent. My own inputs again: ticket 5's shape and one brief from Evaluating keep waiting, keep the status they go back to, and after his answers go on to Resolving, never into a Pending that names nothing. Closed.\n3. The forms I listed are read as briefs to him, except \"Jason Smith\", which rightly is not. The CTO ruled on that widening (22116).\n4. The guard on a Verify under way is now tested. Closed.\n\nRAN on my own copies and databases: sha256 confirmed; the difference from the third zip read in full (SupportQueue.php, SupportRun.php, release.json); zipcheck, map_check and rules_check clean; the 11 named tests through donewhen.py all pass (founder_wait.php 157/0); founder_wait.mjs 46/0 at 1280 and 390. The support-queue tests in support-step5, support-step3 and support-tests give the same failing checks on live and with this zip, except dispatch_ref.php, updated for the ruled change. Thirteen breaks of the code by me, all caught, one by crashing the test. WAY BACK again: live's old code for 9 simulated days on three waiting tickets changed nothing and sent nothing, and \"the action is done\" then returned each.\nRECORD: release.json's claims hold where I tested them. Not re-counted: its 58 breaks and its failures on the first zip. Its \"changes\" do not list the time_exceeded refusal or the wider address match; nothing in it is untrue for that.\n\nKNOWN, not blocking: \"Jason (the Founder), via the CEO\" is not read as his, so that ticket would keep the turn (also in 22116). This wait has no reminder until #2456 (due 2026-12-27 06:38 UTC for ticket 5) and no timed close until #2460 (due 2026-12-31 06:38 UTC).\nNOT RUN: PHP 8.0, MySQL 5.7, the live site, staging. Four tests with an empty database password written in (api, b1_actions, b2_verify, done_when_whole) ran as scratch copies with it filled in. The Done when on ticket 5 can only be read once live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "21a9e850004c93cacad1b05fee9a27c5604cf08fd3cec6f3e62e2d157b7b3bb7"
+   },
+   "n": 22119,
+   "at": "2026-12-25T09:04:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Package: handover PR #2919 is open with the fourth zip, sha256 21a9e850. CTO review Go (22116), Release & QA Go for the Build gate (22119). Tier 4 is asked of the CTO session; release-send.yml sends it once that is recorded.",
+    "role": ""
+   },
+   "n": 22120,
+   "at": "2026-12-25T09:04:56Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "CTO review, Build, signin-code-email-2464.zip, sha256 2565280930\u2026, base ca0d3de: GO WITH CONDITIONS. The two site files are good as they are.\n\nCONDITIONS\n1. Before sending, correct release.json's evidence: live's file fails 12 of the 21 checks, not 11 (I ran it twice: 9 pass). That changes the zip's sha256. If only release.json changes, this Go carries over: Mailer.php must stay sha256 c93fa3f0ef24\u2026 and the FAQ file 7fb7265cef3d\u2026.\n2. Before Live, the Tier 4 record with its Prior Ruling Check (move 22091, point 1). This review is not that record.\n3. Not blocking: bring the plan's measure up to date. It still says 'not Jason by default'; the Project Manager has since given the real-mail check to Jason's next code email, by 2027-01-08 (move 22097), as release.json says.\n\nMY PLANNING CONDITIONS (move 22090)\n1, the frame's place: met. Moving it outside the email now fails the test. 2, who looks and by when: named (22097); what they saw is still to come. 3, the 1280 wording: met in the plan and in release.json.\n\nWHAT CHANGED SINCE\nLine height 1.25 on the button is still 44 px at normal size, and its two lines are clear at doubled text. 1.5 on the paragraph is the same 21 px. Centring changes nothing at normal size. Classic Outlook may space that paragraph a little looser; harmless, and from knowledge, not seen. The FAQ sentence is the one approved in move 22110, in the right place, and is the file's only change.\n\nRAN\nThe sha256 matches. Both files compared with live: only sendCode's markup and that sentence differ; PHP syntax passes. The test on the unpacked zip: 21 of 21. Nine breaks of my own: eight are caught; taking the button's centring off is not (looks only, large text only). My own drawings of the sign-in email at 320, 360, 390, 768 and 1280, with and without a doctype: it fits, and is pixel-identical to live at 768 and 1280. Doubled text is 418 wide at 390 against live's 512, so the 28 and 122 in release.json are right.\n\nNOT RUN\nNo real mail program, no real send, no staging.",
+    "role": "CTO"
+   },
+   "n": 22121,
+   "at": "2026-12-25T09:05:01Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; independent of the builder's subagent reviews 22116/22119) on releases/handover/support-founder-wait-2445.zip (PR #2919), sha256 21a9e850\u20263bb7, which I hashed from the branch. I diffed it against the live mirror ca0d3de (the base is present), and php -l is clean on all four PHP files.\nThe trust mark on Jason's words is sound. A ruling counts as his only when founderRuling writes it: from the page (source 'page'), with 'mine', and when onFounderLogin() is true, which is Access::isFounder() read by the server and never a typed name. Its undo_data carries own:true, and ownRulings reads only those lines, skipping undone ones; rulingCounts lets a newer answer on the same question replace an older one. The test Founder can't pass: StaffLogin::asTest makes it an Executive on any POST (Workspaces::levelOf 'executive' without tv_founder_reads), so isFounder() is false where a ruling is written. Every untrusted text in a packet (agent, subject, task, quotes) goes through unmark(), which strips the bracket of a '[Jason\u2026' lookalike: full-width and CJK brackets, entities, Cyrillic homoglyphs, invisible characters. MARK_RULE tells each runner that only a Rulings entry starting '[Jason's own' is his. founderWait only reads: every unfinished task must be an open brief, a Tier V question must be open with its brief sent, and it is never set while a call or a Verify is under way. endFounderWait never runs inside a transaction and never throws. data_reason states the writes, including #2426's turn passing on.\nShould-fix, not blocking: make onFounderLogin() also refuse Access::isTestFounder(), as defence in depth. On a GET read the test Founder is a Founder (tv_founder_reads), so the console's 'jason' flag shows his answer form to the test login. Its POST is refused, but the rule then rests on asTest alone. Accepted as stated: not run on PHP 8.0 or MySQL 5.7; no reminder until #2456 (due 2026-12-27 06:38 UTC) and no timed close until #2460 (due 2026-12-31 06:38 UTC); and the builder's subagent reviews are by convention (21224 (4)), covered by this separate review.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "21a9e850004c93cacad1b05fee9a27c5604cf08fd3cec6f3e62e2d157b7b3bb7"
+   },
+   "n": 22122,
+   "at": "2026-12-25T09:06:17Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build review: GO, three conditions, none needing a new zip.\n\nRAN, all by me\n- The zip and the handover copy have the same sha256. Against live ca0d3de only Mailer::sendCode's markup and one FAQ sentence differ, as planned.\n- Zip check clean. Map check Go. Rules check Go, with 17 rules that have no check yet.\n- The named test through the release's runner: 21 of 21. On live's file: 9 of 21, 12 fail.\n- Nine breaks of my own on a copy: eight fail the test. One, a wrong button link, passes (condition 2).\n- The mockup's drawing script on the zip: all 11 pictures are byte for byte the approved ones (e6384605b6).\n- Five sample emails with the subjects and links the callers use, live against zip: same subject, plain text, link and visible words. The callers' files are unchanged.\n- The package gate, Done when, ticket, handover and gate functions, called directly with no send: no refusal except the missing build and tier4 gates. Both files are claimed for this session until 12:50 and 13:02 UTC.\n\nNOT RUN\nsend.py itself, staging, a real send, any real mail program, the live FAQ page, the callers' own code from start to finish.\n\nCONDITIONS\n1. release.json says live's file fails 11 checks. It is 12 (the large-text check was added later). The error understates the fault and changes nothing on the site; this record corrects it. Don't repeat 11.\n2. The test doesn't check where the button goes. I checked it by hand and it is right in this zip. Add a check of the link's address to the test before the next change to sendCode.\n3. Tier 4's Go on this same sha256, with its Prior Ruling Check, comes before it is sent. The check in real mail programs stays open until 2027-01-08 (move 22097); until then nobody calls it confirmed there.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "2565280930a303c57a76db094d36f7992cd42b9d5250ab319fde2122dde7339e"
+   },
+   "n": 22123,
+   "at": "2026-12-25T09:07:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "Final zip: releases/handover/signin-code-email-2464.zip at aedd06aa26, sha256 2f2a0b6ec5ca7d11f5f84718a94336f6b0eb385465d125018ad51c7657a61371. It replaces 2565280930a3\u2026: only release.json's evidence changed (live's file fails 12 of the test's checks, not 11; my miscount, found by the CTO, move 22121). Both site files are unchanged. The test now also checks the button's address (22 of 22). Release & QA is re-checking this sha; Tier 4 is asked of the CTO session.",
+    "role": ""
+   },
+   "n": 22124,
+   "at": "2026-12-25T09:08:42Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; territory 5, authentication) on releases/handover/signin-code-email-2464.zip (claude/signin-code-email at aedd06aa), sha256 2f2a0b6e\u20261371, which I hashed from the branch and diffed against the live mirror. Mailer.php changes markup only. With every style attribute and the Outlook conditional comments stripped from both copies, the only differences are two comments. The code, its escaping ($e), the link URL, the subject, the sending call and the sign-in flow are untouched. The changes: a max-width frame with an Outlook 480 fallback, the button's padding moved onto the link (a 44 px target), narrower side padding, and line-height and wrap rules. The FAQ change is one sentence. high_risk names territory 5 and no data_reason is needed. php -l is clean.\nPrior Ruling Check: 0180 \u00a74 territory 5 is consistent, because nothing that authenticates changes. On move 22049 ('Leave sendCode alone: sign-in isn't put at risk for this'): that ruling kept #2456 from touching sendCode when it had no need to. Here the fault is sendCode's own markup on a phone, and the diff shows sign-in carries no risk from it, so the ruling's purpose holds and isn't overridden. Accepted as stated: not seen in a real mail program until Jason's next code email (by 2027-01-08, 22097). The ordinary email at 1280 is pixel-identical to live. Release & QA is re-checking this sha.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "2f2a0b6ec5ca7d11f5f84718a94336f6b0eb385465d125018ad51c7657a61371"
+   },
+   "n": 22125,
+   "at": "2026-12-25T09:09:11Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build review of the new zip: GO. This replaces move 22123, which was for zip 2565280930a3.\n\nRAN, all by me\n- The zip and the handover copy have the same sha256. Compared with the zip I passed before, only release.json's evidence sentence differs: 22 of 22, and live's file fails 12. Both numbers are right. Mailer.php (c93fa3f0ef24) and the FAQ file (7fb7265cef3d) are unchanged.\n- Against live, still ca0d3de: zip check clean, map check Go, rules check Go with the same 17 rules that have no check yet.\n- The named test through the release's runner: 22 of 22. On live's file: 10 of 22, 12 fail.\n- Seven breaks of my own on a copy: all seven fail the test, including the wrong button link that passed before.\n- The package gate, Done when, ticket, handover and gate functions, called directly with no send: the only thing missing was this build gate. Tier 4's Go is on this same zip, with its Prior Ruling Check (move 22125).\n\nCARRIED OVER from move 22123, because both site files are the same: the 11 mockup pictures match byte for byte, and the callers' sample emails keep live's subject, plain text, link and words.\n\nNOT RUN\nsend.py itself, staging, a real send, any real mail program, the live FAQ page, the callers' own code from start to finish.\n\nCONDITIONS\nMove 22123's conditions 1 and 2, and the Tier 4 part of 3, are met. One is left and doesn't hold the release:\n1. The check in real mail programs is open until 2027-01-08 (move 22097). Until then nobody calls it confirmed there.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "2f2a0b6ec5ca7d11f5f84718a94336f6b0eb385465d125018ad51c7657a61371"
+   },
+   "n": 22126,
+   "at": "2026-12-25T09:09:28Z"
   }
  ],
- "last_n": 22116
+ "last_n": 22123
 }
