@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "result",
-    "body": "Jason (2026-12-25, Cart/Shop session): 'sandbox and production keys are in env\u2026 both were already set.' The live QuickBooks card (live-read card=quickbooks, ~13:20 UTC) shows QB_SANDBOX_CLIENT_SECRET 'in place' but QB_SANDBOX_CLIENT_ID 'missing', so the site reads that one name as empty (getenv, QuickBooksPay.php:948; the card uses OutsideServices::has). Likely a name mismatch in .env (for example a different spelling, a blank value, or a second blank QB_SANDBOX_CLIENT_ID line further down). Production's keys read as set. Asked Jason to check that exact line; then ask the check again.",
-    "role": ""
-   },
-   "n": 22304,
-   "at": "2026-12-25T13:24:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
     "body": "Jason: 'QB_ENV=production so the site is set to production but the keys are in env correctly.' QB_ENV=production is right: the probe switches to sandbox only for its own calls (withEnv('sandbox')), so the site stays on production. Why QB_SANDBOX_CLIENT_ID still reads empty: Database::loadEnv (Database.php:101-129) keeps the FIRST value it sees for a name (it sets a name only while getenv is false). So an earlier blank 'QB_SANDBOX_CLIENT_ID=' line in .env, or the same name set empty in the server's own environment (cPanel or PHP), wins over the correct line below it. The SECRET reads fine, so only that one name is affected. Asked Jason to look for an earlier or duplicate QB_SANDBOX_CLIENT_ID line.",
     "role": ""
    },
@@ -4693,7 +4682,21 @@
    },
    "n": 22703,
    "at": "2026-12-25T19:55:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go on cart-hold-r1-2372-2.zip 99186420 (commit c4294411f); replaces my Go 22677 on f89635b5, which release-send refused under FAILURE-IS-A-TICKET. Zip sha matches; its 8 app/ files byte-identical to /home/user/build/root; test_cart_hold 92 passed 0 failed (run by Release & QA). Changes since f89635b5 read: CartHold::ticketEvent (SupportIntake::receive system, one per key, never throws, falls back to SupportIntake::noGo) at 8 former log-only sites; holdAnswer's Intuit answer now the exception's previous, codes 503/409/402 unchanged; no money path changed. rules_check.py --zip --mirror (sync 1c5349b, 19:16) releases/rules.json: FAILURE-IS-A-TICKET Go (no log-only failure path in 9 changed files). Its other 13 No-gos are the map rules (signed_in_live, phone_390, manifest_only, placement, public_page) because rules.json was passed as the map and this release has no page or admin section, plus R24 no_dialogs on Scheduler.php:39, which is the words 'to confirm (\u00a74)' in market_tick's description, a line this zip doesn't change: a false match, no dialog. Every money-path finding from my f89635b5 review stands: nine r2 items present, risks (a) (b) (c) fixed, nothing charges twice, charges after a cancel, voids a captured charge or holds a wrong amount. allow_pending support-site-share-2534 confirmed: against sync 1c5349b (19:16, #2534's OWN change now live) this zip's staging-tables.php differs only in StagingTables::MONEY (adds cart_holds, cart_hold_items, cart_moves, cart_locks); OWN is live's own copy. Open minor: (d) QuickBooks tax with no taxable line marks partial (now also a ticket); (e) any later hold blocks Undo; the sweep's LIMIT 50 can fill with invoice_void retries. Switched off (ON=false) until R3.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
+   },
+   "n": 22704,
+   "at": "2026-12-25T19:55:22Z"
   }
  ],
- "last_n": 22703
+ "last_n": 22704
 }
