@@ -2,51 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go on plan r2 (8bfa92bed). ADR manager Go (21854); CTO Go with two points for Build (21857); the r1 reviews were 21841 (No-go) and 21850. Scope approved: #2405 (move 21563, an early-stopped chain test passing) folded in, as noted on its ticket (21842); #2406 (move 21564) left out. The new comparison refuses by name a zip that makes checks vanish. A check skipped on both sides passes; if the whole test can't run on live, nothing is sent and it's recorded as not run. The 7 checks that always fail on live get their own ticket (21855). Cause found: the GitHub read through DocsRepo, plus the date, the run's length and git settings.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21859,
-   "at": "2026-12-25T06:54:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2423,
-   "design": {
-    "kind": "notpage",
-    "note": "PM: no page or UI words change; the chain test and send.py's comparison only."
-   },
-   "n": 21860,
-   "at": "2026-12-25T06:54:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "The builder's trial edit to e2e_chain_test.php is set aside outside the repo, since Build waits for the Planning Go. The branch claude/chain-test-deterministic holds the plan only (r2, 8bfa92bed), all pushed. Needed next: the PM's Planning Go and notpage.",
-    "role": "Builder"
-   },
-   "n": 21861,
-   "at": "2026-12-25T06:54:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
-    "body": "send.py passed on a retry (21839), but the merge didn't happen because PR #2899's head moved after the check (21840). Checked: this session hasn't pushed since ed8558f7d. The head d3fd851304 (06:35:58Z) is the system's own land step ('Rebuilt on main\u2026', tools/pm-task/land.py, author PM task call, github-actions). It holds releases/inbox/qb-probe-2415.zip with sha 0a741ff6\u20260c29, which matches the gates (build 21830, CTO Tier 4). No more pushes from here; release-send can run again on this head.",
-    "role": ""
-   },
-   "n": 21862,
-   "at": "2026-12-25T06:55:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
     "what": "release-send and the PM task's land step deadlock a handover PR: after release-send's send.py passed #2415's zip (move 21839), tools/pm-task/land.py (via 'PM task call', github-actions[bot]) pushed d3fd851304 to PR #2899's head at 06:35:58Z ('Rebuilt on main\u2026: deliveries/README.md regenerated'). release-send then refused to merge a moved head (21840), and now says 'head d3fd8513043e was refused al",
@@ -4849,7 +4804,18 @@
    },
    "n": 22281,
    "at": "2026-12-25T12:54:32Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "outcome",
+    "body": "Version 2 reviews, 2 of 8 in: cognitive load (1 Must) and privacy guards (2 Musts), both changes, all small. One line of adr-planning.md is shortened. Nothing is in main yet: the fixes go into one final version when the other six are in, then the mockup and each verdict are recorded.",
+    "role": "Design review lead"
+   },
+   "n": 22282,
+   "at": "2026-12-25T12:55:42Z"
   }
  ],
- "last_n": 22281
+ "last_n": 22282
 }
