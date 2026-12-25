@@ -1,8 +1,8 @@
 diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
-index f8c69f4..6e5809e 100644
+index a354dcf..1d5752a 100644
 --- a/sync-app/admin/support-console.php
 +++ b/sync-app/admin/support-console.php
-@@ -177,3 +177,76 @@ function tv_admin_mod_support(PDO $pdo): string
+@@ -188,3 +188,76 @@ function tv_admin_mod_support(PDO $pdo): string
          . '})();</script>';
      return $h;
  }
@@ -80,11 +80,11 @@ index f8c69f4..6e5809e 100644
 +        . 'window.TvLine={refresh:ask};next();})();</script>';
 +}
 diff --git a/sync-app/admin/support-ticket-console.php b/sync-app/admin/support-ticket-console.php
-index 03c9cfc..cf562da 100644
+index 1bb3633..cdf38b9 100644
 --- a/sync-app/admin/support-ticket-console.php
 +++ b/sync-app/admin/support-ticket-console.php
-@@ -69,6 +69,25 @@ function tv_support_ruling_form(string $live, ?array $f): string
-         'data-st="rlapply">Record ruling</button>' => 'data-st="rlapply">Record my answer</button>', 'data-st="rlcancel">Cancel</button></div>' => 'data-st="rlcancel">Cancel</button></div><button class="lk" type="button" data-st="rlwhose">Record someone else\'s words</button>']);
+@@ -105,6 +105,25 @@ function tv_support_private_page(PDO $pdo, array $t): string
+     return $h . '</div></div>';
  }
  
 +/**
@@ -108,8 +108,8 @@ index 03c9cfc..cf562da 100644
 +
  function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): string
  {
-     $e = 'tv_w_e'; $id = (int) $t['id']; $no = (string) $t['ticket_no']; $back = '/admin/dashboard/support';
-@@ -84,7 +103,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+     if (($p = tv_support_private_page($pdo, $t)) !== '') return $p;   // #2525 fix c, d: nothing past this line for a login outside a restricted ticket
+@@ -121,7 +140,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
      $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
      $fd = tv_support_founder($pdo, $t); $fw = $fd !== null && $fd['wait'] !== null; $wait = SupportQueue::waitingOn($pdo, $t, $fd !== null && $fd['jason']);   // Jason, 2026-12-24 (#2263 move 20666): an Escalated ticket names the role it waits on at its tier; Jason only at Tier V
      $tasks = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $tasks->execute([$id]); $tasks = $tasks->fetchAll(PDO::FETCH_ASSOC);
@@ -118,7 +118,7 @@ index 03c9cfc..cf562da 100644
      $thread = array_reverse(SupportQueue::thread($pdo, $id));
      $moves = SupportQueue::moves($t); $noMove = $fw ? tv_support_wait_status($fd['jason']) : 'No status change is open from ' . $stat;   // #2445
      $areas = array_combine(SupportQueue::areas(), array_map('tv_support_area', SupportQueue::areas()));
-@@ -212,7 +231,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+@@ -249,7 +268,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
      $h .= '<div class="r"><div class="st-top">' . $act('diag', 'Diagnostic', $dgWhy) . $act('esc', 'Escalate', $esWhy) . '<span class="sp"></span>'
          . '<span class="st-dd stat"><label for="st-status">Status</label><select id="st-status" data-st="status"' . ($moves ? '' : $off($noMove)) . '>' . $mopts . '</select></span>'
          . '<span class="st-dd"><label for="st-pri">Priority</label>' . str_replace('data-f="priority" class=""', 'id="st-pri" data-f="priority"', $sel('priority', SupportQueue::PRIORITIES, (string) $t['priority'])) . '</span></div>'
@@ -127,7 +127,7 @@ index 03c9cfc..cf562da 100644
          // the move panel: what the engine wants besides the reason (only for the event chosen)
          . '<div class="st-mvp" id="st-mvp" role="group" aria-label="Change status"><span class="only-m"><label for="st-status-m">Move to</label><select id="st-status-m" data-st="status-m">' . $mopts . '</select></span>'
          . '<div data-need="owner" hidden><label for="mv-owner">Who has it</label><input id="mv-owner" data-mv="owner" autocomplete="off"></div>'
-@@ -256,7 +275,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+@@ -293,7 +312,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
          if ($isLeft) $lrs .= $row; else $trs .= $row;
      }
      $leftFold = $nLeft ? '<details class="grp" id="st-tleft"><summary>Finished hand-offs <span class="cnt2">(' . $nLeft . ': withdrawn or answered, kept for the record)</span><span class="sp"></span>' . $chev . '</summary><table class="g"><tbody>' . $lrs . '</tbody></table></details>' : '';
@@ -136,7 +136,7 @@ index 03c9cfc..cf562da 100644
          . '<div class="st-tm" id="st-tm" hidden><button class="st-b" type="button" data-st="tadd"' . ($tkWhy !== '' ? $off($tkWhy) : ' title="Add a task the playbook does not add by itself"') . '>Add a task</button></div>'
          . '<div class="st-rf" id="st-tf" hidden><label for="tf-task">The task (what is to be done)</label><input id="tf-task" autocomplete="off" data-spell>' . ($fw ? '<p class="st-ynote" id="tf-note">' . $e('The ticket works this task ' . $fd['when'] . ', then waits for Jason again.') . '</p>' : '') . '<p class="ak-note" data-st-tf hidden></p><div class="row"><button class="st-b fill" type="button" data-st="tfapply">Add task</button><button class="st-b" type="button" data-st="tfcancel">Cancel</button></div></div>'
          . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
-@@ -380,6 +399,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+@@ -417,6 +436,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
          . 'document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))return;["#st-dwform","#st-tierform","#st-rl"].forEach(function(id){var p=$(id);if(p&&!p.hidden)p.hidden=true;});});'
          . 'if(window.innerWidth<768){var s=$("#st-sum");if(s)s.open=false;var rl=$("#st-rel");if(rl)rl.open=false;var th=$("#st-thread");if(th)th.open=false;}'
          . '})();</script>';
@@ -145,10 +145,10 @@ index 03c9cfc..cf562da 100644
      // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
      // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
 diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
-index 3d7a6d0..1434378 100644
+index 735cd03..a72d59b 100644
 --- a/sync-app/lib/SupportQueue.php
 +++ b/sync-app/lib/SupportQueue.php
-@@ -1563,6 +1563,141 @@ SQL;
+@@ -1874,6 +1874,141 @@ SQL;
          return 'Waiting on: ' . $role . ($b !== '' ? ', ' . mb_strimwidth(self::one($b), 0, 200, '…') : '');
      }
  
@@ -301,8 +301,22 @@ index d9dead2..82c7a76 100644
  
  When the only thing a ticket still waits for is Jason's answer, its status is "Pending · Requester reply (Jason)", and a box at the top of the ticket quotes each question he is asked; the ticket's tier doesn't change. Only his own ruling, recorded on the ticket on his own login, answers it: a reply to an email moves nothing. With two briefs he answers one at a time, and the ticket then waits for the other. An answer passed on by someone else, or by one of our sessions, doesn't count: it is kept on the ticket with their name, and the ticket keeps waiting. If the ticket gets another task meanwhile, it works that task, then waits for him again. The wait also ends if the brief is run again or withdrawn; neither is his approval.
  
+diff --git a/sync-app/ui/faq/180-work-queue/0150-support-ticket-one-line.md b/sync-app/ui/faq/180-work-queue/0150-support-ticket-one-line.md
+new file mode 100644
+index 0000000..3a50395
+--- /dev/null
++++ b/sync-app/ui/faq/180-work-queue/0150-support-ticket-one-line.md
+@@ -0,0 +1,8 @@
++### On the support queue, what does the line under a ticket say, and what is the spinning wheel?
++If you work on the team, open the Dashboard & Pulse, then Support queue. Each ticket has one line that says where it stands and who acts next. The same line shows at the top of the ticket's page, worked out again each time the page loads, so the list and the ticket never disagree. It reads, for example, "Running now: Builder, task #12: Make the fix", "Waiting for the CEO: how should a bounced reply be caught?", "Queued: its next task starts on its turn", "Stopped: task #12: …" or "New: waiting to be picked up". When the person reading is the one it waits for, it says "Waiting for you".
++
++An Escalated ticket names whoever holds its "Answer the escalation" task. If there is no such task yet, it names the role at the ticket's tier. "Late step: no question is open" means a ticket is Escalated but nobody has been asked a question. The Project Manager restarts it, and it goes back at once to where it was. "4 hours over" says how far past its status's time allowed a ticket is. "Late by 6 days" is from the ticket's own due date (the end of that day, UTC), and "Due today" or "in 3 days" means it isn't late yet. Neither is a view or a filter: inside each status the most urgent come first.
++
++The count, such as "2 of 3 tasks done", leaves out withdrawn tasks from both numbers. The small spinning wheel beside a status shows only while one of the ticket's tasks is actually running. It goes when the task ends, without a reload: an open page checks again every 15 seconds while something runs, every minute otherwise, and at once when you come back to the tab. The line on the list's own rows is coming with the list's next release; until then it shows at the top of each ticket.
++
++Staff only: this is the team's page.
 diff --git a/sync-storage/api/support.php b/sync-storage/api/support.php
-index 13289a7..8ee6d6b 100644
+index 5a3828a..7971dcf 100644
 --- a/sync-storage/api/support.php
 +++ b/sync-storage/api/support.php
 @@ -33,6 +33,18 @@ $in = Response::jsonBody();
@@ -324,17 +338,3 @@ index 13289a7..8ee6d6b 100644
      $id = (int) ($in['id'] ?? 0);
      $t = SupportQueue::ticket($pdo, $id);
      if (!$t) Response::error('That ticket isn\'t here.', 404, 'not_found');
-diff --git a/sync-app/ui/faq/180-work-queue/0130-support-ticket-one-line.md b/sync-app/ui/faq/180-work-queue/0130-support-ticket-one-line.md
-new file mode 100644
-index 0000000..3a50395
---- /dev/null
-+++ b/sync-app/ui/faq/180-work-queue/0130-support-ticket-one-line.md
-@@ -0,0 +1,8 @@
-+### On the support queue, what does the line under a ticket say, and what is the spinning wheel?
-+If you work on the team, open the Dashboard & Pulse, then Support queue. Each ticket has one line that says where it stands and who acts next. The same line shows at the top of the ticket's page, worked out again each time the page loads, so the list and the ticket never disagree. It reads, for example, "Running now: Builder, task #12: Make the fix", "Waiting for the CEO: how should a bounced reply be caught?", "Queued: its next task starts on its turn", "Stopped: task #12: …" or "New: waiting to be picked up". When the person reading is the one it waits for, it says "Waiting for you".
-+
-+An Escalated ticket names whoever holds its "Answer the escalation" task. If there is no such task yet, it names the role at the ticket's tier. "Late step: no question is open" means a ticket is Escalated but nobody has been asked a question. The Project Manager restarts it, and it goes back at once to where it was. "4 hours over" says how far past its status's time allowed a ticket is. "Late by 6 days" is from the ticket's own due date (the end of that day, UTC), and "Due today" or "in 3 days" means it isn't late yet. Neither is a view or a filter: inside each status the most urgent come first.
-+
-+The count, such as "2 of 3 tasks done", leaves out withdrawn tasks from both numbers. The small spinning wheel beside a status shows only while one of the ticket's tasks is actually running. It goes when the task ends, without a reload: an open page checks again every 15 seconds while something runs, every minute otherwise, and at once when you come back to the tab. The line on the list's own rows is coming with the list's next release; until then it shows at the top of each ticket.
-+
-+Staff only: this is the team's page.

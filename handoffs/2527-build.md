@@ -18,7 +18,7 @@ task, else roleAt; answerer's own fix is separate); Planning Go and design appro
 - `support-ticket-console.php`: `tv_support_top_line` at the top (`#st-wait` only for waiting and late step, `#st-one` otherwise). The Founder box stays under it while he is waited for.
   The tasks count is `taskCounts` (so "2/3", not "3/5": a withdrawn task and a resolver leave both numbers, move 22183 (8), B9). `TvLine` re-reads every 15 s while running, else 60 s, and at once when the tab shows.
 - `/api/support.php {act: standing, ids[]}`: read only, before the one-ticket lookup (ADR D), 1–100 ids, each masked on its own.
-- FAQ: new 180/0130; 180/0080 updated (Tier IV: who holds the answer task).
+- FAQ: new 180/0150 (0130 is #2529's); 180/0080 updated (Tier IV: who holds the answer task).
 
 ## Release & QA's review (Go for the build gate, no blocking finding; 2026-12-25 ~15:20 UTC)
 Fixed: 1 and 5 (the mask is tested in a child process with a stand-in `access()`; lateness and since are now masked too, while the wheel stays, as #2525 agreed), 2 and 11 (`one_line.mjs` drives the script on a fake clock: 15 s, 60 s, hidden, shown, backoff, the token asked once), 3 (the top line's own UTC `data-tv-time`), 4 ("you" only for the one waited for), 6 (a late step's time is never in the future), 7 (a zero or unreadable due date), 8 (a stale Running task never reads "No task is open"), and 9 (the CEO's reminder words). Open, not blocking: 10 (a running line's Since is the task's `at`), 12 (Since, Next and the id redraw only on a reload), and a test for 9.

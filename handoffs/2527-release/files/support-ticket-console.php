@@ -70,6 +70,42 @@ function tv_support_ruling_form(string $live, ?array $f): string
 }
 
 /**
+ * #2525 (22279, 22313; design #2487 x-private, new-made-member): what a login that doesn't read a restricted ticket in full sees. 'outside': its number,
+ * Status, Assigned and the sentence, with Ask the Project Manager. 'maker': what they sent (subject, request), its number, status and owner, and the
+ * maker's sentence; nothing added after (no thread, tasks or results). '' when the login reads it in full.
+ */
+function tv_support_private_page(PDO $pdo, array $t): string
+{
+    $see = SupportQueue::access($pdo, $t); if ($see === 'full') return '';
+    $e = 'tv_w_e'; $back = '/admin/dashboard/support';
+    $h = '<style>.sqp{--sqp-card:var(--tv-card,#F6F1E4);--sqp-edge:var(--tv-line,#DBD2BA);--sqp-ink:var(--tv-ink,#2A1D14);--sqp-meta:var(--tv-meta,#5E4F3C);--sqp-brown:#92400E;--sqp-blue:#3B5A6B;color:var(--sqp-ink)}'
+        . '.sqp *{box-sizing:border-box}.sqp-ttl{display:flex;align-items:center;gap:.7rem;margin:.2rem 0 1rem}.sqp-ttl a{color:inherit;display:inline-grid;place-items:center;width:30px;height:30px}.sqp-ttl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+        . '.sqp-ttl h1{margin:0;font:700 1.9rem/1.15 Merriweather,Georgia,serif;overflow-wrap:anywhere}.sqp-card{background:var(--sqp-card);border:1px solid var(--sqp-edge);border-left:4px solid var(--sqp-blue);padding:1rem 1.2rem}'
+        . '.sqp-say{margin:0 0 .8rem;font:700 1.2rem/1.4 Merriweather,Georgia,serif}.sqp dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.2rem;margin:0 0 1rem}.sqp dt{color:var(--sqp-meta)}.sqp dd{margin:0;overflow-wrap:anywhere}'
+        . '.sqp-no{display:block;color:var(--sqp-meta);margin-top:.2rem}.sqp-card.mk{border-left-color:#8FBFA4}.sqp-card.mk .sqp-say{font:400 1rem/1.5 Inter,system-ui,sans-serif}.sqp-card.mk dl{margin:0}'
+        . '.sqp-sent{margin:3px 0 0;background:var(--sqp-card);border:1px solid var(--sqp-edge)}.sqp-sent h2{font:600 1rem Inter,system-ui,sans-serif;margin:0;padding:.6rem 1.2rem;background:var(--sqp-edge)}.sqp-sent p{margin:0;padding:.8rem 1.2rem;white-space:pre-wrap;overflow-wrap:anywhere}'
+        . '.sqp-btn{display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--sqp-brown);background:var(--sqp-brown);color:#E4DCC5;padding:.45rem 1.1rem;min-height:40px;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}'
+        . '.sqp-nx{margin:0 0 .8rem}.sqp-back{display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--sqp-brown);background:var(--sqp-brown);color:#E4DCC5;padding:.45rem 1.1rem;min-height:40px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;margin-top:.8rem}'
+        . '@media(max-width:767px){.sqp dl{grid-template-columns:1fr;gap:.1rem}.sqp dd{margin-bottom:.45rem}.sqp-ttl h1{font-size:1.3rem}.sqp-card{padding:.8rem .7rem;border-radius:.5rem}.sqp-say{font-size:1.05rem}}</style>';
+    $h .= '<div class="sqp tv-bleed" data-private="' . $e($see) . '"><div class="sqp-ttl"><a href="' . $e($back) . '" title="Back to the queue" aria-label="Back to the support queue"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>'
+        . ($see === 'maker' ? '<div><h1>' . $e((string) $t['subject']) . '</h1><span class="sqp-no">' . $e((string) $t['ticket_no']) . '</span></div>' : '<h1>' . $e((string) $t['ticket_no']) . '</h1>') . '</div>'
+        . '<div class="sqp-card' . ($see === 'maker' ? ' mk' : '') . '"><p class="sqp-say">' . $e($see === 'maker' ? SupportQueue::MAKER_LINE : SupportQueue::PRIVATE_LINE) . '</p>'
+        . ($see === 'maker' ? '<p class="sqp-nx"><b>Next:</b> ' . $e((string) $t['status'] === 'Incoming' ? 'the Project Manager picks it up when its turn comes. Nothing is needed from you.' : 'the people working on it carry it on. Nothing is needed from you.') . '</p>' : '')
+        . '<dl><dt>Status</dt><dd>' . $e((string) $t['status']) . '</dd><dt>' . ($see === 'maker' ? 'Owner' : 'Assigned') . '</dt><dd>' . $e((string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned') . '</dd></dl>';
+    if ($see === 'maker') {   // 22313 (new-made-member): what they sent, and nothing added after it
+        $h .= '<a class="sqp-back" href="' . $e($back) . '">Back to the list</a></div><div class="sqp-sent"><h2>What you sent</h2><p>' . $e((string) $t['request']) . '</p>';
+    } else {
+        $h .= '<button type="button" class="sqp-btn" data-sqp-ask="' . (int) $t['id'] . '">Ask the Project Manager</button><p class="sqp-done" role="status" hidden></p>'
+            . '<script>(function(){var b=document.querySelector("[data-sqp-ask]");if(!b)return;var A=window.TvAsk||{};b.addEventListener("click",function(){var s=b.nextElementSibling;A.busy&&A.busy(b,true);'
+            . 'fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json()}).then(function(k){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":k.csrf_token||""},body:JSON.stringify({act:"ask_pm",id:+b.dataset.sqpAsk,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})})})'
+            . '.then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){A.busy&&A.busy(b,false);if(!x[0])throw new Error((x[1]&&(x[1].error||x[1].message))||"It wasn\'t sent.");b.hidden=true;s.hidden=false;var w=new Date().toISOString();s.textContent="Sent to the Project Manager, "+(window.TvTime?TvTime.fmt(w,TvTime.zone(),false,true):new Date(w).toLocaleString([],{month:"numeric",day:"numeric",year:"2-digit",hour:"numeric",minute:"2-digit",timeZoneName:"short"}))+"."})'
+            . '.catch(function(err){A.busy&&A.busy(b,false);A.say&&A.say(err.message+" Try again, or tell the Project Manager.")})})})();</script>'
+            . '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';   // R27: the Sent time in the viewer's zone, labelled
+    }
+    return $h . '</div></div>';
+}
+
+/**
  * #2527 (support queue release 3a; design #2487 audit A1, A5, A8): the one line at the top of the ticket, from SupportQueue::standing(), the same as its row on
  * the list: the sentence, since when (R27), how far over, the lateness, the task count and the progress wheel (#2333). While the ticket waits for Jason the
  * box of tv_support_wait_box stays under it as it was (release 5 replaces that box).
@@ -90,6 +126,7 @@ function tv_support_top_line(PDO $pdo, array $t, array $s, string $box = ''): st
 
 function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): string
 {
+    if (($p = tv_support_private_page($pdo, $t)) !== '') return $p;   // #2525 fix c, d: nothing past this line for a login outside a restricted ticket
     $e = 'tv_w_e'; $id = (int) $t['id']; $no = (string) $t['ticket_no']; $back = '/admin/dashboard/support';
     // #2379 (Jason's screenshot 2026-12-24: 13:15 UTC read "1:15 PM"): the page never loaded js/tv-time.js, so the server's UTC text showed, unlabelled.
     // The script is loaded below (the server's text stays v3's short form, painted in the viewer's zone on load).

@@ -66,7 +66,7 @@ function tv_admin_mod_support(PDO $pdo): string
         . '.sq-t th{background:var(--sq-edge);text-transform:uppercase;text-align:left;font-weight:600;padding:.45rem .6rem;white-space:nowrap;font-size:.82rem}.sq-t th a{color:inherit;text-decoration:none}'
         . '.sq-t th .ar{margin-left:.25rem;color:var(--sq-meta)}.sq-t td{padding:.35rem .6rem;border:1px solid var(--sq-edge);height:44px;white-space:nowrap}'
         . '.sq-t tr.sq-row:nth-child(4n+1) td{background:var(--sq-sec)}.sq-t tr.sq-row.open td{background:var(--sq-edge)}'
-        . '.sq-t td.c-s{width:38%;max-width:0}.sq-el{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sq-t th.c-b,.sq-t td.c-bd{text-align:center;width:70px}'
+        . '.sq-t tr[data-private] a{color:inherit}.sq-t td.c-s{width:38%;max-width:0}.sq-el{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sq-t th.c-b,.sq-t td.c-bd{text-align:center;width:70px}'
         . '.sq-tg{width:30px;height:30px;border-radius:50%;border:1px solid var(--sq-brown);background:var(--sq-card);color:var(--sq-brown);display:inline-grid;place-items:center;padding:0;margin-right:.35rem;cursor:pointer;vertical-align:middle}'
         . '.sq-tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform 150ms ease-out}.sq-tg[aria-expanded=true] svg{transform:rotate(180deg)}'
         . '.sq-t tr.sq-det td{background:var(--sq-card)!important;padding:.6rem .9rem .8rem 2.6rem;white-space:normal;border-top:0}.sq-det p{margin:.25rem 0}.sq-rq{font-weight:500}'
@@ -137,6 +137,16 @@ function tv_admin_mod_support(PDO $pdo): string
     $h .= '<table class="sq-t"><thead><tr>' . $th('ticket') . $th('subject') . $th('category') . $th('assigned') . $th('status') . $th('date') . $th('due') . $th('badge', 'c-b') . '</tr></thead><tbody>';
     foreach ($r['rows'] as $t) {
         $id = (int) $t['id']; $no = (string) $t['ticket_no']; $url = $base . '/' . $id;
+        if (!empty($t['private'])) {   // #2525 fix d (x-private, list-filter): its number stands in for the title; status and owner only, the sentence when opened
+            $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned'; $lock = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+            $h .= '<tr class="sq-row" data-sq="' . $id . '" data-private="1"><td class="c-bm" title="Private">' . $lock . '</td>'
+                . '<td class="c-n"><button class="sq-tg" type="button" aria-expanded="false" aria-controls="sq-d' . $id . '" aria-label="Open ' . $e($no) . ' in place" title="Open in place">' . $chev . '</button><a href="' . $e($url) . '">' . $e($no) . '</a></td>'
+                . '<td class="c-s"><span class="sq-el"><a href="' . $e($url) . '">' . $e($no) . '</a></span></td><td class="c-c"></td><td class="c-a">' . $e($who) . '</td><td class="c-st">' . $e((string) $t['status']) . '</td>'
+                . '<td class="c-d"></td><td class="c-du"></td><td class="c-bd" title="Private">' . $lock . '</td>'
+                . '<td class="c-m"><span>' . $e((string) $t['status']) . '</span> · ' . $e($who) . '</td></tr>'
+                . '<tr class="sq-det" id="sq-d' . $id . '" hidden><td colspan="9"><p>' . $e(SupportQueue::PRIVATE_LINE) . '</p><p><b>Status</b> ' . $e((string) $t['status']) . ' · <b>Assigned</b> ' . $e($who) . '</p></td></tr>';
+            continue;
+        }
         $badge = tv_support_badge((int) $t['priority'], (int) $t['tier']);
         $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
         $stat = (string) $t['status'] . ((string) $t['status'] === 'Pending' && (string) $t['pending_kind'] !== '' ? ' · ' . (SupportQueue::PENDING[$t['pending_kind']] ?? '') : '');
@@ -157,6 +167,7 @@ function tv_admin_mod_support(PDO $pdo): string
 
     $from = ($pg - 1) * $show + 1; $to = min($r['total'], $pg * $show);
     $count = $filtered ? ($r['total'] . ' of ' . $r['all'] . ' match') : ($from . '–' . $to . ' of ' . $r['total'] . ' ' . ($f['status'] === 'all' ? '' : 'open'));
+    if (!empty($r['private'])) $count .= ' · ' . (int) $r['private'] . ' private';   // #2525: counted as private in the line (README "Who can see a ticket")
     $showSel = '<select aria-label="Show per page" data-sq-show>' . implode('', array_map(fn ($n) => '<option value="' . $n . '"' . ($n === $show ? ' selected' : '') . ' data-href="' . $e($qs(['sq_show' => $n, 'sq_pg' => ''])) . '">' . $n . '</option>', [10, 25, 50, 100])) . '</select>';
     $pgl = function (int $n, string $label, bool $on = true) use ($e, $qs, $pg): string { return $on && $n !== $pg ? '<a href="' . $e($qs(['sq_pg' => $n > 1 ? $n : ''])) . '">' . $label . '</a>' : '<span' . ($n === $pg && ctype_digit($label) ? ' class="cur" aria-current="page"' : '') . '>' . $label . '</span>'; };
     $bar = $pgl(1, '«', $pg > 1) . $pgl(max(1, $pg - 1), '‹', $pg > 1);

@@ -48,6 +48,22 @@ try {
     $id = (int) ($in['id'] ?? 0);
     $t = SupportQueue::ticket($pdo, $id);
     if (!$t) Response::error('That ticket isn\'t here.', 404, 'not_found');
+    // #2525 fix d (22279): staff outside a restricted ticket get its number, status, owner and the sentence, never an act on it; the maker only reads
+    if (method_exists('SupportQueue', 'access')) {
+        $see = SupportQueue::access($pdo, $t);
+        if ((string) ($in['act'] ?? '') === 'ask_pm') {   // {act: ask_pm, id}: staff outside a restricted ticket ask the Project Manager for it (x-private)
+            if ($see === 'full') Response::error('You can already see this ticket.', 422, 'not_allowed');
+            Response::success(['message' => SupportQueue::askToSee($pdo, $t, $who, $tz)]);
+        }
+        if ($see !== 'full') Response::error(SupportQueue::PRIVATE_LINE, 403, 'private');
+        // the acts on several tickets (22519 (2)): every ticket named must be one this login reads in full, or nothing is done
+        if (in_array((string) ($in['act'] ?? ''), ['merge', 'unmerge', 'link', 'task_all'], true)) {
+            foreach (array_map('intval', (array) ($in['others'] ?? [])) as $o) {
+                $ot = SupportQueue::ticket($pdo, $o);
+                if ($ot && SupportQueue::access($pdo, $ot) !== 'full') Response::error(SupportQueue::PRIVATE_LINE, 403, 'private');
+            }
+        }
+    }
     // the one applier (SupportRun::applyActions): each action applied or refused with a thread line; a single refused action is the page's error
     $apply = function (array $acts, bool $strict = true) use ($pdo, $id, $who, $tz): array {
         require_once __DIR__ . '/../../app/lib/SupportRun.php';
@@ -62,6 +78,8 @@ try {
             if (!isset(SupportQueue::moves($t)[$ev])) Response::error('A ticket in ' . $t['status'] . ' can\'t take that move.', 422, 'not_allowed');
             if (trim((string) ($in['reason'] ?? '')) === '') Response::error('Say why: it is kept on the thread.', 422, 'reason');
             $ctx = ['reason' => (string) $in['reason'], 'owner' => (string) ($in['owner'] ?? ''), 'cite' => (string) ($in['cite'] ?? ''), 'kind' => (string) ($in['kind'] ?? ''), 'detail' => (string) ($in['detail'] ?? ''), 'until' => (string) ($in['until'] ?? '')];
+            // #2525 (22519 (4)): a private ticket isn't verified by code, so a person working on it (never its builder) records each item Go with its evidence
+            if ($ev === 'verify_pass' && (string) ($t['visibility'] ?? 'restricted') !== 'staff') $ctx['items'] = array_values(array_filter((array) ($in['items'] ?? []), 'is_array'));
             $r = SupportQueue::apply($pdo, $id, $ev, $ctx, $who, $tz);
             Response::success(['message' => 'Moved: ' . $r['from'] . ' → ' . $r['to'] . '.', 'status' => $r['to']]);
         case 'save':
@@ -91,6 +109,10 @@ try {
         case 'task_done':
             $apply([['type' => 'task_done', 'task_id' => (int) ($in['task_id'] ?? 0), 'evidence' => (string) ($in['evidence'] ?? '')]]);
             Response::success(['message' => 'Done.']);
+        case 'brief_mark':   // #2529: Jason's Review or Decide mark, his view only: no thread line, approves nothing (move 22186 (1))
+            try { SupportQueue::markBrief($pdo, $id, (int) ($in['line'] ?? 0), (string) ($in['step'] ?? ''), (int) $me['id']); }
+            catch (RuntimeException $x) { Response::error($x->getMessage(), 422, 'not_marked'); }
+            Response::success(['message' => 'Marked.']);
         case 'actions':   // {act: actions, id, actions: [{type, ...}]}: typed actions (set_field, ruling, task_add, task_withdraw, task_done, move, reply, release, undo)
             $acts = array_values(array_filter((array) ($in['actions'] ?? []), 'is_array'));
             // #2263 B1: the tier is the Project Manager's and the Founder's only (Access::can('support.tier') and the role); so is the Undo of a tier change
@@ -98,6 +120,8 @@ try {
                 $isTier = ($a['type'] ?? '') === 'set_field' && ($a['field'] ?? '') === 'tier';
                 if (($a['type'] ?? '') === 'undo') { $q = $pdo->prepare('SELECT undo_data FROM support_thread WHERE id = ? AND ticket_id = ?'); $q->execute([(int) ($a['line_id'] ?? 0), $id]); $u = json_decode((string) $q->fetchColumn(), true); $isTier = is_array($u) && ($u['field'] ?? '') === 'tier'; }
                 if ($isTier) { require_once __DIR__ . '/../../app/lib/SupportRun.php'; $tw = SupportRun::tierWhy(); if ($tw !== '') Response::error($tw . '.', 403, 'not_allowed'); }
+                if (($a['type'] ?? '') === 'task_withdraw') require_once __DIR__ . '/../../app/lib/SupportRun.php';
+                if (($a['type'] ?? '') === 'task_withdraw' && ($wk = SupportRun::task($pdo, (int) ($a['task_id'] ?? 0))) && (int) $wk['ticket_id'] === $id && ($ww = SupportRun::mayWithdrawBrief($pdo, $wk)) !== '') Response::error($ww . '.', 403, 'not_allowed');   // #2529: move 21931 (1)
             }
             $rs = $apply($acts, !empty($in['one']));
             $okN = count(array_filter($rs, fn ($x) => $x['ok']));

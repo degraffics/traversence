@@ -209,6 +209,19 @@ SQL;
         if ((int) $q->fetchColumn() === 0) self::addOnly($pdo, "ALTER TABLE support_tickets ADD COLUMN intake_key VARCHAR(191) NOT NULL DEFAULT ''");
         $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND INDEX_NAME = 'intake_key'"); $q->execute();
         if ((int) $q->fetchColumn() === 0) self::addOnly($pdo, 'ALTER TABLE support_tickets ADD KEY intake_key (intake_key)');
+        // #2525 (R34, add-only, guarded, safe twice): who can see a ticket (22279), the departments it was widened to (22285), the member it is about and
+        // the staff login that made it (22313). The setting defaults to restricted, so a row any path writes without it fails closed. Once, when the column
+        // is first added, every ticket that doesn't involve a member is set to staff (data_reason: tickets made before the setting; a member's channel or a
+        // member's requester account stays restricted).
+        $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'visibility'"); $q->execute();
+        if ((int) $q->fetchColumn() === 0) {
+            self::addOnly($pdo, "ALTER TABLE support_tickets ADD COLUMN visibility VARCHAR(10) NOT NULL DEFAULT 'restricted'");
+            $pdo->exec("UPDATE support_tickets SET visibility = 'staff' WHERE visibility = 'restricted' AND channel NOT IN ('" . implode("', '", self::MEMBER_CHANNELS) . "') AND COALESCE(sender_uid, 0) < 1 AND category NOT IN ('" . implode("', '", self::PRIVATE_CATEGORIES) . "')");
+        }
+        foreach (['visibility_also' => "VARCHAR(120) NOT NULL DEFAULT ''", 'about_uid' => 'INT NULL', 'made_by_uid' => 'INT NULL'] as $col => $def) {
+            $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = ?"); $q->execute([$col]);
+            if ((int) $q->fetchColumn() === 0) self::addOnly($pdo, 'ALTER TABLE support_tickets ADD COLUMN ' . $col . ' ' . $def);
+        }
         $q = $pdo->prepare("SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tasks' AND COLUMN_NAME = 'status'"); $q->execute();
         $len = $q->fetchColumn();
         if ($len !== false && (int) $len < 12) $pdo->exec("ALTER TABLE support_tasks MODIFY COLUMN status VARCHAR(12) NOT NULL DEFAULT 'Queued'");
@@ -245,6 +258,252 @@ SQL;
                 'title' => $p . ', tier ' . $t];
     }
 
+    // ---- #2525 (support queue release 1): who can see a ticket (the CTO's Tier IV 22279, 22285, 22313; design #2487 v5, approved 22429) ----
+    /** The channels that are a member's own: a ticket from one is about a member, so it is restricted from its first save. */
+    public const MEMBER_CHANNELS = ['Customer', 'Business'];
+    /** The channels a staff login or the Founder writes from: a requester account there is staff, not a member. */
+    private const STAFF_CHANNELS = ['Founder', 'Staff', 'Agent', 'System', 'Audit'];
+    /** The categories that are about a member's own account or money: restricted by category, whoever sent them (the privacy guard, 22519 (8)). */
+    public const PRIVATE_CATEGORIES = ['Account', 'Billing'];
+    public const PRIVATE_LINE = 'This ticket is private to the people working on it. Ask the Project Manager if you need it.';
+    public const MAKER_LINE = 'You can see what you sent. The rest of this ticket is private to the people working on it.';
+    /** Test seam: the signed-in login as viewer() gives it; null reads Access. */
+    public static ?array $viewerTest = null;
+
+    /**
+     * What code sets a new ticket's visibility to, from its intake (22279 (1): never typed): 'restricted' when it involves a member (a member's channel,
+     * a member's requester account, or it names a member: about_uid, about_member), else 'staff'.
+     */
+    public static function visibilityFor(array $in): string
+    {
+        $ch = (string) ($in['channel'] ?? '');
+        if (in_array($ch, self::MEMBER_CHANNELS, true) || (int) ($in['about_uid'] ?? 0) > 0 || !empty($in['about_member']) || !empty($in['sensitive']) || in_array((string) ($in['category'] ?? ''), self::PRIVATE_CATEGORIES, true)) return 'restricted';   // sensitive: the intake door's privacy check found something (0184 submission step 2, move 22451)
+        if ((int) ($in['sender_uid'] ?? 0) > 0 && !in_array($ch, self::STAFF_CHANNELS, true)) return 'restricted';
+        return 'staff';
+    }
+
+    /** Is the stored setting there (fix a)? A member's ticket is refused until it is, so nothing about a member is ever saved without it. */
+    public static function visibilityReady(PDO $pdo): bool
+    {
+        try {
+            $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME IN ('visibility', 'visibility_also', 'about_uid', 'made_by_uid')");
+            $q->execute(); return (int) $q->fetchColumn() === 4;
+        } catch (Throwable $x) { return false; }
+    }
+
+    /** The signed-in login, as the visibility rules read it: ['uid', 'founder', 'pm', 'names' (role, title and name, lower case), 'dept', 'level']. No staff login: nobody. */
+    public static function viewer(): array
+    {
+        if (self::$viewerTest !== null) return self::$viewerTest + ['uid' => 0, 'founder' => false, 'pm' => false, 'names' => [], 'dept' => '', 'level' => ''];
+        $v = ['uid' => 0, 'founder' => false, 'pm' => false, 'names' => [], 'dept' => '', 'level' => ''];
+        if (!class_exists('Access') || !method_exists('Access', 'staff')) return $v;
+        try { $s = Access::staff(); } catch (Throwable $x) { return $v; }
+        if ($s === null || ($s['status'] ?? '') !== 'active') return $v;   // no staff login (or an ended one) reads nothing restricted: it fails closed
+        $v['uid'] = (int) ($s['user_id'] ?? 0);
+        $v['founder'] = Access::isFounder();   // Jason's own login; never the test Founder (Workspaces reads it as an Executive)
+        $v['pm'] = (bool) preg_match('/project[ _-]?manager/i', (string) ($s['role'] ?? '') . ' ' . (string) ($s['title'] ?? ''));   // the same reading as SupportRun::tierWhy
+        foreach (['role', 'title', 'name'] as $k) { $n = self::who1((string) ($s[$k] ?? '')); if ($n !== '') $v['names'][] = $n; }
+        $v['names'] = array_values(array_unique($v['names']));
+        if (method_exists('Access', 'who')) [$v['level'], $v['dept']] = Access::who();   // a stand-in Access without who() reads no department (fails closed)
+        return $v;
+    }
+
+    /** A role or name, compared: lower case, one space, no leading "the". */
+    private static function who1(string $s): string { return (string) preg_replace('/^the /', '', mb_strtolower(self::one($s))); }
+
+    /** The access rule naming who reads a restricted ticket of this category in full (22279 (2)), and its default: Permissions keeps any change. */
+    // Account → Service (the CTO, by message 2026-12-25). Billing → Finance is approved with the CFO's conditions (card data masked before it is stored,
+    // every full read logged for the CFO and the Founder): it waits for release 1b, which builds them; until then Billing has no department reader.
+    public const READ_DEFAULTS = ['Account' => ['min' => 'staff', 'depts' => ['svc']]];
+    public static function readRule(string $category): array
+    {
+        $def = self::READ_DEFAULTS[$category] ?? ['min' => 'founder', 'depts' => []];   // no department named: only the working roles, the PM and the Founder
+        return class_exists('Access') && method_exists('Access', 'rule') ? Access::rule('support.read.' . $category, $def) : $def;
+    }
+
+    /** The Permissions rows (22279 (2): a later change is a cited Permissions change, never a code edit by itself). */
+    public static function permRows(): array
+    {
+        $o = [];
+        foreach (self::CATEGORIES as $c) $o[] = ['support.read.' . $c, 'Read a private support ticket of category ' . $c . ' in full (its department only: an Executive outside it isn\'t let past; the people working on it, the Project Manager and the Founder always read it)', self::READ_DEFAULTS[$c] ?? ['min' => 'founder', 'depts' => []], 'dashboard'];
+        $o[] = ['support.visibility', 'Let more people see a private support ticket (the Project Manager or the Founder only, whatever this says)', ['min' => 'staff', 'depts' => []], 'dashboard'];
+        return $o;
+    }
+
+    /** Does this login read the restricted ticket in full? $tasks: its tasks' agents (read when null). */
+    private static function readsInFull(PDO $pdo, array $t, array $v, ?array $agents = null): bool
+    {
+        if (!empty($v['founder']) || !empty($v['pm'])) return true;
+        $names = (array) ($v['names'] ?? []);
+        if ($names && in_array(self::who1((string) ($t['assigned'] ?? '')), $names, true)) return true;   // its owner
+        if ($agents === null) {
+            $q = $pdo->prepare("SELECT agent FROM support_tasks WHERE ticket_id = ? AND status <> 'Withdrawn'"); $q->execute([(int) $t['id']]);
+            $agents = $q->fetchAll(PDO::FETCH_COLUMN);
+        }
+        foreach ($agents as $a) if ($names && in_array(self::who1((string) $a), $names, true)) return true;   // a role holding one of its tasks
+        $dept = (string) ($v['dept'] ?? '');
+        if ($dept === '') return false;
+        if (in_array($dept, array_filter(explode(',', (string) ($t['visibility_also'] ?? ''))), true)) return true;   // widened to this department
+        // the role named for its category (matched strictly: an Executive outside that department is not let past, as Access::can() would)
+        $r = self::readRule((string) ($t['category'] ?? ''));
+        $rank = class_exists('Access') ? (Access::RANK[(string) ($v['level'] ?? '')] ?? 0) : 0;
+        return $r['depts'] && in_array($dept, (array) $r['depts'], true) && $rank >= (class_exists('Access') ? (Access::RANK[(string) ($r['min'] ?? 'staff')] ?? 2) : 2);
+    }
+
+    /** What this login sees of the ticket: 'full', 'maker' (what they sent: 22313) or 'outside' (its number, status, owner and the sentence). */
+    public static function access(PDO $pdo, array $t, ?array $viewer = null): string
+    {
+        if ((string) ($t['visibility'] ?? 'restricted') === 'staff') return 'full';   // a row without the setting fails closed
+        $v = $viewer ?? self::viewer();
+        if (self::readsInFull($pdo, $t, $v)) return 'full';
+        if ((int) ($t['made_by_uid'] ?? 0) > 0 && (int) $t['made_by_uid'] === (int) ($v['uid'] ?? 0)) return 'maker';
+        return 'outside';
+    }
+
+    /** The restricted tickets this login reads in full. */
+    public static function readableIds(PDO $pdo, ?array $viewer = null): array
+    {
+        self::ensure($pdo);
+        $v = $viewer ?? self::viewer(); $ids = [];
+        $rows = $pdo->query("SELECT id, assigned, category, visibility, visibility_also FROM support_tickets WHERE visibility <> 'staff'")->fetchAll(PDO::FETCH_ASSOC);
+        if (!$rows) return [];
+        if (!empty($v['founder']) || !empty($v['pm'])) return array_map(fn ($r) => (int) $r['id'], $rows);
+        $ag = [];
+        foreach ($pdo->query("SELECT k.ticket_id, k.agent FROM support_tasks k JOIN support_tickets t ON t.id = k.ticket_id WHERE t.visibility <> 'staff' AND k.status <> 'Withdrawn'")->fetchAll(PDO::FETCH_ASSOC) as $k) $ag[(int) $k['ticket_id']][] = $k['agent'];
+        foreach ($rows as $r) if (self::readsInFull($pdo, $r, $v, $ag[(int) $r['id']] ?? [])) $ids[] = (int) $r['id'];
+        return $ids;
+    }
+
+    /** SQL, true for a row this login can't read in full ($alias: 't.' or ''). Ids are integers from readableIds. */
+    public static function hiddenSql(PDO $pdo, ?array $viewer = null, string $alias = ''): string
+    {
+        $a = preg_match('/^[a-z_]+\.$/', $alias) ? $alias : '';
+        $ids = array_map('intval', self::readableIds($pdo, $viewer));
+        return '(' . $a . "visibility <> 'staff'" . ($ids ? ' AND ' . $a . 'id NOT IN (' . implode(',', $ids) . ')' : '') . ')';
+    }
+
+    /** The ticket as staff outside it see it: its number, status and owner; every other field blank. */
+    public static function masked(array $t): array
+    {
+        $m = [];
+        foreach ($t as $k => $x) $m[$k] = is_int($x) ? 0 : (is_array($x) ? [] : ($x === null ? null : ''));
+        foreach (['id', 'ticket_no', 'status', 'assigned', 'merged_into', 'visibility'] as $k) if (array_key_exists($k, $t)) $m[$k] = $t[$k];
+        $m['priority'] = 4; $m['tier'] = 1; $m['last'] = null; $m['private'] = 1;
+        return $m;
+    }
+
+    /** A Control-log or other log line for the ticket: 'Support ticket <no> <words>'; $more (a subject, a value) only when the ticket is open to staff (fix b). */
+    public static function logName(array $t, string $words, string $more = ''): string
+    {
+        return 'Support ticket ' . (string) ($t['ticket_no'] ?? '#' . (int) ($t['id'] ?? 0)) . ($words !== '' ? ' ' . $words : '') . ($more !== '' && (string) ($t['visibility'] ?? 'restricted') === 'staff' ? $more : '');
+    }
+
+    /**
+     * Words that leave the ticket for the Control board, an alarm, a No-go line or a system ticket (22519 (7), the logName rule): $words when the ticket is
+     * open to staff; for a restricted one, its number and $plain only (what kind of stop, never the ticket's words or a message quoting them).
+     */
+    public static function outWords(?array $t, string $words, string $plain): string
+    {
+        if (!$t || (string) ($t['visibility'] ?? 'restricted') === 'staff') return $words;
+        return 'Support ticket ' . (string) ($t['ticket_no'] ?? '#' . (int) ($t['id'] ?? 0)) . ': ' . $plain . ' (the details are on the ticket, which is private)';
+    }
+
+    /** Who can see it, in one line for Details: "all staff", "the people working on it", "the people working on it, and Billing". */
+    public static function seeLine(array $t): string
+    {
+        if ((string) ($t['visibility'] ?? 'restricted') === 'staff') return 'all staff';
+        $names = class_exists('Access') ? Access::DEPT_NAMES : [];
+        $also = array_map(fn ($d) => $names[$d] ?? $d, array_values(array_filter(explode(',', (string) ($t['visibility_also'] ?? '')))));
+        return 'the people working on it' . ($also ? ', and ' . implode(' and ', $also) : '');
+    }
+
+    /** Code's own narrowing (22279 (1)): a ticket that now involves a member becomes restricted, with its thread line and Undo-able only by the PM or the Founder (a widening). */
+    public static function narrowByCode(PDO $pdo, array $t, string $tz = ''): bool
+    {
+        if ((string) ($t['visibility'] ?? 'restricted') !== 'staff' || self::visibilityFor($t) !== 'restricted') return false;
+        $pdo->prepare("UPDATE support_tickets SET visibility = 'restricted', visibility_also = '' WHERE id = ? AND visibility = 'staff'")->execute([(int) $t['id']]);
+        $u = ['type' => 'set_field', 'field' => 'visibility', 'old' => 'staff', 'new' => 'restricted'];
+        $pdo->prepare('INSERT INTO support_thread (ticket_id, at, tz, kind, agent, body, undo_data) VALUES (?, ?, ?, \'action\', \'the system\', ?, ?)')
+            ->execute([(int) $t['id'], self::now(), self::tz($tz), 'Who can see it: "all staff" to "the people working on it". Reason: it now involves a member (set by code).', json_encode($u)]);
+        self::publishPrivate($pdo);
+        return true;
+    }
+
+    /**
+     * A merge carries restricted into the kept ticket (22519 (2)): kept open to staff and the merged one restricted, the kept one becomes restricted with the
+     * merged one's departments; both restricted, it keeps only the departments both name. Only ever narrows; a thread line with Undo (a widening: PM or Founder).
+     */
+    private static function carryRestricted(PDO $pdo, array $o, array $n, string $tz = ''): void
+    {
+        if ((string) ($o['visibility'] ?? 'restricted') === 'staff') return;
+        $ov = array_filter(explode(',', (string) ($o['visibility_also'] ?? '')));
+        $nv = (string) ($n['visibility'] ?? 'restricted');
+        $also = $nv === 'staff' ? $ov : array_values(array_intersect(array_filter(explode(',', (string) ($n['visibility_also'] ?? ''))), $ov));
+        sort($also); $also = implode(',', $also);
+        $old = $nv === 'staff' ? 'staff' : 'restricted' . ((string) ($n['visibility_also'] ?? '') !== '' ? '+' . $n['visibility_also'] : '');
+        $newv = 'restricted' . ($also !== '' ? '+' . $also : '');
+        if ($old === $newv) return;
+        $pdo->prepare("UPDATE support_tickets SET visibility = 'restricted', visibility_also = ? WHERE id = ?")->execute([$also, (int) $n['id']]);
+        $u = ['type' => 'set_field', 'field' => 'visibility', 'old' => $old, 'new' => $newv];
+        $pdo->prepare('INSERT INTO support_thread (ticket_id, at, tz, kind, agent, body, undo_data) VALUES (?, ?, ?, \'action\', \'the system\', ?, ?)')
+            ->execute([(int) $n['id'], self::now(), self::tz($tz), 'Who can see it: narrowed, because a private ticket was merged into it (set by code).', json_encode($u)]);
+        if (!$pdo->inTransaction()) self::publishPrivate($pdo);   // inside merge's transaction: merge publishes after its commit
+    }
+
+    /** Test seam: what publishPrivate would write (the test reads it; no GitHub call). */
+    public static ?string $privateTest = null;
+
+    /**
+     * The list of private tickets in the public repo (22519 (6)): releases/support-private.json, their ids and session keys only, so support_move.py
+     * refuses a session's words on one before they are committed. Written when the set changes (DocsRepo skips an unchanged file). Never throws.
+     */
+    public static function publishPrivate(PDO $pdo): void
+    {
+        try {
+            $ids = []; $keys = [];
+            foreach ($pdo->query("SELECT id, intake_key FROM support_tickets WHERE visibility <> 'staff' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                $ids[] = (int) $r['id'];
+                if (preg_match('/^session:([A-Za-z0-9._\-]{1,80})$/', (string) ($r['intake_key'] ?? ''), $m)) $keys[] = $m[1];
+            }
+            $text = json_encode(['note' => 'Private support tickets (#2525): support_move.py takes their number, kind and outcome only; their words stay on the site.', 'tickets' => $ids, 'keys' => $keys], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
+            if (self::$privateTest !== null || (PHP_SAPI === 'cli' && getenv('TV_TEST'))) { self::$privateTest = $text; return; }
+            if (!is_file(__DIR__ . '/DocsRepo.php')) return;
+            require_once __DIR__ . '/DocsRepo.php';
+            if (!method_exists('DocsRepo', 'saveSupportPrivate')) return;
+            $r = DocsRepo::saveSupportPrivate($text, 'Support queue: the private tickets\' numbers (' . count($ids) . ')');
+            if (empty($r['ok'])) self::stopped($pdo, 'The private tickets\' list was not written to the repository: ' . mb_substr((string) ($r['error'] ?? ''), 0, 160), 'it is written again on the next change or support move');
+        } catch (Throwable $x) { self::stopped($pdo, 'The private tickets\' list was not written: ' . mb_substr($x->getMessage(), 0, 160), 'it is written again on the next change or support move'); }
+    }
+
+    /** Staff outside a restricted ticket ask the Project Manager for it: one line on its thread and the Control log, its number only (no words of theirs). */
+    public static function askToSee(PDO $pdo, array $t, string $who, string $tz = ''): string
+    {
+        self::line($pdo, (int) $t['id'], 'action', $who, 'Asked the Project Manager to see this ticket.', '', '', $tz);
+        ControlLog::add($pdo, 'control', '', self::logName($t, '· ' . mb_substr($who, 0, 80) . ' asked the Project Manager to see it'), $who, '', $tz);
+        return 'Sent to the Project Manager.';
+    }
+
+    /**
+     * A visibility value, its order (0 restricted … 2 staff) and the departments it adds: 'staff', 'restricted' or 'restricted+fin,svc'. Narrowing is
+     * any change that takes nobody new in; widening any that does (22285).
+     */
+    public static function parseVisibility(string $v): ?array
+    {
+        $v = trim($v);
+        if ($v === 'staff') return ['staff', ''];
+        if (!preg_match('/^restricted(?:\+([a-z]{2,4}(?:,[a-z]{2,4})*))?$/', $v, $m)) return null;
+        $d = array_values(array_unique(array_filter(explode(',', $m[1] ?? ''))));
+        $known = class_exists('Access') ? array_keys(Access::DEPT_NAMES) : $d;
+        foreach ($d as $x) if (!in_array($x, $known, true)) return null;
+        sort($d); return ['restricted', implode(',', $d)];
+    }
+    public static function widens(array $from, array $to): bool
+    {
+        if ($to[0] === 'staff') return $from[0] !== 'staff';
+        if ($from[0] === 'staff') return false;
+        return (bool) array_diff(array_filter(explode(',', $to[1])), array_filter(explode(',', $from[1])));
+    }
+
     /** The next number for the UTC day: TRV-YYYYMMDD-NNNNN. Call inside a transaction: the sequence row stays locked until it commits. */
     private static function nextNo(PDO $pdo, string $day): string
     {
@@ -268,22 +527,26 @@ SQL;
         $request = trim((string) ($in['request'] ?? '')); if ($request === '') throw new RuntimeException('Say what happened: the request as received.');
         $pri = (int) ($in['priority'] ?? 4); if (!isset(self::PRIORITIES[$pri])) throw new RuntimeException('Priority is 1 (Critical) to 4 (Routine).');
         $tier = (int) ($in['tier'] ?? 1); if (!isset(self::TIERS[$tier])) throw new RuntimeException('Tier is I to V.');
+        $vis = self::visibilityFor($in);   // #2525: code sets it, never the caller (22279 (1))
+        if ($vis === 'restricted' && !self::visibilityReady($pdo)) throw new RuntimeException('A ticket about a member can\'t be saved until its privacy setting exists. Nothing was saved; tell the Project Manager.');
         $t = time(); $day = gmdate('Ymd', $t);
         $due = gmdate('Y-m-d 23:59:59', $t + self::DUE_DAYS[$pri] * 86400);
         $pdo->beginTransaction();
         try {
             $no = self::nextNo($pdo, $day);
-            $pdo->prepare('INSERT INTO support_tickets (ticket_no, at, tz, channel, category, area, subject, request, sent_by, sender_uid, priority, tier, status, status_at, due_at, legacy_task_id)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, \'Incoming\', ?, ?, ?)')
+            $pdo->prepare('INSERT INTO support_tickets (ticket_no, at, tz, channel, category, area, subject, request, sent_by, sender_uid, priority, tier, status, status_at, due_at, legacy_task_id, visibility, about_uid, made_by_uid)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, \'Incoming\', ?, ?, ?, ?, ?, ?)')
                 ->execute([$no, self::now(), self::tz($tz), $channel, $cat, $area, $subject, $request, mb_substr(self::one((string) ($in['sent_by'] ?? '')), 0, 120),
-                    isset($in['sender_uid']) ? (int) $in['sender_uid'] : null, $pri, $tier, self::now(), $due, isset($in['legacy_task_id']) && (int) $in['legacy_task_id'] > 0 ? (int) $in['legacy_task_id'] : null]);
+                    isset($in['sender_uid']) ? (int) $in['sender_uid'] : null, $pri, $tier, self::now(), $due, isset($in['legacy_task_id']) && (int) $in['legacy_task_id'] > 0 ? (int) $in['legacy_task_id'] : null,
+                    $vis, (int) ($in['about_uid'] ?? 0) > 0 ? (int) $in['about_uid'] : null, (int) ($in['made_by_uid'] ?? 0) > 0 ? (int) $in['made_by_uid'] : null]);
             $id = (int) $pdo->lastInsertId();
             // a ticket that comes through SupportIntake keeps its source's own record as the first thread line (r5a)
             if (is_array($in['first'] ?? null) && trim((string) ($in['first']['body'] ?? '')) !== '') self::line($pdo, $id, mb_substr((string) ($in['first']['kind'] ?? 'import'), 0, 10), $who, (string) $in['first']['body'], '', '', $tz, null, '', (string) ($in['first']['evidence'] ?? ''));
             self::line($pdo, $id, 'status', $who, 'Received: ' . $channel . ', ' . $cat . ', ' . $area . ', ' . self::badge($pri, $tier)['label'], '', 'Incoming', $tz);
             $pdo->commit();
         } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
-        ControlLog::add($pdo, 'control', '', 'Support ticket ' . $no . ' received: ' . $subject, $who, '', $tz);
+        ControlLog::add($pdo, 'control', '', self::logName(['ticket_no' => $no, 'visibility' => $vis], 'received', ': ' . $subject), $who, '', $tz);   // #2525 fix b: a restricted ticket by its number only
+        if ($vis !== 'staff') self::publishPrivate($pdo);   // 22519 (6): support_move.py knows it is private before any session writes to it
         return $id;
     }
 
@@ -299,9 +562,9 @@ SQL;
      * #2426: the next ticket in the queue's order: the list's own default sort (0184 §1: Critical first, then highest tier; then due date, then oldest,
      * 0183 §3), the first that is open and not Pending (nothing on a Pending ticket can run; the CTO, move 21699). Null when there is none.
      */
-    public static function nextInOrder(PDO $pdo): ?array
+    public static function nextInOrder(PDO $pdo, array $skip = []): ?array   // #2532: $skip, the current work's list (SupportRun::advance)
     {
-        $r = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND status NOT IN ('Resolved', 'Closed', 'Pending') ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+        $r = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND status NOT IN ('Resolved', 'Closed', 'Pending')" . ($skip ? ' AND id NOT IN (' . implode(',', array_map('intval', $skip)) . ')' : '') . " ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 1')->fetch(PDO::FETCH_ASSOC);
         return $r ?: null;
     }
 
@@ -341,12 +604,14 @@ SQL;
         $w = ['merged_into IS NULL']; $a = [];
         $st = (string) ($f['status'] ?? 'open');
         if ($st === 'open') $w[] = "status NOT IN ('Resolved', 'Closed')"; elseif (in_array($st, self::STATUSES, true)) { $w[] = 'status = ?'; $a[] = $st; }   // done means Resolved (Jason, 2026-12-24, #2263 move 20669): a Resolved ticket counts as done, not open
-        if (in_array((string) ($f['category'] ?? ''), self::CATEGORIES, true)) { $w[] = 'category = ?'; $a[] = (string) $f['category']; }
-        if (isset(self::PRIORITIES[(int) ($f['priority'] ?? 0)])) { $w[] = 'priority = ?'; $a[] = (int) $f['priority']; }
-        foreach (['ticket' => 'ticket_no', 'subject' => 'subject', 'assigned' => 'assigned'] as $k => $col) { $v = trim((string) ($f[$k] ?? '')); if ($v !== '') { $w[] = "$col LIKE ?"; $a[] = '%' . addcslashes(mb_substr($v, 0, 80), '%_\\') . '%'; } }   // contains
-        foreach (['date' => 'at', 'due' => 'due_at'] as $k => $col) { $v = trim((string) ($f[$k] ?? '')); if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $v)) { $w[] = "DATE($col) = ?"; $a[] = $v; } }   // on that day
+        // #2525 fix d: for staff outside a restricted ticket, search, filters and sorting use only its number, status and owner; hidden words never match
+        $hid = self::hiddenSql($pdo, is_array($f['viewer'] ?? null) ? $f['viewer'] : null); $vis = "NOT $hid";
+        if (in_array((string) ($f['category'] ?? ''), self::CATEGORIES, true)) { $w[] = "category = ? AND $vis"; $a[] = (string) $f['category']; }
+        if (isset(self::PRIORITIES[(int) ($f['priority'] ?? 0)])) { $w[] = "priority = ? AND $vis"; $a[] = (int) $f['priority']; }
+        foreach (['ticket' => 'ticket_no', 'subject' => 'subject', 'assigned' => 'assigned'] as $k => $col) { $v = trim((string) ($f[$k] ?? '')); if ($v !== '') { $w[] = "$col LIKE ?" . ($col === 'subject' ? " AND $vis" : ''); $a[] = '%' . addcslashes(mb_substr($v, 0, 80), '%_\\') . '%'; } }   // contains
+        foreach (['date' => 'at', 'due' => 'due_at'] as $k => $col) { $v = trim((string) ($f[$k] ?? '')); if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $v)) { $w[] = "DATE($col) = ? AND $vis"; $a[] = $v; } }   // on that day
         $key = isset(self::SORTS[(string) ($f['sort'] ?? '')]) ? (string) $f['sort'] : 'badge'; $dir = ($f['dir'] ?? 'asc') === 'desc' ? 'DESC' : 'ASC';
-        $order = self::orderBy($key, $dir);
+        $order = $hid . ', ' . self::orderBy($key, $dir);   // #2525 (22386): a private row sits last, whichever way a column sorts
         $where = implode(' AND ', $w);
         $c = $pdo->prepare("SELECT COUNT(*) FROM support_tickets WHERE $where"); $c->execute($a); $total = (int) $c->fetchColumn();
         $all = (int) $pdo->query('SELECT COUNT(*) FROM support_tickets WHERE merged_into IS NULL')->fetchColumn();
@@ -358,8 +623,10 @@ SQL;
             $last = []; foreach ($t->fetchAll(PDO::FETCH_ASSOC) as $l) $last[(int) $l['ticket_id']] = $l;
             foreach ($rows as &$r) $r['last'] = $last[(int) $r['id']] ?? null;
             unset($r);
+            $open = array_flip(array_map('intval', self::readableIds($pdo, is_array($f['viewer'] ?? null) ? $f['viewer'] : null)));
+            foreach ($rows as &$r) { if ((string) ($r['visibility'] ?? 'restricted') !== 'staff' && !isset($open[(int) $r['id']])) $r = self::masked($r); else $r['private'] = 0; } unset($r);   // #2525: the number stands in for the title
         }
-        return ['rows' => $rows, 'total' => $total, 'all' => $all];
+        return ['rows' => $rows, 'total' => $total, 'all' => $all, 'private' => count(array_filter($rows, fn ($r) => !empty($r['private'])))];
     }
 
     /**
@@ -404,10 +671,11 @@ SQL;
                 $pdo->prepare('UPDATE support_tickets SET ' . implode(', ', $cols) . ' WHERE id = ?')->execute($args);
                 $why = self::one((string) ($in['reason'] ?? ''));
                 self::line($pdo, $id, 'action', $who, implode('; ', $say) . ($why !== '' ? ': ' . $why : ''), '', '', $tz);
+                if (isset($set['category'])) self::narrowByCode($pdo, $set + $r, $tz);   // #2525: recomputed on a change of category (22279 (1)); only narrows
             }
             $pdo->commit();
         } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
-        if ($say) ControlLog::add($pdo, 'control', '', 'Support ticket ' . $r['ticket_no'] . ': ' . implode('; ', $say), $who, '', $tz);
+        if ($say) ControlLog::add($pdo, 'control', '', self::logName($r, (string) ($r['visibility'] ?? 'restricted') === 'staff' ? '' : 'fields changed', ': ' . implode('; ', $say)), $who, '', $tz);   // #2525 fix b
         return implode('; ', $say);
     }
 
@@ -430,6 +698,42 @@ SQL;
     {
         $st = $pdo->prepare('SELECT * FROM support_thread WHERE ticket_id = ? ORDER BY id'); $st->execute([$id]);
         return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * #2529 (move 22186 (1); the ADR gate's condition 5, move 22483): Jason's Review and Decide marks, for his view only. Stored apart from support_thread:
+     * login, ticket, the line that asked, the step and the time; never words. No thread line, ruling, packet, count, clock, derive or Verify reads them, and
+     * they approve nothing. Taken only from his own login (SupportRun::founderRefusal()). Safe twice (CREATE TABLE IF NOT EXISTS; live keeps no migrations).
+     */
+    public const BRIEF_STEPS = ['review', 'decide'];
+    private const BRIEF_MARKS_DDL = 'CREATE TABLE IF NOT EXISTS support_brief_marks (
+  login_id INT UNSIGNED NOT NULL,
+  ticket_id INT UNSIGNED NOT NULL,
+  question_line INT UNSIGNED NOT NULL,
+  step VARCHAR(10) NOT NULL,
+  at DATETIME NOT NULL,
+  PRIMARY KEY (login_id, ticket_id, question_line, step)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+    /** Mark a step done for the signed-in Founder. Throws with the reason it wasn't marked. */
+    public static function markBrief(PDO $pdo, int $id, int $line, string $step, int $login): void
+    {
+        require_once __DIR__ . '/SupportRun.php';
+        if (($no = SupportRun::founderRefusal($id)) !== '') throw new RuntimeException($no);
+        if (!in_array($step, self::BRIEF_STEPS, true)) throw new RuntimeException('That step isn\'t one of Review or Decide.');
+        $t = self::ticket($pdo, $id); if (!$t) throw new RuntimeException('No ticket #' . $id . '.');
+        if (!array_filter(SupportRun::founderAsks($pdo, $t), fn ($x) => (int) $x['line'] === $line)) throw new RuntimeException('That question isn\'t waiting for your answer on this ticket. Reload the page.');
+        $pdo->exec(self::BRIEF_MARKS_DDL);
+        $pdo->prepare('INSERT INTO support_brief_marks (login_id, ticket_id, question_line, step, at) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE at = at')->execute([$login, $id, $line, $step, self::now()]);
+    }
+
+    /** The steps this login has marked on this ticket: [question line => [step => at (UTC)]]. */
+    public static function briefMarks(PDO $pdo, int $id, int $login): array
+    {
+        $pdo->exec(self::BRIEF_MARKS_DDL);
+        $q = $pdo->prepare('SELECT question_line, step, at FROM support_brief_marks WHERE login_id = ? AND ticket_id = ? ORDER BY at'); $q->execute([$login, $id]); $o = [];
+        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) $o[(int) $r['question_line']][(string) $r['step']] = (string) $r['at'];
+        return $o;
     }
 
     public static function addTask(PDO $pdo, int $id, string $task, string $action, string $agent, string $who, string $tz = ''): int
@@ -590,12 +894,16 @@ SQL;
             $o['why'] = $words[$l['kind']][$mine ? 0 : 1]; $o['merged'] = false; $linked[$oid] = $o;
         }
         $out = [];
+        $v = self::viewer(); $see = fn (array $o): array => self::access($pdo, $o, $v) === 'full' ? $o + ['private' => 0] : ['why' => $o['why'] ?? '', 'merged' => $o['merged'] ?? false] + self::masked($o);   // #2525 fix d: the number stands in for the title
+        $linked = array_map($see, $linked);
         if ($linked) $out['Linked'] = array_values($linked);
         foreach (['Same Area' => 'area', 'Same Category' => 'category'] as $name => $col) {
             $skip = array_merge([$id], array_keys($linked));
             $q = $pdo->prepare("SELECT * FROM support_tickets WHERE $col = ? AND status <> 'Closed' AND merged_into IS NULL AND id NOT IN (" . implode(',', array_map('intval', $skip)) . ') ORDER BY priority, tier DESC, id LIMIT 50');
             $q->execute([(string) $t[$col]]); $rows = $q->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($rows as &$r) { $r['why'] = ''; $r['merged'] = false; } unset($r);
+            if (self::access($pdo, $t, $v) !== 'full') $rows = [];   // the same area or category of a ticket you can't read says nothing
+            $rows = array_values(array_filter($rows, fn ($r) => self::access($pdo, $r, $v) === 'full'));   // hidden fields never match
+            foreach ($rows as &$r) { $r['why'] = ''; $r['merged'] = false; $r['private'] = 0; } unset($r);
             if ($rows) $out[$name] = $rows;
         }
         return $out;
@@ -624,11 +932,13 @@ SQL;
             $c = $pdo->prepare('SELECT COUNT(*) FROM support_tickets WHERE merged_into = ?'); $c->execute([$old]);
             if ((int) $c->fetchColumn() > 0) throw new RuntimeException('Ticket ' . $o['ticket_no'] . ' has tickets merged into it: undo those first, or merge them into ' . $n['ticket_no'] . '.');
             $pdo->prepare('UPDATE support_tickets SET merged_into = ?, merged_at = ? WHERE id = ?')->execute([$new, self::now(), $old]);
+            self::carryRestricted($pdo, $o, $n, $tz);   // #2525 (privacy guard 22519 (2)): a restricted ticket merged in makes the kept one restricted too
             $why = self::one($why);
             self::line($pdo, $old, 'action', $who, 'Merged into ' . $n['ticket_no'] . ($why !== '' ? ': ' . $why : ''), '', '', $tz);
-            self::line($pdo, $new, 'action', $who, $o['ticket_no'] . ' merged into this ticket (' . $o['subject'] . ')' . ($why !== '' ? ': ' . $why : ''), '', '', $tz);
+            self::line($pdo, $new, 'action', $who, $o['ticket_no'] . ' merged into this ticket' . ((string) ($o['visibility'] ?? 'restricted') === 'staff' ? ' (' . $o['subject'] . ')' : '') . ($why !== '' ? ': ' . $why : ''), '', '', $tz);
             $pdo->commit();
         } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
+        if ((string) ($o['visibility'] ?? 'restricted') !== 'staff') self::publishPrivate($pdo);
         ControlLog::add($pdo, 'control', '', 'Support ticket ' . $o['ticket_no'] . ' merged into ' . $n['ticket_no'], $who, '', $tz);
         require_once __DIR__ . '/FounderMail.php'; FounderMail::supportSync($pdo, $old, $tz, false);   // #2456: nobody has to tell Jason about its question any more
         self::passTurn($pdo);   // #2426: a merged ticket's turn is over
@@ -765,7 +1075,7 @@ SQL;
         $t = self::ticket($pdo, $id); if (!$t) return [];
         $w = function (string $x): array { $a = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($x), -1, PREG_SPLIT_NO_EMPTY) ?: []; return array_values(array_unique(array_filter($a, fn ($z) => mb_strlen($z) > 2))); };
         $mine = $w((string) $t['subject']); $out = [];
-        $q = $pdo->prepare("SELECT * FROM support_tickets WHERE id <> ? AND area = ? AND status <> 'Closed' AND merged_into IS NULL ORDER BY id LIMIT 200"); $q->execute([$id, (string) $t['area']]);
+        $q = $pdo->prepare("SELECT * FROM support_tickets WHERE id <> ? AND area = ? AND status <> 'Closed' AND merged_into IS NULL" . ((string) ($t['visibility'] ?? 'restricted') === 'staff' ? " AND visibility = 'staff'" : '') . ' ORDER BY id LIMIT 200'); $q->execute([$id, (string) $t['area']]);   // #2525: a restricted ticket's words never match a ticket open to staff
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $o) {
             $theirs = $w((string) $o['subject']); if (!$mine || !$theirs) continue;
             $share = count(array_intersect($mine, $theirs)) / max(1, min(count($mine), count($theirs)));
@@ -811,7 +1121,7 @@ SQL;
         if ($dups) {
             $dupLine = 'Diagnostic run ' . $run . ': duplicate check (No-go: possible duplicate of ' . implode(', ', array_map(fn ($d) => $d['ticket_no'], array_slice($dups, 0, 5))) . '): merge it from Related tickets, or close this one as a duplicate with that citation.';
         } else $dupLine = 'Diagnostic run ' . $run . ': duplicate check (Go): no other open ticket in ' . $t['area'] . ' has the same cause.';
-        $dupEv = ['checked' => 'open tickets in the same area, by subject', 'area' => (string) $t['area'], 'found' => array_map(fn ($d) => ['ticket' => $d['ticket_no'], 'subject' => $d['subject'], 'status' => $d['status']], array_slice($dups, 0, 5))];
+        $dupEv = ['checked' => 'open tickets in the same area, by subject', 'area' => (string) $t['area'], 'found' => array_map(fn ($d) => ['ticket' => $d['ticket_no'], 'status' => $d['status']] + ((string) ($d['visibility'] ?? 'restricted') === 'staff' ? ['subject' => $d['subject']] : []), array_slice($dups, 0, 5))];   // #2525
         $pdo->beginTransaction();
         try {
             self::line($pdo, $id, 'action', $who, $adrLine, '', '', $tz, null, '', (string) json_encode($adrEv, JSON_UNESCAPED_UNICODE));
@@ -1459,6 +1769,7 @@ SQL;
     /** #2377: the Control board's alarm for a ticket whose Verify by code stopped (where the board is); $what '' clears it (a Verify started since). Never throws. */
     private static function roundAlarm(PDO $pdo, array $t, string $what): void
     {
+        if ($what !== '') $what = self::outWords($t, $what, 'Verify by code stopped');   // 22519 (7): the alarm carries a private ticket's number only
         try {
             if (is_file(__DIR__ . '/ControlAlarms.php')) {
                 require_once __DIR__ . '/ControlAlarms.php';
@@ -2319,6 +2630,14 @@ SQL;
             $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status IN ('Queued', 'Running') AND call_id LIKE 'st-%'"); $q->execute([(int) $t['id']]);
             $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
             foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) > $old) return 'a task is running';   // within its lost-call window (then SupportRun::lostCalls takes it)
+            // #2523: a support build job (call rel-st…, SupportRun::toBuildJob) is working while the Batch service has it (its ledger row out), up to the service's own 24 hours (BUILD_HOLD_MIN)
+            $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status = 'Running' AND call_id LIKE 'rel-st%'"); $q->execute([(int) $t['id']]);
+            $old = gmdate('ymdHis', time() - SupportRun::BUILD_HOLD_MIN * 60);
+            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) {
+                if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) <= $old) continue;
+                $b = SupportRun::buildBatch($pdo, (string) $c);
+                if ($b && in_array((string) $b['status'], ['sending', 'sent'], true)) return 'a build job is running';
+            }
             if (self::verifyRunning($pdo, $t)) return 'Verify by code is reading';
             if (SupportRun::paused((int) $t['id'], $pdo) !== '') {   // only a ticket with a task the pause holds (Queued, not sent, not waiting on an event): Release & QA 21271
                 $q = $pdo->prepare("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = ? AND status = 'Queued' AND call_id = '' AND next_step NOT LIKE 'waiting for %'"); $q->execute([(int) $t['id']]);
