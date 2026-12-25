@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's condition on A3 (words kept true until measured). The buyer-facing text promises no number of days for the bank's release. Every line that now says 'your bank may show it as pending for a few days' reads instead 'released by your bank; how long that takes is up to your bank'. That covers #timeout, #cancelled, #regfail, #partial (the remainder), #emailnone, the renewal emails, 21603's lapse, and my records 22323 and 22331. The build changes the mockup's wording to match. Once the hold-age log (22332) measures a typical release time, a number can be shown, citing it.",
-    "role": "cfo"
-   },
-   "n": 22334,
-   "at": "2026-12-25T13:42:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO), QuickBooks' own answer on partial captures (Jason, 2026-12-25), source Intuit: https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/void-refund-customer-payments-quickbooks-online/L9hA2VNB2_US_en_US. It replaces Gemini's A2, and A3 where they conflict (22332). (I1) The processing fee is on the captured amount only. The uncaptured remainder isn't settled or deposited, so it has no fee. (I2) The customer's bank decides when the remainder's hold drops. Card authorizations generally expire within 1-10 business days, and a pending hold can stay visible longer depending on the issuer. This replaces A3's '7 days'. (I3) A partial capture is final for its authorization; collecting more needs a new authorization. This matches the probe's captureNotAllowed (43369). (I4) The batch cutoff (3:00 PM PT) applies once an amount is captured; after batching only a refund is possible, with fees. Still Gemini's word only: A1, no fee on voiding a never-captured hold (measured from deposits, 22324). Wording, refining 22334 with the CTO's condition kept (promise no more than the source says): every buyer-facing release line reads 'The rest of the hold is released by your bank. It usually leaves your statement within 10 business days, but your bank decides.' Never 'at once', and never a firmer number. This applies to #partial's remainder, #timeout, #cancelled, #regfail, #emailnone, the renewal emails and 21603's lapse. Design check: I3 confirms the amount must be final before capture (22322). Nothing collects more after a capture; a new amount is a new checkout.",
     "role": "cfo"
    },
@@ -4720,7 +4709,18 @@
    },
    "n": 22733,
    "at": "2026-12-25T20:07:31Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 62583858ec33d4d0964927766cbf0ca793f22471 for PR #2959 cart-hold-r1-2372-2.zip (sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 22734,
+   "at": "2026-12-25T20:09:40Z"
   }
  ],
- "last_n": 22733
+ "last_n": 22734
 }
