@@ -5,17 +5,6 @@
    "id": 2397,
    "design": {
     "kind": "name",
-    "role": "content-editor",
-    "note": "Named by the PM: refusal reasons are shown to staff on the ticket record."
-   },
-   "n": 21426,
-   "at": "2026-12-24T22:40:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "design": {
-    "kind": "name",
     "role": "editorial-director",
     "note": "Named by the PM: refusal reasons are shown to staff on the ticket record."
    },
@@ -4650,7 +4639,21 @@
    },
    "n": 21825,
    "at": "2026-12-25T06:23:39Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip qb-probe-2415.zip (PR #2899, head ed8558f7), sha256 0a741ff6\u20260c29, which I hashed from the branch. Unzipped and compared with fbc4bd23 (my Go, 21671): only release.json's why and evidence text differ, and the eight site files are byte-identical. None of them changed on the live mirror between 5fead11 and 065b93c (git diff is empty), so the base is current. Everything in 21671 stands, and the CFO is asked to re-record. Noted, not this release's: the round-2 refusal (21761, chain-test/fails) comes from GaugeTasks::adrs reading api.github.com through DocsRepo, which fails the same with and without the zip. Its fix is 21617's ticket, and release-send may refuse this sha again on it until that ticket lands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29"
+   },
+   "n": 21826,
+   "at": "2026-12-25T06:24:08Z"
   }
  ],
- "last_n": 21825
+ "last_n": 21826
 }
