@@ -1,119 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Planning reviews done: ADR manager Go (21348), CTO Go (21349), Tier IV (21336, 21337) built. The Planning record went to the session manager for the structured Planning Go, with the design gate's roles to name (mockups: move 21335). Carried into Build: remind reads only the newest reply (CTO note a); Suggest a change to claude-docs/support-queue-actions.md:234 (ADR manager); the 0184 \u00a75 note text (the CTO session's).",
-    "role": "builder"
-   },
-   "n": 21350,
-   "at": "2026-12-24T21:43:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go: ADR manager round 5 Go (move 21348); CTO subagent round 5 Go with Prior Ruling Check and integration map (move 21349); Tier IV from the CTO session approves both 0184 \u00a75 Suggests with conditions (moves 21336, 21337), conditions built; map_check Go (handoffs/2393-map.json); reply_step.php 52/52, reply_shots.mjs 16/16. Carried into Build: remind checks only the newest reply; Suggest a change to claude-docs/support-queue-actions.md:234; 0184 \u00a75 note text for 21337 is the CTO session's.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21351,
-   "at": "2026-12-24T21:44:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "design": {
-    "kind": "name",
-    "role": "ui-ux-reviewer",
-    "note": "Named by the PM: the reply shows on the ticket page's thread (DesignGate defaults for a page change, plus release-qa-lead and staff-views advocate)."
-   },
-   "n": 21352,
-   "at": "2026-12-24T21:44:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "design": {
-    "kind": "name",
-    "role": "cognitive-load",
-    "note": "Named by the PM: the reply shows on the ticket page's thread (DesignGate defaults for a page change, plus release-qa-lead and staff-views advocate)."
-   },
-   "n": 21353,
-   "at": "2026-12-24T21:44:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "design": {
-    "kind": "name",
-    "role": "editorial-director",
-    "note": "Named by the PM: the reply shows on the ticket page's thread (DesignGate defaults for a page change, plus release-qa-lead and staff-views advocate)."
-   },
-   "n": 21354,
-   "at": "2026-12-24T21:44:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "design": {
-    "kind": "name",
-    "role": "content-editor",
-    "note": "Named by the PM: the reply shows on the ticket page's thread (DesignGate defaults for a page change, plus release-qa-lead and staff-views advocate)."
-   },
-   "n": 21355,
-   "at": "2026-12-24T21:44:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "design": {
-    "kind": "name",
-    "role": "release-qa-lead",
-    "note": "Named by the PM: the reply shows on the ticket page's thread (DesignGate defaults for a page change, plus release-qa-lead and staff-views advocate)."
-   },
-   "n": 21356,
-   "at": "2026-12-24T21:44:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "design": {
-    "kind": "name",
-    "role": "advocate-staff-views",
-    "note": "Named by the PM: the reply shows on the ticket page's thread (DesignGate defaults for a page change, plus release-qa-lead and staff-views advocate)."
-   },
-   "n": 21357,
-   "at": "2026-12-24T21:44:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Planning Go recorded by the PM (21351). Design gate: six named roles (21352-21357) review the mockup (21335, design/2393) as separate subagents. Build note a done in the working copy: SupportQueue::remind reads only the newest reply (reply_step 52/52).",
-    "role": "builder"
-   },
-   "n": 21358,
-   "at": "2026-12-24T21:46:06Z"
-  },
-  {
-   "session": "cognitive-load (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "1. (changes) Founder case states two truths: the reply line ends 'Recorded on the thread, not sent', yet beside it 'Task done: Delivered reply to the requester', 'every Done-when item is Go and the reply is delivered, so the round passes' and the Resolved status line ('the reply is delivered') all say delivered; only the Applied line says 'the reply: recorded'. Use the recorded/delivered word from the outcome in every line (task title, round-pass line, status reason). 2. (note) Delivery words run on after the last item ('0 failed Recorded on the thread\u2026') and after the requester's text ('\u2026look at it again. In their Pulse; email\u2026'), so they read as part of the reply. Put them on their own line, e.g. 'Delivery: \u2026'. 3. (note) Item 1 is cut at 'page.ph...' while items 2 and 3 show in full; cut all of them the same way or none. 'Go: PASS ready:' stacks three verdict words; one is enough. 4. (note) At 390 the Applied line's run URL scrolls sideways (R17). It is an older line, but it is on this screen."
-   },
-   "n": 21359,
-   "at": "2026-12-24T21:46:18Z"
-  },
-  {
    "session": "advocate-staff-views (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4641,7 +4528,127 @@
    },
    "n": 21749,
    "at": "2026-12-25T03:56:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The PM's tier moves are confirmed on live (support moves 327 to 331, thread lines 2023 to 2027): 00004 II, 00005 IV, 00006 IV, 00007 IV, TRV-20261219-00001 IV. Plan at 85918cba. Design: the UI/UX designer subagent is making the mockup.",
+    "role": "Session"
+   },
+   "n": 21750,
+   "at": "2026-12-25T04:00:20Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2427/design/2427 (before, ticket, thread-open, thread-newest, thread-folded, tasks, once, question, faq: each -1280.png and -390.png)",
+    "note": "r1: words only, no layout change, sample data. The exact words are in README.md and words.php: the tier line (one raise, several), the two withdrawal reasons, one FAQ sentence. The tier line is written last, after the withdrawals, so it is the newest line on the folded thread; this changes the plan's C2 then C3 order (README, Open 1). Open for the builder and the PM: README, Open 1 to 7."
+   },
+   "n": 21751,
+   "at": "2026-12-25T04:05:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2415,
+   "design": {
+    "kind": "notpage",
+    "note": "PM: no page and no UI words change. The probe writes only raw sandbox results as an evidence record on #2372 (Intuit's codes, not wording for staff or visitors). PM's miss: this should have been recorded at the Planning gate (21651). release-send waited on it at about 04:05 UTC (run 51721062258)."
+   },
+   "n": 21752,
+   "at": "2026-12-25T04:06:13Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r1 (c92dd254): pass. Read every shot at 1280 and 390. The page gets simpler: three No-go rows with Run buttons fold into Finished hand-offs, Waiting on names one role (the Project Manager), no new control is added. Tier line last in writing, so newest first: right, keep it; at 390 it is the one line shown before Show all, and folded it still opens with the change (Tier V \u2192 I, set by the system). Suggestions, not must-changes: (1) the tier line gives its reason twice; shorter: 'Tier V \u2192 I, set by the system: the old clock rule had raised it 4 times, and time alone never changes a tier (decisions/0184 \u00a72). The Project Manager or the Founder can change it (\u270e in Details).' ('once' for one raise). (2) README open item 4: do not withdraw a task when the same role would be asked again, unless either tier is V; it adds lines and changes nothing for the reader. (3) At Tier IV the reason says a new task asks the CEO (answerer) while Waiting on says the Tier IV executive (roleAt): live's two names for one ticket, for a later ticket. (4) Live's applier words (Applied (code, the system): task_withdraw: \u2026, a task title cut mid-word) are the heaviest reading on the thread; out of scope here."
+   },
+   "n": 21753,
+   "at": "2026-12-25T04:06:22Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r1 (c92dd254): pass. Opened all 9 states at 1280 and 390: live components, no layout change, no sideways overflow seen; the badge (390), Priority, Tier and Waiting on agree at Tier I; the tier line says who and why, and tierWhy confirms who can set another. The order (tier line last written, so shown first) is right: it is the one line a phone shows before Show all, and it reads in the folded Latest. Suggestions, not must-changes: (1) end the tier line 'can set another (Details, Tier \u270e).', the way live already writes 'Details, Done-when \u270e': Change the tier is only the pencil's title and never shows on a phone. (2) Builder: write the withdrawals and the tier in one transaction, or a failure between them leaves 'this ticket is Tier I' on a ticket still at Tier V. (3) Live words, out of scope: 'task_withdraw' as a code name on the thread; the task text cut at 'record the answ'; 'Waiting on \u2026 1440 minutes in Escalated, 1440 allowed' is no question; 0/4 complete counts withdrawn tasks."
+   },
+   "n": 21754,
+   "at": "2026-12-25T04:06:25Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r1 (c92dd254): pass. All shots read at 1280 and 390. The tier line says who, what and why in plain words, one raise and several; 'time alone never changes a tier' is word for word; it never reads as a priority change; who can set another matches tierWhy. Tier line newest is the right order: it explains the withdrawals under it and is the first line at 390. Tier, badge and Waiting on agree (I, the Project Manager). Suggestions, not must-changes: (1) FAQ: 'If an older rule raised an open ticket's tier only because time passed, the site puts the tier back, and a line on the thread says why.' (closed tickets aren't touched). (2) Resolver reason: 'superseded: it was only there to resolve task #N, which is withdrawn too'. (3) Live wording, out of scope: 'Applied (code, the system): task_withdraw', the task's words cut mid-word, 'Waiting on: \u2026 1440 minutes in Escalated, 1440 allowed', and the FAQ's 'only a person's Escalate \u2026 or a ruling does', which leaves out the undelivered reply."
+   },
+   "n": 21755,
+   "at": "2026-12-25T04:06:27Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r1 (c92dd254): pass. Checked every shot at 1280 and 390 as staff see it. The tier line says what changed, who, why and who can set another (true to tierWhy; staff without that right see the pencil greyed); Tier, badge and Waiting on agree (I, the Project Manager); with the tier line written last, staff read the cause before the withdrawals, and at 390 it is the line shown before Show all; both withdrawal reasons are true to answerer() and conditional on the question being open; the FAQ sentence is true. Suggestions, not must-changes: (1) at Tier IV the reason says 'the CEO' (answerer) while Waiting on says 'The Tier IV executive (the Senior CEO)' (roleAt): one name for that role, in live's words; (2) a task made for a tier with the same answering role (II to I) is left alone, so staff don't see the same question asked twice; (3) live, unchanged: 'Waiting on: \u2026 1440 minutes in Escalated, 1440 allowed' names no question, and 'Applied (code, the system): task_withdraw:' and the task text cut at 'record the answ' are hard to read."
+   },
+   "n": 21756,
+   "at": "2026-12-25T04:06:31Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r1 (c92dd254): pass. All 18 shots opened (1280 and 390). Standard used: 0058 \u00a711, 0184 \u00a72 and the page as live. The tier line says what changed, who and why, keeps 'time alone never changes a tier', and names the way back truly (tierWhy: the Project Manager or the Founder; the pencil in Details). No clutter added: no new control, and the stopped tasks fold away. The order (withdrawals first, tier line last, so it reads newest) is right: at 390 it is the one line shown. Badge, Tier and Waiting on agree. Suggestions, not must-changes: (1) FAQ: 'If an older rule raised an open ticket's tier only because time passed, the site takes those raises back, and a line on the thread says why.' (Resolved and Closed ones aren't touched). (2) Resolver reason: 'superseded: it only resolves task #N, which is withdrawn too'. (3) Withdraw an escalation task only when the answering role differs or either tier is V (README open item 4), so the same role isn't asked twice. (4) Live words, out of scope: 'task_withdraw' and the cut 'record the answ' in the applier's line; 'Waiting on: The Project Manager, 1440 minutes in Escalated' isn't a question."
+   },
+   "n": 21757,
+   "at": "2026-12-25T04:06:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "The Planning gate can pass with no design decision: queue.py record <id> decision --gate planning accepts a Go while the ticket has no design approve, notpage or named roles, so the gap surfaces only at release-send ('design: no approve or notpage')",
+    "why": "On #2415 the PM's Planning Go (21651) left design undecided, and the handover waited at release-send (run 51721062258, ~04:05 UTC) until the PM recorded notpage (21752). A gate should refuse what a later step will refuse.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "A structured Planning Go is refused unless the ticket has a design decision (roles named or notpage), naming the command to record one; a test covers both cases",
+    "type": "issue",
+    "words": "On #2415 the PM's Planning Go (21651) left design undecided, and the handover waited at release-send (run 51721062258, ~04:05 UTC) until the PM recorded notpage (21752). A gate should refuse what a later step will refuse.",
+    "refs": []
+   },
+   "n": 21758,
+   "at": "2026-12-25T04:06:51Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Planning, plan r3 points A to D: CTO ruling (Tier IV, code). Read from the code only (mirror 5fead11); no test run, live not read.\nA) ONE TRANSACTION, withdrawals first, tier line last. Before it: SupportQueue::ensure and ControlAlarms::ensure (their DDL would commit), hold the deriving guard, return if already inTransaction. In it: lock the ticket FOR UPDATE, then its unfinished escalation tasks and their resolvers FOR UPDATE; replay; withdraw through applyActions one action at a time, deepest resolver first, against the replayed tier; then UPDATE the tier and write its line; commit. applyActions opens no transaction and works inside one (SupportRun 1684-1790), its derive is silenced by the guard, BUT it never throws and said() swallows a failed thread write and still answers ok (1672-1679): after each action require ok, a line_id and undo_data read back, and inTransaction() still true, else throw and roll back all. stopped() is called after the rollback, or its record is lost. After the commit: clear the alarms, release the guard, derive once. When the tier is already right, the same step runs alone (a set_field; a leftover), with no tier line. Not C3 first and C2 after in two commits: a stop between them leaves withdrawn tasks saying Tier I on a Tier V ticket, and the watchdog could ask a new Tier V question. Each run also clears a still-open support:task:N alarm of a task this step withdrew (a stop between commit and clear leaves no unfinished task to find it by), and withdraws an unfinished resolver whose root this step withdrew earlier.\nB) Withdraw only when the tier the task names is not the ticket's AND (the task's own agent is not SupportRun::answerer(the ticket's tier), or exactly one of the two tiers is V). II on a I ticket, and III against IV, stay: same role, same authority, and the packet carries the current tier. This narrows the ADR manager's condition 3 (move 21731), which read literally re-asks the same role; plan r3 says so and cites this move.\nC) Queued: yes when call_id is empty, or when its st- call is older than LOST_CALL_MIN (90), by lostCalls' own cut. A Queued task with a younger call is LEFT: the run fetches its packet and works while its 'started' is still on its way through git, and a withdrawn task's result still has its actions applied (applyResult 1831). Running: never. Status and call are read under the row lock. An Undo puts a Queued task back and the sweep sends it.\nD) Leaving Escalated at once is right after the clock's raises are taken back: only the clock asked, work was done since, no task is No-go (Jason, 2026-12-19); a Withdrawn task never counts as Done; Resolving and Verifying keep their own guards. ONE HOLD is needed: timeOnly never reads the tier, so withdrawing a No-go task after a person RAISED the tier would let the ticket leave before the higher role, or Jason at V, is asked. timeOnly returns false when a set_field tier not undone, with new above old, is newer than the open question's line. Its exit: the watchdog asks the new role; at V, the Decision Brief. A lowering (V to IV, support moves 327 to 331) is no raise and holds nothing.\nTests to add: a failed thread insert inside the withdrawal leaves tier, tasks and thread as they were; a stop between commit and alarm clear, cleared next run; line order in one commit; II on I and III on IV left, V on IV and I on III withdrawn; Queued with no call, a young call, an old call, and Running; an Undo of a Queued one; the last No-go withdrawn after a lowering moves on, after a raise to IV and to V stays and is asked once, and an undone raise lets go.\nFound, not this ticket's: afterAnswered checks no authority, so a Running Tier I task's answer closes a ticket since raised to III or IV (SupportRun 625).",
+    "role": "CTO"
+   },
+   "n": 21759,
+   "at": "2026-12-25T04:08:54Z"
   }
  ],
- "last_n": 21749
+ "last_n": 21759
 }
