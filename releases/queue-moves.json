@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "cognitive-load (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "Round 2: items 1-4, 6 and 7 are taken: no browser cut, the size line wraps and says the fix, 'not read by Verify' in words and amber, one set of remedies, clean shots. Two left. A) Stale note (donewhen-long-390): the box holds 8,999 characters and its size line says '999 over', but the form's note and an Error toast both still say 'the Done-when has 21 items...' from the last Save. The screen states two problems and one is no longer true. Hide [data-st-dw] on the box's input event (the size line takes over), and show the refusal once: the form's note or the toast, not both. B) The held note still stacks three clauses with colons and says 'Done-when' twice: 'Verify is held, because it would read only part of this Done-when: the Done-when has 23 items; Verify reads up to 20: join some items or split the ticket (nothing was cut).' Make the held note its own sentence instead of prefixing the server reason, e.g. 'Verify is held: this Done-when has 23 items and Verify reads up to 20. Join some items or split the ticket (nothing was cut).' with the same \u270e. Item over 1,000: 'Verify is held: item 3 is 1,204 characters and Verify reads up to 1,000. Split it (nothing was cut).' Over 8,000 (from elsewhere): 'Verify is held: this Done-when is 8,999 characters; the limit is 8,000. Shorten it or split the ticket (nothing was cut).'"
-   },
-   "n": 21276,
-   "at": "2026-12-24T19:47:37Z"
-  },
-  {
    "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4711,7 +4699,18 @@
    },
    "n": 21675,
    "at": "2026-12-25T02:48:02Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
+   "id": 2392,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO): GO WITH CONDITIONS, on handoffs/2392-plan.md r1 at 7c859c3.\n\nChecked: (a) Cause is right. rules_drift.py gives exactly the two refusals; tools/rules-tests 6 failed, 93 passed. The file now starts at move 21271. CI run 51708643499 (PR branch claude/2415-0173-note) fails on the same two only. (b) Both quotes are real: I read moves 20500 and 20505 at the plan's two commits through GitHub's API; both are Senior CEO \"Decision (Tier IV)\" records on #2276. (c) The fix works: in a scratch copy with the note, the re-pointed sources, the refusal and the regenerated inventory, rules_drift says Go and 99 tests pass. (d) Nothing else goes stale: only two lines of claude-docs/rules-enforcement.md change; rules_gen.py and rules-brief.json don't read these entries. No other rule cites a trimmed or generated file.\n\nDecision over git history: agreed. A standing ruling belongs in the decision (playbook \u00a73), and the check stays a pure file read. The plan undersells history, though: one pinned commit can be read cheaply, so clone time isn't the main reason. Done when 1 allows either.\n\nScope (R5): agreed. The refusal in change 3 is a few lines and stops the same fault coming back. Accuracy: the workflow runs only on PRs that touch its listed paths, not every PR.\n\nConditions:\n1. The 0184 note names both as the Senior CEO's Tier IV rulings with their dates, never as Jason's words (only what the moves quote from Jason is Jason's). Text is exact, cuts shown as \"\u2026\". Dated work orders inside the moves (r5h, the audit, \"Next\", \"Done when\") are left out or marked as of 2026-12-18, so they don't read as standing rules.\n2. The refusal test puts the real quote in the sandbox's queue-moves.json, points a rule at it, and asserts the new refusal's own words and its Next. A \"file is not here\" or \"quote is not in\" error must not satisfy it: the sandbox stops copying that file once no rule cites it.\n3. The trimmed-move test finds both rules by id, asserts their source is not queue-moves.json, and passes with that file emptied. The made-up-quote test runs on each of the two.\n4. rules_registry.py's docstring lists the new refusal in the same PR.\n5. Build evidence: show the new tests fail with the source change undone, and again with the refusal undone.\n6. \"Passes on main\": after the merge, record the main commit and the raw output of the workflow's two commands on a fresh copy, plus the PR's own green rules run. With that, no workflow change is needed.",
+    "role": "CTO"
+   },
+   "n": 21676,
+   "at": "2026-12-25T02:49:35Z"
   }
  ],
- "last_n": 21675
+ "last_n": 21676
 }
