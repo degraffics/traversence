@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3]
+        n: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/site-test-setup
@@ -50,8 +50,12 @@ jobs:
       - name: How long chain_repeat_test takes here (ticket #2423; a throwaway branch, never merged)
         run: |
           # the log is public: only each run's counts and each check's name, never what a failure read
-          rc=0; s=$(date +%s); python3 tools/batch-tests/chain_repeat_test.py "$SITE_APP" > "$RUNNER_TEMP/out.txt" 2>/dev/null || rc=$?
-          t=$(( $(date +%s) - s ))
-          grep -E '^(run |PASS|FAIL|could not run)' "$RUNNER_TEMP/out.txt" | sed -E 's/^(FAIL  [^:]*):.*/\1/' | cut -c1-160
-          echo "::notice title=chain_repeat_test on runner ${{ matrix.n }}::$t seconds of the 120 allowed, exit $rc"
-          exit "$rc"
+          lscpu | grep 'Model name'; ff=0; sum=''
+          for flush in 1 0; do
+            docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -e "SET GLOBAL innodb_flush_log_at_trx_commit=$flush"
+            rc=0; s=$(date +%s); python3 tools/batch-tests/chain_repeat_test.py "$SITE_APP" > "$RUNNER_TEMP/out.txt" 2>/dev/null || rc=$?
+            t=$(( $(date +%s) - s )); [ "$rc" = 0 ] || ff=1; sum="$sum flush=$flush: $t s, exit $rc;"
+            grep -E '^(run |PASS|FAIL|could not run)' "$RUNNER_TEMP/out.txt" | sed -E 's/^(FAIL  [^:]*):.*/\1/' | cut -c1-160
+          done
+          echo "RESULT$sum $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+          exit "$ff"
