@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on qb-probe-2415-2.zip (PR #2944), sha256 d3b6465c\u20268541, which I hashed from the branch. I diffed it against the live mirror 4c5d45f. Only app/lib/QbProbe.php changes, and php -l is clean. It adds steps 5v and 5w, as I asked in 22320: a void tried on the $6 partially captured hold (QuickBooksPay::void), then a GET by id (chargeById). The verdict is as expected only if the charge is still CAPTURED; not as expected if the void cancelled it; inconclusive if it can't be read. Item 7 cites Intuit's answer (CFO, 22335). It adds no new method: every call is one of the existing sandbox-only methods, each behind guardSandbox, inside withEnv('sandbox'). There is no production path. The builder reports qb-probe.php 89/0 and a clean zipcheck.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
-   },
-   "n": 22408,
-   "at": "2026-12-25T14:28:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2415,
    "record": {
@@ -4733,7 +4719,15 @@
    },
    "n": 22807,
    "at": "2026-12-25T22:41:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2529,
+   "stage": "confirmation",
+   "note": "r5a live: Sync 2026-12-25 22:44 UTC a3fcafc, zip 8dbb1cb4, PR #2971; 5 files byte-equal. 5b remains (22495).",
+   "n": 22808,
+   "at": "2026-12-25T22:45:03Z"
   }
  ],
- "last_n": 22807
+ "last_n": 22808
 }
