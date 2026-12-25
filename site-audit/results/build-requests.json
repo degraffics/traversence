@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T09:32:49.011Z",
+ "at": "2026-12-25T09:35:30.849Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -5444,7 +5444,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -16003,7 +16003,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 14 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 32 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (job:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16042,7 +16042,7 @@
    "item": "Alarm: stage:preflight keeps flapping",
    "what": "Alarm: stage:preflight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 45 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6493. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6493. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
    "source": "The system: an alarm (ops:pf:stopped)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16214,6 +16214,45 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2478,
+   "at_utc": "2026-12-25T09:34:52Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The FAQ page's search attribute double-encodes apostrophes (2,811 times on /faq.php), so a search for words with an apostrophe may not match",
+   "what": "The FAQ page's search attribute double-encodes apostrophes (2,811 times on /faq.php), so a search for words with an apostrophe may not match",
+   "was": "task",
+   "why": "Found by Release & QA while verifying #2464; older than that release.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 09:34 UTC · Create new ticket, draft #95",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "/faq.php's search attributes hold each apostrophe encoded once; a search for an entry with an apostrophe finds it; a page test checks both",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2478 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -16793,9 +16832,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14813,
+   "agent": 14815,
    "escalation": 144,
-   "substitution": 1318,
+   "substitution": 1320,
    "person": 4064,
    "governance": 125
   },
@@ -16907,9 +16946,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 135,
+    "agent": 137,
     "escalation": 0,
-    "substitution": 274,
+    "substitution": 276,
     "person": 153,
     "governance": 0
    }
@@ -16917,7 +16956,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 208,
+    "agent": 210,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17023,7 +17062,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 220,
+    "substitution": 222,
     "person": 585,
     "governance": 33
    },
@@ -18200,7 +18239,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 80,
+    "agent": 82,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18265,7 +18304,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 22,
+    "substitution": 24,
     "person": 31,
     "governance": 0
    },
@@ -18289,6 +18328,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T09:34:48Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T09:34:08Z",
+    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2445,
     "at_utc": "2026-12-25T09:31:55Z",
@@ -18449,31 +18502,17 @@
     "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T08:50:41Z",
-    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:50:39Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 276,
+  "planning": 277,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 110
+  "done": 109
  }
 }
