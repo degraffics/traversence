@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "r3: Pass. Read as staff opening the ticket, all 22 states at 1280 and 390, and words.md. My three r2 must-changes (21496) are in: the Sync line has its condition and sits above the push; a sent release's time counts from that Sync, by its byte-check record; a BLOCK put right without a new zip has its own way on. In each state the first two lines say what stopped it and who acts, each later step names its person, and it says what counts afterwards. The time windows read clearly with no due time. No text is cut off or runs past the panel. Not checked: the live admin page, whether the commands run, whether Release & QA's resend steps are right, the other reviewers' records. Suggestions: (1) State 10 shows \"Time allowed for the Tier 4 executive\" though line 2 and the reasons shown give them no step; start it \"Time allowed for the Tier 4 executive, if a removal is meant: ...\". The same would help 20. (2) Where a rebuild is certain (03, 13, 16), \"If a file is rebuilt: before pushing, the builder ends ...\" can be \"Before pushing, the builder ends ...\". (3) For a later page change: the badge says \"Working, with\" the builder's session while someone else must act."
-   },
-   "n": 21516,
-   "at": "2026-12-24T23:15:47Z"
-  },
-  {
    "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4645,7 +4633,20 @@
    },
    "n": 21915,
    "at": "2026-12-25T07:16:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Release & QA build review of PR #2911 at head f8bf6972628987357717874883d1b065c9e99eeb (named here because --sha takes only a zip's sha256, and this PR has no zip; a separate subagent, not the builder): No-go, two must-fixes. Both break 'one retry per zip' (21877 condition 2, 21882; plan 21876 item 2).\nRAN: test_land 36, release_send_test 40, the other four tools/workflow-tests suites: all pass (site_setup_test item 4 not run: no site setup here). 22 mutations of the two files. Own probes on scratch git repos.\nMUST-FIX 1: a spent retry is sent again with no push after the queue file's 6-hour trim. release_send.py:489 calls a head fresh when recorded() is false and never asks retried(). Reproduced: history says retried True, cmd_next still writes handover.env. The CTO's review (21900) found the same; I read it before running my own reproduction. Line 856 promises it in words.\nMUST-FIX 2: a retry killed after put_outputs pushed, before its refusal is recorded, is sent again. The new head has no refusal, so line 489 calls it fresh. Reproduced three times in a row. main does the same for any killed run, but plan item 2 says a killed retry 'is still the only one', and release_send_test.py:218 claims it while covering only a kill before the push. Keying on the head's own refusal won't catch this one. Make it hold, or have the CTO rule that the never-stranded recovery wins and correct the words and the test.\nSHOULD-FIX: (a) no test covers land.py:444's main-moving code, or that a conflict gets no code: removing the first or coding the second leaves every test green (my probes show both work today). (b) No test covers release_send.py:513's zip match, the mixed-zip check in retry_of, record()'s real exit code, or the tip check in land.py's merge-again loop: mutations survive. (c) release_send.py:809 and :843 say the next run sends or checks it again; on a retry it waits for a push.\nHELD: no unverified sha merges found; the merge is pinned to expect, a foreign push is refused and never coded or keyed, other sessions' quotes don't count, no record means no retry, a conflict or gate refusal is not retried. land()'s callers without expect and record()'s other callers behave as before. #2899 merged at 07:11 UTC (21904) after a push, not through this fix.\nUNTESTED: real GitHub lag and merge answers, the workflow run live. The builder's local fix 4304b1e was not reviewed; this verdict is for f8bf6972 only.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo"
+   },
+   "n": 21916,
+   "at": "2026-12-25T07:16:27Z"
   }
  ],
- "last_n": 21915
+ "last_n": 21916
 }
