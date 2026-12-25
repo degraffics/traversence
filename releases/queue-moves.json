@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r1 (c92dd254): pass. Opened all 9 states at 1280 and 390: live components, no layout change, no sideways overflow seen; the badge (390), Priority, Tier and Waiting on agree at Tier I; the tier line says who and why, and tierWhy confirms who can set another. The order (tier line last written, so shown first) is right: it is the one line a phone shows before Show all, and it reads in the folded Latest. Suggestions, not must-changes: (1) end the tier line 'can set another (Details, Tier \u270e).', the way live already writes 'Details, Done-when \u270e': Change the tier is only the pencil's title and never shows on a phone. (2) Builder: write the withdrawals and the tier in one transaction, or a failure between them leaves 'this ticket is Tier I' on a ticket still at Tier V. (3) Live words, out of scope: 'task_withdraw' as a code name on the thread; the task text cut at 'record the answ'; 'Waiting on \u2026 1440 minutes in Escalated, 1440 allowed' is no question; 0/4 complete counts withdrawn tasks."
-   },
-   "n": 21754,
-   "at": "2026-12-25T04:06:25Z"
-  },
-  {
    "session": "Editor (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "design": {
@@ -4618,7 +4606,24 @@
    },
    "n": 22153,
    "at": "2026-12-25T10:08:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A Resolving support ticket with its scope set and every task done gets no Build task by itself: ticket 6 sat idle after its escalation was answered at 09:18 UTC, because the answer said 'the Project Manager dispatches the Resolving build task' and no code adds it. The session manager added it as the PM (support move 348)",
+    "why": "Jason, 2026-12-25: replace session work with real site work. The playbook's next step (Build after Scope) must be added by code from the playbook (releases/support-queue-playbooks.json), not by a person.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "When a Resolving ticket has no open task and its playbook's next step is Build, code adds the Build task and it is sent to the build job; a test runs a ticket from Scope done to its Build task sent; the site's agent rulings no longer ask the PM to dispatch it",
+    "type": "issue",
+    "words": "Jason, 2026-12-25: replace session work with real site work. The playbook's next step (Build after Scope) must be added by code from the playbook (releases/support-queue-playbooks.json), not by a person.",
+    "refs": []
+   },
+   "n": 22154,
+   "at": "2026-12-25T10:08:34Z"
   }
  ],
- "last_n": 22153
+ "last_n": 22154
 }
