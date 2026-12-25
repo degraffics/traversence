@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. CTO, Build review on the rebuilt zip: sha256 matches. Against 083a7df5 the only code change is SupportRun::replyText: with toRequester each item row is the item words only (no Go/Evidence), the tail says the evidence is kept with the request; the thread record (toRequester false) keeps evidence. Fixes Tier 4 21377. Other files byte-identical; release.json changes only its evidence text. PHP 8.0-safe, no migration, no new state or side effect. Overlaid on live sync-app: reply_step 55/55, no_session_verify 29/29, verify_by_code_paths 17/17. Go.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
-   },
-   "n": 21381,
-   "at": "2026-12-24T22:02:45Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4640,7 +4626,21 @@
    },
    "n": 21780,
    "at": "2026-12-25T04:37:16Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt zip support-tier-true-2427.zip (commit 0f0eb068 on claude/2427-tier-from-condition), sha256 d3a15019\u2026c0b0, which I hashed from the branch. I compared it with ad58360d (my check after 21776): only SupportQueue.php and release.json differ.\nBoth must-fixes are closed. (1) release.json carries data_reason (the rows, TRV-20261218-00003 and -00008, and how each change is undone) and high_risk 'data (0180 territory 2)', so release-send requires this gate. (2) trueTier writes the tier line's undo_data as a set_field on tier in the same transaction, so one Undo puts the tier back. tierSetOf reads an undone tier line as a person setting the old tier, so the code never lowers it again. timeOnly also reads those lines, so a ticket put back to Tier V waits Escalated for Tier V. php -l on SupportQueue.php is clean. The builder reports tier_true.php 86 of 86, including Undo restoring Tier V and holding, a second Undo refused, and an old Undo never overwriting a newer tier, each mutation-checked. Release & QA is gating this sha.\nAccepted as stated: three listed tests fail or skip while live's support-paused.json is present, said in evidence; a rollback on a real deadlock is not tested; a PM question sent under 90 minutes before an Undo is left as under way until its call is lost.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0"
+   },
+   "n": 21781,
+   "at": "2026-12-25T04:37:38Z"
   }
  ],
- "last_n": 21780
+ "last_n": 21781
 }
