@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "result",
-    "body": "Release & QA 21183 No-go fixed (commit 93cfcf73c): the 21006 (3) check now has open, active Work #8204, so only the marker's absence makes followed() 0. It fails when followed() ignores agent and evidence (mutation run), and passes on the build (115/115). The cosmetic always-true clause is gone from the limit test. no_dead_ends 38/38.",
-    "role": "builder"
-   },
-   "n": 21185,
-   "at": "2026-12-24T18:30:57Z"
-  },
-  {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "decision",
-    "body": "Release & QA, Build, follow-up round 1 (verify-stop-task-2377, branch 983c92aa5): Go. Test run: on my own databases (lv_qa, and lv_qa2 for the scratch), a fresh cp -a root of the mirror at 3d2420e (#844 live) with handoffs/2377-release-2/verify-stop-task-2377.diff applied by patch -p1, which was clean. The mirror moved to f6c9e32 during the run, but only support-console.php changed; SupportQueue.php is byte-equal and the diff still applies. php -l clean. Results, fix against live: no_session_verify 30 PASS, 0 FAIL (live 3 FAIL: (d) stop task done by code, (d) No-go leaves no stop task open, (n) Go before any look); verify_by_code_paths 17/0 on both; next_step 26/0 on both. Every support-step5 php and mjs file, live copy against fix (real copies): FAIL lines identical except no_session_verify's 3. task_states 37/0 on unpaused copies. Step 3: page.php 31, gate.php 102, page.mjs 46 on both. Scratch qa/scratch/stoptask3.php: 16/0 on the fix, 8 FAIL on live. It covers: Done with 'Verify by code started again (call sv-...)' after Verify now, by the PM or by anyone, and still Done on Resolved; after a No-go, Resolving with no stop task open, and all_tasks_done goes into Verifying; Withdrawn when it leaves Verifying for Resolving (verify_fail) with no new Verify, nothing sent; the task stays while still stopped; a second stop in round 2 gets its own task once, with its alarm; paused: one Queued task naming the pause, no support-task call, and Verify now ends it Done with the alarm cleared; a failed dispatch (502) goes No-go with its question, no throw, alarm open, and ends Done after Verify now; a PM session's own done afterwards answers 'That task is already done.' with nothing broken. Note, not blocking: Escalated from a stop keeps the task open (the stop still stands); it ends Done when the ticket comes back to Verifying and its new round's Verify is sent (checked), and at Closed through after(). The brief's 'Withdrawn if the ticket left Verifying' really means left it for Resolving. Repo and mirror git status clean.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 21186,
-   "at": "2026-12-24T18:31:16Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5hTr4T5kJNuywjZQ3B)",
-   "id": 2377,
-   "record": {
-    "kind": "release",
-    "body": "r2 sent: verify-stop-task-2377.zip through send.py (zip check: no new failures; built on live Sync 2026-12-24 18:24 UTC, f6c9e32, after #2379 r2 live). In main: PR https://github.com/degraffics/traversence/pull/2876 (squash 14dc87d8e). Reviews: CTO Go 21173, Release & QA Go 21186. Next: Live and its byte-check.",
-    "role": "builder"
-   },
-   "n": 21187,
-   "at": "2026-12-24T18:33:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "files",
-    "body": "Build r2 pushed: commit c570b5aa729fe09000317e0ec9e7f46cbf3e526b on PR https://github.com/degraffics/traversence/pull/2874, fixing the Build reviews' No-go items (Release & QA 21181, CTO 21182): builder checked against the ticket's start record; adr not required (plan r3); gate roles checked; workflow split into pick (write, main code), send (read only, PR tests) and land (write, trusts only pick's handover); sent-but-unmerged PRs recovered; refused heads skipped; land() takes the PR number and refuses before a rebuild if the head moved; hook also refuses land.py and other send.py forms. Tests: release_send_test 18/0, gates_test 15/0, test_db_config_test 7/0, test_session_hooks + test_land 53/0. Limits handed to the Tier 4 session in handoffs/2383-build.md (QueueDispatch read of the new keys not done; territories beyond code-detectable ones self-declared; send-job verdict forgeable by PR test code; gh pr merge from another checkout). Build reviews r2 running.",
-    "role": "builder"
-   },
-   "n": 21188,
-   "at": "2026-12-24T18:34:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
@@ -4846,7 +4802,18 @@
    },
    "n": 21596,
    "at": "2026-12-25T00:30:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Jason's ruling (2026-12-25, to the session manager): 'A transaction can not come to a person for processing it must be handled by the system or it can't be processed.' It replaces the partial-capture fallback going to Jason as Tier 5 (moves 21584, 21589). No transaction, or a fallback for one, waits on a person. If Intuit's sandbox shows partial capture isn't supported, the CFO and CTO decide a system fallback at Tier 4 before Build, for example void the whole hold and authorize the reduced amount again, or refuse checkout and show why. Nothing in it goes to Jason. Planning condition 2 (move 21590) is changed to match.",
+    "role": ""
+   },
+   "n": 21597,
+   "at": "2026-12-25T00:35:52Z"
   }
  ],
- "last_n": 21596
+ "last_n": 21597
 }
