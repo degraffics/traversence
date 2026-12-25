@@ -47,15 +47,17 @@ jobs:
           test -f "$SITE_APP/../website/index.php" || test -d "$SITE_APP/../website/api" || { echo "::error::\$app/../website doesn't resolve to the mirror's sync-storage"; exit 1; }
           php -r '$p = new PDO(getenv("MYSQL_TEST_DSN"), getenv("MYSQL_TEST_USER"), "tv"); $p->exec("CREATE DATABASE IF NOT EXISTS tv_smoke"); echo "MariaDB ", $p->query("SELECT VERSION()")->fetchColumn(), "\n";'
           node -e "require('playwright'); console.log('playwright: found')"
-      - name: How long chain_repeat_test takes here (ticket #2423; a throwaway branch, never merged)
+      - name: chain_repeat_test as the release check runs it (ticket #2423; a throwaway branch, never merged)
         run: |
-          # the log is public: only each run's counts and each check's name, never what a failure read
-          lscpu | grep 'Model name'; ff=0; sum=''
-          for flush in 1 0; do
-            docker exec "$TV_DB_CONTAINER" mariadb -uroot -proot -e "SET GLOBAL innodb_flush_log_at_trx_commit=$flush"
-            rc=0; s=$(date +%s); python3 tools/batch-tests/chain_repeat_test.py "$SITE_APP" > "$RUNNER_TEMP/out.txt" 2>/dev/null || rc=$?
-            t=$(( $(date +%s) - s )); [ "$rc" = 0 ] || ff=1; sum="$sum flush=$flush: $t s, exit $rc;"
-            grep -E '^(run |PASS|FAIL|could not run)' "$RUNNER_TEMP/out.txt" | sed -E 's/^(FAIL  [^:]*):.*/\1/' | cut -c1-160
-          done
-          echo "RESULT$sum $(lscpu | grep 'Model name' | sed 's/.*: *//')"
-          exit "$ff"
+          # the log is public: only whether it passed, and its time
+          python3 - <<'PY'
+          import os, sys, time
+          sys.path.insert(0, 'tools/page-audit')
+          import donewhen
+          s = time.time()
+          r = donewhen.run_tests([{'test': 'tools/batch-tests/chain_repeat_test.py', 'what': ''}], os.environ['M'], '')[0]
+          print('RESULT ok=%s %.0f s %s' % (r['ok'], time.time() - s, r['why'] if r['why'].startswith('timed out') else ''))
+          sys.exit(0 if r['ok'] else 1)
+          PY
+        env:
+          M: ${{ github.workspace }}/traverse-3way-sync
