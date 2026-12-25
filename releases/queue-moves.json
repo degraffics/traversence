@@ -2,22 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "new": {
-    "gauge": "area:records",
-    "what": "release-send's checks hold against env-prefix bypasses and admin sections, with tests for pick's territory wait",
-    "why": "Build reviews r10 of #2383 (CTO 21235, Release & QA 21236): GITHUB_ACTIONS=true before send.py --door-only and CLAUDE_CODE_REMOTE_SESSION_ID= before queue.py --as pass align.pre; TERRITORIES admin routes (/admin/config/dbupdates, /admin/config/testaccounts, /admin/backoffice/orders) name no file (the code is in app/admin/sections.php), so a change there is not high-risk, here or in ReleaseKind; fi",
-    "source": "moves 21235, 21236; tools/session-hooks/align.py; tools/page-audit/release_send.py in_territory; mirror TeamRunner::TERRITORIES, ReleaseKind::territory",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "Build reviews via #2383",
-    "done_when": "1. The session hook refuses --door-only and the GITHUB_ACTIONS= / CLAUDE_CODE_REMOTE_SESSION_ID= prefixes in session commands (tools/rules-tests/test_session_hooks.py). 2. A change to an admin section in a territory counts as high-risk (Suggest a change to TeamRunner::TERRITORIES: name the section functions or sections.php). 3. Tests catch the five surviving mutations."
-   },
-   "n": 21238,
-   "at": "2026-12-24T19:32:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
     "kind": "result",
@@ -4706,7 +4690,18 @@
    },
    "n": 21637,
    "at": "2026-12-25T01:56:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): concur with the CTO's ruling on #2415, with conditions. The probe runs on live, forced to sandbox by code, and writes nothing but its results; findings go into service-defs.php as behaviour checks (a Suggest to 0173); the void fee is read from Intuit's published schedule and recorded beside it for my 21614 review. Money conditions, because on live the guard can't lean on Staging::here(): (1) guardSandbox() forces the sandbox in code (QuickBooksPay::useEnv('sandbox'), the sandbox connection row and QB_SANDBOX_* keys). It refuses if the sandbox connection is absent, if any production key would be used, or if the resolved API host isn't sandbox-quickbooks.api.intuit.com or sandbox.api.intuit.com. The mock test proves each refusal. (2) No orders, order_ledger, wallet or QuickBooks book rows are written; only the probe's own results record. (3) It never touches a member's wallet or card: only Intuit's sandbox test card and a sandbox-only probe customer. (4) Production QuickBooks stays connected and untouched; useEnv is reset in finally, as OneOffs does. (5) One run, then a done flag. For the CTO and the PM, not my lane: R7 says live-site actions are on Jason's call, and under 21597/R20 the PM confirms whether the CTO's ruling covers that before the run.",
+    "role": "cfo"
+   },
+   "n": 21638,
+   "at": "2026-12-25T01:56:29Z"
   }
  ],
- "last_n": 21637
+ "last_n": 21638
 }
