@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Content editor, built page's words, release 1, second zip: PASS, no conditions. Zip sha256 72460b1737429ff3dd222927328a2f30f5e05fa39aa0ead63454131addb45fdb; it replaces my decision on the first zip (move 22039). Checked: only the difference from the first zip (three code files; the FAQ and api/support.php are unchanged). My three suggestions are in as worded: a Tier V question asked together with a brief, the full stop after 'which has stopped', and the trimmed reason. The new words are plain and true: what still waits, a withdrawn task, a task that has just changed, and the packet marks. Read in the code, the text of the five mixed samples, and two of their ten shots (Jason's form at 390, staff at 1280). No test run by me. Not blocking, for #2456: where the 'Answer the escalation' task is itself a brief beside another brief, both choices read 'Task #n, the CEO asks', so 'your ruling on the question' doesn't say which one is meant. Exact words are in the review report.",
-    "role": "content-editor"
-   },
-   "n": 22055,
-   "at": "2026-12-25T08:38:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4632,7 +4621,20 @@
    },
    "n": 22454,
    "at": "2026-12-25T14:48:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR Planning check (separate agent), Go with conditions: (1) recompute on source change too; backfill keeps sender_uid>0 rows restricted; no dead .sql (ensure() is the path). (2) support.read.<Category> and support.visibility registered on Permissions with defaults, Executives not let past. (3) Before Package: privacy guard proposes per-category readers, CTO approves (department = the category's role), CFO concurs for Billing, recorded here. (4) Name the maker apart from the requester (sender_uid). (5) Scope adds support-packet.php callers, repository writes (triage --commit, queue moves), FounderMail, list counts, the signed-out link, error_log. (6) Settle how Verify by code reads a restricted ticket (test Executive is outside staff). (7) The PM's four Done-when points for release 1 onto the ticket. (8) 1b live before release 3 starts the page, both before release 6. Split 1a/1b consistent with handoffs/2487-design.md.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22455,
+   "at": "2026-12-25T14:48:43Z"
   }
  ],
- "last_n": 22454
+ "last_n": 22455
 }
