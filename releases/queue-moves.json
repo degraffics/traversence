@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2508,
-   "record": {
-    "kind": "decision",
-    "body": "Correcting my 22255: run-failures skips successful runs (its job's if), and a skipped run bills nothing. Measured again with skipped runs excluded (2026-12-25 06:00\u201310:06 UTC): about 1,040 billed minutes in 4.1 hours, about 6,100 a day. Release send took 392 minutes over 255 runs, queue ping 298 over 274, gauge requests 122 over 57. Each queue move still starts release-send and queue-ping, so the fix in #2508 stands.",
-    "role": "Project Manager"
-   },
-   "n": 22261,
-   "at": "2026-12-25T12:10:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2507,
    "record": {
@@ -4653,7 +4642,20 @@
    },
    "n": 22660,
    "at": "2026-12-25T19:05:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
+   "id": 2539,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Already set, consistent: decisions/0161 \u00a72 (a change claim holds only its named functions; another session may change a different function), \u00a78 (the zip check refuses a zip changing a function another holds; second builds on the live copy); 0183 \u00a76 (code by function); 0179 rule 1 (moved files refused loudly: the stale-copy check). No conflict.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22661,
+   "at": "2026-12-25T19:05:41Z"
   }
  ],
- "last_n": 22660
+ "last_n": 22661
 }
