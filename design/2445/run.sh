@@ -1,7 +1,7 @@
 #!/bin/bash
 # run.sh <traverse-3way-sync> <scratch dir>: a fresh copy of the live code, the mockup pages, the shots into this folder. Database: t_design2445 only.
 set -e; H=$(cd "$(dirname "$0")" && pwd); C=$(mktemp -d "$2/d2445.XXXX"); trap 'kill $P 2>/dev/null; rm -r "$C"' EXIT
-cp -r "$1/sync-app" "$C/app"; cp -r "$1/sync-storage" "$C/website"; cp "$H"/0*.md "$C/app/ui/faq/180-work-queue/"
+cp -r "$1/sync-app" "$C/app"; cp -r "$1/sync-storage" "$C/website"; cp "$H"/0*.md "$C/app/ui/faq/180-work-queue/"; cp "$H"/3050-*.md "$C/app/ui/faq/030-the-directory-get-local/"
 # live's folder has no topic.md, so faq.php shows none of its entries (README, "Open"); the copy gets one so the real page can draw the entry
 [ -f "$C/app/ui/faq/180-work-queue/topic.md" ] || echo "## Work queue" > "$C/app/ui/faq/180-work-queue/topic.md"
 export MYSQL_TEST_DSN="mysql:host=127.0.0.1;dbname=t_design2445" MYSQL_TEST_USER=tv MYSQL_TEST_PASS=tv DB_HOST=127.0.0.1 DB_DATABASE=t_design2445 DB_USERNAME=tv DB_PASSWORD=tv
