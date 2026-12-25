@@ -4835,6 +4835,17 @@
    },
    "n": 21599,
    "at": "2026-12-25T00:36:30Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; CFO asked to concur on this record) on Jason's 21597 ('A transaction can not come to a person for processing'): it replaces 21584's 'fallback to Jason as Tier 5'. The fallback, run by the system alone, applies when Intuit's capture of less than the held amount isn't confirmed in the sandbox. Text for 0169 \u00a71a's note, replacing that sentence: \"If a partial capture isn't available, the system settles the order by itself: once the buyer has removed the failed item, it charges the remaining amount on the same card in one new charge (capture:true, Request-Id rest-<oid>) and then voids the original hold (void-<oid>), so the buyer is never charged twice and never pays for the failed item. Both steps retry by their Request-Ids until a definite answer, under the order's tv-pay-<oid> lock. If the new charge is declined, the original hold is voided, nothing is charged, and the order shows Payment needed: the buyer gets a pay link for exactly the remaining amount (R26: never a dead end), the items stay as they are, and the order's ticket follows the payment by code. A domain already registered is held for that payment (no renewal, no transfer) until it is paid. Unpaid at 7 days, the order is closed by code: the cost is booked by code as a loss (0178: no person processes it) and the registered name is left to expire, never resold.\" Why: it keeps 20854 (one order, the failed part never charged) without a person in the path, and the order of steps (charge the rest, then void) means no window where the buyer is double-charged or uncharged by our own doing. R29: tests through guardReal and testHere only, in mock (forced decline, timeout, unknown) and in sandbox.",
+    "role": "cto"
+   },
+   "n": 21600,
+   "at": "2026-12-25T00:36:37Z"
   }
  ],
  "last_n": 21597
