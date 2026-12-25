@@ -194,6 +194,11 @@ try {
     $leak = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE id > $before AND (subject LIKE '%SECRET%' OR request LIKE '%SECRET%')")->fetchColumn();
     $ok('(22519 7) a refused move on a private ticket: the alarm, its system ticket and the log carry its number, never its words', $leak === 0 && strpos($log(), 'SECRET-WHAT') === false && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $A AND body LIKE '%SECRET-WHAT%'")->fetchColumn() === 1);
     $ok('(22519 7) outWords: an open ticket keeps its words; a private one its number and the kind of stop', $S::outWords($tk($O), 'the words', 'a stop') === 'the words' && strpos($S::outWords($tk($A), 'SECRET words', 'a stop'), 'SECRET') === false);
+    // (22519 3) a build task on a private ticket never goes to the Batch job (its answer is saved to the public repo)
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status) VALUES (?, UTC_TIMESTAMP(), 'Build the fix', 'build', 'Builder', 'Queued')")->execute([$A]);
+    $btid = (int) $pdo->lastInsertId(); $holds0 = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $A AND body LIKE " . $pdo->quote('%' . $R::PRIVATE_HOLD . '%'))->fetchColumn();
+    $tbj = new ReflectionMethod($R, 'toBuildJob'); $tbj->setAccessible(true); $bsaid = (string) $tbj->invoke(null, $pdo, $R::task($pdo, $btid), $tk($A), '');
+    $ok('(22519 3) a build task on a private ticket is held, not sent to the Batch job; its thread says why', (string) $R::task($pdo, $btid)['call_id'] === '' && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $A AND body LIKE " . $pdo->quote('%' . $R::PRIVATE_HOLD . '%'))->fetchColumn() > $holds0, $bsaid);
 } catch (Throwable $x) { $ok('the run finished without an error', false, $x->getMessage() . ' @ ' . basename($x->getFile()) . ':' . $x->getLine()); }
 
 // ---- (d) the API, end to end: the endpoint file in a child PHP, with the site's Auth, Response and Access stood in ----------------------------------

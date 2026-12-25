@@ -2458,6 +2458,14 @@ SQL;
             $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status IN ('Queued', 'Running') AND call_id LIKE 'st-%'"); $q->execute([(int) $t['id']]);
             $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
             foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) > $old) return 'a task is running';   // within its lost-call window (then SupportRun::lostCalls takes it)
+            // #2523: a support build job (call rel-st…, SupportRun::toBuildJob) is working while the Batch service has it (its ledger row out), up to the service's own 24 hours (BUILD_HOLD_MIN)
+            $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status = 'Running' AND call_id LIKE 'rel-st%'"); $q->execute([(int) $t['id']]);
+            $old = gmdate('ymdHis', time() - SupportRun::BUILD_HOLD_MIN * 60);
+            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) {
+                if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) <= $old) continue;
+                $b = SupportRun::buildBatch($pdo, (string) $c);
+                if ($b && in_array((string) $b['status'], ['sending', 'sent'], true)) return 'a build job is running';
+            }
             if (self::verifyRunning($pdo, $t)) return 'Verify by code is reading';
             if (SupportRun::paused((int) $t['id'], $pdo) !== '') {   // only a ticket with a task the pause holds (Queued, not sent, not waiting on an event): Release & QA 21271
                 $q = $pdo->prepare("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = ? AND status = 'Queued' AND call_id = '' AND next_step NOT LIKE 'waiting for %'"); $q->execute([(int) $t['id']]);

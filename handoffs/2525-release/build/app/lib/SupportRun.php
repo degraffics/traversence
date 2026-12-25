@@ -520,7 +520,7 @@ final class SupportRun
     {
         $pz = self::pause($pdo); if ($pz !== null && !$pz['allow']) return 0;
         SupportQueue::ensure($pdo);
-        return self::startReady($pdo, 0, $limit) + self::reclaim($pdo) + self::lostCalls($pdo) + self::watchdog($pdo);
+        return self::startReady($pdo, 0, $limit) + self::reclaim($pdo) + self::lostCalls($pdo) + self::lostBuilds($pdo) + self::watchdog($pdo);
     }
 
     /** Run the tasks that are Queued, not sent and not waiting for an event: every ticket's the pause allows, or one ticket's ($ticket: it has just got the turn, #2426). Returns how many. */
@@ -782,6 +782,8 @@ final class SupportRun
      */
     private static function toBuildJob(PDO $pdo, array $t, array $ticket, string $tz): string
     {
+        // #2525 (the privacy guard's 22519 (3)): a restricted ticket's subject, request and evidence never go to the Batch job, whose answer is saved to the public repo
+        if ((string) ($ticket['visibility'] ?? 'restricted') !== 'staff') return self::block($pdo, $t, $ticket, self::PRIVATE_HOLD, 'the Project Manager has it done on the page by a person who can see the ticket, the Project Manager, ' . self::NEXT_TIME, $tz);
         if ($pdo->inTransaction()) return 'open: the sweep sends its build job at the clock\'s next run (a caller\'s transaction is open)';
         $work = (int) ($ticket['legacy_task_id'] ?? 0) ?: self::BATCH_TICKET;
         $plans = []; $paths = [];
@@ -805,10 +807,10 @@ final class SupportRun
         require_once __DIR__ . '/BatchRun.php';
         $job = ['id' => $call, 'ticket' => $work, 'model' => 'claude-sonnet-5-5', 'max_tokens' => 32000, 'expect_tokens' => 16000, 'system' => self::buildSystem(), 'prompt' => $prompt];
         $why = BatchRun::submitBuildJob($pdo, $work, $call, $job, 2.0);
-        if ($why !== '') return self::block($pdo, $t, $ticket, 'the build job was not sent (' . mb_substr($why, 0, 160) . ')', '', $tz);
+        if ($why !== '') return self::buildFailed($pdo, $t, $ticket, 'the build job ' . $call . ' was not sent (' . mb_substr($why, 0, 160) . ')', $tz);
         // #2263 A2: the Batch API accepted the job: its confirmed start
         $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = ?, next_step = 'Running: built by the site\'s release job (Batch)' WHERE id = ?")->execute([$call, (int) $t['id']]);
-        SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'Building by the site\'s release job: ' . $t['task'] . ' (call ' . $call . ').', '', '', $tz);
+        SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'Building by the site\'s release job: ' . $t['task'] . ' (call ' . $call . '). The build job is running at the Batch service since ' . gmdate('Y-m-d H:i') . ' UTC; the site acts on the service\'s answer when it ends.', '', '', $tz);   // #2523: the one line while it runs
         self::ran($pdo, $ticket);
         return 'build job ' . $call;
     }
@@ -826,7 +828,73 @@ final class SupportRun
         $q = $pdo->prepare("SELECT * FROM support_tasks WHERE call_id = ? AND status = 'Running' LIMIT 1"); $q->execute([$call]); $t = $q->fetch(PDO::FETCH_ASSOC);
         if (!$t) return;
         if ($sent) { self::applyActions($pdo, (int) $t['ticket_id'], [['type' => 'task_done', 'task_id' => (int) $t['id'], 'evidence' => 'Built by the site\'s release job: ' . mb_substr($line, 0, 600)]], 'the site (release job)', 'code'); return; }   // the one applier
-        $ticket = SupportQueue::ticket($pdo, (int) $t['ticket_id']); if ($ticket) self::block($pdo, $t, $ticket, 'the release job could not build it: ' . mb_substr($line, 0, 200), '', '');
+        $ticket = SupportQueue::ticket($pdo, (int) $t['ticket_id']); if ($ticket) self::buildFailed($pdo, $t, $ticket, 'the release job ' . $call . ' could not build it: ' . mb_substr($line, 0, 200), '');
+    }
+
+    /** #2523: the Batch service ends every batch within 24 hours (succeeded, errored, canceled or expired; its own limit). Past this many minutes with its
+     *  ledger row still out, the site has failed to read it (BatchRun alarms on that): the clock stops holding the ticket for it. Nothing is re-sent on time. */
+    public const BUILD_HOLD_MIN = 1500;
+    /** #2523: a build job's batch that ended this many minutes ago with its task still Running missed its answer's event (BatchRun::finish): the catch-up. */
+    public const BUILD_SETTLE_MIN = 10;
+    /** #2523: the stable intake id of a build task's machinery ticket: one per task, so a repeat finds the open one. */
+    public static function buildKey(int $taskId): string { return 'build-job-st' . $taskId; }
+
+    /** #2523: a build job's ledger row (BatchRun's ai_batches, the newest for its call), or null when there is none or it can't be read. */
+    public static function buildBatch(PDO $pdo, string $call): ?array
+    {
+        try {
+            require_once __DIR__ . '/Database.php';
+            $q = $pdo->prepare('SELECT status, error, created_at, done_at FROM ' . Database::t('ai_batches') . ' WHERE jobs_path = ? ORDER BY id DESC LIMIT 1'); $q->execute(['site:build-' . $call]);
+            $r = $q->fetch(PDO::FETCH_ASSOC); return $r ?: null;
+        } catch (Throwable $x) { return null; }
+    }
+
+    /**
+     * #2523 (Jason, 2026-12-25: "option 2 now"; "response should trigger action"): the catch-up for a support build job (call rel-st…) whose end
+     * the Batch service has reported but whose event missed its task (BatchRun::finish acts at once; this runs on the sweep): its ledger row is
+     * failed or missing, or ended BUILD_SETTLE_MIN ago with its task still Running. A batch still in progress is never judged: BatchRun keeps
+     * looking until the service says it has ended. Each goes to buildFailed. A ledger that can't be read is left for the next sweep.
+     */
+    public static function lostBuilds(PDO $pdo, int $limit = 20): int
+    {
+        $n = 0; $now = time();
+        $q = $pdo->prepare("SELECT t.id, t.ticket_id, t.call_id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Running' AND t.call_id LIKE 'rel-st%' AND k.status <> 'Closed' AND k.merged_into IS NULL" . self::pauseSql('k.id', $pdo) . " ORDER BY t.id LIMIT " . (int) $limit);
+        $q->execute();
+        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $call = (string) $r['call_id'];
+            $at = DateTime::createFromFormat('ymdHis', (string) substr($call, strrpos($call, '-') + 1), new DateTimeZone('UTC'));
+            $age = $at ? intdiv($now - $at->getTimestamp(), 60) : 0;
+            try { require_once __DIR__ . '/Database.php'; $pdo->query('SELECT 1 FROM ' . Database::t('ai_batches') . ' LIMIT 1'); } catch (Throwable $x) { continue; }   // the ledger can't be read: nothing is judged
+            $b = self::buildBatch($pdo, $call); $st = $b ? (string) $b['status'] : '';
+            $why = '';
+            if ($b === null) { if ($age >= self::BUILD_SETTLE_MIN) $why = 'build job ' . $call . ' has no batch in the ledger'; }
+            elseif ($st === 'failed') $why = 'build job ' . $call . '\'s batch failed: ' . mb_substr(self::one((string) $b['error']), 0, 160);
+            elseif ($st === 'done') { $d = strtotime((string) $b['done_at'] . ' UTC'); if ($d && $now - $d >= self::BUILD_SETTLE_MIN * 60) $why = 'build job ' . $call . '\'s batch ended with no release (no answer, a blank one, or one not handled)'; }
+            if ($why === '') continue;
+            $task = self::task($pdo, (int) $r['id']); $tk = SupportQueue::ticket($pdo, (int) $r['ticket_id']);
+            if (!$task || !$tk) continue;
+            self::buildFailed($pdo, $task, $tk, $why, ''); $n++;
+        }
+        return $n;
+    }
+
+    /**
+     * #2523: a build job that failed (not sent, refused by ReleaseJob, or lost: lostBuilds) runs the stop rule: the first failure re-sends it once by
+     * code (a new call, the same packet from the ticket's records), each with its thread line; the second stops the task with its one question and
+     * opens ONE machinery ticket for the task (buildKey: a repeat finds the open one), named on the support thread once.
+     */
+    private static function buildFailed(PDO $pdo, array $t, array $ticket, string $why, string $tz): string
+    {
+        $out = self::block($pdo, $t, $ticket, $why, '', $tz);
+        if (strpos($out, 'stopped') !== 0) return $out;
+        try {
+            require_once __DIR__ . '/SupportIntake.php';
+            $r = SupportIntake::receive('system', ['id' => self::buildKey((int) $t['id']), 'what' => 'A support build job failed twice (' . $ticket['ticket_no'] . ', task #' . (int) $t['id'] . ')',
+                'detail' => 'Ticket ' . $ticket['ticket_no'] . ', task #' . (int) $t['id'] . ' (' . mb_substr((string) $t['task'], 0, 200) . '): ' . mb_substr($why, 0, 400) . '. It was re-sent once by code and failed again. Next: fix what the error names (the job\'s packet, tools/batch/release_job.py, ReleaseJob or the Batch lane), then re-run the task from its ticket.',
+                'component' => 'releases'], $pdo);
+            if (!empty($r['created'])) SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'The build job failed twice: machinery ticket ' . $r['ticket_no'] . ' is open for it (' . mb_substr($why, 0, 200) . ').', '', '', $tz);
+        } catch (Throwable $x) { self::batchFailed('the machinery ticket for build task #' . (int) $t['id'] . ' was not opened: ' . $x->getMessage()); }
+        return $out;
     }
 
     /** A session or Batch call that never confirmed its start or never recorded its result is a timeout after this many minutes (its run's limit is 20). */
@@ -2403,6 +2471,7 @@ final class SupportRun
             $pdo->prepare('UPDATE support_moves_applied SET result = ? WHERE n = ?')->execute([mb_substr($line, 0, 400), $n]);
             $out[] = $line;
         }
+        if ($moves && is_file(__DIR__ . '/SiteShare.php')) { try { require_once __DIR__ . '/SiteShare.php'; SiteShare::afterMoves($pdo, 'support', array_slice($moves, 0, 50)); } catch (Throwable $x) { if (class_exists('SiteShare')) SiteShare::ticketEvent($pdo, 'support moves', $x); else error_log('site share (support moves): ' . $x->getMessage()); } }   // #2534
         return $out;
     }
 }
