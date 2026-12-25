@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's ruling on #2415, with conditions. The probe runs on live, forced to sandbox by code, and writes nothing but its results; findings go into service-defs.php as behaviour checks (a Suggest to 0173); the void fee is read from Intuit's published schedule and recorded beside it for my 21614 review. Money conditions, because on live the guard can't lean on Staging::here(): (1) guardSandbox() forces the sandbox in code (QuickBooksPay::useEnv('sandbox'), the sandbox connection row and QB_SANDBOX_* keys). It refuses if the sandbox connection is absent, if any production key would be used, or if the resolved API host isn't sandbox-quickbooks.api.intuit.com or sandbox.api.intuit.com. The mock test proves each refusal. (2) No orders, order_ledger, wallet or QuickBooks book rows are written; only the probe's own results record. (3) It never touches a member's wallet or card: only Intuit's sandbox test card and a sandbox-only probe customer. (4) Production QuickBooks stays connected and untouched; useEnv is reset in finally, as OneOffs does. (5) One run, then a done flag. For the CTO and the PM, not my lane: R7 says live-site actions are on Jason's call, and under 21597/R20 the PM confirms whether the CTO's ruling covers that before the run.",
-    "role": "cfo"
-   },
-   "n": 21638,
-   "at": "2026-12-25T01:56:29Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4602,7 +4591,18 @@
    },
    "n": 22037,
    "at": "2026-12-25T08:26:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Built-page check, release 1, as move 21999 asks. Zip support-founder-wait-2445.zip sha256 3eccad5ecdf753243c7235ab2870c6e0eb7a20246f57492069d688a4fcdc8708. PASS WITH ONE CONDITION.\n\nMAIN QUESTION: in the states shown, no wording lets a reader think something is approved, or that relayed words are Jason's answer, when neither is so. Box, both forms, thread lines, refusals, packet marks and FAQ 0050, 0080, 0120 say the same thing. My four conditions of move 21994 are met: box line 1; Undo's way on; the Tier V re-answer words (form, note, Undo, thread, FAQ 0050); the 'still needs' words only while something is unanswered.\n\nCONDITION, in the next zip (SupportRun::founderUndoWhy and ALREADY_STARTED). A brief he answered can be withdrawn while its task is still Queued. Both places treat any status but Queued as started, so Undo's reason then says 'its task has already started with his words. To change what was done, add a task.' Nothing started and nothing was done. For a Withdrawn task:\n- Undo's reason, staff: \"Jason's own ruling can't be undone yet, and its task was withdrawn. To act on his words, undo the withdrawal on its thread line, or add a task.\" Jason: \"Your own ruling can't be undone yet, and its task was withdrawn. To act on your words, undo the withdrawal on its thread line, or add a task.\"\n- Refusal, when he answers again from a page opened before the withdrawal: \"This task was withdrawn, so this answer was not recorded. Your words are still in the form: undo the withdrawal on its thread line, or add a task.\"\nOne test for each. If only this changes, the new sha needs only these lines checked.\n\nSUGGESTION, not a condition: the staff form once nothing is open says 'Jason has already recorded his ruling on his own login.' If a brief was asked again, or another was asked, and then withdrawn unanswered, that ruling doesn't cover it. Truer in every state: \"Jason has recorded a ruling on this ticket on his own login; the thread shows what it answers. What you record here is kept with your name on it: it isn't his approval.\"\n\nHOW CHECKED: text of all 20 page states read; 12 shots at 390 and 2 at 1280 looked at; code and FAQ changes read against live; the zip's 7 site files match the build byte for byte. The condition was found by reading the code, not by running it. Not run: the tests. Not read: the live site.",
+    "role": "editorial-director"
+   },
+   "n": 22038,
+   "at": "2026-12-25T08:26:42Z"
   }
  ],
- "last_n": 22037
+ "last_n": 22038
 }
