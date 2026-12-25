@@ -96,7 +96,7 @@ $k = 0; $key = function () use (&$k) { return 'r2press' . str_pad((string) ++$k,
 // one hold: a domain (held) and a prorated pack; registered before the capture, captured once in full, then fulfilled
 $d1 = $domain('brewhouse-shoplow.com'); $p1 = $pack('storage_50');
 $t('Review: the pack prorated to Brew House\'s plan, $3.07', $p1['cents'] === 307, $p1);
-$id = CartHold::place($pdo, 7, $L, [$d1, $p1], ['wallet' => 1], ['tax_cents' => 0], $key());
+$id = CartHold::place($pdo, 7, $L, [$d1, $p1], ['wallet' => 1], ['street' => '1 Main St', 'city' => 'Springerville', 'state' => 'AZ', 'zip' => '85938', 'tax_cents' => 0], $key());
 for ($i = 0; $i < 5 && in_array(CartHold::get($pdo, $id)['state'], ['held', 'confirming'], true); $i++) CartHold::step($pdo, $id);
 $h = CartHold::get($pdo, $id);
 $t('one hold of the full amount, captured once in full ($17.99 + $3.07)', $h['state'] === 'captured' && (int) $h['held_cents'] === 1799 + 307 && (int) $h['captured_cents'] === 1799 + 307, $h);
@@ -108,7 +108,7 @@ $t('one authorization and one capture, nothing else charged', $sent('#/payments/
 // a refused domain: failed, removed, the rest captured (partial), never registered or charged
 putenv('DOMAINS_MOCK_FAIL=["brewhouse-taken.com"]');
 $d2 = $domain('brewhouse-taken.com'); $p2 = $pack('storage_25');
-$id = CartHold::place($pdo, 7, $L, [$d2, $p2], ['wallet' => 1], ['tax_cents' => 0], $key());
+$id = CartHold::place($pdo, 7, $L, [$d2, $p2], ['wallet' => 1], ['street' => '1 Main St', 'city' => 'Springerville', 'state' => 'AZ', 'zip' => '85938', 'tax_cents' => 0], $key());
 $its = CartHold::items($pdo, $id);
 $fd = array_values(array_filter($its, fn ($x) => $x['kind'] === 'domain'))[0] ?? [];
 $t('the refused domain is a failed item with Name.com\'s words', ($fd['state'] ?? '') === 'failed' && ($fd['why'] ?? '') !== '', $fd);
@@ -125,6 +125,7 @@ $s = Billing::get($pdo, 1);
 $row = $pdo->query("SELECT * FROM subscription_charges WHERE sub_id = 1 AND kind = 'renewal'")->fetch(PDO::FETCH_ASSOC);
 $t('renewal: held, extended to Jan 24, captured once', $r === 'renewed' && $s['period_end'] === '2027-01-24' && $row['status'] === 'paid' && $row['charge_id'] !== '' && $sent('#/payments/charges$#') === $before + 1, [$r, $s['period_end'], $row]);
 $hr = $pdo->query("SELECT * FROM cart_holds ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$t('renewal: booked once, by the order\'s invoice and card payment (no Sales Receipt of its own)', $row['receipt_id'] === 'hold-' . (int) $pdo->query('SELECT MAX(id) FROM cart_holds')->fetchColumn() && $sent('#/salesreceipt#') === 0, [$row['receipt_id'], $sent('#/salesreceipt#')]);
 $t('renewal: the hold was on the plan\'s wallet card, for the plan and its packs', (int) $hr['card_id'] === 1 && (int) $hr['held_cents'] === 7995 + 595 + 295 && $hr['state'] === 'captured', $hr);
 $r2 = Billing::renew($pdo, Billing::get($pdo, 1));
 $t('renewal: not due again, nothing more held', $r2 === 'skipped' && $sent('#/payments/charges$#') === $before + 1);

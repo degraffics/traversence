@@ -83,12 +83,12 @@ throws(fn () => CartHold::adapter('plan')->price($pdo, ['kind' => 'plan', 'ref' 
 // ---- packs: prorated, or Waits for a plan -----------------------------------------------------------------------------------------
 $pk = CartHold::adapter('pack');
 $l1 = $line(1, 'listing', 1, 'storage_50');
-$p = $pk->price($pdo, ['kind' => 'pack', 'ref' => (string) $l1['id'], 'title' => '+50 GB storage', 'cents' => 307], ['type' => 'listing', 'id' => 1]);
+$p = $pk->quote($pdo, ['kind' => 'pack', 'ref' => (string) $l1['id'], 'title' => '+50 GB storage', 'cents' => 307], ['type' => 'listing', 'id' => 1]);
 ok($p['cents'] === 307 && $p['waits'] === '' && $p['renews'] === '2027-01-09', 'pack: prorated to Brew House\'s period, Dec 24 to Jan 9 on $5.95 is $3.07, renewing Jan 9', $p);
 ok(strpos($p['note'], '$3.07 to Jan 9') !== false && strpos($p['note'], '$5.95/month') !== false, 'pack: Review shows the prorated amount and the renewal', $p['note']);
-$p = $pk->price($pdo, $l1, ['type' => 'listing', 'id' => 2]);
+$p = $pk->quote($pdo, $l1, ['type' => 'listing', 'id' => 2]);
 ok($p['cents'] === 0 && $p['waits'] === 'Waits for a plan' && $p['month'] === 595, 'pack: on Free it waits for a plan, not charged, not in the total', $p);
-$p = $pk->price($pdo, $l1, ['type' => 'listing', 'id' => 3]);
+$p = $pk->quote($pdo, $l1, ['type' => 'listing', 'id' => 3]);
 ok($p['cents'] === 0 && $p['waits'] === 'Waits for a plan' && strpos($p['note'], 'trial') !== false, 'pack: on a trial it waits too, and says why', $p);
 $p = CartPackShare::price($pdo, 1, 'user', 1, 'storage_50');
 ok($p['waits'] === 'Waits for a plan', 'pack: a person on Personal (free) waits for a plan');
@@ -108,9 +108,11 @@ ok($p['cents'] === (int) round(10000 * 16 / 31) + 25000 && strpos($p['note'], 's
 
 // ---- a plan the order starts, then its pack: paid by the hold, never charged again ----------------------------------------------------
 $pl = CartHold::adapter('plan');
-$p = $pl->price($pdo, $lp, ['type' => 'user', 'id' => 1]);
+$p = $pl->quote($pdo, $lp, ['type' => 'user', 'id' => 1]);
 ok($p['cents'] === 495 && strpos($p['note'], 'Jan 24') !== false, 'plan: Personal Plus starts at $4.95, renewing Jan 24', $p);
-ok($pl->price($pdo, $lp, ['type' => 'listing', 'id' => 1])['why'] !== '', 'plan: a person\'s plan refused for a business (its kind)');
+ok($pl->quote($pdo, $lp, ['type' => 'listing', 'id' => 1])['why'] !== '', 'plan: a person\'s plan refused for a business (its kind)');
+throws(fn () => $pl->price($pdo, $lp, ['type' => 'listing', 'id' => 1]), 'price(): a line with a why is refused, nothing held or charged', 'Nothing was held');
+ok(($pl->price($pdo, $lp, ['type' => 'user', 'id' => 1])['taxable'] ?? null) === false, 'price(): plans aren\'t taxed (taxable false)');
 $h = $hold(1, 'user', 1);
 ok($pl->confirm($pdo, $item($lp, 495), $h)['state'] === 'done', 'plan: nothing to confirm, done at once');
 throws(fn () => Billing::paidByHold(['id' => 9, 'charge_id' => ''], fn () => 1), 'paidByHold: refused without a captured charge', 'captured hold');
@@ -120,14 +122,14 @@ $s = Billing::current($pdo, 'user', 1);
 ok($s && $s['plan'] === 'personal_plus' && $s['status'] === 'active' && $s['period_end'] === '2027-01-24' && $s['card_id'] === 'MCARD-sam4242', 'plan fulfil: Personal Plus on, renewing Jan 24 on the hold\'s card (Visa ··4242)', $s);
 ok($q("SELECT CONCAT(status, '|', charge_id, '|', receipt_id, '|', amount_cents) FROM subscription_charges WHERE kind = 'start' AND sub_id = " . (int) $s['id']) === 'paid|HOLDCH-' . $h['id'] . '|hold-' . $h['id'] . '|495', 'plan fulfil: its charge recorded as paid by the hold\'s capture, no card call, no receipt of its own');
 $lpk = $line(1, 'user', 1, 'storage_50');
-$p = $pk->price($pdo, $lpk, ['type' => 'user', 'id' => 1]);
+$p = $pk->quote($pdo, $lpk, ['type' => 'user', 'id' => 1]);
 ok($p['cents'] === 595, 'pack after the plan started today: a full month', $p);
 $pk->fulfil($pdo, $item($lpk, 595), $h);
 ok((int) $q("SELECT COUNT(*) FROM subscription_addons WHERE addon = 'storage_50' AND sub_id = " . (int) $s['id']) === 1 && $q("SELECT CONCAT(status, '|', charge_id, '|', amount_cents) FROM subscription_charges WHERE kind = 'addon' AND sub_id = " . (int) $s['id']) === 'paid|HOLDCH-' . $h['id'] . '|595', 'pack fulfil: on the plan, paid by the same capture');
 throws(fn () => $pk->fulfil($pdo, $item($line(1, 'listing', 2, 'storage_25'), 0), $captured($hold(1, 'listing', 2))), 'pack fulfil on Free: refused, it waits for a plan', 'Waits for a plan');
 // a change of plan on a paid plan: the rest of the period now
 $lc = $line(1, 'listing', 1, 'strategic');
-$p = CartHold::adapter('plan')->price($pdo, $lc, ['type' => 'listing', 'id' => 1]);
+$p = CartHold::adapter('plan')->quote($pdo, $lc, ['type' => 'listing', 'id' => 1]);
 ok($p['cents'] === (int) round((22995 - 7995) * 16 / 31) && strpos($p['note'], 'Jan 9') !== false, 'plan change: an upgrade charged for the rest of the period, to Jan 9', $p);
 $h2 = $captured($hold(1, 'listing', 1));
 CartHold::adapter('plan')->fulfil($pdo, $item($lc, $p['cents']), $h2);
@@ -137,12 +139,12 @@ $c->exec("UPDATE subscriptions SET plan = 'core', price_cents = 7995 WHERE id = 
 // ---- one-offs: a month of Pro, Keep in 4K ------------------------------------------------------------------------------------------
 $oo = CartHold::adapter('oneoff');
 $lo = $line(2, 'oneoff', 2, 'pro_month', 1, 'once');
-ok($oo->price($pdo, $lo, ['type' => 'user', 'id' => 2])['cents'] === 995, 'pro month: $9.95, once');
-ok(strpos($oo->price($pdo, $lo, ['type' => 'listing', 'id' => 1])['why'], 'person only') !== false, 'pro month: for a person only (it stays when the cart moves to a business)');
+ok($oo->quote($pdo, $lo, ['type' => 'user', 'id' => 2])['cents'] === 995, 'pro month: $9.95, once');
+ok(strpos($oo->quote($pdo, $lo, ['type' => 'listing', 'id' => 1])['why'], 'person only') !== false, 'pro month: for a person only (it stays when the cart moves to a business)');
 $oo->fulfil($pdo, $item($lo, 995), $captured($hold(2, 'user', 2)));
 $s2 = Billing::current($pdo, 'user', 2);
 ok($s2 && $s2['plan'] === 'personal_pro' && (int) $s2['month_only'] === 1 && (int) $s2['cancel_at_end'] === 1, 'pro month fulfil: a month of Pro, nothing renews', $s2);
-ok(strpos(CartHold::adapter('oneoff')->price($pdo, ['item' => 'keep_4k', 'user_id' => 1, 'owner_type' => 'media', 'owner_id' => 1], ['type' => 'listing', 'id' => 1])['why'], 'person only') !== false, 'keep in 4K: for a person only');
+ok(strpos(CartHold::adapter('oneoff')->quote($pdo, ['item' => 'keep_4k', 'user_id' => 1, 'owner_type' => 'media', 'owner_id' => 1], ['type' => 'listing', 'id' => 1])['why'], 'person only') !== false, 'keep in 4K: for a person only');
 
 // ---- domains: held while it registers ------------------------------------------------------------------------------------------------
 require_once $app . '/lib/AccountDomains.php';
@@ -154,7 +156,7 @@ $dl = function (string $d, string $type = 'user', int $id = 1, bool $privacy = t
 };
 $dom = CartHold::adapter('domain');
 $ld = $dl('samrivera-photos.com');
-$p = $dom->price($pdo, $ld, ['type' => 'user', 'id' => 1]);
+$p = $dom->quote($pdo, $ld, ['type' => 'user', 'id' => 1]);
 ok($p['cents'] === 1299 + 500 && $p['why'] === '' && $p['privacy'] === true && $p['registrant'] === 'Sam Rivera', 'domain: priced again for its holder, registered to Sam, with WHOIS privacy', $p);
 ok(strpos($p['note'], 'held while it registers, then charged') !== false && strpos($p['note'], 'Non-refundable once registered') !== false, 'domain: Review\'s words, as round 33 draws them', $p['note']);
 $h = $hold(1, 'user', 1);
@@ -192,7 +194,7 @@ $rr = $dom->confirm($pdo, $ditem($lr, 100), $hold(1, 'listing', 1));
 ok($rr['state'] === 'failed' && strpos($rr['why'], 'price changed') !== false && !$q("SELECT id FROM account_domains WHERE domain = 'brewhouse-dear.com'"), 'domain confirm: a price above the held amount: failed, nothing registered', $rr);
 // privacy off is kept and sent
 $lx = $dl('sam-noprivacy.com', 'user', 1, false);
-$px = $dom->price($pdo, $lx, ['type' => 'user', 'id' => 1]);
+$px = $dom->quote($pdo, $lx, ['type' => 'user', 'id' => 1]);
 ok($px['privacy'] === false && strpos($px['note'], 'without WHOIS privacy') !== false, 'domain: WHOIS privacy off is shown as off', $px);
 
 // ---- the change of customer: the registrant becomes the account, privacy kept, Undo reverts it ------------------------------------------
@@ -204,7 +206,7 @@ ok($dom instanceof CartMoveAware, 'move: the domain adapter is CartMoveAware (Ca
 $r = AccountDomains::cartRow($pdo, (int) $lmv['owner_id']);
 [$org, $person, $priv] = AccountDomains::registrantOf($r);
 ok($r['owner_type'] === 'listing' && (int) $r['owner_id'] === 1 && $org === 'Brew House' && $person === 'Sam Rivera' && $priv === false, 'move: the registrant becomes Brew House (Sam the contact), WHOIS privacy kept as it was (off)', [$org, $person, $priv]);
-ok($dom->price($pdo, ['kind' => 'domain', 'ref' => (string) $lmv['owner_id'], 'title' => 'samsbrew.com', 'cents' => 1799], ['type' => 'listing', 'id' => 1])['registrant'] === 'Brew House', 'move: Review shows the new registrant before Place order');
+ok($dom->quote($pdo, ['kind' => 'domain', 'ref' => (string) $lmv['owner_id'], 'title' => 'samsbrew.com', 'cents' => 1799], ['type' => 'listing', 'id' => 1])['registrant'] === 'Brew House', 'move: Review shows the new registrant before Place order');
 $dom->unmoved($pdo, $mrow, $undo);
 $r = AccountDomains::cartRow($pdo, (int) $lmv['owner_id']);
 [$org, , $priv] = AccountDomains::registrantOf($r);
@@ -212,7 +214,7 @@ ok($r['owner_type'] === 'user' && $org === '' && $priv === false, 'move Undo: th
 $lrn = $line(1, 'oneoff', 0, 'domain_renewal');
 $pdo->prepare("INSERT INTO domain_cart (user_id, owner_type, owner_id, kind, domain, domain_id, price_cents, cost_cents, renew_cents, renew_cost_cents, created_at) VALUES (1, 'user', 1, 'renewal', 'samrivera-photos.com', ?, 1799, 1299, 1799, 1299, NOW())")->execute([$did]);
 $pdo->prepare('UPDATE cart_plans SET owner_id = ? WHERE id = ?')->execute([(int) $pdo->lastInsertId(), (int) $lrn['id']]); $lrn['owner_id'] = (int) $q('SELECT MAX(id) FROM domain_cart');
-ok(strpos(CartHold::adapter('domain')->price($pdo, $lrn, ['type' => 'listing', 'id' => 1])['why'], 'another account') !== false, 'move: a renewal stays with its domain\'s account, with its reason');
+ok(strpos(CartHold::adapter('domain')->quote($pdo, $lrn, ['type' => 'listing', 'id' => 1])['why'], 'another account') !== false, 'move: a renewal stays with its domain\'s account, with its reason');
 $hr = $hold(1, 'user', 1);
 $exp = (string) $q("SELECT expires_at FROM account_domains WHERE id = $did");
 ok(CartHold::adapter('domain')->confirm($pdo, $ditem($lrn, 1799), $hr)['state'] === 'done', 'domain renewal confirm: renewed at Name.com before the capture');
@@ -226,7 +228,7 @@ $sid = (int) $c->lastInsertId(); $c->exec("UPDATE subscriptions SET fails = 1, n
 $c->exec("INSERT INTO subscription_charges (sub_id, kind, amount_cents, items, status, req_key) VALUES ($sid, 'renewal', 1495, '" . json_encode(['lines' => [['QR plan', 1495]]]) . "', 'held', 'sub$sid-renew-2026-12-20-1')");
 $row = (int) $c->lastInsertId();
 $ri = ['id' => 1, 'kind' => 'plan_renewal', 'ref' => $row, 'cents' => 1495];
-ok($rn->price($pdo, ['ref' => $row], ['type' => 'user', 'id' => 2])['cents'] === 1495, 'renewal: priced as held, the plan at the price it was taken at');
+ok($rn->quote($pdo, ['ref' => $row], ['type' => 'user', 'id' => 2])['cents'] === 1495, 'renewal: priced as held, the plan at the price it was taken at');
 $hA = $hold(2, 'user', 2);
 ok($rn->confirm($pdo, $ri, $hA)['state'] === 'done' && $q("SELECT CONCAT(status, '|', period_start, '|', period_end, '|', fails) FROM subscriptions WHERE id = $sid") === 'active|2026-12-24|2027-01-24|0', 'renewal confirm: past due, extended from today to Jan 24');
 $rn->confirm($pdo, $ri, $hA);
