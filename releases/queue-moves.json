@@ -5,17 +5,6 @@
    "id": 2448,
    "record": {
     "kind": "decision",
-    "body": "Build review (CTO), PR #2911 at 9f7db0f53e0ed2388bab391aff3fd260b831c15b: Go, no must-fix. It replaces my No-go at f8bf6972 (21900); its three items are fixed.\nCondition 2 (21877, 21882) now holds: with the zip's retry spent, a head this workflow made waits for a push, past the 6-hour trim and after a killed run. The commit subject (own_head) is a safe signal here: it only decides whether to wait, never approves or merges, and it is asked only when moves_history says the retry is spent. Copying the words only makes that head wait. An own head whose zip was never retried is still recovered. The merge is still pinned to the verified sha or this run's own leased rebuild.\nSHOULD-FIX 1: release_send.py ask_spent (line 400) says one question 'once for this head', but recorded() reads the 6-hour queue file, so after each trim the same question is asked again (reproduced). 0184 says one question. Look the key up in moves_history.\nSHOULD-FIX 2: a real push whose tip keeps the workflow's subject (a rebase or amend of its commit) also waits, though the record says 'a new push' is enough (reproduced; an ordinary new commit on top is sent). Say 'a new commit on the branch' in ask_spent's Next, ONCE and cmd_land's line. Never a dead end: the ticket has the question.\nKnown and accepted: if a builder's push after a spent retry is itself killed after put_outputs, that head waits too, with the question. Safe side.\nTests rerun in a scratch copy: test_land 39 and release_send_test 46 pass. Real GitHub lag and a live run are untested. This is a plain review record; Release & QA's build gate is its own.",
-    "role": "cto"
-   },
-   "n": 21920,
-   "at": "2026-12-25T07:19:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
     "body": "Gate build: Go. Release & QA build review 2 of PR #2911 at head 9f7db0f53e0ed2388bab391aff3fd260b831c15b (a separate subagent, not the builder; tools only, no zip): Go. No must-fix left.\nRAN: test_land 39, release_send_test 46 and the other four tools/workflow-tests suites: all pass (site_setup_test item 4 not run: no site setup here). 15 mutations, and my own probes on scratch git repos.\nMUST-FIX 1 of 21916 is closed: a spent retry, with the queue file trimmed, is not sent.\nMUST-FIX 2 is closed: the head the real put_outputs pushes after a spent retry is not sent in three runs and asks one question; a real land() rebuild is recognised as this workflow's own head too. A zip never retried is still recovered.\nEvery mutation that survived last time and that I listed is now caught.\nSTUCK HEADS: an ordinary commit and a merge of main into the branch are both sent. One case waits wrongly: a builder's push that amends or rebases this workflow's own commit keeps its subject, so own_head() takes it for the workflow's; one more ordinary commit frees it.\nSHOULD-FIX: (a) release_send.py:884 (nxt): a retry refused for a reason that doesn't pass (a conflict, say) still records 'this head is tried again after 6 hours'. That is now false: it waits for a push, and asks only after the trim. Reproduced. (b) own_head() rests on the two commit subjects, but no test ties it to them: rewording either in put_outputs or land.rebuild leaves every test green and would silently bring must-fix 2 back. (c) ask_spent says once for this head, but recorded() reads the 6-hour file, so the question is asked again after each trim. Reproduced. (d) Also uncaught by the tests: the retry flag in handover.json, and a passing code set on land()'s second rebuild refusal.\nUNTESTED: real GitHub lag and merge answers, the workflow run live.",
     "role": "Release & QA Engineering Lead",
     "gate": "build",
@@ -4581,7 +4570,18 @@
    },
    "n": 22319,
    "at": "2026-12-25T13:37:14Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session; CFO asked to concur on this record) on Intuit's sandbox results (record 43369, 13:31 UTC). Confirmed as the system's measured behaviour: partial capture works ( of a 0 capture:false hold, HTTP 200 CAPTURED); one capture per charge (a second is refused, 400 PMT-4000); void is POST txn-requests/{rid}/void (201 VOIDED, read back CANCELLED); a resent Request-Id is idempotent; saved-card holds and several holds at once work.\nRuling: 20854's path is the build. One authorization for the order's full amount, captured exactly once: in full on success, or for the remainder after the buyer removes an unresolved item (that item's part is never charged). 21614's per-item fallback is dropped from the build. It stays in the record, to be revived only if a production check contradicts the sandbox.\nThe remainder after a partial capture: do NOT void it. A void of that charge would cancel the capture itself, and Intuit allows no second capture, so the uncaptured part is released by the card issuer under its own rules. The page and the receipt say 'Charged $X; the rest of the hold is released by your bank' (the words in Held, Charged, Released, 20769). A hold never captured (a cancel, a timeout or an all-failed order) is still voided by code (21606 (4), 21603).\nConditions: before Build, the probe also records a void attempted after a partial capture, to show the refusal or the cancel, so the 'never void after capture' rule is measured, not assumed. The first live orders are read back, by charge status and amounts, as the production check of these sandbox results.",
+    "role": "cto"
+   },
+   "n": 22320,
+   "at": "2026-12-25T13:37:40Z"
   }
  ],
- "last_n": 22319
+ "last_n": 22320
 }
