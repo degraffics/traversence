@@ -5299,6 +5299,20 @@
    },
    "n": 22619,
    "at": "2026-12-25T16:20:01Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5gc5NqXuyhHwawr1of)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Build gate on cart-hold-r1-2372.zip (sha256 matched). Ran test_cart_hold.php on the live mirror's app/ with the zip over it: 64 passed, 0 failed. php -l clean on all 8 PHP files; no PHP 8.1+ features (R37). Zip check: checked clean, no blocks. Reviewed against the ruled money design: every hold, capture, void and read-back goes through guardReal first; one authorization of the full amount; capture once with a fixed Request-Id (a 409 second capture is treated as standing); a captured or capture-sent hold is never voided; window 2 min extended to 10 then voided; failed items are never charged; the move locks both carts in order and re-checks canManage inside the transaction; Undo is compare-and-set and refused after an order; switched off (ON = false); QrIssue callers that pass no listing are unchanged. No-go for two must-fix money-path bugs: (1) CartHold::cancel (CartHold.php ~486-497) returns as if cancelled when the capture was already sent with no answer (voidNow only logs void_refused), so the buyer is told it was cancelled and the next step captures: refuse the cancel with the reason. (2) CartHold::place (CartHold.php ~193-211) checks locked() and inserts the hold with no per-holder lock, so two Place presses with different keys at once make two holds and two captures for one cart (the second GO Code's fulfil then fails after the money is taken): serialize per holder (GET_LOCK or cart_locks FOR UPDATE, which also closes the race with CartMove). Should-fix: (3) CartHold.php ~363/372: a definitive capture refusal voids using the stale row while capture_sent is already 1 in the table; if that void gets no answer, void_due stays 1 and every later sweep refuses the void, logging void_refused each tick: clear capture_sent on a definitive refusal. (4) place() trusts the caller's tax_cents: R3 must compute it on the server. (5) pay_wait_tick runs the sweep (creating the tables on live) while switched off.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "05db0be886ffc82d51afe9df32a34408ed1fc4a12bbed163f5c723139e8ffa22"
+   },
+   "n": 22620,
+   "at": "2026-12-25T16:20:54Z"
   }
  ],
  "last_n": 22607
