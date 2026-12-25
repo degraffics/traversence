@@ -1,0 +1,58 @@
+{
+ "ticket": 2523,
+ "title": "A support build job's end, as the Batch service reports it, is acted on: re-sent once, then one machinery ticket",
+ "why": "Jason, 2026-12-25: 'option 2 now', 'response should trigger action'. A build job whose batch the service ended with no answer to send (errored, expired, canceled, blank) left its task Running for good; a refusal opened one machinery ticket per call; and the clock escalated a ticket whose job was still running, because SupportQueue::working() saw only st- calls (the 0184 §2 note of #2385: time allowed measures waiting, never working). Ticket 6 escalated four times with nothing to decide.",
+ "scope": [
+  "app/lib/BatchRun.php",
+  "app/lib/SupportRun.php",
+  "app/lib/SupportQueue.php",
+  "app/lib/ReleaseJob.php"
+ ],
+ "changes": [
+  {
+   "what": "When the service ends a site:build-rel-st batch with no answer to send, its task is told at once with the service's own word; a succeeded answer goes to ReleaseJob as before",
+   "where": "BatchRun::finish"
+  },
+  {
+   "what": "A build job that fails (not sent, refused by ReleaseJob, or ended with no answer) runs the stop rule: re-sent once by code with a new call id; the second failure stops with its one question and opens ONE machinery ticket for the task (intake id build-job-st<task>), named once on the thread",
+   "where": "SupportRun::buildFailed, toBuildJob, onBuildAnswer"
+  },
+  {
+   "what": "The catch-up on the sweep for an end whose event missed its task (ledger failed or missing, or done 10 minutes with the task still Running); a batch in progress is never judged and nothing is re-sent on a timer",
+   "where": "SupportRun::lostBuilds, sweep"
+  },
+  {
+   "what": "A build job's batch out at the service holds the clock (no escalation, no decide agent) up to the service's own 24 hours",
+   "where": "SupportQueue::working, SupportRun::BUILD_HOLD_MIN"
+  },
+  {
+   "what": "The one line while it runs: 'The build job is running at the Batch service since <time> UTC; the site acts on the service's answer when it ends.'",
+   "where": "SupportRun::toBuildJob"
+  },
+  {
+   "what": "Replaces ReleaseJob's per-call system ticket (release-job-<ticket>-<call>) for rel-st calls with A2's per-task one; other release jobs unchanged",
+   "where": "ReleaseJob::send"
+  },
+  {
+   "what": "A build job's end that can't be told to its task opens a system ticket (build-job-end-<call>) naming the job, the batch and its end; the sweep's catch-up still tells the task (release-send's door, 2026-12-25)",
+   "where": "BatchRun::finish"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/build_job_retry.php",
+  "tools/support-step5-tests/build_job_finish.php",
+  "tools/support-step5-tests/lost_calls.php",
+  "tools/support-step5-tests/queue_turn.php",
+  "tools/support-step5-tests/no_dead_ends.php"
+ ],
+ "high_risk": "BatchRun is a pipeline file (Tier 4, the CTO): task states, machinery tickets, and one paid build re-send per task (about $0.13 a job, the API credit)",
+ "evidence": "Built on the live mirror main 04e0394 (the four files unchanged since 4c5d45f). build_job_retry.php (with build_job_finish.php, the real BatchRun::finish behind its HTTP and git seams) 30/0 on MariaDB 10.11, PHP 8.3; fails on live's files. Seven deliberate breaks each caught. lost_calls 4/0, queue_turn 62/0, no_dead_ends 40/0, founder_answer_guard 29/0, tier_true 90/0, pause_allow 12/0, task_states 37/0 on this release; batchrun_cache and batchrun_limit pass; batchrun_run_test has one failure on live and on this release alike. The Batch API's behaviour (no push, polling only; in_progress|canceling|ended; 24-hour expiry; succeeded|errored|canceled|expired, error at result.error.error.message; 29 days) read from Anthropic's docs on 2026-12-25. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/build_job_retry.php",
+   "what": "A build job with no usable answer, as the service reports it, is re-sent once by code; a second failure opens one machinery ticket naming the job, its error and the ticket; no duplicate on a repeat; a job still running is neither re-sent nor escalated"
+  }
+ ],
+ "way_back": "Withdraw the release: the four files return to live's copies; nothing is migrated or stored that needs undoing (machinery tickets it opened stay as tickets).",
+ "data_reason": "No stored data is changed by a migration or fix. At run time it moves support_tasks (Running to Queued for its one retry, or No-go with its question) and opens at most one system ticket per build task (build-job-st<task>), plus one if a build job's end can't be told to its task (build-job-end-<call>)."
+}
