@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Round 2: all six round-1 items taken: the size line wraps at 390 and says the fix; the held note leads 'Verify is held, because it would read only part of this Done-when:' (Verify's refusal too); the reason reads 'the Done-when's item 3 is\u2026'; the thread question has no set_field; FAQ 0050 and 0080 added. One change left, R8 words kept true: in donewhen-long-390 the form's note still reads 'the Done-when has 21 items; Verify reads up to 20: \u2026' under a box that now holds one 8,999-character item. Clear the form's note on input (the size line already says what is true). FAQ wording to fold in: 0050 'and a longer one is refused with the limit named, never cut' -> 'and Save refuses one over any of these, naming the limit; nothing is cut' (a 21-item one is refused too, not only a longer one). 0080: put the sentence back as it was, '\u2026numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them.', then 'It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked \"not read by Verify\", and a Done-when past either limit holds Verify, with one question to the Project Manager, until \u270e shortens or splits it (nothing is cut).' Nit, no change needed: the held note says 'Done-when' twice ('\u2026this Done-when: the Done-when has 23 items'), which is acceptable because the reason string is shared."
-   },
-   "n": 21277,
-   "at": "2026-12-24T19:47:40Z"
-  },
-  {
    "session": "content-editor (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4710,7 +4698,20 @@
    },
    "n": 21676,
    "at": "2026-12-25T02:49:35Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
+   "id": 2392,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, plan r1 (handoffs/2392-plan.md at 7c859c3): GO with 5 conditions.\n\nCHECKED\n- Both rulings are real. Move 20500 (at bd5870e) and move 20505 (at dead43c) are senior CEO decisions on #2276, each marked \"Decision (Tier IV)\", and each contains its rules.json quote word for word.\n- The fault is as described: rules_drift.py --base origin/main gives the 2 refusals; tools/rules-tests gives 6 failed, 93 passed.\n- Not already set: no decision or playbook text holds either ruling. Only code, tests, rules.json, its inventory and hand-offs mention them.\n- Right home: 0184 \u00a75. Its 2026-12-18 (late) note already sources #2276's other two rules this way, and playbook \u00a73 closes a gap with a dated note in the decision. Moving the source text conflicts with no decision.\n- Approval: the note records rulings already made at Tier IV, so it needs no new ruling and nothing from Jason; the PM's Planning Go is enough. Text that goes beyond the rulings would need \"Suggest a change to 0184 \u00a75\".\n- Refusing queue-moves.json as a source needs no \"Suggest a change\". The registry already requires each quote to be in its source file, Done when 1 allows a source that isn't trimmed, and handoffs/2026-12-17-2035-stale-retriage/README.md already says the file is \"a window, not the record\".\n- Later changes: I read every queue move from 20101 to 21675 (no gaps) and 0184's later notes. Neither quoted sentence is replaced. Details of 20505 have changed: see condition 2.\n\nCONDITIONS\n1. Form: a new dated note (2026-12-25, #2392) after \u00a75's last note, existing text untouched. One bullet per rule, named by its id. Quote exactly \"hand-offs carry only state and pointers, never procedures\" and \"alignment is enforced by the harness and the site, not by memory\". Give for each: the senior CEO, Tier IV, #2276, move number, full commit, and the move's recorded time (19:47:12 and 19:52:40 UTC on 2026-12-18; the times inside the bodies, 19:48 and 20:03, differ). Attribute the rulings to the senior CEO, not to Jason.\n2. Don't present 20505's five numbered parts as today's rule. Leave them out with a pointer to the move, or quote them \"as ruled then\" and name what came later: move 20507 adds role parameters; #2383 (move 21159, release_send_only now true) means sessions hand releases over and no longer run send.py; 0184's note of 2026-12-23 ~16:50 UTC governs which runner a task gets.\n3. State the check's real reach: HANDOFF-NO-PROCEDURE's code reads only changed handoffs/senior-ceo-*.md files. Don't write that every hand-off is checked.\n4. Words stay true: add the new refusal to rules_registry.py's header, which lists what the check refuses. Regenerate claude-docs/rules-enforcement.md with --inventory. Don't hand-edit decisions/index.md: the site audit generates it. No CLAUDE.md or README.md change is needed.\n5. Merge the latest main before building: it has since changed rules.json (a decisions_no_rule entry for 0173); keep that entry.\n\nSmall correction, not a condition: the check runs only on PRs that touch the paths listed in rules-registry.yml, so \"every PR\" means every PR it runs on.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21677,
+   "at": "2026-12-25T02:49:48Z"
   }
  ],
- "last_n": 21676
+ "last_n": 21677
 }
