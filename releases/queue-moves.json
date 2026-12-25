@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r8: pass. Mockup r8 at cdc887f21. One command in place of the copied steps makes 11 and 17 shorter and easier to act on: 17 goes from 1,882 to 1,284 characters, 11 from 1,251 to 1,118, and in both the last thing to do is one line to copy. My r6 suggestion about counting the last three commands (21543) no longer applies. In 17, \"marks\" is said the same way in the held-back check, the line about live and the lead sentence, so the reader knows what to look for.\nLooked at: the text of every state against r6, and the 1280 and 390 PNGs of all 15 changed states as contact sheets. In the 13 besides 11 and 17, \"with main merged in\" is the only change; at 390 it adds one line and breaks nothing.\nMeasured again (Chromium), all 22 states: no sideways scroll at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the new command wraps at its spaces and hyphens. Lines 1 and 2: at most 234 characters over the 47 single forms, under History's cut at 300. The longest drawn record is 2,802 characters (10), under 3,000.\nNot checked: the real signed-in page; browsers other than Chromium; the new command, which isn't built yet, so what \"marks\" looks like in its output has not been seen; the form where the test stopped first, which is not drawn and I only read.\nSuggestions:\n1. The test stopped before it named a check: leave out \"The test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\" No check was named, so there is nothing to mark, and \"If it stops without the zip too: ...\" already covers live.\n2. For the Build: have the command mark a new check with the record's own words, \"New failing check:\", so the reader can match the two."
-   },
-   "n": 21557,
-   "at": "2026-12-24T23:49:55Z"
-  },
-  {
    "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4633,7 +4621,18 @@
    },
    "n": 21956,
    "at": "2026-12-25T07:42:21Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Go, for head 8abb270cfdb72b4cf62120e1d9d82d7fadad59ee. This Go also covers a later head whose only changes are finding 1's fix, its test and its line in the plan.\nTo correct (not blocking: it can only refuse, never let a zip pass)\n1. The new SQLSTATE line never prints with live's code. Database.php throws its own words and keeps the real error as its previous one, but e2e_chain_test.php line 62 reads only $x->getMessage(). \"Could not run\" works today because Database.php also logs the error, and PHP's log goes to stderr by default. With the log sent to a file, stderr was empty, so the test would read \"fails\". Use ($x->getPrevious() ?? $x)->getMessage(): I tried it, and it prints the code. Until then, point 3 of the plan's last section isn't true.\n2. cannot_run() matches the bare code for 2002 (no answer), but not for 1045 (wrong login). That one reads \"fails\", which is the safe side.\nChecked, and good\n3. My earlier finding is fixed: the public log, the record and the command all say \"missing\" or \"skipped\".\n4. A zip that breaks its own Database.php makes a named chain test \"unrun\", as on main today. chain_compare() still refuses it when the zip touches the pipeline.\n5. The probe is sound. It runs after the last line, prints nothing and leaves the exit code alone. All 8 checks of chain_repeat_test.py passed here (at 424760b98).\n6. At this head chain_compare_test.py (12) and refusal_reasons_test.py (61) pass. Merged with today's main, the Python tests I ran for land.py, send.py and release_send.py pass.\nTime on GitHub's runner: it can wait for Release, since nothing in release-send runs chain_repeat_test.py. Measure it before Release passes:\n- On a throwaway branch from this head, add a step to site-test-setup.yml's smoke job: time python3 tools/batch-tests/chain_repeat_test.py \"$SITE_APP\".\n- Start it by hand on that branch, three times. Never merge it. Put the times and run links on the ticket.\n- Slowest at 100 s or less passes. Above that, drop the third run (the closed port, which is already the default) and measure again.\nNot checked: GitHub's runner, #2415's zip, the plan's Build table, and the builder's other test files.",
+    "role": "CTO"
+   },
+   "n": 21957,
+   "at": "2026-12-25T07:43:26Z"
   }
  ],
- "last_n": 21956
+ "last_n": 21957
 }
