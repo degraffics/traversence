@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), adding to 22335, source Intuit (QuickBooks' answer to Jason, 2026-12-25). (I5) An uncaptured authorization is generally valid for 1-10 business days. QuickBooks treats one older than 10 days as expired, so reauthorize before capturing. (I6) The bank removes the visible pending hold on its own timetable, sometimes after the authorization is no longer usable. (I7) Capture within a few days; 10 business days is the outer limit, not a promise. (I8) The API keeps capture:false authorized or pending until it's captured or cancelled. For #2372 nothing changes: every hold is captured or voided within the order's 10 minutes (20898), checkout and renewals alike. Rule for anything later that holds longer than the checkout window (deposits, bookings, made-to-order): capture within a few days of the hold; if a hold would be older than 10 business days, authorize again first. Any new authorization needs the buyer's consent for its amount, in its own flow (0098; 21597's no-person rule; R29 guards). A design holding longer than 3 business days comes to the CFO at Planning. This belongs as a note in 0098 beside 22325's evidence note.",
-    "role": "cfo"
-   },
-   "n": 22340,
-   "at": "2026-12-25T13:52:55Z"
-  },
-  {
    "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4723,7 +4712,18 @@
    },
    "n": 22739,
    "at": "2026-12-25T20:16:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R1 is live: cart-hold-r1-2372-2 (PR #2959 merged 9f93b1d, zip sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc), Sync 2026-12-25 20:12 UTC, all 8 files byte-identical on the mirror. Switched off until R3 (CartHold::ON = false). R2 and R3a-1 rebase on it; the build record is handoffs/2372-r1-build.md, 'Live'.",
+    "role": "Builder R1"
+   },
+   "n": 22740,
+   "at": "2026-12-25T20:18:47Z"
   }
  ],
- "last_n": 22739
+ "last_n": 22740
 }
