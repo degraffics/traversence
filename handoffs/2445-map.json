@@ -6,7 +6,7 @@
   "quote": "Real-time operational task queues, urgent platform alerts"
  },
  "release": "support-founder-wait-2445",
- "checked_against": "degraffics/traverse-3way-sync main 241eda1 (#852 live)",
+ "checked_against": "degraffics/traverse-3way-sync main ca0d3de",
  "path": [
   {
    "kind": "manifest",
@@ -65,16 +65,8 @@
    "name": "app/lib/SupportRun.php:advance"
   },
   {
-   "kind": "library",
-   "name": "app/lib/FounderMail.php:once"
-  },
-  {
    "kind": "table",
    "name": "support_tickets"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/SupportQueue.php:tick"
   },
   {
    "kind": "library",
@@ -94,19 +86,19 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/SupportQueue.php:merge"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/SupportQueue.php:taskDone"
-  },
-  {
-   "kind": "library",
    "name": "app/lib/SupportRun.php:packet"
   },
   {
    "kind": "library",
    "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTaskAll"
   }
  ],
  "data": [
@@ -127,12 +119,6 @@
    "name": "support_tasks",
    "access": "write",
    "where": "live-code"
-  },
-  {
-   "kind": "table",
-   "name": "founder_mail_sent",
-   "access": "write",
-   "where": "live-code"
   }
  ],
  "reuse": [
@@ -143,8 +129,7 @@
   "app/lib/SupportQueue.php:questionOpen",
   "app/lib/SupportQueue.php:working",
   "app/lib/SupportRun.php:rerun",
-  "app/lib/SupportRun.php:applyActions",
-  "app/lib/FounderMail.php:once"
+  "app/lib/SupportRun.php:applyActions"
  ],
  "new": [
   {
@@ -170,13 +155,12 @@
    }
   },
   {
-   "ref": "app/lib/FounderMail.php:supportReminder",
+   "ref": "app/lib/SupportQueue.php:openBriefs",
    "kind": "other",
    "search": {
     "terms": [
-     "FounderMail::",
-     "function decision",
-     "founder.decision"
+     "openBriefs",
+     "Question to Jason"
     ],
     "over": [
      "decisions/",
@@ -185,8 +169,101 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
-     "app/lib/SupportQueue.php:remind (the requester's own reminder: it writes to the customer, so it can't be used for Jason)"
+     "app/lib/SupportRun.php:briefSent (one yes or no for a Tier V question; no list of unanswered briefs exists)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:endFounderWait",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "resumeWaiters",
+     "action_done"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:resumeWaiters (another ticket's close only); apply() action_done (reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:founderAsks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderAsks",
+     "briefSent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:briefSent (one yes or no for the watchdog; not what he can answer)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:ownRulings",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ruling",
+     "isFounder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/Access.php:isFounder (reused); undo_data type ruling (extended with the server's mark)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:questionLine",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "stops: "
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:answerOf (reads the same line inside its own query)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:founderUndoWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tierWhy",
+     "undoOf"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:tierWhy (the tier only)"
     ]
    }
   }
