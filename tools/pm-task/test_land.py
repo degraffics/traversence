@@ -191,6 +191,24 @@ class Land(unittest.TestCase):
         self.assertFalse(ok); self.assertEqual(kinds, ['stale-head']); self.assertEqual(set(gh.asked), {seen[0]}); self.assertFalse(gh.merged)
         self.assertIn('kept refusing the merge', line)
 
+    def test_a_merge_refused_as_someone_pushes_is_never_asked_again_or_coded(self):
+        self.addCleanup(setattr, LagGH, 'merge', LagGH.merge); real, test = LagGH.merge, self
+
+        def pushed_meanwhile(s, n, sha):
+            if not s.asked:
+                w = os.path.join(test.tmp, 'intruder'); sh(test.tmp, 'git', 'clone', '-q', '-b', 'claude/task-21', test.origin, w)
+                write(w, 'notes2.md', 'later\n'); commit(w, 'a later push'); sh(w, 'git', 'push', '-q', 'origin', 'claude/task-21')
+            return real(s, n, sha)
+        LagGH.merge = pushed_meanwhile
+        gh, seen, kinds, ok, line = self.lagging()
+        self.assertFalse(ok); self.assertIn('head moved', line); self.assertEqual((len(gh.asked), len(seen), kinds), (1, 1, []))
+
+    def test_a_real_conflict_has_no_passing_code(self):
+        self.branch(extra={'notes.md': 'mine\n'}); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        verified = sh(self.job, 'git', 'rev-parse', 'HEAD'); self.main_moves({'notes.md': 'theirs\n'}); kinds = []
+        ok, line = land.land('v21.zip', LagGH(self.origin, 'claude/task-21'), self.job, expect=verified, kinds=kinds)
+        self.assertFalse(ok); self.assertIn('real conflict', line); self.assertEqual(kinds, [])
+
     def test_main_that_keeps_moving_is_coded_and_keeps_githubs_answer(self):
         self.addCleanup(setattr, LagGH, 'merge', LagGH.merge)
         LagGH.merge = lambda s, n, sha: (False, {'message': 'Pull Request is not mergeable'})
