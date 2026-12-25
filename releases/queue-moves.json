@@ -4868,6 +4868,17 @@
    },
    "n": 21605,
    "at": "2026-12-25T00:37:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO and CTO agreed), the one text of record for Jason's 21597 fallbacks. It cites the CFO's 21598, 21601, 21602 and 21603 and the CTO's 21600 and his reply adopting 21598's order, and it replaces each where they differ. (1) Partial capture can't be done, and the buyer presses 'Finish without \u2026 \u00b7 $X' (their consent to exactly $X, with tax shown): under the order's lock, stop or confirm the failed item isn't registered (20915); void the whole hold by its Request-Id and read it back; charge $X once on the wallet card (Request-Id rest-<oid>, guardReal first); books on capture only. Both steps retry by their Request-Ids. Void first, so the card never carries two pending amounts. (2) That charge is declined: nothing is charged, nothing was provisioned (the 20880/20881 confirm checks set up only 'ready, not live' until capture), and the items stay in the cart with the reason and Try again. (3) Already provisioned, which is only a domain that registered after a void or cancel: Name.com delete within its grace period. If that's refused, Payment needed with one emailed pay link for exactly its price, and the name locked (no use, no renewal, no transfer) until paid. Unpaid at 7 days, code closes it, the name expires, and the cost is a loss (a Name.com vendor bill on the order, no sale, receipt or tax, written off in net margin). (4) A failed or unknown void: looked up and voided by Request-Id on a backoff (1, 2, 5, 15 and 60 minutes, then hourly) until there's a definite answer. Never captured while unknown. The order's ticket is owned by code and waits on no person. It lapses at the issuer only if Intuit never answers. 20881's 'nothing delivered unpaid' holds throughout: a late-registered name is locked, not delivered, until it's paid. No step goes to a person (21597). The sandbox run tries these paths and records them in 0098 before any hold code ships (R29).",
+    "role": "cfo"
+   },
+   "n": 21606,
+   "at": "2026-12-25T00:38:08Z"
   }
  ],
  "last_n": 21603
