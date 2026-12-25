@@ -2,7 +2,7 @@
 
 - Scope (from `handoffs/2525-build.md`, "Left for later"): the Details line and ✎ (plan item 7: narrow or widen, a reason, Undo on the thread line); the page form for a person's per-item Verify on a private ticket (22519 (4)); Billing → Finance with the CFO's conditions 1 and 3 (22517).
 - Design: `handoffs/2543-design/mockup.html`, `mockup-1280.png`, `mockup-390.png` (first committed under design/, move 22819) (move 22819). Build shots of the real page (sample data): `handoffs/2543-design/build-{pm,inside,cfo}-{1280,390}.png`, no sideways scroll at 390.
-- Zip: `releases/handover/support-visibility-1b-2543.zip` (sha256 0ab3dcc173612f0fbaea6ac92d7e44418f21245fc13ece375bafff68b4a887c2), built on live Sync 22:44 UTC (a3fcafc). Map `handoffs/2543-map.json` (map_check Go).
+- Zip: `releases/handover/support-visibility-1b-2543.zip` (sha256 c0e537a5326a8a051f3079b804ae094f4c3a03a2bfd81d0341d02b469af65a22), built on live Sync 22:44 UTC (a3fcafc). Map `handoffs/2543-map.json` (map_check Go).
 - Tests: `tools/support-step5-tests/support-visibility-details-test.php` (the Done-when; runs `test_support_visibility_details.php`), 36/0; four planted faults each fail it (no mask in `line()`, no `logRead`, widening not greyed, no Billing reader). `test_support_visibility.php` 61/0 (three of 1a's checks changed with the default: Finance now reads Billing by category, and the Details line names it). page.php 36/0 and related.php equal to the live mirror's own run here.
 
 ## What it does
@@ -14,7 +14,7 @@
 ## After the gates (moves 22822, 22826)
 - PM design conditions: brand checkboxes and radios with a gap; each greyed choice carries its reason; the evidence box wraps at 390.
 - PM finding: a request's later "Done when:" lines are items, not prefixes (`SupportRun::doneWhenOf`, `doneWhenLines`).
-- CTO Tier 4 No-go on 955012c2 (22826): card numbers stored before 1b. `SupportQueue::maskStored()`, run once from `ensure()` (marked done in `support_mask_backup`, safe twice): masks `support_tickets.subject/request` and `support_thread.body/evidence`, a backup row first with each old value's sha256 (never the number: keeping it would store card data, so this has no Undo by design), the count in the Control log ("Support queue: N card numbers stored before masking were masked in M rows"). `readsShown()` matches the CFO by role only.
+- CTO Tier 4 No-go on 955012c2 (22826): card numbers stored before 1b. `SupportQueue::maskStored()`, run once from `ensure()` (marked done in `support_mask_backup`, safe twice): masks `support_tickets.subject/request` and `support_thread.body/evidence`, a backup row first with each old value's sha256 (never the number: keeping it would store card data, so this has no Undo by design), a failure opens one system ticket (id support-mask-stored); the count in the Control log ("Support queue: N card numbers stored before masking were masked in M rows"). `readsShown()` matches the CFO by role only.
 
 ## Left for later
 - **Release order:** the zip check blocks while #2531 r7's zip (`support-reply-drafts-2531`, also `SupportQueue.php`) is not live. Whichever has every gate Go first goes first; if r7 lands first, rebuild this zip on the new live copy (three-way merge from a3fcafc), re-run both tests and the zip check, and get the build and Tier 4 gates on the new sha.
