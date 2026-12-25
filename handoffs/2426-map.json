@@ -1,0 +1,156 @@
+{
+ "ticket": 2426,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-queue-turn-2426",
+ "checked_against": "degraffics/traverse-3way-sync main 5fead11 (Sync: 2026-12-24 22:51 UTC, #850 live)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:onReleaseLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pause"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:pause",
+  "app/lib/SupportRun.php:paused",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:sweep",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportQueue.php:listPage",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:ensure",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportQueue.php:after"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:advance",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "advance",
+     "support_turn",
+     "allow list",
+     "next ticket",
+     "one ticket at a time"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:72 pause (reads the allow list from the file; nothing writes it)",
+     "app/lib/SupportQueue.php:1655 deriveAll (moves statuses, never the allow list)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:nextInOrder",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ORDER BY priority",
+     "SORTS",
+     "nextInOrder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:290 SORTS badge (the list's order; reused as is)",
+     "app/lib/SupportQueue.php:299 listPage (a page of the list, private order)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "It is this ticket's turn",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "It is this ticket's turn",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
