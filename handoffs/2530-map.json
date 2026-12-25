@@ -1,0 +1,289 @@
+{
+ "ticket": 2530,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-create-staff-2530",
+ "checked_against": "degraffics/traverse-3way-sync main 2f86cb9",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support-create.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:fromStaff"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:open"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-16_test_accounts_and_switches.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:conform",
+  "app/lib/SupportQueue.php:open",
+  "app/lib/SupportQueue.php:visibilityFor",
+  "app/lib/SupportQueue.php:logName",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportQueue.php:privacy",
+  "app/lib/SupportQueue.php:nextInOrder",
+  "app/lib/SupportRun.php:ticketLink",
+  "app/lib/SupportRun.php:onTask",
+  "app/admin/Access.php:can",
+  "app/admin/Access.php:isFounder",
+  "app/admin/Access.php:canOpen",
+  "app/lib/Workspaces.php:isTestLogin"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportIntake.php:fromStaff",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "fromStaff",
+     "staff source",
+     "'staff'",
+     "Create ticket"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TicketIntake.php:get"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:byStaffKey",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "byStaffKey",
+     "intake_key",
+     "byKey"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:byKey (open tickets only; the staff key finds its ticket whatever its status · ADR condition 3)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:madeBy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "madeBy",
+     "made_by_uid",
+     "Look now"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:access (the maker view · #2525)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:members",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "members(",
+     "member search",
+     "display_name LIKE"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ListingMessages.php:mask (the same masking)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:heldKind",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "heldKind",
+     "privacy(",
+     "isProtected"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:privacy (reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:staffFirst",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "staffFirst",
+     "first thread line",
+     "Imported from"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:receive (the other sources' first line · unchanged)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:closeTest",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "closeTest",
+     "is_test",
+     "test ticket"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportIntake.php:closeProofOnce (a one-time close of the proof ticket)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:ensureStaff",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "is_test",
+     "made_subject"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportIntake.php:hasTest",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "hasTest"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "website/api/support-create.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "support-create",
+     "act: create"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/api/support.php:(top) (every act reads a ticket id first)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "staff",
+   "width": 1280,
+   "element": "Create ticket's server: /api/support-create.php through SupportIntake::fromStaff",
+   "expected": "support-create-ticket-test passes: one ticket per form key; Not sure flagged; fixes (a)-(d), (9), (10); test tickets kept out of the turn and agent runs",
+   "stage": "Build",
+   "tool": "tools/support-create-tests/support-create-ticket-test.php"
+  }
+ ]
+}
