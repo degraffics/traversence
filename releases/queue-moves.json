@@ -1,67 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "result",
-    "body": "New zip on PR #2920 (88864ea153): sha256 0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4, replaces 2f2a0b6ec5ca\u2026. Only release.json's words changed; Mailer.php and the FAQ are the same files. The test passes 23 of 23 in two fonts, one of them the font that failed. Needed: the Project Manager's ruling on 'unchanged at 1280, but for the button's height (44 px, within 3 px)', and new Build and Tier 4 records on this sha.",
-    "role": ""
-   },
-   "n": 22132,
-   "at": "2026-12-25T09:19:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "PM ruling, ~09:20 UTC, on the refusal (22130, details 22131): 'unchanged at 1280' becomes 'unchanged at 1280 but for the button's height: 44 px, within 3 px of live's 42 to 44 px, which follows the reader's font'. In this markup, a 44 px button and a pixel-identical 1280 can't both hold in every font. The design approval (22114) stands, on condition that the ui-ux-reviewer confirms the 1280 shots on the new zip (sha256 0144e72c\u202637ac4) at the Build gate. The builder sets the Done-when to this in a form queue.py accepts.",
-    "role": ""
-   },
-   "n": 22133,
-   "at": "2026-12-25T09:19:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "release-send.yml runs started by opening or updating a handover PR end in startup_failure (the last six, back to 05:49 UTC); only the push-triggered runs send",
-    "why": "Found by #2464's builder. Nothing is stuck, since the push runs send, but every PR event leaves a failed run, which hides real failures, and the workflow's PR trigger doesn't work as written.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "A handover PR opened or updated starts a release-send run that completes (or the PR trigger is removed, with the reason recorded); no startup_failure in the next ten runs",
-    "type": "issue",
-    "words": "Found by #2464's builder. Nothing is stuck, since the push runs send, but every PR event leaves a failed run, which hides real failures, and the workflow's PR trigger doesn't work as written.",
-    "refs": []
-   },
-   "n": 22134,
-   "at": "2026-12-25T09:19:39Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip signin-code-email-2464.zip (claude/signin-code-email at 88864ea1), sha256 0144e72c\u20267ac4, which I hashed from the branch. I compared it with 2f2a0b6e (my Go, 22125): only release.json differs, and Mailer.php and the FAQ file are byte-identical. Neither file changed on the live mirror between ca0d3de and 13327c5. The corrected words are noted: the button is now always 44 px where live's follows the reader's font (42-44 px), so for some readers the email is 1-2 px taller below it. That is a look difference only, inside territory 5's 'no change to codes, sending or sign-in', so it doesn't change this Tier 4. Whether it meets the Done-when's 'unchanged at 1280' is the Project Manager's to answer (asked); Tier 4 doesn't rule on it. Everything else in 22125 stands.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4"
-   },
-   "n": 22135,
-   "at": "2026-12-25T09:19:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "done_when": "tools/notify-tests/signin_code_email.mjs passes (390 wide at 390, the button at least 44 px, unchanged at 1280 but for the button's height: 44 px, within 3 px of live's); /faq.php shows 'you can press anywhere on the button'",
-   "terms_why": "The Project Manager's ruling on #2464, 2026-12-25 09:19 UTC: unchanged at 1280 but for the button's height, 44 px, within 3 px of live's font-dependent 42 to 44 px (the cause: move 22131)",
-   "n": 22136,
-   "at": "2026-12-25T09:19:54Z"
-  },
-  {
    "session": "ui-ux-reviewer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4736,7 +4675,21 @@
    },
    "n": 22539,
    "at": "2026-12-25T15:19:13Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Test passes 24/24 (release.json says 23) on MariaDB; hooks are one added line each vs live 04e0394, nothing dropped; PHP 8.0 and SQL clean; endpoint GET, Back-Office only, read-only. Fix before Go: (1) SiteShare.php:106 and :144 swallow every Throwable in the queue-move count with no log and no ticket, so a SQL fault silently undercounts (planted bad column: wrong counts, no fault ticket). (2) SiteShare.php:30/44/155: $lastFault is per request, so when the fault ticket can't be opened the fault reaches only error_log; summary() in another request never sees it. (3) SiteShare.php:84-88: an area with no 'Area ... \u2192' line counts as the site's, but a session-door ticket (event new, area allowed from the session, support-intake-map source session) gets its machinery area from the session itself, so all its moves are exempt, against ADR condition 2 (move 22531); the FAQ's line 4 claim fails for it too. (4) FAQ 0140 lines 1 and 6 describe the share on the ticket and the list, which is the next release: say coming (R16). (5) Test gap: the GaugeTasks.php:1734 hook never runs under test (4a calls afterMoves directly, 6b only greps); a planted neutered hook (afterMoves(pdo,'support',[])) still passes 24/24. An end-to-end GaugeTasks::fromGit run by QA did flag correctly. Add a fromGit queue case. Low: require_once at SupportRun.php:2354 and GaugeTasks.php:1734 is a fatal error if SiteShare.php is missing (guard with is_file); sesSql (:26) is not Rescues::bySession (no word boundary, case-insensitive REGEXP, {8} not {8,}). Planted faults caught: session area exempts (3b, 3c fail), refused move flagged (3d), fault ticket removed (6c).",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "ca06c139d226f8b77796b1050768167ea8999072c05db86ba3b5533ec7ab59b3"
+   },
+   "n": 22540,
+   "at": "2026-12-25T15:20:33Z"
   }
  ],
- "last_n": 22536
+ "last_n": 22540
 }
