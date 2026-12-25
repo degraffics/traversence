@@ -53,6 +53,17 @@ $ok('a build task is sent as a build job: Running on a rel-st call, its batch ou
 $tk = $S::ticket($pdo, $id);
 $ok('while its batch is out and young, the time allowed is held: "a build job is running" (0184 §2 note, #2385)', $S::working($pdo, $tk) === 'a build job is running', $S::working($pdo, $tk));
 $ok('a young job is not judged lost', $R::lostBuilds($pdo) === 0 && $st()['status'] === 'Running');
+// Release & QA's breaks (build gate, 2026-12-25): the hold is only while the service has it; a Closed ticket and the pause are left alone
+$put(31, 'done', 2); $ok('the clock is held only while the batch is out: an ended one (done) holds nothing', $S::working($pdo, $S::ticket($pdo, $id)) !== 'a build job is running');
+$put(32, 'failed', 2); $ok('and a failed one holds nothing', $S::working($pdo, $S::ticket($pdo, $id)) !== 'a build job is running');
+$put(5, ''); BatchRun::$sent = [];
+$ok('a missing ledger row 5 minutes on is left alone (the send is still being recorded)', $R::lostBuilds($pdo) === 0 && BatchRun::$sent === [] && $st()['status'] === 'Running');
+$put(30, 'failed', 5); $pdo->exec("UPDATE support_tickets SET status = 'Closed' WHERE id = $id"); BatchRun::$sent = [];
+$ok('a task on a Closed ticket is not judged or re-sent', $R::lostBuilds($pdo) === 0 && BatchRun::$sent === [] && $st()['status'] === 'Running');
+$pdo->exec("UPDATE support_tickets SET status = 'Resolving' WHERE id = $id");
+$pf = $app . '/data/support-paused.json'; @mkdir(dirname($pf), 0777, true); file_put_contents($pf, json_encode(['why' => 'test: another ticket\'s turn', 'since' => '2026-12-25 00:00:00', 'allow' => [999999]]));
+$ok('while the support queue\'s pause holds the ticket, nothing is judged or re-sent', $R::lostBuilds($pdo) === 0 && BatchRun::$sent === [] && $st()['status'] === 'Running');
+@unlink($pf);
 
 // 1. a failed batch: re-sent once by code, new call, two thread lines
 BatchRun::$sent = []; $c1 = $put(30, 'failed', 5);
