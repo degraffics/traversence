@@ -2,22 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The session hook refuses gh pr merge of a release PR by reading the PR's files, not the local branch diff",
-    "why": "Tier 4 review of #2383 (move 21224 (6)): with release_send_only on, align.py refuses a session's merge of a release PR only when the checked-out branch adds releases/inbox/ or releases/handover/; a merge run from another checkout passes. Harmless for a handover PR (release-ping takes nothing from releases/handover/), but the inbox-PR path stays open.",
-    "source": "move 21224; tools/session-hooks/align.py release_problem",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "Tier 4 (CTO) via #2383",
-    "done_when": "1. With release_send_only on, gh api \u2026/pulls/N/merge and gh pr merge N are refused when PR N's files add releases/inbox/ or releases/handover/, from any checkout (tools/rules-tests/test_session_hooks.py). 2. The hook stays within its 15 s and fails open, saying so."
-   },
-   "n": 21228,
-   "at": "2026-12-24T19:21:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
     "kind": "files",
@@ -4711,7 +4695,18 @@
    },
    "n": 21627,
    "at": "2026-12-25T01:53:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (Planning, #2415). ALREADY SET: (1) Check itself is required: playbook principle 11 (Jason 2026-12-25) and decisions/0154 ('Intuit's partial capture, proved in the sandbox before Build, 0098'). (2) R11 (playbook appendix R11): one-off scripts never go in website/ or app/ and are deleted once used; dead code is deleted. So a switch-off left in app/ needs a caller or it is dead code: the plan's reusable form is the allowed one, a one-off is not. (3) Registry: service-defs.php 'quickbooks' staging='sandbox' (StagingGate::ANSWERS; StagingGate::hold in QuickBooksPay::call; 0165 s1; 0173 one definition per service). (4) R29: testHere() is true for everyone on staging; guardStaging() refuses if a live payment key is in staging's .env. (5) payCall() already sends Request-Id (/quickbooks/v4/payments/); charges use capture:true today. (6) Thread write: QueueDispatch::record(pdo,id,session,'result',body,role) into control_ticket_sessions + History; on staging it reaches live only at Publish (staging-tables.php: carried with the queue). (7) Existing patterns: Preflight::serviceTest (read-only, no call) and ServiceHealth PROBES (reachability only); neither moves sandbox money. OPEN: (a) R35: staging cron runs only AUTO jobs live also runs, and only while 'Staging runs its own jobs' is on (shipped off; Scheduler::syncStaging); a staging-only job isn't supported. Suggest: an admin action on staging (E-Commerce > Payments, Access::can, R14), not a Scheduler job. (b) guardReal() returns with no throw in production for an order-less call; the probe needs its own refusal unless env()==='sandbox' (withEnv('sandbox') + testHere()), and a test of that. (c) Reuse: Suggest a change to 0173: a 'behaviour check' entry in service-defs.php (sandbox only, results to a ticket via QueueDispatch::record), so the probe isn't dead code after its run. Tier 3 (CTO lane); money area so Tier 4 CFO recorded (R5). (d) That staging's sandbox connection (row 2) is connected: read Preflight's QuickBooks line first. (e) Fold Planning's 0098 s189 note (auth/capture needs the Payments API) into #2372. VERDICT: go for Planning with (a)-(d) in the plan; no Tier 5.",
+    "role": "ADR manager"
+   },
+   "n": 21628,
+   "at": "2026-12-25T01:54:08Z"
   }
  ],
- "last_n": 21627
+ "last_n": 21628
 }
