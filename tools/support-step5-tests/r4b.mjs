@@ -1,5 +1,5 @@
 // Support queue step 5, r4b: Reply (#2531: the box that replaced Respond's composer; Record and "They replied another way" are tested in
-// support_reply_drafts.mjs) and the thread's delivery lines in Chromium at 1280 and 390 (r4b.php writes the HTML).
+// support-reply-drafts.mjs) and the thread's delivery lines in Chromium at 1280 and 390 (r4b.php writes the HTML).
 //   node r4b.mjs <out dir> <site root>/website [shots dir]
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);

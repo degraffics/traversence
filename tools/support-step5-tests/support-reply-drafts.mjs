@@ -1,7 +1,7 @@
-// #2531 (support queue release 7): the browser half of "support-reply-drafts-test". The boxes support_reply_drafts.php writes, pressed in Chromium at
+// #2531 (support queue release 7): the browser half of "support-reply-drafts-test". The boxes support-reply-drafts.php writes, pressed in Chromium at
 // 1280 and 390 with the site's js/tv-draft.js and js/tv-ask.js. The page's fetch is answered here: words with an address are held (reply_held, as the
 // endpoint answers), "DROP" loses the connection, anything else is done. Served over http on 127.0.0.1 (storage is per origin, as on the site).
-//   node support_reply_drafts.mjs <out dir> <site root>/website [shots dir]
+//   node support-reply-drafts.mjs <out dir> <site root>/website [shots dir]
 import { createRequire } from 'module';
 import http from 'http';
 import fs from 'fs';
