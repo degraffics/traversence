@@ -1,80 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2464,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2920 signin-code-email-2464.zip (sha256 0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4): signin-code-email-2464.zip is in main (d97bfd911, PR #2920), run https://github.com/degraffics/traversence/actions/runs/51762259397.",
-    "role": "release-send"
-   },
-   "n": 22142,
-   "at": "2026-12-25T09:27:22Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Verifying read on live (Release & QA, a separate subagent, not the builder) for #2445 release 1, live as Release #854, mirror 13327c5 (Sync 2026-12-25 09:15 UTC). Its seven site files are byte-identical to the zip 21a9e850\u20263bb7. All three Done-when items are Go. One fault found outside them (below).\n(1) /admin/dashboard/support/5 shows \"Pending \u00b7 Requester reply (Jason)\": Go, at 1280 and 390 (live-read run 51762593568, 09:24 UTC, test Executive).\n(2) /admin/dashboard/support/5 shows \"Its turn is over (Pending: Requester reply (Jason)\": Go, at 1280 and 390, same run. Both thread lines are stamped 09:15 UTC: Escalated to Pending, then the turn's end, naming TRV-20261218-00006 as next.\n(3) tools/support-step5-tests/founder_wait.php: Go, 157/0 on a copy of the live mirror 13327c5, on local MariaDB, also through donewhen.py.\nTHE TURN: passed to TRV-20261218-00006. Its answer task's call is stamped 09:15:01 UTC and it finished at 09:18; the ticket is now Resolving, 9 of 10 tasks complete (run 51762839187). Its own \"It is this ticket's turn\" line was not seen: the page shows only the newest three.\nTICKET 5'S PAGE: HTTP 200 at both widths, no sideways scroll; the waiting box, the greyed Status with its reason and the page's link are there. No error text on any page read.\nFOUND, needs its own ticket: the queue's list, /admin/dashboard/support?sq_st=all, scrolls sideways at 1280: 1398 wide, the Priority column past the edge (R17). At 390 it fits. Most likely this release's longer status caused it: the status cell never wraps, and on a sample list \"Pending \u00b7 Requester reply (Jason)\" made the table's least width 158 px more than \"Escalated\", the ticket's status before. No reading of the live list's width from before the release was found, so that is not proved. The Build gate missed it: neither the page test nor I opened the list with such a ticket on it. Fix: let the status cell in app/admin/support-console.php wrap, and test the list at 1280 with this status.\nNOT CHECKED: screenshots (this session can't download a run's artifact), so the layout is read from the text and the measured widths; Jason's own view of the page; the list with its default filter.\nRuns: 51762384835 (no page text in its log), 51762593568 and 51762839187 (their logs, my own, deleted after reading). Nothing was pressed or changed on live.",
-    "role": "Release & QA"
-   },
-   "n": 22143,
-   "at": "2026-12-25T09:29:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "result",
-    "body": "Live as Release #855 (09:27 UTC), byte-checked by the site, sync b550188; both files match the zip 0144e72c. tools/notify-tests/signin_code_email.mjs on the synced live file: 23 of 23 in two font setups (390 wide at 390, button 44 px). https://traversence.com/faq.php shows 'you can press anywhere on the button'. Read by the builder; another role judges Verifying. Not seen in any real mail program: open until 2027-01-08 (move 22097). Claims returned; hand-off handoffs/2464-build.md (PR #2922).",
-    "role": ""
-   },
-   "n": 22144,
-   "at": "2026-12-25T09:31:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "end",
-    "body": "Ended. Release 1 is live (Release #854, 2026-12-25 09:13 UTC) and its three Done-when items are Go on live (Release & QA, move 22143). Hand-off in main: handoffs/2445-build.md, and the 0184 note (PR #2921). No claims held; nothing unmerged but claude/design-2445, the design shots, which stays a branch. Context 189k now, after at least one compaction; cost 106.95 USD by get_session. For the Project Manager, to ticket: (1) the queue's list is 1398 wide at 1280 (support-console.php, the status cell never wraps; likely this release's longer status); (2) the clock's escalation after his Tier V answer gives the CEO a false 'Answer the escalation' task (22069, live before this release); (3) every release-send run started by a handover PR ends in startup_failure (the last 12 looked at); releases still go.",
-    "role": "",
-    "context_k": 189,
-    "cost_usd": 106.95
-   },
-   "n": 22145,
-   "at": "2026-12-25T09:31:13Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2445,
-   "record": {
-    "kind": "outcome",
-    "body": "PM: live as Release #854 (09:13 UTC), byte-checked, PR #2919. Verifying Go on all three Done-when items (Release & QA, apart from the builder's own records, move 22143). Tier 4 Go (CTO session, 22122). On live, ticket 5 is Pending \u00b7 Requester reply (Jason), and the turn passed to TRV-20261218-00006, whose waiting task ran at 09:15 UTC. Not checked: Jason's own view of the page, PHP 8.0 and MySQL 5.7. Release 2a (#2456) is due 2026-12-27 06:38 UTC, and 2b (#2460) 2026-12-31 06:38 UTC. Builder cost: 106.95 USD at 189k context, over norm (four zips and their reviews).",
-    "role": ""
-   },
-   "n": 22146,
-   "at": "2026-12-25T09:31:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "The support queue's list (/admin/dashboard/support?sq_st=all) scrolls sideways at 1280 (1398 wide; it fits at 390); the status cell in app/admin/support-console.php never wraps, and #2445's longer 'Pending \u00b7 Requester reply (Jason)' status likely pushed it over",
-    "why": "Found by #2445's builder on live. R17: no sideways scroll on any page.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "/admin/dashboard/support?sq_st=all has scrollWidth no wider than the window at 1280 and 390, with the longest status shown; a page test checks it",
-    "type": "issue",
-    "words": "Found by #2445's builder on live. R17: no sideways scroll on any page.",
-    "refs": []
-   },
-   "n": 22147,
-   "at": "2026-12-25T09:31:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support",
@@ -4812,7 +4738,20 @@
    },
    "n": 22555,
    "at": "2026-12-25T15:27:11Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iw2xqDQ7UNECzJGqw)",
+   "id": 2522,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go at head a7f561b25171ad261888507ba33f42afbd6f2d7d (r2, fixing move 22546; no zip: --sha omitted). Ran in a clean worktree of the head: release-send-refusal-test 17/17, release_send_test 48/48, gates_test 20/20, refusal_reasons_test 61/61, test_session_hooks 17/17. MF1 fixed: my probe now lets 'git push origin claude/docs-only' through (exit 0) from a branch with a refused handover, and still refuses the handover branch's push (exit 2). MF2 fixed: told_again posts from the workflow's own recorded body (body_of trusts only WORKFLOW moves: ADR cond. 1). Should-fix done: 8 s thread limit, failed fetch fails open. Mutants, each now caught: told_again call removed; record_refusal recorded-branch tell removed; cmd_land missing-gate tell removed; once-per-key check removed; hook back to HEAD; -C ignored; failed fetch not fail-open. One survivor (should-fix, not blocking): dropping told_again's head match passes, because the per-key dedupe hides it; an older head's uncommented refusal could then be posted under a later head. Tighten the test. Noted, not blocking: told_again reads only the trimmed queue file (about 6 h), so older uncommented refusals stay ticket-only, as stated. candidate() sent and ready paths unchanged; no-ticket refusals post once and don't crash; kick workflow and actor handling as in move 22546.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22556,
+   "at": "2026-12-25T15:31:36Z"
   }
  ],
- "last_n": 22555
+ "last_n": 22556
 }
