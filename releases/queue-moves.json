@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "r2: Changes: five, all wording or command lines. All ten r1 must-changes are taken and read right in the drawings. I ran the commands on copies of PR #2886's real branch (before and after release-send pushed to it) and the live mirror.\nRUN AS WRITTEN, FINE: zipcheck.py (handover and inbox paths), layover.py, map_check.py, rules_check.py, the compare command with a path, and the claim (--local, with replyDraft, (top) and 'crawler'). The workflow's own functions accept a merge of main on a resend, and a branch with the pair put back.\nMUST CHANGE\n1. Test commands (named-test, chain-test/fails; 11, 20). The chain test stops at \"Database configuration missing\": send.py fills the test database from tools/test-db.json, a plain run doesn't. Put this line before {run}, after \"They need the local test database (MariaDB, tools/test-db.json).\":\nexport $(python3 -c \"import sys; sys.path.insert(0, 'tools/page-audit'); import testdb; print(*[k + '=' + v for k, v in testdb.load().items()])\")\n2. Resend line (16). \"remove \u2026 this branch's deliveries/ changes\" is refused if the builder copies main's deliveries/README.md without merging main (handover_pair: README is not allowed), and merging main conflicts in that file once another release has landed. A test or map fix doesn't need the pair back. Use:\n\"This release was sent before but not merged, so its handover files are no longer on the branch. Merge main into the branch first; if deliveries/README.md conflicts, take main's copy. To change the zip or its json: also remove releases/inbox/{stem}.zip and deliveries/{stem}.json, make deliveries/README.md the same as main's, and add releases/handover/{stem}.zip and {stem}.json again.\"\n3. in-flight/sent (03): no way on if the holder never goes live; 44 delivery records here say withdrawn. My r1 words missed this. Add an after line, also under Several: \"If it is withdrawn instead: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.\" (Several: \"If it is withdrawn instead: nothing more to do for this reason.\")\n4. service-lists: \"<that folder>\" is never made. Give both commands: \"To write them, a session with the mirror runs these on PR #{pr}'s branch:\" / python3 tools/page-audit/layover.py {zip} --mirror \"<mirror folder>\" --out \"<empty folder>\" / php tools/page-audit/service-defs.php --write \"<that folder>/app\". Also, where drops, callers_checked or allow_pending is added to a command, put its value in double quotes: an FAQ question has spaces.\n5. unclassified, both forms (18, 19): a BLOCK that needs no new zip (a claim that lapsed) has no push. Add: \"If it prints a BLOCK and the zip doesn't change: merge main into PR #{pr}'s branch and push. The zip is unchanged, so its Build and Tier 4 records still count.\"\nRedraw 03, 11, 16, 18, 19 and 20. With these words in as written, my next verdict is a pass.\nSuggestions: in-flight/sent gives the builder 15 minutes to 8 hours while waiting for someone else's Sync; ask the ADR manager and CTO, with the second-owner question, whether it runs from that Sync. State 20 pairs a drop with a failing test, which can't happen together (send.py stops at the test), and its test is outside tools/<area>-tests/. On a resend, say the last handover pair is in git, in the commit before \"Release {stem}.zip: sent by release-send.yml\". State 02's fallback reads clearly.\nNOT CHECKED: no MariaDB here, so no test ran to its end; nothing sent, pushed or dispatched."
-   },
-   "n": 21503,
-   "at": "2026-12-24T23:08:58Z"
-  },
-  {
    "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
@@ -4645,7 +4633,24 @@
    },
    "n": 21902,
    "at": "2026-12-25T07:11:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A support ticket's Decision Brief reaches Jason without code checking it: nothing requires its ADR manager result or the four parts, and there is no answer button",
+    "why": "0184 \u00a75 sets a four-part format enforced by code and the answer by button; the support queue has neither. R20 wants the ADR manager's check before any brief. Found in #2445's Planning (ADR manager move 21898).",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "code refuses a support brief to Jason without its ADR result and its four parts, naming the missing one; the ticket page offers him the answer as a button; a test shows each refusal",
+    "type": "issue",
+    "words": "0184 \u00a75 sets a four-part format enforced by code and the answer by button; the support queue has neither. R20 wants the ADR manager's check before any brief. Found in #2445's Planning (ADR manager move 21898).",
+    "refs": []
+   },
+   "n": 21903,
+   "at": "2026-12-25T07:11:47Z"
   }
  ],
- "last_n": 21902
+ "last_n": 21903
 }
