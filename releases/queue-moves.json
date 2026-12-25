@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. Build review by the CTO of claude/refusal-reasons-2397 at 5bccc0be3805f1e651f90d2fefafad9d2880a0f1: two defects to correct, both small and both reproduced. The rest holds.\n\nD1, a refusal is lost and sent again every run. refusal_reasons.py:242 (Facts) reads every file in the zip and catches only OSError and BadZipFile. A zip with one damaged or encrypted entry raises zlib.error or RuntimeError. release_send.py's candidate() reads only release.json, so such a zip gets past pick. cmd_send (release_send.py:698) then stops before it writes its marker, and land records \"the send step left no verdict. Next: the next run sends it again\" with no key, every run. With a good marker, or after land's own door, record_refusal (release_send.py:667) stops the same way and records nothing. Main records this case once, with a key. cmd_next returns at the first ready PR, so that head is also picked before every later one on each run. Shown with a zip whose fourth entry has a bad stream, and one marked encrypted, a stand-in for send.py's exit 1, and cmd_send and cmd_land called directly: no marker, then one unkeyed record per run. It is rare (the zip needs a Build Go), but it holds up the release line.\nTo correct: Facts reads each entry on its own and leaves out one it can't read; and an error in looking up or resolving facts, in cmd_send or record_refusal, still ends in one keyed record with the codes that need no lookup. A test for each.\n\nD2, the record undercounts held files. read() keeps 8 places a code and puts the others in {'code': 'in-flight', 'more': n}. resolved() turns in-flight into in-flight/claim, /sent, /released or /unread, and its last two lines (release_send.py:661-662) then drop the 'more' entry, because no kept reason has the code in-flight. Shown with 12 files held by one claim: the record lists 4 \"and 4 more like these\" (it is 8), and the log says \"8 places\" (it is 12).\nTo correct: carry the count to a form that was kept, or look up every held file, and test it with more than 8 through resolved() and render(). test_the_cap_loses_no_code_and_counts_the_rest stops at read().\n\nConditions: M1 to M5 and M7 met. M6 met for markers (cut, nested, oversized or forged ones end in one keyed record); not met for the zip itself (D1). S1 to S6 met; S5's two gaps are stated in the plan. S7 met: 400 random mixes of reasons, longest record 2,999 characters, key whole on the last line each time. S8 stands for the merge: no release-send run in progress. N1 and N3 (a to d) met. N2 met for who holds a file; its count is D2. R1 to R5 met.\nPrivacy: no path found from the mirror's text, a test's output or a claim's reason to a public log, marker, artifact or record. send.py's and the zip check's exit conditions are unchanged; the chain test now also refuses a database that isn't on this machine, as R3 asked.\n\nRun at this head: refusal_reasons_test 52 OK; release_send, gates, test_db_config, checkout, checkout_hooks, named_tests_2067, r12_sends, send_runs_tests_2067, workflow_setup, zipcheck_inflight, zipcheck_lost, no_dead_ends, rules_check, stale_base, package_gate and donewhen_whole all exit 0. It merges with main at 4baed2c43 with no conflict. Not run by me: the real chain test against a database, and the workflow itself on GitHub.\nNext, the builder: correct D1 and D2 and push; the CTO reviews that difference only.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "nogo"
-   },
-   "n": 21596,
-   "at": "2026-12-25T00:30:36Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2372,
    "record": {
@@ -4594,7 +4581,19 @@
    },
    "n": 21995,
    "at": "2026-12-25T08:01:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r3: first release, all 50 first-* shots seen at 1280 and 390. Pass on four wording conditions, no new shots needed. (1) Once Jason has answered every brief or the Tier V question, the forms must not say the ticket still needs his ruling: staff see \"Jason has already recorded his ruling on his own login. What you record here is kept with your name on it: it isn't his approval.\"; his someone-else form says \"Kept on the ticket as their words. It isn't your answer.\" (2) Tier V, answered: the form says \"You have answered this. A new answer replaces it.\" and not \"It closes the question.\"; the thread says \"Jason answered the question again on his own login. This answer replaces the one before it.\" (3) Undo reason once the task has started ends \"To change what was done, add a task.\" (4) Run or Withdraw on one of two briefs: the line ends \"The ticket then waits for his answer to task #{other}.\", and Withdraw drops \"The ticket takes its place in the queue's order again.\""
+   },
+   "n": 21996,
+   "at": "2026-12-25T08:01:21Z"
   }
  ],
- "last_n": 21995
+ "last_n": 21996
 }
