@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager review, Planning, round 3: Changes (one small; and two Tier IV lines before Design). Checked handoffs/2385-plan.md Round 3, 2385-map.json, 2385-release/release.json and the diff (8421b6503), and r5t.php \u00a77 and task_states.php (e), against the live mirror e9109d1, decisions/0184 \u00a72 and its 2026-12-23 note (:218), 0183 \u00a74.5, the moves 21207, 21213, 21215, 21219 and 21241, R3, R38 and playbook principle 9. (1) SupportQueue::working, the clock holds while work is under way: open, correctly framed as 'Suggest a change to 0184 \u00a72 (note)'. Its parts are already set and reused. A Running task, or a Queued one whose call is sent, is held only within SupportRun::LOST_CALL_MIN (90 min), after which lostCalls takes it (#2263 A2, #2377). Verify by code is held within VERIFY_WAIT_MIN, then the lost-call rule (#2377). The pause is a wait on a named event, Delayed and counted as no failure (0183 \u00a74.5, kept by 0184 \u00a72; tick's capacity_wait skip is the same rule), and it ends at the release that edits the pause file (C2a). Each hold is bounded, so no new dead end (0184 \u00a75 note). R38: met. It keeps 0184 \u00a72's time alone never changes a tier, #2328's priority raise (the 2026-12-23 note, :218), and the 2026-12-19 timeOnly ruling (timeOnly and derive's Escalated branch are untouched; tick only). The CTO's Tier IV line on it, recorded on this ticket (moves 21215, 21219), is needed before Design. (2) SupportQueue::windowPriority, the window is the priority a person or intake set: open, and broader than its scope condition. Move 21219's condition names a clock raise for a delay the system caused (a running task, a refused call, a lost call). windowPriority ignores every clock raise, so a ticket idle on a person, raised Routine to Due to Urgent, also keeps Routine's window. Not a conflict: #2328's raise and 0184 \u00a72's table numbers stay, and the badge still shows the raised priority. It does change how the table's C, U, D, R windows apply, so per principle 9 it is offered, not assumed. It needs its own Tier IV line (CTO, as 21219 asks) choosing (a) as written, every clock raise, or (b) the 21219 scope, only a raise made while a working() hold or a refused or lost call was on the ticket. The plan, map and release.json state the choice and its trade-off. If the ruling is (b), test (i) gains an idle-ticket case where the window does shorten. (3) R3, the old tests: met, changed to the rule, not weakened. r5t \u00a77 and task_states (e) still prove the clock fires on a ticket with nothing happening; they now make that state a real wait (waiting for the requester; a No-go that asked its question) instead of a fresh call, which is work under the new rule. The new holds and their bounds are tested in live_rederive (h) and (i); the round 2 regressions plus r4a to r5i, ticket_true, ticket_tz, route and test_support_pause are rerun. (4) The change, principle 9 (attribution): the diff's tick line comments the hold as a rule dated to the source of move 21219, but that move records a question, and the rule is this ticket's suggestion pending its Tier IV ruling. Re-attribute the comment to '#2385, suggested change to 0184 \u00a72 (note), pending the Tier IV ruling (move 21219)', and the working docblock's rule likewise; keep the quoted question only where it is cited as the trigger. No source is to state the rule as anyone's ruling until the CTO's line is on the ticket. R16: met. FAQ 0020 states both holds and the window, and will need its window sentence reworded if the ruling is (b). Editor in Build. Verdict: Changes (4). Then Go for Design once the CTO's Tier IV lines on (1) and (2) are recorded on this ticket (0184 \u00a73: nothing enters Design with a ruling pending).",
-    "role": "ADR manager"
-   },
-   "n": 21246,
-   "at": "2026-12-24T19:35:00Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4705,7 +4694,24 @@
    },
    "n": 21645,
    "at": "2026-12-25T01:58:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "Two test suites fail: tools/pm-run/test_workflow_env_2067.py fails on main, and tools/page-audit/test_verifier_closed_2067.py fails whenever it runs inside a session",
+    "why": "Found by #2397's builder. A suite that always fails hides real failures for every build that runs it, as test_db_config_test did (move 21565).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "Both suites pass on main and inside a session; if a suite depends on where it runs, it says so and skips with the reason instead of failing",
+    "type": "issue",
+    "words": "Found by #2397's builder. A suite that always fails hides real failures for every build that runs it, as test_db_config_test did (move 21565).",
+    "refs": []
+   },
+   "n": 21646,
+   "at": "2026-12-25T01:58:54Z"
   }
  ],
- "last_n": 21645
+ "last_n": 21646
 }
