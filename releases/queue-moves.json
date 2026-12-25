@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. PR #2901 at head bd397f4eb87a502e81fbdb3e1b2b9229bb585a83 (named here because --sha takes only a zip's sha256). I did not build it.\n\nRAN, in my own copies:\n- The PR's own rules run on this exact head is green (actions/runs/51712734846): Go, 102 passed. The run on the earlier head 483f1b55a was red.\n- Head: rules_drift.py --base origin/main says Go; tools/rules-tests 102 passed, with and without GITHUB_ACTIONS=true. The same when merged onto main 5fe6219bc (no conflicts).\n- Main 5fe6219bc for comparison: Go and 99 passed, but 1 failed with GITHUB_ACTIONS=true (the hook test this PR fixes). Main's Go is by accident: move 21677 repeats both quotes, so the queue file holds them again. With #2392's moves taken out of my copy, main gives the 2 refusals and its tests fail. It turns red again when 21677 is trimmed. This shows why the queue file can't be a source.\n- Each part undone: the sources (9 tests fail), the note (9), the refusal (1), the inventory (1), the test sandbox addition (3), the hook test fix (1, only with GITHUB_ACTIONS=true).\n- My own changes to HANDOFF-NO-PROCEDURE: a changed, dropped or added word, other capitals, the wrong decision, or a changed word in the note are all refused; line wraps and bold still pass; the queue file emptied of the move, deleted or garbled changes nothing; ./, // and ../ spellings of its path are refused.\n- The note in 0184 section 5: number, time, commit, senior CEO, Tier IV and both quotes match moves 20500 and 20505 at the two commits.\n- Other tests, run on 483f1b55a (the later commit changes only the plan and test_session_hooks.py): playbook check 20, send ticket 11, claims 13, refusal reasons 61, release send 27 passed. test_queue_corrections.py: 7 failed, the same count on main.\n\nDEFECTS: none blocking. Limits, not caused by this PR: a quote of only spaces, only bold marks or a single letter passes, and the section name isn't checked. A full absolute path to the queue file gets past the new refusal; it would only work on the machine it was written on.\n\nSTILL OPEN: 'passes on main' is shown after the merge: the two commands on a fresh copy of main, with and without GITHUB_ACTIONS=true.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21687,
-   "at": "2026-12-25T02:57:30Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2392,
    "record": {
@@ -4767,7 +4754,18 @@
    },
    "n": 22103,
    "at": "2026-12-25T08:57:27Z"
+  },
+  {
+   "session": "ui-ux-designer (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2464/design/2464 (commit 1011955c7e; sign-in email draft and live, claim email, claim with a long name, FAQ text, each at 1280 and 390; large text at 390)",
+    "note": "r2, replaces move 22102's 432347d83f. Redrawn from the draft with r1's fixes: at doubled text the paragraph lines are clear and the button words centred; the FAQ sentence follows \"sends a new code.\" 390 fits, link 222 x 44, 1280 sign-in identical to live. Left: 28 px side scroll at doubled text, as the plan says."
+   },
+   "n": 22104,
+   "at": "2026-12-25T08:57:47Z"
   }
  ],
- "last_n": 22101
+ "last_n": 22104
 }
