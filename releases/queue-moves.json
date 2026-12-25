@@ -4919,6 +4919,20 @@
    },
    "n": 22576,
    "at": "2026-12-25T15:51:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
+   "id": 2523,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go on r3, zip 77be7eff (Release & QA, own database qa2523c). Diff from r2: two lines in BatchRun::finish. The inner catch is self::incident in place of error_log, and the detail names SupportRun::BUILD_SETTLE_MIN. The other three files and release.json are byte-identical. rules_check.failure_problems: []. zipcheck exit 0 with allow_pending; its check-out warnings name other sessions' claims only. build_job_retry 30/30, lost_calls 4/4, queue_turn 62/62, no_dead_ends 40/40. php -l clean; nothing newer than PHP 8.0. Tested: if SupportRun fails to load, the inner catch takes the Error and records the Work-ticket incident (not fatal). Not run: PHP 8.0, MySQL 5.7, live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "77be7eff5b45341bfe8b9cd42bf93d32c0d801de0413bde23884525a39dff2dd"
+   },
+   "n": 22577,
+   "at": "2026-12-25T15:51:56Z"
   }
  ],
  "last_n": 22559
