@@ -1,421 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 (CTO, separate session) on the handover zip support-live-rederive-2385.zip (PR #2882), sha256 22ecd9a4\u20261178, verified from claude/live-rederive-2385. It is high-risk because it touches app/lib/ReleaseWatch.php (PIPELINE). I diffed it against the mirror at Sync 2026-12-24 20:03 UTC. No-go on one must-fix.\nMUST FIX: ReleaseWatch::onLive calls SupportQueue::onReleaseLive before the once-per-release block, so up to LIVE_BUDGET (30 s) of ticket re-reads runs ahead of syncScheduler, probe, askSync and put(): the 3-way sync ask (R10) and its record. The budget is checked only between tickets, so one ticket's derive, Verify dispatch or onTask re-run can run past it. If the publish request dies there (it runs inside Releases' publish, under set_time_limit(300) and the web server's own timeout), the release is Live with no sync asked and no ReleaseWatch state. The code comment says it never delays the sync ask; the code order says it does (R8: words kept true). Fix: the Live event asks for the sync and records it (put) on every path (probe refused, GitHub refused, asked) before onReleaseLive runs; for example, run it after put() or in a shutdown function. The byte check's later re-read already covers 'the old classes are loaded in this request'.\nChecked and fine: the clock's working() and windowPriority(). A time limit measures waiting, never working, as ruled in 21247; each hold has its own limit (LOST_CALL_MIN, VERIFY_WAIT_MIN, the pause), and the clock's own raises no longer shorten the window. verifyOnEntry's GET_LOCK is released in finally. supersededVerifyTasks withdraws only No-go verify tasks, through applyActions with Undo, respects a person's Undo, and skips Tier V and paused tickets. rerunMachineStops is once per task and release (evidence key), only for refusedForGood, only on engine releases, with a guarded UPDATE. onReleaseLive is live-only, skips paused tickets, is capped at 500 tickets, and catches per ticket. support_tick.php only prints the held list. onLive's caller (Releases publish) holds no transaction. No money, nations or privacy paths; no migration, data_reason or drops.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "22ecd9a43afa98ba9b1e7ad21f5568ffbba7b96f7a23769b662a3958b1e01178"
-   },
-   "n": 21310,
-   "at": "2026-12-24T20:09:13Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA review, Build, round 3 (rebased on #847): Go. Zip releases/handover/support-live-rederive-2385.zip at dfe4f3018, sha256 22ecd9a4 confirmed. Its 5 site files were laid over fresh copies of the mirror f393637 (Sync 20:03 UTC, #847 live), with and without the live pause file, on MariaDB lv_qa. The zip's release.json scope is the same 5 files, ticket 2385. The rebased change set is line for line the one reviewed in round 2 (move 21288; 610269ff4's diff, only the hunk offsets moved). #2380's ensureTaskColumns and addOnly are kept (the same matches in base and new SupportQueue.php). Tests: live_rederive 52/0 on new with and without the pause file; on base it fails (10 FAIL lines, then a fatal error); scenario (a) PASS. The Undo probe on new: back to No-go, 1 withdraw line. Regression, base vs new, with and without the pause file: every FAIL and fatal line is identical. Passes: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, no_dead_ends 39/0 (with the pause file too), lost_calls 4/0, task_contract 31/0, r5 45/0, r5d 13/0, r5g 6/0, r5i 16/0, ticket_true 15/0, ticket_tz 8/0, test_support_pause, test_guard_sweep_r8. Failing the same on both sides: session_door 114/115, r5a 65/66 (66/66 with the pause file), dispatch_ref 2, r5f 2 (a fatal error at SupportRun.php:382 with the pause file), lost_calls 3 and r5h 5 with the pause file, r5t's fatal error with it; task_states skips with it. php -l clean, PHP 8.0 only. map_check Go against the new mirror and this zip; rules_check.failure_problems empty.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "22ecd9a43afa98ba9b1e7ad21f5568ffbba7b96f7a23769b662a3958b1e01178"
-   },
-   "n": 21311,
-   "at": "2026-12-24T20:10:31Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "CTO Tier 4 No-go (21310) fixed on PR #2882: ReleaseWatch::onLive asks for the sync and records its state first (liveSync, the unchanged block), then reads the support tickets again (supportOnLive). New zip sha256 d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3, which supersedes the build gate 21311's zip. live_rederive 55/0 with (m); the release-watch, returns-checks, lost-call and chain tests are the same before and after. Needed: Release & QA's build gate and the CTO's tier4 on this sha.",
-    "role": "builder"
-   },
-   "n": 21312,
-   "at": "2026-12-24T20:11:25Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt handover zip support-live-rederive-2385.zip (PR #2882), sha256 d05aad81\u202676d3, verified from claude/live-rederive-2385. I unzipped and compared it with 22ecd9a4 (my No-go, move 21310): only app/lib/ReleaseWatch.php and release.json (where and evidence text) differ. The must-fix is closed. onLive now runs liveSync first: the old block moved unchanged (syncScheduler, probe, the ticket or askSync, put() on every path). Only then does supportOnLive call SupportQueue::onReleaseLive, which catches and reports its own failures. A re-fired Live (state already recorded) only re-reads the support tickets, which is idempotent, and the comment now matches the code. Everything else as ruled in 21310. Go.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3"
-   },
-   "n": 21313,
-   "at": "2026-12-24T20:11:50Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA review, Build, round 4 (CTO Tier 4 No-go move 21310 fixed; supersedes the build gate of move 21311): Go. Zip releases/handover/support-live-rederive-2385.zip at 0190a7130, sha256 d05aad81 confirmed. Its files were laid over fresh copies of the mirror f393637 (#847 live), with and without the live pause file, on lv_qa. Since round 3, only app/lib/ReleaseWatch.php changed; the other four files match the round-3 zip byte for byte, and release.json's scope is the same 5 files, ticket 2385. onLive's paths: staging or not live returns before anything, unchanged. A first Live runs FlowGuard::sweep and TaskCall::onReleaseLive (unchanged), then liveSync, then supportOnLive. liveSync's body is the old sync-ask block byte for byte, and each of its three returns (no token, refused, asked) records the sync state with put before supportOnLive runs. A re-fired Live, already recorded, runs only supportOnLive, which is idempotent. supportOnLive never throws: a failure goes to SupportIntake::noGo. Tests: live_rederive 55/0 on new with and without the pause file, (m) 3/3 (sync state recorded on the Live event, the ticket read after it, no GitHub request after the re-read began); on base it fails. With DB_HOST/DB_DATABASE/DB_USERNAME/DB_PASSWORD set, before vs after, with and without the pause file, FAIL lines identical: release-watch watch.php 51/54 (each run on a fresh database; run on a database the support tests had left it gives 41 to 48 on both sides, which is leftover state, not this change), queue-tests returns-checks 18/21, pipeline-repairs lost-call 36/38, batch chain_test 12/18. The support suite, run again on new, matches the round-3 base lines: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, no_dead_ends 39/0, lost_calls 4/0, task_contract 31/0, r5 45/0, r5d, r5g, r5i, ticket_true, ticket_tz, test_support_pause, test_guard_sweep_r8. Failing the same as on base: session_door 114/115, r5a 65/66, dispatch_ref 2, r5f 2, and the pause-file lines of lost_calls, r5h, r5t, r5f, task_states. php -l clean, PHP 8.0 only. map_check Go; rules_check.failure_problems empty.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3"
-   },
-   "n": 21314,
-   "at": "2026-12-24T20:14:13Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "Every gate is Go on zip sha256 d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3: planning 21263, design notpage 21261, build (Release & QA round 4) 21314, tier4 (CTO) 21313. Handover PR #2882 (https://github.com/degraffics/traversence/pull/2882) waits for release-send.yml to send and merge it. Next: after Live and the byte check, read ticket 2 (live-read support 2), then the 0184 \u00a72 note's docs PR.",
-    "role": "builder"
-   },
-   "n": 21315,
-   "at": "2026-12-24T20:14:36Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "release-send 0190a7130d59 0dc3a7b825: PR #2882 (support-live-rederive-2385.zip) not sent: send.py refused it: Refused at the door (nothing was claimed, nothing sent), 1 reason (exit 1, 2 lines of output kept private); names: handoffs/2385-map.json, app/ui/, website/api/. Next: the builder fixes the zip and pushes it to the branch.",
-    "role": "release-send"
-   },
-   "n": 21316,
-   "at": "2026-12-24T20:18:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "result",
-    "body": "Done-when 4 holds: #2380's release went from handover to live with no person approving a step. PR #2881 was sent and merged by release-send.yml (merged_by github-actions[bot], moves 21305/21306), went Live as release #847, byte-checked (commit f73fb9f); the session manager found 0 permission_response events in the builder session (move 21308). python3 tools/page-audit/no_person.py 2380: holds (it now reads the Live byte-check from main's commit, as the sync writes it). release_send_only is on: PR https://github.com/degraffics/traversence/pull/2883 merged as 0bce73c, in main (the way back is false). The rules check's 2 refusals (HANDOFF-NO-PROCEDURE, SESSION-ALIGNMENT quotes) fail on every PR today, including #2881; not this change. All four Done-when items are met. Follow-ups: moves 21226, 21227, 21228, 21237.",
-    "role": "builder"
-   },
-   "n": 21317,
-   "at": "2026-12-24T20:18:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The rules check (rules-registry.yml) passes on main again: its two quote refusals are fixed at their cause",
-    "why": "Machinery: the rules check fails on every PR today with 'REFUSED: HANDOFF-NO-PROCEDURE: the quote is not in releases/queue-moves.json' and 'REFUSED: SESSION-ALIGNMENT: the quote is not in releases/queue-moves.json' (No-go: 2 refusals). Seen on PRs #2874, #2881 and #2883 and on claude/support-follow-2380; the quoted moves were trimmed out of the 6-hour queue file, so every PR is red on a fault none",
-    "source": "rules-registry.yml runs on claude/release-send-only-2383 (2026-12-24 20:15), claude/stops-fix-2383, claude/support-follow-2380; tools/rules-tests/test_rules_registry.py fails on main too; releases/rules.json HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT entr",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "due",
-    "asked_by": "Session manager via #2383",
-    "done_when": "1. The rules check reads a rule's quoted move from releases/queue-moves.json's git history (or the rule cites a source that isn't trimmed), so HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT pass. 2. tools/rules-tests/test_rules_registry.py and test_rules_drift.py pass on main. 3. A PR's rules check is green when the PR adds no rule fault."
-   },
-   "n": 21318,
-   "at": "2026-12-24T20:20:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "end",
-    "body": "Hand-off: handoffs/2383-build.md (What the system learned, End) in main via PR https://github.com/degraffics/traversence/pull/2884 (67f135e). #2383 complete: Done-when 1-3 in main (PR #2874, 8cfebac), Done-when 4 shown live by #2380 (release #847, f73fb9f; no_person.py holds), release_send_only on (PR #2883, 0bce73c). Claims returned (none held). Follow-ups: moves 21226, 21227, 21228, 21237, 21318 (rules check's standing quote refusals).",
-    "role": "builder",
-    "context_k": 486,
-    "cost_usd": 47.74
-   },
-   "n": 21319,
-   "at": "2026-12-24T20:21:29Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "release-send's door refused PR #2882 (move 21316): the full rules check on handoffs/2385-map.json found no change kind (library code and FAQ text). The map now names kinds [content], and rules_check.check is Go on the zip. The zip is unchanged (sha256 d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3), so the gates 21313 and 21314 still cite it. Pushed to the PR, which triggers release-send again.",
-    "role": "builder"
-   },
-   "n": 21320,
-   "at": "2026-12-24T20:25:13Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "release-send a03986b1de48 70ca77bcd9: PR #2882 (support-live-rederive-2385.zip) not sent: send.py refused it: Refused at PRE-STAGE (nothing was claimed, nothing sent) (exit 1, 4 lines of output kept private). Next: the builder fixes the zip and pushes it to the branch.",
-    "role": "release-send"
-   },
-   "n": 21321,
-   "at": "2026-12-24T20:28:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "release-send refused PR #2882 at PRE-STAGE (move 21321): the ticket's Done when names nothing the staging look can check. release.json now names its done_when checks: live_rederive.php for items 1 and 2, no_dead_ends.php for item 3. Replayed locally: reach, donewhen, map, failure: none; the named tests run as the door runs them and both pass. Only release.json changed in the zip. New sha256 43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d. Needed: the build gate (Release & QA) and tier4 (CTO) on this sha.",
-    "role": "builder"
-   },
-   "n": 21322,
-   "at": "2026-12-24T20:36:18Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip support-live-rederive-2385.zip (PR #2882), sha256 43afd6b4\u2026418d, verified from claude/live-rederive-2385. I unzipped and compared it with d05aad81 (my Go, move 21313): only release.json differs. It adds a done_when list (tools/support-step5-tests/live_rederive.php for items 1 and 2, no_dead_ends.php for item 3) after release-send's PRE-STAGE refusal (21321). The five site files are byte-identical. The named tests run in the send job and again in the staging look; they add no risk. Go, as in 21313.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d"
-   },
-   "n": 21323,
-   "at": "2026-12-24T20:36:50Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA review, Build, round 5 (after release-send's refusals, moves 21316 and 21321; supersedes the build gate of move 21314): Go. Zip releases/handover/support-live-rederive-2385.zip at 225017a12, sha256 43afd6b4 confirmed. Its five site files are byte for byte those of the round-4 zip (d05aad81, move 21314) and of my round-4 test copies. Only release.json changed: it adds done_when with three checks and nothing else (the scope is still the same 5 files, ticket 2385). The mapping is right against the ticket's Done-when (move 21171): items 1 and 2 to live_rederive.php ((a), (b), (c), (j), (m); item 2 is (a)), and item 3 (Tests) to no_dead_ends.php, with live_rederive (g)-(i) already named. Both tests are committed. Run again on the round-4 copies (mirror f393637 plus this zip, lv_qa): live_rederive 55/0 and no_dead_ends 39/0, each with and without the live pause file. The door replayed: donewhen.problems returns nothing; checks_for lists both tests; missing_tests against send.py's tree_tests finds none; map_check Go; rules_check.failure_problems empty. Every other round-4 result stands (identical before and after lines; php -l clean; PHP 8.0 only).",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d"
-   },
-   "n": 21324,
-   "at": "2026-12-24T20:37:39Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "release-send pushed 4abec7b6c7d6fc9159e13c302406dbbe9e592d0c for PR #2882 support-live-rederive-2385.zip (sha256 43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 21325,
-   "at": "2026-12-24T20:44:49Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2385,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2882 support-live-rederive-2385.zip (sha256 43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d): support-live-rederive-2385.zip is in main (4abec7b6c, PR #2882), run https://github.com/degraffics/traversence/actions/runs/51662863086.",
-    "role": "release-send"
-   },
-   "n": 21326,
-   "at": "2026-12-24T20:45:04Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "Live: support-live-rederive-2385 was sent and merged by release-send (PR #2882) and is in the mirror's Sync 2026-12-24 20:47 UTC; branch claude/live-rederive-2385 is in main. Ticket 2 (live read run 51664339157): Verifying, and its Verify by code now dispatches by itself each round (support moves 283-300; latest sv-2-261224204515, 5 of 5 Go). It does not reach Resolved: the Reply step stops No-go each round ('no reply text is written yet'), the PM answers, and a fresh Verify runs again about every 20 minutes. That is a new gap outside this ticket, to be ticketed. Docs PR #2885 (https://github.com/degraffics/traversence/pull/2885): the 0184 \u00a72 note and handoffs/2385-release-handoff.md.",
-    "role": "builder"
-   },
-   "n": 21327,
-   "at": "2026-12-24T20:53:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The Reply step never blocks Resolved silently: its runner drafts the reply from the ticket, and a ticket whose Verify is all Go is not verified again while only the reply is missing",
-    "why": "2026-12-24 ~20:50 UTC (#2385 builder): ticket TRV-20261218-00002 sits in Verifying with every Verify 5/5 Go (support moves 283-300), but its Reply task ('Delivered reply to the requester') stops No-go each round ('no reply text is written yet'); nothing writes it, and a fresh Verify runs about every 20 minutes. Jason, 2026-12-24 (move 20669): done means Resolved once Verify confirms every Done-whe",
-    "source": "support moves 283-300; #2385 move 21326; app/data/support-queue-playbooks.json (Reply step); 0184 \u00a73, \u00a75; #2263 move 20669",
-    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "level": "routine",
-    "asked_by": "session manager (machinery, move 20950)",
-    "done_when": "1. The Reply step's runner (Customer Support Specialists) drafts the reply from the ticket's request, Done-when and Verify evidence, recorded on the thread; a ticket with no requester to notify records that instead.\n2. A ticket whose latest Verify is all Go is not re-verified while only the Reply step is open; the Reply finishing moves it to Resolved.\n3. Tests; ticket 2 resolves once its full Done-when (Work #2387) reads all Go."
-   },
-   "n": 21328,
-   "at": "2026-12-24T20:54:16Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "end",
-    "body": "End: #2385's release support-live-rederive-2385 is live (handover PR #2882, Sync 2026-12-24 20:47 UTC), and claude/live-rederive-2385 is in main. Ticket 2's Verify now dispatches by itself each round (5 of 5 Go); its Reply gap is ticketed (move 21327). All six claims are returned. Docs PR #2885 (the 0184 \u00a72 note and handoffs/2385-release-handoff.md, with what the system learned) is with the session manager. #2387 (Done-when limits) doesn't touch \u00a72's clock, so nothing passes to it.",
-    "role": "builder",
-    "context_k": 572,
-    "cost_usd": 54.42
-   },
-   "n": 21329,
-   "at": "2026-12-24T20:55:13Z"
-  },
-  {
-   "session": "session_01CXLi5i2iF2ayR9akzNhTjQ",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Claim released (#2061, Jason's move 14443): app/lib/SupportRun.php::batchFailed,followed,onTask,onWork,wakeFollowers,watchdog, held by session_01CXLi5iArtAUWbgwh2groM2 for #2380, because its release support-follow-2380.zip is Live and byte-checked; released by session_01CXLi5i2iF2ayR9akzNhTjQ, which goes on.",
-    "role": "project-manager"
-   },
-   "n": 21330,
-   "at": "2026-12-24T21:11:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "A new Work ticket is exported to build-requests.json at once (event), so sessions can record on it without waiting up to an hour",
-    "why": "2026-12-24 21:12 UTC: Work #2393 (made 20:53 by queue move 21328) could take no queue.py record because site-audit/results/build-requests.json is exported hourly by gauge-requests.yml (last 20:02); R38: events, not timers.",
-    "source": ".github/workflows/gauge-requests.yml (cron 23 * * * *, AuditClock hourly); tools/page-audit/queue.py record's check against build-requests.json",
-    "goal": "Every request is a support-queue ticket (CLAUDE.md banner; 0184)",
-    "goal_words": "Every request is a support-queue ticket (CLAUDE.md banner; 0184)",
-    "level": "routine",
-    "asked_by": "session manager (machinery, move 20950)",
-    "done_when": "1. Making a Work ticket (queue.py new, or the site) triggers the build-requests export at once.\n2. queue.py record on a ticket made in the last export window is accepted, or names the export it waits for and triggers it.\n3. Tests."
-   },
-   "n": 21331,
-   "at": "2026-12-24T21:13:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5i2iF2ayR9akzNhTjQ starts #2393 (move 21328; machinery, move 20950; support TRV-20261224-00018). Planning: handoffs/2393-plan.md, handoffs/2393-map.json (map_check Go) on claude/reply-step-2393. Claims: SupportRun.php::onTask,passVerify; SupportQueue.php::verifyOnEntryLocked,passAfterReply; FAQ 180-work-queue/0060. #2387 (session_01CXLi5jkxGNj998PySqXg77) told; no shared function.",
-    "role": "builder"
-   },
-   "n": 21332,
-   "at": "2026-12-24T21:21:16Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 1: Changes. (1) 0184 \u00a75 is kept: SupportQueue::reply is unchanged, a failed send escalates, its block names the next step (0184 \u00a75 note, 2026-12-18). The no-requester record is ALREADY SET: all 8 Reply steps in the live playbook (sync-app/data/support-queue-playbooks.json) say 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'. (2) Jason's move 20669 (#2263; in git bea11e329): done means Resolved once Verify confirms every Done-when item, no requester confirmation. The reply reports the Go and asks nothing: it fits. (4) Done-when 1-2 map to reply_step.php (a)-(g); item 3 to the map's live-read:support checks of /admin/dashboard/support/2 at 1280 and 390 (0184 \u00a73 note). (3) Change: the standing Go is set nowhere; it narrows Verify's trigger (claude-docs/support-queue-actions.md; 0184 \u00a73). Record for Tier IV (CTO, as move 21247): 'Suggest a change to 0184 \u00a75 (Verify's trigger): back in Verifying after an Escalated/Pending turn, the round's all-Go Verify by code stands, with no new Verify, when the Done-when is unchanged, nothing was reworked, and no release went Live since that Verify was sent.' Add that last guard to standingGo, with a test. Go once both are recorded.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21333,
-   "at": "2026-12-24T21:21:28Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning (Prior Ruling Check and integration map), round 1: Changes. 1) Prior rulings kept: r5t:49 and r5f:55 (the reply is No-go outside Verifying) pass on the release when app/data/support-paused.json is set aside (with it both stop earlier, on live too): run them unpaused at Build. #2377 passAfterReply and #2385 rederive are kept inside standingGo. recordReply's delivered=1 rests on the playbook's Reply input, not 0184: record 'Suggest a change to 0184 \u00a75: a ticket with no requester account has its reply recorded on the thread, and that counts as delivered.' 2) A held email is sent again and again: draftReply checks only hasDeliveredReply; a probe of (c) showed 5 emails at set-up and 7 after two ticks. A held reply this round must be the state held and send nothing; test (c) counts sends and leaves by the clock's retry. 3) A failed send via passVerify/passAfterReply has no stop rule: reply() escalates but the Reply task stays Queued 'waiting for this round's Verify' (untrue); each PM answer drafts, fails and escalates again; at Tier V escalateWhy refuses so it resends every tick. A reachable-less account has no way out. 4) A reply that fails before sending (privacy refuses an address in the subject) is silent on the event path: every draftReply failure goes to the task's block. 5) Ticket 2 does resolve: the engine re-derive on Live, then the Reply loads, standingGo uses sv-2-261224204515 (or a new Verify first if #2387 re-saves the Done-when), recordReply, Resolved. finish('reply') also closes CEO task #262: the thread should say so. 6) Tests to add: held not re-sent (counted); held -> delivered by the retry -> Resolved; a failed event-path send blocks once; Tier V not resent; privacy failure before sending; GET_LOCK re-entry from a direct verifyOnEntry. The diff is stale: regenerate. map_check: all Go.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21334,
-   "at": "2026-12-24T21:21:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "mockup",
-    "role": "designer",
-    "ref": "https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-390.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-390.png",
-    "note": "The ticket page's thread (app/admin/support-ticket-console.php, unchanged code) with the Reply step's drafted reply, rendered from the real page code by tools/support-step5-tests/reply_shots.php and reply_shots.mjs (16 checks: the line reads whole, its lines break, its delivery words, no sideways scroll at 1280 and 390). account: delivered to the requester's Pulse and email (their copy: the count only, no admin paths); founder: no requester account, recorded on the thread with every item and its evidence. New words only: the reply body ('Your request is done: \u2026', 'Checked \u2026 by Verify by code (call \u2026): N of N checks Go.', the items, 'If anything still isn't right, tell us and we will look at it again.') and the delivery words 'Recorded on the thread, not sent: there is no requester account to write to (it came in as <channel>).' Suggested roles: content-editor, ui-ux-reviewer, advocate-staff-views, release-qa-lead."
-   },
-   "n": 21335,
-   "at": "2026-12-24T21:22:40Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session), Suggest (1) to 0184 \u00a75, Verify's trigger (handoffs/2393-plan.md on claude/reply-step-2393; ADR manager 21333, CTO subagent 21334): APPROVED, with two conditions added. A plan ruling: the release's own Tier 4 on its zip sha is still due. 'Set nowhere' confirmed: 0184 \u00a75 and the Verify playbook name only 'All tasks done, or the Verify button' as its trigger.\nNote text for 0184 \u00a75: \"Note, 2026-12-24 (Tier IV ruling, the CTO, #2393; the text above is kept): back in Verifying after an Escalated or Pending turn, the round's last Verify by code stands, with no new Verify, only when all of these hold: every Done-when item was Go; the Done-when is unchanged since that Verify was sent; no task that changes anything (build, correct, set_field, a release or a direct upload, 0184 \u00a76) was done on the ticket since; no release or direct upload went Live since it was sent (a delivery, not only a release_live line); and it was sent within WAIT_HOURS. Otherwise a fresh Verify runs. The thread says it stands, naming its call and time. A Go that stands still needs a delivered Reply before Resolved.\"\nWhy: Verify reads live state, which other work changes too (a direct upload bypasses staging; a stale Go can be days old after an Escalated turn), so 'no release Live' alone is too narrow; the age bound and the delivery test keep the evidence current (0184 \u00a75's standard: a result is Go only with evidence).",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21336,
-   "at": "2026-12-24T21:23:37Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier IV ruling (CTO, separate session), Suggest (2) to 0184 \u00a75, Reply: APPROVED, with one condition. 'Already set' in part: the site's playbooks (app/data/support-queue-playbooks.json on the mirror) already give every category but Issue the Reply input 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'. 0184 \u00a75's text names only email and the account inbox, so the note reconciles them.\nNote text for 0184 \u00a75: \"Note, 2026-12-24 (Tier IV ruling, the CTO, #2393; the text above is kept): a ticket with no requester to write to has its reply recorded on its thread, in words that say there was no account or address to send it to; that record counts as its delivery for Resolved. 'No requester to write to' is read from the ticket by code (no sender account, sender_uid < 1, and no contact email on it), never from its source name: a requester with an account or an address is always sent the reply (a Founder's ticket included; anything for Jason beyond that goes only through the CEO, R20). The record is marked as a thread delivery, never as an email or inbox delivery.\"\nBuild condition: the Issue playbook's Reply input gets the same words as the other categories, so the playbook and the code agree.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21337,
-   "at": "2026-12-24T21:23:40Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning, round 2 (Prior Ruling Check and integration map): Changes. Kept from round 1: held reply sent once (reply_step c), pre-send privacy failure stops (f), finish closes every reply task, diff current, map_check Go; reply_step 29/29, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 with the same 2 failures on the mirror (pre-existing). Probe (MariaDB) found states without a true exit: 1) SupportQueue.php:956-963 RETRY_MAX gave_up escalates but leaves the Reply task Queued 'waiting for the held email's next try' (written at SupportRun.php:1206): untrue. At Tier V (:961 refuses) it sits until the watchdog's 24h timeout (SupportRun.php:517-520), whose block retry (338-341 -> replyStep 1246 -> draftReply 1194, non-auto, passes the retry:0 line) sends a 2nd email to the address that failed 5 tries. Fix: gave_up takes replyStop as a sent failure (one question, no resend); draftReply treats a gave_up or bounced line since the Go as failed on every path but the PM's Run. 2) A bounce asks twice (the task's question plus the escalation) and each escalation answer (afterAnswered SupportRun.php:630 -> higher_tier_acted -> load -> new Reply task) resends automatically and escalates again: probe went Tier II->V with 5 emails to a refusing address. After a bounce, re-entry must not send; only Run (or a changed address) sends once. 3) Run, or the watchdog's timeout, on a Reply task while Escalated hits SupportRun.php:145: 'No-go: no reply text is written yet; the Customer Support Specialists draft it': untrue words, a second question. 4) A Done reply task keeps next_step 'waiting for the held email' (stale). 5) Tests: gave_up at Tier I and V (counted sends, task stopped once); bounce -> answer -> sends and tiers counted; Run while Escalated words.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21338,
-   "at": "2026-12-24T21:25:01Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 2: Changes (one). Kept: (a) standingGo returns null once a release_live line (SupportQueue.php:1654's evidence) follows the Verify (SupportRun.php:1146-1147), tested in reply_step.php (d) line 124; 29 checks, 0 failed here on MariaDB; in the diff. (b) Suggest a change to 0184 \u00a75 (Verify's trigger) is recorded for Tier IV in 2393-plan.md:59-62 in 21333's words, with its fallback (drop verifyOnEntry's branch, a fresh Verify each round). Suggest 2 (no-requester record counts as delivered) is correctly phrased and cited; the build stands on the live playbook's Reply steps (already set, 21333). Change: REPLY_NEXT (SupportRun.php:1235; plan :74, :85) names 'Closed: no reply (0184 \u00a72)' as the exit from a failed reply. closed_no_reply exists (TRANSITIONS, sync-app SupportQueue.php:49), but only from Pending \u00b7 Requester reply, closed by the clock at 7 days (0184 \u00a72 sub-classes), and apply() refuses it otherwise (:1083/:1112). A failed reply sits in Verifying or Escalated, where neither pend nor closed_no_reply is allowed. Name the reachable route (verify_fail to Resolving, then pend Requester reply, closed with a note at 7 days, 0184 \u00a72) or reach the requester another way (R23, R26: words kept true). Test (f) line 137 to match. Go once it's reworded.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21339,
-   "at": "2026-12-24T21:25:28Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Planning rounds 1-2 and Tier IV (moves 21336, 21337) built on claude/reply-step-2393 (786e69f40): https://github.com/degraffics/traversence/tree/claude/reply-step-2393/handoffs (2393-plan.md, 2393-map.json map_check Go, 2393-release diff). Never re-sent to a failed address; a bounce's Reply task is withdrawn into its escalation (one question); the clock's give-up stops its task; standingGo's Tier IV guards (changing task, delivery Live, WAIT_HOURS); noRequester read from the ticket; Issue Reply input; REPLY_NEXT names Pending \u00b7 Requester reply (ADR manager 21339). Tests: reply_step.php 46/46; no new failures across support-step5/step3/support-tests vs the live mirror; reply_shots.mjs 16/16 (design/2393). Claims added: SupportQueue::tick,finish; app/data/support-queue-playbooks.json. Needed: Planning round 3 (CTO, ADR manager), then the PM's Planning Go.",
-    "role": "builder"
-   },
-   "n": 21340,
-   "at": "2026-12-24T21:30:07Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 3: Changes (words only). Route GO: REPLY_NEXT (SupportRun.php:1238) is reachable in live SupportQueue::TRANSITIONS: Verifying verify_fail->Resolving, pend kind requester->Pending, closed_no_reply at CLOSE_AFTER 7 d (tick :892; 0184 \u00a72); from Escalated via higher_tier_acted (=resume Verifying) first, as replyToEscalation says. Note: verify_fail's line reads 'an item is No-go'; its required reason must name the undelivered reply. Stale 'Closed: no reply' left: SupportRun.php:1214 comment, 2393-plan.md:75; change to REPLY_NEXT's words. Tier IV as built: no conflict. CHANGING_ACTIONS (build, correct-data, change-setting, release, direct-upload) covers every changing step action in support-queue-playbooks.json (others: diagnose, plan, verify, reply, decision-brief); rework routes through build/release. noRequester, delivered_by thread, Reply input edit match 21337; releases/support-queue-playbooks.json byte-identical. Suggest a change to claude-docs/support-queue-actions.md Reply Go: 'delivered (email and account inbox), or recorded on the thread when no requester account or address'. FAQ R16 0060-support-verify-now.md untrue, change: (1) 'nobody to write to (one the team or the site raised)' -> 'nobody to write to (no requester account and no contact email, such as one the site raised) ... A ticket with a contact email is never only recorded: if the reply can't reach them, the team is asked one question.' (2) 'if it can't be delivered, the ticket is escalated' -> 'the site tries a held email again on a growing wait; if it bounces or its tries give up, the ticket is escalated (or the Project Manager asked one question) and that address is never sent to again: the ticket goes back to Resolving to wait on the requester's reply (closed with a note after 7 days), or the team reaches them another way.' (3) 'nothing reworked since' -> 'nothing reworked or gone live on the site since, within 24 hours of that check'.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21341,
-   "at": "2026-12-24T21:30:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "ADR manager round 3 (move 21341) words done on claude/reply-step-2393 (ecc9b2b12): the stale 'Closed: no reply' at SupportRun.php's draftReply comment and 2393-plan.md replaced by REPLY_NEXT's words; FAQ 180-work-queue/0060 changed at its three points (contact email never only recorded; a bounced or given-up reply never re-sent, with its way on; an earlier Go stands only with nothing live since and within 24 hours); the claude-docs/support-queue-actions.md Reply Go Suggest and the verify_fail reason noted in the plan. reply_step.php 46/46. Needed: CTO round 3, then the ADR manager's Go and the PM's Planning Go.",
-    "role": "builder"
-   },
-   "n": 21342,
-   "at": "2026-12-24T21:31:35Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4698,7 +4283,373 @@
    },
    "n": 21709,
    "at": "2026-12-25T03:17:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "take": true,
+   "note": "Builder session: the tier follows the ticket's real condition, by code; Planning starts",
+   "n": 21710,
+   "at": "2026-12-25T03:22:21Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)",
+    "note": "Mockup from the real ticket page with sample data, words only: the finished ticket's line (Resolved, Closed, merged, Pending), the next ticket's line, a held task's ending with the TRV- number, and FAQ 0120. Every state's exact words are in design/2426/README.md; 26 shot checks pass, no sideways scroll at 390. Open for the builder: a stored pause reason goes stale on the ticket that just got the turn; the FAQ folder 180-work-queue has no topic.md on live, so faq.php shows none of its entries."
+   },
+   "n": 21711,
+   "at": "2026-12-25T03:22:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "start",
+    "body": "Planning started. Read: decisions/0184 \u00a72, support moves 132/149/165, the live mirror's SupportQueue/SupportRun (time_exceeded no longer raises the tier since #2263 A2; nothing puts back the tiers the old rule raised). Live read run 51716033058 of support tickets 2 to 8 and 14 is under way.",
+    "role": "Session"
+   },
+   "n": 21712,
+   "at": "2026-12-25T03:23:47Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r1: Pass. Each line opens with the fact (whose turn, why it ended, what is next) and holds folded at 390; nobody has to act, and nothing implies they do. Carry into the build: README open item 1 (a task on the ticket that just got the turn must not still say the queue is paused and name the old turn; it contradicts \"Its tasks can run now\"). Suggestions, not blocking: (1) the next ticket's line: \"It is this ticket's turn, and its tasks can run now. {no}'s turn is over ({end}), and this is next in the queue's order.\" The FAQ keeps the order rule. (2) The FAQ is one block of about 290 words: cut the how-it-is-caught-up, release-names-several and Verify now sentences."
+   },
+   "n": 21713,
+   "at": "2026-12-25T03:23:53Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r1: Pass. Ran words.php with real TRV- numbers and read every line in full: Resolved, Closed, merged, all four Pending kinds and no kind, two tickets, none known, held (one, two, unreadable, full stop); and the FAQ sentence by sentence. Grammar, punctuation and plain words hold; no must-change. Suggestions, not blocking: (1) FAQ, 'Verify now works on any ticket' can be read as 'Verify is now working': 'The Verify now button works on any ticket, turn or not, because it is the site's own check rather than a task.' (2) FAQ, '(the turn passes on once each has ended)': '(the turn passes on once every one of their turns has ended)', since a Pending ticket's turn ends, not the ticket. (3) Three or more named tickets read 'A and B and C': use commas, 'A, B and C'."
+   },
+   "n": 21714,
+   "at": "2026-12-25T03:24:03Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "r1: changes, two; all 13 shots, README, words.php, FAQ and plan read. (1) Held Queued task: it says whose turn it is, not what happens to mine; the only button is Withdraw task, and the FAQ that explains it may not show (README, open 2). Endings become: one ticket \"(it is {no}'s turn; this ticket's tasks run by themselves when its turn comes)\"; two \"(it is the turn of {no} and {no}; this ticket's tasks run by themselves when its turn comes)\"; number unreadable \"(it is another ticket's turn; this ticket's tasks run by themselves when its turn comes)\"; no ticket named \"(no ticket has a turn; tasks run again once a release names a ticket or ends the pause)\". (2) README open 1 is a must, not an option: a ticket that just got the turn must not still show the old pause reason naming another ticket, against its own thread line. Until sent, its task reads \"{role} \u00b7 Queued: starting\" (agentLine's existing words). Finished, next, Pending threads and folded views: clear, nothing to do, no dead end. Suggestions, not blocking: next line \"Its tasks run by themselves now.\"; FAQ: lead with \"You don't need to do anything\"; split it into short paragraphs; make the TRV- number a link where the thread allows it."
+   },
+   "n": 21715,
+   "at": "2026-12-25T03:24:07Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "note": "r1: changes, two. All 13 shots read at 1280 and 390, folded too. (1) The order is not true as worded: live sorts by all four priorities before tier (SupportQueue::SORTS badge = priority, tier DESC, due_at, id; PRIORITIES Critical, Urgent, Due, Routine), so an Urgent I goes before a Routine IV, but 'Critical first, then highest tier' says the Routine IV does. In the next ticket's thread line (words.php turn_yours, README 2) and in the FAQ entry, replace 'Critical first, then highest tier, then soonest due, then oldest' with 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest'. (2) README Open 1 leaves a false state open: a Queued task on the ticket that just got the turn can still say the queue is paused and name the old turn. Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until the task is sent its line is '{role} \u00b7 Queued: starting' (agentLine's own words for no reason). Everything else passes: place, newest-first reading order, the folded phone line, no sideways scroll, times with zone (R27), same look as the page's other lines. Suggestions, not blocking: held line's ending as its own sentence, not a second bracket after the reason's; keep TRV- numbers unbroken at 390; FAQ answer first, shorter."
+   },
+   "n": 21716,
+   "at": "2026-12-25T03:24:11Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r1: two faults. (1) FAQ 0120: 'Verify now works on any ticket, turn or not, because it is the site's own check rather than a task.' is untrue: it is greyed on a merged or Closed ticket, with no Done-when, or with a check under way (SupportRun::verifyWhy; FAQ 0060). Replace with: 'Verify now doesn't wait for a turn, because it is the site's own check rather than a task.' (2) README, Open 1: on the ticket that just got the turn, a Queued task can still say the queue is paused and name the old turn, against its own thread's 'Its tasks can run now.' Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until sent, the task reads '{role} \u00b7 Queued: starting' (agentLine's own words). All other lines read true against plan r2. Suggestion, not blocking: FAQ 0080 'names the tickets still allowed to run' becomes 'says whose turn it is'."
+   },
+   "n": 21717,
+   "at": "2026-12-25T03:24:17Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)",
+    "note": "r2: takes the reviews in moves 21713 to 21717. Held task says whose turn it is and that its own tasks run by themselves when its turn comes; the order names all four priorities (FAQ only now); a task on the ticket with the turn reads 'Queued: starting', never a stored pause reason (next-task shots); the next ticket's line is shorter; Verify's two messages reworded to fit; FAQ 0120 answer first in short paragraphs, FAQ 0080 one phrase. 34 shot checks pass, no sideways scroll. Left: a TRV- number can break at its hyphen at 390 (needs a page-wide change). Exact words: design/2426/README.md."
+   },
+   "n": 21718,
+   "at": "2026-12-25T03:26:30Z"
+  },
+  {
+   "session": "Simplicity Guardian (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r2: Pass, on 02946f0d4. The next ticket's line is three lines at 390 instead of five and puts what happens now before why. A held task says whose turn it is and that its own tasks run by themselves, so nobody has to work out what to do. The stale pause reason is gone: the ticket with the turn says Queued: starting. The FAQ answers its question in the first sentence, in five short paragraphs (about 190 words, from about 290). No must-changes."
+   },
+   "n": 21719,
+   "at": "2026-12-25T03:27:02Z"
+  },
+  {
+   "session": "Staff Views advocate (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "r2: pass (02946f0d4). Both r1 must-changes are in: a held task says whose turn it is and that its own tasks run by themselves when its turn comes (all four states have words); the ticket that just got the turn reads 'Queued: starting', no old pause reason. All 13 changed shots seen at 1280 and 390: each state says what it means, nothing for staff to press, no new dead end. Suggestion, not blocking: FAQ 0120's 'so staff don't need to do anything' could read 'so staff don't need to pass it on', since an Escalated ticket still waits for someone's answer."
+   },
+   "n": 21720,
+   "at": "2026-12-25T03:27:06Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "r2: pass (commit 02946f0d4). Both r1 must-changes are taken: FAQ 0120 says 'Verify now doesn't wait for a turn', and a stored pause reason is never shown once the ticket has the turn (the task reads 'Queued: starting'). The new thread, held-task, Verify and FAQ words read true against plan r2 and live's code; the priority order matches the queue's. FAQ 0080 changes only the one phrase, to the same term. No must-change."
+   },
+   "n": 21721,
+   "at": "2026-12-25T03:27:11Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "r2: pass (02946f0d4). Both r1 must-changes are met: (1) the order now reads 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest' in the FAQ, which matches live's sort, and the thread line no longer restates it; (2) a stored pause reason is never shown once the ticket has the turn: 'Queued: starting' (next-task shots, turn_reason). The changed shots read at 1280 and 390: the held line's ending is its own sentence, the next ticket's line is shorter and leads with the turn when folded, the FAQ answers first in short paragraphs, FAQ 0080 changes one phrase only. Nothing new is wrong. Not blocking: '. \u00b7' before Time on the held line is a doubled stop; a TRV- number still breaks at its hyphen at 390, left as the README says."
+   },
+   "n": 21722,
+   "at": "2026-12-25T03:27:15Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r2: Pass (02946f0d4). Ran words.php with real TRV- numbers and live's pause reason and read each changed line in full: the next ticket's line after Resolved, Closed, merged, each Pending kind, two, three and none known; the held task for one, two, three, unreadable and no turn; '#12' as its TRV- number; Verify's two messages (as written in the README); FAQ 0120 sentence by sentence, and 0080's changed phrase. My r1 suggestions are taken ('Verify now doesn't wait for a turn', 'A, B and C'). No must-change. Suggestion, not blocking: FAQ 0080, 'a task says so with the reason, and says whose turn it is' repeats 'says': 'a task says so, with the reason and whose turn it is'."
+   },
+   "n": 21723,
+   "at": "2026-12-25T03:27:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2426,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval on mockup r2 (move 21718, 02946f0d4). All five named roles pass: Simplicity Guardian 21719, Staff Views 21720, Editorial Director 21721, UI/UX 21722, Editor 21723. Approved with the reviewers' three wording edits suggested after r2: FAQ 0120 'so staff don't need to pass it on'; FAQ 0080 'a task says so, with the reason and whose turn it is'; and the no-ticket pause line 'a ticket's tasks run once a release names it or ends the pause'. The content editor confirms the three in the built page at the Build gate. Added build item from the design: a task on the ticket that just got the turn stops showing the old pause reason."
+   },
+   "n": 21724,
+   "at": "2026-12-25T03:27:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:faq",
+    "what": "FAQ entries don't show: the FAQ page's code skips a topic folder with no topic.md, and app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue have none on the live mirror, so every entry in them is hidden",
+    "why": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "Each FAQ folder with entries shows on faq.php; the cause is cited (a missing topic.md or a deliberate rule); a test fails when a folder with entries has no topic, or when its entries don't render",
+    "type": "issue",
+    "words": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
+    "refs": []
+   },
+   "n": 21725,
+   "at": "2026-12-25T03:27:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "done_when": "/admin/dashboard/support/2 shows 'Its turn is over'; /admin/dashboard/support/2 shows 'Next: TRV-'; tools/support-step5-tests/queue_turn.php passes",
+   "terms_why": "PM ruling ~03:30 UTC: #2427 first; the start is the code's order at release, the first open ticket in queue order, never a named one. queue_turn.php proves the pick equals the queue list's own first row that isn't Pending.",
+   "n": 21726,
+   "at": "2026-12-25T03:30:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "done_when": "/admin/dashboard/support/3 shows 'time alone never changes a tier'; /admin/dashboard/support/5 shows 'time alone never changes a tier'; /admin/dashboard/support/8 shows 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes",
+   "n": 21727,
+   "at": "2026-12-25T03:33:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Plan r1: handoffs/2427-plan.md and 2427-map.json on claude/2427-tier-from-condition. The ADR manager's and the CTO's Planning reviews are running as separate subagents; the tickets' escalation lines are being read on live.",
+    "role": "Session"
+   },
+   "n": 21728,
+   "at": "2026-12-25T03:33:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "scope": "app/lib/SupportRun.php, app/lib/SupportQueue.php, app/admin/support-ticket-console.php, app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md, app/ui/faq/180-work-queue/0120-support-queue-turn.md, decisions/0184-the-support-queue.md",
+   "n": 21729,
+   "at": "2026-12-25T03:35:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "Build made on live mirror 5fead11, commit fbac7869a on claude/queue-advance (code: handoffs/2426-build/release.diff). queue_turn.php: 54 of 54 pass on the build; on the live code it fails (nothing passes the turn). The area's tests, same run on live and on the build: no check that passed on live fails on the build; those already failing on live still do (b2_verify 1, ticket 1, and the earlier list). related.php read a merge's line as the thread's last line and now reads the line itself, because the ticket it merges had the turn. Built page at 1280 and 390, sample data: design/2426/built on claude/design-2426, no sideways scroll. The 0184 note: branch claude/0184-queue-turn-2426. Not packaged: by the PM's ruling #2427 goes live first, then this is rebuilt on it.",
+    "role": ""
+   },
+   "n": 21730,
+   "at": "2026-12-25T03:35:19Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Planning review (ADR manager), handoffs/2427-plan.md r1 at 09e8d6df: GO WITH CONDITIONS. Nothing reaches Tier 5; Tier IV authority (the CTO for the code, the CEO for the note's text), with the PM's Go. The aim is already set (0184 \u00a72); taking back the clock's raises conflicts with no decision. CONDITIONS: 1) the formula: at Tier V the old engine wrote \"(now tier V)\" with no raise, so replay the thread in order (Received badge, Escalate, set_field, undo) and count a clock line only when its numeral is above the tier before it; if the replay doesn't end at the stored tier, change nothing and say so. 2) The settled-tiers table: moves 78, 100, 119, 158, 194 and 210 are CEO decisions (\"the ticket stays Tier 4\"), not checks: ticket 6 has two conflicting records (I, move 2; IV, the CEO) and ticket 14 likewise (77, 99, 118, 140, 161, 181, 203, 224); the PM chooses and cites. On record: 2 I, 3 I, 4 II, 5 IV, 7 IV, 8 I (provisional). 3) Withdraw an unfinished \"Answer the escalation\" task whenever the tier it names isn't the ticket's, also after a set_field; the PM's set_field moves are prepared before release and applied right after Live, before those tickets' turns. 4) C3 stays within #2385's precedent: the applier, a reason, Undo, never again one a person's Undo restored, never a Running task; a Queued one needs the CTO's ruling; cite the CEO's REPLACE decisions on #92 and #106 and move 21703. 5) With no question on the thread the ticket moves on instead: add that state and a test. 6) The CTO's Tier IV review recorded before live (0180:82). 7) A dated note under 0184 \u00a72 with the release. 8) The visible words written out and passed through the design gate. 9) Record that this carries part 3 of TRV-20261219-00001 (move 21700: use #2328). Wording: the line gives old and new tier, set by the system, the number of clock raises, 0184 \u00a72; amend the FAQ's \"only a person's Escalate or a ruling\" sentence. Not checked: live threads; the map beyond its opening.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21731,
+   "at": "2026-12-25T03:36:11Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Build gate, built words: PASS. The three edits: (1) FAQ 0120 'so staff don't need to pass it on': confirmed, file and shots. (2) FAQ 0080 'a task says so, with the reason and whose turn it is': confirmed, file and shots. (3) No-ticket pause line 'a ticket's tasks run once a release names it or ends the pause': confirmed in SupportRun::paused by running it (no shot shows this state). Built words run against the approved words.php, 46 comparisons (pause line; the finished and next tickets' lines for Resolved, Closed, merged and each Pending kind): 40 identical, the other 6 are edit (3) alone. The several-tickets and none-known forms of the next line, and Verify's two messages, match by reading the code. Both FAQ files differ from the design's only by edits (1) and (2), and their turn and pause statements are true of the built code. Differs, not a fault: the next ticket's ready task is really sent, so its 'Queued: ... sent' line is newest. The next-task shots, labelled 'before it is sent', show the sent state; 'Queued: starting' was confirmed by running agentLine, not by a shot. Suggestion: relabel or retake those two shots.",
+    "role": "Editor"
+   },
+   "n": 21732,
+   "at": "2026-12-25T03:36:15Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Build gate, r2 text and the 0184 note (614dca768): NOT CONFIRMED as written; CONFIRMED once the three text and record fixes below are made, no second review needed. The code needs no change for me: release.diff read whole and applied to mirror 5fead11; queue_turn.php run by me, 54 of 54.\nMY PLANNING CONDITIONS (21700): 1 tie-breaks cite 0183 \u00a73: met (plan, note, code). 2 Pending, and a Tier V holding the turn, ruled by the CTO (21699) and built: met. 3 the next ticket is read again at its turn (derive, nextVerify, unreadTasks) and \u00a72's hold names the turn: met. 4 the start is derived, not written in the file, and said on the ticket (21702, 21726): met in code; see fixes B and C. 5 the file changes only on a recorded Founder or PM direction: met (plan, note item 3). 6 lines name the real end: met. 7 the dated note lands with the release: ready on its branch; it must merge with the release.\nFIXES. A) 0184 note item 1 says 'Critical first, then highest tier'. The code sorts by all four priorities before tier, so an Urgent I goes before a Routine IV; the note's words say the reverse. The UI/UX reviewer refused the same words in the FAQ (21716). Write: 'Critical first, then Urgent, Due and Routine; within each, highest tier; ties go to the soonest due, then the oldest (0183 \u00a73's Dispatch order).' B) Plan ruling 4 still says to stop if the first ticket isn't TRV-20261218-00003, against its own Build notes and 21726. Mark it replaced by the PM ruling, text kept; the CTO's condition 11 lapses with it, as its reason was that the Done-when named 00003. C) The PM ruling behind 21726 is on the ticket only as the builder's report. The PM records it in their own move before Package: the start is the first open, not Pending ticket in code's order at release, and #2427 is live first.\nTHE DONE-WHEN CHANGE fits the decisions: 0184 \u00a71 sets the order, a named start would override it, 0184 \u00a72 (time never changes a tier) supports #2427 first, and code moving the turn is R0. No conflict found with 0183 \u00a73, 0184 or R20; the old text is kept in both places.\nSUGGESTIONS, not conditions: 1) at Verifying, also open the ticket that 'Next: TRV-' names and read 'It is this ticket's turn', since the ticket asks that both threads say so and the live check now reads only ticket 2. 2) Note item 4: add that an engine release's Live event also passes an ended turn.",
+    "role": "ADR manager"
+   },
+   "n": 21733,
+   "at": "2026-12-25T03:36:32Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO), handoffs/2427-plan.md r1: GO WITH CONDITIONS. Read from the code only, no tests run, live not read. 1) Replace the subtraction with a replay of the thread in id order (the old engine wrote \"(now tier V)\" at V with no raise, so subtracting would lower a person's true Tier V): shown and real start from the Received line; an Escalate: shown = N, real + 1; a clock line: shown = N; a set_field or this code's own line: both; an undone set_field never happened; clamp I to V, never raise; if shown isn't the ticket's tier now, change nothing; read a set_field by its body too (A1's lines have no undo_data). 2) C3 is its own repeatable step, tested each run: both wordings, the whole \"Resolve task #N\" chain, unfinished ones only, a person's Undo respected, the support:task:N alarms cleared. 3) Skip inside a caller's transaction; FOR UPDATE first; hold the deriving guard during C3, then derive once. 4) Correct the paused row: derive, a return to Verifying and the watchdog's Escalated loop aren't held by the pause; accept and state it (recommended). 5) The line says \"time alone never changes a tier\", never \"priority\" before an arrow; evidence key true_tier, never question. 6) Named extra tests. 7) Map: SupportRun applyActions and watchdog, the ticket page, the FAQ; kind data_fix; a Done-when for the tier value. 8) Finish the live read before the Go. Without C3 ticket 3 has no code-only way out, so C3 is needed; with it, no dead end found.",
+    "role": "CTO"
+   },
+   "n": 21734,
+   "at": "2026-12-25T03:36:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "ADR manager's fixes (21733). A done: the 0184 note names all four priorities in order, and adds the release's Live event (branch claude/0184-queue-turn-2426). B done: the plan's named start is marked replaced, old text kept (0cf6f1146 on claude/queue-advance). C asked of the PM: record the ~03:30 UTC ruling as their own move before Package. The built shots of the next ticket's task are relabelled as just sent (27a2ee1e3 on claude/design-2426). CTO build review still running; packaging waits for #2427 live.",
+    "role": ""
+   },
+   "n": 21735,
+   "at": "2026-12-25T03:37:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 pushed: handoffs/2427-plan.md and 2427-map.json at b15d3d29 on claude/2427-tier-from-condition. It takes the conditions of the ADR manager (move 21731) and the CTO (move 21734), except the CTO's condition 8: the live read of tickets 2 to 8's escalation lines is still running, and the tier table is corrected from it before the Planning Go is asked for. No code is written. Claims held: SupportQueue.php derive, deriveAll (change), clockRaises, trueTier, wrongTierTasks (add), and FAQ entry 0020.",
+    "role": "Session"
+   },
+   "n": 21736,
+   "at": "2026-12-25T03:37:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "PM ruling, 2026-12-25 ~03:30 UTC: #2427 (tiers set by code) goes live first, and #2426 rebuilds on it, so the queue's first turn is computed from correct tiers. On release, the turn starts at the first open, not-Pending ticket in the queue's order as code computes it then (0184 \u00a71, then due date, then oldest per 0183 \u00a73), never at a named ticket, so a session never picks the next ticket (Jason, 2026-12-25). It replaces the earlier 'starts at TRV-20261218-00003'. The CTO confirms the change to condition 21699 at the Build review.",
+    "role": ""
+   },
+   "n": 21737,
+   "at": "2026-12-25T03:37:17Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO): GO WITH CONDITIONS, on the code as it stands (fbac7869a, handoffs/2426-build/release.diff, against mirror 5fead11). The turn itself is right: the lock, the order, the exits and the failure path hold. Three conditions, all for the rebuild on #2427; QA gates that zip's sha.\n\nCONDITIONS\nA. A task can be sent twice (new in this build). Live runs SupportRun::sweep only from the clock. passTurn (SupportQueue.php:325) now also runs it from a page press, a Verify result, a merge and a release's Live event. sweep (SupportRun.php:498) reads its list once, onTask (:220) checks only 'Queued' (a sent task stays Queued until its run starts), and toSession (:293) takes the call id with no condition. Reproduced: the event and a clock run 0.5 s apart, each send taking 0.9 s: 3 of 4 ready tasks were sent twice. The live copy in the same test sent each once. toBuildJob (:778) reads its task the same way, so by reading, not run, a paid Batch build could be sent twice (R36). Fix so that no ready task is sent twice: one sweep at a time (GET_LOCK round sweep; it frees itself and nests on one connection), or the task claimed in one UPDATE (status Queued and call_id empty, go on only if one row changed). I tried the claim in toSession: each task was sent once. The build job needs cover too. Add a two-process test.\nB. Tests that pass with the behaviour broken (54 of 54 each time): derive, nextVerify and unreadTasks taken out of passTurn (the file runs with $follow = false; ADR condition 3 of 21700); a merged ticket allowed in nextInOrder; the row missing under the lock (my condition 2); passTurn after the $ids query in onReleaseLive (condition 7). Add a check that fails for each.\nC. Map: paused and pauseSql are in 'reuse', not in 'path' (condition 12). Refresh checked_against at the rebuild.\n\nMY 13 CONDITIONS (21699): 1 met (optional PDO at every caller; advance's own bare pause() is deliberate). 2 met in code, SupportRun.php:141, its missing-row case untested (B). 3 met, :138 to 141 (the row made just before the transaction is right). 4 met, :131 and SupportQueue.php:630. 5 met, SupportQueue.php:316 and 1244. 6 met. 7 met in code, 994 and 1745, order untested (B). 8 met, :183. 9 met, :111. 10 met in code; its time_exceeded check still passes when the line is by 'the clock', so it proves little. 11 changed, below. 12 part met (C). 13 part met (A, B).\n\nDONE-WHEN CHANGE (21726): CONFIRMED. Condition 11's stop applied because the Done-when named TRV-20261218-00003; it names none now, so no stop. In its place: just before Package, read the live order and record the first open, not Pending ticket on this ticket; Verify compares the number after 'Next:' with the order at that moment, as 'Next: TRV-' alone matches any ticket.\n\nRUN: queue_turn.php 54 of 54 on the build. 20 mutations on scratch copies: 16 caught, 4 not (B). 38 area test files (screenshot scripts and engine_child left out), build against live: nothing passes on live and fails on the build; the files that fail or can't start here do so on both. related.php 34 of 34, task_states.php 37 of 37 (no pause file). b2_verify.php needed a password in its stand-in: 29 of 31, the 2 failures are sign-in and also fail on live. A run with $follow = true: the next ticket was read again and its task sent once. Checked on PHP 8.3 only; no syntax newer than 8.0 seen by reading. Test edits: the approved words, or in related.php the merge's own line; none weakens a check.\n\nSUGGESTIONS (not conditions): rerunMachineStops runs only at an engine release's Live, so a ticket held then isn't rerun at its turn; consider it in passTurn. Make the time_exceeded test use a ticket with no ready task.",
+    "role": "CTO"
+   },
+   "n": 21738,
+   "at": "2026-12-25T03:40:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "The CTO's conditions (21738) are in the build, commit 6395c49e7 on claude/queue-advance. A: an event and the clock can no longer send one task twice: onTask holds one lock per task and reads it again under the lock, for sessions, Batch and build jobs; the turn starts only the new ticket's own ready tasks. A test with three processes at once sends each task once. B: queue_turn.php has the four missing checks, 63 of 63 pass, and it fails on each of 11 deliberate breaks. C: the map's path has paused and pauseSql. The area's other tests: none that passed on live fails. The CTO confirms on the rebuilt zip. Next: #2427 live, then rebuild on it.",
+    "role": ""
+   },
+   "n": 21739,
+   "at": "2026-12-25T03:42:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "Correction to move 21739: queue_turn.php was tried against 10 deliberate breaks, not 11; it failed on all 10.",
+    "role": ""
+   },
+   "n": 21740,
+   "at": "2026-12-25T03:43:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The plan's tier table is filled from the live threads (185e40a0, claude/2427-tier-from-condition). On tickets 3 to 8 every escalation line from Tier IV on is the clock's, none a person's, and each has repeat '(now tier V)' lines that raised nothing, so the replay rule is needed. The first two raises on each (II and III) are still being read; then the Planning Go is asked for.",
+    "role": "Session"
+   },
+   "n": 21741,
+   "at": "2026-12-25T03:48:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 is complete at 7a6ce054 (handoffs/2427-plan.md, 2427-map.json, claude/2427-tier-from-condition). Every tier raise on tickets 3 to 8 is read on live: all by the clock, I to V, none by a person or a real event; the CTO's condition 8 is met. Waiting for the PM: the Planning Go; the design reviewers; the tier moves for tickets 4, 5 and 7; and the choice of I or IV for tickets 6 and TRV-20261219-00001.",
+    "role": "Session"
+   },
+   "n": 21742,
+   "at": "2026-12-25T03:53:36Z"
   }
  ],
- "last_n": 21709
+ "last_n": 21742
 }
