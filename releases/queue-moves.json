@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO): decided, Suggest a change to 0098 l.308 (1 of 4; the CTO's Prior Ruling Check, 21576; Jason's 20755, 20854, 20865, 20880, 20895, 20898): approved with one addition. Text: 'An order whose items all deliver at once is charged with capture:true. An order with any item whose set-up needs a confirm check (20881/20884) is authorized with capture:false. It is captured once, in full or for the rest after the buyer removes a failed item, or else voided. The window is 2 minutes plus up to 4 automatic 2-minute extensions, 10 at most. A Request-Id is used per step, and GET_LOCK tv-pay-<oid> is held around every money call. guardReal runs before every authorization and capture, and guardActor on a void (R29).'",
-    "role": "cfo"
-   },
-   "n": 21580,
-   "at": "2026-12-24T23:57:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO): decided, Suggest a change to 0098 l.334 (2 of 4; source as 1 of 4): approved as written. 'A held order is marked paid only on capture. Until then it is held; a void leaves it voided, with nothing charged and the cart kept. Books are written on capture only.' The once-charged rule stays for capture:true orders and for a captured hold: once the card is charged, nothing stops the order being marked paid, and any failure after that is a note for the team (the 2026-10-16 fix).",
     "role": "cfo"
    },
@@ -4606,7 +4595,14 @@
    },
    "n": 21979,
    "at": "2026-12-25T07:57:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "goal": "A wait on Jason never stops a support ticket for good, and never ends as if he approved (the queue machinery the launch work runs on; a live harm: a wait with no reminder and no exit)",
+   "n": 21980,
+   "at": "2026-12-25T07:59:05Z"
   }
  ],
- "last_n": 21979
+ "last_n": 21980
 }
