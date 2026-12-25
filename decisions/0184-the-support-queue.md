@@ -297,13 +297,17 @@ rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswe
    §2's "only if the same problem is reported again" (Tier IV).
 
 **Note, 2026-12-25 (#2456, release 2a, live as Release #856, 2026-12-25 11:30 UTC; the plan, moves 22046 and 22047; the CMO, move 22054; the CTO, move 22190; Tier 4, move 22193;
-the text above is kept):** the reminder of a wait on Jason is live. It replaces "This wait has no reminder" in item 6 of the note above.
+the text above is kept):** the reminder of a wait on Jason is live. It replaces "This wait has no reminder" in item 6 of the #2445 note above. Jason's ruling of
+2026-12-25 (§2's note of ~11:35 UTC above) replaces what item 6 says of a close: no close at 7 days is due from #2460, so none can be late, and nothing about it goes to him before
+day 7. The same ruling governs where `claude-docs/support-queue-actions.md` still gives a wait on him a close at 7 days (Plan, Escalate, Decision Brief) or says "no reminder loops".
 1. *What is sent.* Once a question has waited 2 days for his answer, the site sends him one reminder for it, by email and push, while the ticket is Pending for him. A failed
-   email is sent once more. A held one is tried again until the time allowed for the ticket's priority has passed.
+   email is sent once more. A held one is tried again until Escalated's time allowed has passed (30 minutes Critical, 2 hours Urgent, 24 hours Due and Routine, by the priority a person
+   or intake set), counted from when it was first held or failed. One that can never go (a stated policy hold, or no email) goes straight to item 3.
 2. *Its proof.* The ticket's thread says whether the mail server accepted the email, or that it was held or failed and what happens next. Accepted by the
    mail server is all that "sent" means: whether he read it isn't known.
 3. *Not delivered.* The CEO gets a task to tell him another way. Only the CEO finishes it, with how, when (UTC) and a reference; a CEO session may do so before the ticket's turn.
-   Only Jason may withdraw it by hand. The site withdraws it when the question ends, and brings it back if the question waits again.
-4. *By hand.* A message the CEO puts in `releases/batch.json` under the reminder's own id counts as that one reminder.
-5. *Still to build.* This release sends one reminder for each question. The weekly ones after it, and no close by time, are Jason's ruling of 2026-12-25 (the note above, from move
-   21918) and are built by #2460. Until then a wait on him stays Pending with no further reminder.
+   Only Jason may withdraw it by hand. The site withdraws it when the question ends, and brings it back when what ended the question is undone (a brief's
+   withdrawal, a merge) and the reminder is still undelivered.
+4. *By hand.* A message the CEO puts in `releases/batch.json` under the reminder's own id counts as that one reminder. One that expired was never sent and doesn't count.
+5. *Still to build.* This release sends one reminder each time he is asked a question. Jason's ruling of 2026-12-25 (§2's note of ~11:35 UTC above, on the Suggest in move 21918)
+   adds weekly reminders after it and no close by time; #2460 builds it. Until then a wait on him has no further reminder unless he is asked again, and live code never closes it by time.
