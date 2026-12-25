@@ -489,8 +489,11 @@ Codes marked "none" hold nothing back, so they carry no command.
 - **Command:** chain test
 - **A check that live runs and the zip's run doesn't** (#2423, move 21857): the check doesn't fail, so it is never called failing.
   - Fact line, in place of `New failing check: {check}`: `Missing with this zip: {check}` or `Skipped with this zip: {check}`. The public log says the same, in lower case.
-  - Next, the builder: `run the test (command below) and correct each check listed`
-  - The lead sentence above the command ends: `and marks each check that is new, missing or skipped:`
+  - Headline, only when no check newly fails: `the end-to-end chain test doesn't run every check with this zip`
+  - Next, the builder: `run the test (command below) and correct what keeps each check listed from running and passing`
+  - The line about checks that fail on live ends: `the command marks the ones that do.`
+  - After [Closing Z]: `A missing check runs on live but not with this zip. A skipped one needs a tool that wasn't found: the test's output names it. If the command marks none: the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.`. Several: its first two sentences only, after the line above.
+  - The lead sentence above the command ends: `and marks each check that newly fails, is missing or is skipped:`
   - These words are used when at least one check is missing or skipped, also beside new failing ones. The rest is as above.
 
 ### chain-test/not-run

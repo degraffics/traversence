@@ -119,7 +119,7 @@ COMMANDS = {
               'php tools/page-audit/service-defs.php --write "<that folder>/app"'],
     'test': [_TEST_PRIVATE + ' and runs each test the way the release check does, its 120-second limit included:', _RERUN],
     'chain': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each failing check that is new:', _RERUN],
-    'chain, gone': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each check that is new, missing or skipped:', _RERUN],
+    'chain, gone': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each check that newly fails, is missing or is skipped:', _RERUN],
     'chain, stopped': [_TEST_PRIVATE + ' and runs the test the way the release check does, with and without the zip:', _RERUN],
     'map': [_PRIVATE, 'python3 tools/page-audit/map_check.py {map} --mirror "<mirror folder>" --zip {zip}'],
     'rules': [_PRIVATE, 'python3 tools/page-audit/rules_check.py {map} --mirror "<mirror folder>" --zip {zip}'],
@@ -420,6 +420,8 @@ class _Record:
         return BY_CODE[code + self.form(code)]
 
     def head(self, code):
+        if self.form(code) == ', gone' and all(r.get('how') for r in self.groups[code]):   # nothing failed, so it isn't called failing
+            return "the end-to-end chain test doesn't run every check with this zip"
         return CODES[code][0]
 
     def shown(self, code, r, hidden=None):

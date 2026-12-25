@@ -138,8 +138,12 @@ class Words(unittest.TestCase):
             self.assertIn(line + '\n', str(rec))
         gone = [dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=B, how='missing')]
         rec, log = str(rr.render(gone, rel)), '\n'.join(rr.log_lines(gone, rel))
-        self.assertIn('correct each check listed', rec)
-        self.assertIn('marks each check that is new, missing or skipped:', rec)
+        self.assertIn('Not sent: the end-to-end chain test doesn\'t run every check with this zip.', rec)
+        self.assertIn('correct what keeps each check listed from running and passing', rec)
+        self.assertIn('If the command marks none: ', rec)   # a tool that wasn't found may not be the zip's doing
+        mixed = str(rr.render([dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=A)] + gone, rel))
+        self.assertIn('Not sent: the end-to-end chain test fails with this zip.', mixed)
+        self.assertIn('marks each check that newly fails, is missing or is skipped:', rec)
         self.assertIn(', missing with this zip: ' + B, log)
         self.assertIn(', skipped with this zip: ' + C, '\n'.join(rr.log_lines([dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=C, how='skipped')], rel)))
         for words in (rec, log):

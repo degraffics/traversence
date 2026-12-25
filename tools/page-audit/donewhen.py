@@ -600,7 +600,7 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
                            skipped=[c for c in mine['skipped'] if c not in live['skipped']])
             ended = '; '.join('%s with this zip: %s' % (k, '; '.join(res[k])[:400]) for k in ('new', 'missing', 'skipped') if res[k]) or (mine['end'] and 'with this zip it ' + mine['end'])
             if ended:
-                return dict(res, ok=False, why='it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(e2e, docs) + '): ' + ended)
+                return dict(res, ok=False, why='it touches the pipeline and the end-to-end chain test did not pass (php ' + os.path.relpath(e2e, docs) + '): ' + ended)
             if not live['whole']:
                 res['say'].append('Compared in part: on live without this zip the chain test %s, so its checks after that point could not be compared.' % live['end'])
             elif mine['failed']:
