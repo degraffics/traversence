@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "files",
-    "body": "Mockup r2 (move 21490) committed at 97360e76f on claude/refusal-reasons-2397: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397, with its line in design/README.md. All six roles review r2 now. Asked of the ADR manager and the CTO: a Due ticket whose due date has passed, whether a second owner's time also runs from the record, and the proposed fallback when the ticket's priority can't be read. No code written.",
-    "role": "Builder"
-   },
-   "n": 21492,
-   "at": "2026-12-24T23:05:08Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4649,7 +4638,18 @@
    },
    "n": 21891,
    "at": "2026-12-25T07:08:04Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Planning review (CTO): GO WITH CONDITIONS, on handoffs/2445-plan.md r1; Design starts on an r2 that carries them and passes the ADR gate. Read against mirror 241eda1 and ADR move 21881. Tests ran on scratch copies (PHP 8.3): live code, and my prototype of r1. Live site not read.\n\nTHE CLAIM HOLDS: ticket 5's shape on live code, CEO task answered at once: 12 escalations and 12 CEO sessions in 4 hours. Prototype: none in 48 hours.\n\nRULINGS\nR1 Kind. Use what is set: Pending \u00b7 Requester reply (Jason), never auto-approved, reminder at 2 days, closed with a note at 7 (support-queue-actions.md:319, :348; 0184 \u00a72). No fifth sub-class. Code keeps its own key ('founder', label \"Requester reply (Jason)\"), since key 'requester' would remind the customer (SupportQueue.php:1007-1009) and resume on the customer's reply (:966).\nR2 Exit. The 7-day close runs by itself, so no exception to the 2026-12-23 note. Its note says no answer came from Jason and that Reopen brings it back.\nR3 Tier. Ticket 5 stays IV (support move 328). The brief is the Tier V item, not the ticket; raising the ticket would make its later escalations briefs to him too. \"Founder ruling\" stays Tier 5's label. FAQ 0080 says Jason is named at Tier V, or while a CEO brief waits for his answer.\nR4 S2 holds; C2 and C4 change to fit. An Escalated ticket is Pending only when (a) the unfinished \"Answer the escalation\" task is itself the CEO's brief to him and nothing else is unfinished, or (b) it is Tier V, its question open, no task unfinished and its brief sent. Any other open escalation keeps the turn.\nR5 Tier of S1 and S2. S1 as worded (new sub-class, no reminder, no close) amends 0184 \u00a72: Tier V (0180 \u00a72, \u00a73). Not needed: drop it. S2 as in R4 is Tier IV. Prior Ruling Check: passes; it carries out actions.md:319 and :348 and corrects a Tier IV note (move 21699). Whether 7 days should close, or go back to the CEO, is a Tier V suggestion for the CEO to send; it doesn't hold this release.\nR6 briefSent (21793): don't wait. For (b), count only one and the same Done task that was added after the open question and names \"(Tier V\".\nQ2: C6 as written is out; the CEO sends the brief (actions.md:338). Code sends only the 2-day reminder, to Jason, once per brief. Q3: agreed, his answer re-runs the task.\n\nCONDITIONS\n1. Who counts: a No-go task whose agent is the CEO and whose next step BEGINS \"Question to Jason\" (or \"the Founder\"). r1's match also took \"Question to CEO: may I put Question to Jason?\" and a Project Manager question quoting him.\n2. (b) must stay true while the ticket is Pending from Escalated. As worded it flips: 8 lines every clock run, for ever.\n3. Return: to Escalated while its question is open, keeping resume_status; else to its phase. For (b), and (a) at Tier V, his answer closes the escalation: its line carries question \"answered\" and an unfinished answer task is Done with his words.\n4. A return from Pending is not a new entry. Skip it in entry() (:1283), notTheBuilder (:748) and standingGo (SupportRun.php:1326). Seen: a second Verify was sent, and a phase whose only task was the brief stuck at \"no step applies\"; the after-a-failure guard (:1499) is lost too.\n5. apply() refuses \"the action is done\" while the brief waits, and the page greys it with the way on. In the prototype it went straight back to Pending, two lines a press.\n6. Events: derive after a 'question' action (SupportRun.php:1898; r1 misses it), addTask and rerun, before the task starts. The clock catches the rest.\n7. Lost race: read the ticket again and write no note. Four processes gave one move each time but 18 false \"Ready to move on\" lines in 12 rounds.\n8. His answer moves the ticket only from his own login: a server-set Access::isFounder(), never the typed name or the request. A relayed one is recorded as now, and the CEO or Project Manager presses Run; at Tier V it waits for his login. Lines name who acted. Undo removes the words from the packet and moves nothing.\n9. Mail and passTurn only after commit; inside a caller's transaction the clock does both. A failed reminder tries again and is reported.\n10. Map: add api/support.php, tick, entry, notTheBuilder and standingGo. Correct the Done-when words to \"Pending \u00b7 Requester reply (Jason)\" on the ticket and map.\n\nCUT: pend from Verifying (a check is not his approval; a waiting Reply task blocks it anyway); passing over clock-only raises (derive runs before the clock, so only one already Escalated costs one last CEO answer); choosing between two briefs (his answer re-runs each); C6's first email and its search for earlier messages.\n\nWAY BACK: old code passes over such a ticket, but Run alone leaves it Pending with its task Queued; \"the action is done\" frees it. A Tier V one then returns to its phase with his question unanswered. So before withdrawing, list these tickets and return each by hand, Tier V ones to Escalated.\n\nTESTS must prove: conditions 1 to 9, each failing when its code is taken out; ticket 5's shape end to end, back into the order without taking the turn; a person's open Escalate keeps the turn; (a) and (b) each way; 48 hours of clock runs with no session, raise or extra line; reminder once, to Jason, never the requester, none on staging; close at 7 days, not before, then Reopen; the other four kinds unchanged; old code on both shapes; queue_turn, tier_true and no_dead_ends no worse than live.\n\nNOT COVERED, for its own ticket: a question to Jason from any other role still loops through paid CEO sessions.",
+    "role": "CTO"
+   },
+   "n": 21892,
+   "at": "2026-12-25T07:08:15Z"
   }
  ],
- "last_n": 21891
+ "last_n": 21892
 }
