@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Planning, plan r3 points A to D: CTO ruling (Tier IV, code). Read from the code only (mirror 5fead11); no test run, live not read.\nA) ONE TRANSACTION, withdrawals first, tier line last. Before it: SupportQueue::ensure and ControlAlarms::ensure (their DDL would commit), hold the deriving guard, return if already inTransaction. In it: lock the ticket FOR UPDATE, then its unfinished escalation tasks and their resolvers FOR UPDATE; replay; withdraw through applyActions one action at a time, deepest resolver first, against the replayed tier; then UPDATE the tier and write its line; commit. applyActions opens no transaction and works inside one (SupportRun 1684-1790), its derive is silenced by the guard, BUT it never throws and said() swallows a failed thread write and still answers ok (1672-1679): after each action require ok, a line_id and undo_data read back, and inTransaction() still true, else throw and roll back all. stopped() is called after the rollback, or its record is lost. After the commit: clear the alarms, release the guard, derive once. When the tier is already right, the same step runs alone (a set_field; a leftover), with no tier line. Not C3 first and C2 after in two commits: a stop between them leaves withdrawn tasks saying Tier I on a Tier V ticket, and the watchdog could ask a new Tier V question. Each run also clears a still-open support:task:N alarm of a task this step withdrew (a stop between commit and clear leaves no unfinished task to find it by), and withdraws an unfinished resolver whose root this step withdrew earlier.\nB) Withdraw only when the tier the task names is not the ticket's AND (the task's own agent is not SupportRun::answerer(the ticket's tier), or exactly one of the two tiers is V). II on a I ticket, and III against IV, stay: same role, same authority, and the packet carries the current tier. This narrows the ADR manager's condition 3 (move 21731), which read literally re-asks the same role; plan r3 says so and cites this move.\nC) Queued: yes when call_id is empty, or when its st- call is older than LOST_CALL_MIN (90), by lostCalls' own cut. A Queued task with a younger call is LEFT: the run fetches its packet and works while its 'started' is still on its way through git, and a withdrawn task's result still has its actions applied (applyResult 1831). Running: never. Status and call are read under the row lock. An Undo puts a Queued task back and the sweep sends it.\nD) Leaving Escalated at once is right after the clock's raises are taken back: only the clock asked, work was done since, no task is No-go (Jason, 2026-12-19); a Withdrawn task never counts as Done; Resolving and Verifying keep their own guards. ONE HOLD is needed: timeOnly never reads the tier, so withdrawing a No-go task after a person RAISED the tier would let the ticket leave before the higher role, or Jason at V, is asked. timeOnly returns false when a set_field tier not undone, with new above old, is newer than the open question's line. Its exit: the watchdog asks the new role; at V, the Decision Brief. A lowering (V to IV, support moves 327 to 331) is no raise and holds nothing.\nTests to add: a failed thread insert inside the withdrawal leaves tier, tasks and thread as they were; a stop between commit and alarm clear, cleared next run; line order in one commit; II on I and III on IV left, V on IV and I on III withdrawn; Queued with no call, a young call, an old call, and Running; an Undo of a Queued one; the last No-go withdrawn after a lowering moves on, after a raise to IV and to V stays and is asked once, and an undone raise lets go.\nFound, not this ticket's: afterAnswered checks no authority, so a Running Tier I task's answer closes a ticket since raised to III or IV (SupportRun 625).",
-    "role": "CTO"
-   },
-   "n": 21759,
-   "at": "2026-12-25T04:08:54Z"
-  },
-  {
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4614,7 +4603,18 @@
    },
    "n": 22158,
    "at": "2026-12-25T10:12:15Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Editorial director, built page and email of 2a: GO. The one item of move 22155 is fixed, seen in told-1280, told-390, told-open-1280 and told-open-390: the row reads \"Done \u00b7 The CEO told Jason in chat\", with no time; the fold's Agent and Evidence lines draw the time as the thread does; the approved sentence is unchanged. The code that does it covers Microsoft 365 and a message the site sent too (read, no picture). Everything else stands as in move 22155.\nThis go is for the fixed page. The zips I could find still have sha256 e34bcf6d7639, the one I refused: the release needs a rebuilt zip that carries this fix. Not recorded as the ticket's build gate, which is Release & QA's.",
+    "role": "editorial-director"
+   },
+   "n": 22159,
+   "at": "2026-12-25T10:12:22Z"
   }
  ],
- "last_n": 22158
+ "last_n": 22159
 }
