@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, handoffs/2481-plan.md r1, mirror 7140737: nothing invented, no ruling contradicted, nothing live dropped. Fix: a Founder answer is accepted only from his own account.\nChange 1 founderAccounts: MET, the rule is 0184 note 2026-12-25 #2445 item 3 (only his own login answers) and #2263 move 20671 (nothing the test Founder does is his); the read mirrors CommsSetup::founders (active, user id, Founder level) plus the test marks of StaffLogin::asTest/NOT_TEST/Workspaces::isTestLogin. Condition A: state on the ticket the assumption it carries (every active non-test Founder-level staff row is his, as CommsSetup::founders already reads it).\nChange 2 onFounderLogin: MET, refusing isTestFounder is the CTO's Tier 4 should-fix (move 22122); the account check is the ticket's Done-when (move 22160). All five callers named in the plan match the mirror (say-why exemption, ruling, task withdraw #2456, Undo via founderUndoWhy, console 'jason').\nChange 3 founderRefusal: MET for the test Founder (StaffLogin::founderTestWhy is 'the one wording every refusal uses'; FAQ 'What is the test Founder login?' already promises refused and says why). Condition B: the short form is built from founderTestWhy in StaffLogin, not a second hand-written copy; the new sentence goes to the content editor at Build as planned; ticket link per R26/R21.\nChange 4 refuse 'mine' from any other login: MET (R23/R26 a refused action leaves its reason; applyActions' thread line). Condition C: a ruling without 'mine' (relayed words, 0184 item 3 'kept as a record, approve nothing') stays exactly as live, NOT_HIS/UNMARKED marks and IS_HIM direction included; the test must show it.\nChange 5 unchanged parts: MET (22116, 0184 item 3, console note words live).\nDone when: MET as a test list; founder_wait.php/founder_remind.php kept (2445-build, 2456-build). Condition D: add the say-why exemption and task-withdraw paths for the test Founder to founder_answer_guard.php.\n'to him' match: the plan's reading is supported. 22116 rules asksFounder stays a word match because only his own login answers; 22160's own why names the harm as a ruling he never gave, i.e. who answers. But the ticket's Done-when literally says the match checks his account id, so Condition E: the Project Manager records this reading (or rewords the Done-when) on the ticket before Verifying; Tier 3, not Jason.\nFAQ: no new entry needed (R16); staff FAQ 180-work-queue/0080 and the test-Founder entry stay true.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22294,
-   "at": "2026-12-25T13:17:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2487,
    "record": {
@@ -4685,7 +4672,21 @@
    },
    "n": 22693,
    "at": "2026-12-25T19:53:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
+   "id": 2532,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go on the rebuilt zip (replaces 877597d9, refused stale-base). sha256 matches the builder's. Diff vs live mirror 1c5349b (Sync 19:16 UTC): SupportRun.php -3/+32, only in paused, pause, offList (new), advance and docblocks; SupportQueue.php -2/+2, only nextInOrder's $skip. No line #2523 or #2534 put live is removed. support-paused.json and FAQ 0120 are #2532's versions over live copies unchanged since the sync; JSON parses, php -l clean. Copy = mirror sync-app + zip app/, byte-checked. Own MariaDB rq2532b, one at a time: test_support_allow_list 28/0, queue_turn 62/0, pause_allow 12/0; database dropped. zipcheck (--allow-pending support-visibility-2525) exit 0, no new failures; check-out warnings only, #2525 1a's claims on SupportRun/SupportQueue/SupportIntake/support.php: re-check once it goes live. Not run: PHP 8.0, MySQL 5.7, browser, live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
+   },
+   "n": 22694,
+   "at": "2026-12-25T19:53:10Z"
   }
  ],
- "last_n": 22693
+ "last_n": 22694
 }
