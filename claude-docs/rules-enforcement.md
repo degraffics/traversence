@@ -136,8 +136,8 @@ What failed on 2026-12-18 is first.
 | D0184-7 | decisions/0184-the-support-queue.md, §7 note 2026-12-18 | Only Tier V reaches Jason, and it reaches him on its ticket. |
 | NEW-NEEDS-SEARCH | decisions/0184-the-support-queue.md, §5 note 2026-12-18 (NEW-NEEDS-SEARCH) | Anything new must cite an R3 search first |
 | FAILURE-IS-A-TICKET | decisions/0184-the-support-queue.md, §5 note 2026-12-18 (FAILURE-IS-A-TICKET) | So a failure is never a log line alone |
-| HANDOFF-NO-PROCEDURE | releases/queue-moves.json, #2276 move 20500 | hand-offs carry only state and pointers, never procedures |
-| SESSION-ALIGNMENT | releases/queue-moves.json, #2276 move 20505 | alignment is enforced by the harness and the site, not by memory |
+| HANDOFF-NO-PROCEDURE | decisions/0184-the-support-queue.md, §5 note 2026-12-25 (HANDOFF-NO-PROCEDURE) | hand-offs carry only state and pointers, never procedures |
+| SESSION-ALIGNMENT | decisions/0184-the-support-queue.md, §5 note 2026-12-25 (SESSION-ALIGNMENT) | alignment is enforced by the harness and the site, not by memory |
 
 ## Dead ends found 2026-12-18 and fixed (NO-DEAD-END)
 

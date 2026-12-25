@@ -5,7 +5,8 @@
     python3 tools/page-audit/rules_registry.py --inventory   print claude-docs/rules-enforcement.md from the registry
 
 releases/rules.json holds every build-governing rule: id, source {file, section, quote}, applies_to (change kinds), enforcement ({code:[...]}
-and/or {cite:{field, quote}}, or "memory", a gap). The check refuses: a quote that isn't in its source file; a CLAUDE.md R-rule with no entry;
+and/or {cite:{field, quote}}, or "memory", a gap). The check refuses: a quote that isn't in its source file; a source that is trimmed (TRIMMED:
+releases/queue-moves.json, whose moves leave after about 6 hours, #2392); a CLAUDE.md R-rule with no entry;
 a code name not in check-tools.json's "checks" (or whose file is missing); an unknown change kind; a rule with no enforcement; a gap with no rank.
 Pure: reads this repo only.
 """
@@ -13,6 +14,9 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+
+# Files that drop their older text: a quote found there today is gone tomorrow, and the check turns red on every PR (#2392).
+TRIMMED = ('releases/queue-moves.json',)
 
 
 def norm(s):
@@ -50,7 +54,10 @@ def registry_errors(root=ROOT):
         if not (src.get('file') and src.get('section') and src.get('quote')):
             errs.append('%s: source needs file, section and the exact quote' % rid); continue
         f = os.path.join(root, src['file'])
-        if not os.path.isfile(f):
+        if os.path.normpath(src['file']) in TRIMMED:
+            errs.append('%s: its source %s is trimmed, so the quote will be gone from it. Next: the rule\'s author records the words, with their move number, in the '
+                        'decision or playbook they belong to and cites that file, before the PR merges' % (rid, src['file']))
+        elif not os.path.isfile(f):
             errs.append('%s: source file %s is not here' % (rid, src['file']))
         else:
             if f not in texts:

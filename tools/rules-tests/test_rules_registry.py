@@ -10,8 +10,8 @@ def sandbox():
     for f in ('CLAUDE.md', 'master-aos.md', 'site-audit/pages.md', 'releases/rules.json', 'tools/page-audit/check-tools.json', 'tools/page-audit/rules_registry.py'):
         os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True)
         shutil.copy(os.path.join(ROOT, f), os.path.join(d, f))
-    for r in rr.load(ROOT)['rules']:
-        f = r['source']['file']
+    reg = rr.load(ROOT)
+    for f in [r['source']['file'] for r in reg['rules']] + list(reg.get('decisions_no_rule') or {}):
         if not os.path.exists(os.path.join(d, f)):
             os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True)
             shutil.copy(os.path.join(ROOT, f), os.path.join(d, f))
@@ -63,6 +63,36 @@ class T(unittest.TestCase):
     def test_what_failed_today_is_the_first_gap(self):
         first = min((r for r in rr.load(ROOT)['rules'] if r['enforcement'] == 'memory'), key=lambda r: r['harm_rank'])
         self.assertEqual(first['id'], 'AOS-9A')
+
+    # #2392: two rules quoted queue moves, which the queue file drops after about 6 hours
+    MOVED = {'HANDOFF-NO-PROCEDURE': 'hand-offs carry only state and pointers, never procedures',
+             'SESSION-ALIGNMENT': 'alignment is enforced by the harness and the site, not by memory'}
+    QUEUE = 'releases/queue-moves.json'
+
+    def edited(self, rid, moves, **source):
+        d = sandbox()
+        json.dump({'moves': moves}, open(os.path.join(d, self.QUEUE), 'w'))
+        reg = rr.load(d)
+        next(r for r in reg['rules'] if r['id'] == rid)['source'].update(source)
+        json.dump(reg, open(os.path.join(d, 'releases/rules.json'), 'w'))
+        return rr.registry_errors(d)
+
+    def test_a_real_quote_from_a_trimmed_move_still_passes(self):
+        rules = {r['id']: r for r in rr.load(ROOT)['rules']}
+        for rid, quote in self.MOVED.items():
+            self.assertEqual(rules[rid]['source']['quote'], quote)
+            self.assertNotEqual(rules[rid]['source']['file'], self.QUEUE)
+            self.assertEqual(self.edited(rid, []), [])
+
+    def test_a_made_up_quote_is_refused_on_each(self):
+        for rid in self.MOVED:
+            e = self.edited(rid, [], quote='a sentence nobody wrote')
+            self.assertEqual(len(e), 1); self.assertTrue(e[0].startswith(rid + ': the quote is not in decisions/'), e)
+
+    def test_a_trimmed_source_is_refused_while_the_quote_is_still_there(self):
+        for rid, quote in self.MOVED.items():
+            e = self.edited(rid, [{'n': 1, 'record': {'body': quote}}], file=self.QUEUE)
+            self.assertEqual(len(e), 1); self.assertIn(rid + ': its source releases/queue-moves.json is trimmed', e[0]); self.assertIn('Next: ', e[0])
 
 
 if __name__ == '__main__':
