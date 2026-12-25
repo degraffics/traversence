@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "Planning: ADR manager round 3 Changes (21246) item 4 done: the tick and working() comments now name #2385's suggested change pending its Tier IV ruling (move 21219), not a person. CTO Tier IV ruling 21247 (line 1 working; line 2 windowPriority as written: every clock raise) and CTO round 3 Go (21248). Design: no page change (library code; FAQ 0060 and 0020 words go to the Editor in Build). Build next: the CTO's gate items (tick's held count, r5a in the run, the 0184 \u00a72 note).",
-    "role": "builder"
-   },
-   "n": 21250,
-   "at": "2026-12-24T19:36:30Z"
-  },
-  {
    "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4713,7 +4702,18 @@
    },
    "n": 21649,
    "at": "2026-12-25T02:00:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "ADR re-check of the ruled design (21647), on live code (3-way-sync 5fead11). (1) Live job to the sandbox: already set, allowed. R7 is not engaged (PM, 21645). R29 (playbook) needs guardReal()/testHere(). guardReal needs an order, and guardSandbox() does not exist yet, so it is new: it must assert env()==='sandbox' and the host sandbox.api.intuit.com. R36: free. R35: a job is a JOBS entry + AUTO + Dispatcher::CLASS_OF 'routine' (wake() ignores jobs that are missing or heavy) + Scheduler::OUTSIDE (R38, r38_kinds_test) + QUIET. NOT_ON_STAGING = never copied to staging (Scheduler.php:299), which is right because staging's queue is a separate copy. (2) StagingGate::hold returns null at once on live (here() false), so it never blocks a sandbox call from production. On staging, quickbooks='sandbox' and SANDBOX_HOSTS includes sandbox.api.intuit.com and oauth.platform.intuit.com: already set. (3) 0173 \u00a74 already names 'its probe and pre-flight test' in each definition. Behaviour-checks is a new field, consistent with \u00a74 as a Suggest. Do not reuse the existing 'probe' key, which means a ban's probe URL. The quickbooks entry has no 'keys': list QB_SANDBOX_CLIENT_ID/SECRET there (0173 \u00a73), so a refusal points to the card's Add its key (EnvSettings::setSecret), never cPanel (R21/R26). (4) QueueDispatch::record writes control_ticket_sessions on live = #2372's thread: already set. The ticket must exist (GaugeTasks::task). Record kind 'result'. Corrections::unverifiedCause applies. (5) Reinvented: 'once per asking record' is already Dispatcher::askStandIn / standInAsked / standInDone (#2110). Reuse it. Also: payCall already goes through httpRetry and http() -> StagingGate::hold. withEnv('sandbox') already selects qb_connection row 2, so the refusal must also cover modeStatus('sandbox') having no connected company or no payment scope, not only missing keys. Open: 0098 \u00a7Collection ('pay upon order approval, no holds'; auth-capture 'brings the regulated-payments review we've avoided'). Public authorize/capture/void may serve only the probe and stay sandbox-only until a Suggest a change to 0098 is ruled. Open: payCall does not pass ServiceHealth::allowed or Automation::hostOff, so a paused QuickBooks is not honoured. Check it in QbProbe. Verdict: GO for Planning, with these conditions: guardSandbox added; askStandIn reused; JOBS/AUTO/CLASS_OF/OUTSIDE/QUIET entries; sandbox keys and connection named; capture methods probe-only pending 0098.",
+    "role": "ADR manager"
+   },
+   "n": 21650,
+   "at": "2026-12-25T02:01:25Z"
   }
  ],
- "last_n": 21649
+ "last_n": 21650
 }
