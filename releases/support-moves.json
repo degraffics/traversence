@@ -4548,6 +4548,29 @@
    "run": "51801974822",
    "evidence": "Actions run 51801974822 started (call st-747-261225144634)",
    "session": "st-747-261225144634"
+  },
+  {
+   "n": 359,
+   "task": 747,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL all three live:true, FAIL no migration still marked; ok mismatch stays pending and ok migrations only not marked pass only because nothing is saved. Cause is the test, not the fix: ReleaseWatch.php:379 does require_once __DIR__/DocsRepo.php; the test evals that source so __DIR__ is tools/release-gate-tests/, the file is missing and the stub DocsRepo is never reached (Failed opening required .../tools/release-gate-tests/DocsRepo.php). The code at ReleaseWatch.php:383-392 does what the Done-when asks (continue on app/migrations, matched<1 returns). The Done-when also names markdelivery-migration.php, which does not exist; the real file is test_markdelivery_migration.php.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php passes: a delivery of two mirrored files and one app/migrations file, byte-matching the sync, is written live:true on all three with status live; a delivery with a mirrored file that does not match stays pending; a delivery of migrations only is not marked; the Release test with no migration still marks as before (stage: Build test)",
+     "cite": "the test file is test_markdelivery_migration.php; markdelivery-migration.php does not exist (task #581, Verify No-go sv-6-261225144509)"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix tools/release-gate-tests/test_markdelivery_migration.php: strip the require_once __DIR__ . '/DocsRepo.php' line from the evaluated ReleaseWatch source (as it already does for Database.php and Releases.php) so the stub DocsRepo is used; run it with $SITE_APP until all five checks print ok.",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "st-747-261225144634"
   }
  ]
 }
