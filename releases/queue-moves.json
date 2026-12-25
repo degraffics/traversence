@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt handover zip support-reply-step-2393.zip (PR #2886, commit 2301e3d1), sha256 ae0d3aa8\u2026414b, verified from the branch. I unzipped and compared it with 083a7df5 (my No-go, move 21377): only app/lib/SupportRun.php (replyText's $row and $tail) and release.json differ. The must-fix is closed: the requester copy ($toRequester, used by reply and replyEmail) lists the item words only, still put through privacy() by draftReply, and says the evidence is kept with the request. The thread copy (recordReply) keeps the items and their evidence. Everything else as ruled in 21377. Go.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ae0d3aa80dee5453b783d055598bf2e7573d8250ed79ed3334ed5ffa2db6414b"
-   },
-   "n": 21379,
-   "at": "2026-12-24T22:01:41Z"
-  },
-  {
    "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4638,7 +4624,18 @@
    },
    "n": 21778,
    "at": "2026-12-25T04:32:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Both Tier 4 must-fixes (21776) are done. New zip sha256 d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0 (commit 0f0eb068d): the tier line has its own Undo, and a person's Undo stands on later runs; release.json has data_reason, high_risk and the pause-file note. tier_true.php 86/0; area tests as on live's code; zipcheck and map_check clean. With the CTO session (Tier 4), the CTO role and Release & QA for this sha. The Done-when wording agreed with the PM is refused by queue.py's check (folded detail), so it is unchanged; another wording is with the PM. Finding for its own ticket: SupportRun::watchdog reads at most 30 Escalated tickets a run, in no set order.",
+    "role": "Session"
+   },
+   "n": 21779,
+   "at": "2026-12-25T04:37:04Z"
   }
  ],
- "last_n": 21778
+ "last_n": 21779
 }
