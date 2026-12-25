@@ -20,7 +20,11 @@ foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php', 'FounderMail.p
 copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
 file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"r7 test: no runner starts"}');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', ' . var_export($pass, true) . ', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');
-file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public static function canOpen(string $m): bool { return true; } }');
+// #2525 is live: a member's ticket is restricted, and the endpoint refuses anyone outside it. The signed-in login is the Project Manager (reads it in full)
+// unless T_ROLE names another role (an outside staff login: refused, and nothing is sent or written)
+file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public const RANK = ["vendor" => 0, "assistant" => 1, "creator" => 2, "staff" => 2, "editor" => 3, "manager" => 3, "director" => 4, "executive" => 5, "founder" => 6]; public static function canOpen(string $m): bool { return true; }
+  public static function staff(): ?array { return ["status" => "active", "user_id" => 12, "role" => getenv("T_ROLE") ?: "Project Manager", "title" => "", "name" => getenv("T_ROLE") ? "Casey" : "Support"]; }
+  public static function isFounder(): bool { return false; } public static function who(): array { return ["staff", "ops"]; } }');
 file_put_contents($tmp . '/app/lib/Workspaces.php', '<?php final class Workspaces {}');
 // the site's own Response, with only the request's method, token and body stood in (the JSON it writes is live's)
 $resp = (string) file_get_contents($app . '/lib/Response.php');
@@ -31,8 +35,8 @@ file_put_contents($tmp . '/app/lib/Response.php', $resp);
 file_put_contents($tmp . '/app/bootstrap.php', '<?php require_once __DIR__ . "/lib/Database.php"; require_once __DIR__ . "/lib/Response.php";
 final class Auth { public static function currentUser(): ?array { return ["id" => 12, "display_name" => "Support"]; } }');
 $sent = $tmp . '/sent.log';
-$call = function (array $body) use ($tmp, $sent) {
-    $e = ['PATH' => getenv('PATH') ?: '/usr/bin', 'T_BODY' => json_encode($body), 'TV_TEST' => '1'];
+$call = function (array $body, string $role = '') use ($tmp, $sent) {
+    $e = ['PATH' => getenv('PATH') ?: '/usr/bin', 'T_BODY' => json_encode($body), 'TV_TEST' => '1'] + ($role !== '' ? ['T_ROLE' => $role] : []);
     $p = proc_open([PHP_BINARY, '-d', 'auto_prepend_file=' . $tmp . '/prepend.php', $tmp . '/website/api/support.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $tmp, $e);
     $o = stream_get_contents($pipes[1]); $er = stream_get_contents($pipes[2]); proc_close($p);
     return json_decode($o, true) ?: ['raw' => $o . $er];
@@ -90,6 +94,13 @@ $c0 = $count($b); $s0 = $row($b);
 $r = $call(['act' => 'note', 'id' => $b, 'said_by' => 'Example member', 'where' => 'phone', 'body' => 'It still shows the old hours on my phone.']);
 $ok('api: Record keeps the note and says nothing was sent', ($r['ok'] ?? false) === true && ($r['message'] ?? '') === 'The note is kept. Nothing was sent to anyone.', $r);
 $last = $S::thread($pdo, $b); $last = end($last);
+$ok('the ticket from a member is restricted (#2525)', (string) $pdo->query("SELECT visibility FROM support_tickets WHERE id = $b")->fetchColumn() === 'restricted');
+$c1 = $count($b);
+$o1 = $call(['act' => 'note', 'id' => $b, 'said_by' => 'Jo', 'where' => 'phone', 'body' => 'outside words'], 'Content editor');
+$o2 = $call(['act' => 'reply', 'id' => $b, 'body' => 'outside reply'], 'Content editor');
+$o3 = $call(['act' => 'reply', 'id' => $b, 'body' => 'held name@example.com'], 'Content editor');
+$ok('a login outside a restricted ticket can\'t Record, Reply, or learn that its words would be held', ($o1['error']['code'] ?? '') === 'private' && ($o2['error']['code'] ?? '') === 'private' && ($o3['error']['code'] ?? '') === 'private' && $count($b) === $c1, [$o1, $o2, $o3]);
+$ok('… and none of its words are anywhere on the thread', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE body LIKE '%outside%'")->fetchColumn() === 0);
 $ok('Record: exactly one line, kind note, by the login', $count($b) === $c0 + 1 && $last['kind'] === 'note' && $last['agent'] === 'Support', $last);
 $ok('Record: the line says who, where, their words and "Not sent to the member"', $last['body'] === 'Kept a note: Example member, by phone: "It still shows the old hours on my phone." Not sent to the member.', $last['body']);
 $ok('Record: never marked delivered, never a reply', $last['delivered'] === null && $count($b, 'reply') === 0);

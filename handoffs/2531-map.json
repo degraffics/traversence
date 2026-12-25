@@ -1,0 +1,264 @@
+{
+ "ticket": 2531,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-reply-drafts-2531",
+ "checked_against": "degraffics/traverse-3way-sync main 2f86cb9",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:reply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:inbound"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:privacy",
+  "app/lib/SupportQueue.php:reply",
+  "app/lib/SupportQueue.php:inbound",
+  "app/lib/SupportQueue.php:replyWhy",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:quoted",
+  "app/lib/SupportQueue.php:access"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:replyHeld",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "replyHeld",
+     "reply_held",
+     "Not sent yet",
+     "held reply"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:reply (privacy() refuses before sending; reused, not repeated)"
+    ]
+   },
+   "note": "Words for privacy()'s refusal, as drawn (x-reply-held); the check itself is privacy()."
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:replyTo",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "replyTo",
+     "Reply to ",
+     "Send to "
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:note",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "kind = 'note'",
+     "'note'",
+     "Kept a note",
+     "Record what someone said"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:inbound (the requester's answer; kept as \"They replied another way\")"
+    ]
+   },
+   "note": "Record (P2, audit item 6): one thread line, sent to nobody, moves nothing (ADR manager move 22482)."
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:NOTE_WHERE",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "NOTE_WHERE",
+     "By phone",
+     "In person"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_reply_box",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_reply_box",
+     "st-rp",
+     "Reply to the requester"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/support-ticket-console.php:311 (r4b's composer, replaced in place)"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_record_box",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_record_box",
+     "They replied to us",
+     "rpmode"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/support-ticket-console.php:314 (the composer's \"They replied to us\" mode, now its own box)"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_box_script",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_box_script"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "website/js/tv-draft.js:bind",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "TvDraft",
+     "tv-draft",
+     "localStorage.setItem",
+     "sessionStorage.setItem",
+     "draft"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/js/admin-builder.js:93 (a server-side workflow draft, not device words)",
+     "website/js/tv-ask.js:171 (tv-sent: a sent form's key, not words)"
+    ]
+   },
+   "note": "No device draft helper exists; Create ticket (#2530) uses this one."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "staff",
+   "width": 1280,
+   "element": "Reply with words the check holds back, then edited",
+   "expected": "answered reply_held with nothing sent or written; Send off until the words change; edited, it sends once",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_reply_drafts.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "staff",
+   "width": 1280,
+   "element": "Reply and Record what someone said; their drafts; sign-out and another login",
+   "expected": "two boxes, each saying who will see it; a member draft is gone in a new tab; no words show to another login; gone when sent, thrown away, Closed or after 7 days",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_reply_drafts.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "staff",
+   "width": 390,
+   "element": "the Reply box as a sheet; the old composer's behaviours",
+   "expected": "opens from ⋯, closes by ×, Esc, Cancel and the backdrop, keeps its words; greyed with the reason where it can't be used",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/r4b.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the ticket page's actions",
+   "expected": "Reply and Record what someone said, two buttons; no Respond composer",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket page's ⋯ menu",
+   "expected": "Reply and Record what someone said in the menu; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
