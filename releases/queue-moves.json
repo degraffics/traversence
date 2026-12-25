@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build gate: Go on support-follow-2380.zip 6e2c4ce9cfc3: handover zip on claude/handover-2380 sha256 equals the zip reviewed at 21270; its 8 files are byte-identical to /home/user/w2380; release.json done_when names session_door.php and no_dead_ends.php; re-run on local MariaDB: session_door.php 115/115, no_dead_ends.php 39 checks 0 failed; reviews 21222, 21251, 21270.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "6e2c4ce9cfc3ee2c0a05db935c7040209066e81d446f9b7dd44042b15f73996d"
-   },
-   "n": 21283,
-   "at": "2026-12-24T19:49:19Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4708,7 +4694,18 @@
    },
    "n": 21682,
    "at": "2026-12-25T02:53:09Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
+   "id": 2392,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO): NO-GO on 483f1b55a87321acc29d21eae5c3db4ed8469ea9 (PR #2901). One defect; the rest of the build is right.\n\nDEFECT 1 (blocks; Done when 2 and 3): the PR's own rules check is RED. Run 51712462276: rules_drift says Go, then the tests step gives 1 failed, 101 passed: test_session_hooks.py, PreToolUse.test_a_hook_that_breaks_fails_open_and_says_so, \"(0, '') != (2, '')\".\n- Cause: the test starts align.py with {**os.environ, **CLOUD}. On GitHub that carries GITHUB_ACTIONS=true, and align.py exempts GitHub runs by design, so the push isn't refused. The hook is right; the test's environment is wrong.\n- Not caused by this diff: main fails the same way with GITHUB_ACTIONS=true. It was hidden because the drift step failed first and the tests step was skipped (seen on runs 51708643499, 51705907892, 51659842518). Session runs don't set GITHUB_ACTIONS, so 102 pass here. My Planning review missed it: I ran the tests only in a session's environment.\n- It belongs in #2392: the ticket is that this check passes.\n- Fix: in that test's two subprocess calls, drop GITHUB_ACTIONS from the inherited environment. Don't change align.py. Tried in my copy: 102 passed both with GITHUB_ACTIONS=true and without.\nNext: rework in Build, owner the builder: that fix, a line in the plan and PR body, tests run both ways, then a green PR run before the gates.\n\nCHECKED in a separate copy: rules_drift Go; 102 passed in a session's environment, also when merged onto main c379a33; the inventory equals the registry. Each quote is word for word in its move and appears once in 0184. Path variants (./, //, decisions/../) are refused as trimmed too.\n\nCONDITIONS (move 21676): 1 met. 2 met: the test fails with the refusal undone, and with its \"Next:\" removed. 3 met. 4 met. 5 met: rules.json undone, 10 fail across the folder (5 in test_rules_registry.py, as the builder said); note undone, 9 fail; refusal undone, 1 fails. 6 NOT met: no green PR run; the main part is due after the merge, and its tests must also be run with GITHUB_ACTIONS=true, or a session's pass proves nothing about CI.\n\nsandbox() copying the decisions_no_rule files: right. registry_errors() refuses an entry whose file is missing, so without them the copy is never clean; undoing it fails the 3 new tests. It copies real files and loosens no check.",
+    "role": "CTO"
+   },
+   "n": 21683,
+   "at": "2026-12-25T02:53:12Z"
   }
  ],
- "last_n": 21682
+ "last_n": 21683
 }
