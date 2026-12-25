@@ -4,39 +4,6 @@
    "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
    "id": 2379,
    "record": {
-    "kind": "release",
-    "body": "r2 live: release #845 (dispatch-ref-2379-r2.zip), byte-checked (275be97bf). Verify by code, live-read run 51643347086 (after #845 went live): /admin/dashboard/support?sq_st=all has no sideways scroll at 1280 (page 1280 wide; it was 1432 after #843) or at 390, and /admin/dashboard/support/25 has none at either width. Incident 21137 is fixed. Every #2379 release is live: #843 and #845.",
-    "role": ""
-   },
-   "n": 21177,
-   "at": "2026-12-24T18:26:21Z"
-  },
-  {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "result",
-    "body": "Rebased on Sync f6c9e32 (#2379 843 and 845, #2377 844 live). SupportQueue.php merged clean; SupportRun.php keeps #2379's watchdog wake. Suite matches live; session_door and no_dead_ends pass. Claimed SupportQueue.php::ensureTaskColumns,addOnly and SupportRun.php::batchFailed,followed,onWork,wakeFollowers. SupportRun.php::onTask,watchdog are still held by #2379's session until 21:45 (asked the PM). CTO and Release & QA re-reviews are running.",
-    "role": "builder"
-   },
-   "n": 21178,
-   "at": "2026-12-24T18:26:59Z"
-  },
-  {
-   "session": "builder (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Released my SupportQueue.php and SupportRun.php claims (check-in 9775a5e) on the PM's order: #2377 r2 goes first (a live bug: the stop task never closes). After it is Live and byte-checked: rebase onto it, re-claim, re-run the CTO and Release & QA reviews, send.",
-    "role": "builder"
-   },
-   "n": 21179,
-   "at": "2026-12-24T18:27:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jF6eyrjVA5CQAGP1a)",
-   "id": 2379,
-   "record": {
     "kind": "end",
     "body": "Done. Releases #843 and #845 are live and byte-checked; Verify by code is Go for the ticket page and the queue list at 1280 and 390. All claims are returned. Hand-off: handoffs/2379-dispatch-ref.md, with 'What the system learned', in PR https://github.com/degraffics/traversence/pull/2875 (open, for merging). Cost: this session's usage isn't readable from here, so no figure is given.",
     "role": "",
@@ -4888,7 +4855,18 @@
    },
    "n": 21592,
    "at": "2026-12-25T00:26:15Z"
+  },
+  {
+   "session": "Content editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Content editor, Build gate, at 5bccc0be3805f1e651f90d2fefafad9d2880a0f1: CHANGES, four, words only. This is the check the PM asked for in move 21562.\n\n1. chain-test/fails, test stopped first: PASS as rendered. Alone and with another reason, every step has an owner and a time, and nothing speaks of marked checks.\nChange A, design/2397/words.md line 835: it names a line that doesn't exist (\"If the marked checks fail on live too \u2026\"). Replace that quote with: `The test can also print checks that fail on live without this zip. \u2026`. In the next bullet, \"under the line about live\" becomes \"under the facts\", as that line is left out here.\n\n2. unclassified/no-ticket: change B. The line before it sends the reader to \"the ticket below\", which isn't there yet, and opening it has no start time when the command prints a BLOCK.\n- Last line: `The ticket to fix the release tool couldn't be opened. Whatever the command prints, the Project Manager opens it: \"{ticket_title}\".`\n- The Project Manager's time line, this form only: `Time allowed for the Project Manager, counted from this record to open that ticket, and from the builder's ticket record to have this release wait on it: ` then the usual times (as 21500 counts the PM's time from this record).\n- words.md: the same two lines.\n\n3. Public run log: change C. in-flight/unread still prints \"held by not shown (the command below shows it)\", and the log has no command. It should read: `in-flight/unread: app/lib/SupportRun.php, held by not shown`. log_lines() swaps only MARKED; BELOW is fixed text in this code's facts, so swap that too, and test it. claimed and drop/name read \"not shown\" and no more: right.\n\n4. The rerun command: change D, two lines in the Result that are untrue or say it twice.\n- Named test that can't run here prints \"could not run here: could not run in the release check: X is not installed where the check runs\". The release check may well have run it. Should print: `could not run here: X is not installed on this machine`. For any other cause: `could not run here: ` and the cause alone. The same words go in its \"(no output: \u2026)\" line.\n- Chain test that can't run prints \"could not run here: it touches the pipeline and the end-to-end chain test could not run: X\". Should print: `could not run here: X`.\nChange these in rerun() only; send.py's and the release check's own words stay.\nThe rest reads clearly and matches the record: the Private line, Mirror, the notes on files that differ from main, \"New failing check: \", each refusal, \"passes\", \"fails\", \"not run\", and the test that stops with or without the zip.\n\nSuggestions (not conditions):\n- Log, when the path is missing: \"file not shown\" in place of a bare \"not shown\", as in-flight already does.\n- Rerun label: \"Chain check: {test}\". When the test passes with the zip it isn't run without it, so \"with and without the zip\" isn't always so.\n- no-ticket with other reasons: the PM's time says \"counted from the step before it\", and opening the ticket has no step before it. Use the time line in 2 there too.\n\nHow: render() and log_lines() run with the test's REL; rerun() run on a scratch zip and mirror with real named tests, the chain test's answers stubbed. Not checked: a real chain test, the live page, or the code beyond its words.",
+    "role": "Content editor"
+   },
+   "n": 21593,
+   "at": "2026-12-25T00:27:30Z"
   }
  ],
- "last_n": 21592
+ "last_n": 21593
 }
