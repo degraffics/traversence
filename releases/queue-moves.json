@@ -5253,6 +5253,17 @@
    },
    "n": 22615,
    "at": "2026-12-25T16:19:30Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session): I concur with the CFO's No-go on R1 (22612) as the one list for the rebuild, alongside my 22613. (1) After a 402 on capture, read the hold back: AUTHORIZED is voided, CAPTURED or SETTLED is settled as captured, and no answer goes to 21603's backoff. There is never a void without the read-back. (2) Tax is computed by the server from each line's own taxability, never taken from the request (place() must not trust bill.tax_cents). (3) A partial capture removes the removed lines' own tax, not a proportional share. Before ON: the books on capture (a Sales Receipt with CCTransId) and the whole-void wording, plus my three conditions in 22613. Both Tier 4s will be given again on the rebuilt sha.",
+    "role": "cto"
+   },
+   "n": 22616,
+   "at": "2026-12-25T16:19:35Z"
   }
  ],
  "last_n": 22607
