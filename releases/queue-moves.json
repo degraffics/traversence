@@ -5140,6 +5140,19 @@
    },
    "n": 22595,
    "at": "2026-12-25T16:02:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2403,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on handoffs/2403-plan.md r1 (branch claude/2403-test-db-start), on condition that the ADR manager's check is recorded Go before Build is gated. tools/page-audit/test-db-start.sh tries apt's mariadb-server 10.11 first, then ECR Public, mirror.gcr.io and Docker Hub with backoff, naming each failure. The tv/lv_main values and #2377's single setup are kept. Done-when: test-db-start-test.py, with a docker that fails every call, then gate.php and ticket.php passing on the apt database. It changes .github, so the CTO's Tier 4 is required.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22596,
+   "at": "2026-12-25T16:03:18Z"
   }
  ],
  "last_n": 22559
