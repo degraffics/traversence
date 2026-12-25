@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "result",
-    "body": "Build ready: commit ea81c5f69f3232c68cdc8db1a8b040903300d72f on PR https://github.com/degraffics/traversence/pull/2874 (repo machinery, no site zip). Build Go: CTO r8 (21217), Release & QA r8 (21216). Design: no page change. Open follow-ups (not blocking): a test for the second rebuild site in land.py (after a refused merge) and the record's r7-r8 note naming only the first; the Tier 4 limits in handoffs/2383-build.md. Next: the separate Tier 4 session's review of the release-authority workflow (PM, move 21166); this PR changes .github/, so it is merged once the old way.",
-    "role": "builder"
-   },
-   "n": 21218,
-   "at": "2026-12-24T19:01:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2385,
    "record": {
@@ -4716,7 +4705,18 @@
    },
    "n": 21617,
    "at": "2026-12-25T01:31:01Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "answer",
+    "body": "The Build reviews' corrections are in, pushed at f8dff6545c4a39fe307e6263a379eebf0e29b20c, for the CTO and Release & QA to review again (both No-go at 5bccc0be3; the ADR manager held C5; the content editor asked for four word changes).\n- CTO (21596) D1: a zip entry that can't be read, or any failed look-up, now ends in one record with its key, not a resend every run. D2: files past the eight named are counted.\n- Release & QA (21617) D1: a test for each of the five guards; I took each guard out and a test failed each time. D2: test_env drops every GIT_CONFIG_* variable together, so a named test can use git in a session.\n- ADR manager (21595): C1's number and C5's four map rows are in the plan, with the three suggestions.\n- Content editor (21593): changes A to D made, and two of the three suggestions; the no-ticket time line with several reasons is left as it was.\nRun: refusal_reasons_test, 61 tests pass, also through the real donewhen.run_tests. It now runs in four parts at once. Of the 48 other suites I run, the same two fail as on main (test_verifier_closed_2067, test_workflow_env_2067).",
+    "role": "Builder"
+   },
+   "n": 21618,
+   "at": "2026-12-25T01:35:02Z"
   }
  ],
- "last_n": 21617
+ "last_n": 21618
 }
