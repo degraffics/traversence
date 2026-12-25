@@ -5,17 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "decision",
-    "body": "CFO sign-off, moved here from #2372 (CFO move 21631): approved for test mode only, with two additions to the probe: a hold on a saved card, and two authorizations on one card. Recorded by the PM because the CFO couldn't record on #2415 before the hourly export listed it.",
-    "role": ""
-   },
-   "n": 21644,
-   "at": "2026-12-25T01:58:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
     "body": "PM confirmation on R7, asked for by the CFO (21638) and the CTO: the probe is taken as not a live-site action. It changes nothing on live: no order, ledger, wallet or book rows, and it writes only its probe results. It reaches only Intuit's sandbox (useEnv('sandbox') forced in code, sandbox test card and probe customer only), ships through the gated release, and is run by code (R0; Jason's 21597). It carries out Jason's own direction of 2026-12-25 that Planning runs the sandbox check (playbook principle 11). Cited to Jason in the session manager's reply, and acted on unless he redirects (R20). If the QB_SANDBOX_* keys aren't in the live .env, the probe refuses and says so; agents never write .env.",
     "role": ""
    },
@@ -4596,7 +4585,18 @@
    "terms_why": "Release 2a only (2b is #2460). Adds app/lib/Notify.php, FAQ 030/0930 and the new test (plan r5, moves 22020, 22036); FAQ 0050, 0120 and 3050 move to 2b.",
    "n": 22043,
    "at": "2026-12-25T08:29:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Design round 1: all four reviews ask for changes (moves 22033, 22034, 22035, 22040); the CTO ruled on the four open points (move 22036). Merged into handoffs/2456-plan.md r5 and one list, handoffs/2456-design-r2.md, on claude/2456-founder-wait-r2 at 7a0dccee96. The designer has round 2; the ADR manager and the CTO are reading r5. map_check with the draft zip: Go. No site code sent; nothing run on MariaDB.",
+    "role": ""
+   },
+   "n": 22044,
+   "at": "2026-12-25T08:29:29Z"
   }
  ],
- "last_n": 22043
+ "last_n": 22044
 }
