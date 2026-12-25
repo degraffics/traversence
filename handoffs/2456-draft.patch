@@ -75,7 +75,7 @@ Build redoes it on release 1's live copy. Against mirror ca0d3decfa.
          // staging's own news to whoever pressed (2026-11-26: "Staging is refreshed" had gone to a staff login's hidden address):
 --- a/app/lib/Mailer.php
 +++ b/app/lib/Mailer.php
-@@ -74,6 +74,34 @@
+@@ -74,6 +74,35 @@
          self::send($toEmail, $code . ' is your Traversence ' . $what, $textBody . ($url !== '' ? "\n\nOr sign in with this code, on the device where you started:\n" . $url : ''), $toName, '', $html);
      }
  
@@ -97,13 +97,14 @@ Build redoes it on release 1's live copy. Against mirror ca0d3decfa.
 +            }
 +            $foot = $e($footer) . ($more !== '' && $moreUrl !== '' ? ' <a href="' . $e($moreUrl) . '" style="color:#92400E">' . $e($more) . '</a>' : '');
 +            return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EFE3C8" style="background:#EFE3C8"><tr><td align="center" style="padding:24px 12px">'
++                 . '<!--[if mso]><table role="presentation" width="480" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'   // Outlook for Windows ignores max-width
 +                 . '<table role="presentation" width="480" cellpadding="0" cellspacing="0" bgcolor="#FFFBF2" style="width:100%;max-width:480px;background:#FFFBF2;border:1px solid #CBB98D;border-radius:12px">'
 +                 . '<tr><td bgcolor="#3E2B1F" style="padding:14px 28px;border-radius:12px 12px 0 0;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#F7EFDC">Traversence</td></tr>'
 +                 . '<tr><td style="padding:24px 28px 12px;' . $wrap . $font . 'font-size:17px;font-weight:700;color:#3E2B1F">' . $e($title) . '</td></tr>'
 +                 . '<tr><td style="padding:0 28px 6px">' . $p . '</td></tr>'
-+                 . '<tr><td align="center" style="padding:6px 28px 26px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#92400E" style="border-radius:8px;mso-padding-alt:12px 28px"><a href="' . $e($url) . '" style="display:inline-block;padding:12px 28px;' . $font . 'font-size:16px;font-weight:700;color:#FFFBF2;text-decoration:none"><span style="color:#FFFBF2;text-decoration:none">' . $e($button) . '</span></a></td></tr></table></td></tr>'
++                 . '<tr><td align="center" style="padding:6px 28px 26px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#92400E" style="border-radius:8px;mso-padding-alt:12px 28px"><a href="' . $e($url) . '" style="display:inline-block;padding:12px 28px;' . $font . 'font-size:16px;line-height:20px;font-weight:700;color:#FFFBF2;text-decoration:none"><span style="color:#FFFBF2;text-decoration:none">' . $e($button) . '</span></a></td></tr></table></td></tr>'
 +                 . ($foot !== '' ? '<tr><td style="padding:12px 28px;border-top:1px solid #EADFC4;' . $font . 'font-size:12px;line-height:18px;color:#6B5638">' . $foot . '</td></tr>' : '')
-+                 . '</table></td></tr></table>';
++                 . '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>';
 +        } catch (Throwable $x) { error_log('Mailer::card: ' . $x->getMessage()); return ''; }
 +    }
 +
