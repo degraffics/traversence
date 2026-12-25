@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 1: Changes. (1) 0184 \u00a75 is kept: SupportQueue::reply is unchanged, a failed send escalates, its block names the next step (0184 \u00a75 note, 2026-12-18). The no-requester record is ALREADY SET: all 8 Reply steps in the live playbook (sync-app/data/support-queue-playbooks.json) say 'a ticket with no sender, e.g. System, has its reply recorded on the owner's thread: R26'. (2) Jason's move 20669 (#2263; in git bea11e329): done means Resolved once Verify confirms every Done-when item, no requester confirmation. The reply reports the Go and asks nothing: it fits. (4) Done-when 1-2 map to reply_step.php (a)-(g); item 3 to the map's live-read:support checks of /admin/dashboard/support/2 at 1280 and 390 (0184 \u00a73 note). (3) Change: the standing Go is set nowhere; it narrows Verify's trigger (claude-docs/support-queue-actions.md; 0184 \u00a73). Record for Tier IV (CTO, as move 21247): 'Suggest a change to 0184 \u00a75 (Verify's trigger): back in Verifying after an Escalated/Pending turn, the round's all-Go Verify by code stands, with no new Verify, when the Done-when is unchanged, nothing was reworked, and no release went Live since that Verify was sent.' Add that last guard to standingGo, with a test. Go once both are recorded.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21333,
-   "at": "2026-12-24T21:21:28Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4664,7 +4651,18 @@
    },
    "n": 21732,
    "at": "2026-12-25T03:36:15Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Build gate, r2 text and the 0184 note (614dca768): NOT CONFIRMED as written; CONFIRMED once the three text and record fixes below are made, no second review needed. The code needs no change for me: release.diff read whole and applied to mirror 5fead11; queue_turn.php run by me, 54 of 54.\nMY PLANNING CONDITIONS (21700): 1 tie-breaks cite 0183 \u00a73: met (plan, note, code). 2 Pending, and a Tier V holding the turn, ruled by the CTO (21699) and built: met. 3 the next ticket is read again at its turn (derive, nextVerify, unreadTasks) and \u00a72's hold names the turn: met. 4 the start is derived, not written in the file, and said on the ticket (21702, 21726): met in code; see fixes B and C. 5 the file changes only on a recorded Founder or PM direction: met (plan, note item 3). 6 lines name the real end: met. 7 the dated note lands with the release: ready on its branch; it must merge with the release.\nFIXES. A) 0184 note item 1 says 'Critical first, then highest tier'. The code sorts by all four priorities before tier, so an Urgent I goes before a Routine IV; the note's words say the reverse. The UI/UX reviewer refused the same words in the FAQ (21716). Write: 'Critical first, then Urgent, Due and Routine; within each, highest tier; ties go to the soonest due, then the oldest (0183 \u00a73's Dispatch order).' B) Plan ruling 4 still says to stop if the first ticket isn't TRV-20261218-00003, against its own Build notes and 21726. Mark it replaced by the PM ruling, text kept; the CTO's condition 11 lapses with it, as its reason was that the Done-when named 00003. C) The PM ruling behind 21726 is on the ticket only as the builder's report. The PM records it in their own move before Package: the start is the first open, not Pending ticket in code's order at release, and #2427 is live first.\nTHE DONE-WHEN CHANGE fits the decisions: 0184 \u00a71 sets the order, a named start would override it, 0184 \u00a72 (time never changes a tier) supports #2427 first, and code moving the turn is R0. No conflict found with 0183 \u00a73, 0184 or R20; the old text is kept in both places.\nSUGGESTIONS, not conditions: 1) at Verifying, also open the ticket that 'Next: TRV-' names and read 'It is this ticket's turn', since the ticket asks that both threads say so and the live check now reads only ticket 2. 2) Note item 4: add that an engine release's Live event also passes an ended turn.",
+    "role": "ADR manager"
+   },
+   "n": 21733,
+   "at": "2026-12-25T03:36:32Z"
   }
  ],
- "last_n": 21732
+ "last_n": 21733
 }
