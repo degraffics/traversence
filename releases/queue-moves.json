@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go, renewed to cover plan change 5 (the donewhen.py tests --test re-run command; the chain-test comparison moves from send.py's pipeline_check into donewhen.py unchanged). ADR manager re-read change 5: Go with six conditions (move 21570). CTO: Go with conditions R1-R5 (move 21548). Release & QA's five proofs (move 21559) run at Build. All conditions are in the plan's change 5, and each reviewer confirms them at the Build gate. The earlier Planning Go (move 21444) stands for the rest.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21574,
-   "at": "2026-12-24T23:55:16Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4624,7 +4611,18 @@
    },
    "n": 21973,
    "at": "2026-12-25T07:49:27Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "chain_repeat_test on three of GitHub's runners (https://github.com/degraffics/traversence/actions/runs/51749537997): 89, 90 and 166 s; the release check stops a named test at 120 s. Each gave the same answer three times and every check passed. So the time isn't settled: on a slow runner it would be stopped and read as failed. The CTO's fallback of two runs would take about 108 s there and would leave the Done when's three runs. Measuring again, with and without the database's flush at each commit (https://github.com/degraffics/traversence/actions/runs/51750312490), then the CTO decides. PR #2910's head is now 596cbcb27eaeed779ed22544c648e89bb0b49445: the CTO's finding 1 is fixed, with its test (without the fix, it fails). Release & QA's Go (21967) is for the head before it, so it confirms the final one. Not merged.",
+    "role": "Builder"
+   },
+   "n": 21974,
+   "at": "2026-12-25T07:50:09Z"
   }
  ],
- "last_n": 21973
+ "last_n": 21974
 }
