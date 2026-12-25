@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Build review r4, zip sha256 949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6 (4dec5ab2d): Go. SupportQueue.php is byte for byte the fix of move 21787; against the refused zip (d3a15019\u2026) only it and release.json's evidence differ, and against the live mirror (5fead11) only SupportQueue.php and FAQ entry 0020. The fix is my own, so I compared it with the refused build on random histories (660 tickets, 9 steps each: sets, Undos, Escalates, clock lines, code runs), reading the tier, the replay and timeOnly after every step: with no Undo, and with Undos of set tiers only, nothing differs. With Undos of the tier line too (37 tickets with two or more Undos), 13 of 220 tickets differ, and every difference is the one meant: a ticket now held where it was wrongly released, or a replay now proven that was not; none is newly released. RUN on MariaDB: tier_true 90/0 with and without live's pause file (the refused build fails 3); my 17 Undo checks and 10 earlier break checks, none failed; the seven area tests pass on a copy without the pause file. No must-fix. Still open, not this ticket's: SupportRun::briefSent (move 21787). Not run: a real deadlock; live not read. A changed zip needs a new review.",
-    "role": "CTO"
-   },
-   "n": 21796,
-   "at": "2026-12-25T04:42:17Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4610,7 +4599,18 @@
    },
    "n": 22195,
    "at": "2026-12-25T11:22:49Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 2e646675a59d5967785daa17e9e04e2d60ef12f8 for PR #2923 support-founder-remind-2456.zip (sha256 f52a0a75ee54605507046609ffcb542c505b6cb30fcb512287b17d74b328e3c6): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 22196,
+   "at": "2026-12-25T11:29:55Z"
   }
  ],
- "last_n": 22195
+ "last_n": 22196
 }
