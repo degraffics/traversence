@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Build tests/recovery/map review of the send-refusal delta: Go. no_dead_ends.php 39/39 (new check: followed() with control_gauge_tasks renamed away gives 0 and opens exactly one 'system:support-follow-test' ticket across two calls); session_door.php 115/115; test_support_move_session.py all pass. Mutation (scratch qa4, receive call removed from followed()'s catch): the new check FAILS (39 checks, 1 failed), so it guards the path. Other two paths: code review suffices, no test required for this release. supportClosed's catch reuses the same SupportIntake::receive('system', id) door the follow test proves (deduped by intake_key), with noGo as fallback and the watchdog's wakeFollowers as recovery, so nothing waits for good; I'd accept a later test that makes onWork throw (e.g. support_tasks renamed) and counts one 'system:support-closed-wake' ticket. The lock-release catch only fires on a dead connection, where receive would also fail to its noGo fallback; the static lockAlarm flag stops recursion through receive's own finally; MySQL frees the lock at connection end; review is enough. map_check Go; rules_check Go (R7/D0184-3 signed_in_live: 2 live-read Done-when items; FAILURE-IS-A-TICKET: no log-only path in 9 changed files; 32 non-blocking gaps). Zip's GaugeTasks/SupportIntake/SupportRun byte-equal to /home/user/w2380. Rendered *.html cleaned.",
-    "role": "Release & QA Lead"
-   },
-   "n": 21251,
-   "at": "2026-12-24T19:37:33Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4713,7 +4702,20 @@
    },
    "n": 21650,
    "at": "2026-12-25T02:01:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go. ADR check 21628, re-read on the ruled design 21650 (Go with conditions: guardSandbox, the askStandIn/standInAsked/standInDone once-per-ask, qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING, QB_SANDBOX_* keys listed with a refusal for missing keys, no sandbox company or scope, or a paused service, and authorize/capture/void kept probe-only and sandbox-only until #2372's 0098 change ships). CTO Planning review 21629; the CTO's ruling on trigger and form; the 0173 Suggest decided at Tier 3, 21649. CFO test-mode sign-off 21637 with conditions 21638 and 21641. PM's R7 confirmation 21645. Jason's direction: playbook principle 11. Conditions carried into Build: every ADR and CFO condition above, and no real money (R29).",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21651,
+   "at": "2026-12-25T02:01:56Z"
   }
  ],
- "last_n": 21650
+ "last_n": 21651
 }
