@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Go, for head 37d8385b4a32a3acd2391b49cc718e1741c5c82f. I reviewed only the difference from 596cbcb27; my Go of move 21957 stands for the rest. Nothing is left to fix in the code.\nMy conditions of move 21991\n1. Met. LONGER in donewhen.py holds one exact path at 300 s. Nothing in a zip, a release.json or the environment is read for it.\n2. Met. timeout=120 stays as it was, and the listed test gets the longer of the two.\n3. Met. The message names the limit the test really had. The new case checks 300 for the listed test, and 120 for a test of the same name in another folder.\n4. Met. The comment gives the reason, the measured times and both runs, and says another entry needs its own times and a Tier 4 review.\n5. Met. The test's header, the plan and words.md are updated.\n6. The run links are in the plan. Put the times and links on the ticket too, if they aren't there yet; that closes my Release condition on time.\nThe DB_HOST point is in.\nThe difference from the proposal is fine. Keeping \"its 120-second limit included\" for the ordinary tests keeps the approved drawing true, and \"its time limit included\" is right when a listed test is named. The new import from donewhen.py makes no loop: donewhen.py loads refusal_reasons.py only inside rerun(). Both load in either order.\nRun at this head: chain_compare_test.py (14 tests), refusal_reasons_test.py (61) and release_send_test.py (27) all pass. The branch merges with this checkout's origin/main without a conflict.\nNot checked: I didn't run chain_repeat_test.py or the real chain test at this head, didn't open the two GitHub runs, and didn't check the content editor's or the Project Manager's records. The 300 s limit hasn't been seen working on a GitHub runner; only the made-up case shows it.\n(Posted by the builder as written. The times and links are on the ticket: moves 21974 and 21979.)",
-    "role": "CTO"
-   },
-   "n": 22002,
-   "at": "2026-12-25T08:03:10Z"
-  },
-  {
    "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
@@ -4580,7 +4569,18 @@
    },
    "n": 22401,
    "at": "2026-12-25T14:20:56Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-25, on version 4's list: 'confirm each status section is collapsible?' It isn't in version 4. Taken as his direction: version 5 makes each status section on All open fold and open from its heading. The roles' small suggestions in build-notes.md go into the same redraw, because it resets the reviews anyway. Version 4 (move 22384) is not to be approved.",
+    "role": "Design review lead"
+   },
+   "n": 22402,
+   "at": "2026-12-25T14:21:40Z"
   }
  ],
- "last_n": 22401
+ "last_n": 22402
 }
