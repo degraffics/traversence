@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "files",
-    "body": "Mockup r5 (move 21529) committed at a704288b0: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. Only chain-test/fails changed (state 17). All six roles confirm it now. The build will also give one run line for each failing named test; the reviewers are told. No code written.",
-    "role": "Builder"
-   },
-   "n": 21530,
-   "at": "2026-12-24T23:28:39Z"
-  },
-  {
    "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4643,7 +4632,18 @@
    },
    "n": 21929,
    "at": "2026-12-25T07:26:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO), PR #2911 at 2090302b606b6c775ca846de451bf42142cacbd8: Go, no must-fix. Covers the changes since 9f7db0f5 (my Go 21920) on top of the earlier full reviews.\nBoth should-fixes of 21920 are in: ask_spent reads moves_history, so a head is asked about once, past the queue file's trim, and not again if cmd_land already asked; the records say 'a new commit on the branch'. Release & QA's (a) of 21921 is in: once the zip's retry is spent, a refusal for any reason promises no later try, which is true, because the head it leaves is this workflow's own and waits. Tests now tie own_head() to the real subjects of put_outputs and land's rebuild. No change to land.py, the merge pin, the gates or the doors in this diff.\nNit, no change needed: if a builder's new commit is refused after the retry was spent, the record says 'This was its one retry', though that run wasn't the retry; its Next is still right.\nTests rerun in a scratch copy: test_land 40, release_send_test 48 pass. Real GitHub lag and a live run are untested. A plain review record: the Tier 4 gate on this head is still to be recorded.",
+    "role": "cto"
+   },
+   "n": 21930,
+   "at": "2026-12-25T07:27:46Z"
   }
  ],
- "last_n": 21929
+ "last_n": 21930
 }
