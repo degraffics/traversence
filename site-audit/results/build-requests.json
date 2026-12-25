@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T03:02:31.700Z",
+ "at": "2026-12-25T03:05:53.506Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -13107,8 +13107,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. The rules check reads a rule's quoted move from releases/queue-moves.json's git history (or the rule cites a source that isn't trimmed), so HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT pass. 2. tools/rules-tests/test_rules_registry.py and test_rules_drift.py pass on main. 3. A PR's rules check is green when the PR adds no rule fault.",
-   "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 03:02 UTC: Session (session_01CXLi5jsyRqhj3YC57oXJnR) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13120,7 +13120,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -14317,6 +14317,39 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2426,
+   "at_utc": "2026-12-25T03:03:43Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The support queue advances one ticket at a time by itself: when the ticket on the pause allow list (app/data/support-paused.json) reaches Resolved or Closed, the next open ticket in queue order becomes the allowed one, by code, with a thread line on both;",
+   "what": "The support queue advances one ticket at a time by itself: when the ticket on the pause allow list (app/data/support-paused.json) reaches Resolved or Closed, the next open ticket in queue order becomes the allowed one, by code, with a thread line on both; a session never picks the next ticket or edits the allow list",
+   "was": "task",
+   "why": "Jason, 2026-12-25: 'move forward one ticket at a time following how the process and success was achieved today while replacing session work with real site work and pushing machine fixes as needed to achieve success. We must have a fast, effective, and capable site with session support!' Today a session (the PM) chose the ticket, and changing the allow list needs a release. Ticket 2 resolved at 23:",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 03:03 UTC · Create new ticket, draft #65",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "When the allowed ticket is Resolved or Closed, the next open ticket in queue order is allowed within one clock tick, and both threads say so; a test runs two tickets through; the queue's order rule is cited from 0184; the allow list starts at TRV-20261218-00003 on release",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -14737,8 +14770,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 34,
+   "count": 35,
    "last_day": [
+    {
+     "record": 42577,
+     "ticket": 2392,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5jsyRqhj3YC57oXJnR) · task #2392 · 2026-12-25 03:02 UTC · claim held after the session ended…"
+    },
     {
      "record": 42571,
      "ticket": 2033,
@@ -14852,12 +14891,6 @@
      "ticket": 188,
      "kind": "incident",
      "words": "0182: ticket #188 · task #188 · 2026-12-24 17:06 UTC · At Planning with its release money-review.zip already named: it …"
-    },
-    {
-     "record": 41832,
-     "ticket": 187,
-     "kind": "incident",
-     "words": "0182: ticket #187 · task #187 · 2026-12-24 17:06 UTC · At Planning with its release adr-check.zip already named: it bel…"
     }
    ]
   },
@@ -14890,7 +14923,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14714,
+   "agent": 14715,
    "escalation": 144,
    "substitution": 1111,
    "person": 3928,
@@ -15004,7 +15037,7 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 36,
+    "agent": 37,
     "escalation": 0,
     "substitution": 67,
     "person": 17,
@@ -15014,7 +15047,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 145,
+    "agent": 146,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16297,7 +16330,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16547,7 +16580,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 230,
+  "planning": 231,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
