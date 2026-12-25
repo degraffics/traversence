@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "start",
-    "body": "Builder for support queue release 6 of 7 (Create ticket for staff); parent session_01CXLi5i9BvotZMgLbweXvpN; reading design, playbook and live code",
-    "role": ""
-   },
-   "n": 22440,
-   "at": "2026-12-25T14:45:26Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "record": {
@@ -4713,7 +4702,18 @@
    },
    "n": 22839,
    "at": "2026-12-25T23:57:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iVGuxPLSUtiQR31d8)",
+   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+   "record": {
+    "kind": "start",
+    "body": "Builder starts: accept the release-qa slug in release_send, refuse unaccepted gate roles in queue.py at record time, post gate waits to the PR once; plus the PM's addition (build gate never from the builder's session). Branch claude/gate-role-accepted.",
+    "role": "builder"
+   },
+   "n": 22840,
+   "at": "2026-12-25T23:59:39Z"
   }
  ],
- "last_n": 22839
+ "last_n": 22840
 }
