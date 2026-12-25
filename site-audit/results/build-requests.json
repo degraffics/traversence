@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T07:50:16.617Z",
+ "at": "2026-12-25T08:00:35.176Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10644,7 +10644,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 07:16 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 2, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 2, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15057,29 +15057,39 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: r2: my five r1 must-changes are met. 2 new: (1) While an unanswered brief's ticket works another task (after Ask the Project Manager, Add a task, one of two briefs answered, or a Tier V reopen), the box goes: the reminder's #st-wait link lands on nothing, and Jason gets live's old form without the question. Keep a box with the question and Record ruling until each brief is answered. (2) answered-task shows staff a live Withdraw task after he answers; plan r6 C5a keeps the limit until that run has finished: grey it with the reason in words, and say it in FAQ 0050. Suggestions are in the report."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2445 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: r2: changes, three, words only. All six of my r1 must-changes (move 21927) are met. (1) Relayed line: 'Ask him to record it himself' is written for anyone. When the CEO records what Jason told the CEO directly (plan C5, he is never asked twice), it tells staff to ask him again; when the words are another person's, 'him' is wrong. The CEO's line drops the ask; everyone else's starts 'If this is Jason's answer'. (2) Undo of his ruling at Tier V: his ruling closed the question, and Undo moves nothing, so the question stays closed with no ruling behind it; the panel and FAQ 0050 don't say so. The plan must also say whether the question should open again. (3) A Tier V question with its own unfinished 'Answer the escalation' task has no words for its greyed Withdraw, and the drawn reason and FAQ 0050 and 0080 name three people who can withdraw it, when C5a lets no person. I agree with the advocate (move 21962) on the vanished box and the open Withdraw in answered-task. Replacement words are in the review report. Suggestions not blocking."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2445 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for the simplicity veto and the brand's voice; record it: queue.py design 2445 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2445 review --role content-editor --verdict pass|changes"
     },
     {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-jason, ask-form, greyed, ruling, ruling-other, ruling-staff, two, two-form, tier5, tier5-jason, tier5-reopened, closed, closed-answered, relayed-thread, reopened-thread, email, faq-0020, faq-0050, faq-0080, faq-0120, faq-3050 and others: each -1280.png and -390.png)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2445 review --role adr-manager --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2445 review --role adr-manager --verdict pass|changes"
     },
     {
      "role": "advocate-member",
      "name": "Member advocate",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-jason, ask-form, greyed, ruling, ruling-other, ruling-staff, two, two-form, tier5, tier5-jason, tier5-reopened, closed, closed-answered, relayed-thread, reopened-thread, email, faq-0020, faq-0050, faq-0080, faq-0120, faq-3050 and others: each -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2445 review --role advocate-member --verdict pass|changes"
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2445 review --role advocate-member --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: r2: changes, two; all four of my r1 must-changes (move 21923) are met in the shots and words. (1) After staff press Ask the Project Manager or add a task, the waiting box disappears until that task is done: the #st-wait link they were told to send Jason lands on nothing, and nothing at the top of the page says the brief still needs his answer. Keep the box in that state, with task #{n}, his Record ruling and the staff button, and draw it. (2) After he answers, answered-task still shows staff an open Withdraw task, which would drop his answer; plan C5a (r6) now refuses it. Draw it greyed with its reason, which must not point to a button that is gone, and say the same in FAQ 0050. Replacement words are in my report. Not blocking: \"The Project Manager has it\" is said while the task is only queued."
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (first-two, first-two-jason, first-one, first-form-two, first-form-none, first-form-one, first-form-again, first-form-other, first-form-staff, first-answered, first-relayed, first-thread, first-tier5, first-faq-0050, first-faq-0080, first-faq-0120 and others: each -1280.png and -390.png)) for the admin page as staff see it; record it: queue.py design 2445 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -15421,8 +15431,8 @@
    "stage": "planning",
    "tier": 1,
    "build_brief": "",
-   "done_when": "Per #2445's plan r7 (handoffs/2445-plan.md), the parts listed here: each with a named test, and the reminder and close read on live",
-   "session": "",
+   "done_when": "tools/support-step5-tests/founder_life.php passes; /admin/dashboard/support/5 shows 'Reminder sent to Jason'",
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -15431,11 +15441,17 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2456 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown_stage": "Planning · design",
+   "status": "In progress",
    "late": false
   },
   {
@@ -16051,8 +16067,8 @@
   "totals": {
    "agent": 14783,
    "escalation": 144,
-   "substitution": 1242,
-   "person": 4001,
+   "substitution": 1248,
+   "person": 4003,
    "governance": 125
   },
   "agent_share": 0.914,
@@ -16165,8 +16181,8 @@
     "day": "2026-12-25",
     "agent": 105,
     "escalation": 0,
-    "substitution": 198,
-    "person": 90,
+    "substitution": 204,
+    "person": 92,
     "governance": 0
    }
   ],
@@ -16239,7 +16255,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 97,
+    "substitution": 99,
     "person": 1423,
     "governance": 22
    },
@@ -16271,8 +16287,8 @@
     "role": "Project Manager",
     "agent": 10491,
     "escalation": 121,
-    "substitution": 887,
-    "person": 1420,
+    "substitution": 891,
+    "person": 1422,
     "governance": 57
    },
    {
@@ -17494,7 +17510,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 44,
+    "substitution": 46,
     "person": 6,
     "governance": 0
    },
@@ -17512,8 +17528,8 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 148,
-    "person": 74,
+    "substitution": 152,
+    "person": 76,
     "governance": 0
    },
    {
@@ -17536,6 +17552,48 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T08:00:29Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:00:29Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T08:00:04Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2456,
+    "at_utc": "2026-12-25T07:59:22Z",
+    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:54:30Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T07:50:34Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2445,
     "at_utc": "2026-12-25T07:50:07Z",
@@ -17666,48 +17724,6 @@
     "ticket": 2448,
     "at_utc": "2026-12-25T07:36:48Z",
     "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T07:33:45Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2448,
-    "at_utc": "2026-12-25T07:33:07Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:33:05Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:30:46Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2448,
-    "at_utc": "2026-12-25T07:30:43Z",
-    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:30:23Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
     "step": "result",
     "role": "Project Manager"
    }
