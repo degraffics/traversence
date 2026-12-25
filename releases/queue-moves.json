@@ -2,18 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "mockup",
-    "role": "designer",
-    "ref": "https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-390.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-390.png",
-    "note": "Round 2 (at 7bbc87a00 on claude/reply-step-2393), the round-1 reviews taken (21359 cognitive-load, 21361 ui-ux-reviewer, 21362 editorial-director, 21363 content-editor; 21360 advocate and 21364 release-qa passed): (1) the founder case never says delivered: 'Task done: Delivered reply to the requester (recorded on the thread, not sent: nobody to write to)' and 'the reply is recorded on the thread (nobody to write to)' on the round-pass and Resolved lines (SupportQueue::replyWord); (2) the requester's copy in a visitor's words: 'We checked it on <date> at <time> UTC: all N checks passed.' ('the 1 check passed'), the call only on the thread; (3) the thread record's items '\u2026 \u00b7 Go \u00b7 Evidence: \u2026.', item words up to 240 characters, and its delivery words on their own line (the record and the email-only reply; Respond's own lines keep r4b's ruled layout, 48/48); (4) held email words 'Not emailed: <detail> (a test account or staging, where nothing goes out); counted as delivered.'; (5) 'the site never writes to that address again'; (6) REPLY_NEXT: '\u2026 if there is none, Verify fails the ticket back to Resolving, it is set to Pending \u00b7 Requester reply, and it closes after 7 days \u2026'; (7) standing-Go line 'read every item of this Done-when Go; nothing has been reworked or gone live since'. Not changed (existing code, a later fix): the older Applied line's long run URL at 390 and the Agent column's wrap. reply_shots.mjs 16/16, reply_step.php 53/53."
-   },
-   "n": 21365,
-   "at": "2026-12-24T21:50:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "new": {
     "gauge": "area:records",
     "what": "The support ticket page's thread lets a long unbroken run URL overflow its row at 390 (the row clips; R17)",
@@ -4648,7 +4636,20 @@
    },
    "n": 21764,
    "at": "2026-12-25T04:13:03Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Plan r3, condition 3 narrowed: GO WITH CONDITIONS. The CTO's test (move 21759 B) fits what is set, except a Tier III task on a Tier IV ticket.\nFITS: I and II have one answering authority, the Project Manager (0180, note of 2026-12-03, item 9; #2263 move 20666; FAQ 180-work-queue/0080; answerer, roleAt), so II on I and I on II stay. IV on III stays: a ruling by the tier or above answers (0180 \u00a71; SupportRun::answerOf).\nDOESN'T FIT: III and IV are not the same authority, though live code gives both tasks to the agent 'CEO'. 0180 \u00a71 and the 2026-12-03 note item 9: Tier III is the middle manager's, Tier IV the executive's, with the Prior Ruling Check for high-risk territories (\u00a71, \u00a73, \u00a74); 0182's note of 2026-12-10 names a different approver for each; move 20666 and the FAQ name the CEO at III and the Tier IV executive at IV; 0184 \u00a72: Escalated ends when the higher tier acts. A task left at III tells its agent to decide 'within your authority (Tier III)' on a Tier IV question, against the packet's own 'Tier IV'. It is unfinished, so replacing it repeats no answer.\nCONDITIONS: 1) C3 reads: 'withdraw only when the tier the task names is not the ticket's, AND (the task's own agent is not SupportRun::answerer(the ticket's tier), OR exactly one of the two tiers is V, OR the task names Tier III and the ticket is Tier IV).' The CTO's Queued, Running and Undo limits (21759 C) are unchanged. 2) Tests: III on IV withdrawn and asked once at Tier IV; IV on III, II on I and I on II (agent Project Manager) stay. 3) The plan drops 'a III task on a IV ticket stay: same role, same authority', and its C5 exit says: raised I to II, a kept task is the asking, and a No-go one's exit is its open question to the Project Manager (Run, change or withdraw); the watchdog makes no second task. 4) The CTO confirms condition 1 at the Build review, since it amends 21759 B. Replaces condition 3 of move 21731; its other conditions stand. Nothing here reaches Tier V. Read from the decisions and the mirror at 5fead11; no test run, live not read.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21765,
+   "at": "2026-12-25T04:14:43Z"
   }
  ],
- "last_n": 21764
+ "last_n": 21765
 }
