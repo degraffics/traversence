@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "result",
-    "body": "In main: PR https://github.com/degraffics/traversence/pull/2874 squash-merged as 8cfebac (by degraffics, Jason's approval); the build's files are identical to the reviewed b5bc6f8 (git diff b5bc6f8 8cfebac shows only other sessions' tools/support-step5-tests and support_move.py changes). release-send.yml is live on main; releases/rules.json release_send_only stays false. Done-when 4 waits for the next release in line (#2380 or #2385) to be handed over on a claude/ PR as releases/handover/<stem>.zip and .json; then tools/page-audit/no_person.py 2383-style check on that ticket, and release_send_only is flipped only after that release is Live.",
-    "role": "builder"
-   },
-   "n": 21259,
-   "at": "2026-12-24T19:40:55Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4710,7 +4699,24 @@
    "note": "PM: merged as PR #2897 (c952a2ff6) at the gated head bfb62a02b. Verifying: the verifier is the Release & QA Engineering Lead, run apart from the builder. It passes when the next refused handover's record in releases/queue-moves.json (or its git history) gives each reason with its code and a Next with an owner and its window, and no file line. Not resolved before that.",
    "n": 21658,
    "at": "2026-12-25T02:08:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "The chain test names a different number of new checks on different runs of the same broken zip (19 or 22, Release & QA, move 21617), so a refusal's record and a later re-run can disagree",
+    "why": "Found while verifying #2397 (handoffs/2397-handoff.md). Refusal reasons are only useful if the same zip gives the same reasons every time. A check that isn't deterministic also weakens pipeline_check's comparison with live.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "The cause is traced and recorded; the same zip gives the same chain-test result on repeated runs, and a test runs one zip three times and compares",
+    "type": "issue",
+    "words": "Found while verifying #2397 (handoffs/2397-handoff.md). Refusal reasons are only useful if the same zip gives the same reasons every time. A check that isn't deterministic also weakens pipeline_check's comparison with live.",
+    "refs": []
+   },
+   "n": 21659,
+   "at": "2026-12-25T02:08:49Z"
   }
  ],
- "last_n": 21658
+ "last_n": 21659
 }
