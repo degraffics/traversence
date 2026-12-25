@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r6: pass. Mockup r6 at ceecc9806. State 17's commands now name one folder the same way from start to end, the second folder has its own name, \"last three commands\" matches what is drawn, and \"Never give the test the mirror itself\" no longer conflicts with the commands under it (my r5 suggestion, 21533). Read against pipeline_check in send.py, the folders are the ones it builds: live's lib and admin, with only the zip's app/lib/ files on top.\nLooked at: state 17's two PNGs, and the text of every state against r5: only 17 changed. The record is 1,882 characters.\nMeasured again (Chromium): no sideways scroll in state 17 at 1280, 390 or 360, in the mockup or in a copy of the panel with the page's own CSS; the long cp and unzip lines wrap at their spaces and hyphens. The other 21 states still have none. Lines 1 and 2 did not change.\nNot checked: the real signed-in page; browsers other than Chromium; the commands (I did not run them; the brief says they were run); the forms words.md describes but doesn't draw, which I only read.\nSuggestions:\n1. State 17: put a blank line above the second \"mkdir -p\". At 390 the eight commands wrap to about 16 lines with no gap, so \"last three commands\" is hard to count; the gap would show where the run without the zip starts. No words change."
-   },
-   "n": 21543,
-   "at": "2026-12-24T23:44:10Z"
-  },
-  {
    "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4639,7 +4627,24 @@
    "note": "PM: merged as PR #2911 after every gate was Go. Verifying: Release & QA, apart from the builder. The clause '#2899 merges by itself' can't be met as written, since #2899 merged at 07:11:52 UTC before this fix, after a handoffs-only commit. PM ruling: the replay test (merges with the fix, fails on the old code) covers the logic, but it isn't the live proof. The ticket stays in Verifying until the n",
    "n": 21942,
    "at": "2026-12-25T07:36:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:release",
+    "what": "The session hook refuses any command naming tools/pm-task/land.py, even 'checkout.py release tools/pm-task/land.py', so a builder can't release a claim on that file by path",
+    "why": "Found by #2448's builder; 'checkout.py release' with no path works. A hook that blocks a needed step makes a claim hard to return.",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "checkout.py release with land.py's path runs for the session that holds the claim; the hook still refuses edits to land.py where its rule wants that; a test covers both",
+    "type": "issue",
+    "words": "Found by #2448's builder; 'checkout.py release' with no path works. A hook that blocks a needed step makes a claim hard to return.",
+    "refs": []
+   },
+   "n": 21943,
+   "at": "2026-12-25T07:36:59Z"
   }
  ],
- "last_n": 21942
+ "last_n": 21943
 }
