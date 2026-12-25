@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager at the Build gate, on claude/refusal-reasons-2397 at 5bccc0be3805f1e651f90d2fefafad9d2880a0f1: every condition is CONFIRMED except C5, which needs a text fix in the plan. No decision already set is broken by the build, its list of changes or the new playbook lines. A review, not a --gate record (Build is the CTO's and Release & QA's).\n\nA1-A8 (move 21421): CONFIRMED\nA1 the wider public list is stated with its sources (the CTO confirms it at Tier 4). A2 no artifact added; the reasons file is a temp file outside ho/, and cmd_send looks each fact up before it writes the marker. A3 every code's step, owner and time are in next_step.py BY_CODE; the times are moves 21474, 21482 and 21500's. A4 queue.py new --type issue, about the tool's missing code; the title is fixed words plus a function name found in main's file; the open list and pending titles are read first. A5 map, search and tool stated (C5 below is what the build added since). A6 test_env drops TV_REFUSALS for named tests and the chain test. A7 the Done when is move 21437's, one PASS line for each clause. A8 goal: move 21424.\n\nF1-F6 (move 21433): CONFIRMED\nF1 a blocked merge goes to the session manager. F2 every code has a real time. F3 terms and live reader stated. F4 service_defs_check's php doesn't get TV_REFUSALS (run with a stand-in php: empty). F5 limited to send.py and the zip check. F6 ticketed: #2399 (and the stale-base defect: #2398, merged into this branch).\n\nG1 (move 21441): CONFIRMED. next_step.py and words.md say the same: the builder compares the zip's files, ends the note with the newest Sync if none changed, rebuilds if one did. It is a step the builder can do, with a time, true before and after #2398. Rendered and read; its own test runs on a shallow mirror.\n\nC1-C6 (move 21570)\nC1 CONFIRMED, and the difference is accepted. Up to 8 names in the marker is no wider in kind: every one is looked up in main's test file in cmd_send and again in land, and one not found reads \"not shown\". The record shows four, then \"and N more like these\" (12 names gave four and \"8 more\"). The plan's text should say what is built (fix 1).\nC2 CONFIRMED: only --test is refused in Actions; the --expected use is tested with GITHUB_ACTIONS=true.\nC3 CONFIRMED: --out and --expected are each refused with --test (both run).\nC4 CONFIRMED: chain_compare is the one copy, runs in test_env, and refuses a missing or non-loopback DB_HOST as chain-test/not-run.\nC5 NOT YET: the three rows I asked for are in, but the build changed or added readers the map doesn't name. 0184 section 3's note has Build confirm the map (fix 2).\nC6 CONFIRMED: each case sets GITHUB_ACTIONS itself, the time limit is shortened in the suite's copy only, and with GITHUB_ACTIONS=true and an app folder argument the 52 tests pass in 61 s, printing no test output.\n\nTO FIX, plan text only\n1. Under C1 and in \"What the build changed\": \"The marker keeps up to 8 check names, each looked up in main's file; the record shows four, then 'and N more like these'.\"\n2. Add to the integration map: \"checkout.take() returns 'parts' and zip_review() takes parts=: read by send.py's take_claims and zipcheck.py; checkout.py's own claim command and test_checkout.py are unchanged\" \u00b7 \"failure_problems (rules_check.py) adds its reasons: read by send.py\" \u00b7 \"ticket_done_when moved to donewhen.py: read by send.py, release_send.py and the rerun command; tools/pm-task/land.py has its own function of that name\" \u00b7 \"release_send.PIPELINE: now also read by donewhen.py's rerun command; gates_test.py keeps it equal to send.py's\".\nWith both in, C5 is confirmed; no new review by me is needed if the only other changes are the Editor's words (move 21593).\n\n\"WHAT THE BUILD CHANGED FROM THIS PLAN\": no conflict. unclassified/no-ticket fits 0184 section 5's no dead ends (its owner is the PM); its words are the Editor's to settle (21593). base-not-provable for a hit on a shallow mirror still refuses (0183, R10 unchanged). Moving ticket_done_when follows R3.\nPLAYBOOK (lines 144-146): no conflict. Private output stays out of tickets, PRs and commits (21150, 21159); no line tells a builder to run send.py (21159); the code for each new refusal is 0184 section 3's \"Refusal with the reason\".\n\nSUGGESTIONS, not conditions: (a) the comment \"a hit proves nothing there\" is too wide: only the oldest commit a shallow copy holds lists every file as new; a hit in a later one is real, and its file could be named. (b) \"often not the zip's fault\" in the playbook is not measured: \"can be\". (c) add a test for F4.\n\nRUN on a separate copy at this sha: refusal_reasons (52), release_send, gates, test_db_config, r12_sends, package_gate, stale_base, zipcheck (2), send (3), named_tests, checkout, workflow_setup, rules_check, no_dead_ends, session_hooks, land: all pass.\nNOT CHECKED: release-send.yml on GitHub, the real chain test and a database, the private mirror, the replay of the real #2393 zip (the builder's, move 21592), the pictures.",
-    "role": "ADR manager"
-   },
-   "n": 21595,
-   "at": "2026-12-25T00:30:24Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4593,7 +4582,19 @@
    },
    "n": 21994,
    "at": "2026-12-25T08:00:59Z"
+  },
+  {
+   "session": "Content editor (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Pass on 37d8385b4a32a3acd2391b49cc718e1741c5c82f. The record's sentence about the time limit stays as drawn (its 120-second limit included) for ordinary tests, and says its time limit included when chain_repeat_test is among those listed. Rendered for four cases, each true. A test that runs out of time still says its number in the command's result. design/2397/words.md holds the second form. Not checked: no tests run, no real release check, not the ticket page or 390 px."
+   },
+   "n": 21995,
+   "at": "2026-12-25T08:01:18Z"
   }
  ],
- "last_n": 21994
+ "last_n": 21995
 }
