@@ -1,5 +1,7 @@
 # #2456 2a: design round 2, one list
 
+**Changed by round 3:** `2456-design-r3.md` replaces the lines it names.
+
 From the four reviews of `design/2456` at 0be9a7fec (moves 22033 cognitive load, 22034 staff views, 22035 content editor, 22040 editorial director) and the CTO's rulings (move 22036; plan r5). Where two reviews word the same line differently, the words below satisfy both, with the reason. Everything not listed stays.
 
 ## 1. The email (`fr_mail`), in this order
