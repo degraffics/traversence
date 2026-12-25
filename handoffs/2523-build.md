@@ -1,6 +1,6 @@
 # #2523: a support build job's end, as the Batch service reports it, is acted on: re-sent once, then one machinery ticket (built, 2026-12-25)
 
-**Release:** `support-build-retry-2523.zip`, sha256 5c2c74ad…850f, handover PR #2951, built on Sync 4c5d45f. `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
+**Release:** `support-build-retry-2523.zip`, sha256 9be742ff…e95a (r2: release-send's door asked a ticket at BatchRun::finish's catch; high_risk and data_reason added), handover PR #2951, built on Sync 04e0394 (14:45 UTC). `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
 Plan `2523-plan.md` (r3); record `2523-release/release.json`. Gates: start (move 22426), ADR Planning GO with conditions (22427), Planning Go (PM, 22422, again for
 r3), design notpage (22423), Build Go (Release & QA, 22454), Tier 4 Go (CTO, on the sha). Live, sync and byte check: the Project Manager records them once release-send has sent it.
 
@@ -25,8 +25,7 @@ the test. Ticket 6's next build job is the first to run on this code once it is 
 
 ## Open
 - #581's two per-call machinery tickets (`release-job-2266-rel-st581-…`) stay open for their owner. They were not closed by hand (the PM).
-- The CTO's should-fix (not blocking): `high_risk` and a `data_reason` in release.json for task states, machinery tickets and one paid re-send per task. It was left
-  out because changing release.json changes the sha the gates hold. Add it in the next release that touches these files.
+- The CTO's should-fix: `high_risk` and `data_reason` are in release.json since r2.
 - Release & QA's condition 2: a row the orphan sweep marks `failed` ("left sending") is re-sent although its first batch may exist at Anthropic: at most about $0.13, and no
   duplicate release, because that batch is never read.
 - `batchrun_run_test.php` fails one check on live and on this release alike. It predates this release, and the PM tickets it.

@@ -54,5 +54,13 @@ $good = "FILE app/lib/Sample.php\n```php\n<?php // sample\n```\n\nFILE tools/sam
 $pdo->exec("UPDATE support_tasks SET status = 'Running' WHERE id = $tid");
 $c3 = $end(0, 'succeeded', $good); $s = $st();
 $ok('9. a succeeded one still goes to ReleaseJob and its task is done', $s['status'] === 'Done' && $posts === 1, $s);
+// release-send's door (2026-12-25): a failure to tell the task is a ticket event, never only a log line
+$call = 'rel-st' . $tid . '-' . gmdate('ymdHis', time() - 40);
+$pdo->prepare("INSERT INTO ai_batches (ticket, name, jobs_path, jobs, batch_id, status, created_at) VALUES (2266, ?, ?, ?, 'msgbatch_t', 'sent', UTC_TIMESTAMP())")->execute(['site:build-' . $call, 'site:build-' . $call, json_encode([$call => 'claude-sonnet-5-5'])]);
+$row = $pdo->query('SELECT * FROM ai_batches ORDER BY id DESC LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+$results = json_encode(['custom_id' => $call, 'result' => ['type' => 'expired']]) . "\n";
+$pdo->exec('RENAME TABLE support_tasks TO support_tasks_away');
+try { $finish->invoke(null, $pdo, $row, 'https://api.anthropic.com/v1/messages/batches/x/results'); } finally { $pdo->exec('RENAME TABLE support_tasks_away TO support_tasks'); }
+$ok('9. when the task can\'t be told (its table unreadable), a system ticket opens naming the job and the batch\'s end', (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE subject LIKE 'A build job\\'s end could not be told%' AND request LIKE " . $pdo->quote('%' . $call . '%expired%'))->fetchColumn() === 1);
 exec('rm -rf ' . escapeshellarg(dirname($app)));
 exit($fails ? 1 : 0);

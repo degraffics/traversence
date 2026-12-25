@@ -784,7 +784,12 @@ final class BatchRun
             if (!isset($paths[$dir . preg_replace('/[^A-Za-z0-9._-]/', '-', $call) . '.md'])) {
                 $what = $said[$call] ?? (in_array($call, $blank, true) ? 'a blank answer' : 'no answer for ' . $call);
                 try { require_once __DIR__ . '/SupportRun.php'; SupportRun::onBuildAnswer($pdo, $call, false, 'the Batch service ended batch ' . $bid . ' with ' . $what); }
-                catch (Throwable $x) { error_log('build job ' . $call . ': ' . $x->getMessage()); }   // the sweep's catch-up (SupportRun::lostBuilds) tells it within BUILD_SETTLE_MIN
+                catch (Throwable $x) {   // the sweep's catch-up (SupportRun::lostBuilds) tells it within BUILD_SETTLE_MIN; the failure itself is a ticket event
+                    error_log('build job ' . $call . ': ' . $x->getMessage());
+                    try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'build-job-end-' . $call, 'what' => 'A build job\'s end could not be told to its task (#' . $ticket . ')',
+                        'detail' => $call . ' (batch ' . $bid . ', ended with ' . mb_substr($what, 0, 200) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the sweep\'s catch-up (SupportRun::lostBuilds) tells the task within ' . 10 . ' minutes; if it does not, re-run the task from its ticket.', 'component' => 'releases'], $pdo); }
+                    catch (Throwable $y) { error_log('build job ' . $call . ' ticket: ' . $y->getMessage()); }
+                }
             }
         }
         // Jason, 2026-12-19: a support task done by the Batch lane while the plan is out: its answer is applied to its task (SupportRun::onBatchAnswer)
