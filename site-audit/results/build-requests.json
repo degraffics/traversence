@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:16:10.874Z",
+ "at": "2026-12-25T06:24:58.904Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -480,6 +480,14 @@
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-18T21:12:26Z"
+  },
+  {
+   "id": 2377,
+   "what": "One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-24T15:00:13Z"
   },
   {
    "id": 2399,
@@ -12572,11 +12580,11 @@
    "tier": null,
    "build_brief": "Task #2377: One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read\nWhy: Jason, 2026-12-24: 'why does it keep coming up as a problem?' Each runner builds its own setup and was fixed one at a time (support-live-read B2/B4); support-task.yml has none of it, so task #191 on ticket TRV-20261218-00002 could not run page.php, page.mjs or gate.php (support move 249), and it duplicated Verify by code. (source: support move 249; .github/workflows/support-task.yml, support-live-read.yml, live-read.yml; tools/page-audit/donewhen.py run_tests; CLAUDE.md R0)\nGoal: Verify by code reads every ticket's checks (decisions/0184 §3 Verifying)\nDone when: 1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)",
-   "session": "PM task call (2377-261224180545)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 25, 06:20 UTC: PM task call (2377-261224180545) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12585,9 +12593,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Ready",
    "late": false
   },
   {
@@ -14860,7 +14868,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15293,8 +15301,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 43,
+   "count": 44,
    "last_day": [
+    {
+     "record": 42731,
+     "ticket": 2377,
+     "kind": "incident",
+     "words": "R6: PM task call (2377-261224180545) · task #2377 · 2026-12-25 06:20 UTC · claim held with no sign of work since Dec 24…"
+    },
     {
      "record": 42695,
      "ticket": 688,
@@ -15408,12 +15422,6 @@
      "ticket": 2033,
      "kind": "incident",
      "words": "0182: ticket #2033 · task #2033 · 2026-12-25 03:00 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 42570,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2026-12-25 03:00 UTC · No activity for 4 hours at Building (Priority 2: its stall time is…"
     }
    ]
   },
@@ -15448,7 +15456,7 @@
   "totals": {
    "agent": 14753,
    "escalation": 144,
-   "substitution": 1160,
+   "substitution": 1163,
    "person": 3976,
    "governance": 125
   },
@@ -15562,7 +15570,7 @@
     "day": "2026-12-25",
     "agent": 75,
     "escalation": 0,
-    "substitution": 116,
+    "substitution": 119,
     "person": 65,
     "governance": 0
    }
@@ -15636,7 +15644,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 88,
+    "substitution": 90,
     "person": 1418,
     "governance": 22
    },
@@ -15668,7 +15676,7 @@
     "role": "Project Manager",
     "agent": 10487,
     "escalation": 121,
-    "substitution": 815,
+    "substitution": 816,
     "person": 1400,
     "governance": 57
    },
@@ -16891,7 +16899,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 35,
+    "substitution": 37,
     "person": 1,
     "governance": 0
    },
@@ -16909,7 +16917,7 @@
     "role": "Project Manager",
     "agent": 30,
     "escalation": 0,
-    "substitution": 76,
+    "substitution": 77,
     "person": 54,
     "governance": 0
    },
@@ -16933,6 +16941,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T06:24:47Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2426,
+    "at_utc": "2026-12-25T06:24:02Z",
+    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+    "step": "files",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T06:23:18Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "release",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2415,
     "at_utc": "2026-12-25T06:08:22Z",
@@ -17086,27 +17115,6 @@
     "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T04:32:46Z",
-    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T04:32:44Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T04:31:39Z",
-    "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
@@ -17114,9 +17122,9 @@
   "needs": 0,
   "planning": 244,
   "briefs_being_completed": 10,
-  "building": 2,
+  "building": 1,
   "implementation": 0,
-  "confirmation": 105,
+  "confirmation": 106,
   "stuck": 46,
   "done": 137
  }
