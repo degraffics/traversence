@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r6: Pass. State 17's new lead-in says plainly what the commands use (\"Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself\"), so my r5 point about \"the layover folder\" is settled. \"Last three commands\" matches the three drawn, and each folder keeps one name throughout. My two r5 wording points (move 21532) are in words.md. Nothing I passed before is broken.\n\nSuggestion (not a condition), for the form where the test stops before naming a check:\n- \"To see whether the zip stops it\" were my words, but after \"They don't stop this release\" the \"it\" reads as the release. Clearer, in both places words.md has it: \"To see whether the zip is what stops the test, run the test without the zip too (last three commands).\"\n\nRead: the whole r5 to r6 difference in words.md and mockup.html, and state 17 at 390 and 1280. It wraps at both.\nNot checked: the commands run by me, the live page, contrast measured again (the styles didn't change), or the forms that aren't drawn as pictures."
-   },
-   "n": 21541,
-   "at": "2026-12-24T23:44:00Z"
-  },
-  {
    "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4644,7 +4632,18 @@
    },
    "n": 21940,
    "at": "2026-12-25T07:35:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "result",
+    "body": "In main: PR #2911 merged (a1b3d32fa1) at head 2090302b606b6c775ca846de451bf42142cacbd8 after Planning Go (21878), design notpage (21879), build Go (21933) and Tier 4 Go (21938), with no release-send run in progress. Tools only: no site release.\nChecked: release-send run 51748436332 ran the merged code on main and finished clean ('No handover PR is ready').\nDone when: the #2899 sequence replayed in test_land.py merges, and fails on the old land.py with #2899's own message. The real #2899 merged at 07:11:52 UTC, before this fix and after a handoffs-only push by #2415's session, so it did not merge by itself: that clause was not met as written.\nNot yet seen: the fix meeting a real GitHub lag. The next handover whose branch is rebuilt will show it.\nWhat the system learned: GitHub's API can give a PR's old head for seconds after a push, so git's branch tip decides; 'PM task call' as a commit's author names land.py's rebuild, not a pm-task run.\nFollow-ups: land_branch's same lag (ticketed by the PM); the session hook refuses any command that names land.py, checkout.py release included.",
+    "role": ""
+   },
+   "n": 21941,
+   "at": "2026-12-25T07:36:34Z"
   }
  ],
- "last_n": 21940
+ "last_n": 21941
 }
