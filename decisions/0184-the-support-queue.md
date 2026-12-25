@@ -262,3 +262,21 @@ the same typed actions (set_field, ruling, task_add, task_withdraw, task_done, m
 refused with a thread line. A No-go or a timeout retries once at most, then stops with one question to a named owner; no re-handing.
 Task states: Queued (with its reason), Running (only once the run's start is confirmed), Done, No-go, Withdrawn. The clock raises
 priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 note above where they differ.
+
+**Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976 and 22000; the split into two releases,
+move 21970; the text above is kept):** a wait on Jason is a wait on a named person, and the queue's turn passes on.
+1. *The status.* Pending has a fifth kind, *Requester reply (Jason)*, set and ended only by code. It is set when every unfinished task on the ticket is
+   a Decision Brief to him, or when a Tier V question's brief was sent and nothing else is unfinished. A brief is the CEO's stopped task whose next step
+   asks Jason (the Founder) exactly one question.
+2. *What it changes above.* §2's table: Escalated may also go Pending, for this wait only, and returns to Escalated. §1's note of 2026-12-25 on #2426,
+   item 2 ("Escalated keeps it, Tier V included"): an Escalated ticket keeps the turn except while it waits only for him.
+3. *His answer.* Only a ruling recorded on the ticket from his own login answers it, one brief at a time. Words passed on by anyone else, a session
+   included, and a reply to an email are kept as a record and approve nothing. His ruling on a Tier V question closes that question. The brief's
+   task then runs with his words when the ticket's turn comes. The wait also ends when the brief is run again or withdrawn, or a task is added; none of these is his approval.
+4. *What is refused while it waits.* "The action is done" by anyone but code, and Done on a brief he hasn't answered. While a Tier V question is
+   open, "The higher tier acted" is refused too.
+5. *How a Tier IV ticket can wait for him.* When the CEO's brief on it asks him. The ticket's tier doesn't change.
+6. *The gap, dated.* This wait has no reminder and no timed close until the second release (#2456, move 21971), due 2026-12-27 06:38 UTC for
+   TRV-20261218-00005 and 48 hours after the first release's Live for any other ticket. If it is late, the CEO sends him the one reminder, with the
+   ticket's full link, and records it. That release brings §2's reminder at 2 days and close at 7, and Undo of his ruling. A ticket closed with
+   no answer from him may be reopened for that reason, beyond §2's "only if the same problem is reported again" (Tier IV).
