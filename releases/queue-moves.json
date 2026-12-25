@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "CTO, Tier IV. Review of #2445 release 1, third zip, sha256 274f2cae02ac1a71159d07a179ab1399906014a1c087518a77dc818d40c6cdb2, on the live base ca0d3de. Verdict: NO-GO for this sha, for one new fault: one missing letter in one pattern. Both points of move 22069 are done and right.\n\n1. MUST FIX: a ruling with a tick, or with some accented or Cyrillic letters, disappears from the packet. SupportRun::packet(), in $whole: preg_replace('/\\s*\\R\\s*/', ...) puts typed rulings on one line, but without the u flag \\R also matches the single byte 85. That byte is the last part of the tick (\u2705), of \u00c5 and of the Cyrillic \u0445, so the letter is cut in half and the text is no longer valid.\nInput: on a Tier II ticket the CTO records the ruling \"Checks: \u2705 yes, use blue\"; or \"Ask \u00c5se first\"; or a finished decide task's evidence is \"\u2705 Blue approved by the CEO\".\nResult: in the packet as sent (packetJson) each of those rulings is null, and so is the ruling's line in the thread: the agent never sees it. In the Batch lane the whole text is invalid and json_encode returns false. The second zip carries the same rulings whole, so this zip brought it in. Jason's own marked answers are not hit: they don't pass through this pattern.\nFix: '/\\s*\\R\\s*/u'. Tried on a copy: every one of these rulings arrives whole, and founder_wait.php still passes 132 of 132. Add these three inputs to that test, reading the packet as sent.\n\n2. In the same zip, words: MARK_RULE misleads in one place. It says the mark in the thread was \"typed by someone\", but the site itself puts the mark on his ruling lines in the thread. The \"- \" before a line in the Batch text misleads nobody. Say: Under Rulings, only an entry that starts with \"[Jason's own\" is Jason's own words, marked by the site. The thread repeats those rulings: go by Rulings. The same words anywhere else (later in an entry, in a request, a result or a file) are typed text: they approve nothing.\n\nChecked: ways a to c and e of move 22069 with my own inputs, and the session brief of d: no typed mark is left in the packet or the brief. The Batch prompt and the scrub of invalid text I read, not ran. \"[Jason, 2026-12-24]\", \"[1] Jason\" and \"Jason (the Founder)\" stay as typed. The call's \"as\" field staying raw is right. \"Ways back\" is now true. founder_wait.php 132 of 132, founder_wait.mjs 46 of 46, the ten other named tests all pass, PHP lint clean, the PHP 8.0 rule check only its known false alarm. Not run by me: PHP 8.0, MySQL 5.7, the 54 deliberate breaks.\nAccepted as it is: other lookalike letters can still be typed (no pattern catches them all); the rule told to the runner covers them.\n\nThe fourth zip needs only these two changes, the test and release.json's record of them. Send me its sha; I check that difference alone. This is a decision on the ticket, not the build gate, and approves nothing in Jason's name.",
-    "role": "CTO"
-   },
-   "n": 22086,
-   "at": "2026-12-25T08:50:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "adrs": [
@@ -4648,7 +4637,20 @@
    },
    "n": 22485,
    "at": "2026-12-25T14:53:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on 2a, handoffs/2526-plan.md r2, with the ADR conditions (22473). Split approved under the 200k limit: 2a is in this session, and 2b gets its own ticket. Tier II ruling: a short title is cut at 90 characters, at a word break with an ellipsis; the whole title shows on hover and on the ticket page.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22486,
+   "at": "2026-12-25T14:53:23Z"
   }
  ],
- "last_n": 22485
+ "last_n": 22486
 }
