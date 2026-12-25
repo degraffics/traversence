@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "A refused release says why: release_send.py's public() hides the zip check's reasons ('35 lines of output kept private'), so the ticket showed only file names and the builder had to rerun zipcheck.py by hand to learn the cause (another release in flight on SupportRun.php)",
-    "why": "Jason, 2026-12-24: 'Knowing why something fails is instrumental.' #2393's refusal at 22:11 UTC (run 51675412936, move 21400) cost a diagnosis round, and the cause stayed out of the system's record. Suggest a change to release_send.py public() (#2383): zipcheck.py and send.py give each refusal a safe structured reason (a code such as in-flight, drop, new-failure, stale-copy, plus the path and the c",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "A refused handover's ticket record states each reason (code, path, and the other claim or failing test) without a file line; a test replays the 2393 in-flight case and the record names #2387's claim; a refusal with an unknown reason says 'reason not classified' and opens a ticket for it",
-    "type": "issue",
-    "words": "Jason, 2026-12-24: 'Knowing why something fails is instrumental.' #2393's refusal at 22:11 UTC (run 51675412936, move 21400) cost a diagnosis round, and the cause stayed out of the system's record. Suggest a change to release_send.py public() (#2383): zipcheck.py and send.py give each refusal a safe structured reason (a code such as in-flight, drop, new-failure, stale-copy, plus the path and the claim or test name, never a file line or a diff). public() carries those reasons onto the ticket and the run log, the full output goes into a one-day run artifact, and the ticket's next step names the fix for that reason.",
-    "refs": []
-   },
-   "n": 21408,
-   "at": "2026-12-24T22:29:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4632,7 +4615,18 @@
    },
    "n": 21807,
    "at": "2026-12-25T05:47:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "Build gate Go by Release & QA (21806) and the CTO's review Go (21807), both on sha256 e9951c7a. Tier 4 asked of the CTO session. Known and told to it: release.json's data_reason is narrower than what the code does (the turn passes each time one ends; ready tasks can start Batch and paid build jobs too; the ticket that gets the turn is read again), and its evidence names three updated tests where there are four (related.php).",
+    "role": ""
+   },
+   "n": 21808,
+   "at": "2026-12-25T05:48:21Z"
   }
  ],
- "last_n": 21807
+ "last_n": 21808
 }
