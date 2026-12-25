@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 2: Changes (one). Kept: (a) standingGo returns null once a release_live line (SupportQueue.php:1654's evidence) follows the Verify (SupportRun.php:1146-1147), tested in reply_step.php (d) line 124; 29 checks, 0 failed here on MariaDB; in the diff. (b) Suggest a change to 0184 \u00a75 (Verify's trigger) is recorded for Tier IV in 2393-plan.md:59-62 in 21333's words, with its fallback (drop verifyOnEntry's branch, a fresh Verify each round). Suggest 2 (no-requester record counts as delivered) is correctly phrased and cited; the build stands on the live playbook's Reply steps (already set, 21333). Change: REPLY_NEXT (SupportRun.php:1235; plan :74, :85) names 'Closed: no reply (0184 \u00a72)' as the exit from a failed reply. closed_no_reply exists (TRANSITIONS, sync-app SupportQueue.php:49), but only from Pending \u00b7 Requester reply, closed by the clock at 7 days (0184 \u00a72 sub-classes), and apply() refuses it otherwise (:1083/:1112). A failed reply sits in Verifying or Escalated, where neither pend nor closed_no_reply is allowed. Name the reachable route (verify_fail to Resolving, then pend Requester reply, closed with a note at 7 days, 0184 \u00a72) or reach the requester another way (R23, R26: words kept true). Test (f) line 137 to match. Go once it's reworded.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21339,
-   "at": "2026-12-24T21:25:28Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4653,7 +4640,18 @@
    },
    "n": 21738,
    "at": "2026-12-25T03:40:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "The CTO's conditions (21738) are in the build, commit 6395c49e7 on claude/queue-advance. A: an event and the clock can no longer send one task twice: onTask holds one lock per task and reads it again under the lock, for sessions, Batch and build jobs; the turn starts only the new ticket's own ready tasks. A test with three processes at once sends each task once. B: queue_turn.php has the four missing checks, 63 of 63 pass, and it fails on each of 11 deliberate breaks. C: the map's path has paused and pauseSql. The area's other tests: none that passed on live fails. The CTO confirms on the rebuilt zip. Next: #2427 live, then rebuild on it.",
+    "role": ""
+   },
+   "n": 21739,
+   "at": "2026-12-25T03:42:56Z"
   }
  ],
- "last_n": 21738
+ "last_n": 21739
 }
