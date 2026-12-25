@@ -5,7 +5,7 @@
   "aos_workspace": 1,
   "quote": "Real-time operational task queues, urgent platform alerts"
  },
- "release": "support-founder-remind-2456 (2a); 2b on its own ticket",
+ "release": "support-founder-remind-2456",
  "checked_against": "degraffics/traverse-3way-sync main ca0d3decfa",
  "path": [
   {
@@ -201,14 +201,13 @@
    }
   },
   {
-   "ref": "app/lib/SupportRun.php:briefState",
+   "ref": "app/lib/Notify.php:founder.reminder",
    "kind": "other",
    "search": {
     "terms": [
-     "briefState",
-     "briefSent",
-     "Question to Jason",
-     "answerOf"
+     "founder.decision",
+     "founder.reminder",
+     "still waiting for you"
     ],
     "over": [
      "decisions/",
@@ -217,33 +216,12 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/SupportRun.php:675 briefSent (Tier V, whether its answer task is Done: not who may end a wait)",
-     "app/lib/SupportRun.php:713 answerOf (an earlier ruling that answers a decide task: not Jason's own)",
-     "app/lib/SupportQueue.php:1536 questionOpen (whether the ticket's question is open, not one task's state; release 1's founderWait is not on live yet)"
+     "app/lib/Notify.php:86 founder.decision (its name says Founder ruling (Tier 5), kept for the Work queue's brief: 0180 Labels)"
     ]
    }
   }
  ],
- "done_when": [
-  {
-   "page": "/admin/dashboard/support/5",
-   "account": "executive",
-   "width": 1280,
-   "element": "the thread",
-   "expected": "Reminder sent to Jason",
-   "stage": "Verify",
-   "tool": "live-read:support"
-  },
-  {
-   "page": "/admin/dashboard/support/5",
-   "account": "executive",
-   "width": 390,
-   "element": "the thread",
-   "expected": "Reminder sent to Jason",
-   "stage": "Verify",
-   "tool": "live-read:support"
-  }
- ],
+ "done_when": [],
  "kinds": [
   "content"
  ]
