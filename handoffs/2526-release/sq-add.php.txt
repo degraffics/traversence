@@ -1,0 +1,88 @@
+
+    // ---- #2526 (support queue release 2a): the list by status (Jason, moves 22354, 22402; design #2487 v5, move 22429) ------------------------------
+    /** The open statuses, in 0184 §2's order: All open is their sum (move 20669: Resolved is done, not open). */
+    public const LIST_OPEN = ['Incoming', 'Diagnosing', 'Evaluating', 'Resolving', 'Escalated', 'Pending', 'Verifying'];
+
+    /** Every listed ticket's count by status, 0 included (the top row's numbers; a search or filter never changes them). */
+    public static function statusCounts(PDO $pdo): array
+    {
+        self::ensure($pdo);
+        $n = array_fill_keys(self::STATUSES, 0);
+        foreach ($pdo->query('SELECT status, COUNT(*) c FROM support_tickets WHERE merged_into IS NULL GROUP BY status')->fetchAll(PDO::FETCH_ASSOC) as $r) if (isset($n[$r['status']])) $n[$r['status']] = (int) $r['c'];
+        return $n;
+    }
+
+    /** The split line under a status heading: "1 Due, 111 Routine", with "2 private" last. $by: priority => count; $private: how many are private for this login. */
+    public static function statusSplit(array $by, int $private = 0): string
+    {
+        $out = []; foreach (self::PRIORITIES as $p => $w) if (($by[$p] ?? 0) > 0) $out[] = (int) $by[$p] . ' ' . $w;
+        if ($private > 0) $out[] = $private . ' private';
+        return implode(', ', $out);
+    }
+
+    /**
+     * A ticket's short title (1219-00002; move 22186 (4); the Project Manager's Planning Go on #2526): its stored title when it has one, else the
+     * subject's first sentence; at most 90 characters, cut at a word with "…"; in sentence case. The whole subject stays the record.
+     */
+    public static function shortTitle(array $t): string
+    {
+        $s = self::one((string) (($t['title'] ?? '') !== '' ? $t['title'] : ($t['subject'] ?? '')));
+        if (preg_match('/^(.+?[.!?])(?:\s|$)/u', $s, $m) && mb_strlen($m[1]) >= 12) $s = rtrim($m[1], '.');
+        if (mb_strlen($s) > 90) { $cut = mb_substr($s, 0, 90); $sp = mb_strrpos($cut, ' '); $s = rtrim(mb_substr($cut, 0, $sp !== false && $sp > 40 ? $sp : 89), " ,;:-") . '…'; }
+        return $s === '' ? '' : mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);
+    }
+
+    /**
+     * The list by status (#2526). $f: status ('open' (default): the seven open statuses, each its own section; 'all': open and closed, by status;
+     * 'founder': Pending, waiting for Jason (the stored pending_kind, 22186 (7)); or one status), q (Find a ticket: number or subject), category,
+     * priority, ticket, subject, assigned, date, due, sort (a key of SORTS but status), dir. For All open and 'all', each section holds its first
+     * $first rows; one status is a page: $limit, $offset. Inside a status the rows run in the chosen sort (default: Critical first, then the highest
+     * tier, then due: SORTS' badge, as listPage); a row private for this login (#2525's hiddenSql) runs last in either direction, shows only its
+     * number, status and owner (masked), and a search or filter reads only those. Returns ['counts' => statusCounts, 'sections' => [['status',
+     * 'total' (matching), 'by' (priority => n), 'private', 'rows']], 'total' (matching, every section), 'shown', 'all' (every listed ticket)].
+     */
+    public static function listByStatus(PDO $pdo, array $f, int $limit = 25, int $offset = 0, int $first = 5, ?array $viewer = null): array
+    {
+        self::ensure($pdo);
+        $hid = method_exists(self::class, 'hiddenSql') ? '(' . self::hiddenSql($pdo, $viewer) . ')' : '0';   // #2525: true for a row this login can't read in full
+        $w = ['merged_into IS NULL']; $a = [];
+        $st = (string) ($f['status'] ?? 'open');
+        if ($st === 'founder') { $w[] = "status = 'Pending' AND pending_kind = ?"; $a[] = self::FOUNDER_KIND; $groups = ['Pending']; }
+        elseif ($st === 'all') $groups = self::STATUSES;
+        elseif (in_array($st, self::STATUSES, true)) { $w[] = 'status = ?'; $a[] = $st; $groups = [$st]; }
+        else { $st = 'open'; $groups = self::LIST_OPEN; }
+        $w[] = "status IN ('" . implode("', '", $groups) . "')";
+        $open = fn (string $c) => "(NOT $hid AND $c)";   // words and fields hidden from this login never match (22279, 22285)
+        $q = trim((string) ($f['q'] ?? ''));
+        if ($q !== '') { $like = '%' . addcslashes(mb_substr($q, 0, 80), '%_\\') . '%'; $w[] = '(ticket_no LIKE ? OR ' . $open('subject LIKE ?') . ')'; $a[] = $like; $a[] = $like; }
+        if (in_array((string) ($f['category'] ?? ''), self::CATEGORIES, true)) { $w[] = $open('category = ?'); $a[] = (string) $f['category']; }
+        if (isset(self::PRIORITIES[(int) ($f['priority'] ?? 0)])) { $w[] = $open('priority = ?'); $a[] = (int) $f['priority']; }
+        foreach (['ticket' => 'ticket_no', 'subject' => 'subject', 'assigned' => 'assigned'] as $k => $col) { $v = trim((string) ($f[$k] ?? '')); if ($v !== '') { $c = "$col LIKE ?"; $w[] = $k === 'subject' ? $open($c) : $c; $a[] = '%' . addcslashes(mb_substr($v, 0, 80), '%_\\') . '%'; } }
+        foreach (['date' => 'at', 'due' => 'due_at'] as $k => $col) { $v = trim((string) ($f[$k] ?? '')); if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $v)) { $w[] = $open("DATE($col) = ?"); $a[] = $v; } }
+        $key = (string) ($f['sort'] ?? ''); if (!isset(self::SORTS[$key]) || $key === 'status') $key = 'badge';
+        $dir = ($f['dir'] ?? 'asc') === 'desc' ? 'DESC' : 'ASC';
+        $order = "hidden_row ASC, " . self::orderBy($key, $dir);   // a private row last in its status, whichever way it sorts (move 22386)
+        $where = implode(' AND ', $w);
+        $c = $pdo->prepare("SELECT status, priority, $hid h, COUNT(*) n FROM support_tickets WHERE $where GROUP BY status, priority, h"); $c->execute($a);
+        $agg = []; foreach ($c->fetchAll(PDO::FETCH_ASSOC) as $r) { $s = (string) $r['status']; $agg[$s]['total'] = ($agg[$s]['total'] ?? 0) + (int) $r['n'];
+            if ((int) $r['h']) $agg[$s]['private'] = ($agg[$s]['private'] ?? 0) + (int) $r['n']; else $agg[$s]['by'][(int) $r['priority']] = ($agg[$s]['by'][(int) $r['priority']] ?? 0) + (int) $r['n']; }
+        $sections = []; $total = 0; $shown = 0; $one = count($groups) === 1;
+        foreach ($groups as $s) {
+            $n = (int) ($agg[$s]['total'] ?? 0); $total += $n;
+            if ($n === 0 && !$one) continue;   // a status with none has no heading
+            $lim = $one ? max(1, $limit) : max(1, $first); $off = $one ? max(0, $offset) : 0;
+            $r = $pdo->prepare("SELECT *, $hid AS hidden_row FROM support_tickets WHERE $where AND status = ? ORDER BY $order LIMIT $lim OFFSET $off"); $r->execute(array_merge($a, [$s]));
+            $rows = $r->fetchAll(PDO::FETCH_ASSOC); $shown += count($rows);
+            $sections[] = ['status' => $s, 'total' => $n, 'by' => $agg[$s]['by'] ?? [], 'private' => (int) ($agg[$s]['private'] ?? 0), 'rows' => $rows];
+        }
+        $ids = []; foreach ($sections as $x) foreach ($x['rows'] as $r) if (!(int) $r['hidden_row']) $ids[] = (int) $r['id'];
+        $last = [];
+        if ($ids) foreach ($pdo->query('SELECT th.* FROM support_thread th JOIN (SELECT ticket_id, MAX(id) m FROM support_thread WHERE ticket_id IN (' . implode(',', $ids) . ') GROUP BY ticket_id) x ON x.m = th.id')->fetchAll(PDO::FETCH_ASSOC) as $l) $last[(int) $l['ticket_id']] = $l;
+        foreach ($sections as &$x) foreach ($x['rows'] as &$r) {
+            if ((int) $r['hidden_row']) { $r = (method_exists(self::class, 'masked') ? self::masked($r) : ['id' => $r['id'], 'ticket_no' => $r['ticket_no'], 'status' => $r['status'], 'assigned' => $r['assigned']]) + ['private' => 1]; $r['last'] = null; $r['active'] = ''; continue; }
+            $r['private'] = 0; $r['last'] = $last[(int) $r['id']] ?? null; $r['active'] = self::lastActivity($pdo, $r);
+        }
+        unset($x, $r);
+        $all = (int) $pdo->query('SELECT COUNT(*) FROM support_tickets WHERE merged_into IS NULL')->fetchColumn();
+        return ['counts' => self::statusCounts($pdo), 'sections' => $sections, 'total' => $total, 'shown' => $shown, 'all' => $all, 'status' => $st];
+    }
