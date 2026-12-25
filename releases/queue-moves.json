@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "Correction to 22008: the throwaway branch claude/2423-measure-time is not deleted. This session's push was refused (403), and I haven't tried another way. It has no PR and must not be merged; it changes only site-test-setup.yml beside this PR's files. Someone who can delete branches can remove it.",
-    "role": "Builder"
-   },
-   "n": 22010,
-   "at": "2026-12-25T08:07:53Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4586,7 +4575,21 @@
    },
    "n": 22409,
    "at": "2026-12-25T14:28:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate, release 2 (qb-probe-2415-2), Release & QA. GO.\nZip sha256 d3b6465c\u20268541 confirmed (PR #2944, b80875a23). Scope = app/lib/QbProbe.php only, as release.json says. Mirror 4c5d45f (Sync 14:14 UTC); live QbProbe.php equals round 3's (0a741ff6) bytes. Diff read in full: steps 5v (void by step 1's Request-Id after the $6 partial capture, verdict measured) and 5w (GET by id: as expected only if CAPTURED, NOT as expected otherwise, inconclusive without a 2xx/status), added after 5b (QbProbe.php:264-271), both through guardSandbox'd methods; item 7's value cites the CFO's 22335 with its URL (:334). No other change; no new caller, host, write or money path (R29). php -l clean.\nRuns (MariaDB 10.11, PHP 8.3), the zip over the mirror's sync-app as app/: tools/order-tests/qb-probe.php from the branch 89 passed, 0 failed. On the mirror alone it gives 85 passed, 6 failed; the 6 are exactly the new 5v/5w checks, so the test measures this change. hook-e2e: still only the two anchored records queue an ask. The test excludes 5w from its all-as-expected check because the stand-in voids a captured charge; it asserts 5w reads NOT as expected there, so a cancelled capture is flagged.\nNote: 5v sends a real void on a partly captured sandbox charge, so later reads of hold 1 show its after-void state. That is intended (sandbox only, no money).\nUntested: Intuit's real sandbox answer to 5v/5w (the run measures it).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
+   },
+   "n": 22410,
+   "at": "2026-12-25T14:29:13Z"
   }
  ],
- "last_n": 22409
+ "last_n": 22410
 }
