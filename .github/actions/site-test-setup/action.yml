@@ -5,9 +5,11 @@
 #   - the live mirror (degraffics/traverse-3way-sync, its main = what's live) checked out at <mirror-path>, and laid out as a site root at
 #     <root>: <root>/app (sync-app), <root>/website (sync-storage), <root>/trvgo (sync-trvgo), each a REAL directory (a plain copy, never hard links,
 #     never symlinks), because the tests resolve $app/../website; SITE_ROOT, SITE_APP and TV_APP name them for the steps after;
-#   - MariaDB 10.11 (from ECR Public: Docker Hub's pull limit failed run 49900417000) at 127.0.0.1:3306, user tv / tv, database lv_main,
-#     tv granted all (the tests make their own databases); DB_*, BENCH_DB_*, MYSQL_TEST_DSN/USER set; TV_DB_CONTAINER names it for a
-#     step that loads a schema (docker exec "$TV_DB_CONTAINER" mariadb …). A test database, never a live one;
+#   - MariaDB 10.11 at 127.0.0.1:3306, user tv / tv, database lv_main, tv granted all (the tests make their own databases), started by
+#     tools/page-audit/test-db-start.sh from the runner's apt packages, no container registry needed (#2403: ECR Public's "Data limit
+#     exceeded" failed run 51810512883, Docker Hub's pull limit run 49900417000), else ECR Public, mirror.gcr.io, Docker Hub in turn;
+#     DB_*, BENCH_DB_*, MYSQL_TEST_* set; TV_DB_ROOT is a root client for a step that loads a schema ($TV_DB_ROOT db < schema.sql),
+#     TV_DB_SOURCE names the source that answered. A test database, never a live one;
 #   - Node 20, Playwright and Chromium (tools/page-audit/pw-install.sh), installed in the workspace so a test anywhere under it finds them;
 #   - pytest.
 # Each part can be turned off (a read-only job takes Chromium alone). The check tools/page-audit/workflow_setup.py fails any workflow
@@ -87,29 +89,7 @@ runs:
     - name: The test database (MariaDB 10.11)
       if: inputs.db == 'true'
       shell: bash
-      run: |
-        set -u
-        docker rm -f tv-mariadb >/dev/null 2>&1 || true
-        ok=0
-        for i in 1 2 3; do
-          docker run -d --name tv-mariadb -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=lv_main -e MARIADB_USER=tv -e MARIADB_PASSWORD=tv \
-            --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=3s --health-timeout=5s --health-retries=40 \
-            public.ecr.aws/docker/library/mariadb:10.11 >/dev/null && { ok=1; break; }
-          echo "the database image didn't start (try $i); trying again"; docker rm -f tv-mariadb >/dev/null 2>&1 || true; sleep 5
-        done
-        [ "$ok" = 1 ] || { echo "::error::the test database couldn't start"; exit 1; }
-        for i in $(seq 1 60); do
-          [ "$(docker inspect -f '{{.State.Health.Status}}' tv-mariadb 2>/dev/null)" = healthy ] && break; sleep 2
-        done
-        [ "$(docker inspect -f '{{.State.Health.Status}}' tv-mariadb)" = healthy ] || { echo "::error::the test database never became healthy"; docker logs tv-mariadb | tail -20; exit 1; }
-        docker exec tv-mariadb mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
-        {
-          echo "TV_DB_CONTAINER=tv-mariadb"
-          echo "DB_HOST=127.0.0.1"; echo "DB_USERNAME=tv"; echo "DB_PASSWORD=tv"; echo "DB_DATABASE=lv_main"
-          echo "BENCH_DB_HOST=127.0.0.1"; echo "BENCH_DB_NAME=lv_main"; echo "BENCH_DB_USER=tv"; echo "BENCH_DB_PASS=tv"
-          echo "MYSQL_TEST_DSN=mysql:host=127.0.0.1;dbname=lv_main"; echo "MYSQL_TEST_USER=tv"; echo "MYSQL_TEST_PASS=tv"
-        } >> "$GITHUB_ENV"
-        echo "test database: up (tv-mariadb, lv_main)"
+      run: bash "$GITHUB_WORKSPACE/tools/page-audit/test-db-start.sh"   # apt first, then ECR Public, mirror.gcr.io, Docker Hub (#2403)
     - name: Node 20
       if: inputs.chromium == 'true'
       uses: actions/setup-node@v4
