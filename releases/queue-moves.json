@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA review, Build, round 4 (CTO Tier 4 No-go move 21310 fixed; supersedes the build gate of move 21311): Go. Zip releases/handover/support-live-rederive-2385.zip at 0190a7130, sha256 d05aad81 confirmed. Its files were laid over fresh copies of the mirror f393637 (#847 live), with and without the live pause file, on lv_qa. Since round 3, only app/lib/ReleaseWatch.php changed; the other four files match the round-3 zip byte for byte, and release.json's scope is the same 5 files, ticket 2385. onLive's paths: staging or not live returns before anything, unchanged. A first Live runs FlowGuard::sweep and TaskCall::onReleaseLive (unchanged), then liveSync, then supportOnLive. liveSync's body is the old sync-ask block byte for byte, and each of its three returns (no token, refused, asked) records the sync state with put before supportOnLive runs. A re-fired Live, already recorded, runs only supportOnLive, which is idempotent. supportOnLive never throws: a failure goes to SupportIntake::noGo. Tests: live_rederive 55/0 on new with and without the pause file, (m) 3/3 (sync state recorded on the Live event, the ticket read after it, no GitHub request after the re-read began); on base it fails. With DB_HOST/DB_DATABASE/DB_USERNAME/DB_PASSWORD set, before vs after, with and without the pause file, FAIL lines identical: release-watch watch.php 51/54 (each run on a fresh database; run on a database the support tests had left it gives 41 to 48 on both sides, which is leftover state, not this change), queue-tests returns-checks 18/21, pipeline-repairs lost-call 36/38, batch chain_test 12/18. The support suite, run again on new, matches the round-3 base lines: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, no_dead_ends 39/0, lost_calls 4/0, task_contract 31/0, r5 45/0, r5d, r5g, r5i, ticket_true, ticket_tz, test_support_pause, test_guard_sweep_r8. Failing the same as on base: session_door 114/115, r5a 65/66, dispatch_ref 2, r5f 2, and the pause-file lines of lost_calls, r5h, r5t, r5f, task_states. php -l clean, PHP 8.0 only. map_check Go; rules_check.failure_problems empty.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "d05aad818074590b96c394b8174d576b61fb12286d804163e6dcadcd832276d3"
-   },
-   "n": 21314,
-   "at": "2026-12-24T20:14:13Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4687,7 +4673,19 @@
    },
    "n": 21713,
    "at": "2026-12-25T03:23:53Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r1: Pass. Ran words.php with real TRV- numbers and read every line in full: Resolved, Closed, merged, all four Pending kinds and no kind, two tickets, none known, held (one, two, unreadable, full stop); and the FAQ sentence by sentence. Grammar, punctuation and plain words hold; no must-change. Suggestions, not blocking: (1) FAQ, 'Verify now works on any ticket' can be read as 'Verify is now working': 'The Verify now button works on any ticket, turn or not, because it is the site's own check rather than a task.' (2) FAQ, '(the turn passes on once each has ended)': '(the turn passes on once every one of their turns has ended)', since a Pending ticket's turn ends, not the ticket. (3) Three or more named tickets read 'A and B and C': use commas, 'A, B and C'."
+   },
+   "n": 21714,
+   "at": "2026-12-25T03:24:03Z"
   }
  ],
- "last_n": 21713
+ "last_n": 21714
 }
