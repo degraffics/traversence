@@ -1,67 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "A refused handover doesn't reach its builder: release-send records the refusal and its Next on the ticket (e.g. #2415, move 21761, ~04:15 UTC), but nothing wakes the builder session, so it sat idle for about 2 hours past its time allowed until the session manager's check-in found it",
-    "why": "#2397 now states why a release is refused, but the owner still has to notice it. Instant inside (R38): a refusal should reach its owner on the event, not on a check-in.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "On a refusal, release-send also notifies the ticket's builder: the session named in the ticket's latest builder record, through the queue's own notice path, and the record says it was sent; past the time allowed, the PM is notified; a test covers both",
-    "type": "issue",
-    "words": "#2397 now states why a release is refused, but the owner still has to notice it. Instant inside (R38): a refusal should reach its owner on the event, not on a check-in.",
-    "refs": []
-   },
-   "n": 21819,
-   "at": "2026-12-25T06:05:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "release-send refused #2899 at 04:12 UTC (move 21761): with the zip, e2e_chain_test fails 10 new checks (approve, plan, apply and 7 more). It was only read at 06:06 UTC, past the time allowed, because this session was idle; the delay is logged here. The builder agent is resumed for round 3: renew the lapsed file claims (about 06:05) with checkout.py, run donewhen.py tests on the branch with main merged, fix the cause in the app code (the QueueDispatch hook is the likely suspect), rebuild, and push a new sha. A new sha needs Release & QA's build gate and both Tier 4s again.",
-    "role": ""
-   },
-   "n": 21820,
-   "at": "2026-12-25T06:07:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
-    "body": "Round 3 in progress (06:07 UTC). The builder agent is renewing the file claims and reproducing release-send's chain-test failure (move 21761) with donewhen.py on claude/2415-qb-probe (PR #2899). Nothing is sent or merged; the current zip sha fbc4bd23\u20263bf1 stands until a fix is pushed. Needed next: the fix and the new sha, then Release & QA's build gate and both Tier 4s again.",
-    "role": ""
-   },
-   "n": 21821,
-   "at": "2026-12-25T06:07:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "files",
-    "body": "Round 3: claims renewed after they lapsed at 06:05 UTC (checkout.py renew, then claim again, release qb-probe-2415, until 10:07 UTC): QuickBooksPay.php (payCall, add), service-defs.php::quickbooks, Operations.php::KEYS, QueueDispatch.php::record, Scheduler.php, Dispatcher.php, QbProbe.php, scripts/qb_probe_tick.php.",
-    "role": ""
-   },
-   "n": 21822,
-   "at": "2026-12-25T06:08:01Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2426,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: the release misses a rule that applies to it.\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/2426-map.json, rule R14: The admin\n- handoffs/2426-map.json, rule D0109-manifests: No admin page outside the manifests\n\nIf only the map changed: the builder pushes it to PR #2907. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2907. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2907's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2426-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-queue-turn-2426.zip\n\nRelease: support-queue-turn-2426.zip, PR #2907\nReason code: rules (exit 1)\nrelease-send 27e94f13c132 c93ce99428",
-    "role": "release-send"
-   },
-   "n": 21823,
-   "at": "2026-12-25T06:08:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
@@ -5061,7 +5000,18 @@
    },
    "n": 22259,
    "at": "2026-12-25T12:05:50Z"
+  },
+  {
+   "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-staff-1280.png design/mockups/2487/shots/list-staff-390.png design/mockups/2487/shots/ticket-t5-review-1280.png design/mockups/2487/shots/ticket-t5-review-390.png",
+    "note": "The corrected list and ticket page, drawn from the open audit (move 22203): 43 states at 1280 and 390 in shots/, and README.md maps every finding and earlier fault. check.mjs passes on every state. Example text (the CEO's recommendation, ticket 7's question, the failures) is marked in the README."
+   },
+   "n": 22260,
+   "at": "2026-12-25T12:08:30Z"
   }
  ],
- "last_n": 22249
+ "last_n": 22260
 }
