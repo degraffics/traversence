@@ -1,42 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editorial Director (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "r2: pass (commit 02946f0d4). Both r1 must-changes are taken: FAQ 0120 says 'Verify now doesn't wait for a turn', and a stored pause reason is never shown once the ticket has the turn (the task reads 'Queued: starting'). The new thread, held-task, Verify and FAQ words read true against plan r2 and live's code; the priority order matches the queue's. FAQ 0080 changes only the one phrase, to the same term. No must-change."
-   },
-   "n": 21721,
-   "at": "2026-12-25T03:27:11Z"
-  },
-  {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r2: pass (02946f0d4). Both r1 must-changes are met: (1) the order now reads 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest' in the FAQ, which matches live's sort, and the thread line no longer restates it; (2) a stored pause reason is never shown once the ticket has the turn: 'Queued: starting' (next-task shots, turn_reason). The changed shots read at 1280 and 390: the held line's ending is its own sentence, the next ticket's line is shorter and leads with the turn when folded, the FAQ answers first in short paragraphs, FAQ 0080 changes one phrase only. Nothing new is wrong. Not blocking: '. \u00b7' before Time on the held line is a doubled stop; a TRV- number still breaks at its hyphen at 390, left as the README says."
-   },
-   "n": 21722,
-   "at": "2026-12-25T03:27:15Z"
-  },
-  {
-   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r2: Pass (02946f0d4). Ran words.php with real TRV- numbers and live's pause reason and read each changed line in full: the next ticket's line after Resolved, Closed, merged, each Pending kind, two, three and none known; the held task for one, two, three, unreadable and no turn; '#12' as its TRV- number; Verify's two messages (as written in the README); FAQ 0120 sentence by sentence, and 0080's changed phrase. My r1 suggestions are taken ('Verify now doesn't wait for a turn', 'A, B and C'). No must-change. Suggestion, not blocking: FAQ 0080, 'a task says so with the reason, and says whose turn it is' repeats 'says': 'a task says so, with the reason and whose turn it is'."
-   },
-   "n": 21723,
-   "at": "2026-12-25T03:27:20Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2426,
    "design": {
@@ -4833,7 +4797,18 @@
    },
    "n": 22141,
    "at": "2026-12-25T09:27:07Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2464,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2920 signin-code-email-2464.zip (sha256 0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4): signin-code-email-2464.zip is in main (d97bfd911, PR #2920), run https://github.com/degraffics/traversence/actions/runs/51762259397.",
+    "role": "release-send"
+   },
+   "n": 22142,
+   "at": "2026-12-25T09:27:22Z"
   }
  ],
- "last_n": 22141
+ "last_n": 22142
 }
