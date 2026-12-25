@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2456,
-   "stage": "confirmation",
-   "n": 22276,
-   "at": "2026-12-25T12:20:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2508,
    "record": {
     "kind": "decision",
@@ -4666,7 +4659,21 @@
    },
    "n": 22675,
    "at": "2026-12-25T19:08:59Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go (CTO's side; the CFO's own Tier 4 is separate). Tier 4 (CTO, separate session) on R1 r2's rebuilt cart-hold-r1-2372-2.zip (PR #2959, commit 88f59588), sha256 f89635b5\u20267597, which I hashed from the branch. I compared it with eef31571 (my No-go, 22664): only CartHold.php, QuickBooksPay.php and release.json differ, and php -l is clean. 22664 is closed: on a partial capture, the kept lines' invoice carries their own allotted tax as charged (invoiceFor's taxCents sets TxnTaxDetail.TotalTax, as creditMemo does), and the capture is min(hold, kept subtotal + their own tax), the figure the buyer pressed. An invoice total that reads otherwise is an order event, never a different capture. The CFO's 'by hand' point is closed: a failed void of the replaced invoice is stored (invoice_void) and voided again by the sweep until QuickBooks takes it. Also: holdAnswer reads a 2xx with an unknown status on a capture or void as 503 (read back, kept), never a refusal, and place()'s first authorization runs under the hold's own GET_LOCK, so a cancel can't void its Request-Id before it exists. Still R3's before ON (22613): the invoice re-void and the hold void both retry on 21603's backoff, not on every sweep. Everything else in 22660 stands. The builder reports test_cart_hold 92/92.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "f89635b58798bfdec77dcfcb75d66b37dc420a81bb5f9b0decb09ad1757f7597"
+   },
+   "n": 22676,
+   "at": "2026-12-25T19:09:08Z"
   }
  ],
- "last_n": 22675
+ "last_n": 22676
 }
