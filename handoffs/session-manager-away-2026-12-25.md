@@ -26,7 +26,7 @@ effective, and capable site with session support!"
 - Jason's rulings on #2372: 21597 (no transaction waits on a person) and 21611 (registration can't be processed if declined).
 
 ## How to read a ticket record's full text (learned 2026-12-25)
-live-read.yml with read=rows, table=control_ticket_sessions and to_log=true. order_id=<Work ticket id> lists that
+live-read.yml with read=rows, table=control_ticket_sessions and to_log=true. order_id=task_id=<Work ticket id> (e.g. task_id=2372; a bare number is read as a record id) lists that
 ticket's record ids, and order_id=<record id> prints one record in full. Match your own run by its id before reading
 or deleting its log (move 21864).
 
