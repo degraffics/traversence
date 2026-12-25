@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-   "id": 2448,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO), PR #2911 at 2090302b606b6c775ca846de451bf42142cacbd8: Go, no must-fix. Covers the changes since 9f7db0f5 (my Go 21920) on top of the earlier full reviews.\nBoth should-fixes of 21920 are in: ask_spent reads moves_history, so a head is asked about once, past the queue file's trim, and not again if cmd_land already asked; the records say 'a new commit on the branch'. Release & QA's (a) of 21921 is in: once the zip's retry is spent, a refusal for any reason promises no later try, which is true, because the head it leaves is this workflow's own and waits. Tests now tie own_head() to the real subjects of put_outputs and land's rebuild. No change to land.py, the merge pin, the gates or the doors in this diff.\nNit, no change needed: if a builder's new commit is refused after the retry was spent, the record says 'This was its one retry', though that run wasn't the retry; its Next is still right.\nTests rerun in a scratch copy: test_land 40, release_send_test 48 pass. Real GitHub lag and a live run are untested. A plain review record: the Tier 4 gate on this head is still to be recorded.",
-    "role": "cto"
-   },
-   "n": 21930,
-   "at": "2026-12-25T07:27:46Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4577,7 +4566,21 @@
    },
    "n": 22329,
    "at": "2026-12-25T13:39:07Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2481,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; security) on releases/handover/support-founder-account-2481.zip (PR #2934, claude/2481-founder-account at 82ebfb46), sha256 17ffacf9\u2026d9d, which I hashed from the branch. I diffed it against the live mirror df8ec59 (the base is present). Only app/lib/SupportRun.php changes, and php -l is clean. It carries out my should-fix from 22122.\nonFounderLogin() is now founderRefusal() === ''. A login is refused if it is the test Founder (by either flag) or any test login, if it fails Access::isFounder(), or if its staff id and user id are not a pair in founderAccounts(). founderAccounts() is read from staff_accounts, never from the session: active rows with a user, at the Founder level on the stored row (Workspaces::levelOf), not a test login, with users.is_test = 0. A failed read gives none, so the check fails closed, and more than one such row opens one system ticket by code. The applier refuses an own-answer ruling from any other login, with the reason on the thread, and founderRuling checks the same door again where the answer is written. Accepted as stated: the stated assumption that an active, non-test Founder-level row is Jason's own, watched by that system ticket, and the test gaps Release & QA lists as non-blocking. Release & QA's build Go is 22327.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d"
+   },
+   "n": 22330,
+   "at": "2026-12-25T13:39:51Z"
   }
  ],
- "last_n": 22329
+ "last_n": 22330
 }
