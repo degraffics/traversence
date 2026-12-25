@@ -182,6 +182,8 @@ The test's output is private. To read it, a session with the mirror runs this on
 python3 tools/page-audit/donewhen.py tests --zip {zip} --mirror "<mirror folder>" --test {test}
 ```
 
+When a test listed has a longer limit (`LONGER` in donewhen.py, #2423), the sentence ends: `its time limit included:`
+
 **chain test**
 
 ```

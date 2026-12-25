@@ -20,6 +20,7 @@ import json, os, re, shlex, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from donewhen import LONGER  # noqa: E402
 import next_step  # noqa: E402
 from next_step import BUILDER, BY_CODE, TIME, WAITS, time_line  # noqa: E402
 
@@ -117,7 +118,7 @@ COMMANDS = {
     'lists': ["To write them, a session with the mirror runs these on PR #{pr}'s branch, with main merged in:",
               'python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"',
               'php tools/page-audit/service-defs.php --write "<that folder>/app"'],
-    'test': [_TEST_PRIVATE + ' and runs each test the way the release check does, its 120-second limit included:', _RERUN],
+    'test': [_TEST_PRIVATE + ' and runs each test the way the release check does, its {limit} included:', _RERUN],
     'chain': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each failing check that is new:', _RERUN],
     'chain, gone': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each check that newly fails, is missing or is skipped:', _RERUN],
     'chain, stopped': [_TEST_PRIVATE + ' and runs the test the way the release check does, with and without the zip:', _RERUN],
@@ -475,7 +476,7 @@ class _Record:
             rs = self.groups[code][:4]
             tests = list(dict.fromkeys(shlex.quote(r['test']) if r.get('test') else '"<test file>"' for r in rs))
             paths = list(dict.fromkeys(self.mirror_path(r.get('path', '')) for r in rs))
-            v = dict(self.rel, tests=' --test '.join(tests), mirror_paths=' '.join('"%s"' % p for p in paths),
+            v = dict(self.rel, limit='time limit' if any(r.get('test') in LONGER for r in rs) else '120-second limit', tests=' --test '.join(tests), mirror_paths=' '.join('"%s"' % p for p in paths),
                      map=shlex.quote(rs[0]['map']) if rs[0].get('map') else '"<map file>"',
                      flags=''.join(' %s %s' % (f, shlex.quote(x)) for f, x in self.rel.get('flags') or []))
             out += [''] + [_fill(x, v) for x in COMMANDS[kind]]

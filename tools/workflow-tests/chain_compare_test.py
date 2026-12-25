@@ -4,7 +4,7 @@ send.py keeps of it as reasons, and what a session's re-run prints. The chain te
 
     python3 tools/workflow-tests/chain_compare_test.py
 """
-import contextlib, io, json, os, re, shutil, sys, tempfile, unittest, zipfile
+import contextlib, io, json, os, re, shutil, subprocess, sys, tempfile, unittest, zipfile
 from unittest import mock
 
 DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -150,6 +150,31 @@ class Read(unittest.TestCase):
         self.assertEqual(donewhen.chain_read(3, out)['end'], out.strip())
         for rc in (0, 1, 2, 255):
             self.assertEqual(donewhen.chain_read(rc, out)['end'], 'stops before its first check (exit %d)' % rc)
+
+
+class Limit(unittest.TestCase):
+    def test_only_the_listed_test_gets_longer_and_the_message_names_the_limit_it_had(self):
+        self.assertEqual(donewhen.LONGER, {'tools/batch-tests/chain_repeat_test.py': 300})
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t, True)
+        names = ['tools/batch-tests/chain_repeat_test.py', 'tools/x-tests/chain_repeat_test.py']
+        for n in names:
+            os.makedirs(os.path.dirname(os.path.join(t, n)))
+            open(os.path.join(t, n), 'w').close()
+        had = []
+
+        def slow(cmd, timeout=None, **k):
+            had.append(timeout)
+            raise subprocess.TimeoutExpired(cmd, timeout)
+        with mock.patch.object(donewhen.subprocess, 'run', slow):
+            got = donewhen.run_tests([{'test': n, 'what': ''} for n in names], t, '', docs=t)
+        self.assertEqual(had, [300, 120])
+        self.assertEqual([r['why'] for r in got], ['timed out after 300 s', 'timed out after 120 s'])
+
+    def test_the_ticket_record_names_no_120_seconds_for_it(self):
+        rel = dict(stem='x-2423', pr=1, ticket=2423, key='k', rc=1, me='session_x', flags=[])
+        for tests, says in ((['tools/x-tests/a.py'], '120-second limit'), (['tools/x-tests/a.py', 'tools/batch-tests/chain_repeat_test.py'], 'time limit')):
+            self.assertIn(', its %s included:' % says, str(rr.render([dict(code='named-test', test=n) for n in tests], rel)))
 
 
 class Words(unittest.TestCase):

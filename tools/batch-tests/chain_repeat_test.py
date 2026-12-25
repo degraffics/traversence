@@ -4,7 +4,7 @@
     python3 tools/batch-tests/chain_repeat_test.py [<live copy>/app]     (else $TV_APP, else $TV_MIRROR/sync-app)
 
 The runs go one after another: they share the test database (lv_main, tools/test-db.json), and the site's own locks are the whole server's, so runs side by
-side would change each other's results. About 25 s each; donewhen.py stops a named test at 120 s.
+side would change each other's results. 27 to 64 s each on GitHub's runners; donewhen.py gives this test 300 s (LONGER).
 Each run also carries a probe in the broken zip: it asks an outside address, git's settings and the fixed copy of GitHub, so each guard is seen to hold.
 """
 import json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, zipfile
@@ -107,7 +107,7 @@ def main():
             ok = ok and good
             print(('PASS  ' if good else 'FAIL  ') + what + ('' if good else ': ' + str(got)[:600]))
         # no database (a closed port), and PHP's own log kept off stderr: the code is there by the chain test's doing
-        p = subprocess.run(['php', '-d', 'log_errors=1', '-d', 'error_log=' + os.path.join(t, 'php.log'), TEST, os.path.join(t, '0', 'app')], capture_output=True, text=True, env=dict(donewhen.test_env(env, os.path.join(t, '0', 'app')), DB_PORT='9'))
+        p = subprocess.run(['php', '-d', 'log_errors=1', '-d', 'error_log=' + os.path.join(t, 'php.log'), TEST, os.path.join(t, '0', 'app')], capture_output=True, text=True, env=dict(donewhen.test_env(env, os.path.join(t, '0', 'app')), DB_HOST='127.0.0.1', DB_PORT='9'))
         check('with no database it says it cannot run, and the release check reads it so', p.returncode == 3 and p.stdout.startswith('cannot run: ') and bool(donewhen.cannot_run(p.stdout + p.stderr)),
               (p.returncode, p.stdout[-200:], p.stderr[-200:]))
         check('each run reaches its last line', all(r['whole'] for r in runs), [r['end'] for r in runs])
