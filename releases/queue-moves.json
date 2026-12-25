@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
-    "kind": "result",
-    "body": "Intuit sandbox check (Planning): ran NO. Why: (a) no Intuit credentials in this container: 0 env vars matching QB_/INTUIT (QuickBooksPay reads QB_ENV, QB_SANDBOX_CLIENT_ID/SECRET or QB_CLIENT_ID/SECRET; the OAuth access/refresh tokens and realmId live sealed in qb_connection row 2 on the server DB, not here); no .env files on disk. (b) Network: sandbox.api.intuit.com and oauth.platform.intuit.com refused by the session proxy (CONNECT 403, host not allowed); developer.intuit.com also unresolvable, so docs came from web-search snippets, not full pages. Items 1-5: not run (no keys, host blocked). Code: QuickBooksPay::charge() posts charges with capture:true (no holds today); payCall() sends Request-Id per call; payments host sandbox.api.intuit.com vs api.intuit.com by env(); testHere()/staging force sandbox; guardReal() blocks test orders in production. Docs (search snippets): capture = POST charges/{id}/capture reusing the auth's charges.id; 'each charges request must have one and only one capture' (no second capture; partial-then-more not supported) - developer.intuit.com/app/developer/qbpayments/docs/workflows/process-a-payment . Release notes: capture limited to max 150% of authorized amount, error when captured amount exceeds the allowed difference - developer.intuit.com/app/developer/qbpayments/docs/release-notes/quickbooks-payments-release-notes (date of cap unclear in snippet). Void and refund both go via POST charges/{id}/refunds; Intuit picks void or refund by timing; PMT-4012 = amount too big or too late - .../docs/workflows/refund-charges and .../docs/develop/troubleshooting/error-codes. Item 6 (lifetime, docs only): uncaptured auth 'typically expires after 30 days', issuer may release sooner - .../docs/workflows/identify-charge-transactions. Item 7 (void fee, docs only): void before batch close (3:00 PM PT daily) avoids the fee; after, a fee may apply per plan - quickbooks.intuit.com/learn-support/en-us/help-article/incorrect-transactions/understand-fees-refunds-void-transactions/L3B12Cs0Z_US_en_US . Request-Id idempotency on retry: not documented in what search returned; needs sandbox. Conclusion: docs indicate one capture per auth, amount less than authorized allowed (up to 150% cap), remainder not re-capturable; whether the uncaptured remainder is released immediately is unverified. To run: allow sandbox.api.intuit.com, oauth.platform.intuit.com, developer.intuit.com and provide sandbox keys + a sandbox connection token via request_credential, never .env.",
-    "role": ""
-   },
-   "n": 21622,
-   "at": "2026-12-25T01:43:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
     "kind": "question",
     "body": "The Intuit sandbox check (move 21622) couldn't run from the Cart/Shop session: no credentials here (the OAuth tokens and realm are encrypted on the server, qb_connection row 2) and the proxy blocks the Intuit hosts. The docs (search snippets) point to one capture per authorization, possibly less than the authorized amount. Proposed: (a) run it on staging, where testHere() forces sandbox and the connection exists, as a small probe the site's code runs and records on #2372 (recommended); or (b) allow the Intuit hosts here and save sandbox keys, though the realm token is still on the server. Put to the session manager and Jason.",
     "role": ""
@@ -4602,7 +4591,20 @@
    },
    "n": 22021,
    "at": "2026-12-25T08:10:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go for 2a on plan r4 (claude/2456-founder-wait-r2). ADR gate Go with conditions (22011); CTO review Go with conditions (22004); the CTO's rulings on the open points (22020). 2b has its own ticket (22013, due 2026-12-31). Done-when (22018): founder_remind-test passes, plus the FAQ words. PM decision: the draft of FounderMail::supportReminder that 0184 \u00a73 needs before Design may be written now, on the builder's branch only. It is never sent and claims nothing. Build redoes it on release 1's live copy after release 1's handover.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22022,
+   "at": "2026-12-25T08:11:17Z"
   }
  ],
- "last_n": 22021
+ "last_n": 22022
 }
