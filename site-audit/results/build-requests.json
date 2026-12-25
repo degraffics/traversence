@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:32:52.939Z",
+ "at": "2026-12-25T06:35:29.180Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -14230,8 +14230,8 @@
    "ticket": "work",
    "stage": "planning",
    "tier": 1,
-   "build_brief": "",
-   "done_when": "The cause is traced and recorded; the same zip gives the same chain-test result on repeated runs, and a test runs one zip three times and compares",
+   "build_brief": "handoffs/2423-plan.md on claude/chain-test-deterministic",
+   "done_when": "chain_repeat_test passes (one broken zip run three times names the same checks and asks nothing outside; the cause is recorded in handoffs/2423-plan.md); chain_compare_test passes (a chain test that stops early is refused, #2405, and one that can't run is said as not run, never as a new failure)",
    "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "returned": "",
    "help": [],
@@ -14241,10 +14241,18 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [],
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2423 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
-   "shown_stage": "Planning",
+   "shown_stage": "Planning · design",
    "status": "In progress",
    "late": false
   },
@@ -15445,11 +15453,11 @@
   "totals": {
    "agent": 14757,
    "escalation": 144,
-   "substitution": 1165,
+   "substitution": 1166,
    "person": 3979,
    "governance": 125
   },
-  "agent_share": 0.919,
+  "agent_share": 0.918,
   "days": [
    {
     "day": "2026-12-12",
@@ -15559,7 +15567,7 @@
     "day": "2026-12-25",
     "agent": 79,
     "escalation": 0,
-    "substitution": 121,
+    "substitution": 122,
     "person": 68,
     "governance": 0
    }
@@ -15665,7 +15673,7 @@
     "role": "Project Manager",
     "agent": 10489,
     "escalation": 121,
-    "substitution": 816,
+    "substitution": 817,
     "person": 1403,
     "governance": 57
    },
@@ -16906,7 +16914,7 @@
     "role": "Project Manager",
     "agent": 32,
     "escalation": 0,
-    "substitution": 77,
+    "substitution": 78,
     "person": 57,
     "governance": 0
    },
@@ -16930,6 +16938,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T06:34:52Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2415,
     "at_utc": "2026-12-25T06:27:44Z",
@@ -17096,13 +17111,6 @@
     "at_utc": "2026-12-25T04:38:24Z",
     "who": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2427,
-    "at_utc": "2026-12-25T04:38:09Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
     "role": "Project Manager"
    }
   ]
