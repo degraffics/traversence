@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 (CTO, separate session) on the handover zip support-live-rederive-2385.zip (PR #2882), sha256 22ecd9a4\u20261178, verified from claude/live-rederive-2385. It is high-risk because it touches app/lib/ReleaseWatch.php (PIPELINE). I diffed it against the mirror at Sync 2026-12-24 20:03 UTC. No-go on one must-fix.\nMUST FIX: ReleaseWatch::onLive calls SupportQueue::onReleaseLive before the once-per-release block, so up to LIVE_BUDGET (30 s) of ticket re-reads runs ahead of syncScheduler, probe, askSync and put(): the 3-way sync ask (R10) and its record. The budget is checked only between tickets, so one ticket's derive, Verify dispatch or onTask re-run can run past it. If the publish request dies there (it runs inside Releases' publish, under set_time_limit(300) and the web server's own timeout), the release is Live with no sync asked and no ReleaseWatch state. The code comment says it never delays the sync ask; the code order says it does (R8: words kept true). Fix: the Live event asks for the sync and records it (put) on every path (probe refused, GitHub refused, asked) before onReleaseLive runs; for example, run it after put() or in a shutdown function. The byte check's later re-read already covers 'the old classes are loaded in this request'.\nChecked and fine: the clock's working() and windowPriority(). A time limit measures waiting, never working, as ruled in 21247; each hold has its own limit (LOST_CALL_MIN, VERIFY_WAIT_MIN, the pause), and the clock's own raises no longer shorten the window. verifyOnEntry's GET_LOCK is released in finally. supersededVerifyTasks withdraws only No-go verify tasks, through applyActions with Undo, respects a person's Undo, and skips Tier V and paused tickets. rerunMachineStops is once per task and release (evidence key), only for refusedForGood, only on engine releases, with a guarded UPDATE. onReleaseLive is live-only, skips paused tickets, is capped at 500 tickets, and catches per ticket. support_tick.php only prints the held list. onLive's caller (Releases publish) holds no transaction. No money, nations or privacy paths; no migration, data_reason or drops.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "22ecd9a43afa98ba9b1e7ad21f5568ffbba7b96f7a23769b662a3958b1e01178"
-   },
-   "n": 21310,
-   "at": "2026-12-24T20:09:13Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4698,7 +4684,15 @@
    },
    "n": 21709,
    "at": "2026-12-25T03:17:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "take": true,
+   "note": "Builder session: the tier follows the ticket's real condition, by code; Planning starts",
+   "n": 21710,
+   "at": "2026-12-25T03:22:21Z"
   }
  ],
- "last_n": 21709
+ "last_n": 21710
 }
