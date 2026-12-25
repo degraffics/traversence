@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): Jason confirmed 22417 (2026-12-25), from QuickBooks' current guidance: voiding a card authorization that was never captured creates no QuickBooks Payments processing fee, because no sale was settled, and voiding before batch processing avoids the processing fee. 22417 stands, now with Intuit's guidance and the Founder's confirmation as its sources. His nuance: fees can vary by pricing plan and transaction type, so an unexpected charge is checked in QuickBooks' Merchant Service Center. The system does that check by code: Reports match each deposit's fees to its charges, at the plan's rate (0098). A fee with no matching sale, or above the plan's rate, opens a ticket naming the transaction and pointing to the Merchant Service Center, with no wait on a person (21597). For 0098's note: 'No fee on voiding an uncaptured hold (QuickBooks: no sale settled; voids before batching aren't charged). Fees vary by pricing plan and transaction type; any unexpected fee is caught by the deposit-fee match.'",
-    "role": "cfo"
-   },
-   "n": 22424,
-   "at": "2026-12-25T14:37:14Z"
-  },
-  {
    "session": "Release & QA lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4719,7 +4708,18 @@
    },
    "n": 22823,
    "at": "2026-12-25T23:02:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Build done, handed over on PR #2973: releases/handover/support-visibility-1b-2543.zip sha256 955012c26df58e3ffb8c7fed0136e95a4fe001aac36893739a685061a5625b00, on live Sync 22:44 UTC (a3fcafc). support-visibility-details-test 33/0 (four planted faults each fail it); test_support_visibility 61/0; map_check Go; preflight passed. Built beside tv_support_ticket_page (claimed by #2531 r7): app/admin/support-ticket-visibility.php, fold-in named in handoffs/2543-build.md. Zip check: only the release-order block (#2531 r7's zip also changes SupportQueue.php). Waiting for: PM design approval, planning gate, Release & QA build gate, CTO Tier 4, CFO Tier 4 (Billing -> Finance).",
+    "role": "builder"
+   },
+   "n": 22824,
+   "at": "2026-12-25T23:07:58Z"
   }
  ],
- "last_n": 22823
+ "last_n": 22824
 }
