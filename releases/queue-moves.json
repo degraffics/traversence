@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
-   "record": {
-    "kind": "result",
-    "body": "Planning round 2 on claude/donewhen-whole ab53bad (handoffs/donewhen-whole-plan.md 'Round 2'; map handoffs/donewhen-whole-map.json: map_check Go and rules_check Go on the draft zip). ADR 21232 and CTO 21234 Changes taken: K applyVerify counts every item sent (missing ones Unread, never resolved on part); L verifyWhy calls heldOver: one PM question on the thread and one system ticket per over-read Done-when, so verifyOnEntry and release_live never wait silently; over-read check after verifyOpen (#2385 verifyRunning); Undo line preview; Undo bytes 65,535-512; session door refuses over 2,000 until takeDoneWhen (D, its own release after #2380); repo PR merges after the site release is live; limits-match test; FAQ 0060 and 0050 planned; 'Suggest a change to decisions/0184 \u00a73' for the CTO's Tier IV ruling. Done-when now names expected counts: done_when_whole.php 31/0, test_donewhen_whole.py 10/0, regression lines identical (b1 35/0, b2 30/1, vbcp 17/0, next_step 26/0, session_door 96/2, no_dead_ends 7/7). Round 2 reviews running.",
-    "role": "builder"
-   },
-   "n": 21237,
-   "at": "2026-12-24T19:32:21Z"
-  },
-  {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "new": {
     "gauge": "area:records",
@@ -4706,7 +4695,18 @@
    },
    "n": 21636,
    "at": "2026-12-25T01:56:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): Planning sign-off on the Intuit sandbox probe for #2372 (CTO 21629, ADR 21628), approved for test mode only. Moved here from #2372 move 21631, which was made while #2415 wasn't open; same text. Money checks: guardSandbox(), after guardStaging and guardActor; the mock test proves it refuses in production and never calls api.intuit.com; Intuit's sandbox test card token only; nothing reaches production books. Steps: authorize $10; capture $6, then $4; a third capture, expected refused; a fresh authorize voided at once; the same Request-Id resent, plus a GET (21603). One run, then a done flag; results in 0098 and on #2372. Additions: (a) a saved-card hold, cardOnFile capture:false, captured once and a second one voided (20896); (b) two authorizations on the same test card in one order, one captured and one voided (21614). Items 6 and 7 come from Intuit's docs, with URLs. I confirm item 7 (the void fee) from Intuit's published fee schedule when it's recorded (21614 point 6).",
+    "role": "cfo"
+   },
+   "n": 21637,
+   "at": "2026-12-25T01:56:26Z"
   }
  ],
- "last_n": 21636
+ "last_n": 21637
 }
