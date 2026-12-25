@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's ruling (22354) replaces my 'Needs me' rulings: 22274 point 4 and 22284. The list has no Needs me, Mine or Late view. Its row is All open and 0184's statuses in order, with Resolved set apart as done. Inside each status, tickets run by priority, then tier. Every list opens on All open, grouped by status. 'Late by N days' stays as words on the ticket.",
-    "role": "Project Manager"
-   },
-   "n": 22358,
-   "at": "2026-12-25T14:01:25Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -4734,7 +4723,18 @@
    },
    "n": 22757,
    "at": "2026-12-25T20:30:35Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/SupportQueue.php\n- app/lib/SupportRun.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-visibility-2525.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2964. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-visibility-2525.zip, PR #2964\nReason code: stale-base (exit 1)\nrelease-send b5120cc61f61 8f09bd7347",
+    "role": "release-send"
+   },
+   "n": 22758,
+   "at": "2026-12-25T20:32:04Z"
   }
  ],
- "last_n": 22757
+ "last_n": 22758
 }
