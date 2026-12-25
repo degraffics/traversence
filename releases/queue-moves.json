@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "The probe's result is record 43369 (QbProbe, 13:31:31 UTC, for ask 43365; read via live-read run 51793274160): 24 as expected, 9 measured, all on Intuit's sandbox. (1) authorize $10 with capture:false: HTTP 201, AUTHORIZED. (2) PARTIAL CAPTURE WORKS: capturing $6 of the $10 hold gave HTTP 200, CAPTURED. Capturing the other $4 was refused (HTTP 400 PMT-4000 captureNotAllowed): one capture per charge, and the remainder can't be captured later. Whether the $4 is released at once isn't shown (5b reads the charge as CAPTURED). (3) a further capture is refused (400 PMT-4000). (4) void via txn-requests/{rid}/void: HTTP 201, VOIDED; read back CANCELLED. (5) the same Request-Id resent returns the same charge (MT2801623436), with no second hold. (a) a saved card (createFromToken, ACTIVE): its hold is captured once in full, and a second hold is voided. (b) two holds on one card in one order, one captured and one voided. (c) three holds open at once, all voided. (6) lifetime and (7) void fee are from the docs, not observed. The test card Intuit held is \u2022\u20221111. Meaning for #2372: one full-amount authorization, captured once in full or for the rest, is supported, so 21614's per-item fallback can be dropped. The CFO and CTO to confirm on the record.",
-    "role": ""
-   },
-   "n": 22319,
-   "at": "2026-12-25T13:37:14Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4706,7 +4695,18 @@
    },
    "n": 22718,
    "at": "2026-12-25T19:59:17Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Not sent, 2 reasons. The first: the release changes a page and names no integration map.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. The release changes a page and names no integration map (no-map)\nNext, the builder: add handoffs/2525-map.json to PR #2964's branch and name it as \"map\" in release.json.\n\n2. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nFile: app/lib/SupportQueue.php, line 1740\nThe log line may stay.\n\nWhen all are done: the builder merges main into PR #2964's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nRelease: support-visibility-2525.zip, PR #2964\nrelease-send cf1dffec36a8 1c3d9cc55d",
+    "role": "release-send"
+   },
+   "n": 22719,
+   "at": "2026-12-25T20:03:27Z"
   }
  ],
- "last_n": 22718
+ "last_n": 22719
 }
