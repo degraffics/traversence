@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build review 2 by the CTO, of the difference from 5bccc0be3 to claude/refusal-reasons-2397 at f8dff6545c4a39fe307e6263a379eebf0e29b20c. Go: D1 and D2 of move 21596 are corrected, and I found no new defect that stops it.\n\nD1. My two zips again (one damaged entry, one marked encrypted), with a stand-in for send.py's exit 1: cmd_send now leaves its marker, and land's record ends with the key. The suite's own case lands twice and gets one record. I also made each of 12 look-ups fail in turn (facts_of, verify, holds, live, holders, _claims_at, claimed_by, clashes, replaced_names, rule_titles, ticket_done_when, tool_ticket), with one reason and with five: each time one record, key whole on its last line, under 3,000 characters, and none of the error's words in the log or record.\nD2. 12 files held by one claim: the record lists 4 \"and 8 more like these\", the log says 12 places. The 400 random mixes still hold: longest record 2,999 characters, key whole.\ntest_env. Its two uses are run_tests and chain_compare, both in donewhen.py; every caller of run_tests gets the change. A session's set holds only a prompt setting and two GitHub address rewrites, which an offline test doesn't need. Dropping them together is right: half a set made every git command fail. No GitHub workflow in this repo sets them.\nbare() keeps codes and the tool's name only, both from fixed lists. The words, the plan's rows and the rerun command's messages match what the code does.\n\nTwo small limits, no change asked. When the 8 named files have more than one form (say claim and sent), the files counted and not named all go with the last form; the total is right. When the look-up of facts fails as a whole, the record has the codes and no count.\n\nConditions: M6 and N2 are now met, so M1 to M7, S1 to S7, N1 to N3 and R1 to R5 are all met. S8 stands for the merge: no release-send run in progress.\nRun at this head: refusal_reasons_test 61 OK in 38 s; the 16 related suites of move 21596 all exit 0. It merges with main at bf2f3806b with no conflict. Not run by me: the real chain test against a database, and the workflow on GitHub.\nThis Go is for this head's code. A later change to tools or .github needs a new Build record.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21621,
-   "at": "2026-12-25T01:37:11Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "record": {
@@ -4604,7 +4591,18 @@
    },
    "n": 22020,
    "at": "2026-12-25T08:10:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Plan r4 pushed: https://github.com/degraffics/traversence/blob/claude/2456-founder-wait-r2/handoffs/2456-plan.md . It places the CTO's rulings of move 22020. The map's one No-go is supportReminder, which 0184 \u00a73 wants drafted before Design. Needed from the Project Manager: whether that draft may be written before release 1's handover, then 2a's Planning Go. No code written.",
+    "role": ""
+   },
+   "n": 22021,
+   "at": "2026-12-25T08:10:59Z"
   }
  ],
- "last_n": 22020
+ "last_n": 22021
 }
