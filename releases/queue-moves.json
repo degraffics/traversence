@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Build review, zip 16aaa805\u2026: No-go for this zip; Go once the three small changes below are in a new zip and its diff is re-checked by the CTO role. MUST FIX (1): SupportQueue::timeOnly (1520-1523) compares the FIRST set tier's old value with the last new one, so a ticket lowered and then raised by a person since it entered Escalated is not held. Reproduced on V \u2192 IV \u2192 V, V \u2192 II \u2192 IV, V \u2192 IV \u2192 III \u2192 V and V \u2192 II \u2192 III (a task done since, none No-go): it left Escalated for Resolving with the new role, or Jason at V, never asked. That is against 21759 D, and it is the shape of 00004 to 00007 after support moves 327 to 330 if any is raised again. Change: start $low = 5, $to = 0; for each set not undone, $low = min($low, $s[0], $s[1]) and $to = $s[1]; return $to <= $low. A lowering still holds nothing. (2) clockRaises line 1630: an old Escalate at Tier V also wrote '(now tier V)' with no raise (r5a to r5t: one case for escalate and time_exceeded), so it is no jump: use !($to === 5 && $shown === 5) without $byClock (21734 point 1: shown = N, real + 1). (3) clockRaises line 1623: a set tier not undone also sets $ok = true, because both tiers are known again; now a jump before it leaves the ticket unproven for good and logs a false No-go even after the PM's set, the very step that No-go asks for. Add tests for all three. CONFIRMED: 21734 and 21759 A, B and C otherwise carried out; 21765 condition 1 confirmed (a Tier III task on a Tier IV ticket is withdrawn too), amending my 21759 B; the hold counted from the entry into Escalated, not from the newest question, is right and amends 21759 D (a later clock line would end it early); its exit is the new role's answer. The jump rule stands with (2) and (3); no known live thread is blocked by it (plan's live read of tickets 2 to 8). RUN on MariaDB: tier_true 70/0; seven area tests the same with the fixes as without; four processes at once on 25 tickets, one line and two withdrawals each, no error; about 0.4 ms per settled ticket; with the three changes tier_true 70/0 and all my added cases pass. READ only: Undo, implicit commits, the applier's failure path inside the transaction. Not run: a real deadlock; live not read.",
-    "role": "CTO"
-   },
-   "n": 21770,
-   "at": "2026-12-25T04:22:28Z"
-  },
-  {
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4628,7 +4617,14 @@
    },
    "n": 22169,
    "at": "2026-12-25T10:52:51Z"
+  },
+  {
+   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "take": true,
+   "n": 22170,
+   "at": "2026-12-25T10:55:04Z"
   }
  ],
- "last_n": 22169
+ "last_n": 22170
 }
