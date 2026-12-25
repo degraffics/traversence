@@ -27,3 +27,7 @@ Fix 2 (the API's multi-ticket acts), 3 (`toBuildJob`, which is #2523's, so it go
 - **A rule that defaults to private breaks old tests quietly.** Five tests read member tickets as nobody. Give the tests a viewer seam (`SupportQueue::$viewerTest`) from the start.
 - **Parallel releases on shared files need function-level claims and one order.** Settle the shared names and signatures first and send them to every dependent builder. The zip check then enforces the order.
 - **Rebuild the zip after every change, and record its hash.** The privacy guard caught a zip one change behind the tested copy.
+
+## Added after the hand-off
+- **#2523 (15:07 UTC):** `toBuildJob` sends a restricted ticket's subject, request and evidence to the Batch API, and `BatchRun::finish` commits the answer to the public repo (`research/ai-results/site-build-<call>/`). #2523 hands `toBuildJob` to #2525. Once #2523 is live, claim `SupportRun.php::toBuildJob` and put the guard at its top, before `$call` is made: when `visibility !== 'staff'`, `block(... PRIVATE_HOLD ...)`. This is the privacy guard's condition 3.
+- **#2529** adds its `mayWithdrawBrief` call in `applyActions` after 1a is live. Message it when 1a is live and the claim is back.
