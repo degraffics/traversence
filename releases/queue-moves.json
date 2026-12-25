@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "question",
-    "body": "Plan r2 (8d2e63ada, handoffs/2397-refusal-reasons-plan.md, branch claude/refusal-reasons-2397) takes every condition of the CTO (move 21420, M1-M7, S1-S8) and the ADR manager (move 21421, 8 conditions). For the PM: (1) the structured Planning Go or No-go; (2) accept by name that the one-day artifact in move 21408 is left out, because moves 21159 and 21150 rule out exporting mirror contents from this public repo; (3) the ticket's goal, which is empty (R5); (4) whether the design gate applies to ticket-record and run-log words, and which roles (the ADR manager suggests notpage; no ruling settles it). The plan also widens the public list set in moves 21159 and 21164, for the CTO session to confirm at Tier 4, and fixes an existing leak in public()'s headline. No code is written.",
-    "role": "builder"
-   },
-   "n": 21423,
-   "at": "2026-12-24T22:39:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2397,
    "goal": "Every refused release states its reasons on its ticket and run log, so the builder and the system know why and what to fix without a re-run (Jason, 2026-12-24: 'Knowing why something fails is instrumental'); protects the launch path's release machinery.",
@@ -4646,7 +4635,18 @@
    },
    "n": 21822,
    "at": "2026-12-25T06:08:01Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2426,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: the release misses a rule that applies to it.\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/2426-map.json, rule R14: The admin\n- handoffs/2426-map.json, rule D0109-manifests: No admin page outside the manifests\n\nIf only the map changed: the builder pushes it to PR #2907. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2907. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2907's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2426-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-queue-turn-2426.zip\n\nRelease: support-queue-turn-2426.zip, PR #2907\nReason code: rules (exit 1)\nrelease-send 27e94f13c132 c93ce99428",
+    "role": "release-send"
+   },
+   "n": 21823,
+   "at": "2026-12-25T06:08:06Z"
   }
  ],
- "last_n": 21822
+ "last_n": 21823
 }
