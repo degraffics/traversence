@@ -1075,6 +1075,75 @@
    "expires": "2026-12-25T19:57:30Z",
    "release": "cart-hold-r1-2372",
    "callers": {}
+  },
+  {
+   "path": "app/lib/QuickBooksPay.php",
+   "functions": [
+    "captureHold",
+    "holdCharge",
+    "readHold",
+    "voidHold"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
+   "why": "#2372 \u00b7 #2372 R1 money core: holds, capture, void",
+   "since": "2026-12-25T15:57:33Z",
+   "expires": "2026-12-25T19:57:33Z",
+   "release": "cart-hold-r1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QrIssue.php",
+   "functions": [
+    "checkout",
+    "owner",
+    "whose"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
+   "why": "#2372 \u00b7 #2372 R1 money core: holds, capture, void",
+   "since": "2026-12-25T15:57:33Z",
+   "expires": "2026-12-25T19:57:33Z",
+   "release": "cart-hold-r1-2372",
+   "callers": {
+    "owner": [
+     "app/lib/upload-targets.php",
+     "website/api/go-codes.php",
+     "website/api/qr.php",
+     "website/shop/index.php"
+    ],
+    "checkout": [
+     "website/api/go-codes.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Scheduler.php",
+   "functions": [
+    "JOBS"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
+   "why": "#2372 \u00b7 #2372 R1 money core: holds, capture, void",
+   "since": "2026-12-25T15:57:33Z",
+   "expires": "2026-12-25T19:57:33Z",
+   "release": "cart-hold-r1-2372",
+   "callers": {
+    "JOBS": [
+     "app/lib/ControlAlarms.php",
+     "app/lib/ControlMaintenance.php",
+     "app/lib/ControlRegister.php",
+     "app/lib/Dispatcher.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/OutsideServices.php",
+     "app/lib/Preflight.php",
+     "app/lib/SystemStart.php",
+     "app/lib/TaskCall.php",
+     "app/lib/TeamRunner.php",
+     "app/lib/TicketIntake.php",
+     "website/api/health.php"
+    ]
+   }
   }
  ],
  "lapsed": [
