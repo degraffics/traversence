@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA review, Build, round 3 (rebased on #847): Go. Zip releases/handover/support-live-rederive-2385.zip at dfe4f3018, sha256 22ecd9a4 confirmed. Its 5 site files were laid over fresh copies of the mirror f393637 (Sync 20:03 UTC, #847 live), with and without the live pause file, on MariaDB lv_qa. The zip's release.json scope is the same 5 files, ticket 2385. The rebased change set is line for line the one reviewed in round 2 (move 21288; 610269ff4's diff, only the hunk offsets moved). #2380's ensureTaskColumns and addOnly are kept (the same matches in base and new SupportQueue.php). Tests: live_rederive 52/0 on new with and without the pause file; on base it fails (10 FAIL lines, then a fatal error); scenario (a) PASS. The Undo probe on new: back to No-go, 1 withdraw line. Regression, base vs new, with and without the pause file: every FAIL and fatal line is identical. Passes: no_session_verify 29/0, verify_by_code_paths 17/0, next_step 26/0, pause_allow 12 and 13, r5t 59/0, task_states 37/0, no_dead_ends 39/0 (with the pause file too), lost_calls 4/0, task_contract 31/0, r5 45/0, r5d 13/0, r5g 6/0, r5i 16/0, ticket_true 15/0, ticket_tz 8/0, test_support_pause, test_guard_sweep_r8. Failing the same on both sides: session_door 114/115, r5a 65/66 (66/66 with the pause file), dispatch_ref 2, r5f 2 (a fatal error at SupportRun.php:382 with the pause file), lost_calls 3 and r5h 5 with the pause file, r5t's fatal error with it; task_states skips with it. php -l clean, PHP 8.0 only. map_check Go against the new mirror and this zip; rules_check.failure_problems empty.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "22ecd9a43afa98ba9b1e7ad21f5568ffbba7b96f7a23769b662a3958b1e01178"
-   },
-   "n": 21311,
-   "at": "2026-12-24T20:10:31Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4692,7 +4678,18 @@
    "note": "Builder session: the tier follows the ticket's real condition, by code; Planning starts",
    "n": 21710,
    "at": "2026-12-25T03:22:21Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)",
+    "note": "Mockup from the real ticket page with sample data, words only: the finished ticket's line (Resolved, Closed, merged, Pending), the next ticket's line, a held task's ending with the TRV- number, and FAQ 0120. Every state's exact words are in design/2426/README.md; 26 shot checks pass, no sideways scroll at 390. Open for the builder: a stored pause reason goes stale on the ticket that just got the turn; the FAQ folder 180-work-queue has no topic.md on live, so faq.php shows none of its entries."
+   },
+   "n": 21711,
+   "at": "2026-12-25T03:22:52Z"
   }
  ],
- "last_n": 21710
+ "last_n": 21711
 }
