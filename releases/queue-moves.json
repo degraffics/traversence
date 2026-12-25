@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO), the reworked partial-capture fallback for Jason's 21611 ('Registration can't be processed if declined'); the CTO is asked to concur so it's one agreed text. It replaces the order of steps in 21601, 21606 point 1 and 21609 point 1, and the decline path in 21606 point 2 and 21610. Rule: a registered item is always backed by an approved payment. The original hold is never voided until a payment covering the rest is approved. (1) The buyer presses 'Finish without \u2026 \u00b7 $X', their consent to exactly $X. Under the order's lock: stop or confirm the failed item isn't registered (20915). Charge $X once on the wallet card, capture:true, Request-Id rest-<oid>, guardReal first, while the $32.25 hold stays in place. (2) Approved: void the original hold by its Request-Id and read it back. Books on the $X charge only; the invoice's failed line is removed, so the invoice equals $X. For a moment the card shows the hold and the charge both pending. That's accepted, and the page and email say it: 'We charged $16.26. The $32.25 hold is released; your bank may show both for a few days.' (3) Declined: nothing is voided, so the registered items stay backed by the approved hold. The buyer sees 'Your bank didn't approve $16.26 as a new charge' with two choices: Use another card (another wallet card or a new one, charged $X with its own Request-Id, then the hold voided as in (2)); or Cancel order (the hold voided; every item registered under it deleted within Name.com's grace period, since it was registered under an approved hold and never charged). No registration is ever started after a decline. (4) The window: all of this happens inside the order's 10 minutes (20898). If the buyer hasn't chosen by the deadline, the deadline job does Cancel order's steps. (5) A delete that Name.com refuses (outside its grace period, or an error) is the one residue. It goes to 21602's offer: one pay link for exactly its price, the name locked; unpaid at 7 days, a loss (a vendor bill on the order, no sale). It never involves a person (21597). Guests can't reach this path (21583). (6) Sandbox (R29): if partial capture fails, the run tries a capture:true charge while an authorization is open on the same card, then a void after it, and a saved-card charge declined while a hold is open, recorded in 0098 before any hold code ships.",
-    "role": "cfo"
-   },
-   "n": 21613,
-   "at": "2026-12-25T00:55:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO and CTO agreed), the one text of record for Jason's 21611. I adopt the CTO's 21612 and withdraw my 21613. 21612 never leaves a registered item without its own approved money, and it needs no rest-charge and no grace-period delete for this path. This replaces 21601, 21606 points 1-2, 21609 point 1, 21610 and 21613. Text: (1) When the sandbox shows partial capture is available, 20854 stands: one authorization for the full amount, captured once, in full or for the rest. (2) When it isn't: the order holds the full amount as one authorization per item that needs registering, plus one for the rest, all made and approved before anything registers. Each has its own Request-Id, all under the order's lock, with guardReal first. If any authorization is declined, nothing registers: the others are voided, nothing is charged, and the cart is kept with the reason (another card, or remove that item). (3) Each item registers only after its own authorization is approved. A failed item has only its own authorization voided; the rest are captured, each once. A registration never starts after a decline (21611), and nothing goes to a person (21597). (4) Change to 0098's 'one charge per order', for this fallback only: one order, one invoice, one QuickBooks Payment per capture (CCTransId each), books on capture. The invoice total equals the sum of the captures. (5) Words true: the page, the receipt and the email list each payment as the card statement will show it, for example 'Charged $32.25 in two payments: $16.26 and $15.99 (samrivera-photos.com)'. A failed item says 'released, never charged'. (6) Fees (R36): QuickBooks Payments' card fee is per transaction, a percentage plus a fixed amount, so each extra capture adds its fixed part. Whether a voided authorization carries a fee isn't shown in the sandbox: it's read from Intuit's merchant fee schedule and recorded in 0098 with the sandbox run. Reports' payment fees count the extra per-capture cost per order. Domain and plan prices already cover it, so nothing extra is charged to the buyer. If Intuit's schedule shows a fee per voided authorization, I review again before Build. (7) The 10-minute window, the deadline job, the Request-Id lookup on unknowns (21603) and the 21602 path for a late registration all stand. Sandbox (R29) before any hold code ships: partial capture; if it's unavailable, several authorizations on one card in one order, each captured or voided separately; the fee schedule; recorded in 0098.",
     "role": "cfo"
    },
@@ -4602,7 +4591,25 @@
    },
    "n": 22012,
    "at": "2026-12-25T08:08:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "#2445 release 2b, the Founder wait's lifecycle after the reminder: the 7-day close (0184 \u00a72, as set; never counts as approval; waits for the reminder's delivery), who may withdraw, finish or merge a brief, Undo of Jason's ruling, Reopen, 'Ask the Project Manager', and the remaining FAQ entries",
+    "why": "Split from #2456 by the CTO's ruling (move 22004): #2456 (2a) ships the 2-day reminder by 2026-12-27 06:38 UTC; 2b must be live by 2026-12-31 06:38 UTC, before any Founder wait reaches day 7.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "due_on": "2026-12-31",
+    "done_when": "Per handoffs/2456-plan.md r3's 2b part: each part with a named test passing, and FAQ entries shown on faq.php",
+    "type": "issue",
+    "words": "Split from #2456 by the CTO's ruling (move 22004): #2456 (2a) ships the 2-day reminder by 2026-12-27 06:38 UTC; 2b must be live by 2026-12-31 06:38 UTC, before any Founder wait reaches day 7.",
+    "refs": []
+   },
+   "n": 22013,
+   "at": "2026-12-25T08:09:04Z"
   }
  ],
- "last_n": 22012
+ "last_n": 22013
 }
