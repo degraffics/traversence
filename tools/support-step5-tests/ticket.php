@@ -3,7 +3,8 @@
 //   MYSQL_TEST_DSN=… php ticket.php <site root>/app <out dir>
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $out = rtrim($argv[2] ?? '', '/');
-if (!is_file($app . '/admin/support-ticket-console.php') || $out === '') { fwrite(STDERR, "usage: php ticket.php <site root>/app <out dir>\n"); exit(2); }
+if ($out === '' || is_dir($out . '/api')) $out = sys_get_temp_dir() . '/ticket-php-' . getmypid();   // #2525: run with the app alone (or app and website), as the staging look runs a named test, its pages go to a temp folder
+if (!is_file($app . '/admin/support-ticket-console.php')) { fwrite(STDERR, "usage: php ticket.php <site root>/app <out dir>\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); @mkdir($out, 0777, true);
@@ -48,7 +49,9 @@ $grab = function (string $html, string $id) { return preg_match('/<details[^>]*i
 $tk = $grab($h, 'st-tasks'); $th = $grab($h, 'st-thread'); $rq = $grab($h, 'st-req');
 $ok('fix 1: five task rows, each a one-line row (check, name, status chip, a ▾ button) with its detail row folded', substr_count($tk, 'class="trow"') === 5 && substr_count($tk, 'class="tdet" hidden') === 5 && substr_count($tk, 'data-st="tg" aria-expanded="false"') === 5);
 $ok('fix 1: the agent and the time and the evidence are inside the ▾ detail ("Evidence" with the proof or "None yet")', substr_count($tk, '<b>Agent</b>') === 5 && substr_count($tk, '<b>Evidence</b>') === 5 && strpos($tk, 'None yet.') !== false && strpos($tk, 'seen') !== false);
-$ok('fix 2: every time in tasks and thread is <time data-tv-time data-tv-short> with an ISO moment, and no fixed "UTC" text anywhere in either', substr_count($tk, 'data-tv-short') >= 10 && substr_count($th, 'data-tv-short') === count($S::thread($pdo, $id)) && stripos(strip_tags($tk . $th), 'UTC') === false && !preg_match('/<time[^>]*data-tv-time(?![^>]*data-tv-short)[^>]*>[^<]*(?:g:i|:\d\d)/', $tk . $th));
+// #2525: the site's pause note (app/data/support-paused.json, typed by a person, e.g. "2026-12-23 ~15:40 UTC: …") shows on a held task; it is words, not a rendered time
+$pauseWhy = (string) (json_decode((string) @file_get_contents($app . '/data/support-paused.json'), true)['why'] ?? ''); $pauseWhy = $pauseWhy !== '' ? htmlspecialchars_decode(htmlspecialchars($pauseWhy, ENT_QUOTES)) : "\0";
+$ok('fix 2: every time in tasks and thread is <time data-tv-time data-tv-short> with an ISO moment, and no fixed "UTC" text anywhere in either', substr_count($tk, 'data-tv-short') >= 10 && substr_count($th, 'data-tv-short') === count($S::thread($pdo, $id)) && stripos(str_replace($pauseWhy, '', strip_tags($tk . $th)), 'UTC') === false && !preg_match('/<time[^>]*data-tv-time(?![^>]*data-tv-short)[^>]*>[^<]*(?:g:i|:\d\d)/', $tk . $th));
 $ok('fix 2: the short form is the server\'s fallback text ("n/j/y g:i A"), e.g. 12/17/26 4:05 PM', preg_match('#<time datetime="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ" data-tv-time data-tv-short>\d{1,2}/\d{1,2}/\d\d \d{1,2}:\d\d [AP]M</time>#', $tk) === 1);
 $ok('fix 3: no editable Subject input inside the Request block; the Subject bar carries the ✎ (Edit the subject) and the one subject input, hidden until it is pressed', stripos(preg_replace('/<summary>.*?<\/summary>/s', '', $rq), '<input') === false && strpos($rq, 'data-st="sjedit"') !== false && substr_count($h, 'id="st-subj"') === 1 && preg_match('/<summary>.*<input id="st-subj" data-f="subject"[^>]* hidden>.*<\/summary>/s', $rq) === 1);
 $ok('fix 4: the thread and tasks Agent header and cells carry the ag class (a minimum width, no wrap)', strpos($th, '<th class="ag">Agent</th>') !== false && substr_count($th, '<td class="ag">') === count($S::thread($pdo, $id)) && strpos($h, 'td.ag{min-width:8.5rem;max-width:28rem;white-space:normal;overflow-wrap:anywhere}') !== false);
