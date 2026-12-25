@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2508,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): correction to today's rate, from the session manager's recount on #2508. run-failures' skipped runs bill nothing, so the window had about 1,040 billed minutes in 4.1 hours, about 6,100 a day, not 1,413 in 4. A month at that pace is about 183,000 minutes, about 181,000 over the Free allowance, roughly $1,450 a month at $0.008 a minute (not about $2,020). That's still about 4.5 times the 30-day figure of about 40,400. The 30-day figure already left out skipped runs. The verdict doesn't change: the switch stays behind #2508's gate (move 22258). Corrects the today-rate behind move 22258 point (1). The 7-day measure under 2,000 minutes stands.",
-    "role": "cfo"
-   },
-   "n": 22263,
-   "at": "2026-12-25T12:10:55Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2456,
    "record": {
@@ -4657,7 +4646,18 @@
    },
    "n": 22662,
    "at": "2026-12-25T19:05:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "files",
+    "body": "Zip r4 on PR #2956 (e6718a0): sha256 ee7bfa3ec3e86d32e47db6de7be2e53ebf0b65e68d306b397e64048b31ea3ec0. Sync 19:01 changed live's SupportRun.php (#2523 live), so it's rebuilt on mirror d88e6c9 with the same one hook line; every other file is the same as r3. allow_pending drops 2523. Test 31/0; door and zipcheck clean. The staging-tables.php claim stays whole-file: the zip check reads OWN as the file's top (#2372 R1's builder told; it rebuilds after mine is live). Waiting: Build and Tier 4 on the new sha.",
+    "role": "Builder"
+   },
+   "n": 22663,
+   "at": "2026-12-25T19:05:51Z"
   }
  ],
- "last_n": 22662
+ "last_n": 22663
 }
