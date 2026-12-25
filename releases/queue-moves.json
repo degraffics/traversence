@@ -4,17 +4,6 @@
    "session": "ADR manager (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
-    "kind": "answer",
-    "body": "already set: the stale-base rule is decisions/0183 \u00a76 and its note 11 (\"a stale base is refused at PRE-STAGE\"), 0184 \u00a73 Package (\"newest live base\"), and package_gate.py's header (\"or can't be shown not to\"); handoffs/support-step3-release-path.md item 4 sets that a shallow mirror that can't show it is refused. The plan repairs that rule's code, so no Suggest a change. The mirror's depth is set by #2383 (moves 21164 M4, 21165 (4); release-send.yml, 300) and is unchanged. Who may change a door check: 0180's note of 2026-11-28 (\"a misconfigured check is fixed on diagnosis\": the lane's Tier 3 manager, never weakening a check of money, security, private data or 0066); CTO Tier 4 follows the precedent of moves 21159 and 21166. Open: nothing needing a new ruling. Conditions are in the adr gate record.",
-    "role": "ADR manager"
-   },
-   "n": 21455,
-   "at": "2026-12-24T22:52:08Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
     "kind": "decision",
     "body": "Gate adr: Go. Go with conditions on plan r1 (handoffs/2398-stale-base-plan.md, 1dbd7744d). C1-C4 are written into the plan before the PM's Planning Go and checked at the Build gate.\n\nEACH BEHAVIOUR\n- Refuse when a later sync changed a carried file, or can't be shown not to have: already set (0183 \u00a76 and note 11; 0184 \u00a73 Package; package_gate.py header; handoffs/support-step3-release-path.md item 4). Kept.\n- Ask git separately whether the copy holds a commit at or before the base: a repair of that rule's code, not a new rule. No Suggest a change.\n- Depth 300 unchanged: already set by #2383 (moves 21164 M4, 21165 (4)).\n- Who may change it: already set. 0180's note of 2026-11-28 lets the lane's Tier 3 manager fix a misconfigured check on diagnosis, never weakening one of money, security, private data or 0066. The CTO's Tier 4 is the precedent of 21159 and 21166, not one of 0180 \u00a74's seven territories. Not Tier 5.\n\nCONDITIONS\nC1. The fix opens a hole the false refusal was hiding. git log --name-only follows renames and lists only the new name. In my made-up mirror (depth 3, reaching past the base) a later sync moved app/lib/A.php to A2.php; a zip carrying A.php is refused today and passes with the planned code. That breaks the set rule. Add --no-renames to the listing and a test case for it, and drop \"the listing itself is unchanged\". (The real mirror's 300 commits hold no rename, so it is rare, not live.)\nC2. The first item under \"Found beside it\" breaks the same rule in the same function: a failed git log reads as complete with no syncs, so the check passes (confirmed on an empty folder and a missing one). Fix it here (non-zero exit means not complete, and stale_base refuses with no syncs listed), or name the ticket that will. It can't stay as a note only (R0; 0184 \u00a75 no dead ends).\nC3. Correct the sources. The quoted \"or can't be shown not to have\" is package_gate.py's header, not R10; R10 only says start from the newest live copy. Cite 0183 \u00a76, 0184 \u00a73 and 0180's note of 2026-11-28.\nC4. Complete the gates. Name the PM's Planning Go and the design record (notpage with its reason: no page or words change), which the plan leaves out. The structured build gate is Release & QA's; the CTO's Build review is extra. Planning, build and Tier 4 come from sessions other than the builder's: a subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ counts as the builder in release_send.py's gates() for Planning and Tier 4. release-send does not gate a PR with no zip, so nothing in code enforces these here. Add the search behind the new test file (0184 \u00a75 NEW-NEEDS-SEARCH) and why test_package_gate.py isn't extended instead (CTO, move 21440, allows either).\n\nNOT BLOCKING. The refusal's own words say \"git fetch --depth=200\"; on a 300-deep copy that asks for less history. #2397 changes the Next line but keeps this text, so nobody owns it: fix it here or ticket it.\n\nCLAIMS CHECKED\nTrue: the defect and both table rows (run on the mirror at depth 300: 1 and 4 later syncs, both refused as too shallow; 1bb47ae 20:47 and e9109d1 18:34 are in the copy); 0 merges, 0 out-of-order times; the header names a test file that doesn't exist; --sha takes only 64 hex characters (queue.py); #2397 plan's base-not-provable and its replay of 21431. \"As in #2397's plan\" holds for its Tier 4 record only; the wider precedent for a head sha in the note is 21224 and 21245.\nChanged since the plan: #2387 has gone through (release #850) after its note was moved to Sync 22:37 (21442). The PM set this ticket's goal (21448).\n\nREAD: CLAUDE.md, 0180, 0183, 0184, the playbook, handoffs/, tools/, .github/, releases/rules.json, #2397's plan, the moves held in queue-moves.json. Searched: stale base, shallow, unshallow, fetch-depth, --depth, sync_log, package_gate, misconfigured check, door check, weaken, no zip, head sha. RUN: test_package_gate.py (15 pass), stale_base on the real mirror and on made-up clones at depths 1, 2, 3, 4 and 9 with today's code and the planned query. NOT RUN: send.py, test_gate_tooling.py, no_dead_ends. Older moves trimmed from the file were not searched.",
     "role": "ADR manager",
@@ -4651,7 +4640,24 @@
    },
    "n": 21854,
    "at": "2026-12-25T06:53:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "new": {
+    "gauge": "area:release",
+    "what": "Seven checks of the end-to-end chain test fail on live's own files every time ([critical now] 1, [flow r3] 6), so the test never passes whole",
+    "why": "Measured for #2423 (handoffs/2423-plan.md): the same 7 in every run, with or without a zip. They don't refuse a zip, since live fails them too. But they hide any new fault in the same checks, and a release that repairs a chain test stopped on live could not be sent: it would still show these 7 and read as not run (ADR manager, #2423). The six [flow r3] checks start from a reading a migration file ",
+    "source": "#2423, queue moves 21841 and 21850",
+    "goal": "",
+    "level": "due",
+    "done_when": "e2e_chain_test passes on the live copy with no failing check",
+    "type": "issue",
+    "words": "Release gates: the chain test should pass whole on live's own files, so a zip is judged on every check",
+    "refs": []
+   },
+   "n": 21855,
+   "at": "2026-12-25T06:53:55Z"
   }
  ],
- "last_n": 21854
+ "last_n": 21855
 }
