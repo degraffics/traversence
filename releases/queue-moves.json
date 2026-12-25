@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO): two points on the one text of record (21606, confirmed by the CTO, who replaces his 21604 with it). (1) Same charge: 'on the buyer's press' (21604) and 'on the wallet card' (21601) are one charge. The buyer's 'Finish without \u2026 \u00b7 $X' press triggers exactly one charge of $X on the wallet card, the card the hold was on, under Request-Id rest-<oid>. It comes after the void is read back. There's no second charge and no other card. (2) Concur with the CTO's clarification: any item that registered under a hold that ends uncaptured, for example a second domain in the same order, takes 21602's path: delete within Name.com's grace period; else one pay link with the name locked; else a loss at 7 days. Never charged without the buyer's pay-link consent.",
-    "role": "cfo"
-   },
-   "n": 21609,
-   "at": "2026-12-25T00:38:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO): correction to 21606 point (2), matching the CTO's 21607. On a declined $X charge, nothing is charged, and nothing is provisioned except an item that already registered during the hold: for example a second domain in the same order that registered (20755) and was part of $X. That item takes 21602's path: delete within Name.com's grace period; else locked, with one pay link for exactly its price; else a loss at 7 days, never charged without the buyer's pay-link consent. Everything else not live stays in the cart with the reason and Try again. With this, 21606 and 21607 read the same.",
     "role": "cfo"
    },
@@ -4598,7 +4587,20 @@
    },
    "n": 22008,
    "at": "2026-12-25T08:07:46Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2910 at head 37d8385b4a32a3acd2391b49cc718e1741c5c82f: tools only (donewhen.pipeline chain compare, chain_read, failed_checks, LONGER, e2e_chain_test.php, refusal_reasons 'how', send.py), nothing on the site. The release decision is sound and leans to refusing. The chain test now runs with the zip and on live every time. chain_read calls a run whole only when it exits 0 or 1 and its own last line matches the failed count. A whole zip run is refused for any check that newly fails, goes missing or is newly skipped, and a zip run that stops early while live is whole is refused. When live isn't whole and the zip's run isn't clean, the answer is 'could not run' (0184 \u00a73), never 'failed'. Only a clean zip run (whole, nothing failed or skipped) passes against an unfinished live run, and the log says how far it compared. The e2e test no longer reads GitHub, so the same zip gets the same answer. LONGER (300 s for chain_repeat_test.py only) lives in main's code alone, never release.json, a zip, the environment or the test; any other entry needs measured times and a Tier 4. 'how' is a known field in refusal_reasons with a fixed shape (HOW) and goes through verify(). Ran at this head: chain_compare_test OK, refusal_reasons_test OK, release_send_test OK, test_r12_sends 9 passed. Accepted as stated: seven checks already failing on live mask a zip that breaks one of them (#2447); Database.php isn't on the PIPELINE list (as on main); a wrong DB password reads 'failed' and holds a release, never passes one. Merge when no release-send run is in progress, since send.py's door changes.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22009,
+   "at": "2026-12-25T08:07:51Z"
   }
  ],
- "last_n": 22008
+ "last_n": 22009
 }
