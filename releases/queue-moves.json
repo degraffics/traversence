@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, handoffs/2445-plan.md r4 (47dfccc68d) and the CTO's rulings (move 21931), against move 21898 and the sources (mirror 241eda1): GO WITH CONDITIONS. Code and records read; live not read, no test run.\nRULING 3 CONFIRMED. Nothing set requires the support queue to take a relayed answer as his approval. The relay in FAQ 030/3050 is GaugeTasks::answerRelayed, for a Work-queue Resolution with a sent brief only. For support tickets the sources point to him on the page: 0184 \u00a77 note (\"he acts on the ticket page like any owner\"), \u00a75 and actions.md:338 (answer by button). It replaces my 1(b).\nALSO CONFIRMED: C5a's limits carry out R20 and actions.md:348, so Tier IV; Undo of his ruling his alone; a ruling that names its brief; the 7-day close (21913); one CEO task on Reopen (0184's no-dead-ends note; actions.md:340). 21898's 2, 3, 6 and 7 are placed (tickets at moves 21901, 21903).\nCONDITIONS, for the build and its tests:\n1. NOT ASKED TWICE. R20's full text: when Jason states a direction, the CEO \"records it and proceeds, never asking him to confirm what he's said\". So if he answered the CEO directly, the CEO's way on must cover it, though the brief is a Tier V item: the CEO records his words as relayed, withdraws the brief citing them, and proceeds in the CEO's own name. C5's \"own name and authority\" must say so, or it reads as barring it. This is the CEO's act only, never code's or another role's, and no line says he approved on the ticket.\n2. A WAY ROUND HIS RULING. On an Escalated ticket any Back-Office staff can take \"the higher tier acted\" (moves(), SupportQueue.php:369-384; api/support.php 'move'; the applier's 'move' too). It writes question \"answered\" (:1224) with no tier check. In (b), or (a) at Tier V, staff add a task, the ticket returns to Escalated (C4), and that press closes his question. Refuse it at Tier V while the question is open, from page and agent, except his own ruling or code's paths. Test it.\n3. A WAY ON FOR STAFF AND THE CEO (R26). \"Ask the Project Manager on the ticket\" has no button: a page task always goes to \"Support agent\" (api/support.php, task_add), and Escalate isn't open from Pending. When the brief is the only open task, no CEO or Project Manager task may be there to carry a withdrawal either. Name the exact step and build it, for example a page task given to the Project Manager.\n4. FAQ (R16). C8 lists 0080 and 0120. Also untrue after this release: 180/0050 (anyone withdraws a task; every line has Undo) and 030/3050 (its title says any brief can be answered in a session: limit it to the Work queue). Check 180/0020 on Run, Reopen and the 7-day close.\n5. REOPEN'S WORDS. 0184 \u00a72 lets a Closed ticket reopen \"only if the same problem is reported again\", and the event's words say that. Reopening because he answered, or still must, is a different reason: the line says the real one, and C9's note adds this case to the suggested change (Tier IV: it carries out \"never auto-approved\").\n6. SAY WHERE HE ANSWERS. The brief already sent on ticket 5 says \"Yes closes the ticket\", and Work-queue briefs invite an email reply. Here a reply moves nothing. The reminder and the waiting box say so, with the full link (R21).\nNothing here needs Jason. A door that takes relayed answers here would be a new suggested change on its own ticket.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21935,
-   "at": "2026-12-25T07:31:45Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
@@ -4578,7 +4565,18 @@
    },
    "n": 22334,
    "at": "2026-12-25T13:42:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), QuickBooks' own answer on partial captures (Jason, 2026-12-25), source Intuit: https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/void-refund-customer-payments-quickbooks-online/L9hA2VNB2_US_en_US. It replaces Gemini's A2, and A3 where they conflict (22332). (I1) The processing fee is on the captured amount only. The uncaptured remainder isn't settled or deposited, so it has no fee. (I2) The customer's bank decides when the remainder's hold drops. Card authorizations generally expire within 1-10 business days, and a pending hold can stay visible longer depending on the issuer. This replaces A3's '7 days'. (I3) A partial capture is final for its authorization; collecting more needs a new authorization. This matches the probe's captureNotAllowed (43369). (I4) The batch cutoff (3:00 PM PT) applies once an amount is captured; after batching only a refund is possible, with fees. Still Gemini's word only: A1, no fee on voiding a never-captured hold (measured from deposits, 22324). Wording, refining 22334 with the CTO's condition kept (promise no more than the source says): every buyer-facing release line reads 'The rest of the hold is released by your bank. It usually leaves your statement within 10 business days, but your bank decides.' Never 'at once', and never a firmer number. This applies to #partial's remainder, #timeout, #cancelled, #regfail, #emailnone, the renewal emails and 21603's lapse. Design check: I3 confirms the amount must be final before capture (22322). Nothing collects more after a capture; a new amount is a new checkout.",
+    "role": "cfo"
+   },
+   "n": 22335,
+   "at": "2026-12-25T13:48:01Z"
   }
  ],
- "last_n": 22334
+ "last_n": 22335
 }
