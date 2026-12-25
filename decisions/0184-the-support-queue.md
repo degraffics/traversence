@@ -260,6 +260,10 @@ text; the 10-ticket proof for Verify (§5) is also dropped (Jason, 2026-12-18): 
    - A reply held back by the check is never overridden by staff; it's edited, then sent.
 4. *Both points left open here were ruled by Jason the same day* (the note below). *[Replaces "Open, not decided": what happens when a ticket is submitted, and whether a returning ticket takes back the queue's turn; text kept in git.]*
 
+**Note, 2026-12-25 ~15:00 UTC (Jason's direction, the ruling, R20; ticketed as move 22459; the text above is kept):** "I also want you to ensure the site is doing more of the work, so monitoring it and stepping in for machinery fixes is expedited and is the only work that can bypass site functions." It goes with item 1 of the note above (zero session moves).
+- *What it means:* a session's only work outside the site's own functions is machinery fixes, and that work is expedited. Monitoring is how a fix is found.
+- *How it's measured* (move 22459): for every support ticket, the moves made by the site's code and agents are counted against those made by sessions, and the share shows on the ticket and the queue's list. A session move on a ticket that isn't machinery work opens a machinery ticket by code, naming the step the site didn't take. The session manager's check-in reads the share.
+
 **Note, 2026-12-25 ~14:55 UTC (Jason's rulings, Tier V; the Project Manager, move 22451; the session manager's tickets, moves 22452 and 22453; the ADR manager; the text above is kept):** what happens when a ticket is submitted, and which tickets run at once.
 1. *Submission: the session manager's seven steps are the rule.* Asked "Do you want my seven steps as the rule for ticket submission?", Jason answered "Yes". The steps, as the session manager proposed them:
    1. **On Send:** the required fields are checked; the request is saved exactly as written; a second press makes no second ticket; the number and link are shown at once; a failed save keeps the draft and offers Try again.
