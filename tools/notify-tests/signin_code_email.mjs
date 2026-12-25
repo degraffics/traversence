@@ -1,7 +1,7 @@
-// #2464: the code email (Mailer::sendCode) fits a phone, its whole button can be pressed, and it looks at 1280 as it did.
+// #2464: the code email (Mailer::sendCode) fits a phone, its whole button can be pressed, and at 1280 it looks as it did but for the button's line height.
 //   node tools/notify-tests/signin_code_email.mjs <app dir>
 // Draws the real sendCode's HTML (Mailer.php beside a stand-in Staging.php that keeps the message: nothing is sent) in Chromium.
-// signin_code_email-before.html is the sign-in email as live's Mailer drew it on 2026-12-25 (sample code), the "unchanged at 1280" side.
+// signin_code_email-before.html is the sign-in email as live's Mailer drew it on 2026-12-25 (sample code), the "as it was" side.
 // Not a mail program: Outlook for Windows is checked only by reading the markup it needs.
 import { createRequire } from 'module';
 import { execFileSync } from 'child_process';
@@ -62,11 +62,15 @@ for (const w of [390, 1280]) {
   const got = await p.evaluate(() => { return [...document.querySelectorAll('a, p')].map((e) => getComputedStyle(e)).filter((c) => c.lineHeight !== 'normal').map((c) => ({ line: parseFloat(c.lineHeight), font: parseFloat(c.fontSize) })); });
   ok('390, text twice as large: the button\'s and the paragraph\'s lines are clear of each other', got.length >= 2 && got.every((x) => x.line >= x.font * 1.2), got); await p.close();
 }
-{
-  const o = await open(before, 1280), p = await open(signin, 1280);
+{   // the one difference at 1280: the old button's height followed the computer's font (42 to 45 px); it is 44 now. So the old email is
+    // compared with that alone put in, and the difference itself is held to 3 px (release-send's machine, move 22130: 42 there, 44 here)
+  const was = 'display:inline-block;font-family'; const link = before.indexOf('<a href'); const at = before.indexOf(was, link);
+  const o = await open(at > 0 ? before.slice(0, at) + 'line-height:1.25;' + before.slice(at) : '', 1280), p = await open(signin, 1280), w = await open(before, 1280);
   const [x, y] = [await seen(o), await seen(p)];
-  ok('1280: every box and every line of text is where it was', x.length > 8 && JSON.stringify(x) === JSON.stringify(y), { before: x, after: y });
-  ok('1280: it looks the same, pixel for pixel', (await o.screenshot({ fullPage: true })).equals(await p.screenshot({ fullPage: true })));
+  ok('1280: but for the button\'s line height, every box and every line of text is where it was', x.length > 8 && JSON.stringify(x) === JSON.stringify(y), { before: x, after: y });
+  ok('1280: but for the button\'s line height, it looks the same, pixel for pixel', (await o.screenshot({ fullPage: true })).equals(await p.screenshot({ fullPage: true })));
+  const tall = (q) => q.evaluate(() => document.querySelector('a').closest('td').getBoundingClientRect().height); const [h0, h1] = [await tall(w), await tall(p)];
+  ok('1280: the button is 44 px high, within 3 px of what it was', h1 === 44 && Math.abs(h1 - h0) <= 3, [h0, h1]); await w.close();
   const card = await p.evaluate(() => document.querySelector('table table').getBoundingClientRect().width);
   ok('1280: the card is 480 wide', card === 480, card);
   await o.close(); await p.close();

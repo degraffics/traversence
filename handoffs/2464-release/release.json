@@ -28,11 +28,11 @@
   "tools/notify-tests/signin_code_email.mjs"
  ],
  "map": "handoffs/2464-map.json",
- "evidence": "Built on the live mirror main ca0d3de (Sync 2026-12-25 07:14 UTC). signin_code_email.mjs draws the real function's HTML in Chromium, nothing sent: 22 of 22; live's file fails 12 of them, and two deliberate breaks of the Outlook frame fail. The ordinary sign-in email at 1280 is the same picture as live's, pixel for pixel. Words, subject, plain text, code, link and sending are unchanged. Simulation of other mail programs: move 22093 (our markup in Chromium, not the programs). Not seen in any real mail program; that check is Jason's next code email after his return, by 2027-01-08 (move 22097). At doubled text on a phone it still scrolls 28 px (live: 122).",
+ "evidence": "Built on the live mirror main 13327c5 (Sync 2026-12-25 09:15 UTC; both files as at ca0d3de). signin_code_email.mjs draws the real function's HTML in Chromium, nothing sent: 23 of 23 with Inter and with Liberation Sans; live's file fails the width, button and Outlook checks, and two deliberate breaks of the Outlook frame fail. At 1280 the ordinary sign-in email is the same as live's but for the button's height: live's follows the reader's font (42 to 44 px in the five fonts measured), this one is always 44, so what is under it can sit 1 to 2 px lower. An earlier version of this record said the same, pixel for pixel; that was true with one font only (move 22131). Words, subject, plain text, code, link and sending are unchanged. Simulation of other mail programs: move 22093 (our markup in Chromium, not the programs). Not seen in any real mail program; that check is Jason's next code email after his return, by 2027-01-08 (move 22097). At doubled text on a phone it still scrolls 28 px (live: 122).",
  "done_when": [
   {
    "test": "tools/notify-tests/signin_code_email.mjs",
-   "what": "The sign-in code email is 390 wide at 390 with a button at least 44 px high, and unchanged at 1280"
+   "what": "The sign-in code email is 390 wide at 390 with a button at least 44 px high, and unchanged at 1280 but for the button's height (44 px, within 3 px of what it was)"
   },
   {
    "page": "/faq.php",
