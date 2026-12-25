@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "CTO, Planning, handoffs/2456-plan.md r1: GO WITH CONDITIONS, as two releases. r2 carries these with move 22001's. All Tier IV. Run on SQLite copies of mirror ca0d3de; MariaDB, locks and the live site were not.\n\n1. SPLIT. 2a: reminder, delivery record, their FAQ; by 2026-12-27 06:38 UTC. 2b: all else. Close, Reopen, R1 and rulings on a Closed ticket go together, live by 2026-12-31 06:38, before any wait reaches day 7. 2a's words give no closing date. The PM makes the tickets; the ADR gate confirms. If 2a is late, 21976's hand reminder.\n\n2. QUESTION 1, amends C6. \"Asked\" = the newest of the question's line, Undo of his ruling, Reopen. Reminder: 2 days after asked, only while Pending; at once if already past. Close: 7 days after the first entry into this Pending since asked, and 5 after a delivered reminder. An added task moves neither. Ticket 5: #503 was asked about 07:50 UTC on 25 Dec, so its reminder is due about then on the 27th; the deadline stays.\n\n3. KEY: ticket, task (0 in case (b)), asked line. No Notify thread: with one unread, a second reminder sends no email (run). Case (b) needs this in L1, L2, L4 and merge.\n\n4. DELIVERED = the newest email route of that message is \"sent\". once() isn't enough: with no address it returned true and recorded it (run). Held: retryEmail. Failed: resend once under a new key, then one CEO task on this ticket (actions.md:349), not daily tries. A hand reminder uses the key as its batch.json id; code reads that. A clock losing the race gets \"reached nobody\" (run): read again before calling it failed.\n\n5. L7: as written, no. 19 of 46 results are session-signed. Check only a result for a brief, by result, cannot or task_done. Signed st-: it must equal the task's live call; an empty call is no match. Session-signed: refused while the brief waits, else taken and named. Other tasks unchanged. A late one gets one line, no alarm.\nCEO or PM authority: the carrying task's row; an st- signature must be that task's own. A session may use a Done one, as move 343.\n\n6. NOT ASKED TWICE. Confirmed: the watchdog asks again (run). New action question_withdraw, only in a CEO task's result: needs a relayed ruling line on this question, later than asked. In one transaction it withdraws the answer task if open and marks the question \"withdrawn\", not \"answered\"; the ticket goes on. Line: \"The CEO took the question back: Jason answered the CEO directly. He recorded no approval here.\" The Founder can undo it. For (a) at any tier, and (b). Any other withdrawal of a Tier V answer task is refused.\n\n7. WAYS ROUND THE RULES, open today; close in 2b:\n- another task's \"question\" action on a brief rewrites it (run);\n- \"move\" time_exceeded on this Pending (run);\n- closed_set or closed_duplicate from Diagnosing (run): merge's limits, before and after he answers;\n- a tier change withdraws his answered, queued brief (run): wrongTierTasks skips it until Done.\n\n8. R1 CONFIRMED, caused by release 1's C4 (run): stuck when the brief is done and when withdrawn. Either, later than Reopen by line id, counts.\n\n9. UNDO. A second ruling before the run starts must copy the first one's kept state, or Undo restores \"Queued\". Release 1 must do this. A replaced ruling can't be undone.\n\n10. RACES. The close re-reads everything in apply() under the row lock; tick's row is stale. His ruling takes the same lock. A lost race writes no error. Reopen's CEO task is added where deriveAll also reaches it, under the lock, so a crash can't strand it.\n\n11. L10 holds. Its task starts with fixed words, never \"Resolve task #\" or \"Answer the escalation\".\n\n12. RELEASE 1: the four asks are right (its r9 has them), plus 9.\n\n13. TESTS: add each point above; run each with its code removed and record the FAIL. Two-process tests on MariaDB. Done-when can't need the reminder on ticket 5: he may answer first (PM).\n\n14. WAY BACK: sound, but it ends the close: tell the PM and date the gap. MAP: add Notify.php, onCannot, fromGit, wrongTierTasks, support_move.py.",
-    "role": "CTO"
-   },
-   "n": 22004,
-   "at": "2026-12-25T08:05:43Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
@@ -4580,7 +4569,22 @@
    },
    "n": 22403,
    "at": "2026-12-25T14:21:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "A support build job the Batch service never answers stalls its ticket for ever. batch_tick looks for 3 hours and then records an incident, never a retry (Scheduler), and nobody re-sends it. Ticket 6's job rel-st581-261225100858 (sent 10:09 UTC) did exactly this. The fix: a timed-out or failed build job is re-sent once by code. If that also fails, a machinery ticket opens by code naming the job and",
+    "why": "Jason, 2026-12-25: option 2 'now': fix the machine instead of a session re-sending. Tickets 6 and 5 are stalled on it; each needless escalation costs an agent run.",
+    "source": "",
+    "goal": "live harm: support tickets stall with no session to push them",
+    "goal_words": "live harm: support tickets stall with no session to push them",
+    "level": "urgent",
+    "done_when": "build-job-retry-test passes"
+   },
+   "n": 22404,
+   "at": "2026-12-25T14:26:25Z"
   }
  ],
- "last_n": 22403
+ "last_n": 22404
 }
