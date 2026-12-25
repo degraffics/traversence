@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), decided for Jason's 21597 on the session manager's item (b), with the CTO's 21585 note changed from 'a ticket on the order' to a system path: a void that fails, or a hold in an unknown state. (1) Code looks up the hold by its Request-Id, then voids it, on a backoff polite to Intuit (R38): 1, 2, 5, 15 and 60 minutes, then hourly, until it has a definite answer. It never sends a new authorization or a capture meanwhile; the pay lock holds it. (2) An unknown state is never captured. Only a definite authorized-and-confirmed order is captured. (3) If Intuit never confirms a void, the uncaptured authorization lapses by itself at the issuer, which moves no money. This last resort replaces 20757 point 2's 'never left to expire' for this case only, per 21597. The order's history records each attempt and the end state, and the buyer's email says 'released; your bank may show it as pending for a few days'. (4) Reports count such holds (number and age) as a health measure for the CTO's checks. It's a measure, not a task.",
-    "role": "cfo"
-   },
-   "n": 21603,
-   "at": "2026-12-25T00:37:29Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4596,7 +4585,18 @@
    },
    "n": 22002,
    "at": "2026-12-25T08:03:10Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "Started: chain_repeat_test through the release check's own code (run_tests, 300 s) on four of GitHub's runners, from the throwaway branch: https://github.com/degraffics/traversence/actions/runs/51752038677. Release & QA's answer on head 37d8385b4a32a3acd2391b49cc718e1741c5c82f is still to come.",
+    "role": "Builder"
+   },
+   "n": 22003,
+   "at": "2026-12-25T08:03:24Z"
   }
  ],
- "last_n": 22002
+ "last_n": 22003
 }
