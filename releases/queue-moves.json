@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2448,
-   "stage": "confirmation",
-   "note": "PM: merged as PR #2911 after every gate was Go. Verifying: Release & QA, apart from the builder. The clause '#2899 merges by itself' can't be met as written, since #2899 merged at 07:11:52 UTC before this fix, after a handoffs-only commit. PM ruling: the replay test (merges with the fix, fails on the old code) covers the logic, but it isn't the live proof. The ticket stays in Verifying until the n",
-   "n": 21942,
-   "at": "2026-12-25T07:36:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
     "what": "The session hook refuses any command naming tools/pm-task/land.py, even 'checkout.py release tools/pm-task/land.py', so a builder can't release a claim on that file by path",
@@ -4566,7 +4558,18 @@
    },
    "n": 22341,
    "at": "2026-12-25T13:53:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2372-cart/switchacct-1280.png design/2372-cart/switchacct-390.png",
+    "note": "Round 29 (PR #2938, d0e70760, in main), from Jason (2026-12-25): 'the customer should also be editable, or switchable, just in case I have built a cart but want to check out with my other account \u2026 switching would need to determine if the product items are able to be purchased by the account being switched to.' Drawn: the Customer row's Change opens #switchacct, which lists the accounts this login may pay for (0055), each with which of this cart's items it can buy. Billing::PLANS kind 'user' vs 'listing': Personal Plus can't go to a business, and its +50 GB storage goes with it. Check out as <account> moves the eligible items into that account's cart (0154's note: adds and moves only), and #switched opens its Billing with an Undo notice. Another login: sign out and sign in, and the cart stays. Suggest a change to 0154's note: a checkout's account can be changed at step 1, moving only the items that account can buy. Next: the design panel reviews #switchacct and #switched, then the ADR manager."
+   },
+   "n": 22342,
+   "at": "2026-12-25T13:53:34Z"
   }
  ],
- "last_n": 22341
+ "last_n": 22342
 }
