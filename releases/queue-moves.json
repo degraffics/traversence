@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build gate for the wording zip (PR 2927, head b67e74a6), against live mirror a453927, the newest. It replaces the no-go in move 22249: the CTO's check of earlier rulings is move 22250, and the handover names ONLY in drops. Same zip.\nRUN NOW, each by its own tool, as send.py itself is not called from a session: zipcheck with --drops ONLY exits 0; the ticket check passes (Building); the package check, map_check, rules_check, the failure-path check, the Done-when form and the named test's presence all pass; no pipeline file, no switch, a name not sent before; both files claimed for this release; the handover's files and json are in order; the branch merges cleanly. release_send.py's gate check, on the ticket's whole history, named only this gate as missing.\nFROM BEFORE, not run again: FounderMail.php is byte for byte the file tested for move 22244 (founder_remind.php 134/0 in both time zones, my own 30 checks 30/0); only words changed, not when a reminder goes or to whom.\nNOT CHECKED: send.py run whole, GitHub's runner, staging, a real send, a mail program, PHP 8.0, MySQL 5.7.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "1ca85e2d6c27f62d98a3db71b57830a229bb279f90da7643aea626d25c2a750f"
-   },
-   "n": 22259,
-   "at": "2026-12-25T12:05:50Z"
-  },
-  {
    "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4650,7 +4636,21 @@
    },
    "n": 22658,
    "at": "2026-12-25T19:05:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 (CFO): No-go, one fix, on cart-hold-r1-2372-2.zip (PR #2959), sha256 eef31571\u202605cd2, which I hashed, diffed against r1 and read (CartHold.php, QuickBooksPay.php). Fixed and passing: 22612 (1), tax worked out on the server through invoiceFor (GO Codes TAX; plans, packs and domains NON), with a different page tax refused 409 old \u2192 new, the invoice voided and nothing held. (2) Each line keeps its own tax (cart_hold_items.tax_cents). (3) A Payment on the invoice at capture (recordCardPayment). (4) RELEASE_ALL for a whole void, RELEASE_WORDS only after a partial capture. 22614: a 402 on capture is read back, voided once if still AUTHORIZED. PMT-6000 is treated as unknown and read back (43648). The fix: price shown = price charged on a partial capture (0098). capture() makes a replacement invoice for the kept lines and then captures that invoice's total ($tax = $inv['tax_cents']), only logging a 'tax_note' when it differs from the lines' own tax. The buyer pressed 'Finish without \u2026 \u00b7 $X', with $X = kept lines + their own tax. If QuickBooks works out a different tax, the capture differs from $X. Your own test shows it: the GO Code's own tax was $0.41, the replacement says $0.43, so $5.38 is captured where $5.36 was shown. Fix, either way, with the capture always equal to the figure the buyer pressed: (a) set the replacement invoice's tax to the kept lines' own tax (TxnTaxDetail.TotalTax, as refundReceipt and creditMemo already do: 'as charged, not worked out again'), so invoice = shown = capture; or (b) work the replacement invoice out before the buyer chooses, and show its total on the button, refusing with old \u2192 new if it changes. (a) is simpler and matches 0098's refund rule. Test: the domain removed captures exactly the button's $X. Condition, not blocking while ON is false: when voidInvoice fails, the 'needs_books \u2026 by hand' event becomes a code retry (21597; failures are tickets owned by code, 21585), with Needs attention only as its record.",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2"
+   },
+   "n": 22659,
+   "at": "2026-12-25T19:05:17Z"
   }
  ],
- "last_n": 22658
+ "last_n": 22659
 }
