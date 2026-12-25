@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r8: pass. One command in place of the copied steps is the simplest form these records have had. 11 and 17 are shorter, the reader has one thing to run, and the command marks the new failing checks, so nobody has to compare two runs. My r6 suggestion (a blank line between the runs) is no longer needed.\n\n\"With main merged in\" adds a line at most in the other states and moves nothing in their first lines. The words for a test that stopped before naming a check give each step an owner and a time, and a way on if it stops without the zip too.\n\nThis pass rests on the command doing what the words say: with and without the zip, and each new failing check marked. If the Build changes that, 17's words must change with it.\n\nSuggestions (not conditions):\n- 17 says three times that the command marks the new checks. The lead-in can end sooner: \"It needs the local test database (MariaDB, tools/test-db.json) and runs the test the way the release check does, with and without the zip:\"\n- The test stopped first (not drawn): \"the command marks the new ones\" has nothing to mark if the test stops again. There, end that line at \"They don't stop this release.\"\n\nWhat I passed before stands; r4's suggestions for 03 and 04 stay suggestions.\n\nLooked at: the r8 changes in words.md and the plan's change 5 (in part); 11 and 17 at 390 and 1280; 01, 03, 05 to 10, 13, 16, 18, 19 and 20 at 390 only. Not checked: the command isn't built, so nothing was run; forms that aren't drawn were read as words only; mockup.html was not opened in a browser."
-   },
-   "n": 21555,
-   "at": "2026-12-24T23:49:48Z"
-  },
-  {
    "session": "Editorial Director (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4635,7 +4623,18 @@
    "note": "withdrawn; the builder's hold released",
    "n": 21954,
    "at": "2026-12-25T07:41:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "#2415 is live and byte-checked (21915), and its run is recorded on #2372 (record 42838): refused for the missing QB_SANDBOX_CLIENT_ID, a setup item for Jason (21949, 21951). Claims: checkout.py release (by release name) and release-live both returned none, so the 7 remaining claims are left to lapse by themselves at about 10:56\u201311:11 UTC; nothing more is being written on these files. The Cart/Shop session is idle until Jason adds the sandbox keys.",
+    "role": ""
+   },
+   "n": 21955,
+   "at": "2026-12-25T07:42:15Z"
   }
  ],
- "last_n": 21954
+ "last_n": 21955
 }
