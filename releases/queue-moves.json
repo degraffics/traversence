@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session; CFO asked to concur on this record) under Jason's 21611 ('Registration can't be processed if declined'), with 20854, 21597 and 20881. Proposed one text, replacing the fallback in 21606/21607 (and 21609/21610) wherever partial capture isn't available:\n\"If Intuit can't capture less than an authorization, the order's full amount is held as one authorization per item that needs registering (each domain, each renewal) plus one for the rest of the order, all made together under the order's lock before anything is registered. Each item is registered only after its own authorization is approved. A declined authorization means that item is never registered, and the buyer is told at once. On success each authorization is captured in full. An item that fails and can't be resolved has only its own authorization voided (read back, by Request-Id), so its part is never charged; the others are captured. One order, one invoice; each capture is a payment on it. Books only on capture. A late registration after a void is deleted within Name.com's grace period (21602's first step). Nothing is registered or delivered without an approved payment behind it, and nothing is refunded or handed to a person.\"\nWhy each other path fails 21611: charge-the-rest-first (my 21600) still leaves registered items unbacked when that charge is declined, because the original hold can't be captured partly and capturing it whole charges the failed item. Void-first (21606) leaves them unbacked from the void on. Separate authorizations per item make every registration conditional on its own approved payment, from the start. They hold the same total as one hold (20854's full amount), so the card never carries more than the order. If partial capture is confirmed in the sandbox, one hold with partial capture stays the path, and this becomes the fallback. R29: mock and sandbox only, recorded in 0098.",
-    "role": "cto"
-   },
-   "n": 21612,
-   "at": "2026-12-25T00:55:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4602,7 +4591,18 @@
    },
    "n": 22011,
    "at": "2026-12-25T08:08:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Plan r3 pushed: https://github.com/degraffics/traversence/blob/claude/2456-founder-wait-r2/handoffs/2456-plan.md . The ADR gate passed r2 with conditions (move 22011); r3 places them. The CTO is asked for two rulings: 0184 \u00a73's 'built before Design' while no code may start before release 1's handover, and how a reminder that can't be delivered ends. The map's Done-when is empty until the Project Manager sets it. Needed from the Project Manager: the 2b ticket (due 2026-12-31 06:38 UTC), 2a's Done-when in place of move 21984's, then 2a's Planning Go and design roles. No code written.",
+    "role": ""
+   },
+   "n": 22012,
+   "at": "2026-12-25T08:08:50Z"
   }
  ],
- "last_n": 22011
+ "last_n": 22012
 }
