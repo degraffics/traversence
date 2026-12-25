@@ -5,18 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched, Brew House's side: items, wallet (Mastercard \u00b7\u00b71881), billing address and 'registered to Brew House' are clear; storage proration $3.84 to Jan 9 adds up (subtotal $45.72). Changes: (1) #switched's Continue to review goes to #bizreview, which still shows the 2-item $21.35 order; draw the 5-item review ($45.72 + tax, both domains held on Mastercard \u00b7\u00b71881, renewals on Brew House's card). (2) #switchacct: samrivera-photos.com 'registered to Brew House' needs one line that the name then belongs to the business and stays with it if the owner leaves or the business changes hands (0166 \u00a76a owner change); say so before the move, or offer to keep it in Sam's cart. (3) Build: Undo on #switched must be refused once Brew House's order is placed (say why), and moved items' price change (Prices are for Brew House's account) should show old\u2192new where it differs."
-   },
-   "n": 22361,
-   "at": "2026-12-25T14:01:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
     "role": "advocate-guest",
     "verdict": "pass",
     "note": "r31 (5b90a304): #switchacct and #switched are member-only. Rendered #gcart, #guest, #guest-err, #gbilling, #greview and #gdone at 390 with the mockup index removed: no Change, Switch, Acting as, Brew House or Sam text appears. The guest's Customer line keeps Edit, which goes to #guest. Still open from r9 and r25: guest decline, network-error and no-answer states; the guest receipt email with per-code links."
@@ -4738,7 +4726,18 @@
    },
    "n": 22760,
    "at": "2026-12-25T20:33:44Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/SupportQueue.php\n- app/lib/SupportRun.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-visibility-2525.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2964. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-visibility-2525.zip, PR #2964\nReason code: stale-base (exit 1)\nrelease-send 2aea5065cac6 8f09bd7347",
+    "role": "release-send"
+   },
+   "n": 22761,
+   "at": "2026-12-25T20:36:07Z"
   }
  ],
- "last_n": 22760
+ "last_n": 22761
 }
