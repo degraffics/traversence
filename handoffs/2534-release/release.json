@@ -1,0 +1,54 @@
+{
+ "ticket": 2534,
+ "title": "How much of the work the site does: site and session moves counted per support ticket, and a session's move on non-machinery work opens a machinery ticket by code",
+ "why": "Jason, 2026-12-25 ~15:00 UTC: 'I also want you to ensure the site is doing more of the work, so monitoring it and stepping in for machinery fixes is expedited and is the only work that can bypass site functions' (0184 §8's note, move 22459). On 2026-12-25 to 12:25 UTC, 711 of 713 queue records came from sessions (move 22277); without a count, success can't be seen.",
+ "scope": [
+  "app/lib/SiteShare.php",
+  "app/lib/SupportRun.php",
+  "app/lib/GaugeTasks.php",
+  "website/api/site-share.php",
+  "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md",
+  "app/lib/staging-tables.php"
+ ],
+ "map": "handoffs/2534-map.json",
+ "changes": [
+  {
+   "what": "Each support ticket's moves counted: its thread lines and the queue moves on its Work ticket, the site's (system, task runs, workflows, release jobs, PM runs, staff) against sessions' (Rescues::bySession, the one rule); words 'Site 9 of 11 moves (81%) · 2 by sessions'",
+   "where": "SiteShare::forTickets, words, html"
+  },
+  {
+   "what": "A session's move on a ticket that isn't machinery work opens ONE System ticket per kind of step the site didn't take (SupportIntake::receive('system', id site-share-<source>-<step>), the CTO's Tier 4, move 22538); every move it was taken on, with its ticket, n and who, is a line on that ticket's thread; each move once; refused moves and new tickets never",
+   "where": "SiteShare::afterMoves, stepKind, called after the loop in SupportRun::fromGit and GaugeTasks::fromGit (guarded by is_file)"
+  },
+  {
+   "what": "Machinery work (the CTO's Tier IV ruling, move 22539): channel System, or an area from the intake map's system source given by the site (at the start, or by an author that isn't a session: its code, a PM run or task call, staff); a session's own area change, or the area it named opening the ticket, never exempts it",
+   "where": "SiteShare::isMachinery, machineryAreas"
+  },
+  {
+   "what": "GET /api/site-share.php for Back-Office staff: ?hours=N the queue's share and the tickets with session moves; ?ids= per ticket. The session manager's check-in reads ?hours=1",
+   "where": "website/api/site-share.php, SiteShare::summary"
+  },
+  {
+   "what": "FAQ: what 'Site 12 of 14 moves' will mean (coming: the words show with r2)",
+   "where": "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md"
+  },
+  {
+   "what": "site_share_flags registered for staging: OWN (live's own, keyed by the moves each site applied from git, as control_gauge_task_git)",
+   "where": "StagingTables::OWN (site check R14)"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/test_site_share.php"
+ ],
+ "high_risk": "data (0180 territory 2): writes site_share_flags rows and opens System tickets by code after each batch of applied moves; no existing row is changed or deleted",
+ "evidence": "Built on the live mirror main d88e6c9 (Sync 19:01 UTC: SupportRun.php taken from it with this release's one hook line added again; GaugeTasks.php, staging-tables.php, Rescues.php, SupportIntake.php and the intake map unchanged since a0c5019). r4 rebuilds r3 on that sync; r3 adds site_share_flags to StagingTables::OWN (release-send's R14 refusal) and the CTO's should-fix (high_risk, data_reason). r2, after the CTO's Tier 4 No-go (22538: one machinery ticket per step, not per ticket; the PM as the site records it) and Release & QA's No-go (22540: no silent catch, a session-opened ticket's area doesn't exempt it, the GaugeTasks hook run for real, the FAQ says coming, is_file guards). test_site_share.php 31/0 on MariaDB, PHP 8.3, against the real SupportQueue, SupportIntake, SupportRun, GaugeTasks and SiteShare. Planted faults caught: the GaugeTasks hook neutered (4b), a session-opened ticket exempt (3c4), isMachinery always false (3a-3c, 5b). The session rule is Rescues::bySession, applied in PHP to the grouped authors (no SQL copy). No outside service. Not run: PHP 8.0, MySQL 5.7, the live site. The display on the list and the ticket page is the next release, after 2a (#2526) and 3a (#2527) are live (their builders asked for it then; design notpage, move 22533).",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/test_site_share.php",
+   "what": "Moves counted site against sessions per ticket by Rescues::bySession; a session move on non-machinery work opens one machinery ticket per step kind, naming the step and each ticket on its thread, once per move; machinery tickets, PM runs' and staff's areas, task runs and refused moves open nothing; a session's own area or session-opened area never exempts; a queue move through GaugeTasks::fromGit flags; the summary and the endpoint's guard; afterMoves never stops fromGit"
+  }
+ ],
+ "more": "The display: one call in support-console.php's tv_support_status_row and the list's own line, and in support-ticket-console.php's tv_support_top_line facts, once #2526 and #2527 are live (#2534 r2).",
+ "way_back": "Withdraw the release: SupportRun.php (one line) and GaugeTasks.php (two lines) return to live's copies, SiteShare.php, site-share.php and the FAQ entry go (the hooks check is_file first, so either order is safe); site_share_flags can stay (nothing reads it then). Machinery tickets it opened stay as tickets.",
+ "data_reason": "Live code, not a migration, writes these rows each time a batch of support or queue moves is applied from git (SupportRun::fromGit, GaugeTasks::fromGit), not only at this release. (1) site_share_flags: one row per session move on a ticket that isn't machinery work (source, n, ticket, who, step), INSERT IGNORE, so a move is flagged once. (2) support_tickets and support_thread through SupportIntake::receive('system', …): at most one open System ticket per kind of step the site didn't take (site-share-<source>-<step>), and one thread line on it per flagged move; a fault in the count opens one System ticket per kind of fault (site-share-fault-…). No existing row is updated or deleted, the tickets it counts get no line, and no money, mail or task run follows from it. Ways back: withdraw the release (the hooks check is_file, so either order is safe); its System tickets are closed by staff like any other, and site_share_flags can stay or be dropped (nothing else reads it)."
+}
