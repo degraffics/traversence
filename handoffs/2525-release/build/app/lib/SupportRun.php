@@ -350,6 +350,8 @@ final class SupportRun
         if (!$t) return [null, 'no such task #' . $taskId];
         if ($call === '' || (string) $t['call_id'] !== $call) return [null, 'task #' . $taskId . ' is not on call ' . ($call !== '' ? $call : '(none)')];
         if (!in_array((string) $t['status'], ['Queued', 'Running'], true)) return [null, 'task #' . $taskId . ' is ' . $t['status']];
+        $tk = SupportQueue::ticket($pdo, (int) $t['ticket_id']);   // #2525 (22519 (5)): a restricted ticket's packet never leaves the site
+        if (!$tk || (string) ($tk['visibility'] ?? 'restricted') !== 'staff') return [null, 'task #' . $taskId . '\'s ticket is private: ' . self::PRIVATE_HOLD];
         $pk = self::packet($pdo, $t);
         if (!$pk['ok']) return [null, 'its packet lacks ' . implode('; ', $pk['missing'])];
         return [self::packetJson($pk, self::PACKET_FETCH_MAX), ''];
@@ -589,10 +591,12 @@ final class SupportRun
     private static function alarm(PDO $pdo, array $t, array $ticket, string $why): string
     {
         $what = 'Task #' . (int) $t['id'] . ' on ' . $ticket['ticket_no'] . ' stopped and its question to the ' . self::HAND_OFF[0] . ' could not be asked: ' . mb_substr(self::one($why), 0, 200);
+        $line = $what;   // the thread keeps the words; what leaves the ticket follows the logName rule (22519 (7))
+        $what = SupportQueue::outWords($ticket, $what, 'task #' . (int) $t['id'] . ' stopped and its question could not be asked');
         try {
             if (is_file(__DIR__ . '/ControlAlarms.php')) { require_once __DIR__ . '/ControlAlarms.php'; ControlAlarms::raise($pdo, 'support:task:' . (int) $t['id'], 'support queue', 'high', 'process', 'A support task is stuck', $what, 'Open the ticket and decide the task: run it again, change it or replace it', $ticket['ticket_no'], [], true, true, 'support-queue'); self::ticketEvent($pdo, $t, $what); }
             $pdo->prepare("UPDATE support_tasks SET status = 'No-go', next_step = ? WHERE id = ?")->execute([mb_substr('Alarm raised ' . gmdate('Y-m-d H:i') . ': ' . $what, 0, 400), (int) $t['id']]);
-            SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'Alarm raised: ' . $what . '. The question is asked again in ' . self::WAIT_HOURS . ' hours.', '', '', '');
+            SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'Alarm raised: ' . $line . '. The question is asked again in ' . self::WAIT_HOURS . ' hours.', '', '', '');
         } catch (Throwable $x) { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, $what, 'the session manager reads the Control log; ' . $x->getMessage()); }
         return 'alarm raised';
     }
@@ -1094,6 +1098,7 @@ final class SupportRun
     {
         if (($t['merged_into'] ?? null) !== null) return 'It is merged into another ticket: verify that one';
         if ((string) ($t['status'] ?? '') === 'Closed') return 'A Closed ticket is not verified: it is reopened first';
+        if ((string) ($t['visibility'] ?? 'restricted') !== 'staff') return self::PRIVATE_VERIFY;   // #2525 (22519 (4)): its Done-when would go to a public Actions run
         [$dw] = self::doneWhenOf($pdo, $t);
         if (!self::verifyItems($dw)) return 'It has no Done-when to verify: set it first (Details, Done-when ✎)';
         $o = self::verifyOpen($pdo, (int) $t['id']);
@@ -1634,6 +1639,8 @@ final class SupportRun
     /** The ticket fields a set_field action may set, each with a cite. */
     public const SET_FIELDS = ['done_when', 'tier', 'visibility'];
     /** #2525: why a restricted ticket's task isn't sent to the task job (its run is in a public repository). */
+    /** Verify now on a restricted ticket (22519 (4)): held, greyed with this reason, until a private runner exists (the CTO's ruling, 22510). */
+    public const PRIVATE_VERIFY = 'A private ticket is not verified by code yet: its Done-when would go to a public run. Someone working on it, not its builder, checks each item and records it Go or No-go with its evidence: ask the Project Manager';
     public const PRIVATE_HOLD = 'not sent: a private ticket\'s task runs only where its words stay private';
 
     /**
@@ -1661,6 +1668,7 @@ final class SupportRun
             if (($w = self::visibilityWhy()) !== '') throw new RuntimeException($w);
         }
         $pdo->prepare('UPDATE support_tickets SET visibility = ?, visibility_also = ? WHERE id = ?')->execute([$to[0], $to[1], (int) $tk['id']]);
+        if ($from[0] !== $to[0]) SupportQueue::publishPrivate($pdo);   // 22519 (6): the public list of private tickets follows
         $word = fn (array $x) => SupportQueue::seeLine(['visibility' => $x[0], 'visibility_also' => $x[1]]);
         return ['Who can see it: "' . $word($from) . '" to "' . $word($to) . '"', ['type' => 'set_field', 'field' => 'visibility', 'old' => $from[0] . ($from[1] !== '' ? '+' . $from[1] : ''), 'new' => $to[0] . ($to[1] !== '' ? '+' . $to[1] : '')]];
     }
@@ -2296,6 +2304,7 @@ final class SupportRun
                 if ((int) $q->fetchColumn() > 0) return;
                 SupportQueue::line($pdo, $ticket, 'action', 'the system', mb_substr('Alert: ' . $key . ' was not applied: ' . $what . '. Next: the Project Manager reads it and records the result again with support_move.py result.', 0, 1000));
                 $tk = SupportQueue::ticket($pdo, $ticket);
+                $what = SupportQueue::outWords($tk, $what, 'the move was refused');   // 22519 (7): the thread above keeps the words; the alarm and its ticket get the number
                 if (is_file(__DIR__ . '/ControlAlarms.php')) { require_once __DIR__ . '/ControlAlarms.php'; ControlAlarms::raise($pdo, 'support:move:' . $key, 'support queue', 'high', 'process', 'A support move was not applied', mb_substr($key . ': ' . $what, 0, 400), 'Open the ticket and record the result again', (string) ($tk['ticket_no'] ?? ''), [], true, true, 'support-queue'); require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-move-' . substr(md5($key), 0, 12), 'A support move was not applied', $key . ' on ' . ($tk['ticket_no'] ?? '#' . $ticket) . ': ' . mb_substr($what, 0, 200) . '. Next: the Project Manager reads the ticket and records the result again with support_move.py result.'), $pdo); }
                 return;
             }
@@ -2318,6 +2327,7 @@ final class SupportRun
         $r = SupportIntake::receive('session', $p, $pdo, mb_substr(trim((string) ($m['role'] ?? '')) !== '' ? trim((string) $m['role']) . ' (' . $who . ')' : $who, 0, 80));
         $line = ($r['created'] ? 'support ticket ' . $r['ticket_no'] . ' (#' . $r['id'] . ') opened' : 'already support ticket ' . $r['ticket_no'] . ' (#' . $r['id'] . ')') . ' for key ' . $p['key']
             . ($r['flags'] ? '; needs mapping: ' . implode(', ', $r['flags']) : '');
+        if ($r['created']) { $nt = SupportQueue::ticket($pdo, (int) $r['id']); if ($nt && (string) ($nt['visibility'] ?? 'restricted') !== 'staff') SupportQueue::publishPrivate($pdo); }   // #2525 (22519 (6)): its key joins the private list before the session's next record
         if ($r['created'] && trim((string) ($m['role'] ?? '')) !== '') SupportIntake::record($pdo, (int) $r['id'], ['kind' => 'start', 'role' => (string) $m['role'], 'session' => $who, 'note' => 'Opened this ticket through the session door: ' . mb_substr((string) ($m['subject'] ?? ''), 0, 300), 'links' => (array) ($m['links'] ?? [])]);
         return $line;
     }

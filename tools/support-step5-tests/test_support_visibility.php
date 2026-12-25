@@ -57,7 +57,7 @@ try {
     $pdo->exec("INSERT INTO support_tickets (ticket_no, at, channel, category, area, subject, request, sender_uid, status, status_at, due_at) VALUES ('TRV-OLD-00003', NOW(), 'Agent', 'Request', 'dashboard/support', 'Old agent', 'x', 77, 'Incoming', NOW(), NOW()), ('TRV-OLD-00004', NOW(), 'Audit', 'Account', 'dashboard/support', 'Old member account', 'x', 0, 'Incoming', NOW(), NOW())");
     $S::reset(); $S::ensure($pdo); $S::reset(); $S::ensure($pdo);   // safe twice
     $v = $pdo->query("SELECT ticket_no, visibility FROM support_tickets WHERE ticket_no LIKE 'TRV-OLD-%' ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
-    $ok('(a) the migration adds the setting, safe twice; a member\'s old ticket stays restricted, the others open to staff', $S::visibilityReady($pdo) && $v === ['TRV-OLD-00001' => 'restricted', 'TRV-OLD-00002' => 'staff', 'TRV-OLD-00003' => 'staff', 'TRV-OLD-00004' => 'staff'], $v);
+    $ok('(a) the migration adds the setting, safe twice; a member\'s old ticket and an old Account ticket stay restricted (22519 (8)), the others open to staff', $S::visibilityReady($pdo) && $v === ['TRV-OLD-00001' => 'restricted', 'TRV-OLD-00002' => 'staff', 'TRV-OLD-00003' => 'staff', 'TRV-OLD-00004' => 'restricted'], $v);
     $pdo->exec("INSERT INTO support_tickets (ticket_no, at, channel, category, area, subject, request, status, status_at, due_at) VALUES ('TRV-RAW-00001', NOW(), 'Staff', 'Request', 'dashboard/support', 'Raw', 'x', 'Incoming', NOW(), NOW())");
     $ok('(a) a row written without the setting fails closed (restricted)', (string) $pdo->query("SELECT visibility FROM support_tickets WHERE ticket_no = 'TRV-RAW-00001'")->fetchColumn() === 'restricted');
     $pdo->exec("DELETE FROM support_tickets WHERE ticket_no LIKE 'TRV-%-0000_'");
@@ -163,6 +163,36 @@ try {
     $pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null; @unlink($pf);   // the copy's pause would hold every task
     try { $said = $R::onTask($pdo, $tid); } finally { if ($kept !== null) file_put_contents($pf, $kept); }
     $ok('a restricted ticket\'s task is not sent to the task job; its thread says why', $sent === [] && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $A AND body LIKE " . $pdo->quote('%' . $R::PRIVATE_HOLD . '%'))->fetchColumn() >= 1, [$said, $sent]);
+
+    // ---- the privacy guard's conditions (22519) ------------------------------------------------------------------------------------------------
+    // (2) a merge carries restricted into the kept ticket, and the kept ticket's thread doesn't quote the merged one's subject
+    $as('pm'); $Q = $open(['channel' => 'Staff', 'category' => 'Request', 'subject' => 'Open keeper', 'request' => 'x']);
+    $R2 = $open(['channel' => 'Customer', 'category' => 'Request', 'subject' => 'SECRET-SUBJ-R2 same thing', 'request' => 'SECRET-REQ-R2']);
+    $S::merge($pdo, $R2, $Q, 'Sample PM', '', 'the same request');
+    $ok('(22519 2) merging a private ticket into an open one makes the kept one private, with its line and Undo', $vis($Q) === 'restricted' && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $Q AND undo_data LIKE '%visibility%'")->fetchColumn() === 1);
+    $ok('(22519 2) the kept ticket\'s merge line has the number, never the merged one\'s subject', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $Q AND body LIKE '%SECRET%'")->fetchColumn() === 0);
+    $O = $open(['channel' => 'Staff', 'category' => 'Request', 'subject' => 'Open other', 'request' => 'x']);
+    $AB = $open(['channel' => 'Staff', 'category' => 'Billing', 'subject' => 'Staff billing', 'request' => 'x']);
+    $ok('(22519 8) an Account or Billing ticket is restricted by its category, whoever sent it', $vis($AB) === 'restricted' && $S::visibilityFor(['channel' => 'Agent', 'category' => 'Account']) === 'restricted' && $S::visibilityFor(['channel' => 'Agent', 'category' => 'Request']) === 'staff');
+    $pdo->exec("DELETE FROM support_tickets WHERE id = $AB");
+
+    // (6) the public list of private tickets: ids (and session keys) only
+    $pl = json_decode((string) $S::$privateTest, true) ?: [];
+    $ok('(22519 6) the private list names the private tickets by id only, no open ticket and no word', in_array($A, $pl['tickets'] ?? [], true) && in_array($Q, $pl['tickets'] ?? [], true) && !in_array($O, $pl['tickets'] ?? [], true) && strpos((string) $S::$privateTest, 'SECRET') === false, $pl);
+    // (4) Verify by code holds a private ticket (its Done-when would go to a public run); (5) its packet is refused
+    $sent = [];
+    $ok('(22519 4) Verify now on a private ticket is greyed with the reason, and nothing is sent', $R::verifyWhy($pdo, $tk($A)) === $R::PRIVATE_VERIFY && (function () use ($R, $pdo, $A) { try { $R::verifyNow($pdo, $A, 'Sample PM'); return false; } catch (RuntimeException $x) { return true; } })() && $sent === []);
+    $ktid = (int) $pdo->query("SELECT id FROM support_tasks WHERE ticket_id = $A ORDER BY id LIMIT 1")->fetchColumn();
+    $pdo->exec("UPDATE support_tasks SET status = 'Queued', call_id = 'st-test-1' WHERE id = $ktid");
+    [$pj, $pwhy] = $R::packetFor($pdo, $ktid, 'st-test-1');
+    $ok('(22519 5) a private ticket\'s packet is refused, even to its own call', $pj === null && strpos($pwhy, 'private') !== false, $pwhy);
+    $pdo->exec("UPDATE support_tasks SET call_id = '' WHERE id = $ktid");
+    // (7) what leaves a private ticket for an alarm, a No-go or a system ticket carries its number only
+    $before = (int) $pdo->query('SELECT COALESCE(MAX(id), 0) FROM support_tickets')->fetchColumn();
+    $am = new ReflectionMethod($R, 'alertMove'); $am->setAccessible(true); $am->invoke(null, $pdo, $A, 'support move 99999 (task #' . $ktid . ')', 'refused: SECRET-WHAT the member\'s words');
+    $leak = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE id > $before AND (subject LIKE '%SECRET%' OR request LIKE '%SECRET%')")->fetchColumn();
+    $ok('(22519 7) a refused move on a private ticket: the alarm, its system ticket and the log carry its number, never its words', $leak === 0 && strpos($log(), 'SECRET-WHAT') === false && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $A AND body LIKE '%SECRET-WHAT%'")->fetchColumn() === 1);
+    $ok('(22519 7) outWords: an open ticket keeps its words; a private one its number and the kind of stop', $S::outWords($tk($O), 'the words', 'a stop') === 'the words' && strpos($S::outWords($tk($A), 'SECRET words', 'a stop'), 'SECRET') === false);
 } catch (Throwable $x) { $ok('the run finished without an error', false, $x->getMessage() . ' @ ' . basename($x->getFile()) . ':' . $x->getLine()); }
 
 // ---- (d) the API, end to end: the endpoint file in a child PHP, with the site's Auth, Response and Access stood in ----------------------------------
@@ -198,6 +228,11 @@ if (isset($A, $M)) {
     $ok('(d) API, outside: Ask the Project Manager works, and says so', ($r['ok'] ?? false) && strpos($r['raw'], 'Sent to the Project Manager') !== false && strpos($r['raw'], 'SECRET') === false, $r);
     $r = $call(['act' => 'save', 'id' => $A, 'priority' => 3, 'reason' => 'routine'], 'inside');
     $ok('(d) API, inside: acts as before', ($r['ok'] ?? false), $r);
+    if (isset($O)) {
+        $bad2 = [];
+        foreach ([['act' => 'merge', 'id' => $O, 'others' => [$A], 'reason' => 'x'], ['act' => 'link', 'id' => $O, 'others' => [$A], 'how' => 'group', 'reason' => 'x'], ['act' => 'task_all', 'id' => $O, 'others' => [$O, $A], 'task' => 'x'], ['act' => 'unmerge', 'id' => $O, 'others' => [$A], 'reason' => 'x']] as $b) { $r = $call($b, 'outside'); if (($r['ok'] ?? true) || ($r['http'] ?? 0) !== 403 || strpos($r['raw'], 'SECRET') !== false) $bad2[] = [$b['act'], $r]; }
+        $ok('(22519 2) API, outside: merge, unmerge, link and task_all naming a private ticket are refused (403), nothing done', !$bad2 && $S::ticket($pdo, $A)['merged_into'] === null && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $O")->fetchColumn() === 0, $bad2);
+    }
     $r = $call(['act' => 'save', 'id' => $A, 'priority' => 1], null);
     $ok('(d) API, signed out: refused, nothing about the ticket', !($r['ok'] ?? true) && strpos($r['raw'], 'SECRET') === false && strpos($r['raw'], (string) ($S::ticket($pdo, $A)['ticket_no'] ?? 'x')) === false, $r);
 }

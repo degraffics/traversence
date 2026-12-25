@@ -44,6 +44,13 @@ try {
             Response::success(['message' => SupportQueue::askToSee($pdo, $t, $who, $tz)]);
         }
         if ($see !== 'full') Response::error(SupportQueue::PRIVATE_LINE, 403, 'private');
+        // the acts on several tickets (22519 (2)): every ticket named must be one this login reads in full, or nothing is done
+        if (in_array((string) ($in['act'] ?? ''), ['merge', 'unmerge', 'link', 'task_all'], true)) {
+            foreach (array_map('intval', (array) ($in['others'] ?? [])) as $o) {
+                $ot = SupportQueue::ticket($pdo, $o);
+                if ($ot && SupportQueue::access($pdo, $ot) !== 'full') Response::error(SupportQueue::PRIVATE_LINE, 403, 'private');
+            }
+        }
     }
     // the one applier (SupportRun::applyActions): each action applied or refused with a thread line; a single refused action is the page's error
     $apply = function (array $acts, bool $strict = true) use ($pdo, $id, $who, $tz): array {
@@ -59,6 +66,8 @@ try {
             if (!isset(SupportQueue::moves($t)[$ev])) Response::error('A ticket in ' . $t['status'] . ' can\'t take that move.', 422, 'not_allowed');
             if (trim((string) ($in['reason'] ?? '')) === '') Response::error('Say why: it is kept on the thread.', 422, 'reason');
             $ctx = ['reason' => (string) $in['reason'], 'owner' => (string) ($in['owner'] ?? ''), 'cite' => (string) ($in['cite'] ?? ''), 'kind' => (string) ($in['kind'] ?? ''), 'detail' => (string) ($in['detail'] ?? ''), 'until' => (string) ($in['until'] ?? '')];
+            // #2525 (22519 (4)): a private ticket isn't verified by code, so a person working on it (never its builder) records each item Go with its evidence
+            if ($ev === 'verify_pass' && (string) ($t['visibility'] ?? 'restricted') !== 'staff') $ctx['items'] = array_values(array_filter((array) ($in['items'] ?? []), 'is_array'));
             $r = SupportQueue::apply($pdo, $id, $ev, $ctx, $who, $tz);
             Response::success(['message' => 'Moved: ' . $r['from'] . ' → ' . $r['to'] . '.', 'status' => $r['to']]);
         case 'save':
