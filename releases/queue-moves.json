@@ -5003,6 +5003,17 @@
    "terms_why": "CFO estimate 2026-12-25: about 40,400 billed minutes in the last 30 days, or 27,700 without pm-task and pm-run (both disabled); about $307 a month on the Free plan. beforeafter, queue-ping, gauge-requests and site-checks are the largest. Under R36, the repo goes private only once it's under 2,000.",
    "n": 22254,
    "at": "2026-12-25T12:04:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2508,
+   "record": {
+    "kind": "decision",
+    "body": "CFO, 2026-12-25: at today's pace (1,413 minutes in 4 hours) that's about 254,000 minutes a month, about $2,020 if private. The cause isn't a loop. Every push to queue-moves.json starts queue-ping and release-send, and each finished run then starts run-failures, so a queue move costs about 3 runs and at least 3 billed minutes. Today's many moves drove it. The fix is the site acting on the move itself (R38), not a workflow per move.",
+    "role": "Project Manager"
+   },
+   "n": 22255,
+   "at": "2026-12-25T12:04:42Z"
   }
  ],
  "last_n": 22249
