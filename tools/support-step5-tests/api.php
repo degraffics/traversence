@@ -10,7 +10,8 @@ $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MY
 $user = getenv('MYSQL_TEST_USER') ?: 'root';
 $tmp = sys_get_temp_dir() . '/sq-api-' . bin2hex(random_bytes(3)); mkdir($tmp . '/website/api', 0777, true); mkdir($tmp . '/app/lib', 0777, true); mkdir($tmp . '/app/admin', 0777, true); mkdir($tmp . '/app/migrations', 0777, true);
 copy($web . '/api/support.php', $tmp . '/website/api/support.php');
-foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);   // SupportRun: the page's buttons go through its one applier (#2263 Release A)
+foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);
+if (is_file($app . '/lib/SupportAct.php')) copy($app . '/lib/SupportAct.php', $tmp . '/app/lib/SupportAct.php');   // #2528: the endpoint's one-time keys   // SupportRun: the page's buttons go through its one applier (#2263 Release A)
 @mkdir($tmp . '/app/data', 0777, true); file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"api test: no runner starts"}');   // tasks stay Open: this test reads the endpoint, not the runners
 if (is_file($app . '/migrations/2026-12-18_support_queue.sql')) copy($app . '/migrations/2026-12-18_support_queue.sql', $tmp . '/app/migrations/2026-12-18_support_queue.sql'); copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');
