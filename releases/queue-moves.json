@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2508,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-25: 'the efficiency issue is because the support queue/ticket and the background processing is not functional and the sessions are compensating which drive up git redundancy to try and manage the queue'. Measured on main for 2026-12-25 to 12:25 UTC: 713 commits to queue-moves.json and support-moves.json. 1 was the system's; 711 were sessions and agents (179 of them the session manager's). That's out of 1,119 commits in all. Each commit starts queue-ping and release-send. His reading is confirmed: sessions doing the queue's work by hand cause most of the usage. On top of that are the fixed timers (about 360 runs a day). So a working queue on the site (records in its database, acting on its own events) is the efficiency fix; #2508's workflow move alone isn't enough.",
-    "role": "Project Manager"
-   },
-   "n": 22277,
-   "at": "2026-12-25T12:23:06Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4673,7 +4662,21 @@
    },
    "n": 22676,
    "at": "2026-12-25T19:09:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build Go on cart-hold-r1-2372-2.zip f89635b5 (commit 88f59588f). Zip sha matches; its 8 app/ files byte-identical to /home/user/build/root; test_cart_hold 92 passed 0 failed (run by Release & QA). All nine r2 items present in code: place() invoiceFor tax + 409 refuse; allot() own tax per line; capture() 402+AUTHORIZED voids, CAPTURED stands, else kept with cap-<id>; holdAnswer PMT-6000 and now any 2xx unknown status on capture/void = 503; cancel() refuses under the hold lock while capture_sent; place() cart_locks FOR UPDATE and undo() later-order check in its locks; voidNow() refuses captured/partial/capture_sent; RELEASE_ALL vs RELEASE_WORDS; sweep off while !on(), saved-card hold_unanswered words, merged domain line_row restored. My 22620 points 1,2,3,5 fixed. r2 review risks: (a) 2xx odd status no longer a refusal - fixed; (b) place()'s first authorization now under tv-cart-hold-<id> GET_LOCK and only while open - fixed; (c) partial capture = kept sub + own tax, set on the replacement invoice (TxnTaxDetail), min held_cents - fixed; voidOldInvoice retries the replaced invoice's void via sweep, never the new one. No path found that charges twice, charges after cancel, voids a captured charge or holds a wrong amount. allow_pending support-site-share-2534 confirmed: vs sync d88e6c9 this zip changes only StagingTables::MONEY (adds cart_holds, cart_hold_items, cart_moves, cart_locks), not OWN. Open minor (logged in hand-off): (d) QuickBooks tax with no taxable line marks partial; (e) any later hold, even refused, blocks Undo; also sweep LIMIT 50 could be filled by invoice_void retries (minor). Switched off (ON=false) until R3.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "f89635b58798bfdec77dcfcb75d66b37dc420a81bb5f9b0decb09ad1757f7597"
+   },
+   "n": 22677,
+   "at": "2026-12-25T19:09:33Z"
   }
  ],
- "last_n": 22676
+ "last_n": 22677
 }
