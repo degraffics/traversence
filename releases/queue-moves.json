@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2494,
-   "due": "",
-   "n": 22232,
-   "at": "2026-12-25T11:52:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2495,
    "due": "",
    "n": 22233,
@@ -4572,7 +4565,20 @@
    },
    "n": 22631,
    "at": "2026-12-25T18:50:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
+   "id": 2403,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. PR #2958 head 6f1c680 (ee775e5 + handoff only). bash -n ok; site_setup_test 15/0 failed; test_db_config_test 7 OK; workflow_setup 21 workflows ok; test-db-start-test static PASS 0 failed. CI guard+smoke success on ee775e5 and 6f1c680; smoke job 160182422873: source: mariadb.org, named/blocked/works/tests PASS, PASS: 0 check(s) failed. Review: every fail() names its source, final error lists all; rerun stops prior container/bintar/apt server first; pm-run/pm-task $TV_DB_ROOT works for docker exec -i and client (word-split, runner paths have no spaces); vars match tools/test-db.json; set -u safe (failed[@] only expanded when non-empty); docker fallback keeps TV_DB_CONTAINER. Should-fix: (1) action.yml header and run-line comment omit the mariadb.org bintar source; (2) final 'apt any' guard uses command -v mariadbd, which misses /usr/sbin/mariadbd when /usr/sbin isn't on PATH \u2014 use the same check as from_apt; (3) a failed sha256 leaves the tarball in $AR (harmless, redownloaded).",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22632,
+   "at": "2026-12-25T18:50:59Z"
   }
  ],
- "last_n": 22631
+ "last_n": 22632
 }
