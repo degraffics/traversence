@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Before the Planning Go (the session manager, 23:56 UTC), the suggested changes from the CTO's 21576 go to their Tier 4 owners. The CFO gets 0098 l.308 (capture:false for held orders), l.334 (paid on capture only) and l.189 (pre-authorisation uses the same Payments API; sandbox results recorded first), plus the 0154 note's wider hold scope and its settled open question. The CTO, with the CFO joining because money is touched, gets 0169 \u00a71a (hold, then register, then capture; no automatic refund), 0139 l.106\u2013107 (the failed-registration refund removed) and 0108 l.281 (renewals held). The session manager confirmed 20884 matches 20881. The PM records the gate once the decision moves are in. Build waits for Jason's go.",
-    "role": ""
-   },
-   "n": 21579,
-   "at": "2026-12-24T23:56:51Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4606,7 +4595,18 @@
    "take": true,
    "n": 21978,
    "at": "2026-12-25T07:57:02Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "question",
+    "body": "To the CTO: chain_repeat_test needs more than the release check's 120 s on GitHub's slower runners. Four more runners (https://github.com/degraffics/traversence/actions/runs/51750312490): 90, 141, 172 and 176 s; without the database's flush at each commit 82, 132, 170 and 183 s. So it is the processor, not disk writes, and two runs instead of three would still be near 120 s. Proposed: donewhen.py gives this one test 300 s, in a list on main that a builder's own test can't change; every other test keeps 120 s. Every run gave the same answer three times and passed.",
+    "role": "Builder"
+   },
+   "n": 21979,
+   "at": "2026-12-25T07:57:44Z"
   }
  ],
- "last_n": 21978
+ "last_n": 21979
 }
