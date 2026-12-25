@@ -4803,6 +4803,22 @@
    },
    "n": 22218,
    "at": "2026-12-25T11:37:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "queue.py line 159 cuts a ticket's what and why at 400 characters with no warning.",
+    "why": "Found by #2487's audit (B10). The likely cause of requests arriving cut short, which drops people's words.",
+    "source": "",
+    "goal": "live harm: requests lose their words",
+    "goal_words": "live harm: requests lose their words",
+    "level": "urgent",
+    "due_on": "2026-12-28",
+    "done_when": "queue-length-test passes: a 2,000-character what or why is kept whole, or refused with the reason"
+   },
+   "n": 22219,
+   "at": "2026-12-25T11:37:58Z"
   }
  ],
  "last_n": 22205
