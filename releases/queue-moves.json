@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "start",
-    "body": "Cart/Shop session (session_01CXLi5heu59kLvKgXXmErQ8) takes #2415, the Intuit sandbox probe for #2372's Planning (playbook principle 11). Draft plan for Planning review: make it a reusable outside-service check, not a one-off script (R11). It runs only where QuickBooksPay is in sandbox mode (staging or testHere) and refuses anywhere else (guardReal). The site's own code triggers it on staging (a Scheduler job or an admin action, the CTO to choose), it records items 1-7 with Intuit's raw codes on #2372, and then switches off. The test covers the refusal outside sandbox and mock mode. Next: the ADR and CTO Planning reviews, run in parallel as separate subagents, then the CFO's test-mode sign-off.",
-    "role": ""
-   },
-   "n": 21626,
-   "at": "2026-12-25T01:52:19Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4604,7 +4593,15 @@
    },
    "n": 22025,
    "at": "2026-12-25T08:16:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2423,
+   "stage": "confirmation",
+   "note": "PM: merged as PR #2910 (5c49d5f7de) after Tier 4's Go (22009); the evidence from main is 22025. Verifying: Release & QA, apart from the builder. It passes when the first real pipeline release sent after this merge goes through the new comparison, naming only checks that release broke (read in releases/queue-moves.json).",
+   "n": 22026,
+   "at": "2026-12-25T08:17:45Z"
   }
  ],
- "last_n": 22025
+ "last_n": 22026
 }
