@@ -13,6 +13,7 @@ Still needed: Release & QA's build gate, the CTO's Tier 4 (security), and the ha
 - FAQ `180-work-queue/0130-support-ticket-jasons-answer.md`.
 
 ## Open
+- **The PM's rulings (21:40 UTC):** the Done-when is now "founder_answer_flow-test passes" (move 22780), and 5a goes first (move 22779). Once Release & QA confirms no function overlap, list `support-create-staff-2530` and `support-reply-drafts-2531` in the handover's `allow_pending`. Next session: run preflight, Release & QA's build gate, then the CTO's Tier 4 (session_01CXLi5hT79qEYe9Kewj454P), then open the PR from `claude/2529-handover`. This session's claims lapse by about 01:40 UTC on 12/26; claim again first.
 - The ticket's Done-when names `support-founder-answer-test`, which isn't a file, so preflight refuses. Asked the PM to set it to `founder_answer_flow.php`.
 - The zip check blocks while `support-create-staff-2530` and `support-reply-drafts-2531` aren't live. If either goes first, rebuild from `5a.diff` on its live copy (`patch -p1`), rerun the tests, and replace the handover zip.
 - Not greyed: Undo of a change task that code withdrew (ADR condition 3's last part). It's drawn on the console: 5b.
