@@ -1,6 +1,6 @@
 # #2523: a support build job's end, as the Batch service reports it, is acted on: re-sent once, then one machinery ticket (built, 2026-12-25)
 
-**Release:** `support-build-retry-2523.zip`, sha256 5c2c74ad…850f, built on Sync 4c5d45f. `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
+**Release:** `support-build-retry-2523.zip`, sha256 5c2c74ad…850f, handover PR #2951, built on Sync 4c5d45f. `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
 Plan `2523-plan.md` (r3); record `2523-release/release.json`. Gates: start (move 22426), ADR Planning GO with conditions (22427), Planning Go (PM, 22422, again for
 r3), design notpage (22423), Build Go (Release & QA, 22454), Tier 4 Go (CTO, on the sha). Live, sync and byte check: the Project Manager records them once release-send has sent it.
 
@@ -32,7 +32,7 @@ the test. Ticket 6's next build job is the first to run on this code once it is 
 - `batchrun_run_test.php` fails one check on live and on this release alike. It predates this release, and the PM tickets it.
 - `Scheduler::JOBS['batch_tick']`'s words ("for three hours … never a retry") are untrue: BatchRun looks hourly past its window. A Work-queue fix, not done here.
 - A release job may write a `test_` file over one already on main (DocsRepo): unchanged, noted.
-- My claim on `app/lib/DocsRepo.php` (out of scope) didn't release: `checkout.py release` released 0. It expires at 18:37 UTC.
+- Claims narrowed at 14:52 UTC to the functions changed (for #2525 and #2529); the DocsRepo claim went with the whole-file release.
 - Not run: PHP 8.0, MySQL 5.7, the live site.
 
 ## What the system learned
