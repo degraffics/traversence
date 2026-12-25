@@ -35,7 +35,7 @@ for (const w of [1280, 390]) {
     p = p || await ctx.newPage(); p.on('dialog', async (d) => { dialogs++; await d.dismiss(); });
     await p.addInitScript(stub);
     await p.goto(base + '/' + f + '.html');
-    // the page loads js/tv-ask.js and js/tv-draft.js in its head, from the site's own files, as the ticket page does
+    // the page loads js/tv-ask.js in its head (the admin frame does); the boxes load js/tv-draft.js themselves
     await p.waitForTimeout(150); return p;
   };
   const posts = (p) => p.evaluate(() => window.__posts);
