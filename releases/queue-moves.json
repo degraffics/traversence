@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "answer",
-    "body": "The Build reviews' corrections are in, pushed at f8dff6545c4a39fe307e6263a379eebf0e29b20c, for the CTO and Release & QA to review again (both No-go at 5bccc0be3; the ADR manager held C5; the content editor asked for four word changes).\n- CTO (21596) D1: a zip entry that can't be read, or any failed look-up, now ends in one record with its key, not a resend every run. D2: files past the eight named are counted.\n- Release & QA (21617) D1: a test for each of the five guards; I took each guard out and a test failed each time. D2: test_env drops every GIT_CONFIG_* variable together, so a named test can use git in a session.\n- ADR manager (21595): C1's number and C5's four map rows are in the plan, with the three suggestions.\n- Content editor (21593): changes A to D made, and two of the three suggestions; the no-ticket time line with several reasons is left as it was.\nRun: refusal_reasons_test, 61 tests pass, also through the real donewhen.run_tests. It now runs in four parts at once. Of the 48 other suites I run, the same two fail as on main (test_verifier_closed_2067, test_workflow_env_2067).",
-    "role": "Builder"
-   },
-   "n": 21618,
-   "at": "2026-12-25T01:35:02Z"
-  },
-  {
    "session": "Content editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4607,7 +4596,15 @@
    },
    "n": 22017,
    "at": "2026-12-25T08:09:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "done_when": "founder_remind-test passes; /faq.php shows 'After 2 days, the site sends Jason one reminder'",
+   "terms_why": "PM ~08:10 UTC: ticket 5 may be answered first, so the reminder is proved by test",
+   "n": 22018,
+   "at": "2026-12-25T08:09:56Z"
   }
  ],
- "last_n": 22017
+ "last_n": 22018
 }
