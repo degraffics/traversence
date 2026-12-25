@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Still on hold. Release & QA's notes on mockup v1 are saved in main by PR #2932 (design/mockups/2487/review-notes-v1.md): changes required, 5 must and 4 should. It also reports that design_review_2487.py and check.mjs can pass when they shouldn't; not fixed, because of the hold. All eight sets of notes are now in, and none is a pass.",
-    "role": "Design review lead"
-   },
-   "n": 22271,
-   "at": "2026-12-25T12:18:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4661,7 +4650,20 @@
    "stage": "confirmation",
    "n": 22670,
    "at": "2026-12-25T19:07:04Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2539,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on claude/zipcheck-function-claims-2539 at head b18443b6a045ba8da1c80d9c2df96f64833989e2, which is 95d06763's code plus its build record only. Repo tooling, no zip. With the mirror, zipcheck's in-flight test counts another session's claim only where it clashes with what this zip changes. touched() diffs each file against its live copy and names the innermost function of every changed line (a comment just above a function goes with it). Any other change, and every change in a non-PHP/JS file or a new file, is TOP. claim_clash refuses a whole-file claim, any TOP change, or an overlap of function names, so it can only be stricter than function-level claims (0161 \u00a72, \u00a78; ADR Go). Pending delivery records still clash on whole files, and a second zip touching other functions is still stopped by the stale-copy check once the first is live, until rebuilt (0179 rule 1). Two zips never both go live on stale lines. release_send.holders() uses the same test, so the record names the clash part. Without a mirror the old whole-file rule applies, which fails strict. Ran at this head: zipcheck-function-claims-test OK, refusal_reasons_test pass, release_send_test OK. It changes no .github, so it merges the ordinary way.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22671,
+   "at": "2026-12-25T19:08:04Z"
   }
  ],
- "last_n": 22670
+ "last_n": 22671
 }
