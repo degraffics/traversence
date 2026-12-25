@@ -141,6 +141,7 @@ class Words(unittest.TestCase):
         self.assertIn('correct each check listed', rec)
         self.assertIn('marks each check that is new, missing or skipped:', rec)
         self.assertIn(', missing with this zip: ' + B, log)
+        self.assertIn(', skipped with this zip: ' + C, '\n'.join(rr.log_lines([dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=C, how='skipped')], rel)))
         for words in (rec, log):
             self.assertNotIn('failing check', words.replace('checks that fail on live', ''))   # nothing failed
         self.assertNotIn('how', rr.read(json.dumps(dict(code='chain-test/fails', test=rr.CHAIN_TEST, check=A, how='x')))[0])   # a word of its own only
