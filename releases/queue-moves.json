@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
-    "kind": "decision",
-    "body": "Build round 1 reviews: the CTO's build review (move 21662) recommends No-go until M1 and M2 are in. Release & QA's build gate is No-go (move 21663). Shared blocker M1: the record hook fires on any record that merely contains the ask words, so it must be anchored to the body's start and to the question and decision kinds, with an end-to-end test. M2 (honest verdicts): a wrong endpoint must read 'inconclusive', not 'as expected', for the single-capture and void steps. Should-fix S1-S5: guardSandbox checks the sandbox row (2); a lock on the ask list; stuck runs reported; the error field redacted; stop early on a failed precondition. Plus the test's recursive caller scan and the sandbox test card. All sent to the builder for round 2.",
-    "role": ""
-   },
-   "n": 21664,
-   "at": "2026-12-25T02:31:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
     "kind": "release",
     "body": "Round 2 handed over on https://github.com/degraffics/traversence/pull/2899 (commit cbf612aee): releases/handover/qb-probe-2415.zip sha256 fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1, built on Sync 2026-12-24 22:51 UTC (5fead11, fetched again before zipping), for the CTO's 21662 and Release & QA's 21663. M1: an ask is a question or decision whose body starts with the ask words (anchored, QueueDispatch::record and QbProbe::asks). M2: verdicts as expected / NOT as expected / inconclusive / measured (step 3 only after 2a CAPTURED and a business 4xx, not 404/405; 4c only for a status neither AUTHORIZED nor CAPTURED; 5a only the same id; 2b, voids and reads measured). S1: guardSandbox refuses unless the row read is row 2 (one-row fallback or row 2 marked production refused). S2: the waiting asks under GET_LOCK; the run key before the ask is removed. S3: runs left running past 600 s marked stuck and said on their ticket, read each tick. S4: the error field redacted. S5: stops at the first failed precondition, token, card on file or hold. Test fix: recursive caller scan over app/ and website/ (app/ui, app/admin). Test card: both 4111111111111111 and 4112344112344113 tried in turn, the one held recorded by last four digits; unconfirmed against Intuit's docs (developer.intuit.com unreachable). Tests: tools/order-tests/qb-probe.php 87 passed 0 failed (hook end to end through QueueDispatch::record included); Release & QA's hook-e2e.php: no ask from its four cases; r38_kinds 8/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, scheduler suites same as live; zipcheck passes (one R12 note: the fee-schedule link). Untested: Intuit's real sandbox. Not sent, not merged by the builder.",
     "role": ""
@@ -4591,7 +4580,18 @@
    },
    "n": 22063,
    "at": "2026-12-25T08:42:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Design round 2 complete: mockup move 22063 (8fe55d7644 on claude/design-2456), the emails in the branded card with the CMO's words (move 22054), fitting 390; the designer reports 255 checks pass. The four design reviewers are looking at the difference. Not checked: a real send, a real mail program, a push on a device.",
+    "role": ""
+   },
+   "n": 22064,
+   "at": "2026-12-25T08:42:41Z"
   }
  ],
- "last_n": 22063
+ "last_n": 22064
 }
