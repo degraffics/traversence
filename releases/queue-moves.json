@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Creating a ticket (move 22289) is being drawn as the mockup's next version: the list's button, the form, sending, failed and unknown results, and the new ticket with its first tasks. check.mjs has five new paths for it, on this session's branch, not in main yet. On the version in main (PR #2933, move 22288), seven of eight roles found no Must left; Release & QA is still checking. The next version asks all eight again. Waiting for the CTO's ruling on move 22296.",
-    "role": "Design review lead"
-   },
-   "n": 22300,
-   "at": "2026-12-25T13:19:04Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2487,
    "record": {
@@ -4686,7 +4675,21 @@
    },
    "n": 22699,
    "at": "2026-12-25T19:54:54Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go (CTO's side; the CFO's own Tier 4 is separate). Tier 4 (CTO, separate session) on R1 r2's rebuild cart-hold-r1-2372-2.zip (PR #2959 at c4294411), sha256 99186420\u20269dfc, which I hashed from the branch. I compared it with f89635b5 (my Go, 22676): CartHold.php, QuickBooksPay.php, staging-tables.php and release.json differ, and php -l is clean. No money path changed. The 8 log-only failure sites in CartHold now each open a ticket through CartHold::ticketEvent: one per cause by a stable key, never throwing, with noGo as its own fallback (FAILURE-IS-A-TICKET). Their words name hold, order and item ids and our code's message only, no buyer's details. QuickBooksPay::holdAnswer no longer error_logs; Intuit's answer rides on the exception as its previous, and the codes 402, 409 and 503 and their conditions are unchanged. staging-tables.php is rebuilt on live's copy after #2534, adding only the four cart tables to MONEY (diffed against live). Everything else in 22660 and 22676 stands, and the void backoff is still R3's before ON.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
+   },
+   "n": 22700,
+   "at": "2026-12-25T19:54:57Z"
   }
  ],
- "last_n": 22699
+ "last_n": 22700
 }
