@@ -6,7 +6,7 @@
   "quote": "Real-time operational task queues, urgent platform alerts"
  },
  "release": "support-founder-remind-2456",
- "checked_against": "degraffics/traverse-3way-sync main ca0d3decfa",
+ "checked_against": "degraffics/traverse-3way-sync main b550188",
  "path": [
   {
    "kind": "manifest",
@@ -313,6 +313,24 @@
    "expected": "After 2 days, the site sends Jason one reminder",
    "stage": "Verify",
    "tool": "smoke"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the status",
+   "expected": "Pending · Requester reply (Jason)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the status",
+   "expected": "Pending · Requester reply (Jason)",
+   "stage": "Verify",
+   "tool": "live-read:support"
   }
  ],
  "kinds": [

@@ -79,7 +79,7 @@ $stage(false);
 // the real dispatcher has the kinds: email on, not one that can be turned off, the system's own email
 $k = [];
 if (preg_match_all("/'(founder\\.[a-z]+)'\\s*=>\\s*\\[([^\\]]+)\\]/", $real, $m, PREG_SET_ORDER)) foreach ($m as $x) $k[$x[1]] = $x[2];
-$t('Notify has founder.batch, founder.decision, founder.critical and founder.message: staff, email on, not turned off, the system\'s email', count($k) === 4 && !array_filter($k, fn ($v) => !preg_match("/'staff', 'Team', true, false, 'system'/", $v)), array_keys($k));
+$t('Notify has founder.batch, founder.decision, founder.reminder (#2456), founder.critical and founder.message: staff, email on, not turned off, the system\'s email', count($k) === 5 && !array_filter($k, fn ($v) => !preg_match("/'staff', 'Team', true, false, 'system'/", $v)), array_keys($k));
 $t('the job: live only (exits on staging, NOT_ON_STAGING), logs every check (not QUIET: a quiet job and a dead cron line must read differently, 2026-12-09), set up by itself (AUTO)', (function () use ($src, $app) { require_once $app . '/lib/Scheduler.php'; return isset(Scheduler::JOBS['founder_mail_tick']) && in_array('founder_mail_tick', Scheduler::NOT_ON_STAGING, true) && !in_array('founder_mail_tick', Scheduler::QUIET, true) && in_array('founder_mail_tick', Scheduler::AUTO, true); })()
     && str_contains((string) file_get_contents($src . '/scripts/founder_mail_tick.php'), 'if (Staging::here()) exit(0);'));
 // the push (#2283): a message merged to batch.json is sent by the push's own read, at once, from main as it is this moment
