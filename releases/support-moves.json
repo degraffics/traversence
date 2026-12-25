@@ -4519,6 +4519,25 @@
     }
    ],
    "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
+  },
+  {
+   "n": 357,
+   "event": "verify_ticket",
+   "ticket": 6,
+   "task": 0,
+   "call": "sv-6-261225144509",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51801795495",
+   "items": [
+    {
+     "n": 1,
+     "item": "tools/release-gate-tests/markdelivery-migration.php passes: a delivery of two mirrored files and one app/migrations file, byte-matching the sync, is written live:true on all three with status live; a delivery with a mirrored file that does not match stays pending; a delivery of migrations only is not marked; the Release test with no migration still marks as before (stage: Build test)",
+     "verdict": "No-go",
+     "evidence": "a delivery with a mirrored file that does not match stays pending: not read (no selector, quoted words or test in it for the code to read); a delivery of migrations only is not marked: not read (no selector, quoted words or test in it for the code to read); the Release test with no migration still marks as before (stage: Build test): not read (no selector, quoted words or test in it for the code to read); test tools/release-gate-tests/markdelivery-migration.php: FAILED (no such test in the repo)"
+    }
+   ],
+   "evidence": "item 1 No-go",
+   "session": "support-live-read (workflow run 51801795495)",
+   "by": "the site (ReleaseWatch)"
   }
  ]
 }
