@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "SupportRun::afterAnswered (SupportRun.php:625) doesn't check the answerer's authority: a Tier I task still running could close a question on a ticket since raised to Tier III or IV",
-    "why": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 \u00a72), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "afterAnswered refuses an answer from a role below the ticket's current tier and records why on the thread; a test raises a ticket mid-task and shows the lower task's answer refused",
-    "type": "issue",
-    "words": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 \u00a72), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
-    "refs": []
-   },
-   "n": 21764,
-   "at": "2026-12-25T04:13:03Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4633,7 +4616,18 @@
    },
    "n": 22163,
    "at": "2026-12-25T10:39:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "The four faults of the CTO's no-go (move 22162) are fixed, each with a test, and so are its two points that did not block. New zip sha256 ecdb8904bdf2bfcd54da4bf0510e5ce605db63d3344d576794c06c4533916caf; it replaces e34bcf6d. founder_remind.php 131 of 131 with PHP in live's zone and in UTC; 48 deliberate breaks each make it fail; map_check Go, rules_check Go with 36 gaps, zipcheck clean. The CTO looks again next. Nothing is live.",
+    "role": ""
+   },
+   "n": 22164,
+   "at": "2026-12-25T10:40:34Z"
   }
  ],
- "last_n": 22163
+ "last_n": 22164
 }
