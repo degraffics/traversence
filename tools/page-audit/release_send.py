@@ -353,7 +353,7 @@ RETRY_AFTER = datetime.timedelta(seconds=60)   # after the refusal, so GitHub's 
 PASSED_BY = '[passing %s %s %s]'               # a refusal's reason code, the head this workflow pushed, the zip's sha256
 PASSED_RE = re.compile(r'\[passing ([a-z-]+) ([0-9a-f]{40}) ([0-9a-f]{64})\]\s*$')
 RETRIED = 'release-send retry %s '             # recorded before a retry is sent, by the zip's sha256
-ONCE = 'this was its one retry, so the next run asks the session manager about it and waits for a new push'
+ONCE = 'this was its one retry, so the next run asks the session manager about it and waits for a new commit on the branch'
 
 
 def body_of(move):
@@ -397,12 +397,13 @@ def own_head(head, cwd=DOCS):
     return bool(OWN_COMMIT.match(git('log', '-1', '--format=%s', head, cwd=cwd, check=False)))
 
 
-def ask_spent(ticket, head, pr, zsha, cwd=DOCS):
-    """The zip's one retry is over and its head isn't merged: one question to its owner (0184's note of 2026-12-23), once for this head."""
+def ask_spent(ticket, head, pr, zsha, moves, cwd=DOCS):
+    """The zip's one retry is over and its head isn't merged: one question to its owner (0184's note of 2026-12-23), once for this head
+    (moves: moves_history's, so the queue file's trim never asks it again)."""
     why = 'PR #%d (sha256 %s) has had its one retry and is not merged' % (pr, zsha)
     key = refusal_key(head, why)
-    if not recorded(key, cwd):
-        record(ticket, 'question', '%s: %s. Question for the session manager: what stopped it (the last release-send run on it says)? Next: a new push to '
+    if not any((m.get('record') or {}).get('kind') == 'question' and body_of(m).startswith('release-send %s ' % head[:12]) for m in moves):   # cmd_land's too
+        record(ticket, 'question', '%s: %s. Question for the session manager: what stopped it (the last release-send run on it says)? Next: a new commit on '
                'the branch; nothing else sends it again.' % (key, why), cwd)
     print('PR #%d: head %s has had its one retry; waiting for a new push.' % (pr, head[:12]))
 
@@ -512,8 +513,9 @@ def cmd_next(a, gh=None, cwd=DOCS):
             continue
         # CTO build item 2: a refused head waits for a new push; #2448: but for one retry when only the merge failed, for a passing reason
         r = retry_of(main_moves(cwd), head, datetime.datetime.now(UTC))
-        if r and retried(moves_history(r['ticket'], cwd), r['zsha']):   # it ended with no refusal of its own (killed, or stopped before the merge)
-            ask_spent(r['ticket'], head, pr['number'], r['zsha'], cwd)
+        past = moves_history(r['ticket'], cwd) if r else []
+        if r and retried(past, r['zsha']):   # it ended with no refusal of its own (killed, or stopped before the merge)
+            ask_spent(r['ticket'], head, pr['number'], r['zsha'], past, cwd)
         elif r:
             again.append((pr, r))
         else:
@@ -533,8 +535,9 @@ def cmd_next(a, gh=None, cwd=DOCS):
         if state == 'refused':
             print('PR #%d refused: %s' % (info['pr'], '; '.join(info['why'])[:400]))
             continue
-        if not r and own_head(info['head'], cwd) and retried(moves_history(info['ticket'], cwd), info['zsha']):
-            ask_spent(info['ticket'], info['head'], info['pr'], info['zsha'], cwd)
+        past = moves_history(info['ticket'], cwd) if not r and own_head(info['head'], cwd) else []
+        if retried(past, info['zsha']):
+            ask_spent(info['ticket'], info['head'], info['pr'], info['zsha'], past, cwd)
             continue
         if r and (info['zsha'] != r['zsha'] or info['ticket'] != r['ticket'] or not record(
                 r['ticket'], 'result', (RETRIED % r['zsha']) + '%s: PR #%d (%s) is sent again with no push, once: its merge was refused for a '
@@ -879,11 +882,11 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     # not merged: keyed on the last head this run pushed (CTO r5 must-fix 1; never a head someone else pushed meanwhile), so cmd_next
     # skips it until a new push, or until the 6-hour trim of the queue file lets it be tried once more; #2448: a passing reason, coded,
     # gets one retry first, and a second one is a question to its owner (0184's note of 2026-12-23) and waits for a push, trim or not (own_head())
-    used = bool(kinds) and retried(moves, h['zsha'])
-    push = '. Next: a new push to the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run'
+    used = not landed and retried(moves, h['zsha'])   # whatever stopped it this time
+    push = '. Next: a new commit on the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run'
     nxt = push + '; this head is tried again after 6 hours.'
     if used:
-        nxt = '. This was its one retry. Question for the session manager: what keeps GitHub from merging this verified head?' + push + '; nothing else sends it again.'
+        nxt = '. This was its one retry. Question for the session manager: what stops the merge of this head?' + push + '; nothing else sends it again.'
     elif kinds:
         nxt = '. Next: tried once more by itself, with no push, on the first release-send run after %s UTC (one runs every 15 minutes). %s' % (
             (datetime.datetime.now(UTC) + RETRY_AFTER * 2).strftime('%H:%M'), PASSED_BY % (kinds[-1], mine[-1], h['zsha']))

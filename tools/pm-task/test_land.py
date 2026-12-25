@@ -176,6 +176,9 @@ class Land(unittest.TestCase):
         gh, seen, kinds, ok, line = self.lagging(lag=3)
         self.assertTrue(ok, line); self.assertEqual(len(seen), 1)   # one rebuild: a stale mergeable causes no second one
         self.assertEqual(gh.asked, [seen[0]]); self.assertEqual(kinds, [])
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'page-audit'))
+        import release_send
+        self.assertTrue(release_send.own_head(seen[0], self.job))   # its subject is how release-send knows a spent retry's head
 
     def test_a_merge_that_lags_is_asked_again_at_the_same_sha_never_rebuilt(self):
         gh, seen, kinds, ok, line = self.lagging(merge_lag=2)
@@ -207,6 +210,17 @@ class Land(unittest.TestCase):
         self.branch(extra={'notes.md': 'mine\n'}); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
         verified = sh(self.job, 'git', 'rev-parse', 'HEAD'); self.main_moves({'notes.md': 'theirs\n'}); kinds = []
         ok, line = land.land('v21.zip', LagGH(self.origin, 'claude/task-21'), self.job, expect=verified, kinds=kinds)
+        self.assertFalse(ok); self.assertIn('real conflict', line); self.assertEqual(kinds, [])
+
+    def test_a_conflict_that_appears_at_the_merge_has_no_passing_code(self):
+        self.branch(extra={'notes.md': 'mine\n'}); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        verified, kinds, test = sh(self.job, 'git', 'rev-parse', 'HEAD'), [], self
+
+        class Late(LagGH):
+            def merge(self, n, sha):
+                test.main_moves({'notes.md': 'theirs\n'})
+                return super().merge(n, sha)
+        ok, line = land.land('v21.zip', Late(self.origin, 'claude/task-21'), self.job, expect=verified, kinds=kinds)
         self.assertFalse(ok); self.assertIn('real conflict', line); self.assertEqual(kinds, [])
 
     def test_main_that_keeps_moving_is_coded_and_keeps_githubs_answer(self):

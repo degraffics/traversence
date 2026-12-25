@@ -195,7 +195,7 @@ class Retry(Next):
 
         def record(t, k, note, cwd=None):
             if self.wrote:
-                self.recorded.append((t, k, note)); self.move(note)
+                self.recorded.append((t, k, note)); self.move(note); self.own[-1]['record']['kind'] = k
             return self.wrote
         rs.record = record
 
@@ -214,7 +214,8 @@ class Retry(Next):
 
     def test_a_passing_refusal_is_sent_once_more_and_never_again(self):
         self.refused()
-        self.assertTrue(self.sent())
+        out = self.run_next(FakeGH([self.pr], self.fs))
+        self.assertIs(json.load(open(os.path.join(out, 'handover.json')))['retry'], True)   # land words its records by it
         self.assertTrue(self.recorded[-1][2].startswith('release-send retry %s %s' % (self.zsha, self.head)))   # recorded before it is sent
         self.assertFalse(self.sent())   # however the retry ended, a killed run included
 
@@ -239,9 +240,18 @@ class Retry(Next):
             self.own_push(subject)
             rs.main_moves = lambda cwd=None: []
             self.assertFalse(self.sent()); self.assertFalse(self.sent())
+            self.recorded = [x for x in self.recorded if x[1] == 'question']; rs.recorded = lambda key, cwd=None: False   # trimmed again
+            self.assertFalse(self.sent())
             self.assertEqual(len(self.questions()), 1); self.assertIn('Question for the session manager', self.questions()[0])
         self.own_push('a new push')
         self.assertTrue(self.sent())   # the builder's push after it is tried
+
+    def test_a_question_cmd_land_asked_already_is_not_asked_again(self):
+        self.move('release-send retry %s %s: PR #7' % (self.zsha, 'c' * 40), 900)
+        self.own_push('Rebuilt on main for x.zip: deliveries/README.md regenerated')
+        self.move('release-send %s 0123456789: sent, not merged' % self.head[:12], 800); self.own[-1]['record']['kind'] = 'question'
+        rs.main_moves = lambda cwd=None: []
+        self.assertFalse(self.sent()); self.assertEqual(self.questions(), [])
 
     def test_an_own_head_of_a_zip_never_retried_is_still_recovered(self):
         self.own_push('Release x.zip: sent by release-send.yml for #2379 (handover sha256 ab)')
@@ -337,6 +347,7 @@ class PutOutputs(unittest.TestCase):
         sha = rs.put_outputs(self.h, self.c)
         self.assertTrue(sha)
         sh('git', 'fetch', '-q', 'origin', cwd=self.c)
+        self.assertTrue(rs.own_head(sha, self.c)); self.assertFalse(rs.own_head(self.head, self.c))   # #2448: its subject is how a spent retry's head is known
         self.assertEqual(sh('git', 'rev-parse', 'origin/claude/x-2379', cwd=self.c), sha)
         tree = sh('git', 'ls-tree', '-r', '--name-only', sha, cwd=self.c).split()
         self.assertIn('releases/inbox/x.zip', tree); self.assertIn('deliveries/x.json', tree); self.assertNotIn('releases/handover/x.zip', tree)
@@ -445,6 +456,11 @@ class CmdLand(unittest.TestCase):
         self.run_land(self.landing((False, 'lag'), rebuilt='e' * 40, kind='stale-head'))
         self.assertIn('Question for the session manager', self.recs[-1]); self.assertIn('nothing else sends it again', self.recs[-1])
         self.assertNotIn('6 hours', self.recs[-1]); self.assertNotIn('[passing', self.recs[-1])
+
+    def test_a_retry_refused_for_any_other_reason_promises_no_later_try(self):
+        rs.moves_history = lambda t, cwd=None: [{'id': 2379, 'session': rs.WORKFLOW, 'record': {'body': rs.RETRIED % self.zsha + 'x'}}]
+        self.run_land(self.landing((False, 'a real conflict')))
+        self.assertNotIn('6 hours', self.recs[-1]); self.assertIn('nothing else sends it again', self.recs[-1])
 
     def test_a_retry_that_stops_before_the_merge_does_not_promise_another(self):
         p = os.path.join(self.dir, 'handover.json'); h = json.load(open(p)); json.dump(dict(h, retry=True), open(p, 'w'))
