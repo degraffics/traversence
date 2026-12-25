@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T03:28:04.820Z",
+ "at": "2026-12-25T03:29:52.128Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -14396,6 +14396,45 @@
    "shown_stage": "Planning",
    "status": "In progress",
    "late": false
+  },
+  {
+   "id": 2428,
+   "at_utc": "2026-12-25T03:28:35Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "FAQ entries don't show: the FAQ page's code skips a topic folder with no topic.md, and app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue have none on the live mirror, so every entry in them is hidden",
+   "what": "FAQ entries don't show: the FAQ page's code skips a topic folder with no topic.md, and app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue have none on the live mirror, so every entry in them is hidden",
+   "was": "task",
+   "why": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 03:28 UTC · Create new ticket, draft #67",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "Each FAQ folder with entries shows on faq.php; the cause is cited (a missing topic.md or a deliberate rule); a test fails when a folder with entries has no topic, or when its entries don't render",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2428 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -14969,7 +15008,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14716,
+   "agent": 14718,
    "escalation": 144,
    "substitution": 1115,
    "person": 3942,
@@ -15083,7 +15122,7 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 38,
+    "agent": 40,
     "escalation": 0,
     "substitution": 71,
     "person": 31,
@@ -15093,7 +15132,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 147,
+    "agent": 149,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16376,7 +16415,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 19,
+    "agent": 21,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16626,7 +16665,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 232,
+  "planning": 233,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
