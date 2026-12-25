@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
-    "kind": "decision",
-    "body": "Build started after the PM's Planning Go (21651). A builder agent in the Cart/Shop session builds the ruled design (21647), with every ADR (21650) and CFO (21638, 21641, 21644) condition and the CTO's 0173 change (21649). It claims via checkout.py, starts from the newest live copies, and writes the mock-mode test, and hands over on a claude/ PR as releases/handover/<stem>.zip and .json. It doesn't run send.py or merge. Then: Release & QA's build gate and the CTO's plain review, each its own agent, Tier 4 from the CTO session with the CFO, and release-send.",
-    "role": ""
-   },
-   "n": 21653,
-   "at": "2026-12-25T02:02:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
     "kind": "files",
     "body": "Claimed (checkout.py, release qb-probe-2415): change app/lib/QuickBooksPay.php::payCall, app/lib/service-defs.php::quickbooks, app/lib/Operations.php::KEYS (generated from service-defs), app/lib/Scheduler.php::JOBS,AUTO,OUTSIDE,QUIET,NOT_ON_STAGING, app/lib/Dispatcher.php::CLASS_OF, app/lib/QueueDispatch.php::record (the asking-record hook); add app/lib/QuickBooksPay.php (guardSandbox, payCallRaw, sandboxToken, authorize, capture, void, chargeById), app/lib/QbProbe.php, app/scripts/qb_probe_tick.php. Built on Sync 2026-12-24 22:51 UTC (5fead11).",
     "role": ""
@@ -4585,7 +4574,18 @@
    },
    "n": 22052,
    "at": "2026-12-25T08:38:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Build, second zip in review: support-founder-wait-2445.zip sha256 72460b17 (7 files, live base ca0d3de). It carries every must-fix of the CTO (22045), the ADR manager (22041) and the editorial director (22038), and the content editor's suggestions (22039). New: a Tier V question asked together with another brief to Jason also passes the turn. founder_wait.php 125/0, 20 of those checks fail on the first zip; founder_wait.mjs 46/0; the 11 named tests pass as the release check runs them; the area's other tests as on live; zipcheck, map_check and rules_check clean. With the four reviewers again, for the difference. Then Release & QA and Tier 4 on this sha.",
+    "role": ""
+   },
+   "n": 22053,
+   "at": "2026-12-25T08:38:22Z"
   }
  ],
- "last_n": 22052
+ "last_n": 22053
 }
