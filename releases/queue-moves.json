@@ -5,18 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched: (1) 1280 #switchacct: Order summary still lists all 4 items at Sam's prices with a blank Total today, while the list left says 3 go to Brew House (+50 GB at $3.84 to Jan 9). Make the summary follow the chosen account: Brew House's 3 moving items at its prices, Personal Plus greyed 'stays in your cart'; the Sales tax label also wraps to 'Sales / tax'. (2) #switched 390: the Undo notice runs 5 lines above Customer and Billing; cut to 'Moved 3 items to Brew House's cart. Personal Plus stayed in yours.' with Undo. (3) #switchacct 390: one clear action (Check out as Brew House); keep it."
-   },
-   "n": 22360,
-   "at": "2026-12-25T14:01:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
     "role": "advocate-business-owner",
     "verdict": "changes",
     "note": "r31 #switchacct/#switched, Brew House's side: items, wallet (Mastercard \u00b7\u00b71881), billing address and 'registered to Brew House' are clear; storage proration $3.84 to Jan 9 adds up (subtotal $45.72). Changes: (1) #switched's Continue to review goes to #bizreview, which still shows the 2-item $21.35 order; draw the 5-item review ($45.72 + tax, both domains held on Mastercard \u00b7\u00b71881, renewals on Brew House's card). (2) #switchacct: samrivera-photos.com 'registered to Brew House' needs one line that the name then belongs to the business and stays with it if the owner leaves or the business changes hands (0166 \u00a76a owner change); say so before the move, or offer to keep it in Sam's cart. (3) Build: Undo on #switched must be refused once Brew House's order is placed (say why), and moved items' price change (Prices are for Brew House's account) should show old\u2192new where it differs."
@@ -4736,7 +4724,21 @@
    },
    "n": 22759,
    "at": "2026-12-25T20:32:24Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, R3a-1 cart lines (PR #2968, head 6eb4aafa, zip 87c86311\u2026); replaces my 22752 No-go. I confirmed the sha and compared the zip to 5cf79e67: the only changes are the 22752 fix (on a null answer from stillFree, recheckDomains stamps checked_at and keeps gone_why, so the next ask comes after RECHECK_MINUTES, R38), DOMAINS_MOCK_DOWN in mock mode only, locked() moved after ready(), and the release.json wording. The mirror's Sync of 20:29 UTC touched only QbProbe.php, so nothing overlaps. php -l is clean. Re-run here on mirror + zip: test_cart_lines 62/0 and test_cart_hold 92/0 (with its stand-in). Everything else as 22752 found it: the migration is add-only, guarded and safe twice; the purge clears the line only and keeps the logo; every action is refused while locked; no money path changed (R29).",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "87c86311359647e5fba0202d0465626ee52bd9e5190995ccee42654c63eff8b0"
+   },
+   "n": 22760,
+   "at": "2026-12-25T20:33:44Z"
   }
  ],
- "last_n": 22759
+ "last_n": 22760
 }
