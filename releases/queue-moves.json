@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "result",
-    "body": "Released: PR #2910 is merged into main at 5c49d5f7de990c71d7cf434262b771574ed2eae9, head 37d8385b4a32a3acd2391b49cc718e1741c5c82f, after Tier 4's Go (22009) and with no release-send run in progress. Verified from main, offline: chain_repeat_test passes (172 checks, the same three times), chain_compare_test passes (14), and #2415's zip passes the chain check. Before the merge, the 34 other test files that use these tools passed on main and this PR together, since main had changed release_send.py. #2405's early stop is fixed here too (chain_compare_test's case for it passes), so #2405 can go to Verifying on this evidence. Not seen yet: a real pipeline release through the new code; the first one should name no check it didn't break. What the system learned: a named test must be tried as the release check runs it, and timed on GitHub's runners, where the slow ones take twice as long as here. Left over: branch claude/2423-measure-time, not deleted (22010).",
-    "role": "Builder"
-   },
-   "n": 22025,
-   "at": "2026-12-25T08:16:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2423,
    "stage": "confirmation",
@@ -4584,7 +4573,19 @@
    },
    "n": 22424,
    "at": "2026-12-25T14:37:14Z"
+  },
+  {
+   "session": "Release & QA lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "design": {
+    "kind": "review",
+    "role": "release-qa-lead",
+    "verdict": "pass",
+    "note": "v5 pressed at 1280 and 390: fold and open each way (mouse, Enter, Space, Fold all, Open all), reload, another login, status change, search and clear, See all, Create ticket with Incoming folded, Restart it then another status, the phone's order buttons, Jason's return to the list after an answer, and a private row last on every sort. No Must. check.mjs passes in full on a copy (87 states). Of 15 planted faults it refused 11, both of my version 4 misses among them. Should, for the build's own test: it doesn't notice folds lost on reload, folds shared between logins, a search that leaves matches folded, or a sort that opens folded sections. The page does all four correctly. A wrong section heading is caught only by the shots, so compare each heading with its rows and count."
+   },
+   "n": 22425,
+   "at": "2026-12-25T14:37:30Z"
   }
  ],
- "last_n": 22424
+ "last_n": 22425
 }
