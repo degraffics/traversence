@@ -154,7 +154,7 @@
    "callers": {}
   },
   {
-   "path": "app/lib/Mailer.php:sendCode",
+   "path": "app/ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md",
    "functions": [],
    "kind": "change",
    "session": "session_01CXLi5imgsvFvgXK15Fz7L8",
@@ -165,15 +165,24 @@
    "callers": {}
   },
   {
-   "path": "app/ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md",
-   "functions": [],
+   "path": "app/lib/Mailer.php",
+   "functions": [
+    "sendCode"
+   ],
    "kind": "change",
    "session": "session_01CXLi5imgsvFvgXK15Fz7L8",
    "why": "#2464 \u00b7 #2464: the sign-in code email fits a phone",
-   "since": "2026-12-25T08:50:41Z",
-   "expires": "2026-12-25T12:50:41Z",
+   "since": "2026-12-25T09:02:23Z",
+   "expires": "2026-12-25T13:02:23Z",
    "release": "signin-code-email-2464.zip",
-   "callers": {}
+   "callers": {
+    "sendCode": [
+     "app/lib/AddBusiness.php",
+     "app/lib/Claims.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/TwoStep.php"
+    ]
+   }
   }
  ],
  "lapsed": [
