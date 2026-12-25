@@ -4,21 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:issues",
-    "what": "Support queue release 3 of 7: the ticket page, with one true line and its layout. Who it waits for, what's next and the lateness come from one function shared by the list and the page; Details, tasks, thread and titles as drawn. Covers the page part of 1218-00003 and 1219-00004 (the progress wheel).",
-    "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25).",
-    "source": "",
-    "goal": "launch checklist: the support queue works for staff",
-    "goal_words": "launch checklist: the support queue works for staff",
-    "level": "due",
-    "done_when": "support-one-line-test passes"
-   },
-   "n": 22433,
-   "at": "2026-12-25T14:40:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
     "what": "Support queue release 4 of 7: every action ends in a result. Sending, done, failed and not known on every button; Restart it; unsaved changes and conflicts; greyed buttons with their reasons. Needs release 3.",
     "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25).",
     "source": "",
@@ -4719,7 +4704,25 @@
    },
    "n": 22832,
    "at": "2026-12-25T23:51:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+    "why": "#2526 2a's build Go (move 22813, role release-qa) sat unread for an hour: PR #2970 waited from 22:49 to 23:50 UTC, and the wait went nowhere (not posted to the builder). Ticket 22803's export gap is the same kind: a step quietly not taken.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "gate_role_accepted-test passes",
+    "type": "issue",
+    "words": "A build gate recorded as release-qa is silently ignored by release-send",
+    "refs": []
+   },
+   "n": 22833,
+   "at": "2026-12-25T23:52:08Z"
   }
  ],
- "last_n": 22832
+ "last_n": 22833
 }
