@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier II, yes: the Suggest to R26 (22267). An answer or reply being typed is kept as a draft on the person's own device until it's sent or discarded. It's restored after leaving the page, a failed send or a sign-out by expiry. Limits, as proposed: per person and per ticket; cleared on send, on discard and on a chosen sign-out; never for one-time secrets, passwords or payment details.",
-    "role": "Project Manager"
-   },
-   "n": 22268,
-   "at": "2026-12-25T12:13:38Z"
-  },
-  {
    "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
    "id": 2263,
    "record": {
@@ -4665,7 +4654,18 @@
    },
    "n": 22667,
    "at": "2026-12-25T19:06:29Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/SupportQueue.php\n- app/lib/SupportRun.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-current-work-2532.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2960. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-current-work-2532.zip, PR #2960\nReason code: stale-base (exit 1)\nrelease-send c59513542e5a 8f09bd7347",
+    "role": "release-send"
+   },
+   "n": 22668,
+   "at": "2026-12-25T19:06:52Z"
   }
  ],
- "last_n": 22667
+ "last_n": 22668
 }
