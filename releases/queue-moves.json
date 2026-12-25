@@ -5186,6 +5186,19 @@
    },
    "n": 22599,
    "at": "2026-12-25T16:06:25Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2403,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on PR #2958 at head 25d469a0a43e0f752939190eb2bb826ebb91d457: an expedited machinery fix to .github and tools, no site files. site-test-setup now starts the test MariaDB through main's tools/page-audit/test-db-start.sh (main's copy, never a PR's; the overlay takes only tools/*-tests). It tries apt first (no registry), purging the runner's MySQL 8 on that throwaway runner, then ECR Public, mirror.gcr.io and Docker Hub, each twice with backoff, and each failure is named. It exports the same DB_*/BENCH_*/MYSQL_TEST_* values as before, plus TV_DB_SOURCE and TV_DB_ROOT. pm-run and pm-task load the schema through $TV_DB_ROOT. No workflow still reads TV_DB_CONTAINER (git grep). Credentials stay the test database's own (tv/tv, root/root on 127.0.0.1), never live, and the test steps already run on the same runner with sudo, so no new privilege is added. Ran here: site_setup_test 15/0 and test_db_config_test OK. test-db-start-test.py reports NOT RUN by design here, because it installs MariaDB, so its 16/16 is the builder's run plus the site-test-setup smoke that runs it on a runner. It is merged the ordinary way (.github changes) while no release-send run is in progress.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22600,
+   "at": "2026-12-25T16:07:16Z"
   }
  ],
  "last_n": 22559
