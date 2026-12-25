@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. No-go on release.json's words only; the code stands. RAN: the five site files are byte for byte those of e9951c7a, so move 21806's results carry over; mirror main still 065b93c; the PR's paths, zipcheck (exit 0) and map_check Go; the door finds no problem with the handover; the nine named tests pass laid over live (queue_turn 63/63). I then ran data_reason's claims on this build with sample tickets.\nFAULTS, all in handoffs/2426-release/release.json:54 (data_reason). F1, untrue: 'An Escalated ticket keeps the turn until it is answered or its work moves on'. An answered ticket went back to Resolving and still had the turn (SupportRun.php turnEnds). Say: 'A ticket keeps the turn until it is Resolved, Closed, merged or Pending. An Escalated one keeps it while it waits for its answer and after it, so the tickets after it wait until then.' My report on the first zip had this wrong too. F2, missing: the turn can send a reply to the requester (Pulse and email). A Verifying ticket whose items were all Go got the turn, its reply went out and it was Resolved in that call. The clock does the same for held tickets, so this is a matter of when, but it reaches a person outside and can't be recalled. Add to (2): 'write and send the reply to its requester (their Pulse and email) when every Done-when item is Go', and to the last sentence: 'a session, job or reply already sent is not called back'. F3, missing, both held back until a ticket has the turn: reading it again withdraws its stopped session verify tasks that Verify by code replaces, and a release of the queue's code runs again its tasks whose call was refused. Add both to (2). F4, missing: while a ticket has the turn, the clock's retries, lost-call checks and watchdog act on it (a stopped task got its one question on the next run). Add to (3).\nSMALLER, same edit: 'passes the turn on in the same call, up to five times' should be 'at most five tickets get the turn in one call'; in evidence (line 46), 'The CTO also ran it on MySQL 5.7.24' follows the built page, so name it: 'queue_turn.php and nine of the area's other tests'.\nTRUE as written: the three ways back, which I did try, in a simulation with sample tickets; the four updated tests; the rest of evidence as far as I can check it (the ten breaks and the MySQL run are the builder's and the CTO's). With F1 to F4 in and the site files unchanged, I expect to pass it.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "8b6b2cba43ba3a1b21d2fad8e1f6fbfd00443bfea218f087d1b7de1f21114206"
-   },
-   "n": 21811,
-   "at": "2026-12-25T05:52:02Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "record": {
@@ -4896,7 +4882,21 @@
    },
    "n": 22230,
    "at": "2026-12-25T11:52:01Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on releases/handover/support-reminder-words-2456.zip (PR #2927, commit 62896dce), sha256 0bf49065\u20264bae, which I hashed from git. I diffed it against the live mirror a453927. FounderMail.php changes words only: the ONLY constant ('no other reminder') is removed from the three thread lines, and the email body drops 'This is the only reminder for this question.' No condition, recipient, key, lock, retry or timing changes, and php -l is clean. The FAQ 0080 change is one sentence. This follows Jason's ruling in PR #2924. My Go is for these bytes: if the content editor changes the words, send the new sha and I'll re-check (a words-only diff is a quick re-check). It is due live before 2026-12-27 06:38 UTC.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "0bf490657d2e87c9606d885d4cef1cfbd0ec3e71e2fba853341901929ad64bae"
+   },
+   "n": 22231,
+   "at": "2026-12-25T11:52:14Z"
   }
  ],
- "last_n": 22229
+ "last_n": 22231
 }
