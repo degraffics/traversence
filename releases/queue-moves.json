@@ -2,22 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The rules check (rules-registry.yml) passes on main again: its two quote refusals are fixed at their cause",
-    "why": "Machinery: the rules check fails on every PR today with 'REFUSED: HANDOFF-NO-PROCEDURE: the quote is not in releases/queue-moves.json' and 'REFUSED: SESSION-ALIGNMENT: the quote is not in releases/queue-moves.json' (No-go: 2 refusals). Seen on PRs #2874, #2881 and #2883 and on claude/support-follow-2380; the quoted moves were trimmed out of the 6-hour queue file, so every PR is red on a fault none",
-    "source": "rules-registry.yml runs on claude/release-send-only-2383 (2026-12-24 20:15), claude/stops-fix-2383, claude/support-follow-2380; tools/rules-tests/test_rules_registry.py fails on main too; releases/rules.json HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT entr",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "due",
-    "asked_by": "Session manager via #2383",
-    "done_when": "1. The rules check reads a rule's quoted move from releases/queue-moves.json's git history (or the rule cites a source that isn't trimmed), so HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT pass. 2. tools/rules-tests/test_rules_registry.py and test_rules_drift.py pass on main. 3. A PR's rules check is green when the PR adds no rule fault."
-   },
-   "n": 21318,
-   "at": "2026-12-24T20:20:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
     "kind": "end",
@@ -4688,7 +4672,18 @@
    },
    "n": 21717,
    "at": "2026-12-25T03:24:17Z"
+  },
+  {
+   "session": "UI/UX designer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)",
+    "note": "r2: takes the reviews in moves 21713 to 21717. Held task says whose turn it is and that its own tasks run by themselves when its turn comes; the order names all four priorities (FAQ only now); a task on the ticket with the turn reads 'Queued: starting', never a stored pause reason (next-task shots); the next ticket's line is shorter; Verify's two messages reworded to fit; FAQ 0120 answer first in short paragraphs, FAQ 0080 one phrase. 34 shot checks pass, no sideways scroll. Left: a TRV- number can break at its hyphen at 390 (needs a page-wide change). Exact words: design/2426/README.md."
+   },
+   "n": 21718,
+   "at": "2026-12-25T03:26:30Z"
   }
  ],
- "last_n": 21717
+ "last_n": 21718
 }
