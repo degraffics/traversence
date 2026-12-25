@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "files",
-    "body": "Mockup r4 (move 21520) committed at e343d0a45: https://github.com/degraffics/traversence/tree/claude/refusal-reasons-2397/design/2397. Release & QA's two fixes (21518) and the small suggestions are in; all six roles confirm it now. No code written.",
-    "role": "Builder"
-   },
-   "n": 21521,
-   "at": "2026-12-24T23:23:37Z"
-  },
-  {
    "session": "Staff Views advocate (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4643,7 +4632,20 @@
    },
    "n": 21920,
    "at": "2026-12-25T07:19:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA build review 2 of PR #2911 at head 9f7db0f53e0ed2388bab391aff3fd260b831c15b (a separate subagent, not the builder; tools only, no zip): Go. No must-fix left.\nRAN: test_land 39, release_send_test 46 and the other four tools/workflow-tests suites: all pass (site_setup_test item 4 not run: no site setup here). 15 mutations, and my own probes on scratch git repos.\nMUST-FIX 1 of 21916 is closed: a spent retry, with the queue file trimmed, is not sent.\nMUST-FIX 2 is closed: the head the real put_outputs pushes after a spent retry is not sent in three runs and asks one question; a real land() rebuild is recognised as this workflow's own head too. A zip never retried is still recovered.\nEvery mutation that survived last time and that I listed is now caught.\nSTUCK HEADS: an ordinary commit and a merge of main into the branch are both sent. One case waits wrongly: a builder's push that amends or rebases this workflow's own commit keeps its subject, so own_head() takes it for the workflow's; one more ordinary commit frees it.\nSHOULD-FIX: (a) release_send.py:884 (nxt): a retry refused for a reason that doesn't pass (a conflict, say) still records 'this head is tried again after 6 hours'. That is now false: it waits for a push, and asks only after the trim. Reproduced. (b) own_head() rests on the two commit subjects, but no test ties it to them: rewording either in put_outputs or land.rebuild leaves every test green and would silently bring must-fix 2 back. (c) ask_spent says once for this head, but recorded() reads the 6-hour file, so the question is asked again after each trim. Reproduced. (d) Also uncaught by the tests: the retry flag in handover.json, and a passing code set on land()'s second rebuild refusal.\nUNTESTED: real GitHub lag and merge answers, the workflow run live.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21921,
+   "at": "2026-12-25T07:23:46Z"
   }
  ],
- "last_n": 21920
+ "last_n": 21921
 }
