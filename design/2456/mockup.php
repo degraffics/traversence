@@ -35,10 +35,13 @@ $S::line($pdo, 5, 'action', 'CEO', 'Applied (agent, CEO): question: task #503 st
 $pend = function (array $bs, string $at) use ($pdo, $S, $step) { $S::apply($pdo, 5, 'pend', ['kind' => 'founder', 'detail' => fw_detail($bs), 'reason' => fw_pend($bs)], 'the system'); $step($at); };
 $asked = $iso('2026-12-25 15:04:30'); $asked4 = $iso('2026-12-25 14:20:00'); $s00 = $snap();
 
+// #503's email, from the ticket as it stands: [how many briefs wait for him, the email]
+$m503 = function () use ($pdo, $S): array { $q = $pdo->query("SELECT id, next_step FROM support_tasks WHERE ticket_id = 5 AND status = 'No-go' AND next_step LIKE 'Question to Jason%'")->fetchAll(PDO::FETCH_KEY_PAIR); return [count($q), fr_mail((string) $S::ticket($pdo, 5)['ticket_no'], ['id' => 503, 'q' => $q[503]], '', '{since}')]; };
 // 2 briefs: one reminder each
-$pend([$b4, $b5], '2026-12-25 15:05:00'); $clock(fr_sent($b4, $asked4), 1); $step('2026-12-27 14:25:00'); $clock(fr_sent($b5, $asked), 1); $step('2026-12-27 15:05:10'); $put('thread-two'); $back($s00);
+$pend([$b4, $b5], '2026-12-25 15:05:00'); $clock(fr_sent($b4, $asked4), 1); $step('2026-12-27 14:25:00'); $clock(fr_sent($b5, $asked), 1); $step('2026-12-27 15:05:10'); $put('thread-two'); $two = $m503(); $back($s00);
 
-$pdo->exec("UPDATE support_tasks SET status = 'Withdrawn', next_step = 'Withdrawn: no longer needed' WHERE id = 452"); $pend([$b5], '2026-12-25 15:05:00'); $s0 = $snap();
+$pdo->exec("UPDATE support_tasks SET status = 'Withdrawn', next_step = 'Withdrawn: no longer needed' WHERE id = 452"); $pend([$b5], '2026-12-25 15:05:00'); $s0 = $snap(); $one = $m503();
+if ($two[0] !== 2 || $one[0] !== 1 || $two[1] !== $one[1] || substr_count($one[1][1], "\n\n") !== 2) { fwrite(STDERR, "FAIL: #503's email isn't the same three paragraphs when another question waits\n"); exit(1); } echo "PASS #503's email is the same, three paragraphs, with 1 and with 2 questions waiting\n";
 // sent
 $clock(fr_sent($b5, $asked), 1); $step('2026-12-27 15:05:10'); $put('thread-sent'); $back($s0);
 // held, and it goes 20 minutes later
@@ -96,8 +99,7 @@ $mail = function (string $name, array $m, int $id) use ($out) {
     return $text;
 };
 $no5 = 'TRV-20261218-00005';
-$mails = ['email' => $mail('email', fr_mail($no5, $b5, '', $zone('2026-12-25 15:04:30')), 5), 'email-tier5' => $mail('email-tier5', fr_mail('TRV-20261221-00004', [], $qt, $zone('2026-12-22 17:00:00'), 'the Project Manager'), 7),
-    'email-two' => $mail('email-two', fr_mail($no5, $b5, '', $zone('2026-12-25 15:04:30'), '', 1), 5)];
+$mails = ['email' => $mail('email', fr_mail($no5, $b5, '', $zone('2026-12-25 15:04:30')), 5), 'email-tier5' => $mail('email-tier5', fr_mail('TRV-20261221-00004', [], $qt, $zone('2026-12-22 17:00:00'), 'the Project Manager'), 7)];
 
 // the notice settings, from the real Notify::settings (its own process: this one loaded Notify before the kind was added) and the real setting's page
 $g = $out . '/settings.php'; file_put_contents($g, '<?php putenv("TV_TEST=1"); require ' . var_export($app . '/lib/Notify.php', true) . '; $p = new PDO(getenv("MYSQL_TEST_DSN"), "tv", "tv", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); echo json_encode(["ok" => true, "csrf" => "x"] + Notify::settings($p, 1, ["staff"]));');
@@ -119,9 +121,9 @@ foreach (['brief' => $b5, 'Tier V' => []] as $w => $b) {
 $say['refused, nothing given'] = fr_need(['how', 'when', 'ref']); $say['refused, no reference'] = fr_need(['ref']); $say['refused, message'] = fr_need_sent('{id}', '{why}'); $say['refused, not the CEO'] = FR_NOT_CEO; $say['withdraw, staff'] = FR_TASK_OFF; $say['live settings line'] = $live;
 $say['refused, the reminder\'s own id'] = fr_need_told('{key}', '{key}'); foreach (['has', 'over', 'none'] as $h) $say["skipped, $h"] = fr_skipped('{id}', $h); $say['late result'] = fr_late(504, '{what the CEO recorded}'); $say['late result, nothing recorded'] = fr_late(504, '');
 foreach (['waits for the turn' => [false, false], 'has the turn' => [true, false], 'running' => [false, true]] as $k => [$x, $y]) $say["top, $k"] = fr_top(504, $x, $y); $say['top, his login'] = fr_top(504, false, false, true); $say['top, other work open'] = fr_top(504, false, false, false, false);
-$say['mail, two others'] = explode("\n\n", fr_mail('{no}', $b5, '', '{since}', '', 2)[1])[2]; $say['footer'] = FR_FOOTER . ' [' . FR_FOOTER_MORE . ']';
+foreach (['brief' => fr_mail('{no}', $b5, '', '{since}'), 'Tier V' => fr_mail('{no}', [], $qt, '{since}', 'the Project Manager')] as $w => $m) { [$pt, $pb] = fr_push($m); $say["push, $w"] = $pt . ' / ' . $pb; if (!str_starts_with($pb, 'Decision (nothing changes on the site yet)') || preg_match('~https?:|Record ruling|has waited~', $pb)) { fwrite(STDERR, "FAIL: the push isn't the subject and the first paragraph\n"); exit(1); } } $say['footer'] = FR_FOOTER . ' [' . FR_FOOTER_MORE . ']';
 foreach ($say as $k => $v) echo "$k: $v\n"; foreach ($mails as $k => $v) echo "\n--- $k\n$v\n";
 file_put_contents($pf, json_encode($file));
 // no closing date, no close, no approval in his name, in any new word
 foreach (array_diff_key($say, ['live settings line' => 1]) + $mails + ['kind' => FR_KIND_SAYS] as $k => $v) if (preg_match('/7 days|closes? (on|by)|closing|will close|Jason (has )?approved|you (have )?approved/i', str_replace('Yes closes the ticket', '', $v), $x)) { fwrite(STDERR, "FAIL: \"$x[0]\" in $k\n"); exit(1); }
-foreach (['email', 'email-tier5', 'email-two'] as $k) if (substr_count($mails[$k], 'This is the only reminder for this question.') !== 1 || substr_count($mails[$k], 'A reply to this email moves nothing, and nothing is approved until you record your answer on the ticket.') !== 1) { fwrite(STDERR, "FAIL: $k lacks a fixed sentence\n"); exit(1); }
+foreach (['email', 'email-tier5'] as $k) if (substr_count($mails[$k], 'This is the only reminder for this question.') !== 1 || substr_count($mails[$k], 'A reply to this email moves nothing and approves nothing.') !== 1) { fwrite(STDERR, "FAIL: $k lacks a fixed sentence\n"); exit(1); }

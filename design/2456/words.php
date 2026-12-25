@@ -24,18 +24,18 @@ function fr_subject(string $q): string
     $w = (string) preg_replace('/\([^)]*\)/u', '(…)', fw_quote($q));
     return 'Decide: ' . mb_strimwidth(preg_match('/^.*?[?.](?=\s|$)/us', $w, $m) ? $m[0] : $w, 0, 130, '…') . ' (reminder)';
 }
-/** [subject, body]; the button is FR_BUTTON. $since is written out with its zone (an email can't draw the site's time element). $by: who escalated it (Tier V). $others: how many other questions on this ticket wait for him as this is written. */
-function fr_mail(string $no, array $b, string $q, string $since, string $by = '', int $others = 0): array
+/** [subject, body]; the button is FR_BUTTON. $since is written out with its zone (an email can't draw the site's time element). $by: who escalated it (Tier V). Three paragraphs, the same whatever else waits on the ticket (move 22054). */
+function fr_mail(string $no, array $b, string $q, string $since, string $by = ''): array
 {
     $ask = fw_in(fw_quote($b['q'] ?? $q));
     return [fr_subject($b['q'] ?? $q), 'Decision (nothing changes on the site yet): ' . ($b ? 'the CEO asks, ' . $ask : 'only you can decide this (Tier V). ' . mb_strtoupper(mb_substr($by, 0, 1)) . mb_substr($by, 1) . ' escalated it: ' . $ask)
         . "\n\nIt has waited for your answer on ticket " . $no . ' since ' . $since . '. This is the only reminder for this question.'
-        . ($others === 1 ? "\n\nWhen this was written, another question on this ticket also waited for your answer. This reminder isn't about that one." : '')
-        . ($others > 1 ? "\n\nWhen this was written, " . $others . " other questions on this ticket also waited for your answer. This reminder isn't about those." : '')
-        . "\n\nAnswer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing, and nothing is approved until you record your answer on the ticket."];
+        . "\n\nAnswer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing and approves nothing."];
 }
+/** [title, body] of the push, this kind only: the subject and the first paragraph, not live's first 240 characters. */
+function fr_push(array $mail): array { return [$mail[0], explode("\n\n", $mail[1])[0]]; }
 /** The footer, this kind only: live's says "because of your choices", and his email can't be turned off. In the card its last words are a link and no address shows; the plain-text part spells the address out. */
-const FR_FOOTER = 'You get this email because a question on a support ticket waited 2 days for your answer. This kind always comes by email.';
+const FR_FOOTER = 'You get this email because a question on a support ticket has waited at least 2 days for your answer. This kind always comes by email.';
 const FR_FOOTER_MORE = 'Change its push';
 const FR_FOOTER_URL = 'https://traversence.com/admin/dashboard/comms';
 
