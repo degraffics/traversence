@@ -5,17 +5,6 @@
    "id": 2383,
    "record": {
     "kind": "decision",
-    "body": "Build review r10 (CTO): Go. Commit b5bc6f8. All 5 named suites pass (27+19+7 unittest, 71 pytest). M1 closed: parse_territories (release_send.py:107) strips comments, reads libs/paths per territory; both real TeamRunner.php copies (team-wave-4/build, team-pm-8) parse all five territories; missing constant/territory -> None -> high_risk fails closed (:187). M2 closed: site routes map to website/, trvgo/, app/admin/, app/api/ (:159); a superset of the site's own ReleaseKind::territory. M3 closed: pick reads the mirror's TeamRunner.php (sparse, persist-credentials false, read token; queue.py commits by commit-tree so the subdir is never added) and waits for Tier 4 (:392); land's gate refusal is keyed on head and recorded once (:549). Should-fix closed: queue.py:141 refuses pm-run ids in a session. --door-only: tested (DoorOnly), refused without GITHUB_ACTIONS=true (send.py:400), note prefixed, still ends 'built on Sync: ...'. No must-fix. Should-fix, own tickets: S1 an admin module route (/admin/config/dbupdates, /admin/config/testaccounts, /admin/backoffice/orders) maps to app/admin/config/dbupdates..., which doesn't exist; the code is tv_admin_mod_dbupdates/testaccounts in app/admin/sections.php, so an edit there escapes the territory (as it does on the site's ReleaseKind). The test at gates_test.py:105 proves a made-up path. Suggest a change to TeamRunner::TERRITORIES/ReleaseKind: name the section functions or sections.php. S2 both env checks can be spoofed by a prefix: 'GITHUB_ACTIONS=true python3 tools/page-audit/send.py ... --door-only' and 'CLAUDE_CODE_REMOTE_SESSION_ID= python3 tools/page-audit/queue.py ... --as \"x (pm-run 1234567)\"' both pass align.pre (exit 0, checked). Add a hook refusal of --door-only and of those env prefixes in session commands. Nit: high_risk has two docstrings (:171-172).",
-    "role": "cto"
-   },
-   "n": 21235,
-   "at": "2026-12-24T19:31:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "decision",
     "body": "Build review r10 (Release & QA): Go. Commit b5bc6f8 (dde7dbd + b5bc6f8, PR #2874). QA: release_send_test 27 OK; gates_test 19 OK; test_db_config_test 7 OK; pytest session_hooks/pm-task land/send_runs_tests_2067/send_ticket/send_prestage 71 passed. r9 must-fixes: (1) fixed: parse_territories on research/ai-results/ready/team-pm-8/files/app/lib/TeamRunner.php and on handoffs/team-wave-4/build returns all five territories (money, data, address, nations, privacy) with every lib and path of the constant, checked entry by entry; unreadable or incomplete fails closed (tested). (2) fixed: DoorOnly tests kill both mutations (--door-only dropped from door()'s command; send.py's GITHUB_ACTIONS guard ignored), and the guard()/pipeline/no-service-defs branches. (3) fixed in code: pick reads the mirror's TeamRunner.php (sparse checkout) so a territory zip waits for its Tier 4 instead of looping, and land's gate refusal is keyed on the head. Mutations killed (12): fail-open on missing names, terr None branch, OSError -> {}, admin route mapping, lib match, land ignoring territories, both door-only ones, guard tests, pipeline check, queue.py pm-run refusal. Survived (4): comment stripping removed (the new key-local parser reads the real file the same without it, so the test does not pin it); /api/ -> app/ mapping; pick without the mirror (candidate passing territories); land's gate refusal not keyed, and the yml's next --mirror flag. send.py without --door-only is unchanged for sessions (the guard and note prefix apply only with the flag; send tests pass). Should-fix (follow-up ticket, not blocking): tests for pick reading the mirror (cmd_next/candidate with a territory zip -> wait), the keyed land refusal, the yml --mirror flag, and a commented-out territory to pin comment stripping; the GITHUB_ACTIONS check is an env check a session can set, so the record's 'allowed only in GitHub Actions' should say so (staging look still re-runs the named tests); Known limits' background-process bullet still says land does not re-run send.py's door (zip check), which r9's --door-only now does; the live mirror's TeamRunner.php was not read here: if it lacks all five territories every handover fails closed to Tier 4 (safe, slower). Second docstring in high_risk is dead text.",
     "role": "Release & QA Engineering Lead"
    },
@@ -4706,7 +4695,18 @@
    },
    "n": 21634,
    "at": "2026-12-25T01:55:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "x",
+    "role": "cfo"
+   },
+   "n": 21635,
+   "at": "2026-12-25T01:56:06Z"
   }
  ],
- "last_n": 21634
+ "last_n": 21635
 }
