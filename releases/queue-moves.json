@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "PM on plan r3 (265d8a060): the Planning Go (21744) stands for r3's CTO rulings (move 21759): one save for withdrawals and tier, the tier line last; Queued tasks withdrawn only if never sent or the call is lost after 90 minutes; Running ones never touched; SupportQueue::timeOnly added. Condition: the ADR manager confirms, as its own subagent and before Build, the narrowing of its condition 3 (21731), so an 'Answer the escalation' task is withdrawn only when a different role should answer it or exactly one of the two tiers is V. A changed condition is reviewed again by its author (playbook R7).",
-    "role": ""
-   },
-   "n": 21763,
-   "at": "2026-12-25T04:13:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support",
     "what": "SupportRun::afterAnswered (SupportRun.php:625) doesn't check the answerer's authority: a Tier I task still running could close a question on a ticket since raised to Tier III or IV",
@@ -4627,7 +4616,24 @@
    },
    "n": 22162,
    "at": "2026-12-25T10:24:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A Decision Brief can't be read from its ticket: ticket 5's page shows only the one-line question ('Approve the playbooks draft (claude-docs/support-queue-playbooks.md, releases/support-queue-playbooks.json, both in main) as the Done-when asks?') with repo paths as plain text. There's no summary of what's being approved, no evidence (checks run, results), no options, no recommendation and no links ",
+    "why": "Jason, 2026-12-25, on ticket 5: 'how i am supposed to read the brief from the ticket?' A Founder decision must be readable where he answers it (R20's Decision Brief; R21: a link for every place he acts; R26: no dead end). Related: move 21903 (code doesn't check a brief's four parts).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "On /admin/dashboard/support/<id>#st-wait a waiting brief shows its four parts (what's asked, the evidence with its sources, the options with their effects, the recommendation) and a working link to each file or page it names; ticket 5 shows its brief that way at 1280 and 390; a page test checks the parts and links",
+    "type": "issue",
+    "words": "Jason, 2026-12-25, on ticket 5: 'how i am supposed to read the brief from the ticket?' A Founder decision must be readable where he answers it (R20's Decision Brief; R21: a link for every place he acts; R26: no dead end). Related: move 21903 (code doesn't check a brief's four parts).",
+    "refs": []
+   },
+   "n": 22163,
+   "at": "2026-12-25T10:39:52Z"
   }
  ],
- "last_n": 22162
+ "last_n": 22163
 }
