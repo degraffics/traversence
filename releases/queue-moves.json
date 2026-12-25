@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on the rebuilt zip support-tier-true-2427.zip (commit 0f0eb068 on claude/2427-tier-from-condition), sha256 d3a15019\u2026c0b0, which I hashed from the branch. I compared it with ad58360d (my check after 21776): only SupportQueue.php and release.json differ.\nBoth must-fixes are closed. (1) release.json carries data_reason (the rows, TRV-20261218-00003 and -00008, and how each change is undone) and high_risk 'data (0180 territory 2)', so release-send requires this gate. (2) trueTier writes the tier line's undo_data as a set_field on tier in the same transaction, so one Undo puts the tier back. tierSetOf reads an undone tier line as a person setting the old tier, so the code never lowers it again. timeOnly also reads those lines, so a ticket put back to Tier V waits Escalated for Tier V. php -l on SupportQueue.php is clean. The builder reports tier_true.php 86 of 86, including Undo restoring Tier V and holding, a second Undo refused, and an old Undo never overwriting a newer tier, each mutation-checked. Release & QA is gating this sha.\nAccepted as stated: three listed tests fail or skip while live's support-paused.json is present, said in evidence; a rollback on a real deadlock is not tested; a PM question sent under 90 minutes before an Undo is left as under way until its call is lost.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0"
-   },
-   "n": 21781,
-   "at": "2026-12-25T04:37:38Z"
-  },
-  {
    "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "done_when": "a live-read of table support_tickets, read=rows, shows tier 1 on ids 3 and 8, tier 2 on id 4 and tier 4 on ids 5, 6 and 7; a live-read of table support_thread, read=rows, has for ticket ids 3 and 8 a line by the system saying 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes; /admin/dashboard/support/3 at 1280 and 390: the text of #st-tierv is exactly \"I\", not only containing it, and so on support/8; /admin/dashboard/support/4 at 1280 and 390: the text of #st-tierv is exactly \"II\"; /admin/dashboard/support/5 at 1280 and 390: the text of #st-tierv is exactly \"IV\", and so on support/6 and support/7",
@@ -4611,7 +4597,18 @@
    },
    "n": 22180,
    "at": "2026-12-25T11:02:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "The fault left in the CTO's no-go (move 22168) is fixed: what the CEO records is kept whole on the ticket, on a plain Done and when the result withdraws the brief. Also fixed: a finished task is never taken for the CEO's. The content editor's clearer phrase (move 22165) is in. New zip sha256 f52a0a75ee54605507046609ffcb542c505b6cb30fcb512287b17d74b328e3c6; it replaces ecdb8904. founder_remind.php 134 of 134 in live's zone and in UTC; 51 deliberate breaks each make it fail; founder_remind.mjs 40 of 40; map_check Go, rules_check Go with 36 gaps, zipcheck clean. The CTO looks again next. Nothing is live.",
+    "role": ""
+   },
+   "n": 22181,
+   "at": "2026-12-25T11:03:47Z"
   }
  ],
- "last_n": 22180
+ "last_n": 22181
 }
