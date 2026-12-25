@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, handoffs/2445-plan.md r2 (fb67642b6), against move 21881's conditions, the CTO's move 21892 and the sources (mirror 241eda1): GO WITH CONDITIONS. Code and records read; live not read, no test run.\nMET: 1 (the set state is used and cited), 2 (the 7-day close), 7, 8, 9, 10. 4 is ruled by the CTO (R3): the ticket stays IV, the brief is the Tier V item. 6: first email dropped, the CEO sends the brief. The one suggested change is Tier IV, its Prior Ruling Check recorded in 21892; nothing here needs Jason.\nSTILL OPEN, each to be in the build and its tests:\n1. HIS NAME (old 5). His own login moving the ticket is right. The relay path isn't closed: any Back-Office staff can record \"Jason: yes\" (api/support.php), and any can press Run (task_run, api/support.php:97-99), not only the CEO or Project Manager as C5 says; rerun() writes no line naming who pressed. The packet then hands the CEO's run those words as a ruling (SupportRun.php:1720), and it could finish the brief as approved. So: (a) the server marks each ruling line as recorded on his own login or relayed, and by whom, and the packet carries the mark; (b) the brief's run is told a relayed line isn't his approval unless a session passed on his exact words to a sent brief (R20; FAQ 030/3050 is the precedent), else it asks again; (c) Run on a brief is held in code to the CEO, the Project Manager and the Founder, or C5's words change to say any staff, and either way the line names who pressed; (d) on his login, words he records as someone else's are not his answer. Test each.\n2. ADR CHECK BEFORE HIM (old 3). Accepted as a stated gap, not as met. The duty is the CEO's (R20; actions.md:323-334), no source makes code prove it, and this release adds no new way to ask him. But 0184 \u00a75 wants the four-part format enforced by code and the answer by button, and the support queue has neither. Open one ticket: a support brief carries its ADR result and four parts, and code refuses one without. Until then the CEO's brief cites its ADR check in its evidence.\n3. CLOSE AND REMINDER. Counting from the newest brief, one already over 7 days old when it enters Pending would be closed in the same run, unreminded. Count from the later of the brief and the entry into Pending, and never close until the reminder was delivered: it may be his only notice, since code no longer checks that the CEO's email went. It opens \"Decision (nothing changes on the site yet)\" (R20) with the full link (R21). Say what it quotes in case (b), where there is no \"Question to Jason\".\n4. AFTER THE CLOSE (R26). Reopen goes to Diagnosing (TRANSITIONS, reopen_same), not back to the brief. If he answers from the email on a Closed ticket, the page must offer the way on, and his words must reach the brief's task. The close note says where Reopen leads.\n5. THE RECORD (old 4). A dated 0184 note lands with the release: the change to \u00a71's note item 2 and \u00a72's table, the label, how a Tier IV ticket can wait on him, citing 21892. r2 doesn't list it.\n6. NOT COVERED: a question to Jason from another role still loops through paid CEO sessions. Open its ticket before release, not only tell the Project Manager.\n7. CITE: \"the CEO sends\" is actions.md:340; :338 is only the recorded answer.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21898,
-   "at": "2026-12-25T07:11:00Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2423,
    "design": {
@@ -4596,7 +4583,20 @@
    },
    "n": 22297,
    "at": "2026-12-25T13:18:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2481,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go on handoffs/2481-plan.md r1 (commit b079ad4, mirror 7140737), with the ADR gate's conditions A\u2013E (22294). (E) The reading is recorded: SupportQueue::asksFounder stays a word match, because it only decides that the ticket waits for him (CTO 22116); the account-id check goes on who may answer. The Done-when's 'to him' clause is read as 'only his account may answer'. (A) Accepted as a stated assumption the system measures: every active, non-test Founder-level staff row is Jason's (as CommsSetup::founders reads it). The release adds a check that opens a ticket by code if more than one such row is ever active, so the assumption is never silent. The one refusal sentence goes to a content editor agent at Build; no design reviewer is needed.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22298,
+   "at": "2026-12-25T13:18:54Z"
   }
  ],
- "last_n": 22297
+ "last_n": 22298
 }
