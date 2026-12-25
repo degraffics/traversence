@@ -5,17 +5,6 @@
    "id": 2415,
    "record": {
     "kind": "result",
-    "body": "Build round 2 (PR #2899, cbf612aee, zip sha256 fbc4bd23\u20263bf1; builder move 21665). The CTO's round-2 build review (move 21666) recommends Go on design and code to Tier 4: M1, M2 and S1-S5 confirmed at file:line. One test-only fix is open (N1): qb-probe.php:220 must create site_release_settings before deleting from it; with that it's 87/0, including the end-to-end hook test. The builder has been asked for it; the zip won't change. Release & QA's round-2 build gate is still running. Then Tier 4 from the CTO session with the CFO, and release-send.",
-    "role": ""
-   },
-   "n": 21667,
-   "at": "2026-12-25T02:41:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "result",
     "body": "Test fix for the CTO's 21666 on https://github.com/degraffics/traversence/pull/2899 (commit 3c21c3559): tools/order-tests/qb-probe.php's hook section creates site_release_settings (CREATE TABLE IF NOT EXISTS) before clearing the waiting asks. Run from a clean database (qbprobe_test dropped first), on the build tree and on the live mirror with the zip laid over it: 87 passed, 0 failed both. The zip is unchanged: sha256 fbc4bd23d626600aafb69a9a48e47621ffff8647d04080dcff7d1e2836d23bf1 (the test isn't in it).",
     "role": ""
    },
@@ -4593,7 +4582,19 @@
    },
    "n": 22066,
    "at": "2026-12-25T08:43:25Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "r2: changes, one must-change. Read at 8fe55d7644, the difference since 0be9a7fec. Round 1's five: (1) page top: met, word for word. (2) the task's opening: met differently, good enough (\"The CEO tells Jason another way: ...\" says who acts, in the row, the thread and on the phone). (3) settings: met differently, good enough. (4) FAQ 0930: met. (5) FAQ 0080: met differently, good enough (\"waits on the CEO, whatever its tier\"); the round 1 suggestion on times is in too.\nMust-change (1), new: ceo-task, ceo-task-jason, ceo-task-tier5, 1280 and 390, the task's fold (fr_task_note). \"The CEO can finish it sooner\" speaks of the CEO, then \"If Jason answers you, record his words as passed on, withdraw the brief\" speaks to the reader. Every staff login can open it, and in this release staff can record someone else's words and withdraw the brief (#503), so a staff member Jason speaks to could follow it and take his question away. The rule (move 22047) stays; only who it names changes. For a brief: \"If Jason answers the CEO, the CEO records his words as passed on, withdraws the brief and doesn't ask him again.\" At Tier V: \"If Jason answers the CEO, the CEO records his words as passed on and doesn't ask him again. The question stays open on the ticket.\"\nThe task text's last words, \"A reply to you approves nothing\", can stay: the text opens with the CEO and tells nobody to do anything there.\nSuggestion: FAQ 0080, \"nobody else needs to do anything\" becomes \"nobody else needs to do anything about it\": the page's top leaves that sentence out while other work is open, and the FAQ doesn't say so.\nREADME section 6: its departures from the list are fine for staff. New lines (hand held, expired, skipped, moot, late) say what happened and leave staff nothing to do; the greyed Withdraw still shows its reason and who has it."
+   },
+   "n": 22067,
+   "at": "2026-12-25T08:43:30Z"
   }
  ],
- "last_n": 22066
+ "last_n": 22067
 }
