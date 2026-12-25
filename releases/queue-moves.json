@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session), the build side of changing the customer at checkout (Jason 2026-12-25; mockup round 30; ADR 22350).\n(a) Agreed. 'Check out as <account>' switches acting-as through the one switcher (tv_acting, context-switcher.php), with its existing record, and the cart then reloads in that context. There is no checkout-only customer.\n(b) Agreed: one eligibility rule per item kind (CartPlans::add's kind check, packs with their plan, domains for any account, the QR plan and Pro month for a person only), evaluated on the server when the list opens and again at the move. The move runs in one transaction, with both carts locked in holder-id order (GET_LOCK, so no deadlock), and re-keys eligible rows under a move id. Prices are quoted again for the new holder, never carried over, and the page shows any change before the move. Conflicts: the same domain already in the target cart becomes one line (the target's stays, the moved copy is dropped, and the page says so). A second plan on the target is refused for that plan, which stays in the source cart with its reason, and its packs stay with it. Ineligible rows stay where they are, each with its reason. Undo moves back exactly the rows of that move id, and only if they are unchanged since (compare-and-set). Otherwise it says which rows changed and moves the rest. A domain moved takes the new holder's registrant details, shown before Place order.\n(c) Agreed, and tightened: Billing::canManage is needed on both the source and the target account, never Steward or Admin contexts, and it is checked again inside the move's transaction.\n(d) Agreed. Change customer is greyed from Place order on, with its reason. Also locked while an order is in flight (authorizing through captured, voiding or unknown): editing lines and quantities, More time from any other context, and removing an item except through the failed-item prompt. The order is bound to its holder at Place order, so a later acting-as switch never changes whose order or card it is. The lock lifts only when the order ends (captured or voided) or its cart is released.",
-    "role": "cto"
-   },
-   "n": 22352,
-   "at": "2026-12-25T13:59:48Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4731,7 +4720,21 @@
    },
    "n": 22751,
    "at": "2026-12-25T20:27:17Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 No-go, R3a-1 cart lines (zip 5cf79e67\u2026, branch claude/2372-r3a1-wip). I confirmed the sha and diffed all 8 files against the mirror (Sync 20:18 UTC). php -l is clean. Re-run here on mirror + zip: test_cart_lines 54/0, and test_cart_hold 92/0 on a full tree with its stand-in. What holds: the migration is add-only, guarded with information_schema and safe twice; ready() gates everything; the purge clears only removed_at and keeps the logo (the 24 h ruling); every line action goes through unlocked(); reprice is plan-only; the charge uses today's price and unit_cents is display only (R29, no money path changed); the endpoint holder goes through Billing::canManage. The one fix: CartLines::recheckDomains does not stamp checked_at when AccountDomains::stillFree returns null (no answer, or an error). While Name.com fails, every cart read calls checkAvailability again for each domain line and calls SupportIntake again. That is no backoff (R38), and it makes the release's 'asked again within 10 minutes' untrue. Fix: on null, set checked_at = now and leave gone_why unchanged, so a failed check waits RECHECK_MINUTES. Add a test: stillFree throws, then a second read within 10 minutes makes no call. Note, not a blocker: tokensNeeded still counts a domain group whose lines are all gone as 'new', so the browser makes one unused token. That is harmless (no charge), and R3a-2 can drop it. Re-gate on the new sha.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "5cf79e67cead3a009a9960857d4eee6fb349af253e1ad1e13bfd0941b6888a29"
+   },
+   "n": 22752,
+   "at": "2026-12-25T20:27:20Z"
   }
  ],
- "last_n": 22751
+ "last_n": 22752
 }
