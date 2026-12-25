@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched: 1) storage $3.84 to Jan 9 doesn't fit Dec 24 (16/31 days of $5.95 = $3.07): use Billing's figure. 2) name the plan once: 'on Brew House's Core Partner plan: $X to Jan 9, then $5.95/month' in both places. 3) '3 of your 4 items can go' -> 'Owner \u00b7 3 of your 4 items can move here'. 4) 'Personal Plus is a plan for people' -> 'Personal Plus is a personal plan, so it stays in your cart'. 5) 'Another login? \u2026 this cart stays with you' -> 'Paying from another login? Sign out and sign in with it. This cart stays on your account.' 6) #switched: 'Prices are for Brew House's account.' -> 'Prices are now Brew House's: storage is prorated to its plan, and any promo code is checked again.' 7) R16 FAQ needed: 'Can I check out as my business instead of myself?' (wording in the panel reply)."
-   },
-   "n": 22367,
-   "at": "2026-12-25T14:03:02Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:releases",
@@ -4730,7 +4718,21 @@
    },
    "n": 22766,
    "at": "2026-12-25T20:59:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. r4 sha verified. SupportQueue/SupportRun: (r4 vs live abbb113) hunks identical to (r3 vs 1c5349b); #2532's delta (pause, offList, together) identical in r4; php -l clean. Other 8 files byte-identical to r3; release.json differs only in base text. map_check Go, rules_check Go (32 gaps, no checks yet), zipcheck clean (check-out warning: #2530 on nextInOrder). 52 support-step5 scripts on mirror vs mirror+zip, pause file removed: same counts; test_support_visibility 0/fail-missing -> 61/0. reply_shots (mockup script, not a test): Customer sample stays Verifying with the zip, as with r3 on 1c5349b: intended PRIVATE_VERIFY hold (22519 (4)). Not run: PHP 8.0, MySQL 5.7, live.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "8db2100713f90102d43d3a6d0240b226c58ef24bc4571738260f49a7975e268a"
+   },
+   "n": 22767,
+   "at": "2026-12-25T21:03:52Z"
   }
  ],
- "last_n": 22766
+ "last_n": 22767
 }
