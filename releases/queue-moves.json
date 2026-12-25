@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Voice fits the console (plain verbs, '(nothing was cut)', '<action> fixes it'). Changes: 1) 390 over shot: size line cut at 'Verify reads up to'; it must wrap (R17, R8). 2) Size line over: ': Verify reads up to 20 items' -> ': Verify reads up to 20; join or split them'; ': item k is over 1,000 characters' -> ': item k is over 1,000 characters; split it' (same advice as the server's). 3) Held note: 'Verify reads only part of it, so it is held: <reason>. \u270e in Details fixes it.' -> 'Verify is held, because it would read only part of this Done-when: <reason>. \u270e in Details fixes it.' ('it' named the Done-when, but Verify is what is held). Use the same lead in Verify's own refusal, now 'Verify would read only part of it: \u2026'. 4) Per-item reason starts 'Done-when item 3 is\u2026' but the count reason 'the Done-when has\u2026': make it 'the Done-when's item 3 is 1,204 characters; Verify reads up to 1,000 an item: split it (nothing was cut)'. 5) Thread question: '\u2026 with a cited set_field (Details, Done-when \u270e), and Verify reads it whole?' -> 'Will you shorten or split the Done-when (Details, Done-when \u270e, with its citation), so Verify reads it whole?' (no code word set_field; a real question). Same for the system ticket's Next. 6) R16: add to FAQ 0080 after 'numbered, and where it comes from': 'It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked, and a longer Done-when holds Verify until \u270e in Details shortens or splits it (nothing is cut).'"
-   },
-   "n": 21267,
-   "at": "2026-12-24T19:43:08Z"
-  },
-  {
    "session": "advocate-staff-views (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4713,7 +4701,18 @@
    },
    "n": 21666,
    "at": "2026-12-25T02:40:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Build round 2 (PR #2899, cbf612aee, zip sha256 fbc4bd23\u20263bf1; builder move 21665). The CTO's round-2 build review (move 21666) recommends Go on design and code to Tier 4: M1, M2 and S1-S5 confirmed at file:line. One test-only fix is open (N1): qb-probe.php:220 must create site_release_settings before deleting from it; with that it's 87/0, including the end-to-end hook test. The builder has been asked for it; the zip won't change. Release & QA's round-2 build gate is still running. Then Tier 4 from the CTO session with the CFO, and release-send.",
+    "role": ""
+   },
+   "n": 21667,
+   "at": "2026-12-25T02:41:29Z"
   }
  ],
- "last_n": 21666
+ "last_n": 21667
 }
