@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's ruling (move 21597): 'A transaction can not come to a person for processing it must be handled by the system or it can't be processed.' For #2372 this means the partial-capture fallback is a system fallback decided by the CFO and CTO at Tier 4 before Build, not a question for Jason (Planning condition 2 changed to match). Builder's check against the approved design: two current paths would hand a transaction to a person. (a) If a domain registers after a void or cancel (the CFO's 20915), the design raises Needs attention for the CFO. (b) A failed void or unknown state opens a ticket (the CTO's 21585). Both need a system path (for example: cancel or delete the registration within its grace period, and keep polling or voiding by the Request-Id until definite) and go to the CFO and CTO with the partial-capture fallback. The buyer's own choices (Keep trying, Finish without, Cancel) are not processing by a person.",
-    "role": ""
-   },
-   "n": 21599,
-   "at": "2026-12-25T00:36:30Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4595,7 +4584,17 @@
    },
    "n": 21998,
    "at": "2026-12-25T08:02:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2445,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval for release 1 only: mockup r3 (move 21985, d3436c154f), README section F, with the build list's wording changes (handoffs/2445-build-list.md on claude/2445-founder-wait). All five named roles pass: cognitive-load 21989, advocate-staff-views 21990, content-editor 21993, editorial-director 21994, ui-ux-reviewer 21996. Condition: the content editor and the editorial director check the built page against the merged build list at the Build gate, since no reviewer read the merged list. The two rule points with the CTO (a second answer from Jason on a Tier V question; refusing Done on a brief waiting for him) follow the CTO's ruling."
+   },
+   "n": 21999,
+   "at": "2026-12-25T08:02:20Z"
   }
  ],
- "last_n": 21998
+ "last_n": 21999
 }
