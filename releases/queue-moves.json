@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "r2: CHANGES (commit 8fe55d7644). Round 1: 1, 2, 3, 4, 7 and 8 met; 5 met differently (the paragraph is gone, move 22054: good); 6 met differently (names Jason, true for every reader: good). README 6.1's departures from the list are right. Five new must-changes, each with the state that breaks it:\n1. FAQ 0080, \"While that task is open the ticket works that task and waits on the CEO, whatever its tier; nobody else needs to do anything.\" State: another task or question is open, or the reader is Jason, who can still answer. The page's top already drops the sentence there (fr_top); the FAQ still says it always. Replace with: \"While that task is open the ticket works that task and waits on the CEO, whatever its tier. Jason can still answer on the ticket.\"\n2. fr_task, \"the site's reminder about {what} wasn't delivered\". State: the CEO's hand message was taken over, then held too long or failed twice: it wasn't the site's. Replace with: \"the reminder about {what} wasn't delivered\".\n3. fr_held with $second, \"was sent once more, by email only, and it is not delivered yet: its email is held\". State: a resend that meets a pause: retryEmail only writes a held route (move 22046, 1), so nothing was sent. Replace the opening with: \"The reminder to Jason about {what} was due to go once more, by email only, and it is not delivered yet: its email is held ({why}).\"\n4. fr_hand_expired, \"The site sends its own reminder about {what}.\" State: he answered, or the brief was withdrawn, before the message expired or before the site's own send: none goes. Replace with: \"If the question still waits for him, the site sends its own reminder about {what}.\"\n5. fr_skipped. State: asked again, and the message carries the earlier asking's id: the question does wait, its new asking has no reminder yet, and the id does match a question, so all three reasons are untrue. Change 'none' to: \"its id is not for any question waiting on this ticket now\", and use it for an earlier asking's id as well as a mistyped one (-told ids too).\nNot a must: plan r8 (move 22047, 3) puts the CEO's task back after an Undo, and refuses the Undo of code's own withdrawal once he answered; words.php has no line for either."
-   },
-   "n": 22068,
-   "at": "2026-12-25T08:43:49Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "record": {
@@ -4625,7 +4613,22 @@
    },
    "n": 22467,
    "at": "2026-12-25T14:50:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "Follow-ups from #2523: (1) batchrun_run_test fails on live's code, before #2523; (2) Scheduler's batch_tick description says 'for three hours \u2026 never a retry', which isn't what BatchRun does: make the words true; (3) the CTO's should-fix, adding high_risk and data_reason to the release.json of support build jobs; (4) fold ticket 6's two per-call machinery tickets from task #581 into one, now that ",
+    "why": "Left over from #2523 (handoffs/2523-build.md); deferred so the gated sha didn't change.",
+    "source": "",
+    "goal": "protects the release checks (gate evidence)",
+    "goal_words": "protects the release checks (gate evidence)",
+    "level": "due",
+    "done_when": "batchrun_run_test passes on live's code"
+   },
+   "n": 22468,
+   "at": "2026-12-25T14:50:39Z"
   }
  ],
- "last_n": 22467
+ "last_n": 22468
 }
