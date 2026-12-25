@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Plan for #2415, as ruled and signed off: the CTO's 21629 with its ruling (relayed by the session manager), ADR 21628, CFO 21644/21638, CTO R7 21645. (1) Trigger: qb_probe_tick runs on live (NOT_ON_STAGING), woken by Dispatcher::wake on the record that asks for it, and is sandbox-only by code: QuickBooksPay::guardSandbox() runs the probe through withEnv('sandbox') with the QB_SANDBOX_* keys and the sandbox realm. If those keys aren't in the live .env, it refuses and says so, and it never writes .env. Production mode and api.intuit.com are never touched. (2) Form: a behaviour-checks entry for quickbooks in service-defs.php (Suggest a change to 0173, Tier 3 CTO, with the CFO asked), plus a small QbProbe that runs on request, one run per asking record, so it isn't dead code (R11). (3) QuickBooksPay gains payCallRaw, sandboxToken, authorize (capture:false, token or cardOnFile), capture(id, amount), void and chargeById, all through payCall, httpRetry and StagingGate. (4) Items: (1) authorize $10; (2) capture $6, then try $4; (3) a further capture refused; (4) a fresh authorize voided; (5) Request-Id resent plus GET; (6) lifetime and (7) void fee recorded from Intuit's docs as not observed, the CFO confirming item 7; CFO (a): a saved-card authorize captured once, and a second voided; CFO (b): two authorizations on one card in one order, one captured and one voided, each with its own Request-Id. (5) The raw codes, status and intuit_tid of each go to #2372 via QueueDispatch::record. (6) Test tools/order-tests/qb-probe.php in mock mode: capture:false and Request-Id in the payload, the item shapes, refusal in production or without sandbox keys, no call to api.intuit.com, one run per ask. The sandbox card number and the void endpoint are checked against Intuit's docs at Build.",
-    "role": ""
-   },
-   "n": 21647,
-   "at": "2026-12-25T01:59:24Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2397,
    "record": {
@@ -4590,7 +4579,20 @@
    },
    "n": 22046,
    "at": "2026-12-25T08:30:56Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, handoffs/2456-plan.md r5 (7a0dccee96), 2a's changes since r2, with move 22036 and handoffs/2456-design-r2.md: GO WITH CONDITIONS. Tier IV; nothing for Jason. I had not read r3 or r4, so I read all of 2a. Nothing run; live not read.\n\nFITS WHAT IS SET\n- One resend on the same message: support-queue-actions.md:349 (resent once, then the CEO) and 0172:770. The rule that a failed reply address isn't written to again stands, as the option is off for customer replies.\n- The hand message taken over: one reminder, no loop (actions.md, Limits).\n- Code withdrawing the CEO's task: R20 and 0184's note on no dead ends.\n- Waiting for its turn and a pause: 0184's note on #2426. The CEO finishing it sooner starts no task and moves no turn, and telling Jason is the CEO's job (R19, R20). It is an exception to \"in its order\", so it is written down (1).\n\nCONDITIONS\n1. A NOTE TO 0184, WITH 2a. The plan's only closing line is 2b's, but release 1's note, item 6, says \"no reminder\" and is untrue once 2a is live. Add a dated line: the reminder is live; one resend; a hand message counts as it; the CEO's task, who finishes it, and that a CEO session may do so before its turn; code withdraws it when the question ends. The close stays dated.\n2. NOT ASKED TWICE (R20; 21935 no. 1). The CEO's task ends \"A reply to you approves nothing\" and says he answers only on the ticket. If he answers the CEO when told, the CEO would send him back to answer again. In the task or its fold: \"If he answers you, record his words as passed on, withdraw the brief and don't ask him again.\" At Tier V that way comes with 2b; until then say what the CEO does.\n3. A DEAD END. The brief is withdrawn, or the ticket merged, so code withdraws the CEO's task. Someone then undoes that: the question waits again on the same key, the resend is used, and nobody has a task to tell him. Put the task back while the reminder is undelivered. Undo of code's own withdrawal must not bring it back once he has answered. Test both.\n4. NOTHING LOST IN SILENCE. (a) A skipped hand message gets a line on its ticket: not sent, and why. (b) A late CEO result raises no alarm, but its record of what he was told stays on the thread as one line (R0, R20).\n5. SETTINGS. The plan says the row gives the reason; design r2 section 4 dropped it. 0172 section 4.4 wants the reason for what can't be turned off. For example: \"Only Jason (the Founder) gets this one. It always comes by email, because a ticket waits for his answer.\"\n6. FAQ 0080, design r2: \"While that task is open the ticket is Escalated\" is untrue for a brief from Diagnosing, Evaluating or Resolving: it goes back to that status (#2445 C4). Say \"the ticket works that task\".\n7. EMAIL STANDARD. 0172's note of 2026-11-27 (Jason): every email uses the branded template, with no raw addresses. Live's Founder emails don't yet (Work #81), and I missed it before. The new footer is named for what the email is, as that note wants, but shows a raw address. Use the template, or the CTO and the CMO record that this kind follows live until #81. It doesn't move 2a's date.\n\nNOT BLOCKING: FAQ 0050 says any task can be withdrawn; one clause for this one, or 2b's 0050 carries it. A hand message's footer still says \"from the session manager\", which the same 0172 note rules out: #81.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22047,
+   "at": "2026-12-25T08:31:01Z"
   }
  ],
- "last_n": 22046
+ "last_n": 22047
 }
