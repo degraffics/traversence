@@ -25,7 +25,7 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
   - `send` is read only: the PR's tests run there, and no write token exists in that job.
   - `land` runs main's code with write access. It takes the handover facts from pick's artifact, and only send's verdict markers and send.py's three outputs, as files.
 - **A sent-but-unmerged PR is found again.** release-send's own commit carries `Handover: {json}` and lands on the next run, so it is never stranded.
-- **A refused head is skipped** until a new push.
+- **A refused head is skipped** until a new push. *(#2448, CTO Tier 4, 2026-12-25: a merge refused only for a passing reason gets one automatic retry, with no push, on a later run: GitHub's head read lagging the head this workflow just pushed, or main moving between the verify and the merge. `land.py` `PASSING`; the retry is recorded by the zip's sha256 before it is sent.)*
 - **`land()` takes the PR number** rather than looking it up, and **refuses before any rebuild if the head moved** after verification.
 - **The hook also refuses a session's `land.py`**, plus `./send.py`, `env python3 …` and `python3 -B -I …`. Its refusal text follows the switch.
 - **New tests:** put_outputs (lease on the verified head) and the sent-PR recovery.
@@ -42,7 +42,7 @@ Ticket #2383 (move 21132). Planning Go: move 21166 (PM), on plan r3 (move 21165)
 - **The recovery reads only this PR's own commits** (`origin/main..head`), never main's history. `land.rebuild()` carries the Handover line into its rebuild commit.
 - **Since #2397** a refusal's log and record are built from reason codes, never from send.py's output, and the `refused` marker carries those reasons (20,000 characters, checked again by land). See `handoffs/2397-refusal-reasons-plan.md`.
 - **Dedupe window:** the refused-head skip reads the 6-hour trimmed queue file, so after the trim a refused head is tried and recorded again (one setup every 6 hours, not every run). Stated, not fixed.
-- **An unmerged resend is skipped until someone pushes, or until the 6-hour trim** of the queue file (then it is tried once more). Its "sent, not merged" record is keyed `release-send <head12>` on the last head this run pushed itself (its outputs, or land's rebuild), never a head someone else pushed meanwhile (CTO r5). `cmd_land` is tested with its seams stood in for these cases: the key, the skip, a marker other than "now", a swapped zip, and landed. The resend commit is made with `--allow-empty`, so identical outputs never crash it. Release & QA r4 found this retry loop.
+- **An unmerged resend is skipped until someone pushes, or until the 6-hour trim** of the queue file (then it is tried once more), but for #2448's one retry above. Its "sent, not merged" record is keyed `release-send <head12>` on the last head this run pushed itself (its outputs, or land's rebuild), never a head someone else pushed meanwhile (CTO r5). `cmd_land` is tested with its seams stood in for these cases: the key, the skip, a marker other than "now", a swapped zip, and landed. The resend commit is made with `--allow-empty`, so identical outputs never crash it. Release & QA r4 found this retry loop.
 - **Untested end to end** (Done-when 4's first live release is the proof): `cmd_send`, `claims_on_main`, `cmd_land` against real git and GitHub, the gate re-read, the rebuild carrying the Handover line, and the forged-commit case run through `cmd_next` (its test only reads the source).
 
 ## r7–r8

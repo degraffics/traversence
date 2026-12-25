@@ -49,6 +49,8 @@ class FakeGH:
         return {'state': 'closed' if self.merged else 'open', 'merged': self.merged, 'mergeable': ok, 'head': {'sha': head}}
 
     def merge(self, n, sha):
+        if sha != sh(self.tmp if hasattr(self, 'tmp') else os.path.dirname(self.origin), 'git', '--git-dir=' + self.origin, 'rev-parse', 'refs/heads/' + self.branch):
+            return False, {'message': 'Head branch was modified. Review and try the merge again.'}   # GitHub merges only the head it is asked for
         w, ok = self._try()
         if not ok:
             shutil.rmtree(w); return False, {'message': 'Pull Request is not mergeable'}
@@ -60,6 +62,28 @@ class FakeGH:
 
     def ping(self):
         self.pings += 1
+
+
+class LagGH(FakeGH):
+    """GitHub's lag (#2448): after a push, its API answers with the head before it for `lag` more reads (and `merge_lag` merges)."""
+    def __init__(self, origin, branch, lag=0, merge_lag=0):
+        super().__init__(origin, branch)
+        self.lag, self.merge_lag, self.seen, self.left, self.asked = lag, merge_lag, None, 0, []
+
+    def pr(self, n):
+        cur = super().pr(n)
+        if self.seen and cur['head']['sha'] != self.seen['head']['sha'] and self.left < self.lag:
+            self.left += 1
+            return dict(self.seen)
+        self.seen, self.left = cur, 0
+        return cur
+
+    def merge(self, n, sha):
+        self.asked.append(sha)
+        if self.merge_lag > 0:
+            self.merge_lag -= 1
+            return False, {'message': 'Head branch was modified. Review and try the merge again.'}
+        return super().merge(n, sha)
 
 
 class Land(unittest.TestCase):
@@ -130,10 +154,41 @@ class Land(unittest.TestCase):
         land.rebuild = rebuild_then_intrude
         self.addCleanup(setattr, land, 'rebuild', real)
         gh = FakeGH(self.origin, 'claude/task-21'); seen = []
-        ok, line = land.land('v21.zip', gh, self.job, expect=verified, pr_number=0, on_push=seen.append)
+        kinds = []
+        ok, line = land.land('v21.zip', gh, self.job, expect=verified, pr_number=0, on_push=seen.append, kinds=kinds)
+        self.assertEqual(kinds, [])   # someone else's push never passes by itself (#2448)
         self.assertFalse(ok, line); self.assertIn('head moved', line); self.assertFalse(gh.merged)
         intruder = sh(self.tmp, 'git', '--git-dir=' + self.origin, 'rev-parse', 'refs/heads/claude/task-21')
         self.assertEqual(len(seen), 1); self.assertNotEqual(seen[0], intruder)   # only the rebuild's own sha is reported
+
+    def lagging(self, settle=120, **lag):
+        """#2899's sequence: the outputs pushed and verified, main moves, land() rebuilds, and GitHub still shows the head before."""
+        self.branch(); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        verified = sh(self.job, 'git', 'rev-parse', 'HEAD')
+        self.main_moves({'deliveries/other.json': REC % ('other.zip', '2026-12-10 16:40 UTC')})
+        for k, v in (('pause', lambda s: None), ('SETTLE_S', settle)):
+            self.addCleanup(setattr, land, k, getattr(land, k)); setattr(land, k, v)
+        gh, seen, kinds = LagGH(self.origin, 'claude/task-21', **lag), [], []
+        ok, line = land.land('v21.zip', gh, self.job, expect=verified, on_push=seen.append, kinds=kinds)
+        return gh, seen, kinds, ok, line
+
+    def test_2899_a_stale_head_read_after_its_own_rebuild_is_read_again_and_merges(self):
+        gh, seen, kinds, ok, line = self.lagging(lag=3)
+        self.assertTrue(ok, line); self.assertEqual(len(seen), 1)   # one rebuild: a stale mergeable causes no second one
+        self.assertEqual(gh.asked, [seen[0]]); self.assertEqual(kinds, [])
+
+    def test_a_merge_that_lags_is_asked_again_at_the_same_sha_never_rebuilt(self):
+        gh, seen, kinds, ok, line = self.lagging(merge_lag=2)
+        self.assertTrue(ok, line); self.assertEqual(len(seen), 1); self.assertEqual(gh.asked, [seen[0]] * 3)
+
+    def test_a_lag_that_outlasts_the_wait_is_not_merged_and_says_so_by_code(self):
+        gh, seen, kinds, ok, line = self.lagging(settle=0, lag=10 ** 6)
+        self.assertFalse(ok); self.assertEqual(kinds, ['stale-head']); self.assertEqual(gh.asked, []); self.assertFalse(gh.merged)
+        self.assertIn(seen[0][:12], line)
+
+    def test_a_merge_that_lags_past_the_wait_is_not_merged_and_says_so_by_code(self):
+        gh, seen, kinds, ok, line = self.lagging(settle=0, merge_lag=10 ** 6)
+        self.assertFalse(ok); self.assertEqual(kinds, ['stale-head']); self.assertEqual(set(gh.asked), {seen[0]}); self.assertFalse(gh.merged)
 
     def test_conflict_on_another_delivery_record_keeps_mains(self):
         # the session's deliveries.py verify rewrote old.json; main's verify did too: main's copy is kept

@@ -17,6 +17,10 @@ and opens a ticket for the tool.
     python3 tools/page-audit/release_send.py send --dir <dir> --mirror <mirror>   # send.py with CHECKOUT_LOCAL=1 (no PR code holds a token)
     python3 tools/page-audit/release_send.py land --dir <dir>       # claims on main, outputs on the PR (head pinned), merge, pings, record
 
+A merge refused only for a passing reason gets ONE automatic retry, with no push, on a later run: GitHub's head read lagging the head this
+workflow just pushed, or main moving between the verify and the merge (#2448; CTO, Tier 4; land.py PASSING). Every other refusal waits
+for a new push: a gate, check, door, conflict, missing test or claim.
+
 Gates (gates()): read from releases/queue-moves.json's git history on main (the file is trimmed to 6 hours), the latest record per
 gate wins (a later No-go undoes a Go):
 - planning (the PM) and tier4 (when required) come from a session other than the builder's;
@@ -335,6 +339,53 @@ def moves_history(ticket, cwd=DOCS, limit=300):
     return [seen[k] for k in sorted(seen)]
 
 
+def main_moves(cwd=DOCS):
+    try:
+        return json.loads(git('show', 'origin/main:' + MOVES, cwd=cwd)).get('moves', [])
+    except (RuntimeError, ValueError, AttributeError):
+        return []
+
+
+# ------------------------------------------------------------------ pure: the one retry (#2448)
+
+WORKFLOW = 'release-send (workflow)'
+RETRY_AFTER = datetime.timedelta(seconds=60)   # after the refusal, so GitHub's reads have settled (CTO condition 4)
+PASSED_BY = '[passing %s %s %s]'               # a refusal's reason code, the head this workflow pushed, the zip's sha256
+PASSED_RE = re.compile(r'\[passing ([a-z-]+) ([0-9a-f]{40}) ([0-9a-f]{64})\]\s*$')
+RETRIED = 'release-send retry %s '             # recorded before a retry is sent, by the zip's sha256
+
+
+def body_of(move):
+    return str((move.get('record') or {}).get('body') or '') if move.get('session') == WORKFLOW else ''
+
+
+def retry_of(moves, head, now):
+    """Pure: {ticket, zsha, code} when every refusal of this head is this workflow's own and passing, the last at least RETRY_AFTER ago;
+    else None. head: the PR's head as GitHub gives it now."""
+    import land as landing
+    out = None
+    for m in moves:
+        body = body_of(m)
+        if not body.startswith('release-send %s ' % head[:12]):   # another session quoting the key is no refusal
+            continue
+        t = PASSED_RE.search(body)
+        code, sha, zsha = t.groups() if t else ('', '', '')   # no code: it waits for a push
+        try:
+            at = datetime.datetime.fromisoformat(str(m.get('at')).replace('Z', '+00:00'))
+            settled = now - at >= RETRY_AFTER
+        except (ValueError, TypeError):
+            return None
+        if code not in landing.PASSING or sha != head or not settled or (out and out['zsha'] != zsha):
+            return None
+        out = {'ticket': m.get('id'), 'zsha': zsha, 'code': code}
+    return out
+
+
+def retried(moves, zsha):
+    """Pure: this zip has had its one retry, however that ended. By the zip alone: a retry always pushes a new head."""
+    return any(body_of(m).startswith(RETRIED % zsha) for m in moves)
+
+
 def recorded(key, cwd=DOCS):
     try:
         return key in git('show', 'origin/main:' + MOVES, cwd=cwd)
@@ -343,10 +394,10 @@ def recorded(key, cwd=DOCS):
 
 
 def record(ticket, kind, note, cwd=DOCS):
-    """A record on the ticket, as the workflow (QUEUE_AS)."""
-    env = dict(os.environ, QUEUE_AS='release-send (workflow)')
-    subprocess.run([sys.executable, os.path.join(HERE, 'queue.py'), 'record', str(ticket), kind, '--role', 'release-send', '--note', note[:3000]],
-                   cwd=cwd, env=env, check=False)
+    """A record on the ticket, as the workflow (QUEUE_AS). -> it was written."""
+    env = dict(os.environ, QUEUE_AS=WORKFLOW)
+    return subprocess.run([sys.executable, os.path.join(HERE, 'queue.py'), 'record', str(ticket), kind, '--role', 'release-send', '--note', note[:3000]],
+                          cwd=cwd, env=env, check=False).returncode == 0
 
 
 def show(sha, path, cwd=DOCS):
@@ -432,10 +483,19 @@ def sent_handover(files, head, cwd=DOCS):
 
 def cmd_next(a, gh=None, cwd=DOCS):
     gh = gh or GH()
+    fresh, again = [], []   # a fresh handover goes before a retry
     for pr in gh.open_prs():   # every run scans every open handover PR (CTO M12: a queued run's event may be dropped)
-        if recorded('release-send %s ' % str(pr['head']['sha'])[:12], cwd):   # CTO build item 2: a refused head waits for a new push
-            print('PR #%d: head %s was refused already; waiting for a new push.' % (pr['number'], str(pr['head']['sha'])[:12]))
+        head = str(pr['head']['sha'])
+        if not recorded('release-send %s ' % head[:12], cwd):
+            fresh.append((pr, None))
             continue
+        # CTO build item 2: a refused head waits for a new push; #2448: but for one retry when only the merge failed, for a passing reason
+        r = retry_of(main_moves(cwd), head, datetime.datetime.now(UTC))
+        if r and not retried(moves_history(r['ticket'], cwd), r['zsha']):
+            again.append((pr, r))
+        else:
+            print('PR #%d: head %s was refused already; waiting for a new push.' % (pr['number'], head[:12]))
+    for pr, r in fresh + again:
         state, info = candidate(pr, gh, cwd, getattr(a, 'mirror', '') or '')
         if state == 'skip':
             continue
@@ -449,6 +509,11 @@ def cmd_next(a, gh=None, cwd=DOCS):
             continue
         if state == 'refused':
             print('PR #%d refused: %s' % (info['pr'], '; '.join(info['why'])[:400]))
+            continue
+        if r and (info['zsha'] != r['zsha'] or info['ticket'] != r['ticket'] or not record(
+                r['ticket'], 'result', (RETRIED % r['zsha']) + '%s: PR #%d (%s) is sent again with no push, once: its merge was refused for a '
+                'passing reason (%s). Every gate and check runs again.' % (info['head'], info['pr'], info['stem'], r['code']), cwd)):
+            print('PR #%d: its retry is not the refused zip, or could not be recorded; not sent.' % info['pr'])   # no record, no retry
             continue
         os.makedirs(a.out, exist_ok=True)
         with open(os.path.join(a.out, info['stem'] + '.zip'), 'wb') as f:
@@ -778,16 +843,25 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
                'The next run checks it again.' % (h['pr'], zipname), cwd)
         return 1
     record(h['ticket'], 'result', (PUSHED % expect) + ' for PR #%d %s (sha256 %s): send.py passed; merging.' % (h['pr'], zipname, h['zsha']), cwd)
+    kinds = []        # land()'s code when the refusal passes by itself (land.py PASSING)
     mine = [expect]   # the heads this run pushed (its outputs, and any rebuild land() pushes): only these are ever keyed
-    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'], on_push=mine.append)
+    landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'], on_push=mine.append, kinds=kinds)
     if landed:
         gh.dispatch('queue-ping.yml')   # land() dispatched release-ping.yml; a push with the workflow's token starts no workflow
     run = os.environ.get('RUN_URL', '')
     # not merged: keyed on the last head this run pushed (CTO r5 must-fix 1; never a head someone else pushed meanwhile), so cmd_next
-    # skips it until a new push, or until the 6-hour trim of the queue file lets it be tried once more
-    record(h['ticket'], 'release' if landed else 'result', '%s: PR #%d %s.zip (sha256 %s): %s%s%s' % (
+    # skips it until a new push, or until the 6-hour trim of the queue file lets it be tried once more; #2448: a passing reason, coded,
+    # gets one retry first, and a second one is a question to its owner (0184's note of 2026-12-23)
+    used = bool(kinds) and retried(moves, h['zsha'])
+    nxt = '. Next: a new push to the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run; this head is tried again after 6 hours.'
+    if kinds and not used:
+        nxt = '. Next: tried once more by itself, with no push, on the first release-send run after %s UTC (one runs every 15 minutes). %s' % (
+            (datetime.datetime.now(UTC) + RETRY_AFTER * 2).strftime('%H:%M'), PASSED_BY % (kinds[-1], mine[-1], h['zsha']))
+    elif used:
+        nxt = '. This was its one retry. Question for the session manager: what keeps GitHub from merging this verified head?' + nxt
+    record(h['ticket'], 'release' if landed else 'question' if used else 'result', '%s: PR #%d %s.zip (sha256 %s): %s%s%s' % (
         'Sent and merged by code (release-send)' if landed else refusal_key(mine[-1], line) + ': sent, not merged', h['pr'], h['stem'], h['zsha'],
-        line, (', run ' + run) if run else '', '.' if landed else '. Next: a new push to the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run; this head is tried again after 6 hours.'), cwd)
+        line, (', run ' + run) if run else '', '.' if landed else nxt), cwd)
     print(line)
     return 0 if landed else 1
 

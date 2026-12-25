@@ -46,6 +46,10 @@ def backoff(i):
     """Pure: seconds to wait after the i-th lost race (0-based): 2, 4, 8, 15, 15… plus up to 1 s of jitter."""
     return min(2 ** (i + 1), 15) + (os.getpid() % 10) / 10.0
 WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
+SETTLE_S = 120     # #2448: how long one land() waits, in all, for GitHub to show a head this run pushed itself (its reads lag a push)
+# #2448 (CTO, Tier 4): why a verified release wasn't merged, when the cause passes by itself. release_send.py tries such a head once more
+# with no push. These codes only, set where the cause is known: never matched from GitHub's words or anything a PR wrote.
+PASSING = ('stale-head', 'main-moving')
 TOOLING = ('tools/', '.github/', 'workers/')   # (#1136 r4: workers/ too) what a tools-only call's branch may change (DraftCheck::TOOLING)
 # a task call's id (pm-task.yml: <ticket>-<12 digits>) or a PM run group's (pm-run.yml: pm-<run id>-<group>): #2061 r2d, #81's branch
 # pm-task-pm-49945618118-000 was never found ("Nothing to land") because only the first was accepted, so the work died with its runner
@@ -323,10 +327,25 @@ def pushed_tip(branch, cwd, remote):
     return git('rev-parse', '-q', '--verify', '%s/%s' % (remote, branch), cwd=cwd, check=False)
 
 
-def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0, on_push=None):
+def settled(gh, n, branch, expect, cwd, remote, until):
+    """#2448: the PR as GitHub gives it once its head is `expect`, or why not. -> (pr, ''), (pr, 'moved') or (pr, 'stale-head').
+    GitHub's API can answer with the head before a push for some seconds after it (#2899: this run's own rebuild d3fd8513043e, read as
+    0ccb8a05b4de, was refused as someone else's push). git's own branch tip says which it is; `mergeable` is read only with the right head."""
+    while True:
+        cur = gh.pr(n)
+        if not expect or cur.get('state') == 'closed' or cur.get('head', {}).get('sha', '') == expect:
+            return cur, ''
+        if pushed_tip(branch, cwd, remote) != expect:
+            return cur, 'moved'
+        if time.monotonic() >= until:
+            return cur, 'stale-head'
+        pause(3)
+
+
+def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0, on_push=None, kinds=None):
     """-> (landed, line). expect (#2383, release-send.yml; CTO M5): the head sha that was verified; the PR is merged only at that sha
     (or at the rebuild this run pushed on top of it), and refused if anyone else moved its head. pr_number: the PR, named (never looked
-    up by its files, which GitHub may list late, CTO build review item 4)."""
+    up by its files, which GitHub may list late, CTO build review item 4). kinds: a list given a PASSING code when the refusal has one."""
     if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip', zipname or ''):
         return False, 'no zip named (%r)' % zipname
     sha = on_main(zipname, cwd, remote)
@@ -367,8 +386,19 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0,
         if why:
             return False, 'PR #%d (%s) %s' % (n, branch, why)
     mine = []   # the shas this land()'s own rebuilds pushed
+    until = time.monotonic() + SETTLE_S
+
+    def unsettled(cur, state):   # the refusal for a head that isn't the verified one
+        if state == 'stale-head':
+            if kinds is not None:
+                kinds.append(state)
+            return False, 'PR #%d: GitHub still doesn\'t show the verified head %s that its branch holds, after %d seconds: not merged' % (n, expect[:12], SETTLE_S)
+        return False, 'PR #%d\'s head moved after it was verified (%s, verified %s): refused, never merged unverified' % (
+            n, str(cur.get('head', {}).get('sha', ''))[:12], expect[:12])
     for _ in range(TRIES):
-        cur = gh.pr(n)
+        cur, state = settled(gh, n, branch, expect, cwd, remote, until)
+        if state:
+            return unsettled(cur, state)
         if cur.get('state') == 'closed' and not cur.get('merged'):
             return False, 'PR #%d was closed without merging' % n
         if cur.get('mergeable') is False:
@@ -381,11 +411,17 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0,
                 expect = mine[-1]   # this run's own rebuild is the verified content on main's tip
                 if on_push:
                     on_push(expect)
-            cur = gh.pr(n)
-        if expect and cur.get('head', {}).get('sha', '') != expect:
-            return False, 'PR #%d\'s head moved after it was verified (%s, verified %s): refused, never merged unverified' % (
-                n, str(cur.get('head', {}).get('sha', ''))[:12], expect[:12])
-        ok, res = gh.merge(n, cur.get('head', {}).get('sha', ''))
+            cur, state = settled(gh, n, branch, expect, cwd, remote, until)
+            if state:
+                return unsettled(cur, state)
+        ok, res = gh.merge(n, expect or cur.get('head', {}).get('sha', ''))
+        # #2448: the merge can lag as the read does. While git's tip is still the verified sha, the same sha is asked for again, never rebuilt
+        while expect and not ok and re.search(r'(head|base) branch was modified', str(res.get('message', res)), re.I) \
+                and pushed_tip(branch, cwd, remote) == expect:
+            if time.monotonic() >= until:
+                return unsettled(cur, 'stale-head')
+            pause(3)
+            ok, res = gh.merge(n, expect)
         if ok and res.get('merged'):
             sha = on_main(zipname, cwd, remote)
             if sha:
@@ -404,6 +440,8 @@ def land(zipname, gh, cwd='.', remote='origin', note='', expect='', pr_number=0,
             expect = mine[-1]
             if on_push:
                 on_push(expect)
+    if kinds is not None:
+        kinds.append('main-moving')
     return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
 
 
