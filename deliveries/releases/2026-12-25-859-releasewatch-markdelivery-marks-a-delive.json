@@ -1,0 +1,34 @@
+{
+    "id": 859,
+    "title": "ReleaseWatch::markDelivery marks a delivery with a migration live",
+    "why": "markDelivery returned early on any file with no mirror path, so a delivery carrying an app/migrations file never went live until the next audit. Migration files are now skipped (they run and go, never sync), and the delivery goes live when at least one mirrored file matches the sync; a migration-only delivery stays pending.",
+    "proposals": "",
+    "zip": "rel-2266-st725-261225143832-2612251443.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ReleaseWatch.php": {
+            "sha": "ca28a9361a640f6c1100ba697c462a59939e4a50c63f596f7885c5e210d4a5f2",
+            "size": 46808,
+            "live_was": "973b2abb73fb5a649fc732a0d9ed8c88b2a271e8b791756f15574fc58d7e6264"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-25T14:43:22+00:00",
+            "by": 0,
+            "msg": "Uploaded rel-2266-st725-261225143832-2612251443.zip: 1 files."
+        }
+    ]
+}
