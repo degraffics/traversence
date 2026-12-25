@@ -5066,6 +5066,17 @@
    },
    "n": 22265,
    "at": "2026-12-25T12:11:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2508,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-25: 'our system is not functional yet and we are creating a massive amount of usage somehow, so it tells me we have an issue with efficiency somewhere in the build.' Root cause, read from the workflows: (1) the queue uses git as its database. Every queue.py and support_move.py record is a commit to main, and each push starts queue-ping and release-send; release-send re-scans every open handover PR. (2) Timers break R38: queue-ping every 10 minutes, release-send every 15, heartbeat every 20, plus gauge-requests and site-checks hourly. That's about 360 runs a day, about 11,000 billed minutes a month, before any work is done. (3) Tests run on GitHub for every release (beforeafter about 7,400 a month). The fix: sessions and agents post records straight to the site (one authenticated endpoint, the queue in the site's database); git holds code and docs only; the timers go; the site acts on its own events. Measure before and after.",
+    "role": "Project Manager"
+   },
+   "n": 22266,
+   "at": "2026-12-25T12:12:41Z"
   }
  ],
  "last_n": 22260
