@@ -14,7 +14,9 @@ foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($a
 @mkdir($tmp . '/app/data', 0777, true); file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"api test: no runner starts"}');   // tasks stay Open: this test reads the endpoint, not the runners
 if (is_file($app . '/migrations/2026-12-18_support_queue.sql')) copy($app . '/migrations/2026-12-18_support_queue.sql', $tmp . '/app/migrations/2026-12-18_support_queue.sql'); copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');
-file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public static function canOpen(string $m): bool { return getenv("T_CAN") === "1"; } }');
+file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public static function canOpen(string $m): bool { return getenv("T_CAN") === "1"; }'
+    . ' public static function staff(): ?array { return ["user_id" => 1, "status" => "active", "role" => "Project Manager", "title" => "", "name" => "Sample PM"]; }'   // #2525: the test signs in as the Project Manager, who reads every ticket (its Customer tickets are private)
+    . ' public static function isFounder(): bool { return false; } public static function who(): array { return ["manager", "ops"]; } }');
 file_put_contents($tmp . '/app/lib/Workspaces.php', '<?php final class Workspaces {}');
 file_put_contents($tmp . '/app/bootstrap.php', '<?php require_once __DIR__ . "/lib/Database.php";
 final class Auth { public static function currentUser(): ?array { return getenv("T_USER") === "-" ? null : ["id" => 7, "display_name" => getenv("T_USER")]; } }
