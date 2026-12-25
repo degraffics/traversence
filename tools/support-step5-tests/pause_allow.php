@@ -38,13 +38,13 @@ try {
 
     // a pause with no allow list: nothing runs
     $put(['why' => 'test: all task activity stops', 'since' => '2026-12-24T00:00:00Z']);
-    $ok('pause, no allow list: every ticket is paused and the sweep runs nothing', $R::paused($a) === 'paused: test: all task activity stops' && $R::paused($b) !== '' && $R::pauseSql('k.id') === ' AND 1 = 0' && $R::sweep($pdo) === 0 && $task($ta)['status'] === 'Queued' && $task($tb)['status'] === 'Queued' && $sent === [], [$R::paused($a), $sent]);
+    $ok('pause, no allow list: every ticket is paused and the sweep runs nothing', $R::paused($a) === 'paused: test: all task activity stops. No ticket has a turn; a ticket\'s tasks run once a release names it or ends the pause.' && $R::paused($b) !== '' && $R::pauseSql('k.id') === ' AND 1 = 0' && $R::sweep($pdo) === 0 && $task($ta)['status'] === 'Queued' && $task($tb)['status'] === 'Queued' && $sent === [], [$R::paused($a), $sent]);
 
     // the allow list: only ticket $a runs
     $put(['why' => 'test: all task activity stops', 'since' => '2026-12-24T00:00:00Z', 'allow' => [$a, '0', 'x']]);
     $ok('allow list: read as ticket ids only (bad entries dropped)', $R::pause()['allow'] === [$a], $R::pause());
-    $ok('allow list: the allowed ticket is not paused; another says it is, naming the ticket that runs', $R::paused($a) === '' && $R::paused($b) === 'paused: test: all task activity stops (only ticket #' . $a . ' runs)' && $R::pauseSql('k.id') === ' AND k.id IN (' . $a . ')', $R::paused($b));
-    $ok('allow list: a held ticket\'s task stays Queued with the pause and its reason when its event fires', $R::onTask($pdo, $tb) !== '' && $task($tb)['status'] === 'Queued' && strpos((string) $task($tb)['next_step'], 'Queued: the support queue is paused: test: all task activity stops (only ticket #' . $a . ' runs)') === 0, $task($tb));
+    $ok('allow list: the allowed ticket is not paused; another says it is, naming the ticket whose turn it is (#2426)', $R::paused($a, $pdo) === '' && $R::paused($b, $pdo) === 'paused: test: all task activity stops. It is ' . $S::ticket($pdo, $a)['ticket_no'] . '\'s turn; this ticket\'s tasks run by themselves when its turn comes.' && $R::pauseSql('k.id') === ' AND k.id IN (' . $a . ')', $R::paused($b, $pdo));
+    $ok('allow list: a held ticket\'s task stays Queued with the pause and its reason when its event fires', $R::onTask($pdo, $tb) !== '' && $task($tb)['status'] === 'Queued' && strpos((string) $task($tb)['next_step'], 'Queued: the support queue is paused: test: all task activity stops. It is ' . $S::ticket($pdo, $a)['ticket_no'] . '\'s turn;') === 0, $task($tb));
     $pdo->exec("UPDATE support_tasks SET next_step = '' WHERE id = $tb");
     $R::sweep($pdo);
     $ok('allow list: the sweep runs the allowed ticket\'s task (it is taken up: started or stopped with its reason) and leaves the held one untouched', ((string) $task($ta)['status'] !== 'Queued' || (string) $task($ta)['next_step'] !== '') && strpos((string) $task($ta)['next_step'], 'paused') === false && !in_array($b, $sent, true) && $task($tb)['status'] === 'Queued' && (string) $task($tb)['call_id'] === '' && (string) $task($tb)['next_step'] === '', [$task($ta), $task($tb), $sent]);

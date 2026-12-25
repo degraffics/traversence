@@ -2,391 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "design": {
-    "kind": "name",
-    "role": "ui-ux-reviewer",
-    "note": "Named by the PM: refusal reasons are shown to staff on the ticket record."
-   },
-   "n": 21428,
-   "at": "2026-12-24T22:40:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "design": {
-    "kind": "name",
-    "role": "release-qa-lead",
-    "note": "Named by the PM: refusal reasons are shown to staff on the ticket record."
-   },
-   "n": 21429,
-   "at": "2026-12-24T22:40:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "design": {
-    "kind": "name",
-    "role": "advocate-staff-views",
-    "note": "Named by the PM: refusal reasons are shown to staff on the ticket record."
-   },
-   "n": 21430,
-   "at": "2026-12-24T22:40:54Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "release-send aba757f7084c 6297312b23: PR #2888 (donewhen-whole-2387.zip) not sent: send.py refused it: Refused at the door (nothing was claimed, nothing sent), 1 reason (exit 1, 2 lines of output kept private). Next: the builder fixes the zip and pushes it to the branch.",
-    "role": "release-send"
-   },
-   "n": 21431,
-   "at": "2026-12-24T22:41:03Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "result",
-    "body": "Plan r2 updated with the PM's answers (move 21425) at 8d2396173, handoffs/2397-refusal-reasons-plan.md on claude/refusal-reasons-2397: artifact left out, design gate and its five roles, and a test that reproduces the multi-line headline leak. The CTO and ADR manager subagents are re-reading r2 now, each to record whether its conditions are taken. The CTO also checks r2 against move 21431 (#2387 refused at the door, its one reason not shown). Needed: both re-reads, then the PM's structured Planning Go. No code is written.",
-    "role": "builder"
-   },
-   "n": 21432,
-   "at": "2026-12-24T22:41:28Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. r2: No-go on plan r2 (8d2396173), narrowly. The design is right and nothing in it needs rethinking; no ruling forbids it. But the PM's Planning Go waits on every condition being taken (move 21425), and four of my eight (move 21421) are taken only in part. r2 also newly sets one line that R20 rules out. Fixes F1-F6 are text edits to the plan and the Done when; with them in, this is a Go.\nEACH CONDITION\n(1) Sources and wider list: taken (lines 6-9).\n(2) Artifact out, marker cleaned before ho/: taken (46-47, 65-70; accepted by name, move 21425).\n(3) One home for Next, with owner and time: partly. One home is taken (26-28, test 88). The in-flight example's time, 'at the next check of the queue' (62), is not a time allowed.\n(4) Unclassified ticket: taken (56-57, test 92).\n(5) Integration map: partly. The map and the test tool are there (72-84). The search (82) names four files, not the terms run over decisions/, tools/, .github/ and the live mirror with what they returned (0184 \u00a75, NEW-NEEDS-SEARCH). My own grep of the first three found no structured refusal code; the mirror was not searched. No tool is named for the live check (96).\n(6) TV_REFUSALS kept from PR code: partly. Named tests and the chain test are covered (46). zipcheck.py service_defs_check also runs PHP on the zip's own service-defs.php with the inherited environment in the send job (only --door-only skips it).\n(7) Done when (move 21422): partly. 'For it' and the pathless codes are taken (95-96). But it says a refused handover's record states each reason with its code, while line 21 leaves cmd_next's own refusals with no code. As written, such a refusal fails the Done when. cmd_land's own refusals (gates, a moved head, a swapped zip) are not mentioned.\n(8) Goal: taken (move 21424).\nFIXES\nF1 (line 103): 'Jason is asked' if the merge is blocked. Already set otherwise: R0 (nothing below Tier 5 goes to him) and R20 (machinery problems go to the session manager, who sends them to the CEO). r1 only said the builder stops and says so.\nF2 (62): give the in-flight step a real time, such as the step's own time allowed (0184 \u00a72, as releases/support-queue-playbooks.json words it).\nF3 (82, 96): state the search terms and what each returned, the mirror included (names only), and who or what reads the live check.\nF4 (46): cover the service-defs PHP call too, or state it as a limit.\nF5 (21; 21422): limit the Done when to refusals by send.py or the zip check, which is what 21408 names, or give the other refusals codes. Say which for cmd_land's own.\nF6 (109): the two gaps left unfixed each need a queue ticket or a named existing one (R0; 0184 \u00a75, no dead ends). For the send job that dies, run-failures.yml already records failed runs but does not list 'Release send'.\nFOR THE DESIGN GATE, not blocking: the PM's ruling (21425) settles the point I left open and replaces my notpage suggestion. The mockup is the UI/UX designer's, never the builder's (playbook, Design review); r2 does not say who makes it. The playbook also names the Simplicity Guardian on every page change; the PM's five roles leave it out, which is the PM's to confirm if this counts as one.\nCORRECTION to 21421: the builder says 'if the ADR check allows it' came from the PM's brief, which is not in this repo, so I can't check it. r2 now attributes it that way (67) and I drop that finding. The other citations I checked in r2 hold (21159, 21164, 21401, 21408, 21420, 21425, 21150).\nTIER unchanged: Tier 4 by the CTO session, which also confirms the wider public list.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21433,
-   "at": "2026-12-24T22:42:16Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO), r2 (handoffs/2397-refusal-reasons-plan.md at 8d2396173): GO WITH CONDITIONS. Twelve of the fifteen r1 conditions are taken, three partly (M3, M4, S4). Move 21431 shows a real gap: r2 as written would not reliably name that reason. N1 and N2 go into the plan's text before the PM's Planning Go. A review, not a structured gate.\n\nR1 CONDITIONS (plan line)\nM1 taken (35). M2 taken (52). M3 partly (53): see N2. M4 partly (26-28, 55): Next by code is taken; codes that aren't zip-check codes still have no command that shows their full text (should fix). M5 taken (48-49, 89-90). M6 taken (30-31, 58, 91). M7 taken (51-54, 57).\nS1 taken (76). S2 taken (57, 92). S3 taken (46). S4 partly (37-42): see N1. S5 taken (109). S6 taken (86-87). S7 taken (55). S8 taken (103).\n\nTHE REAL CASE: MOVE 21431 (#2387, PR #2888)\nThe one reason was package_gate's stale base, in its \"history is too shallow\" form. Reproduced with package_gate.stale_base() on the PR's zip and note and a 300-deep copy of the mirror: same headline, same 1 reason, same 2 lines, no names. The zip was built on Sync 22:30; Sync 22:37 landed before the send and changed none of the zip's files. The rest of the door passed here (package gate, map, rules, failure checks).\nWould r2 name it? Not reliably. That reason has no path, while r2 gives stale-base a path field (40) and leaves it out of its list of codes with no path (95). clean() then drops it as the wrong shape: \"not classified\" and a false ticket. If it did get through as plain stale-base, its Next would say rebuild, which is wrong: the zip isn't stale.\n\nMUST FIX\nN1. The door's reasons get their codes where they are made. send.py joins every door reason into one refuse() call, and r2's refuse(msg, code) carries one code; r1's sentence on how door reasons get theirs is gone from r2. Say that package_gate, map_problems and failure_problems each give a code per reason. Give the forms without a path their own shape: base not provable (history too shallow), no sync time in the note, no scope named, no tests named, no map named. Base not provable is its own code with its own Next. The test at line 88 reads only send.py and zipcheck.py: it must also cover every reason those three functions can return. Add move 21431 as a replayed case.\nN2. Line 53: land looks only at main, but zipcheck also finds in-flight releases by a delivery record on a recent branch (zipcheck.py _records). Land would then say \"the claim has since been released\", which is false. Look at the same branches. Say \"since released\" only when history shows it, else say the holder could not be read. Read history as of the send, so an older or later holder is never named.\n\nSEPARATE DEFECT, NOT THIS TICKET\npackage_gate.sync_log lists commits with --since the base, then accepts a shallow copy only if that list holds a commit at or before the base. It can't, so in release-send.yml (depth 300) any later sync refuses the handover, even one that touched none of its files. A deeper fetch doesn't help. It needs its own ticket; I found none by title. For #2387: the refusal is false, the zip needs no rebuild for it.\n\nRUN: package_gate.problems, map_check, rules_check, failure_problems and stale_base on PR #2888's zip; release_send.public() on the result. NOT RUN: send.py (the session hook refuses it). The send job's own output is private, so the match rests on the headline, reason count, line count and absence of names.",
-    "role": "CTO"
-   },
-   "n": 21434,
-   "at": "2026-12-24T22:42:34Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "new": {
-    "gauge": "area:release",
-    "what": "A handover is refused as a stale base after any later sync, even one that changed none of its files",
-    "why": "package_gate.sync_log lists only commits after the base, then needs one at or before it to trust a shallow copy, so on release-send.yml's shallow mirror the check can never pass once a sync lands.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "stale_base_test passes: a shallow copy that reaches back past the base lets a release go when later syncs changed none of its files; stale_base_test passes: a copy that does not reach the base, and a later sync that changed one of its files, are both still refused",
-    "type": "issue",
-    "words": "Found while planning #2397. tools/page-audit/package_gate.py sync_log() runs git log --since=<base>, which lists only commits after the base, then marks a shallow history complete only if one of those is at or before the base. That cannot happen, so stale_base() refuses every handover after any later sync, whichever files it changed. A deeper shallow fetch does not help; only a full clone passes. Reproduced on a 300-deep copy of the mirror with a file no sync touched. Likely cause of #2387's refusal at 22:41 UTC (move 21431, PR #2888): Sync 22:37 landed after its 22:30 base and changed none of its files (CTO review, move 21434). Suggested: read whether the copy holds a commit at or before the base with its own query (git log -1 --until=<base>), and keep refusing when it doesn't.",
-    "refs": []
-   },
-   "n": 21435,
-   "at": "2026-12-24T22:43:38Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "new": {
-    "gauge": "area:release",
-    "what": "release-send leaves a record on the ticket when its send job dies or its ticket has left the queue's list",
-    "why": "Two refusals leave nothing on the ticket today: a send job that fails or times out skips land, and a record on a ticket that left the list is refused, so the same head is sent again each run.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "release_send_test passes: a send job that dies leaves one record naming its run; release_send_test passes: a handover whose ticket left the list is recorded once where the Project Manager sees it, and its head is not sent again until a push",
-    "type": "issue",
-    "words": "Found by the CTO and ADR manager reviews of #2397 (moves 21420 S5, 21433 F6); #2397 does not fix them. (1) release-send.yml: when the send job fails or times out, land is skipped and nothing is recorded; run-failures.yml records failed runs but does not list 'Release send'. (2) queue.py refuses a record on a ticket that has left build-requests.json, so a refusal for a closed ticket is never recorded and its head is tried on every run.",
-    "refs": []
-   },
-   "n": 21436,
-   "at": "2026-12-24T22:43:41Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "done_when": "refusal_reasons_test passes: when send.py or the zip check refuses a handover, its ticket record states each reason (its code, its path where one file is the cause, and the other claim or failing test) without a file line; refusal_reasons_test passes: the replayed 2393 in-flight case's record names #2387's claim; refusal_reasons_test passes: a refusal with an unknown reason says reason not classified and opens a ticket for it",
-   "n": 21437,
-   "at": "2026-12-24T22:43:46Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "result",
-    "body": "Plan r3 (4a52f166f) takes the ADR manager's six fixes (move 21433) and the CTO's N1, N2 (move 21434). The Done when now says 'when send.py or the zip check refuses' (F5): the PM confirms that wording with the Planning Go. Two tickets opened just before this record: the stale-base check refuses any handover after a later sync on a shallow mirror (I reproduced it with a file no sync touched; likely #2387's refusal, move 21431), and release-send leaves no record when its send job dies or its ticket left the list. Both reviewers re-read r3 next. No code is written.",
-    "role": "builder"
-   },
-   "n": 21438,
-   "at": "2026-12-24T22:43:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "design": {
-    "kind": "name",
-    "role": "cognitive-load",
-    "note": "Named by the PM: the Simplicity Guardian (15) reviews every page change (DesignGate::ROLES; playbook line 293)."
-   },
-   "n": 21439,
-   "at": "2026-12-24T22:44:33Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO), r3 (handoffs/2397-refusal-reasons-plan.md at 4a52f166f): GO, with one condition (N3) to be written in and checked at my Build review. It needs no further Planning re-read by the CTO. A review, not a structured gate.\n\nASKED (plan line)\nN1 taken (41-48, 99, 100, 107-108): door reasons get codes where they are made, the forms with no path have their own codes, base-not-provable has its own Next, and move 21431 is replayed.\nN2 taken (35, 59-60, 97-98): land also reads recent branches, as of the send; \"since released\" only when main's history shows it, else \"could not be read back\".\nM3 taken (59-60). M4 taken (28-30, 62-63). S4 taken except N3 (39-45).\n\nCONDITION\nN3. Missed by me in r1 and r2. Line 58 lets a path through only if it exists in the zip, the PR's head, main or the mirror. For two refusals the reason IS that the file doesn't exist: missing-tests (a test named in release.json or the Done when that nobody added) and map (release.json names a map file that isn't there). The path fails that check, and clean() (33) drops a reason of the wrong shape, so a known refusal could read \"not classified\" and open a false ticket. Say:\n(a) a field that fails land's check is left out and its code stays; \"not classified\" is only for no known code (today line 60 says so for the holder only);\n(b) for these two, a path named in the zip's release.json or the ticket's Done when also counts;\n(c) the same for item ids: rules_check returns \"kinds\" and \"map\", which are not in releases/rules.json, and map_check builds labels such as \"map.path\" and \"done_when[0] <page>\", so a plain lookup (43) drops them;\n(d) one test for each.\n\nSTALE-BASE TICKET (move 21435): description and Done when are right. The suggested query works: on the 300-deep copy it finds a commit before the base, on a 1-deep copy it finds none, so that one is still refused. One addition for its builder: tools/support-step3-tests/test_package_gate.py is the existing suite for this check. Extend it or run it beside stale_base_test, and test the real sync_log on a real shallow clone. Until it is live, any later sync refuses a handover, #2387's included.\n\nNo other new error found in r3. Not run: send.py (the session hook refuses it).",
-    "role": "CTO"
-   },
-   "n": 21440,
-   "at": "2026-12-24T22:44:48Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. r3: Go on plan r3 (4a52f166f). F1-F6 (move 21433) are all taken, so the four conditions of 21421 that were partly taken are now taken too. No ruling forbids the plan. One new point, G1, goes into the plan's words before Build and is checked at the Build gate.\nF1 taken: a blocked merge goes to the session manager and is never routed around (R0, R20).\nF2 taken: 'within the step's own time allowed', the wording of releases/support-queue-playbooks.json (0184 \u00a72).\nF3 taken: terms, places and results are stated. I re-ran the terms over decisions/, tools/, .github/ and handoffs/ and got the same result; the mirror result is the builder's, not re-run by me. The live check's reader is the independent verifier, in releases/queue-moves.json on main.\nF4 taken: TV_REFUSALS is also removed for service_defs_check's php.\nF5 taken: the Done when (move 21437) covers what send.py and the zip check refuse, as 21408 names; cmd_next's and cmd_land's own refusals stay in words and the plan says so. The PM confirms the wording with the Planning Go.\nF6 taken: ticketed in move 21436.\nG1 (new in r3): base-not-provable's Next is 'to give the check more history'. A handover's builder can't do that, because release-send.yml sets the mirror's depth, and moves 21434 and 21435 both say a deeper shallow fetch does not help. As written it is a dead end (0184 \u00a75 note of 2026-12-18, R26). It must name a step that works, its owner and its time, and hold both before and after 21435 is fixed.\nMOVE 21435 (stale base): not already ticketed. I searched the site's open list and the queue's moves back to about 2026-12-15. #1126 built the stale-base refusal and is at Confirmation; this is a defect in it, not a duplicate. The rule stays as set (0183; package_gate.py: a base that can't be shown clean is refused), and its Done when keeps that. Reproduced on a made-up repo: a shallow copy that reaches back past the base is refused, a full clone passes.\nMOVE 21436 (no record): not already ticketed, but its first half is already set and should be built on (R3), not made anew. #2061 r2e: run-failures.yml records every failed run, and tools/pm-run/test_r2e_2061.py asserts that every workflow is listed. That test fails on this checkout, naming five missing: Support live read, Release send, Site test setup, Support task call, Rules registry. Listing Release send is not enough by itself: its run name carries no ticket, so run_failure.py would send the record to #2061, not to the release's ticket. Its Planning takes both points. The second half (a ticket that left the list) I found set or ticketed nowhere.\nNeither 21435 nor 21436 has a goal; the PM names them (R5).\nSTILL THE PM'S: the structured Planning Go, the Done when wording, and whether the Simplicity Guardian joins the design review. Tier unchanged: Tier 4 by the CTO session, which also confirms the wider public list.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21441,
-   "at": "2026-12-24T22:44:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "Stale-base refusal at 22:41 (PM move 21431): the mirror's copies of every file in donewhen-whole-2387.zip are byte-identical at the build base a90cecf (Sync 22:30 UTC) and the newest Sync bc26cce (22:37 UTC): SupportRun.php fa6c76598b896592, support-ticket-console.php 91013d0104141266, FAQ 0050 15f11500b923f35d, FAQ 0080 7867be91b1957c6c (sha256 prefixes, same on both). So the zip (809ac0b1...) is still built on the newest live copy; PR #2888's handover note now names Sync 2026-12-24 22:37 UTC; the zip and its gates are unchanged.",
-    "role": "builder"
-   },
-   "n": 21442,
-   "at": "2026-12-24T22:45:03Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "result",
-    "body": "Planning reviews are complete on plan r3: CTO Go with one condition, N3 (move 21440); ADR manager gate adr Go with one point, G1 (move 21441). Both are now written into the plan at f8b4f16db, to be checked at the Build gate as each reviewer asked. Needed: the PM's structured Planning Go. No code is written.",
-    "role": "builder"
-   },
-   "n": 21443,
-   "at": "2026-12-24T22:45:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go on plan r3 at f8b4f16db: CTO Go with condition N3 (move 21440), ADR manager Go with point G1 (move 21441). N3 and G1 were written into the plan after those reviews, so each reviewer confirms that text at the Build gate (a condition of this Go). Answers: no one-day artifact (21425), goal 21424, design applies with six roles (21426-21430, 21439), Done-when 21437. The mockup is made by a separate UI/UX designer subagent (ux-prototyper), never the builder.",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21444,
-   "at": "2026-12-24T22:45:55Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "result",
-    "body": "Planning is Go (move 21444). Design started: a separate UI/UX designer subagent (ux-prototyper) is making the mockup in design/2397/ at 1280 and 390, with the exact words for each reason code. The six named roles review it next, each as its own subagent. main is merged into claude/refusal-reasons-2397. No code is written; Build waits for the design approval.",
-    "role": "builder"
-   },
-   "n": 21445,
-   "at": "2026-12-24T22:46:27Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "take": true,
-   "n": 21446,
-   "at": "2026-12-24T22:47:08Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "start",
-    "body": "Started: Planning. Reproduce sync_log on a real shallow clone, then the plan in handoffs/2398-stale-base-plan.md for the ADR manager and the CTO.",
-    "role": ""
-   },
-   "n": 21447,
-   "at": "2026-12-24T22:47:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2398,
-   "goal": "Handovers are refused only when a later sync really changed one of their files, so a good release isn't stopped by an unrelated sync; it blocks every handover now, #2387 (ticket 2) included.",
-   "n": 21448,
-   "at": "2026-12-24T22:48:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2399,
-   "goal": "Every release-send run that dies or can't find its ticket leaves a record on the ticket, so no refusal or failure goes unseen.",
-   "n": 21449,
-   "at": "2026-12-24T22:48:59Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "release-send pushed 460bc134bf7fe2fd3a891a10b16a636cbaa91ff1 for PR #2888 donewhen-whole-2387.zip (sha256 809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 21450,
-   "at": "2026-12-24T22:49:53Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2387,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2888 donewhen-whole-2387.zip (sha256 809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2): donewhen-whole-2387.zip is in main (460bc134b, PR #2888), run https://github.com/degraffics/traversence/actions/runs/51680604329.",
-    "role": "release-send"
-   },
-   "n": 21451,
-   "at": "2026-12-24T22:50:06Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "files",
-    "body": "Plan r1: handoffs/2398-stale-base-plan.md at 1dbd7744d on claude/2398-stale-base (https://github.com/degraffics/traversence/blob/claude/2398-stale-base/handoffs/2398-stale-base-plan.md). Reproduced on the real mirror at depth 300: base Sync 22:30, one later sync, a file no sync touched, refused as too shallow though the copy holds 20:47. The ADR manager and the CTO review it next.",
-    "role": ""
-   },
-   "n": 21452,
-   "at": "2026-12-24T22:50:26Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Order on tools/page-audit/package_gate.py agreed with #2398's builder (session_01CXLi5iHSGbn2Bm9dfmyypJ): #2398 changes sync_log() and merges first; #2397 edits that file only from the main that has it. The base-not-provable test uses a shallow copy that does not reach the base. Plan updated at 2eb38b487 (test and order lines only). The mockup is still being made.",
-    "role": "builder"
-   },
-   "n": 21453,
-   "at": "2026-12-24T22:50:40Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "release",
-    "body": "release-send.yml merged handover PR https://github.com/degraffics/traversence/pull/2888 (zip donewhen-whole-2387.zip, sha256 809ac0b1...): it is in releases/inbox for the site. Waiting for Live and the Sync byte check; then the repo tools PR (support_move, support_verify, verifier_read, test_donewhen_whole.py) and, after both, the PM's reset of ticket 2's 9-item Done-when.",
-    "role": "builder"
-   },
-   "n": 21454,
-   "at": "2026-12-24T22:50:44Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "answer",
-    "body": "already set: the stale-base rule is decisions/0183 \u00a76 and its note 11 (\"a stale base is refused at PRE-STAGE\"), 0184 \u00a73 Package (\"newest live base\"), and package_gate.py's header (\"or can't be shown not to\"); handoffs/support-step3-release-path.md item 4 sets that a shallow mirror that can't show it is refused. The plan repairs that rule's code, so no Suggest a change. The mirror's depth is set by #2383 (moves 21164 M4, 21165 (4); release-send.yml, 300) and is unchanged. Who may change a door check: 0180's note of 2026-11-28 (\"a misconfigured check is fixed on diagnosis\": the lane's Tier 3 manager, never weakening a check of money, security, private data or 0066); CTO Tier 4 follows the precedent of moves 21159 and 21166. Open: nothing needing a new ruling. Conditions are in the adr gate record.",
-    "role": "ADR manager"
-   },
-   "n": 21455,
-   "at": "2026-12-24T22:52:08Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Go with conditions on plan r1 (handoffs/2398-stale-base-plan.md, 1dbd7744d). C1-C4 are written into the plan before the PM's Planning Go and checked at the Build gate.\n\nEACH BEHAVIOUR\n- Refuse when a later sync changed a carried file, or can't be shown not to have: already set (0183 \u00a76 and note 11; 0184 \u00a73 Package; package_gate.py header; handoffs/support-step3-release-path.md item 4). Kept.\n- Ask git separately whether the copy holds a commit at or before the base: a repair of that rule's code, not a new rule. No Suggest a change.\n- Depth 300 unchanged: already set by #2383 (moves 21164 M4, 21165 (4)).\n- Who may change it: already set. 0180's note of 2026-11-28 lets the lane's Tier 3 manager fix a misconfigured check on diagnosis, never weakening one of money, security, private data or 0066. The CTO's Tier 4 is the precedent of 21159 and 21166, not one of 0180 \u00a74's seven territories. Not Tier 5.\n\nCONDITIONS\nC1. The fix opens a hole the false refusal was hiding. git log --name-only follows renames and lists only the new name. In my made-up mirror (depth 3, reaching past the base) a later sync moved app/lib/A.php to A2.php; a zip carrying A.php is refused today and passes with the planned code. That breaks the set rule. Add --no-renames to the listing and a test case for it, and drop \"the listing itself is unchanged\". (The real mirror's 300 commits hold no rename, so it is rare, not live.)\nC2. The first item under \"Found beside it\" breaks the same rule in the same function: a failed git log reads as complete with no syncs, so the check passes (confirmed on an empty folder and a missing one). Fix it here (non-zero exit means not complete, and stale_base refuses with no syncs listed), or name the ticket that will. It can't stay as a note only (R0; 0184 \u00a75 no dead ends).\nC3. Correct the sources. The quoted \"or can't be shown not to have\" is package_gate.py's header, not R10; R10 only says start from the newest live copy. Cite 0183 \u00a76, 0184 \u00a73 and 0180's note of 2026-11-28.\nC4. Complete the gates. Name the PM's Planning Go and the design record (notpage with its reason: no page or words change), which the plan leaves out. The structured build gate is Release & QA's; the CTO's Build review is extra. Planning, build and Tier 4 come from sessions other than the builder's: a subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ counts as the builder in release_send.py's gates() for Planning and Tier 4. release-send does not gate a PR with no zip, so nothing in code enforces these here. Add the search behind the new test file (0184 \u00a75 NEW-NEEDS-SEARCH) and why test_package_gate.py isn't extended instead (CTO, move 21440, allows either).\n\nNOT BLOCKING. The refusal's own words say \"git fetch --depth=200\"; on a 300-deep copy that asks for less history. #2397 changes the Next line but keeps this text, so nobody owns it: fix it here or ticket it.\n\nCLAIMS CHECKED\nTrue: the defect and both table rows (run on the mirror at depth 300: 1 and 4 later syncs, both refused as too shallow; 1bb47ae 20:47 and e9109d1 18:34 are in the copy); 0 merges, 0 out-of-order times; the header names a test file that doesn't exist; --sha takes only 64 hex characters (queue.py); #2397 plan's base-not-provable and its replay of 21431. \"As in #2397's plan\" holds for its Tier 4 record only; the wider precedent for a head sha in the note is 21224 and 21245.\nChanged since the plan: #2387 has gone through (release #850) after its note was moved to Sync 22:37 (21442). The PM set this ticket's goal (21448).\n\nREAD: CLAUDE.md, 0180, 0183, 0184, the playbook, handoffs/, tools/, .github/, releases/rules.json, #2397's plan, the moves held in queue-moves.json. Searched: stale base, shallow, unshallow, fetch-depth, --depth, sync_log, package_gate, misconfigured check, door check, weaken, no zip, head sha. RUN: test_package_gate.py (15 pass), stale_base on the real mirror and on made-up clones at depths 1, 2, 3, 4 and 9 with today's code and the planned query. NOT RUN: send.py, test_gate_tooling.py, no_dead_ends. Older moves trimmed from the file were not searched.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21456,
-   "at": "2026-12-24T22:52:11Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "Live and byte-checked: the mirror's Sync 2026-12-24 22:51 UTC (5fead11) holds every file of donewhen-whole-2387.zip byte for byte (SupportRun.php 7e5a6426e53900f4, support-ticket-console.php bd5d97a0e474e12f, FAQ 0050 09f6d17f058d00b3, FAQ 0080 1ec492f06f9f08ef; sha256 prefixes, zip = live). Repo tools PR opened: https://github.com/degraffics/traversence/pull/2889 (support_move, support_verify, verifier_read, test_donewhen_whole.py 10/0 incl. the limits test against the live constants, design/2387); merge needed. After it is merged: the PM resets ticket 2's full 9-item Done-when (set_field with a cite) and its next Verify by code says '9 Done-when items'. Open follow-up: SupportIntake::takeDoneWhen (D) still keeps 2,000 for a Work ticket's or a session's Done-when, its own release.",
-    "role": "builder"
-   },
-   "n": 21457,
-   "at": "2026-12-24T22:52:21Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO): GO WITH CONDITIONS, on plan r1 (handoffs/2398-stale-base-plan.md at 1dbd7744d). C1 to C4 go into the plan before the PM's Planning Go; I check them at Build, with no second Planning read by me. A review, not a structured gate.\n\nPrior Ruling Check: already set, no new rule. 0183 (\"PRE-STAGE re-reads the newest live copy and refuses a stale base\"), R10, and package_gate.py's header (\"or can't be shown not to\"). The depth of 300 is #2383's (CTO M4) and stays. This repairs the code to match them.\n\nTHE DEFECT is as described. Reproduced on the 300-deep live copy: base 22:30 (1 later sync) and base 20:00 (4), a file no sync touched, both refused as too shallow; with the proposed query both go. One nuance: a sync committed in second 00 of the base's minute does make today's check pass, so \"can't be\" is \"almost never\".\n\nDOES THE QUERY PROVE IT? Yes for a straight line with commit times in order, which the mirror is (300 commits: 0 merges, 0 out of order, every subject a Sync, each commit 0 to 59 seconds after its named minute). Timezone and minute rounding hold. When the oldest commit held is the base's own sync it still refuses: the safe side. On histories the mirror doesn't have it can be wrong: a merge whose side branch is cut off, or a misdated commit, goes. Accepted, with the assumption stated in the code (C4).\n\nBUT IT LETS STALE ZIPS THROUGH IN TWO CASES that today's false refusal hides on a shallow copy. Both reproduced in small repos; neither is in the plan:\n(a) The listing fails partway. sync_log ignores git log's exit code. A listing that died after its first commit (exit 128) lost a later sync that changed the zip's file: refused today, goes with the plan. Test 7 covers only the new question.\n(b) A later sync moved or renamed the zip's file. git log --name-only gives only the new name: refused today, goes with the plan. A non-ASCII path does the same, because git quotes it. Neither is in the 300 live commits (no deletion or rename under the site folders, no such path at HEAD), so this is a guard, not a live fault.\n\nCONDITIONS\nC1. sync_log reads the exit codes. If the listing's git log or the shallow question fails, complete is False and the commits read so far are still returned, so a partial listing is refused. The --until question counts only with exit 0 and an answer.\nC2. The listing runs with --no-renames and -c core.quotePath=false. The plan's \"the listing itself is unchanged\" is corrected to say so.\nC3. Tests, all through the real sync_log on a real shallow clone: add a listing that fails partway after at least one commit, a later sync that moved the zip's file, and a non-ASCII path; each refused. Test 3 must use a file that is not in the oldest commit's tree: git lists that commit as adding every file, so a file already there is refused by name, not as too shallow. Assert that case too. Make git fail with a stand-in git on PATH, not a stand-in log. State which tests fail on today's code: of the plan's seven, only test 1; the others guard what must stay.\nC4. A comment beside the query states what it relies on: one straight line, commit times in order.\n\nIntegration map: right, not complete. Add release_send.py (runs send.py in the send and land jobs and reduces its refusal in public()), next_step.py (the Next line), tools/page-audit/test_checkout_hooks.py (runs send.py through the door with the real sync_log) and tools/workflow-tests/release_send_test.py; run those two suites also. Add pm-task.yml and pm-run.yml, whose builders run send.py on a mirror at the action's default depth of 1: they still refuse any base older than that one commit, correctly. No other code calls sync_log or stale_base.\n\nFOUND BESIDE IT, LEFT ALONE\n1. Mirror that isn't a checkout, or a failing git log, passes: right to leave the not-a-checkout case (existing suites pass such a folder, and the workflow always has a real one), but it needs its own ticket. Wrong to leave a failing git log whole: the partial case is C1. A git log that fails with nothing read still passes, and goes in that ticket.\n2. The refusal can name a file no sync changed when the copy doesn't reach the base: right to leave. It is refused either way.\n3. The Next line for too shallow: right to leave, it is #2397's.\nAlso for that separate ticket, not this one; all pass today on a full copy too: a base time later than the mirror's newest sync, or one that names no real sync, is taken as given; a later commit whose subject isn't \"Sync:\" is ignored; a second sync in the base's own minute is ignored.\n\nDone when: donewhen.py reads it and finds tools/support-step3-tests/stale_base_test.py by name. The gates and the way back are right: no zip, a revert PR.\n\nWhat I ran: today's sync_log, the plan's version and one with C2's flags, through stale_base, on 14 cases in small repos and the 2 real bases; the partial-listing case on a blobless shallow clone. The existing suites pass on today's code: test_package_gate 15, test_gate_tooling 23 (1 skipped), test_no_dead_ends 16, test_checkout_hooks 5, release_send_test 27. Not run: C1's exit-code change itself, send.py directly, release-send.yml.",
-    "role": "CTO"
-   },
-   "n": 21458,
-   "at": "2026-12-24T22:52:43Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "new": {
-    "gauge": "area:release",
-    "what": "The stale-base check passes when it can't read the mirror or the note's sync time isn't real",
-    "why": "package_gate.stale_base() returns no reason whenever it sees no later sync, even when that is because nothing could be read. R10 and decisions/0183 \u00a76 want a base that can't be shown current refused.",
-    "source": "",
-    "goal": "",
-    "level": "routine",
-    "done_when": "unread_base_test passes: a mirror that can't be read, and a base time that names no real sync, are each refused with the step that fixes it; unread_base_test passes: a depth-1 mirror whose only commit is the base's own sync still goes",
-    "type": "issue",
-    "words": "Found in #2398's Planning reviews (moves 21456 C2, 21458). Each passes the check today, on a full copy too: (1) the mirror folder isn't a git checkout, or git log fails with nothing read; (2) the note's sync time is later than the mirror's newest sync, or names no real sync; (3) a later commit whose subject isn't 'Sync:' changed a carried file; (4) a second sync in the base's own minute. Also: the too-shallow refusal says 'git fetch --depth=200', less than the 300 release-send.yml already has. Care: pm-task.yml, pm-run.yml and sessions use a depth-1 mirror whose only commit is the base's own sync; that must keep passing. #2398 fixes only the false refusal, a listing that fails partway, and renames.",
-    "refs": []
-   },
-   "n": 21459,
-   "at": "2026-12-24T22:53:35Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iHSGbn2Bm9dfmyypJ)",
-   "id": 2398,
-   "record": {
-    "kind": "files",
-    "body": "Plan r2 at 98e7f960f: https://github.com/degraffics/traversence/blob/claude/2398-stale-base/handoffs/2398-stale-base-plan.md. It takes the ADR manager's C1-C4 (move 21456) and the CTO's C1-C4 (move 21458). The gap both named beside the defect has its own ticket. Waiting on the PM's structured Planning Go and the design answer: nothing people see changes, proposed as notpage.",
-    "role": ""
-   },
-   "n": 21460,
-   "at": "2026-12-24T22:53:41Z"
-  },
-  {
-   "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "mockup",
-    "role": "ux-prototyper",
-    "ref": "design/2397/mockup.html, design/2397/words.md; 1280: design/2397/{00..14}-*-1280.png; 390: design/2397/{00..14}-*-390.png, on branch claude/refusal-reasons-2397",
-    "note": "What staff read on a ticket when release-send refuses a handover, in the look of the Work queue ticket's Sessions on it. 15 states, each at 1280 and 390: today's record; #2393 in flight; holder gave it up since; holder not read back; several reasons; more than fit; failing named test; stale copy; #2387 base not provable; missing test file; a field left out; reason not classified (ticket opened, and already open); longest names; the run log. words.md has the text for all 40 codes (headline, facts, Next with owner and time) and where the plan's words should change. No page change. The files are in the builder's working tree until the builder commits them."
-   },
-   "n": 21461,
-   "at": "2026-12-24T22:53:46Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2398,
    "record": {
     "kind": "decision",
@@ -4656,7 +4271,385 @@
    },
    "n": 21827,
    "at": "2026-12-25T06:24:35Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "take": true,
+   "n": 21828,
+   "at": "2026-12-25T06:25:23Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "level": "urgent",
+   "note": "It blocks releases: release-send refused #2415 (move 21761) for a failure the zip didn't cause",
+   "n": 21829,
+   "at": "2026-12-25T06:25:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build gate round 3, Release & QA. GO (re-recorded on the rebuilt zip).\nZip sha256 0a741ff6\u20265930c29 confirmed (PR #2899, ed8558f7d). Its 8 app files are byte-identical (cmp) to round 2's zip fbc4bd23\u20263bf1, which I reviewed in move 21669; only release.json changed (evidence and why text). Mirror is now 065b93c (Sync 2026-12-25 04:50): between 5fead11 and 065b93c none of the 8 scoped files changed on live (only SupportQueue.php, a decisions note and sync state), so the zip drops nothing. The test qb-probe.php changed only at line 220 (CREATE TABLE IF NOT EXISTS before the DELETE, the CTO's N1); the stand-in is unchanged.\nRuns on mirror 065b93c (MariaDB 10.11, PHP 8.3): qb-probe.php 87 passed, 0 failed with the zip; it can't start without it (no QbProbe). hook-e2e through QueueDispatch::record: quoted words, an answer, another service, a start record and a word-boundary miss queue nothing; an anchored question (to #2372) and an anchored decision queue one ask each. donewhen.py tests --zip qb3.zip --test tools/batch-tests/e2e_chain_test.php (DB_DATABASE=lv_main): 34/36 steps, 7 checks failed (\"critical now\" 1, \"flow r3\" 6); donewhen's result: passes, every failing check fails on live without the zip too. So nothing new from this zip; I did not trace the cause myself (the flow r3 failures read the AI credit balance as unknown). Same before/after on 065b93c: r38_kinds 8/0, hourly_spread 9/0, founder_mail_tick 15/0, notify_release 15/0, scheduler_call 9/0, work_orders_tick 15/0, dispatch r1 48/0, r2 26/0, r3 43/0, r57-613 14/0, corrections_db all passed. php -l clean on all 8.\nRound 2's confirmations stand unchanged (same bytes): M1 QueueDispatch.php:477 + QbProbe.php:81; M2 :242/:251/:257; S1 QuickBooksPay.php:951; S2 QbProbe.php:73/:156; S3 :302; S4 :335; S5 and :287; cards QuickBooksPay.php:928/:964.\nMinor, not blocking (as round 2): early stop at 4a/a3/b2 leaves an earlier sandbox hold to lapse; a failed final entry update would later read as stuck; saveCard over payCallRaw is a follow-up.\nUntested: Intuit's real sandbox; the cards, capture and void paths against Intuit's docs.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29"
+   },
+   "n": 21830,
+   "at": "2026-12-25T06:27:32Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2426,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed fd2d2e7f0e120619ccd17a78262ab8d1cb28e155 for PR #2907 support-queue-turn-2426.zip (sha256 dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21831,
+   "at": "2026-12-25T06:28:40Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2426,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2907 support-queue-turn-2426.zip (sha256 dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744): support-queue-turn-2426.zip is in main (fd2d2e7f0, PR #2907), run https://github.com/degraffics/traversence/actions/runs/51739007507.",
+    "role": "release-send"
+   },
+   "n": 21832,
+   "at": "2026-12-25T06:28:51Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "goal": "Releases reach live: no release is refused for a failure it didn't cause (it blocks #2415, the Intuit test-mode check)",
+   "n": 21833,
+   "at": "2026-12-25T06:34:37Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "adrs": [
+    "0179",
+    "0183",
+    "0184"
+   ],
+   "n": 21834,
+   "at": "2026-12-25T06:34:40Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "scope": "tools/batch-tests/e2e_chain_test.php, tools/batch-tests/chain_repeat_test.py, tools/page-audit/donewhen.py, tools/workflow-tests/chain_compare_test.py, tools/workflow-tests/refusal_reasons_test.py, tools/page-audit/test_r12_sends.py",
+   "build_brief": "handoffs/2423-plan.md on claude/chain-test-deterministic",
+   "n": 21835,
+   "at": "2026-12-25T06:34:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "done_when": "chain_repeat_test passes (one broken zip run three times names the same checks and asks nothing outside; the cause is recorded in handoffs/2423-plan.md); chain_compare_test passes (a chain test that stops early is refused, #2405, and one that can't run is said as not run, never as a new failure)",
+   "n": 21836,
+   "at": "2026-12-25T06:35:01Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "start",
+    "body": "Planning: handoffs/2423-plan.md at 6f55e1683 on claude/chain-test-deterministic. Cause measured: with GitHub refused, the chain test fails 22 checks on live and 22 with #2415's zip; with GitHub answering, 7 and the same 7; served from a fixed copy with no network, 7 and the same 7. Also found: git settings that need the network, and two checks that depend on the date. #2405 (move 21563) is folded in; #2406 (move 21564) is not. The ADR manager and the CTO are reviewing it.",
+    "role": "Builder"
+   },
+   "n": 21837,
+   "at": "2026-12-25T06:35:08Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "Plan r1 is pushed: handoffs/2423-plan.md at 6f55e1683 on https://github.com/degraffics/traversence/tree/claude/chain-test-deterministic. Goal (move 21833), decisions (21834), scope (21835) and Done when (21836) are set. No code is committed. Needed next: the ADR manager's and the CTO's reviews (running), then the PM's Planning Go.",
+    "role": "Builder"
+   },
+   "n": 21838,
+   "at": "2026-12-25T06:35:21Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 0ccb8a05b4de2d3e91372dfe63866f1ff0015e6b for PR #2899 qb-probe-2415.zip (sha256 0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 21839,
+   "at": "2026-12-25T06:35:51Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "release-send d3fd8513043e d085e733d2: sent, not merged: PR #2899 qb-probe-2415.zip (sha256 0a741ff6027106e17d7becccf778edaf5c1da4dcfb8212de4c3b338645930c29): PR #2899's head moved after it was verified (0ccb8a05b4de, verified d3fd8513043e): refused, never merged unverified, run https://github.com/degraffics/traversence/actions/runs/51739584130. Next: a new push to the branch that touches releases/handover/ is tried at once, any other at the next 15-minute run; this head is tried again after 6 hours.",
+    "role": "release-send"
+   },
+   "n": 21840,
+   "at": "2026-12-25T06:36:00Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: No-go. ADR manager, Planning, handoffs/2423-plan.md at 6f55e1683. No decision forbids it. Conditions 1-4 clear the No-go; owner the builder, in Planning.\n\n1. No integration map. Planning's Go requires one, naming the tool that runs each Done-when (0184 \u00a73, note 2026-12-18). Add what each change is read by, where chain_repeat_test gets the mirror and database, and its run time against the 120 s limit (donewhen.py run_tests). Give the R3 search behind each new item (0184 \u00a74, NEW-NEEDS-SEARCH).\n2. Correct the sources.\n- 0179's 2026-12-11 note is about the page look, since retired (0184 \u00a73). Cite 0184 \u00a73: \"a fault already there is an Audit ticket\".\n- R7 and R3a don't say \"an unrun gate is never a pass\". Cite 0183 \u00a72 (Build: the chain test passes) and 0184 \u00a73 (\"couldn't check\", never \"failed\").\n- #2067 r2i lets an unrun named test through (its handoff; send.py line 254), so it isn't the source for sending nothing.\n3. Two cases are unset.\n- The run without the zip can't start or stops early: its list is partial, so no check may be called new. Say not-run.\n- A skip still lets a zip pass. Say so. Decide it by looking for the tool, never from a failure's text.\n4. #2405: folding is allowed (0183 \u00a73, kind groups) and its three Done-whens are covered. Record it on #2405, so it isn't built twice; I found no such move up to 21840.\n\nAgrees\n5. \"Can't run\" said apart, sending nothing: 0184 \u00a73. Its next step and owner exist (next_step.py, chain-test/not-run), as 0184 \u00a74's note asks.\n6. Leaving #2406 out: it has its own ticket and Done-when (move 21564).\n7. The fixed GitHub copy uses the class's own test seam. The closed proxy and git settings have precedents (control-board-tests/scenario/run.php, stale_base_test.py).\n8. Moves 21563, 21564, 21617, 21659, 21761 and 21824 say what the plan claims.\n9. Roles: notpage fits (nothing people see). An ordinary PR is right (handover_pair refuses tools/page-audit). CTO review is fine, but 0180 \u00a74 doesn't list release gates: call it a choice.\n\nSuggestions\n10. #2415 passed send.py at 21839; name the next pipeline handover for the last Done-when.\n11. The 7 checks failing on live: I found no ticket. Open one.\n12. Put move 21833's goal in the plan (R5).\n\nNot checked: the plan's measurements (I ran no test), the clock and git causes, the prototype, release-send on GitHub.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "nogo"
+   },
+   "n": 21841,
+   "at": "2026-12-25T06:37:02Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2405,
+   "record": {
+    "kind": "decision",
+    "body": "Planned to be built with #2423 (handoffs/2423-plan.md, on claude/chain-test-deterministic), so it isn't built twice. Its three Done-whens are covered there by chain_compare_test. Waits on #2423's Planning Go.",
+    "role": "Builder"
+   },
+   "n": 21842,
+   "at": "2026-12-25T06:37:05Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The ADR manager's review of plan r1 is a No-go with four conditions (move 21841). #2405 now says it is built here (move 21842). The builder takes conditions 1 to 3 in plan r2: an integration map, corrected sources, and the two unset cases. Waiting on the CTO's review first, so r2 answers both. No code is committed.",
+    "role": "Builder"
+   },
+   "n": 21843,
+   "at": "2026-12-25T06:37:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "result",
+    "body": "Live as Release #852 (06:29 UTC, byte-checked, sync 241eda1). The builder's own read, not a verdict: /admin/dashboard/support/2 shows 'Its turn is over (Resolved). Next: TRV-20261218-00005', and the list still had that ticket first. Its waiting task (the Decision Brief on the playbooks draft) was sent, its start was confirmed, and it ended 06:38 UTC in a question for Jason. Not read: ticket 5's own 'It is this ticket's turn' line, folded under Show all. The 0184 note and the hand-off are in main (PR #2908). Open: the queue waits on Jason's answer on ticket 5; ticket 2's page at 1280 with folds open is 1404 wide (tasks table; this release changed no markup or CSS there); Verifying needs another role's verdict. Hand-off: handoffs/2426-build.md.",
+    "role": ""
+   },
+   "n": 21844,
+   "at": "2026-12-25T06:45:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "end",
+    "body": "Build session done: live, synced, claims returned, hand-off written. Cost is the session's total at 06:45 UTC, its subagents included as far as get_session counts them.",
+    "role": "",
+    "context_k": 160,
+    "cost_usd": 41.0
+   },
+   "n": 21845,
+   "at": "2026-12-25T06:45:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2426,
+   "stage": "confirmation",
+   "note": "PM: live as Release #852 (06:29 UTC), synced (241eda1) and byte-checked. The first turn passed by code: ticket 2 reads 'Its turn is over (Resolved). Next: TRV-20261218-00005.' Verifying: Release & QA, as its own agent apart from the builder.",
+   "n": 21846,
+   "at": "2026-12-25T06:46:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A ticket whose only open step is a question to Jason (Tier V) keeps the queue's turn, so with Jason away the whole one-at-a-time queue stops: TRV-20261218-00005 holds the turn from 06:38 UTC waiting on his approval of the playbooks draft (support move 339)",
+    "why": "#2426 passes the turn on Resolved, Closed, merged or Pending only. Waiting on the Founder is a wait on a named person, like Pending \u00b7 Requester reply. Jason, 2026-12-25: he is away for a couple of days and approves nothing, and work must keep moving. A wait on one person must not stop every other ticket (R26: no dead ends).",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "When a ticket's only open item is a Decision Brief to the Founder, code sets it Pending (waiting on the Founder, naming the brief), the turn passes to the next ticket, and his answer resumes it into the order; a test runs it; ticket 5 shows it on live",
+    "type": "issue",
+    "words": "#2426 passes the turn on Resolved, Closed, merged or Pending only. Waiting on the Founder is a wait on a named person, like Pending \u00b7 Requester reply. Jason, 2026-12-25: he is away for a couple of days and approves nothing, and work must keep moving. A wait on one person must not stop every other ticket (R26: no dead ends).",
+    "refs": []
+   },
+   "n": 21847,
+   "at": "2026-12-25T06:46:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "The support ticket page scrolls sideways at 1280 with its folds open: ticket 2's page is 1404 wide, from the tasks table",
+    "why": "Found by #2426's builder on live; that release changed no markup or CSS there. R17: no sideways scroll on any page.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "/admin/dashboard/support/2 with every fold open has scrollWidth no wider than the window at 1280 and 390; a page test checks it",
+    "type": "issue",
+    "words": "Found by #2426's builder on live; that release changed no markup or CSS there. R17: no sideways scroll on any page.",
+    "refs": []
+   },
+   "n": 21848,
+   "at": "2026-12-25T06:46:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+   "id": 2263,
+   "record": {
+    "kind": "result",
+    "body": "Tier V Decision Brief sent once to Jason through the site's own email (R19; releases/batch.json message ceo-brief-ticket5-playbooks-2026-12-25, PR #2909): TRV-20261218-00005 reserves to him the approval of claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json (support move 339: playbook_check.py Go, 20 tests OK). Opens 'Decision (nothing changes on the site yet)'; no pressing; he is away until about 2026-12-27.",
+    "role": "Senior CEO"
+   },
+   "n": 21849,
+   "at": "2026-12-25T06:49:27Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Go, on conditions 1 to 6; Release checks each. (CTO, Planning, handoffs/2423-plan.md at 6f55e1683)\n\nThe GitHub cause is right. Traced offline, main's test tries only DNS lookups outside; with C1, none. C1 and C4 gave the same 7 failures on five other dates, one crossing New Year.\n\n1. A cause is missed: run length. BatchFeeder::why() keeps its answer 60 s (BatchFeeder.php:50). With a 62 s wait before [flow 2032] (d), that check failed: an 8th failure on live's own files. A slow run could blame a zip. Pin it with the class's $balance seam, and test it with that wait.\n2. C1 hides a wrong address. The prototype answers for any owner, repo or branch. I pointed DocsRepo at a wrong repo: still 7. Match degraffics/traversence and main exactly.\n3. The last line doesn't prove every check ran. I renamed onBatchAnswer: 13 checks vanished, the last line printed, the same 7 failed, so chain_compare passes it. Refuse, by name, any check live prints and the zip's run doesn't, or that live ran and the zip's run skipped. This needs live's run even on exit 0.\n4. \"Cannot run\" needs live's word. The test connects through the zip's own Database.php, so a zip can cause exit 3. Call it not-run only if live can't run either; else it is chain-test/fails. If live's run lacks its last line, name no check as new. Accept only exit 0 or 1 with the last line, its failed count matching the FAIL lines.\n5. C5's words can weaken run_tests. A skip line holding \"No module named pytest\" makes cannot_run() (donewhen.py:448) call a failed run unrun, which doesn't block a named test. Keep such words out of skip lines, and test it. Decide skips by looking for the tool first, never from a failed test's output.\n6. C6 must fit 120 s. A run took 22 to 30 s here. Three chain_compare calls are six runs, about 156 s. Run the test file itself three times, one after another (lv_main is shared), and record the time on the runner. Also assert that the broken zip's own check fails.\n\nC2: \"everything else outside is closed\" is too strong. Proxy variables don't stop mail sockets or DNS, and the listener can't see them. Say so, clear NO_PROXY, and refuse a TV_OUTSIDE_PROXY that isn't loopback.\nC3 is sound: the git tests passed with no machine settings.\nFolding #2405 is right; so is leaving #2406.\n\nNot checked: GitHub's runner, #2415's zip, chain_compare end to end (3 is from its code and my runs), C2, C5 and C6 as code (unwritten).",
+    "role": "cto"
+   },
+   "n": 21850,
+   "at": "2026-12-25T06:53:02Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The CTO's review of plan r1: Go on six conditions (move 21850). Plan r2 takes them and the ADR manager's four (move 21841): handoffs/2423-plan.md at 8bfa92bed on claude/chain-test-deterministic. It adds an integration map, corrected sources, and a table of what the check answers when either run stops early, skips or loses a check. The ADR manager and the CTO read r2 next; then the PM's Planning Go. No code is committed.",
+    "role": "Builder"
+   },
+   "n": 21851,
+   "at": "2026-12-25T06:53:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "take": true,
+   "note": "Builder session: a wait on the Founder passes the turn on; Planning starts",
+   "n": 21852,
+   "at": "2026-12-25T06:53:22Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "Plan r2 (handoffs/2423-plan.md at 8bfa92bed, https://github.com/degraffics/traversence/tree/claude/chain-test-deterministic) is with the ADR manager and the CTO for a second read. Open point put to both: whether a zip whose own run is clean passes when live's run stops early. Needed next: their answers, then the PM's Planning Go.",
+    "role": "Builder"
+   },
+   "n": 21853,
+   "at": "2026-12-25T06:53:35Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR manager, Planning, handoffs/2423-plan.md r2 at 8bfa92bed. My conditions 1 to 4 (move 21841) are met: the map and its searches, the sources, the two unset cases, and #2405's note (move 21842). No decision forbids the plan.\n\nThe point to judge (C6, third row): agreed. A whole run with nothing failed or skipped is what 0183 \u00a72 asks: the chain test passes on live's copy plus the zip. Every other case where live's run isn't whole is \"couldn't check\" (0184 \u00a73), and nothing is sent.\n\nStill open, neither holds Planning:\n1. That row doesn't yet do what it is for. Seven checks fail on live every time, so a zip that repairs a stopped live run would still show those seven and read \"not run\". It could not be sent until they are fixed. So the seven's ticket must say this, and its number go in the plan before the Build gate. Until then \"not run\" goes to the session manager (next_step.py), so it has an owner (0184 \u00a74's note, no dead ends).\n2. In that row, checks that vanished from the zip's run can't be fully compared, which is the CTO's condition 3 (move 21850). Suggestion: compare with what live's run printed before it stopped, and have the log say the comparison was partial. The CTO decides.\n\nAt the Build gate the map is confirmed again (0184 \u00a73's note), with chain_repeat_test's measured time.\n\nNot checked: the measurements and run times (I ran no test), any code for r2, GitHub's runner. Whether the CTO's six conditions are met is for the CTO.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21854,
+   "at": "2026-12-25T06:53:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "new": {
+    "gauge": "area:release",
+    "what": "Seven checks of the end-to-end chain test fail on live's own files every time ([critical now] 1, [flow r3] 6), so the test never passes whole",
+    "why": "Measured for #2423 (handoffs/2423-plan.md): the same 7 in every run, with or without a zip. They don't refuse a zip, since live fails them too. But they hide any new fault in the same checks, and a release that repairs a chain test stopped on live could not be sent: it would still show these 7 and read as not run (ADR manager, #2423). The six [flow r3] checks start from a reading a migration file ",
+    "source": "#2423, queue moves 21841 and 21850",
+    "goal": "",
+    "level": "due",
+    "done_when": "e2e_chain_test passes on the live copy with no failing check",
+    "type": "issue",
+    "words": "Release gates: the chain test should pass whole on live's own files, so a zip is judged on every check",
+    "refs": []
+   },
+   "n": 21855,
+   "at": "2026-12-25T06:53:55Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The ADR manager's second read of the plan is a Go (recorded just before this). The seven checks that always fail on live now have their own ticket request; its number goes into the plan before the Build gate. Waiting on the CTO's second read, then the PM's Planning Go.",
+    "role": "Builder"
+   },
+   "n": 21856,
+   "at": "2026-12-25T06:53:58Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Go. r2 meets my conditions 1 to 6 and the C2 note. (CTO, Planning, handoffs/2423-plan.md r2 at 8bfa92bed)\n\n(a) Acceptable: let it pass. A whole run with nothing failed or skipped is the best evidence there is, and \"not run\" would block the very release that repairs live. Two limits:\n- Live's run still names the checks it printed before it stopped. If one of those is missing with the zip, refuse.\n- The release's log says live's run stopped, so checks after that point couldn't be compared.\n\n(b) Right: \"not run\". With live stopped too, nothing shows the zip is the cause (0184 \u00a73, as r2 cites it), and nothing is sent either way. The log says where each run stopped, so the session manager can see if the zip stops earlier.\n\nStill open, for Build (no r3 needed):\n1. (b) changes a test r2 doesn't name. refusal_reasons_test.py lines 773-774 expect exit 1 and \"stops without the zip too\" when both stop. They must expect exit 2 and \"could not run here\". Printing the last line in the made-up tests isn't enough.\n2. A missing or skipped check must not be shown as \"New failing check\". rerun() (donewhen.py) and the refusal's words both use that label, and the builder would look for a FAIL line that isn't there. Say \"missing with this zip\" or \"skipped with this zip\", and test both.\n\nBy hand is fine for the 62-second wait: the pin is the fix. If C7 comes near 120 s on GitHub's runner, that must be put right before Release passes.\n\nNot checked: the text of move 21841, and any r2 code (unwritten). I didn't run the chain test again.",
+    "role": "cto"
+   },
+   "n": 21857,
+   "at": "2026-12-25T06:54:09Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "Both reviews of plan r2 (8bfa92bed) are Go: ADR manager (move 21854), CTO (move 21857). The PM has been asked for the Planning Go and notpage. The builder waits for it. No code is committed.",
+    "role": "Builder"
+   },
+   "n": 21858,
+   "at": "2026-12-25T06:54:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go on plan r2 (8bfa92bed). ADR manager Go (21854); CTO Go with two points for Build (21857); the r1 reviews were 21841 (No-go) and 21850. Scope approved: #2405 (move 21563, an early-stopped chain test passing) folded in, as noted on its ticket (21842); #2406 (move 21564) left out. The new comparison refuses by name a zip that makes checks vanish. A check skipped on both sides passes; if the whole test can't run on live, nothing is sent and it's recorded as not run. The 7 checks that always fail on live get their own ticket (21855). Cause found: the GitHub read through DocsRepo, plus the date, the run's length and git settings.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21859,
+   "at": "2026-12-25T06:54:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2423,
+   "design": {
+    "kind": "notpage",
+    "note": "PM: no page or UI words change; the chain test and send.py's comparison only."
+   },
+   "n": 21860,
+   "at": "2026-12-25T06:54:36Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "result",
+    "body": "The builder's trial edit to e2e_chain_test.php is set aside outside the repo, since Build waits for the Planning Go. The branch claude/chain-test-deterministic holds the plan only (r2, 8bfa92bed), all pushed. Needed next: the PM's Planning Go and notpage.",
+    "role": "Builder"
+   },
+   "n": 21861,
+   "at": "2026-12-25T06:54:44Z"
   }
  ],
- "last_n": 21827
+ "last_n": 21861
 }

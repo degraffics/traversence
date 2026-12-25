@@ -4131,6 +4131,100 @@
    "evidence": "item 1 Unread",
    "session": "support-live-read (workflow run 51727372471)",
    "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 333,
+   "task": 423,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-423-261225062925",
+   "run": "51739824145",
+   "evidence": "Actions run 51739824145 started (call st-423-261225062925)",
+   "session": "st-423-261225062925"
+  },
+  {
+   "n": 334,
+   "task": 178,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-178-261225063002",
+   "run": "51739907675",
+   "evidence": "Actions run 51739907675 started (call st-178-261225063002)",
+   "session": "st-178-261225063002"
+  },
+  {
+   "n": 335,
+   "task": 423,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the ticket's escalation (ADR check No-go, 'a Founder ruling') was already answered by the CEO on 2026-12-23 (task #94: already set, decisions/0184 s1/s5; Jason's own request 2026-12-18 is the ruling under R20; no Decision Brief). The Project Manager lowered the tier V to IV on 2026-12-25 (time alone never changes a tier, 0184 s2). Nothing new is open for Jason. releases/support-queue-playbooks.json, claude-docs/support-queue-playbooks.md and tools/page-audit/playbook_check.py are in main. Only the Done-when's 'Jason approves the draft' stays his and is not given here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided by the CEO: already set (Jason 2026-12-18: playbooks as code; decisions/0184 s5, s8). No Decision Brief. Work goes on; Jason approves the finished draft as the Done-when says, nobody approves it for him.",
+     "cite": "decisions/0184 s2, s5, s8; R20; support moves 3, 63, 79, 110"
+    }
+   ],
+   "session": "st-423-261225062925"
+  },
+  {
+   "n": 336,
+   "task": 178,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no new code. Both files are already in main (git log: 5080387dd, 009dc3288, f7942325e; playbooks for 9 categories incl. Issue). Files: releases/support-queue-playbooks.json, claude-docs/support-queue-playbooks.md, tools/page-audit/playbook_check.py (validator), tools/playbook-tests/test_playbook_check.py. Ran test_playbook_check.py: 20 tests OK. Ran playbook_check.py: Go; 48 tools still to build (listed gaps, not blockers). Done-when left unchanged. Remaining: Jason's approval of the draft, as a Tier V Decision Brief by the CEO; nothing else is to build.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Decision Brief to Jason: approve the playbooks draft (claude-docs/support-queue-playbooks.md, releases/support-queue-playbooks.json)",
+     "action": "decision",
+     "agent": "CEO"
+    }
+   ],
+   "session": "st-178-261225063002"
+  },
+  {
+   "n": 337,
+   "event": "verify_ticket",
+   "ticket": 69,
+   "task": 0,
+   "call": "sv-69-261225063108",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51740058249",
+   "items": [
+    {
+     "n": 1,
+     "item": "When the allowed ticket is Resolved or Closed, the next open ticket in queue order is allowed within one clock tick, and both threads say so; a test runs two tickets through; the queue's order rule is cited from 0184; the allow list starts at TRV-20261218-00003 on release",
+     "verdict": "Unread",
+     "evidence": "When the allowed ticket is Resolved or Closed, the next open ticket in queue order is allowed within one clock tick, and both threads say so: not read (no selector, quoted words or test in it for the code to read); a test runs two tickets through: not read (no selector, quoted words or test in it for the code to read); the queue's order rule is cited from 0184: not read (no selector, quoted words or test in it for the code to read); the allow list starts at TRV-20261218-00003 on release: not read (no selector, quoted words or test in it for the code to read); /admin/dashboard/support/3 at 1280: opened, no sideways scroll (layout only); /admin/dashboard/support/3 at 390: opened, no sideways scroll (layout only) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/51740205868"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 51740058249)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 338,
+   "task": 452,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-452-261225063456",
+   "run": "51740560155",
+   "evidence": "Actions run 51740560155 started (call st-452-261225063456)",
+   "session": "st-452-261225063456"
+  },
+  {
+   "n": 339,
+   "task": 452,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Checked: both files are in main (last commit 5080387dd). playbook_check.py returns Go (48 tools listed as to-build gaps, live-code steps named as not checked here). tools/playbook-tests/test_playbook_check.py: Ran 20 tests, OK; it refuses a step with no tool, output check or time. Earlier ruling (task 423): already set by 0184 s5/s8, the Done-when reserves approval of the finished draft to Jason, so no one approves for him. Briefed via the CEO only (R20).",
+   "actions": [],
+   "session": "st-452-261225063456",
+   "to": "Jason",
+   "question": "Decision (nothing changes on the site yet): approve the playbooks draft as the Done-when asks? Read claude-docs/support-queue-playbooks.md (all nine categories, Issue in full) and releases/support-queue-playbooks.json, both in main. Yes closes the ticket; or name what to change."
   }
  ]
 }
