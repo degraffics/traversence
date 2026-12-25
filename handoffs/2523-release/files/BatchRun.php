@@ -787,8 +787,8 @@ final class BatchRun
                 catch (Throwable $x) {   // the sweep's catch-up (SupportRun::lostBuilds) tells it within BUILD_SETTLE_MIN; the failure itself is a ticket event
                     error_log('build job ' . $call . ': ' . $x->getMessage());
                     try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'build-job-end-' . $call, 'what' => 'A build job\'s end could not be told to its task (#' . $ticket . ')',
-                        'detail' => $call . ' (batch ' . $bid . ', ended with ' . mb_substr($what, 0, 200) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the sweep\'s catch-up (SupportRun::lostBuilds) tells the task within ' . 10 . ' minutes; if it does not, re-run the task from its ticket.', 'component' => 'releases'], $pdo); }
-                    catch (Throwable $y) { error_log('build job ' . $call . ' ticket: ' . $y->getMessage()); }
+                        'detail' => $call . ' (batch ' . $bid . ', ended with ' . mb_substr($what, 0, 200) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the sweep\'s catch-up (SupportRun::lostBuilds) tells the task within ' . SupportRun::BUILD_SETTLE_MIN . ' minutes; if it does not, re-run the task from its ticket.', 'component' => 'releases'], $pdo); }
+                    catch (Throwable $y) { self::incident($pdo, $ticket, 'build job ' . $call . '\'s end could not be told to its task, and its system ticket did not open: ' . mb_substr($y->getMessage(), 0, 200)); }   // the Work ticket's incident (QueueDispatch), a second door
                 }
             }
         }

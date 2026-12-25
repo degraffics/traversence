@@ -1,6 +1,6 @@
 # #2523: a support build job's end, as the Batch service reports it, is acted on: re-sent once, then one machinery ticket (built, 2026-12-25)
 
-**Release:** `support-build-retry-2523.zip`, sha256 9be742ff…e95a (r2: release-send's door asked a ticket at BatchRun::finish's catch; high_risk and data_reason added), handover PR #2951, built on Sync 04e0394 (14:45 UTC). `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
+**Release:** `support-build-retry-2523.zip`, sha256 77be7eff…f2dd (r3: release-send's door asked a ticket at BatchRun::finish's catch, and its fallback is the Work ticket's incident; high_risk and data_reason added), handover PR #2951, built on Sync 04e0394 (14:45 UTC). `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
 Plan `2523-plan.md` (r3); record `2523-release/release.json`. Gates: start (move 22426), ADR Planning GO with conditions (22427), Planning Go (PM, 22422, again for
 r3), design notpage (22423), Build Go (Release & QA, 22454), Tier 4 Go (CTO, on the sha). Live, sync and byte check: the Project Manager records them once release-send has sent it.
 
