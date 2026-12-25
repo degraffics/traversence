@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Editorial Director (subagent of session_01CXLi5iArtAUWbgwh2groM2)",
-   "id": 2380,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Round 2: pass. Read the whole paragraph again against the code. 'Work ticket' is used throughout and the Queued-list words are as asked. The timing is true: finished (done or clear), withdrawn and undone wake at once (GaugeTasks::supportClosed -> SupportRun::onWork 'closed' -> wakeFollowers). Other closes and the 24-hour idle rule wake on SupportRun::watchdog, which runs from support_tick every 5 minutes on live (Scheduler::JOBS; SupportQueue::tick -> SupportRun::sweep -> watchdog). '(a stage move or a session on it)' matches followed()'s stage_at and control_ticket_sessions test. The voice fits the neighbouring 180-work-queue files and 0057/R16. One edge case, not a blocker: wakeFollowers wakes at most 30 a run, so a larger backlog takes another 5-minute run. Optional follow-up outside this gate: change 0090's 'work-list item' to 'Work ticket'."
-   },
-   "n": 21300,
-   "at": "2026-12-24T19:52:34Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4698,7 +4686,20 @@
    },
    "n": 21699,
    "at": "2026-12-25T03:14:44Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check on handoffs/2426-plan.md at 996485f50: Go with conditions; no decision forbids it and none already sets it. Authority: Jason's words of 2026-12-25 in move 21693, on top of #2263 moves 20668 (allow list) and 20669 (done means Resolved). ORDER: the plan's quote is word for word from 0184 \u00a71. Tie-breaks aren't in 0184: due date then oldest come from 0183 \u00a73 'Dispatch order' (written for the Work queue; carrying it over is my inference); live SORTS uses the same. 0183 \u00a73 also puts expedited and live harm first; 0184 \u00a71 governs. CONDITIONS, before the planning gate: 1) cite 0183 \u00a73 for the tie-breaks. 2) Q1 Pending is ruled by the CTO (Tier IV; precedent #2385 move 21247), including the deadlock: an allowed ticket Pending on Other ticket waits on one the pause holds, and resumeWaiters fires only on Closed; also a genuine Tier V holding the turn while Jason is away. 3) the hold the 0184 \u00a72 note of 2026-12-24 ends by a release's Live now also ends by the turn: the next ticket is read again at its turn (derive, nextVerify, unreadTasks), not only its Queued tasks swept. 4) the ticket's Done when says the allow list starts at TRV-20261218-00003; the plan keeps the file at [2] and derives it: state that on the ticket and re-read the order at release, since the clock raises priorities. 5) the file's allow list is edited only on a recorded Founder or PM direction, never a session's choice (21693; support move 275). 6) the thread lines name the real end (Resolved, Closed or merged). 7) the dated 0184 note lands with the release. Q2 already set: 0184 \u00a72, Jason's ruling move 20627, and #2328 (TRV-20261219-00001), whose plan (support moves 132, 149, 165) already includes re-tiering 00002 to 00008: use #2328, no new ticket; the PM sequences it, and the other Tier V badges are added there if theirs are the clock's. No re-tier code found in the live mirror. Q3 open: no text for the turn; a dated note, Tier IV (CEO for the text). #2334 (10 at a time, only after the open tickets are done) doesn't conflict. Not checked: live threads and the live order (the builder's reads).",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21700,
+   "at": "2026-12-25T03:15:47Z"
   }
  ],
- "last_n": 21699
+ "last_n": 21700
 }
