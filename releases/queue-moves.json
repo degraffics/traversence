@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r2 (move 21786): PASS, no must-fix; the same verdict as move 21783, on the same files (16d1b4cf3: thread-open and thread-newest at 1280 and 390). The tier line's Undo matches the other Undo buttons in place, size and word, and fits at 390. Greyed, its reason is in its title, and the line itself says who can set the tier. Existed before this release, not a must-fix: a greyed button's title can't be reached on a phone, and small Undo buttons are 26px high. The enabled state was read in code, not seen in a shot."
-   },
-   "n": 21788,
-   "at": "2026-12-25T04:38:51Z"
-  },
-  {
    "session": "Staff Views advocate (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "design": {
@@ -4617,7 +4605,24 @@
    },
    "n": 22187,
    "at": "2026-12-25T11:10:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "A session can write 'Jason approves' into a ticket's Done-when when he never asked to approve: ticket 5's Done-when (queue move 20445, written by a session at 17:43 UTC on 2026-12-18) ended 'Jason approves the draft', which made a Tier IV plan wait on him as a Decision Brief",
+    "why": "Jason, 2026-12-25: 'So I say we need this and you create a ticket... then make it tier 5 for me to approve the plan?' Only Tier V reaches Jason (R20), and his stated direction is the ruling. The same pattern as move 20808 (a session made him a gate). Change 4 of the four he approved.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "queue.py and SupportIntake refuse a Done-when naming Jason's (the Founder's) approval unless the ticket's source quotes him asking to approve it, naming the rule; a test covers both cases",
+    "type": "issue",
+    "words": "Jason, 2026-12-25: 'So I say we need this and you create a ticket... then make it tier 5 for me to approve the plan?' Only Tier V reaches Jason (R20), and his stated direction is the ruling. The same pattern as move 20808 (a session made him a gate). Change 4 of the four he approved.",
+    "refs": []
+   },
+   "n": 22188,
+   "at": "2026-12-25T11:10:48Z"
   }
  ],
- "last_n": 22187
+ "last_n": 22188
 }
