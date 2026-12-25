@@ -663,7 +663,10 @@ class Rerun(Case):
         out, _ = self.agree(self.chained('stop'), path, 1)
         self.assertIn('the test stopped before it named a check, with the zip only', out)
         out, _ = self.agree(self.chained('stop', live='stop'), path, 1)
-        self.assertIn('and without the zip it fails too (exit 255)', out)
+        self.assertIn('and it stops without the zip too (exit 255)', out)
+        out, _ = self.agree(self.chained('stop', live='live-red'), path, 1)
+        self.assertIn('with the zip only', out)
+        self.assertIn('Without the zip the test runs on, and 1 of its checks fail on live', out)
 
     def test_a_test_that_could_not_run_is_never_a_pass(self):
         w = self.chained('fine')

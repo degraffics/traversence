@@ -108,7 +108,7 @@ release-send b092771a540d 569cee10d6
   - a line whose owner is not the builder gives the step: `{n}. <headline> (<code>). Next, {owner}: <step>.`;
   - one left: `1 more reason, for {owner}. ...`; when none of their codes has a command, `Their details come with the next check.` in place of the last sentence.
 - **Still too long** (not seen with real combinations): headlines only, as many as fit, `- and N more reasons`, and the first command only.
-- Each kind of command is given once. If `add()` hit its cap of 40, write `40 or more reasons` in line 1.
+- Each kind of command is given once. `add()` keeps 8 places for a code and 40 in all; the rest are counted by code and added to that code's `and N more like these`, so line 1's count is of codes and stays right.
 
 ## The time lines
 
@@ -226,7 +226,7 @@ Codes marked "none" hold nothing back, so they carry no command.
 
 ## Every code
 
-40 codes in 47 forms. A form has its own name after a slash, in the record and the run log, so a test can tell them apart.
+40 codes in 48 forms. A form has its own name after a slash, in the record and the run log, so a test can tell them apart.
 
 ### in-flight/claim
 
@@ -798,6 +798,12 @@ Codes marked "none" hold nothing back, so they carry no command.
   - A ticket was opened to fix the release tool: "{ticket_title}". Its number shows in the Work queue shortly.
 - **Command:** zip check
 
+### unclassified/no-ticket
+
+- **From:** any exit with no code, when opening its ticket failed (added at Build; for the content editor at the Build gate)
+- As unclassified/new-ticket, with this last line in place of "A ticket was opened …":
+  - No ticket could be opened to fix the release tool. The Project Manager opens one: "{ticket_title}".
+
 ### unclassified/open-ticket
 
 - **From:** any exit with no code; the ticket is there already
@@ -826,7 +832,8 @@ Notes on the codes:
   - A name is printed as `[step] name`, and the test file holds the step and the name as two PHP strings, with `\'` for an apostrophe. Compare each part, with those escapes undone; the printed line as a whole is never in the file. All 172 checks in the file today pass this.
   - **The test stopped before it named any check:** there is one line, `New failing check: none named (the test stopped first)`, and these words change:
     - Next, the builder: `run the test (command below) and correct what stops it`
-    - after `[Closing Z]`: `If it stops without the zip too: the builder says so on this ticket, and the session manager corrects the test. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.` With several reasons, only its first sentence, under the line about live.
+    - the line `If the marked checks fail on live too …` is left out, and the lead sentence above the command ends `the way the release check does, with and without the zip:`
+    - after `[Closing Z]`: `If the test stops without the zip too: the builder says so on this ticket, and the session manager corrects the test. Then the builder merges main into PR #{pr}'s branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.` With several reasons, only its first sentence, under the line about live.
     - time lines: the session manager, counted from the builder's ticket record; the builder, counted from the session manager's.
   - A blank line stands above `Then the builder pushes the new zip` when this is the only reason.
   - Today `send.py` stops at this test with no other reason, so the forms with other reasons are for a later change.
@@ -842,6 +849,8 @@ PR #{pr} ({stem}.zip) not sent (exit {rc}), {n} reason(s), {p} places
   <code>: <facts joined by commas; the headline when there are none>
 Next: on ticket #{ticket}, https://traversence.com/admin/config/control?tab=development#wq-{ticket}
 ```
+
+A fact the check can't confirm reads `not shown` and no more, since the log prints no command (added at Build; for the content editor at the Build gate).
 
 `, {p} places` only when it is more than the reasons. The send job prints the same lines, before the holder is looked up on main.
 

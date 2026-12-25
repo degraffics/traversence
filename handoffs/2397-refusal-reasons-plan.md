@@ -162,6 +162,16 @@ in releases/queue-moves.json on main.
   manager, who takes it on (F1; R0, R20); it is never routed around.
 - Way back: a revert PR. Nothing on the live site changes.
 
+## What the build changed from this plan
+
+- Design's twelve changes to the plan's words (`design/2397/words.md`, "Where the plan's words should change") are built: among them the key is the record's last line, words come before the code, and the bare
+  list of names is gone.
+- `clean()` is two functions: `read()` (shape and size, in the send job) and `verify()` (each fact looked up, in both jobs).
+- `ticket_done_when()` moved from send.py to donewhen.py with the chain comparison, so the rerun command reads the Done when without loading send.py. send.py imports it.
+- A refusal whose ticket for the tool couldn't be opened has its own form, `unclassified/no-ticket`.
+- On a shallow mirror a stale-base hit reads `base-not-provable`: the oldest commit such a copy holds lists every file as new, so a hit proves nothing there.
+- The rerun command says whether the test stops without the zip too, or runs on and fails checks of its own there.
+
 ## Known limits
 
 - A PR's named test can still forge a well-formed reason about a real path. That can mislead a record, not publish a line or pass a gate (accepted in move 21224).

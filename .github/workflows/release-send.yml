@@ -4,8 +4,8 @@ name: Release send (a handed-over release, sent and merged by code)
 # runs send.py's door on it and merges the PR once every gate on its ticket is Go (tools/page-audit/release_send.py: gates from
 # releases/queue-moves.json's git history; build and Tier 4 cite the zip's sha256). The builder's session never sends or merges a release,
 # so no permission prompt stands in the release path.
-# The repository is public: no step prints or records a mirror file's contents (send.py's output is reduced to its headline, the paths it
-# names and counts: release_send.py public()). Only main's code runs here; the PR's zip and json are read as data, and its own
+# The repository is public: no step prints or records a mirror file's contents (send.py's output is never published: the log and the ticket's
+# record are built from reason codes and facts main's code has checked, refusal_reasons.py, #2397). Only main's code runs here; the PR's zip and json are read as data, and its own
 # tools/<area>-tests/ files and handoffs/<ticket>-map.json are laid over main's for send.py's named tests, which run with no secret
 # (donewhen.py test_env) and with the checkout's git credential taken out while they run (as beforeafter.yml does).
 # Three jobs (Release & QA r1 should-fix (c)): pick (main's code, write: reads the gates, records refusals), send (read only: the PR's

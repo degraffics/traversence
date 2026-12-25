@@ -533,8 +533,8 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
     """The end-to-end chain test on the live mirror with the zip's app/lib/ files over it and, when it fails, on the live mirror alone: only a check
     that fails with the zip and not without it is the zip's. send.py's pipeline_check and `tests --test` both read this one answer (#2397).
     -> {'ran', 'ok': True, False or None (it couldn't run), 'why': '' or send.py's refusal, 'new': [check], 'out', 'say': [line], 'without': None or
-    the exit code without the zip}."""
-    res = {'ran': False, 'ok': True, 'why': '', 'new': [], 'out': '', 'say': [], 'without': None}
+    the exit code without the zip, 'base': [check that fails without the zip]}."""
+    res = {'ran': False, 'ok': True, 'why': '', 'new': [], 'out': '', 'say': [], 'without': None, 'base': []}
     with zipfile.ZipFile(zpath) as z:
         names = [n for n in z.namelist() if not n.endswith('/')]
         if not any(n in pipeline for n in names):
@@ -575,7 +575,7 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
             # main runs ahead of the site (a release's own e2e case is on main before its release is live), so only new failures refuse
             brc, base, _ = run([])
             new = [f for f in fails if f not in base]
-            res['without'] = brc
+            res.update(without=brc, base=base)
             if base and not new and fails:
                 res['say'].append('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(base), '; '.join(base)[:400]))
                 return res
@@ -665,7 +665,9 @@ def rerun(a, docs=DOCS):
                 results.append(True)
             else:
                 last += ['  ' + NEW_CHECK + n for n in r['new']] or ['  fails: the test stopped before it named a check, %s' % (
-                    'with the zip only' if r['without'] == 0 else 'and without the zip it fails too (exit %d)' % r['without'])]
+                    'with the zip only' if r['without'] == 0 or r['base'] else 'and it stops without the zip too (exit %d)' % r['without'])]
+                if r['base'] and not r['new']:
+                    last.append('  Without the zip the test runs on, and %d of its checks fail on live: not this zip\'s' % len(r['base']))
                 results.append(False)
         if not chain or named_too(t):
             r = run_tests([{'test': t, 'what': ''}], a.mirror, a.zip, docs=docs, strict_lay=strict)[0]

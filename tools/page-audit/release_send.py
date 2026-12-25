@@ -4,7 +4,10 @@
 Builders' sessions stopped all day on send.py and on PR merges (#2374, #2376, #2377, #2379): auto mode refused them, so Jason approved
 each by hand. Now a builder never sends or merges a release: it commits the zip as a handover on a claude/ PR, and
 .github/workflows/release-send.yml (holding MIRROR_READ_TOKEN) runs send.py's door and merges the PR once every gate on its ticket
-is Go. The repository is public: nothing here prints or records a mirror file's contents (names, counts and hashes only).
+is Go. The repository is public: nothing here prints or records a mirror file's contents, a test's output or a diff. A refusal says why (#2397):
+send.py and zipcheck.py write each reason as a code with a few named facts (refusal_reasons.py), `land` looks every fact up again with main's
+code, and the ticket's record gives the reason, the next step, its owner and its time. A refusal with no code reads "reason not classified"
+and opens a ticket for the tool.
 
     releases/handover/<stem>.zip    the release zip, exactly as send.py would take it
     releases/handover/<stem>.json   {"ticket": 2383, "note": "… built on Sync: YYYY-MM-DD HH:MM UTC", "session": "session_…",
@@ -22,7 +25,7 @@ gate wins (a later No-go undoes a Go):
 - design: the ticket's latest DesignGate record is approve or notpage;
 - tier4 is required when the release is high-risk: a data_reason, drops, a migration, a pipeline file (send.py PIPELINE), or release.json's
   "high_risk": true for one of 0180's seven territories; drops also need a Prior Ruling Check record.
-Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py.
+Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
