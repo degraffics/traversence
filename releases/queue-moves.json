@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's 21586 (0108), with two changes. (a) The window: 'within its 2-minute window' becomes 'within its window: 2 minutes, extended by the system up to 4 times, 10 at most (20898)', matching checkout. No buyer is present, so only the system extends. (b) The release is done by the hold's own deadline job, set when the hold is made (R38; 20872). cart_hold_tick is the fail-safe behind it, not the trigger. Everything else matches 20896: one hold and one capture of the reminder's amount, a read-back before capture, RETRY_DAYS on a decline, Needs attention, books on capture only, guardReal on the payer, never two live holds, and the Request-Id reused until a definite answer.",
-    "role": "cfo"
-   },
-   "n": 21589,
-   "at": "2026-12-24T23:58:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2372,
    "record": {
@@ -4593,7 +4582,19 @@
    },
    "n": 21988,
    "at": "2026-12-25T08:00:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "pass",
+    "note": "r3 (first release): pass with two wording conditions, no new shots needed. (1) After he answers one of two briefs, the line at the top names only that task, so he can think he is finished (seen: first-answered-jason-top-390). Add, while another brief is unanswered: for him ' Task #{other} still needs your answer: press Record ruling.'; for staff ' Task #{other} still needs Jason's answer.' (2) Record ruling's note for staff, and his 'Someone else's words' note, say the ticket 'still needs' his own ruling even after he has answered every brief (read in F2 and words.php, not in a shot). Then end them 'it isn't his approval.' and 'It isn't your answer.', as F4 already does in the thread; staff's opening then reads 'Jason has already answered this ticket on his own login.' My r1 must-changes hold where they touch this release; the date is the second release's. Withdraw #452 before Live, as move 21976 has it, so he isn't asked the same question twice. Suggestions are in the report."
+   },
+   "n": 21989,
+   "at": "2026-12-25T08:00:39Z"
   }
  ],
- "last_n": 21988
+ "last_n": 21989
 }
