@@ -1,0 +1,45 @@
+{
+ "ticket": 2464,
+ "title": "The sign-in code email fits a phone, and its whole button can be pressed",
+ "why": "Queue move 22061: at 390 the code email is drawn 512 wide, so it scrolls sideways or is cut off, and only the button's words can be pressed (166 x 20). It is every staff member's way in, and the card every email copies (decisions/0172, note of 2026-11-27).",
+ "scope": [
+  "app/lib/Mailer.php",
+  "app/ui/faq/130-privacy-and-your-account/0590-how-is-the-traversence-team-s-access-protected.md"
+ ],
+ "changes": [
+  {
+   "what": "The card is as wide as the screen, up to 480. Outlook for Windows, which ignores that limit, gets a 480 frame only it reads. Source: the ticket; R17 (no sideways scroll at 390)",
+   "where": "Mailer::sendCode"
+  },
+  {
+   "what": "The button's padding is on its link, so the whole button can be pressed, 44 px high; Outlook takes its padding from the cell. Source: the ticket (move 22061)",
+   "where": "Mailer::sendCode"
+  },
+  {
+   "what": "Long words in a name break instead of widening the card, the code's and button's rows have less side space (centred, so nothing moves at 1280), and large text's lines no longer overlap. Source: plan r3; moves 22093, 22102",
+   "where": "Mailer::sendCode"
+  },
+  {
+   "what": "FAQ: on a phone the email fits the screen's width and you can press anywhere on the button (R16). Source: the editorial-director, move 22107",
+   "where": "app/ui/faq/130-privacy-and-your-account/0590"
+  }
+ ],
+ "tests": [
+  "tools/notify-tests/signin_code_email.mjs"
+ ],
+ "map": "handoffs/2464-map.json",
+ "evidence": "Built on the live mirror main 13327c5 (Sync 2026-12-25 09:15 UTC; both files as at ca0d3de). signin_code_email.mjs draws the real function's HTML in Chromium, nothing sent: 23 of 23 with Inter and with Liberation Sans; live's file fails the width, button and Outlook checks, and two deliberate breaks of the Outlook frame fail. At 1280 the ordinary sign-in email is the same as live's but for the button's height: live's follows the reader's font (42 to 44 px in the five fonts measured), this one is always 44, so what is under it can sit 1 to 2 px lower. An earlier version of this record said the same, pixel for pixel; that was true with one font only (move 22131). Words, subject, plain text, code, link and sending are unchanged. Simulation of other mail programs: move 22093 (our markup in Chromium, not the programs). Not seen in any real mail program; that check is Jason's next code email after his return, by 2027-01-08 (move 22097). At doubled text on a phone it still scrolls 28 px (live: 122).",
+ "done_when": [
+  {
+   "test": "tools/notify-tests/signin_code_email.mjs",
+   "what": "The sign-in code email is 390 wide at 390 with a button at least 44 px high, and unchanged at 1280 but for the button's height (44 px, within 3 px of what it was)"
+  },
+  {
+   "page": "/faq.php",
+   "shows": "you can press anywhere on the button",
+   "what": "The FAQ says so"
+  }
+ ],
+ "high_risk": "authentication (0180 territory 5): the look of the sign-in code email; no change to codes, sending or sign-in",
+ "way_back": "Withdraw on staging. After Live, send the earlier Mailer.php (sendCode) and FAQ file again. No data to undo."
+}
