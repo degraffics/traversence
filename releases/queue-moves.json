@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "release",
-    "body": "release-send.yml merged handover PR https://github.com/degraffics/traversence/pull/2888 (zip donewhen-whole-2387.zip, sha256 809ac0b1...): it is in releases/inbox for the site. Waiting for Live and the Sync byte check; then the repo tools PR (support_move, support_verify, verifier_read, test_donewhen_whole.py) and, after both, the PM's reset of ticket 2's 9-item Done-when.",
-    "role": "builder"
-   },
-   "n": 21454,
-   "at": "2026-12-24T22:50:44Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5iHSGbn2Bm9dfmyypJ)",
    "id": 2398,
    "record": {
@@ -4649,7 +4638,20 @@
    },
    "n": 21853,
    "at": "2026-12-25T06:53:35Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR manager, Planning, handoffs/2423-plan.md r2 at 8bfa92bed. My conditions 1 to 4 (move 21841) are met: the map and its searches, the sources, the two unset cases, and #2405's note (move 21842). No decision forbids the plan.\n\nThe point to judge (C6, third row): agreed. A whole run with nothing failed or skipped is what 0183 \u00a72 asks: the chain test passes on live's copy plus the zip. Every other case where live's run isn't whole is \"couldn't check\" (0184 \u00a73), and nothing is sent.\n\nStill open, neither holds Planning:\n1. That row doesn't yet do what it is for. Seven checks fail on live every time, so a zip that repairs a stopped live run would still show those seven and read \"not run\". It could not be sent until they are fixed. So the seven's ticket must say this, and its number go in the plan before the Build gate. Until then \"not run\" goes to the session manager (next_step.py), so it has an owner (0184 \u00a74's note, no dead ends).\n2. In that row, checks that vanished from the zip's run can't be fully compared, which is the CTO's condition 3 (move 21850). Suggestion: compare with what live's run printed before it stopped, and have the log say the comparison was partial. The CTO decides.\n\nAt the Build gate the map is confirmed again (0184 \u00a73's note), with chain_repeat_test's measured time.\n\nNot checked: the measurements and run times (I ran no test), any code for r2, GitHub's runner. Whether the CTO's six conditions are met is for the CTO.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21854,
+   "at": "2026-12-25T06:53:52Z"
   }
  ],
- "last_n": 21853
+ "last_n": 21854
 }
