@@ -4352,6 +4352,23 @@
    "evidence": "item 1 Unread",
    "session": "support-live-read (workflow run 51763161735)",
    "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 348,
+   "task": 424,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PM dispatches the Resolving build task, as the ruling on task #424 (support move 346) says. Ticket 6 is Resolving with every visible task done and no build task, so nothing would run. The build goes to the site's build job (SupportRun::toBuildJob). Scope: task 64; Prior Ruling Check GO (task 55).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the fix in one release: in ReleaseWatch::markDelivery, skip app/migrations files with continue instead of returning, require at least one mirrored file matching the sync, and make tools/release-gate-tests/markdelivery-migration.php pass (scope task 64; ruling support move 346).",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN (as Project Manager)"
   }
  ]
 }
