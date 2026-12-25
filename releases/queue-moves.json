@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Go. ADR manager, Build, PR 2910 at head 8abb270cfdb72b4cf62120e1d9d82d7fadad59ee. The PR is open on this head.\nMy three points (move 21883) are closed\n1. A missing or skipped check is no longer called failing. I rendered the record and the public log for a missing check alone, for a new, a missing and a skipped one together, and beside a second reason. The headline, Next, list, command lead and log are right in each.\n2. The words are in design/2397/words.md and match the code. The content editor passed them (21894). The PM's design approval replaces notpage (21899).\n3. The map has the missing row, next_step.py included. It matches the files changed.\nRelease & QA's points (21936): the answers agree with the decisions\n- No database now reads \"could not run\", not \"fails\" (0184 \u00a73).\n- The Result line counts the checks skipped on both sides.\n- 0183 \u00a72 (the chain test passes on live's copy plus the zip) and 0184 \u00a74's note (every refusal names a next step and owner) still hold. 0179 isn't touched.\nWhether their No-go is closed is for Release & QA.\nStill open, not holding Build\n- Before Release passes: chain_repeat_test's time on GitHub's runner (21857). It has reached 119 of 120 s under heavy load (21936). If it runs close there, put that right first.\n- The plan's last line before \"Build\" still cites notpage 21860. Point it to 21899 at the next edit; no push needed for this alone.\nRan: chain_compare_test (12) at this head; refusal_reasons_test (61) at 424760b98, one string earlier. All pass.\nNot checked: chain_repeat_test, the real chain test, a run without a database, GitHub's runner, PR checks, and move 21947 (not on main when I read it, at 21945).",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 21952,
-   "at": "2026-12-25T07:41:24Z"
-  },
-  {
    "session": "Session (session_01CXLi5iZ7b6z23eVMXikM8d)",
    "id": 2454,
    "record": {
@@ -4568,7 +4555,18 @@
    },
    "n": 22351,
    "at": "2026-12-25T13:59:11Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session), the build side of changing the customer at checkout (Jason 2026-12-25; mockup round 30; ADR 22350).\n(a) Agreed. 'Check out as <account>' switches acting-as through the one switcher (tv_acting, context-switcher.php), with its existing record, and the cart then reloads in that context. There is no checkout-only customer.\n(b) Agreed: one eligibility rule per item kind (CartPlans::add's kind check, packs with their plan, domains for any account, the QR plan and Pro month for a person only), evaluated on the server when the list opens and again at the move. The move runs in one transaction, with both carts locked in holder-id order (GET_LOCK, so no deadlock), and re-keys eligible rows under a move id. Prices are quoted again for the new holder, never carried over, and the page shows any change before the move. Conflicts: the same domain already in the target cart becomes one line (the target's stays, the moved copy is dropped, and the page says so). A second plan on the target is refused for that plan, which stays in the source cart with its reason, and its packs stay with it. Ineligible rows stay where they are, each with its reason. Undo moves back exactly the rows of that move id, and only if they are unchanged since (compare-and-set). Otherwise it says which rows changed and moves the rest. A domain moved takes the new holder's registrant details, shown before Place order.\n(c) Agreed, and tightened: Billing::canManage is needed on both the source and the target account, never Steward or Admin contexts, and it is checked again inside the move's transaction.\n(d) Agreed. Change customer is greyed from Place order on, with its reason. Also locked while an order is in flight (authorizing through captured, voiding or unknown): editing lines and quantities, More time from any other context, and removing an item except through the failed-item prompt. The order is bound to its holder at Place order, so a later acting-as switch never changes whose order or card it is. The lock lifts only when the order ends (captured or voided) or its cart is released.",
+    "role": "cto"
+   },
+   "n": 22352,
+   "at": "2026-12-25T13:59:48Z"
   }
  ],
- "last_n": 22351
+ "last_n": 22352
 }
