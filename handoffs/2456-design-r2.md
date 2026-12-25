@@ -28,7 +28,7 @@ Gone: "The brief's task then runs…", "Your ruling closes the question.", and s
 
 ## 3. The CEO's task
 
-- `fr_task`, 400 characters at most, tested with 5-digit ids: `The CEO tells Jason another way: the site's reminder about {what} was not delivered. In chat, by Microsoft 365 email or by a message in releases/batch.json, say it waits for his answer, given only on the ticket: {link}. Then finish this task with how, when (UTC) and a reference (a link or the message id). A reply to you approves nothing.`
+- `fr_task`, 400 characters at most, tested with 5-digit ids: `The CEO tells Jason another way: the site's reminder about {what} wasn't delivered. In chat, by Microsoft 365 email or in releases/batch.json, say it waits for his answer, given only on the ticket: {link}. Finish this task with how, when (UTC) and a reference (a link or message id). A reply to you approves nothing.`
   (Says who acts, 22034, and keeps the name before the first colon; he answers only on the ticket, 22033, 22035.) Change the patterns in `mockup.php` and `shots.mjs`.
 - Under it, in the task's fold: `It runs when this ticket's turn comes. The CEO can finish it sooner. A message in releases/batch.json needs the id {key}-told.`
 - The page's top, this task only: `Waiting on: the CEO, to tell Jason another way that a question waits for his answer (task #504, which runs when this ticket's turn comes). Nobody else needs to do anything.`
