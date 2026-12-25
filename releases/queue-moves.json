@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Content editor (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Content editor, Build gate, at 5bccc0be3805f1e651f90d2fefafad9d2880a0f1: CHANGES, four, words only. This is the check the PM asked for in move 21562.\n\n1. chain-test/fails, test stopped first: PASS as rendered. Alone and with another reason, every step has an owner and a time, and nothing speaks of marked checks.\nChange A, design/2397/words.md line 835: it names a line that doesn't exist (\"If the marked checks fail on live too \u2026\"). Replace that quote with: `The test can also print checks that fail on live without this zip. \u2026`. In the next bullet, \"under the line about live\" becomes \"under the facts\", as that line is left out here.\n\n2. unclassified/no-ticket: change B. The line before it sends the reader to \"the ticket below\", which isn't there yet, and opening it has no start time when the command prints a BLOCK.\n- Last line: `The ticket to fix the release tool couldn't be opened. Whatever the command prints, the Project Manager opens it: \"{ticket_title}\".`\n- The Project Manager's time line, this form only: `Time allowed for the Project Manager, counted from this record to open that ticket, and from the builder's ticket record to have this release wait on it: ` then the usual times (as 21500 counts the PM's time from this record).\n- words.md: the same two lines.\n\n3. Public run log: change C. in-flight/unread still prints \"held by not shown (the command below shows it)\", and the log has no command. It should read: `in-flight/unread: app/lib/SupportRun.php, held by not shown`. log_lines() swaps only MARKED; BELOW is fixed text in this code's facts, so swap that too, and test it. claimed and drop/name read \"not shown\" and no more: right.\n\n4. The rerun command: change D, two lines in the Result that are untrue or say it twice.\n- Named test that can't run here prints \"could not run here: could not run in the release check: X is not installed where the check runs\". The release check may well have run it. Should print: `could not run here: X is not installed on this machine`. For any other cause: `could not run here: ` and the cause alone. The same words go in its \"(no output: \u2026)\" line.\n- Chain test that can't run prints \"could not run here: it touches the pipeline and the end-to-end chain test could not run: X\". Should print: `could not run here: X`.\nChange these in rerun() only; send.py's and the release check's own words stay.\nThe rest reads clearly and matches the record: the Private line, Mirror, the notes on files that differ from main, \"New failing check: \", each refusal, \"passes\", \"fails\", \"not run\", and the test that stops with or without the zip.\n\nSuggestions (not conditions):\n- Log, when the path is missing: \"file not shown\" in place of a bare \"not shown\", as in-flight already does.\n- Rerun label: \"Chain check: {test}\". When the test passes with the zip it isn't run without it, so \"with and without the zip\" isn't always so.\n- no-ticket with other reasons: the PM's time says \"counted from the step before it\", and opening the ticket has no step before it. Use the time line in 2 there too.\n\nHow: render() and log_lines() run with the test's REL; rerun() run on a scratch zip and mirror with real named tests, the chain test's answers stubbed. Not checked: a real chain test, the live page, or the code beyond its words.",
-    "role": "Content editor"
-   },
-   "n": 21593,
-   "at": "2026-12-25T00:27:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2397,
    "record": {
@@ -4593,7 +4582,19 @@
    },
    "n": 21992,
    "at": "2026-12-25T08:00:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r3: first release, pass with three wording conditions the build can take without new shots. 1) Undo once the task has started gives no way on: add \"To change what was done, add a task.\" 2) Tier V Undo: \"To change your answer, record a new ruling on this ticket\" promises a replacement the plan sets only for a brief; add \"The first one stays on the thread, and tasks that run after it read both\", unless the build makes the new one replace it. The form must not say \"It closes the question\" once it is closed. 3) Record ruling's notes for staff and for someone else's words end \"the ticket still needs his (your) own ruling\"; drop that once he has answered everything asked. Round 2's points that touch this release are met. Full replacement words are in the review report."
+   },
+   "n": 21993,
+   "at": "2026-12-25T08:00:55Z"
   }
  ],
- "last_n": 21992
+ "last_n": 21993
 }
