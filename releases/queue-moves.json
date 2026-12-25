@@ -1,106 +1,6 @@
 {
  "moves": [
   {
-   "session": "advocate-staff-views (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "1. Delivered (account): the reply line ends 'In their Pulse; email accepted by the mail server.' Staff can tell it reached the person. 2. Recorded (no requester): 'Recorded on the thread, not sent: there is no requester account to write to (it came in as Founder)' is plain, and Respond's greyed title says what to do instead ('to reach the person, add a task'), so R26 holds. 3. Held and bounced: the held state names the clock's retry; a bounce or 'Reminder not sent' line names the next step (REPLY_NEXT, or reach them another way, or it closes at 7 days). No dead end. 4. Suggested, not blocking: in the no-requester case the standing-Go and status lines still say 'the reply is delivered' and the task reads 'Delivered reply to the requester'. That sits next to 'not sent'. Saying 'the reply is delivered (recorded on the thread)' there would remove the mixed message. 5. REPLY_NEXT is dense (0184 \u00a72, Verify fail, Pending \u00b7 Requester reply), but it can be acted on."
-   },
-   "n": 21360,
-   "at": "2026-12-24T21:46:21Z"
-  },
-  {
-   "session": "ui-ux-reviewer (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "1 (changes). Founder/no-requester case: the reply line ends 'Recorded on the thread, not sent', yet the lines around it say 'Task done: Delivered reply to the requester', 'every Done-when item is Go and the reply is delivered' (SupportQueue.php 1371-1372) and 'Applied ... (the reply: delivered)'. A staff reader can't tell whether the requester was told. When the reply is NO_REQUESTER, word those lines 'the reply is recorded (no requester to send to)' and keep 'delivered' only for a real send. 2 (note). Account 1280/390: the delivery words 'In their Pulse; email accepted by the mail server.' sit on the same line as the requester's 'If anything still isn't right...', so they read as part of the requester's copy. Put them on their own line, e.g. 'Sent: in their Pulse; email accepted by the mail server.' 3 (note). Founder 390: the numbered items are dense but they wrap and read in order, fine. The first 'Applied' row's long run URL is clipped at the right (sideways overflow, R17). That's old code, so wrap it (overflow-wrap:anywhere) in a later fix. 4 (note). At 1280 the Agent column wraps long call ids to 4 lines. Polish only."
-   },
-   "n": 21361,
-   "at": "2026-12-24T21:46:26Z"
-  },
-  {
-   "session": "editorial-director (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "1. Requester's reply (SupportRun::replyText head, line 2) speaks staff jargon to a visitor ('by Verify by code (call sv-1-...): 3 of 3 checks Go'). Replace with: 'We checked it on 2026-12-24 at 21:36 UTC: all 3 checks passed.' (N=1: 'the 1 check passed'). Keep the call id only in the thread's evidence. 2. replyEmail's held words contradict themselves ('Emailed to their address; held: test account (nothing is emailed to it).'). Replace with: 'Not emailed: <detail> (a stated hold: nothing was sent, and it counts as delivered).' 3. Reminder-not-sent line: 'and code never writes to that address again' -> 'and the site never writes to that address again' (matches FAQ 0060). Pass as written: Founder record line (NO_REQUESTER), Respond's greyed titles (replyWhy), the standing-Go line, FAQ 0060 (true once item 1 lands: 'how many checks passed')."
-   },
-   "n": 21362,
-   "at": "2026-12-24T21:46:30Z"
-  },
-  {
-   "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "1. Requester copy (replyText, toRequester): 'Checked <time> UTC by Verify by code (call sv-1-\u2026): 3 of 3 checks Go.' uses internal words; write 'Checked <time> UTC by the site's own check: 3 of 3 checks passed.' (FAQ 0060 says 'how many checks passed'). The thread record may keep 'Go' and the call id. 2. Founder mockup: the last item runs into the delivery words ('0 failed Recorded on the thread\u2026'). End each item row with a full stop when it has no closing punctuation, or put the delivery words on their own line. 3. replyEmail held words 'Emailed to their address; <detail> (nothing is emailed to it).' contradict themselves; write 'Not emailed: <detail> (a test account or staging, where nothing goes out); counted as delivered.' 4. REPLY_NEXT grammar: write 'the Project Manager reaches them another way; if there is none, Verify fails the ticket back to Resolving as Pending \u00b7 Requester reply, and it closes after 7 days (0184 \u00a72; the thread already says the reply was not delivered)'. 5. Standing-Go line: 'read every Done-when item Go on this Done-when; nothing was reworked or went live since' becomes 'read every item of this Done-when Go; nothing has been reworked or gone live since'. 6. Founder case: 'Task done: Delivered reply to the requester' and 'the reply is delivered' (round-pass and status lines) say delivered when nothing was sent; for a thread record write 'the reply is recorded on the thread' (as the Applied line's '(the reply: recorded)' already does)."
-   },
-   "n": 21363,
-   "at": "2026-12-24T21:46:33Z"
-  },
-  {
-   "session": "release-qa-lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "1. Re-rendered from /home/user/wr/app: 16 of 16 PASS; the four shots match design/2393 (only times/call ids differ; account-390 is 42px shorter from one rewrap). 2. Delivery words match code: SupportQueue::deliveredWords ('In their Pulse; email accepted by the mail server.') and NO_REQUESTER + ' (it came in as Founder).'; the reply body matches SupportRun::replyText (count only for the account, items for the founder, no tail on the record). 3. Measured in the DOM: the reply row has no overflowing cell at 1280 or 390, so it reads whole. 4. Weak checks (follow-up, not blocking): 'no sideways scroll' reads documentElement only, and #st-thread is overflow:hidden. At 390 the pre-existing 'Applied (code\u2026' row is 511px wide (an unbroken run URL) and is clipped, yet the check passes. Add a check that no row is wider than its container, and break long URLs (overflow-wrap:anywhere). 'Ends with' uses includes(). 5. The 390 shots catch the sticky Save/Mark done bar over the Verify item rows (not the reply). 6. Founder: the task 'Delivered reply to the requester' sits beside 'not sent'. That is ruled a delivery (move 21337), so the content-editor should review the task name."
-   },
-   "n": 21364,
-   "at": "2026-12-24T21:47:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "mockup",
-    "role": "designer",
-    "ref": "https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-account-390.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-1280.png https://github.com/degraffics/traversence/blob/claude/reply-step-2393/design/2393/reply-founder-390.png",
-    "note": "Round 2 (at 7bbc87a00 on claude/reply-step-2393), the round-1 reviews taken (21359 cognitive-load, 21361 ui-ux-reviewer, 21362 editorial-director, 21363 content-editor; 21360 advocate and 21364 release-qa passed): (1) the founder case never says delivered: 'Task done: Delivered reply to the requester (recorded on the thread, not sent: nobody to write to)' and 'the reply is recorded on the thread (nobody to write to)' on the round-pass and Resolved lines (SupportQueue::replyWord); (2) the requester's copy in a visitor's words: 'We checked it on <date> at <time> UTC: all N checks passed.' ('the 1 check passed'), the call only on the thread; (3) the thread record's items '\u2026 \u00b7 Go \u00b7 Evidence: \u2026.', item words up to 240 characters, and its delivery words on their own line (the record and the email-only reply; Respond's own lines keep r4b's ruled layout, 48/48); (4) held email words 'Not emailed: <detail> (a test account or staging, where nothing goes out); counted as delivered.'; (5) 'the site never writes to that address again'; (6) REPLY_NEXT: '\u2026 if there is none, Verify fails the ticket back to Resolving, it is set to Pending \u00b7 Requester reply, and it closes after 7 days \u2026'; (7) standing-Go line 'read every item of this Done-when Go; nothing has been reworked or gone live since'. Not changed (existing code, a later fix): the older Applied line's long run URL at 390 and the Agent column's wrap. reply_shots.mjs 16/16, reply_step.php 53/53."
-   },
-   "n": 21365,
-   "at": "2026-12-24T21:50:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The support ticket page's thread lets a long unbroken run URL overflow its row at 390 (the row clips; R17)",
-    "why": "Found by #2393's design gate (ui-ux-reviewer 21361, cognitive-load 21359, release-qa-lead 21364): on /admin/dashboard/support/<id> at 390, an 'Applied (code, support-live-read \u2026)' thread line with a GitHub run URL is 511px wide and is cut at the card's right edge; reply_shots.mjs's no-sideways-scroll check passes because the card clips it. The Agent column also wraps to four lines at 1280. Existin",
-    "source": "queue moves 21359, 21361, 21364; design/2393/reply-founder-390.png",
-    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "level": "routine",
-    "asked_by": "#2393 builder (design gate finding)",
-    "done_when": "1. A thread line with a long unbroken URL wraps inside its row at 390 (overflow-wrap), with no clipped text and no sideways scroll; a test checks each row's scrollWidth <= clientWidth at 390."
-   },
-   "n": 21366,
-   "at": "2026-12-24T21:51:25Z"
-  },
-  {
-   "session": "content-editor (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "Round 2: all six round-1 items taken. (1) Requester copy reads 'We checked it on 2026-12-24 at 21:50 UTC: all 3 checks passed.'; Go and the call stay on the thread record. (2) Founder items end '\u00b7 Go \u00b7 Evidence: \u2026.' and the delivery words have their own line. (3) 'Not emailed: <detail> (a test account or staging, where nothing goes out); counted as delivered.' (4) REPLY_NEXT reads cleanly. (5) Standing-Go line as given. (6) Founder case: 'recorded on the thread (nobody to write to)' on the round-pass and Resolved lines, and the task-done suffix. A nit for later, not blocking: the account case's ' In their Pulse; email accepted by the mail server.' still runs on after the visitor's closing sentence; when Respond's layout is revisited, put it on its own line."
-   },
-   "n": 21367,
-   "at": "2026-12-24T21:51:31Z"
-  },
-  {
    "session": "ui-ux-reviewer (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4648,7 +4548,102 @@
    },
    "n": 21759,
    "at": "2026-12-25T04:08:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Design: mockup r1 (21751) passes all five named reviews: Simplicity Guardian 21753, UI/UX 21754, Editor 21755, Staff Views 21756, Editorial Director 21757. Plan r3 (265d8a060) takes the CTO's ruling 21759: one transaction with the tier line last; a task is withdrawn only when its role differs or one tier is V (narrows ADR condition 3 of 21731); Queued ones only with no call or a lost one; timeOnly holds a ticket whose tier a person raised (claimed). Waiting for the PM's design approval. Found, not this ticket's: afterAnswered (SupportRun.php:625) checks no authority, so a Running Tier I task's answer can close a question since raised to III or IV.",
+    "role": "Session"
+   },
+   "n": 21760,
+   "at": "2026-12-25T04:09:41Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: the end-to-end chain test fails with this zip.\nNext, the builder: run the test (command below) and correct each new failing check.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/batch-tests/e2e_chain_test.php\nNew failing check: not shown (the command below marks it)\nNew failing check: [approve] the filled gate is approved: Building (or its approve call starts)\nNew failing check: [plan] its plan names its files and carries a build brief; it is Building\nNew failing check: [apply] the apply call starts from the brief (no batch answer needed)\n- and 7 more like these\n\nThe test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\n\nThen the builder pushes the new zip to PR #2899. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2899's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json), runs the test the way the release check does, with and without the zip, and marks each failing check that is new:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/qb-probe-2415.zip --mirror \"<mirror folder>\" --test tools/batch-tests/e2e_chain_test.php\n\nRelease: qb-probe-2415.zip, PR #2899\nReason code: chain-test/fails (exit 1)\nrelease-send 3c21c3559a8c d3f6d4b234",
+    "role": "release-send"
+   },
+   "n": 21761,
+   "at": "2026-12-25T04:12:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "design": {
+    "kind": "approve",
+    "note": "PM design approval on mockup r1 (move 21751). All five named roles pass: Simplicity Guardian 21753, UI/UX 21754, Editor 21755, Staff Views 21756, Editorial Director 21757. Approved with the reviewers' three wording edits, suggested after the shots were made: the tier line ends 'The Project Manager or the Founder can set another (Details, Tier \u270e).'; the FAQ says 'raised an open ticket's tier'; the Resolve-task reason reads 'superseded: it only resolves task #N, which is withdrawn too'. The Editor confirms the three in the built page at the Build gate."
+   },
+   "n": 21762,
+   "at": "2026-12-25T04:12:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "PM on plan r3 (265d8a060): the Planning Go (21744) stands for r3's CTO rulings (move 21759): one save for withdrawals and tier, the tier line last; Queued tasks withdrawn only if never sent or the call is lost after 90 minutes; Running ones never touched; SupportQueue::timeOnly added. Condition: the ADR manager confirms, as its own subagent and before Build, the narrowing of its condition 3 (21731), so an 'Answer the escalation' task is withdrawn only when a different role should answer it or exactly one of the two tiers is V. A changed condition is reviewed again by its author (playbook R7).",
+    "role": ""
+   },
+   "n": 21763,
+   "at": "2026-12-25T04:13:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "SupportRun::afterAnswered (SupportRun.php:625) doesn't check the answerer's authority: a Tier I task still running could close a question on a ticket since raised to Tier III or IV",
+    "why": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 \u00a72), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "afterAnswered refuses an answer from a role below the ticket's current tier and records why on the thread; a test raises a ticket mid-task and shows the lower task's answer refused",
+    "type": "issue",
+    "words": "Found by the CTO role reading the code for #2427 (move 21759); not tested. Each tier resolves in its own lane (R20, 0184 \u00a72), and an answer from below the ticket's tier would bypass the executive review a high-risk area needs.",
+    "refs": []
+   },
+   "n": 21764,
+   "at": "2026-12-25T04:13:03Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Plan r3, condition 3 narrowed: GO WITH CONDITIONS. The CTO's test (move 21759 B) fits what is set, except a Tier III task on a Tier IV ticket.\nFITS: I and II have one answering authority, the Project Manager (0180, note of 2026-12-03, item 9; #2263 move 20666; FAQ 180-work-queue/0080; answerer, roleAt), so II on I and I on II stay. IV on III stays: a ruling by the tier or above answers (0180 \u00a71; SupportRun::answerOf).\nDOESN'T FIT: III and IV are not the same authority, though live code gives both tasks to the agent 'CEO'. 0180 \u00a71 and the 2026-12-03 note item 9: Tier III is the middle manager's, Tier IV the executive's, with the Prior Ruling Check for high-risk territories (\u00a71, \u00a73, \u00a74); 0182's note of 2026-12-10 names a different approver for each; move 20666 and the FAQ name the CEO at III and the Tier IV executive at IV; 0184 \u00a72: Escalated ends when the higher tier acts. A task left at III tells its agent to decide 'within your authority (Tier III)' on a Tier IV question, against the packet's own 'Tier IV'. It is unfinished, so replacing it repeats no answer.\nCONDITIONS: 1) C3 reads: 'withdraw only when the tier the task names is not the ticket's, AND (the task's own agent is not SupportRun::answerer(the ticket's tier), OR exactly one of the two tiers is V, OR the task names Tier III and the ticket is Tier IV).' The CTO's Queued, Running and Undo limits (21759 C) are unchanged. 2) Tests: III on IV withdrawn and asked once at Tier IV; IV on III, II on I and I on II (agent Project Manager) stay. 3) The plan drops 'a III task on a IV ticket stay: same role, same authority', and its C5 exit says: raised I to II, a kept task is the asking, and a No-go one's exit is its open question to the Project Manager (Run, change or withdraw); the watchdog makes no second task. 4) The CTO confirms condition 1 at the Build review, since it amends 21759 B. Replaces condition 3 of move 21731; its other conditions stand. Nothing here reaches Tier V. Read from the decisions and the mirror at 5fead11; no test run, live not read.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21765,
+   "at": "2026-12-25T04:14:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Built on live 5fead11: support-tier-true-2427.zip, sha256 16aaa80560245d903dec2c0ee0d2befa13518c67c5fa4d8bee21efc3a24278a1 (SupportQueue.php, FAQ 0020). tools/support-step5-tests/tier_true.php 70/0; six deliberate breakages each make it fail; the area's other PHP tests give the same results on live and on the build (api, b1_actions, b2_verify, done_when_whole, engine, r5a, r5c don't run to the end in this setup, on either). The ADR manager's conditions (21765) are in. zipcheck: one BLOCK, #2426's claim on SupportQueue.php names its release; its builder is asked to renew it without the name. Now at the Build reviews: CTO and Editor; Release & QA after them, on the final zip.",
+    "role": "Session"
+   },
+   "n": 21766,
+   "at": "2026-12-25T04:19:33Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Built page, zip 16aaa805\u2026: pass. No must-change. Read all 18 built shots (9 states at 1280 and 390, sample data), SupportQueue.php and the FAQ file; both files in the zip are byte for byte the ones read. The PM's three edits (21751) are in: the tier line ends 'The Project Manager or the Founder can set another (Details, Tier \u270e).'; the FAQ says 'raised an open ticket's tier'; the Resolve task reason reads 'superseded: it only resolves task #N, which is withdrawn too'. Every other word is as approved in design/2427/README.md; the FAQ file differs from the mockup's only by 'an open'. 'time alone never changes a tier' is word for word. One raise reads 'once', several '4 times'; the sample's fifth clock line, which raised nothing at Tier V, is rightly not counted. The lines are true to the code and read well at both widths.",
+    "role": "content-editor"
+   },
+   "n": 21767,
+   "at": "2026-12-25T04:19:58Z"
   }
  ],
- "last_n": 21759
+ "last_n": 21767
 }

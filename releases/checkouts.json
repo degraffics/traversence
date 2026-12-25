@@ -293,99 +293,17 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "(top)",
-    "agentLine",
-    "applyVerify",
-    "block",
-    "lostCalls",
-    "nextSteps",
-    "onTask",
-    "pause",
-    "pauseSql",
-    "paused",
-    "reclaim",
-    "sweep",
-    "verifyNow",
-    "wakeFollowers",
-    "watchdog"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
-   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
-   "since": "2026-12-25T03:29:24Z",
-   "expires": "2026-12-25T07:29:24Z",
-   "release": "support-queue-turn-2426",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "(top)",
-    "after",
-    "listPage",
-    "merge",
-    "onReleaseLive",
-    "rerunMachineStops",
-    "supersededVerifyTasks",
-    "tick",
-    "working"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
-   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
-   "since": "2026-12-25T03:29:24Z",
-   "expires": "2026-12-25T07:29:24Z",
-   "release": "support-queue-turn-2426",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
-   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
-   "since": "2026-12-25T03:29:24Z",
-   "expires": "2026-12-25T07:29:24Z",
-   "release": "support-queue-turn-2426",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
-   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
-   "since": "2026-12-25T03:29:24Z",
-   "expires": "2026-12-25T07:29:24Z",
-   "release": "support-queue-turn-2426",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0120-support-queue-turn.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
-   "why": "#2426 \u00b7 #2426 Build: FAQ",
-   "since": "2026-12-25T03:29:27Z",
-   "expires": "2026-12-25T07:29:27Z",
-   "release": "support-queue-turn-2426",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "derive",
-    "deriveAll"
+    "deriveAll",
+    "timeOnly"
    ],
    "kind": "change",
    "session": "session_01CXLi5iR9c4ft2dMT7om8YC",
-   "why": "#2427 \u00b7 #2427: the tier follows the ticket's real condition",
+   "why": "#2427 \u00b7 #2427: a person's raise holds an escalation the clock made (CTO 21759 D)",
    "since": "2026-12-25T03:32:12Z",
-   "expires": "2026-12-25T07:32:12Z",
+   "expires": "2026-12-25T08:09:31Z",
    "release": "support-tier-true-2427.zip",
    "callers": {
     "deriveAll": [
@@ -411,15 +329,99 @@
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "clockRaises",
+    "tierSetOf",
     "trueTier",
     "wrongTierTasks"
    ],
    "kind": "add",
    "session": "session_01CXLi5iR9c4ft2dMT7om8YC",
-   "why": "#2427 \u00b7 #2427: tasks that ask at the wrong tier",
+   "why": "#2427 \u00b7 #2427: reads a tier change from its thread line",
    "since": "2026-12-25T03:32:17Z",
-   "expires": "2026-12-25T07:36:46Z",
+   "expires": "2026-12-25T08:14:18Z",
    "release": "support-tier-true-2427.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "agentLine",
+    "applyVerify",
+    "block",
+    "lostCalls",
+    "nextSteps",
+    "onTask",
+    "pause",
+    "pauseSql",
+    "paused",
+    "reclaim",
+    "sweep",
+    "verifyNow",
+    "wakeFollowers",
+    "watchdog"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
+   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
+   "since": "2026-12-25T04:19:48Z",
+   "expires": "2026-12-25T08:19:48Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "(top)",
+    "after",
+    "listPage",
+    "merge",
+    "onReleaseLive",
+    "rerunMachineStops",
+    "supersededVerifyTasks",
+    "tick",
+    "working"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
+   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
+   "since": "2026-12-25T04:19:48Z",
+   "expires": "2026-12-25T08:19:48Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
+   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
+   "since": "2026-12-25T04:19:48Z",
+   "expires": "2026-12-25T08:19:48Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
+   "why": "#2426 \u00b7 #2426 Build: the queue's turn passes by code",
+   "since": "2026-12-25T04:19:48Z",
+   "expires": "2026-12-25T08:19:48Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0120-support-queue-turn.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hjFGAVDA2aW74RW4X",
+   "why": "#2426 \u00b7 #2426 Build: FAQ",
+   "since": "2026-12-25T04:19:51Z",
+   "expires": "2026-12-25T08:19:51Z",
+   "release": "",
    "callers": {}
   }
  ],
