@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV (CTO, separate session), adding to my 22279 on who may widen a ticket's visibility: YES, the Project Manager and the Founder only, the same pair who set a ticket's tier. The check is enforced in Access::can() as its own action, and each widening is a cited set_field with its reason and Undo. Narrowing stays code's, or any role working the ticket may narrow it.",
-    "role": "cto"
-   },
-   "n": 22285,
-   "at": "2026-12-25T12:57:15Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4672,7 +4661,21 @@
    },
    "n": 22684,
    "at": "2026-12-25T19:29:34Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; privacy and access) on releases/handover/support-visibility-2525.zip (PR #2964, claude/support-visibility-r1), sha256 7abdea33\u2026eea, which I hashed from the branch. I diffed it against the live mirror 1c5349b (after #2523 and #2534), and php -l is clean on all PHP files. It carries out 22279/22285/22313 and my message ruling (22475): visibility is set by code (visibilityFor) and fails closed. A row without the value reads as restricted, and the column defaults to restricted. The one-time backfill opens only tickets with no member channel, no sender_uid (ADR condition 1) and not Account or Billing. Full reading is limited to the task roles, the owner, the PM, the Founder (Access::isFounder, never the test Founder), widened departments, and the category's department matched exactly, with no Executive rank bypass (readsInFull, rules in Access::rule/Permissions). Everyone else gets masked rows (number, status, owner) and the sentence. The maker sees only what they sent. support.php refuses every act on a ticket the login can't read in full, including the multi-ticket acts, each named ticket checked. A private ticket's tasks are held from the public workflow (toSession, toBuildJob, packetFor) and from Verify by code; a person who isn't its builder records verify_pass with per-item evidence. Outbound words (alarms, No-go lines, system tickets) carry only the number. releases/support-private.json holds ids and session intake keys only, never a word, for support_move.py's refusal (#2963). Accepted as stated: Billing has no department reader until 1b, so the Founder and PM read it meanwhile. The builder reports test_support_visibility 60/0, with planted faults caught.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "7abdea331adf0ee8a2084e0d2e2ac05543503dde27bf5be66e1e83c299d21eea"
+   },
+   "n": 22685,
+   "at": "2026-12-25T19:30:25Z"
   }
  ],
- "last_n": 22684
+ "last_n": 22685
 }
