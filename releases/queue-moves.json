@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: No-go. ADR manager review, Planning, round 3: Changes (words only). Route GO: REPLY_NEXT (SupportRun.php:1238) is reachable in live SupportQueue::TRANSITIONS: Verifying verify_fail->Resolving, pend kind requester->Pending, closed_no_reply at CLOSE_AFTER 7 d (tick :892; 0184 \u00a72); from Escalated via higher_tier_acted (=resume Verifying) first, as replyToEscalation says. Note: verify_fail's line reads 'an item is No-go'; its required reason must name the undelivered reply. Stale 'Closed: no reply' left: SupportRun.php:1214 comment, 2393-plan.md:75; change to REPLY_NEXT's words. Tier IV as built: no conflict. CHANGING_ACTIONS (build, correct-data, change-setting, release, direct-upload) covers every changing step action in support-queue-playbooks.json (others: diagnose, plan, verify, reply, decision-brief); rework routes through build/release. noRequester, delivered_by thread, Reply input edit match 21337; releases/support-queue-playbooks.json byte-identical. Suggest a change to claude-docs/support-queue-actions.md Reply Go: 'delivered (email and account inbox), or recorded on the thread when no requester account or address'. FAQ R16 0060-support-verify-now.md untrue, change: (1) 'nobody to write to (one the team or the site raised)' -> 'nobody to write to (no requester account and no contact email, such as one the site raised) ... A ticket with a contact email is never only recorded: if the reply can't reach them, the team is asked one question.' (2) 'if it can't be delivered, the ticket is escalated' -> 'the site tries a held email again on a growing wait; if it bounces or its tries give up, the ticket is escalated (or the Project Manager asked one question) and that address is never sent to again: the ticket goes back to Resolving to wait on the requester's reply (closed with a note after 7 days), or the team reaches them another way.' (3) 'nothing reworked since' -> 'nothing reworked or gone live on the site since, within 24 hours of that check'.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "nogo"
-   },
-   "n": 21341,
-   "at": "2026-12-24T21:30:49Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4651,7 +4638,18 @@
    },
    "n": 21740,
    "at": "2026-12-25T03:43:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "The plan's tier table is filled from the live threads (185e40a0, claude/2427-tier-from-condition). On tickets 3 to 8 every escalation line from Tier IV on is the clock's, none a person's, and each has repeat '(now tier V)' lines that raised nothing, so the replay rule is needed. The first two raises on each (II and III) are still being read; then the Planning Go is asked for.",
+    "role": "Session"
+   },
+   "n": 21741,
+   "at": "2026-12-25T03:48:32Z"
   }
  ],
- "last_n": 21740
+ "last_n": 21741
 }
