@@ -1,14 +1,113 @@
 <!-- Exported from the Claude Doc https://claude.ai/artifact/EQesCsNVcCgZcFBcWpK9PG (rev 19), 2026-12-18. The repo is the authority from now on (Jason, 2026-12-18; decisions/0184 §8): the Claude Doc is a working view, and a change agreed there is written here the same day. -->
 
-# Support queue design
+# Support queue design: a ticket from start to finish
 
-Dec 18, 2026 · @Jason
+Dec 18, 2026 · @Jason · rewritten 2026-12-25 by the ADR manager as a ticket from start to finish (#2487, move 22381), from `handoffs/2487-design.md` and decisions/0184's notes of 2026-12-25. Quotes are Jason's own words; a reading is marked with whose it is. Every section of the earlier text is kept below the walk-through.
 
 ## Purpose
 
 Every request lands in one support queue. A ticket is the request itself, and its status shows where it stands right now. Development is not the ticket: building a change is one kind of resolution task, alongside replying, correcting data, changing a setting or getting a decision.
 
 This replaces the development Work queue as the place where requests are taken in and managed. It was agreed with Jason on 2026-12-18, after the agent pipeline mixed ticket state with build gates and stalled.
+
+## A ticket from start to finish
+
+This is the path one ticket takes, in order. Each step says what the site does, what people see, and the ruling behind it. The tables after this section (fields, badge, statuses, the ticket page) are the reference the steps use.
+
+**The rule over every step: the site moves the ticket, never a session.** Jason, 2026-12-25 (move 22277): "the efficiency issue is because the support queue/ticket and the background processing is not functional and the sessions are compensating which drive up git redundancy to try and manage the queue". The Project Manager's reading (move 22381), which 0184 §8's note records as the measure:
+- A working ticket is one the site moves itself.
+- A session never takes a step; a stall opens a machinery ticket.
+- Success is zero session moves on a ticket.
+
+It was measured on 2026-12-25 to 12:25 UTC: 711 of 713 commits to the queue files were sessions and agents, not the system. The fix, as the Project Manager states it (#2508, move 22266):
+- The records live in the site's database, not git.
+- The site acts on its own events, not on timers (R38).
+
+### 1. It's sent
+
+- **Where it comes from:** every request enters through `SupportIntake::receive`, from a button, an action or a form with a predefined dataset (0184 §7). Each source has its block in `support-intake-map.json`.
+- **Create ticket, for staff** (the CTO, move 22301):
+  - A signed-in staff login fills in a subject and request, with optional files, category, area and priority.
+  - Code sets the number, dates, channel, sent by, the status Incoming, the first tasks, who can see it and the tier, Tier I to IV only. Tier V comes only by escalation.
+  - A field left alone is flagged "needs mapping", never defaulted.
+  - The form's one-time key means a second send finds the same ticket.
+  - The page after sending shows the number, what intake set, anything flagged and the first tasks.
+- **About a member:** the account is picked, never typed. The ticket is restricted from its first save, the form says so before sending, and nothing goes to the member. A member's own form is later, separate work.
+- **Nothing is approved by being sent.** Intake approves nothing. Each task's work is approved by its tier's role (0184 §3); Tier V goes to Jason only on the ticket.
+- **Open, not decided: what happens when a ticket is submitted.** The session manager has proposed seven steps; Jason hasn't ruled on them. Until he does, nothing here assumes them.
+
+### 2. Who can see it
+
+Code sets each ticket's visibility (the CTO, moves 22279, 22285 and 22313):
+- **Restricted:** when it involves a member (its source is a member, or it names a member's account).
+  - The ticket shows in full only to the roles holding its tasks, its owner, the Project Manager, the Founder and the role named for its category in `Access::can()`'s rules.
+  - Every other staff login sees its number, status and owner.
+- **Staff:** every other ticket.
+- **Widening** is only the Project Manager's or the Founder's, with a reason and Undo. Narrowing happens by code, or by any role working the ticket.
+- **The maker** sees what they sent and nothing added later: "You can see what you sent. The rest of this ticket is private to the people working on it."
+- **Everywhere:** the same rule holds in the list, search, related tickets, dashboards, exports and logs. Restricted content never goes into a public record or repository.
+
+### 3. It waits its turn on the list
+
+- **The list is the statuses** (Jason, move 22354): "should the top row show the queue's real statuses: Yes. Mine vs late should be tier and priority by status not separate filters which would commingle the queue wouldnt it?"
+  - The Design review lead's reading: the top row is All open and the open statuses in order, each with its count.
+  - Inside each status, tickets go by priority, then tier.
+  - No view mixes statuses.
+  - Resolved is set apart as done.
+  - Every list opens on All open, grouped by status (move 22358).
+- **Sections fold** (Jason, move 22402): "confirm each status section is collapsible?" Each status section folds from its heading, with Fold all and Unfold all.
+  - A folded heading keeps its name, count and split.
+  - Folds last through a reload and are kept per login. They save only status names.
+  - A search opens a folded section that has a match.
+- **The queue's turn:** while the queue is paused, one ticket has the turn and code passes it on (0184 §1's #2426 note).
+  - The order is the list's.
+  - A turn ends at Resolved, Closed, merged or Pending. Escalated keeps it.
+  - No session picks the next ticket.
+- **Open, not decided: whether a returning ticket takes back the turn.** §1 says a ticket that resumes or is reopened takes its place in the order again. Whether a ticket Escalated only by the clock should hold the paused queue's turn is the CTO's follow-up (move 22223), ticketed in move 22226 (due 2027-01-04): measure it on the live list, then Tier IV.
+
+### 4. Diagnosing, Evaluating, Resolving
+
+- **Diagnosing:** an owner picks it up. The category and area are confirmed, and the cause is found. A duplicate, or something already set, is closed with its reason.
+- **Evaluating:** the tasks that will fix it are decided, each with its role, action and Done when. Each Done when is a defined check: page, account, width, element, expected value and stage.
+- **Resolving:** the tasks run. Building a change is one kind of task, and its stages (Planning, Design, Build, Package, Release, Verifying; 0184 §3) show inside the task, never as the ticket's status.
+- **On the page:** one line says where the ticket stands and who acts next, with the same words, counts and lateness on the list and the ticket page.
+- **Every button ends in a result:** sending, done, failed or not known. With its answer cut off, a button offers Look now and never acts twice.
+
+### 5. When it stops: Escalated, Pending, late
+
+- **Escalated:** the ticket shows its open question, who answers it at its tier and by when, with an Answer button for that role only (the CTO, move 22223).
+- **Escalated with no open question:** it shows "Late step: …" with who restarts it. Restart it sends it back to the status it was in.
+- **Late tickets:** a late ticket reads "Late by N days" as words on the ticket and its row, never as a view of its own (moves 22274 and 22354).
+- **Time alone never changes a tier** (0184 §2).
+- **Pending:** always names its action (requester reply, other ticket, outside service, scheduled date) and resumes by itself.
+- **A question for Jason** (Tier V only) reaches him on the ticket, with a reminder after 2 days (0184 §2's notes). His card reads: "This ticket is N days late. You were asked <when>." He answers with Review, Decide and Done, and only his own login approves.
+
+### 6. Replies and drafts
+
+- **Replies:** a reply to the requester is sent from the thread. It's Go only once delivered; a bounce is No-go and escalates.
+- **Held replies:** a reply held back by the check is never overridden by staff; it's edited, then sent (the Project Manager, move 22274).
+- **Drafts:**
+  - A staff draft is hidden after sign-out until the same person signs in, and removed when the ticket closes or after 7 days.
+  - Replies to members, and Record on a member's ticket, are kept only until the tab closes.
+
+### 7. Verifying, Resolved, Closed
+
+- **Verifying:** every task done starts Verifying. Each Done-when item gets Go, with its evidence, or No-go, naming the item. No-go goes back to Resolving.
+- **Resolved:** the requester is told. Their confirmation or 3 days closes it; "not fixed" sends it back to Diagnosing.
+- **Closed:** it reopens only if the same problem is reported again (0184 §2).
+
+### 8. What's built and what isn't
+
+- **Approved, not built:** the design is mockup version 5 (`design/mockups/2487/`, 87 states at 1280 and 390), approved by the Project Manager (move 22429). The build follows `build-notes.md` where it differs from the drawing.
+- **Seven releases, in order** (`handoffs/2487-design.md`):
+  1. Who can see a ticket.
+  2. The list by status.
+  3. The ticket page's one line.
+  4. Every action ends in a result.
+  5. Jason's answer on the ticket.
+  6. Create ticket.
+  7. Replies and drafts.
+- **Three open tickets already name this work:** 1218-00003, 1219-00002 and 1219-00004.
 
 ## Ticket fields
 
@@ -250,6 +349,7 @@ Note, 2026-12-18 (Jason, ~19:10 UTC): "I did say manual in regards to how we are
 - [x] Switch off the old agent pipeline.
 - [x] Governance conversion and the action catalogue (documents only, one session; PR #2668).
 - [ ] Release-path fixes as one release: environment pre-check, alerts that escalate, the direct upload route, the package check at the door. Proven with one small test release.
-- [ ] Mockup of the queue and ticket page at 1280 and 390, reviewed by Jason.
+- [x] Mockup of the queue and ticket page at 1280 and 390, reviewed by Jason (#2487: version 5, move 22411; approved, move 22429).
 - [ ] Build the queue and ticket page as a direct release; then define the migration map and migrate.
+- [ ] Move the queue's records into the site's database and its timers onto events (#2508, moves 22266 and 22277).
 - [ ] Remove the old Work queue page.
