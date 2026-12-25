@@ -4637,6 +4637,27 @@
    "run": "51830100651",
    "evidence": "Actions run 51830100651 started (call st-783-261225183502)",
    "session": "st-783-261225183502"
+  },
+  {
+   "n": 365,
+   "task": 783,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Open question: tasks #747 (verify), #754 and #764 (test fix) stopped. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL mirrored+migration marked live, FAIL all three live:true (ok mismatch pending, ok migrations only not marked, no-migration check also hit the same require failure). Cause: the test strips Database.php and Releases.php requires but not require_once __DIR__.'/DocsRepo.php' in ReleaseWatch.php, so the stub DocsRepo is bypassed (Failed opening required .../release-gate-tests/DocsRepo.php). Live ReleaseWatch.php:387 still has the early return, so build #725 is not live. Not a Founder matter: stays Tier IV, covered by the earlier ruling (decisions/0184 s2, move 346, R10/R11).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason; ticket stays Tier IV. Two separate things: (1) task 725 (ReleaseWatch::markDelivery fix) goes on unchanged; (2) the test file has one defect: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14 of tools/release-gate-tests/test_markdelivery_migration.php. Tasks 754 and 764 are the same fix: keep 764, withdraw 754. The builder must return the whole corrected test file as a FILE block (the two refusals were an answer with no FILE block). Task 747 re-runs after 725 and 764 are live, with the file name test_markdelivery_migration.php (not markdelivery-migration.php).",
+     "cite": "decisions/0184 s2; ruling support move 346; R10, R11; test run 2026-12-25"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 754,
+     "reason": "Same fix as task 764; one builder task, answered as a whole-file FILE block."
+    }
+   ],
+   "session": "st-783-261225183502"
   }
  ]
 }
