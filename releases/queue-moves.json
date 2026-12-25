@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2387,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed 460bc134bf7fe2fd3a891a10b16a636cbaa91ff1 for PR #2888 donewhen-whole-2387.zip (sha256 809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 21450,
-   "at": "2026-12-24T22:49:53Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2387,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2888 donewhen-whole-2387.zip (sha256 809ac0b1c5f6e52fdafce903f649509e47679abcd711aedf1e3db6aca2cae2c2): donewhen-whole-2387.zip is in main (460bc134b, PR #2888), run https://github.com/degraffics/traversence/actions/runs/51680604329.",
     "role": "release-send"
@@ -4652,7 +4641,18 @@
    },
    "n": 21849,
    "at": "2026-12-25T06:49:27Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
+   "id": 2423,
+   "record": {
+    "kind": "decision",
+    "body": "Go, on conditions 1 to 6; Release checks each. (CTO, Planning, handoffs/2423-plan.md at 6f55e1683)\n\nThe GitHub cause is right. Traced offline, main's test tries only DNS lookups outside; with C1, none. C1 and C4 gave the same 7 failures on five other dates, one crossing New Year.\n\n1. A cause is missed: run length. BatchFeeder::why() keeps its answer 60 s (BatchFeeder.php:50). With a 62 s wait before [flow 2032] (d), that check failed: an 8th failure on live's own files. A slow run could blame a zip. Pin it with the class's $balance seam, and test it with that wait.\n2. C1 hides a wrong address. The prototype answers for any owner, repo or branch. I pointed DocsRepo at a wrong repo: still 7. Match degraffics/traversence and main exactly.\n3. The last line doesn't prove every check ran. I renamed onBatchAnswer: 13 checks vanished, the last line printed, the same 7 failed, so chain_compare passes it. Refuse, by name, any check live prints and the zip's run doesn't, or that live ran and the zip's run skipped. This needs live's run even on exit 0.\n4. \"Cannot run\" needs live's word. The test connects through the zip's own Database.php, so a zip can cause exit 3. Call it not-run only if live can't run either; else it is chain-test/fails. If live's run lacks its last line, name no check as new. Accept only exit 0 or 1 with the last line, its failed count matching the FAIL lines.\n5. C5's words can weaken run_tests. A skip line holding \"No module named pytest\" makes cannot_run() (donewhen.py:448) call a failed run unrun, which doesn't block a named test. Keep such words out of skip lines, and test it. Decide skips by looking for the tool first, never from a failed test's output.\n6. C6 must fit 120 s. A run took 22 to 30 s here. Three chain_compare calls are six runs, about 156 s. Run the test file itself three times, one after another (lv_main is shared), and record the time on the runner. Also assert that the broken zip's own check fails.\n\nC2: \"everything else outside is closed\" is too strong. Proxy variables don't stop mail sockets or DNS, and the listener can't see them. Say so, clear NO_PROXY, and refuse a TV_OUTSIDE_PROXY that isn't loopback.\nC3 is sound: the git tests passed with no machine settings.\nFolding #2405 is right; so is leaving #2406.\n\nNot checked: GitHub's runner, #2415's zip, chain_compare end to end (3 is from its code and my runs), C2, C5 and C6 as code (unwritten).",
+    "role": "cto"
+   },
+   "n": 21850,
+   "at": "2026-12-25T06:53:02Z"
   }
  ],
- "last_n": 21849
+ "last_n": 21850
 }
