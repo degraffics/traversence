@@ -4702,6 +4702,19 @@
    },
    "n": 22545,
    "at": "2026-12-25T15:23:46Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iw2xqDQ7UNECzJGqw)",
+   "id": 2522,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Build No-go at head f46e451465c9d2e3252631cd4c593d303f8b7673 (no zip: --sha omitted). Ran: release-send-refusal-test 12/12, release_send_test 48/48, gates_test 20/20, refusal_reasons_test 61/61, test_session_hooks 17/17. Mutants: tell_pr removed from cmd_next (ticket path) -> 2 fail; no-ticket path -> 1 fail; once-per-key check removed -> 1 fail (land test only). SURVIVED: tell_pr removed from record_refusal's recorded branch, and from cmd_land's missing-gate refusal (both untested). candidate() sent/ready paths unchanged; no-ticket refusals (bad PR files, unreadable json) don't crash, post once. Kick workflow safe: pull_request, actions:write only, no checkout/secret, head.repo==repo and claude/ guard; release-send reads no actor. MUST-FIX 1 (ADR cond. 2): the hook checks HEAD, not the pushed ref: on a branch with a refused handover, 'git push origin claude/docs-only' is refused (probe: exit 2); git -C <dir> ignored too. Check the ref the push names. MUST-FIX 2: cmd_next skips an already-recorded head before tell_pr, so a refusal recorded earlier but never commented (comment failed, A2, or recorded before merge) is never told (probe: 0 comments once GitHub is back). Tell it from the recorded move's own note. Add tests for both and the two survived mutants. SHOULD-FIX: no deadline on preflight in the hook (6 s fetch + up to 300 git show of a 360 KB file on a full clone); a failed fetch runs on stale origin/main and can falsely refuse 'no start': fail open then.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "nogo"
+   },
+   "n": 22546,
+   "at": "2026-12-25T15:24:16Z"
   }
  ],
  "last_n": 22545
