@@ -85,6 +85,7 @@ def problems(moves, readme, exists, manifest, hashes, result):
         elif k == 'review':
             who = re.split(r'\s*\(', m.get('session') or '')[0].strip().lower()
             if role in ROLES and not who.startswith(ROLES[role].lower()): out.append('move %d reviews as %s but was recorded by "%s": it does not count' % (m['n'], role, who))
+            elif mock and who == re.split(r'\s*\(', mock.get('session') or '')[0].strip().lower(): out.append('move %d reviews as %s but was recorded by the mockup\'s own designer: it does not count' % (m['n'], role))
             else: passed[role] = d.get('verdict')
             approved = 0
         elif k == 'approve': approved = m['n'] if by_pm and mock and all(passed.get(r) == 'pass' for r in named) else 0
@@ -121,7 +122,7 @@ def problems(moves, readme, exists, manifest, hashes, result):
 def self_test():
     n = [0]; pm = 'Session (%s)' % PM[0]
     def mv(kind, role='', by='', **k):
-        n[0] += 1; by = by or ROLES.get(role, 'A role') + ' (session_x)'; return {'n': n[0], 'id': ID, 'session': by, 'design': dict({'kind': kind, 'role': role}, **k)}
+        n[0] += 1; by = by or ('UI/UX designer' if kind == 'mockup' else ROLES.get(role, 'A role')) + ' (session_x)'; return {'n': n[0], 'id': ID, 'session': by, 'design': dict({'kind': kind, 'role': role}, **k)}
     readme = '| `#a` | One state | `a` |\n' + '\n'.join('| %s | changed in the first step |' % f for f in ROWS)
     hashes = {'support-queue-2487.html': '1', 'result.json': '9', 'shots/a-1280.png': '2', 'shots/a-390.png': '3'}
     res = json.dumps({'passed': 'All pass', 'files': {k: v for k, v in hashes.items() if k != 'result.json'}}).encode()
@@ -155,6 +156,7 @@ def self_test():
     refuses('ui-ux-reviewer has not passed', [x for x in good if x['design']['role'] != 'ui-ux-reviewer'])                     # its naming move is gone too
     refuses('does not count', quick + [mv('review', 'content-editor', 'UI/UX designer (session_x)', verdict='pass'), ap()])
     refuses('has not passed', good[:last - 1] + [mv('review', 'content-editor', 'UI/UX designer (session_x)', verdict='pass'), ap()])
+    refuses("mockup's own designer", quick + [mv('name', 'extra-role', pm), mv('review', 'extra-role', 'UI/UX designer (session_x)', verdict='pass'), ap()])
     refuses('result.json is not here', res=None)
     refuses('not on these files', res=res.replace(b'"2"', b'"8"'))
     refuses('not on these files', res=res.replace(b'All pass', b'3 to fix'))

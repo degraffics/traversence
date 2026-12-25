@@ -21,7 +21,7 @@ const KINDS = ['states', 'shots', 'sideways scroll', 'text under 12px', 'contras
   'first screen', 'keyboard', 'Esc', 'greyed without a reason', 'dead buttons', 'paths', 'not drawn', 'outside requests', 'script errors'];
 const ROWS = { 1280: 9, 390: 5 };            // whole rows of the staff list on the first screen (the reviews of v1)
 const CHOICES = ['t5-decide', 't5-yes'];     // at 390 both choices show at once, clear of the bar
-// What a person does, and what must be true after it: [state, the buttons pressed in turn (a { type } fills the box), { at: the state it ends in, says, gone }]
+// What a person does, and what must be true after it: [state, the buttons pressed in turn (a { type } fills the box, or the one labelled { into }), { at: the state it ends in, says, gone, view and count: the list's }]
 const PATHS = [
   ['t5-yes', [/^Approve the playbooks$/], { at: 't5-approved', says: /You approved the playbooks/ }],
   ['t5-change', [{ type: 'Example words' }, /^Send my changes$/], { at: 't5-changes-sent', says: /Nothing is approved/ }],
@@ -40,6 +40,20 @@ const PATHS = [
   ['t7-answer-chosen', [/^Send my answer$/], { at: 't7-answered', says: /Answered|You answered/ }],
   ['x-reply-filled', [/^Send to Example member$/], { at: 'x-reply-sent', says: /Sent to Example member/ }],
   ['x-reply-failed', [/^Try again$/], { at: 'x-reply-sent', says: /Sent to Example member/ }],
+  ['new-filled', [/^Create ticket$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-member', [/^Create ticket$/], { at: 'new-made-member', says: /You can see what you sent\. The rest of this ticket is private to the people working on it\./, gone: /Understand what is asked/ }],
+  ['new-fail', [/^Try again$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-unknown', [/^Look now$/, /create it again$/i], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['list-late', [/^Create ticket$/, /^Cancel$/], { view: /Late/, gone: /What is it about/ }],
+  ['new-fail-ours', [/^Try again$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-unknown', [/^Look now$/, /^Look again$/, /^Open it$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-unknown', [/^Cancel$/, /^Create ticket$/], { says: /We can't tell if your ticket was created/, gone: /Your draft is back/ }],
+  ['new-signedout', [/^Sign in again$/, /^Create ticket$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-file-fail', [/^Create ticket$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-empty', [{ type: 'Example words', into: /What is it about/ }, { type: 'Example words', into: /What do you need/ }, /^Create ticket$/], { at: 'new-made', says: /TRV-20261225-\d{5}/ }],
+  ['new-made', [/^Back to the list$/], { at: 'new-made-list', says: /TRV-20261225-\d{5}/, count: 130 }],
+  ['new-made', [/^Back to the list$/, /^Create ticket$/], { says: /What is it about/, count: 130 }],
+  ['new-draft', [/^Throw it away$/], { says: /Draft thrown away/, gone: /Your draft is back/ }],
   ['x-record-filled', [/^Keep this note$/], { at: 'x-record-kept', says: /Note kept/ }],
 ];
 let fails = {}, outside = new Set(), note = { header: 0, folds: 0, links: 0, undrawn: new Set() };
@@ -147,7 +161,7 @@ async function one(browser, url, [s, w], shots) {
   if (!f.ring) add('keyboard', at, 'focus is not visible');
   await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
   for (const pass of ['as opened', 'every fold open']) {
-    if (pass !== 'as opened') note.folds += await p.evaluate(() => { let n = 0; document.querySelectorAll('#content details:not(.hm)').forEach(d => { d.open = true; n++; }); document.querySelectorAll('#content .ev[hidden],#content tr.d[hidden]').forEach(e => { e.hidden = false; n++; }); return n; });
+    if (pass !== 'as opened') { const opened = await p.evaluate(() => { let n = 0; document.querySelectorAll('#content details:not(.hm)').forEach(d => { d.open = true; n++; }); document.querySelectorAll('#content .ev[hidden],#content tr.d[hidden]').forEach(e => { e.hidden = false; n++; }); return n; }); note.folds += opened; }
     const x = await p.evaluate(wide); if (x > 0) add('sideways scroll', `${at}, ${pass}`, x + 'px');
     const r = await p.evaluate(look, phone);
     r.small.forEach(v => add('text under 12px', at, v)); r.cut.forEach(v => add('text cut mid-word', `${at}, ${pass}`, v)); r.targets.forEach(v => add('targets under 30px', at, v));
@@ -185,14 +199,18 @@ async function follow(browser, url, [s, steps, end], w) {
   await p.goto(url + '#' + s);
   const pressed = [];
   for (const step of steps) {
-    if (step.type) { await p.locator('#content textarea:visible').first().fill(step.type).catch(() => add('paths', at, 'no box to type in')); continue; }
+    if (step.type) { await (step.into ? p.getByLabel(step.into) : p.locator('#content textarea:visible')).first().fill(step.type, { timeout: 3000 }).catch(() => add('paths', at, 'no box to type in')); continue; }
     const b = p.locator('#content button:visible:not([aria-disabled=true]), .bar button:visible:not([aria-disabled=true]), #sheet button:visible:not([aria-disabled=true])').filter({ hasText: step });
-    if (!await b.count() && w === 390 && await p.locator('.bar .more:visible').count()) await p.locator('.bar .more').click(); // the phone's All actions
+    const more = p.locator('.bar .more:visible');
+    for (let k = 0; k < 15 && !await b.count(); k++) { // the page may still be sending; on a phone the button may be under All actions
+      if (w === 390 && k === 8 && await more.count()) await more.click({ timeout: 1000 }).catch(() => {});
+      await p.waitForTimeout(200);
+    }
     if (!await b.count()) { add('paths', at, `after ${pressed.join(', ') || 'opening'}, there is no working button ${step}`); return ctx.close(); }
     pressed.push(String(step)); await b.first().click({ timeout: 3000 }).catch(() => add('paths', at, `${step} can't be pressed`));
   }
-  const now = () => p.evaluate(() => ({ at: location.hash.slice(1), text: (document.querySelector('#content')?.innerText || ''), count: +(document.querySelector('.vw button[aria-pressed=true]')?.textContent.match(/\d+/) || [NaN])[0] }));
-  const wrong = x => end.at && x.at !== end.at ? `ends at ${x.at}, not ${end.at}` : end.says && !end.says.test(x.text) ? `doesn't say ${end.says}` : end.gone && end.gone.test(x.text) ? `still says "${x.text.match(end.gone)[0]}"` : end.count !== undefined && x.count !== end.count ? `the count is ${x.count}, not ${end.count}` : '';
+  const now = () => p.evaluate(() => ({ at: location.hash.slice(1), text: (document.querySelector('#content')?.innerText || ''), view: document.querySelector('.vw button[aria-pressed=true]')?.textContent || '', count: +(document.querySelector('.vw button[aria-pressed=true]')?.textContent.match(/\d+/) || [NaN])[0] }));
+  const wrong = x => end.view && !end.view.test(x.view) ? `the view is "${x.view}", not ${end.view}` : end.at && x.at !== end.at ? `ends at ${x.at}, not ${end.at}` : end.says && !end.says.test(x.text) ? `doesn't say ${end.says}` : end.gone && end.gone.test(x.text) ? `still says "${x.text.match(end.gone)[0]}"` : end.count !== undefined && x.count !== end.count ? `the count is ${x.count}, not ${end.count}` : '';
   let said; for (let k = 0; k < 25; k++) { said = wrong(await now()); if (!said) break; await p.waitForTimeout(200); }
   if (said) add('paths', at, `${pressed.join(', ')}: ${said}`);
   await ctx.close();

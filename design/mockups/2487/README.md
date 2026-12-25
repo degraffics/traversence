@@ -1,7 +1,7 @@
-# #2487: the support queue list and ticket page, redrawn (version 2)
+# #2487: the support queue list and ticket page, redrawn (version 3)
 
 Design only: no site code. Open `support-queue-2487.html`; the dark bar at the top picks a state and isn't part of the page (`?bare` hides it).
-Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22284 and 22285.
+Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22284, 22285, 22289, 22301 and 22313.
 
 ## The idea
 One line says where a ticket stands and who acts next. It is the same line on the list and at the top of the ticket. For the person asked, that line becomes the question and its answer.
@@ -9,6 +9,8 @@ One line says where a ticket stands and who acts next. It is the same line on th
 **Jason's flow is two steps, then a result: Review, Decide, Done.** His words (move 22166): "Working link vs review/approve process so I dont bounce
 around random pages but instead follow steps to complete the request and continue moving the ticket along." The four steps written earlier are the
 Project Manager's reading, not his (move 22184). He can skip straight to Decide, nothing is chosen for him, and one press sends.
+
+**Added in version 3:** Create ticket (Jason, move 22289; the rules are the CTO's, moves 22301 and 22313).
 
 **Taken out:** the repeated Status, Priority and Tier; the 59 related tickets; the box's lines about how the system works; the withdrawn tasks from the
 count; the system's own lines from the thread's first view; the row of greyed buttons on the phone; and, while a ticket waits for Jason, the other actions, which sit under one "Actions" fold.
@@ -89,6 +91,23 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 | `#x-private` | A private ticket, seen by someone not working on it | `ticket-x-private` |
 | `#t2-resolved` | Resolved, as the person who asked | `ticket-t2-resolved` |
 | `#t2-long` | A long ticket, every fold open | `ticket-t2-long` |
+| `#new-empty` | Create ticket open, its button off with the reason | `ticket-new-empty` |
+| `#new-filled` | Both boxes filled, More folded | `ticket-new-filled` |
+| `#new-more` | More open: category and priority chosen, area left at Not sure | `ticket-new-more` |
+| `#new-member` | About a member, with the line on who will see it | `ticket-new-member` |
+| `#new-file-fail` | One file refused: why, and what to do | `ticket-new-file-fail` |
+| `#new-sending` | Creating | `ticket-new-sending` |
+| `#new-made` | Created: the new ticket's own page | `ticket-new-made` |
+| `#new-made-pm` | The same new ticket as the Project Manager sees it: what to settle comes first | `ticket-new-made-pm` |
+| `#new-made-member` | Created for a member: its maker sees what they sent, and nothing added after | `ticket-new-made-member` |
+| `#new-made-list` | Back on the list, with the new ticket in its place and counted | `ticket-new-made-list` |
+| `#new-made-list-member` | The same for a member's ticket: the maker's own row | `ticket-new-made-list-member` |
+| `#new-fail` | Not created: the connection dropped, words kept | `ticket-new-fail` |
+| `#new-fail-ours` | Not created: something failed on our side, words kept, with a way to reach the team | `ticket-new-fail-ours` |
+| `#new-unknown` | Not known whether it was created: look first | `ticket-new-unknown` |
+| `#new-draft` | A saved draft restored | `ticket-new-draft` |
+| `#new-signedout` | Signed out while typing | `ticket-new-signedout` |
+| `#new-staff` | A login without the permission: the button is off, and says why | `ticket-new-staff` |
 
 ### Rare states: how to reach them on a built page
 | State | How to reach it | Words to find |
@@ -108,6 +127,12 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 | `action-failed` | Make Run checks return an error on staging | Not done. Nothing changed. |
 | `t6-stopped` | A test task whose check fails | Stopped: the fix failed its test |
 | `t6-changed-by-other`, `t6-save-conflict` | Change the ticket in a second login | This ticket changed at; Keep theirs |
+| `new-fail` | Go offline, then create | Not created. Your connection dropped |
+| `new-fail-ours` | Make the create return an error on staging | Not created. Something failed on our side |
+| `new-unknown` | Drop the answer for 20 seconds; Cancel and Create ticket then show it again | We can't tell if your ticket was created |
+| `new-file-fail` | Add a file over 5 MB | Not added |
+| `new-signedout` | End the session in another tab, then create | You were signed out |
+| `new-staff` | Take the permission from a test login | can't create tickets |
 | `x-reply-held` | Write an email address in a reply | Not sent yet: it includes an email address |
 
 ## What is real and what is an example
@@ -120,7 +145,7 @@ The list is a snapshot from before 11:10 AM UTC on 12/25/26.
 **An example: every state where ticket 5 waits for Jason, or where Jason has answered.** They are drawn from the ticket as it stood before 11:10 AM UTC on 12/25/26. The CTO approves the real one
 now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay because a Tier V brief needs this flow.
 
-**The CEO's words:** ticket 5's recommendation (confirmed again for this version) and "What changes if you approve". The CEO gave them for the CTO's approval line; they are used here in the example.
+**The CEO's words:** ticket 5's recommendation (Change something, corrected by the CEO for this version) and "What changes if you approve". The CEO gave them for the CTO's approval line; they are used here in the example.
 
 **Titles** are the content editor's, except 20261218-00009 and 20261218-00011, which are the Project Manager's (move 22274). Plain rewordings of task and thread lines are suggestions.
 
@@ -133,6 +158,7 @@ now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay 
 - Changed since yesterday (26) and its rows' events, and Needs me for the Project Manager (11: the escalated rows on this page with no open question) and the CEO (1).
 - Last activity for tickets other than 1, 2, 4, 5, 6, 7, 11 and 13; the "Queued" lines on 20261218-00003 and 20261219-00005; and "Late step" on the escalated rows whose pages weren't read.
 - On ticket 2: the 15 answered questions and 17 withdrawn tasks stand in for the real ones, to give its true length. Its thread shows 5 of 471 lines.
+- The new ticket: its words, number (20261225-00081), times and tasks' numbers, and that its tier is I. Its list position and due date follow from the rules.
 - What each action leaves behind: its time (11:30 AM UTC), its new task's number and its thread line.
 - Exact minutes on a few older task and thread lines.
 
@@ -173,6 +199,8 @@ now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay 
 | P1 | A staff member who can't act sees every action greyed, with the reason at the top and the way to ask for the role (`t6-noaccess`) |
 | P2 | Reply and Record are two actions, and each opens by saying who will see it (`x-reply`, `x-record`) |
 
+**Added, not from the audit:** Create ticket, asked for by Jason (move 22289): every `new-*` state.
+
 The audit's "Keep" list stands: the phone's cards, rows that open in place, badges that differ by shape, Critical first, Undo, evidence in each task.
 
 ## Fault map
@@ -191,12 +219,32 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 **The list**
 - The line is worked out by one function on each load, for the list and the ticket: audit A1, A8.
 - **Needs me** is the tickets whose next step is this login's: a question put to its role; an approval only it can give; for the Project Manager, an escalated ticket with no open question. It is counted from the stored status and the open question, never from the "Late step" label: move 22284. The list opens there when the count isn't 0, else on All open: move 22274.
-- **Restart it** on a row: the row says when it was restarted and that its tasks run on its next turn, its status goes back, the count drops by one, and the next row in Needs me opens. The row stays until the list reloads: move 22284.
+- **Restart it** on a row: the row says when it was restarted and that its tasks run on its next turn, its status goes back, the count drops by one, and the next row in Needs me opens. The row stays until the list reloads, and its own page then says the same. A late ticket still reads late; only the late step goes: move 22284.
 - "Late by N days" and the Late view use the ticket's own due date. "Late step" means a step ran out of time with no question open; no filter, count or clock reads that label. A step's own overrun reads "N hours over": moves 22223, 22274.
 - "Waiting on" sits under Assigned, and is blank when it would repeat Assigned or the line under the title: moves 22217, 22274. So it shows in Changed since yesterday, where that line holds the last event.
 - An escalated ticket's stored status stays Escalated: move 22223. After Jason answers it is Escalated "until the CEO's work runs", and says so beside the status. The Status filter reads the stored status; "Pending: waiting for Jason" is one of its choices: moves 22183 (5), 22186 (7).
 - Each column's heading holds its sort and filter, and stays in view at 1280: move 22183 (3). Status sorts by stage: 0184 §2.
 - Pause: the Project Manager or Jason directs it, and only a release starts or stops it; its tasks read Queued, held by the pause: 0184 §1's note.
+
+**Create ticket** (move 22301, Tier IV)
+- For staff logins only. Every active staff login may use it, as its own permission. A login without it sees the button off, with the reason (`new-staff`).
+- Beside the views at 1280, in the bottom bar at 390. The form opens in place; ×, Esc, Cancel and an empty part of the page close it. Controls on the list keep working while it is open.
+- **Asked:** what it is about (255 characters at most) and what you need, both with spell check (R25). **Optional:** files, through the one uploader, with the types and limit of today's New ticket (R31); category, area, priority; about a member.
+- Categories carry their meaning, shortened from 0184 §1's note; the chosen one's meaning stays under the box. Area is typed to find: the admin's modules and pages, from `app/admin/manifests.php`; only a name from the list counts. Due dates follow `SupportQueue::DUE_DAYS`: Urgent 1 day, Due 3, Routine 7. Critical isn't offered: the Project Manager sets it, on evidence.
+- Anything left at Not sure is flagged for the Project Manager to confirm. Until then the ticket holds a provisional value, and the form, the ticket and the list say so: category Request, priority Routine, due in 7 days, in Routine's place on the list. Area stays blank.
+- **About a member:** Not sure (where it starts), No, a member picked from accounts, or "A member, but I can't find them". Not sure puts "Whether it's about a member" under Still to confirm; No clears it. The last two restrict the ticket.
+- A line above Create ticket always says who will see it.
+- **Set by code, never asked:** number, dates, sender, status Incoming, channel (Staff, or Founder when Jason is signed in), tier, first tasks and who can see it. The form never makes a Tier V ticket.
+- A member is picked from accounts, never typed: on the built page by searching, here from a list of one example. The ticket is restricted from its first save, and nothing is sent to the member.
+- **The maker of a restricted ticket** always sees what they sent (subject, request, files) with its number, status and owner, and nothing added after: no thread, tasks or results. Holding one of its tasks makes them a working role, who reads it all: move 22313 (`new-made-member`, `new-made-list-member`). Everyone else outside it sees what `x-private` shows.
+- Files follow the ticket's own rule on who can see it.
+- The form gets a one-time key when it opens, and its draft keeps that key. Sending the same form again finds the ticket already made; a new form makes a new ticket.
+- **After a send with no answer,** closing the form and opening it again shows "We can't tell if your ticket was created" with Look now, never a plain draft. Once the ticket is found, the draft is dropped, and Create ticket opens an empty form (`new-unknown`).
+- Opening and closing the form keeps the login, view, search, filters, page, open row and place on the list.
+- A test login makes a test ticket: move 22301.
+- Nobody approves a ticket's entry. Its page shows its number, what was chosen, what is still to confirm, what was set, and its first three tasks, from its category's playbook, which run when its turn comes. With no category yet, they are the Request's.
+- The Project Manager sees first what only they can settle (`new-made-pm`). It doesn't count in Needs me: it is a queued task on the ticket, not a question, an approval or an escalated ticket with no open question, which are the three things that count (move 22284).
+- Its words are a draft like any other. About a member, they are kept only until the tab closes. Choosing a member removes the copy already on the device.
 
 **Answers**
 - Review, Decide and Done are marks only; they approve nothing, and make no thread line: move 22186 (1).
@@ -242,6 +290,7 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 **Buttons.** On press these say "Not drawn: opens in place like Reply", and what they are:
 - `Open ticket`: a ticket this mockup only lists.
 - `Find a ticket to link`
+- `Add files`: the site's one uploader, with the Gallery.
 - `Review and answer`, `Answer the next one`: the second example ticket.
 - `2`, `3`, `4`, `5`, `6` and `›`: the list's other pages.
 
