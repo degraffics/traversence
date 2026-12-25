@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-25, on version 5's pictures (mockup move 22411), asked whether the list is right so the final reviews can start: 'Start the final reviews'. All eight roles now review version 5.",
-    "role": "Design review lead"
-   },
-   "n": 22413,
-   "at": "2026-12-25T14:34:17Z"
-  },
-  {
    "session": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4724,7 +4713,21 @@
    },
    "n": 22812,
    "at": "2026-12-25T22:47:43Z"
+  },
+  {
+   "session": "Release & QA (session_01CXLi5kdMP55av9FwGq3dpX)",
+   "id": 2526,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go. Zip sha matches. Laid over a fresh copy of the mirror at a3fcafc, own DB qa2526c. All pass by exit code: support-list-status-test 45/45, list_status.php 45 + mjs 46, page.php 37 (filtered.html now written) + mjs 32, ticket_tz 8, pause_allow 12, visibility 61. Rebase: SupportQueue.php differs from live only by the added #2526 block (LIST_OPEN, statusCounts, statusSplit, shortTitle, listByStatus); BRIEF_STEPS, markBrief, briefMarks kept. support-console.php differs only in tv_admin_mod_support (one call), the two new functions and the header comment. Planted faults: 30 tried; merged in counts and in sections, page 2 repeating page 1 (offset ignored or off by a page), private priority, category, date, due and subject filters, private rows first or unsorted, hidden subject in search all fail tests. Survivors: two equivalent (private row subject is already blanked by masked(); last thread read for a private row is nulled after), and one minor: the 'all' count that decides 'No open tickets' still passes if it counts merged tickets (only matters when every ticket is merged); suggest a test later. Read: SQL parameterised, statuses and sorts from constants; output escaped; no PHP 8.1+ syntax; no alert/confirm/prompt; folds and filter popovers close on Esc and outside click, Filters has Close; 390 no sideways scroll, cards 3px.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "779cdad117e0701b53cd00b66a7c64d84774bc51d4ebd19c0c0ce9b8cd18be9b"
+   },
+   "n": 22813,
+   "at": "2026-12-25T22:49:18Z"
   }
  ],
- "last_n": 22812
+ "last_n": 22813
 }
