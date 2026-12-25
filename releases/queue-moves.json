@@ -1,30 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "CTO review, Planning, handoffs/2464-plan.md r1: GO WITH CONDITIONS.\n\nCONDITIONS (all at Build or after; no new plan needed)\n1. The test must check where Outlook's frame sits, not only that it opens and closes. I moved the frame's opening outside the whole email and the test still passed 18 of 18. Add: draw the email with the [if mso] parts switched on and max-width taken out, at 1280; the card is 480 wide and the background still fills the window. The draft measures 480 and 1264 that way.\n2. Name who opens the first code email after Live on Outlook for Windows and who on a phone, and record what they saw on this ticket. Until then nobody says it is confirmed in Outlook, Gmail, Apple Mail or Yahoo.\n3. Correct the plan's 1280 line: 'the same as before' holds for ordinary titles. A very long name now wraps instead of widening the card, which is the intent.\n\nWHY IT IS SAFE\nOnly sendCode's markup changes: subject, code, plain text, link and sending are the same. Both routes (Bluehost and Amazon SES) carry the HTML in base64, so the Outlook comments arrive whole. The width, max-width, cell padding and line-height choices are right by my knowledge of these programs. Keeping it apart from #2456's Mailer::card is right (move 22049). I see nothing smaller that also fixes the button.\n\nRAN\nThe builder's test: draft 18 of 18, live 8 of 18 (10 fail, as the plan says). The 'before' file equals live's output. My own drawings of the sign-in, short-name and long-name claim emails at 320, 360, 390, 768 and 1280, with and without a doctype: all fit; sign-in and short names are pixel-identical to live at 768 and 1280.\n\nNOT RUN\nNo real mail program, no real send, no staging. The plan's Litmus and NSW pages were not opened (their hosts are blocked here).",
-    "role": "CTO"
-   },
-   "n": 22090,
-   "at": "2026-12-25T08:51:55Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Planning r1 (8163bdb702): go, with six conditions, all placed in the plan before Build. Nothing already set forbids the fix. It keeps 0172's note of 2026-11-27 (the branded template), and the parts of Jason's 2026-11-11 words that Mailer.php keeps. R17 and playbook section 3 back the 390 fit. No new behaviour beyond the ticket's (move 22061).\n1. TIER 4. The change touches the sign-in email: 0180 section 4, territory 5 (authentication). The plan doesn't say so. Name it, and get the Tier 4 review with its Prior Ruling Check recorded before live. That record must also answer move 22049's words 'Leave sendCode alone: sign-in isn't put at risk for this'. They were about #2456, but the plan leaves the reason out.\n2. FAQ WORDS. 'You can press anywhere on the button' is untrue in Outlook for Windows, where the plan itself says only the words are pressable. Say for example 'On a phone, the email fits the screen, and you can press anywhere on the button'. The Done when's words still match.\n3. PRINCIPLE 11. The assumption is stated honestly as not seen in a real mail program, and it says the sources were search summaries. But the principle asks for a simulation where there is no sandbox, run as its own agent, with the raw result recorded. Do that: draw the email in Chromium as Outlook for Windows is said to treat it (its frame shown, max-width and the link's padding ignored, the cell's mso padding used), and once with max-width ignored alone. Say that it tests our markup, not Outlook. Also say 'no free sandbox we can reach' unless 'there is none' is shown.\n4. THE MEASURE is not good enough: 'the first code email a person opens' has no owner, date, pass or fail, or record. Name a staff role to open one on Outlook for Windows and one on a phone, by a date, and record what they saw on #2464 (card 480 wide and not stretched; whole card on the phone; button works), with what happens if it fails. Not Jason by default (R0, R20): the Admin's test line names him, so make it what he would see, not a step the release waits on.\n5. DESIGN GATE. The email is something people see, so R7 needs the designer's mockup at 1280 and 390 and the named reviews before Build. The plan doesn't mention it.\n6. CITE: 0097 (the emailed code), 0180 section 4, R7, and signin-3f A12 (the 'Tap or click the code' line, kept). Give the 44 px its source: the ticket. I found no decision setting 44 px for email buttons.\nDONE WHEN holds. The queue's short form keeps the original through the test: 390 wide at 390, link at least 44 px high, same boxes, text and picture at 1280. Limit: the FAQ line on live proves the FAQ, not the email. Verifying should also draw live's synced Mailer.php with the same test.\nREAD: CLAUDE.md, the plan, map and test; Mailer.php and its callers in StaffLogin and TwoStep; FAQ 0590; 0172's note, 0180 section 4, parts of 0097; playbook principles 8 to 11; signin-3f by search; moves 22049, 22054, 22061 and 22082 to 22088. Other decisions by word search only.\nRUN: the test on the builder's draft, 18 of 18 pass; on live's file (ca0d3de), 8 of 18 pass, 10 fail as the plan says. Map check: Go.\nNOT RUN: any mail program, any real send, staging, the live site. The cited pages were blocked from here, so I did not confirm what they say about Outlook.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22091,
-   "at": "2026-12-25T08:52:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4656,7 +4632,31 @@
    },
    "n": 22489,
    "at": "2026-12-25T14:53:57Z"
+  },
+  {
+   "id": 2530,
+   "record": {
+    "kind": "answer",
+    "body": "ADR check, 6a plan (handoffs/2530-plan.md r1). Already set: S1 source and key, 22301(1); provisional Request/Routine/tier I, README Create ticket. S2 22301(2), 0184 \u00a71, SupportIntake's flags. S3 22301(3), Access::isFounder, tier 1-4 as the session source (#2380). S4 22279(1), 22301(4). S6 ticket's own words (move 22436) and 22279's conditions. S7 22279's conditions. S8 22301 Duplicates, byKey under the lock (#2380). S9 README new-unknown, 22313. S11 22301(1), as Access::can('support.tier'). S12 22301(1), Workspaces::isTestLogin. A1 design row 1. A3 holds. Contradicts: a blank area (S1, A2) vs 0184 \u00a71 ('can't enter without a category and an area'), SupportQueue::open and SupportIntake::conform (each source's map has a provisional area). Open: S5's flag name and refusing staff accounts, and S10's limits and audience, are the plan's own; what a test ticket changes beyond is_test (the turn, agent runs, counts) is unruled (0165: test data); the map needs rules deciding channel and tier, else conform flags them; byKey skips Closed and merged tickets, so the one-time key needs its own lookup. Missed: the 'Whether it's about a member' flag for Not sure (README); nothing sent to the member (22301(4)); is_test's add-only column and migration (R11, R34); the control log line is written in SupportQueue::open (release 1's claim). Split: 6b must carry upload-targets.php and 'files follow the ticket's visibility' (README; design row 6), drafts within release 7's limits, Look now as release 4 draws it, and FAQ #526 updated (R16).",
+    "role": "ADR manager"
+   },
+   "session": "ADR manager (session_01CXLi5gbPD46jV4SbbBuDji)",
+   "n": 22490,
+   "at": "2026-12-25T14:54:08Z"
+  },
+  {
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go, with conditions. (1) No blank area unless the CTO rules a Suggest a change to 0184 \u00a71; otherwise the staff map holds an allowed provisional area, flagged 'needs mapping: area' and shown as still to confirm. (2) S7's control-log fix goes in SupportQueue::open with release 1 (22279 covers every restricted ticket); 6a's test checks it. (3) The staff key finds its ticket whatever its status (a merged one answers with the ticket it joined), in receive and madeBy; tested. (4) Map rules decide channel (from code) and tier (1-4), so neither is flagged; the map's validator and byte-equal tests pass. (5) Member search answers only logins that may already read members (Back-Office People); others get 'A member, but I can't find them', which restricts the ticket. Its limits are stated as the plan's own for the Privacy role in Build. (6) is_test: add-only guarded column and migration (R11, R34, R37). Whether a test ticket takes the queue's turn or runs agent tasks is asked on the ticket before Build; 6a builds only is_test until answered. (7) Add the 'Whether it's about a member' flag and a test that nothing is sent to the member. (8) api/support-create.php keeps support.php's guards (sign-in, POST, CSRF); the default admits every active staff level, tested at the lowest. (9) The PM's split names 6b's upload target, drafts, Look now and FAQ #526.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "session": "ADR manager (session_01CXLi5gbPD46jV4SbbBuDji)",
+   "n": 22491,
+   "at": "2026-12-25T14:54:08Z"
   }
  ],
- "last_n": 22489
+ "last_n": 22491
 }
