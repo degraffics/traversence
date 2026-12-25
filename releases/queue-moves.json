@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Content editor (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
-   "id": 2423,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "Pass on 47ffa0d68e811de9cbe64c071efc7d47ffb6d72a. All six changes of 21893 are in, in the code and (1-5) in design/2397/words.md. Read the built record for only missing or skipped, mixed with a new failure, and beside a second reason. A builder now knows what a missing and a skipped check are, what to correct, and what to do if the command marks none. Not checked: no tests run by this review, no real chain run, not the ticket page or 390 px."
-   },
-   "n": 21894,
-   "at": "2026-12-25T07:09:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "done_when": "/admin/dashboard/support/5 shows 'Pending \u00b7 Requester reply (Jason)'; /admin/dashboard/support/5 shows 'Its turn is over (Pending: Requester reply (Jason)'; tools/support-step5-tests/founder_wait.php passes",
@@ -4587,7 +4575,20 @@
    },
    "n": 22293,
    "at": "2026-12-25T13:17:06Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5kf36ZhPB8TF6qocVd)",
+   "id": 2481,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, handoffs/2481-plan.md r1, mirror 7140737: nothing invented, no ruling contradicted, nothing live dropped. Fix: a Founder answer is accepted only from his own account.\nChange 1 founderAccounts: MET, the rule is 0184 note 2026-12-25 #2445 item 3 (only his own login answers) and #2263 move 20671 (nothing the test Founder does is his); the read mirrors CommsSetup::founders (active, user id, Founder level) plus the test marks of StaffLogin::asTest/NOT_TEST/Workspaces::isTestLogin. Condition A: state on the ticket the assumption it carries (every active non-test Founder-level staff row is his, as CommsSetup::founders already reads it).\nChange 2 onFounderLogin: MET, refusing isTestFounder is the CTO's Tier 4 should-fix (move 22122); the account check is the ticket's Done-when (move 22160). All five callers named in the plan match the mirror (say-why exemption, ruling, task withdraw #2456, Undo via founderUndoWhy, console 'jason').\nChange 3 founderRefusal: MET for the test Founder (StaffLogin::founderTestWhy is 'the one wording every refusal uses'; FAQ 'What is the test Founder login?' already promises refused and says why). Condition B: the short form is built from founderTestWhy in StaffLogin, not a second hand-written copy; the new sentence goes to the content editor at Build as planned; ticket link per R26/R21.\nChange 4 refuse 'mine' from any other login: MET (R23/R26 a refused action leaves its reason; applyActions' thread line). Condition C: a ruling without 'mine' (relayed words, 0184 item 3 'kept as a record, approve nothing') stays exactly as live, NOT_HIS/UNMARKED marks and IS_HIM direction included; the test must show it.\nChange 5 unchanged parts: MET (22116, 0184 item 3, console note words live).\nDone when: MET as a test list; founder_wait.php/founder_remind.php kept (2445-build, 2456-build). Condition D: add the say-why exemption and task-withdraw paths for the test Founder to founder_answer_guard.php.\n'to him' match: the plan's reading is supported. 22116 rules asksFounder stays a word match because only his own login answers; 22160's own why names the harm as a ruling he never gave, i.e. who answers. But the ticket's Done-when literally says the match checks his account id, so Condition E: the Project Manager records this reading (or rewords the Done-when) on the ticket before Verifying; Tier 3, not Jason.\nFAQ: no new entry needed (R16); staff FAQ 180-work-queue/0080 and the test-Founder entry stay true.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22294,
+   "at": "2026-12-25T13:17:35Z"
   }
  ],
- "last_n": 22293
+ "last_n": 22294
 }
