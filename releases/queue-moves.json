@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "CTO, on handoffs/2456-plan.md r3 (bbc891d11): two rulings, and corrections to r3. Both Tier IV. Plan, decisions and code read; only map_check was run. Live not read.\n\n1. BUILT BEFORE DESIGN: BUILD THE FUNCTION FIRST, AS A DRAFT. No Prior Ruling Check.\n- The words (0184 \u00a73, note of 2026-12-18): Planning's Go needs \"the new tools and functions it needs, each built before Design\". The reason is Jason's: all three stages must understand all of what is deployed, and what is reused against what is new.\n- A Prior Ruling Check covers an act that carries out a decision. Skipping a step the decision names doesn't, so I don't record one.\n- \"No code before release 1 is handed over\" is this plan's own line. I found no decision or PM ruling that sets it. What is set is 0184 \u00a74: nobody builds on parts another ticket holds. A new function is held by nobody. r3's line becomes: \"No change to a part release 1 holds before its handover; new functions are drafted first.\"\n- So for 2a, before Design: write FounderMail::supportReminder and its notice kind in a draft zip on this branch, against the signatures agreed in #2445's r9, with release 1's functions stood in for in the test. The builder first confirms that #2445 has not claimed FounderMail.php or Notify.php; its map also lists supportReminder.\n- The draft is never sent, claims nothing, and says it is a draft. Build redoes it on release 1's live copy, runs every test on the real functions, and runs map_check again; a changed signature goes back to Planning (\u00a73).\n- Run: with a draft zip map_check passes supportReminder. It still refuses \"Notify.php:founder.reminder\", because a kind is not a function. Take that item out of new[], and put its search in supportReminder's. The empty Done-when still fails, until the PM sets it.\n- 2b does the same for its new functions, on its own ticket.\n- To let a function be only specified before Design is \"Suggest a change to 0184 \u00a73\". Not needed here.\n\n2. A4: SOUND WITH CONDITIONS. Done alone is not proof he was told, and the close rests on it.\n- WHO: only the CEO. The result of that task's own call, or a CEO session that names no other role. Refused to the page, the Project Manager, any other task's result, and code's \"already answered\" path (kind \"task\", not \"decide\").\n- PROOF: the record gives how, when (UTC) and a reference. By batch.json: the message id, and code counts it only by A5. By the CEO's chat with Jason or the M365 fallback (R19): the link or message id, and the line says \"by the CEO's record; not checked by code\". Missing any of these, Done is refused with the reason. \"Told\" means the message reached him; it is never an answer or approval.\n- The 5 days run from that Done line, not from the time typed.\n- Withdrawing the task is refused while the reminder is undelivered, except to the Founder. If its run stops, its question goes to its owner as live, and the close stays held.\n- THE LIMIT: not a flat 24 hours. It is already set: actions.md:349 gives this case the \"Escalated allowance\", which is ALLOWED['Escalated'] by priority: 30 minutes Critical, 2 hours Urgent, 24 hours Due and Routine. Use windowPriority, so the clock's own raises don't shorten it. The 5 days don't bear on it: they start at delivery, so a longer hold only delays the close.\n- A stated policy hold (\"held: \u2026\") never sends, so it is failed at once. So is a message with no email route.\n- Held past the limit: go straight to the CEO's task. A resend would be held too. The held one is not tried again after that, or he gets two.\n- Failed: one resend, then the CEO's task, as r3 says.\n- TESTS, each failing without its code: Done with no reference; Done by the PM, the page, another task; a batch id not delivered; the limit at each priority; a policy hold; pause lifted after the CEO's task, no second email; withdrawal refused.\n\n3. r3 AGAINST MOVE 22004. Its rulings are carried, with these to correct:\n- B7 leaves out where it applies: (a) at any tier, and (b). In (b) no answer task is open to withdraw.\n- A6 takes words.php round 3 as it is. There a held email reads \"Reminder sent to Jason\", and a failed one \"It is tried again by itself\". Both are untrue under A4: say \"not delivered yet\", and what happens next.\n- B2 must keep who may act before he answers: the CEO, the Project Manager and the Founder (21931).\nThe additions (Undo of question_withdraw counts as asked; the relayed line is the CEO's own) agree with it.",
-    "role": "CTO"
-   },
-   "n": 22020,
-   "at": "2026-12-25T08:10:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4588,7 +4577,19 @@
    },
    "n": 22419,
    "at": "2026-12-25T14:36:27Z"
+  },
+  {
+   "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "design": {
+    "kind": "review",
+    "role": "adr-manager",
+    "verdict": "pass",
+    "note": "Version 5, pressed at 1280 and 390: fold one section, another status and back, reload, See all while folded, Fold all, Open all, a search while all are folded, Restart it, and the headings by keyboard. All hold: counts never change, folds are kept, and statuses never mix.\nSources, added to move 22387's list:\nEach status section folds from its heading, with Fold all and Open all: Jason, move 22402\nStatuses in order, with counts: 0184 \u00a72, move 22354\nInside a status, priority then tier: 0184 \u00a71, move 22358\nAll open is the opening list, grouped by status: move 22358\nFolded, a heading keeps its name, count and split: moves 22354, 22402\nOne line for whoever a question waits for; a line, not a view: moves 22354, 22388\nOnly the latest restart line, and a restart that finishes when the status changes: moves 22391, 22392\nRestart it sends a ticket back to its earlier status: 0184 \u00a72, moves 22223, 22354 (citation now right)\nPrivate rows last on every sort, by number, status and owner only: move 22279\nNo Must. Shoulds: emptying Find a ticket and pressing Enter should clear the search, as the tag's \u00d7 does. The README should cite move 22402 for folding."
+   },
+   "n": 22420,
+   "at": "2026-12-25T14:36:30Z"
   }
  ],
- "last_n": 22419
+ "last_n": 22420
 }
