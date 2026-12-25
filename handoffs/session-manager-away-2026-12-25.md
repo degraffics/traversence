@@ -34,5 +34,6 @@ or deleting its log (move 21864).
 - The Intuit sandbox key: add QB_SANDBOX_CLIENT_ID and QB_SANDBOX_CLIENT_SECRET on the QuickBooks service card,
   https://traversence.com/admin/config/register#svc-quickbooks (Add its key). Then a decision on #2372 opening
   "behaviour-check: quickbooks for #2372" runs the probe (#2415). The probe refused for the missing key (record 42838).
+- How the 2-day reminder email (#2456) looks in Jason's Gmail or Outlook and on his phone: no one could check it while he was away (move 22081).
 - Decision Briefs sent by the CEO: ticket 5's playbooks approval, and the Suggest to 0184 §2 (a brief to the Founder
   never closes by time).
