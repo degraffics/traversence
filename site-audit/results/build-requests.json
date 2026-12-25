@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T09:16:22.539Z",
+ "at": "2026-12-25T09:20:40.648Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6345,7 +6345,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1052 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 743.2 h (about 2 an hour, done in about 244 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 891 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 744.3 h (about 2 an hour, done in about 244 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -15709,7 +15709,7 @@
    "stage": "planning",
    "tier": 1,
    "build_brief": "handoffs/2464-plan.md: Mailer::sendCode's card is 100% wide up to 480, with a 480 frame for Outlook; the button's padding is on its link (44 px); the FAQ says so",
-   "done_when": "tools/notify-tests/signin_code_email.mjs passes; /faq.php shows 'you can press anywhere on the button'",
+   "done_when": "tools/notify-tests/signin_code_email.mjs passes (390 wide at 390, the button at least 44 px, unchanged at 1280 but for the button's height: 44 px, within 3 px of live's); /faq.php shows 'you can press anywhere on the button'",
    "session": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
    "returned": "",
    "help": [],
@@ -16018,6 +16018,117 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2472,
+   "at_utc": "2026-12-25T09:20:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Pre-flight keeps flapping",
+   "what": "Alarm: Pre-flight keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 14 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "source": "The system: an alarm (job:preflight_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2472 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2473,
+   "at_utc": "2026-12-25T09:20:12Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: stage:preflight keeps flapping",
+   "what": "Alarm: stage:preflight keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 25, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 45 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6493. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "source": "The system: an alarm (ops:pf:stopped)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2473 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2474,
+   "at_utc": "2026-12-25T09:20:17Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "release-send.yml runs started by opening or updating a handover PR end in startup_failure (the last six, back to 05:49 UTC); only the push-triggered runs send",
+   "what": "release-send.yml runs started by opening or updating a handover PR end in startup_failure (the last six, back to 05:49 UTC); only the push-triggered runs send",
+   "was": "task",
+   "why": "Found by #2464's builder. Nothing is stuck, since the push runs send, but every PR event leaves a failed run, which hides real failures, and the workflow's PR trigger doesn't work as written.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 09:20 UTC · Create new ticket, draft #92",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "A handover PR opened or updated starts a release-send run that completes (or the PR trigger is removed, with the reason recorded); no startup_failure in the next ten runs",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -16597,13 +16708,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14803,
+   "agent": 14806,
    "escalation": 144,
-   "substitution": 1310,
-   "person": 4057,
+   "substitution": 1314,
+   "person": 4058,
    "governance": 125
   },
-  "agent_share": 0.911,
+  "agent_share": 0.91,
   "days": [
    {
     "day": "2026-12-12",
@@ -16711,17 +16822,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 125,
+    "agent": 128,
     "escalation": 0,
-    "substitution": 266,
-    "person": 146,
+    "substitution": 270,
+    "person": 147,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 201,
+    "agent": 204,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16827,8 +16938,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 8,
-    "substitution": 215,
-    "person": 579,
+    "substitution": 219,
+    "person": 580,
     "governance": 33
    },
    {
@@ -18004,7 +18115,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 73,
+    "agent": 76,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18069,8 +18180,8 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 17,
-    "person": 25,
+    "substitution": 21,
+    "person": 26,
     "governance": 0
    },
    {
@@ -18093,6 +18204,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T09:20:24Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T09:20:13Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T09:19:34Z",
+    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2464,
+    "at_utc": "2026-12-25T09:18:15Z",
+    "who": "Session (session_01CXLi5imgsvFvgXK15Fz7L8)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 2464,
     "at_utc": "2026-12-25T09:09:58Z",
@@ -18239,40 +18378,12 @@
     "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:48:15Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:46:17Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:44:55Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T08:42:53Z",
-    "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 271,
+  "planning": 274,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
