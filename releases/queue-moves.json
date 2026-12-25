@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review: Go, two claim fixes before send. sha256 verified; release.json = handoffs/2393-release/release.json; 4 files, all built on live 1bb47ae (origin/main), php -l clean; done_when 1-3 map to move 21328's Done-when (3 is a live read after #2387). On the mirror plus the release: reply_step 53/53, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26, r4b.mjs 48/48, reply_shots.mjs 16/16; r4b.php 38/39, its 1 failure (a subprocess's MariaDB root login refused) is the same on live, so it comes from this environment. Round-2 shots re-rendered: all 4 match design/2393 (move 21365) at the same size, differing only in timestamps and call ids. The FAQ 0060 ships and is true (WAIT_HOURS 24, 7-day close, no reminder to a failed address); no test or one-off files; the playbook is byte-identical to releases/support-queue-playbooks.json. The zip check (origin/main claims) finds no new audit failures, but it BLOCKS on check-out, so send.py will refuse: (1) SupportQueue.php's replyWhy line 748 is credited to diagnose, which is not claimed; add diagnose to the claim; (2) #2380's SupportIntake.php claim is still held although its release is live (move 21330); release it, then check the receive/record calls again.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "083a7df52b93a2905b910b1498d1f541efbbc95e845dc1b1b5311d9ab10249e5"
-   },
-   "n": 21375,
-   "at": "2026-12-24T21:57:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4641,7 +4627,18 @@
    },
    "n": 21774,
    "at": "2026-12-25T04:30:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA's build gate is Go (21774) on zip 585af102\u2026. The handover pair is on claude/2427-tier-from-condition (499d09c54), with no PR: it opens once the CTO session's Tier 4 is Go (asked). Two things for the PM: how Verify reads the thread line where the page folds it, and the CEO's review of the 0184 \u00a72 note on claude/2427-0184-note.",
+    "role": "Session"
+   },
+   "n": 21775,
+   "at": "2026-12-25T04:31:26Z"
   }
  ],
- "last_n": 21774
+ "last_n": 21775
 }
