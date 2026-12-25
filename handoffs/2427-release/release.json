@@ -1,0 +1,49 @@
+{
+ "ticket": 2427,
+ "title": "An open support ticket's tier follows its real condition: what the old clock rule raised is taken back, and a task asking the wrong role is withdrawn",
+ "why": "Queue move 21709 (machinery; support ticket TRV-20261225-00018) and part 3 of TRV-20261219-00001 (move 21700): decisions/0184 §2 says time alone never changes a tier, but nothing took back what the old clock rule had raised. Tickets 00003 to 00008 read Tier V only because time passed (read on live 2026-12-25), so they waited on Jason.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md"
+ ],
+ "changes": [
+  {
+   "what": "Replays an open ticket's thread and takes back only the tiers the old clock rule raised; a tier a person set, or an Escalate raised, stays. One line by the system says why and how to set another",
+   "where": "SupportQueue::clockRaises, tierSetOf, trueTier"
+  },
+  {
+   "what": "An unfinished 'Answer the escalation' task made for a tier another role answers, and the tasks resolving it, are withdrawn through the one applier with their Undo, their alarms cleared; all in one transaction with the tier",
+   "where": "SupportQueue::wrongTierTasks, trueTier"
+  },
+  {
+   "what": "Runs first when a ticket's status is derived, and on Pending tickets at each clock run",
+   "where": "SupportQueue::derive, deriveAll"
+  },
+  {
+   "what": "An escalation the clock made is held once a person has raised the ticket's tier since, until the new role answers",
+   "where": "SupportQueue::timeOnly"
+  },
+  {
+   "what": "FAQ: the site takes back a tier an older rule raised (R16)",
+   "where": "app/ui/faq/180-work-queue/0020"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/tier_true.php",
+  "tools/support-step5-tests/r5t.php",
+  "tools/support-step5-tests/task_states.php",
+  "tools/support-step5-tests/live_rederive.php",
+  "tools/support-step5-tests/next_step.php",
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/lost_calls.php",
+  "tools/support-step5-tests/r5.php"
+ ],
+ "map": "handoffs/2427-map.json",
+ "evidence": "Built on the live mirror main 5fead11 (Sync 2026-12-24 22:51 UTC). tier_true.php 70/0 on MariaDB; six deliberate breakages of the code (the clock raising the tier again among them) each make it fail. The area's other PHP tests, each on its own copy and database, give the same results on the live code and with this release; api, b1_actions, b2_verify, done_when_whole, engine, r5a and r5c don't run to the end in this setup, on either. Reviewed by reading, not by a test: a rollback on a real deadlock.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/tier_true.php",
+   "what": "Code sets each open ticket's tier from its real condition, never from time passing, with a thread line naming who set it and why; a clock escalation never raises the tier"
+  }
+ ]
+}
