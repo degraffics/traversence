@@ -2,21 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "Support queue release 7 of 7: replies and drafts. Replies to members; a held reply is edited, then sent, never overridden; Record; drafts and their limits (22274). Needs release 1.",
-    "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25).",
-    "source": "",
-    "goal": "launch checklist: the support channel opens safely",
-    "goal_words": "launch checklist: the support channel opens safely",
-    "level": "due",
-    "done_when": "support-reply-drafts-test passes"
-   },
-   "n": 22437,
-   "at": "2026-12-25T14:40:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2523,
    "record": {
     "kind": "decision",
@@ -4712,7 +4697,20 @@
    },
    "n": 22836,
    "at": "2026-12-25T23:54:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2529,
+   "record": {
+    "kind": "incident",
+    "body": "R3a: a stage's go/no-go is checked by code and never by the builder. Who: the builders of 1a (#2525, moves 22698/22748/22767), 5a (#2529, 22788), 2a (#2526, 22813) and r7 (#2531, 22798) each recorded the build gate from their own session. Evidence: releases/queue-moves.json (each move's session = the builder's); release_send.py line ~251 checks the builder's session only for planning and tier4. Action: the fix is on move 22833's ticket; the independent Release & QA session (session_01CXLi5m6NqGBnwvLYRogYX1) gates 2a, then r7, then reviews the live 1a and 5a after the fact, and a finding opens a ticket.",
+    "role": "Project Manager",
+    "etype": "session-rule",
+    "eby": "builder session (build gate)"
+   },
+   "n": 22837,
+   "at": "2026-12-25T23:54:10Z"
   }
  ],
- "last_n": 22836
+ "last_n": 22837
 }
