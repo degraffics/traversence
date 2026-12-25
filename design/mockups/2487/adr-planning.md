@@ -16,7 +16,7 @@
 | Step marks | No rule against them. Live box: "What it asks isn't approved until you record your answer here" | **Keep:** a mark approves nothing, ends no wait, moves no status. Where it is stored: open 1 |
 | One press, no typing | §5 "answered by a button". Code refuses only an empty answer; CTO 21931: "any words are enough" | **Yes, allowed.** The press records its choice as his answer. Record ruling stays for his own words |
 | Asking for changes | 22166: "approve, or name what to change". Code keeps what he types "as typed" and "never reads yes or no from it" | **Yes.** On a brief, the CEO's task runs with his words. On a Tier V question: open 2 |
-| Who answers | Item 3: "Only a ruling recorded on the ticket from his own login answers it" | **Keep**, server-checked. #2481: the test Founder can record one today, so testers never press it |
+| Who answers | Item 3: "Only a ruling recorded on the ticket from his own login answers it" | **Keep**, server-checked |
 | Email reply | Item 3: words passed on "and a reply to an email are kept as a record and approve nothing" | **Keep** the statement and the full link (R21) |
 | Several asks | Item 3: "one brief at a time"; 21976: "nothing preselected"; a Tier V question can wait beside a brief | **Keep** a chooser first, then steps for the one chosen |
 | "Moves the ticket on" | Item 3: the task runs "when the ticket's turn comes" | **Keep** true: say now, or when its turn comes; name what still waits |
