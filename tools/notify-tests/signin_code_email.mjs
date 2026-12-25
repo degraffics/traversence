@@ -92,6 +92,7 @@ for (const [name, html] of [['sign-in', signin], ['claim', claim]]) {
 }
 ok('Outlook: the button cell has its own padding', /<td bgcolor="#92400E" style="[^"]*mso-padding-alt:12px 28px/.test(signin));
 ok('the name is escaped', claim.includes('&lt;Trading&gt;') && !claim.includes('<Trading>'));
+ok('the button opens the sign-in page with the code filled in', signin.includes('<a href="https://traversence.com/admin/login.php#code=297597"') && (signin.match(/<a /g) || []).length === 1);
 ok('no button without a link', !claim.includes('<a '));
 ok('the subject still opens with the code', mails[0].subject === '297597 is your Traversence staff sign-in code', mails[0].subject);
 console.log(`${n - fails}/${n} passed`);
