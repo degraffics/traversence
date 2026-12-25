@@ -5,18 +5,6 @@
    "id": 2372,
    "design": {
     "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r31 (5b90a304): #switchacct and #switched are member-only. Rendered #gcart, #guest, #guest-err, #gbilling, #greview and #gdone at 390 with the mockup index removed: no Change, Switch, Acting as, Brew House or Sam text appears. The guest's Customer line keeps Edit, which goes to #guest. Still open from r9 and r25: guest decline, network-error and no-answer states; the guest receipt email with per-code links."
-   },
-   "n": 22362,
-   "at": "2026-12-25T14:02:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
     "role": "advocate-member",
     "verdict": "changes",
     "note": "r31 #switchacct/#switched, Sam's side. Undo and the moved/stayed list are clear. Changes: (1) samrivera-photos.com becomes Brew House's name: say so before the switch ('This name will belong to Brew House, not you; non-refundable once registered') and let Sam keep it in his own cart instead. (2) +50 GB storage: say whose Gallery it adds to ('adds 50 GB to Brew House's Gallery, not yours'). (3) After Brew House's order, offer 'Check out Personal Plus next' so the item left in Sam's cart isn't forgotten. Small: order summary clips '$5.95/n' at 1280; wrap it."
@@ -4737,7 +4725,18 @@
    },
    "n": 22761,
    "at": "2026-12-25T20:36:07Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/cart-tests/test_cart_lines.php\n\nIf only the test changed: the builder pushes it to PR #2968. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2968. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2968's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/cart-lines-r3a1-2372.zip --mirror \"<mirror folder>\" --test tools/cart-tests/test_cart_lines.php\n\nRelease: cart-lines-r3a1-2372.zip, PR #2968\nReason code: named-test (exit 1)\nrelease-send 6eb4aafae565 70943f2a53",
+    "role": "release-send"
+   },
+   "n": 22762,
+   "at": "2026-12-25T20:40:01Z"
   }
  ],
- "last_n": 22761
+ "last_n": 22762
 }
