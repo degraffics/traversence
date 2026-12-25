@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "pass",
-    "note": "v5 pressed at 1280 and 390: fold and open each way (mouse, Enter, Space, Fold all, Open all), reload, another login, status change, search and clear, See all, Create ticket with Incoming folded, Restart it then another status, the phone's order buttons, Jason's return to the list after an answer, and a private row last on every sort. No Must. check.mjs passes in full on a copy (87 states). Of 15 planted faults it refused 11, both of my version 4 misses among them. Should, for the build's own test: it doesn't notice folds lost on reload, folds shared between logins, a search that leaves matches folded, or a sort that opens folded sections. The page does all four correctly. A wrong section heading is caught only by the shots, so compare each heading with its rows and count."
-   },
-   "n": 22425,
-   "at": "2026-12-25T14:37:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4719,7 +4707,18 @@
    },
    "n": 22824,
    "at": "2026-12-25T23:07:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "PM looked at the build at 390 (handoffs/2543-design/build-pm-390.png, zip 955012c2): the conditions of 22822 are met (each greyed choice has its reason as its title). One finding to fix: the Done-when items keep a second 'Done when:' prefix (item 2 reads 'Done when: the member is told' in the request's list and in the check); strip it from every item, not just the first, and add a test.",
+    "role": "Project Manager"
+   },
+   "n": 22825,
+   "at": "2026-12-25T23:08:46Z"
   }
  ],
- "last_n": 22824
+ "last_n": 22825
 }
