@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T20:48:08.336Z",
+ "at": "2026-12-25T21:15:48.040Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2433,7 +2433,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10652,7 +10652,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 16:41 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18499,6 +18499,45 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2545,
+   "at_utc": "2026-12-25T21:15:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Daily report keeps flapping",
+   "what": "Alarm: Daily report keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 25, 21:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Daily report is late (due Dec 25, 9:03 PM UTC · last started Dec 25, 8:03 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6514. Opened by the sys",
+   "source": "The system: an alarm (joblate:daily_report)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2545 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -18927,8 +18966,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 70,
+   "count": 69,
    "last_day": [
+    {
+     "record": 43882,
+     "ticket": 2514,
+     "kind": "incident",
+     "words": "0182: ticket #2514 · task #2514 · 2026-12-25 20:55 UTC · No activity for 8 hours at Planning (Priority 2: its stall tim…"
+    },
     {
      "record": 43873,
      "ticket": 2272,
@@ -19042,12 +19087,6 @@
      "ticket": 2427,
      "kind": "incident",
      "words": "R6: PM task call (2427-261225045054) · task #2427 · 2026-12-25 16:55 UTC · claim held with no sign of work since Dec 25…"
-    },
-    {
-     "record": 43498,
-     "ticket": 2266,
-     "kind": "incident",
-     "words": "0182: ticket #2266 · task #2266 · 2026-12-25 14:49 UTC · A fetched batch answer (Dec 25, 14:43 UTC) not applied: no fil…"
     }
    ]
   },
@@ -19080,10 +19119,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15072,
+   "agent": 15075,
    "escalation": 144,
-   "substitution": 1710,
-   "person": 4142,
+   "substitution": 1715,
+   "person": 4144,
    "governance": 125
   },
   "agent_share": 0.89,
@@ -19194,17 +19233,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 394,
+    "agent": 397,
     "escalation": 0,
-    "substitution": 666,
-    "person": 231,
+    "substitution": 671,
+    "person": 233,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 251,
+    "agent": 252,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19270,8 +19309,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 304,
-    "person": 1477,
+    "substitution": 308,
+    "person": 1478,
     "governance": 22
    },
    {
@@ -19300,10 +19339,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10564,
+    "agent": 10566,
     "escalation": 121,
-    "substitution": 1119,
-    "person": 1485,
+    "substitution": 1120,
+    "person": 1486,
     "governance": 57
    },
    {
@@ -20487,7 +20526,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 123,
+    "agent": 124,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20525,8 +20564,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 251,
-    "person": 60,
+    "substitution": 255,
+    "person": 61,
     "governance": 0
    },
    {
@@ -20550,10 +20589,10 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 107,
+    "agent": 109,
     "escalation": 0,
-    "substitution": 380,
-    "person": 139,
+    "substitution": 381,
+    "person": 140,
     "governance": 0
    },
    {
@@ -20603,6 +20642,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T21:05:02Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T21:04:16Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:59:47Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-25T20:58:38Z",
+    "who": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2532,
+    "at_utc": "2026-12-25T20:50:06Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-25T20:33:57Z",
@@ -20742,52 +20816,17 @@
     "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2541,
-    "at_utc": "2026-12-25T20:07:40Z",
-    "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2540,
-    "at_utc": "2026-12-25T20:07:38Z",
-    "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2532,
-    "at_utc": "2026-12-25T20:06:56Z",
-    "who": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2541,
-    "at_utc": "2026-12-25T20:06:44Z",
-    "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2540,
-    "at_utc": "2026-12-25T20:06:42Z",
-    "who": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 335,
+  "planning": 336,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 113,
   "stuck": 47,
-  "done": 69
+  "done": 67
  }
 }
