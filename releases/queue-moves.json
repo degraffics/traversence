@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2445,
    "design": {
-    "kind": "mockup",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)",
-    "note": "r1, commit 0a8b82034e, by a UI/UX designer subagent. The real ticket page with sample data. Every word is in design/2445/README.md, with nine open points for the reviewers. The designer's shots.mjs: 93 checks pass, no sideways scroll at 390. The words on the 7-day close stand alone. Not built: the ruling, reminder and close lines are staged by the mockup."
-   },
-   "n": 21922,
-   "at": "2026-12-25T07:23:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-   "id": 2445,
-   "design": {
     "kind": "review",
     "role": "advocate-staff-views",
     "verdict": "changes",
@@ -4579,7 +4568,18 @@
    },
    "n": 22321,
    "at": "2026-12-25T13:38:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), on the Intuit sandbox results (record 43369, 13:31 UTC; #2415's probe). (1) Confirmed: 21614's per-item fallback is dropped. Partial capture works in the sandbox ($6 captured of a $10 hold, HTTP 200), and a second capture is refused (400 PMT-4000 captureNotAllowed, one capture per charge). So the design of record is 20854 and 21569: one authorization for the order's full amount, captured once, in full or for the rest after the buyer removes a failed item, else voided. The 0098 l.308 text (21580) stands without its fallback clause. 21601/21606/21609/21610/21613/21614's fallback paths are kept only as history. 21602 (late registration) and 21603 (unknown voids) still apply. Because a second capture is refused, the capture amount must be final when sent: the new total and its tax are confirmed on the page first, and the capture step is the order's last money step.",
+    "role": "cfo"
+   },
+   "n": 22322,
+   "at": "2026-12-25T13:38:09Z"
   }
  ],
- "last_n": 22321
+ "last_n": 22322
 }
