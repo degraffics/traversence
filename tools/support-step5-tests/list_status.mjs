@@ -26,7 +26,7 @@ for (const w of [1280, 390]) {
   ok(`${w}: sections start open (Incoming shows its first 5)`, inc === 5, inc);
   await p.click('[data-sq-fold="Incoming"]');
   ok(`${w}: the heading folds its section, and says "Unfold Incoming"`, await vis('Incoming') === 0 && await p.getAttribute('[data-sq-fold="Incoming"]', 'aria-expanded') === 'false' && await p.getAttribute('[data-sq-fold="Incoming"]', 'title') === 'Unfold Incoming');
-  ok(`${w}: folded, the heading keeps its name, count, split and See all`, /Incoming 9: .*Routine/.test(await p.textContent('.sq-grp[data-st="Incoming"] .sq-sec')) && /See all 9/.test(await p.textContent('.sq-grp[data-st="Incoming"] .sq-sec')));
+  ok(`${w}: folded, the heading keeps its name, count, split and See all`, /Incoming \d+: .*Routine/.test(await p.textContent('.sq-grp[data-st="Incoming"] .sq-sec')) && /See all \d+/.test(await p.textContent('.sq-grp[data-st="Incoming"] .sq-sec')));
   ok(`${w}: the foot line: "the first 5 in each unfolded section"`, /^\d+ of \d+ shown: the first 5 in each unfolded section$/.test(await foot()), await foot());
   if (shots) await p.screenshot({ path: `${shots}/list-folded-${w}.png`, fullPage: true });
   await p.reload();

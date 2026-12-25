@@ -700,6 +700,42 @@ SQL;
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * #2529 (move 22186 (1); the ADR gate's condition 5, move 22483): Jason's Review and Decide marks, for his view only. Stored apart from support_thread:
+     * login, ticket, the line that asked, the step and the time; never words. No thread line, ruling, packet, count, clock, derive or Verify reads them, and
+     * they approve nothing. Taken only from his own login (SupportRun::founderRefusal()). Safe twice (CREATE TABLE IF NOT EXISTS; live keeps no migrations).
+     */
+    public const BRIEF_STEPS = ['review', 'decide'];
+    private const BRIEF_MARKS_DDL = 'CREATE TABLE IF NOT EXISTS support_brief_marks (
+  login_id INT UNSIGNED NOT NULL,
+  ticket_id INT UNSIGNED NOT NULL,
+  question_line INT UNSIGNED NOT NULL,
+  step VARCHAR(10) NOT NULL,
+  at DATETIME NOT NULL,
+  PRIMARY KEY (login_id, ticket_id, question_line, step)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+    /** Mark a step done for the signed-in Founder. Throws with the reason it wasn't marked. */
+    public static function markBrief(PDO $pdo, int $id, int $line, string $step, int $login): void
+    {
+        require_once __DIR__ . '/SupportRun.php';
+        if (($no = SupportRun::founderRefusal($id)) !== '') throw new RuntimeException($no);
+        if (!in_array($step, self::BRIEF_STEPS, true)) throw new RuntimeException('That step isn\'t one of Review or Decide.');
+        $t = self::ticket($pdo, $id); if (!$t) throw new RuntimeException('No ticket #' . $id . '.');
+        if (!array_filter(SupportRun::founderAsks($pdo, $t), fn ($x) => (int) $x['line'] === $line)) throw new RuntimeException('That question isn\'t waiting for your answer on this ticket. Reload the page.');
+        $pdo->exec(self::BRIEF_MARKS_DDL);
+        $pdo->prepare('INSERT INTO support_brief_marks (login_id, ticket_id, question_line, step, at) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE at = at')->execute([$login, $id, $line, $step, self::now()]);
+    }
+
+    /** The steps this login has marked on this ticket: [question line => [step => at (UTC)]]. */
+    public static function briefMarks(PDO $pdo, int $id, int $login): array
+    {
+        $pdo->exec(self::BRIEF_MARKS_DDL);
+        $q = $pdo->prepare('SELECT question_line, step, at FROM support_brief_marks WHERE login_id = ? AND ticket_id = ? ORDER BY at'); $q->execute([$login, $id]); $o = [];
+        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) $o[(int) $r['question_line']][(string) $r['step']] = (string) $r['at'];
+        return $o;
+    }
+
     public static function addTask(PDO $pdo, int $id, string $task, string $action, string $agent, string $who, string $tz = ''): int
     {
         self::ensure($pdo);
