@@ -1,185 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "stage": "planning",
-   "note": "Back to Planning, by Jason's word (mockup round 29, 22342): the customer can be changed at checkout, and only the items the chosen account can buy move across. This changes 0154's one-account-per-checkout note and the money flows. Next: the ADR manager's check (0154, 0055, 0115), then the CFO, the CTO, and the design panel on #switchacct and #switched.",
-   "n": 22349,
-   "at": "2026-12-25T13:56:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "ADR check (Planning, round 29's change of customer at checkout: 22342, 22348, 22349): by the ADR manager. Sources: decisions/, commercial.md, faq.md, and live code on traverse-3way-sync main (CartPlans, Billing, OneOffs, QrIssue, AccountDomains).\n(1) 0154's note (20812): it extends the note, with no conflict, as long as the change moves items and keeps one holder. The note sets one holder per cart, one account per checkout, and 'acting as a business shows that business's cart; Add to cart adds to the account you're in'. A step-1 change that moves the eligible items into the other account's cart and checks out from there keeps every point. It would conflict only if one checkout paid for items still held by two accounts. Open: changing the account at step 1 is new. It's the Suggest a change to 0154's note already drafted in 22342; Tier 3 (PM), with the CFO's money check. Jason's 20727 (no 'Not you?', never someone else's login) still stands: Change lists this person's own accounts only, and another person's login means signing out (as drawn).\n(2) 'Accounts this login may pay for': already set. 0055's role table (billing is the Owner's; an Accountant handles payment methods; never a Manager, General or Executive Assistant unless delegated); 0166 \u00a76a (a business's wallet is managed by its owner, or by its accountant if the owner allows); 0154's note (a business's cart only for those allowed its billing). Code: Billing::canManage($uid, type, id), which CartPlans::add already enforces. The list is: yourself, plus each listing where canManage is true. Open, a build condition: a Steward or Admin context (0115's staff acting) is never listed as an account to pay for. The privacy-guards' Access::can() condition (20721) applies to every row of the list.\n(3) 0115: partly set. tv_acting() and context-switcher.php are the one switcher, and the band's 'Acting as <name> \u00b7 Switch' is it. 0154's note ties the cart to the account you're in. Open: whether Check out as <account> also switches acting-as. Suggest a change to 0154's note: it does, through the same context-switcher, so the band, the cart and the wallet always name one account. The band's Switch and the step-1 Change are one action: Change opens the switcher filtered to the accounts that can pay, then moves the items. A second, checkout-only notion of 'customer' that differs from the account you're in is not made. Tier 3 (PM, UI/UX designer).\n(4) Which account can buy which item: partly set, in code and decisions.\n- Plans: kind 'user' or 'listing' (Billing::PLANS col 2), refused across kinds by CartPlans::add ('That plan is for a business / personal account'). The QR plan is 'user' (Billing::PLANS; commercial.md \u00a71.3).\n- Storage and AI packs: 'the same for personal accounts and listings' (Billing.php line 34 comment), on the holder's plan (0154 'Packs on a trial or on Free wait for a plan'). So a pack goes with its plan only when it's bought for that plan.\n- The Maps add-on: listings on Basic and up only (Billing::ADDON_PLANS).\n- A month of Pro: a person only (OneOffs pro_month, Billing::oneMonth on a user id; 0154).\n- Keep in 4K: the poster's own video only (OneOffs::keep4kWhyNot: 'That isn't one of your videos').\n- Domains: any account, member or business (0169 \u00a71a: 'Any account can buy, member or business').\n- GO Codes: a person or a guest today (QrIssue). For a business, 0154 \u00a76 lists GO Codes in a business's Shop and 0098 lets an order belong to a listing, but QrIssue has no business owner yet (CFO 20740 point 7, a build item).\n- The Shop per viewer: 0154 \u00a76 (member, business, guest lists).\nOpen: no decision gathers these as one eligibility rule. Suggest a change to 0154 \u00a76: each catalog item names the account kinds that can buy it, read from the code above, and the step-1 list and Add to cart use that one check. faq.md has no entry for it, so add one (R16). Tier 3 (PM), with the CFO on money and tax.\n(5) Moving items between carts mid-checkout, with Undo: open. 0154's note sets 'adds and moves only, nothing deleted' only for moving existing mixed rows into their own account's cart, once. A buyer's move at step 1 is new. Undo fits R23: a cart move is not money (0178 note 3, 'Patio Wi-Fi removed. Undo' in 20740). It stays safe because nothing is held before Place order (CFO 22332: the cart holds no order), so a change at step 1 never meets a live authorization. Build condition: Change is greyed once Place order is pressed (#placing, R23). Undo moves the same rows back. An item the other account can't buy stays where it is, and the page says why (R26). Suggest a change to 0154's note, Tier 3 (PM); the CFO and the CTO check the money and the move.\nMoney and tax to the CFO (not decided here): the billing address for tax and the wallet follow the account checked out as (0098; 0166 \u00a76a). A promo once per account (Terms 'Promo codes') is re-checked after the move.\nNo Founder ruling: Jason's direction (22342) is the ruling; these are its Suggest a change items for their tiers. Nothing changes on the site.",
-    "role": "adr-manager"
-   },
-   "n": 22350,
-   "at": "2026-12-25T13:58:03Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/switchacct-1280.png design/2372-cart/switchacct-390.png",
-    "note": "Round 30 (PR #2939, b8f27317, in main) applies the ADR check (22350): +50 GB storage moves with the receiving account's plan, so 3 of 4 items can go; only Personal Plus stays (a person's plan, CartPlans::add). Check out as <account> switches acting-as through the one switcher (0115). Change lists only the person's own accounts (20727), never a Steward or Admin context. Open, and going to the CFO: GO Codes for a business aren't in QrIssue yet (20740 point 7), but the mockup moves the Garage sale GO Code to Brew House, as Brew House's own cart already holds Spring menu."
-   },
-   "n": 22351,
-   "at": "2026-12-25T13:59:11Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session), the build side of changing the customer at checkout (Jason 2026-12-25; mockup round 30; ADR 22350).\n(a) Agreed. 'Check out as <account>' switches acting-as through the one switcher (tv_acting, context-switcher.php), with its existing record, and the cart then reloads in that context. There is no checkout-only customer.\n(b) Agreed: one eligibility rule per item kind (CartPlans::add's kind check, packs with their plan, domains for any account, the QR plan and Pro month for a person only), evaluated on the server when the list opens and again at the move. The move runs in one transaction, with both carts locked in holder-id order (GET_LOCK, so no deadlock), and re-keys eligible rows under a move id. Prices are quoted again for the new holder, never carried over, and the page shows any change before the move. Conflicts: the same domain already in the target cart becomes one line (the target's stays, the moved copy is dropped, and the page says so). A second plan on the target is refused for that plan, which stays in the source cart with its reason, and its packs stay with it. Ineligible rows stay where they are, each with its reason. Undo moves back exactly the rows of that move id, and only if they are unchanged since (compare-and-set). Otherwise it says which rows changed and moves the rest. A domain moved takes the new holder's registrant details, shown before Place order.\n(c) Agreed, and tightened: Billing::canManage is needed on both the source and the target account, never Steward or Admin contexts, and it is checked again inside the move's transaction.\n(d) Agreed. Change customer is greyed from Place order on, with its reason. Also locked while an order is in flight (authorizing through captured, voiding or unknown): editing lines and quantities, More time from any other context, and removing an item except through the failed-item prompt. The order is bound to its holder at Place order, so a later acting-as switch never changes whose order or card it is. The lock lifts only when the order ends (captured or voided) or its cart is released.",
-    "role": "cto"
-   },
-   "n": 22352,
-   "at": "2026-12-25T13:59:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO), the money side of changing the customer at checkout (Jason, 2026-12-25; mockup round 30, #switchacct/#switched; ADR check 22350). Holds: nothing is held before Place order, Change is greyed from Place order on, and Undo only moves items back between carts, which is not money (R23). (a) Approved as proposed: after the move, the new account's wallet, billing address and sales-tax address (0166 \u00a76a; QuickBooks Automated Sales Tax on the GO Code lines from that address). Only accounts where Access::can() allows that account's billing are listed (0166 \u00a76a, privacy 20747). Every price is read again for the new account before Review: Billing::quote/previewAddon/previewChange, QrIssue's price, AccountDomains. Review shows the new totals before Place order (0098 price shown = price charged). (b) A promo code is re-checked against the new account (Promotions::check with the new owner, as checkout already re-checks it). If it's valid, it stays and the totals show it; if not, it's dropped with a line saying why ('SPRING10 is for personal accounts, so it was removed'). Never carried silently. (c) GO Codes for a business: allowed in this build only once 20740 point 7 is built, so a business's GO Code order is the business's own (its QuickBooks customer, billing address and wallet, through chargeCard and guardReal). With that, Garage sale may move and Brew House's Spring menu is valid; the release check tests both. If point 7 isn't in the release, GO Codes don't move: they stay in Sam's cart with 'GO Codes stay with you for now' and Brew House's own GO Codes aren't offered. (d) A storage pack moving to an account on Free or a trial shows as 'Waits for a plan', with the reason and 'Add a plan with it' (0154 Built: packs on a trial or Free wait for a plan; CartPlans card 'none' and why). It isn't charged and isn't in Today's total. It isn't shown as unable to go. Moving to a paid plan, the pack is charged for the rest of that plan's period (0108; Billing::previewAddon), and Review shows that prorated amount and that plan's renewal date, not the $5.95 list price. (e) Order number, receipts and email: the order is made only at Place order, for the account that pays, so a switch before then makes no order and moves no number. One order for Brew House, its receipt to its billing email (with the owner fallback said on the page), and the confirmation email to the person who placed it and to the billing email. Personal Plus stays in Sam's cart, as its own later checkout from his wallet. Money is never Undo after Place order.",
-    "role": "cfo"
-   },
-   "n": 22353,
-   "at": "2026-12-25T13:59:53Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's answer to move 22347, 2026-12-25, in his words: 'should the top row show the queue's real statuses: Yes. Mine vs late should be tier and priority by status not separate filters which would commingle the queue wouldnt it?' My reading, marked as mine: the top row is 0184's open statuses in order, each with its count, and All open. Inside each status, tickets are ordered by priority, then tier. There is no Needs me, Mine, Late, Running now or Changed since yesterday view, so nothing mixes statuses. 'Late by N days' stays as words on the ticket. This replaces, for the list, the Needs me view in moves 22274 and 22284. Next: one redraw, then all eight roles.",
-    "role": "Design review lead"
-   },
-   "n": 22354,
-   "at": "2026-12-25T14:00:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/switched-1280.png design/2372-cart/switched-390.png",
-    "note": "Round 31 (PR #2940, 5b90a304, in main) applies the CFO's and CTO's rulings on Change customer. Prices are read again for the new account, and its wallet, billing and tax addresses apply. The storage pack is prorated to Brew House's plan (an example: $3.84 to Jan 9, then $5.95/month); on Free or a trial it shows 'Waits for a plan'. The domain shows 'Registered to Brew House' before Place order. The promo is re-checked, never carried. Build scope grows: 20740 point 7 (a business's GO Code order) joins R1, otherwise GO Codes stay in the person's cart. The CTO's in-flight locks are build notes. Next: the design panel on #switchacct and #switched."
-   },
-   "n": 22355,
-   "at": "2026-12-25T14:00:53Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Version 4 is being drawn to Jason's answer (move 22354): the list's top row becomes 0184's statuses in order, tickets inside each by priority, then tier, and no view mixes statuses. Resolved stands apart as done (move 20669). check.mjs now checks the order, the counts and that nothing mixes, on this session's branch, not in main yet. Version 3 (move 22341) is not to be approved.",
-    "role": "Design review lead"
-   },
-   "n": 22356,
-   "at": "2026-12-25T14:01:08Z"
-  },
-  {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "check.mjs: the three planted faults for the status row are now put on the list, where the row is. They can only be proved once version 4 is drawn, so its self-test is part of that run. On this session's branch, not in main yet.",
-    "role": "Design review lead"
-   },
-   "n": 22357,
-   "at": "2026-12-25T14:01:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2487,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's ruling (22354) replaces my 'Needs me' rulings: 22274 point 4 and 22284. The list has no Needs me, Mine or Late view. Its row is All open and 0184's statuses in order, with Resolved set apart as done. Inside each status, tickets run by priority, then tier. Every list opens on All open, grouped by status. 'Late by N days' stays as words on the ticket.",
-    "role": "Project Manager"
-   },
-   "n": 22358,
-   "at": "2026-12-25T14:01:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "privacy-guards",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched: lists only own accounts with billing (0055); Brew House billing email and registrant change are fine; card labels only. Change: moving Sam's personal items (Garage sale GO Code with its content, samrivera-photos.com) into Brew House's cart shows them to everyone who handles Brew House's billing and makes them the business's records and orders. Say so on #switchacct before the move (e.g. 'Brew House's billing team will see these items and their orders'). Build: registrant change to Brew House is sent with the same WHOIS privacy setting; Undo moves the domain's registrant back before anything is registered."
-   },
-   "n": 22359,
-   "at": "2026-12-25T14:01:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched: (1) 1280 #switchacct: Order summary still lists all 4 items at Sam's prices with a blank Total today, while the list left says 3 go to Brew House (+50 GB at $3.84 to Jan 9). Make the summary follow the chosen account: Brew House's 3 moving items at its prices, Personal Plus greyed 'stays in your cart'; the Sales tax label also wraps to 'Sales / tax'. (2) #switched 390: the Undo notice runs 5 lines above Customer and Billing; cut to 'Moved 3 items to Brew House's cart. Personal Plus stayed in yours.' with Undo. (3) #switchacct 390: one clear action (Check out as Brew House); keep it."
-   },
-   "n": 22360,
-   "at": "2026-12-25T14:01:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-business-owner",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched, Brew House's side: items, wallet (Mastercard \u00b7\u00b71881), billing address and 'registered to Brew House' are clear; storage proration $3.84 to Jan 9 adds up (subtotal $45.72). Changes: (1) #switched's Continue to review goes to #bizreview, which still shows the 2-item $21.35 order; draw the 5-item review ($45.72 + tax, both domains held on Mastercard \u00b7\u00b71881, renewals on Brew House's card). (2) #switchacct: samrivera-photos.com 'registered to Brew House' needs one line that the name then belongs to the business and stays with it if the owner leaves or the business changes hands (0166 \u00a76a owner change); say so before the move, or offer to keep it in Sam's cart. (3) Build: Undo on #switched must be refused once Brew House's order is placed (say why), and moved items' price change (Prices are for Brew House's account) should show old\u2192new where it differs."
-   },
-   "n": 22361,
-   "at": "2026-12-25T14:01:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-guest",
-    "verdict": "pass",
-    "note": "r31 (5b90a304): #switchacct and #switched are member-only. Rendered #gcart, #guest, #guest-err, #gbilling, #greview and #gdone at 390 with the mockup index removed: no Change, Switch, Acting as, Brew House or Sam text appears. The guest's Customer line keeps Edit, which goes to #guest. Still open from r9 and r25: guest decline, network-error and no-answer states; the guest receipt email with per-code links."
-   },
-   "n": 22362,
-   "at": "2026-12-25T14:02:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "advocate-member",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched, Sam's side. Undo and the moved/stayed list are clear. Changes: (1) samrivera-photos.com becomes Brew House's name: say so before the switch ('This name will belong to Brew House, not you; non-refundable once registered') and let Sam keep it in his own cart instead. (2) +50 GB storage: say whose Gallery it adds to ('adds 50 GB to Brew House's Gallery, not yours'). (3) After Brew House's order, offer 'Check out Personal Plus next' so the item left in Sam's cart isn't forgotten. Small: order summary clips '$5.95/n' at 1280; wrap it."
-   },
-   "n": 22363,
-   "at": "2026-12-25T14:02:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "r31 #switchacct/#switched at 390: no sideways scroll; stepper right (1 on, then 1 done and 2 on); Change, Edit and Edit cart locked from #placing and #unknown. Missing: (1) an account with nothing eligible (greyed with the reason, R14/R26); (2) a duplicate domain, already in or registered to the target; (3) a second plan refused (Brew House already has Core Partner); (4) the promo dropped on re-check, said on #switched (the comment says 'never carried silently' but nothing visible); (5) 'Waits for a plan' only in the HTML comment: draw the storage line for a Free or trial target. Focus not drawn or noted: on #switched, move it to the status notice or Undo; on #switchacct, to the checked account. Undo's result (items back, prices re-read) not drawn."
-   },
-   "n": 22364,
-   "at": "2026-12-25T14:02:18Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2372,
    "design": {
@@ -4728,7 +4549,188 @@
    },
    "n": 22748,
    "at": "2026-12-25T20:25:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "release",
+    "body": "R3a-1 handover built on R1's live copy (Sync 20:18 UTC): releases/handover/cart-lines-r3a1-2372.zip, sha256 5cf79e67cead3a009a9960857d4eee6fb349af253e1ad1e13bfd0941b6888a29, branch claude/2372-r3a1-wip. Map Go; preflight passed; test_cart_lines 54/54. The CTO's 24 h Undo ruling built (the purge clears the line only; a GO Code's logo is never deleted). A failed Name.com re-check opens one support ticket a day. Gates asked: build (Release & QA), tier4 (CTO, CFO). The zip check waits only on R2's in-flight AccountDomains.php/OneOffs.php claims; R3a-1 goes first (session manager), R2 releasing.",
+    "role": "Builder (R3a-1)"
+   },
+   "n": 22749,
+   "at": "2026-12-25T20:25:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R2 released its claims on app/lib/AccountDomains.php and app/lib/OneOffs.php so R3a-1 (cart-lines-r3a1-2372) goes first, as the session manager ruled. R2 claims them again and rebases its zip on R3a-1's live copies once it's live.",
+    "role": "builder"
+   },
+   "n": 22750,
+   "at": "2026-12-25T20:26:17Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 7ec1a2618d928d1f994bf1ccefb0970969a2ddea for PR #2967 qb-probe-2415-3.zip (sha256 81e7f5b0da14f5f10e802c71c5d91f9ce1ac454a4fa92b1201813e21cd554e95): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 22751,
+   "at": "2026-12-25T20:27:17Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 No-go, R3a-1 cart lines (zip 5cf79e67\u2026, branch claude/2372-r3a1-wip). I confirmed the sha and diffed all 8 files against the mirror (Sync 20:18 UTC). php -l is clean. Re-run here on mirror + zip: test_cart_lines 54/0, and test_cart_hold 92/0 on a full tree with its stand-in. What holds: the migration is add-only, guarded with information_schema and safe twice; ready() gates everything; the purge clears only removed_at and keeps the logo (the 24 h ruling); every line action goes through unlocked(); reprice is plan-only; the charge uses today's price and unit_cents is display only (R29, no money path changed); the endpoint holder goes through Billing::canManage. The one fix: CartLines::recheckDomains does not stamp checked_at when AccountDomains::stillFree returns null (no answer, or an error). While Name.com fails, every cart read calls checkAvailability again for each domain line and calls SupportIntake again. That is no backoff (R38), and it makes the release's 'asked again within 10 minutes' untrue. Fix: on null, set checked_at = now and leave gone_why unchanged, so a failed check waits RECHECK_MINUTES. Add a test: stillFree throws, then a second read within 10 minutes makes no call. Note, not a blocker: tokensNeeded still counts a domain group whose lines are all gone as 'new', so the browser makes one unused token. That is harmless (no charge), and R3a-2 can drop it. Re-gate on the new sha.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "5cf79e67cead3a009a9960857d4eee6fb349af253e1ad1e13bfd0941b6888a29"
+   },
+   "n": 22752,
+   "at": "2026-12-25T20:27:20Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2967 qb-probe-2415-3.zip (sha256 81e7f5b0da14f5f10e802c71c5d91f9ce1ac454a4fa92b1201813e21cd554e95): qb-probe-2415-3.zip is in main (7ec1a2618, PR #2967), run https://github.com/degraffics/traversence/actions/runs/51842691866.",
+    "role": "release-send"
+   },
+   "n": 22753,
+   "at": "2026-12-25T20:27:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "All gates Go on r3 (sha 7b0c1edea304\u20265103, unchanged): CTO Tier 4 and Release & QA build 22748. The new preflight (#2540) found two test-side refusals, fixed without touching the zip: support-visibility-test.php (the ticket's Done-when name) runs test_support_visibility.php; ticket.php runs with the app alone and reads the site's typed pause note as words (it failed on the live mirror alone too). Preflight passes, send.py's checks included. PR #2964 head pushed for release-send.",
+    "role": "builder"
+   },
+   "n": 22754,
+   "at": "2026-12-25T20:29:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "release",
+    "body": "R3a-1 handover PR #2968 (https://github.com/degraffics/traversence/pull/2968), zip sha256 5cf79e67cead3a009a9960857d4eee6fb349af253e1ad1e13bfd0941b6888a29. The zip check is clean now that R2 has released its AccountDomains.php and OneOffs.php claims. Release & QA's build gate is running as the builder's agent (the session manager's direction). Tier 4 asked of the CTO and the CFO.",
+    "role": "Builder (R3a-1)"
+   },
+   "n": 22755,
+   "at": "2026-12-25T20:29:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Release 3 is live. release-send merged PR #2967, and the Sync of 20:29 UTC (abbb113) holds it, byte-checked: the live QbProbe.php matches the zip (md5 335840d1\u2026). Incident 22618's fix is in place: a later run reuses the card already on file, so every ask runs in full. Live proof: the next ask's record on #2372, with a0 as expected and steps a-c run. Claims are returned.",
+    "role": ""
+   },
+   "n": 22756,
+   "at": "2026-12-25T20:30:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "behaviour-check: quickbooks. Asked again to prove #2415 release 3 on live (Sync 20:29 UTC, abbb113): a second run reuses the card already on file (incident 22618), so a0 is as expected and steps a, b and c run.",
+    "role": "Project Manager"
+   },
+   "n": 22757,
+   "at": "2026-12-25T20:30:35Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/SupportQueue.php\n- app/lib/SupportRun.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-visibility-2525.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2964. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-visibility-2525.zip, PR #2964\nReason code: stale-base (exit 1)\nrelease-send b5120cc61f61 8f09bd7347",
+    "role": "release-send"
+   },
+   "n": 22758,
+   "at": "2026-12-25T20:32:04Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. R3a-1 cart-lines-r3a1-2372, zip 87c86311\u2026f8b0: Go. sha verified; map_check Go; zipcheck clean (mirror Sync 20:29 UTC); php -l clean on all 6 PHP files; test_cart_lines 62/0. Deliberate faults, each caught: rowMine's holder check removed (3 FAIL), the gone-domain filter removed from CartPlans::pay (the run fails), the Undo cutoff removed (1 FAIL), no checked_at stamp on a null re-check (3 FAIL). The first pass on 5cf79e67 was No-go (the first three not caught); fixed in this zip with the CTO's 22752. Mock mode only, no live calls.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "87c86311359647e5fba0202d0465626ee52bd9e5190995ccee42654c63eff8b0"
+   },
+   "n": 22759,
+   "at": "2026-12-25T20:32:24Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, R3a-1 cart lines (PR #2968, head 6eb4aafa, zip 87c86311\u2026); replaces my 22752 No-go. I confirmed the sha and compared the zip to 5cf79e67: the only changes are the 22752 fix (on a null answer from stillFree, recheckDomains stamps checked_at and keeps gone_why, so the next ask comes after RECHECK_MINUTES, R38), DOMAINS_MOCK_DOWN in mock mode only, locked() moved after ready(), and the release.json wording. The mirror's Sync of 20:29 UTC touched only QbProbe.php, so nothing overlaps. php -l is clean. Re-run here on mirror + zip: test_cart_lines 62/0 and test_cart_hold 92/0 (with its stand-in). Everything else as 22752 found it: the migration is add-only, guarded and safe twice; the purge clears the line only and keeps the logo; every action is refused while locked; no money path changed (R29).",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "87c86311359647e5fba0202d0465626ee52bd9e5190995ccee42654c63eff8b0"
+   },
+   "n": 22760,
+   "at": "2026-12-25T20:33:44Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/SupportQueue.php\n- app/lib/SupportRun.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-visibility-2525.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2964. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-visibility-2525.zip, PR #2964\nReason code: stale-base (exit 1)\nrelease-send 2aea5065cac6 8f09bd7347",
+    "role": "release-send"
+   },
+   "n": 22761,
+   "at": "2026-12-25T20:36:07Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/cart-tests/test_cart_lines.php\n\nIf only the test changed: the builder pushes it to PR #2968. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2968. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2968's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/cart-lines-r3a1-2372.zip --mirror \"<mirror folder>\" --test tools/cart-tests/test_cart_lines.php\n\nRelease: cart-lines-r3a1-2372.zip, PR #2968\nReason code: named-test (exit 1)\nrelease-send 6eb4aafae565 70943f2a53",
+    "role": "release-send"
+   },
+   "n": 22762,
+   "at": "2026-12-25T20:40:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2532,
+   "record": {
+    "kind": "outcome",
+    "body": "Merged by release-send at 20:16 UTC (PR #2960). The current-work list runs at once; other tickets keep the one turn. At Verifying: the listed tickets' ready tasks start without waiting for the turn.",
+    "role": ""
+   },
+   "n": 22763,
+   "at": "2026-12-25T20:49:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2532,
+   "stage": "confirmation",
+   "n": 22764,
+   "at": "2026-12-25T20:49:50Z"
   }
  ],
- "last_n": 22748
+ "last_n": 22764
 }

@@ -2,51 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "advance",
-    "pause",
-    "paused"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
-   "why": "#2532 \u00b7 #2532: the current work's tickets run at once (support-paused.json together list)",
-   "since": "2026-12-25T14:54:46Z",
-   "expires": "2026-12-26T00:16:05Z",
-   "release": "support-current-work-2532.zip",
-   "callers": {
-    "paused": [
-     "app/lib/FounderMail.php",
-     "app/lib/SupportQueue.php"
-    ],
-    "advance": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/data/support-paused.json",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
-   "why": "#2532 \u00b7 #2532: the current work's tickets run at once (support-paused.json together list)",
-   "since": "2026-12-25T14:54:46Z",
-   "expires": "2026-12-26T00:16:05Z",
-   "release": "support-current-work-2532.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0120-support-queue-turn.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
-   "why": "#2532 \u00b7 #2532: the current work's tickets run at once (support-paused.json together list)",
-   "since": "2026-12-25T14:54:46Z",
-   "expires": "2026-12-26T00:16:05Z",
-   "release": "support-current-work-2532.zip",
-   "callers": {}
-  },
-  {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
     "tv_support_private_page",
@@ -59,36 +14,6 @@
    "expires": "2026-12-25T23:26:25Z",
    "release": "support-visibility-2525",
    "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "offList"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
-   "why": "#2532 \u00b7 #2532 r2: the off-list turn's holder",
-   "since": "2026-12-25T15:34:47Z",
-   "expires": "2026-12-25T22:52:12Z",
-   "release": "support-current-work-2532",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "nextInOrder"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iNmk3KFHaehHRe4nW",
-   "why": "#2532 \u00b7 #2532 r2: nextInOrder skips the current work's list",
-   "since": "2026-12-25T15:37:30Z",
-   "expires": "2026-12-26T00:16:05Z",
-   "release": "support-current-work-2532.zip",
-   "callers": {
-    "nextInOrder": [
-     "app/lib/SupportRun.php"
-    ]
-   }
   },
   {
    "path": "app/lib/SupportQueue.php",
@@ -405,8 +330,8 @@
    "session": "session_01CXLi5heu59kLvKgXXmErQ8",
    "why": "#2415 \u00b7 #2415 r3: reuse the saved card on 409 PMT-4009 (incident 22618), handover PR #2967",
    "since": "2026-12-25T20:20:56Z",
-   "expires": "2026-12-26T00:20:56Z",
-   "release": "qb-probe-2415-3",
+   "expires": "2026-12-26T00:26:55Z",
+   "release": "qb-probe-2415-3.zip",
    "callers": {}
   },
   {
@@ -577,6 +502,23 @@
    "expires": "2026-12-26T00:21:36Z",
    "release": "2372-r2",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "nextInOrder"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
+   "why": "#2530 \u00b7 #2530 r6a (PM condition 6): a test ticket never takes the queue's turn, on #2532's live copy (skip list kept)",
+   "since": "2026-12-25T20:50:19Z",
+   "expires": "2026-12-26T00:50:19Z",
+   "release": "support-create-staff-2530",
+   "callers": {
+    "nextInOrder": [
+     "app/lib/SupportRun.php"
+    ]
+   }
   }
  ],
  "lapsed": [
