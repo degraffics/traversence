@@ -91,7 +91,9 @@
   "app/lib/SupportRun.php:nextVerify",
   "app/lib/SupportRun.php:unreadTasks",
   "app/lib/SupportQueue.php:derive",
-  "app/lib/SupportQueue.php:stopped"
+  "app/lib/SupportQueue.php:stopped",
+  "app/lib/SupportQueue.php:merge",
+  "app/lib/SupportQueue.php:onReleaseLive"
  ],
  "new": [
   {
@@ -137,28 +139,32 @@
      "app/lib/SupportQueue.php:299 listPage (a page of the list, private order)"
     ]
    }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:passTurn",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "passTurn",
+     "advance",
+     "start the next ticket",
+     "after("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php onReleaseLive (reads tickets again at a release only; its per-ticket steps derive, nextVerify, unreadTasks are reused)",
+     "app/lib/SupportRun.php sweep (starts ready tasks; reused)"
+    ]
+   }
   }
  ],
  "done_when": [
   {
-   "page": "/admin/dashboard/support/3",
-   "account": "executive",
-   "width": 1280,
-   "element": "the thread",
-   "expected": "It is this ticket's turn",
-   "stage": "Verify",
-   "tool": "live-read:support"
-  },
-  {
-   "page": "/admin/dashboard/support/3",
-   "account": "executive",
-   "width": 390,
-   "element": "the thread",
-   "expected": "It is this ticket's turn",
-   "stage": "Verify",
-   "tool": "live-read:support"
-  },
-  {
    "page": "/admin/dashboard/support/2",
    "account": "executive",
    "width": 1280,
@@ -173,6 +179,24 @@
    "width": 390,
    "element": "the thread",
    "expected": "Its turn is over",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Next: TRV-",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Next: TRV-",
    "stage": "Verify",
    "tool": "live-read:support"
   }
