@@ -5264,6 +5264,17 @@
    },
    "n": 22616,
    "at": "2026-12-25T16:19:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), on the void-after-partial-capture result (record 43648, 16:13 UTC; #2415 r2's 5v/5w): the void after a $6 partial capture was refused, 400 PMT-6000 (a generic 'temporary issue'), and the read-back still shows CAPTURED at $6. In the sandbox a void didn't cancel a capture, but the refusal isn't a stated rule and could be a passing error, so neither outcome is safe to build on. 22323 stands: code never voids a partly or fully captured charge, and the issuer releases the rest. This also bears on 22614's read-back rule: a void attempt must never be the way to learn a capture's state. Read the charge back (readHold); never probe with a void. For 0098's note: 'Sandbox 43648: a void after a partial capture was refused (PMT-6000) and the capture stood; not relied on, since code never voids a captured charge.' The a0 stop (409 PMT-4009 'Card already exists', left over from the first run) is a probe defect, kept on #2415. The saved-card paths passed in 43369.",
+    "role": "cfo"
+   },
+   "n": 22617,
+   "at": "2026-12-25T16:19:44Z"
   }
  ],
  "last_n": 22607
