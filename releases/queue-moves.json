@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CFO): Go on qb-probe-2415-2.zip (PR #2944, branch claude/2415-qb-probe-r2), sha256 d3b6465c\u202638541, which I hashed and unzipped. Against round 1 (0a741ff6), only app/lib/QbProbe.php and release.json change; the other site files aren't in this zip and are live from round 1. The money review: (1) 5v voids the first sandbox hold after its $6 partial capture through QuickBooksPay::void, and 5w reads it back through chargeById. Both go through guardSandbox() first (21638 (1)), use Intuit's sandbox and the probe's own Request-Ids, and write only the run entry: no order, ledger, wallet or book row (21638 (2)). (2) This measures my 22323's open point. The build rule stands whatever it shows: code never voids a partly captured charge. 5w's 'expected: still CAPTURED' is only a label; the result is recorded as measured either way, and if it shows CANCELLED that is the evidence for the rule. (3) Item 7's value now quotes 22335 correctly: fee on the captured amount only, no fee on an uncaptured remainder, and the never-captured void fee unconfirmed and measured from deposits (22324). 21641 holds: one run per asking record.",
-    "role": "cfo",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "d3b6465c16be3d11915332952ca074f0a0e12744d389656c855007a8d9938541"
-   },
-   "n": 22409,
-   "at": "2026-12-25T14:28:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
@@ -4727,7 +4713,18 @@
    "note": "r5a live: Sync 2026-12-25 22:44 UTC a3fcafc, zip 8dbb1cb4, PR #2971; 5 files byte-equal. 5b remains (22495).",
    "n": 22808,
    "at": "2026-12-25T22:45:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
+   "id": 2529,
+   "record": {
+    "kind": "end",
+    "body": "5a live at Sync 2026-12-25 22:44 UTC (a3fcafc), zip 8dbb1cb4\u2026b8866, PR #2971; five files byte-equal on the mirror. 7 told to rebuild; 6a needs a fresh session (PM told). handoffs/2529-build.md updated in main (PR #2972, 4f4ea71) with the CTO and Release & QA follow-ups and What the system learned.",
+    "role": "Builder"
+   },
+   "n": 22809,
+   "at": "2026-12-25T22:45:14Z"
   }
  ],
- "last_n": 22808
+ "last_n": 22809
 }
