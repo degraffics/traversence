@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "result",
-    "body": "Planning Go recorded by the PM (21351). Design gate: six named roles (21352-21357) review the mockup (21335, design/2393) as separate subagents. Build note a done in the working copy: SupportQueue::remind reads only the newest reply (reply_step 52/52).",
-    "role": "builder"
-   },
-   "n": 21358,
-   "at": "2026-12-24T21:46:06Z"
-  },
-  {
    "session": "cognitive-load (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4643,7 +4632,24 @@
    },
    "n": 21757,
    "at": "2026-12-25T04:06:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:queue",
+    "what": "The Planning gate can pass with no design decision: queue.py record <id> decision --gate planning accepts a Go while the ticket has no design approve, notpage or named roles, so the gap surfaces only at release-send ('design: no approve or notpage')",
+    "why": "On #2415 the PM's Planning Go (21651) left design undecided, and the handover waited at release-send (run 51721062258, ~04:05 UTC) until the PM recorded notpage (21752). A gate should refuse what a later step will refuse.",
+    "source": "",
+    "goal": "",
+    "level": "due",
+    "done_when": "A structured Planning Go is refused unless the ticket has a design decision (roles named or notpage), naming the command to record one; a test covers both cases",
+    "type": "issue",
+    "words": "On #2415 the PM's Planning Go (21651) left design undecided, and the handover waited at release-send (run 51721062258, ~04:05 UTC) until the PM recorded notpage (21752). A gate should refuse what a later step will refuse.",
+    "refs": []
+   },
+   "n": 21758,
+   "at": "2026-12-25T04:06:51Z"
   }
  ],
- "last_n": 21757
+ "last_n": 21758
 }
