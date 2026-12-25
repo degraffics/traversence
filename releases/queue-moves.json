@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:queue",
-    "what": "The Planning gate can pass with no design decision: queue.py record <id> decision --gate planning accepts a Go while the ticket has no design approve, notpage or named roles, so the gap surfaces only at release-send ('design: no approve or notpage')",
-    "why": "On #2415 the PM's Planning Go (21651) left design undecided, and the handover waited at release-send (run 51721062258, ~04:05 UTC) until the PM recorded notpage (21752). A gate should refuse what a later step will refuse.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "A structured Planning Go is refused unless the ticket has a design decision (roles named or notpage), naming the command to record one; a test covers both cases",
-    "type": "issue",
-    "words": "On #2415 the PM's Planning Go (21651) left design undecided, and the handover waited at release-send (run 51721062258, ~04:05 UTC) until the PM recorded notpage (21752). A gate should refuse what a later step will refuse.",
-    "refs": []
-   },
-   "n": 21758,
-   "at": "2026-12-25T04:06:51Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
    "id": 2427,
    "record": {
@@ -4620,7 +4603,18 @@
    },
    "n": 22157,
    "at": "2026-12-25T10:12:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "The two lines refused in moves 22155 and 22156 are changed in the build: the CEO's finished task no longer shows half a time in its row, and its fold draws times in the reader's zone; a message that can never be sent now says so and gives a way on. founder_remind.php 121 of 121, founder_wait.php 157 of 157. Both editors are looking again; the CTO's review is still running. The zip is made again after it, so sha256 e34bcf6d is replaced. Nothing is live.",
+    "role": ""
+   },
+   "n": 22158,
+   "at": "2026-12-25T10:12:15Z"
   }
  ],
- "last_n": 22157
+ "last_n": 22158
 }
