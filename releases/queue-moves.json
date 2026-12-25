@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
-    "kind": "result",
-    "body": "Live: support-reply-step-2393 sent and merged by release-send (PR #2886, run 51677814639) and in the mirror's Sync 2026-12-24 22:30 UTC (a90cecf). Its four files are byte-identical to the zip (sha256 74a68317); claude/reply-step-2393 is in main. Claims returned. Docs PR #2887 (https://github.com/degraffics/traversence/pull/2887): handoffs/2393-release-handoff.md with what the system learned, and releases/support-queue-playbooks.json byte-identical to live. Done-when 1-2 built and tested; item 3 (ticket 2 resolves) waits on #2387 live and its full Done-when re-saved, read on live then.",
-    "role": "builder"
-   },
-   "n": 21409,
-   "at": "2026-12-24T22:31:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
     "kind": "end",
     "body": "End: #2393's release support-reply-step-2393 is live (PR #2886, Sync 2026-12-24 22:30 UTC, byte-checked), its branch in main, claims returned. Docs PR #2887 (handoff with what the system learned; the playbook copy) is with the session manager. Done-when item 3 (ticket 2 resolves) waits on #2387 and the full Done-when re-saved; #2387's builder is told to rebuild on this Sync.",
     "role": "builder",
@@ -4626,7 +4615,21 @@
    },
    "n": 21808,
    "at": "2026-12-25T05:48:21Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go on the words only. Tier 4 (CTO, separate session) on support-queue-turn-2426.zip (PR #2907, claude/2426-handover), sha256 e9951c7a\u2026e7b1, hashed from the branch and diffed against the live mirror 065b93c. The code is sound, and I would pass it as is. advance: no lock is taken in the common case; the row is inserted outside the transaction, so there is no deadlock; it reads FOR UPDATE and rolls back on any failure; it never runs inside a caller's transaction or on staging. The turn passes only when every ticket with the turn is Resolved, Closed, merged or Pending (21699), and nextInOrder uses the list's own order. The file stays the switch: its digest restarts the turn, and an empty list is a full stop. onTask now takes a per-task GET_LOCK and re-reads call_id, so a task is never sent twice. Starts stay within the existing limits (R36), and the pause's words are kept true.\nMUST FIX (R8, words kept true; this record is what Tier 4 and the digest rest on): release.json's data_reason understates what changes on live, as its builder says. Rewrite it to say all of this: the turn passes by code each time a turn ends, not only at this Live; a ticket that gets the turn has its ready tasks started at once (sessions, Batch calls or paid build jobs, within the existing limits); that ticket is read again (derive), which can add its steps, change its status and send its Verify; at this Live, TRV-20261218-00005 (Critical, Tier IV, Escalated as of 05:35 UTC) is expected to get the turn, and an Escalated ticket keeps it until its escalation is answered; and the ways back (a release that edits support-paused.json; an empty list stops every support task). Then rebuild the zip, re-run the build gate on the new sha, and send it to me. Accepted as stated: tested on PHP 8.3, not 8.0 (php -l under 8.0 rules would help), and on MySQL 5.7.24 against live's 5.7.44.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "e9951c7a7f5407849f71c7aa34a612f1f1ad0ca0ac8f85d3a1f043dc60f7e7b1"
+   },
+   "n": 21809,
+   "at": "2026-12-25T05:48:59Z"
   }
  ],
- "last_n": 21808
+ "last_n": 21809
 }
