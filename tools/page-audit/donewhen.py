@@ -464,6 +464,12 @@ def first_error(text):
     return m.group(0).strip()[:160] if m else ''
 
 
+# Seconds a named test gets instead of run_tests' own limit, by its exact path. Only this list on main can give more: never a release.json, a zip, the
+# environment or the test itself. #2423 (CTO, 2026-12-25): this one runs the chain test three times, one after another, and took 82 to 183 s on GitHub's
+# runners (actions/runs/51749537997 and 51750312490). Another entry needs its own measured times and a Tier 4 review.
+LONGER = {'tools/batch-tests/chain_repeat_test.py': 300}
+
+
 def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False):
     """Each named test against the live mirror with the zip laid over it: [{test, what, ok, why}]."""
     if not tests:
@@ -494,8 +500,9 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                 out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'no such test in the repo'}); continue
             ext = os.path.splitext(f)[1]
             cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
+            limit = max(timeout, LONGER.get(t['test'], 0))
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=docs, env=test_env(testdb.fill(os.environ), os.path.join(root, 'app')))
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=limit, cwd=docs, env=test_env(testdb.fill(os.environ), os.path.join(root, 'app')))
                 text = (r.stdout + '\n' + r.stderr).strip()
                 tail = ' '.join(text.splitlines()[-3:])[-240:]
                 cant = cannot_run(text) if r.returncode else ''
@@ -505,7 +512,7 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                 out.append({'test': t['test'], 'what': t['what'], 'ok': r.returncode == 0, 'why': '' if r.returncode == 0 else 'exit %d: %s' % (
                     r.returncode, (err + ' … ' if err and err not in tail else '') + tail), 'output': text[-200000:]})   # #2263 B4: its PASS/FAIL lines, the evidence for the checks an item proves by it
             except subprocess.TimeoutExpired:
-                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % timeout})
+                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % limit})
         return out
     finally:
         shutil.rmtree(root, ignore_errors=True)
@@ -525,17 +532,32 @@ def ticket_done_when(ticket):
     return ''
 
 
-def failed_checks(out):
-    """Pure: the chain test's failed checks, by step and name ("[step] name"), without what each got."""
-    return [l[6:].split(' — ')[0].strip() for l in (out or '').splitlines() if l.startswith('FAIL  [')]
+def failed_checks(out, kinds=('FAIL  ',)):
+    """Pure: the chain test's failed checks, by step and name ("[step] name"), without what each got. kinds: other marks to list ('skip  ', '  ok  ')."""
+    return [l[6:].split(' — ')[0].strip() for l in (out or '').splitlines() if l[:6] in kinds and l[6:7] == '[']
+
+
+CHAIN_LAST = re.compile(r'e2e chain: \d+/\d+ steps pass, (\d+) checks? failed(?:, \d+ skipped)?')
+
+
+def chain_read(rc, out):
+    """Pure: one run of the chain test: {'rc', 'whole', 'failed', 'skipped', 'seen', 'end'}. Whole (#2405, #2423): it exits 0 or 1 and its last line is the
+    test's own, with as many failed checks as it printed. end: where a run that isn't whole ended."""
+    failed, seen = failed_checks(out), failed_checks(out, ('FAIL  ', 'skip  ', '  ok  '))
+    lines = (out or '').strip().splitlines()
+    m = CHAIN_LAST.fullmatch(lines[-1].strip()) if lines else None
+    whole = bool(m) and int(m.group(1)) == len(failed) and rc == (1 if failed else 0)
+    cant = rc == 3 and next((l for l in lines if l.startswith('cannot run: ')), '')
+    end = '' if whole else cant or 'stops %s (exit %s)' % ('after "%s"' % seen[-1] if seen else 'before its first check', rc)
+    return {'rc': rc, 'whole': whole, 'failed': failed, 'skipped': failed_checks(out, ('skip  ',)), 'seen': seen, 'end': end}
 
 
 def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
-    """The end-to-end chain test on the live mirror with the zip's app/lib/ files over it and, when it fails, on the live mirror alone: only a check
-    that fails with the zip and not without it is the zip's. send.py's pipeline_check and `tests --test` both read this one answer (#2397).
-    -> {'ran', 'ok': True, False or None (it couldn't run), 'why': '' or send.py's refusal, 'new': [check], 'out', 'say': [line], 'without': None or
-    the exit code without the zip, 'base': [check that fails without the zip]}."""
-    res = {'ran': False, 'ok': True, 'why': '', 'new': [], 'out': '', 'say': [], 'without': None, 'base': []}
+    """The end-to-end chain test on the live mirror with the zip's app/lib/ files over it, and on the live mirror alone: only a check that fails, is missing
+    or is skipped with the zip and not without it is the zip's. send.py's pipeline_check and `tests --test` both read this one answer (#2397, #2423).
+    -> {'ran', 'ok': True, False or None (it couldn't run), 'why': '' or send.py's refusal, 'new', 'missing', 'skipped': [check], 'out', 'say': [line],
+    'without': None or the exit code without the zip, 'base': [check that fails without the zip], 'end': where the zip's run stopped ('' when whole)}."""
+    res = {'ran': False, 'ok': True, 'why': '', 'new': [], 'missing': [], 'skipped': [], 'out': '', 'say': [], 'without': None, 'base': [], 'end': ''}
     with zipfile.ZipFile(zpath) as z:
         names = [n for n in z.namelist() if not n.endswith('/')]
         if not any(n in pipeline for n in names):
@@ -545,7 +567,7 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
             return dict(res, ok=None, why='it touches the pipeline and the mirror has no sync-app/lib to run the end-to-end chain test on (' + lib + ')')
 
         def run(over):
-            """The chain test on the live mirror's lib, with `over`'s files on top: (returncode, its failed checks, stdout)."""
+            """The chain test on the live mirror's lib, with `over`'s files on top: (chain_read's answer, its output)."""
             tmp = tempfile.mkdtemp(prefix='e2e-')
             try:
                 shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
@@ -559,31 +581,40 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
                     with open(os.path.join(tmp, n), 'wb') as f:
                         f.write(z.read(n))
                 p = subprocess.run(['php', e2e, os.path.join(tmp, 'app')], capture_output=True, text=True, env=test_env(env, os.path.join(tmp, 'app')))
-                return p.returncode, failed_checks(p.stdout), p.stdout or p.stderr
+                return chain_read(p.returncode, p.stdout), p.stdout or p.stderr
             finally:
                 shutil.rmtree(tmp, ignore_errors=True)
+        cannot = 'it touches the pipeline and the end-to-end chain test could not run: '
         try:
             env = testdb.fill(os.environ)   # #2383 item 2: tools/test-db.json when the environment names none
             why = no_database(env)   # this test drops and makes its database again
             if why:
-                return dict(res, ok=None, why='it touches the pipeline and the end-to-end chain test could not run: ' + why)
-            rc, fails, out = run([n for n in names if n.startswith('app/lib/')])
-            res.update(ran=True, out=out)
-            res['say'].append(out[-2500:])
-            if rc == 0:
-                return res
+                return dict(res, ok=None, why=cannot + why)
+            mine, out = run([n for n in names if n.startswith('app/lib/')])
             # #1136 r12 (#708's call 708-261212051504): a check that fails on the live copy alone too isn't this zip's: the chain test on
-            # main runs ahead of the site (a release's own e2e case is on main before its release is live), so only new failures refuse
-            brc, base, _ = run([])
-            new = [f for f in fails if f not in base]
-            res.update(without=brc, base=base)
-            if base and not new and fails:
-                res['say'].append('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(base), '; '.join(base)[:400]))
-                return res
-            return dict(res, ok=False, new=new, why='it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(e2e, docs) + '): '
-                        + (out.strip().splitlines() or ['?'])[-1] + ('; new with this zip: ' + '; '.join(new)[:400] if new and base else ''))
+            # main runs ahead of the site (a release's own e2e case is on main before its release is live), so only new failures refuse.
+            # #2423: live runs even when the zip's run passes: a check that vanished with the zip is seen only beside live's
+            live, _ = run([])
+            res.update(ran=True, out=out, without=live['rc'], base=live['failed'], end=mine['end'])
+            res['say'].append(out[-2500:])
+            if mine['skipped']:
+                res['say'].append('Skipped (a tool they need isn\'t on this machine): ' + '; '.join(mine['skipped'])[:400])
+            clean = mine['whole'] and not mine['failed'] and not mine['skipped']
+            if not live['whole'] and not clean:   # nothing shows the zip is the cause (0184 §3: "couldn't check", never "failed")
+                return dict(res, ok=None, why=cannot + 'on live without this zip it %s; with the zip it %s' % (live['end'], mine['end'] or 'reaches its last line'))
+            if mine['whole']:
+                res.update(new=[c for c in mine['failed'] if c not in live['failed']], missing=[c for c in dict.fromkeys(live['seen']) if c not in mine['seen']],
+                           skipped=[c for c in mine['skipped'] if c not in live['skipped']])
+            ended = '; '.join('%s with this zip: %s' % (k, '; '.join(res[k])[:400]) for k in ('new', 'missing', 'skipped') if res[k]) or (mine['end'] and 'with this zip it ' + mine['end'])
+            if ended:
+                return dict(res, ok=False, why='it touches the pipeline and the end-to-end chain test did not pass (php ' + os.path.relpath(e2e, docs) + '): ' + ended)
+            if not live['whole']:
+                res['say'].append('Compared in part: on live without this zip the chain test %s, so its checks after that point could not be compared.' % live['end'])
+            elif mine['failed']:
+                res['say'].append('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(mine['failed']), '; '.join(mine['failed'])[:400]))
+            return res
         except (OSError, ValueError) as e:   # no php, or a test database file that names another host
-            return dict(res, ok=None, why='it touches the pipeline and the end-to-end chain test could not run: ' + str(e)[:200])
+            return dict(res, ok=None, why=cannot + str(e)[:200])
 
 
 def no_database(env):
@@ -598,6 +629,7 @@ def no_database(env):
 RERUN_TEST = re.compile(r'tools/[\w-]+-tests/(?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:php|py|mjs|cjs)', re.A)
 SAME_AS_MAIN = ('donewhen.py', 'layover.py', 'testdb.py')
 NEW_CHECK = 'New failing check: '   # the record's own words
+GONE = {'missing': 'Missing with this zip: ', 'skipped': 'Skipped with this zip: '}   # #2423: refusal_reasons.py's HOW holds the same words
 COULD_NOT = 'could not run here'
 NOT_THE_CAUSE = re.compile(r'^(?:could not run in the release check|it touches the pipeline and the end-to-end chain test could not run): ')   # the check's words, not a session's
 
@@ -668,13 +700,17 @@ def rerun(a, docs=DOCS):
                 last.append('  ' + not_run(r['why']))
                 results.append(None)
             elif r['ok']:
-                last.append('  passes' if r['without'] is None else '  passes: every check that fails here fails on live without the zip too')
+                last.append('  passes' if not failed_checks(r['out']) else '  passes: every check that fails here fails on live without the zip too')
+                n = len(failed_checks(r['out'], ('skip  ',)))
+                if n:
+                    last.append("  %d check%s skipped, with the zip and on live: a needed tool isn't on this machine (named in the output above)" % (n, ' was' if n == 1 else 's were'))
                 results.append(True)
             else:
-                last += ['  ' + NEW_CHECK + n for n in r['new']] or ['  fails: the test stopped before it named a check, %s' % (
-                    'with the zip only' if r['without'] == 0 or r['base'] else 'and it stops without the zip too (exit %d)' % r['without'])]
-                if r['base'] and not r['new']:
-                    last.append('  Without the zip the test runs on, and %d of its checks fail on live: not this zip\'s' % len(r['base']))
+                last += ['  ' + NEW_CHECK + n for n in r['new']] + ['  ' + GONE[k] + n for k in GONE for n in r[k]]
+                if r['end']:
+                    last.append('  fails: the test stopped before its last line, with the zip only: it ' + r['end'])
+                    if r['base']:
+                        last.append('  Without the zip the test runs on, and %d of its checks fail on live: not this zip\'s' % len(r['base']))
                 results.append(False)
         if not chain or named_too(t):
             r = run_tests([{'test': t, 'what': ''}], a.mirror, a.zip, docs=docs, strict_lay=strict)[0]

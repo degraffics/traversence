@@ -347,8 +347,8 @@ def pipeline_check(zpath, mirror):
         if r['ok'] is None:
             refusal_reasons.add('chain-test/not-run', test=chain)
         else:
-            for f in r['new'] or [refusal_reasons.NONE_NAMED]:   # a check's name is public only once main's test file is seen to hold it (verify())
-                refusal_reasons.add('chain-test/fails', test=chain, check=f)
+            for how, f in [('', f) for f in r['new']] + [(k, f) for k in ('missing', 'skipped') for f in r[k]] or [('', refusal_reasons.NONE_NAMED)]:   # a check's name is public only once main's test file is seen to hold it (verify())
+                refusal_reasons.add('chain-test/fails', test=chain, check=f, **({'how': how} if how else {}))
     return r['why']
 
 

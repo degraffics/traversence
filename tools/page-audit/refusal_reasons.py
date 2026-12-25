@@ -20,6 +20,7 @@ import json, os, re, shlex, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from donewhen import LONGER  # noqa: E402
 import next_step  # noqa: E402
 from next_step import BUILDER, BY_CODE, TIME, WAITS, time_line  # noqa: E402
 
@@ -35,6 +36,7 @@ MIRROR_DIRS = {'app/': 'sync-app/', 'website/': 'sync-storage/', 'trvgo/': 'sync
 BELOW, UNCHECKED, MARKED = 'not shown (the command below shows it)', "not shown (it couldn't be checked)", 'not shown (the command below marks it)'
 _HIDDEN = '|'.join(map(re.escape, (BELOW, UNCHECKED, MARKED)))   # the log prints no command, so it says only "not shown"
 NONE_NAMED = 'none named (the test stopped first)'
+HOW = {'missing': 'Missing with this zip', 'skipped': 'Skipped with this zip'}   # #2423: a check live runs and the zip's run doesn't; it has no FAIL line to look for
 
 # ------------------------------------------------------------------ the codes: headline, facts, the command that shows the rest
 
@@ -99,7 +101,7 @@ CODES = {
 FIELDS = {'in-flight': ('path',), 'claimed': ('path', 'name'), 'unclaimed': ('path', 'name'), 'stale-mirror': ('sha',), 'stale-copy': ('path', 'count'),
           'drop/name': ('path', 'name'), 'drop/faq': ('path', 'count'), 'broken-caller': ('path', 'name'), 'new-failure': ('path', 'line', 'rule'),
           'faq-file': ('path', 'count'), 'runtime-paths': ('path', 'line'), 'failure-no-ticket': ('path', 'line'), 'named-test': ('test',),
-          'missing-tests': ('test',), 'chain-test/fails': ('test', 'check'), 'chain-test/not-run': ('test',), 'map/item': ('map', 'item'),
+          'missing-tests': ('test',), 'chain-test/fails': ('test', 'check', 'how'), 'chain-test/not-run': ('test',), 'map/item': ('map', 'item'),
           'map/no-file': ('map',), 'rules': ('map', 'item'), 'unclassified': ('tool', 'function')}
 FIELDS.update({c: ('path',) for c in ('migration', 'not-site-path', 'not-add-only', 'data-reason', 'wrong-database', 'out-of-scope', 'stale-base', 'removals')})
 FIELDS.update({c: () for c in CODES if c not in FIELDS and c.split('/')[0] not in ('in-flight', 'unclassified')})
@@ -116,8 +118,9 @@ COMMANDS = {
     'lists': ["To write them, a session with the mirror runs these on PR #{pr}'s branch, with main merged in:",
               'python3 tools/page-audit/layover.py {zip} --mirror "<mirror folder>" --out "<empty folder>"',
               'php tools/page-audit/service-defs.php --write "<that folder>/app"'],
-    'test': [_TEST_PRIVATE + ' and runs each test the way the release check does, its 120-second limit included:', _RERUN],
+    'test': [_TEST_PRIVATE + ' and runs each test the way the release check does, its {limit} included:', _RERUN],
     'chain': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each failing check that is new:', _RERUN],
+    'chain, gone': [_TEST_PRIVATE + ', runs the test the way the release check does, with and without the zip, and marks each check that newly fails, is missing or is skipped:', _RERUN],
     'chain, stopped': [_TEST_PRIVATE + ' and runs the test the way the release check does, with and without the zip:', _RERUN],
     'map': [_PRIVATE, 'python3 tools/page-audit/map_check.py {map} --mirror "<mirror folder>" --zip {zip}'],
     'rules': [_PRIVATE, 'python3 tools/page-audit/rules_check.py {map} --mirror "<mirror folder>" --zip {zip}'],
@@ -162,7 +165,7 @@ _TEXT = lambda rx: (lambda v: isinstance(v, str) and bool(re.fullmatch(rx, v, re
 SHAPE = {'path': lambda v: isinstance(v, str) and bool(_PATH.fullmatch(v)), 'line': _INT, 'count': _INT, 'more': _INT,
          'name': _TEXT(r"[A-Za-z_$][\w$]{0,79}|'[\w$ -]{1,79}'|\(top\)|\(the whole file\)"), 'rule': _TEXT(r'[A-Z][\w-]{0,29}'), 'sha': _TEXT(r'[0-9a-f]{7,40}'),
          'item': _TEXT(r'[\w ./:\[\]-]{1,160}'), 'check': lambda v: isinstance(v, str) and 0 < len(v) <= 400 and v.isprintable(),
-         'tool': lambda v: v in TOOLS, 'function': _TEXT(r'[A-Za-z_]\w{0,79}')}
+         'tool': lambda v: v in TOOLS, 'how': lambda v: isinstance(v, str) and v in HOW, 'function': _TEXT(r'[A-Za-z_]\w{0,79}')}
 SHAPE['test'] = SHAPE['map'] = SHAPE['path']
 
 
@@ -330,7 +333,7 @@ class Facts:
             return bool(m) and m.group(1) in words and m.group(2) in words
         if field == 'function':
             return bool(r.get('tool')) and bool(re.search(r'^def %s\(' % re.escape(v), _git(self.docs, 'show', 'origin/main:tools/page-audit/' + r['tool']) or '', re.M))
-        return field in ('count', 'tool')
+        return field in ('count', 'tool', 'how')
 
 
 def rule_titles(docs):
@@ -410,10 +413,16 @@ class _Record:
     def stopped(self, code):
         return code == 'chain-test/fails' and any(r.get('check') == NONE_NAMED for r in self.groups[code])
 
+    def form(self, code):
+        """'' or which of the chain test's other words fit: it stopped, or a check is missing or skipped with the zip (#2423)."""
+        return ', stopped' if self.stopped(code) else ', gone' if any(r.get('how') for r in self.groups[code]) else ''
+
     def next(self, code):
-        return BY_CODE[code + (', stopped' if self.stopped(code) else '')]
+        return BY_CODE[code + self.form(code)]
 
     def head(self, code):
+        if self.form(code) == ', gone' and all(r.get('how') for r in self.groups[code]):   # nothing failed, so it isn't called failing
+            return "the end-to-end chain test doesn't run every check with this zip"
         return CODES[code][0]
 
     def shown(self, code, r, hidden=None):
@@ -428,7 +437,8 @@ class _Record:
 
     def fact_lines(self, code, r, hidden=None):
         """An unknown value takes its place alone: no "UTC" after a time that isn't shown."""
-        return [re.sub(r'(not shown(?: \([^)]*\))?) UTC$', r'\1', _fill(x, self.shown(code, r, hidden))) for x in CODES[code][1]]
+        lines = [x.replace('New failing check', HOW[r['how']], 1) if r.get('how') else x for x in CODES[code][1]]   # #2423: nothing failed, so it isn't called failing
+        return [re.sub(r'(not shown(?: \([^)]*\))?) UTC$', r'\1', _fill(x, self.shown(code, r, hidden))) for x in lines]
 
     def one_line(self, code, r, hidden=None):
         """A place on one line: 'app/lib/X.php, held by <release> (<session>), since <time> UTC'."""
@@ -459,14 +469,14 @@ class _Record:
     def commands(self, codes):
         out, done = [], set()
         for code in codes:
-            kind = CODES[code][2] + (', stopped' if self.stopped(code) else '')
+            kind = CODES[code][2] + self.form(code)
             if not kind or kind in done:
                 continue
             done.add(kind)
             rs = self.groups[code][:4]
             tests = list(dict.fromkeys(shlex.quote(r['test']) if r.get('test') else '"<test file>"' for r in rs))
             paths = list(dict.fromkeys(self.mirror_path(r.get('path', '')) for r in rs))
-            v = dict(self.rel, tests=' --test '.join(tests), mirror_paths=' '.join('"%s"' % p for p in paths),
+            v = dict(self.rel, limit='time limit' if any(r.get('test') in LONGER for r in rs) else '120-second limit', tests=' --test '.join(tests), mirror_paths=' '.join('"%s"' % p for p in paths),
                      map=shlex.quote(rs[0]['map']) if rs[0].get('map') else '"<map file>"',
                      flags=''.join(' %s %s' % (f, shlex.quote(x)) for f, x in self.rel.get('flags') or []))
             out += [''] + [_fill(x, v) for x in COMMANDS[kind]]

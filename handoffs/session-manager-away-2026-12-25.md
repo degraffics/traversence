@@ -24,3 +24,15 @@ effective, and capable site with session support!"
   324, 325 and 326) and a Verify re-run by hand. Sessions did the machinery work, which hid what the site should have done.
 - Playbook principles 10 (a number comes from its tool's output) and 11 (an outside service's behaviour is checked in Planning).
 - Jason's rulings on #2372: 21597 (no transaction waits on a person) and 21611 (registration can't be processed if declined).
+
+## How to read a ticket record's full text (learned 2026-12-25)
+live-read.yml with read=rows, table=control_ticket_sessions and to_log=true. order_id=task_id=<Work ticket id> (e.g. task_id=2372; a bare number is read as a record id) lists that
+ticket's record ids, and order_id=<record id> prints one record in full. Match your own run by its id before reading
+or deleting its log (move 21864).
+
+## Waiting for Jason's return (not Tier V rulings, set-up)
+- The Intuit sandbox key: add QB_SANDBOX_CLIENT_ID and QB_SANDBOX_CLIENT_SECRET on the QuickBooks service card,
+  https://traversence.com/admin/config/register#svc-quickbooks (Add its key). Then a decision on #2372 opening
+  "behaviour-check: quickbooks for #2372" runs the probe (#2415). The probe refused for the missing key (record 42838).
+- Decision Briefs sent by the CEO: ticket 5's playbooks approval, and the Suggest to 0184 §2 (a brief to the Founder
+  never closes by time).
