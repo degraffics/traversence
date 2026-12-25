@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2385,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-recorded for the rebuilt zip support-live-rederive-2385.zip (PR #2882), sha256 43afd6b4\u2026418d, verified from claude/live-rederive-2385. I unzipped and compared it with d05aad81 (my Go, move 21313): only release.json differs. It adds a done_when list (tools/support-step5-tests/live_rederive.php for items 1 and 2, no_dead_ends.php for item 3) after release-send's PRE-STAGE refusal (21321). The five site files are byte-identical. The named tests run in the send job and again in the staging look; they add no risk. Go, as in 21313.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "43afd6b46d2ad30e32afaa55519bf6a217a788a771957782e09978784c90418d"
-   },
-   "n": 21323,
-   "at": "2026-12-24T20:36:50Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5jiNEZApTTG4JmCo5Y)",
    "id": 2385,
    "record": {
@@ -4685,7 +4671,19 @@
    },
    "n": 21722,
    "at": "2026-12-25T03:27:15Z"
+  },
+  {
+   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "r2: Pass (02946f0d4). Ran words.php with real TRV- numbers and live's pause reason and read each changed line in full: the next ticket's line after Resolved, Closed, merged, each Pending kind, two, three and none known; the held task for one, two, three, unreadable and no turn; '#12' as its TRV- number; Verify's two messages (as written in the README); FAQ 0120 sentence by sentence, and 0080's changed phrase. My r1 suggestions are taken ('Verify now doesn't wait for a turn', 'A, B and C'). No must-change. Suggestion, not blocking: FAQ 0080, 'a task says so with the reason, and says whose turn it is' repeats 'says': 'a task says so, with the reason and whose turn it is'."
+   },
+   "n": 21723,
+   "at": "2026-12-25T03:27:20Z"
   }
  ],
- "last_n": 21722
+ "last_n": 21723
 }
