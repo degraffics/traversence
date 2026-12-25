@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "result",
-    "body": "Build files committed on claude/donewhen-whole 7bdc16772 (release.json, site.diff on Sync 1bb47ae, done_when_whole.php/.mjs with the Undo-bytes and Refused-line checks); the earlier note's 38758a3 lacked them. PM's structured Planning Go recorded (21391). Next: #2393 (sha 74a68317) is in release-send and also changes SupportRun.php, so this zip is rebuilt on the live copy after #2393's Sync and the CTO, Release & QA and Tier 4 reviews re-check that new sha.",
-    "role": "builder"
-   },
-   "n": 21393,
-   "at": "2026-12-24T22:05:54Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
@@ -4632,7 +4621,24 @@
    },
    "n": 21792,
    "at": "2026-12-25T04:39:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support",
+    "what": "SupportRun::briefSent counts a Project Manager's answer to a Tier I question, given after the ticket was raised to Tier V, as the Decision Brief having gone to Jason, so Jason is never asked a real Tier V question",
+    "why": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
+    "source": "",
+    "goal": "",
+    "level": "urgent",
+    "done_when": "briefSent is true only for a Decision Brief sent at Tier V; a test raises a ticket to V, has a lower role answer, and shows the brief still owed; it's fixed together with 21764's authority check",
+    "type": "issue",
+    "words": "Found by the CTO role while reviewing #2427; not yet tested. Only Tier V reaches Jason (R20), and a real one must reach him. It's the same class as move 21764, an answer from below the ticket's current tier closing its question, so build them together.",
+    "refs": []
+   },
+   "n": 21793,
+   "at": "2026-12-25T04:39:34Z"
   }
  ],
- "last_n": 21792
+ "last_n": 21793
 }
