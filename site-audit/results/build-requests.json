@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:09:19.155Z",
+ "at": "2026-12-25T14:11:20.046Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10137,7 +10137,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -12453,14 +12453,54 @@
    "hold": "",
    "design_due": [
     {
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2372 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2372 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2372 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2372 review --role content-editor --verdict pass|changes"
+    },
+    {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Review the mockup (design/2372-cart/switchacct-1280.png design/2372-cart/switchacct-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2372 review --role adr-manager --verdict pass|changes"
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2372 review --role adr-manager --verdict pass|changes"
     },
     {
      "role": "advocate-guest",
      "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/2372-cart/switchacct-1280.png design/2372-cart/switchacct-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the page as a visitor signed out sees it; record it: queue.py design 2372 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "release-qa-lead",
+     "name": "Release & QA Engineering Lead",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for failure, empty and recovery states drawn, so the release can be checked against the mockup (R7, V12); record it: queue.py design 2372 review --role release-qa-lead --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the page as a member sees it; record it: queue.py design 2372 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-business-owner",
+     "name": "Business owner advocate",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for the page as a business owner sees it; record it: queue.py design 2372 review --role advocate-business-owner --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (design/2372-cart/switchfree-1280.png design/2372-cart/switchfree-390.png) for what the page could expose: private data, held names (0066); record it: queue.py design 2372 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -17772,7 +17812,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17811,7 +17851,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -18397,7 +18437,7 @@
   "totals": {
    "agent": 14991,
    "escalation": 144,
-   "substitution": 1459,
+   "substitution": 1461,
    "person": 4089,
    "governance": 125
   },
@@ -18511,7 +18551,7 @@
     "day": "2026-12-25",
     "agent": 313,
     "escalation": 0,
-    "substitution": 415,
+    "substitution": 417,
     "person": 178,
     "governance": 0
    }
@@ -18585,7 +18625,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 195,
+    "substitution": 196,
     "person": 1466,
     "governance": 22
    },
@@ -18617,7 +18657,7 @@
     "role": "Project Manager",
     "agent": 10518,
     "escalation": 121,
-    "substitution": 983,
+    "substitution": 984,
     "person": 1444,
     "governance": 57
    },
@@ -19840,7 +19880,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 142,
+    "substitution": 143,
     "person": 49,
     "governance": 0
    },
@@ -19867,7 +19907,7 @@
     "role": "Project Manager",
     "agent": 61,
     "escalation": 0,
-    "substitution": 244,
+    "substitution": 245,
     "person": 98,
     "governance": 0
    },
@@ -19909,6 +19949,90 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T14:10:36Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:09:45Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:09:08Z",
+    "who": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:09:08Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:09:08Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:08:30Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:08:30Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:08:29Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:08:29Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:08:29Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:review",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T14:07:50Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2481,
+    "at_utc": "2026-12-25T14:07:13Z",
+    "who": "Session (session_01CXLi5kf36ZhPB8TF6qocVd)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-25T14:09:08Z",
@@ -20068,20 +20192,6 @@
     "at_utc": "2026-12-25T14:01:33Z",
     "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
     "step": "design:mockup",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2487,
-    "at_utc": "2026-12-25T14:00:50Z",
-    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-25T14:00:09Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
     "role": "Project Manager"
    }
   ]
