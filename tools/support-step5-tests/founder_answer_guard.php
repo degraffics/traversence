@@ -113,6 +113,16 @@ try {
     $pdo->exec("UPDATE staff_accounts SET status = 'active' WHERE user_id = 900001"); $pdo->exec('RENAME TABLE staff_accounts TO staff_accounts_x');
     $ok('the accounts can\'t be read: refused, never allowed', $R::founderAccounts($pdo) === [] && !$R::onFounderLogin()); $pdo->exec('RENAME TABLE staff_accounts_x TO staff_accounts');
     $ok('his account again: the door is open', $R::onFounderLogin()); $as('staff');
+    // ---- the stated assumption: one such row is his (the Project Manager's condition, move 22298) ---------------------------------------
+    $many = fn () => $count("SELECT COUNT(*) FROM support_tickets WHERE intake_key LIKE '%founder-accounts-many%'");
+    $ok('one Founder-level row: no system ticket', $many() === 0);
+    $pdo->exec("INSERT INTO users (id, email, display_name) VALUES (900003, 'other@sample.test', 'Sample Other')"); $pdo->exec("INSERT INTO staff_accounts (user_id, staff_id, name, email, role, level, department, status) VALUES (900003, 'SF2', 'Sample Other', 'other@sample.test', 'owner', 'founder', '', 'active')");
+    $p = new ReflectionProperty($R, 'manyTold'); $p->setAccessible(true); $p->setValue(null, false);
+    $as('founder'); $acc = $R::founderAccounts($pdo); $R::founderAccounts($pdo);
+    $t = $pdo->query("SELECT * FROM support_tickets WHERE intake_key LIKE '%founder-accounts-many%'")->fetchAll(PDO::FETCH_ASSOC);
+    $ok('two Founder-level rows: code opens one system ticket that says so, and his own account still answers', count($t) === 1 && count($acc) === 2 && strpos((string) $t[0]['subject'] . ' ' . (string) $t[0]['request'], 'More than one staff login counts as Jason') !== false && $R::onFounderLogin(), [$t, $acc]);
+    $p->setValue(null, false); $R::founderAccounts($pdo); $ok('asked again while that ticket is open: still one', $many() === 1);
+    $pdo->exec("UPDATE staff_accounts SET status = 'ended' WHERE user_id = 900003"); $as('staff');
     tv_sign_in(null); $ok('nobody signed in: refused', !$R::onFounderLogin() && $R::founderRefusal() === $NO);
 
     // ---- words relayed by another login stay as live keeps them (condition C) -----------------------------------------------------------------

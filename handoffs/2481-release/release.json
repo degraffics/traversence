@@ -13,6 +13,10 @@
   {
    "what": "An answer marked as his from any other login is refused, with the reason on the ticket's thread and on the page; words relayed as someone else's are kept as before",
    "where": "SupportRun::applyActions ('ruling'), founderRuling"
+  },
+  {
+   "what": "More than one active, non-test Founder-level staff login opens one system ticket by code that says so (the stated assumption that such a row is his, the Project Manager's condition, move 22298)",
+   "where": "SupportRun::founderAccounts, manyFounders"
   }
  ],
  "tests": [
@@ -23,7 +27,7 @@
  ],
  "map": "handoffs/2481-map.json",
  "high_risk": "security: who may give the Founder's answer (Tier 4, the CTO)",
- "evidence": "Built on the live mirror main 7140737. founder_answer_guard.php 26/0 on MariaDB 10.11, PHP 8.3; on the live code it fails (the check is missing). founder_wait.php 157/0, founder_remind.php 135/0 (one new check: the test Founder can't withdraw a reminded task), b1_actions.php 35/0; their Founder now signs in on a sample account of his (tools/support-step5-tests/founder_login.php). The area's other PHP tests give the same pass and fail counts on the live code and with this release. Not run: PHP 8.0, MySQL 5.7, the browser tests, the live site.",
+ "evidence": "Built on the live mirror main 7140737. founder_answer_guard.php 29/0 on MariaDB 10.11, PHP 8.3; on the live code it fails (the check is missing). founder_wait.php 157/0, founder_remind.php 135/0 (one new check: the test Founder can't withdraw a reminded task), b1_actions.php 35/0; their Founder now signs in on a sample account of his (tools/support-step5-tests/founder_login.php). The area's other PHP tests give the same pass and fail counts on the live code and with this release. Not run: PHP 8.0, MySQL 5.7, the browser tests, the live site.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/founder_answer_guard.php",
