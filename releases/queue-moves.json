@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO) on the CTO's 21600 and my 21598 (one fallback for Jason's 21597): concur, with changes, and this text replaces both. (1) Order of steps: void first, then charge. The void is an authorization reversal, which frees the buyer's funds at once with most issuers. So the card never carries more than the buyer agreed to ($32.25 held, then $16.26 charged), never two pending amounts at once. Charge-then-void could show up to $48.51 pending and could be declined for want of available credit. Under the order's lock: stop or confirm the failed item isn't registered (20915); void with its Request-Id and read it back; charge the rest once on the wallet card (Request-Id rest-<oid>, guardReal first); books on capture. Both steps retry by their Request-Ids. (2) If that charge is declined: nothing is charged (the hold is void). The items stay in the cart with the reason and Try again, rather than a half-placed order with a pay link, because nothing was registered on this path (step 1 confirms it). The CTO's 'domain held until paid, loss at 7 days' belongs to the late-registration case only; see the next record.",
-    "role": "cfo"
-   },
-   "n": 21601,
-   "at": "2026-12-25T00:37:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO), decided for Jason's 21597 on the session manager's item (a), replacing 20915's 'Needs attention for the CFO': a domain that registers after a void or a cancel, so the buyer wasn't charged. All of it is run by code; no person. (1) Within Name.com's delete grace period (the registry's add-grace; the exact days per TLD come from Name.com's API and are recorded in 0169 at the sandbox run), the system deletes the registration and recovers its cost. (2) If the delete is refused, the buyer is emailed once: 'samrivera-photos.com went through after all. It's yours for $15.99 if you want it' with a pay link for exactly that amount. That's their choice and consent; it's never charged without it (0098; 0154 \u00a76). The name is locked (no renewal, no transfer) until paid. (3) Unpaid at 7 days, code closes the offer, the name is left to expire, and the cost is booked as a loss. Books for the loss: Name.com's charge goes in as a vendor bill on the order (QuickBooksPay::createBill, the Domain Purchase product's cost account; 0166 \u00a74). No sales line, no receipt and no tax. The order is marked 'written off: registrar cost' in its history and in Reports' net margin (0098 net realized margin). guardReal on any pay-link charge (R29).",
     "role": "cfo"
    },
@@ -4594,7 +4583,20 @@
    },
    "n": 22000,
    "at": "2026-12-25T08:02:40Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, handoffs/2456-plan.md r1 (91d52f7b8), against #2445 r8 and the sources (mirror ca0d3de): GO WITH CONDITIONS. No decision contradicted, no new policy, no new \"Suggest a change\", nothing for Jason. r2 places these before Design; the code ones get tests. Live not read, no test run.\n\nQUESTION 2: keep live's words on every other ticket. 0184 \u00a72 lets a Closed ticket reopen only if the same problem is reported again; my condition 5 (21935) covers only this wait, and r8 C5b and words.php:182 say the same. README \u00a74 is out of date. New words everywhere would be \"Suggest a change to 0184 \u00a72\", Tier V unless a Prior Ruling Check passes. L8 drops \"on every ticket\"; the new words show only when the last close was the clock's for this wait, in the menu, the thread and the Control log line (SupportQueue.php:1236).\n\n1. CASE (b) HAS NO TASK. L1's key, L2's hold and L4's briefState all read a task. As written (b) gets no reminder, can close without one, and staff can merge it away. Cover it: r8 C6 (quote the open question), 21898 no. 3, 21931 no. 1.\n2. REOPENED, STILL UNANSWERED. The days restart (C5b), but L1's key is the same question, so no new reminder goes and it closes unreminded. One reminder per wait on a question: again after Reopen, never again after an added task. Then \"the only reminder for this brief\" must stay true.\n3. SENT ISN'T DELIVERED. once() records a send when Notify counts it, though the email was held or failed. The close needs delivery (C6; 21898 no. 3). A second failure goes to the CEO (support-queue-actions.md:349) and is recorded on this ticket (0184 \u00a75); FounderMail::report writes to #2283's.\n4. L7 REFUSES GOOD RESULTS. Not every result is signed with its call id: support moves 317, 327 and 343 carry the Project Manager's session (R0). Refuse only one shown to be from an earlier call; test a session's result.\n5. NOT ASKED TWICE AT TIER V (21935 no. 1; r8 C5). In case (a), once the CEO withdraws the brief citing his words, the question stays open, agents can't close it, and the watchdog (SupportRun.php:652-657) asks again. I missed this in 21975. The CTO rules the way out; no line says he approved.\n6. LEFT OUT OF r8: Run and Withdraw refused on a Closed ticket (rerun and task_withdraw don't check); no person, Jason included, withdraws or finishes \"Answer the escalation\" at Tier V; the Undo line names work already done and, when refused, the way on; the box says which task is worked and is gone during the brief's own run.\n7. R1 IS INCOMPLETE. A brief withdrawn by Jason after Reopen also leaves no task added since, so it stops the same way (0184, no dead ends).\n8. WORDS AND FAQ. Use words.php round 3, not the README or drawn FAQ 0050, which says the ticket \"stays where it is\" after Undo (21968: the question waits again). Add FAQ 030/0930 (\"Three things are sent\") and 180/0040 (who answers a stopped task). The notice's new name needs Notify.php (:86), not in scope or map; today's reads \"Founder ruling (Tier 5)\", untrue at Tier IV.\n9. MAP. Add ask_pm with its search. 0184 \u00a73 wants new functions built before Design; the plan allows no code before release 1's handover. Say how both hold.\n10. OPEN RULINGS. Questions 1 (CTO) and 3 (PM) are recorded before Design (0184 \u00a73). On 1: C6 fits 0184 \u00a72, which times Pending; the CTO also says whether an added task may push the reminder back.\n11. A reminder the CEO sends by hand: say how code knows it went.\nPlaced: 21935 nos. 3, 5, 6; the closing 0184 line (it names the Reopen case).",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22001,
+   "at": "2026-12-25T08:02:43Z"
   }
  ],
- "last_n": 22000
+ "last_n": 22001
 }
