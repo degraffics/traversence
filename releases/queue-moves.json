@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager review, Planning: Changes. Already set: refuse, never cut (ticket 21221 done_when 1-2; R8 words kept true, playbook:300; R26 over a limit gets a way forward, playbook:641). Verify's 20 x 1,000 read: set by #2263 B1 live code (sync-app/lib/SupportRun.php:801), kept per R3. Greyed with the reason (playbook:427; FAQ 0060). Preview line plus Undo (FAQ 0050:2). Unread for an uncarried check (FAQ 0060; release-b3.md:14). Open, decided inside this ticket: the 8,000 limit (ticket item 1 lets it be raised; undo_data byte math holds), support_move.py and verifier_read cut notes. No ruling conflicts. MUST FIX 1: SupportQueue.php:1214 treats any verifyWhy as one under way and returns ''. A ticket in Verifying whose Work-ticket Done-when is over the read would then wait silently every tick. SupportRun.php:764 (release_live) also skips with no line. Add both to the map: write one thread line naming the limit, and give one Project Manager task or question (set_field with a cite), once a round (R26; FAQ 0110). MUST FIX 2: each Done-when item names its expected count (0184:168): item 1-4 PASS 24/0, item 6 9/0, item 8 the baseline counts. Item 7 expects 9 items only after the item 9 reset, so reorder it or mark it live. Item 5 waits on #2380: make it a separate release or mark it, so it does not hold this release. Suggest: a test in test_donewhen_whole.py that support_move.py's limits equal the SupportRun constants. R16: FAQ 0060 is planned; also update 0050 (Done-when edit, the limits). Suggest a change to decisions/0184 section 3/168: a Done-when is at most 20 items of at most 1,000 characters, 8,000 in all; over it is refused, never cut. R7 design gate is planned for G.",
-    "role": "ADR manager"
-   },
-   "n": 21232,
-   "at": "2026-12-24T19:28:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
@@ -4706,7 +4695,18 @@
    },
    "n": 21631,
    "at": "2026-12-25T01:55:24Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "result",
+    "body": "New head: bfb62a02bf7a1611c6a67fc58a46bb6deefb2935 on claude/refusal-reasons-2397 (no PR yet, nothing merged). Since the two Build Go records at f8dff6545 (CTO 21621, Release & QA 21627), two files changed and no tool or workflow code: the plan's map row on run_tests and test_env now has the ADR manager's text (21620), and refusal_reasons_test.py covers Release & QA's two test gaps (21627). I made each of the two breaks and the suite failed each time; 61 of 61 pass without them. Needed: the CTO and Release & QA confirm this head (asked), then Tier 4 from the CTO session. After the merge: note on #2402 that its git part (move 21484) is done here and its first part is still open.",
+    "role": "Builder"
+   },
+   "n": 21632,
+   "at": "2026-12-25T01:55:44Z"
   }
  ],
- "last_n": 21631
+ "last_n": 21632
 }
