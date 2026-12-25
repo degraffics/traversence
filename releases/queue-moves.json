@@ -3,14 +3,6 @@
   {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
-   "take": true,
-   "note": "Builder session: the support queue advances one ticket at a time by code; Planning starts",
-   "n": 21694,
-   "at": "2026-12-25T03:07:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
    "done_when": "/admin/dashboard/support/3 shows 'It is this ticket's turn'; /admin/dashboard/support/2 shows 'Its turn is over'; tools/support-step5-tests/queue_turn.php passes",
    "n": 21695,
    "at": "2026-12-25T03:11:40Z"
@@ -4901,7 +4893,21 @@
    },
    "n": 22122,
    "at": "2026-12-25T09:06:17Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build review: GO, three conditions, none needing a new zip.\n\nRAN, all by me\n- The zip and the handover copy have the same sha256. Against live ca0d3de only Mailer::sendCode's markup and one FAQ sentence differ, as planned.\n- Zip check clean. Map check Go. Rules check Go, with 17 rules that have no check yet.\n- The named test through the release's runner: 21 of 21. On live's file: 9 of 21, 12 fail.\n- Nine breaks of my own on a copy: eight fail the test. One, a wrong button link, passes (condition 2).\n- The mockup's drawing script on the zip: all 11 pictures are byte for byte the approved ones (e6384605b6).\n- Five sample emails with the subjects and links the callers use, live against zip: same subject, plain text, link and visible words. The callers' files are unchanged.\n- The package gate, Done when, ticket, handover and gate functions, called directly with no send: no refusal except the missing build and tier4 gates. Both files are claimed for this session until 12:50 and 13:02 UTC.\n\nNOT RUN\nsend.py itself, staging, a real send, any real mail program, the live FAQ page, the callers' own code from start to finish.\n\nCONDITIONS\n1. release.json says live's file fails 11 checks. It is 12 (the large-text check was added later). The error understates the fault and changes nothing on the site; this record corrects it. Don't repeat 11.\n2. The test doesn't check where the button goes. I checked it by hand and it is right in this zip. Add a check of the link's address to the test before the next change to sendCode.\n3. Tier 4's Go on this same sha256, with its Prior Ruling Check, comes before it is sent. The check in real mail programs stays open until 2027-01-08 (move 22097); until then nobody calls it confirmed there.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "2565280930a303c57a76db094d36f7992cd42b9d5250ab319fde2122dde7339e"
+   },
+   "n": 22123,
+   "at": "2026-12-25T09:07:45Z"
   }
  ],
- "last_n": 22117
+ "last_n": 22123
 }
