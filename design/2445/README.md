@@ -1,7 +1,120 @@
-# #2445: a ticket that waits for Jason (design gate mockup, round 2)
+# #2445: a ticket that waits for Jason (design gate mockup, round 3)
 
-Plan: `handoffs/2445-plan.md` r5, C5 to C8. The page is the real support ticket page from a copy of live (mirror 241eda1), without the admin's frame; `mockup.php` changes the copy only.
-**Nothing is built.** The data is a sample in ticket 5's shape; people, dates, rulings, the second brief and the Tier V ticket are made up. `words.php` holds every word as code. `{task}` is the brief's number, `{no}` a TRV- number, `{link}` the ticket's full address ending `#st-wait`.
+Plan: `handoffs/2445-plan.md` r7, with the split's rulings (queue moves 21970, 21975, 21976). The page is the real support ticket page from a copy of live (mirror 241eda1), without the admin's frame; `mockup.php` changes the copy only.
+**Nothing is built.** The data is a sample; people, dates and rulings are made up. `{task}` is a task's number, `{link}` the ticket's full address ending `#st-wait`.
+
+- **FIRST RELEASE (#2445): section F below is its whole list.** Shots `first-*.png`; FAQ files in `first/`; words in `words-first.php`, and the functions of `words.php` its header names.
+- **SECOND RELEASE (move 21971): sections 1 to 8.** Its shots and tables are still round 2's. `words.php` already holds round 3's words for it; the pages are not redrawn yet. Don't review or build it from here.
+
+# F. FIRST RELEASE
+
+No closing date, no reminder, no Ask the Project Manager, and nothing about who may Run or Withdraw. Where a line says "when this ticket's turn comes", it is "now" when *this ticket* has the turn (`SupportRun::paused($ticketId, $pdo)` is empty), whether or not the queue is paused.
+
+The sample is ticket 5 as it is now: Escalated at Tier IV, tasks #452 and #503 both asking Jason. The page quotes each question and never a task's title. A quoted question loses "Question to Jason…:" and "Decision (nothing changes on the site yet):" in front, nothing else.
+
+## F1. The box (`#st-wait`), only while Pending. It replaces live's one "Waiting on" line
+
+| Line | Staff | Jason, on his own login |
+|---|---|---|
+| 1, bold | This ticket waits for Jason's answer. Nothing is approved until he records it here. | This ticket waits for your answer. Nothing is approved until you record it here. |
+| 2, one each | Task #{task}, the CEO asks: "{question}" | the same |
+| 3 | Only Jason can answer, with Record ruling on his own login, on this page: {link}. The brief's task then runs with his words when this ticket's turn comes. | Answer on this page, with Record ruling. The brief's task then runs with your words when this ticket's turn comes. |
+| 4 | A reply to an email moves nothing. | A reply to an email moves nothing. This page: {link} |
+| 5 | Status is greyed while this ticket waits for Jason: nobody can mark it done. | Status is greyed while this ticket waits for you: nobody can mark it done. |
+| Button | none (Record ruling stays under the tasks, or in ⋯) | **Record ruling** |
+
+- **Two or more briefs**, line 3 ends: "He answers one brief at a time, and only that brief's task then runs with his words when this ticket's turn comes." (Jason: "You answer…your words…")
+- **Tier V, no brief task:** line 2 "The question: "{question}""; line 3 ends "His ruling closes the question." / "Your ruling closes the question."
+- **Status**, everywhere: Pending · Requester reply (Jason). The control is greyed; its title is line 5. No list offers this wait.
+- **Details** keeps live's small line: "Waiting on: Requester reply (Jason), his answer to the CEO's brief, task #{task}: "{the question's first sentence; brackets become (…)}"" (several: "his answers to the CEO's 2 briefs (tasks #452 and #503)"; Tier V: "his ruling on the question: "…"").
+- **Add a task**, while it waits, one new line: "The ticket works this task when this ticket's turn comes, then waits for Jason again."
+
+**Once the ticket is Escalated again** (he answered, a task was added), live's line would name the Tier IV executive and quote "The wait is over…" as its question. Instead: "Waiting on: task #{task}, which runs with Jason's words when this ticket's turn comes" (another task: without "with Jason's words"). Shot: `first-answered-top`.
+
+## F2. Record ruling
+
+- **Jason, one brief:** its question, "Your answer, in your own words", "Recorded on your own login, this is your answer.", **Record my answer**, Cancel, and a small link, "Record someone else's words". Who, when, where and why are not asked: the page sends them ("It answers the CEO's brief, task #{task}"; Tier V "It answers the question on this ticket").
+- **Two or more:** "Which brief are you answering?", one choice each with its question, nothing chosen. The note adds "The ticket then waits for your answer to the other." (three: "others"). None chosen, under the heading, with the cursor on the first choice: "Choose which brief you are answering."
+- **Outside Pending** there is no box, so the note says more: "Recorded on your own login, this is your answer. The brief's task then runs with your words when this ticket's turn comes." (several: "Only that brief's task runs with your words, when this ticket's turn comes."; Tier V: "It closes the question.")
+- **A brief he has answered, its task not started,** stays in the form: "You have answered this. A new answer replaces it, until the task starts."
+- **Tier V:** "The question, as {who} escalated it: "…""
+- **Someone else's words, on his login:** "Kept on the ticket as their words. It isn't your answer, and the ticket still needs your own ruling.", live's fields, **Record their words**, "This is my own answer".
+- **Anyone else:** "Only Jason's own ruling, on his own login, answers this ticket. If he told you his answer, ask him to record it himself: {link}. What you record here is kept with your name on it: it isn't his approval, and the ticket still needs his own ruling."
+
+## F3. Undo on a ruling from his own login: greyed for everyone, the reason beside it
+
+| Who | Words |
+|---|---|
+| Staff | Jason's own ruling can't be undone yet. To change his answer, he records a new ruling on the same brief before its task starts. |
+| Jason | Your own ruling can't be undone yet. To change your answer, record a new ruling on the same brief before its task starts. |
+| Its task has started (not in a shot) | …own ruling can't be undone yet, and its task has already started with his / your words. |
+| Tier V | …can't be undone yet. To change his / your answer, he records / record a new ruling on this ticket. |
+
+Every other Undo, a relayed ruling's too, is live's.
+
+## F4. Thread lines
+
+| Event | Words |
+|---|---|
+| Goes Pending | Status Escalated → Pending: Waiting on a named action: nothing else on this ticket is unfinished, and nothing is approved without Jason's own answer (Requester reply (Jason): his answer to the CEO's brief, task #{task}: "…") |
+| …several briefs | …without Jason's own answer. Task #452 asks: "…". Task #503 asks: "…" (Requester reply (Jason): his answers to the CEO's 2 briefs (tasks #452 and #503)) |
+| Turn (live's code) | Its turn is over (Pending: Requester reply (Jason), his answer to…). Next: {no}. Once it resumes, it takes its place in the queue's order again. |
+| His ruling | …ruling: by Jason (the Founder), {time}, on his own login: "{exactly as typed}" (why: …) |
+| …again | Jason answered the CEO's brief (task #{task}) again on his own login. This answer replaces the one before it, and the task runs with it when this ticket's turn comes. |
+| Passed on, by anyone but the CEO | …{time}, passed on by {who}: "…" (why: …). Kept on the ticket: it isn't Jason's approval, and the ticket still waits for his own ruling. If this is Jason's answer, ask him to record it himself: {link} |
+| Passed on by the CEO | …passed on by the CEO: "…" (why: …). Kept on the ticket: it isn't Jason's approval on this ticket. |
+| Someone else's words, by him | …recorded by Jason: "…" (why: …). Jason recorded it as someone else's words: it isn't his answer, and the ticket still waits for his own ruling. |
+| Passed on after he has answered | …Kept on the ticket: it isn't Jason's approval. |
+
+The move back starts "The wait is over", never live's "The action is done":
+
+| Ending | Words |
+|---|---|
+| Answered | The wait is over: Jason answered the CEO's brief (task #{task}) on his own login. Its task runs with his words when this ticket's turn comes. |
+| One of two | The wait is over for now: … The ticket then waits for his answer to task #{other}. |
+| Tier V | The wait is over: Jason answered the question on his own login, and it is closed. The ticket takes its place in the queue's order again. |
+| Run | The wait is over: {who} pressed Run on the CEO's brief (task #{task}). It runs when this ticket's turn comes. Since the CEO last asked, Jason has recorded no ruling on it on his own login. |
+| Withdrawn | The wait is over: {who} withdrew the CEO's brief (task #{task}). Since the CEO last asked, Jason has recorded no ruling on it on his own login, and nothing was approved in his name. The ticket takes its place in the queue's order again. (By the CEO: "The CEO withdrew the brief to Jason (task #{task}).") |
+| Task added | The wait is over for now: {who} added a task (#{n}). It runs when this ticket's turn comes. The ticket then waits for Jason again. |
+
+Our own addresses in a thread line are links (live prints them as text).
+
+## F5. What the server answers when it refuses (`FW1_REFUSED`)
+
+| Asked for | Words |
+|---|---|
+| The action is done | "The action is done" can't be used while this ticket waits for Jason: only his ruling, on his own login, answers it. |
+| The higher tier acted, at Tier V with his question open | "The higher tier acted" can't be used while a Tier V question is open: only Jason's ruling, on his own login, closes it. (On an Escalated Tier V ticket, also the title of that choice, greyed in the Status list. Not in a shot.) |
+| Two briefs, none chosen | Choose which brief you are answering. |
+| A brief that isn't open on this ticket | That brief isn't waiting for an answer on this ticket. Reload the page and choose again. |
+| A new answer after the task has started | This task has already started with your earlier answer, so this one was not recorded. Your words are still in the box: add a task to change what was done. |
+| Undo of his ruling | F3's words |
+
+## F6. FAQ (`first/`; all else in the files is live's text)
+
+- **0080:** Jason is named "only for a Tier V question, or while a brief from the CEO waits for his answer; both reach him as a Decision Brief"; "Jason's answer" in Pending's list; two new paragraphs:
+  > When the only thing a ticket still waits for is Jason's answer, its status is "Pending · Requester reply (Jason)", and a box at the top of the ticket quotes each question he is asked; the ticket's tier doesn't change. Only his own ruling, recorded on the ticket on his own login, answers it: a reply to an email moves nothing. With two briefs he answers one at a time, and the ticket then waits for the other. An answer passed on by someone else, or by one of our sessions, doesn't count: it is kept on the ticket with their name, and the ticket keeps waiting. If the ticket gets another task meanwhile, it works that task, then waits for him again.
+  >
+  > A reminder to Jason and a closing date for this wait are coming. Until then the ticket sends him no reminder and doesn't close by itself.
+- **0120:** after "An Escalated ticket keeps its turn while it waits for an answer.": "The one exception, Escalated or not: when all a ticket waits for is Jason's answer to a Decision Brief, it goes Pending, and its turn ends."
+- **0050:** after "Undo asks why, puts the old value back and writes its own line.": "Jason's (the Founder's) own ruling, recorded on his own login, can't be undone yet: to change his answer he records a new ruling, on the same brief, before its task starts."
+
+## F7. Layout, shots, and what is open
+
+- The phone's status chip wraps. The Status control is wider and leaves off "(now)" in this state only, so Priority stays beside it. "Change status" on the phone is outlined. On the phone, while Jason's form is open, the box hides its copy of the questions and its button. Run on the phone is as live has it (move 21972).
+- Shots, each at 1280 and 390: `first-two`, `first-two-jason`, `first-one`, `first-one-jason`, `first-tasks`, `first-thread`; `first-form-two`, `first-form-none`, `first-form-one`, `first-form-again`, `first-form-other`, `first-form-staff`; `first-answered-top`, `first-answered`, `first-answered-jason-top`, `first-answered-jason`, `first-again`, `first-relayed`; `first-tier5`, `first-tier5-jason`, `first-tier5-form`, `first-tier5-answered`; `first-faq-0080`, `first-faq-0120`, `first-faq-0050`.
+- Made by `bash run.sh <traverse-3way-sync> <scratch dir> first`: 174 checks pass.
+
+Open, for the reviewers and the builder:
+
+1. **His two questions on ticket 5 are the same question.** The form makes him choose between them, and answering one leaves the other waiting. Withdrawing #452 before the release (move 21976) avoids it.
+2. **After he answers, live's Withdraw on the brief's queued task stays open to staff.** That is as decided for this release; no words here promise otherwise.
+3. **Which status the ticket returns to.** Drawn as Escalated. Live's `=resume` sends an Escalated `resume_status` to Resolving; if that stays, F1's Escalated line isn't needed.
+4. **The CEO's words "Yes closes the ticket"** are quoted as written; the line under them says what an answer does.
+5. **A long question can be cut:** live keeps 300 characters of it.
+6. **Live's FAQ page shows none of `180-work-queue`'s entries** (no `topic.md`); the mockup's copy was given one to draw them.
+
+# SECOND RELEASE (move 21971): round 2's text and shots, not redrawn yet
 
 **7-day words stand alone.** Each is its own sentence, paragraph or form note, from a `close7_…` function, marked **[7]**. Taking them out touches no other line.
 
