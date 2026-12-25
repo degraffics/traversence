@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r32 switch states pass ($44.95 + $0.82 = $45.77; $3.07 checks). Build notes, #switchfree: 1) '2 of your 4 items can move here' doesn't say which 2: list them. 2) 'so it stays one line there' -> 'so it isn't added twice'. 3) 'waits for a plan: Pine Ridge is on Free, so it isn't charged.' -> 'waits until Pine Ridge has a plan; it isn't charged until then.' 4) WELCOME10 line: add 'It stays with your own cart.'"
-   },
-   "n": 22378,
-   "at": "2026-12-25T14:08:41Z"
-  },
-  {
    "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
    "id": 2372,
    "design": {
@@ -4719,7 +4707,18 @@
    },
    "n": 22777,
    "at": "2026-12-25T21:38:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
+   "id": 2529,
+   "record": {
+    "kind": "result",
+    "body": "r5a rebuilt on Sync 2026-12-25 21:18 UTC (2f86cb9), after #2523, #2525 1a and #2372 R1 went live. It adds the agent-source withdraw check (applyActions task_withdraw, by the agent on the task that carries the result, via applyResult). founder_answer_flow.php 47/0 in America/Phoenix and UTC; the founder tests are the same as live. Zip sha256 8dbb1cb4\u2026b8866 on branch claude/2529-handover (no PR yet). Map check: Go. Zip check: BLOCK, support-create-staff-2530 and support-reply-drafts-2531 (not live) carry the same files. Preflight refuses: the ticket's Done-when 'support-founder-answer-test passes' names no file. Needed from the PM: set Done-when to 'tools/support-step5-tests/founder_answer_flow.php passes', and the order of 5a, 2530 and 2531 (design order: 5, then 6 and 7).",
+    "role": ""
+   },
+   "n": 22778,
+   "at": "2026-12-25T21:39:20Z"
   }
  ],
- "last_n": 22777
+ "last_n": 22778
 }
