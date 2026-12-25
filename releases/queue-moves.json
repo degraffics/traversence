@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Simplicity Guardian (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "r4: changes, one point, state 17 only. A new failing check that is \"not shown\" can't be found: the command prints it among checks that already fail on live, which the record says don't stop the release, and nothing tells the two apart. The builder is told to correct it and can't tell which it is.\n\nMust change (chain-test/fails, when a check is \"not shown\" or the list ends \"and N more like these\"; alone and among several reasons):\n1. Replace \"The test can also print checks that fail on live without this zip. They don't stop this release: only the new failing checks listed here do.\" with:\n\"The test can also print checks that fail on live without this zip. They don't stop this release. To find a new one not shown here, run the test without the zip too (last two commands): a check that fails only with the zip is new.\"\n2. Add after the last test command:\ncp -r \"<mirror folder>/sync-app\" \"<second empty folder>/app\"\nphp tools/batch-tests/e2e_chain_test.php \"<second empty folder>/app\"\nWhen every new check is shown by name, keep r4's words and add no commands. Other words or commands that let the builder tell new from old are fine.\n\nEverything else changed in r4 passes for this role. 02, 03, 04, 10, 11, 13, 16 and 20 give the reason, the owner and the step in the first lines; 16's four lines and the blank line above waiting time lines read more easily; 10 has no Tier 4 time line for a step it doesn't show, and names the Project Manager's step in reason 2.\n\nSuggestions (not conditions):\n- 03: the time line puts two starting points and a source before the figures. \"Time allowed, counted from that Sync or from the record that it was withdrawn: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine). The byte-check record on that release's ticket names the Sync.\"\n- 04: \"If one has changed\", \"If a file is rebuilt\" and \"If the zip changed\" are one case under three Ifs. Say \"If one has changed:\" once, then \"Before pushing, ...\" and \"Then the builder pushes the new zip ...\".\n\nLooked at: the r4 changes in words.md; 02, 03, 04, 10, 11, 13, 16, 17, 20 at 390 and 1280; 01, 05, 06, 12, 15, 18, 19 at 390 only; pipeline_check in send.py and layover.py, read for point 1. Not checked: no command was run, including the two proposed here; mockup.html was not opened in a browser."
-   },
-   "n": 21527,
-   "at": "2026-12-24T23:24:46Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4644,7 +4632,19 @@
    },
    "n": 21926,
    "at": "2026-12-25T07:25:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r1: 6 must-changes, all statements untrue in a state the plan allows. (1) Two briefs: his one ruling reaches every open brief (plan C5), yet the form, box, thread, email and Why name one, so a yes meant for one brief reads as his answer to both: name them all and ask him to say which answer is for which. (2) Tier V: box, form, Why, close note, close line and reminder line say the CEO's brief's task runs again; at Tier V his ruling closes the question and no task runs again (C5), and with no brief task there is none to run or withdraw. (3) 'Ran' and 'finished' the brief: Run only queues it while another ticket has the turn, and 'finished' reads as approved with no 'nothing was approved'. 'Has recorded no ruling' and 'no answer came' are untrue when he ruled earlier or staff passed his words on: say 'since the CEO last asked' and 'on his own login'. (4) Closed, then he records his ruling: the box still says no answer came and that he can still answer; needs its own words. (5) His answer's line picks its ending from the pause alone; a paused ticket that still has the turn runs now: pick it from paused(this ticket). (6) 'Kept on the ticket only' (relayed): the words also go in the next run's packet, marked (C5); drop 'only'. Replacement words are in the review report. (a) yes, greyed with the reason; the shot still shows Withdraw live for staff. (b) yes. (c) yes, starting at Mine. FAQ, email and other wording: suggestions."
+   },
+   "n": 21927,
+   "at": "2026-12-25T07:25:23Z"
   }
  ],
- "last_n": 21926
+ "last_n": 21927
 }
