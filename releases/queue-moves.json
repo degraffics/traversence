@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "question",
-    "body": "Back to Planning (Jason, 2026-12-25: 'that should send this back to planning shouldn't it?'). Yes: round 29's change of customer at checkout (22342) is a new setting outside the approved plan (R3a). It changes 0154's note ('one account per checkout', 20812) and the money flows: moving items between holders mid-checkout, which wallet and tax address apply, an authorization already held when the account changes, and who may move items (0055). Project Manager: please return #2372 to Planning. It needs: the ADR manager's check of 0154, 0055 and 0115, and whether item eligibility by account (Billing::PLANS 'user' vs 'listing') is already set; the CFO on money and tax; the CTO on the move and Undo; then the design panel on #switchacct and #switched. Build stays held for Jason's go either way.",
-    "role": ""
-   },
-   "n": 22348,
-   "at": "2026-12-25T13:56:27Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2372,
    "stage": "planning",
@@ -4725,7 +4714,21 @@
    },
    "n": 22747,
    "at": "2026-12-25T20:25:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. r3 sha verified. Diff vs r2 (72a4955): only SupportQueue::roundAlarm (outWords applied to $what before the try; ControlAlarms::raise live, mb_substr($what)) and release.json (+map handoffs/2525-map.json). map_check Go; rules_check 26 Go, 32 GAP, no refusal; zipcheck (allow-pending #2532) clean, no new failures. Mirror d6190fa, support-paused.json removed, 49 step5 tests at 150 s: mirror 32 rc=0, mirror+zip 33 rc=0; only change test_support_visibility FAIL (access missing) -> 61 checks 0 failed; all other results identical line for line.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "7b0c1edea30439c234f80b12acbd64a9b44288d85a686c09f30475945ba65103"
+   },
+   "n": 22748,
+   "at": "2026-12-25T20:25:47Z"
   }
  ],
- "last_n": 22747
+ "last_n": 22748
 }
