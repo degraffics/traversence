@@ -1,7 +1,7 @@
-# #2487: the support queue list and ticket page, redrawn (version 3)
+# #2487: the support queue list and ticket page, redrawn (version 4)
 
 Design only: no site code. Open `support-queue-2487.html`; the dark bar at the top picks a state and isn't part of the page (`?bare` hides it).
-Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22284, 22285, 22289, 22301 and 22313.
+Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22284, 22285, 22289, 22301, 22313 and 22354.
 
 ## The idea
 One line says where a ticket stands and who acts next. It is the same line on the list and at the top of the ticket. For the person asked, that line becomes the question and its answer.
@@ -9,6 +9,8 @@ One line says where a ticket stands and who acts next. It is the same line on th
 **Jason's flow is two steps, then a result: Review, Decide, Done.** His words (move 22166): "Working link vs review/approve process so I dont bounce
 around random pages but instead follow steps to complete the request and continue moving the ticket along." The four steps written earlier are the
 Project Manager's reading, not his (move 22184). He can skip straight to Decide, nothing is chosen for him, and one press sends.
+
+**Changed in version 4:** the list's top row is the queue's statuses, with priority and tier inside each one, and nothing mixes them (Jason, move 22354). The mixed views of the earlier versions are gone.
 
 **Added in version 3:** Create ticket (Jason, move 22289; the rules are the CTO's, moves 22301 and 22313).
 
@@ -20,18 +22,15 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 
 | Address | State | Shot |
 |---|---|---|
-| `#list-needs-me` | Needs me as the Project Manager, the default, with a row open and Restart it in it | `list-needs-me` |
-| `#list-needs-me-ceo` | Needs me as the CEO, with Answer in the open row, straight to the choices | `list-needs-me-ceo` |
-| `#list-needs-me-none` | Needs me with nothing in it | `list-needs-me-none` |
-| `#list-staff` | All open, as staff | `list-staff` |
-| `#list-late` | The Late view | `list-late` |
-| `#list-late-none` | The Late view with nothing in it | `list-late-none` |
-| `#list-running` | The Running now view | `list-running` |
-| `#list-since` | Changed since yesterday: each row's last event and its time | `list-since` |
-| `#list-jason` | As Jason: opens on what needs an answer (example) | `list-jason` |
-| `#list-jason-two` | As Jason, two tickets waiting (example) | `list-jason-two` |
+| `#list-staff` | All open, grouped by status, as the Project Manager: where every list opens | `list-staff` |
+| `#list-incoming` | Incoming chosen, with new tickets, page 1 of 5 | `list-incoming` |
+| `#list-escalated` | Escalated chosen, as the Project Manager, with a row open and Restart it in it | `list-escalated` |
+| `#list-escalated-ceo` | Escalated chosen, as the CEO, with Answer in the open row, straight to the choices | `list-escalated-ceo` |
+| `#list-status-none` | A status with nothing in it, and what that status means | `list-status-none` |
+| `#list-jason` | As Jason: one line links the ticket that waits for his answer (example) | `list-jason` |
+| `#list-jason-two` | As Jason, two tickets waiting, both linked (example) | `list-jason-two` |
 | `#list-jason-none` | As Jason, nothing waiting (example) | `list-jason-none` |
-| `#list-filter` | A filter on, with its tag, seen by someone who isn't on a private ticket's work | `list-filter` |
+| `#list-filter` | Resolving with a filter on, and its tag, seen by someone who isn't on a private ticket's work | `list-filter` |
 | `#list-open` | A row open | `list-open` |
 | `#list-filters` | The filters open: a column's menu at 1280, the panel at 390 | `list-filters` |
 | `#list-nomatch` | No match | `list-nomatch` |
@@ -113,8 +112,7 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 | State | How to reach it | Words to find |
 |---|---|---|
 | `list-empty` | A test queue with no open ticket | No open tickets |
-| `list-late-none` | A test queue where every due date is ahead | Nothing is late |
-| `list-needs-me-none` | Sign in as a test role with nothing waiting | Nothing needs you now |
+| `list-status-none` | Choose a status whose count is 0 | Nothing is in |
 | `list-nomatch` | Subject has "zebra" | No open ticket has |
 | `list-fail` | Make the list's request fail on staging | The list didn't load |
 | `list-paused` | Pause the queue on staging | The queue is paused |
@@ -140,7 +138,7 @@ The list is a snapshot from before 11:10 AM UTC on 12/25/26.
 
 **Real, in that snapshot:** tickets 1 to 13 and the list's rows: numbers, categories, status, dates, tiers (priorities: see below). The task counts for 2, 4, 5, 6 and 7, by move
 22183's rule. What was asked on 2, 4, 5, 6 and 7, word for word as stored. The playbooks: 9, with 79 steps, 49 run by code and 30 by a named role; 48 tools to build, 11 of them for steps;
-`playbook_check.py` passes and its 20 tests pass (run 12/25/26). Late is 10 and All open is 129.
+`playbook_check.py` passes and its 20 tests pass (run 12/25/26). All open is 129. The first 25 tickets' statuses are real: 9 Incoming, 1 Evaluating, 2 Resolving, 12 Escalated, 1 Pending.
 
 **An example: every state where ticket 5 waits for Jason, or where Jason has answered.** They are drawn from the ticket as it stood before 11:10 AM UTC on 12/25/26. The CTO approves the real one
 now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay because a Tier V brief needs this flow.
@@ -155,7 +153,8 @@ now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay 
 - What each result, failure, conflict and draft says, and their times. Where Jason's words would be, there is a bracketed placeholder.
 - Ticket 6 stopped, changed by someone else, or with its checks run; the queue paused; the empty and failed lists; the member's ticket 20261225-00098 and the private ticket 20261225-00099.
 - The priority of tickets whose pages weren't read is worked out from their due dates.
-- Changed since yesterday (26) and its rows' events, and Needs me for the Project Manager (11: the escalated rows on this page with no open question) and the CEO (1).
+- **The count on each status.** All open is 129; the split isn't in the audit. The 25 tickets read keep their real status, one example ticket is put in Resolving, and the 103 not read are counted as Incoming and Routine: 112 + 0 + 1 + 3 + 12 + 1 + 0 = 129. Resolved shows 1, and isn't part of it.
+- The sixteen tickets in Incoming whose titles begin "Example:" (they fill its first page), and Jason's second ticket in `list-jason-two`, which makes All open 130.
 - Last activity for tickets other than 1, 2, 4, 5, 6, 7, 11 and 13; the "Queued" lines on 20261218-00003 and 20261219-00005; and "Late step" on the escalated rows whose pages weren't read.
 - On ticket 2: the 15 answered questions and 17 withdrawn tasks stand in for the real ones, to give its true length. Its thread shows 5 of 471 lines.
 - The new ticket: its words, number (20261225-00081), times and tasks' numbers, and that its tier is I. Its list position and due date follow from the rules.
@@ -165,10 +164,10 @@ now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay 
 ## Audit map
 | # | What changed, and where to see it |
 |---|---|
-| A1 | The one line on every row and at the top of every ticket, with what's next (`list-staff`, `t6-running`) |
+| A1 | A line on each row and at the top of the ticket, worked out on each load: what is happening, who it waits for, since when, what is next. The list opens on All open by status, with a count on each (`list-staff`, `list-escalated`; move 22354) |
 | A2 | Short titles in the widest column, on up to two lines, in sentence case (`list-staff`) |
 | A3 | The whole decision on the ticket: the question, the CEO's recommendation, what approving changes, what isn't finished, what was checked, the nine playbooks to read in place, then the choice (`t5-review`, `t5-decide`) |
-| A4 | "Late by 6 days" in words under Due and on the ticket, and a Late view (`list-late`) |
+| A4 | "Late by 6 days" in words under Due and on the ticket. It is never a view: inside each status the most urgent come first, and late tickets there say so (`list-staff`, `list-escalated`; move 22354) |
 | A5 | The question, who answers, how far over, and Answer for that role only; with none open, "Late step" and who restarts it. Display only, moves 22223 and 22274 (`t7-answer`, `t7-other`, `t4-late`) |
 | A6 | Words kept and restored within limits, each failure with its next step, one press sends once (`t5-draft`, `t5-sending`, `t5-fail`) |
 | A7 | "Skip to content" comes first, and Tab reaches the content; `check.mjs` tests it in every state. The shared header's own fix stays on its ticket, move 22218 |
@@ -183,7 +182,7 @@ now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay 
 | B8 | Run checks, Test the result, Record what someone said, Finished when, Stopped; both widths say what each action does (move 22217; `t6-running`, `t6-greyed`) |
 | B9 | Withdrawn tasks leave both numbers, and the fold says so: ticket 2 reads 29 of 29 (`t2-long`) |
 | B10 | A cut request says so and names its original (`t6-running`). Keeping the whole request stays on its ticket, move 22219 |
-| B11 | Last activity under Date with its zone, a Changed since yesterday view with each row's last event, and one line of facts for Jason (`list-since`, `list-jason-none`) |
+| B11 | Last activity under Date with its zone, and each row's last event in its fold. The status counts say where the work stands, and one line tells Jason what waits for him (`list-staff`, `list-open`, `list-jason`; move 22354) |
 | B12 | One line above the list links the ticket that runs and the one next, and says what the next one waits for; a paused queue says who starts it again (`list-staff`, `list-paused`) |
 | B13 | Stays on its own ticket, move 22220, because the fault is in the data. Jason's review names the leftover example (`t5-review`) |
 | B14 | Failures that differ: not sent, not known, signed out, our fault, and an approval that didn't go (`t5-fail` and those after it) |
@@ -195,7 +194,7 @@ now, at Tier IV, and task #503 is withdrawn (support move 349). The states stay 
 | C4 | Sentence case; the ticket's title is its heading and its tab (`t6-running`) |
 | C5 | Esc closes the open menu, panel or box, and focus goes back (`list-filters`, `x-reply`) |
 | C6 | One line names the filter; the headings and filters stay (`list-nomatch`) |
-| C7 | The views and one search come first; four choices are under Filters (`list-filters`) |
+| C7 | The statuses and one search come first; the other choices are under Filters (`list-staff`, `list-filters`; move 22354) |
 | P1 | A staff member who can't act sees every action greyed, with the reason at the top and the way to ask for the role (`t6-noaccess`) |
 | P2 | Reply and Record are two actions, and each opens by saying who will see it (`x-reply`, `x-record`) |
 
@@ -218,17 +217,22 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 ## Behaviours
 **The list**
 - The line is worked out by one function on each load, for the list and the ticket: audit A1, A8.
-- **Needs me** is the tickets whose next step is this login's: a question put to its role; an approval only it can give; for the Project Manager, an escalated ticket with no open question. It is counted from the stored status and the open question, never from the "Late step" label: move 22284. The list opens there when the count isn't 0, else on All open: move 22274.
-- **Restart it** on a row: the row says when it was restarted and that its tasks run on its next turn, its status goes back, the count drops by one, and the next row in Needs me opens. The row stays until the list reloads, and its own page then says the same. A late ticket still reads late; only the late step goes: move 22284.
-- "Late by N days" and the Late view use the ticket's own due date. "Late step" means a step ran out of time with no question open; no filter, count or clock reads that label. A step's own overrun reads "N hours over": moves 22223, 22274.
-- "Waiting on" sits under Assigned, and is blank when it would repeat Assigned or the line under the title: moves 22217, 22274. So it shows in Changed since yesterday, where that line holds the last event.
-- An escalated ticket's stored status stays Escalated: move 22223. After Jason answers it is Escalated "until the CEO's work runs", and says so beside the status. The Status filter reads the stored status; "Pending: waiting for Jason" is one of its choices: moves 22183 (5), 22186 (7).
-- Each column's heading holds its sort and filter, and stays in view at 1280: move 22183 (3). Status sorts by stage: 0184 §2.
+- **The top row is the queue's statuses** (Jason, move 22354), in 0184 §2's order: All open, Incoming, Diagnosing, Evaluating, Resolving, Escalated, Pending, Verifying, then Resolved, set apart. Each shows its count, 0 included, and still opens at 0 (`list-status-none`). Closed is under Filters.
+- **Resolved is done, not open** (move 20669, `SupportQueue::listPage`): All open is the sum of the other seven, and holds no Resolved ticket.
+- **Inside a status:** priority first (Critical, Urgent, Due, Routine), then tier, highest first, then the due date, as live's badge sort. A line above the rows gives the split. There is no view or filter for whose a ticket is or how late it is: it would mix the statuses.
+- **All open is where every list opens.** Its rows sit under a heading for each status, so they never mix. It shows the first 5 of each, with "See all" to open that status, so a long one never pushes the others off the page. A status with none has no heading.
+- Sorting a column, and the phone's order, sort inside each status. Search and filters work inside the chosen status, or across All open, and stay on when the status changes.
+- **For Jason,** one line above the statuses links the ticket that waits for his answer, or says nothing does. It is a line, not a view.
+- **Restart it** on a row: the ticket leaves Escalated for the status it goes back to. Both counts change, a line at the top of Escalated says where it went and when, its row there says the same, and the next late step opens. The line goes when the list reloads. A late ticket still reads late; only the late step goes: moves 22284, 22354. An answer from the CEO does the same.
+- "Late by N days" uses the ticket's own due date, in words under Due. "Late step" means a step ran out of time with no question open; no filter, count or clock reads that label. A step's own overrun reads "N hours over": moves 22223, 22274.
+- The line under the title says who a ticket waits for: moves 22217, 22274.
+- An escalated ticket's stored status stays Escalated: move 22223. After Jason answers it is Escalated "until the CEO's work runs", and says so beside the status; so on the list it moves from Pending to Escalated. The Status filter holds what the top row doesn't: "Pending: waiting for Jason" (moves 22183 (5), 22186 (7)), Closed, and Open and closed, which is grouped by status too.
+- Each column's heading holds its sort and filter, and stays in view at 1280: move 22183 (3). Status has only its filter, because the statuses always run in 0184 §2's order.
 - Pause: the Project Manager or Jason directs it, and only a release starts or stops it; its tasks read Queued, held by the pause: 0184 §1's note.
 
 **Create ticket** (move 22301, Tier IV)
 - For staff logins only. Every active staff login may use it, as its own permission. A login without it sees the button off, with the reason (`new-staff`).
-- Beside the views at 1280, in the bottom bar at 390. The form opens in place; ×, Esc, Cancel and an empty part of the page close it. Controls on the list keep working while it is open.
+- Under the statuses at 1280, in the bottom bar at 390. The form opens in place; ×, Esc, Cancel and an empty part of the page close it. Controls on the list keep working while it is open.
 - **Asked:** what it is about (255 characters at most) and what you need, both with spell check (R25). **Optional:** files, through the one uploader, with the types and limit of today's New ticket (R31); category, area, priority; about a member.
 - Categories carry their meaning, shortened from 0184 §1's note; the chosen one's meaning stays under the box. Area is typed to find: the admin's modules and pages, from `app/admin/manifests.php`; only a name from the list counts. Due dates follow `SupportQueue::DUE_DAYS`: Urgent 1 day, Due 3, Routine 7. Critical isn't offered: the Project Manager sets it, on evidence.
 - Anything left at Not sure is flagged for the Project Manager to confirm. Until then the ticket holds a provisional value, and the form, the ticket and the list say so: category Request, priority Routine, due in 7 days, in Routine's place on the list. Area stays blank.
@@ -240,10 +244,10 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 - Files follow the ticket's own rule on who can see it.
 - The form gets a one-time key when it opens, and its draft keeps that key. Sending the same form again finds the ticket already made; a new form makes a new ticket.
 - **After a send with no answer,** closing the form and opening it again shows "We can't tell if your ticket was created" with Look now, never a plain draft. Once the ticket is found, the draft is dropped, and Create ticket opens an empty form (`new-unknown`).
-- Opening and closing the form keeps the login, view, search, filters, page, open row and place on the list.
+- Opening and closing the form keeps the login, status, search, filters, page, open row and place on the list.
 - A test login makes a test ticket: move 22301.
 - Nobody approves a ticket's entry. Its page shows its number, what was chosen, what is still to confirm, what was set, and its first three tasks, from its category's playbook, which run when its turn comes. With no category yet, they are the Request's.
-- The Project Manager sees first what only they can settle (`new-made-pm`). It doesn't count in Needs me: it is a queued task on the ticket, not a question, an approval or an escalated ticket with no open question, which are the three things that count (move 22284).
+- The Project Manager sees first what only they can settle (`new-made-pm`). It stays in Incoming until it is picked up; it isn't Escalated, and asks nobody a question (moves 22284, 22354).
 - Its words are a draft like any other. About a member, they are kept only until the tab closes. Choosing a member removes the copy already on the device.
 
 **Answers**
@@ -281,6 +285,7 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 **Who can see a ticket** (moves 22279 and 22285, Tier IV)
 - Code sets it; nobody types it. A ticket that involves a member is restricted; every other ticket is open to staff. Details says which in one line.
 - By itself it can only narrow. Narrowing: code, or any role working the ticket. Widening: only the Project Manager and the Founder, with a cited reason and Undo: move 22285 (`x-ticket`; `t5-review` has the pencil for Jason).
+- On the list, a private ticket sits last in its status for those other staff, whatever its priority, and is counted as "private" in the line above.
 - A restricted ticket shows in full to the roles holding its tasks, its owner, the Project Manager, the Founder and the role named for its category. Other staff see its number, status and owner, and one sentence (`x-private`, `list-filter`).
 - For those other staff the same holds in search results, Linked tickets, likely duplicates, the tickets behind each count, and Now and Next above the list: the number stands in for the title.
 - For other staff, search, filters and sorting use only a private ticket's number, status and owner. Hidden words and fields never match.
@@ -292,7 +297,7 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 - `Find a ticket to link`
 - `Add files`: the site's one uploader, with the Gallery.
 - `Review and answer`, `Answer the next one`: the second example ticket.
-- `2`, `3`, `4`, `5`, `6` and `›`: the list's other pages.
+- `2`, `3`, `4`, `5` and `›`: Incoming's other pages.
 
 **Links that lead nowhere here.** The titles of tickets this mockup only lists:
 `Keep the tier badge accurate; time alone never raises it`, `Draw the queue list and ticket page mockup`, `Short titles, and the title opens the ticket`, `Show a progress wheel while a ticket's work is running`,
@@ -300,7 +305,7 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 `Run the final test's judging step on the site's batch service`, `Keep broken queue files off main`, `Build the queue list and ticket page as approved`, `Move the old Work queue over, ten tickets at a time`,
 `Closed Work tickets don't wake the tasks that follow them`, `Open a ticket for the playbook fix`, `Fix four gaps in support intake`, `Eight session checks fail on the live code`,
 `A "changes" row in design review looks like "to come"`, `Installing the test browser can use up the live read's time`, `A claim on one function must not allow edits to others`, `Release approved builds without a person`,
-`Example: a second ticket with a question for you`.
+`Example: a second ticket with a question for you`, `Example: a question about a member's account`, and the sixteen example titles in Incoming.
 
 **Links that leave the mockup:** `Email the team`, `the document`, `the data file`.
 
@@ -317,9 +322,9 @@ Kept from live, and where each opens:
 | Role | Must | What was done |
 |---|---|---|
 | UI/UX | 1 | The badge is beside the title at 1280 and the number at 390, with its words |
-| UI/UX | 2 | Rows are 66 px for the Project Manager, the number on two lines; `check.mjs` counts at least 9. For other staff the late step's line is longer, so those rows are 84 px |
+| UI/UX | 2 | Rows are 58 px, or 66 with a title on two lines, and the number takes two lines; `check.mjs` counts at least 8 with the status headings (move 22354) |
 | UI/UX | 3 | `t6-leave` |
-| UI/UX | 4 | `list-needs-me`, `list-needs-me-none`, and the rule above |
+| UI/UX | 4 | `list-escalated`, `list-status-none`, and the rules above (move 22354) |
 | Cognitive load | 1, 3 | On Decide, the question, what isn't finished, both choices and the undo line are on the phone's first screen |
 | Cognitive load | 2 | `t5-review` in the ruled order, the playbooks in one closed fold |
 | Cognitive load | 4 | One line: the ticket's days late, and when Jason was asked |
@@ -332,7 +337,7 @@ Kept from live, and where each opens:
 | Content editor | 2 | "Late step", as ruled |
 | Content editor | 3 | An empty Change box can't be sent, and says why |
 | Content editor | 4, 5 | The approval's words, and F7's, as given |
-| Staff views | 1, 2 | Every view is drawn; Changed since yesterday shows the last event and time |
+| Staff views | 1, 2 | Every status is a button with its count, and nothing mixes them (move 22354); a row's fold shows its last event and time |
 | Staff views | 3 | "Late step", with "You restart it" for the Project Manager |
 | Staff views | 4 | `t7-answer-chosen`, `t7-answer-other`, `t7-answered`; "No recommendation was given." |
 | Founder's view | 1 | Step names run full width on the phone, with who and how long beneath |

@@ -145,5 +145,64 @@
   },
   "n": 22292,
   "at": "2026-12-25T13:15:49Z"
+ },
+ {
+  "session": "UI/UX designer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+  "id": 2487,
+  "design": {
+   "kind": "mockup",
+   "ref": "design/mockups/2487/support-queue-2487.html design/mockups/2487/shots/list-needs-me-1280.png design/mockups/2487/shots/list-needs-me-390.png design/mockups/2487/shots/ticket-new-empty-1280.png design/mockups/2487/shots/ticket-new-empty-390.png",
+   "note": "Version 3, in main by PR #2937: version 2 with creating a ticket (move 22289, to the CTO's rulings 22301 and 22313) and every fix the eight reviews asked for. 88 states at 1280 and 390; check.mjs passes on every state and path (result.json). Ticket 5 as Jason is an example. manifest 3ee7c9a2e934a5d9254b324146ea5cdf5b78f3ec2729684729dcd75f6afeca91"
+  },
+  "n": 22341,
+  "at": "2026-12-25T13:53:09Z"
+ },
+ {
+  "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+  "id": 2487,
+  "design": {
+   "kind": "review",
+   "role": "adr-manager",
+   "verdict": "pass",
+   "note": "Mockup version 3: each behaviour and its source.\nOne line for where it stands and who acts next: 0184 §2, moves 22186 (7), 22223\nCounted views (Needs me, Late, Running now, Since yesterday, All open): move 22217\nWhat Needs me counts, and the row after Restart it: move 22284\nList opens on Needs me, else All open: move 22274\nJason's \"waiting for me\" and its filter: move 22183 (5)\n\"Late by N days\"; \"Late step\" with who restarts: moves 22223, 22274\nWaiting on, blank when it repeats: moves 22217, 22274\nSort and filter in the headings: move 22183 (3)\nNow and Next, one at a time: 0184 §1 note (#2426)\nPause changed only by a release; tasks stay Queued: 0184 §1 note, §2 note 2026-12-24\nEmpty, no match, failed list: R26, 0184 §5\nReview, Decide, Done; marks approve nothing: moves 22166, 22184, 22186 (1)\nQuestion, options, recommendation, buttons: 0184 §5\nNothing preselected, one ask at a time: move 21976\nOnly Jason's own login approves: 0184 #2445 note (3)\nSign in, then back to the question: R26, move 22274\nNothing about a ticket before sign-in: move 22279\nChanges make one CEO task, then a new question: move 22186 (2)\nNewer answer replaces the last; no Undo yet: 0184 #2445 note (3)\nEscalated again after his answer: 0184 #2445 note (2)\nWaiting for Jason never closes by time: 0184 note 2026-12-25, move 22199\n\"You were asked <when>\": move 22274\nWhy it's yours, from the record: move 22191, R20\nAsk again, Withdraw the question (CEO, Project Manager, Founder): move 21931 (1)\nDrafts and their limits: moves 22268, 22274\nSending, done, failed, not known after 20 seconds: R24, R26, move 22274\nAfter an action, the page shows only what is true: 0184 note 2026-12-23 (Reflect), move 22284\nUnsaved change; leaving asks: R15, R24, move 22274\nSame field changed by two people: move 22274\nGreyed actions say why: 0109, R14, R23\nTitle given at intake, pencil with reason and Undo: move 22186 (4)\nNo command strip on this page: move 22186 (6)\nPlain words for Done-when and No-go: move 22217\nTier set and undone by Project Manager or Founder: FAQ 0050\nUndo on a withdrawn question: move 21931 (1)\nUndo on system-withdrawn tasks: 0184 §2 note (#2427)\nWithdrawn tasks leave both numbers; answered ones count: move 22183 (8)\nEscalation: question, who, by when, Answer: move 22223\nAfter an answer, back to where it was: 0184 §2\nRestart it: 0184 §2, move 22223\nStopped task: one retry, then one question: 0184 note 2026-12-23\nAsk the CIO for a role: 0180 note (6)\nReply only counts once delivered: 0184 §5\nReply held by the check is edited, never overridden: move 22274\nReply and Record say who sees them: 0184 §5, move 22274\nWaiting for a member: reminder at 2 days, close at 7: 0184 §2\nResolved: requester confirms or 3 days; may reopen: 0184 §2\nWho can see a ticket, set by code, only narrows by itself: move 22279\nWidening by Project Manager or Founder; narrowing by code or a role working it: move 22285\nPrivate ticket: number, status, owner, one sentence, everywhere: move 22279\nOur failure is a task or ticket, never only a log: 0184 §5\nMerge, link, \"They replied another way\" kept: R3\nCopy the link for Jason: R21\nTimes with their zone: R27\nCreate ticket, staff logins, own permission; test logins make test tickets: moves 22289, 22301 (1)\nAsked: subject and request; the rest optional: move 22301 (2)\nFiles by the one uploader; spell check: R31, R25\nNot sure is flagged, never guessed: 0184 §1, SupportIntake::conform\nNo Critical, no Tier V from the form: move 22301 (2), (3)\nDue 1, 3 or 7 days; Routine until confirmed: SupportQueue::DUE_DAYS, SupportIntake\nChannel, sender, status, tier, visibility by code: move 22301 (3)\nAbout a member: picked, restricted from the first save, nothing sent: move 22301 (4)\nIts maker sees only what they sent: move 22313\nNo approval to enter: move 22301 (5)\nSame form sent twice is one ticket: move 22301, SupportIntake::byKey\nFirst tasks from the category's playbook: SupportIntake::tasksFor"
+  },
+  "n": 22343,
+  "at": "2026-12-25T13:54:04Z"
+ },
+ {
+  "session": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+  "id": 2487,
+  "design": {
+   "kind": "review",
+   "role": "privacy-guards",
+   "verdict": "pass",
+   "note": "Pressed at 1280 and 390: create about a member, its maker's page and list row, drafts, sign-in, reply, note, search. The form says who will see the ticket before sending; the maker keeps only what they sent (move 22313). No Should left."
+  },
+  "n": 22344,
+  "at": "2026-12-25T13:54:12Z"
+ },
+ {
+  "session": "Editorial Director (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+  "id": 2487,
+  "design": {
+   "kind": "review",
+   "role": "editorial-director",
+   "verdict": "pass",
+   "note": "Version 3, pressed at 1280 and 390: create a ticket with and without a member, cancel and reopen, failed and unknown sends, draft, signed out, back to the list, restart. All my Musts and Shoulds are done, and ticket 5's screens agree with the CEO's words. None left."
+  },
+  "n": 22345,
+  "at": "2026-12-25T13:55:11Z"
+ },
+ {
+  "session": "Editor (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+  "id": 2487,
+  "design": {
+   "kind": "review",
+   "role": "content-editor",
+   "verdict": "pass",
+   "note": "Read the text of all 88 states at 1280 and 390 and pressed Create ticket, its unknown send, member and list paths at both widths. My wording notes on versions 1 to 3 are done, or settled by a ruling. No Must or Should left."
+  },
+  "n": 22346,
+  "at": "2026-12-25T13:55:16Z"
  }
 ]
