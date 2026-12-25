@@ -106,6 +106,10 @@ def main():
             nonlocal ok
             ok = ok and good
             print(('PASS  ' if good else 'FAIL  ') + what + ('' if good else ': ' + str(got)[:600]))
+        # no database (a closed port), and PHP's own log kept off stderr: the code is there by the chain test's doing
+        p = subprocess.run(['php', '-d', 'log_errors=1', '-d', 'error_log=' + os.path.join(t, 'php.log'), TEST, os.path.join(t, '0', 'app')], capture_output=True, text=True, env=dict(donewhen.test_env(env, os.path.join(t, '0', 'app')), DB_PORT='9'))
+        check('with no database it says it cannot run, and the release check reads it so', p.returncode == 3 and p.stdout.startswith('cannot run: ') and bool(donewhen.cannot_run(p.stdout + p.stderr)),
+              (p.returncode, p.stdout[-200:], p.stderr[-200:]))
         check('each run reaches its last line', all(r['whole'] for r in runs), [r['end'] for r in runs])
         check("the zip's own break is named", BROKEN in runs[0]['failed'], runs[0]['failed'])
         for i in (1, 2):
