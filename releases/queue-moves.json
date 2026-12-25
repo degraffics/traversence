@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "A new Work ticket is exported to build-requests.json at once (event), so sessions can record on it without waiting up to an hour",
-    "why": "2026-12-24 21:12 UTC: Work #2393 (made 20:53 by queue move 21328) could take no queue.py record because site-audit/results/build-requests.json is exported hourly by gauge-requests.yml (last 20:02); R38: events, not timers.",
-    "source": ".github/workflows/gauge-requests.yml (cron 23 * * * *, AuditClock hourly); tools/page-audit/queue.py record's check against build-requests.json",
-    "goal": "Every request is a support-queue ticket (CLAUDE.md banner; 0184)",
-    "goal_words": "Every request is a support-queue ticket (CLAUDE.md banner; 0184)",
-    "level": "routine",
-    "asked_by": "session manager (machinery, move 20950)",
-    "done_when": "1. Making a Work ticket (queue.py new, or the site) triggers the build-requests export at once.\n2. queue.py record on a ticket made in the last export window is accepted, or names the export it waits for and triggers it.\n3. Tests."
-   },
-   "n": 21331,
-   "at": "2026-12-24T21:13:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4667,7 +4651,20 @@
    },
    "n": 21730,
    "at": "2026-12-25T03:35:19Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. Planning review (ADR manager), handoffs/2427-plan.md r1 at 09e8d6df: GO WITH CONDITIONS. Nothing reaches Tier 5; Tier IV authority (the CTO for the code, the CEO for the note's text), with the PM's Go. The aim is already set (0184 \u00a72); taking back the clock's raises conflicts with no decision. CONDITIONS: 1) the formula: at Tier V the old engine wrote \"(now tier V)\" with no raise, so replay the thread in order (Received badge, Escalate, set_field, undo) and count a clock line only when its numeral is above the tier before it; if the replay doesn't end at the stored tier, change nothing and say so. 2) The settled-tiers table: moves 78, 100, 119, 158, 194 and 210 are CEO decisions (\"the ticket stays Tier 4\"), not checks: ticket 6 has two conflicting records (I, move 2; IV, the CEO) and ticket 14 likewise (77, 99, 118, 140, 161, 181, 203, 224); the PM chooses and cites. On record: 2 I, 3 I, 4 II, 5 IV, 7 IV, 8 I (provisional). 3) Withdraw an unfinished \"Answer the escalation\" task whenever the tier it names isn't the ticket's, also after a set_field; the PM's set_field moves are prepared before release and applied right after Live, before those tickets' turns. 4) C3 stays within #2385's precedent: the applier, a reason, Undo, never again one a person's Undo restored, never a Running task; a Queued one needs the CTO's ruling; cite the CEO's REPLACE decisions on #92 and #106 and move 21703. 5) With no question on the thread the ticket moves on instead: add that state and a test. 6) The CTO's Tier IV review recorded before live (0180:82). 7) A dated note under 0184 \u00a72 with the release. 8) The visible words written out and passed through the design gate. 9) Record that this carries part 3 of TRV-20261219-00001 (move 21700: use #2328). Wording: the line gives old and new tier, set by the system, the number of clock raises, 0184 \u00a72; amend the FAQ's \"only a person's Escalate or a ruling\" sentence. Not checked: live threads; the map beyond its opening.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 21731,
+   "at": "2026-12-25T03:36:11Z"
   }
  ],
- "last_n": 21730
+ "last_n": 21731
 }
