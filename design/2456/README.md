@@ -89,7 +89,7 @@ The last line replaces live's "it's about your account's safety", which isn't tr
 |---|---|---|
 | `180-work-queue/0080` | release 1's (`design/2445/first/0080`) | "A reminder to Jason and a closing date … are coming…" becomes the paragraph that starts, word for word, "After 2 days, the site sends Jason one reminder", then "A timed close for this wait is coming. Until then the ticket keeps waiting for his answer." |
 | `180-work-queue/0020` | live's | Its second entry: "one waiting for Jason's (the Founder's) answer keeps waiting, and after 2 days the site sends him one reminder for each question" |
-| `030-the-directory-get-local/0930` | live's | "Three things are sent, each once" becomes "Each is sent once, except where this says otherwise"; the reminder; and the two emails live already sends that the entry left out (a Critical Work-queue ticket, a GitHub key about to expire). "Four things" would still have been wrong |
+| `030-the-directory-get-local/0930` | live's | "Three things are sent, each once" becomes "It sends the things below, each once except where this says otherwise"; the reminder; and the two emails live already sends that the entry left out (a Critical Work-queue ticket, a GitHub key about to expire). "Four things" would still have been wrong |
 
 ## 6. Open: where the plan's rules and the words pull apart
 
