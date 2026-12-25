@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager, Build check of PR #2901 at head 483f1b55a87321acc29d21eae5c3db4ed8469ea9: all five of my conditions (move 21677) are met and the 0184 \u00a75 note is right. NOT READY TO MERGE: the PR's own \"rules\" check is red, so plan Done when 3 isn't met.\n\nOPEN, must be fixed before merge\nThe run on this head (https://github.com/degraffics/traversence/actions/runs/51712462276): the registry step says Go, then the tests step gives 1 failed, 101 passed. The failure is test_session_hooks.py::PreToolUse::test_a_hook_that_breaks_fails_open_and_says_so (got exit 0, expected 2).\n- Cause: the test runs align.py with the runner's environment, which has GITHUB_ACTIONS set, and align.py exempts GitHub Actions on purpose. It passes in a session (102 passed) and fails with GITHUB_ACTIONS=true set.\n- Not caused by this PR: main's own copy fails the same way. The registry step fails first on main, so the tests step never ran there and hid it.\n- Next, owner the builder: take GITHUB_ACTIONS out of the environment that test passes to align.py. Leave align.py's exemption as it is; it is intended. Add the change to the plan, run tools/rules-tests with and without GITHUB_ACTIONS=true, and get a green run on the new head.\n\nCONDITIONS\n1. Form of the note: confirmed. It follows \u00a75's last note, only adds text, and has one bullet per rule id. Both quotes match the moves word for word; the move numbers, full commits and recorded times (19:47:12 and 19:52:40 UTC) match. Attributed to the senior CEO, Tier IV.\n2. 20505's five parts: confirmed. They are left out, with a pointer to the move and to #2383 and the 2026-12-23 note as later changes.\n3. The check's real reach: confirmed. The note says changed handoffs/senior-ceo-*.md files only.\n4. Words stay true: confirmed. rules_registry.py's header lists the new refusal, the inventory equals the generator's output, and index.md, CLAUDE.md and README.md are untouched.\n5. Latest main merged: confirmed. 0173's decisions_no_rule entry is kept; main has since moved only in queue-moves.json.\n\nAlso checked: rules_drift.py --base origin/main says Go here. The new refusal names its Next, owner and time. Nothing in the diff goes beyond the plan or needs a \"Suggest a change\". I did not repeat the plan's Done when 4 (tests failing with each change undone).",
-    "role": "ADR manager"
-   },
-   "n": 21682,
-   "at": "2026-12-25T02:53:09Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
-   "id": 2392,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO): NO-GO on 483f1b55a87321acc29d21eae5c3db4ed8469ea9 (PR #2901). One defect; the rest of the build is right.\n\nDEFECT 1 (blocks; Done when 2 and 3): the PR's own rules check is RED. Run 51712462276: rules_drift says Go, then the tests step gives 1 failed, 101 passed: test_session_hooks.py, PreToolUse.test_a_hook_that_breaks_fails_open_and_says_so, \"(0, '') != (2, '')\".\n- Cause: the test starts align.py with {**os.environ, **CLOUD}. On GitHub that carries GITHUB_ACTIONS=true, and align.py exempts GitHub runs by design, so the push isn't refused. The hook is right; the test's environment is wrong.\n- Not caused by this diff: main fails the same way with GITHUB_ACTIONS=true. It was hidden because the drift step failed first and the tests step was skipped (seen on runs 51708643499, 51705907892, 51659842518). Session runs don't set GITHUB_ACTIONS, so 102 pass here. My Planning review missed it: I ran the tests only in a session's environment.\n- It belongs in #2392: the ticket is that this check passes.\n- Fix: in that test's two subprocess calls, drop GITHUB_ACTIONS from the inherited environment. Don't change align.py. Tried in my copy: 102 passed both with GITHUB_ACTIONS=true and without.\nNext: rework in Build, owner the builder: that fix, a line in the plan and PR body, tests run both ways, then a green PR run before the gates.\n\nCHECKED in a separate copy: rules_drift Go; 102 passed in a session's environment, also when merged onto main c379a33; the inventory equals the registry. Each quote is word for word in its move and appears once in 0184. Path variants (./, //, decisions/../) are refused as trimmed too.\n\nCONDITIONS (move 21676): 1 met. 2 met: the test fails with the refusal undone, and with its \"Next:\" removed. 3 met. 4 met. 5 met: rules.json undone, 10 fail across the folder (5 in test_rules_registry.py, as the builder said); note undone, 9 fail; refusal undone, 1 fails. 6 NOT met: no green PR run; the main part is due after the merge, and its tests must also be run with GITHUB_ACTIONS=true, or a session's pass proves nothing about CI.\n\nsandbox() copying the decisions_no_rule files: right. registry_errors() refuses an entry whose file is missing, so without them the copy is never clean; undoing it fails the 3 new tests. It copies real files and loosens no check.",
-    "role": "CTO"
-   },
-   "n": 21683,
-   "at": "2026-12-25T02:53:12Z"
-  },
-  {
    "session": "Session (session_01CXLi5jsyRqhj3YC57oXJnR)",
    "id": 2392,
    "record": {
@@ -4700,7 +4678,18 @@
    },
    "n": 22092,
    "at": "2026-12-25T08:52:59Z"
+  },
+  {
+   "session": "Simulation (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "behaviour-check: mail programs for #2464 (a simulation): our own markup, live's Mailer.php and the draft's, drawn in Chromium with each program's said behaviour put on by hand. No mail program was run and nothing was sent.\n\nWidths in px. \"Page\" is how wide the email is; wider than the window means sideways scroll. \"Link\" is what can be pressed. Name = a claim email with a very long business name (it has no button).\n\nCASE | WINDOW | LIVE page, card, link | DRAFT page, card, link\na as it is | 320 | 512, 480, 166x20, scrolls | 320, 280, 222x44\na as it is | 390 | 512, 480, 166x20, scrolls | 390, 350, 222x44\na as it is | 1280 | 1280, 480, 166x20 | 1280, 480, 222x44\na name | 320 / 390 | 611, 579, scrolls | 320 / 390, card 280 / 350\na name | 1280 | card 579 | card 480\nb doctype; doctype + viewport tag | all | same as a | same as a\nb phone, no viewport tag | 320, 390 | drawn 980 wide, card 480 (name 579) | drawn 980 wide, card 480 (name 480)\nc Word's way | 1280 | card 480, link 166x20 in a 222x44 cell; name 579 | card 480, link 166x20 in a 222x44 cell; name 480\nc Word's way | 320, 390 | 512, scrolls; name 611 | 512, scrolls; name 512\nc Word's way, no word breaking, name | 1280 | card 579 | card 579\nd comments taken out | all | same as a | same as a\ne max-width gone | 320, 390 | same as a | same as a\ne max-width gone | 1280 | card 480 (name 579) | card 1240\nf both breaking rules gone, name | 320, 390 | 611, scrolls | 611, scrolls\nf both breaking rules gone, name | 1280 | card 579 | card 579\nf only one of the two gone | all | same as a | same as a\ng five link fonts, line height not set | 390 | link 16 to 20 high | link 40 to 44 high\ng five link fonts, line height 20px | 390 | link 20 high | link 44 high\nh underlined, recoloured or wrapped | all | same as a | same as a\nh link's inline-block taken off | all | brown button 44 high | brown button 20 high, link area still 44\ni 200% text, line height not grown | 320, 390 | 512, scrolls; button 63 high, one line | 418, scrolls; button 64 high, two lines that overlap\ni 200% text, line height grown too | 320, 390 | 512, scrolls; one line | 418, scrolls; button 104 high, two clear lines\ni 200% text, name | 320, 390 | 1132, scrolls | 418, scrolls\nWindow 320 with a wide link font (DejaVu Sans Mono): the draft's button takes two lines, 254x64, no scroll.\n\nWORSE ON THE DRAFT THAN ON LIVE (three)\n1. 200% text where the line height stays: the button's two lines overlap and are hard to read. Live's stays on one line. (The \"It works for 10 minutes\" lines overlap on both.) With line-height:1.25 in place of 20px, tried here, the button is still 222x44 at normal size and 104 high with clear lines at 200%.\n2. inline-block taken off the link: the brown shrinks to 20 high behind the words.\n3. max-width gone without the Outlook part: the card is 1240 wide at 1280. The plan already says this.\n\nWHAT IT SHOWS: in the other cases the draft is as good as live or better. At normal text size it fits 320 and 390 in every case but Word's way and with both breaking rules gone. At 200% it still scrolls, less than live.\nWHAT IT DOESN'T: how any real program draws it. The Word case is Chromium with rules switched, not Word's engine. The 200% cases double the font sizes in the markup; no phone's own text setting was used.\n\nWHICH PROGRAM EACH STANDS FOR (knowledge, not checked): c is classic Outlook for Windows, a desktop program, so its 320 and 390 rows are only a narrow window. d is Gmail and others that remove comments. b is programs that put the email in their own page. h is programs that restyle links. For e, f, inline-block taken off and 200% with a fixed line height, I know of no particular program that does exactly that.",
+    "role": "UI/UX reviewer"
+   },
+   "n": 22093,
+   "at": "2026-12-25T08:54:10Z"
   }
  ],
- "last_n": 22090
+ "last_n": 22093
 }
