@@ -100,6 +100,19 @@ shorten it.
    priority and shows it late (#2328), but the next window is measured at the priority a person or intake set; a person's change
    resets it. Neither line changes the table, the rule that time alone never changes a tier, or Tier V being Jason's (R20).
 
+**Note, 2026-12-25 (#2427; support ticket TRV-20261225-00018, and part 3 of TRV-20261219-00001; the rule above is kept, this says how code carries it out):**
+an open ticket's tier follows its real condition, by code.
+1. *What the old clock rule raised is taken back* (`SupportQueue::trueTier`, `clockRaises`). Code replays the ticket's thread and removes only the
+   raises an old "Time allowed passed: … (now tier N)" line made. A tier a person set is final, and an Escalate's raise stays. If the thread doesn't account for
+   the tier, nothing changes and the Control log says so. The line names the system, the reason and who can set another tier.
+2. *A task asking the wrong role is withdrawn* (`wrongTierTasks`): an unfinished "Answer the escalation" task that names another tier than the ticket's, when
+   another role answers now, when one of the two is Tier V, or when it names Tier III on a Tier IV ticket; and the tasks only resolving it. Each keeps its Undo.
+   A task under way is never touched.
+3. *A person's raise holds the ticket* (`timeOnly`): an escalation the clock made doesn't end by itself once a person has raised the tier since, until the
+   new role answers.
+Rulings: ADR manager, queue moves 21731 and 21765; CTO, 21734, 21759 and 21772; the Project Manager, 21744. Tickets 00004 to 00007 and TRV-20261219-00001 were set by
+the Project Manager with their cites (support moves 327 to 331).
+
 ### 3. Stage checks (replaces 0183 §2's table; its tiers and gates' principle kept)
 
 Each check runs as early as it can; a release receives valid files and only applies them. Each item below is a go/no-go with

@@ -1,0 +1,396 @@
+{
+ "ticket": 2427,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-tier-true-2427",
+ "checked_against": "degraffics/traverse-3way-sync main 5fead11 (Sync 2026-12-24 22:51 UTC, #850 live)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/scripts/support_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:deriveAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:onReleaseLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:stopped",
+  "app/lib/SupportQueue.php:roleAt",
+  "app/lib/SupportQueue.php:waitingOn",
+  "app/lib/SupportQueue.php:timeOnly",
+  "app/lib/SupportQueue.php:badge",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:undoOf",
+  "app/lib/SupportRun.php:resolvers",
+  "app/lib/SupportRun.php:watchdog",
+  "app/lib/SupportRun.php:afterAnswered",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportQueue.php:supersededVerifyTasks",
+  "app/lib/SupportQueue.php:windowPriority"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:clockRaises",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SET tier",
+     "now tier",
+     "set_field",
+     "retier",
+     "time_exceeded"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:1715 set_field tier (a person's or an agent's action, one ticket, with its cite; no code calls it for the clock's raises)",
+     "app/lib/SupportRun.php:1808 undo of set_field tier",
+     "app/lib/SupportQueue.php:1143 escalate (+1)",
+     "app/lib/SupportQueue.php:1148 time_exceeded (priority only since #2263 A2)",
+     "tools/support-step5-tests/task_states.php:126 (the clock writes no tier change)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:trueTier",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SET tier",
+     "now tier",
+     "set_field",
+     "retier",
+     "time_exceeded"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:1715 set_field tier (a person's or an agent's action, one ticket, with its cite; no code calls it for the clock's raises)",
+     "app/lib/SupportRun.php:1808 undo of set_field tier",
+     "app/lib/SupportQueue.php:1143 escalate (+1)",
+     "app/lib/SupportQueue.php:1148 time_exceeded (priority only since #2263 A2)",
+     "tools/support-step5-tests/task_states.php:126 (the clock writes no tier change)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:wrongTierTasks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Answer the escalation",
+     "task_withdraw",
+     "superseded",
+     "Resolve task #"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1537 supersededVerifyTasks (the same way, for session verify tasks only)",
+     "app/lib/SupportRun.php:530 watchdog (makes the task; never ends one asked at another tier)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/4",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/4",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/6",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/6",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/7",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/7",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/8",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/8",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread's line, folded lines included: read from table support_thread (live-read read=rows)",
+   "expected": "time alone never changes a tier",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "I",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/3",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "I",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/4",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "II",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/4",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "II",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "IV",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "IV",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/7",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "IV",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/7",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "IV",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/8",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "I",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/8",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "I",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/6",
+   "account": "executive",
+   "width": 1280,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "IV",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/6",
+   "account": "executive",
+   "width": 390,
+   "element": "#st-tierv (the Tier value beside the badge): its text equals the expected value exactly, not only containing it",
+   "expected": "IV",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content",
+  "data_fix"
+ ]
+}

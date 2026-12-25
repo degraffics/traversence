@@ -1,0 +1,259 @@
+{
+ "ticket": 2426,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-queue-turn-2426",
+ "checked_against": "degraffics/traverse-3way-sync main 065b93c (Sync: 2026-12-25 04:50 UTC, #851 live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:onReleaseLive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pause"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:paused"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pauseSql"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings",
+   "access": "write",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:pause",
+  "app/lib/SupportRun.php:paused",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:sweep",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportQueue.php:listPage",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ticket",
+  "app/lib/SupportQueue.php:ensure",
+  "app/lib/SupportQueue.php:tick",
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportRun.php:agentLine",
+  "app/lib/SupportRun.php:nextVerify",
+  "app/lib/SupportRun.php:unreadTasks",
+  "app/lib/SupportQueue.php:derive",
+  "app/lib/SupportQueue.php:stopped",
+  "app/lib/SupportQueue.php:merge",
+  "app/lib/SupportQueue.php:onReleaseLive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:advance",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "advance",
+     "support_turn",
+     "allow list",
+     "next ticket",
+     "one ticket at a time"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:72 pause (reads the allow list from the file; nothing writes it)",
+     "app/lib/SupportQueue.php:1820 deriveAll (moves statuses, never the allow list)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:nextInOrder",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ORDER BY priority",
+     "SORTS",
+     "nextInOrder"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:290 SORTS badge (the list's order; reused as is)",
+     "app/lib/SupportQueue.php:299 listPage (a page of the list, private order)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:passTurn",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "passTurn",
+     "advance",
+     "start the next ticket",
+     "after("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1863 onReleaseLive (reads tickets again at a release only; its per-ticket steps derive, nextVerify, unreadTasks are reused)",
+     "app/lib/SupportRun.php:390 sweep (starts ready tasks; reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:startTask",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onTask",
+     "GET_LOCK",
+     "already sent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:112 onTask (its body, now under a lock)",
+     "app/lib/ReleaseWatch.php:517 GET_LOCK (the same way of holding one process)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:startReady",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sweep",
+     "call_id = ''"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:390 sweep (its first part, taken out so one ticket's ready tasks can start alone)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Its turn is over",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Its turn is over",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "the thread",
+   "expected": "Next: TRV-",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the thread",
+   "expected": "Next: TRV-",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
