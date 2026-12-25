@@ -1,56 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Round 3, PR #2907 head 27e94f13c. Only release.json changed. RAN: the five site files are byte for byte those of e9951c7a, so move 21806's test results carry over; mirror main still 065b93c; the PR carries only the pair, handoffs/ and tools/support-step5-tests/; zipcheck exit 0; map_check Go; the door finds no problem with the handover; the nine named tests pass laid over live (queue_turn 63/63). F1 to F4 and both smaller wordings of move 21811 are in, and I read the whole data_reason and evidence against the code again: I found nothing untrue and nothing that matters missing. Taken on the builder's and the CTO's word, not rerun by me: the ten breaks, and the MySQL 5.7.24 run (move 21807). The ways back were tried in a simulation with sample tickets, not on live. NO FAULT. Not tried: PHP 8.0. Still needed: Tier 4 on this sha, and the 0184 note (claude/0184-queue-turn-2426, not in main yet) merged with the release.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744"
-   },
-   "n": 21813,
-   "at": "2026-12-25T05:54:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "files",
-    "body": "Release & QA gave build Go on round 3 (21813), sha256 dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744. Tier 4 asked again of the CTO session on this sha.",
-    "role": ""
-   },
-   "n": 21814,
-   "at": "2026-12-25T05:54:43Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2426,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) re-check on support-queue-turn-2426.zip (PR #2907, head 27e94f13), sha256 dae24aaa\u2026c744, hashed from the branch. I compared it with e9951c7a (my No-go on the words, 21809): only release.json differs, and the five site files are byte-identical to the ones I found sound. data_reason now states everything that changes on live: the turn passes each time one ends; the ticket's re-read, which can add steps, reset its tier, withdraw tasks, change its status, send its Verify, and send the reply to the requester when every item is Go (a sent reply can't be called back); refused calls re-run at an engine release's Live; the start of ready tasks, including paid build jobs, within the existing limits, with no new spend (R36); TRV-20261218-00005 expected at Live; and the three ways back, which Release & QA tried. Noted, not blocking: an Escalated ticket keeps the turn while it waits and after its answer, so at a Tier V wait the whole paused queue waits with it. That follows 21699 and Jason's 'one ticket at a time'. If it holds the queue past its Escalated window, the PM's path is a release that edits support-paused.json. Release & QA's build Go on this sha is 21813.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "dae24aaa18f94dd7f17636768fa133961d79fba4f564e4ae03e83d8a2c7ce744"
-   },
-   "n": 21815,
-   "at": "2026-12-25T05:55:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "record": {
-    "kind": "files",
-    "body": "All gates are Go on sha256 dae24aaa: planning 21703, build 21813, Tier 4 21815. release-send.yml sends and merges PR #2907 by code. The 0184 note is its own PR, to merge when the release is live. The CTO's note, not blocking: an Escalated ticket keeps the turn until it is resolved; if that runs too long, the way on is a release that edits support-paused.json.",
-    "role": ""
-   },
-   "n": 21816,
-   "at": "2026-12-25T05:55:44Z"
-  },
-  {
    "session": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2427,
    "record": {
@@ -4969,7 +4919,21 @@
    "due": "",
    "n": 22243,
    "at": "2026-12-25T11:53:20Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Release & QA, Build gate for the wording release (PR 2927), against live mirror a453927, the newest. The code and the words are right; the release's own proof is not, and the door would refuse it now.\nFAULT 1, in the zip. release.json's done_when_live says /faq.php shows 'This wait never closes because of time. Weekly reminders after the first one are coming.' It never will: app/ui/faq/180-work-queue has no topic.md, and tv_faq_markdown (app/ui/faq-source.php) skips a folder without one. Run on live's files with this zip over them, the assembled FAQ holds neither that sentence nor the old one. Plan r8 (A6) says the same of 180's entries. The map's done_when[0] and [1] (/faq.php, smoke, 1280 and 390) expect the same words, so Verifying could not pass. Fix: name a proof that can be seen, for example the byte-check of the two files and the words of the first reminder's line on ticket 5, in release.json and the map. New zip, new sha, so Tier 4 again.\nFAULT 2, not in the zip. zipcheck.py exits 1: ticket #2456 is at confirmation (move 22216), and work goes only on a ticket at Planning, Building or Implementation. send.py runs the same check. The Project Manager puts the ticket back to an open stage before the next handover.\nRAN, and right: the diff with every quoted text blanked shows only the ONLY constant and its uses gone; no condition, time, key, recipient, lock or retry changed. founder_remind.php as send.py runs it, on my own empty MariaDB: 134/0 in live's zone and in UTC, 34 to 35 s; on live's code 131/3, the three checks of these words. founder_remind.mjs 40/0; founder_wait 157/0; no_dead_ends 40/0; messages-direct 9/0; my own 30 checks 30/0. map_check Go, rules_check exit 0; map_check does not read whether a page can show the words. The four map entries moved to reuse are live.\nNOT CHECKED: a real send, a mail program, PHP 8.0, MySQL 5.7, the live site.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "0bf490657d2e87c9606d885d4cef1cfbd0ec3e71e2fba853341901929ad64bae"
+   },
+   "n": 22244,
+   "at": "2026-12-25T11:55:56Z"
   }
  ],
- "last_n": 22237
+ "last_n": 22244
 }
