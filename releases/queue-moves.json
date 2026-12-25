@@ -1,194 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "take": true,
-   "note": "Builder session: the tier follows the ticket's real condition, by code; Planning starts",
-   "n": 21710,
-   "at": "2026-12-25T03:22:21Z"
-  },
-  {
-   "session": "UI/UX designer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "mockup",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)",
-    "note": "Mockup from the real ticket page with sample data, words only: the finished ticket's line (Resolved, Closed, merged, Pending), the next ticket's line, a held task's ending with the TRV- number, and FAQ 0120. Every state's exact words are in design/2426/README.md; 26 shot checks pass, no sideways scroll at 390. Open for the builder: a stored pause reason goes stale on the ticket that just got the turn; the FAQ folder 180-work-queue has no topic.md on live, so faq.php shows none of its entries."
-   },
-   "n": 21711,
-   "at": "2026-12-25T03:22:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "start",
-    "body": "Planning started. Read: decisions/0184 \u00a72, support moves 132/149/165, the live mirror's SupportQueue/SupportRun (time_exceeded no longer raises the tier since #2263 A2; nothing puts back the tiers the old rule raised). Live read run 51716033058 of support tickets 2 to 8 and 14 is under way.",
-    "role": "Session"
-   },
-   "n": 21712,
-   "at": "2026-12-25T03:23:47Z"
-  },
-  {
-   "session": "Simplicity Guardian (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r1: Pass. Each line opens with the fact (whose turn, why it ended, what is next) and holds folded at 390; nobody has to act, and nothing implies they do. Carry into the build: README open item 1 (a task on the ticket that just got the turn must not still say the queue is paused and name the old turn; it contradicts \"Its tasks can run now\"). Suggestions, not blocking: (1) the next ticket's line: \"It is this ticket's turn, and its tasks can run now. {no}'s turn is over ({end}), and this is next in the queue's order.\" The FAQ keeps the order rule. (2) The FAQ is one block of about 290 words: cut the how-it-is-caught-up, release-names-several and Verify now sentences."
-   },
-   "n": 21713,
-   "at": "2026-12-25T03:23:53Z"
-  },
-  {
-   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r1: Pass. Ran words.php with real TRV- numbers and read every line in full: Resolved, Closed, merged, all four Pending kinds and no kind, two tickets, none known, held (one, two, unreadable, full stop); and the FAQ sentence by sentence. Grammar, punctuation and plain words hold; no must-change. Suggestions, not blocking: (1) FAQ, 'Verify now works on any ticket' can be read as 'Verify is now working': 'The Verify now button works on any ticket, turn or not, because it is the site's own check rather than a task.' (2) FAQ, '(the turn passes on once each has ended)': '(the turn passes on once every one of their turns has ended)', since a Pending ticket's turn ends, not the ticket. (3) Three or more named tickets read 'A and B and C': use commas, 'A, B and C'."
-   },
-   "n": 21714,
-   "at": "2026-12-25T03:24:03Z"
-  },
-  {
-   "session": "Staff Views advocate (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "changes",
-    "note": "r1: changes, two; all 13 shots, README, words.php, FAQ and plan read. (1) Held Queued task: it says whose turn it is, not what happens to mine; the only button is Withdraw task, and the FAQ that explains it may not show (README, open 2). Endings become: one ticket \"(it is {no}'s turn; this ticket's tasks run by themselves when its turn comes)\"; two \"(it is the turn of {no} and {no}; this ticket's tasks run by themselves when its turn comes)\"; number unreadable \"(it is another ticket's turn; this ticket's tasks run by themselves when its turn comes)\"; no ticket named \"(no ticket has a turn; tasks run again once a release names a ticket or ends the pause)\". (2) README open 1 is a must, not an option: a ticket that just got the turn must not still show the old pause reason naming another ticket, against its own thread line. Until sent, its task reads \"{role} \u00b7 Queued: starting\" (agentLine's existing words). Finished, next, Pending threads and folded views: clear, nothing to do, no dead end. Suggestions, not blocking: next line \"Its tasks run by themselves now.\"; FAQ: lead with \"You don't need to do anything\"; split it into short paragraphs; make the TRV- number a link where the thread allows it."
-   },
-   "n": 21715,
-   "at": "2026-12-25T03:24:07Z"
-  },
-  {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "r1: changes, two. All 13 shots read at 1280 and 390, folded too. (1) The order is not true as worded: live sorts by all four priorities before tier (SupportQueue::SORTS badge = priority, tier DESC, due_at, id; PRIORITIES Critical, Urgent, Due, Routine), so an Urgent I goes before a Routine IV, but 'Critical first, then highest tier' says the Routine IV does. In the next ticket's thread line (words.php turn_yours, README 2) and in the FAQ entry, replace 'Critical first, then highest tier, then soonest due, then oldest' with 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest'. (2) README Open 1 leaves a false state open: a Queued task on the ticket that just got the turn can still say the queue is paused and name the old turn. Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until the task is sent its line is '{role} \u00b7 Queued: starting' (agentLine's own words for no reason). Everything else passes: place, newest-first reading order, the folded phone line, no sideways scroll, times with zone (R27), same look as the page's other lines. Suggestions, not blocking: held line's ending as its own sentence, not a second bracket after the reason's; keep TRV- numbers unbroken at 390; FAQ answer first, shorter."
-   },
-   "n": 21716,
-   "at": "2026-12-25T03:24:11Z"
-  },
-  {
-   "session": "Editorial Director (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "r1: two faults. (1) FAQ 0120: 'Verify now works on any ticket, turn or not, because it is the site's own check rather than a task.' is untrue: it is greyed on a merged or Closed ticket, with no Done-when, or with a check under way (SupportRun::verifyWhy; FAQ 0060). Replace with: 'Verify now doesn't wait for a turn, because it is the site's own check rather than a task.' (2) README, Open 1: on the ticket that just got the turn, a Queued task can still say the queue is paused and name the old turn, against its own thread's 'Its tasks can run now.' Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until sent, the task reads '{role} \u00b7 Queued: starting' (agentLine's own words). All other lines read true against plan r2. Suggestion, not blocking: FAQ 0080 'names the tickets still allowed to run' becomes 'says whose turn it is'."
-   },
-   "n": 21717,
-   "at": "2026-12-25T03:24:17Z"
-  },
-  {
-   "session": "UI/UX designer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "mockup",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, next-task, pending, held, faq, faq-0080: each -1280.png and -390.png)",
-    "note": "r2: takes the reviews in moves 21713 to 21717. Held task says whose turn it is and that its own tasks run by themselves when its turn comes; the order names all four priorities (FAQ only now); a task on the ticket with the turn reads 'Queued: starting', never a stored pause reason (next-task shots); the next ticket's line is shorter; Verify's two messages reworded to fit; FAQ 0120 answer first in short paragraphs, FAQ 0080 one phrase. 34 shot checks pass, no sideways scroll. Left: a TRV- number can break at its hyphen at 390 (needs a page-wide change). Exact words: design/2426/README.md."
-   },
-   "n": 21718,
-   "at": "2026-12-25T03:26:30Z"
-  },
-  {
-   "session": "Simplicity Guardian (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "r2: Pass, on 02946f0d4. The next ticket's line is three lines at 390 instead of five and puts what happens now before why. A held task says whose turn it is and that its own tasks run by themselves, so nobody has to work out what to do. The stale pause reason is gone: the ticket with the turn says Queued: starting. The FAQ answers its question in the first sentence, in five short paragraphs (about 190 words, from about 290). No must-changes."
-   },
-   "n": 21719,
-   "at": "2026-12-25T03:27:02Z"
-  },
-  {
-   "session": "Staff Views advocate (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "pass",
-    "note": "r2: pass (02946f0d4). Both r1 must-changes are in: a held task says whose turn it is and that its own tasks run by themselves when its turn comes (all four states have words); the ticket that just got the turn reads 'Queued: starting', no old pause reason. All 13 changed shots seen at 1280 and 390: each state says what it means, nothing for staff to press, no new dead end. Suggestion, not blocking: FAQ 0120's 'so staff don't need to do anything' could read 'so staff don't need to pass it on', since an Escalated ticket still waits for someone's answer."
-   },
-   "n": 21720,
-   "at": "2026-12-25T03:27:06Z"
-  },
-  {
-   "session": "Editorial Director (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "r2: pass (commit 02946f0d4). Both r1 must-changes are taken: FAQ 0120 says 'Verify now doesn't wait for a turn', and a stored pause reason is never shown once the ticket has the turn (the task reads 'Queued: starting'). The new thread, held-task, Verify and FAQ words read true against plan r2 and live's code; the priority order matches the queue's. FAQ 0080 changes only the one phrase, to the same term. No must-change."
-   },
-   "n": 21721,
-   "at": "2026-12-25T03:27:11Z"
-  },
-  {
-   "session": "UI/UX reviewer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "r2: pass (02946f0d4). Both r1 must-changes are met: (1) the order now reads 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest' in the FAQ, which matches live's sort, and the thread line no longer restates it; (2) a stored pause reason is never shown once the ticket has the turn: 'Queued: starting' (next-task shots, turn_reason). The changed shots read at 1280 and 390: the held line's ending is its own sentence, the next ticket's line is shorter and leads with the turn when folded, the FAQ answers first in short paragraphs, FAQ 0080 changes one phrase only. Nothing new is wrong. Not blocking: '. \u00b7' before Time on the held line is a doubled stop; a TRV- number still breaks at its hyphen at 390, left as the README says."
-   },
-   "n": 21722,
-   "at": "2026-12-25T03:27:15Z"
-  },
-  {
-   "session": "Editor (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
-   "id": 2426,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "r2: Pass (02946f0d4). Ran words.php with real TRV- numbers and live's pause reason and read each changed line in full: the next ticket's line after Resolved, Closed, merged, each Pending kind, two, three and none known; the held task for one, two, three, unreadable and no turn; '#12' as its TRV- number; Verify's two messages (as written in the README); FAQ 0120 sentence by sentence, and 0080's changed phrase. My r1 suggestions are taken ('Verify now doesn't wait for a turn', 'A, B and C'). No must-change. Suggestion, not blocking: FAQ 0080, 'a task says so with the reason, and says whose turn it is' repeats 'says': 'a task says so, with the reason and whose turn it is'."
-   },
-   "n": 21723,
-   "at": "2026-12-25T03:27:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "approve",
-    "note": "PM design approval on mockup r2 (move 21718, 02946f0d4). All five named roles pass: Simplicity Guardian 21719, Staff Views 21720, Editorial Director 21721, UI/UX 21722, Editor 21723. Approved with the reviewers' three wording edits suggested after r2: FAQ 0120 'so staff don't need to pass it on'; FAQ 0080 'a task says so, with the reason and whose turn it is'; and the no-ticket pause line 'a ticket's tasks run once a release names it or ends the pause'. The content editor confirms the three in the built page at the Build gate. Added build item from the design: a task on the ticket that just got the turn stops showing the old pause reason."
-   },
-   "n": 21724,
-   "at": "2026-12-25T03:27:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:faq",
-    "what": "FAQ entries don't show: the FAQ page's code skips a topic folder with no topic.md, and app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue have none on the live mirror, so every entry in them is hidden",
-    "why": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "Each FAQ folder with entries shows on faq.php; the cause is cited (a missing topic.md or a deliberate rule); a test fails when a folder with entries has no topic, or when its entries don't render",
-    "type": "issue",
-    "words": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
-    "refs": []
-   },
-   "n": 21725,
-   "at": "2026-12-25T03:27:55Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "done_when": "/admin/dashboard/support/2 shows 'Its turn is over'; /admin/dashboard/support/2 shows 'Next: TRV-'; tools/support-step5-tests/queue_turn.php passes",
@@ -4925,7 +4737,62 @@
    },
    "n": 22138,
    "at": "2026-12-25T09:22:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "From #2445: release 1 is live since 2026-12-25 09:13 UTC (Release #854, byte-checked). Live plus 48 hours is 2026-12-27 09:13 UTC: the reminder is due by then for any ticket waiting for Jason, and by 2026-12-27 06:38 UTC for ticket 5 (TRV-20261218-00005).",
+    "role": ""
+   },
+   "n": 22139,
+   "at": "2026-12-25T09:23:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Release: live as #854, published 2026-12-25 09:13:33 UTC, byte-checked; Tier 4 Go is move 22122, sent and merged by code (22129, PR #2919). Release & QA is reading ticket 5 on live for Verifying. Claims returned; the files are with #2456 and #2460's builder, who has the reviewers' later points, Tier 4's test-Founder point among them.",
+    "role": ""
+   },
+   "n": 22140,
+   "at": "2026-12-25T09:23:37Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2464,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed d97bfd911977ad465bc24b491d1905a8e2e2cb73 for PR #2920 signin-code-email-2464.zip (sha256 0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 22141,
+   "at": "2026-12-25T09:27:07Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2464,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2920 signin-code-email-2464.zip (sha256 0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4): signin-code-email-2464.zip is in main (d97bfd911, PR #2920), run https://github.com/degraffics/traversence/actions/runs/51762259397.",
+    "role": "release-send"
+   },
+   "n": 22142,
+   "at": "2026-12-25T09:27:22Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Verifying read on live (Release & QA, a separate subagent, not the builder) for #2445 release 1, live as Release #854, mirror 13327c5 (Sync 2026-12-25 09:15 UTC). Its seven site files are byte-identical to the zip 21a9e850\u20263bb7. All three Done-when items are Go. One fault found outside them (below).\n(1) /admin/dashboard/support/5 shows \"Pending \u00b7 Requester reply (Jason)\": Go, at 1280 and 390 (live-read run 51762593568, 09:24 UTC, test Executive).\n(2) /admin/dashboard/support/5 shows \"Its turn is over (Pending: Requester reply (Jason)\": Go, at 1280 and 390, same run. Both thread lines are stamped 09:15 UTC: Escalated to Pending, then the turn's end, naming TRV-20261218-00006 as next.\n(3) tools/support-step5-tests/founder_wait.php: Go, 157/0 on a copy of the live mirror 13327c5, on local MariaDB, also through donewhen.py.\nTHE TURN: passed to TRV-20261218-00006. Its answer task's call is stamped 09:15:01 UTC and it finished at 09:18; the ticket is now Resolving, 9 of 10 tasks complete (run 51762839187). Its own \"It is this ticket's turn\" line was not seen: the page shows only the newest three.\nTICKET 5'S PAGE: HTTP 200 at both widths, no sideways scroll; the waiting box, the greyed Status with its reason and the page's link are there. No error text on any page read.\nFOUND, needs its own ticket: the queue's list, /admin/dashboard/support?sq_st=all, scrolls sideways at 1280: 1398 wide, the Priority column past the edge (R17). At 390 it fits. Most likely this release's longer status caused it: the status cell never wraps, and on a sample list \"Pending \u00b7 Requester reply (Jason)\" made the table's least width 158 px more than \"Escalated\", the ticket's status before. No reading of the live list's width from before the release was found, so that is not proved. The Build gate missed it: neither the page test nor I opened the list with such a ticket on it. Fix: let the status cell in app/admin/support-console.php wrap, and test the list at 1280 with this status.\nNOT CHECKED: screenshots (this session can't download a run's artifact), so the layout is read from the text and the measured widths; Jason's own view of the page; the list with its default filter.\nRuns: 51762384835 (no page text in its log), 51762593568 and 51762839187 (their logs, my own, deleted after reading). Nothing was pressed or changed on live.",
+    "role": "Release & QA"
+   },
+   "n": 22143,
+   "at": "2026-12-25T09:29:08Z"
   }
  ],
- "last_n": 22131
+ "last_n": 22143
 }
