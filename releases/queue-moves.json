@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "r1: changes (design/2456 at 0be9a7fec; all 46 shots looked at). Must-changes:\n(1) FAQ 0930, the fixed sentence is missing. First sentence: \"The site emails the Founder (Jason) itself, through its own system email, so nothing outside has to be allowed to send mail.\" Replace \"A reminder goes out when a question on a support ticket has waited ... it is sent once more.\" with: \"After 2 days, the site sends Jason one reminder for each question on a support ticket that still waits for his answer, with the link to answer on the ticket. A reply to that email moves nothing. If that email fails, the site sends the reminder once more.\"\n(2) FAQ 0930, \"So does a notice that ... about to expire\" says the key notice goes again if it stalls; live sends it once per key and expiry date (FounderMail::tokenExpiry). Replace with: \"A notice that one of the site's GitHub keys is about to expire goes out once for each key and expiry date.\"\n(3) fr_task, \"it waits for his answer on {link}, in chat, by Microsoft 365 email or...\" reads as if he could answer in chat. Replace the whole text with: \"Tell Jason another way: the site's reminder about {what} was not delivered. In chat, by Microsoft 365 email or a message in releases/batch.json, tell him the question waits for his answer on {link}. Then finish this task with how, when (UTC) and a reference (a link or the message id). A reply to you approves nothing.\"\n(4) fr_pulse (held, failed, not delivered lines): \"It is in his Pulse.\" follows \"its email\", so \"it\" reads as the email, and it seems to contradict \"not delivered\". Replace with: \"The reminder is in his Pulse, but only its email counts as delivery.\"\n(5) fr_mail, another brief waits: he answers a question, not a task. Replace with: \"The CEO also asks you another question on this ticket (task #452). It has its own reminder.\" Several: \"The CEO also asks you {n} other questions on this ticket (tasks #452 and #470). Each has its own reminder.\"\n(6) fr_mail, last paragraph: \"there\" is a paragraph or two away from what it names. Replace with: \"Nothing is approved until you record your answer on the ticket. This is the only reminder for this question.\"\n(7) FAQ 0080, the reminder paragraph: \"the time an Escalated ticket is allowed at its priority\" can't be understood without another page, \"its delivery\" has no clear owner, and the CEO's task is told twice, out of order. From \"The thread says what is known of its delivery.\" to \"never that he answered.\" replace with: \"The thread says whether the reminder was delivered. If its email is held, the site keeps trying: for 30 minutes on a Critical ticket, 2 hours on an Urgent one, and 24 hours on a Due or Routine one. If the email fails, the site sends the reminder once more. If it still isn't delivered, the CEO gets a task on the ticket: tell Jason another way, then record how, when and a reference. Only the CEO can finish that task, and only Jason can withdraw it. Once it is finished, the thread says he was told, never that he answered.\""
-   },
-   "n": 22035,
-   "at": "2026-12-25T08:26:21Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4602,7 +4590,22 @@
    },
    "n": 22434,
    "at": "2026-12-25T14:40:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "Support queue release 5 of 7: Jason's answer on the ticket. Review, Decide, Done; changes sent back; Change my answer; Ask again and Withdraw; the sign-in return. Needs releases 3 and 4.",
+    "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25).",
+    "source": "",
+    "goal": "launch checklist: Founder decisions in one guided flow",
+    "goal_words": "launch checklist: Founder decisions in one guided flow",
+    "level": "due",
+    "done_when": "support-founder-answer-test passes"
+   },
+   "n": 22435,
+   "at": "2026-12-25T14:40:44Z"
   }
  ],
- "last_n": 22434
+ "last_n": 22435
 }
