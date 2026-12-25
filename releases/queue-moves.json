@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jNFktV5wsHJY9aG7v)",
-   "id": 2387,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "ref": "design/2387/@51a42f2 (claude/donewhen-whole)",
-    "note": "UI/UX reviewer: changes, two items (#2387, 51a42f2; box, over and held at 1280 and 390). The box keeps a ~3,900-character paste whole and its size line reads right. (1) donewhen-over-390: the size line is cut off at the box edge ('\u2026 21 items: Verify reads up to'); let it wrap (R17, R23). (2) The over-limit line and items 21-23 in the held list don't visibly change colour, and colour alone wouldn't do: mark them in words ('\u00b7 not read by Verify') in a visible Grounded Amber #8f5600 (brand.md \u00a78). Build note: make the held note's \u270e the action itself (R23). One panel role only."
-   },
-   "n": 21266,
-   "at": "2026-12-24T19:43:01Z"
-  },
-  {
    "session": "editorial-director (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4715,7 +4702,18 @@
    },
    "n": 21665,
    "at": "2026-12-25T02:38:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "decision",
+    "body": "CTO build review, #2415 round 2 (plain review, not Tier 4). Commit cbf612aee, zip fbc4bd23..3bf1 (sha matches); diffed vs round 1 and mirror 5fead11; Dispatcher.php and Operations.php unchanged, Scheduler and service-defs only reworded.\nCONFIRMED: M1 QueueDispatch.php:477 hands on only question/decision records whose body starts with the ask prefix; QbProbe.php:81 asks() anchors the full words, :111 onRecord. A quote mid-sentence, start, answer and another service's words queue nothing (end-to-end via QueueDispatch::record). M2 :240 step 3 'as expected' only after a CAPTURED 2a and a 4xx other than 404/405, else inconclusive; :251 4c only on a read-back status that is neither AUTHORIZED nor CAPTURED; :257 5a only on the same id; 2b, 4b, 5b, voids 'measured'. A wrong capture or void path can no longer read as proof. S1 QuickBooksPay.php:951 refuses the one-row layout, a row other than 2, or a row whose env is production, before any token refresh. S2 :73 GET_LOCK around the ask list in onRecord and run; :156 run key claimed before the ask comes off. S3 :302 stuck() after STUCK_AFTER 600 s (Routine kill timer 300 s, Dispatcher::CLASSES), reported once on the ticket plus a system ticket; read each tick. S4 :335 error field redacted, plus tok* tokens. S5 early stop after a failed token, card on file or hold; every c-hold opened is voided (:287). Test cards: QuickBooksPay.php:928 tries both numbers, :964 refuses any other number, records only the last four.\nTEST: re-run here on mirror plus zip: unpatched it dies at qb-probe.php:220 (DELETE on site_release_settings before that table exists in the hook section). With a one-line CREATE TABLE IF NOT EXISTS guard: 87 passed, 0 failed, hook end to end included.\nREMAINING (none blocking): N1 fix the test's line 220 so it runs as shipped (a test-only change; no app file changes). N2 an early stop at 4a/a3/b2 leaves an earlier sandbox hold open (lapses by itself; sandbox, no money). N3 saveCard over payCallRaw later (round-1 follow-up). Endpoints and cards are still unconfirmed against Intuit's docs; the run measures them and its verdicts are now honest.\nMUST-FIX: none in app code.\nRECOMMENDATION for Tier 4: Go on design and code, provided N1 is fixed in the test before Release & QA's gate (or that gate re-runs it with the guard). Tier 4 should still confirm builder/reviewer separation (release.json names the coordinator's session).",
+    "role": "cto"
+   },
+   "n": 21666,
+   "at": "2026-12-25T02:40:40Z"
   }
  ],
- "last_n": 21665
+ "last_n": 21666
 }
