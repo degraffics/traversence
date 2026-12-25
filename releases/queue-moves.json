@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning gate (PM, session manager), structured: Go, as recorded in move 21067 (ADR manager 21004, CTO 21005, Tier IV ruling 21006).",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21286,
-   "at": "2026-12-24T19:49:53Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "design": {
@@ -4705,7 +4692,18 @@
    },
    "n": 21685,
    "at": "2026-12-25T02:55:32Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5jsyRqhj3YC57oXJnR)",
+   "id": 2392,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO), second look: GO on bd397f4eb87a502e81fbdb3e1b2b9229bb585a83 (PR #2901, plan r3). It replaces my NO-GO on 483f1b55 (move 21683). No open defects.\n\nDifference from 483f1b55, read in full: two files. test_session_hooks.py: the one failing test drops GITHUB_ACTIONS from the environment it gives align.py, in both of its calls; its assertions are unchanged. handoffs/2392-plan.md: r3 states the cause and that both commands run with and without GITHUB_ACTIONS=true. align.py is not touched.\n\nDefect 1: fixed. PR run 51712734846, on this head, is green: the drift step says Go and the tests step ran and gives 102 passed (read from the job log).\n\nMy own runs in a separate copy: rules_drift Go; 102 passed with and without GITHUB_ACTIONS=true, on the head and again merged onto main d67ae72.\n\nConditions (move 21676): 1 to 5 met; the files they cover are unchanged since move 21683. 6: the PR's green run is met. Still due after the merge: on a fresh copy of main, the workflow's two commands, the tests with and without GITHUB_ACTIONS=true, with the main commit and raw output recorded here.\n\nThis GO is for this head only; a new commit needs a new look.",
+    "role": "CTO"
+   },
+   "n": 21686,
+   "at": "2026-12-25T02:55:41Z"
   }
  ],
- "last_n": 21685
+ "last_n": 21686
 }
