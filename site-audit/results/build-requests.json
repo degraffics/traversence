@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T07:16:07.311Z",
+ "at": "2026-12-25T07:24:35.328Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10644,7 +10644,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 5, accounted for 1 (received 5, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "why": "It stays down: open since Dec 25, 07:16 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 2, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15057,9 +15057,39 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2445 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2445 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2445 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for the simplicity veto and the brand's voice; record it: queue.py design 2445 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2445 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2445 review --role adr-manager --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2445 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2445/design/2445 (waiting, waiting-thread, greyed, ruling, ruling-other, ruling-staff, relayed-thread, answered-thread, answered-task, closed, closed-jason, closed-thread, email, email-tier5, faq-0080, faq-0120: -1280.png and -390.png)) for the admin page as staff see it; record it: queue.py design 2445 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -15338,7 +15368,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15926,11 +15956,11 @@
   "totals": {
    "agent": 14777,
    "escalation": 144,
-   "substitution": 1201,
-   "person": 3993,
+   "substitution": 1209,
+   "person": 3994,
    "governance": 125
   },
-  "agent_share": 0.917,
+  "agent_share": 0.916,
   "days": [
    {
     "day": "2026-12-12",
@@ -16040,8 +16070,8 @@
     "day": "2026-12-25",
     "agent": 99,
     "escalation": 0,
-    "substitution": 157,
-    "person": 82,
+    "substitution": 165,
+    "person": 83,
     "governance": 0
    }
   ],
@@ -16114,7 +16144,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 95,
+    "substitution": 96,
     "person": 1423,
     "governance": 22
    },
@@ -16146,8 +16176,8 @@
     "role": "Project Manager",
     "agent": 10491,
     "escalation": 121,
-    "substitution": 848,
-    "person": 1412,
+    "substitution": 855,
+    "person": 1413,
     "governance": 57
    },
    {
@@ -17369,7 +17399,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 42,
+    "substitution": 43,
     "person": 6,
     "governance": 0
    },
@@ -17387,8 +17417,8 @@
     "role": "Project Manager",
     "agent": 34,
     "escalation": 0,
-    "substitution": 109,
-    "person": 66,
+    "substitution": 116,
+    "person": 67,
     "governance": 0
    },
    {
@@ -17411,6 +17441,62 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:24:00Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "design:mockup",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:23:58Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:20:07Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:18:21Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "files",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:17:42Z",
+    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-25T07:17:03Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:17:01Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T07:16:19Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2448,
     "at_utc": "2026-12-25T07:15:11Z",
@@ -17529,62 +17615,6 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2448,
-    "at_utc": "2026-12-25T07:03:24Z",
-    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T07:02:45Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2445,
-    "at_utc": "2026-12-25T07:02:02Z",
-    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T07:01:22Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "outcome",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T07:00:44Z",
-    "who": "Release & QA (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:57:06Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:55:42Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T06:55:03Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  },
@@ -17596,6 +17626,6 @@
   "implementation": 0,
   "confirmation": 108,
   "stuck": 46,
-  "done": 135
+  "done": 134
  }
 }
