@@ -9,11 +9,16 @@ if (strpos((string) realpath($app), 'traverse-3way-sync') !== false) { fwrite(ST
 putenv('TV_TEST=1'); @mkdir($out, 0777, true);
 require __DIR__ . '/words.php';
 
-// the copy's paused() ends with the proposed words instead of "(only ticket #2 runs)"
+// the four places in the copy's SupportRun.php whose words change; the builder's code has its own way to read whose turn it is ($turnNos stands in)
 $f = $app . '/lib/SupportRun.php'; $src = (string) file_get_contents($f);
-$was = "(\$d['allow'] ? ' (only ticket ' . implode(', ', array_map(fn (\$i) => '#' . \$i, \$d['allow'])) . ' runs)' : '')";
-if (strpos($src, $was) !== false) file_put_contents($f, str_replace($was, "\\turn_held(\$GLOBALS['turnNos'])", $src));
-elseif (strpos($src, "\\turn_held(") === false) { fwrite(STDERR, "paused() has changed: update the mockup\n"); exit(1); }
+foreach ([
+    "return 'paused: ' . mb_substr(trim((string) (\$d['why'] ?? 'the support queue is paused')), 0, 200) . (\$d['allow'] ? ' (only ticket ' . implode(', ', array_map(fn (\$i) => '#' . \$i, \$d['allow'])) . ' runs)' : '');"
+        => "return \\turn_paused(mb_substr(trim((string) (\$d['why'] ?? 'the support queue is paused')), 0, 200), \$GLOBALS['turnNos'], \$ticket > 0);",
+    "\$why = preg_replace('/^Queued:\\s*/', '', \$nx);" => "\$why = \\turn_reason(\$nx);",
+    "' It runs while the support queue is ' . \$pz . ': Verify runs by code, not as a task, so the pause does not hold it.'" => "' It runs while the support queue is ' . \$pz . ' Verify runs by code, not as a task, so the pause does not hold it.'",
+    "'. It ran while the support queue is ' . \$pz . ' (Verify runs by code, not as a task)'" => "'. It ran while the support queue is ' . \$pz . ' Verify runs by code, not as a task.'",
+] as $was => $now) { if (substr_count($src, $was) !== 1) { fwrite(STDERR, "the live code has changed (or this copy is used already): $was\n"); exit(1); } $src = str_replace($was, $now, $src); }
+file_put_contents($f, $src);
 
 require_once $app . '/admin/widgets.php'; require_once $app . '/admin/support-ticket-console.php';
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'tv', getenv('MYSQL_TEST_PASS') ?: 'tv', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -26,7 +31,7 @@ $shell = fn (string $b) => '<!doctype html><html><head><meta charset="utf-8"><me
 $pf = $app . '/data/support-paused.json'; $file = json_decode((string) file_get_contents($pf), true);   // the live file's own words; only the copy's allow list changes
 $no = fn (int $id) => (string) $S::ticket($pdo, $id)['ticket_no'];
 $turn = function (array $ids) use ($pf, $file, $no) { file_put_contents($pf, json_encode(['allow' => $ids] + $file)); $GLOBALS['turnNos'] = array_map($no, $ids); };
-$as = function (int $id) use ($pdo, $S, $no) { $t = $S::ticket($pdo, $id); return ['no' => $t['ticket_no'], 'status' => $t['status'], 'merged' => $t['merged_into'] ? $no((int) $t['merged_into']) : '', 'kind' => $S::PENDING[$t['pending_kind']] ?? '', 'detail' => (string) $t['pending_detail']]; };
+$as = function (int $id) use ($pdo, $S, $no) { $t = $S::ticket($pdo, $id); return ['no' => $t['ticket_no'], 'status' => $t['status'], 'merged' => $t['merged_into'] ? $no((int) $t['merged_into']) : '', 'kind' => $S::PENDING[$t['pending_kind']] ?? '', 'detail' => turn_detail((string) $t['pending_kind'], (string) $t['pending_detail'], fn (int $i) => (string) (($S::ticket($pdo, $i) ?? [])['ticket_no'] ?? ''))]; };
 $save = function (string $name, int $id) use ($pdo, $S, $out, $shell) {   // the lines a few minutes apart, so the thread reads as it would
     foreach (['support_thread', 'support_tasks'] as $t) $pdo->exec("UPDATE $t SET at = DATE_ADD('2026-01-05 16:00:00', INTERVAL id * 3 MINUTE)");
     $pdo->exec("UPDATE support_tickets SET at = '2026-01-05 16:00:00', due_at = DATE_ADD('2026-01-05 23:59:59', INTERVAL priority - 1 DAY)");
@@ -62,7 +67,7 @@ $S::apply($pdo, $a, 'verify_pass', ['reason' => 'every Done-when item Go (1 of 1
 $end = $as($a);
 $S::line($pdo, $a, 'action', 'the system', turn_over($end, $no($b))); $S::line($pdo, $b, 'action', 'the system', turn_yours([$end]));
 $turn([$b]);
-$stale = $R::agentLine($pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $b ORDER BY id LIMIT 1")->fetch(PDO::FETCH_ASSOC));
+$started = $R::agentLine($pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $b ORDER BY id LIMIT 1")->fetch(PDO::FETCH_ASSOC));
 $save('finished', $a); $save('next', $b);
 
 // 4. B waits on its requester: Pending ends its turn, C gets it
@@ -72,12 +77,26 @@ $S::line($pdo, $b, 'action', 'the system', turn_over($end, $no($c))); $S::line($
 $turn([$c]);
 $save('pending', $b);
 
+// a Pending that waits on another ticket, typed as its internal number
+$S::apply($pdo, $c, 'pend', ['kind' => 'ticket', 'detail' => '#' . $a, 'reason' => 'sample'], 'Project Manager'); $other = $as($c);
+// Verify's two messages, written by the real verifyNow() and applied from a sample result, on a ticket the pause holds
+$v = $mk(4, 'Sample: a held ticket is verified', "Sample.\nDone when: the sample item shows", 3, 1); $turn([$a]); $work($v, [['Read the page', 'task', 'Support agent']]);
+$R::$runnerState = fn (string $file): ?string => 'active'; $call = '';
+$R::$sender = function (string $ev, array $p) use (&$call) { if (isset($p['call'])) $call = (string) $p['call']; return ''; };
+$R::verifyNow($pdo, $v, 'Sample staff');
+$R::fromGit($pdo, (string) json_encode(['moves' => [['n' => 1, 'event' => 'verify_ticket', 'ticket' => $v, 'task' => 0, 'call' => $call, 'run' => 'sample run', 'items' => [['n' => 1, 'item' => 'the sample item shows', 'verdict' => 'Unread', 'evidence' => 'sample']], 'evidence' => 'items', 'session' => 'support-live-read (sample)']]]));
+$vl = array_values(array_filter(array_column($S::thread($pdo, $v), 'body'), fn ($l) => strpos($l, 'while the support queue is') !== false));
+
 // every state's words, for the README
 $x = fn (string $st, string $m = '', string $k = '', string $d = '') => ['no' => 'TRV-20260105-00001', 'status' => $st, 'merged' => $m, 'kind' => $k, 'detail' => $d];
-$n2 = 'TRV-20260105-00002'; $say = [];
-foreach (['Resolved' => $x('Resolved'), 'Closed' => $x('Closed'), 'Merged' => $x('Resolving', 'TRV-20260105-00003'), 'Pending, requester' => $x('Pending', '', 'Requester reply', 'a photo of the front door'), 'Pending, ticket' => $x('Pending', '', 'Other ticket', 'TRV-20260105-00003'), 'Pending, service' => $x('Pending', '', 'Outside service', 'the map service\'s answer'), 'Pending, date' => $x('Pending', '', 'Scheduled date', 'the sample fair opens')] as $k => $t) { $say[] = "over · $k: " . turn_over($t, $n2); $say[] = "yours · after $k: " . turn_yours([$t]); }
-$say[] = 'yours · after two: ' . turn_yours([$x('Resolved'), ['no' => 'TRV-20260105-00004'] + $x('Closed')]); $say[] = 'yours · none known: ' . turn_yours([]);
-foreach ([['TRV-20260105-00001'], ['TRV-20260105-00001', 'TRV-20260105-00004'], null, []] as $h) $say[] = 'held: Project Manager · Queued: the support queue is paused: <why>' . turn_held($h);
-file_put_contents("$out/words.txt", implode("\n", $say) . "\n");
-echo implode("\n", $say) . "\n\nA task on the ticket that just got the turn, before the sweep reaches it, reads: $stale\n";
+$n2 = 'TRV-20260105-00002'; $x4 = ['no' => 'TRV-20260105-00004'] + $x('Closed'); $x5 = ['no' => 'TRV-20260105-00005'] + $x('Pending'); $say = [];
+foreach (['Resolved' => $x('Resolved'), 'Closed' => $x('Closed'), 'merged' => $x('Resolving', 'TRV-20260105-00003'), 'Pending, requester' => $x('Pending', '', 'Requester reply', 'a photo of the front door'), 'Pending, "#1" typed' => $other] as $k => $t) { $say[] = "1 over, $k: " . turn_over($t, $n2); $say[] = "2 next, after $k: " . turn_yours([$t]); }
+foreach ([[$x('Resolved'), $x4], [$x('Resolved'), $x4, $x5], []] as $l) $say[] = '2 next, after ' . count($l) . ': ' . turn_yours($l);
+foreach ([['TRV-20260105-00001'], ['TRV-20260105-00001', 'TRV-20260105-00004'], ['TRV-20260105-00001', 'TRV-20260105-00004', 'TRV-20260105-00005'], null, []] as $h) $say[] = '3 held: Project Manager · Queued: the support queue is ' . turn_paused('{why}', $h);
+$say[] = '3 a reason with its own full stop: ' . turn_paused('all stops.', ['TRV-20260105-00001']);
+$say[] = '3 asked of no ticket: ' . $R::paused(0);
+$say[] = '4 a Queued task on the ticket with the turn: ' . $started;
+foreach ($vl as $l) $say[] = '5 Verify: ' . $l;
+echo implode("\n", $say) . "\n";
 file_put_contents($pf, json_encode($file));
+if ($started !== 'Support agent · Queued: starting' || count($vl) !== 2) { fwrite(STDERR, "FAIL: starting, or Verify's two messages\n"); exit(1); }

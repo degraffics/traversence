@@ -31,10 +31,16 @@ for (const w of [1280, 390]) {
   if (!(await p.locator('#st-tasks').evaluate((d) => d.open))) await p.locator('#st-tasks > summary').click();
   for (const g of await p.locator('#st-tasks [data-st=tg]').all()) await g.click();
   const tx = await p.locator('#st-tasks').innerText();
-  ok(`${w} held: names the TRV- number, no internal id`, tx.includes("it is TRV-20260105-00001's turn; only its tasks can run") && !/ticket #\d/.test(tx), tx); await flat('held');
+  ok(`${w} held: names the TRV- number, no internal id`, tx.includes("a builder lane). It is TRV-20260105-00001's turn; this ticket's tasks run by themselves when its turn comes.") && !/ticket #\d/.test(tx), tx); await flat('held');
   await shot(p, '#st-tasks', 'a held ticket\'s tasks, opened', 'held', w);
-  await p.goto(faq); const q = p.locator('details', { hasText: 'which ticket gets the next turn' }); await q.evaluate((d) => { d.open = true; d.id = 'mk-faq'; d.style.marginTop = '60px'; });
-  ok(`${w} faq: one entry`, await q.count() === 1); await flat('faq');
-  await shot(p, '#mk-faq', 'the new FAQ entry, as the FAQ page draws it', 'faq', w);
+  await p.goto(`file://${dir}/next.html`); await p.waitForTimeout(150);   // the next ticket's own task, before it is sent
+  if (!(await p.locator('#st-tasks').evaluate((d) => d.open))) await p.locator('#st-tasks > summary').click();
+  await p.locator('#st-tasks [data-st=tg]').first().click(); const nt = await p.locator('#st-tasks').innerText();
+  ok(`${w} next, its task: starting, no pause reason`, nt.includes('Support agent · Queued: starting') && !nt.includes('paused'), nt); await flat('next task');
+  await shot(p, '#st-tasks', 'the next ticket\'s task, before it is sent', 'next-task', w);
+  for (const [name, title, text] of [['faq', 'which ticket gets the next turn', 'the new FAQ entry'], ['faq-0080', 'who is it waiting on, and where is its Done-when', 'FAQ 0080, one phrase changed']]) {
+  await p.goto(faq); const q = p.locator('details', { has: p.locator('summary', { hasText: title }) }); ok(`${w} ${name}: one entry`, await q.count() === 1);
+  await q.evaluate((d) => { d.open = true; d.id = 'mk-faq'; d.style.marginTop = '60px'; }); await flat(name); await shot(p, '#mk-faq', text + ', as the FAQ page draws it', name, w);
+  }
 }
 await b.close(); console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);
