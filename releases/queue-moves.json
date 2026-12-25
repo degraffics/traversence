@@ -1,33 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2426,
-   "design": {
-    "kind": "approve",
-    "note": "PM design approval on mockup r2 (move 21718, 02946f0d4). All five named roles pass: Simplicity Guardian 21719, Staff Views 21720, Editorial Director 21721, UI/UX 21722, Editor 21723. Approved with the reviewers' three wording edits suggested after r2: FAQ 0120 'so staff don't need to pass it on'; FAQ 0080 'a task says so, with the reason and whose turn it is'; and the no-ticket pause line 'a ticket's tasks run once a release names it or ends the pause'. The content editor confirms the three in the built page at the Build gate. Added build item from the design: a task on the ticket that just got the turn stops showing the old pause reason."
-   },
-   "n": 21724,
-   "at": "2026-12-25T03:27:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:faq",
-    "what": "FAQ entries don't show: the FAQ page's code skips a topic folder with no topic.md, and app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue have none on the live mirror, so every entry in them is hidden",
-    "why": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "Each FAQ folder with entries shows on faq.php; the cause is cited (a missing topic.md or a deliberate rule); a test fails when a folder with entries has no topic, or when its entries don't render",
-    "type": "issue",
-    "words": "Found by #2426's builder. R16 (decisions/0057): every build adds FAQ entries for what changed, and they must be seen. Entries shipped into these folders, including today's 0060 and 0080 and #2426's 0120, never reach visitors. Whether the skip is deliberate isn't known: check 0057 and the FAQ code's history first.",
-    "refs": []
-   },
-   "n": 21725,
-   "at": "2026-12-25T03:27:55Z"
-  },
-  {
    "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
    "id": 2426,
    "done_when": "/admin/dashboard/support/2 shows 'Its turn is over'; /admin/dashboard/support/2 shows 'Next: TRV-'; tools/support-step5-tests/queue_turn.php passes",
@@ -4808,7 +4781,18 @@
    },
    "n": 22142,
    "at": "2026-12-25T09:27:22Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Verifying read on live (Release & QA, a separate subagent, not the builder) for #2445 release 1, live as Release #854, mirror 13327c5 (Sync 2026-12-25 09:15 UTC). Its seven site files are byte-identical to the zip 21a9e850\u20263bb7. All three Done-when items are Go. One fault found outside them (below).\n(1) /admin/dashboard/support/5 shows \"Pending \u00b7 Requester reply (Jason)\": Go, at 1280 and 390 (live-read run 51762593568, 09:24 UTC, test Executive).\n(2) /admin/dashboard/support/5 shows \"Its turn is over (Pending: Requester reply (Jason)\": Go, at 1280 and 390, same run. Both thread lines are stamped 09:15 UTC: Escalated to Pending, then the turn's end, naming TRV-20261218-00006 as next.\n(3) tools/support-step5-tests/founder_wait.php: Go, 157/0 on a copy of the live mirror 13327c5, on local MariaDB, also through donewhen.py.\nTHE TURN: passed to TRV-20261218-00006. Its answer task's call is stamped 09:15:01 UTC and it finished at 09:18; the ticket is now Resolving, 9 of 10 tasks complete (run 51762839187). Its own \"It is this ticket's turn\" line was not seen: the page shows only the newest three.\nTICKET 5'S PAGE: HTTP 200 at both widths, no sideways scroll; the waiting box, the greyed Status with its reason and the page's link are there. No error text on any page read.\nFOUND, needs its own ticket: the queue's list, /admin/dashboard/support?sq_st=all, scrolls sideways at 1280: 1398 wide, the Priority column past the edge (R17). At 390 it fits. Most likely this release's longer status caused it: the status cell never wraps, and on a sample list \"Pending \u00b7 Requester reply (Jason)\" made the table's least width 158 px more than \"Escalated\", the ticket's status before. No reading of the live list's width from before the release was found, so that is not proved. The Build gate missed it: neither the page test nor I opened the list with such a ticket on it. Fix: let the status cell in app/admin/support-console.php wrap, and test the list at 1280 with this status.\nNOT CHECKED: screenshots (this session can't download a run's artifact), so the layout is read from the text and the measured widths; Jason's own view of the page; the list with its default filter.\nRuns: 51762384835 (no page text in its log), 51762593568 and 51762839187 (their logs, my own, deleted after reading). Nothing was pressed or changed on live.",
+    "role": "Release & QA"
+   },
+   "n": 22143,
+   "at": "2026-12-25T09:29:08Z"
   }
  ],
- "last_n": 22142
+ "last_n": 22143
 }
