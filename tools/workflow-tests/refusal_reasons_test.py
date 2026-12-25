@@ -26,6 +26,7 @@ ago = lambda minutes: (NOW - datetime.timedelta(minutes=minutes)).strftime('%Y-%
 shown = lambda t: t[:16].replace('T', ' ')
 LIVE_RUN = "<?php\nclass SupportRun {\n    public static function onTask($t) {\n        return 'live " + PLANTED + "';\n    }\n    public static function applyVerify($t) {\n        return 1;\n    }\n}\n"
 MINE_RUN = LIVE_RUN.replace("'live " + PLANTED + "'", "'reply " + PLANTED + "'")
+MINE_RUN_TOP = MINE_RUN.replace('<?php\n', '<?php\n// a line outside any function: every claim on the file holds it (move 22634)\n', 1)
 
 
 def sh(*a, cwd=None, date=None):
@@ -198,12 +199,12 @@ class InFlight(Case):
     clause = 2
 
     def holder(self, **k):
-        return self.world({RUN: MINE_RUN}, claims=[claim(OTHER, RUN, ['applyVerify'], HOLDER + '.zip')], **k)
+        return self.world({RUN: MINE_RUN_TOP}, claims=[claim(OTHER, RUN, ['applyVerify'], HOLDER + '.zip')], **k)
 
     def test_the_2393_refusal_names_2387s_claim(self):
         w = self.refused(self.holder(), 'Reason code: in-flight/claim (exit 1)', 'File: ' + RUN, 'Held by: ' + HOLDER, 'Session: ' + OTHER, 'Held since: %s UTC' % shown(ago(60)), GO_FIRST,
                          'python3 tools/page-audit/zipcheck.py releases/handover/%s.zip --mirror "<mirror folder>" --session %s' % (STEM, ME))
-        self.assertIn('in-flight/claim: %s, held by %s (%s), since' % (RUN, HOLDER, OTHER), w.land_log)
+        self.assertIn('in-flight/claim: %s, part (top), held by %s (%s), since' % (RUN, HOLDER, OTHER), w.land_log)
         self.assertIn('  in-flight: ' + RUN, w.log)   # the send job says the file; who holds it is looked up on main by land
         self.assertNotIn(HOLDER, w.marker)
 
@@ -313,7 +314,7 @@ class EachReason(Case):
 
     def test_the_handovers_flags_are_quoted_for_the_shell(self):
         q = """Why doesn't "Open now" show my shop?"""
-        w = self.world({RUN: MINE_RUN}, claims=[claim(OTHER, RUN, ['applyVerify'], HOLDER + '.zip')], ho={'drops': q})
+        w = self.world({RUN: MINE_RUN_TOP}, claims=[claim(OTHER, RUN, ['applyVerify'], HOLDER + '.zip')], ho={'drops': q})
         self.refused(w, 'in-flight/claim', """--drops 'Why doesn'"'"'t "Open now" show my shop?'""")
 
     def test_the_same_refusal_is_recorded_once(self):
@@ -545,7 +546,7 @@ class Trust(Case):
     clause = 1
 
     def setUp(self):
-        self.w = self.world({RUN: MINE_RUN}, claims=[claim(OTHER, RUN, ['applyVerify'], HOLDER + '.zip')])
+        self.w = self.world({RUN: MINE_RUN_TOP}, claims=[claim(OTHER, RUN, ['applyVerify'], HOLDER + '.zip')])
         self.f = rr.Facts(self.w.zip, self.w.mirror, self.w.docs, self.w.head)
 
     def test_a_forged_marker_says_only_what_main_finds(self):
@@ -645,7 +646,7 @@ class Trust(Case):
     def test_each_fact_is_kept_when_true_and_left_out_when_not(self):
         """A true fact beside a made-up one of the same kind, on a real file: only the made-up one goes (Release & QA's D1, move 21617)."""
         sha = sh('git', 'rev-parse', '--short', 'HEAD', cwd=self.w.mirror)
-        lines = len(MINE_RUN.splitlines())
+        lines = len(MINE_RUN_TOP.splitlines())
         for code, base, field, true, false in (
                 ('drop/name', {'path': RUN}, 'name', 'applyVerify', 'madeUpName'), ('new-failure', {'path': RUN, 'rule': 'R01'}, 'line', lines, lines + 1),
                 ('new-failure', {'path': RUN}, 'rule', 'R01', 'R99'), ('stale-mirror', {}, 'sha', sha, 'abcdef1'), ('removals', {}, 'path', RUN, 'app/lib/MadeUp.php'),

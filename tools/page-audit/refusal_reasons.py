@@ -44,7 +44,7 @@ _IN_FLIGHT = "another release that isn't live yet has the same file"
 _UNCLASSIFIED = 'the check stopped it but gave no reason we can show (reason not classified)'
 CODES = {
     # zipcheck.py
-    'in-flight/claim': (_IN_FLIGHT, ['File: {path}', 'Held by: {release}', 'Session: {session}', 'Held since: {since} UTC'], 'zipcheck'),
+    'in-flight/claim': (_IN_FLIGHT, ['File: {path}', 'Part: {name}', 'Held by: {release}', 'Session: {session}', 'Held since: {since} UTC'], 'zipcheck'),
     'in-flight/sent': (_IN_FLIGHT + ' and goes first', ['File: {path}', 'Held by: {release}, already sent'], 'zipcheck'),
     'in-flight/released': ('another release had the same file, and has released it since',
                            ['File: {path}', 'Was held by: {release}', 'Session: {session}', 'Held since: {since} UTC', 'Released: {released} UTC'], 'onefile'),
@@ -98,6 +98,7 @@ CODES = {
     'unclassified/open-ticket': (_UNCLASSIFIED, [], 'zipcheck'),
 }
 # what a caller may add(), with the fields it may carry; land turns 'in-flight' and 'unclassified' into one of their forms
+OPTIONAL = {('in-flight/claim', 'name')}   # a fact given only when it was found (move 22634: the functions that clash), never "not shown"
 FIELDS = {'in-flight': ('path',), 'claimed': ('path', 'name'), 'unclaimed': ('path', 'name'), 'stale-mirror': ('sha',), 'stale-copy': ('path', 'count'),
           'drop/name': ('path', 'name'), 'drop/faq': ('path', 'count'), 'broken-caller': ('path', 'name'), 'new-failure': ('path', 'line', 'rule'),
           'faq-file': ('path', 'count'), 'runtime-paths': ('path', 'line'), 'failure-no-ticket': ('path', 'line'), 'named-test': ('test',),
@@ -438,6 +439,7 @@ class _Record:
     def fact_lines(self, code, r, hidden=None):
         """An unknown value takes its place alone: no "UTC" after a time that isn't shown."""
         lines = [x.replace('New failing check', HOW[r['how']], 1) if r.get('how') else x for x in CODES[code][1]]   # #2423: nothing failed, so it isn't called failing
+        lines = [x for x in lines if not any(code == c and '{%s}' % k in x and k not in r for c, k in OPTIONAL)]
         return [re.sub(r'(not shown(?: \([^)]*\))?) UTC$', r'\1', _fill(x, self.shown(code, r, hidden))) for x in lines]
 
     def one_line(self, code, r, hidden=None):

@@ -300,13 +300,72 @@ def faq_in_one_file(z, mirror):
             for t, _, items in secs for h, _ in items if h not in was]
 
 
-def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
+TOP, WHOLE = '(top)', '(the whole file)'   # checkout.py's words for a change outside any function and a claim on no function
+_REMARK = re.compile(r'^\s*(//|#|/\*|\*)')
+
+def touched(path, old, new):
+    """The functions a file's new version changes against its live one (#2539, move 22634): every line removed, replaced or added
+    names the innermost function it sits in (the live copy's for a line taken out, the new copy's for a line put in); a comment just above
+    a function goes with it; any other line outside a function, or any line of a file with no functions (not .php or .js), is TOP."""
+    import difflib
+    ext = os.path.splitext(path)[1].lower()
+    out = set()
+
+    def side(text, lines, idx):
+        bl = checkout.blocks(text, ext)
+        starts = {b[1]: b[0] for b in bl}
+        for i in idx:
+            if not lines[i].strip():
+                continue
+            inside = [b for b in bl if b[1] <= i + 1 <= b[2]]
+            if inside:
+                out.add(min(inside, key=lambda b: b[2] - b[1])[0]); continue
+            k = i
+            while k < len(lines) and (not lines[k].strip() or _REMARK.match(lines[k])) and (k + 1) not in starts:
+                k += 1
+            out.add(starts[k + 1] if _REMARK.match(lines[i]) and (k + 1) in starts else TOP)
+
+    a, b = old.splitlines(), new.splitlines()
+    gone, put = [], []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag != 'equal':
+            gone += range(i1, i2); put += range(j1, j2)
+    side(old, a, gone); side(new, b, put)
+    return out
+
+def claim_clash(claim_fns, names):
+    """What a claim and a zip's change to one file share: [] when they can go live side by side (each zip still rebuilds on the newest
+    live copy: the stale-copy check). A claim on the whole file, or a change outside any function, clashes with every claim."""
+    if not claim_fns:
+        return [WHOLE]
+    if TOP in names:
+        return [TOP]
+    return sorted(set(claim_fns) & set(names))
+
+def zip_touched(zpath, mirror):
+    """{path: the functions the zip changes in it} against the live mirror; a file new to the mirror is the whole file."""
+    out = {}
+    with zipfile.ZipFile(zpath) as z:
+        for n in z.namelist():
+            if n.endswith('/') or n == 'release.json':
+                continue
+            live = checkout.mirror_path(mirror, n)
+            new = z.read(n).decode('utf-8', 'replace')
+            if not os.path.exists(live):
+                out[n] = {TOP}; continue
+            with open(live, encoding='utf-8', errors='replace') as f:
+                out[n] = touched(n, f.read(), new)
+    return out
+
+def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True, mirror=None):
     """Other releases, not live yet, that carry a file this zip carries: [(name, files, where)].
 
     A zip carries whole files, so a second one built without the first's lines takes them out when it's published,
     whatever functions each claimed and whether either call it an add (2026-11-23: #270 overwrote #269 in tools.php,
     kit-css.php and faq.md). In flight is any of: a delivery record still pending in this copy, on main or on a branch
-    pushed lately; or another session's claim on main naming a release that isn't live. faq.md is never exempt."""
+    pushed lately; or another session's claim on main naming a release that isn't live. faq.md is never exempt. With the mirror,
+    a claim counts only where it clashes with what this zip changes (claim_clash, move 22634): the zip that goes second is then
+    stopped by the stale-copy check until it is rebuilt on the first one's live lines."""
     with zipfile.ZipFile(zpath) as z:
         mine = {n for n in z.namelist() if not n.endswith('/') and n != 'release.json'}
     me = os.path.splitext(os.path.basename(zpath))[0]
@@ -330,12 +389,20 @@ def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
         except Exception:
             claims = {'claims': []}
     session = session or checkout.my_session()
+    changes = None
     for c in checkout.active(claims):
         rel = os.path.splitext(c.get('release') or '')[0]
         if not rel or rel == me or rel in allowed or rel in done or c.get('session') == session or same_ticket(c.get('session'), session) or c['path'] not in mine:
             continue
-        f = found.setdefault(rel, [set(), []]); f[0].add(c['path'])
         w = 'claimed by ' + c['session']
+        if mirror:   # move 22634: claims on other functions of the file share it; only an overlap, a whole-file claim or a top-of-file change clashes
+            if changes is None:
+                changes = zip_touched(zpath, mirror)
+            hit = claim_clash(c.get('functions') or [], changes.get(c['path'], set()))
+            if not hit:
+                continue
+            w += ' (%s)' % ', '.join(hit)
+        f = found.setdefault(rel, [set(), []]); f[0].add(c['path'])
         if w not in f[1]:
             f[1].append(w)
     return [(n, sorted(f[0]), ', '.join(f[1])) for n, f in sorted(found.items())]
@@ -375,7 +442,7 @@ def main():
         stale = current(a.mirror)
         lost = [] if stale else lost_lines(docs, a.zip, a.mirror, a.base)
         # #1126: a zip its release.json "replaces" is withdrawn on the site before this one is staged: never pending against it (#571)
-        pending = others_pending(docs, a.zip, {d.strip() for d in a.allow_pending.split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(a.zip)} | checkout.replaced_names(a.zip), checkout.my_session(a.session))
+        pending = others_pending(docs, a.zip, {d.strip() for d in a.allow_pending.split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(a.zip)} | checkout.replaced_names(a.zip), checkout.my_session(a.session), mirror=a.mirror)
         rows = []; dropped = []; churn = []
         allowed = {d.strip() for d in a.drops.split(',') if d.strip()}
         with zipfile.ZipFile(a.zip) as z:
