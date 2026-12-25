@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "ui-ux-reviewer (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "1 (changes). Founder/no-requester case: the reply line ends 'Recorded on the thread, not sent', yet the lines around it say 'Task done: Delivered reply to the requester', 'every Done-when item is Go and the reply is delivered' (SupportQueue.php 1371-1372) and 'Applied ... (the reply: delivered)'. A staff reader can't tell whether the requester was told. When the reply is NO_REQUESTER, word those lines 'the reply is recorded (no requester to send to)' and keep 'delivered' only for a real send. 2 (note). Account 1280/390: the delivery words 'In their Pulse; email accepted by the mail server.' sit on the same line as the requester's 'If anything still isn't right...', so they read as part of the requester's copy. Put them on their own line, e.g. 'Sent: in their Pulse; email accepted by the mail server.' 3 (note). Founder 390: the numbered items are dense but they wrap and read in order, fine. The first 'Applied' row's long run URL is clipped at the right (sideways overflow, R17). That's old code, so wrap it (overflow-wrap:anywhere) in a later fix. 4 (note). At 1280 the Agent column wraps long call ids to 4 lines. Polish only."
-   },
-   "n": 21361,
-   "at": "2026-12-24T21:46:26Z"
-  },
-  {
    "session": "editorial-director (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "design": {
@@ -4647,7 +4635,18 @@
    },
    "n": 21760,
    "at": "2026-12-25T04:09:41Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2415,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: the end-to-end chain test fails with this zip.\nNext, the builder: run the test (command below) and correct each new failing check.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/batch-tests/e2e_chain_test.php\nNew failing check: not shown (the command below marks it)\nNew failing check: [approve] the filled gate is approved: Building (or its approve call starts)\nNew failing check: [plan] its plan names its files and carries a build brief; it is Building\nNew failing check: [apply] the apply call starts from the brief (no batch answer needed)\n- and 7 more like these\n\nThe test can also print checks that fail on live without this zip. They don't stop this release: the command marks the new ones.\n\nThen the builder pushes the new zip to PR #2899. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2899's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json), runs the test the way the release check does, with and without the zip, and marks each failing check that is new:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/qb-probe-2415.zip --mirror \"<mirror folder>\" --test tools/batch-tests/e2e_chain_test.php\n\nRelease: qb-probe-2415.zip, PR #2899\nReason code: chain-test/fails (exit 1)\nrelease-send 3c21c3559a8c d3f6d4b234",
+    "role": "release-send"
+   },
+   "n": 21761,
+   "at": "2026-12-25T04:12:06Z"
   }
  ],
- "last_n": 21760
+ "last_n": 21761
 }
