@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "PM: the Intuit probe was refused before any call (record 42838): QB_SANDBOX_CLIENT_ID isn't in the live .env. No Intuit codes exist, and partial capture is still untested, so #2372's Planning evidence is still open. The key is added by a person on the service card (https://traversence.com/admin/config/register#svc-quickbooks, Add its key); agents never write .env (R21, 0173 \u00a73). That waits for Jason's return. Then ask again: a decision opening 'behaviour-check: quickbooks for #2372'. Build was already waiting on his go.",
-    "role": ""
-   },
-   "n": 21951,
-   "at": "2026-12-25T07:40:51Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5hwQFPeho9xyT5Uy5P)",
    "id": 2423,
    "record": {
@@ -4568,7 +4557,18 @@
    },
    "n": 22350,
    "at": "2026-12-25T13:58:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/2372-cart/switchacct-1280.png design/2372-cart/switchacct-390.png",
+    "note": "Round 30 (PR #2939, b8f27317, in main) applies the ADR check (22350): +50 GB storage moves with the receiving account's plan, so 3 of 4 items can go; only Personal Plus stays (a person's plan, CartPlans::add). Check out as <account> switches acting-as through the one switcher (0115). Change lists only the person's own accounts (20727), never a Steward or Admin context. Open, and going to the CFO: GO Codes for a business aren't in QrIssue yet (20740 point 7), but the mockup moves the Garage sale GO Code to Brew House, as Brew House's own cart already holds Spring menu."
+   },
+   "n": 22351,
+   "at": "2026-12-25T13:59:11Z"
   }
  ],
- "last_n": 22350
+ "last_n": 22351
 }
