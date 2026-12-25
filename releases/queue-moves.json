@@ -4,22 +4,6 @@
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "new": {
     "gauge": "area:records",
-    "what": "The site keeps a gate move's gate, verdict and sha (QueueDispatch::record drops them) and release-send checks the move was applied",
-    "why": "Tier 4 review of #2383 (move 21224 (1)): GaugeTasks::fromGit passes QueueDispatch::record only kind, body, role, context_k, cost_usd, etype, eby, link, why; a decision the site refuses (Corrections::unverifiedCause) stays Go in git, so release-send can read a gate the site never applied.",
-    "source": "move 21224; tools/page-audit/release_send.py gates(); mirror QueueDispatch::record, GaugeTasks::fromGit",
-    "goal": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "goal_words": "One release at a time, from the newest live copy (CLAUDE.md R10)",
-    "level": "routine",
-    "asked_by": "Tier 4 (CTO) via #2383",
-    "done_when": "1. A gate move's gate, verdict and sha are kept on the site's ticket record. 2. release-send counts a gate only once the site applied it (a refused move never counts)."
-   },
-   "n": 21226,
-   "at": "2026-12-24T19:21:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "new": {
-    "gauge": "area:records",
     "what": "Gate records attested by a workflow, not written by sessions, so no session can record a gate as another",
     "why": "Tier 4 review of #2383 (move 21224 (4)): queue.py now refuses --as naming another session_ id, but one shared GitHub credential still lets a session write any move to main directly; the residual impersonation was accepted at Tier 4 with this follow-up.",
     "source": "move 21224; tools/page-audit/queue.py who(); tools/page-audit/release_send.py gates()",
@@ -4719,7 +4703,18 @@
    },
    "n": 21625,
    "at": "2026-12-25T01:45:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "start",
+    "body": "Cart/Shop session (session_01CXLi5heu59kLvKgXXmErQ8) takes #2415, the Intuit sandbox probe for #2372's Planning (playbook principle 11). Draft plan for Planning review: make it a reusable outside-service check, not a one-off script (R11). It runs only where QuickBooksPay is in sandbox mode (staging or testHere) and refuses anywhere else (guardReal). The site's own code triggers it on staging (a Scheduler job or an admin action, the CTO to choose), it records items 1-7 with Intuit's raw codes on #2372, and then switches off. The test covers the refusal outside sandbox and mock mode. Next: the ADR and CTO Planning reviews, run in parallel as separate subagents, then the CFO's test-mode sign-off.",
+    "role": ""
+   },
+   "n": 21626,
+   "at": "2026-12-25T01:52:19Z"
   }
  ],
- "last_n": 21625
+ "last_n": 21626
 }
