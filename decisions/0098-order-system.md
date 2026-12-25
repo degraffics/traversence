@@ -458,3 +458,19 @@ M2 review; built in M2 (`handoffs/order-management-m2.md`).
 The cancelled-record table (`order_payment_cancels`, the 2026-11-24 note above) is live with M2 (#279): a payment recorded
 here and not processed is cancelled as if never recorded, append-only, with why; money totals subtract it. Credits on
 account and their use toward a balance (the 2026-11-23 note) are built in M3, queued (handoffs/order-management-m2.md).
+
+## Note (2026-12-25, #2372 and #2415): QuickBooks' holds, from the sandbox
+Verified in the QuickBooks sandbox (2026-12-25 13:31 UTC; #2415's probe, record 43369 on #2372). A $10 authorization (capture:false) captured
+for $6 returned HTTP 200: partial capture works. A second capture on the same charge was refused, 400 PMT-4000 captureNotAllowed: one
+capture per charge. A fresh authorization voided through txn-requests/{rid}/void returned VOIDED and read back CANCELLED. Resending the same
+Request-Id returned the same charge. A saved card (cardOnFile) can be held, captured and voided. Several authorizations can be open at
+once on one card. Not observed: an authorization's lifetime, and any fee on a void (Intuit's published pages; open, measured from deposits).
+The rule from it: a partly captured charge is never voided, and the issuer releases the remainder (the CFO's 22322-22325, the CTO's 22321).
+Intuit's own answer (the CFO's 22335; https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/void-refund-customer-payments-quickbooks-online/L9hA2VNB2_US_en_US):
+- The fee is on the captured amount only.
+- A partial capture is final for its authorization; more needs a new one.
+- The bank decides when the remainder drops. Buyers read: "The rest of the hold is released by your bank. It usually leaves your statement
+  within 10 business days, but your bank decides." (the CTO's 22336).
+#2415's second release adds steps 5v and 5w: a void tried after the partial capture, then read back. It records what the sandbox does with
+the void the rule forbids. Its result goes to #2372, and this note cites it once recorded.
+
