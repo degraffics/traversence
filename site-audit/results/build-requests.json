@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T12:46:02.879Z",
+ "at": "2026-12-25T13:06:04.478Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10925,7 +10925,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Delayed",
+   "status": "Queued",
    "late": false
   },
   {
@@ -16287,7 +16287,7 @@
    "help": [],
    "lane": "project-manager",
    "ready": false,
-   "priority": 4,
+   "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
@@ -17487,12 +17487,84 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2513 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2514,
+   "at_utc": "2026-12-25T12:54:47Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "The Stop hook refuses turns that were properly recorded. tools/session-hooks/align.py git() strips its output (line 44), so the first line of 'git status --porcelain' (line 309) loses its leading space, the file name is cut, and changed_at() reads that fi",
+   "what": "The Stop hook refuses turns that were properly recorded. tools/session-hooks/align.py git() strips its output (line 44), so the first line of 'git status --porcelain' (line 309) loses its leading space, the file name is cut, and changed_at() reads that file as changed now. It happens whenever the first file listed is changed but not staged.",
+   "was": "task",
+   "why": "Found by #2487's reviewer, confirmed in the code. Each false refusal pushes a session into another needless record commit, which adds to the git and Actions usage measured in 22277.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "align-porcelain-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2515,
+   "at_utc": "2026-12-25T13:05:27Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2478: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0063 (Lexicon and syntax: how search reads each word, and how a",
+   "what": "Split from task #2478: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0063 (Lexicon and syntax: how search reads each word, and how a",
+   "was": "task",
+   "why": "Trimmed from task #2478 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0063 (Lexicon and syntax: how search reads each word, and how a person corrects it), d; 0064 (Search learns words on its own; people have access",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2478)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2515 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -17924,8 +17996,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 60,
+   "count": 61,
    "last_day": [
+    {
+     "record": 43307,
+     "ticket": 2333,
+     "kind": "incident",
+     "words": "0182: ticket #2333 · task #2333 · 2026-12-25 12:53 UTC · No activity for 19.8 hours at Planning (Priority 2: its stall …"
+    },
     {
      "record": 43233,
      "ticket": 2456,
@@ -18039,12 +18117,6 @@
      "ticket": 688,
      "kind": "incident",
      "words": "0182: ticket #688 · task #688 · 2026-12-25 05:10 UTC · No activity for 12.1 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 42694,
-     "ticket": 721,
-     "kind": "incident",
-     "words": "0182: ticket #721 · task #721 · 2026-12-25 05:10 UTC · No activity for 12.1 hours at Planning (Priority 3: its stall ti…"
     }
    ]
   },
@@ -18077,13 +18149,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14939,
+   "agent": 14947,
    "escalation": 144,
-   "substitution": 1375,
+   "substitution": 1380,
    "person": 4084,
    "governance": 125
   },
-  "agent_share": 0.908,
+  "agent_share": 0.907,
   "days": [
    {
     "day": "2026-12-12",
@@ -18191,9 +18263,9 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 261,
+    "agent": 269,
     "escalation": 0,
-    "substitution": 331,
+    "substitution": 336,
     "person": 173,
     "governance": 0
    }
@@ -18201,7 +18273,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 236,
+    "agent": 237,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18267,7 +18339,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 162,
+    "substitution": 167,
     "person": 1466,
     "governance": 22
    },
@@ -18297,7 +18369,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10508,
+    "agent": 10515,
     "escalation": 121,
     "substitution": 932,
     "person": 1439,
@@ -19484,7 +19556,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 108,
+    "agent": 109,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19522,7 +19594,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 109,
+    "substitution": 114,
     "person": 49,
     "governance": 0
    },
@@ -19547,7 +19619,7 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 51,
+    "agent": 58,
     "escalation": 0,
     "substitution": 193,
     "person": 93,
@@ -19591,6 +19663,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T13:01:51Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "outcome",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T12:57:27Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T12:57:25Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T12:55:59Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "outcome",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2487,
+    "at_utc": "2026-12-25T12:53:49Z",
+    "who": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+    "step": "outcome",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2487,
     "at_utc": "2026-12-25T12:27:25Z",
@@ -19730,52 +19837,17 @@
     "who": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2508,
-    "at_utc": "2026-12-25T12:05:04Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T12:04:24Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2464,
-    "at_utc": "2026-12-25T11:58:46Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "outcome",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T11:58:06Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2456,
-    "at_utc": "2026-12-25T11:58:05Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "move:building",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 310,
+  "planning": 312,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 109,
   "stuck": 47,
-  "done": 95
+  "done": 94
  }
 }
