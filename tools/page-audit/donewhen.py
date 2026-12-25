@@ -696,7 +696,7 @@ def rerun(a, docs=DOCS):
                 last.append('  passes' if not failed_checks(r['out']) else '  passes: every check that fails here fails on live without the zip too')
                 n = len(failed_checks(r['out'], ('skip  ',)))
                 if n:
-                    last.append("  %d check%s skipped, with the zip and on live: a tool each needs isn't on this machine (named in the output above)" % (n, ' was' if n == 1 else 's were'))
+                    last.append("  %d check%s skipped, with the zip and on live: a needed tool isn't on this machine (named in the output above)" % (n, ' was' if n == 1 else 's were'))
                 results.append(True)
             else:
                 last += ['  ' + NEW_CHECK + n for n in r['new']] + ['  ' + GONE[k] + n for k in GONE for n in r[k]]
