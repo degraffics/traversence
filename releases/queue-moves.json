@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Work resumed (Jason's correction, move 22273). Both checks are tightened, on branch claude/2487-design at ce8356feda, not in main yet: design_review_2487.py now accepts only the Project Manager's approval, ties the reviews to the exact files by hash, and refuses placeholders in the README's maps (A1 to P2, F1 to F8); check.mjs now presses every button and every greyed one, tests Esc, overlapping text, rows on the first screen, the README's list of states and the shots. Each has a self-test and both pass. Run on mockup v1, check.mjs now fails it, as expected. The one redraw is under way from all eight sets of notes and move 22274. Two questions are out: the CEO's words for ticket 5, and the CTO's Tier IV ruling on who can see a ticket.",
-    "role": "Design review lead"
-   },
-   "n": 22278,
-   "at": "2026-12-25T12:26:41Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2487,
    "record": {
@@ -4676,7 +4665,18 @@
    },
    "n": 22677,
    "at": "2026-12-25T19:09:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
+   "id": 2403,
+   "record": {
+    "kind": "end",
+    "body": "PR #2958 is merged into main as 257788de. It was checked with git merge-base --is-ancestor. All gates were Go: Planning 22596, design notpage 22597, ADR 22631, Build (Release & QA) 22632 and CTO Tier 4 at ee775e5. The ADR's two conditions were already met: a warning for a non-10.11 apt server, and the sha256 checked before the tarball is unpacked. Release & QA left three should-fix items, none blocking. (1) action.yml's comment doesn't mention the mariadb.org source. (2) The last apt step's mariadbd lookup should also check /usr/sbin. (3) A tarball that fails its sha256 check is left on disk. The handoff is handoffs/2403-build.md. The next release-send runs use the new setup.",
+    "role": "Builder"
+   },
+   "n": 22678,
+   "at": "2026-12-25T19:12:49Z"
   }
  ],
- "last_n": 22677
+ "last_n": 22678
 }
