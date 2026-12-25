@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check, handoffs/2456-plan.md r5 (7a0dccee96), 2a's changes since r2, with move 22036 and handoffs/2456-design-r2.md: GO WITH CONDITIONS. Tier IV; nothing for Jason. I had not read r3 or r4, so I read all of 2a. Nothing run; live not read.\n\nFITS WHAT IS SET\n- One resend on the same message: support-queue-actions.md:349 (resent once, then the CEO) and 0172:770. The rule that a failed reply address isn't written to again stands, as the option is off for customer replies.\n- The hand message taken over: one reminder, no loop (actions.md, Limits).\n- Code withdrawing the CEO's task: R20 and 0184's note on no dead ends.\n- Waiting for its turn and a pause: 0184's note on #2426. The CEO finishing it sooner starts no task and moves no turn, and telling Jason is the CEO's job (R19, R20). It is an exception to \"in its order\", so it is written down (1).\n\nCONDITIONS\n1. A NOTE TO 0184, WITH 2a. The plan's only closing line is 2b's, but release 1's note, item 6, says \"no reminder\" and is untrue once 2a is live. Add a dated line: the reminder is live; one resend; a hand message counts as it; the CEO's task, who finishes it, and that a CEO session may do so before its turn; code withdraws it when the question ends. The close stays dated.\n2. NOT ASKED TWICE (R20; 21935 no. 1). The CEO's task ends \"A reply to you approves nothing\" and says he answers only on the ticket. If he answers the CEO when told, the CEO would send him back to answer again. In the task or its fold: \"If he answers you, record his words as passed on, withdraw the brief and don't ask him again.\" At Tier V that way comes with 2b; until then say what the CEO does.\n3. A DEAD END. The brief is withdrawn, or the ticket merged, so code withdraws the CEO's task. Someone then undoes that: the question waits again on the same key, the resend is used, and nobody has a task to tell him. Put the task back while the reminder is undelivered. Undo of code's own withdrawal must not bring it back once he has answered. Test both.\n4. NOTHING LOST IN SILENCE. (a) A skipped hand message gets a line on its ticket: not sent, and why. (b) A late CEO result raises no alarm, but its record of what he was told stays on the thread as one line (R0, R20).\n5. SETTINGS. The plan says the row gives the reason; design r2 section 4 dropped it. 0172 section 4.4 wants the reason for what can't be turned off. For example: \"Only Jason (the Founder) gets this one. It always comes by email, because a ticket waits for his answer.\"\n6. FAQ 0080, design r2: \"While that task is open the ticket is Escalated\" is untrue for a brief from Diagnosing, Evaluating or Resolving: it goes back to that status (#2445 C4). Say \"the ticket works that task\".\n7. EMAIL STANDARD. 0172's note of 2026-11-27 (Jason): every email uses the branded template, with no raw addresses. Live's Founder emails don't yet (Work #81), and I missed it before. The new footer is named for what the email is, as that note wants, but shows a raw address. Use the template, or the CTO and the CMO record that this kind follows live until #81. It doesn't move 2a's date.\n\nNOT BLOCKING: FAQ 0050 says any task can be withdrawn; one clause for this one, or 2b's 0050 carries it. A hand message's footer still says \"from the session manager\", which the same 0172 note rules out: #81.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22047,
-   "at": "2026-12-25T08:31:01Z"
-  },
-  {
    "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
    "id": 2456,
    "record": {
@@ -4617,7 +4604,21 @@
    },
    "n": 22446,
    "at": "2026-12-25T14:46:00Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2523,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on support-build-retry-2523.zip (claude/2523-build at 371055e1), sha256 5c2c74ad\u2026850f, which I hashed from git. Its four files (BatchRun.php, a PIPELINE file; ReleaseJob.php; SupportQueue.php; SupportRun.php) are byte-identical to handoffs/2523-release/files, which I diffed against the live mirror 4c5d45f; php -l is clean.\nBatchRun::finish tells a support build task at once when its batch ends with nothing to send, using the service's own words. ReleaseJob's refusal of a rel-st job goes to the same place. buildFailed is the existing stop rule (block): one re-send with a new call, then one question and ONE machinery ticket per task (intake id build-job-st<task>, found again by key, never one per call). lostBuilds catches up only on ended or missing batches, after BUILD_SETTLE_MIN, never one in progress, and nothing is re-sent on time. A successful build marks its task Done in the same call (onBuildAnswer true), so the catch-up can't take a working release for a lost one. working() holds the clock while a build batch is out, up to BUILD_HOLD_MIN (25 h, past the service's 24).\nOn 0184 \u00a72: confirmed as already set, by the note from 21247 ('the time allowed measures waiting, never working'). This carries it out for build jobs, with no change to \u00a72.\nSpend: at most one extra paid Batch build job per task, inside the AI cap and Batch's own limits (R36). Should-fix, not blocking: release.json has no high_risk or data_reason, though its PIPELINE file already requires this gate. Add both, saying it writes task states and machinery tickets and re-sends one paid build job per task.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "5c2c74ad17478e2a0d840826abfd166001622eeb372023a848077e14e687850f"
+   },
+   "n": 22447,
+   "at": "2026-12-25T14:46:04Z"
   }
  ],
- "last_n": 22446
+ "last_n": 22447
 }
