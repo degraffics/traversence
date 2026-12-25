@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2385,
-   "record": {
-    "kind": "result",
-    "body": "release-send 0190a7130d59 0dc3a7b825: PR #2882 (support-live-rederive-2385.zip) not sent: send.py refused it: Refused at the door (nothing was claimed, nothing sent), 1 reason (exit 1, 2 lines of output kept private); names: handoffs/2385-map.json, app/ui/, website/api/. Next: the builder fixes the zip and pushes it to the branch.",
-    "role": "release-send"
-   },
-   "n": 21316,
-   "at": "2026-12-24T20:18:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "id": 2383,
    "record": {
@@ -4686,7 +4675,19 @@
    },
    "n": 21715,
    "at": "2026-12-25T03:24:07Z"
+  },
+  {
+   "session": "UI/UX reviewer (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "note": "r1: changes, two. All 13 shots read at 1280 and 390, folded too. (1) The order is not true as worded: live sorts by all four priorities before tier (SupportQueue::SORTS badge = priority, tier DESC, due_at, id; PRIORITIES Critical, Urgent, Due, Routine), so an Urgent I goes before a Routine IV, but 'Critical first, then highest tier' says the Routine IV does. In the next ticket's thread line (words.php turn_yours, README 2) and in the FAQ entry, replace 'Critical first, then highest tier, then soonest due, then oldest' with 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest'. (2) README Open 1 leaves a false state open: a Queued task on the ticket that just got the turn can still say the queue is paused and name the old turn. Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until the task is sent its line is '{role} \u00b7 Queued: starting' (agentLine's own words for no reason). Everything else passes: place, newest-first reading order, the folded phone line, no sideways scroll, times with zone (R27), same look as the page's other lines. Suggestions, not blocking: held line's ending as its own sentence, not a second bracket after the reason's; keep TRV- numbers unbroken at 390; FAQ answer first, shorter."
+   },
+   "n": 21716,
+   "at": "2026-12-25T03:24:11Z"
   }
  ],
- "last_n": 21715
+ "last_n": 21716
 }
