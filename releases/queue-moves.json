@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Release order (R10, one file in one release at a time): #2393 (every gate Go, PR #2886) goes first; its send was blocked by this ticket's in-flight claim on app/lib/SupportRun.php, so that claim is released (checkout.py release). This release is rebuilt on #2393's live copy and claims SupportRun.php again after its Sync; the CTO, Release & QA and Tier 4 reviews re-check the new sha.",
-    "role": "builder"
-   },
-   "n": 21403,
-   "at": "2026-12-24T22:22:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4629,7 +4618,18 @@
    "note": "PM: live as Release #851, synced (065b93c) and byte-checked. Verifying: Release & QA, as its own agent apart from the builder, reads every Done-when clause on live (support_tickets tiers by id, support_thread's line on 3 and 8, tier_true.php, and #st-tierv's exact text at 1280 and 390) and records Go or No-go. The builder's own read (its message ~05:28 UTC) is not the verdict.",
    "n": 21802,
    "at": "2026-12-25T05:29:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Correction to move 21801: it said the hand-off was in main before its PR had merged. It is in main now (PR #2906, handoffs/2427-build.md); no check runs on a PR that changes only handoffs/. The rest of 21801 stands.",
+    "role": "Session"
+   },
+   "n": 21803,
+   "at": "2026-12-25T05:29:21Z"
   }
  ],
- "last_n": 21802
+ "last_n": 21803
 }
