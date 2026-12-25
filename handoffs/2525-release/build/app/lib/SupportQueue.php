@@ -562,9 +562,9 @@ SQL;
      * #2426: the next ticket in the queue's order: the list's own default sort (0184 §1: Critical first, then highest tier; then due date, then oldest,
      * 0183 §3), the first that is open and not Pending (nothing on a Pending ticket can run; the CTO, move 21699). Null when there is none.
      */
-    public static function nextInOrder(PDO $pdo): ?array
+    public static function nextInOrder(PDO $pdo, array $skip = []): ?array   // #2532: $skip, the current work's list (SupportRun::advance)
     {
-        $r = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND status NOT IN ('Resolved', 'Closed', 'Pending') ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+        $r = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND status NOT IN ('Resolved', 'Closed', 'Pending')" . ($skip ? ' AND id NOT IN (' . implode(',', array_map('intval', $skip)) . ')' : '') . " ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 1')->fetch(PDO::FETCH_ASSOC);
         return $r ?: null;
     }
 

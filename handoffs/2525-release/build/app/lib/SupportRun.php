@@ -65,6 +65,11 @@ final class SupportRun
         $why = trim(mb_substr(trim((string) ($d['why'] ?? '')), 0, 200)); if ($why === '') $why = 'the support queue is paused';
         $why = preg_match('/[?!…]$/u', $why) ? $why : rtrim($why, '. ') . '.';
         if (!$d['allow']) return 'paused: ' . $why . ' No ticket has a turn; a ticket\'s tasks run once a release names it or ends the pause.';
+        if ($d['together']) {   // #2532: the current work runs at once; the other tickets keep #2426's one turn
+            $nos = $pdo !== null && $d['turn'] ? self::ticketNos($pdo, $d['turn']) : [];
+            $who = $d['turn'] ? (!$nos ? 'it is another ticket\'s turn' : 'it is ' . $nos[0] . '\'s turn') : 'no other ticket has the turn yet';
+            return 'paused: ' . $why . ' Only the current work runs at once (' . count($d['list']) . ' ' . (count($d['list']) === 1 ? 'ticket' : 'tickets') . '); of the others, ' . $who . '; ' . ($ticket > 0 ? 'this ticket\'s tasks run by themselves when its turn comes.' : 'other tickets\' tasks run by themselves when their turn comes.');
+        }
         $nos = $pdo !== null ? self::ticketNos($pdo, $d['allow']) : [];
         $who = !$nos ? 'It is another ticket\'s turn' : (count($nos) === 1 ? 'It is ' . $nos[0] . '\'s turn' : 'It is the turn of ' . self::wordList($nos));
         return 'paused: ' . $why . ' ' . $who . '; ' . ($ticket > 0 ? 'this ticket\'s tasks run by themselves when its turn comes.' : 'other tickets\' tasks run by themselves when their turn comes.');
@@ -88,6 +93,11 @@ final class SupportRun
      * there is no pause; else the file with 'allow' as a list of ticket ids.
      * #2426 (Jason, 2026-12-25: "move forward one ticket at a time"): the file is the switch and names who starts; whose turn it is now is the
      * support_turn row (advance), laid over the file's list while the file is the one it was made for. No $pdo, no row or a failed read: the file's list.
+     * #2532 (Jason, 2026-12-25 ~14:55 UTC: "Only the current work weve discussed should be allowed to go simultaneous."; 0184's note of ~14:55, item 2;
+     * the Project Manager's ruling, move 22549): with "together": true the file's list ('list') is the current work, and all of it runs at once; the
+     * other tickets keep #2426's one turn ('turn': the row's ticket, never one on the list), so 'allow' is the list and the turn. The row's holder is
+     * kept across a release that edits the file, when it is off the list (move 22549); else advance gives the turn to the first off-list ticket in
+     * the queue's order. 'together' is false without a list; only true switches it on.
      */
     public static function pause(?PDO $pdo = null): ?array
     {
@@ -95,6 +105,16 @@ final class SupportRun
         if (!is_file($f)) return null;
         $d = json_decode((string) file_get_contents($f), true); $d = is_array($d) ? $d : [];
         $d['allow'] = array_values(array_unique(array_filter(array_map('intval', (array) ($d['allow'] ?? [])), fn ($i) => $i > 0)));
+        $d['together'] = ($d['together'] ?? false) === true && $d['allow'] !== [];
+        if ($d['together']) {
+            $d['list'] = $d['allow']; $d['turn'] = [];
+            if ($pdo !== null) {
+                try { $q = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $q->execute([self::TURN_KEY]); $d['turn'] = self::offList((string) $q->fetchColumn(), $d['list']); }
+                catch (Throwable $x) { /* no table yet, or it can't be read now: the list only */ }
+            }
+            $d['allow'] = array_values(array_unique(array_merge($d['list'], $d['turn'])));
+            return $d;
+        }
         if ($pdo !== null && $d['allow']) {   // an empty list is a full stop: no row changes it
             try {
                 $q = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $q->execute([self::TURN_KEY]);
@@ -109,6 +129,13 @@ final class SupportRun
 
     /** The pause file as decoded (why, since, allow), not its bytes: a release that changes any of them starts the turn again from its own list. */
     private static function pauseDigest(array $d): string { return sha1((string) json_encode([(string) ($d['why'] ?? ''), (string) ($d['since'] ?? ''), $d['allow']])); }
+
+    /** #2532: the row's ticket that holds the off-list turn, whichever file it was made for; [] when none or it is on the list. */
+    private static function offList(string $v, array $list): array
+    {
+        $r = json_decode($v, true);
+        return is_array($r) ? array_slice(array_values(array_diff(array_filter(array_map('intval', (array) ($r['allow'] ?? [])), fn ($i) => $i > 0), $list)), 0, 1) : [];
+    }
 
     /** The row's ticket ids when it was made for this pause file, else null. */
     private static function turnOf(string $v, string $digest): ?array
@@ -125,13 +152,15 @@ final class SupportRun
      * each. Nothing to pick: the turn stays where it is and the next event or clock run looks again. One transaction with the row locked, so two
      * processes never both pass it; the row is read under the lock, and a failure there throws (never the file's list in its place). Does nothing
      * with no pause, an empty list, on staging, or inside a caller's transaction (the next event or the clock takes it). Returns the ticket that got the turn, or 0. Called through SupportQueue::passTurn.
+     * #2532: with a together list, the turn is the off-list one and passes only among the tickets off the list (SupportQueue::nextInOrder's $skip).
      */
     public static function advance(PDO $pdo): int
     {
         if ($pdo->inTransaction() || self::onStaging()) return 0;
         $d = self::pause($pdo);
-        if ($d === null || !$d['allow'] || self::turnEnds($pdo, $d['allow']) === null) return 0;   // the common case: no lock taken
+        if ($d === null || !$d['allow'] || ($d['together'] ? ($d['turn'] && self::turnEnds($pdo, $d['turn']) === null) : self::turnEnds($pdo, $d['allow']) === null)) return 0;   // the common case: no lock taken
         $file = self::pause(); if ($file === null || !$file['allow']) return 0;
+        $skip = $file['together'] ? $file['list'] : [];   // #2532: the turn passes among the tickets off the list only
         SupportQueue::ensure($pdo);
         $pdo->exec('CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
         $dig = self::pauseDigest($file);
@@ -140,8 +169,8 @@ final class SupportRun
         try {
             $q = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ? FOR UPDATE'); $q->execute([self::TURN_KEY]);
             $v = $q->fetchColumn(); if ($v === false) throw new RuntimeException('the turn could not be read');
-            $allow = self::turnOf((string) $v, $dig) ?? $file['allow'];
-            $ended = self::turnEnds($pdo, $allow); $next = $ended === null ? null : SupportQueue::nextInOrder($pdo);
+            $allow = $file['together'] ? self::offList((string) $v, $skip) : (self::turnOf((string) $v, $dig) ?? $file['allow']);
+            $ended = $allow ? self::turnEnds($pdo, $allow) : []; $next = $ended === null ? null : SupportQueue::nextInOrder($pdo, $skip);
             if ($next === null) { $pdo->rollBack(); return 0; }
             $id = (int) $next['id'];
             $pdo->prepare('UPDATE site_release_settings SET v = ? WHERE k = ?')->execute([(string) json_encode(['pause' => $dig, 'allow' => [$id], 'from' => $allow, 'at' => self::now()]), self::TURN_KEY]);
