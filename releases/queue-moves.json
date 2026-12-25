@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "UI/UX reviewer (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "pass",
-    "note": "Version 4 pressed at 1280 and 390: every status, See all, sort, search, Filters, Restart it, Answer, Jason's list, Create ticket and back, saving and leaving. Should: at 390 a changed order isn't shown on the list; an 'Order: Due soonest first' tag would say so."
-   },
-   "n": 22393,
-   "at": "2026-12-25T14:16:40Z"
-  },
-  {
    "session": "Release & QA lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4719,7 +4707,21 @@
    },
    "n": 22792,
    "at": "2026-12-25T21:51:44Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2531,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 7, replies and drafts (zip 3c79e8b9\u2026, branch claude/sq-r7-replies-drafts at 5e332d41). I confirmed the sha and diffed every file against the live mirror 2f86cb9. php -l is clean. Privacy: the api's reply case answers reply_held (422, with a sha256 of the words, never the words) before reply() is called, there is no override flag, and reply() still runs privacy() itself. note() writes exactly one 'note' line, sends nothing, moves no status or wait, and refuses Closed or merged tickets. #2525's access() gate runs before every act, note included. tv-draft.js: the key is tvd:<login>:<ticket>:<box>; password, hidden, file, data-no-draft and secret, card or token-like fields are never kept; Reply, They replied and Record on a member's ticket use sessionStorage; others use localStorage for 7 days, swept on load, dropped on send, throw-away or Closed; nothing goes in a URL or log. This matches the plan's rulings 22268/22274. PRIOR RULING CHECK for the drops (rpclose, rpopen in app/admin/support-ticket-console.php): PASSES. On the live mirror both are referenced only inside that file's old Respond composer script, which this release replaces in place with the Reply box and a separate 'They replied another way' box, as design #2487 v5 (22429), P2/audit item 6 and the ADR manager's 22482 call for. No other caller exists on the mirror, so no Jason OK is needed. Re-run here on mirror + zip: support-reply-drafts 49/0, test_support_visibility 61/0; r4b 38/1, where the one failure is this container's database root login and fails the same way on the mirror alone (the browser tests are not re-run). Note: #2529, #2526 and #2531 all change SupportQueue.php on base 2f86cb9; each one after the first needs a rebase and a re-gate.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "3c79e8b9a5c25fc3285212d9c7725f75ec3946ebe99d9eaa7b9b34745c66e629"
+   },
+   "n": 22793,
+   "at": "2026-12-25T21:52:16Z"
   }
  ],
- "last_n": 22792
+ "last_n": 22793
 }
