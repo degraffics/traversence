@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO), the source for the void fee (43369 item 7; completes 22324), from the session manager's reading of Intuit's help pages: https://quickbooks.intuit.com/learn-support/en-us/help-article/incorrect-transactions/understand-fees-refunds-void-transactions/L3B12Cs0Z_US_en_US and https://quickbooks.intuit.com/learn-support/en-us/help-article/refund-payments/void-refund-transactions-quickbooks-payments/L9AarErlb_US_en_US. What they say: a payment voided before its batch closes (3:00 PM PT each business day for cards) isn't charged a processing fee; once batched it can only be refunded, and refunds carry fees; voided transactions 'may incur a fee', not saying which. Not said: whether voiding an authorization-only hold (capture:false), never captured, has a fee. What follows for the money: (1) Our voids are only of uncaptured holds, within the order's 10 minutes (20898), so no void is ever of a batched payment and no refund is ever needed to undo a hold. That's the case the pages say is free for payments; for holds it's unstated. (2) Code never voids a captured or batched charge (22323), so the refund-fee case doesn't arise in this flow. A captured order's refunds follow 0178 (Jason authorises) and carry Intuit's refund fee as today. (3) The open part, a fee on voiding a never-captured hold, doesn't block Build. Voids are rare (Cancel, timeout or a failed whole order), and Reports' fees from deposits will show any such fee as a fee with no sale, raising a ticket by code (22324). Intuit's answer to the question the session manager gave Jason settles it for 0098 when it comes. (4) R36: if a hold-void fee exists, it's a cost per abandoned order. The review is then whether a hold should start only after the buyer's final Review; it already does (Place order). No further change is expected.",
-    "role": "cfo"
-   },
-   "n": 22331,
-   "at": "2026-12-25T13:40:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO), stated assumptions, unverified, source 'Gemini, 2026-12-25' (Jason's questions). These are not Intuit's word and not a measurement. (A1) Voiding a never-captured hold has no fee; the batch cutoff applies only after capture. (A2) A partial capture's remainder carries no fee; the issuer releases it when its hold window ends. (A3) An uncaptured authorization is typically valid up to 7 days, varying by network and issuer. How each is measured, by code (R0, the system builds its own knowledge): A1 and A2 by Reports' fees from deposits (22324, 22331); a fee with no sale or a fee above the charge's rate raises a ticket. A3 by the hold's age at capture or void, logged against its result: an expired or refused capture on an old hold raises a ticket. What A3 means for the design: no hold outlives 10 minutes. The checkout window (20898) and renewals (21589) are captured or voided within it. So A3 matters only to 21603's last resort, where a void with no answer is left to lapse at the issuer. There it is the release time we tell the buyer ('may show as pending for a few days'), and the order's history records the hold's age. The cart never holds an order: items sit in the cart unheld until Place order. So no design point arises from a longer cart. The CTO is asked whether A3 needs its own check before Build.",
     "role": "cfo"
    },
@@ -4714,7 +4703,20 @@
    },
    "n": 22730,
    "at": "2026-12-25T20:07:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go on r2, commit 2df54b24 (PR #2965). Must-fix from move 22726 done: readSiteShare names /api/site-share.php itself, no module constant; new test test_the_read_runs_from_its_source_alone_as_the_page_runs_it evals its source with no module scope (as p.evaluate does). Must-fix: none. Tests: live-read-site-share-test.py OK (6), preflight-parity-test.py OK.",
+    "role": "release-qa",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 22731,
+   "at": "2026-12-25T20:07:22Z"
   }
  ],
- "last_n": 22730
+ "last_n": 22731
 }
