@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
-   "id": 2427,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. No-go for one fault, in the committed test, not in the site code; the zip needn't change. tools/support-step5-tests/tier_true.php (0f0eb068d) fails 1 of 86, every time, on a copy holding live's app/data/support-paused.json: 'the question just sent at Tier I is under way: left alone' reads Withdrawn. The release door's own runner (donewhen.run_tests, live mirror with the zip over it) returns exit 1, so the door would refuse it, and the evidence's 'tier_true.php passes either way' is false now. Cause: while paused, the watchdog's new task is never sent, has no call, and is rightly withdrawn. FIX: right after $k is read in the Undo section, give it a young call: $pdo->exec(\"UPDATE support_tasks SET call_id = '\" . $call(1) . \"' WHERE id = $k\"); With that line on my copy it is 86/0 both ways and the door's runner passes; the evidence is then true. RUN by me: hash, zipcheck and map_check clean on 5fead11; FAQ byte for byte as passed; diff is the four stated places; the seven other listed tests as before; the previous code fails 6 of the new checks; simulated tickets in the plan's shapes, three clock runs as at 21774; Undo on 00003 and 00008 puts V back and three more runs keep it. data_reason read against the code: no false statement found. NOTED, not blocking: after the tier line, set I to III and back to I, then Undo the old tier line: Tier V stands, but timeOnly reads lines in id order, so with work done since the ticket left Escalated without Jason being asked. Rare; for a follow-up or the CTO's call. READ only: the page's Undo rights (api/support.php), one built shot at 1280. Live not read.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "d3a150198ef020db348a0d0fe1f321f592bd8420e3fb6e04a94b60496b22c0b0"
-   },
-   "n": 21790,
-   "at": "2026-12-25T04:38:59Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2427,
    "design": {
@@ -4621,7 +4607,18 @@
    },
    "n": 22189,
    "at": "2026-12-25T11:11:06Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO, third look at 2a's build (zip sha256 f52a0a75ee54, after move 22168): GO on the code. This replaces the no-go in moves 22162 and 22168. It is the CTO's review only, not another gate, and it holds for this zip and no other.\n\nI looked at the lines changed since the last zip; nothing else in it changed but release.json's evidence.\n1. Plain Done (SupportRun.php 2074 to 2081): the CEO's record is kept whole, as given, in its thread line's evidence. My input \"He said: yes, ...\" with no action is now on the thread.\n2. A result that ends the question (FounderMail.php 429 to 430): 1,909 characters are kept whole; only the text shown is cut.\n3. giveTask (FounderMail.php 290) takes over only an open task. In both my cases the CEO now gets a new, open task beside the finished one.\n\nI tried to misuse the kept evidence. Quoting the marks for a question, a wait, a tier, a live release or this reminder changed nothing. One did count: {\"clock\":\"reminder\"} makes SupportQueue::hasMarker (1083) believe the requester's own reminder has gone. It doesn't touch Jason's reminder. That reader is live today and takes any finished task's evidence, so 2a didn't cause it. It is for the Project Manager to ticket: read that mark only from the clock's own lines.\n\nRAN: founder_remind.php 134 of 134 in America/Phoenix and in UTC; breaks 20, 21 and 41 to 51 of the 51, each caught (all 48 of the last set were caught on the last zip); founder_remind.mjs 40 of 40; the ten other tests release.json names, all pass; the map check says Go. The zip matches the build, and the mirror is still at b550188.\n\nNOT CHECKED: PHP 8.0 and MySQL 5.7, a real send, Gmail or Outlook, a real push, the cron's own PHP zone, the notify and dispatcher tests, the FAQ words.\n\nAFTER LIVE: read ticket 5's thread once its reminder is due (by 2026-12-27 06:38 UTC). It must say the reminder was sent and the email accepted, or held or failed and what happens next. If it says neither, the CEO reminds Jason by hand.",
+    "role": "CTO"
+   },
+   "n": 22190,
+   "at": "2026-12-25T11:11:09Z"
   }
  ],
- "last_n": 22189
+ "last_n": 22190
 }
