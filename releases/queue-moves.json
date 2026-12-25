@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
-   "id": 2383,
-   "record": {
-    "kind": "result",
-    "body": "Done-when 4 holds: #2380's release went from handover to live with no person approving a step. PR #2881 was sent and merged by release-send.yml (merged_by github-actions[bot], moves 21305/21306), went Live as release #847, byte-checked (commit f73fb9f); the session manager found 0 permission_response events in the builder session (move 21308). python3 tools/page-audit/no_person.py 2380: holds (it now reads the Live byte-check from main's commit, as the sync writes it). release_send_only is on: PR https://github.com/degraffics/traversence/pull/2883 merged as 0bce73c, in main (the way back is false). The rules check's 2 refusals (HANDOFF-NO-PROCEDURE, SESSION-ALIGNMENT quotes) fail on every PR today, including #2881; not this change. All four Done-when items are met. Follow-ups: moves 21226, 21227, 21228, 21237.",
-    "role": "builder"
-   },
-   "n": 21317,
-   "at": "2026-12-24T20:18:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5he9vBfqtkHwqkfW3k)",
    "new": {
     "gauge": "area:records",
     "what": "The rules check (rules-registry.yml) passes on main again: its two quote refusals are fixed at their cause",
@@ -4687,7 +4676,19 @@
    },
    "n": 21716,
    "at": "2026-12-25T03:24:11Z"
+  },
+  {
+   "session": "Editorial Director (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r1: two faults. (1) FAQ 0120: 'Verify now works on any ticket, turn or not, because it is the site's own check rather than a task.' is untrue: it is greyed on a merged or Closed ticket, with no Done-when, or with a check under way (SupportRun::verifyWhy; FAQ 0060). Replace with: 'Verify now doesn't wait for a turn, because it is the site's own check rather than a task.' (2) README, Open 1: on the ticket that just got the turn, a Queued task can still say the queue is paused and name the old turn, against its own thread's 'Its tasks can run now.' Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until sent, the task reads '{role} \u00b7 Queued: starting' (agentLine's own words). All other lines read true against plan r2. Suggestion, not blocking: FAQ 0080 'names the tickets still allowed to run' becomes 'says whose turn it is'."
+   },
+   "n": 21717,
+   "at": "2026-12-25T03:24:17Z"
   }
  ],
- "last_n": 21716
+ "last_n": 21717
 }
