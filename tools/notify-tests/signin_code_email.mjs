@@ -59,8 +59,8 @@ for (const w of [390, 1280]) {
 }
 {   // a phone set to large text: the button's words may take two lines, never on top of each other (the simulation, move 22093)
   const p = await open(signin.replace(/font-size:(\d+)px/g, (m, v) => `font-size:${v * 2}px`), 390);
-  const got = await p.evaluate(() => { const l = document.querySelector('a'), c = getComputedStyle(l); return { line: parseFloat(c.lineHeight), font: parseFloat(c.fontSize) }; });
-  ok('390, text twice as large: the button\'s lines are clear of each other', got.line >= got.font * 1.2, got); await p.close();
+  const got = await p.evaluate(() => { return [...document.querySelectorAll('a, p')].map((e) => getComputedStyle(e)).filter((c) => c.lineHeight !== 'normal').map((c) => ({ line: parseFloat(c.lineHeight), font: parseFloat(c.fontSize) })); });
+  ok('390, text twice as large: the button\'s and the paragraph\'s lines are clear of each other', got.length >= 2 && got.every((x) => x.line >= x.font * 1.2), got); await p.close();
 }
 {
   const o = await open(before, 1280), p = await open(signin, 1280);
