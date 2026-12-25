@@ -4824,6 +4824,17 @@
    },
    "n": 21598,
    "at": "2026-12-25T00:36:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Jason's ruling (move 21597): 'A transaction can not come to a person for processing it must be handled by the system or it can't be processed.' For #2372 this means the partial-capture fallback is a system fallback decided by the CFO and CTO at Tier 4 before Build, not a question for Jason (Planning condition 2 changed to match). Builder's check against the approved design: two current paths would hand a transaction to a person. (a) If a domain registers after a void or cancel (the CFO's 20915), the design raises Needs attention for the CFO. (b) A failed void or unknown state opens a ticket (the CTO's 21585). Both need a system path (for example: cancel or delete the registration within its grace period, and keep polling or voiding by the Request-Id until definite) and go to the CFO and CTO with the partial-capture fallback. The buyer's own choices (Keep trying, Finish without, Cancel) are not processing by a person.",
+    "role": ""
+   },
+   "n": 21599,
+   "at": "2026-12-25T00:36:30Z"
   }
  ],
  "last_n": 21597
