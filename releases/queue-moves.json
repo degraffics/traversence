@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/2372-cart/switchacct-1280.png design/2372-cart/switchacct-390.png",
-    "note": "Round 29 (PR #2938, d0e70760, in main), from Jason (2026-12-25): 'the customer should also be editable, or switchable, just in case I have built a cart but want to check out with my other account \u2026 switching would need to determine if the product items are able to be purchased by the account being switched to.' Drawn: the Customer row's Change opens #switchacct, which lists the accounts this login may pay for (0055), each with which of this cart's items it can buy. Billing::PLANS kind 'user' vs 'listing': Personal Plus can't go to a business, and its +50 GB storage goes with it. Check out as <account> moves the eligible items into that account's cart (0154's note: adds and moves only), and #switched opens its Billing with an Undo notice. Another login: sign out and sign in, and the cart stays. Suggest a change to 0154's note: a checkout's account can be changed at step 1, moving only the items that account can buy. Next: the design panel reviews #switchacct and #switched, then the ADR manager."
-   },
-   "n": 22342,
-   "at": "2026-12-25T13:53:34Z"
-  },
-  {
    "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4723,7 +4712,18 @@
    },
    "n": 22741,
    "at": "2026-12-25T20:18:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2541,
+   "record": {
+    "kind": "end",
+    "body": "Merged into main: PR #2965 (https://github.com/degraffics/traversence/pull/2965), squash 98d4e69d, all gates Go (ADR 22715/22716, Planning, design notpage, Build 22730/22731, Tier 4 CTO at 2df54b24). Handoff handoffs/2540-build.md. Next: #2541's first live dispatch (read=site-share hours=1) by the session manager's check-in.",
+    "role": "builder"
+   },
+   "n": 22742,
+   "at": "2026-12-25T20:18:53Z"
   }
  ],
- "last_n": 22741
+ "last_n": 22742
 }
