@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
-   "id": 2393,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: No-go. CTO, Planning, round 2 (Prior Ruling Check and integration map): Changes. Kept from round 1: held reply sent once (reply_step c), pre-send privacy failure stops (f), finish closes every reply task, diff current, map_check Go; reply_step 29/29, no_session_verify 29/29, verify_by_code_paths 17/17, next_step 26/26; unpaused r5t 59/59, r5f 38/40 with the same 2 failures on the mirror (pre-existing). Probe (MariaDB) found states without a true exit: 1) SupportQueue.php:956-963 RETRY_MAX gave_up escalates but leaves the Reply task Queued 'waiting for the held email's next try' (written at SupportRun.php:1206): untrue. At Tier V (:961 refuses) it sits until the watchdog's 24h timeout (SupportRun.php:517-520), whose block retry (338-341 -> replyStep 1246 -> draftReply 1194, non-auto, passes the retry:0 line) sends a 2nd email to the address that failed 5 tries. Fix: gave_up takes replyStop as a sent failure (one question, no resend); draftReply treats a gave_up or bounced line since the Go as failed on every path but the PM's Run. 2) A bounce asks twice (the task's question plus the escalation) and each escalation answer (afterAnswered SupportRun.php:630 -> higher_tier_acted -> load -> new Reply task) resends automatically and escalates again: probe went Tier II->V with 5 emails to a refusing address. After a bounce, re-entry must not send; only Run (or a changed address) sends once. 3) Run, or the watchdog's timeout, on a Reply task while Escalated hits SupportRun.php:145: 'No-go: no reply text is written yet; the Customer Support Specialists draft it': untrue words, a second question. 4) A Done reply task keeps next_step 'waiting for the held email' (stale). 5) Tests: gave_up at Tier I and V (counted sends, task stopped once); bounce -> answer -> sends and tiers counted; Run while Escalated words.",
-    "role": "CTO",
-    "gate": "planning",
-    "verdict": "nogo"
-   },
-   "n": 21338,
-   "at": "2026-12-24T21:25:01Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5i2iF2ayR9akzNhTjQ)",
    "id": 2393,
    "record": {
@@ -4655,7 +4642,18 @@
    },
    "n": 21737,
    "at": "2026-12-25T03:37:17Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "decision",
+    "body": "Build review (CTO): GO WITH CONDITIONS, on the code as it stands (fbac7869a, handoffs/2426-build/release.diff, against mirror 5fead11). The turn itself is right: the lock, the order, the exits and the failure path hold. Three conditions, all for the rebuild on #2427; QA gates that zip's sha.\n\nCONDITIONS\nA. A task can be sent twice (new in this build). Live runs SupportRun::sweep only from the clock. passTurn (SupportQueue.php:325) now also runs it from a page press, a Verify result, a merge and a release's Live event. sweep (SupportRun.php:498) reads its list once, onTask (:220) checks only 'Queued' (a sent task stays Queued until its run starts), and toSession (:293) takes the call id with no condition. Reproduced: the event and a clock run 0.5 s apart, each send taking 0.9 s: 3 of 4 ready tasks were sent twice. The live copy in the same test sent each once. toBuildJob (:778) reads its task the same way, so by reading, not run, a paid Batch build could be sent twice (R36). Fix so that no ready task is sent twice: one sweep at a time (GET_LOCK round sweep; it frees itself and nests on one connection), or the task claimed in one UPDATE (status Queued and call_id empty, go on only if one row changed). I tried the claim in toSession: each task was sent once. The build job needs cover too. Add a two-process test.\nB. Tests that pass with the behaviour broken (54 of 54 each time): derive, nextVerify and unreadTasks taken out of passTurn (the file runs with $follow = false; ADR condition 3 of 21700); a merged ticket allowed in nextInOrder; the row missing under the lock (my condition 2); passTurn after the $ids query in onReleaseLive (condition 7). Add a check that fails for each.\nC. Map: paused and pauseSql are in 'reuse', not in 'path' (condition 12). Refresh checked_against at the rebuild.\n\nMY 13 CONDITIONS (21699): 1 met (optional PDO at every caller; advance's own bare pause() is deliberate). 2 met in code, SupportRun.php:141, its missing-row case untested (B). 3 met, :138 to 141 (the row made just before the transaction is right). 4 met, :131 and SupportQueue.php:630. 5 met, SupportQueue.php:316 and 1244. 6 met. 7 met in code, 994 and 1745, order untested (B). 8 met, :183. 9 met, :111. 10 met in code; its time_exceeded check still passes when the line is by 'the clock', so it proves little. 11 changed, below. 12 part met (C). 13 part met (A, B).\n\nDONE-WHEN CHANGE (21726): CONFIRMED. Condition 11's stop applied because the Done-when named TRV-20261218-00003; it names none now, so no stop. In its place: just before Package, read the live order and record the first open, not Pending ticket on this ticket; Verify compares the number after 'Next:' with the order at that moment, as 'Next: TRV-' alone matches any ticket.\n\nRUN: queue_turn.php 54 of 54 on the build. 20 mutations on scratch copies: 16 caught, 4 not (B). 38 area test files (screenshot scripts and engine_child left out), build against live: nothing passes on live and fails on the build; the files that fail or can't start here do so on both. related.php 34 of 34, task_states.php 37 of 37 (no pause file). b2_verify.php needed a password in its stand-in: 29 of 31, the 2 failures are sign-in and also fail on live. A run with $follow = true: the next ticket was read again and its task sent once. Checked on PHP 8.3 only; no syntax newer than 8.0 seen by reading. Test edits: the approved words, or in related.php the merge's own line; none weakens a check.\n\nSUGGESTIONS (not conditions): rerunMachineStops runs only at an engine release's Live, so a ticket held then isn't rerun at its turn; consider it in passTurn. Make the time_exceeded test use a ticket with no ready task.",
+    "role": "CTO"
+   },
+   "n": 21738,
+   "at": "2026-12-25T03:40:09Z"
   }
  ],
- "last_n": 21737
+ "last_n": 21738
 }
