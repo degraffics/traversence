@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kf36ZhPB8TF6qocVd)",
-   "id": 2481,
-   "record": {
-    "kind": "result",
-    "body": "Package r2: PR #2934 now carries sha256 17ffacf9fa5310620f441c762b7bc826783a9a8972acaaaec0066c7231acfd9d (replaces 479eaae4): adds the Project Manager's condition on the stated assumption (move 22298): more than one active, non-test Founder-level login opens one system ticket by code. founder_answer_guard.php 29/0, founder_wait 157/0, founder_remind 135/0; zip, map and rules checks Go. Needed: Release & QA's build gate on this sha (running), then the CTO's Tier 4.",
-    "role": "Session"
-   },
-   "n": 22315,
-   "at": "2026-12-25T13:34:56Z"
-  },
-  {
    "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "record": {
@@ -4702,7 +4691,20 @@
    },
    "n": 22714,
    "at": "2026-12-25T19:57:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check #2540 (plan r1): already set and correctly cited: handover_refusals() as the one pre-door path (#2522, handoffs/2522-build.md), send.py as the door with --door-only for the land job only (#2383), refusal_reasons.CODES (#2397), the hook failing open within its time (ADR condition 2, move 22527); machinery fix under 0184 \u00a78/R0. Nothing re-invented: --check-only reuses send.py main() and refuse(), so no second copy of the checks. Conditions: (1) the stop is at take_claims, not before mirror_in_place: pipeline_check (send.py, CODED refusal) sits between them and must run in --check-only; only mirror_in_place's write is skipped (list what it would put back, read-only). The AST parity test must treat pipeline_check as on-path. (2) --check-only with --door-only is refused; --check-only writes nothing to deliveries/, releases/inbox/, claims or the real TV_REFUSALS file (temp file only, read back for the code). (3) fence_check (--team-ticket), zipcheck and delivery-log refusals are listed as after-the-stop with the reason, as planned. (4) align.py keeps door=False. Verdict: go with these conditions.",
+    "role": "adr-manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22715,
+   "at": "2026-12-25T19:57:22Z"
   }
  ],
- "last_n": 22714
+ "last_n": 22715
 }
