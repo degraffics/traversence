@@ -24,6 +24,10 @@ Gone: "The brief's task then runs…", "Your ruling closes the question.", and s
 - `fr_hand_not` splits. The site takes a real hand message over:
   - held or failed: the words of `fr_held` / `fr_failed`, opening `The reminder the CEO sent Jason by hand (message {id}) about {what} …`; later lines as for the site's own.
   - expired: `The reminder the CEO wrote for Jason by hand (message {id}) was never sent: it expired. The site sends its own reminder about {what}.`
+- Skipped hand messages (move 22046, 5), once each:
+  - the reminder's id: `The message {id} the CEO wrote for Jason was not sent: {why}.` Why: `this question already has its reminder`; `the question no longer waits for him`; `its id matches no question on this ticket`.
+  - a `-told` one, its question no longer waiting: the same line, `the question no longer waits for him`.
+- A late result on the withdrawn task (move 22046, 6): `The CEO's result on task #{n} came after the task was withdrawn. It changed nothing.`
 - `fr_moot`, by the site: `{reason}, so nobody has to tell him about it any more. Task #{n} is withdrawn.` Reasons: `Jason answered {what} on his own login`; `The brief {what} was withdrawn`; `The ticket was merged into {no}`; `The ticket was closed`. Only the first says he answered. (2b adds its own for a question taken back.)
 
 ## 3. The CEO's task

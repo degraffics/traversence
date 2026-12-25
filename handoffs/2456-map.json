@@ -169,6 +169,18 @@
    "name": "founder_mail_sent",
    "access": "write",
    "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "comms_messages",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "comms_route",
+   "access": "write",
+   "where": "live-code"
   }
  ],
  "reuse": [
@@ -208,6 +220,49 @@
      "app/lib/FounderMail.php:97 decision (a Work-queue Resolution's brief only; same kind, same once())",
      "app/lib/SupportQueue.php:remind (the requester's own reminder: it writes to the customer, so it can't be used for Jason)",
      "app/lib/Notify.php:86 founder.decision (its name says Founder ruling (Tier 5), kept for the Work queue's brief: 0180 Labels)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/FounderMail.php:supportKey",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "FounderMail::",
+     "supportKey",
+     "comms_route",
+     "founder_mail_sent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/FounderMail.php:once (takes any key; none of its callers builds one for a support question)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/FounderMail.php:reminderState",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "FounderMail::",
+     "reminderState",
+     "comms_route",
+     "founder_mail_sent"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/FounderMail.php:sent (only that a key was recorded, not that its email was delivered)",
+     "app/lib/Notify.php:retryEmail (returns one message's stage, but tries to send)"
     ]
    }
   }
