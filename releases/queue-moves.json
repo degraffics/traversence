@@ -3,13 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2508,
-   "due": "",
-   "n": 22253,
-   "at": "2026-12-25T12:04:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2508,
    "done_when": "actions-minutes-test passes (the docs repo's workflows measured under 2,000 billed minutes a month)",
    "terms_why": "CFO estimate 2026-12-25: about 40,400 billed minutes in the last 30 days, or 27,700 without pm-task and pm-run (both disabled); about $307 a month on the Free plan. beforeafter, queue-ping, gauge-requests and site-checks are the largest. Under R36, the repo goes private only once it's under 2,000.",
    "n": 22254,
@@ -4642,7 +4635,18 @@
    },
    "n": 22652,
    "at": "2026-12-25T19:02:04Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2532,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names isn't in the repo.\nNext, the builder: add each test file listed to PR #2960's branch, under tools/<area>-tests/.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: support-allow-list-test\n\nThen the builder pushes to PR #2960. The zip is unchanged, so its Build and Tier 4 records still count.\nIf release.json has the wrong name: the builder corrects it there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the ticket's Done when has the wrong name: the builder says so on this ticket, and the Project Manager corrects it there. Then the builder merges main into PR #2960's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\n\nTime allowed for the Project Manager, counted from the builder's ticket record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\nTime allowed for the builder, counted from the Project Manager's ticket record: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nRelease: support-current-work-2532.zip, PR #2960\nReason code: missing-tests (exit 1)\nrelease-send 2fb6a4633cbf 800665d51d",
+    "role": "release-send"
+   },
+   "n": 22653,
+   "at": "2026-12-25T19:02:31Z"
   }
  ],
- "last_n": 22652
+ "last_n": 22653
 }
