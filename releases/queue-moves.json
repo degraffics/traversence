@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "design": {
-    "kind": "review",
-    "role": "release-qa-lead",
-    "verdict": "changes",
-    "note": "r5: changes. One, in the chain-test/fails commands. The two added lines are right; the mismatch is in the \"with the zip\" run above them, which I passed in r4 and should have caught.\n\nWhat is wrong: pipeline_check copies only live's app/lib and app/admin, then lays over only the zip's app/lib/ files. layover.py lays the whole zip on the whole site. So the record's commands can pass where the release check fails, and the builder finds nothing to correct.\n\nTried in scratch, against a local MariaDB, with pipeline_check itself called on four zips:\n- Lib only, no real change: 7 failures with the zip, the same 7 on live, both ways.\n- Lib only, a real break: 26 with the zip and 7 on live, the same 19 new ones both ways.\n- Lib only, a PHP error: both ways stop before any check is named.\n- Lib that needs a new app/data file in the same zip: pipeline_check refuses it, because the test stops. The record's commands print the same 7 with and without the zip, so nothing looks new.\nOf the 296 delivered releases that touched a pipeline file, 103 also carried app/ files outside app/lib, the FAQ and migrations.\n\nMust change: chain-test/fails gets its own command block, which builds the folder the way pipeline_check does. The named-test block keeps layover.py, which is right there.\n\n\"The test's output is private. To read it, a session with the mirror runs these on PR #{pr}'s branch. They need the local test database (MariaDB, tools/test-db.json). Like the release check, they use live's lib and admin folders and only the zip's app/lib/ files. Never give the test the mirror itself:\nmkdir -p \"<empty folder>/app\"\ncp -r \"<mirror folder>/sync-app/lib\" \"<mirror folder>/sync-app/admin\" \"<empty folder>/app\"\nunzip -oq {zip} \"app/lib/*\" -d \"<empty folder>\"\nexport $(... the same line as now ...)\nphp tools/batch-tests/e2e_chain_test.php \"<empty folder>/app\"\"\n\nWhen a new check has no name in the record, these come after it, and \"(last two commands)\" becomes \"(last three commands)\", here and in the line for a reason that doesn't fit:\n\"mkdir -p \"<second empty folder>/app\"\ncp -r \"<mirror folder>/sync-app/lib\" \"<mirror folder>/sync-app/admin\" \"<second empty folder>/app\"\nphp tools/batch-tests/e2e_chain_test.php \"<second empty folder>/app\"\"\n\nI ran this block (with mkdir, not mkdir -p) on two of the zips. The app/data one now stops with the same error pipeline_check hits. The real break gives 26, 7 and the same 19 new.\n\nRight as they are: the cp and php lines run as written; the live-alone failures match pipeline_check's; \"a check that fails only with the zip is new\" is its rule; the held-back words and the blank line read well at both sizes. One run line for each named test: yes, that is right for the build.\n\nNot checked: the refusal code (not built), send.py's own run and the workflow (not run), the forms with other reasons (not drawn), and how many of the 103 releases would really have met this.\n\nSuggestion, on another ticket: have pipeline_check lay the whole zip, as layover.py does. A release whose lib needs its own new data or admin file is refused today though it would work live."
-   },
-   "n": 21537,
-   "at": "2026-12-24T23:41:15Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4638,7 +4626,18 @@
    },
    "n": 21936,
    "at": "2026-12-25T07:32:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Plan r5 pushed: handoffs/2445-plan.md on claude/2445-founder-wait. ADR gate Go with conditions on r4 (move 21935), each placed. Its condition 2 is confirmed in the live code: on an Escalated ticket any staff member can press 'the higher tier acted', which marks a Tier V question answered with no tier check; this release refuses it. New for staff: an 'Ask the Project Manager' button. Mockup r2 is under way.",
+    "role": ""
+   },
+   "n": 21937,
+   "at": "2026-12-25T07:32:26Z"
   }
  ],
- "last_n": 21936
+ "last_n": 21937
 }
