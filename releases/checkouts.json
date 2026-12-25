@@ -13,51 +13,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "MAKER_LINE",
-    "MEMBER_CHANNELS",
-    "PRIVATE_LINE",
-    "READ_DEFAULTS",
-    "access",
-    "askToSee",
-    "hiddenSql",
-    "logName",
-    "masked",
-    "narrowByCode",
-    "parseVisibility",
-    "readRule",
-    "readableIds",
-    "seeLine",
-    "viewer",
-    "visibilityFor",
-    "visibilityReady",
-    "widens"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
-   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
-   "since": "2026-12-25T14:48:17Z",
-   "expires": "2026-12-25T18:54:30Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "PRIVATE_HOLD",
-    "setVisibility",
-    "visibilityWhy"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
-   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
-   "since": "2026-12-25T14:48:17Z",
-   "expires": "2026-12-25T18:54:30Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
     "tv_support_box_script",
@@ -93,101 +48,6 @@
    "since": "2026-12-25T14:50:37Z",
    "expires": "2026-12-25T19:02:04Z",
    "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "buildBatch",
-    "buildFailed",
-    "buildKey",
-    "lostBuilds",
-    "onBuildAnswer",
-    "sweep",
-    "toBuildJob"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {
-    "onBuildAnswer": [
-     "app/lib/ReleaseJob.php"
-    ],
-    "sweep": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "working"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/BatchRun.php",
-   "functions": [
-    "finish"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/ReleaseJob.php",
-   "functions": [
-    "send"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
-   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
-   "since": "2026-12-25T14:53:43Z",
-   "expires": "2026-12-25T18:53:43Z",
-   "release": "support-build-retry-2523",
-   "callers": {
-    "send": [
-     "app/lib/BatchRun.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_private_page"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
-   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
-   "since": "2026-12-25T14:54:30Z",
-   "expires": "2026-12-25T18:54:30Z",
-   "release": "support-visibility-2525",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "ask_pm"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
-   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
-   "since": "2026-12-25T14:54:30Z",
-   "expires": "2026-12-25T18:54:30Z",
-   "release": "support-visibility-2525",
    "callers": {}
   },
   {
@@ -1113,9 +973,190 @@
    "expires": "2026-12-25T22:53:34Z",
    "release": "support-site-share-2534",
    "callers": {}
+  },
+  {
+   "path": "app/lib/CartHold.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
+   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
+   "since": "2026-12-25T18:54:32Z",
+   "expires": "2026-12-25T22:54:32Z",
+   "release": "cart-hold-r1-2372-2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartMove.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
+   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
+   "since": "2026-12-25T18:54:32Z",
+   "expires": "2026-12-25T22:54:32Z",
+   "release": "cart-hold-r1-2372-2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartHoldGoCodes.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iyMburNTsZTP9xTEf",
+   "why": "#2372 \u00b7 #2372 R1 r2: the nine fixes from the three No-gos (handoffs/2372-r1-build.md, Rework r2)",
+   "since": "2026-12-25T18:54:32Z",
+   "expires": "2026-12-25T22:54:32Z",
+   "release": "cart-hold-r1-2372-2",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "MAKER_LINE",
+    "MEMBER_CHANNELS",
+    "PRIVATE_LINE",
+    "READ_DEFAULTS",
+    "access",
+    "askToSee",
+    "hiddenSql",
+    "logName",
+    "masked",
+    "narrowByCode",
+    "parseVisibility",
+    "readRule",
+    "readableIds",
+    "seeLine",
+    "viewer",
+    "visibilityFor",
+    "visibilityReady",
+    "widens"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
+   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
+   "since": "2026-12-25T14:48:17Z",
+   "expires": "2026-12-25T18:54:30Z",
+   "release": "support-visibility-2525",
+   "callers": {},
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "PRIVATE_HOLD",
+    "setVisibility",
+    "visibilityWhy"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
+   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
+   "since": "2026-12-25T14:48:17Z",
+   "expires": "2026-12-25T18:54:30Z",
+   "release": "support-visibility-2525",
+   "callers": {},
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "buildBatch",
+    "buildFailed",
+    "buildKey",
+    "lostBuilds",
+    "onBuildAnswer",
+    "sweep",
+    "toBuildJob"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
+   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
+   "since": "2026-12-25T14:53:43Z",
+   "expires": "2026-12-25T18:53:43Z",
+   "release": "support-build-retry-2523",
+   "callers": {
+    "onBuildAnswer": [
+     "app/lib/ReleaseJob.php"
+    ],
+    "sweep": [
+     "app/lib/SupportQueue.php"
+    ]
+   },
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "working"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
+   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
+   "since": "2026-12-25T14:53:43Z",
+   "expires": "2026-12-25T18:53:43Z",
+   "release": "support-build-retry-2523",
+   "callers": {},
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "app/lib/BatchRun.php",
+   "functions": [
+    "finish"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
+   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
+   "since": "2026-12-25T14:53:43Z",
+   "expires": "2026-12-25T18:53:43Z",
+   "release": "support-build-retry-2523",
+   "callers": {},
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "app/lib/ReleaseJob.php",
+   "functions": [
+    "send"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iL8z4mrh3wxqbrfHN",
+   "why": "#2523 \u00b7 #2523: handed over (PR #2951), until live",
+   "since": "2026-12-25T14:53:43Z",
+   "expires": "2026-12-25T18:53:43Z",
+   "release": "support-build-retry-2523",
+   "callers": {
+    "send": [
+     "app/lib/BatchRun.php"
+    ]
+   },
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_private_page"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
+   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
+   "since": "2026-12-25T14:54:30Z",
+   "expires": "2026-12-25T18:54:30Z",
+   "release": "support-visibility-2525",
+   "callers": {},
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "ask_pm"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5jBmyLrJmsHZRXthnp",
+   "why": "#2525 \u00b7 #2525 r1: the private and maker views, and Ask the Project Manager",
+   "since": "2026-12-25T14:54:30Z",
+   "expires": "2026-12-25T18:54:30Z",
+   "release": "support-visibility-2525",
+   "callers": {},
+   "lapsed": "2026-12-25T18:54:32Z"
+  },
   {
    "path": "app/lib/SupportQueue.php",
    "functions": [
@@ -1873,130 +1914,6 @@
    "release": "no-dead-ends-2263.zip",
    "callers": {},
    "lapsed": "2026-12-23T15:39:13Z"
-  },
-  {
-   "path": "app/lib/ReleaseJob.php",
-   "functions": [
-    "send"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release no-dead-ends-2263.zip",
-   "since": "2026-12-23T03:22:44Z",
-   "expires": "2026-12-23T07:22:44Z",
-   "release": "no-dead-ends-2263.zip",
-   "callers": {
-    "send": [
-     "app/lib/BatchRun.php"
-    ]
-   },
-   "lapsed": "2026-12-23T15:39:13Z"
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "phaseWhy",
-    "taskCounts"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release no-dead-ends-2263.zip",
-   "since": "2026-12-23T03:22:44Z",
-   "expires": "2026-12-23T07:22:44Z",
-   "release": "no-dead-ends-2263.zip",
-   "callers": {},
-   "lapsed": "2026-12-23T15:39:13Z"
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "derive",
-    "diagnose"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release time-escalation-2263.zip",
-   "since": "2026-12-19T12:10:58Z",
-   "expires": "2026-12-19T17:57:40Z",
-   "release": "adr-go-2263.zip",
-   "callers": {
-    "derive": [
-     "app/lib/SupportRun.php"
-    ],
-    "diagnose": [
-     "app/lib/SupportRun.php",
-     "website/api/support.php"
-    ]
-   },
-   "lapsed": "2026-12-23T02:25:33Z"
-  },
-  {
-   "path": "app/data/support-intake-map.json",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release intake-2328.zip",
-   "since": "2026-12-19T12:30:40Z",
-   "expires": "2026-12-19T17:10:19Z",
-   "release": "intake-2332-2334.zip",
-   "callers": {},
-   "lapsed": "2026-12-23T02:25:33Z"
-  },
-  {
-   "path": "app/lib/Database.php",
-   "functions": [
-    "loadEnv"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release env-guard-2308.zip",
-   "since": "2026-12-19T02:21:19Z",
-   "expires": "2026-12-19T06:21:19Z",
-   "release": "env-guard-2308.zip",
-   "callers": {
-    "loadEnv": [
-     "website/api/stg-probe.php"
-    ]
-   },
-   "lapsed": "2026-12-19T12:10:58Z"
-  },
-  {
-   "path": "app/lib/DocsRepo.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release release-job-2263.zip",
-   "since": "2026-12-19T02:47:15Z",
-   "expires": "2026-12-19T06:47:15Z",
-   "release": "release-job-2263.zip",
-   "callers": {},
-   "lapsed": "2026-12-19T12:10:58Z"
-  },
-  {
-   "path": "app/lib/BatchRun.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release release-job-2263.zip",
-   "since": "2026-12-19T02:47:15Z",
-   "expires": "2026-12-19T08:30:44Z",
-   "release": "support-batch-2263.zip",
-   "callers": {},
-   "lapsed": "2026-12-19T12:10:58Z"
-  },
-  {
-   "path": "app/lib/ReleaseJob.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m3MWjBp6DLp44FdJm",
-   "why": "release release-job-2263.zip",
-   "since": "2026-12-19T02:47:15Z",
-   "expires": "2026-12-19T06:47:15Z",
-   "release": "release-job-2263.zip",
-   "callers": {},
-   "lapsed": "2026-12-19T12:10:58Z"
   }
  ],
  "freed": [
