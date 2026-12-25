@@ -72,7 +72,7 @@
    "where": "SupportQueue::PRIVATE_CATEGORIES, visibilityFor, ensureTaskColumns"
   }
  ],
- "data_reason": "Once, when the setting is first added: tickets made before it that don't involve a member are set to open to staff (UPDATE support_tickets SET visibility = 'staff' ...); a member's channel, a member's requester account, or an Account or Billing ticket stays restricted.",
+ "data_reason": "Once, when the setting is first added: tickets made before it that don't involve a member are set to open to staff (UPDATE support_tickets SET visibility = 'staff' ...); a member's channel, any ticket with a requester account (sender_uid, whatever its channel: ADR condition 1), or an Account or Billing ticket stays restricted.",
  "tests": [
   "tools/support-step5-tests/test_support_visibility.php",
   "tools/support-step5-tests/ticket.php",

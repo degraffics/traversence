@@ -216,7 +216,7 @@ SQL;
         $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'visibility'"); $q->execute();
         if ((int) $q->fetchColumn() === 0) {
             self::addOnly($pdo, "ALTER TABLE support_tickets ADD COLUMN visibility VARCHAR(10) NOT NULL DEFAULT 'restricted'");
-            $pdo->exec("UPDATE support_tickets SET visibility = 'staff' WHERE visibility = 'restricted' AND channel NOT IN ('" . implode("', '", self::MEMBER_CHANNELS) . "') AND (COALESCE(sender_uid, 0) < 1 OR channel IN ('" . implode("', '", self::STAFF_CHANNELS) . "')) AND category NOT IN ('" . implode("', '", self::PRIVATE_CATEGORIES) . "')");
+            $pdo->exec("UPDATE support_tickets SET visibility = 'staff' WHERE visibility = 'restricted' AND channel NOT IN ('" . implode("', '", self::MEMBER_CHANNELS) . "') AND COALESCE(sender_uid, 0) < 1 AND category NOT IN ('" . implode("', '", self::PRIVATE_CATEGORIES) . "')");
         }
         foreach (['visibility_also' => "VARCHAR(120) NOT NULL DEFAULT ''", 'about_uid' => 'INT NULL', 'made_by_uid' => 'INT NULL'] as $col => $def) {
             $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = ?"); $q->execute([$col]);

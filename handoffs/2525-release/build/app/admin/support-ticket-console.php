@@ -85,19 +85,22 @@ function tv_support_private_page(PDO $pdo, array $t): string
         . '.sqp-no{display:block;color:var(--sqp-meta);margin-top:.2rem}.sqp-card.mk{border-left-color:#8FBFA4}.sqp-card.mk .sqp-say{font:400 1rem/1.5 Inter,system-ui,sans-serif}.sqp-card.mk dl{margin:0}'
         . '.sqp-sent{margin:3px 0 0;background:var(--sqp-card);border:1px solid var(--sqp-edge)}.sqp-sent h2{font:600 1rem Inter,system-ui,sans-serif;margin:0;padding:.6rem 1.2rem;background:var(--sqp-edge)}.sqp-sent p{margin:0;padding:.8rem 1.2rem;white-space:pre-wrap;overflow-wrap:anywhere}'
         . '.sqp-btn{display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--sqp-brown);background:var(--sqp-brown);color:#E4DCC5;padding:.45rem 1.1rem;min-height:40px;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}'
-        . '@media(max-width:767px){.sqp-ttl h1{font-size:1.3rem}.sqp-card{padding:.8rem .7rem;border-radius:.5rem}.sqp-say{font-size:1.05rem}}</style>';
+        . '.sqp-nx{margin:0 0 .8rem}.sqp-back{display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--sqp-brown);background:var(--sqp-brown);color:#E4DCC5;padding:.45rem 1.1rem;min-height:40px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;margin-top:.8rem}'
+        . '@media(max-width:767px){.sqp dl{grid-template-columns:1fr;gap:.1rem}.sqp dd{margin-bottom:.45rem}.sqp-ttl h1{font-size:1.3rem}.sqp-card{padding:.8rem .7rem;border-radius:.5rem}.sqp-say{font-size:1.05rem}}</style>';
     $h .= '<div class="sqp tv-bleed" data-private="' . $e($see) . '"><div class="sqp-ttl"><a href="' . $e($back) . '" title="Back to the queue" aria-label="Back to the support queue"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>'
         . ($see === 'maker' ? '<div><h1>' . $e((string) $t['subject']) . '</h1><span class="sqp-no">' . $e((string) $t['ticket_no']) . '</span></div>' : '<h1>' . $e((string) $t['ticket_no']) . '</h1>') . '</div>'
         . '<div class="sqp-card' . ($see === 'maker' ? ' mk' : '') . '"><p class="sqp-say">' . $e($see === 'maker' ? SupportQueue::MAKER_LINE : SupportQueue::PRIVATE_LINE) . '</p>'
+        . ($see === 'maker' ? '<p class="sqp-nx"><b>Next:</b> ' . $e((string) $t['status'] === 'Incoming' ? 'the Project Manager picks it up when its turn comes. Nothing is needed from you.' : 'the people working on it carry it on. Nothing is needed from you.') . '</p>' : '')
         . '<dl><dt>Status</dt><dd>' . $e((string) $t['status']) . '</dd><dt>' . ($see === 'maker' ? 'Owner' : 'Assigned') . '</dt><dd>' . $e((string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned') . '</dd></dl>';
     if ($see === 'maker') {   // 22313 (new-made-member): what they sent, and nothing added after it
-        $h .= '</div><div class="sqp-sent"><h2>What you sent</h2><p>' . $e((string) $t['request']) . '</p>';
+        $h .= '<a class="sqp-back" href="' . $e($back) . '">Back to the list</a></div><div class="sqp-sent"><h2>What you sent</h2><p>' . $e((string) $t['request']) . '</p>';
     } else {
         $h .= '<button type="button" class="sqp-btn" data-sqp-ask="' . (int) $t['id'] . '">Ask the Project Manager</button><p class="sqp-done" role="status" hidden></p>'
             . '<script>(function(){var b=document.querySelector("[data-sqp-ask]");if(!b)return;var A=window.TvAsk||{};b.addEventListener("click",function(){var s=b.nextElementSibling;A.busy&&A.busy(b,true);'
             . 'fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json()}).then(function(k){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":k.csrf_token||""},body:JSON.stringify({act:"ask_pm",id:+b.dataset.sqpAsk,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})})})'
-            . '.then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){A.busy&&A.busy(b,false);if(!x[0])throw new Error((x[1]&&(x[1].error||x[1].message))||"It wasn\'t sent.");b.hidden=true;s.hidden=false;s.textContent="Sent to the Project Manager, "+new Date().toLocaleString([],{month:"numeric",day:"numeric",year:"2-digit",hour:"numeric",minute:"2-digit",timeZoneName:"short"})+"."})'
-            . '.catch(function(err){A.busy&&A.busy(b,false);A.say&&A.say(err.message+" Try again, or tell the Project Manager.")})})})();</script>';
+            . '.then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){A.busy&&A.busy(b,false);if(!x[0])throw new Error((x[1]&&(x[1].error||x[1].message))||"It wasn\'t sent.");b.hidden=true;s.hidden=false;var w=new Date().toISOString();s.textContent="Sent to the Project Manager, "+(window.TvTime?TvTime.fmt(w,TvTime.zone(),false,true):new Date(w).toLocaleString([],{month:"numeric",day:"numeric",year:"2-digit",hour:"numeric",minute:"2-digit",timeZoneName:"short"}))+"."})'
+            . '.catch(function(err){A.busy&&A.busy(b,false);A.say&&A.say(err.message+" Try again, or tell the Project Manager.")})})})();</script>'
+            . '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';   // R27: the Sent time in the viewer's zone, labelled
     }
     return $h . '</div></div>';
 }

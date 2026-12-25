@@ -57,7 +57,7 @@ try {
     $pdo->exec("INSERT INTO support_tickets (ticket_no, at, channel, category, area, subject, request, sender_uid, status, status_at, due_at) VALUES ('TRV-OLD-00003', NOW(), 'Agent', 'Request', 'dashboard/support', 'Old agent', 'x', 77, 'Incoming', NOW(), NOW()), ('TRV-OLD-00004', NOW(), 'Audit', 'Account', 'dashboard/support', 'Old member account', 'x', 0, 'Incoming', NOW(), NOW())");
     $S::reset(); $S::ensure($pdo); $S::reset(); $S::ensure($pdo);   // safe twice
     $v = $pdo->query("SELECT ticket_no, visibility FROM support_tickets WHERE ticket_no LIKE 'TRV-OLD-%' ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
-    $ok('(a) the migration adds the setting, safe twice; a member\'s old ticket and an old Account ticket stay restricted (22519 (8)), the others open to staff', $S::visibilityReady($pdo) && $v === ['TRV-OLD-00001' => 'restricted', 'TRV-OLD-00002' => 'staff', 'TRV-OLD-00003' => 'staff', 'TRV-OLD-00004' => 'restricted'], $v);
+    $ok('(a) the migration adds the setting, safe twice; a member\'s old ticket, one with a requester account (ADR condition 1) and an old Account ticket (22519 (8)) stay restricted, the others open to staff', $S::visibilityReady($pdo) && $v === ['TRV-OLD-00001' => 'restricted', 'TRV-OLD-00002' => 'staff', 'TRV-OLD-00003' => 'restricted', 'TRV-OLD-00004' => 'restricted'], $v);
     $pdo->exec("INSERT INTO support_tickets (ticket_no, at, channel, category, area, subject, request, status, status_at, due_at) VALUES ('TRV-RAW-00001', NOW(), 'Staff', 'Request', 'dashboard/support', 'Raw', 'x', 'Incoming', NOW(), NOW())");
     $ok('(a) a row written without the setting fails closed (restricted)', (string) $pdo->query("SELECT visibility FROM support_tickets WHERE ticket_no = 'TRV-RAW-00001'")->fetchColumn() === 'restricted');
     $pdo->exec("DELETE FROM support_tickets WHERE ticket_no LIKE 'TRV-%-0000_'");
@@ -98,6 +98,7 @@ try {
         file_put_contents("$out3/$nm.html", '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}.wrap{max-width:1240px;margin:0 auto;padding:24px 16px}@media(max-width:767px){.wrap{padding:16px 3px}}</style><script src="file://' . $js . '/tv-ask.js"></script></head><body><div class="wrap">' . $hh . '</div></body></html>'); } }
     $mk = $page($M, 'maker');
     $ok('(c) the maker sees what they sent (subject, request), its number, status and owner, and the sentence', strpos($mk, 'SECRET-SUBJ-M') !== false && strpos($mk, 'SECRET-REQ-M') !== false && strpos($mk, $S::MAKER_LINE) !== false && strpos($mk, 'Status Incoming') !== false, $mk);
+    $ok('(c) the maker view has its Next line and Back to the list (new-made-member)', strpos($mk, 'Next: the Project Manager picks it up') !== false && strpos($mk, 'Back to the list') !== false, $mk);
     $ok('(c) and nothing added later: no thread line, task or result', strpos($mk, 'LATER-') === false && strpos($mk, 'Received') === false, $mk);
     $ok('(c) others outside M see only the private view', strpos($page($M, 'outside'), 'SECRET') === false);
     $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status) VALUES (?, UTC_TIMESTAMP(), 'Sales follow-up', 'task', 'Sales rep', 'Queued')")->execute([$M]);
