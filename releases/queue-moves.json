@@ -4847,6 +4847,20 @@
    },
    "n": 22570,
    "at": "2026-12-25T15:46:45Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2523,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on r2 of support-build-retry-2523.zip (claude/2523-build at 4c75f01d), sha256 9be742ff\u2026e95a, which I hashed from git. I compared it with r1 5c2c74ad (my Go, 22447): only BatchRun.php and release.json differ, and SupportRun, SupportQueue and ReleaseJob are byte-identical. In BatchRun::finish the catch around onBuildAnswer now also opens a system ticket (intake id build-job-end-<call>, keyed, so one per job), naming the job, batch, end and error, itself guarded by try, with error_log kept (FAILURE-IS-A-TICKET). $ticket and $bid are in scope (set at the top of finish), and php -l is clean. release.json now carries my should-fix: high_risk, and a data_reason (support_tasks moves, at most one system ticket per build task plus one per end it can't tell, and one paid re-send per task, about $0.13). Everything else in 22447 stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "9be742ff24f7cb52c79e04ef61f8fc77d8ebaf92a36b3cd80cda22f84b35e95a"
+   },
+   "n": 22571,
+   "at": "2026-12-25T15:47:25Z"
   }
  ],
  "last_n": 22559
