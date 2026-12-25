@@ -19,7 +19,7 @@ file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access {
   public static function role(): string { return (string) ($_COOKIE["T_ROLE"] ?? (getenv("T_ROLE") ?: "founder")); }
   public static function canOpen(string $m): bool { return true; }
   public static function isFounder(): bool { return self::role() === "founder"; }
-  public static function staff(): ?array { return ["role" => "general", "title" => self::role() === "pm" ? "Project Manager" : "Support agent", "status" => "active"]; }
+  public static function staff(): ?array { return (self::role() === "founder" ? ["id" => (int) getenv("T_FOUNDER_STAFF"), "user_id" => 7] : []) + ["role" => "general", "title" => self::role() === "pm" ? "Project Manager" : "Support agent", "status" => "active"]; }
   public static function can(string $a, array $d = []): array { return getenv("T_DENY") === "1" ? [false, "Needs a Manager or above"] : [true, ""]; }
 }');
 file_put_contents($tmp . '/app/bootstrap.php', '<?php require_once __DIR__ . "/lib/Database.php";
@@ -35,6 +35,7 @@ require_once __DIR__ . "/admin/Access.php"; require_once __DIR__ . "/lib/Workspa
 
 require_once $tmp . '/app/bootstrap.php'; require_once $tmp . '/app/admin/widgets.php'; require_once $tmp . '/app/admin/support-ticket-console.php';
 $pdo = Database::connection();
+require_once __DIR__ . '/founder_login.php'; putenv('T_FOUNDER_STAFF=' . (int) tv_founder_account($pdo, 7)['id']);   // #2481: the Founder is signed in on his own account, found by its id
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 SupportQueue::reset(); SupportQueue::$follow = false;
 $S = 'SupportQueue'; $R = 'SupportRun';

@@ -1,0 +1,164 @@
+{
+ "ticket": 2481,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-founder-account-2481",
+ "checked_against": "degraffics/traverse-3way-sync main df8ec59",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onFounderLogin"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-16_test_accounts_and_switches.sql"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:onFounderLogin",
+  "app/lib/SupportRun.php:ticketLink",
+  "app/lib/StaffLogin.php:founderTestWhy",
+  "app/lib/Workspaces.php:levelOf",
+  "app/lib/Workspaces.php:isTestLogin",
+  "app/admin/Access.php:isFounder",
+  "app/admin/Access.php:isTestFounder"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:founderAccounts",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderAccounts",
+     "founder_user_id",
+     "FOUNDER_USER",
+     "Jason's own account",
+     "his own account"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CommsSetup.php:444 (founders: the same rows by level, for mail; no test-user check, no account match)",
+     "app/lib/FounderMail.php:54 (founders, from CommsSetup)"
+    ]
+   },
+   "note": "Reads staff_accounts (StaffLogin's own table on live, made before migrations were recorded) and users.is_test."
+  },
+  {
+   "ref": "app/lib/SupportRun.php:founderRefusal",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderRefusal",
+     "founderTestWhy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/StaffLogin.php:182 (founderTestWhy: reused for the test Founder)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "founder",
+   "width": 1280,
+   "element": "a Founder answer from the ticket page (SupportRun::applyActions 'ruling' with mine), from each kind of login",
+   "expected": "recorded as his only from Jason's own account (by its id); the test Founder (on a POST and on a read), another staff login, and a Founder-level session whose account isn't his are refused, with the reason on the thread",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/founder_answer_guard.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "founder",
+   "width": 1280,
+   "element": "his answer, the wait on him and its reminder (founder_wait.php, founder_remind.php)",
+   "expected": "unchanged for his own account; the test Founder can't withdraw the reminded task",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/founder_remind.php"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the ticket that waits for Jason",
+   "expected": "Pending · Requester reply (Jason), and the note \"Only Jason's own ruling, on his own login, answers this ticket\" where his answer form is for him",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket that waits for Jason",
+   "expected": "Pending · Requester reply (Jason), and the note \"Only Jason's own ruling, on his own login, answers this ticket\" where his answer form is for him",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "founder",
+   "width": 1280,
+   "element": "the same ticket read as the test Founder",
+   "expected": "the note \"Only Jason's own ruling, on his own login, answers this ticket\", not his answer form",
+   "stage": "Verify",
+   "tool": "live-read:founder"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "founder",
+   "width": 390,
+   "element": "the same ticket read as the test Founder",
+   "expected": "the note \"Only Jason's own ruling, on his own login, answers this ticket\", not his answer form",
+   "stage": "Verify",
+   "tool": "live-read:founder"
+  }
+ ]
+}

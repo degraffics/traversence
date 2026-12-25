@@ -16,7 +16,8 @@ if (!method_exists($S, 'founderWait')) { echo "FAIL a wait on Jason never passes
 $R::$staging = false; $R::$runnerState = fn (string $f): ?string => 'active';
 $sent = []; $R::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = (int) ($p['task'] ?? 0); return ''; };
 /** Who is signed in: the real Access, given a staff row instead of a session. */
-$as = function (string $level) { foreach (['loaded' => true, 'staff' => ['status' => 'active', 'level' => $level, 'department' => 'svc', 'email' => '', 'role' => $level]] as $k => $v) { $p = new ReflectionProperty('Access', $k); $p->setAccessible(true); $p->setValue(null, $v); } };
+require_once __DIR__ . '/founder_login.php';   // #2481: the Founder signs in on his own account, found by its id
+$as = function (string $level) use ($pdo) { foreach (['loaded' => true, 'staff' => ($level === 'founder' ? tv_founder_account($pdo, 900001) : []) + ['status' => 'active', 'level' => $level, 'department' => 'svc', 'email' => '', 'role' => $level]] as $k => $v) { $p = new ReflectionProperty('Access', $k); $p->setAccessible(true); $p->setValue(null, $v); } };
 if (($argv[2] ?? '') === 'child') { while (microtime(true) < (float) $argv[3]) usleep(200); $S::derive($pdo, (int) $argv[4]); exit(0); }
 
 $fails = 0; $n = 0;
