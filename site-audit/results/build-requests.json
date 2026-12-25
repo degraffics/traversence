@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T03:23:56.897Z",
+ "at": "2026-12-25T03:25:47.395Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -14346,24 +14346,14 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2426 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: r1: changes, two. All 13 shots read at 1280 and 390, folded too. (1) The order is not true as worded: live sorts by all four priorities before tier (SupportQueue::SORTS badge = priority, tier DESC, due_at, id; PRIORITIES Critical, Urgent, Due, Routine), so an Urgent I goes before a Routine IV, but 'Critical first, then highest tier' says the Routine IV does. In the next ticket's thread line (words.php turn_yours, README 2) and in the FAQ entry, replace 'Critical first, then highest tier, then soonest due, then oldest' with 'Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest'. (2) README Open 1 leaves a false state open: a Queued task on the ticket that just got the turn can still say the queue is paused and name the old turn. Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until the task is sent its line is '{role} · Queued: starting' (agentLine's own words for no reason). Everything else passes: place, newest-first reading order, the folded phone line, no sideways scroll, times with zone (R27), same look as the page's other lines. Suggestions, not blocking: held line's ending as its own sentence, not a second bracket after the reason's; keep TRV- numbers unbroken at 390; FAQ answer first, shorter."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2426 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)) for the simplicity veto and the brand's voice; record it: queue.py design 2426 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2426 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: r1: two faults. (1) FAQ 0120: 'Verify now works on any ticket, turn or not, because it is the site's own check rather than a task.' is untrue: it is greyed on a merged or Closed ticket, with no Done-when, or with a check under way (SupportRun::verifyWhy; FAQ 0060). Replace with: 'Verify now doesn't wait for a turn, because it is the site's own check rather than a task.' (2) README, Open 1: on the ticket that just got the turn, a Queued task can still say the queue is paused and name the old turn, against its own thread's 'Its tasks can run now.' Settle it in the design: a stored pause reason is never shown once the ticket has the turn; until sent, the task reads '{role} · Queued: starting' (agentLine's own words). All other lines read true against plan r2. Suggestion, not blocking: FAQ 0080 'names the tickets still allowed to run' becomes 'says whose turn it is'."
     },
     {
      "role": "adr-manager",
@@ -14376,9 +14366,9 @@
      "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)) for the page as a member sees it; record it: queue.py design 2426 review --role advocate-member --verdict pass|changes"
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (https://github.com/degraffics/traversence/tree/claude/design-2426/design/2426 (finished, next, pending, held, faq: each -1280.png and -390.png)) for the admin page as staff see it; record it: queue.py design 2426 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: r1: changes, two; all 13 shots, README, words.php, FAQ and plan read. (1) Held Queued task: it says whose turn it is, not what happens to mine; the only button is Withdraw task, and the FAQ that explains it may not show (README, open 2). Endings become: one ticket \"(it is {no}'s turn; this ticket's tasks run by themselves when its turn comes)\"; two \"(it is the turn of {no} and {no}; this ticket's tasks run by themselves when its turn comes)\"; number unreadable \"(it is another ticket's turn; this ticket's tasks run by themselves when its turn comes)\"; no ticket named \"(no ticket has a turn; tasks run again once a release names a ticket or ends the pause)\". (2) README open 1 is a must, not an option: a ticket that just got the turn must not still show the old pause reason naming another ticket, against its own thread line. Until sent, its task reads \"{role} · Queued: starting\" (agentLine's existing words). Finished, next, Pending threads and folded views: clear, nothing to do, no dead end. Suggestions, not blocking: next line \"Its tasks run by themselves now.\"; FAQ: lead with \"You don't need to do anything\"; split it into short paragraphs; make the TRV- number a link where the thread allows it."
     }
    ],
    "offered_utc": "",
@@ -14997,7 +14987,7 @@
    "agent": 14716,
    "escalation": 144,
    "substitution": 1115,
-   "person": 3931,
+   "person": 3936,
    "governance": 125
   },
   "agent_share": 0.921,
@@ -15111,7 +15101,7 @@
     "agent": 38,
     "escalation": 0,
     "substitution": 71,
-    "person": 20,
+    "person": 25,
     "governance": 0
    }
   ],
@@ -15217,7 +15207,7 @@
     "agent": 10470,
     "escalation": 121,
     "substitution": 773,
-    "person": 1356,
+    "person": 1361,
     "governance": 57
    },
    {
@@ -16458,7 +16448,7 @@
     "agent": 13,
     "escalation": 0,
     "substitution": 34,
-    "person": 10,
+    "person": 15,
     "governance": 0
    },
    {
