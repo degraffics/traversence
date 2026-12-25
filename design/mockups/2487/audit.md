@@ -54,7 +54,7 @@ decision itself, answered where it is shown.
 |---|---|---|---|
 | C1 | Related tickets lists 59, by shared area or category. | 4 | Linked and likely duplicates only; the rest by search. |
 | C2 | On the phone, the bar covers Related at the page's end. *Checked: 776–812 px, bar from 783.* | 1 | Space under the page equal to the bar. |
-| C3 | Status, Priority and Tier show twice at 1280. | 5 | Once each. |
+| C3 | Status, Priority and Tier show twice at 1280. | 4 | Once each. |
 | C4 | Capitals; every ticket's heading and tab say "Support ticket". | 4 | Sentence case; the title as heading and tab. |
 | C5 | Esc doesn't close the page's panels (R24). | 1 | Count only open dialogs. |
 | C6 | A filter with no match says two things and hides the filters. | 1 | One line naming the filter; filters stay. |
@@ -71,7 +71,7 @@ Jason's box and its first line; only his own login answers; his words kept when 
 that differ by shape. Critical first. Greyed actions with reasons. Undo. Done-when beside the request. Evidence in each task.
 
 ## Where the auditors want more than is set (each needs a ruling, or stays out)
-1. **Drop Category and Date from the list** (5 of 7). Jason's wireframe has all eight columns. *Lead's recommendation: keep all eight and make them fit; put "Waiting on" under Assigned, "late" under Due and last activity under Date. No ruling needed that way.*
+1. **Drop Category, Date or both from the list** (5 of 7). Jason's wireframe has all eight columns. *Lead's recommendation: keep all eight and make them fit; put "Waiting on" under Assigned, "late" under Due and last activity under Date. No ruling needed that way.*
 2. **Suggest a change to 0184 §2:** an escalation carries its question, or shows as late instead.
 3. **Suggest a change to 0184:** plain words on the page for "Done-when" and "No-go", the record keeping its own.
 4. **Suggest a change to table-standard §4:** counted views above the list (Needs me, Late, Running now, Since yesterday, All open). Ruled so far: "Waiting for me" for Jason.
