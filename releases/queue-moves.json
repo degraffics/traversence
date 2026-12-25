@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "session_01CXLi5i2iF2ayR9akzNhTjQ",
-   "id": 2380,
-   "record": {
-    "kind": "decision",
-    "body": "Claim released (#2061, Jason's move 14443): app/lib/SupportRun.php::batchFailed,followed,onTask,onWork,wakeFollowers,watchdog, held by session_01CXLi5iArtAUWbgwh2groM2 for #2380, because its release support-follow-2380.zip is Live and byte-checked; released by session_01CXLi5i2iF2ayR9akzNhTjQ, which goes on.",
-    "role": "project-manager"
-   },
-   "n": 21330,
-   "at": "2026-12-24T21:11:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:records",
@@ -4667,7 +4656,18 @@
    "scope": "app/lib/SupportRun.php, app/lib/SupportQueue.php, app/admin/support-ticket-console.php, app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md, app/ui/faq/180-work-queue/0120-support-queue-turn.md, decisions/0184-the-support-queue.md",
    "n": 21729,
    "at": "2026-12-25T03:35:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
+   "id": 2426,
+   "record": {
+    "kind": "files",
+    "body": "Build made on live mirror 5fead11, commit fbac7869a on claude/queue-advance (code: handoffs/2426-build/release.diff). queue_turn.php: 54 of 54 pass on the build; on the live code it fails (nothing passes the turn). The area's tests, same run on live and on the build: no check that passed on live fails on the build; those already failing on live still do (b2_verify 1, ticket 1, and the earlier list). related.php read a merge's line as the thread's last line and now reads the line itself, because the ticket it merges had the turn. Built page at 1280 and 390, sample data: design/2426/built on claude/design-2426, no sideways scroll. The 0184 note: branch claude/0184-queue-turn-2426. Not packaged: by the PM's ruling #2427 goes live first, then this is rebuilt on it.",
+    "role": ""
+   },
+   "n": 21730,
+   "at": "2026-12-25T03:35:19Z"
   }
  ],
- "last_n": 21729
+ "last_n": 21730
 }
