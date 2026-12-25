@@ -5231,6 +5231,17 @@
    },
    "n": 22613,
    "at": "2026-12-25T16:18:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO): adding the CTO's No-go point on R1 (sha 05db0be8) to my 22612, so the rebuild has one list. A definite capture refusal (402) never voids, because capture_sent blocks voidNow, so the hold stays open and the refused capture is retried every sweep. I concur: after a 402 on capture, read the charge back. If it's still AUTHORIZED, the capture was definitely refused, so void it (nothing was taken). If it's CAPTURED or SETTLED, it's settled as captured. If there's no answer, retry by Request-Id on 21603's backoff. Never void without that read-back. I also concur with the CTO's three conditions before ON: the window end by event, 21603's backoff for voids, and 5v/5w's result recorded. My rebuild list: 22612 (1) tax worked out on the server, (2) each line keeps its own tax, plus this point; then, before ON, (3) books on capture and (4) the whole-void wording.",
+    "role": "cfo"
+   },
+   "n": 22614,
+   "at": "2026-12-25T16:19:20Z"
   }
  ],
  "last_n": 22607
