@@ -1,7 +1,7 @@
-# #2487: the support queue list and ticket page, redrawn (version 4)
+# #2487: the support queue list and ticket page, redrawn (version 5)
 
 Design only: no site code. Open `support-queue-2487.html`; the dark bar at the top picks a state and isn't part of the page (`?bare` hides it).
-Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22284, 22285, 22289, 22301, 22313 and 22354.
+Each state has its own address, such as `support-queue-2487.html#t5-review`. Rulings: moves 22183, 22186, 22217, 22223, 22268, 22274, 22279, 22285, 22289, 22301, 22313, 22354 and 22358.
 
 ## The idea
 One line says where a ticket stands and who acts next. It is the same line on the list and at the top of the ticket. For the person asked, that line becomes the question and its answer.
@@ -9,6 +9,8 @@ One line says where a ticket stands and who acts next. It is the same line on th
 **Jason's flow is two steps, then a result: Review, Decide, Done.** His words (move 22166): "Working link vs review/approve process so I dont bounce
 around random pages but instead follow steps to complete the request and continue moving the ticket along." The four steps written earlier are the
 Project Manager's reading, not his (move 22184). He can skip straight to Decide, nothing is chosen for him, and one press sends.
+
+**Changed in version 5:** each status section on All open folds (Jason's direction on #2487, after move 22384), and the final reviews' small points are drawn (moves 22386 to 22394).
 
 **Changed in version 4:** the list's top row is the queue's statuses, with priority and tier inside each one, and nothing mixes them (Jason, move 22354). The mixed views of the earlier versions are gone.
 
@@ -23,6 +25,8 @@ Each shot is in `shots/` as `<name>-1280.png` and `<name>-390.png`. At 390 the s
 | Address | State | Shot |
 |---|---|---|
 | `#list-staff` | All open, grouped by status, as the Project Manager: where every list opens | `list-staff` |
+| `#list-folded` | All open with Incoming and Evaluating folded: their headings still say what they hold | `list-folded` |
+| `#list-folded-all` | Every section folded, and Open all | `list-folded-all` |
 | `#list-incoming` | Incoming chosen, with new tickets, page 1 of 5 | `list-incoming` |
 | `#list-escalated` | Escalated chosen, as the Project Manager, with a row open and Restart it in it | `list-escalated` |
 | `#list-escalated-ceo` | Escalated chosen, as the CEO, with Answer in the open row, straight to the choices | `list-escalated-ceo` |
@@ -221,9 +225,11 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 - **Resolved is done, not open** (move 20669, `SupportQueue::listPage`): All open is the sum of the other seven, and holds no Resolved ticket.
 - **Inside a status:** priority first (Critical, Urgent, Due, Routine), then tier, highest first, then the due date, as live's badge sort. A line above the rows gives the split. There is no view or filter for whose a ticket is or how late it is: it would mix the statuses.
 - **All open is where every list opens.** Its rows sit under a heading for each status, so they never mix. It shows the first 5 of each, with "See all" to open that status, so a long one never pushes the others off the page. A status with none has no heading.
-- Sorting a column, and the phone's order, sort inside each status. Search and filters work inside the chosen status, or across All open, and stay on when the status changes.
-- **For Jason,** one line above the statuses links the ticket that waits for his answer, or says nothing does. It is a line, not a view.
-- **Restart it** on a row: the ticket leaves Escalated for the status it goes back to. Both counts change, a line at the top of Escalated says where it went and when, its row there says the same, and the next late step opens. The line goes when the list reloads. A late ticket still reads late; only the late step goes: moves 22284, 22354. An answer from the CEO does the same.
+- Sorting a column, and the phone's order, sort inside each status. On the phone a changed order shows as a tag, and × goes back to most urgent first: move 22393. Search and filters work inside the chosen status, or across All open, and stay on when the status changes.
+- **For anyone a question waits for,** one line above the statuses links the ticket: Jason, the CEO or any other role. It counts down as soon as one is answered, and then says nothing waits. It is a line, not a view: move 22388.
+- **Each status section on All open folds** (Jason's direction on #2487, after move 22384). Its whole heading is the button, for the mouse, a finger and the keyboard, and "See all" is a separate one beside it. Folded, it still shows the name, the count, the split and See all, and no count changes. Fold all and Open all are in the row above the table.
+- Sections start open. What a person folds stays folded for that login on that device: after a reload, a ticket, another status, a sort or Create ticket. A search or a filter opens the sections with a match while it is on; clearing it folds them again. The foot line says how many tickets show and how many sections are folded. A single status has nothing to fold.
+- **Restart it** on a row: the ticket leaves Escalated for the status it goes back to. It finishes even if another status is chosen while it runs, and its result shows there (move 22391). Both counts change, one line at the top of Escalated, only the latest (move 22392), says where it went and when, its row there says the same, and the next late step opens. The line goes when the list reloads. A late ticket still reads late; only the late step goes: moves 22223 and 22354. An answer from the CEO does the same.
 - "Late by N days" uses the ticket's own due date, in words under Due. "Late step" means a step ran out of time with no question open; no filter, count or clock reads that label. A step's own overrun reads "N hours over": moves 22223, 22274.
 - The line under the title says who a ticket waits for: moves 22217, 22274.
 - An escalated ticket's stored status stays Escalated: move 22223. After Jason answers it is Escalated "until the CEO's work runs", and says so beside the status; so on the list it moves from Pending to Escalated. The Status filter holds what the top row doesn't: "Pending: waiting for Jason" (moves 22183 (5), 22186 (7)), Closed, and Open and closed, which is grouped by status too.
@@ -247,7 +253,7 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 - Opening and closing the form keeps the login, status, search, filters, page, open row and place on the list.
 - A test login makes a test ticket: move 22301.
 - Nobody approves a ticket's entry. Its page shows its number, what was chosen, what is still to confirm, what was set, and its first three tasks, from its category's playbook, which run when its turn comes. With no category yet, they are the Request's.
-- The Project Manager sees first what only they can settle (`new-made-pm`). It stays in Incoming until it is picked up; it isn't Escalated, and asks nobody a question (moves 22284, 22354).
+- The Project Manager sees first what only they can settle (`new-made-pm`). It stays in Incoming until it is picked up; it isn't Escalated, and asks nobody a question (moves 22354, 22358). Two answers given quickly are both kept.
 - Its words are a draft like any other. About a member, they are kept only until the tab closes. Choosing a member removes the copy already on the device.
 
 **Answers**
@@ -285,7 +291,7 @@ The audit's "Keep" list stands: the phone's cards, rows that open in place, badg
 **Who can see a ticket** (moves 22279 and 22285, Tier IV)
 - Code sets it; nobody types it. A ticket that involves a member is restricted; every other ticket is open to staff. Details says which in one line.
 - By itself it can only narrow. Narrowing: code, or any role working the ticket. Widening: only the Project Manager and the Founder, with a cited reason and Undo: move 22285 (`x-ticket`; `t5-review` has the pencil for Jason).
-- On the list, a private ticket sits last in its status for those other staff, whatever its priority, and is counted as "private" in the line above.
+- On the list, a private ticket sits last in its status for those other staff, whatever its priority and whichever way a column sorts (move 22386), and is counted as "private" in the line above.
 - A restricted ticket shows in full to the roles holding its tasks, its owner, the Project Manager, the Founder and the role named for its category. Other staff see its number, status and owner, and one sentence (`x-private`, `list-filter`).
 - For those other staff the same holds in search results, Linked tickets, likely duplicates, the tickets behind each count, and Now and Next above the list: the number stands in for the title.
 - For other staff, search, filters and sorting use only a private ticket's number, status and owner. Hidden words and fields never match.
