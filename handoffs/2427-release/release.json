@@ -39,7 +39,7 @@
   "tools/support-step5-tests/r5.php"
  ],
  "map": "handoffs/2427-map.json",
- "evidence": "Built on the live mirror main 5fead11 (Sync 2026-12-24 22:51 UTC). tier_true.php 70/0 on MariaDB; six deliberate breakages of the code (the clock raising the tier again among them) each make it fail. The area's other PHP tests, each on its own copy and database, give the same results on the live code and with this release; api, b1_actions, b2_verify, done_when_whole, engine, r5a and r5c don't run to the end in this setup, on either. Reviewed by reading, not by a test: a rollback on a real deadlock.",
+ "evidence": "Built on the live mirror main 5fead11 (Sync 2026-12-24 22:51 UTC). tier_true.php 77/0 on MariaDB; six deliberate breakages of the code (the clock raising the tier again among them) each make it fail, and so does the first build, whose three faults the CTO found (move 21770). The area's other PHP tests, each on its own copy and database, give the same results on the live code and with this release; api, b1_actions, b2_verify, done_when_whole, engine, r5a and r5c don't run to the end in this setup, on either. Reviewed by reading, not by a test: a rollback on a real deadlock.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/tier_true.php",
