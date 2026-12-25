@@ -4,21 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:issues",
-    "what": "Support queue release 1 of 7: who can see a ticket. Code stores and sets the setting; only the PM and the Founder widen it; a working role narrows it, with a reason and Undo. Staff outside a restricted ticket see only its number, status, owner and the sentence, on the page, the list, search and the API. The maker sees what they sent. Every log line for a restricted ticket carries its number only. ",
-    "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25). It goes first because releases 2, 6 and 7 rely on it.",
-    "source": "",
-    "goal": "launch checklist: the support channel opens safely (privacy)",
-    "goal_words": "launch checklist: the support channel opens safely (privacy)",
-    "level": "urgent",
-    "done_when": "support-visibility-test passes"
-   },
-   "n": 22431,
-   "at": "2026-12-25T14:40:32Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
     "what": "Support queue release 2 of 7: the list by status. The status row and split line; All open in sections that fold (kept per login); the first 5 and See all; priority then tier inside a status; search and filters; the waiting line; phone rows; every point in design/mockups/2487/build-notes.md. Covers 1219-00002 (short titles) and the list part of 1218-00003.",
     "why": "Design approved: #2487 (mockup v5, move 22429; handoffs/2487-design.md). Jason lifted the hold and said to start release 1 (2026-12-25). Jason's rulings 22354 and 22402.",
     "source": "",
@@ -4724,7 +4709,21 @@
    },
    "n": 22830,
    "at": "2026-12-25T23:13:39Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 1b (PR #2973, zip c0e537a5\u2026, base a3fcafc, still live); replaces my No-gos 22826/22828. I confirmed the sha. Against f933339e: SupportQueue::maskStored() runs once from ensure(), after the tables and before any read in the request. It applies maskCards to support_tickets.subject/request and support_thread.body/evidence. Each changed row is in its own transaction, with a backup row holding only the old value's sha256, then the UPDATE. A _done mark makes it safe twice. The count goes to the Control log, release.json carries the data_reason, and a failure opens one system ticket (stable id) and retries. I rule that no Undo here is correct: keeping the old value would store the card data that condition 1 forbids (R29 and PCI outrank R5's Undo for this one pass). readsShown now matches the CFO by the active staff row's role only. support_mask_backup is staging OWN. The SupportRun.php change (Done-when prefix) is small and read-only. php -l is clean. Re-run here on a3fcafc + zip: test_support_visibility_details 36/0, test_support_visibility 61/0. 22826's other findings stand.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "c0e537a5326a8a051f3079b804ae094f4c3a03a2bfd81d0341d02b469af65a22"
+   },
+   "n": 22831,
+   "at": "2026-12-25T23:14:45Z"
   }
  ],
- "last_n": 22830
+ "last_n": 22831
 }
