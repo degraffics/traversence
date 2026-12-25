@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review of claude/refusal-reasons-2397 at f8dff6545c4a39fe307e6263a379eebf0e29b20c: the difference from 5bccc0be3, run in a separate copy. Go. My D1 and D2 (move 21617) are corrected.\n\nTHE SIX BREAKS THAT GOT THROUGH: a name, a line, a commit, a database on another machine, and the service lists' php are now each caught by the suite. The sixth, the workflow's marker size, is caught by release_send_test, as before.\n\nNEW CODE, looked_up() and resolved(): run directly with made-up names in every fact, and an error forced in the look-up, in verify() and in the release's own details. Each time: one record, every code kept, nothing made up shown. Of 13 breaks here, 11 are caught. Two are not:\n- looked_up() returning the unchecked facts after an error, in place of the codes alone. The test forces the error with true facts only. Add a made-up path to its reasons and assert it is not in the record.\n- record_refusal()'s fallback when the release's details can't be read. No test forces that error.\nThe code is right in both when run, so they don't stop this Build. Both tests should be added when these files are next changed.\n\nTHE SUITE'S PARTS, in_parts(): a part that exits at once, is killed, exits 0 midway, runs one test fewer or fails in its class setup is never a pass: exit 1 and all three clauses FAIL. One failing test: exit 1, its clause FAIL. A part that exits 1 after all its tests ran: exit 1. Limit: a skipped test counts as run and its clause says PASS. The suite skips none today.\n\nTIME, through donewhen.run_tests, of 120 s: 22 s on four CPUs, 49 s on one, 64 s on one shared with one busy program (four parts take a larger share than before), 106 s on one with half of it taken (14 s spare). All pass, 61 of 61 tests.\n\nCHAIN COMMAND, real MariaDB, my own zips: no change passes; a real break refuses with 19 new checks; pipeline_check gives the same verdicts. The two git checks that failed in a session no longer do: 7 checks fail on live, as on main. A named test that uses git passes.\n\nEXISTING SUITES: 25 that touch the changed files were run, 23 pass. test_verifier_closed_2067 and test_workflow_env_2067 fail, as they do on main (move 21617).\n\nNOT RUN AGAIN: zipcheck --session and the path rule (move 21617 stands: an ordinary PR). NOT RUN: release-send.yml on GitHub.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21627,
-   "at": "2026-12-25T01:53:58Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
@@ -4601,7 +4588,15 @@
    "note": "PM: merged as PR #2910 (5c49d5f7de) after Tier 4's Go (22009); the evidence from main is 22025. Verifying: Release & QA, apart from the builder. It passes when the first real pipeline release sent after this merge goes through the new comparison, naming only checks that release broke (read in releases/queue-moves.json).",
    "n": 22026,
    "at": "2026-12-25T08:17:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2405,
+   "stage": "confirmation",
+   "note": "PM: the early-stopped chain test is fixed in #2423 (PR #2910, 5c49d5f7de), with a test. Verified with #2423, by the same first real pipeline release.",
+   "n": 22027,
+   "at": "2026-12-25T08:17:48Z"
   }
  ],
- "last_n": 22026
+ "last_n": 22027
 }
