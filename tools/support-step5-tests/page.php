@@ -81,7 +81,8 @@ $ok('filter (r3): a bad date is ignored, never an error', $one(['sq_date' => 'ye
 $fl = $page(['sq_subject' => 'Critical three']);
 $ok('filter (r3): the header funnel of a column that is filtered is marked on, and its tag\'s × clears it (#2526: the tag replaces "Clear all filters")', strpos($fl, 'class="sq-hf on"') !== false && (bool) preg_match('~<a class="sq-tag" href="/admin/dashboard/support" data-sq-ftag="sq_subject">Subject has <b>“Critical three”</b><span class="x" aria-label="Clear this filter">×</span></a>~', $fl));
 $ok('filter (r3): the popover form carries the other filters and a page 1', preg_match('/<details class="sq-hf[^"]*"><summary[^>]*aria-label="Filter status".*?<\/details>/s', $fl, $pf) === 1 && strpos($pf[0], 'name="sq_subject" value="Critical three"') !== false && strpos($pf[0], 'sq_pg') === false);
-file_put_contents("$out/page1.html", $shell($page(['sq_show' => '10', 'sq_st' => 'Incoming'])));   // #2526: a page of one status file_put_contents("$out/filtered.html", $shell($f));
+file_put_contents("$out/page1.html", $shell($page(['sq_show' => '10', 'sq_st' => 'Incoming'])));   // #2526: a page of one status
+file_put_contents("$out/filtered.html", $shell($f));
 $pdo->exec("UPDATE support_tickets SET status = 'Pending', pending_kind = 'ticket', pending_detail = 'TRV-1' WHERE id = $c3"); $pdo->exec("UPDATE support_tickets SET merged_into = $c3 WHERE id = $r1");
 $p = $page(['sq_st' => 'Pending']);
 $ok('pending: the status reads "Pending · Other ticket"; a merged ticket is not listed', strpos($p, 'Pending · Other ticket') !== false && strpos($page(['sq_st' => 'all', 'sq_show' => '100']), 'Routine one') === false);

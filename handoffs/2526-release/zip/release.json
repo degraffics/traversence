@@ -5,7 +5,7 @@
  "scope": [
   "app/lib/SupportQueue.php",
   "app/admin/support-console.php",
-  "app/ui/faq/180-work-queue/0130-support-list-by-status.md"
+  "app/ui/faq/180-work-queue/0135-support-list-by-status.md"
  ],
  "changes": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "what": "FAQ: how the list is laid out (R16)",
-   "where": "app/ui/faq/180-work-queue/0130-support-list-by-status.md"
+   "where": "app/ui/faq/180-work-queue/0135-support-list-by-status.md"
   }
  ],
  "tests": [
@@ -47,7 +47,7 @@
  ],
  "map": "handoffs/2526-map.json",
  "high_risk": "privacy: private rows on the list (#2525's visibility) (Tier 4, the CTO)",
- "evidence": "Built on the live mirror main 2f86cb9 (Sync: 2026-12-25 21:18 UTC). list_status.php 42/42 on MariaDB 10.11, PHP 8.3 (10 private-row checks with #2525's viewerTest); list_status.mjs 46/46 in Chromium at 1280 and 390; page.php 37/37 and page.mjs 32/32 (updated to the new markup, every kept behaviour moved, none dropped); ticket_tz.php 8/8, pause_allow.php 12/12, test_support_visibility.php 61/61 (list words updated; all three pass on the live code too). Compared with design/mockups/2487/shots/list-staff at 1280 and 390: the same layout; the row's waiting line, Late by, the Now and Next line and Create ticket are other releases'. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "evidence": "Built on the live mirror main 2f86cb9 (Sync: 2026-12-25 21:18 UTC). list_status.php 45/45 on MariaDB 10.11, PHP 8.3 (11 private-row checks; and the gaps Release & QA found in move 22790: merged tickets, page 2, a private row's priority and dates with #2525's viewerTest); list_status.mjs 46/46 in Chromium at 1280 and 390; page.php 37/37 and page.mjs 32/32 (updated to the new markup, every kept behaviour moved, none dropped); ticket_tz.php 8/8, pause_allow.php 12/12, test_support_visibility.php 61/61 (list words updated; all three pass on the live code too). Compared with design/mockups/2487/shots/list-staff at 1280 and 390: the same layout; the row's waiting line, Late by, the Now and Next line and Create ticket are other releases'. Not run: PHP 8.0, MySQL 5.7, the live site.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/support-list-status-test.php",

@@ -140,6 +140,7 @@ $sa = $secs($page()); $inc = array_values(array_filter($sa, fn ($s) => $s['statu
 $ok('private (outside): on All open, Incoming\'s first 5 stay the most urgent readable rows (the private Critical one is last), and the heading reads "Incoming 10: …, 1 private"', $inc['n'] === 10 && strpos($inc['head'], 'Incoming 10: ') === 0 && substr($inc['head'], -11) === ', 1 private' && !array_filter($inc['rows'], fn ($r) => $r['private']), $inc['head']);
 $found = fn (array $get) => array_map(fn ($r) => (int) $r['id'], array_merge([], ...array_map(fn ($s) => $s['rows'], $secs($page($get)))));
 $ok('private (outside): a word only in its subject never matches Find a ticket, nor the Subject filter; its Category (Account) never matches', !in_array($XR, $found(['sq_q' => 'quokka']), true) && strpos($page(['sq_q' => 'quokka']), 'No open ticket has “quokka”.') !== false && !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_subject' => 'Quokka']), true) && !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_cat' => 'Account']), true));
+$ok('private (outside): its priority, date and due never match a filter', !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_pri' => '1']), true) && !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_date' => gmdate('Y-m-d')]), true) && !in_array($XR, $found(['sq_st' => 'Resolving', 'sq_due' => gmdate('Y-m-d', time() + 0)]), true) && in_array($XR, $found(['sq_st' => 'Resolving']), true));
 $ok('private (outside): Find a ticket finds it by its number, and the Assigned filter by its owner', in_array($XR, $found(['sq_q' => substr($xno, -5)]), true) && in_array($XR, $found(['sq_st' => 'Resolving', 'sq_assigned' => 'Support agent']), true));
 $S::$viewerTest = $PM;
 $h = $page(['sq_q' => 'quokka']); $sx = $secs($h); $rows = array_merge([], ...array_map(fn ($s) => $s['rows'], $sx));
@@ -148,6 +149,14 @@ $sx = $secs($page(['sq_st' => 'Resolving']));
 $ok('private (the PM): the Critical ticket is first in Resolving, and the split has no "private"', ($sx[0]['rows'][0]['id'] ?? 0) === $XR && strpos($sx[0]['head'], 'private') === false, $sx[0]['head'] ?? '');
 file_put_contents("$out/private-pm.html", $shell($page(['sq_st' => 'Resolving']))); $S::$viewerTest = $OUT; file_put_contents("$out/private.html", $shell($page(['sq_st' => 'Resolving'])));
 $S::$viewerTest = null; $pdo->exec("DELETE FROM support_tickets WHERE id IN ($XR, $XI)");   // the pages for list_status.mjs are drawn without them, as before
+
+// ---- gaps Release & QA found (move 22790) -----------------------------------------------------------------------------------------------------
+$keep = $mk('Incoming', 4, 1, 'Merged away ticket'); $into = (int) $pdo->query("SELECT id FROM support_tickets WHERE status = 'Evaluating' LIMIT 1")->fetchColumn();
+$pdo->prepare('UPDATE support_tickets SET merged_into = ? WHERE id = ?')->execute([$into, $keep]);
+$ok('a merged ticket is in no count and no row', $S::statusCounts($pdo)['Incoming'] === 9 && stripos($page(['sq_st' => 'Incoming', 'sq_show' => '100']), 'Merged away ticket') === false);
+$p1 = array_column($secs($page(['sq_st' => 'Incoming', 'sq_show' => '10']))[0]['rows'], 'id'); $mk('Incoming', 4, 1, 'Page filler a'); $mk('Incoming', 4, 1, 'Page filler b');
+$p2 = array_column($secs($page(['sq_st' => 'Incoming', 'sq_show' => '10', 'sq_pg' => '2']))[0]['rows'], 'id');
+$ok('one status, page 2 holds the rows after page 1, none of them again', count($p2) === 1 && !array_intersect($p1, $p2), [$p1, $p2]);
 
 // ---- the failed read ------------------------------------------------------------------------------------------------------------------------
 $broken = new class ('sqlite::memory:') extends PDO { public function prepare($q, $o = []): PDOStatement|false { throw new PDOException('gone away'); } public function query($q, $m = null, ...$a): PDOStatement|false { throw new PDOException('gone away'); } };
