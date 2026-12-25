@@ -24,7 +24,7 @@ fail() { failed+=("$1: $2"); echo "::warning::the test database's source $1 fail
 
 tv_sql="CREATE DATABASE IF NOT EXISTS lv_main;"
 for h in localhost 127.0.0.1 %; do
-  tv_sql="$tv_sql CREATE USER IF NOT EXISTS 'tv'@'$h' IDENTIFIED BY 'tv'; GRANT ALL ON *.* TO 'tv'@'$h';"
+  tv_sql="$tv_sql CREATE USER IF NOT EXISTS 'tv'@'$h' IDENTIFIED BY 'tv'; ALTER USER 'tv'@'$h' IDENTIFIED BY 'tv'; GRANT ALL ON *.* TO 'tv'@'$h';"
 done
 
 from_apt() {   # $1 strict: only 10.11; any: whatever apt has
@@ -50,7 +50,7 @@ from_apt() {   # $1 strict: only 10.11; any: whatever apt has
   for i in $(seq 1 30); do $SUDO mariadb-admin ping >/dev/null 2>&1 && { up=1; break; }; sleep 1; done
   [ "$up" = 1 ] || { fail apt "the server didn't answer ($(tail -1 "$log"))"; return 1; }
   local root_sql="ALTER USER 'root'@'localhost' IDENTIFIED VIA unix_socket OR mysql_native_password USING PASSWORD('root');"
-  for h in 127.0.0.1 %; do root_sql="$root_sql CREATE USER IF NOT EXISTS 'root'@'$h' IDENTIFIED BY 'root'; GRANT ALL ON *.* TO 'root'@'$h' WITH GRANT OPTION;"; done
+  for h in 127.0.0.1 %; do root_sql="$root_sql CREATE USER IF NOT EXISTS 'root'@'$h' IDENTIFIED BY 'root'; ALTER USER 'root'@'$h' IDENTIFIED BY 'root'; GRANT ALL ON *.* TO 'root'@'$h' WITH GRANT OPTION;"; done   # ALTER: mariadb-install-db makes root@127.0.0.1 with no password
   $SUDO mariadb -e "$tv_sql $root_sql FLUSH PRIVILEGES;" >>"$log" 2>&1 || { fail apt "the users couldn't be made ($(tail -1 "$log"))"; return 1; }
   mariadb -h127.0.0.1 -P3306 -utv -ptv -e "SELECT 1" lv_main >/dev/null 2>&1 || { fail apt "tv couldn't sign in on 127.0.0.1:3306"; return 1; }
   local v; v=$(mariadb -h127.0.0.1 -P3306 -utv -ptv -N -e "SELECT VERSION()" 2>/dev/null)
@@ -99,7 +99,7 @@ from_archive() {
   for _ in $(seq 1 30); do "$B/bin/mariadb-admin" --no-defaults -S "$AR/run/sock" -uroot ping >/dev/null 2>&1 && { up=1; break; }; sleep 1; done
   [ "$up" = 1 ] || { fail mariadb.org "the server didn't answer ($(tail -1 "$AR/run/err.log" 2>/dev/null))"; ar_stop; return 1; }
   local root_sql="ALTER USER 'root'@'localhost' IDENTIFIED BY 'root';"
-  for h in 127.0.0.1 %; do root_sql="$root_sql CREATE USER IF NOT EXISTS 'root'@'$h' IDENTIFIED BY 'root'; GRANT ALL ON *.* TO 'root'@'$h' WITH GRANT OPTION;"; done
+  for h in 127.0.0.1 %; do root_sql="$root_sql CREATE USER IF NOT EXISTS 'root'@'$h' IDENTIFIED BY 'root'; ALTER USER 'root'@'$h' IDENTIFIED BY 'root'; GRANT ALL ON *.* TO 'root'@'$h' WITH GRANT OPTION;"; done   # ALTER: mariadb-install-db makes root@127.0.0.1 with no password
   "$B/bin/mariadb" --no-defaults -S "$AR/run/sock" -uroot -e "$tv_sql $root_sql FLUSH PRIVILEGES;" >>"$log" 2>&1 || { fail mariadb.org "the users couldn't be made ($(tail -1 "$log"))"; ar_stop; return 1; }
   local v; v=$("$B/bin/mariadb" --no-defaults -h127.0.0.1 -P3306 -utv -ptv -N -e "SELECT VERSION()" lv_main 2>>"$log") || { fail mariadb.org "tv couldn't sign in on 127.0.0.1:3306"; ar_stop; return 1; }
   { echo "TV_DB_SOURCE=mariadb.org"; echo "TV_DB_ROOT=$B/bin/mariadb --no-defaults -h127.0.0.1 -P3306 -uroot -proot"; } >> "$OUT"
