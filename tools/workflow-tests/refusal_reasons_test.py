@@ -668,7 +668,7 @@ class Trust(Case):
         w = self.world({'app/lib/TaskCall.php': '<?php // 2\n'}, live={'sync-app/lib/TaskCall.php': '<?php // 1\n'}, claims=[])
         bin_ = os.path.join(w.t, 'bin')
         put(bin_, {'php': '#!/bin/sh\necho "reasons: $TV_REFUSALS." >> %s/seen\nif grep -q "// 2" "$2/lib/TaskCall.php"; then echo "FAIL  [approve] the filled gate is approved — x %s"; '
-                          'echo "FAIL  [approve] built %s"; exit 1; fi\nexit 0\n' % (w.t, PLANTED, PLANTED)})
+                          'echo "FAIL  [approve] built %s"; echo "e2e chain: 0/1 steps pass, 2 checks failed"; exit 1; fi\necho "e2e chain: 1/1 steps pass, 0 checks failed"\nexit 0\n' % (w.t, PLANTED, PLANTED)})
         os.chmod(os.path.join(bin_, 'php'), 0o755)
         self.assertEqual(w.send(PATH=bin_ + os.pathsep + os.environ['PATH']), 1)
         w.land()
@@ -737,9 +737,9 @@ class Rerun(Case):
         w = self.world({self.LIB: '<?php // %s\n' % body}, live={'sync-app/lib/TaskCall.php': '<?php // %s\n' % live}, **k)
         return w
 
-    PHP = ('f="$2/lib/TaskCall.php"\nif grep -q "// live-red" "$f"; then echo "FAIL  [approve] the filled gate is approved — x"; exit 1; fi\n'
-           'if grep -q "// both" "$f"; then echo "FAIL  [approve] the filled gate is approved — x"; echo "FAIL  [verify] mine — y"; exit 1; fi\n'
-           'if grep -q "// stop" "$f"; then echo "Fatal"; exit 255; fi\necho fine; exit 0\n')
+    PHP = ('f="$2/lib/TaskCall.php"\nif grep -q "// live-red" "$f"; then echo "FAIL  [approve] the filled gate is approved — x"; echo "e2e chain: 0/1 steps pass, 1 check failed"; exit 1; fi\n'
+           'if grep -q "// both" "$f"; then echo "FAIL  [approve] the filled gate is approved — x"; echo "FAIL  [verify] mine — y"; echo "e2e chain: 0/2 steps pass, 2 checks failed"; exit 1; fi\n'
+           'if grep -q "// stop" "$f"; then echo "Fatal"; exit 255; fi\necho "e2e chain: 1/1 steps pass, 0 checks failed"; exit 0\n')
 
     def agree(self, w, path, want):
         """The command's result and send.py's pipeline_check on the same zip."""
@@ -769,9 +769,10 @@ class Rerun(Case):
         self.assertIn('new with this zip: [verify] mine', why)
         self.assertNotIn('[approve]', why)
         out, _ = self.agree(self.chained('stop'), path, 1)
-        self.assertIn('the test stopped before it named a check, with the zip only', out)
-        out, _ = self.agree(self.chained('stop', live='stop'), path, 1)
-        self.assertIn('and it stops without the zip too (exit 255)', out)
+        self.assertIn('the test stopped before its last line, with the zip only', out)
+        out, why = self.agree(self.chained('stop', live='stop'), path, 2)   # #2423: nothing shows the zip is the cause
+        self.assertIn('could not run here: on live without this zip it stops before its first check (exit 255)', out)
+        self.assertEqual({x['code'] for x in self.reasons}, {'chain-test/not-run'})
         out, _ = self.agree(self.chained('stop', live='live-red'), path, 1)
         self.assertIn('with the zip only', out)
         self.assertIn('Without the zip the test runs on, and 1 of its checks fail on live', out)
@@ -855,7 +856,7 @@ class Rerun(Case):
 
     def test_every_new_check_is_marked_however_far_up_it_failed(self):
         w = self.chained('far')
-        php = 'if grep -q "// far" "$2/lib/TaskCall.php"; then echo "FAIL  [approve] the filled gate is approved — x"; i=0; while [ $i -lt 400 ]; do echo "PASS  a line of output"; i=$((i+1)); done; echo "FAIL  [verify] mine — y"; exit 1; fi\nexit 0\n'
+        php = 'if grep -q "// far" "$2/lib/TaskCall.php"; then echo "FAIL  [approve] the filled gate is approved — x"; i=0; while [ $i -lt 400 ]; do echo "PASS  a line of output"; i=$((i+1)); done; echo "FAIL  [verify] mine — y"; echo "e2e chain: 0/2 steps pass, 2 checks failed"; exit 1; fi\necho "e2e chain: 1/1 steps pass, 0 checks failed"\nexit 0\n'
         out, _ = self.agree(w, self.bin(w, php), 1)
         want = ['[approve] the filled gate is approved', '[verify] mine']
         self.assertEqual(re.findall(r'^New failing check: FAIL  (.+?) — ', out, re.M), want)
@@ -912,7 +913,7 @@ class Rerun(Case):
 
     def test_no_token_reaches_a_test_and_nothing_is_left_changed(self):
         w = self.chained('fine')
-        path = self.bin(w, 'env > %s/env\nexit 0\n' % w.t)
+        path = self.bin(w, 'env > %s/env\necho "e2e chain: 1/1 steps pass, 0 checks failed"\nexit 0\n' % w.t)
         state = lambda: [sh('git', 'status', '--porcelain', '--ignored', cwd=d) + sh('git', 'rev-parse', 'HEAD', cwd=d) for d in (w.docs, w.mirror)]
         before = state()
         rc, out = self.run_it(w, rr.CHAIN_TEST, PATH=path, PYTHONDONTWRITEBYTECODE='1', GH_TOKEN=PLANTED, GITHUB_TOKEN=PLANTED, AWS_SECRET_ACCESS_KEY=PLANTED, TV_REFUSALS=PLANTED)
