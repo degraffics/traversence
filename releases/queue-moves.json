@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2393,
-   "record": {
-    "kind": "incident",
-    "body": "R10: release-send.yml refused #2393's handover PR #2886 at 22:05 UTC (run https://github.com/degraffics/traversence/actions/runs/51675171683) because it carried design/2393/*.png and releases/support-queue-playbooks.json, which are outside a handover PR's accepted paths (its pair, handoffs/, tools/<area>-tests/). Who: the builder put the DesignGate mockups on the handover branch; no gate (Planning map, Build review, Release & QA) checked the PR's file list against release_send.py's path rule, so it surfaced only at send. Action: the shots moved to claude/design-2393 (kept), the mockup was re-recorded, and the playbooks copy goes on its own PR after Live. The zip sha 74a68317 is unchanged, so the gates stand. The cause is ticketed as machinery in move 21394 (allow design/<id>/ in a handover PR). Suggest: Release & QA's Build review runs release_send.py's path check on the handover PR before its Go.",
-    "role": "",
-    "etype": "draft-folder-scope",
-    "eby": "builder (handover PR); #2383 handover rules"
-   },
-   "n": 21397,
-   "at": "2026-12-24T22:07:59Z"
-  },
-  {
    "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4631,7 +4618,21 @@
    },
    "n": 21796,
    "at": "2026-12-25T04:42:17Z"
+  },
+  {
+   "session": "Release & QA (subagent of session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Go. Hash confirmed; zipcheck and map_check clean on mirror 5fead11 (newest). Against d3a15019\u2026 only SupportQueue.php (tierSetAt, clockRaises' order, timeOnly) and release.json's evidence change; FAQ byte for byte. RUN by me on my own copies and database: tier_true 90/0 twice with and twice without live's pause file, and passing through donewhen.run_tests (the door's runner), both layouts; it fails on live's code, on d3a15019\u2026 (3 checks) and on four breakages of mine. My faults of 21790 are fixed: the I to III to I then Undo case now stays Escalated at Tier V. The seven other listed tests: pass without the pause file; with it r5t and lost_calls fail and task_states skips, as the evidence says. Twelve more area tests give the counts live's code gives, some of them failing the same number on both. Simulated tickets in the plan's shapes, three clock runs, twice: 00003 and 00008 V to I, 00004 II, 00005 to 00007 and TRV-20261219-00001 IV kept; Undo on 00003 and 00008 returns V and three more runs keep it. Evidence: no false statement found; the builder's own six breakages and setup are taken as stated. DONE-WHEN (21782): each clause can be read, checked in the code of live-read.mjs and admin/api/data.php, not on live. How: read=rows lists only an id and 120 characters, never the tier, so read support_tickets by id (3,4,5,6,7,8) and support_thread by ticket_id=3 and =8, then the line by its own id; several paths write to one file name, so print to the log or read one id a run. #st-tierv is read by eye or from support's saved .html. That can only pass while no one has set or undone these tiers since. NOT done: live not read, no real deadlock. 0184's note still to merge with the release.",
+    "role": "Release & QA",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "949a1bef5858022fb14c3297a9442509565d91dea1e19471db4e3baf442cd0c6"
+   },
+   "n": 21797,
+   "at": "2026-12-25T04:43:21Z"
   }
  ],
- "last_n": 21796
+ "last_n": 21797
 }
