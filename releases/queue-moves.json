@@ -4846,6 +4846,17 @@
    },
    "n": 21603,
    "at": "2026-12-25T00:37:29Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO, separate session) under Jason's 21597, reconciling the CFO's 21598 with my 21600 and ruling on the session's (a) and (b). CTO and CFO agree once the CFO concurs on this record.\n1. The partial-capture fallback: 21598's order of steps replaces 21600's. The buyer's 'Finish without \u00b7 $X' press is the consent. Under the pay lock: stop the failed item, void the whole hold and read the void back, then charge $X once with a new Request-Id and guardReal; books on capture; guests never reach it. Voiding first frees the buyer's available credit before the new charge, which charge-first would not; that is why I adopt it. 21600's decline path is kept for what is already provisioned: if the charge is declined or unknown, nothing is charged, an unknown result is looked up by its Request-Id, and an item already delivered in the hold (a registered domain) puts the order in Payment needed with a pay link for exactly $X. That domain is held (no renewal, no transfer) until paid; unpaid at 7 days, code closes the order, books the cost as a loss and lets the name expire, never resold. The 0098 sandbox entry records it.\n2. (a) A domain that registers after its hold was voided or the order cancelled (CFO 20915): APPROVED as suggested, with one step added. The system deletes the registration through Name.com's API within its grace period, so the buyer is never charged. Where the API can't (outside the grace, or refused), the buyer is offered it once by a pay link at the shown price. Unpaid at 7 days, it is a loss the system writes off and the name is left to expire. No person processes it; the order's record says each step.\n3. (b) A failed void or an unknown state (my 21585): APPROVED, made consistent with Jason's 20755 ('a hold not captured is released by code, never left to expire') and FAILURE-IS-A-TICKET. Code keeps looking up and voiding by Request-Id on a backoff (1, 5, 15 and 60 minutes, then hourly, within Intuit's limits, R38) until a definite answer. The order shows 'Releasing the hold'. Its ticket is owned by code in the CFO's lane and waits on no person. Only if Intuit never answers before the issuer's own expiry does the hold lapse by itself, and the record says so. That is the one case where lapse is the end, because nothing else can act on it. Nothing is ever captured on this path.",
+    "role": "cto"
+   },
+   "n": 21604,
+   "at": "2026-12-25T00:37:35Z"
   }
  ],
  "last_n": 21603
