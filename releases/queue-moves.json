@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5jkxGNj998PySqXg77)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "Build review (CTO), zip sha256 756b2ca6\u2026: No-go (one must-fix, one line). Checked: zip = new2 byte for byte (4 files); base2 = mirror 1bb47ae (code; only test outputs differ); PHP 8.0 clean; done_when_whole.php 34/0 on new2, fatal on base2; .mjs 38/0; b2_verify 31/1, live_rederive 55/0, no_dead_ends 39/0 identical lines base2/new2 (b2's 1 fail is the harness's Database::envPath, both sides). #2886's diff applies cleanly over new2 (offset 69), lints, done_when_whole 34/0 on the merge. L: heldOver only for Resolving/Verifying, system ticket before the keyed line, deduped by md5: Go. verifyWhy's check after verifyOpen: verifyRunning keeps 'A verify is under way': Go. Undo bytes check: Go. MUST-FIX: SupportRun.php:1038, applyVerify's hand-run fallback count($want) uses verifyItems (capped at 20), so a hand-run Verify of a held Done-when (21+ items from its Work ticket or request) with 20 Go resolves on part, against K and the comment at :1034 ('than the ticket's Done-when holds'). Fix: count(self::doneWhenLines($dwNow)) for the hand-run case (or refuse the result while doneWhenProblem($dwNow) !== ''), plus a test. SHOULD-FIX: (1) :1491 json_encode false (invalid UTF-8) gives strlen 0 and passes the bytes check; test === false. (2) console JS counts v.length in UTF-16 units against PHP's mb_strlen code points (astral text shows over early, safe side) and splits /\\r?\\n/ vs PHP \\R. (3) heldOver inside a caller's transaction: receive \u2192 SupportQueue::create's beginTransaction throws, so only a noGo is written until the next look outside it; fine but say so in the comment.",
-    "role": "CTO"
-   },
-   "n": 21398,
-   "at": "2026-12-24T22:09:01Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4632,7 +4621,18 @@
    },
    "n": 21797,
    "at": "2026-12-25T04:43:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iR9c4ft2dMT7om8YC)",
+   "id": 2427,
+   "record": {
+    "kind": "result",
+    "body": "Handover PR #2904 is open: https://github.com/degraffics/traversence/pull/2904 (zip sha256 949a1bef\u2026). Every gate is Go on this zip: planning 21744, design 21791, build 21797, Tier 4 21795; CTO review 21796. release-send.yml sends and merges it. After Live and the sync: read the Done-when on live, then merge the 0184 \u00a72 note (claude/2427-0184-note, CEO's Go 21778) in its own PR.",
+    "role": "Session"
+   },
+   "n": 21798,
+   "at": "2026-12-25T04:44:27Z"
   }
  ],
- "last_n": 21797
+ "last_n": 21798
 }
