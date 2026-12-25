@@ -4857,6 +4857,17 @@
    },
    "n": 21604,
    "at": "2026-12-25T00:37:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "System paths for Jason's 21597, decided at Tier 4. CFO: 21601 (partial-capture fallback), 21602 (a domain that registers after a void), 21603 (a failed or unknown void). CTO: 21604, with the CFO asked to concur. Taken together: (1) the fallback voids, reads the void back, then charges the rest once; (2) a late-registered domain is deleted within the grace period, else offered once by pay link, else written off by code at 7 days; (3) a failed or unknown void is retried by Request-Id on a backoff (1, 5, 15 and 60 minutes, then hourly), owned by code, and lapses only if Intuit never answers. No step waits on a person. Still to settle when they concur: 21601 charges the rest on the wallet card, while 21604 charges it on the buyer's press.",
+    "role": ""
+   },
+   "n": 21605,
+   "at": "2026-12-25T00:37:56Z"
   }
  ],
  "last_n": 21603
