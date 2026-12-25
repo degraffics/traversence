@@ -430,110 +430,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/CartHold.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1 money core",
-   "since": "2026-12-25T15:57:30Z",
-   "expires": "2026-12-25T19:57:30Z",
-   "release": "cart-hold-r1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartMove.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1 money core",
-   "since": "2026-12-25T15:57:30Z",
-   "expires": "2026-12-25T19:57:30Z",
-   "release": "cart-hold-r1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QuickBooksPay.php",
-   "functions": [
-    "captureHold",
-    "holdCharge",
-    "readHold",
-    "voidHold"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1 money core: holds, capture, void",
-   "since": "2026-12-25T15:57:33Z",
-   "expires": "2026-12-25T19:57:33Z",
-   "release": "cart-hold-r1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QrIssue.php",
-   "functions": [
-    "blocked",
-    "checkout",
-    "owner",
-    "whose"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1: a business holds its GO Codes",
-   "since": "2026-12-25T15:57:33Z",
-   "expires": "2026-12-25T20:03:30Z",
-   "release": "cart-hold-r1-2372",
-   "callers": {
-    "owner": [
-     "app/lib/upload-targets.php",
-     "website/api/go-codes.php",
-     "website/api/qr.php",
-     "website/shop/index.php"
-    ],
-    "checkout": [
-     "website/api/go-codes.php"
-    ],
-    "blocked": [
-     "website/api/go-codes.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/Scheduler.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1: Scheduler::JOBS text, StagingTables::MONEY (the files' top)",
-   "since": "2026-12-25T15:57:33Z",
-   "expires": "2026-12-25T20:15:42Z",
-   "release": "cart-hold-r1-2372",
-   "callers": {
-    "JOBS": [
-     "app/lib/ControlAlarms.php",
-     "app/lib/ControlMaintenance.php",
-     "app/lib/ControlRegister.php",
-     "app/lib/Dispatcher.php",
-     "app/lib/GaugeTasks.php",
-     "app/lib/OutsideServices.php",
-     "app/lib/Preflight.php",
-     "app/lib/SystemStart.php",
-     "app/lib/TaskCall.php",
-     "app/lib/TeamRunner.php",
-     "app/lib/TicketIntake.php",
-     "website/api/health.php"
-    ]
-   }
-  },
-  {
-   "path": "app/scripts/pay_wait_tick.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1: the hold window's backstop sweep",
-   "since": "2026-12-25T15:58:22Z",
-   "expires": "2026-12-25T19:58:22Z",
-   "release": "cart-hold-r1-2372",
-   "callers": {}
-  },
-  {
    "path": "app/lib/Billing.php",
    "functions": [
     "charge",
@@ -615,17 +511,6 @@
    "since": "2026-12-25T16:02:52Z",
    "expires": "2026-12-25T20:02:52Z",
    "release": "2372-r2",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartHoldGoCodes.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gc5NqXuyhHwawr1of",
-   "why": "#2372 \u00b7 #2372 R1: the GO Code adapter (20740 point 7)",
-   "since": "2026-12-25T16:03:28Z",
-   "expires": "2026-12-25T20:03:28Z",
-   "release": "cart-hold-r1-2372",
    "callers": {}
   },
   {
