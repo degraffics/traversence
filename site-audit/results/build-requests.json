@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T07:04:56.954Z",
+ "at": "2026-12-25T07:13:02.857Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10644,7 +10644,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 25, 06:36 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 5, accounted for 1 (received 5, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 5, accounted for 1 (received 5, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15045,7 +15045,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "handoffs/2445-plan.md: a fifth Pending sub-class, Founder ruling, set and ended by code when a brief to the Founder is the ticket's only open item; #2426 passes the turn",
-   "done_when": "/admin/dashboard/support/5 shows 'Pending · Founder ruling'; /admin/dashboard/support/5 shows 'Its turn is over (Pending: Founder ruling'; tools/support-step5-tests/founder_wait.php passes",
+   "done_when": "/admin/dashboard/support/5 shows 'Pending · Requester reply (Jason)'; /admin/dashboard/support/5 shows 'Its turn is over (Pending: Requester reply (Jason)'; tools/support-step5-tests/founder_wait.php passes",
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "returned": "",
    "help": [],
@@ -15238,6 +15238,78 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2451,
+   "at_utc": "2026-12-25T07:11:56Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A question to Jason from a support task whose agent isn't the CEO isn't held as a brief: the ticket escalates on the clock and pays for CEO sessions again and again until he answers",
+   "what": "A question to Jason from a support task whose agent isn't the CEO isn't held as a brief: the ticket escalates on the clock and pays for CEO sessions again and again until he answers",
+   "was": "task",
+   "why": "Found in #2445's Planning (CTO move 21892, ADR manager move 21898). #2445 passes the turn only for the CEO's own brief. Only the CEO asks Jason (R20), so any other role's question to him belongs with the role at its tier. On live code a test of ticket 5's shape made 12 CEO sessions in 4 simulated hours; not seen on live.",
+   "source": "Session (session_01CXLi5guXsER3hqobyBY8EQ), in Create new ticket, 2026-12-25 07:11 UTC · Create new ticket, draft #81",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "a question to Jason from any role but the CEO is refused or handed once to the role at the ticket's tier; a test runs 48 hours of the clock on such a ticket with no more than one CEO session",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2452,
+   "at_utc": "2026-12-25T07:12:10Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A support ticket's Decision Brief reaches Jason without code checking it: nothing requires its ADR manager result or the four parts, and there is no answer button",
+   "what": "A support ticket's Decision Brief reaches Jason without code checking it: nothing requires its ADR manager result or the four parts, and there is no answer button",
+   "was": "task",
+   "why": "0184 §5 sets a four-part format enforced by code and the answer by button; the support queue has neither. R20 wants the ADR manager's check before any brief. Found in #2445's Planning (ADR manager move 21898).",
+   "source": "Session (session_01CXLi5guXsER3hqobyBY8EQ), in Create new ticket, 2026-12-25 07:12 UTC · Create new ticket, draft #82",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "code refuses a support brief to Jason without its ADR result and its four parts, naming the missing one; the ticket page offers him the answer as a button; a test shows each refusal",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2452 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -15813,10 +15885,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14770,
+   "agent": 14773,
    "escalation": 144,
-   "substitution": 1187,
-   "person": 3987,
+   "substitution": 1196,
+   "person": 3992,
    "governance": 125
   },
   "agent_share": 0.917,
@@ -15927,17 +15999,17 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 92,
+    "agent": 95,
     "escalation": 0,
-    "substitution": 143,
-    "person": 76,
+    "substitution": 152,
+    "person": 81,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 176,
+    "agent": 179,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16003,8 +16075,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 94,
-    "person": 1420,
+    "substitution": 95,
+    "person": 1422,
     "governance": 22
    },
    {
@@ -16035,8 +16107,8 @@
     "role": "Project Manager",
     "agent": 10490,
     "escalation": 121,
-    "substitution": 835,
-    "person": 1409,
+    "substitution": 843,
+    "person": 1412,
     "governance": 57
    },
    {
@@ -17220,7 +17292,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 48,
+    "agent": 51,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -17258,8 +17330,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 41,
-    "person": 3,
+    "substitution": 42,
+    "person": 5,
     "governance": 0
    },
    {
@@ -17276,8 +17348,8 @@
     "role": "Project Manager",
     "agent": 33,
     "escalation": 0,
-    "substitution": 96,
-    "person": 63,
+    "substitution": 104,
+    "person": 66,
     "governance": 0
    },
    {
@@ -17300,6 +17372,69 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:11:52Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T07:11:10Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:10:14Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2448,
+    "at_utc": "2026-12-25T07:08:16Z",
+    "who": "Session (session_01CXLi5iriFSZYvmanNKaSEh)",
+    "step": "files",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T07:06:38Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T07:06:36Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2423,
+    "at_utc": "2026-12-25T07:05:55Z",
+    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2445,
+    "at_utc": "2026-12-25T07:05:53Z",
+    "who": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2415,
+    "at_utc": "2026-12-25T07:05:14Z",
+    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2448,
     "at_utc": "2026-12-25T07:04:35Z",
@@ -17411,75 +17546,12 @@
     "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2263,
-    "at_utc": "2026-12-25T06:49:40Z",
-    "who": "Session (session_01CXLi5m3MWjBp6DLp44FdJm)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2426,
-    "at_utc": "2026-12-25T06:45:47Z",
-    "who": "Session (session_01CXLi5hjFGAVDA2aW74RW4X)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T06:37:57Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2405,
-    "at_utc": "2026-12-25T06:37:18Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T06:35:37Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2423,
-    "at_utc": "2026-12-25T06:34:52Z",
-    "who": "Builder (session_01CXLi5hwQFPeho9xyT5Uy5P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:27:44Z",
-    "who": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:25:26Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2415,
-    "at_utc": "2026-12-25T06:24:47Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 253,
+  "planning": 255,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
