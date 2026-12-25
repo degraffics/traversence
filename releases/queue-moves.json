@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "PM confirmation on R7, asked for by the CFO (21638) and the CTO: the probe is taken as not a live-site action. It changes nothing on live: no order, ledger, wallet or book rows, and it writes only its probe results. It reaches only Intuit's sandbox (useEnv('sandbox') forced in code, sandbox test card and probe customer only), ships through the gated release, and is run by code (R0; Jason's 21597). It carries out Jason's own direction of 2026-12-25 that Planning runs the sandbox check (playbook principle 11). Cited to Jason in the session manager's reply, and acted on unless he redirects (R20). If the QB_SANDBOX_* keys aren't in the live .env, the probe refuses and says so; agents never write .env.",
-    "role": ""
-   },
-   "n": 21645,
-   "at": "2026-12-25T01:58:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:release",
     "what": "Two test suites fail: tools/pm-run/test_workflow_env_2067.py fails on main, and tools/page-audit/test_verifier_closed_2067.py fails whenever it runs inside a session",
@@ -4596,7 +4585,18 @@
    },
    "n": 22044,
    "at": "2026-12-25T08:29:29Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "CTO Build review of #2445 release 1, zip sha256 3eccad5ecdf753243c7235ab2870c6e0eb7a20246f57492069d688a4fcdc8708, on live ca0d3de. VERDICT: NO-GO on this sha. The design is right and ticket 5's shape works; five faults can lose Jason's answer, misquote his question or pass it by. Each was run on a copy. All Tier IV.\n\nMUST FIX\n1. His answer is dropped after a failed run. He answers brief #6; its run reports \"cannot\"; the task stops with a question to the Project Manager, who presses Run. The packet's rulings are then empty: rulingCounts compares with the task's newest question to anyone. Count only questions to Jason (asksFounder), there and in openBriefs, founderAsks and backFromWait. (Moves 21968, 21976: Run keeps his words.)\n2. His Tier V answer is dropped by the clock. He answers the question; the ticket goes back to work; the clock escalates it (\"130 minutes in Evaluating, 120 allowed\"). His ruling leaves every packet, and the page asks him \"130 minutes in Evaluating, 120 allowed\". A later question never cancels the answer to an earlier one (move 22000). Only a newer ruling on the same question does.\n3. A Tier V question is passed without him. A person escalates to Tier V; the clock's \"Time allowed passed\" line lands on top; then the CEO's brief is sent (its task Done). timeOnly reads only the clock's line, so code closes the question and the ticket goes to Resolving. Live does this too, but a ticket waiting for its turn over the time allowed meets it, and this release passes the turn to such tickets. The clock's line is never the question: at Tier V, while a person's question before it is unanswered, timeOnly is false.\n4. The same line hides the question: when the wait does start in that order (seen when both fall in one second; always, once 3 is fixed), the box quotes \"130 minutes in Escalated, 120 allowed\". founderAsked returns the newest question not written by the clock and not answered since; if there is none, case (b) isn't a wait on him.\n5. A long answer loses its end. An answer of about 1,200 characters (1,500 are allowed) ending \"BUT NOT THE THIRD PART\" is recorded whole, but the packet cuts note, line and words together at 1,500. His words go into the packet whole, in the rulings and in the thread.\n\nALSO IN THIS PASS (small)\n6. Run or Withdraw at the same moment as his ruling: the thread can say \"Jason has recorded no ruling\" right after his ruling, or the brief he has just answered is withdrawn (each seen within 14 tries). Their UPDATE takes effect only if the task still has the status that was read; else \"This task has just changed. Reload the page.\"\n7. A task's evidence that quotes {\"question\":\"answered\"} closes a Tier V question (live too). Read the mark only from status lines and from his own ruling's line. It is the same reader as 3 and 4.\n8. release.json, \"Ways back\": \"before that, each is ... returned by hand with 'the action is done'\" can't be done, because this release refuses it while the ticket waits. By hand comes after the old code is back.\n\nTHE NEW QUESTION: BUILD IT NOW. A Tier V question whose brief was sent, with another CEO brief unanswered, holds the turn: the defect this release is for. Your fall-through is right; I ran it and founder_wait.php stays 98/98. Conditions:\n- Every unfinished task is still a brief to him, and (b)'s own test holds unchanged. Tier V only.\n- The status detail, the thread's reason, \"Waiting on\" and the box name the question AND the brief. With the fall-through alone, \"Waiting on\" named only the brief. The box says his ruling closes the question only for the question. The form's choice lists both.\n- He answers the question first: it closes, the ticket goes back to its phase, and it waits on the brief in the same pass. No task or session starts between. This ran correctly.\n- He answers the brief first: the ticket goes back to Escalated, question still open; the brief's task runs; then it waits on the question. The line says \"over for now\" and that the question still waits; today it says \"The wait is over\".\n\nJUDGED AND ACCEPTED\n- dispatch_ref.php: the change is right (move 21892). It fails on live, passes here, and still checks that the question stays open and no second task is made.\n- Two processes: two rulings, his ruling with the clock, and two Runs gave one session, one return line and no lost ruling. Only 6 above.\n- undo_data's asked, words and done: fine. The server sets the mark and reads it back as type \"ruling\" with own true.\n- addedLine public: fine, it only reads.\n- PHP 8.0: PHPCompatibility at 8.0 finds nothing real in the four PHP files (one false report, a break inside a foreach). MySQL 5.7: read only; I saw nothing that needs more. Neither was run; release.json says so, and that stays.\n- A Tier V question raised from Verifying: his ruling returns it and one Verify is sent.\n- The ADR and editorial changes you list for the next zip: no objection. An unasked direction of his is his ruling, but it answers no brief and closes no question.\n\nTESTS TO ADD, each failing on this sha: 1 to 7 above, and the question with a brief, answered in each order, with the words. The new zip needs its own review; I will read the difference and run these.",
+    "role": "CTO"
+   },
+   "n": 22045,
+   "at": "2026-12-25T08:29:59Z"
   }
  ],
- "last_n": 22044
+ "last_n": 22045
 }
