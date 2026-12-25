@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2445,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; independent of the builder's subagent reviews 22116/22119) on releases/handover/support-founder-wait-2445.zip (PR #2919), sha256 21a9e850\u20263bb7, which I hashed from the branch. I diffed it against the live mirror ca0d3de (the base is present), and php -l is clean on all four PHP files.\nThe trust mark on Jason's words is sound. A ruling counts as his only when founderRuling writes it: from the page (source 'page'), with 'mine', and when onFounderLogin() is true, which is Access::isFounder() read by the server and never a typed name. Its undo_data carries own:true, and ownRulings reads only those lines, skipping undone ones; rulingCounts lets a newer answer on the same question replace an older one. The test Founder can't pass: StaffLogin::asTest makes it an Executive on any POST (Workspaces::levelOf 'executive' without tv_founder_reads), so isFounder() is false where a ruling is written. Every untrusted text in a packet (agent, subject, task, quotes) goes through unmark(), which strips the bracket of a '[Jason\u2026' lookalike: full-width and CJK brackets, entities, Cyrillic homoglyphs, invisible characters. MARK_RULE tells each runner that only a Rulings entry starting '[Jason's own' is his. founderWait only reads: every unfinished task must be an open brief, a Tier V question must be open with its brief sent, and it is never set while a call or a Verify is under way. endFounderWait never runs inside a transaction and never throws. data_reason states the writes, including #2426's turn passing on.\nShould-fix, not blocking: make onFounderLogin() also refuse Access::isTestFounder(), as defence in depth. On a GET read the test Founder is a Founder (tv_founder_reads), so the console's 'jason' flag shows his answer form to the test login. Its POST is refused, but the rule then rests on asTest alone. Accepted as stated: not run on PHP 8.0 or MySQL 5.7; no reminder until #2456 (due 2026-12-27 06:38 UTC) and no timed close until #2460 (due 2026-12-31 06:38 UTC); and the builder's subagent reviews are by convention (21224 (4)), covered by this separate review.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "21a9e850004c93cacad1b05fee9a27c5604cf08fd3cec6f3e62e2d157b7b3bb7"
-   },
-   "n": 22122,
-   "at": "2026-12-25T09:06:17Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
    "id": 2464,
    "record": {
@@ -4650,7 +4636,18 @@
    },
    "n": 22521,
    "at": "2026-12-25T15:07:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "Hand-off updated (handoffs/2525-build.md on claude/support-visibility-r1): #2523 hands over SupportRun::toBuildJob for the restricted-ticket guard (the privacy guard's condition 3) once #2523 is live; #2529 waits for 1a to be live.",
+    "role": "builder"
+   },
+   "n": 22522,
+   "at": "2026-12-25T15:08:38Z"
   }
  ],
- "last_n": 22521
+ "last_n": 22522
 }
