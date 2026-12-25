@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design review lead (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "record": {
-    "kind": "outcome",
-    "body": "Version 2 reviews, 2 of 8 in: cognitive load (1 Must) and privacy guards (2 Musts), both changes, all small. One line of adr-planning.md is shortened. Nothing is in main yet: the fixes go into one final version when the other six are in, then the mockup and each verdict are recorded.",
-    "role": "Design review lead"
-   },
-   "n": 22282,
-   "at": "2026-12-25T12:55:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2481,
    "level": "urgent",
@@ -4669,7 +4658,18 @@
    },
    "n": 22681,
    "at": "2026-12-25T19:14:07Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a failure would only be logged, and no ticket would open.\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/CartHold.php, line 304\n- app/lib/CartHold.php, line 420\n- app/lib/CartHold.php, line 577\n- app/lib/CartHold.php, line 589\n- and 5 more like these\n\nThe log line may stay.\nThen the builder pushes the new zip to PR #2959. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: cart-hold-r1-2372-2.zip, PR #2959\nReason code: failure-no-ticket (exit 1)\nrelease-send 88f59588fdc4 8de50f72c3",
+    "role": "release-send"
+   },
+   "n": 22682,
+   "at": "2026-12-25T19:17:40Z"
   }
  ],
- "last_n": 22681
+ "last_n": 22682
 }
