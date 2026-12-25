@@ -156,6 +156,8 @@ try {
     $as('outside'); $ok('Details reads "the people working on it" again', $S::seeLine($tk($A)) === 'the people working on it');
     $as('finance'); $ok('Finance no longer reads A', $S::access($pdo, $tk($A)) === 'outside');
     $r = $R::applyActions($pdo, $A, [['type' => 'set_field', 'field' => 'visibility', 'value' => 'staff', 'reason' => 'an agent', 'cite' => 'x']], 'Support agent', 'agent')[0];
+    $r2 = $R::applyActions($pdo, $P, [['type' => 'set_field', 'field' => 'tier', 'value' => 3, 'reason' => 'an agent, no cite']], 'Support agent', 'agent')[0];
+    $ok('an agent still sets a tier only with its cite (only a person on the page sets it with a reason)', !$r2['ok'], $r2);
     $ok('an agent or code never widens', !$r['ok'] && $vis($A) === 'restricted', $r);
 
     // ---- a restricted ticket's task never goes to the public task job ---------------------------------------------------------------------------

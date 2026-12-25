@@ -2170,7 +2170,7 @@ final class SupportRun
                         $f = (string) ($a['field'] ?? ''); $v = $a['value'] ?? '';
                         if (!in_array($f, self::SET_FIELDS, true)) throw new RuntimeException('the field is ' . implode(' or ', self::SET_FIELDS));
                         // B1: a Done-when carries its cite (the ruling or approval it carries out); a person's tier change rests on its reason when it names no cite
-                        if ($cite === '' && !(in_array($f, ['tier', 'visibility'], true) && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
+                        if ($cite === '' && !((($f === 'tier' && $source === 'page') || $f === 'visibility') && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
                         if ($f === 'done_when') {
                             $v = trim((string) $v); if ($v === '') throw new RuntimeException('say the Done-when');
                             if (($dp = self::doneWhenProblem($v)) !== '') throw new RuntimeException($dp);   // #21221: refused with its limit, never cut

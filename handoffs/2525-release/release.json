@@ -80,10 +80,14 @@
   "tools/support-step5-tests/task_contract.php",
   "tools/support-step5-tests/no_dead_ends.php",
   "tools/support-step5-tests/r5t.php",
-  "tools/support-step5-tests/reply_step.php"
+  "tools/support-step5-tests/reply_step.php",
+  "tools/support-step5-tests/api.php",
+  "tools/support-step5-tests/lost_calls.php",
+  "tools/support-step5-tests/r5h.php",
+  "tools/support-step5-tests/task_states.php"
  ],
  "high_risk": "privacy and access: who can see a member's ticket (Tier 4, the CTO, with the privacy guards' review)",
- "evidence": "Built on the live mirror main 1c5349b (Sync 2026-12-25 19:16 UTC, after #2523 and #2534), three-way merged from the build on 04e0394 with no conflicts. test_support_visibility.php 60/0 on MariaDB, PHP 8.3, each fix with a login inside and one outside, plus the privacy guard's conditions 2-8 (22519); planted faults (the API gate, the list's masking, the log rule, the maker's view, the multi-ticket API, the merge, the packet, the alarm words, the build-job hold) each fail it. Every other support-step5 test gives the same result on this copy as on the live mirror itself (reply_step opens its sample ticket to staff: a Customer ticket is no longer verified by code). The private and maker pages at 390 and 1280: no sideways scroll; Status and Owner stack at 390. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "evidence": "Built on the live mirror main 1c5349b (Sync 2026-12-25 19:16 UTC, after #2523 and #2534), three-way merged from the build on 04e0394 with no conflicts. test_support_visibility.php 61/0 on MariaDB 10.11, PHP 8.3, each fix with a login inside and one outside, plus the privacy guard's conditions 2-8 (22519) and set_field's cite rule kept for agents; planted faults each fail it. Every other support-step5 test, run with app and website on the mirror alone and with the zip, paused and with the pause file lifted, gives the same counts (api.php one fewer failure); six read their sample Customer tickets as the PM or open them to staff (api, lost_calls, r5h, task_states, reply_step and the five earlier). The private and maker pages at 390 and 1280: no sideways scroll; Status and Owner stack at 390. Not run: PHP 8.0, MySQL 5.7, the live site.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/test_support_visibility.php",

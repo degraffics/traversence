@@ -304,7 +304,7 @@ SQL;
         $v['pm'] = (bool) preg_match('/project[ _-]?manager/i', (string) ($s['role'] ?? '') . ' ' . (string) ($s['title'] ?? ''));   // the same reading as SupportRun::tierWhy
         foreach (['role', 'title', 'name'] as $k) { $n = self::who1((string) ($s[$k] ?? '')); if ($n !== '') $v['names'][] = $n; }
         $v['names'] = array_values(array_unique($v['names']));
-        [$v['level'], $v['dept']] = Access::who();
+        if (method_exists('Access', 'who')) [$v['level'], $v['dept']] = Access::who();   // a stand-in Access without who() reads no department (fails closed)
         return $v;
     }
 
