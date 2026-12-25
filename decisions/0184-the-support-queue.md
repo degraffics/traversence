@@ -263,6 +263,13 @@ refused with a thread line. A No-go or a timeout retries once at most, then stop
 Task states: Queued (with its reason), Running (only once the run's start is confirmed), Done, No-go, Withdrawn. The clock raises
 priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 note above where they differ.
 
+**Note, 2026-12-25 ~11:35 UTC (Jason's ruling, Tier V; the CEO's Suggest, queue move 21918; the text above is kept):** "A Tier 5 decision should not
+close by time out." So a Decision Brief to the Founder, and any Tier V question waiting on him, never closes by time. §2's 7-day close for
+*Requester reply* doesn't apply to a wait on Jason (*Requester reply (Jason)*): he is reminded at 2 days, then weekly, while it stays Pending
+until he answers it from his own login or it is withdrawn. Every other requester keeps the reminder at 2 days and the close at 7. It
+replaces, for a wait on Jason only, the 7-day close in §2's Pending sub-classes and in `claude-docs/support-queue-actions.md`'s Decision Brief
+On failure. Work #2460 (release 2b) builds it in place of that close.
+
 **Note, 2026-12-25 (#2445; support ticket TRV-20261225-00036; the CTO, queue moves 21892, 21931, 21968, 21976, 22000, 22045 and 22116; Tier 4, move 22122; the ADR manager, moves
 21881, 21898, 21935, 21975, 22011, 22041 and 22059; the releases, moves 21970 and 22013; the text above is kept):** a wait on Jason is a wait on a named person, and the queue's turn passes on. It carries out the
 rule already set in `claude-docs/support-queue-actions.md` (the brief is unanswered: "Pending · Requester reply (Jason); never auto-approved").
