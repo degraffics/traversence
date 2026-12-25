@@ -4,7 +4,10 @@
 Builders' sessions stopped all day on send.py and on PR merges (#2374, #2376, #2377, #2379): auto mode refused them, so Jason approved
 each by hand. Now a builder never sends or merges a release: it commits the zip as a handover on a claude/ PR, and
 .github/workflows/release-send.yml (holding MIRROR_READ_TOKEN) runs send.py's door and merges the PR once every gate on its ticket
-is Go. The repository is public: nothing here prints or records a mirror file's contents (names, counts and hashes only).
+is Go. The repository is public: nothing here prints or records a mirror file's contents, a test's output or a diff. A refusal says why (#2397):
+send.py and zipcheck.py write each reason as a code with a few named facts (refusal_reasons.py), `land` looks every fact up again with main's
+code, and the ticket's record gives the reason, the next step, its owner and its time. A refusal with no code reads "reason not classified"
+and opens a ticket for the tool.
 
     releases/handover/<stem>.zip    the release zip, exactly as send.py would take it
     releases/handover/<stem>.json   {"ticket": 2383, "note": "… built on Sync: YYYY-MM-DD HH:MM UTC", "session": "session_…",
@@ -22,14 +25,15 @@ gate wins (a later No-go undoes a Go):
 - design: the ticket's latest DesignGate record is approve or notpage;
 - tier4 is required when the release is high-risk: a data_reason, drops, a migration, a pipeline file (send.py PIPELINE), or release.json's
   "high_risk": true for one of 0180's seven territories; drops also need a Prior Ruling Check record.
-Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py.
+Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, zipfile
+import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
+import refusal_reasons  # noqa: E402
 
 HANDOVER = 'releases/handover/'
 INBOX = 'releases/inbox/'
@@ -269,18 +273,10 @@ def checks_green(runs):
 
 # ------------------------------------------------------------------ pure: what may be shown in public
 
-PATHY = re.compile(r'(?<![\w/.-])((?:releases|deliveries|tools|handoffs|app|website|trvgo|sync-app|sync-storage|sync-trvgo)/[\w./-]+|[\w.-]+\.zip)')
-HEADLINE = re.compile(r'^(Refused[^:]*|The zip check[^:]*|In the inbox|Couldn\'t record[^:]*|Check-out refused[^:]*)', re.M)
-
-
-def public(out, rc):
-    """Pure: send.py's output reduced to what a public log or ticket may carry: its headline (to its first colon), the paths it names,
-    its line count and exit code. Never a line of a file, a test's output or a diff."""
-    head = HEADLINE.search(out or '')
-    paths = list(dict.fromkeys(PATHY.findall(out or '')))[:25]
-    return '%s (exit %d, %d lines of output kept private)%s' % (
-        head.group(1).strip() if head else ('sent' if rc == 0 else 'refused'), rc, len((out or '').splitlines()),
-        ('; names: ' + ', '.join(paths)) if paths else '')
+def public(reasons, rel):
+    """Pure (#2397): what a public log says of a refused release: its codes and the facts verify() found, one line a place. send.py's own output is
+    never read for words: before #2397 a headline was cut out of it, and a line that opened "Refused" with no colon let the lines after it through."""
+    return '\n'.join(refusal_reasons.log_lines(reasons, rel))
 
 
 def refusal_key(head_sha, why):
@@ -483,6 +479,223 @@ def overlay_tests(head, ticket, cwd=DOCS):
     return took
 
 
+# ------------------------------------------------------------------ a refusal's reasons (#2397): what is kept, looked up and written
+
+UTC = datetime.timezone.utc
+CRASHED = re.compile(r'File "[^"\n]*/(send|zipcheck)\.py", line \d+, in (\w+)')
+RUN_LONGEST = datetime.timedelta(hours=3)   # longer than the workflow's three jobs can take
+
+
+def run_send(cmd, cwd, env):
+    """send.py with a file for its reasons, outside ho/ and never uploaded: (exit code, its reasons as written, the text of its crash's place)."""
+    fd, path = tempfile.mkstemp(prefix='refusals-')
+    os.close(fd)
+    try:
+        p = subprocess.run(cmd, cwd=cwd, env=dict(env, **{refusal_reasons.ENV: path}), capture_output=True, text=True)
+        with open(path, encoding='utf-8', errors='replace') as f:
+            text = f.read(refusal_reasons.READ_MAX)
+    finally:
+        os.remove(path)
+    reasons = refusal_reasons.read(text)
+    if p.returncode != 0:
+        at = CRASHED.findall((p.stdout or '') + (p.stderr or ''))
+        where = {'tool': at[-1][0] + '.py', 'function': at[-1][1]} if at else {'tool': 'send.py'}
+        if not reasons:
+            reasons = [dict(where, code='unclassified')]
+        elif at:
+            reasons = [dict(r, **where) if r['code'] == 'unclassified' and not r.get('function') else r for r in reasons]
+    return p.returncode, reasons
+
+
+def facts_of(h, zp, mirror, cwd):
+    import donewhen
+    try:
+        done_when = donewhen.ticket_done_when(h['ticket'])
+    except Exception:   # a list that can't be read: one place fewer to find a name in
+        done_when = ''
+    return refusal_reasons.Facts(zp, mirror, cwd, h['head'], done_when)
+
+
+def looked_up(reasons, h, zp, mirror, cwd):
+    """(the reasons with the facts main's code finds, where it looked). An error on the way never loses the refusal: the codes are kept alone."""
+    try:
+        facts = facts_of(h, zp, mirror, cwd)
+        return refusal_reasons.verify(reasons, facts), facts
+    except Exception as e:   # its kind only: its words can quote a file
+        print('The facts could not be looked up (%s): the codes are kept alone.' % type(e).__name__)
+        return refusal_reasons.bare(reasons), None
+
+
+def rel_of(h, rc, facts=None):
+    """What the words need of the release itself. A handover flag longer than a line of the record is named, not repeated."""
+    ho, flags = h['ho'], []
+    for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
+        x = (ho.get(k) or '').strip()
+        if x:
+            flags.append((flag, x if len(x) <= 120 and x.isprintable() else '<"%s" in the handover json>' % k))
+    rel = {'stem': h['stem'], 'pr': h['pr'], 'ticket': h['ticket'], 'me': ho['session'], 'rc': rc, 'flags': flags, 'resend': bool(h.get('sent'))}
+    if facts and 'function failure(' in facts.zip.get('app/lib/SupportIntake.php', '') + facts.live('app/lib/SupportIntake.php'):
+        rel['intake'] = 'SupportIntake::failure(…)'
+    return rel
+
+
+def marker(rc, started, reasons):
+    return json.dumps({'rc': rc, 'started': started}) + '\n' + refusal_reasons.dump(reasons)
+
+
+def read_marker(text, now=None):
+    """Pure: (exit code, when send.py started, reasons) from the send job's marker, which that job's PR code could have written: a time outside this
+    run is now, and no readable reason is one that isn't classified."""
+    now = now or datetime.datetime.now(UTC)
+    rc, at = 1, now
+    try:
+        d = json.loads((text or '').splitlines()[0])
+        if isinstance(d, dict):
+            rc = d['rc'] if isinstance(d.get('rc'), int) and not isinstance(d.get('rc'), bool) and 0 < abs(d['rc']) < 256 else 1
+            t = datetime.datetime.fromisoformat(str(d.get('started')).replace('Z', '+00:00'))
+            at = t if now - RUN_LONGEST <= t <= now else now
+    except (ValueError, IndexError, RecursionError, TypeError, OverflowError):
+        pass
+    return rc, at, refusal_reasons.read(text) or [{'code': 'unclassified', 'tool': 'send.py'}]
+
+
+CLAIMS = 'releases/checkouts.json'
+
+
+def _claims_at(ref, cwd):
+    try:
+        d = json.loads(git('show', '%s:%s' % (ref, CLAIMS), cwd=cwd))
+        return d if isinstance(d.get('claims'), list) else {'claims': []}
+    except (RuntimeError, ValueError, AttributeError):
+        return {'claims': []}
+
+
+def _utc(t):
+    import checkout
+    return checkout.parse(t).strftime('%Y-%m-%d %H:%M') if t else ''
+
+
+def holders(h, zp, at, cwd=DOCS):
+    """{path: [reason]} for the files another release holds: looked up on main where the zip check looks (claims as they stood when send.py ran, and
+    delivery records on main and on branches pushed lately), never taken from the send job."""
+    import checkout, zipcheck
+    ref = (git('rev-list', '-1', '--before=' + at.strftime('%Y-%m-%d %H:%M:%S +0000'), 'origin/main', cwd=cwd, check=False).strip() or 'origin/main')
+    then, now = _claims_at(ref, cwd), _claims_at('origin/main', cwd)
+    me = h['ho']['session']
+    allowed = {d.strip() for d in (h['ho'].get('allow_pending') or '').split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(zp)} | checkout.replaced_names(zp)
+    out = {}
+    for name, files, where in zipcheck.others_pending(cwd, zp, allowed, me, claims={'claims': []}, fetch=False):   # delivery records: sent already
+        for p in files:
+            out.setdefault(p, []).append({'code': 'in-flight/sent', 'path': p, 'release': name})
+    live = {n for n, d, w in zipcheck._records(cwd, False) if d.get('status') in ('live', 'replaced', 'withdrawn') and w in ('this copy', 'origin/main')}
+    held = lambda d, c: any(x.get('session') == c['session'] and x.get('path') == c['path'] and x.get('release') == c['release'] for x in d['claims'])
+    for c in checkout.active(then, at):
+        rel = os.path.splitext(c.get('release') or '')[0]
+        if checkout.parse(c['since']) > at:   # taken since: not what the check met
+            continue
+        if not rel or rel == h['stem'] or rel in allowed or c.get('session') == me or zipcheck.same_ticket(c.get('session'), me):
+            continue
+        if not STEM.fullmatch(rel) or not SESSION.fullmatch(str(c.get('session') or '')) or any(r['release'] == rel for r in out.get(c['path'], [])):
+            continue
+        r = {'code': 'in-flight/claim', 'path': c['path'], 'release': rel, 'session': c['session'], 'since': _utc(c.get('since'))}
+        if not held(now, c):
+            r['released'] = released_at(ref, c, held, cwd)
+            if not r['released']:
+                continue
+            r['code'] = 'in-flight/released'
+        elif rel in live:
+            continue   # live already, its claim not given back yet: the builder's command says so
+        out.setdefault(c['path'], []).append(r)
+    return out
+
+
+def released_at(ref, claim, held, cwd=DOCS):
+    """When main's history first shows the claim gone ('' when it doesn't)."""
+    for line in git('log', '--reverse', '--format=%H %ct', ref + '..origin/main', '--', CLAIMS, cwd=cwd, check=False).splitlines():
+        sha, _, t = line.partition(' ')
+        if not held(_claims_at(sha, cwd), claim):
+            return datetime.datetime.fromtimestamp(int(t), UTC).strftime('%Y-%m-%d %H:%M')
+    return ''
+
+
+def claimed_by(r, h, zp, at, cwd=DOCS):
+    """The claims on a part, as they stood when send.py ran."""
+    import checkout
+    ref = (git('rev-list', '-1', '--before=' + at.strftime('%Y-%m-%d %H:%M:%S +0000'), 'origin/main', cwd=cwd, check=False).strip() or 'origin/main')
+    if not r.get('path') or not r.get('name'):
+        return [r]
+    hits = checkout.clashes(_claims_at(ref, cwd), h['ho']['session'], r['path'], [r['name']], at, docs=cwd, replaces=checkout.replaced_names(zp))
+    return [dict(r, session=c['session'], since=_utc(c.get('since'))) for c, _hit in hits if SESSION.fullmatch(str(c.get('session') or ''))] or [r]
+
+
+def tool_ticket(reason, cwd=DOCS):
+    """The ticket for a refusal with no code (#2397): the one already open, at any stage, or a new one. Never about the refused release."""
+    import ticket as tk
+    title = refusal_reasons.ticket_title(reason)
+    for i, r in sorted(tk.listed(cwd).items()):
+        if r['what'] == title:
+            return {'code': 'unclassified/open-ticket', 'ticket_title': title, 'ticket_no': i}
+    if title not in tk.pending(cwd):
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'queue.py'), 'new', '--gauge', 'area:release', '--type', 'issue', '--what', title, '--why',
+                            'release-send could not say why it refused a release: the refusal has no code in tools/page-audit/refusal_reasons.py (#2397). '
+                            'Add one, with its words, step, owner and time.'],
+                           cwd=cwd, env=dict(os.environ, QUEUE_AS='release-send (workflow)'), capture_output=True, text=True)
+        if p.returncode != 0:
+            print('The ticket for the missing reason code could not be opened (exit %d).' % p.returncode)
+            return {'code': 'unclassified/no-ticket', 'ticket_title': title}
+    return {'code': 'unclassified/new-ticket', 'ticket_title': title}
+
+
+def resolved(reasons, h, zp, at, cwd=DOCS, open_ticket=tool_ticket):
+    """The reasons as the record gives them: who holds a file or a part, a rule's name, and the ticket for a refusal with no code."""
+    import audit
+    held, titles, out = None, None, []
+
+    def one(r):
+        nonlocal held, titles
+        code = r['code']
+        if code == 'in-flight':
+            held = holders(h, zp, at, cwd) if held is None else held
+            return held.get(r.get('path')) or [dict(r, code='in-flight/unread')]
+        if code == 'claimed':
+            return claimed_by(r, h, zp, at, cwd)
+        if code == 'new-failure' and r.get('rule'):
+            return [dict(r, title=re.sub(r' \(decisions/[^)]*\)$', '', audit.RULES[r['rule']][0]))]
+        if code == 'rules' and r.get('item'):
+            titles = refusal_reasons.rule_titles(cwd) if titles is None else titles
+            return [dict(r, title=titles.get(r['item']) or {'kinds': 'the map names no kind of change', 'map': "the map can't be read"}.get(r['item'], ''))]
+        return [open_ticket(r, cwd)] if code == 'unclassified' else [r]
+
+    for r in (r for r in reasons if 'more' not in r):
+        try:
+            out += one(r)
+        except Exception as e:   # one reason that can't be looked up is still given, in the words for that
+            print('A reason could not be looked up (%s, %s).' % (r['code'], type(e).__name__))
+            out.append({'in-flight': dict(r, code='in-flight/unread'),
+                        'unclassified': {'code': 'unclassified/no-ticket', 'ticket_title': refusal_reasons.ticket_title(r)}}.get(r['code'], r))
+    for r in (r for r in reasons if 'more' in r):   # the files counted and not named go with the last form their code was given (in-flight/claim, ...)
+        form = next((x['code'] for x in reversed(out) if x['code'].split('/')[0] == r['code'] or x['code'] == r['code']), None)
+        if form:
+            out.append(dict(r, code=form))
+    return out
+
+
+def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS):
+    """The refusal's record on the ticket and the run log, once for this head and these reasons. Every fact is looked up here, with main's code."""
+    reasons, facts = looked_up(reasons, h, zp, mirror, cwd)
+    key = refusal_key(h['head'], refusal_reasons.dump(reasons))
+    if recorded(key, cwd):
+        print(public(reasons, rel_of(h, rc)))
+        return
+    said = resolved(reasons, h, zp, at, cwd)
+    try:
+        rel = dict(rel_of(h, rc, facts), key=key)
+    except Exception:   # a file of the mirror that can't be read
+        rel = dict(rel_of(h, rc), key=key)
+    print(public(said, rel))
+    record(h['ticket'], 'result', refusal_reasons.render(said, rel), cwd)
+
+
 def cmd_send(a, cwd=DOCS):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
@@ -498,17 +711,18 @@ def cmd_send(a, cwd=DOCS):
     env = dict(os.environ, CHECKOUT_LOCAL='1')   # claims in the working copy only; taken on main by `land`, which runs no PR code
     for k in [k for k in env if re.search(r'TOKEN|SECRET', k)]:
         env.pop(k)
-    p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
-    out = (p.stdout or '') + (p.stderr or '')
-    line = public(out, p.returncode)
-    print('send.py: ' + line + ('; tests laid over: %d' % len(took)))
+    started = datetime.datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')
+    rc, reasons = run_send(cmd, cwd, env)
+    line = 'sent (exit 0)'
+    if rc != 0:   # the marker and send.txt reach a public artifact: only facts looked up here, with main's code, go in (#2397)
+        reasons, _facts = looked_up(reasons, h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, cwd)
+        line = public(reasons, rel_of(h, rc))
+        with open(os.path.join(a.dir, 'refused'), 'w') as f:
+            f.write(marker(rc, started, reasons))
+    print('send.py: ' + line + ('\nTests laid over: %d' % len(took)))
     with open(os.path.join(a.dir, 'send.txt'), 'w') as f:
         f.write(line)
-    if p.returncode != 0:
-        why = 'send.py refused it: ' + line
-        key = refusal_key(h['head'], why)
-        open(os.path.join(a.dir, 'refused'), 'w').write(why)
-        print(key)
+    if rc != 0:
         return 1
     open(os.path.join(a.dir, 'sent'), 'w').write('now')
     return 0
@@ -521,10 +735,9 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
     if os.path.exists(os.path.join(a.dir, 'refused')):
-        why = open(os.path.join(a.dir, 'refused')).read()[:600]
-        key = refusal_key(h['head'], why)
-        if not recorded(key, cwd):
-            record(h['ticket'], 'result', '%s: PR #%d (%s.zip) not sent: %s. Next: the builder fixes the zip and pushes it to the branch.' % (key, h['pr'], h['stem'], why), cwd)
+        with open(os.path.join(a.dir, 'refused'), encoding='utf-8', errors='replace') as f:
+            rc, at, reasons = read_marker(f.read())
+        record_refusal(h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, rc, at, reasons, cwd)
         return 1
     zipname = h['stem'] + '.zip'
     if not os.path.exists(os.path.join(a.dir, 'sent')):
@@ -554,11 +767,10 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     # Tier 4 (1): send.py's data-only door again, here, with main's code and no PR code: the package gate, map and failure checks,
     # guard's static checks, the zip check (no service-defs php), the claims (main's checkout.py) and main's own delivery record
     overlay_tests(h['head'], h['ticket'], cwd)   # the PR's tests and map as files the door checks for (never run in this job)
-    why = door(h, zp, a.mirror, cwd)
-    if why:
-        key = refusal_key(h['head'], why)
-        if not recorded(key, cwd):
-            record(h['ticket'], 'result', '%s: PR #%d (%s) not sent: %s. Next: the builder fixes the zip and pushes it to the branch.' % (key, h['pr'], zipname, why), cwd)
+    at = datetime.datetime.now(UTC)
+    rc, reasons = door(h, zp, a.mirror, cwd)
+    if rc != 0:
+        record_refusal(h, zp, a.mirror, rc, at, reasons, cwd)
         return 1
     expect = put_outputs(h, cwd)   # send.py's outputs on the PR's branch, pushed onto the verified head with a lease
     if not expect:
@@ -581,8 +793,8 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
 
 
 def door(h, zp, mirror, cwd=DOCS):
-    """send.py --door-only on the gated zip, from main's tree: '' when it passed (the inbox zip and its delivery record written by
-    main's code), else its public line."""
+    """send.py --door-only on the gated zip, from main's tree: (exit code, its reasons). 0: it passed, with the inbox zip and its delivery record
+    written by main's code."""
     ho = h['ho']
     cmd = [sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror, '--note', ho['note'], '--session', ho['session'], '--door-only']
     for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
@@ -590,10 +802,9 @@ def door(h, zp, mirror, cwd=DOCS):
             cmd += [flag, ho[k]]
     if ho.get('team_ticket'):
         cmd += ['--team-ticket', str(ho['team_ticket'])]
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-    line = public((p.stdout or '') + (p.stderr or ''), p.returncode)
-    print('send.py --door-only: ' + line)
-    return '' if p.returncode == 0 else 'send.py\'s door refused it: ' + line
+    rc, reasons = run_send(cmd, cwd, os.environ)
+    print('send.py --door-only: ' + ('passed' if rc == 0 else 'refused') + ' (exit %d)' % rc)
+    return rc, reasons
 
 
 def put_outputs(h, cwd=DOCS):

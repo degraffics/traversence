@@ -55,7 +55,7 @@ class Config(unittest.TestCase):
             self.assertIn(k, env, k)
         src = open(os.path.join(DOCS, 'tools', 'page-audit', 'donewhen.py')).read()
         self.assertIn('test_env(testdb.fill(os.environ)', src)
-        self.assertIn('env = testdb.fill(os.environ)', open(os.path.join(DOCS, 'tools', 'page-audit', 'send.py')).read())
+        self.assertIn('env = testdb.fill(os.environ)', src)   # the chain test's, send.py's pipeline_check (#2397 moved it here)
 
     def test_the_plain_command_needs_no_env_prefix_rule(self):
         s = json.load(open(os.path.join(DOCS, '.claude', 'settings.json')))['permissions']['allow']

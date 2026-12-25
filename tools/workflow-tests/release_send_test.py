@@ -62,12 +62,24 @@ class Public(unittest.TestCase):
     SECRET_TEXT = "$apiKey = 'live-mirror-only-ZQ9'; function chargeCard() { return Stripe::charge($x); }"
 
     def test_no_mirror_text_reaches_a_log_or_a_record(self):
+        """#2397: the public words come from the reasons' codes and checked facts, never from send.py's output (refusal_reasons_test.py runs it whole)."""
         out = ('Refused at the door (nothing was claimed, nothing sent), 1 reason:\n - app/lib/Pay.php: ' + self.SECRET_TEXT +
-               '\nFAIL test tools/support-step5-tests/x.php: expected ' + self.SECRET_TEXT + '\n--- a/sync-app/lib/Pay.php\n+' + self.SECRET_TEXT)
-        line = rs.public(out, 1)
-        self.assertNotIn('ZQ9', line); self.assertNotIn('chargeCard', line); self.assertNotIn('Stripe', line)
-        self.assertTrue(line.startswith('Refused at the door (nothing was claimed, nothing sent), 1 reason (exit 1'))
-        self.assertIn('app/lib/Pay.php', line); self.assertIn('tools/support-step5-tests/x.php', line)
+               '\nRefused\n' + self.SECRET_TEXT + '\n--- a/sync-app/lib/Pay.php\n+' + self.SECRET_TEXT)
+        real = rs.subprocess.run
+        def send(cmd, **k):
+            with open(k['env']['TV_REFUSALS'], 'w') as f:
+                f.write(json.dumps({'code': 'out-of-scope', 'path': 'app/lib/Pay.php', 'why': self.SECRET_TEXT}) + '\n' + self.SECRET_TEXT)
+            return type('P', (), {'returncode': 1, 'stdout': out, 'stderr': self.SECRET_TEXT})()
+        rs.subprocess.run = send
+        try:
+            rc, reasons = rs.run_send(['send'], '.', dict(os.environ))
+        finally:
+            rs.subprocess.run = real
+        line = rs.public(reasons, {'pr': 7, 'stem': 'x', 'ticket': 2379, 'rc': rc})
+        self.assertEqual((rc, reasons), (1, [{'code': 'out-of-scope', 'path': 'app/lib/Pay.php'}]))
+        for secret in ('ZQ9', 'chargeCard', 'Stripe'):
+            self.assertNotIn(secret, line)
+        self.assertEqual(line.split('\n')[:2], ['PR #7 (x.zip) not sent (exit 1), 1 reason', '  out-of-scope: app/lib/Pay.php'])
 
     def test_a_refusal_is_keyed_once_per_head_and_reason(self):
         self.assertEqual(rs.refusal_key('c' * 40, 'why'), rs.refusal_key('c' * 40, 'why'))
@@ -257,7 +269,7 @@ class CmdLand(unittest.TestCase):
         open(os.path.join(self.dir, 'x.zip'), 'wb').write(self.zb)   # pick's copy of the handover zip
         self.saved = {k: getattr(rs, k) for k in ('record', 'door', 'overlay_tests', 'territories', 'put_outputs', 'moves_history', 'gates', 'recorded')}
         rs.record = lambda t, k, note, cwd=None: self.recs.append(note)
-        rs.door = lambda *a, **k: self.calls.append('door') or ''
+        rs.door = lambda *a, **k: self.calls.append('door') or (0, [])
         rs.overlay_tests = lambda *a, **k: []
         rs.territories = lambda mirror: {}
         rs.put_outputs = lambda h, cwd=None: 'b' * 40
@@ -312,9 +324,9 @@ class CmdLand(unittest.TestCase):
         self.assertIn('unreadable', self.recs[-1]); self.assertEqual(self.calls, [])
 
     def test_a_refusal_by_mains_own_door_stops_it_before_anything_is_pushed(self):
-        rs.door = lambda *a, **k: "send.py's door refused it: The zip check didn't pass (exit 1)"
+        rs.door = lambda *a, **k: (1, [{'code': 'missing-evidence'}])
         self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
-        self.assertIn("send.py's door refused it", self.recs[-1]); self.assertFalse([c for c in self.calls if c[0] == 'land'])
+        self.assertIn('Reason code: missing-evidence (exit 1)', self.recs[-1]); self.assertFalse([c for c in self.calls if c[0] == 'land'])
 
     def test_a_territory_touched_needs_its_tier4_gate_recomputed_here(self):
         seen = []
@@ -343,7 +355,7 @@ class DoorOnly(unittest.TestCase):
         rs.subprocess.run = lambda cmd, **k: seen.append(cmd) or type('P', (), {'returncode': 0, 'stdout': 'In the inbox', 'stderr': ''})()
         try:
             h = {'ho': dict(HO, drops='a', team_ticket=5)}
-            self.assertEqual(rs.door(h, 'z.zip', 'm', DOCS), '')
+            self.assertEqual(rs.door(h, 'z.zip', 'm', DOCS), (0, []))
         finally:
             rs.subprocess.run = real
         cmd = seen[0]
@@ -389,6 +401,7 @@ class Workflow(unittest.TestCase):
         self.assertIn('name: handover, path: ho', open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')).read())
         self.assertIn('core.hooksPath /dev/null', landtext)
         self.assertNotIn('release_send.py send', landtext)
+        self.assertIn('head -c 20000 "from-send/$m"', landtext)   # #2397: the marker carries each reason, and land checks every one again
 
 
 if __name__ == '__main__':

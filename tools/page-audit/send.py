@@ -18,20 +18,32 @@ import glob, json, argparse, os, re, shutil, subprocess, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
-import testdb  # noqa: E402
+from donewhen import ticket_done_when  # noqa: E402  (guard()'s; #2397 moved it beside what reads it)
+import donewhen  # noqa: E402
 import rules_gen  # noqa: E402
 import package_gate  # noqa: E402
 import map_check  # noqa: E402
 import rules_check  # noqa: E402
 import next_step  # noqa: E402
+import refusal_reasons  # noqa: E402
 import ticket as ticket_rule  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 
-def refuse(msg):
-    """Exit with the refusal and its Next step (no dead ends, decisions/0184 §5's note): every refusal says what resolves it."""
+CODED = 'coded where it was made'      # the door's, the claims' and the zip check's reasons are added there
+SESSION_ONLY = 'never on a handover'   # a refusal release-send.yml can't meet, so it has no public reason
+
+
+def refuse(msg, code, tool='send.py', **facts):
+    """Exit with the refusal and its Next step (no dead ends, decisions/0184 §5's note): every refusal says what resolves it. code: its public
+    reason (#2397; refusal_reasons.CODES), with the facts it names. CODED with nothing added says so: a reason that isn't classified."""
+    if code == CODED:
+        if not refusal_reasons.count():
+            refusal_reasons.uncoded(tool, sys._getframe(1).f_code.co_name if tool == 'send.py' else '')
+    elif code != SESSION_ONLY:
+        refusal_reasons.add(code, **facts)
     sys.exit(next_step.add(msg, 'send'))
 
 
@@ -88,6 +100,8 @@ def take_claims(a, name):
     if res.get('freed'):
         checkout.record_freed(res['freed'], session, getattr(a, 'ticket', '') or '')
     if res.get('refused'):
+        for code, path, part in res.get('parts') or []:
+            refusal_reasons.add(code, path=path, name=part)
         print('Check-out refused (nothing was claimed, nothing sent):')
         for r in res['refused']:
             print('  ' + next_step.add(r, 'checkout'))
@@ -134,20 +148,6 @@ def migration_db_problem(sql, moved):
     return ''
 
 
-def ticket_done_when(ticket):
-    """The ticket's Done when from the site's list in git (build-requests.json's "done_when", #2067); '' when it has none."""
-    try:
-        import ticket as tk
-        d = tk._load(tk.DOCS, tk.LIST) or {}
-        n = int(str(ticket).lstrip('#'))
-        for r in d.get('requests', []) or []:
-            if int(r.get('id') or 0) == n:
-                return str(r.get('done_when') or '')
-    except (ImportError, TypeError, ValueError):
-        pass
-    return ''
-
-
 def needs_map(files):
     """A release that changes a page or an endpoint names its integration map (ticket #2271; decisions/0184 §3's note): the admin's and
     UI's parts, trvgo's pages and any website/ PHP (pages and endpoints alike)."""
@@ -160,16 +160,24 @@ def map_problems(plan, files, zpath, mirror):
     pages = needs_map(files)
     if not named:
         if pages:
+            refusal_reasons.add('no-map')
             return ['no integration map: this release changes %s, so release.json must name its "map" (handoffs/<ticket>-map.json, the fixed template: python3 tools/page-audit/map_check.py --template; decisions/0184 §3\'s note)'
                     % ', '.join(pages[:3]) + (' and %d more' % (len(pages) - 3) if len(pages) > 3 else '')]
         return []
     f = os.path.normpath(os.path.join(DOCS, named))
     if not f.startswith(DOCS + os.sep) or not os.path.isfile(f):
+        refusal_reasons.add('map/no-file', map=named)
         return ['release.json\'s "map" is %s, which isn\'t a file in this working tree (handoffs/<ticket>-map.json)' % named]
     go, res = map_check.check(f, mirror, zpath, DOCS)
     if not go:
+        for i, ok, _w in res:
+            if not ok:
+                refusal_reasons.add('map/item', map=named, item=i.strip())
         return ['the integration map %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in res if not ok)[:900]]
     rgo, rres, _gaps = rules_check.check(f, zpath, DOCS, mirror=mirror)   # the rules registry (#2276): every rule that applies to this map's kinds of change
+    for i, ok, _w in rres:
+        if not ok:
+            refusal_reasons.add('rules', map=named, item=i)
     return [] if rgo else ['the rules check on %s is a No-go: ' % named + '; '.join('%s (%s)' % (i, w) for i, ok, w in rres if not ok)[:900]]
 
 
@@ -192,10 +200,12 @@ def guard(a, name, plan, z):
     stem = name[:-4]
     if os.path.exists(os.path.join(DOCS, 'deliveries', stem + '.json')):
         refuse(name + ' was sent before (deliveries/' + stem + '.json): the site won\'t take the same name twice. '
-                 'Give the rebuilt zip a new name (e.g. ' + stem + '-2.zip).')
+                 'Give the rebuilt zip a new name (e.g. ' + stem + '-2.zip).', 'name-used')
     bad = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json' and n.split('/')[0] not in ('app', 'website', 'trvgo')]
     if bad:   # the site refuses these ("not under app/, website/ or trvgo/"; #377's -4): caught here, at the cause
-        refuse('Refused: ' + ', '.join(bad[:5]) + ' is not under app/, website/ or trvgo/ (R11, R13): tests and notes stay in the traversence repo. Take them out of the zip.')
+        for n in bad[1:]:
+            refusal_reasons.add('not-site-path', path=n)
+        refuse('Refused: ' + ', '.join(bad[:5]) + ' is not under app/, website/ or trvgo/ (R11, R13): tests and notes stay in the traversence repo. Take them out of the zip.', 'not-site-path', path=bad[0])
     sw = str(plan.get('switch', '') or '').strip()
     if sw:
         known = False
@@ -206,28 +216,30 @@ def guard(a, name, plan, z):
             known = True
         if not known:
             refuse('release.json\'s "switch" is "' + sw + '", which isn\'t a switch on the live site or in this zip\'s '
-                     'Switches.php: the release would stop at Planned. Use "" for a release without one.')
+                     'Switches.php: the release would stop at Planned. Use "" for a release without one.', 'switch')
     # the ticket's Done-when checks the look runs on staging (queue move 25, part c): malformed ones are refused here, and a
     # release that draws pages without any is said plainly (its verdict reads only "nothing got worse")
     import reach
     why = reach.done_when_problems(plan)
     if why:
-        refuse('release.json: ' + why + '.')
+        refuse('release.json: ' + why + '.', 'done-when')
     if not plan.get('done_when') and reach.draws_pages([n for n in z.namelist() if not n.endswith('/') and n != 'release.json']):
         print('Note: this release draws pages and its release.json names no "done_when" checks: its look checks only that '
               'nothing got worse, not that it does what the ticket asked (queue move 25, part c).')
     # #2067 (0183 §2): the ticket's Done when, as the site's list carries it, read into what the look checks on staging; a
     # release that draws pages for a ticket whose Done when names nothing checkable there names its own checks or says why
-    import donewhen
     dwt = ticket_done_when(plan.get('ticket'))
     draws = reach.draws_pages([n for n in z.namelist() if not n.endswith('/') and n != 'release.json'])
     why = donewhen.problems(dwt, plan, draws, donewhen.sections(a.mirror))
     if why:
-        refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + why + '.')
+        refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + why + '.', 'done-when')
     # #2067 r2i: a test the Done when or release.json names must be beside the zip before it is sent (land.py checks the commit too)
     miss = donewhen.missing_tests(dwt, plan, tree_tests(DOCS))
     if miss:
-        refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + donewhen.missing_why(miss).replace('in the commit being landed', 'in this working tree') + '.')
+        gone = [s for s, _w in donewhen.named_tests(dwt, plan) if not donewhen.test_found(s, tree_tests(DOCS))]
+        for s in gone[1:]:
+            refusal_reasons.add('missing-tests', test=s)
+        refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + donewhen.missing_why(miss).replace('in the commit being landed', 'in this working tree') + '.', 'missing-tests', test=gone[0])
     # #2067 r2j (the senior CEO, 2026-12-17: "send.py refuses a zip whose ticket's named tests fail locally, so red work never reaches
     # staging; the staging gate stays as backstop"): the named tests run here as the staging look runs them (donewhen.run_tests: the live
     # mirror with this zip laid over it, no secret in their environment); one that fails refuses the send, one that can't run here is said
@@ -242,8 +254,10 @@ def guard(a, name, plan, z):
             print('Named test %s: %s' % (r['test'], 'passes' if r['ok'] else ('could not run here (%s): the staging look runs it' % r['why'] if r['ok'] is None else 'FAILS: ' + r['why'])))
         bad = [r for r in ran if r['ok'] is False]
         if bad:
+            for r in bad[1:]:
+                refusal_reasons.add('named-test', test=r['test'])
             refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): its named tests fail here as the staging look would run them: '
-                     + '; '.join('%s (%s)' % (r['test'], r['why'][:200]) for r in bad)[:900] + '. Fix the build (or the test) and send again (#2067 r2j).')
+                     + '; '.join('%s (%s)' % (r['test'], r['why'][:200]) for r in bad)[:900] + '. Fix the build (or the test) and send again (#2067 r2j).', 'named-test', test=bad[0]['test'])
     if dwt:
         p_, t_, l_ = donewhen.checks_for(dwt, plan, donewhen.sections(a.mirror))
         print('Done when on staging: ' + ('; '.join([c['page'] + ' shows "' + c['shows'] + '"' for c in p_] + [t['test'] + ' passes' for t in t_]) or 'none')
@@ -268,13 +282,13 @@ def guard(a, name, plan, z):
         sql = re.sub(r'--[^\n]*|/\*.*?\*/', ' ', z.read(p).decode('utf-8', 'replace'), flags=re.S)
         why = migration_db_problem(sql, moved)
         if why:
-            refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + p + ' ' + why + '.')
+            refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + p + ' ' + why + '.', 'wrong-database', path=p)
         m = NOT_ADD_ONLY.search(sql)
         if m and not removes:
             refuse(p + ' isn\'t add-only ("' + m.group(0) + '"): the site\'s "Migrations only add" check fails it. Add a new '
-                     'column or table instead (decisions/0162); a removal only of a rollback\'s leftover, named under "removes".')
+                     'column or table instead (decisions/0162); a removal only of a rollback\'s leftover, named under "removes".', 'not-add-only', path=p)
         if re.search(r'\b(UPDATE|DELETE\s+FROM)\b', sql, re.I) and not plan.get('data_reason'):
-            refuse(p + ' changes data (UPDATE/DELETE): release.json needs "data_reason" (decisions/0162).')
+            refuse(p + ' changes data (UPDATE/DELETE): release.json needs "data_reason" (decisions/0162).', 'data-reason', path=p)
 
 
 def fence_check(zpath, mirror, ticket):
@@ -289,15 +303,15 @@ def fence_check(zpath, mirror, ticket):
         reqs = []
     req = next((r for r in reqs if int(r.get('id', 0) or 0) == ticket), None)
     if req is None:
-        refuse(f'Ticket #{ticket} isn\'t in build-requests.json: a build for an agent\'s brief starts from its request there.')
+        refuse(f'Ticket #{ticket} isn\'t in build-requests.json: a build for an agent\'s brief starts from its request there.', 'team-ticket')
     if req.get('brief_to') == 'founder':
-        refuse(f'Ticket #{ticket} is held for the Founder (the Team\'s front:{ticket} setting): it isn\'t a build session\'s to send.')
+        refuse(f'Ticket #{ticket} is held for the Founder (the Team\'s front:{ticket} setting): it isn\'t a build session\'s to send.', 'team-ticket')
     try:
         rj = json.loads(zipfile.ZipFile(zpath).read('release.json'))
     except Exception:
         rj = {}
     if int(rj.get('team_ticket') or 0) != ticket:
-        refuse(f'release.json needs "team_ticket": {ticket}: the site reads it to review an agent\'s release on staging (A7).')
+        refuse(f'release.json needs "team_ticket": {ticket}: the site reads it to review an agent\'s release on staging (A7).', 'team-ticket')
     try:
         sys.path.insert(0, HERE)
         import reach
@@ -322,57 +336,20 @@ PIPELINE = ('app/lib/TaskCall.php', 'app/lib/QueueReview.php', 'app/lib/QueueDis
 E2E = os.path.join(DOCS, 'tools', 'batch-tests', 'e2e_chain_test.php')
 
 
-def failed_checks(out):
-    """Pure: the chain test's failed checks, by step and name ("[step] name"), without what each got."""
-    return [l[6:].split(' — ')[0].strip() for l in (out or '').splitlines() if l.startswith('FAIL  [')]
-
-
 def pipeline_check(zpath, mirror):
-    """'' when the zip touches no pipeline file or the chain test passes on mirror + zip; else why it is refused."""
-    import tempfile
-    with zipfile.ZipFile(zpath) as z:
-        names = [n for n in z.namelist() if not n.endswith('/')]
-        if not any(n in PIPELINE for n in names):
-            return ''
-        lib = os.path.join(mirror, 'sync-app', 'lib')
-        if not os.path.isdir(lib):
-            return 'it touches the pipeline and the mirror has no sync-app/lib to run the end-to-end chain test on (' + lib + ')'
-        def run(over):
-            """The chain test on the live mirror's lib, with `over`'s files on top: (returncode, its failed checks, stdout)."""
-            tmp = tempfile.mkdtemp(prefix='e2e-')
-            try:
-                shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
-                # #1126 (2026-12-12): lib requires app/admin (Releases::can → Access::cron since #379's release #573), so the chain
-                # test's copy carries the live admin folder too; without it every send touching the pipeline failed on a missing Access.php
-                adm = os.path.join(mirror, 'sync-app', 'admin')
-                if os.path.isdir(adm):
-                    shutil.copytree(adm, os.path.join(tmp, 'app', 'admin'))
-                for n in over:
-                    os.makedirs(os.path.dirname(os.path.join(tmp, n)), exist_ok=True)
-                    with open(os.path.join(tmp, n), 'wb') as f:
-                        f.write(z.read(n))
-                env = testdb.fill(os.environ)   # #2383 item 2: tools/test-db.json when the environment names none (was DB_HOST/DB_DATABASE defaults)
-                p = subprocess.run(['php', E2E, os.path.join(tmp, 'app')], capture_output=True, text=True, env=env)
-                return p.returncode, failed_checks(p.stdout), p.stdout or p.stderr
-            finally:
-                shutil.rmtree(tmp, ignore_errors=True)
-        try:
-            rc, fails, out = run([n for n in names if n.startswith('app/lib/')])
-            print(out[-2500:])
-            if rc == 0:
-                return ''
-            # #1136 r12 (#708's call 708-261212051504): a check that fails on the live copy alone too isn't this zip's: the chain test on
-            # main runs ahead of the site (a release's own e2e case is on main before its release is live), so only new failures refuse
-            brc, base, _ = run([])
-            new = [f for f in fails if f not in base]
-            if base and not new and fails:
-                print('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(base), '; '.join(base)[:400]))
-                return ''
-            return 'it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(E2E, DOCS) + '): ' + (out.strip().splitlines() or ['?'])[-1] \
-                + ('; new with this zip: ' + '; '.join(new)[:400] if new and base else '')
-        except OSError as e:
-            return 'it touches the pipeline and the end-to-end chain test could not run: ' + str(e)[:200]
-    return ''
+    """'' when the zip touches no pipeline file or the chain test passes on mirror + zip; else why it is refused (donewhen.chain_compare: #2397
+    moved the comparison there, so a session runs the same one with donewhen.py tests --test and never loads this file)."""
+    r = donewhen.chain_compare(zpath, mirror, PIPELINE, E2E, DOCS)
+    for line in r['say']:
+        print(line)
+    if r['why']:
+        chain = os.path.relpath(E2E, DOCS).replace(os.sep, '/')
+        if r['ok'] is None:
+            refusal_reasons.add('chain-test/not-run', test=chain)
+        else:
+            for f in r['new'] or [refusal_reasons.NONE_NAMED]:   # a check's name is public only once main's test file is seen to hold it (verify())
+                refusal_reasons.add('chain-test/fails', test=chain, check=f)
+    return r['why']
 
 
 def more_refused(more):
@@ -398,29 +375,29 @@ def main():
                     'release-send.yml\'s land job, with main\'s code, after its send job ran the tests')
     a = ap.parse_args()
     if a.door_only and os.environ.get('GITHUB_ACTIONS') != 'true':   # #2383: only release-send.yml's land job, after its send job ran the tests
-        refuse('Refused: --door-only skips the named tests and the chain test, so it runs only in release-send.yml\'s land job.')
+        refuse('Refused: --door-only skips the named tests and the chain test, so it runs only in release-send.yml\'s land job.', SESSION_ONLY)
     if a.door_only:
         a.note = 'Door-only in release-send.yml (its named tests ran in the send job): ' + a.note   # the note still ends "built on Sync: …"
     name = os.path.basename(a.zip)
     if not name.endswith('.zip') or not all(c.isalnum() or c in '._-' for c in name):
-        refuse('The zip\'s name may hold letters, digits, ".", "_" and "-" only (the site refuses others).')
+        refuse('The zip\'s name may hold letters, digits, ".", "_" and "-" only (the site refuses others).', 'name-used')
     with zipfile.ZipFile(a.zip) as z:
         if 'release.json' not in z.namelist():
-            refuse('No release.json at the zip\'s top: give it a title, why, proposals and switch.')
+            refuse('No release.json at the zip\'s top: give it a title, why, proposals and switch.', 'release-json')
         try:
             plan = json.loads(z.read('release.json'))
         except ValueError:
-            refuse('release.json isn\'t valid JSON.')
+            refuse('release.json isn\'t valid JSON.', 'release-json')
         why = ticket_rule.check(plan.get('ticket'))   # no release without its Work-queue ticket (Jason, 2026-11-28); before anything is claimed or recorded
         if why:
-            refuse('Refused (nothing was claimed, nothing sent): release.json has ' + why)
+            refuse('Refused (nothing was claimed, nothing sent): release.json has ' + why, 'ticket')
         why = more_refused(plan.get('more'))
         if why:
-            refuse('Refused (nothing was claimed, nothing sent): ' + why)
+            refuse('Refused (nothing was claimed, nothing sent): ' + why, 'release-json')
         files = [n for n in z.namelist() if not n.endswith('/')]
         if len(files) > MAX_FILES:   # the site takes at most 400 files a release (#2035 r3d2's 653 were "not taken" after it was merged)
             refuse('Refused (nothing was claimed, nothing sent): %d files; a release carries at most %d (the site refuses more). Split it '
-                     'into releases that each fit, the later ones naming what comes next in release.json\'s "more".' % (len(files), MAX_FILES))
+                     'into releases that each fit, the later ones naming what comes next in release.json\'s "more".' % (len(files), MAX_FILES), 'too-many-files')
         # the package check at the door (the support queue, step 3, 2026-12-18): out of scope, removals, missing tests, missing evidence, a stale
         # base: each refused here, before anything is claimed or staged, with its reason (package_gate.py; test_package_gate.py)
         contents = {n: z.read(n).decode('utf-8', 'replace') for n in files if n != 'release.json' and n.endswith(package_gate.CODE_EXT)}
@@ -428,7 +405,7 @@ def main():
         door += map_problems(plan, files, a.zip, a.mirror)
         door += failure_problems(contents, a.mirror)
         if door:
-            refuse('Refused at the door (nothing was claimed, nothing sent), %d reason%s:\n - ' % (len(door), '' if len(door) == 1 else 's') + '\n - '.join(door))
+            refuse('Refused at the door (nothing was claimed, nothing sent), %d reason%s:\n - ' % (len(door), '' if len(door) == 1 else 's') + '\n - '.join(door), CODED)
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
@@ -437,7 +414,7 @@ def main():
         print('The mirror had been edited in place: put back from its own commit (the zip carries the change): ' + ', '.join(back))
     why = '' if a.door_only else pipeline_check(a.zip, a.mirror)   # door-only (#2383): no zip code runs; PIPELINE files need Tier 4
     if why:
-        refuse('Refused (nothing was claimed, nothing sent): ' + why + '.')
+        refuse('Refused (nothing was claimed, nothing sent): ' + why + '.', CODED)
     take_claims(a, name)
     if a.team_ticket:
         fence_check(a.zip, a.mirror, a.team_ticket)
@@ -445,12 +422,12 @@ def main():
         + (['--session', a.session] if a.session else []) + (['--callers-checked', a.callers_checked] if a.callers_checked else []) \
         + (['--allow-pending', a.allow_pending] if a.allow_pending else []) + (['--no-service-defs'] if a.door_only else [])
     if subprocess.call(check) != 0:
-        refuse('The zip check didn\'t pass: nothing was sent.')
+        refuse('The zip check didn\'t pass: nothing was sent.', CODED, tool='zipcheck.py')
     if subprocess.call([sys.executable, os.path.join(HERE, 'deliveries.py'), 'record', a.zip, '--mirror', a.mirror, '--note', a.note + ' Sent through git (releases/inbox).']) != 0:
-        refuse('Couldn\'t record it in the delivery log: nothing was sent.')
+        refuse('Couldn\'t record it in the delivery log: nothing was sent.', 'delivery-log')
     to = os.path.join(DOCS, 'releases', 'inbox', name)
     if os.path.exists(to):
-        refuse(to + ' is in the inbox already.')
+        refuse(to + ' is in the inbox already.', 'name-used')
     shutil.copyfile(a.zip, to)
     print('In the inbox: releases/inbox/' + name + '. Commit, PR and merge into main; the site takes it onto staging within 10 minutes.')
 

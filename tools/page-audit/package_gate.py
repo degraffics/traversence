@@ -16,6 +16,7 @@ mirror read only through `git log`. Tests: tools/support-step3-tests/test_packag
 import os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import next_step  # noqa: E402
+import refusal_reasons as why  # noqa: E402  (#2397: each reason's code, added where it is made)
 from datetime import datetime, timezone
 
 SITE_DIRS = {'sync-app/': 'app/', 'sync-storage/': 'website/', 'sync-trvgo/': 'trvgo/'}
@@ -37,10 +38,13 @@ def base_time(note):
 def out_of_scope(plan, names):
     scope = plan.get('scope')
     if not isinstance(scope, list) or not [s for s in scope if isinstance(s, str) and s.strip()]:
+        why.add('no-scope')
         return ['out of scope: release.json names no "scope" (a list of the path prefixes or exact paths this release is allowed to change, e.g. ["app/lib/ReleaseGate.php", "website/api/"]); a package that doesn\'t say what it is for is refused']
     scope = [s.strip() for s in scope if isinstance(s, str) and s.strip()]
     out = [n for n in names if not any(n == s or (s.endswith('/') and n.startswith(s)) for s in scope)]
     if out:
+        for n in out:
+            why.add('out-of-scope', path=n)
         return ['out of scope: %s %s outside release.json\'s "scope" (%s). Take %s out of the zip, or widen the scope only if the ticket really covers it'
                 % (', '.join(out[:5]) + (' and %d more' % (len(out) - 5) if len(out) > 5 else ''), 'is' if len(out) == 1 else 'are', ', '.join(scope[:6]), 'it' if len(out) == 1 else 'them')]
     return []
@@ -49,6 +53,8 @@ def out_of_scope(plan, names):
 def removals(plan):
     paths = [str(x).strip() for x in (plan.get('removes') or []) if '/' in str(x) and not SCHEMA_REMOVES.match(str(x))]
     if paths and not re.search(r'\b\d{4}\b', str(plan.get('prior_ruling') or '')):
+        for p in paths:
+            why.add('removals', path=p)
         return ['removals: release.json "removes" names %s and carries no "prior_ruling" citing the ADR the removal carries out (R3: the zip check blocks drops; the Tier 4 executive\'s Prior Ruling Check is recorded on the ticket first, and its ADR number goes in "prior_ruling")'
                 % ', '.join(paths[:4])]
     return []
@@ -59,9 +65,12 @@ def missing_tests(plan, tree_tests):
     if not isinstance(tests, list) or not tests:
         if str(plan.get('no_tests_reason') or '').strip():
             return []
+        why.add('no-tests')
         return ['missing tests: release.json names no "tests" (the test files under tools/*-tests/ that prove it; or "no_tests_reason" saying why none can exist)']
     gone = [t for t in tests if str(t) not in tree_tests]
     if gone:
+        for t in gone:
+            why.add('missing-tests', test=t)
         return ['missing tests: %s named in release.json "tests" %s not in this working tree (tools/*-tests/): add %s, or take %s off the list'
                 % (', '.join(map(str, gone[:4])), 'is' if len(gone) == 1 else 'are', 'it' if len(gone) == 1 else 'them', 'it' if len(gone) == 1 else 'them')]
     return []
@@ -71,6 +80,7 @@ def evidence(plan):
     e = plan.get('evidence')
     text = ' '.join(map(str, e)) if isinstance(e, list) else str(e or '')
     if len(text.strip()) < 20:
+        why.add('missing-evidence')
         return ['missing evidence: release.json has no "evidence" (a sentence or more: what was run or read, and what it showed, e.g. "test_package_gate.py: 14 checks pass; php -l on all files")']
     return []
 
@@ -109,6 +119,7 @@ def sync_log(mirror, since):
 def stale_base(note, names, mirror, log=sync_log):
     base = base_time(note)
     if base is None:
+        why.add('no-sync-time')
         return ['stale base: the note doesn\'t say which sync the zip was built on (end it "built on Sync: YYYY-MM-DD HH:MM UTC"); the door can\'t tell whether files changed live since']
     commits, complete = log(mirror, base)
     # a sync is later when the time its subject names is after the base (its commit lands seconds after that minute: the base's own sync isn't later)
@@ -118,9 +129,15 @@ def stale_base(note, names, mirror, log=sync_log):
     mine = set(names)
     hit = sorted({p for _t_, ps in syncs for p in ps} & mine)
     if hit:
+        if complete:
+            for p in hit:
+                why.add('stale-base', path=p)
+        else:   # the oldest commit a shallow mirror holds lists every file as new, so this hit may not be a change
+            why.add('base-not-provable')
         return ['stale base: built on Sync %s, and %d later sync%s changed %s, which this zip carries. Pull the mirror and rebuild those files on the newest live copy (R10)'
                 % (base.strftime('%Y-%m-%d %H:%M'), len(syncs), '' if len(syncs) == 1 else 's', ', '.join(hit[:4]))]
     if not complete:
+        why.add('base-not-provable')
         return ['stale base: built on Sync %s, %d newer sync%s since, and the mirror\'s history is too shallow to show none changed what this zip carries. Deepen it (git fetch --depth=200) or pull and rebuild on the newest sync'
                 % (base.strftime('%Y-%m-%d %H:%M'), len(syncs), '' if len(syncs) == 1 else 's')]
     return []
@@ -148,6 +165,7 @@ def runtime_reads(plan, contents):
             if LINE_COMMENT.match(line) or not NOT_KEPT_PATH.search(STRING_TEST.sub('', line)) or not FS_READ.search(line) or re.search(r'https?://|href=|src=', line):
                 continue
             bad.append('%s line %d' % (path, i))
+            why.add('runtime-paths', path=path, line=i)
             break
     if bad:
         return ['runtime paths: %s read%s, at run time, a path live doesn\'t keep (app/migrations/, handoffs/, tools/, design/: live runs migrations at release and keeps none of them, and never the repo\'s folders). Make the code self-contained (a table created by code live keeps, data in app/data/); a file the migration runner legitimately reads goes in release.json "runtime_paths_ok"'
