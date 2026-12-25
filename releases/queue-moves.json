@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
-   "id": 2487,
-   "design": {
-    "kind": "review",
-    "role": "adr-manager",
-    "verdict": "pass",
-    "note": "Mockup version 3: each behaviour and its source.\nOne line for where it stands and who acts next: 0184 \u00a72, moves 22186 (7), 22223\nCounted views (Needs me, Late, Running now, Since yesterday, All open): move 22217\nWhat Needs me counts, and the row after Restart it: move 22284\nList opens on Needs me, else All open: move 22274\nJason's \"waiting for me\" and its filter: move 22183 (5)\n\"Late by N days\"; \"Late step\" with who restarts: moves 22223, 22274\nWaiting on, blank when it repeats: moves 22217, 22274\nSort and filter in the headings: move 22183 (3)\nNow and Next, one at a time: 0184 \u00a71 note (#2426)\nPause changed only by a release; tasks stay Queued: 0184 \u00a71 note, \u00a72 note 2026-12-24\nEmpty, no match, failed list: R26, 0184 \u00a75\nReview, Decide, Done; marks approve nothing: moves 22166, 22184, 22186 (1)\nQuestion, options, recommendation, buttons: 0184 \u00a75\nNothing preselected, one ask at a time: move 21976\nOnly Jason's own login approves: 0184 #2445 note (3)\nSign in, then back to the question: R26, move 22274\nNothing about a ticket before sign-in: move 22279\nChanges make one CEO task, then a new question: move 22186 (2)\nNewer answer replaces the last; no Undo yet: 0184 #2445 note (3)\nEscalated again after his answer: 0184 #2445 note (2)\nWaiting for Jason never closes by time: 0184 note 2026-12-25, move 22199\n\"You were asked <when>\": move 22274\nWhy it's yours, from the record: move 22191, R20\nAsk again, Withdraw the question (CEO, Project Manager, Founder): move 21931 (1)\nDrafts and their limits: moves 22268, 22274\nSending, done, failed, not known after 20 seconds: R24, R26, move 22274\nAfter an action, the page shows only what is true: 0184 note 2026-12-23 (Reflect), move 22284\nUnsaved change; leaving asks: R15, R24, move 22274\nSame field changed by two people: move 22274\nGreyed actions say why: 0109, R14, R23\nTitle given at intake, pencil with reason and Undo: move 22186 (4)\nNo command strip on this page: move 22186 (6)\nPlain words for Done-when and No-go: move 22217\nTier set and undone by Project Manager or Founder: FAQ 0050\nUndo on a withdrawn question: move 21931 (1)\nUndo on system-withdrawn tasks: 0184 \u00a72 note (#2427)\nWithdrawn tasks leave both numbers; answered ones count: move 22183 (8)\nEscalation: question, who, by when, Answer: move 22223\nAfter an answer, back to where it was: 0184 \u00a72\nRestart it: 0184 \u00a72, move 22223\nStopped task: one retry, then one question: 0184 note 2026-12-23\nAsk the CIO for a role: 0180 note (6)\nReply only counts once delivered: 0184 \u00a75\nReply held by the check is edited, never overridden: move 22274\nReply and Record say who sees them: 0184 \u00a75, move 22274\nWaiting for a member: reminder at 2 days, close at 7: 0184 \u00a72\nResolved: requester confirms or 3 days; may reopen: 0184 \u00a72\nWho can see a ticket, set by code, only narrows by itself: move 22279\nWidening by Project Manager or Founder; narrowing by code or a role working it: move 22285\nPrivate ticket: number, status, owner, one sentence, everywhere: move 22279\nOur failure is a task or ticket, never only a log: 0184 \u00a75\nMerge, link, \"They replied another way\" kept: R3\nCopy the link for Jason: R21\nTimes with their zone: R27\nCreate ticket, staff logins, own permission; test logins make test tickets: moves 22289, 22301 (1)\nAsked: subject and request; the rest optional: move 22301 (2)\nFiles by the one uploader; spell check: R31, R25\nNot sure is flagged, never guessed: 0184 \u00a71, SupportIntake::conform\nNo Critical, no Tier V from the form: move 22301 (2), (3)\nDue 1, 3 or 7 days; Routine until confirmed: SupportQueue::DUE_DAYS, SupportIntake\nChannel, sender, status, tier, visibility by code: move 22301 (3)\nAbout a member: picked, restricted from the first save, nothing sent: move 22301 (4)\nIts maker sees only what they sent: move 22313\nNo approval to enter: move 22301 (5)\nSame form sent twice is one ticket: move 22301, SupportIntake::byKey\nFirst tasks from the category's playbook: SupportIntake::tasksFor"
-   },
-   "n": 22343,
-   "at": "2026-12-25T13:54:04Z"
-  },
-  {
    "session": "Privacy guard (session_01CXLi5iqrALwFbHZ2dYmcf6)",
    "id": 2487,
    "design": {
@@ -4723,7 +4711,18 @@
    },
    "n": 22742,
    "at": "2026-12-25T20:18:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
+   "id": 2415,
+   "record": {
+    "kind": "start",
+    "body": "Release 3 handed over: PR #2967, zip qb-probe-2415-3.zip, sha256 81e7f5b0da14f5f10e802c71c5d91f9ce1ac454a4fa92b1201813e21cd554e95. Built on Sync 16:10, and QbProbe.php is unchanged on live through Sync 20:18. Fix for incident 22618: on a 409 PMT-4009, a0 reuses the card Intuit names (QbProbe::existingCard). Tests: qb-probe.php 93/0, with the stand-in's 409 and a second run in a row. The preflight passes. Gates asked on this sha: build from Release & QA, Tier 4 from the CTO's own session. The claim on QbProbe.php runs to 20:20 UTC and is being renewed.",
+    "role": ""
+   },
+   "n": 22743,
+   "at": "2026-12-25T20:20:43Z"
   }
  ],
- "last_n": 22742
+ "last_n": 22743
 }
