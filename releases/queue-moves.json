@@ -2,23 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:queue",
-    "what": "A new Work ticket's urgent level is lost: queue.py new sends level 'urgent' (moves 21394, 21408, 21435), but build-requests.json shows priority 4 (routine) for #2396, #2397 and #2398, so runnable work sorted by that number puts urgent machinery behind routine work",
-    "why": "Found by #2397's builder; checked against site-audit/results/build-requests.json and the moves' level field. Suspected cause, not confirmed: QueueTruth::onNew sets Routine on a new ticket without reading the move's level. Jason, 2026-12-24: machinery issues must be fixed immediately, so their urgency must hold.",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "A ticket opened by queue.py new with --priority urgent shows priority urgent in build-requests.json and sorts ahead of routine work; a test covers each level; tickets already opened keep a level set by hand",
-    "type": "issue",
-    "words": "Found by #2397's builder; checked against site-audit/results/build-requests.json and the moves' level field. Suspected cause, not confirmed: QueueTruth::onNew sets Routine on a new ticket without reading the move's level. Jason, 2026-12-24: machinery issues must be fixed immediately, so their urgency must hold.",
-    "refs": []
-   },
-   "n": 21478,
-   "at": "2026-12-24T22:59:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2396,
    "level": "urgent",
    "n": 21479,
@@ -4640,7 +4623,20 @@
    },
    "n": 21877,
    "at": "2026-12-25T07:03:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2448,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. PM Planning Go on the plan (move 21876). Cause: release-send's own land job (run 51739584130) pushed d3fd8513043e through land.py, whose commit author is hard-coded as 'PM task call'; GitHub's API still returned the previous head, so the job refused its own push. Fix: land() checks a mismatched head against git's branch tip and never merges any sha but the verified one; a merge that failed only for a passing reason gets one retry, with no push. ADR manager and CTO each Go once their 3 must-fixes are in; all six are in, and both confirm the text at the Build gate. Condition: the CTO session rules at Tier 4, before Build, on the one retry, since it changes #2383's rule that a refused head waits for a new push.",
+    "role": "",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 21878,
+   "at": "2026-12-25T07:03:38Z"
   }
  ],
- "last_n": 21877
+ "last_n": 21878
 }
