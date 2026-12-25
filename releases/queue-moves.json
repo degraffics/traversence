@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5imgsvFvgXK15Fz7L8)",
-   "id": 2464,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build review of zip 0144e72c731f: GO. This replaces move 22126. My earlier reviews called 1280 identical to live after looking in one font only; that was my miss too.\n\nIS THE NEW TEST FAIR? Yes, not loosened to pass. The old email gets only the button's line height put in, and everything else must still match box by box and pixel by pixel. The real difference is then held to exactly 44 px and within 3 px of live. Breaks of one pixel or one colour are caught in both fonts. The Project Manager ruled that this meets the Done when (move 22133); the ruling's condition, the ui-ux-reviewer's look at 1280, is met (move 22137).\n\nRAN, all by me\n- Only release.json differs from the zip I passed before. Both site files are the same, and live's copies of them are unchanged at 13327c5. The test's 'before' email is exactly what live's file makes.\n- Zip check clean, map check Go, rules check Go (17 rules have no check yet).\n- The named test through the release's runner: 23 of 23 with this machine's font and with Liberation Sans. Live's file: 11 and 8 of 23.\n- Fourteen breaks in each font: 14 of 14 caught in the first, 13 of 14 in Liberation Sans. The miss is the code row's side space at 320, which does no harm in that font because its code box is narrower.\n- Eighteen other font set-ups: 14 pass. Loma, IPAPGothic, Unifont and JetBrains Mono fail, because live's button is 40 or 49 px there or the text wraps differently. The email names none of these fonts. In all of them the new email fits 390 and 320 and its button is 44 px.\n- Another time zone and language: 23 of 23.\n- The package gate, Done when, ticket, handover and gate functions, called directly with no send: only this build gate was missing. Tier 4's Go is on this zip (move 22135).\n\nWORDS: release.json, plan and map now say it rightly for the fonts measured. One addition: the button can also get shorter. Live's is 45 px in one font I tried, and probably with Segoe UI, the email's first font on Windows (not measured), so there it is 1 px shorter. That is inside the ruling's 3 px.\n\nNOT RUN\nrelease-send's own machine. It installs Playwright 1.48.2 with Chromium 130; I have Chromium 159, and the download of 130 is blocked here. I also didn't see its private test output, so Liberation Sans as the cause is likely, not proven. Also not run: send.py, staging, a real send, any real mail program, the live FAQ page.\n\nCONDITIONS, none holding the release back\n1. release-send runs this test again before sending. If it fails there, read that output before changing anything, and don't widen the 3 px to get past it.\n2. The check in real mail programs is open until 2027-01-08 (move 22097). Until then nobody calls it confirmed there.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "0144e72c731f9fa19f9a8733d0a870659d506b89c0af1bed0f017dd5e5437ac4"
-   },
-   "n": 22138,
-   "at": "2026-12-25T09:22:13Z"
-  },
-  {
    "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
    "id": 2456,
    "record": {
@@ -4700,7 +4686,18 @@
    },
    "n": 22542,
    "at": "2026-12-25T15:21:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
+   "id": 2534,
+   "record": {
+    "kind": "files",
+    "body": "Rebuilt for the Tier 4 No-go (22538) and the build No-go (22540): zip r2 sha256 a6821f1a1fbbd37cdd5066b19c447a699837231a682a6e4d280dcb7cb72a9a60 (claude/2534-site-share 8b3811f). One machinery ticket per step kind; machinery areas exempt only when set by an author that isn't a session (Tier IV 22539 (a)), never a session-opened ticket's area; no silent catch; is_file guards; the GaugeTasks::fromGit path tested. test_site_share.php 31/0; planted faults caught (4b, 3c4). The door's local checks: none. Sent back to Release & QA and the CTO.",
+    "role": "Builder"
+   },
+   "n": 22543,
+   "at": "2026-12-25T15:23:17Z"
   }
  ],
- "last_n": 22541
+ "last_n": 22543
 }
