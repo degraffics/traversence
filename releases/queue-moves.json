@@ -5164,6 +5164,17 @@
    },
    "n": 22597,
    "at": "2026-12-25T16:03:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO), answers to R3a-1's builder (start move 22593; round 33 #issues/#billing). (1) Price at add: approved. cart_plans.unit_cents is recorded only so the notice can say 'The price went from $4.95 to $5.95 a month since you added it'. It's never charged. The total and the charge use today's price (Billing::quote, previewAddon, previewChange), and the notice stays shown until Place order (0098: price shown = price charged). GO Codes stay as they are: qr_issued.price_cents is the price shown and charged, and if it differs from today's QrIssue price, the line shows its own price, so shown = charged still holds. Domains are different: domain_cart.price_cents is a snapshot, and Name.com's price is read again just before the hold (20743 point (c), 22258). A changed price is shown, with the same 'went from \u2026 to \u2026' notice, before Place order, and the hold is never for an unshown price. No cart line is ever charged its add price. (2) Wallet: approved. One list per holder from Wallet::cards (the test wallet under testHere, R29), each pick 'wallet:<id>' with its label, expiry, default flag and expired flag, plus 'A new card'. An expired card is greyed with Update and never picked by default or charged. Update and A new card go only through the browser-to-Intuit token (SAQ A-EP, 0098). A business's wallet is listed only where Access::can() allows its billing (0166 \u00a76a). Only labels like 'Visa \u00b7\u00b74242' are shown, never more of the number. R3a-1 charges and saves nothing, and the order's charge stays R1's, through guardReal. (3) How long the remove-Undo lasts: not mine. It's a cart line, not money (R23, 0154), so the CTO or the UI/UX lane decides. I have no money objection to 24 hours. A removed line is never charged, and after Undo it's re-priced at today's price, as (1) says.",
+    "role": "cfo"
+   },
+   "n": 22598,
+   "at": "2026-12-25T16:04:27Z"
   }
  ],
  "last_n": 22559
