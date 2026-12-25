@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): Planning sign-off on #2372's money flows, approved. Against 0098, 0154 \u00a76, 0166 \u00a76a, 0178, R23, R29 and R36, and Jason's 20743, 20754/20755, 20768, 20811/20812, 20854, 20865, 20878, 20880, 20895 and 20898. (1) One order per account: one holder per checkout and one wallet, never mixed (0166 \u00a76a). (2) A full authorization (capture:false) of the order total when any item needs a confirmed set-up (the list in 20881; 20884 couldn't be read in releases/queue-moves.json, which has been compacted, so the PM confirms it matches 20881). One authorization with its own Request-Id under the pay lock, never a second while the first is live. (3) One capture: in full once every held item's confirm check reads the real result, or for the rest after the buyer removes a failed item, with the new total and its tax shown first. Price shown = price charged. Never two captures. (4) Otherwise a void, done by code: at the limit by the deadline job (R38), at once on Cancel, with a fail-safe behind the job. Before a void or a partial capture, a registration in flight is stopped or confirmed not done (20915; R36). (5) The 10-minute limit: 2 minutes, extended by the system up to 4 times (20898). No retry starts if it can't finish inside it. (6) Renewals held the same way: domains (20768, 20769), and plans and packs (20895, 20896), on the saved card: hold, provision and read back, capture once, or release and raise Needs attention. A decline follows RETRY_DAYS. (7) No automatic refund (0178 notes 1-3): the live AccountDomains::refundCharge path is removed. Refunds and credits on a captured order are requested by the CFO and authorized by Jason; money is never Undo. (8) Books on capture only: one invoice per order (Automated Sales Tax on taxable lines only, the failed line removed before capture; invoice = capture), one Payment or Sales Receipt with CCTransId, and nothing for a hold or a void beyond the order's history. (9) R29: guardReal before every authorization and capture, guardActor on void, mock mode for all three with forced decline, timeout and unknown result; test logins in sandbox. Gate: the sandbox run comes first in Build (partial capture, single capture, quick void, saved-card hold), recorded in 0098, and no other money code ships until it passes. If Intuit refuses partial capture, the fallback is 20862 point 1 (void, then one new authorization for the rest with the buyer's yes), which comes back to the CFO before it's built.",
-    "role": "cfo"
-   },
-   "n": 21569,
-   "at": "2026-12-24T23:53:17Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4614,7 +4603,18 @@
    },
    "n": 21968,
    "at": "2026-12-25T07:47:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Plan r7 pushed on claude/2445-founder-wait: the CTO's three rulings (move 21968) and a proposal to split into two releases, so what frees the queue goes first. The Project Manager is asked to decide the split. Mockup r3 starts now. Correction to move 21966: round 2 raised seven changes, not eight; two were raised twice, so five fixes.",
+    "role": ""
+   },
+   "n": 21969,
+   "at": "2026-12-25T07:48:35Z"
   }
  ],
- "last_n": 21968
+ "last_n": 21969
 }
