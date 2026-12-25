@@ -6,62 +6,76 @@
     "zip": "qb-probe-2415.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-25 07:12:04",
     "staged_at": "2026-12-25 07:12:05",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-25 07:12:09",
+    "live_at": "2026-12-25 07:12:09",
     "files": {
         "app/scripts/qb_probe_tick.php": {
             "sha": "6f77125d375c0835b603c11f0d66dcee1173f0d2402e27de36e10469ec854702",
             "size": 1613,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Scheduler.php": {
             "sha": "7da1d491f6c5549a29cd8e140aa65cc5289bafd4bd286287ea002a0c5e6819be",
             "size": 68976,
-            "live_was": "dd9d3f61b475e4e8a7b3a607b413ec4b93223d5f027a57b6a350546bf7fad56b"
+            "live_was": "dd9d3f61b475e4e8a7b3a607b413ec4b93223d5f027a57b6a350546bf7fad56b",
+            "existed": true,
+            "old_sha": "dd9d3f61b475e4e8a7b3a607b413ec4b93223d5f027a57b6a350546bf7fad56b"
         },
         "app/lib/Operations.php": {
             "sha": "c3afdf2ea1342bb95aa3d862a0f1bd50b773a89941c26b3fd5d3df07150ceef0",
             "size": 81195,
-            "live_was": "90801694df1b6fa151c4d8540dcd00c0f461883a31c0a2d970ce80f63630c0a8"
+            "live_was": "90801694df1b6fa151c4d8540dcd00c0f461883a31c0a2d970ce80f63630c0a8",
+            "existed": true,
+            "old_sha": "90801694df1b6fa151c4d8540dcd00c0f461883a31c0a2d970ce80f63630c0a8"
         },
         "app/lib/Dispatcher.php": {
             "sha": "6e79452af2877c74505774c6e5b8d1c471082846941e981441c68c20996440b3",
             "size": 45256,
-            "live_was": "9f9649c90e3fd0ed86ee70dd067df7ba3ca357d71753d0430210adf134bcbb61"
+            "live_was": "9f9649c90e3fd0ed86ee70dd067df7ba3ca357d71753d0430210adf134bcbb61",
+            "existed": true,
+            "old_sha": "9f9649c90e3fd0ed86ee70dd067df7ba3ca357d71753d0430210adf134bcbb61"
         },
         "app/lib/QbProbe.php": {
             "sha": "0ccf413aedba09b0e02a6a69bbe245ee9d64169f751215a2dfe68ce64bbbcad6",
             "size": 29648,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/QuickBooksPay.php": {
             "sha": "dddcbfebf211b6194d966c6a59587c899834204be7e10d0d4e5f2c87f5821dd7",
             "size": 100776,
-            "live_was": "df243434c97f366df90285d26b4fdedc8d6ad65ec64e901062514611f1d4f7fb"
+            "live_was": "df243434c97f366df90285d26b4fdedc8d6ad65ec64e901062514611f1d4f7fb",
+            "existed": true,
+            "old_sha": "df243434c97f366df90285d26b4fdedc8d6ad65ec64e901062514611f1d4f7fb"
         },
         "app/lib/service-defs.php": {
             "sha": "af64c2ccaf3e8bffc6242494daa648002d12db40490bb164dd203823175bccf0",
             "size": 49133,
-            "live_was": "7403b65716807ef87b69552c1e52b06af178838b55518de3df3a3ac49128759f"
+            "live_was": "7403b65716807ef87b69552c1e52b06af178838b55518de3df3a3ac49128759f",
+            "existed": true,
+            "old_sha": "7403b65716807ef87b69552c1e52b06af178838b55518de3df3a3ac49128759f"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "5ca10f129092e518e51b19ffccae032cea2422e2ba11a94d1163e147f6909c85",
             "size": 71364,
-            "live_was": "a91cae435a6eb6a049828246c6cd12ee6d7b2e839a01ba1712bd80aef8d8aed9"
+            "live_was": "a91cae435a6eb6a049828246c6cd12ee6d7b2e839a01ba1712bd80aef8d8aed9",
+            "existed": true,
+            "old_sha": "a91cae435a6eb6a049828246c6cd12ee6d7b2e839a01ba1712bd80aef8d8aed9"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-25T07:12:07+00:00",
+        "where": "live",
+        "at": "2026-12-25T07:12:17+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -71,27 +85,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "8 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -116,6 +115,21 @@
             "at": "2026-12-25T07:12:07+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-25T07:12:09+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-25T07:12:09+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-25T07:12:16+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
