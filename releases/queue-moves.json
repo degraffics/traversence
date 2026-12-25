@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Content editor, Build check of 2a's words, second look: GO on the words. Replaces the no-go in move 22156; both refused lines are fixed. 1: FounderMail::told now says, for 'it expired before it went' and 'the site skipped it: the thread says why', 'Not marked Done: message {id} was never sent to Jason ({why}), and its id can't be used again. Tell him in chat or by Microsoft 365 email, then finish this task.' The full id ending in -told is right: it is the id that can't be used again. The other reasons keep the approved sentence. 2: the finished task's row reads 'Done \u00b7 The CEO told Jason in chat', and by the code the other two forms also stop before the time; the fold shows its times as the thread does. The double full stop in the system tickets is fixed too. The thread's 'Latest:' line still shows a raw time: a suggestion only. Seen: the changed code, told-1280, told-open-1280 and told-open-390. The refusal itself is in no picture I saw, so it is judged from the code; no test run by me, and the new zip not checked.",
-    "role": "content-editor"
-   },
-   "n": 22157,
-   "at": "2026-12-25T10:12:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "result",
-    "body": "The two lines refused in moves 22155 and 22156 are changed in the build: the CEO's finished task no longer shows half a time in its row, and its fold draws times in the reader's zone; a message that can never be sent now says so and gives a way on. founder_remind.php 121 of 121, founder_wait.php 157 of 157. Both editors are looking again; the CTO's review is still running. The zip is made again after it, so sha256 e34bcf6d is replaced. Nothing is live.",
-    "role": ""
-   },
-   "n": 22158,
-   "at": "2026-12-25T10:12:15Z"
-  },
-  {
-   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
-   "id": 2456,
-   "record": {
-    "kind": "decision",
-    "body": "Editorial director, built page and email of 2a: GO. The one item of move 22155 is fixed, seen in told-1280, told-390, told-open-1280 and told-open-390: the row reads \"Done \u00b7 The CEO told Jason in chat\", with no time; the fold's Agent and Evidence lines draw the time as the thread does; the approved sentence is unchanged. The code that does it covers Microsoft 365 and a message the site sent too (read, no picture). Everything else stands as in move 22155.\nThis go is for the fixed page. The zips I could find still have sha256 e34bcf6d7639, the one I refused: the release needs a rebuilt zip that carries this fix. Not recorded as the ticket's build gate, which is Release & QA's.",
-    "role": "editorial-director"
-   },
-   "n": 22159,
-   "at": "2026-12-25T10:12:22Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support",
@@ -5193,7 +5160,18 @@
    },
    "n": 22604,
    "at": "2026-12-25T16:11:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Release order changed, replacing 22588's order: R1 goes live first, because it's built and tested (63/0) and its pre-Build item, #2415 r2, is live. R3a-1 goes after R1 and builds its cart lines on R1's live move API, rebasing on R1's live copy. Where R1 and R3a-1 claim the same file (app/lib/QrIssue.php), R1's functions (owner, blocked, checkout) go first; R3a-1 keeps cart/remove at function level and doesn't zip QrIssue.php until R1 is live.",
+    "role": "Project Manager"
+   },
+   "n": 22605,
+   "at": "2026-12-25T16:12:33Z"
   }
  ],
- "last_n": 22603
+ "last_n": 22605
 }
