@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:records",
-    "what": "A support ticket's Done-when is never cut silently: set_field done_when refuses a value over its limit (naming the limit) or the limit is raised, and Verify counts every item",
-    "why": "Found 2026-12-24 ~19:15 UTC: SupportRun::applyActions set_field done_when keeps mb_substr($v, 0, 2000); ticket TRV-20261218-00002's 9-item Done-when (support move 243) was cut to 5 items, so its Verify (move 283) read 5 and would have resolved the ticket on half its checks. A silent cut breaks 'words kept true' (R8) and no dead ends (R26).",
-    "source": "sync-app/lib/SupportRun.php:1356 (mb_substr 0, 2000); support moves 243, 283; live read 2026-12-24 19:1x (Done-when now: 5 items)",
-    "goal": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "goal_words": "Verify by code reads every ticket's checks (decisions/0184 \u00a73 Verifying)",
-    "level": "routine",
-    "asked_by": "session manager (machinery, move 20950)",
-    "done_when": "1. set_field done_when longer than the column or limit is refused with the limit named, never cut; or the limit is raised to the TEXT column and the refusal applies beyond it.\n2. Every place that cuts a Done-when (packet, thread line, verifyItems' 20-item cap) says so on the ticket instead of dropping items silently.\n3. Tests; ticket 2's full 9-item Done-when is set and read whole by Verify."
-   },
-   "n": 21221,
-   "at": "2026-12-24T19:14:09Z"
-  },
-  {
    "session": "Release & QA Lead (session_01CXLi5iArtAUWbgwh2groM2)",
    "id": 2380,
    "record": {
@@ -4716,7 +4700,20 @@
    },
    "n": 21620,
    "at": "2026-12-25T01:37:06Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
+   "id": 2397,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Build review 2 by the CTO, of the difference from 5bccc0be3 to claude/refusal-reasons-2397 at f8dff6545c4a39fe307e6263a379eebf0e29b20c. Go: D1 and D2 of move 21596 are corrected, and I found no new defect that stops it.\n\nD1. My two zips again (one damaged entry, one marked encrypted), with a stand-in for send.py's exit 1: cmd_send now leaves its marker, and land's record ends with the key. The suite's own case lands twice and gets one record. I also made each of 12 look-ups fail in turn (facts_of, verify, holds, live, holders, _claims_at, claimed_by, clashes, replaced_names, rule_titles, ticket_done_when, tool_ticket), with one reason and with five: each time one record, key whole on its last line, under 3,000 characters, and none of the error's words in the log or record.\nD2. 12 files held by one claim: the record lists 4 \"and 8 more like these\", the log says 12 places. The 400 random mixes still hold: longest record 2,999 characters, key whole.\ntest_env. Its two uses are run_tests and chain_compare, both in donewhen.py; every caller of run_tests gets the change. A session's set holds only a prompt setting and two GitHub address rewrites, which an offline test doesn't need. Dropping them together is right: half a set made every git command fail. No GitHub workflow in this repo sets them.\nbare() keeps codes and the tool's name only, both from fixed lists. The words, the plan's rows and the rerun command's messages match what the code does.\n\nTwo small limits, no change asked. When the 8 named files have more than one form (say claim and sent), the files counted and not named all go with the last form; the total is right. When the look-up of facts fails as a whole, the record has the codes and no count.\n\nConditions: M6 and N2 are now met, so M1 to M7, S1 to S7, N1 to N3 and R1 to R5 are all met. S8 stands for the merge: no release-send run in progress.\nRun at this head: refusal_reasons_test 61 OK in 38 s; the 16 related suites of move 21596 all exit 0. It merges with main at bf2f3806b with no conflict. Not run by me: the real chain test against a database, and the workflow on GitHub.\nThis Go is for this head's code. A later change to tools or .github needs a new Build record.",
+    "role": "CTO",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 21621,
+   "at": "2026-12-25T01:37:11Z"
   }
  ],
- "last_n": 21620
+ "last_n": 21621
 }
