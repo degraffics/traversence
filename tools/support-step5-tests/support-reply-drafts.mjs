@@ -1,14 +1,23 @@
 // #2531 (support queue release 7): the browser half of "support-reply-drafts-test". The boxes support-reply-drafts.php writes, pressed in Chromium at
 // 1280 and 390 with the site's js/tv-draft.js and js/tv-ask.js. The page's fetch is answered here: words with an address are held (reply_held, as the
 // endpoint answers), "DROP" loses the connection, anything else is done. Served over http on 127.0.0.1 (storage is per origin, as on the site).
-//   node support-reply-drafts.mjs <out dir> <site root>/website [shots dir]
+//   node support-reply-drafts.mjs <out dir> <site root>/website [shots dir]   or   node support-reply-drafts.mjs <site root>/app (writes its own pages)
 import { createRequire } from 'module';
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
+import { spawnSync } from 'child_process';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const dir = process.argv[2], site = process.argv[3], shots = process.argv[4] || ''; let n = 0, fails = 0;
+let dir = process.argv[2], site = process.argv[3], shots = process.argv[4] || ''; let n = 0, fails = 0;
+// the release check names only <site root>/app (donewhen.run_tests): then this test writes its own pages with the .php beside it, into a temporary folder
+if (!site && dir && fs.existsSync(path.join(dir, 'lib', 'SupportQueue.php'))) {
+  const app = dir; site = path.join(path.dirname(app), 'website'); dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r7-pages-'));
+  const php = path.join(path.dirname(new URL(import.meta.url).pathname), 'support-reply-drafts.php');
+  const r = spawnSync('php', [php, app, site, dir], { encoding: 'utf8', env: process.env });
+  if (r.status !== 0) { console.log((r.stdout || '') + (r.stderr || '')); console.log('FAIL the pages could not be written (support-reply-drafts.php failed)'); process.exit(1); }
+}
 const ok = (name, c, got) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + name + (!c && got !== undefined ? ' — ' + JSON.stringify(got) : '')); if (!c) fails++; };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);

@@ -3,11 +3,12 @@
 // The server half of "support-reply-drafts-test": a held reply is answered as held by the endpoint, with nothing sent or written, and goes only once
 // its words change (never overridden); Record is its own action, writes exactly one line that says it was sent to nobody, and moves nothing; "They
 // replied another way" stays inbound(); the boxes render with who will see them and the draft's limit. Writes the pages support-reply-drafts.mjs presses.
-//   php support-reply-drafts.php <site root>/app <site root>/website [<out dir for the .mjs>]
+//   php support-reply-drafts.php <site root>/app [<site root>/website] [<out dir for the .mjs>]   (website defaults to the app's sibling)
 // The endpoint runs in a child PHP with the site's own Response.php (its real JSON shape: fields at the top, not under "data"); Auth, Access,
 // Workspaces and Database are small stand-ins. Real SupportQueue on MariaDB.
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/'); $out = rtrim($argv[3] ?? '', '/');
+if ($web === '' && $app !== '') $web = dirname($app) . '/website';   // the release check names only <site root>/app (donewhen.run_tests)
 if (!is_file($web . '/api/support.php') || !is_file($app . '/lib/SupportQueue.php')) { fwrite(STDERR, "usage: php support-reply-drafts.php <site root>/app <site root>/website [out dir]\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
