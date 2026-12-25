@@ -258,9 +258,28 @@ text; the 10-ticket proof for Verify (§5) is also dropped (Jason, 2026-12-18): 
    - A staff draft is hidden after sign-out until the same person signs in. It's removed when the ticket closes or after 7 days.
    - Replies to members, and Record on a member's ticket, are kept only until the tab closes.
    - A reply held back by the check is never overridden by staff; it's edited, then sent.
-4. *Open, not decided:*
-   - *What happens when a ticket is submitted.* The session manager has proposed seven steps; Jason hasn't ruled on them, and nothing here assumes them.
-   - *Whether a returning ticket takes back the queue's turn.* §1's #2426 note says "a ticket that resumes or is reopened takes its place in the order again". Whether an Escalated ticket that only the clock escalated should hold the paused queue's turn is the CTO's follow-up (move 22223), ticketed by the session manager (move 22226, due 2027-01-04): measure it on the live list, then Tier IV.
+4. *Both points left open here were ruled by Jason the same day* (the note below). *[Replaces "Open, not decided": what happens when a ticket is submitted, and whether a returning ticket takes back the queue's turn; text kept in git.]*
+
+**Note, 2026-12-25 ~14:55 UTC (Jason's rulings, Tier V; the Project Manager, move 22451; the session manager's tickets, moves 22452 and 22453; the ADR manager; the text above is kept):** what happens when a ticket is submitted, and which tickets run at once.
+1. *Submission: the session manager's seven steps are the rule.* Asked "Do you want my seven steps as the rule for ticket submission?", Jason answered "Yes". The steps, as the session manager proposed them:
+   1. **On Send:** the required fields are checked; the request is saved exactly as written; a second press makes no second ticket; the number and link are shown at once; a failed save keeps the draft and offers Try again.
+   2. **Filing, by code:** the rules set category, area, priority and tier. Any undecided field is marked "needs mapping", never guessed. An open ticket on the same record is reused. Who can see it is set. Sensitive details and 0066 held places are held before anything reads the request.
+   3. **Routing:** the category's playbook makes the first tasks with their owning roles; the priority's clock starts; the requester is told the number, what's next and by when.
+   4. **The work starts by itself:** the first task's agent runs at once, because the submission is the event (R38). Diagnose checks "already set", finds the cause and sets the tasks. Results come back to the ticket, and code moves its status.
+   5. **Only real questions go to people:** one owner, on the thread. Only Tier V reaches Jason, as a brief on the ticket.
+   6. **A stall makes the system act:** a late step escalates by code. A step code can't take opens a machinery ticket, never a session doing it.
+   7. **Finish:** the Done-when checks run, the requester gets a reply, then Resolved; Closed on the requester's confirmation or after 3 days.
+
+   *Built and not built* (the session manager's reading of the live code, 2026-12-25):
+   - **In code:** step 2's rules and "needs mapping", the reuse check, step 3's tasks and clock, and the status moves.
+   - **Missing:**
+     - a form source, who can see it, and a sensitive check on the request: release 6 of #2487, Work #2530 (move 22451; who can see it is release 1, #2525);
+     - telling the requester, and the first task reliably starting by itself: the session manager's new ticket, move 22453 (done when support-submit-flow-test passes).
+2. *Which tickets run at once.* Asked whether the queue should stop running one ticket at a time once #2523 is live, Jason answered "Only the current work weve discussed should be allowed to go simultaneous." The session manager's reading, ticketed as move 22452 (being built):
+   - `app/data/support-paused.json`'s allow list names exactly the support tickets of the work under way. Those run at the same time, and every other ticket stays paused.
+   - A ticket is added only by a new ruling.
+   - §1's #2426 note (one ticket has the turn) still governs every ticket outside that list.
+   - This settles the turn question left open by the CTO's follow-up (move 22223) and move 22226, for the queue as it now runs.
 
 ## Replaced (each marked in its own file)
 
