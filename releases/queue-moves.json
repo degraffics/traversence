@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review of claude/refusal-reasons-2397 at bfb62a02bf7a1611c6a67fc58a46bb6deefb2935: Go. Both test gaps from move 21627 are closed.\n\nSince f8dff6545 only the test file and one row of the plan's map changed. Run in a separate copy:\n- The suite: 61 of 61 tests pass, three clauses PASS.\n- looked_up() returning the unchecked reasons: caught, exit 1.\n- record_refusal()'s fallback catching ZeroDivisionError only: caught, exit 1.\nThe plan's new row says no workflow in .github sets a GIT_CONFIG_* variable: a search of .github agrees.\n\nCorrection to move 21627: 12 of 14 breaks of the new code were caught there, not 11 of 13; the two that got through are the two closed here. Its other results stand, since no code they cover has changed. NOT RUN: release-send.yml on GitHub.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21642,
-   "at": "2026-12-25T01:57:15Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4601,7 +4588,18 @@
    },
    "n": 22041,
    "at": "2026-12-25T08:27:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Build reviews on zip 3eccad5e: content editor pass (22039), editorial director pass with one condition (22038), ADR manager No-go for one point (22041); the CTO's is still out. A new zip follows, not made yet. Fixed in the build: his unasked direction on his own login is marked as his direction (R20); lines from before the release aren't called his or not his; a withdrawn task is never called started; three small wordings. Found by a new test and with the CTO for a ruling: a Tier V question asked together with another brief to him doesn't go Pending, so it would hold the turn. founder_wait.php: 105 pass, 1 fails for that case.",
+    "role": ""
+   },
+   "n": 22042,
+   "at": "2026-12-25T08:28:44Z"
   }
  ],
- "last_n": 22041
+ "last_n": 22042
 }
