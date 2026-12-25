@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2387,
-   "record": {
-    "kind": "decision",
-    "body": "PM decision: #2393 goes first. It has every gate Go on sha 74a68317 and can land now. #2387 releases its claim on app/lib/SupportRun.php, and after #2393's Sync rebuilds from the newest live copy for a new sha, with the CTO, Release & QA and Tier 4 re-checks. The reverse order would cost #2393 a rebuild and four re-checks; both are needed for ticket 2.",
-    "role": ""
-   },
-   "n": 21402,
-   "at": "2026-12-24T22:22:07Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jkxGNj998PySqXg77)",
    "id": 2387,
    "record": {
@@ -4632,7 +4621,15 @@
    },
    "n": 21801,
    "at": "2026-12-25T05:28:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2427,
+   "stage": "confirmation",
+   "note": "PM: live as Release #851, synced (065b93c) and byte-checked. Verifying: Release & QA, as its own agent apart from the builder, reads every Done-when clause on live (support_tickets tiers by id, support_thread's line on 3 and 8, tier_true.php, and #st-tierv's exact text at 1280 and 390) and records Go or No-go. The builder's own read (its message ~05:28 UTC) is not the verdict.",
+   "n": 21802,
+   "at": "2026-12-25T05:29:02Z"
   }
  ],
- "last_n": 21801
+ "last_n": 21802
 }
