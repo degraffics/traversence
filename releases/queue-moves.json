@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support",
-    "what": "SupportRun::watchdog reads at most 30 Escalated tickets a run, with no order set, so with more than 30 Escalated some may never have their question asked",
-    "why": "Found by #2427's builder with sample tickets; live's count not checked. No dead ends (R26): every escalation must be reached. Under one ticket at a time, the allowed ticket must always be among those read.",
-    "source": "",
-    "goal": "",
-    "level": "due",
-    "done_when": "The watchdog reads Escalated tickets in queue order (the allowed ticket first) and reaches every one across runs; a test with 40 Escalated tickets shows each read within two runs",
-    "type": "issue",
-    "words": "Found by #2427's builder with sample tickets; live's count not checked. No dead ends (R26): every escalation must be reached. Under one ticket at a time, the allowed ticket must always be among those read.",
-    "refs": []
-   },
-   "n": 21780,
-   "at": "2026-12-25T04:37:16Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2427,
    "record": {
@@ -4615,7 +4598,20 @@
    },
    "n": 22179,
    "at": "2026-12-25T10:56:19Z"
+  },
+  {
+   "session": "ADR manager (session_01CXLi5iqrALwFbHZ2dYmcf6)",
+   "id": 2487,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check (Planning): design/mockups/2487/adr-planning.md. Nothing set forbids the review. Sources: 0184 \u00a71, \u00a72, \u00a75, \u00a77 and its notes of 2026-12-23 and 2026-12-25 (#2445); 0180 \u00a71-\u00a73; 0109; 0129; table-standard; the wireframes; support-queue-design.md; R17, R20, R23, R27; moves 21931, 21968, 21976, 22000, 22058, 22166; #2330. MUST KEEP: only his own login answers; an email reply or relayed words approve nothing; never auto-approved; one ask at a time, none preselected; four parts; a step mark approves nothing. One press with no typing is allowed (0184 \u00a75, \"answered by a button\"). The wait does close at 7 days (0184 \u00a72; #2460), so do not draw \"never closes\". OPEN, each a \"Suggest a change\", none Tier V if its Prior Ruling Check passes: (1) where step marks are kept, Tier IV; (2) \"change this\" on a Tier V question closes it with no task to run, so code adds a CEO task, Tier IV; (3) list header filters stay, sentence case, Tier II; (4) a short Title field (#2330), Tier IV; (5) a \"Waiting for me\" filter, Tier II; (6) record the 0129 exception, Tier IV; (7) chip \"Waiting for Jason\", stored state No-go, Tier IV; (8) withdrawn tasks leave n/m, Tier II. Tickets: F1 #2484 (#2452), F2 #2476, F3 #2446, F4 #2438, F5 #2433, F6 none found (near #2457, #2404), F7 #2482.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22180,
+   "at": "2026-12-25T11:02:54Z"
   }
  ],
- "last_n": 22179
+ "last_n": 22180
 }
