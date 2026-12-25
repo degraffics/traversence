@@ -106,6 +106,7 @@ import argparse, datetime, glob, json, os, re, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402  (its git helpers and the commit straight to main)
+import gate_roles  # noqa: E402  (the role a gate's Go must carry, as release_send reads it)
 
 REL = 'releases/queue-moves.json'
 DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -280,6 +281,9 @@ def move_of(a):
                 raise SystemExit('A gate is recorded as: record <id> decision --gate %s --verdict go|nogo --note "…" [--sha <the zip\'s sha256>].' % '|'.join(GATES))
             if a.sha and not re.fullmatch(r'[0-9a-f]{64}', a.sha):
                 raise SystemExit('--sha is the zip\'s sha256: 64 hex characters (sha256sum <zip>).')
+            bad = gate_roles.problem(a.gate, m['record']['role'])   # move 22833: refused now, not ignored later by release_send
+            if bad:
+                raise SystemExit('Not recorded: %s (release_send.py takes no other).' % bad)
             m['record']['gate'], m['record']['verdict'] = a.gate, a.verdict
             if a.sha:
                 m['record']['sha'] = a.sha

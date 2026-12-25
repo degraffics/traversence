@@ -15,6 +15,7 @@ import release_send as rs  # noqa: E402
 B = 'session_01CXLi5jF6eyrjVA5CQAGP1a'      # #2379's builder
 PM = 'session_01CXLi5i9BvotZMgLbweXvpN'     # the session manager (PM)
 T4 = 'session_01TIER4REVIEWxxxxxxxx'        # a separate Tier 4 session
+QA = 'session_01RELEASEQAREVIEWxxxx'        # a separate Release & QA session (the build gate is never the builder's; move 22833's ticket)
 Z = 'a' * 64
 Z_OLD = 'b' * 64
 
@@ -33,8 +34,8 @@ def design(n, kind):
 def r2379():
     return [{'n': 20900, 'session': 'Session (%s)' % B, 'id': 2379, 'record': {'kind': 'start', 'body': 'Builder starts #2379'}},
             g(20964, B, 'adr', 'go', role='adr-manager'), g(20966, B, 'tier4', 'nogo', role='cto'), g(20967, PM, 'planning', 'go'),
-            g(21074, T4, 'tier4', 'go', Z, 'cto'), g(21075, B, 'build', 'nogo', Z, 'Release & QA Engineering Lead'),
-            g(21101, B, 'build', 'go', Z, 'Release & QA Engineering Lead'), design(21158, 'approve')]
+            g(21074, T4, 'tier4', 'go', Z, 'cto'), g(21075, QA, 'build', 'nogo', Z, 'Release & QA Engineering Lead'),
+            g(21101, QA, 'build', 'go', Z, 'Release & QA Engineering Lead'), design(21158, 'approve')]
 
 
 class Gates(unittest.TestCase):

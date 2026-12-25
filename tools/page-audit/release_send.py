@@ -40,6 +40,7 @@ DOCS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
 import refusal_reasons  # noqa: E402
+import gate_roles  # noqa: E402
 
 HANDOVER = 'releases/handover/'
 INBOX = 'releases/inbox/'
@@ -248,11 +249,11 @@ def gates(moves, ticket, builder, zsha, risky, drops=False):
             missing.append('%s: its latest record is No-go (move %s)' % (g, m.get('n')))
         elif g in ('planning', 'build', 'tier4') and not ident(m):
             missing.append('%s: its Go (move %s) names no session_ or pm-run id (%r); a gate comes from an identified maker' % (g, m.get('n'), str(m.get('session'))[:60]))
-        elif g in ('planning', 'tier4') and builder and ident(m) == builder:
+        elif g in ('planning', 'build', 'tier4') and builder and ident(m) == builder:   # build too (move 22833's ticket; R3a: never the builder)
             missing.append('%s: recorded by the builder\'s own session (move %s); it comes from another session' % (g, m.get('n')))
-        elif g == 'build' and not re.search(r'release\s*&?\s*(and\s*)?qa', str(r.get('role') or ''), re.I):
+        elif g == 'build' and gate_roles.problem(g, r.get('role')):   # gate_roles: the one rule, refused by queue.py at record time too
             missing.append('build: its Go (move %s) is recorded as %r, not the Release & QA Engineering Lead' % (m.get('n'), r.get('role') or 'no role'))
-        elif g == 'tier4' and not str(r.get('role') or '').strip():
+        elif g == 'tier4' and gate_roles.problem(g, r.get('role')):
             missing.append('tier4: its Go (move %s) names no executive role (--role cto, cio, …)' % m.get('n'))
         elif g in ('build', 'tier4') and r.get('sha') != zsha:
             missing.append('%s: its Go (move %s) cites %s, not this zip (%s)' % (g, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
@@ -263,7 +264,7 @@ def gates(moves, ticket, builder, zsha, risky, drops=False):
 
 def builder_problem(moves, ticket, builder):
     """Pure (CTO M3; Release & QA r1 must-fix 1): the handover's session is the ticket's builder: it recorded the build's start on the
-    ticket (queue.py record <id> start). '' when it did. The rule that Planning and Tier 4 come from another session rests on it."""
+    ticket (queue.py record <id> start). '' when it did. The rule that Planning, Build and Tier 4 come from another session rests on it."""
     starts = [m for m in moves if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start']
     if any(sess_of(m) == builder for m in starts):
         return ''
@@ -461,6 +462,26 @@ def tell_pr(gh, pr, key, text):
         return False
 
 
+def wait_text(key, pr, why):
+    """Pure: the PR comment for a handover that waits on its gates (move 22833): the builder sees what it waits for, once a head and reason."""
+    return ('**release-send is waiting to send this handover** (head %s): %s.\n\nNothing to push for this: it is sent on the next run once '
+            'these are recorded on the ticket.\n\n%s') % (key.split()[1] if len(key.split()) > 1 else '?', why.strip()[:6000], TOLD % key)
+
+
+def tell_wait(gh, pr, key, why):
+    """A gate wait on the PR itself, once for its key (like tell_pr). -> posted. Never fails the run."""
+    if not pr or not hasattr(gh, 'comment'):
+        return False
+    try:
+        have = gh.comments(int(pr))
+        if have is None or any(TOLD % key in b for b in have):
+            return False
+        return bool(gh.comment(int(pr), wait_text(key, pr, why)))
+    except Exception as e:
+        print('PR #%s: wait not posted (%s).' % (pr, type(e).__name__))
+        return False
+
+
 KEY_RE = re.compile(r'^(release-send [0-9a-f]{12} [0-9a-f]{10})\b')
 
 
@@ -598,6 +619,8 @@ def cmd_next(a, gh=None, cwd=DOCS):
                 tell_pr(gh, info['pr'], key, text)
                 if not recorded(key, cwd):
                     record(info['ticket'], 'result', text, cwd)
+            elif not all(w.startswith('checks on ') for w in info['why']):   # a gate wait, told once (move 22833); running checks aren't
+                tell_wait(gh, info['pr'], refusal_key(info['head'], 'wait: ' + why), why)
             print('PR #%d %s: %s' % (info['pr'], state, why[:400]))
             continue
         if state == 'refused':   # no ticket to record on (the PR's files): the PR is the only place it can be told
