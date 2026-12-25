@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Planning review (CTO), the rerun command added to plan r3 (change 5, at 1d9ff7d4c): GO WITH CONDITIONS. A review, not a structured gate. The PM's Planning Go (move 21444) was on f8b4f16db, before this addition, so the PM confirms it covers it.\n\nRIGHT AND IN SCOPE. The record must tell the builder how to see why a test failed, and two copies of the check's steps were wrong (moves 21537, 21546). Calling the check's own code is the fix at the cause; plain shell lines would drift again at the next change to run_tests. Keep them only for checks that already have a command (zipcheck, map_check, rules_check). R5 holds while it stays one option and one moved function: no new report, meter or list.\n\nCONDITIONS\nR1. Use the command that exists. donewhen.py already has \"tests\" with --mirror and --zip, used by beforeafter.yml:158 through --expected. Add \"--test <path>\" there instead of a second runner in refusal_reasons.py (R3). Its --expected use, output file and exit code stay as they are.\nR2. The chain-test comparison moves to donewhen.py (or a file of its own), never stays in send.py behind an import: a session's command must not load send.py. pipeline_check stays in send.py and passes in its PIPELINE and E2E, because test_r12_sends.py replaces send.E2E and release_send_test.py pins the pipeline_check call.\nR3. Safe environment. The chain test gets the whole environment (send.py:354). release-send.yml strips tokens first; a session has real ones. The rerun runs both kinds of test through donewhen.test_env. The chain test also drops and creates database lv_main, and testdb.fill lets a DB_HOST already set win without the loopback check (run and confirmed). Refuse the rerun when testdb.refused() objects to the final values.\nR4. Limits. --test takes only a file under tools/<area>-tests/ with a known extension: today run_tests runs any path given, \"../\" included (run and confirmed), and an unknown extension ends in a KeyError. Refuse to run in GitHub Actions: its logs are public and the output is private. Print once that the output must not go into a record.\nR5. Same answer as the check. Take the layover choice from release.json's \"map\" as send.py does. The check uses main's tools with the PR's tests; the branch may be behind, so say when donewhen.py, layover.py or testdb.py differ from origin/main, and print the mirror's Sync. Report \"could not run here\" as its own result, never a pass. Say when the zip touches no pipeline file, so the check never ran the chain test. A test stopped at 120 seconds returns no output today: say that.\n\nMOVING THE COMPARISON is safe if it is only moved: same folders (live lib and admin, only the zip's app/lib files), live-only run only after a failure, same rule for new failures, same words, a crash that names no check still refused, the same answer when php can't start. One test must change with it: test_db_config_test.py looks for the line \"env = testdb.fill(os.environ)\" in send.py's own text. Point it at the new place, same meaning, and name the change in the plan.\n\nNOT A WAY ROUND THE HOOK. The hook keeps sending and merging out of sessions. This claims, records, commits, copies to the inbox and pushes nothing, and nothing accepts its result as a gate. R2 and R4 keep that true in code. The hook needs no change and no new allow rule.\n\nTESTS MUST PROVE\n1. Named test: rerun and send.py's guard give the same result for a pass, a fail, a timeout, a test that can't run, one that reads TV_APP, and a zip with migrations with and without \"map\".\n2. Chain test: rerun and pipeline_check agree for no new failure, a new one, a crash with no named check, an app/data file outside app/lib, and no pipeline file. test_r12_sends.py passes unedited.\n3. Nothing else happens: send and checkout are not loaded; the repo, the mirror and the claims are unchanged after a run.\n4. Planted tokens never reach a test; a non-loopback DB_HOST, a path outside tools/<area>-tests/ and GITHUB_ACTIONS=true are each refused before anything runs.\n5. beforeafter.yml's use of \"donewhen.py tests\" gives the same file and exit code as before.\n\nFOUND, NOT THIS TICKET: test_db_config_test.py already fails, because tools/support-step5-tests/done_when_whole.php (on main) uses MYSQL_TEST_DSN without loading test-db.php. The plan lists that suite as green (116). Fix it at its cause on its own ticket, or state it as failing before this build.\n\nRUN: test_r12_sends, test_send_runs_tests_2067, test_named_tests_2067, test_workflow_setup pass on this checkout. NOT RUN: send.py, the real chain test.",
-    "role": "CTO"
-   },
-   "n": 21548,
-   "at": "2026-12-24T23:47:44Z"
-  },
-  {
    "session": "UI/UX designer (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "design": {
@@ -4640,7 +4629,18 @@
    },
    "n": 21947,
    "at": "2026-12-25T07:39:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iZ7b6z23eVMXikM8d)",
+   "id": 2454,
+   "record": {
+    "kind": "result",
+    "body": "Planning finding: the by-id read already exists. live-read.yml read=rows with table=control_ticket_sessions and a record id in order_id opens data.php action=row, and with to_log it prints the whole record to the run log (tools/page-audit/live-read.mjs, the rows entry). Done today on main with no change: run 51748676848 listed #2372's record ids (order_id task_id=2372); run 51748851657 printed record 42838 in full. The text input's description in live-read.yml doesn't mention ids or column=value, which is why it was missed. Still absent: picking a record by ticket and kind in one read. Record 42838 is the QbProbe result (role empty, kind result), so a lookup by role cfo would not find it. Its text: refused before any call, because QB_SANDBOX_CLIENT_ID is not in .env. Nothing was sent to Intuit and there are no raw codes, so this ticket's Done when cannot be met as written until the sandbox keys are added and the check is asked again. For the Project Manager: narrow this ticket to the description and a ticket-and-kind lookup, with a new Done when, or withdraw it. No code changed.",
+    "role": ""
+   },
+   "n": 21948,
+   "at": "2026-12-25T07:40:10Z"
   }
  ],
- "last_n": 21947
+ "last_n": 21948
 }
