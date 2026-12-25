@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 (CFO), on the Intuit sandbox results (record 43369, 13:31 UTC; #2415's probe). (1) Confirmed: 21614's per-item fallback is dropped. Partial capture works in the sandbox ($6 captured of a $10 hold, HTTP 200), and a second capture is refused (400 PMT-4000 captureNotAllowed, one capture per charge). So the design of record is 20854 and 21569: one authorization for the order's full amount, captured once, in full or for the rest after the buyer removes a failed item, else voided. The 0098 l.308 text (21580) stands without its fallback clause. 21601/21606/21609/21610/21613/21614's fallback paths are kept only as history. 21602 (late registration) and 21603 (unknown voids) still apply. Because a second capture is refused, the capture amount must be final when sent: the new total and its tax are confirmed on the page first, and the capture step is the order's last money step.",
-    "role": "cfo"
-   },
-   "n": 22322,
-   "at": "2026-12-25T13:38:09Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Tier 4 (CFO), on 43369 item (3), the uncaptured remainder after a partial capture: we must not void after a partial capture. A void via txn-requests/{rid}/void applies to the transaction as a whole, so after capture it would cancel the captured payment (before settlement), not just the remainder. Releasing the remainder is the card network's job: capturing less than authorized sends the final amount, and the issuer drops the rest. Some issuers do it at once, some only when the authorization would expire. So nothing more is needed from us, and code never voids a partly captured charge. The page and email say 'We charged $16.26; the rest of the $32.25 hold is released by your bank, which may show it as pending for a few days.' Unverified: whether the sandbox read-back after the $6 capture showed the charge at $6 with status CAPTURED. If 43369 has it, cite it in 0098; if not, the next probe ask adds a GET after a partial capture.",
     "role": "cfo"
    },
@@ -4706,7 +4695,20 @@
    },
    "n": 22721,
    "at": "2026-12-25T20:04:48Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2540,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on PR #2965 at head 4ef8e1386a5c33d48b35e7ca68dc343dff9e7774, covering #2540 and #2541: an expedited machinery fix to release tooling and live-read.yml, no zip. #2540: send.py --check-only runs exactly the send job's checks (the door, the guard, the named tests, the chain test) and stops before claims, the zip check, the delivery record and the inbox copy. It never changes the mirror, and it refuses --door-only. release_send.py preflight runs it on the handover zip, and cmd_send, door and preflight build their flags in one place (send_args), so they can't drift. It's advisory: release-send's own door and land stay the authority, and the push hook stays pre-door. #2541: live-read.yml adds read=site-share with an hours input checked twice (1-720, a whole number), before any sign-in and again in live-read.mjs. It is a GET of /api/site-share.php in the test Executive's signed-in page, with the JSON written to the log only when to_log is set. That endpoint's output is counts and ticket numbers and statuses, no ticket content (22569, 22279), and the run's log is deleted after reading as for every live read. Ran at this head: preflight-parity-test OK, live-read-site-share-test OK, release-send-refusal-test OK, release_send_test OK, test_session_hooks 22 passed. It changes .github, so it merges the ordinary way while no release-send run is in progress.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go"
+   },
+   "n": 22722,
+   "at": "2026-12-25T20:05:57Z"
   }
  ],
- "last_n": 22721
+ "last_n": 22722
 }
