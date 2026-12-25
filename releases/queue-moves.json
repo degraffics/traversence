@@ -1,273 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "CTO Planning review #2415 (Tier 4 PRC + integration map). PRC: R29 consistent: new guardSandbox() refuses unless env()==='sandbox' AND Staging::here() (mock runs its own path); guardStaging()+guardActor() first. R11 consistent: a reusable QbProbe class, no one-off script; one-shot by a done flag, not dead code. R35 consistent: job in Scheduler::JOBS+AUTO+OUTSIDE (quickbooks, 7 calls once). R38 consistent: event-started via Dispatcher::askStandIn('qb_probe_tick')+wake, timer only backstop (team_vet_tick pattern). 0098 needs a change: its Collection note avoids pre-auth/holds; #2372's CFO Tier 4 already set auth+capture and says the sandbox result is recorded in 0098 - that note is #2372's, not this probe's; the probe moves no real money so it is consistent. Registry: OutsideServices 'quickbooks' hosts and StagingGate SANDBOX_HOSTS already hold sandbox.api.intuit.com: no change. MAP: QuickBooksPay.php adds payCallRaw() (payCall's body, returns [code,json,raw,tid] so Intuit's raw codes survive errors; payCall wraps it), sandboxToken() (POST tokens, Intuit sandbox Visa 4111111111111111, exp future, sandbox only), authorize(capture:false), capture(id,amount) POST charges/{id}/capture, voidTxn(requestId) POST txn-requests/{rid}/void, chargeById() GET charges/{id}; all through payCall/httpRetry, no new client. New app/lib/QbProbe.php: run() items 1-5 (auth $10; capture $6 then $4; 3rd capture expect refusal; new auth+quick void; replay same Request-Id + GET), raw code/status/intuit_tid per item; 6-7 'from Intuit docs, not observed in sandbox' with doc URL and sandbox fields seen; CFO confirms 7. Scheduler.php: qb_probe_tick (no-op unless asked; staging only; sets qb_probe:done and refuses a 2nd run). Result to #2372: staging's DB is not live's, so live's half (standInLive pattern) reads staging's answer and writes QueueDispatch::record(2372,'result',role cfo) on live; ask cleared = switched off. Test: tools/order-tests/qb-probe.php, QB_ENV=mock + QB_TEST_API stand-in: payload has capture:false, Request-Id set; items 1-7 shaped; refuses on production/mode prod/not staging; no call to api.intuit.com; second run refused. RISKS: staging's sandbox qb_connection (row 2) may lack payments scope (canRefundCards) - a staff reconnect, the probe says so (R26); server-side token needs test card only; void-by-request path to confirm in Intuit docs; partial capture may be refused (then #2372's 20862 fallback, back to CFO). SIZE: one release, ~4 files + FAQ note none (no visitor change). VERDICT: GO for Planning.",
-    "role": "cto"
-   },
-   "n": 21629,
-   "at": "2026-12-25T01:54:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Planning reviews in. ADR check 21628: go once its points (a)-(d) are in the plan. CTO 21629: GO, with guardSandbox(), sandbox-only QuickBooksPay methods, QbProbe, the result reaching #2372 through the TeamVet::standInLive pattern, and a mock-mode test. Two differences go to the CTO session or the PM: the trigger (a staging admin action, or qb_probe_tick through Dispatcher::askStandIn) and the reusable form (a service-defs 'behaviour check' field changing 0173, or a QbProbe class with a done flag). The CFO's test-mode sign-off has been asked for. The PM records the Planning gate.",
-    "role": ""
-   },
-   "n": 21630,
-   "at": "2026-12-25T01:54:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): Planning sign-off for the Intuit sandbox probe asked as #2415 (CTO 21629, ADR 21628), recorded here because queue.py refused #2415 as not open on the Work queue. Move it to #2415 once that ticket is open. Approved for test mode only, with two additions. Money checks: (1) R29 holds three ways. guardSandbox() refuses unless env()==='sandbox' and Staging::here(), after guardStaging and guardActor. The mock-mode test proves it refuses outside staging and in production and never calls api.intuit.com. Only Intuit's sandbox test card token is used, and nothing reaches production books. (2) The steps cover 21614's gate: authorize $10; capture $6, then try $4; a third capture, expected refused; a fresh authorize voided at once; the same Request-Id resent, plus a GET (21603). (3) One run, then a done flag; a re-run needs its own ticket. Results go in 0098 and reach #2372 through TeamVet::standInLive. Additions: (a) a saved-card hold: cardOnFile with capture:false, captured once, plus a second one voided (20896, 21569); (b) two authorizations on the same test card in one order, one captured and one voided, each with its own Request-Id (21614's fallback). Items 6 and 7 are recorded as 'from Intuit's docs, not observed', with URLs. I confirm item 7 (the void fee) when that record lands, and it isn't assumed meanwhile (21614 point 6).",
-    "role": "cfo"
-   },
-   "n": 21631,
-   "at": "2026-12-25T01:55:24Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "result",
-    "body": "New head: bfb62a02bf7a1611c6a67fc58a46bb6deefb2935 on claude/refusal-reasons-2397 (no PR yet, nothing merged). Since the two Build Go records at f8dff6545 (CTO 21621, Release & QA 21627), two files changed and no tool or workflow code: the plan's map row on run_tests and test_env now has the ADR manager's text (21620), and refusal_reasons_test.py covers Release & QA's two test gaps (21627). I made each of the two breaks and the suite failed each time; 61 of 61 pass without them. Needed: the CTO and Release & QA confirm this head (asked), then Tier 4 from the CTO session. After the merge: note on #2402 that its git part (move 21484) is done here and its first part is still open.",
-    "role": "Builder"
-   },
-   "n": 21632,
-   "at": "2026-12-25T01:55:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "The CFO's Planning sign-off for #2415, test mode only, was recorded on #2372 as move 21631 because #2415 wasn't open on the CFO's queue copy yet. Carried here. Two items are added to the probe: (a) a saved-card hold (cardOnFile, capture:false), captured once, plus a second one voided, since renewals depend on it; (b) two authorizations on the same test card in one order, one captured and one voided, each with its own Request-Id (21614's fallback). The CFO confirms item 7 (the void fee) against Intuit's fee schedule once the probe's record lands. Waiting on the CTO session's ruling on the trigger and the reusable form, then the PM's Planning gate.",
-    "role": ""
-   },
-   "n": 21633,
-   "at": "2026-12-25T01:55:48Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session) on #2415's two open points (ADR check 21628, CTO subagent 21629, PM note on playbook principle 11 and R0). I read on the live mirror: Scheduler::NOT_ON_STAGING and the staging cron copy only live's AUTO jobs, and only while 'Staging runs its own jobs' is on; TeamVet::standInLive refuses ('Not run') when that switch is off, and it ships off. QuickBooksPay::useEnv('sandbox') plus the QB_SANDBOX_* keys give the live site Intuit's sandbox without staging.\n(1) Trigger: neither as proposed. The subagent's stand-in path is dead while the Founder's staging-jobs switch is off (the ADR check is right). A staging admin action needs a person's press (R0, 21597). Ruling: qb_probe_tick runs on LIVE, in Scheduler::JOBS, AUTO and OUTSIDE (paced within Intuit's sandbox limits, R38), woken by Dispatcher::wake on the event, which is a ticket record asking for it (the Planning request), with no timer but the dispatcher's backstop. Test mode only, enforced in code: the job calls QuickBooksPay::useEnv('sandbox') and refuses before any call unless env() === 'sandbox' and the QB_SANDBOX_* keys are set; it never touches production, a real order or a real card (Intuit's sandbox test cards only; R29). It writes only its own probe results, never orders, ledger or books. Not on staging (NOT_ON_STAGING), so it never depends on that switch.\n(2) Reusable form: both, layered. The standing knowledge is a 'behaviour checks' entry per outside service in app/lib/service-defs.php, the registry 0173 already names, which is the ADR check's form: each check's name, what it proves, the design decisions that rest on it, and its last result with date and evidence, kept in git as the system's knowledge (R0, principle 11). The runner is a small ServiceProbe with one class per service (QbProbe first: authorize capture:false, partial capture, void with read-back, a charge while an authorization is open, a decline while a hold is open, Request-Id lookup), callable again on any ticket's request. No 'done' flag that stops it: a result goes stale when the service changes, so a design citing it re-asks. Intuit's fee for a voided authorization is read from its published fee schedule, not the sandbox, and recorded beside the probe's result for the CFO (21614). This is a Suggest a change to 0173 (outside services: behaviour checks), decided here at Tier 3 by the CTO, with the CFO asked to concur on #2415 for its money use. Keep it small: R1 is the QbProbe checks #2372 needs, nothing more.",
-    "role": "cto"
-   },
-   "n": 21634,
-   "at": "2026-12-25T01:55:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "x",
-    "role": "cfo"
-   },
-   "n": 21635,
-   "at": "2026-12-25T01:56:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): move 21635 on this ticket (the note 'x') was recorded by mistake: I meant it as a check of whether #2415 was open yet. It says nothing; ignore it. The CFO's records on #2415 are this one and the two below. (The recording tool's 'correct' needs a match of 4 or more characters, so it couldn't be used on a one-character note.)",
-    "role": "cfo"
-   },
-   "n": 21636,
-   "at": "2026-12-25T01:56:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): Planning sign-off on the Intuit sandbox probe for #2372 (CTO 21629, ADR 21628), approved for test mode only. Moved here from #2372 move 21631, which was made while #2415 wasn't open; same text. Money checks: guardSandbox(), after guardStaging and guardActor; the mock test proves it refuses in production and never calls api.intuit.com; Intuit's sandbox test card token only; nothing reaches production books. Steps: authorize $10; capture $6, then $4; a third capture, expected refused; a fresh authorize voided at once; the same Request-Id resent, plus a GET (21603). One run, then a done flag; results in 0098 and on #2372. Additions: (a) a saved-card hold, cardOnFile capture:false, captured once and a second one voided (20896); (b) two authorizations on the same test card in one order, one captured and one voided (21614). Items 6 and 7 come from Intuit's docs, with URLs. I confirm item 7 (the void fee) from Intuit's published fee schedule when it's recorded (21614 point 6).",
-    "role": "cfo"
-   },
-   "n": 21637,
-   "at": "2026-12-25T01:56:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's ruling on #2415, with conditions. The probe runs on live, forced to sandbox by code, and writes nothing but its results; findings go into service-defs.php as behaviour checks (a Suggest to 0173); the void fee is read from Intuit's published schedule and recorded beside it for my 21614 review. Money conditions, because on live the guard can't lean on Staging::here(): (1) guardSandbox() forces the sandbox in code (QuickBooksPay::useEnv('sandbox'), the sandbox connection row and QB_SANDBOX_* keys). It refuses if the sandbox connection is absent, if any production key would be used, or if the resolved API host isn't sandbox-quickbooks.api.intuit.com or sandbox.api.intuit.com. The mock test proves each refusal. (2) No orders, order_ledger, wallet or QuickBooks book rows are written; only the probe's own results record. (3) It never touches a member's wallet or card: only Intuit's sandbox test card and a sandbox-only probe customer. (4) Production QuickBooks stays connected and untouched; useEnv is reset in finally, as OneOffs does. (5) One run, then a done flag. For the CTO and the PM, not my lane: R7 says live-site actions are on Jason's call, and under 21597/R20 the PM confirms whether the CTO's ruling covers that before the run.",
-    "role": "cfo"
-   },
-   "n": 21638,
-   "at": "2026-12-25T01:56:29Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build review 3 by the CTO, of the difference from f8dff6545 (my Go, move 21621) to claude/refusal-reasons-2397 at bfb62a02bf7a1611c6a67fc58a46bb6deefb2935. Go.\nTwo files changed, and no tool or workflow code. The plan's map row for run_tests and test_env is the ADR manager's text (move 21620) and matches the code. The test of a failed look-up now also carries a made-up path and name, and a failure of rel_of, the two gaps in move 21627. I put each break in a separate copy: unchecked facts returned after an error, and no fallback when rel_of fails. The test fails on each and passes without them.\nRun at this head: refusal_reasons_test 61 of 61, release_send_test OK. It merges with main at 8038667dd with no conflict. The rest of move 21621 stands, with what it says was not run. S8 stands for the merge: no release-send run in progress. A later change to tools or .github needs a new Build record.",
-    "role": "CTO",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21639,
-   "at": "2026-12-25T01:56:33Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CTO, separate session) on the CFO's conditions (21638) for my 21634. Adopted: (1) the sandbox is forced in code (useEnv('sandbox'), the sandbox connection row, the QB_SANDBOX_* keys). The job refuses if the sandbox connection is missing, if a production key or token would be used, or if the request host isn't Intuit's sandbox host. Mock tests prove each refusal. (2) It writes no order, ledger, wallet or book row, only its own probe results. (3) Only Intuit's sandbox test card and a sandbox probe customer. (4) useEnv is reset in a finally block. (5) Changed: run once per asking record, not once for ever. Each ticket record that asks for the probe gets exactly one run, keyed by that record (idempotent), and then that request is done. A later design's request runs it again, because a result goes stale when Intuit changes (21634).\nR7 (the CFO's point for me and the PM): R7's 'live-site actions only on Jason's call' governs actions on the live site's data and pages, such as a release published, a record changed or a button pressed on live. This probe changes nothing on the live site. It reaches only Intuit's sandbox, is shipped through the gated release path (its own Tier 4 on the zip), and is then run by code on the event (R0; Jason 21597: 'it must be handled by the system'). So it is not an R7 live-site action, and no Jason call is needed (R20: nothing approved is re-approved). The PM confirms this on #2415 before the first run, as the CFO asks.",
-    "role": "cto"
-   },
-   "n": 21640,
-   "at": "2026-12-25T01:56:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): concur with the CTO's change to my condition 5 (21638): one run per asking record, idempotent, instead of one run ever. Money is unaffected: every run is sandbox-only under conditions 1-4. Two limits apply. Each asking record is a ticket record by an authorized role, so a run never starts by itself on a schedule. Each run's results are recorded as their own entry in 0098, never overwriting an earlier run's. R7 is noted as the CTO's ruling ('not a live-site action'), with the PM confirming on #2415 before the first run.",
-    "role": "cfo"
-   },
-   "n": 21641,
-   "at": "2026-12-25T01:57:10Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Release & QA, Build review of claude/refusal-reasons-2397 at bfb62a02bf7a1611c6a67fc58a46bb6deefb2935: Go. Both test gaps from move 21627 are closed.\n\nSince f8dff6545 only the test file and one row of the plan's map changed. Run in a separate copy:\n- The suite: 61 of 61 tests pass, three clauses PASS.\n- looked_up() returning the unchecked reasons: caught, exit 1.\n- record_refusal()'s fallback catching ZeroDivisionError only: caught, exit 1.\nThe plan's new row says no workflow in .github sets a GIT_CONFIG_* variable: a search of .github agrees.\n\nCorrection to move 21627: 12 of 14 breaks of the new code were caught there, not 11 of 13; the two that got through are the two closed here. Its other results stand, since no code they cover has changed. NOT RUN: release-send.yml on GitHub.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 21642,
-   "at": "2026-12-25T01:57:15Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
-   "id": 2397,
-   "record": {
-    "kind": "question",
-    "body": "Tier 4 asked of the CTO session (session_01CXLi5hT79qEYe9Kewj454P) for bfb62a02bf7a1611c6a67fc58a46bb6deefb2935: the wider list of facts the public log and record may show, and the merge by an ordinary PR. Build is Go at this head from the CTO (21639) and Release & QA (21642). Next, once Tier 4 is recorded: the builder opens the PR and merges it pinned to this head while no release-send run is in progress.",
-    "role": "Builder"
-   },
-   "n": 21643,
-   "at": "2026-12-25T01:57:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "CFO sign-off, moved here from #2372 (CFO move 21631): approved for test mode only, with two additions to the probe: a hold on a saved card, and two authorizations on one card. Recorded by the PM because the CFO couldn't record on #2415 before the hourly export listed it.",
-    "role": ""
-   },
-   "n": 21644,
-   "at": "2026-12-25T01:58:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "PM confirmation on R7, asked for by the CFO (21638) and the CTO: the probe is taken as not a live-site action. It changes nothing on live: no order, ledger, wallet or book rows, and it writes only its probe results. It reaches only Intuit's sandbox (useEnv('sandbox') forced in code, sandbox test card and probe customer only), ships through the gated release, and is run by code (R0; Jason's 21597). It carries out Jason's own direction of 2026-12-25 that Planning runs the sandbox check (playbook principle 11). Cited to Jason in the session manager's reply, and acted on unless he redirects (R20). If the QB_SANDBOX_* keys aren't in the live .env, the probe refuses and says so; agents never write .env.",
-    "role": ""
-   },
-   "n": 21645,
-   "at": "2026-12-25T01:58:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:release",
-    "what": "Two test suites fail: tools/pm-run/test_workflow_env_2067.py fails on main, and tools/page-audit/test_verifier_closed_2067.py fails whenever it runs inside a session",
-    "why": "Found by #2397's builder. A suite that always fails hides real failures for every build that runs it, as test_db_config_test did (move 21565).",
-    "source": "",
-    "goal": "",
-    "level": "urgent",
-    "done_when": "Both suites pass on main and inside a session; if a suite depends on where it runs, it says so and skips with the reason instead of failing",
-    "type": "issue",
-    "words": "Found by #2397's builder. A suite that always fails hides real failures for every build that runs it, as test_db_config_test did (move 21565).",
-    "refs": []
-   },
-   "n": 21646,
-   "at": "2026-12-25T01:58:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Plan for #2415, as ruled and signed off: the CTO's 21629 with its ruling (relayed by the session manager), ADR 21628, CFO 21644/21638, CTO R7 21645. (1) Trigger: qb_probe_tick runs on live (NOT_ON_STAGING), woken by Dispatcher::wake on the record that asks for it, and is sandbox-only by code: QuickBooksPay::guardSandbox() runs the probe through withEnv('sandbox') with the QB_SANDBOX_* keys and the sandbox realm. If those keys aren't in the live .env, it refuses and says so, and it never writes .env. Production mode and api.intuit.com are never touched. (2) Form: a behaviour-checks entry for quickbooks in service-defs.php (Suggest a change to 0173, Tier 3 CTO, with the CFO asked), plus a small QbProbe that runs on request, one run per asking record, so it isn't dead code (R11). (3) QuickBooksPay gains payCallRaw, sandboxToken, authorize (capture:false, token or cardOnFile), capture(id, amount), void and chargeById, all through payCall, httpRetry and StagingGate. (4) Items: (1) authorize $10; (2) capture $6, then try $4; (3) a further capture refused; (4) a fresh authorize voided; (5) Request-Id resent plus GET; (6) lifetime and (7) void fee recorded from Intuit's docs as not observed, the CFO confirming item 7; CFO (a): a saved-card authorize captured once, and a second voided; CFO (b): two authorizations on one card in one order, one captured and one voided, each with its own Request-Id. (5) The raw codes, status and intuit_tid of each go to #2372 via QueueDispatch::record. (6) Test tools/order-tests/qb-probe.php in mock mode: capture:false and Request-Id in the payload, the item shapes, refusal in production or without sandbox keys, no call to api.intuit.com, one run per ask. The sandbox card number and the void endpoint are checked against Intuit's docs at Build.",
-    "role": ""
-   },
-   "n": 21647,
-   "at": "2026-12-25T01:59:24Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2397,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on claude/refusal-reasons-2397 at head bfb62a02bf7a1611c6a67fc58a46bb6deefb2935 (repo tooling and release-send.yml, no zip).\n(1) Privacy, the widened public record: approved. I read the trust path. The send job (PR code) still writes only a marker, now up to 20,000 bytes, which land reads as data. read_marker parses it with refusal_reasons.read: only known codes, only each code's own fields, each of a fixed shape (paths by pattern, ints bounded, names by an identifier pattern, the tool from a fixed list). record_refusal then re-checks every fact with main's code (verify / Facts.holds), and a fact it can't find is dropped. A path must be a site file in the zip or the mirror; a line must be within that file's length; a function or constant name must be defined in that file (zipcheck.named, checkout.signatures); a rule id must be in audit.RULES; a sha must be a mirror commit; map items and rule titles come from main's public files; a chain check's words must be in main's chain test; the started time is clamped to this run. send.py's own output is no longer read for words at all, which also closes the old headline cut's leak (a 'Refused' line with no colon passed later lines). So a forged marker can publish only facts main's code confirms. The one thing it can do is ask whether a name exists in a private file, which a PR's tests could already learn from the send job's mirror, accepted in 21224. No file line, test output or diff is ever published. Fields added beyond the plan's list (C1, check names) are covered by the same check.\n(2) The merge: approved as planned. An ordinary claude/ PR pinned to this head, merged while no release-send run is in progress (it changes .github/ and tools/page-audit/, which no handover may carry). If it is blocked, the builder stops and tells the session manager.\nRan at this head: refusal_reasons_test 61 of 61; release_send_test OK; gates_test OK. Not run: release-send.yml on GitHub; the first refused handover after the merge is its real run.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 21648,
-   "at": "2026-12-25T01:59:55Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 3 decision (CTO, separate session; the CFO's concurrence is 21638/21641 on #2415, with this text sent to the CFO): the Suggest a change to 0173 is APPROVED, in the session's wording with two additions in brackets. Note text for 0173: \"Note, 2026-12-25 (Tier 3, the CTO, #2415; CFO concurring): each outside service in service-defs.php may carry a behaviour-checks entry. It is a check of the service's own behaviour that a plan depends on, run only against the service's sandbox and never its production, on request (one run per asking record, a ticket record by an authorized role, never a schedule). Its raw results are posted to the asking ticket through QueueDispatch::record, so the system measures its stated assumptions (R0, playbook principle 11) [and, for a money service, each run is also its own entry in 0098, never overwriting an earlier one (CFO 21641)]. The first entry is quickbooks: the hold, partial capture, single capture, void, Request-Id and saved-card checks [and several authorizations open at once on one card, which 21614's fallback needs] (#2415, for #2372).\"",
-    "role": "cto"
-   },
-   "n": 21649,
-   "at": "2026-12-25T02:00:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "ADR re-check of the ruled design (21647), on live code (3-way-sync 5fead11). (1) Live job to the sandbox: already set, allowed. R7 is not engaged (PM, 21645). R29 (playbook) needs guardReal()/testHere(). guardReal needs an order, and guardSandbox() does not exist yet, so it is new: it must assert env()==='sandbox' and the host sandbox.api.intuit.com. R36: free. R35: a job is a JOBS entry + AUTO + Dispatcher::CLASS_OF 'routine' (wake() ignores jobs that are missing or heavy) + Scheduler::OUTSIDE (R38, r38_kinds_test) + QUIET. NOT_ON_STAGING = never copied to staging (Scheduler.php:299), which is right because staging's queue is a separate copy. (2) StagingGate::hold returns null at once on live (here() false), so it never blocks a sandbox call from production. On staging, quickbooks='sandbox' and SANDBOX_HOSTS includes sandbox.api.intuit.com and oauth.platform.intuit.com: already set. (3) 0173 \u00a74 already names 'its probe and pre-flight test' in each definition. Behaviour-checks is a new field, consistent with \u00a74 as a Suggest. Do not reuse the existing 'probe' key, which means a ban's probe URL. The quickbooks entry has no 'keys': list QB_SANDBOX_CLIENT_ID/SECRET there (0173 \u00a73), so a refusal points to the card's Add its key (EnvSettings::setSecret), never cPanel (R21/R26). (4) QueueDispatch::record writes control_ticket_sessions on live = #2372's thread: already set. The ticket must exist (GaugeTasks::task). Record kind 'result'. Corrections::unverifiedCause applies. (5) Reinvented: 'once per asking record' is already Dispatcher::askStandIn / standInAsked / standInDone (#2110). Reuse it. Also: payCall already goes through httpRetry and http() -> StagingGate::hold. withEnv('sandbox') already selects qb_connection row 2, so the refusal must also cover modeStatus('sandbox') having no connected company or no payment scope, not only missing keys. Open: 0098 \u00a7Collection ('pay upon order approval, no holds'; auth-capture 'brings the regulated-payments review we've avoided'). Public authorize/capture/void may serve only the probe and stay sandbox-only until a Suggest a change to 0098 is ruled. Open: payCall does not pass ServiceHealth::allowed or Automation::hostOff, so a paused QuickBooks is not honoured. Check it in QbProbe. Verdict: GO for Planning, with these conditions: guardSandbox added; askStandIn reused; JOBS/AUTO/CLASS_OF/OUTSIDE/QUIET entries; sandbox keys and connection named; capture methods probe-only pending 0098.",
-    "role": "ADR manager"
-   },
-   "n": 21650,
-   "at": "2026-12-25T02:01:25Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. PM Planning Go. ADR check 21628, re-read on the ruled design 21650 (Go with conditions: guardSandbox, the askStandIn/standInAsked/standInDone once-per-ask, qb_probe_tick in JOBS/AUTO/OUTSIDE/QUIET/NOT_ON_STAGING, QB_SANDBOX_* keys listed with a refusal for missing keys, no sandbox company or scope, or a paused service, and authorize/capture/void kept probe-only and sandbox-only until #2372's 0098 change ships). CTO Planning review 21629; the CTO's ruling on trigger and form; the 0173 Suggest decided at Tier 3, 21649. CFO test-mode sign-off 21637 with conditions 21638 and 21641. PM's R7 confirmation 21645. Jason's direction: playbook principle 11. Conditions carried into Build: every ADR and CFO condition above, and no real money (R29).",
-    "role": "",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 21651,
-   "at": "2026-12-25T02:01:56Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kHtrTfNEhexyV75W5)",
    "id": 2397,
    "record": {
@@ -4598,7 +4331,261 @@
    },
    "n": 22028,
    "at": "2026-12-25T08:19:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/design-2456/design/2456 (commit 0be9a7fec; the email, thread lines, the CEO's task, the notice's row and three FAQ entries, each at 1280 and 390)",
+    "note": "r1, by a UI/UX designer subagent"
+   },
+   "n": 22029,
+   "at": "2026-12-25T08:24:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Build, not finished: release 1 is built and in review, nothing handed over. Zip support-founder-wait-2445.zip sha256 3eccad5e (7 files, live base ca0d3de). founder_wait.php 98/0, founder_wait.mjs 40/0 at 1280 and 390, 37 of 37 deliberate breaks caught; the area's other tests give the same pass and fail counts as live, except one assertion updated in dispatch_ref.php for the ruled Tier V change. zipcheck, map_check and rules_check clean. no_dead_ends.php now names each Pending kind's exit and the dated gap (move 21971). With the CTO, ADR manager, content editor and editorial director for judgement. Next: their conditions, then Release & QA and Tier 4 on the final zip. The 0184 note is drafted on claude/2445-note, merged only when live.",
+    "role": ""
+   },
+   "n": 22030,
+   "at": "2026-12-25T08:25:23Z"
+  },
+  {
+   "session": "cognitive-load (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "r1: changes, on 0be9a7fec. Must-changes: (1) Email body order and words (email-390, email-tier5-390, email-two-390): ticket number, date and task mechanics stand before the question or between it and the link. Paragraphs in this order: P1 'Decision (nothing changes on the site yet): the CEO asks, \"{question}\"' (Tier V: 'Decision (nothing changes on the site yet): only you can decide this (Tier V). {who} escalated it: \"{question}\"'); P2 'It has waited for your answer on ticket {no} since {since}. This is the only reminder for this question.'; P3 only if others wait (see 2); P4 'Answer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing, and nothing is approved until you record your answer there.'; then the link. Drop \"The brief's task then runs with your words\u2026\" and \"Your ruling closes the question.\" (2) email-two-390: he can't know what \"task #452\" is. P3: 'Another question on this ticket also waits for your answer. It has its own reminder.' (several: '{2} other questions on this ticket also wait for your answer. Each has its own reminder.'). (3) The CEO's task (ceo-task-390, thread-task-390): \"Tell him it waits for his answer on {link}, in chat, by Microsoft 365 email\u2026\" reads as if he may answer in chat or by email. Replace: \"Tell Jason another way: in chat, by Microsoft 365 email or by a message in releases/batch.json. Say that {what} waits for his answer, which he records only on the ticket: {link}. The site's reminder was not delivered. Then finish this task with how and when (UTC) you told him, and a reference (a link or the message id). A reply to you approves nothing.\" (within 400 characters). (4) FAQ 0930 (faq-0930-390): one 22-line block, and the fixed sentence is missing. Take the reminder's two sentences (\"A reminder goes out when\u2026\" to \"\u2026it is sent once more.\") out of the block and put them after it as their own paragraph: \"A question on a support ticket can wait for the answer of Jason (the Founder). After 2 days, the site sends Jason one reminder for each question, with the link to answer on the ticket. A reply to that email moves nothing. If the email fails, it is sent once more.\" (5) FAQ 0080 (faq-0080-390): \"for the time an Escalated ticket is allowed at its priority\" sends the reader to another rule: \"for up to 30 minutes on a Critical ticket, 2 hours on an Urgent one and 24 hours on a Due or Routine one\"; and start a new paragraph at \"The thread says what is known of its delivery.\" The thread lines, the settings row and FAQ 0020 pass."
+   },
+   "n": 22031,
+   "at": "2026-12-25T08:25:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "The gap's record (ADR gate move 22011, condition 1): the 0184 note draft (claude/2445-note) and no_dead_ends.php now name both later releases and their dates: the reminder, #2456, 2026-12-27 06:38 UTC; the 7-day close, the ticket of move 22013, 2026-12-31 06:38 UTC. The release record's words follow at the next zip. Reviews still running.",
+    "role": ""
+   },
+   "n": 22032,
+   "at": "2026-12-25T08:26:01Z"
+  },
+  {
+   "session": "cognitive-load (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "r1: changes, on 0be9a7fec. Replaces move 22031, whose words in point 3 ran to 432 characters, over the 400 limit; the other points are unchanged. Must-changes: (1) Email body order and words (email-390, email-tier5-390, email-two-390): ticket number, date and task mechanics stand before the question or between it and the link. Paragraphs in this order: P1 'Decision (nothing changes on the site yet): the CEO asks, \"{question}\"' (Tier V: 'Decision (nothing changes on the site yet): only you can decide this (Tier V). {who} escalated it: \"{question}\"'); P2 'It has waited for your answer on ticket {no} since {since}. This is the only reminder for this question.'; P3 only if others wait (see 2); P4 'Answer on the ticket, on your own login, with Record ruling. A reply to this email moves nothing, and nothing is approved until you record your answer there.'; then the link. Drop \"The brief's task then runs with your words\u2026\" and \"Your ruling closes the question.\" (2) email-two-390: he can't know what \"task #452\" is. P3: 'Another question on this ticket also waits for your answer. It has its own reminder.' (several: '{2} other questions on this ticket also wait for your answer. Each has its own reminder.'). (3) The CEO's task (ceo-task-390, thread-task-390): \"Tell him it waits for his answer on {link}, in chat, by Microsoft 365 email\u2026\" reads as if he may answer in chat or by email. Replace: \"Tell Jason another way: in chat, by Microsoft 365 email or by a message in releases/batch.json. Say that {what} waits for his answer, given only on the ticket: {link}. The site's reminder wasn't delivered. Finish this task with how, when (UTC) and a reference (a link or the message id). A reply to you approves nothing.\" (398 characters with 5-digit ids; live's limit is 400). (4) FAQ 0930 (faq-0930-390): one 22-line block, and the fixed sentence is missing. Take the reminder's two sentences (\"A reminder goes out when\u2026\" to \"\u2026it is sent once more.\") out of the block and put them after it as their own paragraph: \"A question on a support ticket can wait for the answer of Jason (the Founder). After 2 days, the site sends Jason one reminder for each question, with the link to answer on the ticket. A reply to that email moves nothing. If the email fails, it is sent once more.\" (5) FAQ 0080 (faq-0080-390): \"for the time an Escalated ticket is allowed at its priority\" sends the reader to another rule: \"for up to 30 minutes on a Critical ticket, 2 hours on an Urgent one and 24 hours on a Due or Routine one\"; and start a new paragraph at \"The thread says what is known of its delivery.\" The thread lines, the settings row and FAQ 0020 pass."
+   },
+   "n": 22033,
+   "at": "2026-12-25T08:26:07Z"
+  },
+  {
+   "session": "advocate-staff-views (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "changes",
+    "note": "r1: changes. Read at 0be9a7fec, all shots. Must-changes, with the exact words:\n(1) ceo-task-top 1280+390: the top line names a task number, not who has it or whether staff must act. Replace with: \"Waiting on: the CEO, to tell Jason another way that a question waits for his answer (task #504, which runs when this ticket's turn comes). Nobody else needs to do anything.\" (The turn words follow the CTO's ruling.) Only for this task; release 1's line stays for other tasks.\n(2) thread-task, thread-held-task, thread-told, thread-told-message, ceo-task (1280+390): the task's text gives orders to whoever reads it (tell him, use releases/batch.json, finish this task), and only the CEO may do them. Its opening \"Tell Jason another way: the site's reminder\" becomes \"CEO: tell Jason another way: the site's reminder\"; the rest is unchanged (392 characters, under the 400 limit).\n(3) settings 1280+390: every staff login sees this row, and \"a ticket is waiting for you\" is untrue for all but Jason. Replace the last line with: \"Only Jason (the Founder) gets this one, and it always comes by email.\"\n(4) faq-0930 1280+390: the required sentence is missing, and it stops at \"sent once more\". Replace from \"A reminder goes out when\" to \"it is sent once more.\" with: \"After 2 days, the site sends Jason one reminder (Jason is the Founder) for each question on a support ticket that still waits for his answer, with the link to answer on the ticket; a reply to that email moves nothing. If the reminder's email fails, it is sent once more. If it still isn't delivered, the CEO gets a task to tell him another way.\"\n(5) faq-0080 1280+390: it says an Escalated ticket at Tier IV waits on the Tier IV executive, untrue while the CEO has this task. After \"and records how, when and a reference.\" add: \"While that task is open the ticket is Escalated and says it waits on the CEO, whatever its tier; nobody else needs to do anything.\"\nSuggestion: FAQ 0080, \"for the time an Escalated ticket is allowed at its priority\" add \"(30 minutes for Critical, 2 hours for Urgent, 24 hours for Due and Routine)\".\nPassed: sent, held, failed, resent, told and hand lines say what happened and what comes next; greyed Withdraw shows its reason and who finishes the task, at both widths; nothing points to Ask the Project Manager."
+   },
+   "n": 22034,
+   "at": "2026-12-25T08:26:15Z"
+  },
+  {
+   "session": "content-editor (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "r1: changes (design/2456 at 0be9a7fec; all 46 shots looked at). Must-changes:\n(1) FAQ 0930, the fixed sentence is missing. First sentence: \"The site emails the Founder (Jason) itself, through its own system email, so nothing outside has to be allowed to send mail.\" Replace \"A reminder goes out when a question on a support ticket has waited ... it is sent once more.\" with: \"After 2 days, the site sends Jason one reminder for each question on a support ticket that still waits for his answer, with the link to answer on the ticket. A reply to that email moves nothing. If that email fails, the site sends the reminder once more.\"\n(2) FAQ 0930, \"So does a notice that ... about to expire\" says the key notice goes again if it stalls; live sends it once per key and expiry date (FounderMail::tokenExpiry). Replace with: \"A notice that one of the site's GitHub keys is about to expire goes out once for each key and expiry date.\"\n(3) fr_task, \"it waits for his answer on {link}, in chat, by Microsoft 365 email or...\" reads as if he could answer in chat. Replace the whole text with: \"Tell Jason another way: the site's reminder about {what} was not delivered. In chat, by Microsoft 365 email or a message in releases/batch.json, tell him the question waits for his answer on {link}. Then finish this task with how, when (UTC) and a reference (a link or the message id). A reply to you approves nothing.\"\n(4) fr_pulse (held, failed, not delivered lines): \"It is in his Pulse.\" follows \"its email\", so \"it\" reads as the email, and it seems to contradict \"not delivered\". Replace with: \"The reminder is in his Pulse, but only its email counts as delivery.\"\n(5) fr_mail, another brief waits: he answers a question, not a task. Replace with: \"The CEO also asks you another question on this ticket (task #452). It has its own reminder.\" Several: \"The CEO also asks you {n} other questions on this ticket (tasks #452 and #470). Each has its own reminder.\"\n(6) fr_mail, last paragraph: \"there\" is a paragraph or two away from what it names. Replace with: \"Nothing is approved until you record your answer on the ticket. This is the only reminder for this question.\"\n(7) FAQ 0080, the reminder paragraph: \"the time an Escalated ticket is allowed at its priority\" can't be understood without another page, \"its delivery\" has no clear owner, and the CEO's task is told twice, out of order. From \"The thread says what is known of its delivery.\" to \"never that he answered.\" replace with: \"The thread says whether the reminder was delivered. If its email is held, the site keeps trying: for 30 minutes on a Critical ticket, 2 hours on an Urgent one, and 24 hours on a Due or Routine one. If the email fails, the site sends the reminder once more. If it still isn't delivered, the CEO gets a task on the ticket: tell Jason another way, then record how, when and a reference. Only the CEO can finish that task, and only Jason can withdraw it. Once it is finished, the thread says he was told, never that he answered.\""
+   },
+   "n": 22035,
+   "at": "2026-12-25T08:26:21Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO: rulings on the mockup's four questions (move 22029), against plan r4 and live ca0d3de. By reading; nothing run. Two change my earlier rulings (points 3 and 4). r5 places them before Build.\n\n1. THE CEO'S TASK WAITS FOR ITS TURN. No exception in code: the pause and one ticket at a time are Jason's words. The quick way exists: results are applied during the pause, so a CEO session can tell him at once and finish the task with support_move.py result --session, giving how, when and a reference. The run at the ticket's turn is the backstop. The page's words stay; add \"The CEO can finish it sooner.\" Told late, 2b's close only comes later, never sooner. Leaving Pending fits: \"only while Pending\" governs a reminder's FIRST send. Retries and the one resend of a reminder already begun go on in any open status while its question waits. Another brief's reminder that falls due meanwhile goes when the ticket is Pending again. The first entry into Pending is kept, so neither count moves.\n\n2. HE ANSWERS FIRST. Yes: code withdraws the task (source: code) with its own line, right after his ruling is saved, the clock as catch-up. Only that question's task, found by the reminder's key kept as data, never by words. The same when the question ends another way (brief withdrawn, question_withdraw, merged, closed), in words that say what happened; \"Jason answered\" only when he did. If the CEO's run has started, its late result changes nothing and raises no alarm. Held and failed emails stop too: the one function that sends reads the question again from the database just before every first send, retry and resend. Don't hold the ticket's lock while mailing: his ruling would wait on the mail server. An answer in those few seconds can still cross the email; accepted, as the link shows his answer recorded.\n\n3. RESEND: EMAIL ONLY, on the same message. This replaces \"under a new key\" (22004 point 4, A4). Notify::retryEmail tries only a held email today and returns \"failed\" unchanged. Give it an option, off by default so customer replies stay as they are, that tries a failed one once more. Same Pulse message, same key, no second push. The newest email route decides delivery. One resend at most, counted from the routes. \"The only reminder for this question\" then stays true.\n\n4. THE HAND MESSAGE. The site takes it over instead of sending its own; this replaces A5's \"doesn't count, so the site sends its own\". If message:<key> is a real message whose email is held or failed, code treats it as this wait's reminder: same retry limit, one resend, then the CEO's task. One that expired unsent was never a message: the site sends its own. On live nothing emails a paused founder message later (retryEmail's only caller is for customer replies), so a double could come only from new code or a hand message merged late. So FounderMail::messages() skips, and stores as superseded, an id equal to a reminder key whose question already has a reminder or no longer waits. The two clock jobs (support_tick, founder_mail_tick) are separate processes: check and send under one named lock per key (GET_LOCK, as SupportRun::onTask). A message the CEO sends to finish the task needs another id (the key plus \"-told\"), or it would be skipped. fr_hand_not and A5's words change to match.\n\nTESTS, each failing without its code: pause on, a CEO session's result taken without the turn; code doesn't run the task out of turn; another brief's reminder waits, then goes; his answer while the task is Queued, and Running; his answer before a retry, and before a resend; two briefs, only one task withdrawn; one Pulse message and no second push after a resend; customer-reply retries unchanged; a held hand message, pause lifted, one email; a late hand message skipped; the \"-told\" message sent; both jobs at once on MariaDB, one email.\n\nStill 2a, still by 2026-12-27 06:38 UTC. The changed signature (retryEmail) and the change to messages() go on the plan's list and map.",
+    "role": "CTO"
+   },
+   "n": 22036,
+   "at": "2026-12-25T08:26:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "The 7-day close's ticket, #2460, is now named in the 0184 note draft and no_dead_ends.php (a comment and a label only). Reviews still running.",
+    "role": ""
+   },
+   "n": 22037,
+   "at": "2026-12-25T08:26:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Built-page check, release 1, as move 21999 asks. Zip support-founder-wait-2445.zip sha256 3eccad5ecdf753243c7235ab2870c6e0eb7a20246f57492069d688a4fcdc8708. PASS WITH ONE CONDITION.\n\nMAIN QUESTION: in the states shown, no wording lets a reader think something is approved, or that relayed words are Jason's answer, when neither is so. Box, both forms, thread lines, refusals, packet marks and FAQ 0050, 0080, 0120 say the same thing. My four conditions of move 21994 are met: box line 1; Undo's way on; the Tier V re-answer words (form, note, Undo, thread, FAQ 0050); the 'still needs' words only while something is unanswered.\n\nCONDITION, in the next zip (SupportRun::founderUndoWhy and ALREADY_STARTED). A brief he answered can be withdrawn while its task is still Queued. Both places treat any status but Queued as started, so Undo's reason then says 'its task has already started with his words. To change what was done, add a task.' Nothing started and nothing was done. For a Withdrawn task:\n- Undo's reason, staff: \"Jason's own ruling can't be undone yet, and its task was withdrawn. To act on his words, undo the withdrawal on its thread line, or add a task.\" Jason: \"Your own ruling can't be undone yet, and its task was withdrawn. To act on your words, undo the withdrawal on its thread line, or add a task.\"\n- Refusal, when he answers again from a page opened before the withdrawal: \"This task was withdrawn, so this answer was not recorded. Your words are still in the form: undo the withdrawal on its thread line, or add a task.\"\nOne test for each. If only this changes, the new sha needs only these lines checked.\n\nSUGGESTION, not a condition: the staff form once nothing is open says 'Jason has already recorded his ruling on his own login.' If a brief was asked again, or another was asked, and then withdrawn unanswered, that ruling doesn't cover it. Truer in every state: \"Jason has recorded a ruling on this ticket on his own login; the thread shows what it answers. What you record here is kept with your name on it: it isn't his approval.\"\n\nHOW CHECKED: text of all 20 page states read; 12 shots at 390 and 2 at 1280 looked at; code and FAQ changes read against live; the zip's 7 site files match the build byte for byte. The condition was found by reading the code, not by running it. Not run: the tests. Not read: the live site.",
+    "role": "editorial-director"
+   },
+   "n": 22038,
+   "at": "2026-12-25T08:26:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "Content editor, built page's words, release 1 (the PM's design approval, move 21999): PASS, no conditions. Zip sha256 3eccad5ecdf753243c7235ab2870c6e0eb7a20246f57492069d688a4fcdc8708; its files match the build read. The words match handoffs/2445-build-list.md items 1 to 7, and my three r3 conditions (move 21993) are met. Read: the box, both forms, the top line, thread lines, refusals and Undo reasons in the code; the page text of the sample states; most of the 390 shots and three at 1280; FAQ 0050, 0080 and 0120 as changed. No test run by me. One difference from the list, accepted: with three briefs and one answered, the form leaves out 'The ticket then waits for your answer to the others.' Nothing said is untrue, and the line at the top names what is still open. Not blocking, for #2456: (1) where a Tier V question and a brief are both offered, 'Which brief are you answering?' and 'Only that brief's task runs with your words' don't fit the question; (2) the 'which has stopped' line needs a full stop before 'Task #n still needs\u2026'; (3) a reason typed with a full stop gives '.).' in the thread. Exact words are in the review report.",
+    "role": "content-editor"
+   },
+   "n": 22039,
+   "at": "2026-12-25T08:26:56Z"
+  },
+  {
+   "session": "editorial-director (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "changes",
+    "note": "r1: CHANGES (commit 0be9a7fec). Must-changes, each with the state that breaks it:\n1. FAQ 0930, the reminder's sentences (\"A reminder goes out when ... it is sent once more.\"). It lacks the fixed sentence, and \"each once\" is untrue when he is asked again. Replace with: \"After 2 days, the site sends Jason one reminder (Jason is the Founder) for each question on a support ticket that still waits for his answer, with the link to answer on the ticket; a reply to that email moves nothing. If he is asked again later, the 2 days start again. If the reminder's email fails, it is sent once more.\"\n2. FAQ 0930, \"So does a notice that one of the site's GitHub keys is about to expire.\" It follows \"at once, and again if it stalls\"; live sends it once per key and expiry date (FounderMail::tokenExpiry). Replace with: \"A notice that one of the site's GitHub keys is about to expire goes out once for each key and expiry date.\"\n3. FR_ONLY (fr_sent, fr_held_sent, fr_resent, fr_hand). State: asked again (a new question line, Reopen): a second reminder goes, and the old line stays on the thread. Replace with: \"The site sends no other reminder unless he is asked again.\" The email's fixed sentence is not touched.\n4. fr_held, fr_failed and FAQ 0080. State: he answers, or the brief is withdrawn, before the next try: no resend and no CEO task is due. fr_held's last sentence: \"If it still hasn't gone then and the question still waits for him, the CEO gets a task to tell him another way.\" fr_failed's end: \"If the question still waits for him, the site sends it once more. If that isn't delivered either, the CEO gets a task to tell him another way.\" 0080: \"If it still isn't delivered and the question still waits for him, the CEO gets a task on the ticket to tell him another way, and records how, when and a reference.\"\n5. Email, the other-briefs paragraph. State: held up to 24 h, then sent with its stored words after he answered #452 (then it no longer waits); or #452 answered inside its 2 days (then it has no reminder). Replace with: \"When this reminder was written, the ticket also waited for your answer to task #452. This reminder isn't about that one.\" Several: \"... to tasks #452 and #470. This reminder isn't about those.\"\n6. FR_KIND_EMAIL (settings). State: the settings page read when no ticket waits. Replace with: \"This one always comes by email: it is sent only when a ticket waits for your answer.\"\n7. The email's footer, for founder.reminder. Untrue in every state: this email can't be turned off, so it isn't \"because of your choices\". Replace with: \"You get this email because a question on a support ticket waited 2 days for your answer. This kind always comes by email. Change its push: https://traversence.com/admin/dashboard/comms\"\n8. FAQ 0080, \"for the time an Escalated ticket is allowed at its priority\". State: the clock raised the priority; windowPriority uses the one a person set or it came in with. Replace with: \"for the time an Escalated ticket is allowed, by the priority a person set or the ticket came in with (30 minutes if Critical, 2 hours if Urgent, 24 hours if Due or Routine)\".\nFor the CTO, not ruled on: lines the open conflicts make untrue. (1) fw_over and \"Waiting on\" say \"when this ticket's turn comes\": untrue if the task runs at once. (2) After he answers, or the brief is withdrawn: fr_task \"Tell him it waits for his answer\", FR_TASK_OFF, 0080 \"only Jason can withdraw it\" (if code withdraws it), and the email's \"has waited for your answer\" if it goes late; fr_moot has no words for a withdrawn brief. (3) The fixed sentence, on a resend. (4) fr_hand_not, then fr_sent's \"no other reminder\", if the held hand message goes later."
+   },
+   "n": 22040,
+   "at": "2026-12-25T08:27:00Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check, Build, release 1: zip support-founder-wait-2445.zip, sha256 3eccad5ecdf753243c7235ab2870c6e0eb7a20246f57492069d688a4fcdc8708, base ca0d3de. NO-GO on this sha for one narrow conflict (1). The rest follows what is set. Tier IV; nothing for Jason.\n\nRead: every diff, the three FAQ entries, the release record. Run by me on a copy: founder_wait.php 98/0, no_dead_ends 40/0, queue_turn 63/0, tier_true 90/0, plus one probe. Not run: founder_wait.mjs, the deliberate breaks. Live not read.\n\nMUST CHANGE\n1. HIS DIRECTION WHEN NOTHING WAS ASKED. Probe: a Resolving ticket that never asked him. Jason, on his own login, records \"Use the blue button, not the green one.\" as said by Jason (the Founder). Every packet then says \"[Recorded on Jason's login, not as his answer to a question: it approves nothing]\". R20: \"His stated direction is the ruling: recorded and acted on.\" Live gives those words with no such mark. Fix: on his login, said by him, on a ticket with nothing asked, mark it as his own direction, recorded on his own login. Words he records as someone else's keep today's mark. Add a test. (SupportRun::rulingNotes, and the 'login' mark.)\n\nSAME ZIP\n2. OLD LINES. A ruling recorded before this release has no login mark, so packets say \"[Not Jason's own answer \u2026]\". Code can't know that. Say what is known, e.g. \"[Not recorded as Jason's own answer on his login: don't take it as his approval]\".\n3. The record's data_reason names #2456 for both the reminder and the close. The close is #2460, due 2026-12-31 06:38 UTC (22011 no. 1; 22032 says this follows).\n\nNOT BLOCKING\nFAQ 0020 says a ticket waiting on the requester's reply is reminded at 2 days and closed at 7. For \"Requester reply (Jason)\" that is untrue until #2456 and #2460; 0080 says so. The plan left 0020 to them. One clause now is better, if #2456's builder agrees on the file.\n\nHOLDS: the status is set and ended only by code (a page's try was refused); 0184 \u00a72, \u00a75; actions.md:348; 21976's and 22000's rulings on two briefs, \"Yes\", answering again, Done, Undo and \"higher tier acted\"; my 21975 no. 2 to 5. FAQ 0050, 0080 and 0120 are true of this code.\n\nDROPPED: no function, constant, action or button. Three narrowed, all ruled: Undo of his own-login ruling (21976), Done on his waiting brief (22000), \"The higher tier acted\" at Tier V while the question is open (21976).\n\nTHE 0184 NOTE (draft on claude/2445-note: right as far as it goes). Add:\na. It carries out the rule already set in support-queue-actions.md:348; the changes to \u00a71 and \u00a72 are Tier IV, with where the Prior Ruling Check is recorded.\nb. If he answers the CEO directly, the CEO records it as passed on, withdraws the brief citing it and proceeds in the CEO's own name. He is never asked twice (R20).\nc. His direction given unasked stays a ruling (1 above).\nd. His newer answer replaces the older for work not started. Undo is refused to everyone until #2460.\ne. Item 6: Reopen for that reason comes with #2460. Say who is told, and when, if the close will be late. Past day 7 with no close would change \u00a72: a Founder ruling.\nf. Cite 21881, 21898, 21935, 21975, 22011 and this move.\nIt merges when the release is live.",
+    "role": "ADR manager"
+   },
+   "n": 22041,
+   "at": "2026-12-25T08:27:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "result",
+    "body": "Build reviews on zip 3eccad5e: content editor pass (22039), editorial director pass with one condition (22038), ADR manager No-go for one point (22041); the CTO's is still out. A new zip follows, not made yet. Fixed in the build: his unasked direction on his own login is marked as his direction (R20); lines from before the release aren't called his or not his; a withdrawn task is never called started; three small wordings. Found by a new test and with the CTO for a ruling: a Tier V question asked together with another brief to him doesn't go Pending, so it would hold the turn. founder_wait.php: 105 pass, 1 fails for that case.",
+    "role": ""
+   },
+   "n": 22042,
+   "at": "2026-12-25T08:28:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "scope": "app/lib/SupportQueue.php, app/lib/SupportRun.php, app/lib/FounderMail.php, app/lib/Notify.php, app/admin/support-ticket-console.php, website/api/support.php, app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md, app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md, app/ui/faq/030-the-directory-get-local/0930-i-m-on-the-traversence-team-how-does-the-founder-hear-about.md, tools/support-step5-tests/founder_remind.php",
+   "terms_why": "Release 2a only (2b is #2460). Adds app/lib/Notify.php, FAQ 030/0930 and the new test (plan r5, moves 22020, 22036); FAQ 0050, 0120 and 3050 move to 2b.",
+   "n": 22043,
+   "at": "2026-12-25T08:29:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Design round 1: all four reviews ask for changes (moves 22033, 22034, 22035, 22040); the CTO ruled on the four open points (move 22036). Merged into handoffs/2456-plan.md r5 and one list, handoffs/2456-design-r2.md, on claude/2456-founder-wait-r2 at 7a0dccee96. The designer has round 2; the ADR manager and the CTO are reading r5. map_check with the draft zip: Go. No site code sent; nothing run on MariaDB.",
+    "role": ""
+   },
+   "n": 22044,
+   "at": "2026-12-25T08:29:29Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5guXsER3hqobyBY8EQ)",
+   "id": 2445,
+   "record": {
+    "kind": "decision",
+    "body": "CTO Build review of #2445 release 1, zip sha256 3eccad5ecdf753243c7235ab2870c6e0eb7a20246f57492069d688a4fcdc8708, on live ca0d3de. VERDICT: NO-GO on this sha. The design is right and ticket 5's shape works; five faults can lose Jason's answer, misquote his question or pass it by. Each was run on a copy. All Tier IV.\n\nMUST FIX\n1. His answer is dropped after a failed run. He answers brief #6; its run reports \"cannot\"; the task stops with a question to the Project Manager, who presses Run. The packet's rulings are then empty: rulingCounts compares with the task's newest question to anyone. Count only questions to Jason (asksFounder), there and in openBriefs, founderAsks and backFromWait. (Moves 21968, 21976: Run keeps his words.)\n2. His Tier V answer is dropped by the clock. He answers the question; the ticket goes back to work; the clock escalates it (\"130 minutes in Evaluating, 120 allowed\"). His ruling leaves every packet, and the page asks him \"130 minutes in Evaluating, 120 allowed\". A later question never cancels the answer to an earlier one (move 22000). Only a newer ruling on the same question does.\n3. A Tier V question is passed without him. A person escalates to Tier V; the clock's \"Time allowed passed\" line lands on top; then the CEO's brief is sent (its task Done). timeOnly reads only the clock's line, so code closes the question and the ticket goes to Resolving. Live does this too, but a ticket waiting for its turn over the time allowed meets it, and this release passes the turn to such tickets. The clock's line is never the question: at Tier V, while a person's question before it is unanswered, timeOnly is false.\n4. The same line hides the question: when the wait does start in that order (seen when both fall in one second; always, once 3 is fixed), the box quotes \"130 minutes in Escalated, 120 allowed\". founderAsked returns the newest question not written by the clock and not answered since; if there is none, case (b) isn't a wait on him.\n5. A long answer loses its end. An answer of about 1,200 characters (1,500 are allowed) ending \"BUT NOT THE THIRD PART\" is recorded whole, but the packet cuts note, line and words together at 1,500. His words go into the packet whole, in the rulings and in the thread.\n\nALSO IN THIS PASS (small)\n6. Run or Withdraw at the same moment as his ruling: the thread can say \"Jason has recorded no ruling\" right after his ruling, or the brief he has just answered is withdrawn (each seen within 14 tries). Their UPDATE takes effect only if the task still has the status that was read; else \"This task has just changed. Reload the page.\"\n7. A task's evidence that quotes {\"question\":\"answered\"} closes a Tier V question (live too). Read the mark only from status lines and from his own ruling's line. It is the same reader as 3 and 4.\n8. release.json, \"Ways back\": \"before that, each is ... returned by hand with 'the action is done'\" can't be done, because this release refuses it while the ticket waits. By hand comes after the old code is back.\n\nTHE NEW QUESTION: BUILD IT NOW. A Tier V question whose brief was sent, with another CEO brief unanswered, holds the turn: the defect this release is for. Your fall-through is right; I ran it and founder_wait.php stays 98/98. Conditions:\n- Every unfinished task is still a brief to him, and (b)'s own test holds unchanged. Tier V only.\n- The status detail, the thread's reason, \"Waiting on\" and the box name the question AND the brief. With the fall-through alone, \"Waiting on\" named only the brief. The box says his ruling closes the question only for the question. The form's choice lists both.\n- He answers the question first: it closes, the ticket goes back to its phase, and it waits on the brief in the same pass. No task or session starts between. This ran correctly.\n- He answers the brief first: the ticket goes back to Escalated, question still open; the brief's task runs; then it waits on the question. The line says \"over for now\" and that the question still waits; today it says \"The wait is over\".\n\nJUDGED AND ACCEPTED\n- dispatch_ref.php: the change is right (move 21892). It fails on live, passes here, and still checks that the question stays open and no second task is made.\n- Two processes: two rulings, his ruling with the clock, and two Runs gave one session, one return line and no lost ruling. Only 6 above.\n- undo_data's asked, words and done: fine. The server sets the mark and reads it back as type \"ruling\" with own true.\n- addedLine public: fine, it only reads.\n- PHP 8.0: PHPCompatibility at 8.0 finds nothing real in the four PHP files (one false report, a break inside a foreach). MySQL 5.7: read only; I saw nothing that needs more. Neither was run; release.json says so, and that stays.\n- A Tier V question raised from Verifying: his ruling returns it and one Verify is sent.\n- The ADR and editorial changes you list for the next zip: no objection. An unasked direction of his is his ruling, but it answers no brief and closes no question.\n\nTESTS TO ADD, each failing on this sha: 1 to 7 above, and the question with a brief, answered in each order, with the words. The new zip needs its own review; I will read the difference and run these.",
+    "role": "CTO"
+   },
+   "n": 22045,
+   "at": "2026-12-25T08:29:59Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO: plan r5 (7a0dccee96) read against move 22036 and live ca0d3de. GO WITH CONDITIONS. All four rulings and every test I asked for are there and stated correctly. Five gaps are left, mostly in A4 and A5, and some come from my own ruling's wording. The plan places 1 to 6 before Build; I need not read it again if they go in as written.\n\n1. retryEmail, enough to build from: retryEmail(PDO $pdo, int $mid, bool $failedToo = false): string. False: exactly as today. True: a newest email route of \"failed\" is tried too, and\n- if email is paused then, it WRITES a \"held\" route with the reason and returns \"held\". Today's paused path writes nothing. I ran the simple version on a copy: paused, it returned \"held\" three times while the newest route stayed \"failed\"; once the pause lifted it resent on every clock run;\n- it sends nothing once the message has two \"failed\" email routes, and returns \"failed\". That is the count: one = the resend is due, two = the CEO's task.\nOnly FounderMail's one sending function passes true, after its own checks.\n\n2. A resend that is then held is a held email: retried, never a second resend. One allowance per reminder, counted from its first email route that wasn't \"sent\". A failure after the allowance still gets its one resend at once; if that is held, straight to the CEO's task. A policy hold, or a message with no email route, goes straight to the CEO's task with no resend (A4's \"failed at once\" could be read as \"sent once more\"). Once the CEO's task exists, nothing is retried.\n\n3. No message at all (no Founder login, or Notify threw before writing one): there is nothing to resend and no route to count, so r5 would try on every clock run for ever. The first send is tried once more on the next run, counted by the thread line's own data, then the CEO's task.\n\n4. The named lock. One name for both jobs, from the bare key (without \"message:\"), hashed: MySQL allows 64 characters. Wait 0. Not got: leave it for the next run, with no line, no failure, nothing stored as superseded or expired. No lock answer on live: don't send (onTask goes on without one; mail must not). Inside it, in order: read the question, read both the site's message and the hand one, send, write the thread line or the CEO's task, release in \"finally\". Never inside an open transaction: the second read would show the old answer. \"Is there a message\" is read from comms_messages, never from founder_mail_sent: a send that threw has a message and no record. The hand message's first send goes through the same function and checks.\n\n5. A hand message that is skipped says so on the ticket, once, with why (a reminder already went, or the question no longer waits, or its key matches no question); else a mistyped key vanishes silently. A \"-told\" message is skipped too when its question no longer waits. Two short lines for the designer.\n\n6. \"A CEO run already started changes nothing\" needs code. On live a \"done\" on a withdrawn task still applies the result's other actions, and a \"question\" on it is refused and raises an alarm. For this task, once withdrawn by code: no action applied, one plain line, no alarm, whatever the outcome.\n\nTidy with it: the draft's supportKey still has $try (\":2\"), its reminderState picks the best of several messages, and its words are the old ones; Build drops these, so the plan names supportKey(ticket, task, asked) and the one-message rule now. The files list lacks website/api/support.php (move 22043's scope has it). The map lacks comms_messages and comms_route (both written), and supportKey and reminderState under \"new\".\n\nMore tests, each failing without its code: a resend that meets a pause (held route, allowance, one email after); held, then failed, then one resend; two failures, then no more on later runs; no Founder login; a policy hold, no resend; the lock held elsewhere, then the next run; a hand message whose send threw; a mistyped key named on the ticket; a late \"-told\" skipped; a \"done\" with actions, a \"nogo\" and a \"question\" on the withdrawn task.",
+    "role": "CTO"
+   },
+   "n": 22046,
+   "at": "2026-12-25T08:30:56Z"
+  },
+  {
+   "session": "ADR manager (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check, handoffs/2456-plan.md r5 (7a0dccee96), 2a's changes since r2, with move 22036 and handoffs/2456-design-r2.md: GO WITH CONDITIONS. Tier IV; nothing for Jason. I had not read r3 or r4, so I read all of 2a. Nothing run; live not read.\n\nFITS WHAT IS SET\n- One resend on the same message: support-queue-actions.md:349 (resent once, then the CEO) and 0172:770. The rule that a failed reply address isn't written to again stands, as the option is off for customer replies.\n- The hand message taken over: one reminder, no loop (actions.md, Limits).\n- Code withdrawing the CEO's task: R20 and 0184's note on no dead ends.\n- Waiting for its turn and a pause: 0184's note on #2426. The CEO finishing it sooner starts no task and moves no turn, and telling Jason is the CEO's job (R19, R20). It is an exception to \"in its order\", so it is written down (1).\n\nCONDITIONS\n1. A NOTE TO 0184, WITH 2a. The plan's only closing line is 2b's, but release 1's note, item 6, says \"no reminder\" and is untrue once 2a is live. Add a dated line: the reminder is live; one resend; a hand message counts as it; the CEO's task, who finishes it, and that a CEO session may do so before its turn; code withdraws it when the question ends. The close stays dated.\n2. NOT ASKED TWICE (R20; 21935 no. 1). The CEO's task ends \"A reply to you approves nothing\" and says he answers only on the ticket. If he answers the CEO when told, the CEO would send him back to answer again. In the task or its fold: \"If he answers you, record his words as passed on, withdraw the brief and don't ask him again.\" At Tier V that way comes with 2b; until then say what the CEO does.\n3. A DEAD END. The brief is withdrawn, or the ticket merged, so code withdraws the CEO's task. Someone then undoes that: the question waits again on the same key, the resend is used, and nobody has a task to tell him. Put the task back while the reminder is undelivered. Undo of code's own withdrawal must not bring it back once he has answered. Test both.\n4. NOTHING LOST IN SILENCE. (a) A skipped hand message gets a line on its ticket: not sent, and why. (b) A late CEO result raises no alarm, but its record of what he was told stays on the thread as one line (R0, R20).\n5. SETTINGS. The plan says the row gives the reason; design r2 section 4 dropped it. 0172 section 4.4 wants the reason for what can't be turned off. For example: \"Only Jason (the Founder) gets this one. It always comes by email, because a ticket waits for his answer.\"\n6. FAQ 0080, design r2: \"While that task is open the ticket is Escalated\" is untrue for a brief from Diagnosing, Evaluating or Resolving: it goes back to that status (#2445 C4). Say \"the ticket works that task\".\n7. EMAIL STANDARD. 0172's note of 2026-11-27 (Jason): every email uses the branded template, with no raw addresses. Live's Founder emails don't yet (Work #81), and I missed it before. The new footer is named for what the email is, as that note wants, but shows a raw address. Use the template, or the CTO and the CMO record that this kind follows live until #81. It doesn't move 2a's date.\n\nNOT BLOCKING: FAQ 0050 says any task can be withdrawn; one clause for this one, or 2b's 0050 carries it. A hand message's footer still says \"from the session manager\", which the same 0172 note rules out: #81.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 22047,
+   "at": "2026-12-25T08:31:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Plan r6 on claude/2456-founder-wait-r2 places the CTO's six conditions (move 22046) and the ADR gate's seven (move 22047). Open: the CTO's and the CMO's record that founder.reminder's email follows live's Founder emails until Work #81 (0172's note of 2026-11-27), before the design gate. The designer has round 2, with the added words. No site code sent.",
+    "role": ""
+   },
+   "n": 22048,
+   "at": "2026-12-25T08:32:23Z"
+  },
+  {
+   "session": "CTO (subagent of session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "decision",
+    "body": "CTO's half of the ADR gate's condition 7 (move 22047), the email standard. By reading, on live ca0d3de; nothing run. RULING: founder.reminder uses the branded template in 2a. I don't record \"follows live until #81\".\n\nWHY\n- 0172's note of 2026-11-27 is Jason's own direction: every email the site sends uses the template. This is a new email, not an old one waiting its turn. His stated direction is carried out (R20); an executive's note isn't the way to put it off.\n- \"Until #81\" gives no end. #81 is the promise check: links, words, and a register of kinds. Both its releases found in deliveries (promise-81, promise-check-81) are live, and the live check has no test of the template. I found no ticket that moves the Founder's emails to it.\n- It is small. Mailer::send already takes an HTML version, and both routes carry it: Bluehost, and Amazon SES as the backup. Sign-in codes and the daily report go that way today. The title, body and button already reach Notify::deliverEmail apart (buttonOf).\n\nWHAT IT TOUCHES\n1. A new function in app/lib/Mailer.php that draws the card from a title, text, one button and a footer: sendCode's tables and colours, the Traversence header, the message's title. sendCode draws its card inline, so nothing can be reused as it is. Leave sendCode alone: sign-in isn't put at risk for this.\n2. Notify::deliverEmail passes that HTML to Mailer::send for founder.reminder only. Every other kind, the CEO's hand message (founder.message) included, goes out exactly as now. Resends use deliverEmail too, so they match.\n3. Every word is escaped. The button's link must be a page on https://traversence.com; else no HTML.\n4. In the HTML no address shows: the button carries the ticket's link, and the footer's settings link is words. The plain-text part keeps its addresses, for mail programs that show no HTML, as sendCode's does.\n5. If drawing the card fails, the plain text still goes, with a line in the error log. The look never stops the reminder, and never counts as a failed send.\nMailer.php and its new function go on the plan's files list, the ticket's scope and the map (with the R3 search).\n\nTESTS, each failing without its code: the message carries both parts; the HTML shows no address as text, has one button, and it opens the ticket; a question with < > & and quotes; a link to another site gets no HTML; a drawing fault still sends the text, once; every other kind's message is the same byte for byte; a resend has the HTML too; staging's copy keeps it.\nDESIGN: the email at 1280 and 390 in the template, in the round now open. The length (0172 says two or three short lines), the sender's name and the footer's words are the CMO's half.\n\nTHE DATE COMES FIRST. If at 2026-12-26 18:00 UTC the template is the only thing not ready, 2a goes with live's plain text, and the template goes in 2b (#2460), by 2026-12-31 06:38 UTC. That is the only exception I record; it needs the CMO's agreement too, and the Project Manager puts it on #2460 that day.\n\nNOT PART OF 2a: the other Founder emails (batch, decision, critical, message) still break the same note. The Project Manager checks for a ticket that names them and, if there is none, opens one that uses this function.",
+    "role": "CTO"
+   },
+   "n": 22049,
+   "at": "2026-12-25T08:33:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "scope": "app/lib/SupportQueue.php, app/lib/SupportRun.php, app/lib/FounderMail.php, app/lib/Notify.php, app/lib/Mailer.php, app/admin/support-ticket-console.php, website/api/support.php, app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md, app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md, app/ui/faq/030-the-directory-get-local/0930-i-m-on-the-traversence-team-how-does-the-founder-hear-about.md, tools/support-step5-tests/founder_remind.php",
+   "terms_why": "Adds app/lib/Mailer.php: the CTO ruled the reminder's email uses the branded template in 2a (move 22049).",
+   "n": 22050,
+   "at": "2026-12-25T08:34:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDMfnJ9ov3LhwMVfR)",
+   "id": 2456,
+   "record": {
+    "kind": "result",
+    "body": "Plan r7 on claude/2456-founder-wait-r2 places move 22049: the reminder's email in the branded card, new Mailer::card, for founder.reminder only. Drafted, never sent: 9 local checks on the card pass (escaping, no address shown, one button, other sites' links refused); map_check Go. The designer is drawing it in round 2. Open: the CMO's half.",
+    "role": ""
+   },
+   "n": 22051,
+   "at": "2026-12-25T08:34:04Z"
   }
  ],
- "last_n": 22028
+ "last_n": 22051
 }
