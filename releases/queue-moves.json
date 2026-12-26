@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2539,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on claude/zipcheck-function-claims-2539 at head b18443b6a045ba8da1c80d9c2df96f64833989e2, which is 95d06763's code plus its build record only. Repo tooling, no zip. With the mirror, zipcheck's in-flight test counts another session's claim only where it clashes with what this zip changes. touched() diffs each file against its live copy and names the innermost function of every changed line (a comment just above a function goes with it). Any other change, and every change in a non-PHP/JS file or a new file, is TOP. claim_clash refuses a whole-file claim, any TOP change, or an overlap of function names, so it can only be stricter than function-level claims (0161 \u00a72, \u00a78; ADR Go). Pending delivery records still clash on whole files, and a second zip touching other functions is still stopped by the stale-copy check once the first is live, until rebuilt (0179 rule 1). Two zips never both go live on stale lines. release_send.holders() uses the same test, so the record names the clash part. Without a mirror the old whole-file rule applies, which fails strict. Ran at this head: zipcheck-function-claims-test OK, refusal_reasons_test pass, release_send_test OK. It changes no .github, so it merges the ordinary way.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 22671,
-   "at": "2026-12-25T19:08:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4800,7 +4787,18 @@
    },
    "n": 23070,
    "at": "2026-12-26T06:11:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2538,
+   "record": {
+    "kind": "result",
+    "body": "Merged main into PR #2992 (the PM's ask after Release & QA's note, move 23070): founder_wait.php on the branch now equals main's. The zip is unchanged (45a9139f). Every gate is Go on 45a9139f (planning 23062, Tier 4 23063, build 23070, design PM). Next: 5b (#2537) goes live first, then I rebuild on its Sync and re-gate.",
+    "role": "builder"
+   },
+   "n": 23071,
+   "at": "2026-12-26T06:11:51Z"
   }
  ],
- "last_n": 23070
+ "last_n": 23071
 }
