@@ -7,7 +7,8 @@
 // with Undo (a plan, a pack, a GO Code whose logo is never deleted, a domain), refused after the day and beside a plan of its kind;
 // re-adding a removed line; the price at add and its old → new line; the domain re-check (taken: out of the total, Find
 // another; asked once per 10 minutes); the holder's wallet (default, expired never first, a new card); a business's cart
-// apart from the person's; nothing charged (no subscription, charge or order written).
+// apart from the person's; nothing charged (no subscription, charge or order written). R3a-2b: Billing's "Billed to" (CartLines::billTo)
+// and the stepped checkout page's checks.
 declare(strict_types=1);
 $root = rtrim((string) ($argv[1] ?? ''), '/'); if (str_ends_with($root, '/app')) $root = substr($root, 0, -4);
 if (!is_file($root . '/app/lib/CartLines.php')) { fwrite(STDERR, "usage: php test_cart_lines.php <root>\n"); exit(2); }
@@ -249,6 +250,34 @@ if (is_file($root . '/app/ui/cart-page.php')) {
 // ---- nothing charged ------------------------------------------------------------------------------------------------------
 $ok((int) $c->query('SELECT COUNT(*) FROM subscriptions')->fetchColumn() === 0 && (int) $c->query('SELECT COUNT(*) FROM subscription_charges')->fetchColumn() === 0
     && (int) $c->query('SELECT COUNT(*) FROM orders')->fetchColumn() === 0, 'nothing charged: no subscription, charge or order written');
+
+// ---- R3a-2b: the stepped checkout (app/ui/cart-page.php) and Billing's "Billed to" (CartLines::billTo) ---------------------------
+$ok(method_exists('CartLines', 'billTo'), 'Billing\'s "Billed to" is read by CartLines::billTo (R3a-2b)');
+if (method_exists('CartLines', 'billTo')) {
+    $me = ['type' => 'user', 'id' => 1];
+    $ok(CartLines::billTo($pdo, 1, $me) === [], 'Billed to: an orders table without the billing columns fills nothing in (no error)');
+    $c->exec("ALTER TABLE orders ADD COLUMN user_id INT NULL, ADD COLUMN bill_name VARCHAR(120) DEFAULT '', ADD COLUMN bill_street VARCHAR(160) DEFAULT '', ADD COLUMN bill_city VARCHAR(80) DEFAULT '', ADD COLUMN bill_state VARCHAR(40) DEFAULT '', ADD COLUMN bill_zip VARCHAR(12) DEFAULT ''");
+    $ok(CartLines::billTo($pdo, 1, $me) === [], 'Billed to: nobody has an order yet, so the fields are asked');
+    $c->exec("INSERT INTO orders (status, user_id, bill_name, bill_street, bill_city, bill_state, bill_zip) VALUES ('paid', 1, 'Ann Lee', '1 Old Rd', 'Pinetop', 'AZ', '85935'), ('paid', 1, 'Ann Lee', '120 W Deuce of Clubs', 'Show Low', 'AZ', '85901'), ('pending', 1, 'Ann Lee', '', '', '', ''), ('paid', 2, 'Cy Owner', '9 Elm', 'Heber', 'AZ', '85928')");
+    $b = CartLines::billTo($pdo, 1, $me);
+    $ok(($b['street'] ?? '') === '120 W Deuce of Clubs' && $b['city'] === 'Show Low' && $b['state'] === 'AZ' && $b['zip'] === '85901' && $b['name'] === 'Ann Lee', 'Billed to: the newest order that has an address (an order without one is passed over)');
+    $ok(CartLines::billTo($pdo, 2, ['type' => 'user', 'id' => 2])['city'] === 'Heber', 'Billed to: each person their own');
+    $ok(CartLines::billTo($pdo, 2, ['type' => 'listing', 'id' => 1]) === [], 'Billed to: a business\'s cart fills nothing in (its address is R3c\'s)');
+    $ok(CartLines::billTo($pdo, 0, $me) === [], 'Billed to: a guest has none');
+    $c->exec('DELETE FROM orders');   // nothing else here writes an order
+}
+$page = is_file($root . '/app/ui/cart-page.php') ? (string) file_get_contents($root . '/app/ui/cart-page.php') : '';
+$ok(str_contains($page, 'tvc-s-billing'), 'the cart page carries its stepped checkout (R3a-2b)');
+if (str_contains($page, 'tvc-s-billing')) {
+    preg_match_all('/\bid="(tvc-[a-z0-9-]+)"/', $page, $m);
+    $dup = array_keys(array_filter(array_count_values($m[1]), fn ($n) => $n > 1));
+    $ok(!$dup, 'the checkout page: every id once (an icon named like a section hid it): ' . implode(', ', $dup));
+    $ok(!preg_match('/id="tvc-codem"[^>]*data-tv-status/', $page), 'the promo line is the page\'s own, not a data-tv-status line (tv-ask.js replaced it at load and paint() threw)');
+    foreach (['customer', 'billing', 'shipping', 'review', 'done'] as $st) $ok(str_contains($page, 'id="tvc-s-' . $st . '"'), 'the checkout has its ' . $st . ' step');
+    $ok(!str_contains($page, "look=classic' + (biz ? '' : codes"), 'Check out opens the stepped checkout, not today\'s page');
+    $ok(str_contains($page, "aria-disabled=\"true\" title=\"' + esc(LATER)") && str_contains($page, 'pay on today\u2019s checkout'), 'a member\'s Place order is greyed with its reason (R3b), with today\'s checkout as the way forward');
+    $ok(!preg_match('/<form\b/i', $page) && str_contains($page, 'Go.tokenize('), 'the card fields are no form: the card goes to Intuit as a one-time token');
+}
 
 $adm->exec('DROP DATABASE IF EXISTS cartlines_test');
 echo "\n$pass passed, $fail failed\n";
