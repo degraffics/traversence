@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2540,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check #2540 (plan r1): already set and correctly cited: handover_refusals() as the one pre-door path (#2522, handoffs/2522-build.md), send.py as the door with --door-only for the land job only (#2383), refusal_reasons.CODES (#2397), the hook failing open within its time (ADR condition 2, move 22527); machinery fix under 0184 \u00a78/R0. Nothing re-invented: --check-only reuses send.py main() and refuse(), so no second copy of the checks. Conditions: (1) the stop is at take_claims, not before mirror_in_place: pipeline_check (send.py, CODED refusal) sits between them and must run in --check-only; only mirror_in_place's write is skipped (list what it would put back, read-only). The AST parity test must treat pipeline_check as on-path. (2) --check-only with --door-only is refused; --check-only writes nothing to deliveries/, releases/inbox/, claims or the real TV_REFUSALS file (temp file only, read back for the code). (3) fence_check (--team-ticket), zipcheck and delivery-log refusals are listed as after-the-stop with the reason, as planned. (4) align.py keeps door=False. Verdict: go with these conditions.",
-    "role": "adr-manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22715,
-   "at": "2026-12-25T19:57:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2541,
    "record": {
     "kind": "decision",
@@ -4798,7 +4785,18 @@
    },
    "n": 23114,
    "at": "2026-12-26T07:15:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2590,
+   "record": {
+    "kind": "result",
+    "body": "Live check by the PM (live-read support, run 51914282112, my own dispatch, deleted): the list (?sq_st=all) and ticket 183 answer HTTP 200 at 1280 and 390 with no sideways scroll (1280 in 1280, 390 in 390), body text 16px, no refused writes. That covers #2590's fix and #2538's chip and Last-24-hours line.",
+    "role": "Project Manager"
+   },
+   "n": 23115,
+   "at": "2026-12-26T07:23:06Z"
   }
  ],
- "last_n": 23114
+ "last_n": 23115
 }
