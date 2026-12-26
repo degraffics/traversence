@@ -5,19 +5,6 @@
    "id": 2403,
    "record": {
     "kind": "decision",
-    "body": "Gate adr: Go. Already set: #2377 (handoffs/2377-site-test-setup.md: one setup, MariaDB 10.11) and #2383 (tools/test-db.json: 127.0.0.1:3306, tv/tv, lv_main), both cited and kept. No decision pins a registry or forbids outside downloads; sources are free (R36 ok). Open: none. Conditions: the apt-version fallback warns visibly and is reported as not-10.11; bintar sha256 must be checked.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22631,
-   "at": "2026-12-25T18:50:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
-   "id": 2403,
-   "record": {
-    "kind": "decision",
     "body": "Gate build: Go. PR #2958 head 6f1c680 (ee775e5 + handoff only). bash -n ok; site_setup_test 15/0 failed; test_db_config_test 7 OK; workflow_setup 21 workflows ok; test-db-start-test static PASS 0 failed. CI guard+smoke success on ee775e5 and 6f1c680; smoke job 160182422873: source: mariadb.org, named/blocked/works/tests PASS, PASS: 0 check(s) failed. Review: every fail() names its source, final error lists all; rerun stops prior container/bintar/apt server first; pm-run/pm-task $TV_DB_ROOT works for docker exec -i and client (word-split, runner paths have no spaces); vars match tools/test-db.json; set -u safe (failed[@] only expanded when non-empty); docker fallback keeps TV_DB_CONTAINER. Should-fix: (1) action.yml header and run-line comment omit the mariadb.org bintar source; (2) final 'apt any' guard uses command -v mariadbd, which misses /usr/sbin/mariadbd when /usr/sbin isn't on PATH \u2014 use the same check as from_apt; (3) a failed sha256 leaves the tarball in $AR (harmless, redownloaded).",
     "role": "Release & QA",
     "gate": "build",
@@ -4773,7 +4760,17 @@
    },
    "n": 23030,
    "at": "2026-12-26T05:10:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2537,
+   "design": {
+    "kind": "approve",
+    "note": "PM approves 5b's build shots (handoffs/2537-design, 1280 and 390, ce221319) with conditions: 1) The waiting line reads 'Waiting for you: his answer to the CEO's brief'. It's addressed to the person who answers, so say 'your answer' (and never guess a pronoun anywhere on the page). 2) The question's title ('Approve the draft as the Done-when asks?') is in a serif font; use the brand font, as the other headings do. 3) 'Decision: nothing changes on the site yet' shows twice (under the title and again above 'What you're asked'); keep one. 4) At 390, 'What you're asked' has a wide gap between its two lines; tighten it."
+   },
+   "n": 23031,
+   "at": "2026-12-26T05:10:53Z"
   }
  ],
- "last_n": 23030
+ "last_n": 23031
 }
