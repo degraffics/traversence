@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-   "id": 2528,
-   "design": {
-    "kind": "approve",
-    "note": "approved on #2487, 22429"
-   },
-   "n": 22526,
-   "at": "2026-12-25T15:09:14Z"
-  },
-  {
    "session": "ADR manager (subagent of session_01CXLi5iw2xqDQ7UNECzJGqw)",
    "id": 2522,
    "record": {
@@ -4737,7 +4727,18 @@
    },
    "n": 22925,
    "at": "2026-12-26T02:59:22Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2543,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: another release that isn't live yet has the same file.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\n- app/lib/SupportQueue.php, held by support-create-staff-2530 (session_01CXLi5i4QwU7QjcjTX22c7g), since 2026-12-26 01:12 UTC\n- app/lib/SupportRun.php, held by support-create-staff-2530 (session_01CXLi5i4QwU7QjcjTX22c7g), since 2026-12-26 01:12 UTC\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file. Once it is released, the builder merges main into PR #2973's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/support-visibility-1b-2543.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #2973. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the file is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2973's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/support-visibility-1b-2543.zip --mirror \"<mirror folder>\" --session session_01CXLi5kGhuzTQ8wb6JEXG6b\n\nRelease: support-visibility-1b-2543.zip, PR #2973\nReason code: in-flight/claim (exit 1)\nrelease-send d767d30e1c4e cfa5f806fc",
+    "role": "release-send"
+   },
+   "n": 22926,
+   "at": "2026-12-26T03:01:50Z"
   }
  ],
- "last_n": 22925
+ "last_n": 22926
 }
