@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Build 1a done locally on live mirror 04e0394: zip support-visibility-2525.zip sha256 29fd588e\u20263222 (9 files). test_support_visibility.php 47/0, each of fixes (a)-(d) with an inside and an outside login; 4 planted faults each fail it; the area's other tests at baseline (5 updated to read as the PM). Zip check: clean except in-flight zips of releases 2-7 on the same files (ordering, for the PM). Release & QA's build gate and the privacy guard's review running; then the CTO's Tier 4.",
-    "role": "builder"
-   },
-   "n": 22507,
-   "at": "2026-12-25T15:04:08Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2525,
    "record": {
@@ -4718,7 +4707,18 @@
    },
    "n": 22906,
    "at": "2026-12-26T01:26:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jLKg68U5DqiaqjRXU)",
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
+   "record": {
+    "kind": "result",
+    "body": "Start (builder, move 22886's ticket): branch claude/handover-records from origin/main ca4c2c4.",
+    "role": "builder"
+   },
+   "n": 22907,
+   "at": "2026-12-26T01:29:17Z"
   }
  ],
- "last_n": 22906
+ "last_n": 22907
 }
