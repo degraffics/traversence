@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:security",
-    "what": "Run maskCards on SupportAct::kept()'s messages before they're stored or shown, once #2543 1b (maskStored, made_subject) is live.",
-    "why": "CTO's note on release 4 (move 22951), left in handoffs/2528-build.md: kept messages can carry card numbers unmasked.",
-    "source": "",
-    "goal": "Live harm: a member's card number",
-    "goal_words": "Live harm: a member's card number",
-    "done_when": "support_act_kept_masked-test passes",
-    "type": "issue",
-    "words": "Mask card numbers in SupportAct::kept() messages",
-    "refs": []
-   },
-   "n": 22998,
-   "at": "2026-12-26T04:10:26Z"
-  },
-  {
    "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
    "id": 2527,
    "record": {
@@ -4767,7 +4750,21 @@
    },
    "n": 23397,
    "at": "2026-12-26T17:59:11Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3b-1 placing and result states (PR #3023 at cf629e9c, zip c6ad4e28\u2026, base live 03e8bdb). I confirmed the sha and diffed the 3 code files against 03e8bdb. php -l is clean. Access on the hold_* actions: a sign-in is required, and all are refused unless CartHold::on() (still off). hold_quote and hold_place take the holder through $holder() (CartLines::holder, Billing::canManage for a listing). hold_view, keep, remove_failed and cancel pass the hold id to CartHold, whose mine() refuses unless the login canManage that hold's own holder_type/id, so another holder's order can't be read or touched. A wallet card goes through Wallet::resolve (theirs and usable). The prices sent are re-quoted and a change refuses (nothing held). The tax is worked out on the server. A second press finds the open hold (never a second order). 'Remove it and pay' is R1's removeFailed: it removes only failed items, never charged, cancels their order lines with a buyer event, then steps, so the capture is the remainder (22320: captured once, never voided after). R1's money path runs through guardReal (R29). Re-run here on 03e8bdb + zip: test_cart_checkout 52/0, test_cart_hold 92/0, test_cart_lines 85/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "c6ad4e28cc6052548edc66b6426cc24daaa01f31b51af4187a14449fd97676f7"
+   },
+   "n": 23398,
+   "at": "2026-12-26T17:59:15Z"
   }
  ],
- "last_n": 23397
+ "last_n": 23398
 }
