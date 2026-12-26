@@ -6099,6 +6099,22 @@
    "run": "51973159937",
    "evidence": "Actions run 51973159937 started (call st-1100-261226161004)",
    "session": "st-1100-261226161004"
+  },
+  {
+   "n": 457,
+   "task": 1100,
+   "ticket": 7,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and full thread. No Tier V question is open. Open item: task #1080 (A1, inbound filing core) stopped after two build-job batches ended with no release (machinery ticket TRV-20261226-00074); earlier #999 and #1034 failed the same way (machinery 51, 62). A1 is already the small slice, so run size is no longer the likely cause: the build job itself is returning blank answers. Rulings of 425/824/843/932/998/1033/1076 stand; no new outside service.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO (Tier IV, nothing to Jason): scope is unchanged (gap 1 as A1 filing core then A2 cPanel reader, gap 2 as release B; conditions: test accounts only, nothing private to external models, unmatched mail held for staff, idempotent on Message-ID). Answer to stopped task 1080: do not split further and do not re-run blindly. Three builds in a row (999, 1034, 1080), the last one already small, ended with no release, so the fault is the build job, owned by the session manager under machinery tickets TRV-20261226-00051, 62 and 74 (R0: machinery fixes may bypass the site). Task 1080 is re-run once, as written, after ticket 74 is resolved; until then the Resolving timer on this ticket is answered by that machinery ticket and needs no new CEO ruling.",
+     "cite": "decisions/0184 section 5; R0; R6; R35; rulings of tasks 425, 824, 1076"
+    }
+   ],
+   "session": "st-1100-261226161004"
   }
  ]
 }
