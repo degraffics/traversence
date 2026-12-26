@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "Condition 6 built on branch claude/2530-create-ticket: on the site a test ticket never takes the queue's turn (nextInOrder) and starts no agent run (startTask); only its maker closes it (SupportIntake::closeTest, act close_test). support-create-ticket-test 76/76; each new guard, when taken out, fails its test. Waiting for #2525 to go live, then rebase, zip and the gates.",
-    "role": ""
-   },
-   "n": 22506,
-   "at": "2026-12-25T15:03:28Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4718,7 +4707,18 @@
    },
    "n": 22905,
    "at": "2026-12-26T01:24:05Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/admin/support-console.php, line 256\n- app/lib/SupportQueue.php, line 2057\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/2527-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #2981's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2527-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-one-line-2527.zip\n\nRelease: support-one-line-2527.zip, PR #2981\nrelease-send 7e2b6f103e17 28a07d34ae",
+    "role": "release-send"
+   },
+   "n": 22906,
+   "at": "2026-12-26T01:26:53Z"
   }
  ],
- "last_n": 22905
+ "last_n": 22906
 }
