@@ -1,0 +1,62 @@
+{
+ "ticket": 2527,
+ "title": "The support queue's one true line: who a ticket waits for, what's next, how late, its task count and a progress wheel, the same on the list and the ticket",
+ "why": "Design #2487 v5 (move 22429; audit A1, A4, A5, A8); moves 22223, 22274, 22183 (8); #2333 / support 1219-00004 (Jason, 2026-12-19: 'this needs a progress wheel'); ADR Go with conditions A-H (22470); the CTO's Tier IV answer on #2527 (the line names the holder of the answer task, else roleAt).",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/admin/support-console.php",
+  "app/admin/support-ticket-console.php",
+  "website/api/support.php",
+  "app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md",
+  "app/ui/faq/180-work-queue/0150-support-ticket-one-line.md"
+ ],
+ "changes": [
+  {
+   "what": "One function says where a ticket stands (kind, line, who, since, over, late, next, task count, running); lateness from the due date by the UTC day; masked to status and owner for staff outside a restricted ticket and its maker (#2525's access()); never throws",
+   "where": "SupportQueue::standing, standingFull, lateness, span, overBy, answerHolder, roleShort"
+  },
+  {
+   "what": "The line's parts for the list (placed in its rows by release 2) and the page: the line, the lateness, the count, the wheel, who is reading, and the script that keeps them true without a reload (15 s while running, 60 s otherwise, none while hidden, backing off)",
+   "where": "support-console.php: tv_support_line, tv_support_late, tv_support_count, tv_support_count_words, tv_support_wheel, tv_support_viewer, tv_support_line_css, tv_support_line_script"
+  },
+  {
+   "what": "The line at the top of the ticket, and the tasks count from taskCounts (a withdrawn task and a resolver leave both numbers)",
+   "where": "support-ticket-console.php: tv_support_top_line; tv_support_ticket_page (three lines)"
+  },
+  {
+   "what": "A read-only {act: standing, ids[]} (1 to 100 ids, each masked on its own), before the one-ticket lookup",
+   "where": "website/api/support.php"
+  },
+  {
+   "what": "FAQ: the line, Late by, Late step, hours over, the wheel (new 0150); who an Escalated ticket's line names (0080)",
+   "where": "app/ui/faq/180-work-queue/"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support-one-line-test.php",
+  "tools/support-step5-tests/one_line.php",
+  "tools/support-step5-tests/one_line.mjs",
+  "tools/support-step5-tests/one_line_mask.php",
+  "tools/support-step5-tests/ticket_true.php",
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/founder_wait.php"
+ ],
+ "high_risk": "privacy: what a restricted ticket's line and the new API read show to staff outside it (Tier 4, the CTO)",
+ "evidence": "Built on the live mirror main 44e8c4b (Sync 2026-12-26 01:06 UTC, after release 7). one_line.php 100/0 (America/Phoenix and UTC; fails closed with access() taken out, the CTO 22847/22848), one_line_mask.php 30/0 against the real access() (12 fail with the mask planted out), one_line.mjs 11/0, ticket_true 15/0, reply_step 57/0, related 34/0, no_dead_ends 40/0, founder_wait 157/0, founder_answer_flow 47/0, on MariaDB 10.11, PHP 8.3. page.php (16), ticket.php (1), support-visibility-test.php and test_support_visibility.php (1 each) fail the same on the live code without this release (the list's release 2 changed the rows they read). Release & QA's two reviews (draft and a3fcafc): Go, findings fixed. The CTO's early Tier 4 Go: move 22821. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/one_line.php",
+   "what": "For one test ticket in each status, the list's line parts and the ticket page give the same line, task count and lateness, read from the visible words; the wheel only while a task's call is live; the API's read gives the same"
+  },
+  {
+   "test": "tools/support-step5-tests/one_line.mjs",
+   "what": "The page keeps the line and the wheel true without a reload: 15 s while running, 60 s otherwise, none while hidden, at once when shown, backing off"
+  },
+  {
+   "test": "tools/support-step5-tests/one_line_mask.php",
+   "what": "With release 1's real access(), staff outside a restricted ticket, its maker and a signed-out reader get only its status and owner (and the wheel) from standing() and the API; full readers get the whole line; junk ids are refused"
+  }
+ ],
+ "done_when_live": "On live, a ticket page read by the test Executive (live-read support) shows the one line at the top (#st-wait or #st-one, data-sq-line) with its task count, and the list's rows show the same line once release 2 places it.",
+ "map": "handoffs/2527-map.json"
+}

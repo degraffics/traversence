@@ -1,0 +1,238 @@
+{
+ "ticket": 2527,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-one-line-2527",
+ "checked_against": "degraffics/traverse-3way-sync main 44e8c4b",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:standing"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:waitingOn",
+  "app/lib/SupportQueue.php:taskCounts",
+  "app/lib/SupportQueue.php:questionOpen",
+  "app/lib/SupportQueue.php:founderAsked",
+  "app/lib/SupportQueue.php:windowPriority",
+  "app/lib/SupportQueue.php:lastActivity",
+  "app/lib/SupportQueue.php:phaseWhy",
+  "app/lib/SupportQueue.php:roleAt",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportRun.php:paused",
+  "app/lib/SupportRun.php:onFounderLogin",
+  "app/lib/FounderMail.php:openTask"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:standing",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "standing(",
+     "oneLine",
+     "statusLine",
+     "waitingOn",
+     "Late by"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:waitingOn (the waits' words, reused)",
+     "app/lib/QueueTruth.php:waitingOn (the Work queue's, not the support queue's)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:lateness",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "lateness",
+     "Late by",
+     "days late"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "design/mockups/2487/README.md:174 (A4: the words, drawn)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:answerHolder",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "answerer(",
+     "Answer the escalation"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:752 (answerer: who the task goes to; the CTO's Tier IV answer on #2527)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:liveCall",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "LOST_CALL_MIN",
+     "call_id LIKE 'st-%'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:working (its first clause, the same rule)"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/support-console.php:tv_support_line_script",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "setTimeout(",
+     "visibilitychange",
+     "TvAsk.busy"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/js/admin-releases.js:176 (15 s while visible, the precedent; ADR E)"
+    ]
+   }
+  },
+  {
+   "ref": "website/api/support.php",
+   "kind": "endpoint",
+   "search": {
+    "terms": [
+     "act: standing",
+     "'standing'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "the read-only case 'standing' before the one-ticket lookup (ADR D)"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "the one line at the top of a ticket in each status, its count and lateness",
+   "expected": "the same line, task count and lateness as the list's line parts give (standing), read from the visible words; the wheel only while a task's call is live",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/one_line.php"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "the line kept true without a reload",
+   "expected": "15 s while running, 60 s otherwise, none while hidden, at once when shown, backing off; the wheel goes without a reload",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/one_line.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "a restricted ticket's line for staff outside it, through the page and {act: standing}",
+   "expected": "only its status and owner (and the wheel); full readers get the whole line; junk ids refused",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/one_line_mask.php"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "a live ticket's page",
+   "expected": "the one line at the top (data-sq-line) with its task count",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "a live ticket's page",
+   "expected": "the one line at the top (data-sq-line) with its task count, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
