@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "6a live check, re-run (live-read support, run 51893297315, success): the list (/admin/dashboard/support?sq_st=all) and ticket 183's page answer HTTP 200 at 1280 and 390, with no sideways scroll, body text 16px, and no refused writes. The page at 390 renders 1015 characters against 6445 at 1280 (its sections fold at 390). With the signed-out 401 on /api/support-create.php (the builder's GET), 6a's Verify reads are done.",
-    "role": "Project Manager"
-   },
-   "n": 22979,
-   "at": "2026-12-26T04:02:38Z"
-  },
-  {
    "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
    "id": 2536,
    "record": {
@@ -4799,7 +4788,18 @@
    },
    "n": 23378,
    "at": "2026-12-26T17:44:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3b-1 design check (PR #3023 a8610826e, renders in handoffs/2372-r3b1/renders): changes needed before gates. (1) tax-390-screen: the fixed bottom bar balloons into a dark panel covering most of the screen. Its 'Step 4 of 4 \u00b7 held: $21.42' line is unreadable, and a 'Success:' toast shows with no message. The bar must stay one line plus the button, and an empty notice must never show. 'held' before Place order is also wrong, since nothing is held yet. (2) regfail: 'Remove it and pay $5.43' needs CartHold::removePending, which doesn't exist yet. Ship it with removePending in this release (with the CTO's and CFO's Tier 4), or grey it with its reason until it lands, never a button that fails. (3) regfail shows Garage sale at $5.00, where a GO Code is $4.95 everywhere else: use the order's own lines. Other states are to be re-checked at 390 in their screen view.",
+    "role": "Project Manager"
+   },
+   "n": 23379,
+   "at": "2026-12-26T17:45:29Z"
   }
  ],
- "last_n": 23378
+ "last_n": 23379
 }
