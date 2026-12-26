@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
-   "record": {
-    "kind": "result",
-    "body": "Independent review of PR #2974 (head a71d41c8), separate session: Go; review https://github.com/degraffics/traversence/pull/2974#pullrequestreview-6511121371. Diff is only gate_roles.py (one rule; build takes release-qa slugs or the name), queue.py's record-time refusal, release_send.gates() reading it plus build refused from the builder's session (R3a), tell_wait once per head and reason (running checks not posted), gates_test's fixture to a separate QA session, two comment lines. Exit 0: test_gate_role_accepted (11), gates_test, release_send_test, release-send-refusal-test, test_gate_tooling; refusal_reasons_test fails the same on main (pre-existing). Not merged: Jason's.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22853,
-   "at": "2026-12-26T00:06:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4788,7 +4777,18 @@
    },
    "n": 23252,
    "at": "2026-12-26T13:55:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "PR #3008 merged by the session manager on Jason's direction (2026-12-26 ~13:55 UTC: 'come on!', after 'stop making these human dependent'). R19 now holds the standing OK: guard-rail PRs merge after an independent Release & QA review, without Jason.",
+    "role": "Project Manager"
+   },
+   "n": 23253,
+   "at": "2026-12-26T14:03:20Z"
   }
  ],
- "last_n": 23252
+ "last_n": 23253
 }
