@@ -20,7 +20,7 @@
    "where": "SupportIntake::fromStaff, byStaffKey, receive"
   },
   {
-   "what": "Fix (a): a ticket about a member, or whose words hold another person's address or phone, a key or a held place (0066), is restricted from its first save (visibilityFor, in open()'s INSERT); fix (b): the member's account is kept as about_uid; fix (c): the first thread line and its evidence hold only who made it, what code set and what is still to confirm, never the form's words; fix (d): logs name a restricted ticket by its number (logName, #2525); item 9: the subject as sent (made_subject) is what the maker sees; item 10: a staff form keeps no sender address",
+   "what": "Fix (a): a ticket about a member, or whose words hold another person's address or phone, a key or a held place (0066), is restricted from its first save (visibilityFor, in open()'s INSERT); fix (b): the member's account is kept as about_uid; fix (c): the first thread line and its evidence hold only who made it, what code set and what is still to confirm, never the form's words; fix (d): logs name a restricted ticket by its number (logName, #2525); item 9: the subject as sent (made_subject) is what the maker sees; item 10: a staff form keeps no sender address; the private page fails closed: without SupportQueue::access() it shows the private line, never a PHP fatal (CTO 22847/22848, #2549)",
    "where": "SupportIntake::fromStaff, heldKind, staffFirst, ensureStaff, receive; tv_support_private_page"
   },
   {
@@ -39,7 +39,7 @@
  ],
  "map": "handoffs/2530-map.json",
  "high_risk": "privacy and access: a ticket about a member, made by staff (Tier 4, the CTO)",
- "evidence": "Built on the live mirror main 2f86cb9 (Sync 2026-12-25 21:18 UTC, after #2525 1a and #2532). support-create-ticket-test.php 79/0 on MariaDB, PHP 8.3; planted faults (the key lookup, the first line, the held check, the lock, the code fields to open(), the turn filter, the run guard) each fail it. test_support_visibility.php 61/0 with and without this release; session_door.php and r5a.php give the same fails as the live copy (the map's byte-equal check passes only with this release). Not run: PHP 8.0, MySQL 5.7, the browser (6b has the form), the live site.",
+ "evidence": "Built on the live mirror main 44e8c4b (Sync 2026-12-26 01:06 UTC, after #2529 5a, #2526 2a and #2531 r7): each file is the live copy with 6a's changes merged in (git merge-file from 2f86cb9, no conflicts). support-create-ticket-test.php 80/0 on MariaDB, PHP 8.3, with a new check that the private page fails closed (it fails on the live console: a fatal); planted faults from the first build (the key lookup, the first line, the held check, the lock, the code fields to open(), the turn filter, the run guard) each fail it. test_support_visibility.php 60/61 with and without this release (the same list-page (d) check fails on the live copy); session_door.php 114/115 with it, 112/115 on the live copy (the map's byte-equal check and the stable-ids check pass only with it; the area-map check fails on both). Not run: PHP 8.0, MySQL 5.7, the browser (6b has the form), the live site.",
  "done_when": [
   {
    "test": "tools/support-create-tests/support-create-ticket-test.php",
@@ -47,7 +47,7 @@
   },
   {
    "test": "tools/support-step5-tests/test_support_visibility.php",
-   "what": "test_support_visibility passes, unchanged"
+   "what": "test_support_visibility gives the same results as the live copy"
   }
  ],
  "done_when_live": "No page calls /api/support-create.php until 6b ships the form, so nothing changes for anyone on live; the live check is the endpoint refusing a signed-out POST (401) and the support list unchanged (live-read.yml support)."

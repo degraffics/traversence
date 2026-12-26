@@ -182,5 +182,10 @@ $ok('endpoint: sign-in, POST and CSRF come before anything is read', $ep !== '' 
 $ok('endpoint: who may create is Access::can(\'support.create\'), default every active staff login (the lowest level)', str_contains($ep, "Access::can('support.create', ['min' => 'staff', 'depts' => []])") && $pos("Access::can('support.create'") < $pos('Response::jsonBody()'));
 $ok('endpoint: the member search is only for logins that read members', str_contains($ep, "\$readsMembers = Access::canOpen('backoffice')") && $pos("if (!\$readsMembers) Response::error") < $pos('SupportIntake::members('));
 $ok('endpoint: the channel, test and member reading come from code, never the form', str_contains($ep, "'founder' => Access::isFounder(), 'test' => Workspaces::isTestLogin(\$staff), 'members' => \$readsMembers"));
+// #2549 (CTO 22847/22848): tv_support_private_page fails closed, the private line and no PHP fatal, when SupportQueue::access() is missing
+$con = (string) @file_get_contents($app . '/admin/support-ticket-console.php'); preg_match('/function tv_support_private_page.*?\n}\n/s', $con, $pp);
+$probe = tempnam(sys_get_temp_dir(), 'spp'); file_put_contents($probe, "<?php\nclass SupportQueue { const MAKER_LINE = 'm'; }\nfunction tv_w_e(\$s) { return htmlspecialchars((string) \$s); }\n" . ($pp[0] ?? '') . "\necho tv_support_private_page(new PDO('sqlite::memory:'), ['id' => 1, 'ticket_no' => 'TRV-1', 'subject' => 'held words', 'status' => 'Incoming', 'assigned' => '', 'request' => 'x']);\n");
+$out = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($probe) . ' 2>&1'); @unlink($probe);
+$ok('private page: without SupportQueue::access() it shows the private line, never a fatal or the subject (#2549)', ($pp[0] ?? '') !== '' && str_contains($out, 'data-private="private"') && str_contains($out, 'This ticket is private') && !str_contains($out, 'held words') && !str_contains($out, 'Fatal'), mb_substr($out, 0, 200));
 echo "\n" . ($n - $fails) . ' of ' . $n . " pass\n";
 exit($fails ? 1 : 0);

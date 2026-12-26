@@ -2094,7 +2094,9 @@ final class SupportRun
     {
         if (($no = self::founderRefusal((int) $tk['id'])) !== '') throw new RuntimeException($no);   // #2481: the door checked again where his answer is written
         $id = (int) $tk['id']; $txt = trim(str_replace(["\r\n", "\r"], "\n", (string) ($a['text'] ?? '')));
-        if ($txt === '') throw new RuntimeException('Write your answer first.');
+        $choice = strtolower(trim((string) ($a['choice'] ?? '')));   // #2529: his press, Approve or Change something (moves 22166, 22186 (2)); code never reads yes or no from his words
+        if (!in_array($choice, ['', 'approve', 'change'], true)) throw new RuntimeException('Choose Approve or Change something.');
+        if ($txt === '' && $choice !== 'approve') throw new RuntimeException($choice === 'change' ? 'Write what to change first. Nothing was recorded.' : 'Write your answer first.');
         if (mb_strlen($txt) > 1500) throw new RuntimeException('Your answer is over 1,500 characters, so it was not recorded. Your words are still in the form: shorten them.');
         $named = trim((string) ($a['brief'] ?? '')); $x = null;
         if ($named === '') { if (count($asks) > 1) throw new RuntimeException(self::chooseSay($asks)); $x = $asks[0] ?? null; }
@@ -2105,8 +2107,10 @@ final class SupportRun
                 throw new RuntimeException($mine ? ((string) $k['status'] === 'Withdrawn' ? self::WAS_WITHDRAWN : self::ALREADY_STARTED) : 'That brief isn\'t waiting for an answer on this ticket. Reload the page and choose again.');
             }
         }
+        if ($choice === 'approve') $txt = $txt === '' ? 'Approve, as asked: ' . SupportQueue::quoted(SupportQueue::founderQuote((string) ($x['q'] ?? ''))) : 'Approve. ' . $txt;   // #2529: Approve needs no typing: the server writes it, quoting what it approves
+        elseif ($choice === 'change') $txt = 'Change something: ' . $txt;
         $why = self::one((string) ($a['reason'] ?? '')); $brief = (int) ($x['id'] ?? 0); $asked = (int) ($x['asked'] ?? 0); $had = !empty($x['had']); $at = self::now();
-        $u = ['type' => 'ruling', 'own' => true, 'brief' => $brief, 'question' => (int) ($x['line'] ?? 0), 'asked' => $asked, 'was' => [], 'words' => $txt, 'done' => []];
+        $u = ['type' => 'ruling', 'own' => true, 'brief' => $brief, 'question' => (int) ($x['line'] ?? 0), 'asked' => $asked, 'was' => [], 'words' => $txt, 'done' => []] + ($choice !== '' ? ['choice' => $choice] : []);
         $lock = "CONCAT('tv-st-', LEFT(MD5(DATABASE()), 12), '-', ?)"; $has = '';   // onTask's own lock: his new words are in the packet, or the task has started and they are refused
         if ($brief > 0) { try { $q = $pdo->prepare("SELECT GET_LOCK($lock, 3)"); $q->execute([$brief]); $has = (string) $q->fetchColumn(); } catch (Throwable $e) { /* no such lock here (a test's own database) */ } if ($has === '0') throw new RuntimeException($had ? self::ALREADY_STARTED : 'This brief\'s task is being changed right now, so your answer was not recorded. Your words are still in the form: try again.'); }
         $own = !$pdo->inTransaction(); if ($own) $pdo->beginTransaction();
@@ -2146,8 +2150,51 @@ final class SupportRun
             SupportQueue::derive($pdo, $id, 'the system', $tz);
             if ($brief > 0) self::onTask($pdo, $brief, $tz);
         }
+        if ($asked > 0 && self::founderChangeTask($pdo, $id, $lid, $asked, $choice, $tz) > 0) $say = 'Your changes are sent. The CEO revises the brief, and it comes back to you as a new question.';   // #2529: exactly one CEO task (22186 (2))
         return ['type' => 'ruling', 'ok' => true, 'line' => $body, 'line_id' => $lid, 'say' => $say];
     }
+    /**
+     * #2529 (move 22186 (2); the ADR gate's conditions 2 and 3, move 22483): his own answer $lid to the ticket's Tier V question $asked. With "Change something" it adds
+     * exactly one CEO task, which reads his words under Rulings (the server's mark) and asks him again with the question action: the revised brief is a new
+     * question, never approved. Its id is kept in the ruling's undo_data, so a line applied twice makes none more. A newer answer (Change my answer) first
+     * withdraws, by code, an earlier answer's change task that hasn't started (the builder's reading of 0184: a newer answer replaces the last until the work
+     * starts); one that has started stays, and the "again" line names it. On a CEO brief the one task is the brief's own, re-queued as before: nothing is added.
+     * Returns the change task's id, or 0.
+     */
+    public static function founderChangeTask(PDO $pdo, int $id, int $lid, int $asked, string $choice, string $tz = ''): int
+    {
+        $undo = function (int $line) use ($pdo): array { $q = $pdo->prepare('SELECT undo_data FROM support_thread WHERE id = ?'); $q->execute([$line]); $u = json_decode((string) $q->fetchColumn(), true); return is_array($u) ? $u : []; };
+        $u = $undo($lid); if (($u['type'] ?? '') !== 'ruling' || ($u['own'] ?? false) !== true || (int) ($u['asked'] ?? 0) !== $asked) return 0;
+        if (!empty($u['change_task'])) return (int) $u['change_task'];   // made once, per ruling line
+        foreach (self::ownRulings($pdo, $id) as $o) {
+            if ($o['asked'] !== $asked || $o['id'] >= $lid || ($ct = (int) ($undo($o['id'])['change_task'] ?? 0)) < 1) continue;
+            $k = self::task($pdo, $ct); if (!$k || (string) $k['status'] !== 'Queued' || (string) ($k['call_id'] ?? '') !== '') continue;
+            self::applyActions($pdo, $id, [['type' => 'task_withdraw', 'task_id' => $ct, 'reason' => 'Jason changed his answer on his own login (thread line #' . $lid . '); this task was made from his earlier one (line #' . $o['id'] . ') and hadn\'t started']], 'the system', 'code', $tz);
+        }
+        if ($choice !== 'change') return 0;
+        $tid = SupportQueue::addTask($pdo, $id, 'Revise the Decision Brief with Jason\'s changes: his own answer on thread line #' . $lid . ', under Rulings. Then ask him again with the question action: the revised brief is a new question, and nothing is approved until he answers it.', 'task', 'CEO', 'the system', $tz);
+        $q = $pdo->prepare('SELECT undo_data FROM support_thread WHERE id = ? FOR UPDATE'); $q->execute([$lid]);
+        $u = json_decode((string) $q->fetchColumn(), true); if (is_array($u)) { $u['change_task'] = $tid; $pdo->prepare('UPDATE support_thread SET undo_data = ? WHERE id = ?')->execute([json_encode($u, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), $lid]); }
+        return $tid;
+    }
+
+    /**
+     * #2529 (move 21931 (1)): who may withdraw a question asked of Jason (a CEO brief waiting on him) from the page: the CEO, the Project Manager and the Founder.
+     * '' when allowed, else the reason, as tierWhy(). Code's own withdrawals (Verify by code, FounderMail, a newer answer) never come through this door.
+     */
+    /** #2529: while applyResult applies an agent's actions, the agent named on the task that carries them ('' otherwise). */
+    private static string $carrier = '';
+    public static function mayWithdrawBrief(PDO $pdo, array $task, string $source = 'page', string $who = ''): string
+    {
+        if ($source !== 'page' && $source !== 'agent') return '';   // code's own withdrawals
+        if (!array_filter(SupportQueue::openBriefs($pdo, (int) $task['ticket_id']), fn ($b) => $b['id'] === (int) $task['id'])) return '';   // not a question waiting on him
+        if ($source === 'agent') return preg_match('/^(the )?(CEO|Project Manager)$/i', trim(self::$carrier !== '' ? self::$carrier : $who)) ? '' : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';   // an agent's result: the agent on the task that carries it (applyResult); a call made in code names its role
+        if (class_exists('Access') && method_exists('Access', 'isFounder') && Access::isFounder()) return '';
+        $st = class_exists('Access') && method_exists('Access', 'staff') ? Access::staff() : null;
+        if ($st !== null && preg_match('/project[ _-]?manager|\bceo\b|chief executive/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return '';
+        return 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';
+    }
+
     /** What the form says when he chose none: a ticket can ask him a Tier V question and a brief together. */
     public static function chooseSay(array $asks): string { return array_filter($asks, fn ($x) => $x['asked'] > 0) ? 'Choose which one you are answering.' : 'Choose which brief you are answering.'; }
     private const JUST_CHANGED = 'This task has just changed. Reload the page.';
@@ -2253,6 +2300,7 @@ final class SupportRun
                         $t = self::task($pdo, $tid); if (!$t || (int) $t['ticket_id'] !== $ticketId) throw new RuntimeException('That task isn\'t on this ticket.');
                         if ($why === '') throw new RuntimeException('say why it is withdrawn');
                         if (in_array((string) $t['status'], ['Done', 'Withdrawn'], true)) throw new RuntimeException('task #' . $tid . ' is already ' . $t['status']);
+                        if ($source === 'agent' && ($ww = self::mayWithdrawBrief($pdo, $t, 'agent', $who)) !== '') throw new RuntimeException($ww);   // #2529: move 21931 (1); the page's door asks it too
                         require_once __DIR__ . '/FounderMail.php'; if (!($source === 'page' && self::onFounderLogin()) && FounderMail::taskKey($pdo, $t) !== '') throw new RuntimeException(FounderMail::TASK_OFF);   // #2456
                         $q = $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn', done_at = ?, call_id = '', next_step = ? WHERE id = ? AND status = ?"); $q->execute([self::now(), mb_substr('Withdrawn: ' . $why, 0, 400), $tid, (string) $t['status']]);
                         if ($q->rowCount() < 1) throw new RuntimeException(self::JUST_CHANGED);
@@ -2372,7 +2420,8 @@ final class SupportRun
         $rec = $ev . ($outcome === 'question' ? ' (asked ' . self::one((string) ($m['to'] ?? '')) . ': ' . self::one((string) ($m['question'] ?? '')) . ')' : '');
         if (FounderMail::late($pdo, $t, $rec)) return 'task #' . $tid . ' was withdrawn before this result: it is kept on the thread and changed nothing';   // #2456
         if ($outcome === 'done' && (string) $t['status'] !== 'Done' && ($rk = FounderMail::taskKey($pdo, $t)) !== '') FounderMail::told($pdo, $t, $rk, $ev, $who, $source);   // #2456: checked before any of its actions is applied
-        $res = self::applyActions($pdo, $kid, $acts, $who, $source);
+        $was = self::$carrier; self::$carrier = (string) $t['agent'];   // #2529: the role of the task this result answers, read from its row (never the session's name)
+        try { $res = self::applyActions($pdo, $kid, $acts, $who, $source); } finally { self::$carrier = $was; }
         $n = count(array_filter($res, fn ($r) => $r['ok'])); $words = $acts ? $n . ' of ' . count($acts) . ' actions applied' : 'no actions';
         $t = self::task($pdo, $tid);
         if (FounderMail::late($pdo, $t, $rec, true)) return 'task #' . $tid . ' was withdrawn by the site, because what this result applied ended the question; its evidence is kept on the thread; ' . $words;   // #2456: never called Done
