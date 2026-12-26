@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-   "id": 2543,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/support-1b/mockup-1280.png design/support-1b/mockup-390.png (branch claude/2543-support-1b; source design/support-1b-mockup.html)",
-    "note": "A: Details 'Who can see it' row + pencil (PM: narrow/widen by department or All staff, reason, Undo on the thread line). B: others working on it: widening greyed with visibilityWhy. The category's own reader (Finance for Billing) shown checked and fixed. C: Verifying + private: Go/No-go + evidence per Done-when item, Record the check -> verify_pass or verify_fail. D: Full reads row (CFO and Founder only) on private Billing tickets. No sideways scroll at 390."
-   },
-   "n": 22819,
-   "at": "2026-12-25T22:56:08Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4795,7 +4784,21 @@
    },
    "n": 23218,
    "at": "2026-12-26T13:24:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2587,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2587 rebuild, separate session, zip 9a1f9153\u20268043 (PR #3004, head f270c37e9), rebuilt on live 525758d (Sync 13:15 UTC, with #2570's listOrder; still live); replaces my Go 23196 on f6d4cb90. Its hunks are the same as 23196's: support-ticket-console.php lines 518, 522 and 597, and SupportQueue.php standingFull (now line 2181), on #2570's live copy, so nothing of #2570 is dropped and nothing is removed. Laid over fresh copies of 525758d, paused and unpaused, a new copy per test. Every test exits 0 both ways: support_empty_words (the Done-when) 10/0, support-one-line-test 130/0, ticket 27/0, ticket.mjs 47/0, ticket_layout 18/0, ticket_true 16/0, ticket_true.mjs 14/0, support-list-waiting-test 38/0, founder_wait 157/0, support-founder-page-test 96/0, no_dead_ends 40/0, support_title_edit-test 76/0, and #2570's support-list-order-test (main's copy; the branch doesn't carry it) 97/0. php -l clean.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "9a1f915396610f8916080f118eabe3b3bda60193952456fd250e0f83171e8043"
+   },
+   "n": 23219,
+   "at": "2026-12-26T13:25:51Z"
   }
  ],
- "last_n": 23218
+ "last_n": 23219
 }
