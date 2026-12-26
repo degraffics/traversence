@@ -98,6 +98,12 @@ sub(C,
     "    $tform = $ttWhy !== '' ? '' : '<div class=\"st-rf st-ttf\" id=\"st-ttlform\" role=\"group\" aria-label=\"Change the title\" hidden><label for=\"ttl-v\">Title <span class=\"st-hint\">(a few words; at most ' . SupportRun::titleMax() . ' characters. The subject stays as it was sent)</span></label>'\n"
     "        . '<input id=\"ttl-v\" maxlength=\"' . SupportRun::titleMax() . '\" value=\"' . tv_w_e($ttl) . '\" autocomplete=\"off\" data-spell><label for=\"ttl-why\">Why (kept on the thread)</label><input id=\"ttl-why\" autocomplete=\"off\" data-spell>'\n"
     "        . '<p class=\"ak-note\" data-st-ttl hidden></p><div class=\"row\"><button class=\"st-b fill\" type=\"button\" data-st=\"ttlapply\">Save title</button><button class=\"st-b\" type=\"button\" data-st=\"ttlcancel\">Cancel</button></div></div>';")
+# the thread says a title change in people's words (the PM's design condition on #2563): "Sam changed the title from "…" to "…" (why: …)"; the raw line stays in its fold
+sub(C,
+    "        // B1: a moment written in a line (a ruling's \"when\", ISO in UTC)",
+    "        if (preg_match('/^Applied \\(page, (.+?)\\): set_field: Title: \"(.*)\" to \"(.*)\"(?: \\(why: (.*)\\))?$/su', $text, $tm)) $text = $tm[1] . ' changed the title from \"' . $tm[2] . '\" to \"' . $tm[3] . '\"' . (($tm[4] ?? '') !== '' ? ' (why: ' . $tm[4] . ')' : '');   // #2563: in people's words (PM's design condition)\n"
+    "        elseif (preg_match('/^Applied \\(page, (.+?)\\): undo: line #\\d+: title back to \"(.*)\" \\(was: \"(.*)\"\\)(?: \\(why: (.*)\\))?$/su', $text, $tm)) $text = $tm[1] . ' changed the title back from \"' . $tm[3] . '\" to \"' . $tm[2] . '\" (Undo' . (($tm[4] ?? '') !== '' ? '; why: ' . $tm[4] : '') . ')';\n"
+    "        // B1: a moment written in a line (a ruling's \"when\", ISO in UTC)")
 # CSS: desktop hides the phone's title row; the form spans the grid above the two columns; on the phone it sits under the title
 sub(C,
     ".st-ttl{display:flex;align-items:center;gap:.7rem;margin:0 0 .8rem}",

@@ -1,7 +1,7 @@
 {
  "ticket": 2563,
  "title": "The support ticket's title gets its pencil: a new title with a reason, kept on the thread with the old one, and Undo; the tab reads the title",
- "why": "Design #2487 v5 B15 (x-ticket; PM approval 22429) and C4 (the title is the heading and the tab); release 3c of the ticket page, proposed in handoffs/2527-build-3b.md (the tab moved here from 3b, move 23002). shortTitle (#2526, live) already reads a stored title first; no column held one. Planning Go with a condition (23124) and Tier 4 No-go (23125): mask card numbers in the title; done.",
+ "why": "Design #2487 v5 B15 (x-ticket; PM approval 22429) and C4 (the title is the heading and the tab); release 3c of the ticket page, proposed in handoffs/2527-build-3b.md (the tab moved here from 3b, move 23002). shortTitle (#2526, live) already reads a stored title first; no column held one. Planning Go with a condition (23124) and Tier 4 No-go (23125): mask card numbers in the title; done. Design approved with one condition (PM): the thread line in people's words; done.",
  "scope": [
   "app/lib/SupportQueue.php",
   "app/lib/SupportRun.php",
@@ -30,6 +30,10 @@
   {
    "what": "Undo of a title: refused while the title has changed since (undo the later change first); the old value comes back (none stored: the subject's first sentence again); its own line",
    "where": "SupportRun::undo"
+  },
+  {
+   "what": "What has happened says a title change in people's words: 'Sam changed the title from \"…\" to \"…\" (why: …)', and its Undo 'Sam changed the title back from \"…\" to \"…\" (Undo; why: …)'; the raw line stays in its fold (the PM's design condition)",
+   "where": "tv_support_ticket_page (the thread rows)"
   },
   {
    "what": "The pencil beside the heading at 1280 and beside the phone's title at 390 ('Change the title', 30px); its form (the title filled in, at most 90, spell-checked; Why, kept on the thread; Save title, Cancel; Esc closes); greyed with its reason on a merged ticket; none for staff outside a private ticket (its page is the private one)",

@@ -62,7 +62,7 @@ try {
     ok(`${w}: the tab reads the new title and the number`, (await p.title()).startsWith(NEW[w] + ' · TRV-'), await p.title());
     await openThread(p);
     const line = await newest(p).innerText();
-    ok(`${w}: What has happened keeps the old title, the new one and the reason (B15)`, line.includes(`Title: "${was}" to "${NEW[w]}"`) && line.includes("(why: the first one didn't say what is wrong)"), line);
+    ok(`${w}: What has happened keeps the old title, the new one and the reason (B15)`, line.includes(`changed the title from "${was}" to "${NEW[w]}"`) && !line.includes('set_field') && line.includes("(why: the first one didn't say what is wrong)"), line);
     const u = newest(p).locator('[data-st=undo]');
     ok(`${w}: its line offers Undo; no sideways scroll`, await u.count() === 1 && await noScroll(p));
     await newest(p).scrollIntoViewIfNeeded(); await shot(p, `${w}-2-saved`);
@@ -72,7 +72,7 @@ try {
     await box.locator('.tv-ask-in').fill('back as it was'); await Promise.all([reload(p), box.locator('button.yes').click()]);
     await openThread(p);
     const h2 = await (w === 1280 ? p.locator('#st-h1') : p.locator('.st-mtt')).innerText();
-    ok(`${w}: after Undo the old title is the heading again, and the Undo is its own line; the first is marked Undone`, h2 === was && (await newest(p).innerText()).includes(`title back to "${was}"`) && await p.locator('#st-thread .chip', { hasText: 'Undone' }).count() >= 1, h2);
+    ok(`${w}: after Undo the old title is the heading again, and the Undo is its own line; the first is marked Undone`, h2 === was && (await newest(p).innerText()).includes(`changed the title back from "${NEW[w]}" to "${was}" (Undo; why: back as it was)`) && await p.locator('#st-thread .chip', { hasText: 'Undone' }).count() >= 1, h2);
     await shot(p, `${w}-3-undone`);
     ok(`${w}: no script error and no browser dialog`, errs.length === 0, errs);
     // a private ticket, read by a Support agent outside it
