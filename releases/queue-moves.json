@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
-    "kind": "start",
-    "body": "Builder 2 (session_01CXLi5kBHjmKS2Yf2AUXE3Z) took over 1a from session_01CXLi5jBmyLrJmsHZRXthnp at 15:10 UTC (the PM's hand-off): the privacy guard's conditions, Release & QA's No-go, the rebuild on the live copy and the handover.",
-    "role": "builder"
-   },
-   "n": 22683,
-   "at": "2026-12-25T19:28:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
     "kind": "result",
     "body": "1a rebuilt on live Sync 19:16 UTC (1c5349b, after #2523 and #2534; three-way merge, no conflicts) with toBuildJob's hold (22519 (3)): zip support-visibility-2525.zip sha256 7abdea331adf0ee8a2084e0d2e2ac05543503dde27bf5be66e1e83c299d21eea, handed over on PR #2964 (https://github.com/degraffics/traversence/pull/2964), allow_pending support-current-work-2532; zip check clean, preflight passed. test_support_visibility.php 60/0. support_move.py's refusal on its own PR #2963 (https://github.com/degraffics/traversence/pull/2963), since a handover may not change tools/page-audit/. Waiting: Release & QA's gate (running) and the CTO's Tier 4 (asked).",
     "role": "builder"
@@ -4802,7 +4791,18 @@
    },
    "n": 23082,
    "at": "2026-12-26T06:26:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2538,
+   "record": {
+    "kind": "result",
+    "body": "Cause of the support list's sideways scroll at 1280 (the ticket from move 23080, no ticket number in git yet): release 2b (#2536, Sync c3f228b 04:20 UTC). Since 03:55 only 2b changed app/admin/support-console.php; 3b, 1b and 5b change only the ticket page. 2b puts tv_support_late ('Late by N days', .sq-late inline) inside the Due cell, and td.c-du is white-space:nowrap, so on a late ticket the Due column grows instead of wrapping. Measured in Chromium at 1280 on list_status.php's page, for each version (57ecf82 before 2b, c3f228b, e971790 live, e971790 with #2538's zip 7594b72c): with no late row, the table's narrowest width is 1046px in all four. With 'Late by 12 days' in the Due cells, it is 1060px (+14px) on e971790 and on #2538, matching the live overflow (the table ends at 1294 in a 1280 window). #2538's Site chip ('Site N%', nowrap, in the wrapping subject cell) adds 0px, and its Last-24-hours line is a wrapping flex line outside the table. So #2538 doesn't make it worse and needn't hold. Fix (for the new ticket): let the late note wrap, either .sq-late{display:block} under the date with white-space:normal in td.c-du, or drop nowrap from c-du and keep it on .sq-date only; add a late row to list_status.php so page.mjs's 1280 no-sideways-scroll check covers it (today's test pages have no late row, which is why 2b's gate passed).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 23083,
+   "at": "2026-12-26T06:26:14Z"
   }
  ],
- "last_n": 23082
+ "last_n": 23083
 }
