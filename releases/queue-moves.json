@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-25 ~14:55 UTC, answering 'Do you want my seven steps as the rule for ticket submission?': 'Yes'. The seven steps (session manager's proposal, sent to the ADR manager at 14:42) are now the rule for what happens when a ticket is submitted. Release 6 builds what belongs to the form. Steps the release doesn't cover (telling the requester, the first task starting by itself) are ticketed separately.",
-    "role": "Project Manager"
-   },
-   "n": 22451,
-   "at": "2026-12-25T14:47:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:issues",
     "what": "The support queue's one-ticket mode allows only the current work, per Jason's ruling. app/data/support-paused.json's allow list names exactly the support tickets of the work under way: tickets 5 and 6, and the support tickets linked to Work #2523, #2415, #2372, #2481 and #2525\u2013#2531. Those run at the same time; every other ticket stays paused; a ticket is added only by a new ruling. SupportRun::ad",
@@ -4720,7 +4709,18 @@
    },
    "n": 22850,
    "at": "2026-12-26T00:05:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "The CTO's condition (22847/22848) built: SupportQueue::standing fails closed (no access(), or one that throws, masks the line). one_line.php tests a copy with access() taken out: 100/0 in Phoenix and UTC; one_line_mask.php 30/0. Commit on claude/support-one-line-2527. Waiting on release 7 live, then rebuild and send the sha to Release & QA (session_01CXLi5m6NqGBnwvLYRogYX1) and the CTO.",
+    "role": "builder"
+   },
+   "n": 22851,
+   "at": "2026-12-26T00:05:34Z"
   }
  ],
- "last_n": 22850
+ "last_n": 22851
 }
