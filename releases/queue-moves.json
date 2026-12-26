@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2540,
-   "design": {
-    "kind": "notpage",
-    "role": "Project Manager",
-    "note": "Tooling only."
-   },
-   "n": 22712,
-   "at": "2026-12-25T19:56:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2541,
    "record": {
     "kind": "decision",
@@ -4792,7 +4781,20 @@
    },
    "n": 23111,
    "at": "2026-12-26T07:06:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2564,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent review of PR #2996 (head of claude/claims-return-order; #2542 claims return on Live, #2564 a recorded order sends first): Go, not merged by me (the PM's word: its author merges, else Jason). Read: release_send.py +121 -9, send.py +13 -2. (1) #2542: return_claims drops only the claims whose release is this stem, and the builder's own release-less claims on this zip's files, through checkout.save on main. It runs only once the release reads Live on the mirror (blob-equal), or again on a later run for a release already recorded Live, and a failed write is retried next run (None is said in the record). It never raises. (2) #2564: ahead_of only adds names to the zip check's --allow-pending and to checkout.take's replaces. clashes() then skips those claims and never removes them, so Y's claims stay for Y's own zip check. It is read on main (order_over, in both cmd_send and door) and set over whatever the handover json says, so a builder can't supply it from the PR. A record from the builder's own session, or one with no session id, never counts. Tests on the branch, all exit 0: claims-return-on-live-test.py, test_order_over_claims.py, release_send_test.py, release-send-refusal-test.py, preflight-parity-test.py. refusal_reasons_test.py fails 2 != 1 on the branch and the same on main, so it isn't this PR's; I ticketed it (move 23110). Read against the real queue: pm_order gives #2537 -> [2537, 2538] (move 23059), #2543 -> [2543, 2537] (23025) and #2527/#2528/#2530 -> [2530, 2528, 2527, 2543] (22944), all as the PM meant. Suggested follow-ups, not blocking: (a) the order is read from free text (any PM decision with 'order' and two or more #tickets, in the order they're written), so an inverted phrasing ('#Y rebuilds after #X') would reverse it; anchor it on 'Release order on <file>:' or a structured field. (b) It applies to all of Y's claims, not only the file the order names; scope it to that file. (c) The 'Project Manager' role is free text, as with the planning gate. A misread can't drop live code: Y's own zip check still compares against live.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 23112,
+   "at": "2026-12-26T07:06:18Z"
   }
  ],
- "last_n": 23111
+ "last_n": 23112
 }
