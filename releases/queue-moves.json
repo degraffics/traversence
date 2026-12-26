@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R2 (the adapters) built and tested, waiting on R1 live: CartHeldDomain (held; registered at Name.com before the capture with the hold's idempotency key; refused = failed, no answer = pending; registrant = the account, WHOIS privacy kept, CartMoveAware moved/unmoved for the change of customer), CartHeldRenewal + Billing::renew held on the saved wallet card (extend, capture once, receipt only then; released = period put back + Needs attention; off until CartHold::on()), CartPackShare (prorated: Dec 24-Jan 9 on $5.95 = $3.07; Waits for a plan on Free or a trial), CartPaidItems (plan, pack, Pro month, Keep in 4K fulfilled via Billing::paidByHold: no second card call). Tests: tools/cart-adapter-tests/test_cart_adapters.php 58/58, test_cart_adapters_e2e.php on R1's real CartHold with its Intuit stand-in 12/12; test_plans_qr_maps 26/26. Branch claude/2372-r2-adapters. Handover after R1 (PR #2959) and R3a-1 (AccountDomains::stillFree) are live, rebased on them.",
-    "role": "builder"
-   },
-   "n": 22627,
-   "at": "2026-12-25T16:22:02Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4767,7 +4756,21 @@
    },
    "n": 23026,
    "at": "2026-12-26T05:04:04Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, 1b rebuilt (PR #2973 at 78f76d47, zip 85cd00f9\u2026, base live dc77b80, Sync 04:44 UTC, after 6a, r4, 3b and 2b); replaces 22878. I confirmed the sha. I compared 1b's changes against dc77b80 line by line with 075ad6e1's against 44e8c4b; the only new lines are these. My 22892/22933 condition is met: receive() writes made_subject through maskCards. maskStored now also covers support_tickets.made_subject and support_tasks.evidence (the ADR manager's 22918 (b), backup tag 'task'), reading each table's columns from information_schema so a missing column is skipped. Its _done mark is still unset on live, so the first run covers them. Task evidence is masked on write in SupportQueue::taskDone and SupportRun's verify, onWork and founderRuling paths. staging-tables keeps r4's support_action_keys and adds support_mask_backup. php -l is clean. Re-run here on dc77b80 + zip: test_support_visibility_details 39/0, test_support_visibility 61/0 (the branch's 1b copy; main's pre-1b copy fails 3 by design until it merges). Follow-up, not a blocker: support_action_keys.answer (r4, live) keeps messages up to 400 characters for 7 days. The next release touching SupportAct must run kept()'s messages through maskCards (my 22951 note), or maskStored should cover them.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753"
+   },
+   "n": 23027,
+   "at": "2026-12-26T05:04:47Z"
   }
  ],
- "last_n": 23026
+ "last_n": 23027
 }
