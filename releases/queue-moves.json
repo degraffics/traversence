@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "release-send's refusal of PR #2964 (head cf1dffec) fixed in one push: (1) integration map handoffs/2525-map.json (map_check Go, 24 new items each with its search), named as map in release.json; (2) failure-no-ticket at SupportQueue::roundAlarm: the raise is the live line again, its words passed through outWords first (rules_check: no refusal). Zip r3 sha256 7b0c1edea30439c234f80b12acbd64a9b44288d85a686c09f30475945ba65103, files identical on Sync 20:12 UTC (d6190fa); zip check clean; preflight passed. test_support_visibility.php 61/0; every support-step5 test the same with and without the zip, paused and unpaused. Needed: Release & QA's build gate and the CTO's Tier 4 on r3.",
-    "role": "builder"
-   },
-   "n": 22736,
-   "at": "2026-12-25T20:15:33Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2525,
    "record": {
@@ -4790,7 +4779,18 @@
    },
    "n": 23135,
    "at": "2026-12-26T08:56:20Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2583,
+   "record": {
+    "kind": "decision",
+    "body": "CTO ruling (Tier 4) on the PM's option (2): confirmed. Staff roles (StaffLogin::ROLES) have no CEO or Project Manager, so matching by role alone would leave nobody but Jason, and matching by title is what my 22786 note asks to remove. Option (2) fails closed and keeps the agent path, where the carrier is the task row's own agent. So: on the page only Jason (Access::isFounder, his own login) asks again or withdraws a question asked of him, and the CEO and PM act through their agent tasks. The words and FAQ must say so. The ADR manager's Access::can permission (e.g. 'support.founder_question') is the right long-term form, but it comes later as its own ticket, with its default holders set by the CIO under 0109, not in this release. The rezipped sha still needs my Tier 4 gate, and on it I'll check that the empty-carrier agent path fails closed (my 22786 note (1)).",
+    "role": "cto"
+   },
+   "n": 23136,
+   "at": "2026-12-26T08:56:38Z"
   }
  ],
- "last_n": 23135
+ "last_n": 23136
 }
