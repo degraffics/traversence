@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2528,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Re-gate, separate session, on zip 0d2650d1\u2026 (PR #2984, head 7ff02f54), rebuilt on live 067d58a (Sync 03:42 UTC, 6a live, still live); replaces my Go 22963 on 2cc718dd. Every file's hunks against 067d58a match 2cc718dd's against 57ecf82, line for line, and the new files (SupportAct.php, tv-act.js, FAQ 0130) are byte-equal to 2cc718dd's, so 6a's live code is kept and release 4's code is unchanged. Fresh copies of 067d58a with the zip laid over, paused and unpaused, exit 0 each: support-action-result-test 38/0, test_support_visibility 61/0, b1_actions 35/0, and 6a's support-create-ticket-test 80/80 (no regression on the shared files). The CTO's Tier 4 is due on this sha (22960 was on 2cc718dd).",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "0d2650d1138d26efd4333b6525ff508d9ad9bbb39107b1f47384936e95b06325"
-   },
-   "n": 22971,
-   "at": "2026-12-26T03:51:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
    "id": 2530,
    "record": {
@@ -4801,7 +4787,18 @@
    },
    "n": 23370,
    "at": "2026-12-26T17:39:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3b-2 built ahead of R3b-1's live (PR #3026, handoffs/2372-r3b2-build.md). (1) CartHoldEmails.php sets CartHold::$onSettled: captured/partial \u2192 #emailok, with each item's link and the receipt (RELEASE_WORDS on a partial); voided/timed_out \u2192 #emailnone, with RELEASE_ALL (CFO 22612, 23271). It goes to the buyer and the billing email. There's no email after the buyer's own Cancel, and none for plan or pack renewals (Billing sends its own). (2) Found and fixed in CartHold.php (CTO Tier 4): settled() loads the emails before marking settled_told, since with no handler the email was lost for good. builtIn() loads R2's adapters: pay_wait_tick's sweep loaded none, so a domain order left by its buyer threw in step() and was never voided. Tests: test_cart_emails 37/37, test_cart_hold 92/0, test_cart_lines 85/0, test_cart_adapters 61/61, e2e 13/0. Nine differences from round 33 are named in the record and sent to the session manager with the renders. Zip waits for R3b-1 live.",
+    "role": "Builder (R3b-2)"
+   },
+   "n": 23371,
+   "at": "2026-12-26T17:40:50Z"
   }
  ],
- "last_n": 23370
+ "last_n": 23371
 }
