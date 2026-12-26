@@ -6,47 +6,56 @@
     "zip": "cart-page-r3a2a-2372.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 15:30:59",
     "staged_at": "2026-12-26 15:31:00",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 15:31:03",
+    "live_at": "2026-12-26 15:31:03",
     "files": {
         "app/ui/cart-page.php": {
             "sha": "082b6da449b0b7808e80b0f6eb9a5880d73e00db81b9e4e6add702d765fd9333",
             "size": 27915,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md": {
             "sha": "193f02b3f5b7643ef16aa26c796f820a6d863a93149900b5effcab8e4bac87ae",
             "size": 939,
-            "live_was": "a947d3d96375e861f4f61a0c3f84673ed0ae3d49576acb24e23eec0355df038c"
+            "live_was": "a947d3d96375e861f4f61a0c3f84673ed0ae3d49576acb24e23eec0355df038c",
+            "existed": true,
+            "old_sha": "a947d3d96375e861f4f61a0c3f84673ed0ae3d49576acb24e23eec0355df038c"
         },
         "app/lib/CartPlans.php": {
             "sha": "f3f4d4d9a83a4e86aa63c0d59295d29ad3906e6fbd92eb281b034277e1a06278",
             "size": 17930,
-            "live_was": "e91c39aa27018dfdadf19c0f27d1a94e15893e51872c376dbc799fc65f43276c"
+            "live_was": "e91c39aa27018dfdadf19c0f27d1a94e15893e51872c376dbc799fc65f43276c",
+            "existed": true,
+            "old_sha": "e91c39aa27018dfdadf19c0f27d1a94e15893e51872c376dbc799fc65f43276c"
         },
         "app/lib/Billing.php": {
             "sha": "fbecb8cd6cd6024888202255d4bf65e94b032e59ce867f6dbf7b5d586cc2600a",
             "size": 62530,
-            "live_was": "037d07c2756435d45b2ba610285cfa47d5b1748e96843d00193c7313bb0eded3"
+            "live_was": "037d07c2756435d45b2ba610285cfa47d5b1748e96843d00193c7313bb0eded3",
+            "existed": true,
+            "old_sha": "037d07c2756435d45b2ba610285cfa47d5b1748e96843d00193c7313bb0eded3"
         },
         "website/qr/cart.php": {
             "sha": "d8e3d87fdf1b402e902ea6bf25021e07b53675e0cf382ea74f7a59d6b6de8e7a",
             "size": 17853,
-            "live_was": "dc0686eba31773616fab2f9c4a6afa2fb50f82b82a67493532765c185678fad0"
+            "live_was": "dc0686eba31773616fab2f9c4a6afa2fb50f82b82a67493532765c185678fad0",
+            "existed": true,
+            "old_sha": "dc0686eba31773616fab2f9c4a6afa2fb50f82b82a67493532765c185678fad0"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T15:31:02+00:00",
+        "where": "live",
+        "at": "2026-12-26T15:31:07+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,27 +65,12 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "5 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -101,6 +95,21 @@
             "at": "2026-12-26T15:31:02+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T15:31:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T15:31:03+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T15:31:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
