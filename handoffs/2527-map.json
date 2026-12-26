@@ -1,0 +1,118 @@
+{
+ "ticket": 2527,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-ticket-layout-2527",
+ "checked_against": "degraffics/traverse-3way-sync main d0d55bd",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:standing"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:shortTitle",
+  "app/lib/SupportQueue.php:standing",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportQueue.php:thread",
+  "app/admin/support-ticket-console.php:tv_support_private_page",
+  "app/admin/support-ticket-console.php:tv_support_ticket_script",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_thread_sys",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "System steps",
+     "system step",
+     "isSystem",
+     "kind === 'action'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "design/mockups/2487/support-queue-2487.html:449 (B2: the switch, drawn; x.s marks a system line)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "the title, Details, Tasks and What has happened",
+   "expected": "the short title as heading; Details in the drawn order with no Status or Priority row; 'N of M done' with Done and Withdrawn folds; system steps behind their switch; each line's raw fold",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/ticket_layout.php"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "the Done fold and the page's width",
+   "expected": "the Done fold starts closed and opens on tap; no sideways scroll",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/ticket_true.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "a live ticket's page",
+   "expected": "its short title as the heading, 'Tasks N of M done', 'What has happened' with 'System steps too'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "a live ticket's page",
+   "expected": "the title above the number, the Done and Withdrawn folds, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

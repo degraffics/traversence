@@ -1,0 +1,356 @@
+diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
+index dedbaee..cd181a8 100644
+--- a/sync-app/admin/support-console.php
++++ b/sync-app/admin/support-console.php
+@@ -243,3 +243,78 @@ function tv_support_status_list(PDO $pdo): string
+         . 'var T=fil?[].map.call(r.querySelectorAll(".sq-grp"),function(g){return g.getAttribute("data-st");}):[];draw();})();</script>';
+     return $h;
+ }
++
++// #2527 (support queue release 3a; design #2487 v5, move 22429): the one true line, the same on the list's row and at the top of the ticket
++// (SupportQueue::standing), the progress wheel beside the status while a task's call is live (#2333), and "Late by N days" under Due.
++
++/** Who is reading, for the line's "you": 'founder' (Jason on his own login), 'pm' (the Project Manager), else ''. */
++function tv_support_viewer(): string
++{
++    try {
++        if (class_exists('SupportRun') && SupportRun::onFounderLogin()) return 'founder';
++        if (class_exists('Access') && method_exists('Access', 'staff') && ($st = Access::staff()) !== null && preg_match('/project[ _-]?manager/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return 'pm';
++    } catch (Throwable $x) { error_log('support viewer: ' . $x->getMessage()); try { require_once __DIR__ . '/../lib/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-viewer-read', 'what' => 'The support queue could not tell who is reading its line', 'component' => 'support-queue', 'detail' => mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at tv_support_viewer (SupportRun::onFounderLogin, Access::staff); the line reads as for any staff meanwhile.']); } catch (Throwable $y) {} }
++    return '';
++}
++
++/** The progress wheel (#2333): drawn for every row, shown only while standing()['running']; redrawn in place by tv_support_line_script(). */
++function tv_support_wheel(array $s, int $id): string
++{
++    return '<span class="sq-wh" data-sq-wheel="' . $id . '" role="img" aria-label="A task is running now" title="A task is running now"' . (empty($s['running']) ? ' hidden' : '') . '></span>';
++}
++
++/** The line itself: its sentence, and "N hours over" after it. data-sq-line is what the script redraws. */
++function tv_support_line(array $s, int $id): string
++{
++    $e = 'tv_w_e';
++    return '<span class="sq-ln" data-sq-line="' . $id . '" data-sq-kind="' . $e((string) $s['kind']) . '">' . $e((string) $s['line']) . '</span>'
++        . '<span class="sq-ov" data-sq-over="' . $id . '"' . ((string) $s['over'] === '' ? ' hidden' : '') . '> · ' . $e((string) $s['over']) . '</span>';
++}
++
++/** "Late by 6 days" / "Due today" / "in 3 days" (moves 22223, 22354: words under Due, never a view). */
++function tv_support_late(array $s, int $id): string
++{
++    $l = (string) $s['late'];
++    return '<span class="sq-late' . (strpos($l, 'Late') === 0 ? ' on' : '') . '" data-sq-late="' . $id . '"' . ($l === '' ? ' hidden' : '') . '>' . tv_w_e($l) . '</span>';
++}
++
++/** "2 of 3 tasks done" (taskCounts: a withdrawn task leaves both numbers, move 22183 (8)). */
++function tv_support_count(array $s, int $id): string
++{
++    $w = tv_support_count_words($s['tasks'] ?? null);
++    return '<span data-sq-count="' . $id . '"' . ($w === '' ? ' hidden' : '') . '>' . tv_w_e($w) . '</span>';
++}
++/** '' when the count isn't the reader's to see (a masked ticket: tasks null), never a false "No tasks yet". */
++function tv_support_count_words(?array $c): string { if ($c === null) return ''; [$n, $d] = $c; return $n < 1 ? 'No tasks yet' : $d . ' of ' . $n . ' task' . ($n === 1 ? '' : 's') . ' done'; }
++
++function tv_support_line_css(): string
++{
++    return '<style>.sq-ln{display:block;font-size:.8rem;font-weight:400;color:var(--tv-meta,#5E4F3C);white-space:normal}.sq-ov{font-size:.8rem;color:#a62b2b}.sq-late{display:block;font-size:.75rem;color:var(--tv-meta,#5E4F3C)}.sq-late.on{color:#a62b2b;font-weight:600}.c-m .sq-late{display:inline}'
++        . '.sq-wh{display:inline-block;width:.85em;height:.85em;margin-left:.35em;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sqSpin .7s linear infinite}'
++        . '@keyframes sqSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sq-wh{animation-duration:2.4s}}.sq-wh[hidden]{display:none!important}</style>';
++}
++
++/**
++ * Keeps the lines and wheels on the page true without a reload (#2333's Done-when; ADR condition E, move 22470): one request for every ticket on the page to
++ * /api/support.php {act: standing, ids}, only while the page is visible: every 15 s while one of them is running, else 60 s, at once when the page shows again,
++ * longer after a failure. The web push of 0172 reaches opted-in devices, not open pages; admin-releases.js asks every 15 s the same way. TvLine.refresh() asks now.
++ */
++function tv_support_line_script(): string
++{
++    return '<script>(function(){if(window.TvLine)return;var busy=false,timer=0,fails=0,tok=null;'
++        . 'function ids(){var o={};document.querySelectorAll("[data-sq-line]").forEach(function(x){o[x.getAttribute("data-sq-line")]=1;});return Object.keys(o).slice(0,100);}'
++        . 'function sqPut(sel,id,f){document.querySelectorAll("["+sel+"=\\""+id+"\\"]").forEach(f);}'
++        . 'function sqDraw(r){Object.keys(r||{}).forEach(function(id){var s=r[id];if(!s)return;'
++        . 'sqPut("data-sq-line",id,function(x){x.textContent=s.line;x.setAttribute("data-sq-kind",s.kind);});'
++        . 'sqPut("data-sq-over",id,function(x){x.textContent=" · "+s.over;x.hidden=!s.over;});'
++        . 'sqPut("data-sq-late",id,function(x){x.textContent=s.late;x.hidden=!s.late;x.classList.toggle("on",/^Late/.test(s.late));});'
++        . 'sqPut("data-sq-count",id,function(x){x.textContent=s.count;x.hidden=!s.count;});'
++        . 'sqPut("data-sq-wheel",id,function(x){x.hidden=!s.running;});});}'
++        . 'function running(){return !!document.querySelector("[data-sq-wheel]:not([hidden])");}'
++        . 'function next(){clearTimeout(timer);if(document.hidden)return;timer=setTimeout(ask,fails?Math.min(300000,60000*Math.pow(2,fails)):(running()?15000:60000));}'
++        . 'function ask(){var l=ids();if(busy||!l.length||document.hidden)return next();busy=true;'
++        . '(tok?Promise.resolve(tok):fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json()}).then(function(s){tok=s.csrf_token||"";return tok;})).then(function(t){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":t},body:JSON.stringify({act:"standing",ids:l})});})'
++        . '.then(function(x){if(!x.ok){tok=null;throw new Error(x.status);}return x.json();}).then(function(j){sqDraw((j.data||j).standing);fails=0;}).catch(function(){fails++;}).then(function(){busy=false;next();});}'
++        . 'document.addEventListener("visibilitychange",function(){if(!document.hidden)ask();else clearTimeout(timer);});'
++        . 'window.TvLine={refresh:ask};next();})();</script>';
++}
+diff --git a/sync-app/admin/support-ticket-console.php b/sync-app/admin/support-ticket-console.php
+index dfba817..709cb30 100644
+--- a/sync-app/admin/support-ticket-console.php
++++ b/sync-app/admin/support-ticket-console.php
+@@ -210,7 +210,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+     $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
+     $fd = tv_support_founder($pdo, $t); $fw = $fd !== null && $fd['wait'] !== null; $wait = SupportQueue::waitingOn($pdo, $t, $fd !== null && $fd['jason']);   // Jason, 2026-12-24 (#2263 move 20666): an Escalated ticket names the role it waits on at its tier; Jason only at Tier V
+     $tasks = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $tasks->execute([$id]); $tasks = $tasks->fetchAll(PDO::FETCH_ASSOC);
+-    $done = count(array_filter($tasks, fn ($x) => $x['status'] === 'Done'));
++    $one = SupportQueue::standing($pdo, $t, tv_support_viewer()); [$cnt, $done] = $one['tasks'];   // #2527: the count the list shows (taskCounts: a withdrawn task leaves both numbers, move 22183 (8))
+     $thread = array_reverse(SupportQueue::thread($pdo, $id));
+     $moves = SupportQueue::moves($t); $noMove = $fw ? tv_support_wait_status($fd['jason']) : 'No status change is open from ' . $stat;   // #2445
+     $areas = array_combine(SupportQueue::areas(), array_map('tv_support_area', SupportQueue::areas()));
+@@ -340,7 +340,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+     $h .= '<div class="r"><div class="st-top">' . $act('diag', 'Diagnostic', $dgWhy) . $act('esc', 'Escalate', $esWhy) . '<span class="sp"></span>'
+         . '<span class="st-dd stat"><label for="st-status">Status</label><select id="st-status" data-st="status"' . ($moves ? '' : $off($noMove)) . '>' . $mopts . '</select></span>'
+         . '<span class="st-dd"><label for="st-pri">Priority</label>' . str_replace('data-f="priority" class=""', 'id="st-pri" data-f="priority"', $sel('priority', SupportQueue::PRIORITIES, (string) $t['priority'])) . '</span></div>'
+-        . tv_support_wait_box($wait, $fd)
++        . tv_support_top_line($pdo, $t, $one, $fw ? tv_support_wait_box($wait, $fd) : '')   // #2527: the list's own line; the box only while he is waited for
+         // the move panel: what the engine wants besides the reason (only for the event chosen)
+         . '<div class="st-mvp" id="st-mvp" role="group" aria-label="Change status"><span class="only-m"><label for="st-status-m">Move to</label><select id="st-status-m" data-st="status-m">' . $mopts . '</select></span>'
+         . '<div data-need="owner" hidden><label for="mv-owner">Who has it</label><input id="mv-owner" data-mv="owner" autocomplete="off"></div>'
+@@ -384,7 +384,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+         if ($isLeft) $lrs .= $row; else $trs .= $row;
+     }
+     $leftFold = $nLeft ? '<details class="grp" id="st-tleft"><summary>Finished hand-offs <span class="cnt2">(' . $nLeft . ': withdrawn or answered, kept for the record)</span><span class="sp"></span>' . $chev . '</summary><table class="g"><tbody>' . $lrs . '</tbody></table></details>' : '';
+-    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . count($tasks) . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
++    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . $cnt . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
+         . '<div class="st-tm" id="st-tm" hidden><button class="st-b" type="button" data-st="tadd"' . ($tkWhy !== '' ? $off($tkWhy) : ' title="Add a task the playbook does not add by itself"') . '>Add a task</button></div>'
+         . '<div class="st-rf" id="st-tf" hidden><label for="tf-task">The task (what is to be done)</label><input id="tf-task" autocomplete="off" data-spell>' . ($fw ? '<p class="st-ynote" id="tf-note">' . $e('The ticket works this task ' . $fd['when'] . ', then waits for Jason again.') . '</p>' : '') . '<p class="ak-note" data-st-tf hidden></p><div class="row"><button class="st-b fill" type="button" data-st="tfapply">Add task</button><button class="st-b" type="button" data-st="tfcancel">Cancel</button></div></div>'
+         . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
+@@ -498,6 +498,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+         . 'document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))return;["#st-dwform","#st-tierform","#st-rl"].forEach(function(id){var p=$(id);if(p&&!p.hidden)p.hidden=true;});});'
+         . 'if(window.innerWidth<768){var s=$("#st-sum");if(s)s.open=false;var rl=$("#st-rel");if(rl)rl.open=false;var th=$("#st-thread");if(th)th.open=false;}'
+         . '})();</script>';
++    $h .= tv_support_line_script();   // #2527: the line and the wheel kept true without a reload
+     $h .= '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';
+     // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
+     // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
+@@ -506,3 +507,22 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+         . 't.classList.add("tz-else");var m=document.createElement("span");m.className="tz-mine";m.textContent=TvTime.fmt(t.getAttribute("datetime"),TvTime.zone(),false,true)+" your time";t.insertAdjacentElement("afterend",m);});document.querySelectorAll(".due-mine[data-due]").forEach(function(d){var c=TvTime.fmt(d.getAttribute("data-due"),TvTime.zone(),false,true);if(c&&!/ UTC$/.test(c)){var n=document.createElement("span");n.className="due-at";n.textContent=c+" your time";d.textContent=" (";d.appendChild(n);d.appendChild(document.createTextNode(")"));}});});</script>';   // UI/UX note: the deadline's moment in the viewer's zone   // #2379, R27: every <time data-tv-time> in the viewer's zone, labelled
+     return $h;
+ }
++
++/**
++ * #2527 (support queue release 3a; design #2487 audit A1, A5, A8): the one line at the top of the ticket, from SupportQueue::standing(), the same as its row on
++ * the list: the sentence, since when (R27), how far over, the lateness, the task count and the progress wheel (#2333). While the ticket waits for Jason the
++ * box of tv_support_wait_box stays under it as it was (release 5 replaces that box).
++ */
++function tv_support_top_line(PDO $pdo, array $t, array $s, string $box = ''): string
++{
++    $e = 'tv_w_e'; $id = (int) $t['id'];
++    $since = (string) $s['since'] !== '' && in_array((string) $s['kind'], ['running', 'stopped', 'waiting', 'late_step', 'new', 'queued'], true)
++        ? '<span class="sq-since">' . ((string) $s['kind'] === 'late_step' ? 'Its time ran out ' : 'Since ') . '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime((string) $s['since'] . ' UTC'))) . '" data-tv-time data-tv-short>'
++            . $e(gmdate('n/j/y g:i A', (int) strtotime((string) $s['since'] . ' UTC'))) . '</time></span>' : '';
++    $facts = array_filter([$since, (string) $s['late'] !== '' ? tv_support_late($s, $id) : '', tv_support_count($s, $id)]);
++    return tv_support_line_css() . '<style>.st-one{margin:.5rem 0;padding:.7rem .9rem;border:1px solid var(--tv-line,#DBD2BA);border-left:4px solid #C85A17;border-radius:.5rem;background:var(--st-card,#F6F1E4)}.st-one .sq-ln{display:inline;font-size:1.1rem;font-weight:600;line-height:1.3;color:inherit}.st-one .sq-ov{font-weight:600;color:#92400E}'
++        . '.st-one .sq-f{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.2rem;font-size:.8rem;color:var(--tv-meta,#5E4F3C)}.st-one .sq-late{display:inline}.st-one .sq-nx{margin:.2rem 0 0;font-size:.82rem}</style>'
++        . '<div class="st-one"' . ($box === '' && in_array((string) $s['kind'], ['waiting', 'late_step'], true) ? ' id="st-wait"' : ' id="st-one"') . ' data-sq-id="' . $id . '"><p style="margin:0">' . tv_support_line($s, $id) . tv_support_wheel($s, $id) . '</p>'
++        . '<div class="sq-f">' . implode('', array_map(fn ($x) => '<span>' . $x . '</span>', $facts)) . '</div>'
++        . ((string) $s['next'] !== '' ? '<p class="sq-nx"><b>Next:</b> ' . $e((string) $s['next']) . '.</p>' : '') . '</div>' . $box;
++}
+diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
+index db99413..c01329f 100644
+--- a/sync-app/lib/SupportQueue.php
++++ b/sync-app/lib/SupportQueue.php
+@@ -1921,6 +1921,155 @@ SQL;
+         return 'Waiting on: ' . $role . ($b !== '' ? ', ' . mb_strimwidth(self::one($b), 0, 200, '…') : '');
+     }
+ 
++    // ---- #2527 (support queue release 3a; design #2487 v5, move 22429): the one true line ---------------------------------------------------------
++    // One function says where a ticket stands for the list's row and the top of the ticket, worked out on each load (audit A1, A8), so the two never differ.
++
++    /** The short name of the role a ticket at $tier waits on (roleAt's first words). */
++    private static function roleShort(int $tier): string
++    {
++        return $tier >= 5 ? 'Jason' : ($tier === 4 ? 'the Tier IV executive' : ($tier === 3 ? 'the CEO' : 'the Project Manager'));
++    }
++
++    /** Who holds the ticket's open "Answer the escalation" task ("the CEO"); with none, the role at its tier (roleAt). The CTO, #2527: the line names who will really answer. */
++    private static function answerHolder(PDO $pdo, int $id, int $tier): string
++    {
++        $q = $pdo->prepare("SELECT agent FROM support_tasks WHERE ticket_id = ? AND task LIKE 'Answer the escalation%' AND status IN ('Queued', 'Running', 'No-go') ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
++        $a = self::one((string) $q->fetchColumn());
++        return $a !== '' ? (preg_match('/^(the |Jason)/i', $a) ? $a : 'the ' . $a) : self::roleShort($tier);
++    }
++
++    /** "4 hours over", "35 minutes", "2 days": a span of seconds in words, whole units, rounded down. */
++    public static function span(int $sec): string
++    {
++        $sec = max(0, $sec);
++        [$n, $u] = $sec < 3600 ? [intdiv($sec, 60), 'minute'] : ($sec < 172800 ? [intdiv($sec, 3600), 'hour'] : [intdiv($sec, 86400), 'day']);
++        return $n . ' ' . $u . ($n === 1 ? '' : 's');
++    }
++
++    /**
++     * "Late by N days" from the ticket's own due date (due by the end of that day, UTC), "Due today", "in N days"; '' when it is Resolved, Closed or has
++     * no due date. Moves 22223 and 22354: words under Due, never a view, filter or count.
++     */
++    public static function lateness(array $t, ?string $now = null): string
++    {
++        if (in_array((string) ($t['status'] ?? ''), ['Resolved', 'Closed'], true) || ($t['merged_into'] ?? null) !== null || trim((string) ($t['due_at'] ?? '')) === '') return '';
++        $at = strtotime((string) $t['due_at'] . ' UTC'); if ($at === false || $at <= 0 || strpos((string) $t['due_at'], '0000-00-00') === 0) return '';   // an imported zero or unreadable date is no due date
++        $due = strtotime(gmdate('Y-m-d', $at) . ' 00:00:00 UTC');
++        $today = strtotime(gmdate('Y-m-d', $now === null ? time() : (int) strtotime($now . ' UTC')) . ' 00:00:00 UTC');
++        $d = (int) round(($today - $due) / 86400);
++        if ($d > 0) return 'Late by ' . $d . ' day' . ($d === 1 ? '' : 's');
++        return $d === 0 ? 'Due today' : 'in ' . -$d . ' day' . ($d === -1 ? '' : 's');
++    }
++
++    /**
++     * Where a ticket stands, for the list's row and the top of the ticket (#2527; design #2487 audit A1, A5, A8; moves 22217, 22223, 22274):
++     * ['kind' => done|running|stopped|waiting|late_step|new|queued|idle|unknown, 'line' => the sentence, 'who' => who it waits for ('' when nobody),
++     *  'since' => UTC 'Y-m-d H:i:s' the state began, 'over' => "N hours over" past its status's time allowed ('' when not), 'late' => lateness(),
++     *  'next' => what happens next ('' when nothing), 'tasks' => taskCounts(), 'running' => a task on it is running now (the progress wheel, #2333)].
++     * $viewer ('' | 'pm' | 'founder' | 'ceo'): the one it waits for reads "you". Reads only; never throws (a failed read says so, never a wrong line).
++     */
++    public static function standing(PDO $pdo, array $t, string $viewer = ''): array
++    {
++        {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5). Fails closed (the CTO, 22847/22848): no access(), or one that throws, reads as 'outside'
++            $a = 'outside';
++            if (method_exists(self::class, 'access')) { try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; } }
++            if ($a !== 'full') return ['kind' => 'private', 'line' => (string) ($t['status'] ?? '') . ' · ' . ((string) ($t['assigned'] ?? '') !== '' ? (string) $t['assigned'] : 'Unassigned'),
++                'who' => '', 'since' => '', 'over' => '', 'late' => '', 'next' => '', 'tasks' => null, 'running' => self::liveCall($pdo, (int) ($t['id'] ?? 0))];   // the wheel stays: it carries no words (#2525); no count, never "No tasks yet" (Release & QA 1)
++        }
++        return self::standingFull($pdo, $t, $viewer);
++    }
++
++    /** A task on the ticket whose call is live: working()'s first clause (ADR C, move 22470), the wheel's one rule. Never throws. */
++    private static function liveCall(PDO $pdo, int $id): bool
++    {
++        try {
++            require_once __DIR__ . '/SupportRun.php';
++            $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status IN ('Queued', 'Running') AND call_id LIKE 'st-%'"); $q->execute([$id]);
++            $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
++            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) > $old) return true;
++        } catch (Throwable $x) { }
++        return false;
++    }
++
++    private static function standingFull(PDO $pdo, array $t, string $viewer): array
++    {
++        $id = (int) ($t['id'] ?? 0); $st = (string) ($t['status'] ?? '');
++        $s = ['kind' => 'idle', 'line' => '', 'who' => '', 'since' => (string) ($t['status_at'] ?? ''), 'over' => '', 'late' => self::lateness($t), 'next' => '', 'tasks' => [0, 0], 'running' => false];
++        $me = ['pm' => 'the Project Manager', 'founder' => 'Jason', 'ceo' => 'the CEO'][$viewer] ?? '';
++        $for = fn (string $who) => 'Waiting for ' . ($who !== '' && $who === $me ? 'you' : $who);
++        try {
++            self::ensure($pdo); require_once __DIR__ . '/SupportRun.php'; require_once __DIR__ . '/FounderMail.php';
++            if (($t['merged_into'] ?? null) !== null) {
++                $k = self::ticket($pdo, (int) $t['merged_into']);
++                return ['kind' => 'done', 'line' => 'Merged into ' . ($k ? (string) $k['ticket_no'] : 'another ticket') . ': its work goes on there'] + $s;
++            }
++            $s['tasks'] = self::taskCounts($pdo, $id);
++            if ($st === 'Resolved') return ['kind' => 'done', 'line' => 'Resolved: it closes when the requester confirms, or after 3 days', 'next' => 'the requester confirms'] + $s;
++            if ($st === 'Closed') return ['kind' => 'done', 'line' => 'Closed'] + $s;
++            $tasks = self::tasksOf($pdo, $id);
++            $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
++            $sent = fn (array $k) => strpos((string) $k['call_id'], 'st-') === 0 && (string) substr((string) $k['call_id'], strrpos((string) $k['call_id'], '-') + 1) > $old;
++            $run = null; foreach ($tasks as $k) if (in_array((string) $k['status'], ['Queued', 'Running'], true) && $sent($k)) { $run = $k; break; }   // working()'s first clause only (ADR C, move 22470)
++            $s['running'] = $run !== null;   // #2333: only while a task's call is live, never as decoration, never the pause or a Verify read
++            $cut = fn (string $x, int $w = 200) => mb_strimwidth(self::one($x), 0, $w, '…');
++            if ($st === 'Pending' || $st === 'Escalated') {
++                $w = self::waitingOn($pdo, $t, $viewer === 'founder'); $body = (string) preg_replace('/^Waiting on: /', '', $w);
++                if ($st === 'Pending') {
++                    $pk = (string) ($t['pending_kind'] ?? '');
++                    $who = $pk === self::FOUNDER_KIND ? 'Jason' : (['requester' => 'the requester', 'ticket' => 'another ticket', 'service' => 'an outside service', 'date' => 'a scheduled date'][$pk] ?? '');
++                    $what = (string) preg_replace('/^' . preg_quote((string) (self::PENDING[$pk] ?? '-'), '/') . ',?\s*/', '', $body);
++                    if (FounderMail::openTask($pdo, $id) !== null) { $who = 'the CEO'; $what = $body; }
++                    $s['next'] = $pk === 'requester' ? 'a reminder after 2 days; it closes after 7 with no reply' : ($pk === 'date' ? 'it goes back when the date comes' : '');
++                    return ['kind' => 'waiting', 'who' => $who, 'line' => $for($who !== '' ? $who : 'a named action') . ($what !== '' ? ': ' . $cut($what) : '')] + $s;
++                }
++                $five = (int) $t['tier'] >= 5 && !empty((self::founderAsked($pdo, $id) ?? [])['open']);
++                $clock = !$five && !self::questionOpen($pdo, $t) && strpos($w, 'Waiting on: task') !== 0 && FounderMail::openTask($pdo, $id) === null;   // ADR A (move 22470): no open question, whatever escalated it (0184's note, move 22223)
++                if ($clock) {   // a step ran out of time and nobody asked a question (moves 22223, 22274): display only
++                    $who = 'the Project Manager'; $over = self::overBy($pdo, $t, true);
++                    $al = self::ALLOWED['Escalated'][self::windowPriority($pdo, $t)] ?? 0; $ran = (int) strtotime((string) $t['status_at'] . ' UTC') + (int) $al * 60; $dueAt = gmdate('Y-m-d H:i:s', min($ran, time()));   // never a time still to come (Release & QA 6)
++                    return ['kind' => 'late_step', 'who' => $who, 'over' => $over, 'since' => $dueAt, 'line' => 'Late step: no question is open. ' . ($me === $who ? 'You restart it.' : 'The Project Manager restarts it.'),
++                        'next' => 'Restart it, and it goes back at once to where it was'] + $s;
++                }
++                $who = FounderMail::openTask($pdo, $id) !== null ? 'the CEO' : self::answerHolder($pdo, $id, (int) $t['tier']);   // the CTO's Tier IV ruling on #2527: the holder of the answer task, else roleAt
++                $role = self::roleAt((int) $t['tier']); $role = strtoupper(substr($role, 0, 1)) . substr($role, 1);   // as waitingOn writes it
++                $what = strpos($body, $role . ', ') === 0 ? substr($body, strlen($role) + 2) : (strpos($body, $role) === 0 ? '' : $body);
++                if ($who === 'the CEO' && strpos($what, 'the CEO, ') === 0) $what = substr($what, 9);   // the reminder task's own words name the CEO first (Release & QA 9)
++                $s['over'] = self::overBy($pdo, $t);
++                $s['next'] = $who . ' answers it here; the ticket then goes back to where it was';
++                return ['kind' => 'waiting', 'who' => $who, 'line' => $for($who) . ($what !== '' ? ': ' . $cut($what) : '')] + $s;
++            }
++            if ($run !== null) return ['kind' => 'running', 'who' => '', 'since' => (string) $run['at'], 'line' => 'Running now: ' . ((string) $run['agent'] !== '' ? (string) $run['agent'] . ', ' : '') . 'task #' . (int) $run['id'] . ': ' . $cut((string) $run['task'], 160)] + $s;
++            foreach ($tasks as $k) if ((string) $k['status'] === 'No-go') {
++                $who = 'the Project Manager';
++                return ['kind' => 'stopped', 'who' => $who, 'since' => (string) $k['at'], 'over' => self::overBy($pdo, $t), 'line' => 'Stopped: task #' . (int) $k['id'] . ($k['next_step'] !== '' ? ': ' . $cut((string) $k['next_step']) : ''), 'next' => ($me === $who ? 'you' : $who) . ' answer' . ($me === $who ? '' : 's') . ' its one question'] + $s;
++            }
++            $queued = array_filter($tasks, fn ($k) => (string) $k['status'] === 'Queued');
++            $over = self::overBy($pdo, $t);
++            if ($st === 'Incoming' && !array_filter($tasks, fn ($k) => in_array((string) $k['status'], ['Running', 'Done', 'No-go'], true))) return ['kind' => 'new', 'over' => $over, 'line' => 'New: waiting to be picked up', 'next' => 'its first task starts on its turn'] + $s;
++            if ($queued) {
++                $p = SupportRun::paused($id, $pdo);
++                return ['kind' => 'queued', 'over' => $over, 'line' => $p !== '' ? 'Queued: held by the queue\'s pause' : 'Queued: its next task starts on its turn', 'next' => $p !== '' ? 'a release starts the queue again' : ''] + $s;
++            }
++            foreach ($tasks as $k) if ((string) $k['status'] === 'Running') return ['kind' => 'queued', 'over' => $over, 'line' => 'Running, not heard from: task #' . (int) $k['id'] . ' is checked again within minutes', 'next' => 'it is sent again once, then the Project Manager is asked'] + $s;   // a stale call before lostCalls takes it (Release & QA 8)
++            $why = self::phaseWhy($pdo, $t);
++            return ['kind' => 'idle', 'who' => $why !== '' ? 'the Project Manager' : '', 'over' => $over, 'line' => $why !== '' ? 'No task is open: ' . $why : 'Its work is done here; code moves it on', 'next' => ''] + $s;
++        } catch (Throwable $x) {
++            error_log('support standing ' . $id . ': ' . $x->getMessage());
++            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-standing-read', 'what' => 'The support queue\'s one line could not be read for a ticket', 'component' => 'support-queue', 'detail' => 'Ticket id ' . $id . ': ' . mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at SupportQueue::standing; the page says "Its state couldn\'t be read just now" meanwhile.'], $pdo); } catch (Throwable $y) {}   // FAILURE-IS-A-TICKET: one id, one ticket
++            return ['kind' => 'unknown', 'line' => 'Its state couldn\'t be read just now. Reload in a minute.'] + $s;
++        }
++    }
++
++    /** How far a ticket is past its status's time allowed (ALLOWED, the priority a person set, from its last activity): "N hours over", or ''. */
++    private static function overBy(PDO $pdo, array $t, bool $stepOnly = false): string
++    {
++        $allowed = self::ALLOWED[(string) $t['status']][self::windowPriority($pdo, $t)] ?? null;
++        if ($allowed === null) return '';
++        $from = $stepOnly ? (string) $t['status_at'] : self::lastActivity($pdo, $t);
++        $sec = time() - (int) strtotime($from . ' UTC') - $allowed * 60;
++        return $sec >= 60 ? self::span($sec) . ' over' : '';
++    }
++
+     // ---- #2445: the wait on Jason (the Founder) -----------------------------------------------------------------------------------------------
+     // When all that is left on a ticket is his answer to the CEO's Decision Brief, code sets it Pending (FOUNDER_KIND), so the queue's turn passes on, and
+     // brings it back as soon as that isn't so. Decisions/0184's note of 2026-12-25; Tier IV rulings, moves 21892, 21931, 21968, 21976, 22000.
+diff --git a/sync-app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md b/sync-app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md
+index d9dead2..82c7a76 100644
+--- a/sync-app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md
++++ b/sync-app/ui/faq/180-work-queue/0080-support-ticket-waiting-on.md
+@@ -1,5 +1,5 @@
+ ### On a support ticket, who is it waiting on, and where is its Done-when?
+-If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. Jason (the Founder) is named only for a Tier V question, or while a brief from the CEO waits for his answer; both reach him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, Jason's answer, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so, with the reason and whose turn it is. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it.
++If you work on the team, open the Dashboard & Pulse, Support queue, and a ticket. An Escalated ticket says beside its status who it waits on and the question it waits for: at Tier I or II the Project Manager, at Tier III the CEO, at Tier IV the Tier IV executive. The line at the top of the ticket names whoever holds its "Answer the escalation" task, and the role at its tier only until that task exists (see "what does the line under a ticket say"). Jason (the Founder) is named only for a Tier V question, or while a brief from the CEO waits for his answer; both reach him as a Decision Brief. A Pending ticket says what it waits on (the requester's reply, Jason's answer, another ticket, an outside service or a date). A finished task, and a Resolved or Closed ticket, never says it is waiting on anyone: a ticket is done once it is Resolved, when its check confirms every Done-when item with evidence, and the queue's Open list no longer counts it. While the support queue is paused, a task says so, with the reason and whose turn it is. Under the request you see the ticket's Done-when as it is now, numbered, and where it comes from; the first words the request came in with are not shown once a newer Done-when replaces them. It is listed whole. Verify reads up to 20 items of up to 1,000 characters each; items past 20 are marked "not read by Verify", and a Done-when past either limit holds Verify, with one question to the Project Manager, until ✎ shortens or splits it (nothing is cut). Tasks that are finished leftovers of earlier hand-offs (withdrawn tasks, answered escalations) fold away under "Finished hand-offs", closed, kept for the record. A check of the ticket that a team session started by hand is recorded on the thread like one started with Verify now, naming who started it.
+ 
+ When the only thing a ticket still waits for is Jason's answer, its status is "Pending · Requester reply (Jason)", and a box at the top of the ticket quotes each question he is asked; the ticket's tier doesn't change. Only his own ruling, recorded on the ticket on his own login, answers it: a reply to an email moves nothing. With two briefs he answers one at a time, and the ticket then waits for the other. An answer passed on by someone else, or by one of our sessions, doesn't count: it is kept on the ticket with their name, and the ticket keeps waiting. If the ticket gets another task meanwhile, it works that task, then waits for him again. The wait also ends if the brief is run again or withdrawn; neither is his approval.
+ 
+diff --git a/sync-app/ui/faq/180-work-queue/0150-support-ticket-one-line.md b/sync-app/ui/faq/180-work-queue/0150-support-ticket-one-line.md
+new file mode 100644
+index 0000000..a4aaece
+--- /dev/null
++++ b/sync-app/ui/faq/180-work-queue/0150-support-ticket-one-line.md
+@@ -0,0 +1,10 @@
++### On the support queue, what does the line under a ticket say, and what is the spinning wheel?
++If you work on the team, open the Dashboard & Pulse, then Support queue. Each ticket has one line that says where it stands and who acts next. The same line shows at the top of the ticket's page, worked out again each time the page loads, so the list and the ticket never disagree. It reads, for example, "Running now: Builder, task #12: Make the fix", "Waiting for the CEO: how should a bounced reply be caught?", "Queued: its next task starts on its turn", "Stopped: task #12: …" or "New: waiting to be picked up". When the person reading is the one it waits for, it says "Waiting for you".
++
++An Escalated ticket names whoever holds its "Answer the escalation" task. If there is no such task yet, it names the role at the ticket's tier. "Late step: no question is open" means a ticket is Escalated but nobody has been asked a question. The Project Manager restarts it, and it goes back at once to where it was. "4 hours over" says how far past its status's time allowed a ticket is. "Late by 6 days" is from the ticket's own due date (the end of that day, UTC), and "Due today" or "in 3 days" means it isn't late yet. Neither is a view or a filter: inside each status the most urgent come first.
++
++On a private ticket you aren't working on, the line shows only its status and owner, and the wheel; nothing else about it.
++
++The count, such as "2 of 3 tasks done", leaves out withdrawn tasks from both numbers. The small spinning wheel beside a status shows only while one of the ticket's tasks is actually running. It goes when the task ends, without a reload: an open page checks again every 15 seconds while something runs, every minute otherwise, and at once when you come back to the tab. The line on the list's own rows is coming with the list's next release; until then it shows at the top of each ticket.
++
++Staff only: this is the team's page.
+diff --git a/sync-storage/api/support.php b/sync-storage/api/support.php
+index db844f6..31dfc24 100644
+--- a/sync-storage/api/support.php
++++ b/sync-storage/api/support.php
+@@ -33,6 +33,19 @@ $in = Response::jsonBody();
+ $who = trim((string) ($me['display_name'] ?? '')) !== '' ? trim((string) $me['display_name']) : 'Staff #' . (int) $me['id'];
+ $tz = (string) ($in['tz'] ?? '');
+ try {
++    if ((string) ($in['act'] ?? '') === 'standing') {   // #2527 (ADR D, move 22470): read only, before the one-ticket lookup: each ticket's line, lateness, count and wheel, for the page's redraw (#2333)
++        require_once __DIR__ . '/../../app/lib/SupportRun.php'; require_once __DIR__ . '/../../app/admin/support-console.php';
++        $raw = is_array($in['ids'] ?? null) ? array_values($in['ids']) : [];
++        $ids = array_values(array_unique(array_map('intval', array_filter($raw, fn ($v) => is_int($v) || (is_string($v) && ctype_digit($v))))));   // Release & QA 4: a junk id is never read as another ticket
++        if (!$raw || count($raw) > 100 || count($ids) !== count(array_unique(array_map('strval', $raw)))) Response::error('Send from 1 to 100 ticket ids, each a number.', 422, 'ids');
++        $viewer = tv_support_viewer(); $out = [];
++        foreach ($ids as $i) {
++            if ($i < 1 || !($k = SupportQueue::ticket($pdo, $i))) continue;   // a ticket that isn't here is left out, never an error for the rest
++            $s = SupportQueue::standing($pdo, $k, $viewer);   // masked per ticket for staff outside a restricted one (#2525)
++            $out[$i] = ['kind' => $s['kind'], 'line' => $s['line'], 'over' => $s['over'], 'late' => $s['late'], 'running' => (bool) $s['running'], 'count' => tv_support_count_words($s['tasks'] ?? null)];
++        }
++        Response::success(['standing' => (object) $out]);
++    }
+     $id = (int) ($in['id'] ?? 0);
+     $t = SupportQueue::ticket($pdo, $id);
+     if (!$t) Response::error('That ticket isn\'t here.', 404, 'not_found');

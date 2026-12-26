@@ -206,7 +206,7 @@ try {
 // ---- (d) the API, end to end: the endpoint file in a child PHP, with the site's Auth, Response and Access stood in ----------------------------------
 $tmp = sys_get_temp_dir() . '/sq-vis-' . bin2hex(random_bytes(3)); @mkdir($tmp . '/website/api', 0777, true); @mkdir($tmp . '/app/lib', 0777, true); @mkdir($tmp . '/app/admin', 0777, true); @mkdir($tmp . '/app/data', 0777, true);
 copy($web . '/api/support.php', $tmp . '/website/api/support.php');
-foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);
+foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f); if (is_file($app . '/lib/SupportAct.php')) copy($app . '/lib/SupportAct.php', $tmp . '/app/lib/SupportAct.php');   // #2528: the endpoint's one-time keys
 copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php'); file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"visibility test: no runner starts"}');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', ' . var_export($pass, true) . ', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } public static function t(string $t): string { return $t; } }');
 file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public const RANK = ' . var_export(Access::RANK, true) . '; public const DEPT_NAMES = ' . var_export(Access::DEPT_NAMES, true) . ';

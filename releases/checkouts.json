@@ -2,185 +2,45 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "website/admin/support-ticket.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
-   "why": "#2543 \u00b7 #2543 1b: Billing -> Finance with the CFO's conditions 1 and 3; Details line and pencil and the per-item Verify form, built beside the claimed page function",
-   "since": "2026-12-25T22:54:45Z",
-   "expires": "2026-12-26T02:54:45Z",
-   "release": "support-visibility-1b-2543",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
-   "why": "#2543 \u00b7 #2543 1b: Billing -> Finance with the CFO's conditions 1 and 3; Details line and pencil and the per-item Verify form, built beside the claimed page function",
-   "since": "2026-12-25T22:54:45Z",
-   "expires": "2026-12-26T02:54:45Z",
-   "release": "support-visibility-1b-2543",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/support-ticket-visibility.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
-   "why": "#2543 \u00b7 #2543 1b: Billing -> Finance with the CFO's conditions 1 and 3; Details line and pencil and the per-item Verify form, built beside the claimed page function",
-   "since": "2026-12-25T22:54:47Z",
-   "expires": "2026-12-26T02:54:47Z",
-   "release": "support-visibility-1b-2543",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/staging-tables.php",
+   "path": "app/admin/support-ticket-console.php",
    "functions": [
-    "(top)",
-    "OWN"
+    "tv_support_ticket_page",
+    "tv_support_ticket_script"
    ],
    "kind": "change",
-   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
-   "why": "#2543 \u00b7 #2543 1b: support_reads named in staging-tables' OWN list (each site's own reads)",
-   "since": "2026-12-25T23:05:52Z",
-   "expires": "2026-12-26T03:06:57Z",
-   "release": "support-visibility-1b-2543",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "doneWhenLines",
-    "doneWhenOf"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
-   "why": "#2543 \u00b7 #2543 1b: the PM's finding: a request's later 'Done when:' lines are items, not prefixes",
-   "since": "2026-12-25T23:10:37Z",
-   "expires": "2026-12-26T03:11:59Z",
-   "release": "support-visibility-1b-2543",
-   "callers": {}
+   "session": "session_01CXLi5jmB9i6j5S5bJetcW3",
+   "why": "#2527 \u00b7 #2527 3b: Release & QA's No-go 23006 (task counts, Status select)",
+   "since": "2026-12-26T04:27:21Z",
+   "expires": "2026-12-26T08:41:43Z",
+   "release": "support-ticket-layout-2527.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "website/admin/support-ticket.php"
+    ]
+   }
   },
   {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kKYaL129ux2Y3qUCT",
-   "why": "#2527 \u00b7 #2527 r3a: three lines in the ticket page (the top line, the count, the script); the API's read-only standing",
-   "since": "2026-12-26T01:08:21Z",
-   "expires": "2026-12-26T05:08:21Z",
-   "release": "support-one-line-2527",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kKYaL129ux2Y3qUCT",
-   "why": "#2527 \u00b7 #2527 r3a: three lines in the ticket page (the top line, the count, the script); the API's read-only standing",
-   "since": "2026-12-26T01:08:21Z",
-   "expires": "2026-12-26T05:08:21Z",
-   "release": "support-one-line-2527",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportIntake.php",
-   "functions": [
-    "receive"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b",
-   "since": "2026-12-26T01:12:39Z",
-   "expires": "2026-12-26T05:12:39Z",
-   "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "startTask"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b",
-   "since": "2026-12-26T01:12:39Z",
-   "expires": "2026-12-26T05:12:39Z",
-   "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "nextInOrder"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b",
-   "since": "2026-12-26T01:12:39Z",
-   "expires": "2026-12-26T05:12:39Z",
-   "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_private_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b",
-   "since": "2026-12-26T01:12:39Z",
-   "expires": "2026-12-26T05:12:39Z",
-   "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/data/support-intake-map.json",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b",
-   "since": "2026-12-26T01:12:39Z",
-   "expires": "2026-12-26T05:12:39Z",
-   "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportIntake.php",
-   "functions": [
-    "byStaffKey",
-    "closeTest",
-    "ensureStaff",
-    "fromStaff",
-    "hasTest",
-    "heldKind",
-    "madeBy",
-    "members",
-    "staffFirst"
+    "tv_support_thread_sys"
    ],
    "kind": "add",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b (new functions)",
-   "since": "2026-12-26T01:12:42Z",
-   "expires": "2026-12-26T05:12:42Z",
-   "release": "support-create-staff-2530",
+   "session": "session_01CXLi5jmB9i6j5S5bJetcW3",
+   "why": "#2527 \u00b7 #2527 3b: system steps behind the switch",
+   "since": "2026-12-26T04:27:26Z",
+   "expires": "2026-12-26T08:27:26Z",
+   "release": "support-ticket-layout-2527.zip",
    "callers": {}
   },
   {
-   "path": "website/api/support-create.php",
+   "path": "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md",
    "functions": [],
    "kind": "add",
-   "session": "session_01CXLi5i4QwU7QjcjTX22c7g",
-   "why": "#2530 \u00b7 #2530 r6a: rebuild on live 44e8c4b (new functions)",
-   "since": "2026-12-26T01:12:42Z",
-   "expires": "2026-12-26T05:12:42Z",
-   "release": "support-create-staff-2530",
+   "session": "session_01CXLi5jmB9i6j5S5bJetcW3",
+   "why": "#2527 \u00b7 #2527 3b: FAQ 0160",
+   "since": "2026-12-26T04:27:28Z",
+   "expires": "2026-12-26T08:41:43Z",
+   "release": "support-ticket-layout-2527.zip",
    "callers": {}
   }
  ],
