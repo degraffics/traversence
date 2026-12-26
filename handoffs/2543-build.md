@@ -35,3 +35,14 @@
 - The claims went back at this handoff. Claim again for release support-visibility-1b-2543, checking the paths in release.json's "scope": SupportQueue.php::READ_DEFAULTS,ensure,line,open,save,seeLine,viewer (change), ensureReads,logRead,maskCards,maskStored,readsOf,readsShown (add); SupportRun.php::doneWhenLines,doneWhenOf; staging-tables.php::(top),OWN; support-ticket-visibility.php (add); website/admin/support-ticket.php; FAQ 0125.
 - The 1b copy of each file is in the zip on PR #2973. Merge it three ways against 44e8c4b onto 3a's live copy (the playbook's rebuild steps), then run both tests, map_check, zipcheck and `release_send.py preflight`. The gates go to Release & QA (session_01CXLi5m6NqGBnwvLYRogYX1), the CTO (session_01CXLi5hT79qEYe9Kewj454P) and the CFO (session_01CXLi5kBbLr8WzVJkKrC5iu).
 - Tests run here on a local MariaDB (apt mariadb-server; it stops when the session idles, restart it with mysqld_safe).
+
+## Rebuild (05:10 UTC, 2026-12-26): on live Sync 04:44 (dc77b80, after 6a #871, 4 #872, 2b #873, 3b #874)
+- Three-way merge from 44e8c4b: one conflict (staging-tables `OWN`), resolved by keeping live's list and adding `support_mask_backup` and `support_reads`. Zip sha256 85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753.
+- CTO 22892/22933: `SupportIntake::receive` writes `made_subject` through `maskCards()`; `maskStored()` masks it (only where the column exists).
+- ADR manager 22918 (b): `support_tasks.evidence` is masked on every write that carries free text (`SupportQueue::taskDone`; `SupportRun::onWork`, `applyVerify`, `passVerify`, `founderRuling`) and `maskStored()` lists it (backup tag `task`). The ones left as they are write only code's own words with ids (`taskDone`'s "Not needed: task #n", `endStopTasks`, `unreadTasks`). The Verify form's evidence is a thread line's evidence, masked in `line()`.
+- PM 22939: the single "Who can see it" row sits in the slot 3b left at the end of `st-sum` (3b draws none); the shots script counts one row at both widths.
+- Tests: details 39/0 (planted faults fail it: no mask in `taskDone`; `made_subject` and task evidence out of `maskStored`; no mask on `made_subject`); visibility 61/0. Shots retaken at 1280 and 390; on the phone the fixed action bar sits at the page's foot.
+- Zip check: one block left, support-founder-steps-2537 (#2537 5b) also carries `SupportRun.php` (other functions); whichever goes first, the other rebuilds on its live copy.
+
+## What the system learned
+- **A column a later release adds isn't covered by a mask written before it.** `made_subject` came with 6a after 1b's masking was built; the one-time pass now reads the table's columns, so a missing column is skipped, not an error.
