@@ -55,6 +55,7 @@ sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
 import refusal_reasons  # noqa: E402
 import gate_roles  # noqa: E402
 import session_tell  # noqa: E402   #2558, move 23040: the builder's session told on its PR
+import map_check  # noqa: E402   #2624: the map path rule send.py refuses by
 
 HANDOVER = 'releases/handover/'
 INBOX = 'releases/inbox/'
@@ -780,12 +781,13 @@ def cmd_next(a, gh=None, cwd=DOCS):
 
 
 def overlay_tests(head, ticket, cwd=DOCS, records=()):
-    """Only the PR's tools/<area>-tests/ files, its handoffs/<ticket>-map.json and its declared records files (move 22886; byte-checked
+    """Only the PR's tools/<area>-tests/ files, its ticket's maps (map_check.MAP_RULE, #2624: handoffs/<ticket>-map.json or a split part's
+    handoffs/<ticket>-<part>-map.json, the rule send.py refuses by) and its declared records files (move 22886; byte-checked
     against the zip by pick) are laid over main's code (CTO M1): send.py's own tools stay main's."""
     names = git('diff', '--name-only', 'origin/main...%s' % head, cwd=cwd).split()
     took = []
     for n in names:
-        if re.match(r'^tools/[\w-]+-tests/', n) or n == 'handoffs/%s-map.json' % ticket or n in records_of({'records': list(records)}):
+        if re.match(r'^tools/[\w-]+-tests/', n) or map_check.map_path_ok(n, ticket) or n in records_of({'records': list(records)}):
             b = show(head, n, cwd)
             if b is not None:
                 os.makedirs(os.path.dirname(os.path.join(cwd, n)), exist_ok=True)

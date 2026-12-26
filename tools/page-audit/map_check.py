@@ -3,7 +3,7 @@
 
     python3 tools/page-audit/map_check.py handoffs/<ticket>-map.json --mirror <traverse-3way-sync checkout> [--zip release.zip] [--docs <repo>]
 
-The map is handoffs/<ticket>-map.json (fixed template; `--template` prints one):
+The map is handoffs/<ticket>-map.json, or handoffs/<ticket>-<part>-map.json for one part of a split release (MAP_RULE, #2624; fixed template; `--template` prints one):
   path[]       the page or endpoint end to end, each step {"kind": manifest|route|render|endpoint|library|table|file, "name": ...}
                  manifest  "<module>/<section>"  (a section key in app/admin/manifests.php, live or zip)
                  route/render/endpoint/library/file   a site path (app/..., website/..., trvgo/...), optionally "path:function"
@@ -27,6 +27,18 @@ import next_step  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
+# #2624: the one rule for where a release's map may live, read by send.py (preflight and release-send's door both run it) and by
+# release_send.overlay_tests (what it lays over main's tree): handoffs/<ticket>-map.json, or handoffs/<ticket>-<part>-map.json for a
+# split release (R3a-2a, R3a-2b each name their own). A name outside it is refused with MAP_RULE's words, before and after the push alike.
+MAP_RULE = 'handoffs/<ticket>-map.json, or handoffs/<ticket>-<part>-map.json for one part of a split release'
+
+
+def map_path_ok(name, ticket):
+    """True when name is a map path this ticket's release may name (MAP_RULE)."""
+    t = str(ticket or '').strip().lstrip('#')
+    return bool(t.isdigit() and re.match(r'^handoffs/%s(-[a-z0-9]+)*-map\.json$' % t, str(name or '').strip()))
+
+
 TO_MIRROR = {'app/': 'sync-app/', 'website/': 'sync-storage/', 'trvgo/': 'sync-trvgo/'}
 KINDS = ('manifest', 'route', 'render', 'endpoint', 'library', 'table', 'file')
 SEARCH_OVER = ['decisions/', 'tools/', '.github/', 'live mirror']

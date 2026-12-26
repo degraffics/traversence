@@ -162,7 +162,7 @@ def needs_map(files):
 
 
 def map_problems(plan, files, zpath, mirror):
-    """[] when the map is named (or not needed) and Go; else the reasons. The map is handoffs/<ticket>-map.json in this working tree."""
+    """[] when the map is named (or not needed) and Go; else the reasons. The map is in this working tree under map_check.MAP_RULE (#2624)."""
     named = str(plan.get('map') or '').strip()
     pages = needs_map(files)
     if not named:
@@ -172,9 +172,12 @@ def map_problems(plan, files, zpath, mirror):
                     % ', '.join(pages[:3]) + (' and %d more' % (len(pages) - 3) if len(pages) > 3 else '')]
         return []
     f = os.path.normpath(os.path.join(DOCS, named))
+    if not map_check.map_path_ok(named, plan.get('ticket')):   # #2624: the one rule release-send's overlay also reads, so preflight agrees
+        refusal_reasons.add('map/no-file', map=named)
+        return ['release.json\'s "map" is %s, which release-send never lays over main\'s tree: a map is %s' % (named, map_check.MAP_RULE)]
     if not f.startswith(DOCS + os.sep) or not os.path.isfile(f):
         refusal_reasons.add('map/no-file', map=named)
-        return ['release.json\'s "map" is %s, which isn\'t a file in this working tree (handoffs/<ticket>-map.json)' % named]
+        return ['release.json\'s "map" is %s, which isn\'t a file in this working tree (%s)' % (named, map_check.MAP_RULE)]
     go, res = map_check.check(f, mirror, zpath, DOCS)
     if not go:
         for i, ok, _w in res:

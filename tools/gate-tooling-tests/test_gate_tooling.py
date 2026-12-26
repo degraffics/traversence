@@ -190,16 +190,18 @@ class SendMapRule(unittest.TestCase):
         self.assertEqual(send.map_problems({}, ['app/lib/X.php', 'tools/x'], None, MIRROR), [])   # a library alone needs none
 
     def test_a_named_map_is_checked_and_a_no_go_refuses(self):
-        f = os.path.join(ROOT, 'handoffs', 'zz-test-map.json')
+        f = os.path.join(ROOT, 'handoffs', '999999-zz-test-map.json')
         try:
             json.dump(with_(reuse=['app/lib/SupportQueue.php:gone']), open(f, 'w'))
-            r = send.map_problems({'map': 'handoffs/zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR)
+            r = send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR)
             self.assertEqual(len(r), 1); self.assertIn('No-go', r[0]); self.assertIn('gone', r[0])
             json.dump(dict(MAP, placement=PLACEMENT), open(f, 'w'))   # the rules registry (#2276) asks an admin map for its AOS §8 placement
-            self.assertEqual(send.map_problems({'map': 'handoffs/zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR), [])
+            self.assertEqual(send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR), [])
         finally:
             if os.path.exists(f): os.remove(f)
-        self.assertIn('isn\'t a file', send.map_problems({'map': 'handoffs/none.json'}, self.PAGE, None, MIRROR)[0])
+        self.assertIn('isn\'t a file', send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-none-map.json'}, self.PAGE, None, MIRROR)[0])
+        # #2624: a name outside map_check.MAP_RULE is refused (release-send would never lay it over), whatever the working tree holds
+        self.assertIn(send.map_check.MAP_RULE, send.map_problems({'ticket': 999999, 'map': 'handoffs/none.json'}, self.PAGE, None, MIRROR)[0])
 
 
 class Registry(unittest.TestCase):
