@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2536,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 2b (#2536; handoffs/2536-build.md on PR #2987, zip 82d0691e, built on d0d55bd; scope is handoffs/2526-build.md's 'Open, for 2b'). Go, with three conditions.\nAlready set:\n- The ask line is one line above the statuses, never a view: Jason 22354, the PM 22358, 22388, and 0184 \u00a71's #2487 note item 1.\n- The paused line: 0184 \u00a71's #2426 note item 3 (the file is the switch); SupportRun's pause and paused.\n- Now and Next: the #2426 note items 1-4, nextInOrder.\n- Escalated's 'N to restart', the PM's only: build-notes.md (22416), 0184 \u00a72's #2487 note.\n- Private rows by number only, sorted by ticket number: 22279 and 22285; the CTO's note in 2526-build.\n- Fails closed through access(): 22847.\n- A read failure opens one system ticket by a stable id: 0184 \u00a75, 'failure is a ticket'.\n- Each row's line, wheel and Late by come from #2527's standing(): 0184 \u00a72's #2487 note.\n- The FAQ entry: R16.\n- waitingLines and tv_support_waiting_lines are new code for approved design (#2487 v5, 22429), not a new setting. Nothing in the decisions duplicates them.\nConditions:\n(a) 'Now' must match Jason's ruling of ~14:55 UTC (0184 \u00a78's note, item 2; #2532, move 22452) and the pause file as live ('together': true; the PM, 22549). The allow list runs at once, and every ticket off it keeps the one turn (the support_turn row). waitingLines sets now = allow only and computes next past allow plus list. So the off-list ticket holding the turn never shows as Now, and can show as Next while it already holds the turn. Fix: Now is the allow list's open tickets plus the turn's holder, read from support_turn (SupportRun::advance), never derived. Next is the one after the holder. Add a test with together:true and a turn holder off the list. 'Now and Next, one at a time' (my 22387) is replaced, for the list, by 22452.\n(b) The CEO's ask line is approved design, not optional. The Staff Views reviewer required it (22388), and the v5 pass confirmed it (22415). tv_support_viewer() has no 'ceo', so open its ticket now (R0), not only a hand-off note. Until then, the FAQ entry and the line say nothing false about the CEO.\n(c) Open them as tickets, not hand-off notes: queue_turn.php's check that fails on live ('read again: its status's own steps are on it at once'), and the two orders in listByStatus and listPage (ADR condition 5 of #2526). The PM places them.",
-    "role": "ADR manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22985,
-   "at": "2026-12-26T04:08:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support-queue",
@@ -4801,7 +4788,21 @@
    },
    "n": 23384,
    "at": "2026-12-26T17:47:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2626,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2626 r2 build gate, dispatcher-lease-2626.zip (PR #3025, head 6bf2c4335, sha f42bf32a\u2026a856); replaces my No-go 23373. Laid over a fresh copy of live 03e8bdb (still live), local MariaDB: r2626.php 21/0 (exit 0), 9/12 on live alone. php -l clean, nothing removed. My 23373 blocker is answered in the code itself, not only in the test. (1) crashes() keeps a job marked while its own run (job_runs since running_since, finished_at NULL) is open and inside its class's kill + 60 s, so a killed call's orphan isn't cleared when the 90 s lease lapses. (2) tick() skips any job still marked running (line 416), whether or not it is due and including woken Routine jobs on Fast, so no second copy can start beside an orphan or a live run. Every classed job opens its job_runs row through Scheduler::run() at its top (I checked every CLASS_OF script), so an orphan is always visible. The test covers an orphan still open after the dead lease (open = 1): the next call takes the class and runs other Routine jobs (calls not empty) but not the orphan's, which stays marked. After it finishes well there is no strike, and an orphan past kill + 60 is the crash it always was. Rest of Routine on time: the next call is no longer stood down for 900 s; it runs once the 90 s lease lapses. Suggestion, not blocking: make the orphan case force the orphan's job due, so the test proves the skip rather than relying on its cron.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856"
+   },
+   "n": 23385,
+   "at": "2026-12-26T17:49:34Z"
   }
  ],
- "last_n": 23384
+ "last_n": 23385
 }
