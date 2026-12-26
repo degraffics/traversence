@@ -91,12 +91,12 @@ for (const w of [1280, 390]) {
   ps = (await posts(p)).filter(x => x.act === 'actions');
   ok(`${w} two asks: the second answered alone, naming its own brief; the first is untouched`, (await two.count()) === 2 && ps.length === 1 && ps[0].actions[0].brief === await two.nth(1).getAttribute('data-brief') && await two.nth(0).locator('[data-fs-step=review]').isVisible(), ps);
   await shot(p, 'two', w); await p.close();
-  // staff: greyed, with the reason, nothing sent; the Project Manager: Withdraw needs a reason, then sends through the one applier
+  // staff: greyed, with the reason, nothing sent; Jason (#2583: the one who may on the page): Withdraw needs a reason, then sends through the one applier
   p = await open(w, 'staff'); await p.locator('[data-fs-q] summary').click(); await p.locator('[data-fs=withdraw]').click({ force: true }); await p.waitForTimeout(200);
-  ok(`${w} staff: Withdraw is greyed and says why; nothing is sent`, (await posts(p)).length === 0 && /Only the CEO, the Project Manager or Jason withdraws a question asked of Jason, or asks it again/.test(await p.evaluate(() => document.body.innerText)));
+  ok(`${w} staff: Withdraw is greyed and says why; nothing is sent`, (await posts(p)).length === 0 && /Only Jason withdraws a question asked of him, or asks it again, on this page; the CEO and the Project Manager do it through their own tasks/.test(await p.evaluate(() => document.body.innerText)));
   await shot(p, 'staff', w); await p.close();
   p = await open(w, 'pm'); await p.locator('[data-fs-q] summary').click(); await p.locator('[data-fs=withdraw]').click(); await p.waitForTimeout(200);
-  ok(`${w} the Project Manager: Withdraw with no reason asks for one, sends nothing`, (await posts(p)).length === 0 && /Say why first: it is kept on the thread/.test(await p.evaluate(() => document.body.innerText)));
+  ok(`${w} Jason: Withdraw with no reason asks for one, sends nothing`, (await posts(p)).length === 0 && /Say why first: it is kept on the thread/.test(await p.evaluate(() => document.body.innerText)));
   await p.locator('[data-fs-q] .fs-why').fill('Asked twice'); await p.locator('[data-fs=withdraw]').click(); await p.waitForTimeout(300); ps = (await posts(p)).filter(x => x.act === 'actions');
   ok(`${w} … with a reason: one task_withdraw with it`, ps.length === 1 && ps[0].actions[0].type === 'task_withdraw' && ps[0].actions[0].reason === 'Asked twice' && ps[0].actions[0].task_id > 0, ps);
   await p.close();

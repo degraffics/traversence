@@ -5565,6 +5565,171 @@
     }
    ],
    "session": "st-996-261226073003"
+  },
+  {
+   "n": 423,
+   "task": 997,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-997-261226080502",
+   "run": "51919363099",
+   "evidence": "Actions run 51919363099 started (call st-997-261226080502)",
+   "session": "st-997-261226080502"
+  },
+  {
+   "n": 424,
+   "task": 998,
+   "ticket": 7,
+   "event": "started",
+   "call": "st-998-261226080503",
+   "run": "51919364923",
+   "evidence": "Actions run 51919364923 started (call st-998-261226080503)",
+   "session": "st-998-261226080503"
+  },
+  {
+   "n": 425,
+   "task": 997,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. The question is the one the CEO answered in task #936: the only remaining change is a third entry, require_once __DIR__ . '/DocsRepo.php';, in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php (the packet's copy still has only two entries, so the test's 'no migration still marked' check fails). ReleaseWatch.php stays as is. This round was queued only because the build job keeps failing (task #874), which is machinery ticket TRV-20261226-00017, not an open decision. I ran no tests this round.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): #936 stands, Tier IV, decided here and not sent to Jason. Add require_once __DIR__ . /DocsRepo.php; as a third entry in the line-12 strip list of test_markdelivery_migration.php; leave ReleaseWatch.php unchanged. Task #874 is blocked by machinery ticket TRV-20261226-00017, not by a question. The Project Manager re-sends #874 when that ticket is fixed. Nothing more to escalate.",
+     "cite": "decisions/0184 s2; R20; thread task #936 and task #874"
+    }
+   ],
+   "session": "st-997-261226080502"
+  },
+  {
+   "n": 426,
+   "task": 998,
+   "ticket": 7,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the full thread. No question is open. The same escalation task has been re-queued 6 times (95, 125, 144, 425, 824, 843, 875, 932); each CEO answer said build gaps 1 and 2 as planned in task 65. The only cause is the Resolving timer running with no build task on the ticket. This answer adds that task.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO (Tier IV, nothing to Jason): no question is open. Rulings of tasks 425, 824, 843 and 932 stand: build gaps 1 and 2 as planned in task 65 (support@ reader files replies on the thread; Pending Requester reply returns itself; per-message bounce address marks Not delivered and escalates). Conditions: test accounts only (R29), nothing private to external models (0164), unmatched mail held for staff, idempotent on Message-ID. A build task is added so the Resolving timer is answered by work, not by another CEO ruling.",
+     "cite": "decisions/0184 \u00a75; R35; R36; rulings of tasks 425, 824"
+    },
+    {
+     "type": "task_add",
+     "task": "Build gaps 1 and 2 as planned in task 65 under the CEO rulings of tasks 425/824/932; one release, verified on live via live-read support",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-998-261226080503"
+  },
+  {
+   "n": 427,
+   "task": 1006,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-1006-261226090004",
+   "run": "51925165669",
+   "evidence": "Actions run 51925165669 started (call st-1006-261226090004)",
+   "session": "st-1006-261226090004"
+  },
+  {
+   "n": 428,
+   "task": 1006,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. No new question: the 09:00 escalation is only the 60-minute clock on Evaluating. Main still has the leftover Issue step issue.r0 (releases/support-queue-playbooks.json:587); playbook_check.py on main says Go (48 tools to build, listed gaps). Rulings of tasks 996, 967, 931 stand.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO, Tier IV: #996 and the rulings before it stand, nothing new to decide. The clock overrun is the wait on machinery ticket TRV-20261225-00146. Task #808 runs again, text unchanged, once it is fixed; no session hand-edits the playbook files meanwhile. Then re-run playbook_check.py and resubmit to the CTO. Nothing goes to Jason.",
+     "cite": "decisions/0184 s1, s5, s8; CLAUDE.md R0, R20; rulings of tasks 996, 967, 931, 891"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1006,
+     "evidence": "Ruling recorded; work goes on."
+    }
+   ],
+   "session": "st-1006-261226090004"
+  },
+  {
+   "n": 429,
+   "event": "verify_ticket",
+   "ticket": 238,
+   "task": 0,
+   "call": "sv-238-261226100813",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51932532532",
+   "items": [
+    {
+     "n": 1,
+     "item": "founder_actor_role-test passes",
+     "verdict": "Go",
+     "evidence": "test tools/support-step5-tests/founder_actor_role.php: passed"
+    }
+   ],
+   "evidence": "item 1 Go",
+   "session": "support-live-read (workflow run 51932532532)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 430,
+   "task": 1028,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-1028-261226101003",
+   "run": "51932736566",
+   "evidence": "Actions run 51932736566 started (call st-1028-261226101003)",
+   "session": "st-1028-261226101003"
+  },
+  {
+   "n": 431,
+   "task": 1028,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: the 10:05 escalation is only the 60-minute clock on Evaluating. No new question. Rulings of #1006, #996, #967 and before stand; the wait is machinery ticket TRV-20261225-00146.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO, Tier IV: #1006 and the rulings before it stand, nothing new to decide. The clock overrun is the wait on machinery ticket TRV-20261225-00146. Task #808 runs again, text unchanged, once it is fixed; no session hand-edits the playbook files meanwhile. Then re-run playbook_check.py and resubmit to the CTO. Nothing goes to Jason.",
+     "cite": "decisions/0184 s1, s5, s8; CLAUDE.md R0, R20; rulings of tasks 1006, 996, 967, 931"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1028,
+     "evidence": "Ruling recorded; work goes on."
+    }
+   ],
+   "session": "st-1028-261226101003"
+  },
+  {
+   "n": 432,
+   "task": 1029,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-1029-261226102002",
+   "run": "51933822200",
+   "evidence": "Actions run 51933822200 started (call st-1029-261226102002)",
+   "session": "st-1029-261226102002"
+  },
+  {
+   "n": 433,
+   "task": 1029,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Re-ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: 'ok migrations only not marked'; 'FAIL no migration still marked' because markDelivery's require_once of DocsRepo.php is not stripped (line 12 strip list has only Database.php and Releases.php). Same state as the rulings of tasks #936 and #997; no new question is open, so the earlier ruling stands.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rulings of #936 and #997 stand, Tier IV, decided here and not sent to Jason. Add require_once __DIR__ . '/DocsRepo.php'; as a third entry in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php; ReleaseWatch.php stays unchanged. Task #874 waits on machinery ticket TRV-20261226-00017, not on a question; the Project Manager re-sends it when that is fixed. Nothing to escalate.",
+     "cite": "decisions/0184 s2; R20; thread tasks #936, #997, #874"
+    }
+   ],
+   "session": "st-1029-261226102002"
   }
  ]
 }
