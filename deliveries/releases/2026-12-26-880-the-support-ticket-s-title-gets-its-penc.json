@@ -6,52 +6,63 @@
     "zip": "support-title-edit-2563.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 10:49:55",
     "staged_at": "2026-12-26 10:49:57",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 10:50:01",
+    "live_at": "2026-12-26 10:50:01",
     "files": {
         "app/lib/SupportQueue.php": {
             "sha": "e588fd6b2b6447d1eb948ef0d75b4775f80e1a59aa43f56b541d070957820a1c",
             "size": 267149,
-            "live_was": "5ed515531f749255e7f0d1dfb1f37ac2e9a3a6005a2ce6e0b9ce57cb72db9690"
+            "live_was": "5ed515531f749255e7f0d1dfb1f37ac2e9a3a6005a2ce6e0b9ce57cb72db9690",
+            "existed": true,
+            "old_sha": "5ed515531f749255e7f0d1dfb1f37ac2e9a3a6005a2ce6e0b9ce57cb72db9690"
         },
         "app/lib/SupportRun.php": {
             "sha": "4d70f6f868612187f3d83945085db5a417ea9c0f163907a9c05c6cdae32581a2",
             "size": 258845,
-            "live_was": "270e012050dd3ae166aaed7872d40cf795c61a656fc9360e334f1036c0ceba34"
+            "live_was": "270e012050dd3ae166aaed7872d40cf795c61a656fc9360e334f1036c0ceba34",
+            "existed": true,
+            "old_sha": "270e012050dd3ae166aaed7872d40cf795c61a656fc9360e334f1036c0ceba34"
         },
         "app/admin/support-ticket-console.php": {
             "sha": "fb33a766118d3fdf1d5114b350da62f530d8d352a2975175d0b7d2e8cc2d8c72",
             "size": 136371,
-            "live_was": "92717e7d6b661f0822cb86ecf81446bb272894a584ea16ef34f8008e1fcc785a"
+            "live_was": "92717e7d6b661f0822cb86ecf81446bb272894a584ea16ef34f8008e1fcc785a",
+            "existed": true,
+            "old_sha": "92717e7d6b661f0822cb86ecf81446bb272894a584ea16ef34f8008e1fcc785a"
         },
         "website/admin/support-ticket.php": {
             "sha": "0b1f2bb29210dc4fea47bec1c7854f6316e2340f7d5ed55c40152d6491baf695",
             "size": 2195,
-            "live_was": "1b69243d4f669eaa2d025cb3b4fc1e442c8779a16da0b3dabd597cdf97ca1216"
+            "live_was": "1b69243d4f669eaa2d025cb3b4fc1e442c8779a16da0b3dabd597cdf97ca1216",
+            "existed": true,
+            "old_sha": "1b69243d4f669eaa2d025cb3b4fc1e442c8779a16da0b3dabd597cdf97ca1216"
         },
         "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md": {
             "sha": "37fb0308f8bb1dadf24deefd77014bb2195285a5c0766650adc7cd5efd149cae",
             "size": 1602,
-            "live_was": "e6e31cc7cd729b11f46b5532f5f8213ced93bd6d3de518136b2f36058b9046d1"
+            "live_was": "e6e31cc7cd729b11f46b5532f5f8213ced93bd6d3de518136b2f36058b9046d1",
+            "existed": true,
+            "old_sha": "e6e31cc7cd729b11f46b5532f5f8213ced93bd6d3de518136b2f36058b9046d1"
         },
         "app/ui/faq/180-work-queue/0165-support-ticket-title.md": {
             "sha": "8181ff1b6fb5bfc77764c583c27800fa702591d3ffa303e4b2e37b996ff96b87",
             "size": 931,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T10:49:59+00:00",
+        "where": "live",
+        "at": "2026-12-26T10:50:04+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -67,21 +78,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "2 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "6 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -106,6 +102,21 @@
             "at": "2026-12-26T10:49:59+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T10:50:01+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T10:50:01+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T10:50:03+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
