@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T01:13:08.118Z",
+ "at": "2026-12-26T01:19:29.197Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -528,6 +528,22 @@
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-26T01:12:12Z"
+  },
+  {
+   "id": 2553,
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T01:18:49Z"
+  },
+  {
+   "id": 2554,
+   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T01:19:16Z"
   }
  ],
  "requests": [
@@ -18721,6 +18737,105 @@
    "shown_stage": "Planning",
    "status": "Ready",
    "late": false
+  },
+  {
+   "id": 2552,
+   "at_utc": "2026-12-26T01:13:51Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "was": "task",
+   "why": "Found in Release & QA's build gate on #2543 1b: check (d) fails on live 44e8c4b and with 1b, because tv_support_status_list (#2526 2a, live) shows each status's private count ('3 private', '1 private'), not a total. No hidden word shows and the private sentence is in place, so it's the test's words, not a leak; but a named test failing on every run guards nothing.",
+   "source": "Session (session_01CXLi5m6NqGBnwvLYRogYX1), in Create new ticket, 2026-12-26 01:13 UTC · Create new ticket, draft #109",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "tools/support-step5-tests/test_support_visibility.php exits 0 on a copy of the live mirror, check (d) reading the per-status private counts",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2553,
+   "at_utc": "2026-12-26T01:18:49Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is r",
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data",
+   "was": "task",
+   "why": "A release's map file can't reach main: the handover PR may not carry it and the builder can't merge it",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:18 UTC · Create new ticket, draft #110",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "handover_records-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
+   "late": false
+  },
+  {
+   "id": 2554,
+   "at_utc": "2026-12-26T01:19:16Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508",
+   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+   "was": "task",
+   "why": "checkout.py's PHP parser gets function bounds wrong, so claims seem to overlap",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:19 UTC · Create new ticket, draft #111",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "checkout_blocks_php-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
+   "late": false
   }
  ],
  "corrections": {
@@ -19304,9 +19419,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13800,
+   "agent": 13806,
    "escalation": 133,
-   "substitution": 1691,
+   "substitution": 1699,
    "person": 4109,
    "governance": 102
   },
@@ -19418,9 +19533,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 40,
+    "agent": 46,
     "escalation": 0,
-    "substitution": 19,
+    "substitution": 27,
     "person": 7,
     "governance": 0
    }
@@ -19428,7 +19543,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 259,
+    "agent": 262,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19468,7 +19583,7 @@
    },
    {
     "role": "Chief Marketing Officer",
-    "agent": 7,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19494,7 +19609,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 370,
+    "substitution": 376,
     "person": 1492,
     "governance": 22
    },
@@ -19524,9 +19639,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9346,
+    "agent": 9348,
     "escalation": 116,
-    "substitution": 1053,
+    "substitution": 1055,
     "person": 1442,
     "governance": 34
    },
@@ -20765,7 +20880,16 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 5,
+    "agent": 8,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "role": "Chief Marketing Officer",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20776,16 +20900,16 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 17,
+    "substitution": 23,
     "person": 7,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 31,
+    "agent": 33,
     "escalation": 0,
-    "substitution": 2,
+    "substitution": 4,
     "person": 0,
     "governance": 0
    },
@@ -20800,6 +20924,62 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:19:12Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:19:10Z",
+    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2552,
+    "at_utc": "2026-12-26T01:16:17Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:15:39Z",
+    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:15:04Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2552,
+    "at_utc": "2026-12-26T01:15:04Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:13:48Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:13:11Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2543,
     "at_utc": "2026-12-26T01:11:41Z",
@@ -20918,68 +21098,12 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2529,
-    "at_utc": "2026-12-26T00:01:44Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2525,
-    "at_utc": "2026-12-26T00:01:42Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2526,
-    "at_utc": "2026-12-25T23:57:48Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2526,
-    "at_utc": "2026-12-25T23:53:28Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-25T23:51:45Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:15:15Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:13:52Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:13:07Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 337,
+  "planning": 340,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
