@@ -217,6 +217,7 @@ final class SupportIntake
         $v += array_intersect_key($code, ['made_by_uid' => 1, 'about_uid' => 1, 'about_member' => 1]) + ($code ? ['sensitive' => !empty($code['sensitive'])] : []);   // SupportQueue::visibilityFor reads them in open()'s INSERT (#2525)
         $id = SupportQueue::open($pdo, $v + ['legacy_task_id' => $source === 'work_queue' && $key > 0 ? $key : ($work > 0 ? $work : null), 'first' => ['kind' => 'import', 'body' => $first, 'evidence' => $raw]], $who, $tz);
         if ($ik !== '') $pdo->prepare('UPDATE support_tickets SET intake_key = ? WHERE id = ?')->execute([$ik, $id]);
+        if ($code) $pdo->prepare('UPDATE support_tickets SET made_subject = ?, is_test = ? WHERE id = ?')->execute([mb_substr((string) ($code['made_subject'] ?? ''), 0, 255), !empty($code['is_test']) ? 1 : 0, $id]);   // #2530 (22893): before addTask, whose SupportRun::onTask runs at once and reads is_test
         } finally { if ($held) { try { $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lock]); } catch (Throwable $x) { error_log('support intake lock: ' . $x->getMessage()); if (!self::$lockAlarm) { self::$lockAlarm = true; try { SupportIntake::receive('system', ['id' => 'support-intake-lock', 'what' => 'The intake door could not release its record lock', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the Project Manager reads the error; MySQL frees the lock when the connection ends, so the next request is not held past it.', 'component' => 'support-queue'], $pdo); } catch (Throwable $y) { SupportIntake::noGo($pdo, 'the intake door\'s record lock was not released and its ticket could not be opened: ' . mb_substr($y->getMessage(), 0, 120), 'read the error log (support intake lock ticket) and fix its cause'); } finally { self::$lockAlarm = false; } } } } }
         if ($follow && $source === 'work_queue' && $key > 0)   // #2380: the follow marker, by code only, before the tasks (SupportRun::followed reads it)
             SupportQueue::line($pdo, $id, 'action', 'the system', self::FOLLOW_LINE . $key . '\'s run: its tasks wait for that Work ticket\'s own run on the Work queue while it is open and active (decisions/0184 §5\'s note, move 21006); once it closes, is withdrawn or sits idle past the watchdog\'s limit, they run by their normal route.', '', '', $tz, null, '', (string) json_encode(['follow' => $key]));
@@ -380,11 +381,10 @@ final class SupportIntake
         $held = self::heldKind($pdo, $subject . "\n" . $request);
         $flags = array_merge($about === 'unsure' ? ['about_member'] : [], $held !== '' ? ['sensitive'] : []);
         $payload = ['key' => $key, 'login' => $name, 'founder' => !empty($me['founder']) ? '1' : '', 'subject' => $subject, 'request' => $request, 'category' => $cat, 'area' => $area, 'priority' => $pri,
-            '_code' => ['made_by_uid' => $uid, 'about_uid' => $member > 0 ? $member : null, 'about_member' => in_array($about, ['member', 'member_unknown'], true), 'sensitive' => $held, 'is_test' => !empty($me['test']) ? 1 : 0, 'flags' => $flags]];   // is_test only names it on the first line; the column is set below
+            '_code' => ['made_by_uid' => $uid, 'about_uid' => $member > 0 ? $member : null, 'about_member' => in_array($about, ['member', 'member_unknown'], true), 'sensitive' => $held, 'is_test' => !empty($me['test']) ? 1 : 0, 'made_subject' => $subject, 'flags' => $flags]];   // is_test only names it on the first line; the column is set below
         self::ensureStaff($pdo);
         $r = self::receive('staff', $payload, $pdo, $name, $tz);
-        // the subject as sent (item 9) and a test login's test ticket (move 22301 (1)): set before this request ends, while its first task still waits (capacity_wait)
-        if ($r['created']) $pdo->prepare('UPDATE support_tickets SET made_subject = ?, is_test = ? WHERE id = ?')->execute([$subject, !empty($me['test']) ? 1 : 0, (int) $r['id']]);
+        // the subject as sent (item 9) and a test login's test ticket (move 22301 (1)) are set inside receive(), before its first task (#2530 build gate 22893)
         require_once __DIR__ . '/SupportRun.php';
         return $r + ['link' => SupportRun::ticketLink((int) $r['id'])];
     }
