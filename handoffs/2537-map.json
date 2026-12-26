@@ -1,0 +1,194 @@
+{
+ "ticket": 2537,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-founder-steps-2537",
+ "checked_against": "degraffics/traverse-3way-sync main c04bc1d",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php:tv_support_wait_box"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php:tv_support_founder_steps"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:founderActorWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:standingFull"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_brief_marks",
+   "access": "read",
+   "where": "live-code",
+   "note": "5a's table; the page reads his own marks (briefMarks) and sends brief_mark"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code",
+   "note": "through the one applier only (ruling, question, task_withdraw), as live"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:founderAsks",
+  "app/lib/SupportRun.php:onFounderLogin",
+  "app/lib/SupportRun.php:mayWithdrawBrief",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportQueue.php:briefMarks",
+  "app/lib/SupportQueue.php:markBrief",
+  "app/lib/SupportQueue.php:lateness",
+  "app/lib/SupportQueue.php:founderQuote",
+  "app/lib/SupportQueue.php:isCeo",
+  "app/lib/SupportQueue.php:asksFounder",
+  "website/js/tv-act.js:send",
+  "app/admin/support-ticket-console.php:tv_support_links",
+  "app/admin/support-ticket-console.php:tv_support_wait_status"
+ ],
+ "new": [
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_founder_steps",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_founder_steps",
+     "Review, Decide, Done",
+     "Next: decide",
+     "Send my answer"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "design/mockups/2487/support-queue-2487.html"
+    ]
+   },
+   "note": "Moves 22166, 22184, 22186 (1)(2), 22191, 22274; replaces tv_support_wait_box's body on his login (2529 r2 interfaces)."
+  },
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_founder_steps_js",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_founder_steps_js",
+     "data-fs-one",
+     "brief_mark"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/js/tv-act.js:send (used, not repeated)"
+    ]
+   },
+   "note": "The steps' script; every send through TvAct.send (#2528)."
+  },
+  {
+   "ref": "app/lib/SupportRun.php:founderActorWhy",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "founderActorWhy",
+     "Ask again",
+     "withdraws a question asked of Jason"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:mayWithdrawBrief (its page branch, moved here unchanged)"
+    ]
+   },
+   "note": "Move 21931 (1): one role check for Ask again and Withdraw."
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "founder",
+   "width": 1280,
+   "element": "Jason's steps: Review, Decide, Done; Ask again and Withdraw in the question",
+   "expected": "support-founder-page-test passes (server half and browser half at 1280 and 390)",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support-founder-page-test.php"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "founder",
+   "width": 390,
+   "element": "Jason's steps at 390",
+   "expected": "no sideways scroll; read as seen",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/founder_page.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "founder",
+   "width": 1280,
+   "element": "the wait on Jason and his answer (5a's server half)",
+   "expected": "unchanged",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/founder_answer_flow.php"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 1280,
+   "element": "the ticket page and the Support list",
+   "expected": "they load as before, with no error, after the release",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/5",
+   "account": "executive",
+   "width": 390,
+   "element": "the ticket page and the Support list",
+   "expected": "they load as before, with no error, after the release",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

@@ -81,7 +81,7 @@ try {
     // ---- who reads it -------------------------------------------------------------------------------------------------------------------------
     $acc = function (int $id, ?string $who) use ($S, $pdo, $tk, $as) { $as($who); return $S::access($pdo, $tk($id)); };
     $ok('inside (holds a task) and the PM read A in full; outside staff (an Executive) do not; signed out, nothing', $acc($A, 'inside') === 'full' && $acc($A, 'pm') === 'full' && $acc($A, 'outside') === 'outside' && $acc($A, null) === 'outside');
-    $ok('the category\'s department reads it (Account → Service); the other department does not; Billing has no department reader until the CFO\'s conditions are built (1b)', $acc($A, 'service') === 'full' && $acc($B, 'finance') === 'outside' && $acc($A, 'finance') === 'outside' && $acc($B, 'service') === 'outside');
+    $ok('the category\'s department reads it (Account → Service; Billing → Finance since 1b, #2543, with the CFO\'s conditions built); the other department does not', $acc($A, 'service') === 'full' && $acc($B, 'finance') === 'full' && $acc($A, 'finance') === 'outside' && $acc($B, 'service') === 'outside');
     $ok('the maker of M sees it as its maker; a staff ticket is open to everyone', $acc($M, 'maker') === 'maker' && $acc($M, 'outside') === 'outside' && $acc($P, 'outside') === 'full' && $acc($P, null) === 'full');
     $ok('Permissions lists who reads each category and who widens', count(array_filter($S::permRows(), fn ($r) => strpos($r[0], 'support.read.') === 0)) === count($S::CATEGORIES) && in_array('support.visibility', array_column($S::permRows(), 0), true));
 
@@ -114,7 +114,7 @@ try {
     $ok('(d) search, outside: a private ticket is found by its number', $list('outside', ['ticket' => substr($no, -5)])['total'] === 1);
     $ok('(d) search, inside: the tickets they work (A, and M by its task) are found by their words, the others stay private', $list('inside', ['subject' => 'SECRET'])['total'] === 2 && empty($list('inside')['rows'][0]['private']));
     $as('outside'); $html = $text(tv_admin_mod_support($pdo));
-    $ok('(d) the list page, outside: no hidden word, the sentence in place, "4 private" in the count', strpos($html, 'SECRET') === false && strpos($html, $S::PRIVATE_LINE) !== false && strpos($html, '4 private') !== false, mb_substr($html, 0, 600));
+    $ok('(d) the list page, outside: no hidden word, the sentence in place, "N private" in the status splits, 4 in all', strpos($html, 'SECRET') === false && strpos($html, $S::PRIVATE_LINE) !== false && array_sum(array_map('intval', preg_match_all('/(\d+) private/', $html, $pm) ? $pm[1] : [])) === 4, mb_substr($html, 0, 600));   // #2526: counted in each status's split ("Incoming 4: 3 private"), 4 in all
     $as('pm'); $ok('(d) the list page, PM: everything', strpos($text(tv_admin_mod_support($pdo)), 'SECRET-SUBJ-A') !== false);
 
     // ---- (d) related tickets and likely duplicates ----------------------------------------------------------------------------------------------
@@ -153,8 +153,8 @@ try {
     $ok('Undo of who can see it: refused for a working role', !$u['ok'] && (string) $tk($A)['visibility_also'] === 'fin', $u);
     $as('pm'); $u = $act($A, ['type' => 'undo', 'line_id' => (int) $r['line_id'], 'reason' => 'Finance no longer needed'], 'Sample PM');
     $ok('Undo by the PM narrows it back, its own line', $u['ok'] && (string) $tk($A)['visibility_also'] === '' && $vis($A) === 'restricted', $u);
-    $as('outside'); $ok('Details reads "the people working on it" again', $S::seeLine($tk($A)) === 'the people working on it');
-    $as('finance'); $ok('Finance no longer reads A', $S::access($pdo, $tk($A)) === 'outside');
+    $as('outside'); $ok('Details reads "the people working on it" again, with Billing\'s own reader named (1b, #2543)', $S::seeLine($tk($A)) === 'the people working on it, and Finance (reads Billing)', $S::seeLine($tk($A)));
+    $as('finance'); $ok('Finance still reads A: by its category, Billing (1b), not by the widening', $S::access($pdo, $tk($A)) === 'full' && (string) $tk($A)['visibility_also'] === '');
     $r = $R::applyActions($pdo, $A, [['type' => 'set_field', 'field' => 'visibility', 'value' => 'staff', 'reason' => 'an agent', 'cite' => 'x']], 'Support agent', 'agent')[0];
     $r2 = $R::applyActions($pdo, $P, [['type' => 'set_field', 'field' => 'tier', 'value' => 3, 'reason' => 'an agent, no cite']], 'Support agent', 'agent')[0];
     $ok('an agent still sets a tier only with its cite (only a person on the page sets it with a reason)', !$r2['ok'], $r2);
@@ -206,7 +206,7 @@ try {
 // ---- (d) the API, end to end: the endpoint file in a child PHP, with the site's Auth, Response and Access stood in ----------------------------------
 $tmp = sys_get_temp_dir() . '/sq-vis-' . bin2hex(random_bytes(3)); @mkdir($tmp . '/website/api', 0777, true); @mkdir($tmp . '/app/lib', 0777, true); @mkdir($tmp . '/app/admin', 0777, true); @mkdir($tmp . '/app/data', 0777, true);
 copy($web . '/api/support.php', $tmp . '/website/api/support.php');
-foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);
+foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php'] as $f) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f); if (is_file($app . '/lib/SupportAct.php')) copy($app . '/lib/SupportAct.php', $tmp . '/app/lib/SupportAct.php');   // #2528: the endpoint's one-time keys
 copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php'); file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"visibility test: no runner starts"}');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', ' . var_export($pass, true) . ', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } public static function t(string $t): string { return $t; } }');
 file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access { public const RANK = ' . var_export(Access::RANK, true) . '; public const DEPT_NAMES = ' . var_export(Access::DEPT_NAMES, true) . ';

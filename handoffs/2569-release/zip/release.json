@@ -1,0 +1,39 @@
+{
+ "ticket": 2569,
+ "title": "The CEO's ask line in its tasks: each CEO task's packet says what waits for its answer, with each ticket's link (no page change)",
+ "why": "#2487 v5's list-escalated-ceo (moves 22388, 22415) shows the CEO 'N tickets wait for your answer'; ADR 22985 (b) ticketed a 'ceo' viewer (move 22989). The builder found (23159) that the CEO never views the page as a person: StaffLogin::ROLES has no CEO, FounderMail's byCeo reads 'The page is never the CEO', sessions read the list as the test Executive (PM 23135, CTO 23136). PM ruling 23160: the ask line goes in the CEO task's packet (SupportRun::packet, from waitingLines' me map), no page change; tested that the packet carries it and that it is true when nothing waits.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportRun.php",
+  "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md"
+ ],
+ "map": "handoffs/2569-map.json",
+ "changes": [
+  {
+   "what": "waitingLines reads for 'ceo' too: me is 'the CEO' (standing()'s own name, already in its map) and mine is true; the page never passes it (tv_support_viewer() unchanged: founder, pm or '')",
+   "where": "SupportQueue::waitingLines"
+  },
+  {
+   "what": "A task whose owner is the CEO gets waiting_for_you in its packet: {line, tickets: [{id, no, title, line, link, this}]}. Read as no login, so only tickets open to staff are named or counted (a private ticket's packet never leaves the site) and the line says so: 'Nothing open to staff waits for your answer.' or 'N tickets open to staff wait for your answer: TRV-… <title> <link>; …', its own ticket marked '(this one)'. A failed read says so with the list's link, never a count. Other roles' packets are unchanged.",
+   "where": "SupportRun::packet"
+  },
+  {
+   "what": "FAQ: the CEO has no login on the page; each of its tasks carries the same line",
+   "where": "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support_ceo_viewer-test.php",
+  "tools/support-step5-tests/support_ceo_viewer.php",
+  "tools/support-step5-tests/list_waiting.php",
+  "tools/support-step5-tests/ticket_true.php"
+ ],
+ "evidence": "Built on the live mirror 832a2f7 (Sync: 2026-12-26 10:52 UTC, which holds #2563). support_ceo_viewer 18/0 with this release, 8 fail on live. list_waiting 38/0 and ticket_true 16/0, unchanged. task_contract, dispatch_ref, b1_actions, founder_wait, founder_remind, founder_actor_role and support_title_edit give byte-identical results with and without this release in this container (their failures here are the container's, e.g. the website stub layout, the same on live). No page changes, so no shots (PM 23160: design notpage). Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support_ceo_viewer-test.php",
+   "what": "A CEO task's packet carries its ask line: 'Nothing open to staff waits for your answer.' when nothing waits; one and two escalations waiting for the CEO named with their links, most urgent first, its own '(this one)'; a private ticket never named or counted; other roles' packets without it; the page's readers unchanged and never 'ceo'; a failed read never a count"
+  }
+ ],
+ "way_back": "Withdraw the release: SupportQueue.php, SupportRun.php and FAQ 0155 return to live's copies (832a2f7). Nothing is written."
+}

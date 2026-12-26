@@ -106,7 +106,7 @@ for (const w of [1280, 390]) {
   await box.locator('.tv-ask-in').fill('the first task covers it');
   await Promise.all([reload(p), box.locator('button.yes').click()]);
   // #2263 move 20666: a withdrawn task is a finished leftover: it folds away under "Finished hand-offs" (closed), its chip there reads Withdrawn
-  ok(`${w} Withdraw: the task moves into the closed "Finished hand-offs" fold, its chip reading Withdrawn`, !(await p.locator('#st-tleft').evaluate((d) => d.open)) && (await p.locator('#st-tleft tr.trow .chip').first().textContent()) === 'Withdrawn');
+  ok(`${w} Withdraw: the task moves into the closed "Withdrawn" fold ("set aside, not counted", #2527 r3b B9), its chip reading Withdrawn`, !(await p.locator('#st-twd').evaluate((d) => d.open)) && (await p.locator('#st-twd tr.trow .chip').first().textContent()) === 'Withdrawn' && /set aside, not counted/.test(await p.locator('#st-twd > summary').textContent()));
   await undoNewest(p, w, 'Withdraw', 'it is needed after all');
   ok(`${w} Withdraw: after Undo the task is Queued again`, (await p.locator('#st-tasks tr.trow').nth(1).locator('.chip').innerText()) === 'Queued');
 

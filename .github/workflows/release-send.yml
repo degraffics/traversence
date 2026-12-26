@@ -19,7 +19,10 @@ name: Release send (a handed-over release, sent and merged by code)
 # #2522: a handover PR's push reaches this workflow through release-send-kick.yml (a pull_request run that dispatches this one on main);
 # the pull_request_target trigger it replaces never started here (37 of 37 runs ended in startup_failure, none with a job).
 # A refusal is told on the PR as a comment, once per head and reason (release_send.tell_pr), as well as on the ticket.
-# A wait on its gates is told there too, once per head and reason (release_send.tell_wait); a gate role it would ignore is refused by queue.py (gate_roles.py).
+# #2558 / move 23040: Actions holds no credential for Claude's sessions, so the handover's session is told by a PR comment addressed to it
+# (refused, wait, merged, live), which wakes it through its PR subscription; pick's wake step finds a merged release live on the mirror and
+# tells the next releases in line on their PRs (tools/page-audit/session_tell.py).
+# A gate role release_send would ignore, or a gate from the builder's own session, is refused by queue.py at record time (gate_roles.py; move 22833).
 on:
   push:
     branches: [main]
@@ -67,6 +70,10 @@ jobs:
           git config user.name "release-send"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/page-audit/release_send.py next --out ho --mirror traverse-3way-sync
           if [ -f ho/handover.env ]; then . ho/handover.env; echo "pr=$HANDOVER_PR" >> "$GITHUB_OUTPUT"; fi
+      - name: A merged release now live wakes its builder and the next in line (move 23040; trees only, no file read)
+        if: always()
+        continue-on-error: true
+        run: python3 tools/page-audit/release_send.py wake --mirror traverse-3way-sync
       - uses: actions/upload-artifact@v4
         if: steps.next.outputs.pr != ''
         with: { name: handover, path: ho/, retention-days: 1 }

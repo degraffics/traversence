@@ -1,0 +1,27 @@
+{
+ "ticket": 2590,
+ "title": "The support list fits the admin at 1280: Date and Due wrap their second line",
+ "why": "The support list scrolled sideways at 1280 (live-read 51908544628: table.sq-t ended at 1294). The cause is 2b's (#2536) 'Late by N days' under Due, in a no-wrap cell, beside 'Active 6:00 AM UTC' under Date. R17 and 0058 §11: no page scrolls sideways.",
+ "scope": [
+  "app/admin/support-console.php"
+ ],
+ "map": "handoffs/2590-map.json",
+ "changes": [
+  {
+   "what": "Date and Due cells wrap their second line ('Active …', 'Late by …'); the date itself stays on one line. The table's least width at 1280 falls from 1060px to 1005px",
+   "where": "support-console.php: tv_support_status_list's style"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support-list-wrap-test.php",
+  "tools/support-step5-tests/support-list-status-test.php"
+ ],
+ "evidence": "Built on the live mirror c29b958 (Sync: 2026-12-26 06:30 UTC, after #2538). list_status.php now puts two late tickets on the pages ('Late by 12 days' under Due). list_status.mjs then checks the table beside a 240px side rail at 1280. On live it fails: table 1060px in 1010, page 1316 wide in 1280. With this release: list_status 46/0 and 47/0. Unchanged: list_waiting 38/0 and 24/0, site_share_display 33/0 and 18/0. Shots: handoffs/2590-design. One CSS rule, no data, no outside service. Not run: the live site (live-read support at Verify).",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support-list-wrap-test.php",
+   "what": "At 1280 beside a 240px side rail, with Late by rows, the list's table fits and the page doesn't scroll sideways"
+  }
+ ],
+ "way_back": "Withdraw the release: support-console.php returns to live's copy (c29b958). Nothing is written."
+}

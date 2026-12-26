@@ -10,7 +10,7 @@ reviews; Jason merges.
   tier4 gate from the session that recorded the ticket's start.
 - `release_send.gates()`: reads `gate_roles.problem`; build joins planning and tier4 in "never the builder's own session".
 - `queue.py record --gate`: refuses both at record time, naming the accepted form.
-- `release_send.py next`: a gate wait is posted to the PR once per head and reason (`tell_wait`); running checks aren't.
+- A gate wait on the PR: #2558 (`session_tell`) landed first and does it; this build's `tell_wait` was dropped in the merge with main.
 - Test: `tools/workflow-tests/test_gate_role_accepted.py` (12 OK); `gates_test`'s build Go now comes from a separate QA session.
 
 ## What the system learned

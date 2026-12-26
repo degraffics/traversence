@@ -1,0 +1,116 @@
+{
+    "id": 877,
+    "title": "Site share, part 2: the site's share of each support ticket's moves on the queue's list and at the top of the ticket",
+    "why": "Jason, 2026-12-25 ~15:00 UTC: the site does the work, and success is seen as the site's share of the moves (0184 §8's note, move 22459; R0). #2534 counted it (SiteShare, /api/site-share.php); this shows it where 2a (#2526) and 3a (#2527) draw the list and the ticket's top line (handoffs/2534-build.md, What's next).",
+    "proposals": "",
+    "zip": "support-site-share-display-2538.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-26 06:27:47",
+    "staged_at": "2026-12-26 06:27:49",
+    "vetted_at": "2026-12-26 06:27:53",
+    "live_at": "2026-12-26 06:27:53",
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "8b65009e08c8000c1a44bc63c718d54f974840a460e67f800297a404167c7d6b",
+            "size": 132589,
+            "live_was": "34a23c401281149a53f6e3763801116dea1af737cd5f0cc6ab8e563709cfcca8",
+            "existed": true,
+            "old_sha": "34a23c401281149a53f6e3763801116dea1af737cd5f0cc6ab8e563709cfcca8"
+        },
+        "app/admin/support-console.php": {
+            "sha": "ee75f80d446828d8b6cf2b9088a293985e725491755a254c0f6565497d7a5ff2",
+            "size": 54299,
+            "live_was": "436b78804efa1853d43f280e20ff88595ba5ab3bcab5a69a8dacb3e6a78da337",
+            "existed": true,
+            "old_sha": "436b78804efa1853d43f280e20ff88595ba5ab3bcab5a69a8dacb3e6a78da337"
+        },
+        "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md": {
+            "sha": "6c542c52483d96dfed021116ee8f352b7c11fcddf22b600529d6f27b9151246b",
+            "size": 1905,
+            "live_was": "3cf6a81e967c251bb57a46ed9b298568898192cd52a3d08f6ce323c8cba63ba1",
+            "existed": true,
+            "old_sha": "3cf6a81e967c251bb57a46ed9b298568898192cd52a3d08f6ce323c8cba63ba1"
+        },
+        "app/lib/SiteShare.php": {
+            "sha": "7b4c535d9b0db15f91178174c9515ce9a38bcd507c2ca6ff5ab21a1f5ea6fa9e",
+            "size": 20485,
+            "live_was": "55563a7d3d9bc0865e9377b9ff5c751c51c627f864f6ec9d2aac1f1038359281",
+            "existed": true,
+            "old_sha": "55563a7d3d9bc0865e9377b9ff5c751c51c627f864f6ec9d2aac1f1038359281"
+        },
+        "website/api/site-share.php": {
+            "sha": "a462defc5af1ab8b0d7674ea47bff06eb7549e89c8182a29b43b960d92d789fe",
+            "size": 3222,
+            "live_was": "77e9263e565ed7ef30f38499c0d4911b216ee4a5990c7e21044ca4a0be554885",
+            "existed": true,
+            "old_sha": "77e9263e565ed7ef30f38499c0d4911b216ee4a5990c7e21044ca4a0be554885"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-26T06:27:56+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "4 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-26T06:27:46+00:00",
+            "by": 0,
+            "msg": "Uploaded support-site-share-display-2538.zip: 5 files."
+        },
+        {
+            "at": "2026-12-26T06:27:47+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-site-share-display-2538.zip (git 268a904771)."
+        },
+        {
+            "at": "2026-12-26T06:27:47+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-26T06:27:51+00:00",
+            "by": 0,
+            "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T06:27:53+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T06:27:53+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T06:27:56+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

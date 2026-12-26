@@ -1,0 +1,32 @@
+
+/**
+ * #2536 (release 2b): the lines above the list (design #2487 v5: list-staff, list-jason, list-jason-two, list-jason-none, list-paused; build-notes.md).
+ * From SupportQueue::waitingLines: 'ask' (above the statuses: what waits for this login's answer, with a link to each), 'stop' (under them: the queue is
+ * paused, nothing starts), 'turn' (the bar's first item: Now and Next, folded to its count on a phone). A private ticket is its number only.
+ */
+function tv_support_waiting_lines(array $w, string $base): array
+{
+    $e = 'tv_w_e'; $out = ['ask' => '', 'stop' => '', 'turn' => ''];
+    $info = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+    $ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>';
+    $clock = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    if (empty($w['ok'])) { $out['ask'] = '<p class="sq-ask" role="status">' . $info . '<span>What waits couldn\'t be read just now, so no line is shown rather than a wrong one. The list below is current. Reload in a minute.</span></p>'; return $out; }
+    $lk = fn (array $r) => '<a href="' . $e($base . '/' . (int) $r['id']) . '"' . ($r['title'] === '' ? ' data-private="1"' : '') . '>' . $e($r['title'] !== '' ? $r['title'] : $r['no']) . '</a>';
+    $and = function (array $l): string { $last = array_pop($l); return $l ? implode(', ', $l) . ' and ' . $last : (string) $last; };
+    if (!empty($w['mine'])) {
+        $a = $w['asks'];
+        $out['ask'] = !$a ? '<p class="sq-ask ok" data-sq-ask="0">' . $ok . '<span><b>Nothing waits for your answer.</b></span></p>'
+            : '<p class="sq-ask" data-sq-ask="' . count($a) . '">' . $info . '<span><b>' . (count($a) > 1 ? count($a) . ' tickets wait' : '1 ticket waits') . ' for your answer:</b> ' . $and(array_map($lk, array_slice($a, 0, 5))) . (count($a) > 5 ? ', and ' . (count($a) - 5) . ' more in the list' : '') . '</span></p>';
+    }
+    if ((string) $w['paused'] !== '') {
+        $first = $w['next'] ? ' First when it starts again: “' . $lk($w['next']) . '”.' : '';
+        $out['stop'] = '<p class="sq-stop" role="status" data-sq-paused>' . $info . '<span><b>The queue is paused. No task starts until a release switches it on.</b> ' . $e(ucfirst(rtrim((string) preg_replace('/ No ticket has a turn;.*$/u', '', (string) $w['paused'])))) . ' Next: the Project Manager or Jason directs it, and a release starts it.' . $first . ' You can still create, read, answer and reply.</span></p>';
+        return $out;
+    }
+    $now = $w['now']; $next = $w['next'];
+    if (!$now && !$next) return $out;
+    $sum = ($now ? (count($now) === 1 ? '1 ticket is running' : count($now) . ' tickets are running') : 'Nothing is running') . ($next ? ', 1 is next' : '');
+    $line = ($now ? 'Now: ' . $and(array_map($lk, $now)) . '.' : 'Nothing is running now.') . ($next ? ' Next: ' . $lk($next) . ($next['who'] !== '' ? ', waiting for ' . $e($next['who'] === 'the Project Manager' && ($w['mine'] ?? false) && $w['asks'] !== null ? $next['who'] : $next['who']) : '') . '.' : '');
+    $out['turn'] = '<details class="sq-turn" data-sq-turn open><summary>' . $clock . '<span class="po">' . $e($sum) . '</span><span class="do">One at a time.</span></summary><p>' . $line . '</p></details>';
+    return $out;
+}

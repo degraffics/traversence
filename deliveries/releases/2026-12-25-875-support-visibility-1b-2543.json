@@ -1,0 +1,129 @@
+{
+    "id": 875,
+    "title": "support-visibility-1b-2543",
+    "why": "",
+    "proposals": "",
+    "zip": "support-visibility-1b-2543.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-26 05:15:16",
+    "staged_at": "2026-12-26 05:15:19",
+    "vetted_at": "2026-12-26 05:15:24",
+    "live_at": "2026-12-26 05:15:24",
+    "files": {
+        "app/admin/support-ticket-visibility.php": {
+            "sha": "1a2c01fd681ba5abfe7cdf13a47018e94e4a1862c4a188c41f7769c6e1a67a04",
+            "size": 15079,
+            "live_was": null,
+            "existed": false
+        },
+        "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md": {
+            "sha": "b55866d768832ce70af862c9830aa83e4bc0ee6786986bbd0f1213b971435468",
+            "size": 2624,
+            "live_was": "2c18215c0442d621ded7a71bbbde1128d29ab3f65da2b331687e94717b6fadd6",
+            "existed": true,
+            "old_sha": "2c18215c0442d621ded7a71bbbde1128d29ab3f65da2b331687e94717b6fadd6"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "7c155efa878fcf3d6fa883368c6c594853920e08936e032d28bd9dbfedbe3b3c",
+            "size": 49058,
+            "live_was": "fee89f270923f32dc3fd4303182023d0fc36ea8a20e3b5ae1b119947440c670b",
+            "existed": true,
+            "old_sha": "fee89f270923f32dc3fd4303182023d0fc36ea8a20e3b5ae1b119947440c670b"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "bbfefe39128e9f513bcd1283af18a26ec5eadb408e991393603b8dffe239877d",
+            "size": 255475,
+            "live_was": "570404cf231b1bcb0c0d5d83db6cfbbed8089761526cb19d5a5b5a8a15d893f2",
+            "existed": true,
+            "old_sha": "570404cf231b1bcb0c0d5d83db6cfbbed8089761526cb19d5a5b5a8a15d893f2"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "48270e77ed3800ca7b286089f9846fdc90f8d6cb212d3bea0048e9416fd46a3b",
+            "size": 36871,
+            "live_was": "fedc517707beb0637652de10e7a8811d7ed53daed1da7940b33f82a30485870e",
+            "existed": true,
+            "old_sha": "fedc517707beb0637652de10e7a8811d7ed53daed1da7940b33f82a30485870e"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "0cc88770400548ffd54173bb2a59dfcc447070ea2505b04340eba9e78717769b",
+            "size": 266213,
+            "live_was": "46ad41f50f801de8a4eeb36d6e890b8ab118c3982dd55f79aba6d3d30e94b2b8",
+            "existed": true,
+            "old_sha": "46ad41f50f801de8a4eeb36d6e890b8ab118c3982dd55f79aba6d3d30e94b2b8"
+        },
+        "website/admin/support-ticket.php": {
+            "sha": "1b69243d4f669eaa2d025cb3b4fc1e442c8779a16da0b3dabd597cdf97ca1216",
+            "size": 1770,
+            "live_was": "f1e8676070f356c0fa6e187d8fd5661e16eeb6a5a7030e73c415b8526fa0e20e",
+            "existed": true,
+            "old_sha": "f1e8676070f356c0fa6e187d8fd5661e16eeb6a5a7030e73c415b8526fa0e20e"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-26T05:15:28+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "6 checked"
+            ],
+            [
+                "Pages answer",
+                null,
+                "Couldn't check 1 page (/admin/support-ticket.php (302)): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them judges them: the automatic support-live-read.yml run (#2271) reads each page the release's Done-when names and records Go or No-go per item on its ticket (its run is named for this release on https://github.com/degraffics/traversence/actions/workflows/support-live-read.yml); 2 other pages answered"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-26T05:15:14+00:00",
+            "by": 0,
+            "msg": "Uploaded support-visibility-1b-2543.zip: 7 files."
+        },
+        {
+            "at": "2026-12-26T05:15:16+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-visibility-1b-2543.zip (git 36c49c5ecf)."
+        },
+        {
+            "at": "2026-12-26T05:15:16+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-26T05:15:22+00:00",
+            "by": 0,
+            "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T05:15:24+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T05:15:24+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T05:15:27+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

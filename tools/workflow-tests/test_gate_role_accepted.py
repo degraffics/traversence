@@ -134,8 +134,8 @@ class WaitIsToldOnThePR(rsr.Fixture):
         self.run_next(gh); self.run_next(gh)
         told = self.told(gh)
         self.assertEqual(len(told), 1, 'one comment for one head and reason, however many runs')
-        self.assertIn('waiting to send', told[0]); self.assertIn('move 22813', told[0])
-        self.assertIn('<!-- release-send %s ' % self.head[:12], told[0])
+        self.assertIn('waits for', told[0]); self.assertIn('move 22813', told[0])   # #2558's wait (session_tell), told once
+        self.assertIn(self.head[:12], told[0])
         self.assertEqual(self.recorded, [], 'a wait writes nothing on the ticket')
 
     def test_running_checks_are_not_posted(self):

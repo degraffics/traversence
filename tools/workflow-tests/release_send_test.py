@@ -482,9 +482,9 @@ class CmdLand(unittest.TestCase):
     def test_a_territory_touched_needs_its_tier4_gate_recomputed_here(self):
         seen = []
         rs.territories = lambda mirror: {'money': ['/x.php']}
-        rs.gates = lambda moves, t, b, z, risky, drops=False: seen.append(risky) or (not risky, ['tier4: no gate record'])
+        rs.gates = lambda moves, t, b, z, risky, drops=False, roles=(): seen.append((risky, roles)) or (not risky, ['tier4: no gate record'])
         self.assertEqual(self.run_land(self.landing((True, 'landed'))), 1)
-        self.assertEqual(seen, [True]); self.assertIn('high-risk', self.recs[-1]); self.assertNotIn('door', self.calls)
+        self.assertEqual(seen, [(True, ('cfo',))]);   # #2578: a money path waits for the CFO's own Go self.assertIn('high-risk', self.recs[-1]); self.assertNotIn('door', self.calls)
 
     def test_a_swapped_inbox_zip_is_refused_before_anything_is_pushed(self):
         open(os.path.join(self.dir, 'x.zip'), 'wb').write(b'other')

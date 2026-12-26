@@ -1,0 +1,38 @@
+{
+ "ticket": 2570,
+ "title": "The support queue list: one order for listByStatus, listPage and nextInOrder",
+ "why": "#2526's ADR condition 5 and the ADR manager's condition (c) on #2536 (move 22985): listByStatus and listPage each carried their own ORDER BY, and #2536 added the private-row ticket-number order (the CTO's note in handoffs/2526-build.md) to listByStatus only, so the two had drifted. The ticket's Done-when (move 22990): one order function used by listByStatus, listPage and nextInOrder; list_status.php and page.php pass.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/ui/faq/180-work-queue/0145-support-list-by-status.md"
+ ],
+ "changes": [
+  {
+   "what": "One order for the queue's lists: SupportQueue::listOrder(key, dir, hidden). A row private for this login runs last, whichever way a column sorts (move 22386), and among themselves by ticket number alone, so no hidden field orders them (the CTO, #2526); the rest by the chosen sort, by default the badge: Critical first, then the highest tier, then due, then oldest (0184 §1, 0183 §3). Unchanged for listByStatus (the page); listPage now orders private rows by number too; nextInOrder reads the same order with no login",
+   "where": "SupportQueue::listOrder (add); SupportQueue::listByStatus, listPage, nextInOrder (change: their ORDER BY only)"
+  },
+  {
+   "what": "FAQ: private tickets sit last in their status, by number, whichever way you sort; the next ticket to run is the first in the same order (R16)",
+   "where": "app/ui/faq/180-work-queue/0145-support-list-by-status.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support-list-order-test.php",
+  "tools/support-step5-tests/list_order.php",
+  "tools/support-step5-tests/list_status.php",
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/list_waiting.php",
+  "tools/support-step5-tests/site_share_display.php",
+  "tools/support-step5-tests/queue_turn.php",
+  "tools/support-step5-tests/pause_allow.php"
+ ],
+ "high_risk": "privacy: the order of rows private for this login (#2525's hiddenSql); no hidden field may order them (Tier 4, the CTO)",
+ "evidence": "Built on the live mirror main f685c3d (Sync: 2026-12-26 12:41 UTC). On MariaDB 10.11, PHP 8.3: list_order.php 13/13 (on the live code alone 8 fail: no listOrder, and listPage ordered Resolving's private rows by badge, 52,51,50, where listByStatus gave 50,51,52); support-list-order-test passes; list_status.php 47/47 and list_status.mjs passes; page.php 37/37; list_waiting.php 38/38 and list_waiting.mjs 24/24 (1280 and 390); site_share_display.php 33/33; one_line.php 100/100; one_line_mask.php 30/30; pause_allow.php 12/12; queue_turn.php 62/62. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support-list-order-test.php",
+   "what": "listByStatus, listPage and nextInOrder each order by SupportQueue::listOrder alone; for every status, sort key and direction, for a login outside the private rows and one that reads them, the two lists give the same tickets in the same order; private rows last by ticket number; nextInOrder is the first of that order; list_status.php and page.php pass"
+  }
+ ],
+ "map": "handoffs/2570-map.json"
+}

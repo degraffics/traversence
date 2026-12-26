@@ -155,6 +155,7 @@ $ok('no PHP 8.1 syntax in the new library code', !preg_match('/\breadonly\b|\ben
 if (($argv[2] ?? '') !== '') {
     $out = rtrim($argv[2], '/'); @mkdir($out, 0777, true);
     require_once $app . '/admin/widgets.php'; require_once $app . '/admin/support-ticket-console.php';
+    if (property_exists($S, 'viewerTest')) $S::$viewerTest = ['pm' => true];   // #2525 is live: a member's ticket is restricted, so the page is read as the Project Manager, who reads it in full
     $shell = fn (string $body) => '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;background:#E4DCC5;color:#2A1D14}.tv-bleed{margin:0}</style></head><body><main>' . $body . '</main></body></html>';
     $pg = fn (int $i) => $shell(tv_support_ticket_page($pdo, $S::ticket($pdo, $i)));
     $o1 = $mk('Hours will not save', ['priority' => 1, 'tier' => 3]); $to($o1, 'Diagnosing');
