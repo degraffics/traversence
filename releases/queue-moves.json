@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "FAQ entry renumbered 0135 (beside #2528's 0130); 0020 carries #2528's line. Branch claude/sq-r7-replies-drafts. Waiting: #2525, #2527, #2528 live.",
-    "role": ""
-   },
-   "n": 22525,
-   "at": "2026-12-25T15:08:49Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "design": {
@@ -4737,7 +4726,18 @@
    },
    "n": 22924,
    "at": "2026-12-26T02:58:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "release-send refused c87d4787 (one_line.mjs). Root cause reproduced on Playwright 1.48.2, the release check's pinned version: its fake clock counts the answer's arrival as one more second, so the gaps read 16 s and 121 s. Fixed in 66ca6db11 with a 1-second tolerance; the backoff and hidden-tab checks still catch their faults. It passes on 1.48.2 and 1.63. The zip is unchanged (e091ae6c). The start was recorded again (22924), because 22442 had rotated out of queue-moves.json.",
+    "role": "builder"
+   },
+   "n": 22925,
+   "at": "2026-12-26T02:59:22Z"
   }
  ],
- "last_n": 22924
+ "last_n": 22925
 }
