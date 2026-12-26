@@ -48,6 +48,8 @@ try {
 } catch (RuntimeException $x) {
     Response::error($x->getMessage(), 422, 'not_allowed');
 } catch (Throwable $x) {
-    error_log('support create: ' . get_class($x) . ' at ' . basename($x->getFile()) . ':' . $x->getLine());   // never the form's words (fix (d))
+    $where = get_class($x) . ' at ' . basename($x->getFile()) . ':' . $x->getLine();   // never the form's words (fix (d))
+    try { if (isset($pdo)) SupportIntake::receive('system', ['id' => 'support-create-failed', 'what' => 'Create ticket failed on the server: ' . $where, 'detail' => 'The maker was told nothing was created and their words are kept in the form. Next: the IT manager reads the server error log (support create) at ' . $where . ' and fixes its cause; the maker sends the same form again (one ticket per form key).', 'component' => 'support-queue'], $pdo); }
+    catch (Throwable $y) { error_log('support create: ' . $where . '; its ticket could not be opened: ' . get_class($y)); }
     Response::error('Not created. Something failed on our side; your words are kept. Try again, or write to support@traversence.com.', 500, 'failed');
 }

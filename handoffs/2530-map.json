@@ -284,6 +284,24 @@
    "expected": "support-create-ticket-test passes: one ticket per form key; Not sure flagged; fixes (a)-(d), (9), (10); test tickets kept out of the turn and agent runs",
    "stage": "Build",
    "tool": "tools/support-create-tests/support-create-ticket-test.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the support queue's list",
+   "expected": "the list reads as before 6a (no new ticket, no new column or button: the form is 6b); no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the support queue's list",
+   "expected": "the list reads as before 6a, edge to edge, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
   }
  ]
 }
