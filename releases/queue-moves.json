@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Planning: plan drafted (handoffs/2525-plan.md, on branch claude/support-visibility-r1, not yet pushed): stored setting, one access function, outside-staff and maker views, logs by number, narrow/widen with Undo; proposes a 1a/1b split to fit. ADR manager's Planning check running; then plan and Done-when to the PM for Planning Go. Nothing built.",
-    "role": "builder"
-   },
-   "n": 22450,
-   "at": "2026-12-25T14:47:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2530,
    "record": {
@@ -4720,7 +4709,18 @@
    "note": "CTO ruling 22847 (on #2525): not a live risk today (support.php requires SupportQueue.php, which defines access()); Tier 4 hardening, folded into #2531 r7; #2527 standing() and #2543 tv_support_ticket_page_1b fail closed too.",
    "n": 22849,
    "at": "2026-12-26T00:05:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2549,
+   "record": {
+    "kind": "decision",
+    "body": "Linked to the CTO's ruling, move 22847 on #2525. The fix rides in #2531 r7 (support.php's top): 403 PRIVATE_LINE when access() is missing, plus a test that removes it. #2527 3a and #2543 1b make their own access() fallbacks fail closed in their releases.",
+    "role": "Project Manager"
+   },
+   "n": 22850,
+   "at": "2026-12-26T00:05:04Z"
   }
  ],
- "last_n": 22849
+ "last_n": 22850
 }
