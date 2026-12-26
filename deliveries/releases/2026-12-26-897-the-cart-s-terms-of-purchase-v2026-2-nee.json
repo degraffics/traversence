@@ -6,37 +6,42 @@
     "zip": "cart-terms-r3c2-2372.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 20:36:42",
     "staged_at": "2026-12-26 20:36:43",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 20:36:53",
+    "live_at": "2026-12-26 20:36:53",
     "files": {
         "app/ui/faq/080-go-codes-and-short-links/0180-can-i-check-out-as-my-business-instead-of-myself.md": {
             "sha": "707d94f02ea2322d4bf78a5aedc7be2b56b7233bee7ecbf64afa4d5f7f29fe65",
             "size": 1132,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/LegalTexts.php": {
             "sha": "758c000ce7ed990f963e45ef6d1951f497660d90cd3828db8dc1717ecf8a832b",
             "size": 36173,
-            "live_was": "eec9bc69b01ec384486a208983d721063213b4efe1f98814bae3b977409f3ffd"
+            "live_was": "eec9bc69b01ec384486a208983d721063213b4efe1f98814bae3b977409f3ffd",
+            "existed": true,
+            "old_sha": "eec9bc69b01ec384486a208983d721063213b4efe1f98814bae3b977409f3ffd"
         },
         "app/lib/legal-seed.php": {
             "sha": "8c0dc39fb407930c58dbbe267090bac3dcb840926cb856586ae9582de6358e52",
             "size": 53035,
-            "live_was": "51d51b9b8e289e25d9dbd20cb7c7b1e89f6bbbf66388a69c70fb54bda41b2631"
+            "live_was": "51d51b9b8e289e25d9dbd20cb7c7b1e89f6bbbf66388a69c70fb54bda41b2631",
+            "existed": true,
+            "old_sha": "51d51b9b8e289e25d9dbd20cb7c7b1e89f6bbbf66388a69c70fb54bda41b2631"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T20:36:52+00:00",
+        "where": "live",
+        "at": "2026-12-26T20:36:57+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,27 +51,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "3 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -91,6 +81,21 @@
             "at": "2026-12-26T20:36:52+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T20:36:53+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T20:36:53+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T20:36:56+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
