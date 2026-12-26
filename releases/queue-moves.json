@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
-    "body": "Plan r2 (handoffs/2529-plan.md, branch claude/2529-plan 1bbe631) takes in the ADR gate's 8 conditions (move 22483) and the interfaces agreed with releases 3a and 4. Sent to the PM for Planning Go and the 5a/5b split. Claims wait on #2523's whole-file hold.",
-    "role": ""
-   },
-   "n": 22489,
-   "at": "2026-12-25T14:53:57Z"
-  },
-  {
    "id": 2530,
    "record": {
     "kind": "answer",
@@ -4705,7 +4694,25 @@
    },
    "n": 22888,
    "at": "2026-12-26T01:18:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+    "why": "#2527 3a's zip check BLOCKs on #2530's claim of tv_support_private_page, though 3a's edits are all inside tv_support_ticket_page (lines 210, 340, 384, 498). Repro from the builder: checkout.blocks() on the mirror's file.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "checkout_blocks_php-test passes",
+    "type": "issue",
+    "words": "checkout.py's PHP parser gets function bounds wrong, so claims seem to overlap",
+    "refs": []
+   },
+   "n": 22889,
+   "at": "2026-12-26T01:19:01Z"
   }
  ],
- "last_n": 22888
+ "last_n": 22889
 }
