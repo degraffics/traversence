@@ -1,0 +1,78 @@
+{
+ "ticket": 2587,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-empty-words-2587",
+ "checked_against": "degraffics/traverse-3way-sync main 525758d (Sync: 2026-12-26 13:15 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_top_line"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:standing"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:phaseWhy",
+  "app/admin/support-console.php:tv_support_count_words"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/support_empty_words.php (standing() and the ticket page for a ticket with no tasks)",
+   "expected": "10 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_empty_words.php"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 1280,
+   "element": "table.sq-t",
+   "expected": "the support list loads; a ticket with no tasks reads 'No tasks yet', never 'No task is open: it has no tasks'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 390,
+   "element": "table.sq-t",
+   "expected": "the support list loads, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
