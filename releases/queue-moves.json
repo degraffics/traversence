@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
-    "body": "r5a built on mirror 04e0394 (branch claude/2529-plan b74b3930a: handoffs/2529-release/ release.json, 5a.diff, the FAQ entry; handoffs/2529-map.json, map check Go; tools/support-step5-tests/founder_answer_flow.php 45/0 in America/Phoenix and UTC, fails on the live code; founder_answer_guard 29/0, founder_wait 157/0, founder_remind 135/0 unchanged). Zip check: clean but BLOCK, another zip not yet live has the same files (#2523 PR #2951; #2525). Next: once both are live, rebuild on the live copy, then Release & QA's build gate and the CTO's Tier 4, then handover.",
-    "role": ""
-   },
-   "n": 22520,
-   "at": "2026-12-25T15:07:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4731,7 +4720,24 @@
    },
    "n": 22919,
    "at": "2026-12-26T02:51:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "Fold 1b's wrapper (app/admin/support-ticket-visibility.php, which wraps the page) into tv_support_ticket_page in support-ticket-console.php, now that r7, 3a and 6a hold no claims there. No behaviour change; tests unchanged.",
+    "why": "ADR manager's condition (c) on #2543 (move 22918): the PM's order 22888/22896 replaced 22455 (8); 1b was built beside the page only because r7 held it.",
+    "source": "",
+    "goal": "Launch: the support queue page (one place for its code)",
+    "goal_words": "Launch: the support queue page (one place for its code)",
+    "done_when": "support_visibility_details-test passes",
+    "type": "idea",
+    "words": "Fold 1b's visibility wrapper into the ticket page",
+    "refs": []
+   },
+   "n": 22920,
+   "at": "2026-12-26T02:52:05Z"
   }
  ],
- "last_n": 22919
+ "last_n": 22920
 }
