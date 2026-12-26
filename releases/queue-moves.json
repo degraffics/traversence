@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Site share 22:50\u201323:50 UTC: 3 of 21 (14%; run 51866640588, deleted). All 18 session moves on current machinery tickets (#2543 1b build and gates, #2527 3a reviews, #2531 r7 claims); no non-machinery gaps. Low site count: no release went live this hour (2a still gating).",
-    "role": ""
-   },
-   "n": 22832,
-   "at": "2026-12-25T23:51:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:machinery",
     "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
@@ -4806,7 +4795,20 @@
    },
    "n": 23231,
    "at": "2026-12-26T13:33:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "what": "Merging must never wait on a person. Give release-send one more job: merge a non-release PR (docs, handoffs, tools, tests) once its ticket has an independent Release & QA Go on the PR's head sha, recorded from a session other than the author's, and its checks are green. A release PR stays as it is, merged by release-send after its gates. A session's own handoff and docs PRs keep their standing OK",
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go, on PR #3006 head 69fd8c63f35a6beda887afe92f7237ec11e0f9e4 (no --sha until main's queue.py takes 40 hex). person_only() now skips .github/, .claude/, CLAUDE.md, README.md, decisions/, tools/session-hooks/ and seven named tools/page-audit files, previous names included, and test_merge_reviewed_pr (19) and release_send_test pass. Still open: the list names files, not the code the release-send workflow runs with its write token. Left out, and so auto-mergeable on one Go: tools/pm-task/land.py (imported as landing: it is the code that merges release PRs), tools/pm-task/gate.py, and the modules the gate files import and run in that job: refusal_reasons, session_tell, audit, donewhen, ticket, rules_check, rules_gen, package_gate, map_check, next_step, reach, faq_split (tools/page-audit). Also releases/rules.json, the rules the hooks enforce. A change to any of them changes how gates are read or merges are made. Fix: make the rule directory-wide: every file under tools/page-audit/ and tools/pm-task/ (except their *-tests folders and tools/workflow-tests/), plus releases/rules.json, is person-only. Test one file from each. Suggestion, not blocking: tell the PR once why it waits for a person (R26: never a dead end), instead of no comment. Send the new head and I'll re-gate it.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo"
+   },
+   "n": 23232,
+   "at": "2026-12-26T13:34:26Z"
   }
  ],
- "last_n": 23231
+ "last_n": 23232
 }
