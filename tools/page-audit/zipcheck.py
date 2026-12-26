@@ -97,9 +97,15 @@ NOT_ADD_ONLY = re.compile(r'\b(DROP\s+(TABLE|COLUMN|INDEX|KEY|DATABASE|VIEW|TRIG
 _NOT_ADD_OTHER = re.compile(r'\b(DROP\s+(?:DATABASE|VIEW|TRIGGER)|RENAME\s+(?:TABLE|COLUMN|TO)|TRUNCATE|MODIFY\s+(?:COLUMN\s+)?\w+|CHANGE\s+(?:COLUMN\s+)?\w+)\b', re.I)
 
 
+def unwrap_exec(sql):
+    """An executable comment (/*! … */, /*!50000 … */) is run by MySQL: its text is kept, its markers dropped (#2622, the CTO's case)."""
+    return re.sub(r'/\*!\d*(.*?)\*/', r' \1 ', sql, flags=re.S)
+
+
 def add_only_problem(sql, removes=()):
     """As Releases::addOnlyProblem(): '' when the migration only adds (or drops only what release.json names under "removes";
     the site then checks each is a recorded leftover), else why the site's "Migrations only add" check fails it."""
+    sql = unwrap_exec(sql)
     s = _sql_clean(sql)
     m = NOT_ADD_ONLY.search(s)
     if not m:
@@ -148,7 +154,7 @@ def migration_review(zpath):
         for n in z.namelist():
             if not (n.startswith('app/migrations/') and n.endswith('.sql')):
                 continue
-            sql = z.read(n).decode('utf-8', 'replace')
+            sql = unwrap_exec(z.read(n).decode('utf-8', 'replace'))   # #2622: an executable comment's text runs, so it is read
             why = add_only_problem(sql, removes)
             if why and not why.startswith('drops '):   # an unnamed drop is said below, with its fix
                 probs.append((n, 'isn\'t add-only (' + why + '): the site\'s "Migrations only add" check fails it. Add a new column or table instead (decisions/0162)'))

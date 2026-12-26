@@ -1,26 +1,75 @@
 [
-  {"name": "#885's shape: a header comment says \"its change line\", the SQL only adds columns", "passes": true,
-   "sql": "-- R3a-1: the cart's adapter columns; its change line is in the release note.\n-- Safe twice (R11): each column is guarded.\nSET @db = DATABASE();\nSET @s = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = @db AND TABLE_NAME = 'cart_items' AND COLUMN_NAME = 'adapter') = 0,\n  'ALTER TABLE cart_items ADD COLUMN adapter VARCHAR(40) NULL', 'SELECT 1');\nPREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;\n"},
-  {"name": "a # comment says CHANGE COLUMN, the SQL adds a table", "passes": true,
-   "sql": "# we don't CHANGE COLUMN anything; it's add-only\nCREATE TABLE IF NOT EXISTS t2622 (id INT PRIMARY KEY);\n"},
-  {"name": "a block comment says MODIFY COLUMN and DROP TABLE, the SQL adds a column", "passes": true,
-   "sql": "/* not MODIFY COLUMN a, not DROP TABLE t;\n   rename table x to y would be a later release */\nALTER TABLE t2622 ADD COLUMN b INT NULL;\n"},
-  {"name": "a trailing -- comment after an add says change", "passes": true,
-   "sql": "ALTER TABLE t2622 ADD COLUMN c INT NULL; -- change log: adds c\n"},
-  {"name": "a real ALTER … CHANGE is refused", "passes": false,
-   "sql": "-- renames a column\nALTER TABLE t2622 CHANGE a a2 INT NULL;\n"},
-  {"name": "a real ALTER … CHANGE COLUMN after a block comment is refused", "passes": false,
-   "sql": "/* header */ ALTER TABLE t2622 CHANGE COLUMN a a2 INT NULL;\n"},
-  {"name": "a CHANGE inside the information_schema guard's string (run by PREPARE) is refused", "passes": false,
-   "sql": "SET @s = IF(1 = 1, 'ALTER TABLE t2622 CHANGE a a2 INT NULL', 'SELECT 1');\nPREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;\n"},
-  {"name": "a real MODIFY is refused", "passes": false,
-   "sql": "ALTER TABLE t2622 MODIFY COLUMN a BIGINT;\n"},
-  {"name": "a drop not named under \"removes\" is refused", "passes": false,
-   "sql": "ALTER TABLE t2622 DROP COLUMN old_c;\n"},
-  {"name": "a drop named under \"removes\" (a recorded leftover) passes", "passes": true, "removes": ["column t2622.old_c"],
-   "sql": "-- removes #880's leftover\nALTER TABLE t2622 DROP COLUMN old_c;\n"},
-  {"name": "DELIMITER (a procedure) is refused", "passes": false,
-   "sql": "DELIMITER $$\nCREATE PROCEDURE p() BEGIN SELECT 1; END$$\nDELIMITER ;\n"},
-  {"name": "-- with no space after it is not a comment to MySQL: the CHANGE on that line counts", "passes": false,
-   "sql": "SELECT 1--1; ALTER TABLE t2622 CHANGE a a2 INT;\n"}
+  {
+    "name": "#885's shape: a header comment says \"its change line\", the SQL only adds columns",
+    "passes": true,
+    "sql": "-- R3a-1: the cart's adapter columns; its change line is in the release note.\n-- Safe twice (R11): each column is guarded.\nSET @db = DATABASE();\nSET @s = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = @db AND TABLE_NAME = 'cart_items' AND COLUMN_NAME = 'adapter') = 0,\n  'ALTER TABLE cart_items ADD COLUMN adapter VARCHAR(40) NULL', 'SELECT 1');\nPREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;\n"
+  },
+  {
+    "name": "a # comment says CHANGE COLUMN, the SQL adds a table",
+    "passes": true,
+    "sql": "# we don't CHANGE COLUMN anything; it's add-only\nCREATE TABLE IF NOT EXISTS t2622 (id INT PRIMARY KEY);\n"
+  },
+  {
+    "name": "a block comment says MODIFY COLUMN and DROP TABLE, the SQL adds a column",
+    "passes": true,
+    "sql": "/* not MODIFY COLUMN a, not DROP TABLE t;\n   rename table x to y would be a later release */\nALTER TABLE t2622 ADD COLUMN b INT NULL;\n"
+  },
+  {
+    "name": "a trailing -- comment after an add says change",
+    "passes": true,
+    "sql": "ALTER TABLE t2622 ADD COLUMN c INT NULL; -- change log: adds c\n"
+  },
+  {
+    "name": "a real ALTER … CHANGE is refused",
+    "passes": false,
+    "sql": "-- renames a column\nALTER TABLE t2622 CHANGE a a2 INT NULL;\n"
+  },
+  {
+    "name": "a real ALTER … CHANGE COLUMN after a block comment is refused",
+    "passes": false,
+    "sql": "/* header */ ALTER TABLE t2622 CHANGE COLUMN a a2 INT NULL;\n"
+  },
+  {
+    "name": "a CHANGE inside the information_schema guard's string (run by PREPARE) is refused",
+    "passes": false,
+    "sql": "SET @s = IF(1 = 1, 'ALTER TABLE t2622 CHANGE a a2 INT NULL', 'SELECT 1');\nPREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;\n"
+  },
+  {
+    "name": "a real MODIFY is refused",
+    "passes": false,
+    "sql": "ALTER TABLE t2622 MODIFY COLUMN a BIGINT;\n"
+  },
+  {
+    "name": "a drop not named under \"removes\" is refused",
+    "passes": false,
+    "sql": "ALTER TABLE t2622 DROP COLUMN old_c;\n"
+  },
+  {
+    "name": "a drop named under \"removes\" (a recorded leftover) passes",
+    "passes": true,
+    "removes": [
+      "column t2622.old_c"
+    ],
+    "sql": "-- removes #880's leftover\nALTER TABLE t2622 DROP COLUMN old_c;\n"
+  },
+  {
+    "name": "DELIMITER (a procedure) is refused",
+    "passes": false,
+    "sql": "DELIMITER $$\nCREATE PROCEDURE p() BEGIN SELECT 1; END$$\nDELIMITER ;\n"
+  },
+  {
+    "name": "-- with no space after it is not a comment to MySQL: the CHANGE on that line counts",
+    "passes": false,
+    "sql": "SELECT 1--1; ALTER TABLE t2622 CHANGE a a2 INT;\n"
+  },
+  {
+    "name": "an executable comment's DROP (/*!50000 … */) runs in MySQL, so it is refused",
+    "passes": false,
+    "sql": "-- adds c\nALTER TABLE t2622 ADD COLUMN c INT NULL;\n/*!50000 ALTER TABLE t2622 DROP COLUMN old_c */;\n"
+  },
+  {
+    "name": "an executable comment's CHANGE is refused",
+    "passes": false,
+    "sql": "/*! ALTER TABLE t2622 CHANGE a a2 INT */;\n"
+  }
 ]
