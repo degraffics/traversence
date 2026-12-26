@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a test this release names isn't in the repo.\nNext, the builder: add each test file listed to PR #2951's branch, under tools/<area>-tests/.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: build-job-retry-test\n\nThen the builder pushes to PR #2951. The zip is unchanged, so its Build and Tier 4 records still count.\nIf release.json has the wrong name: the builder corrects it there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the ticket's Done when has the wrong name: the builder says so on this ticket, and the Project Manager corrects it there. Then the builder merges main into PR #2951's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\n\nTime allowed for the Project Manager, counted from the builder's ticket record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\nTime allowed for the builder, counted from the Project Manager's ticket record: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nRelease: support-build-retry-2523.zip, PR #2951\nReason code: missing-tests (exit 1)\nrelease-send 85a41b271bb6 426e018399",
-    "role": "release-send"
-   },
-   "n": 22595,
-   "at": "2026-12-25T16:02:16Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2403,
    "record": {
@@ -4770,7 +4759,21 @@
    },
    "n": 22994,
    "at": "2026-12-26T04:09:27Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2536,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 2b waiting lines (PR #2987 at 9d044a40, zip 82d0691e\u2026, base live d0d55bd). I confirmed the sha and diffed both code files against d0d55bd. php -l is clean. waitingLines builds each ref through access(): anything not 'full', or a throw (an undefined access() is an Error, also caught), gives the number only with no title. Asks come from standing(), which is masked for a non-full viewer (kind 'private', so never counted). Next's 'who' is read only when it's full. The paused line is the pause's reason plus ticket numbers only. A failure opens one system ticket with no ticket words. My #2526 note is done: private rows order among themselves by ticket_no ahead of the chosen key. Re-run here on d0d55bd + zip: list_waiting 35/0, list_status 45/0, page 37/0, one_line 100/0, one_line_mask 30/0, pause_allow 12/0. test_support_visibility is 61/0 with main's copy of the test; the branch's older copy lacks #2528's SupportAct.php line and fails 6, the same as on live. Refresh the branch's test from main.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "82d0691e53fce2d85fc511a19e27336c6f9d87a47cbdb8a18c49df61d9b5c29d"
+   },
+   "n": 22995,
+   "at": "2026-12-26T04:09:32Z"
   }
  ],
- "last_n": 22994
+ "last_n": 22995
 }
