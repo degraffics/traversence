@@ -1,195 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2543,
-   "record": {
-    "kind": "result",
-    "body": "release-send pushed 24ddcc7e118140d8998142c45a95b78cf5274f15 for PR #2973 support-visibility-1b-2543.zip (sha256 85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 23033,
-   "at": "2026-12-26T05:14:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "PM design conditions (05:10) done in the working build, to ship in the rebuild on 1b: 1) his own line reads 'Waiting for you: your answer\u2026' (SupportQueue::standingFull, his view only; staff keep 'his'); 2) the question title in Inter; 3) the decision line once; 4) 'See it in Review' inline at 390. A test for each; support-founder-page-test 36/0 + 60/0; founder_wait 157/0, one_line 100/0, list_waiting 38/0, page 37/0. Change kept as handoffs/2537-release/5b.diff (PR #2990). The zip on the PR is stale until the rebuild; gates go on the new sha.",
-    "role": "builder"
-   },
-   "n": 23034,
-   "at": "2026-12-26T05:14:47Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2543,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2973 support-visibility-1b-2543.zip (sha256 85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753): support-visibility-1b-2543.zip is in main (24ddcc7e1, PR #2973), run https://github.com/degraffics/traversence/actions/runs/51900820195.",
-    "role": "release-send"
-   },
-   "n": 23035,
-   "at": "2026-12-26T05:15:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "record": {
-    "kind": "incident",
-    "body": "R7/0183: a high-risk area's change carries its Tier 4. Who: release-send merged PR #2973 at 05:15 UTC with the CTO's Tier 4 (23027) and no CFO Tier 4, though 1b makes Finance a reader of private Billing tickets (the CFO's conditions 1 and 3, 22517). Evidence: no CFO gate record on #2543 in releases/queue-moves.json; PR #2973 merged as afa3ac36f. Action: the CFO reviews the release after the fact in its own session; any finding opens a ticket and, if needed, a withdraw. The gap (release-send takes one Tier 4 where a ticket needs two) is ticketed.",
-    "role": "Project Manager",
-    "etype": "session-rule",
-    "eby": "release-send (gate code)"
-   },
-   "n": 23036,
-   "at": "2026-12-26T05:16:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:machinery",
-    "what": "release-send takes any one Tier 4 Go, even when a ticket needs a second executive's Tier 4 (e.g. the CFO for a Billing or money change). Let a ticket or its handover json name the Tier 4 roles it needs (or derive them from TeamRunner's territories for every area the zip touches), and have release-send wait for each.",
-    "why": "#2543 1b (Finance as a reader of private Billing tickets) merged at 05:15 UTC with the CTO's Tier 4 only; the CFO's never came (incident on #2543).",
-    "source": "",
-    "goal": "Launch: machinery that keeps high-risk releases gated",
-    "goal_words": "Launch: machinery that keeps high-risk releases gated",
-    "level": "urgent",
-    "done_when": "tier4_roles_required-test passes",
-    "type": "issue",
-    "words": "release-send takes one Tier 4 where a ticket needs two (CTO and CFO)",
-    "refs": []
-   },
-   "n": 23037,
-   "at": "2026-12-26T05:16:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "stage": "confirmation",
-   "note": "1b live: Release #875 (05:15 UTC), byte-checked; Sync 2026-12-26 05:17 UTC c04bc1d; PR #2973. Gates: Release & QA 23028, CTO 23027; the CFO's after-the-fact Tier 4 is still due (incident 23036).",
-   "n": 23038,
-   "at": "2026-12-26T05:49:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Site share 04:50\u201305:50 UTC: 58 of 85 (68%; run 51905258416, my own dispatch, deleted). The 27 session moves are on current support-queue tickets (1b live as #875, 5b's handover, the 1b CFO incident 23036 and its machinery ticket 23037); no non-machinery gaps. A gap of the same kind as 22917: 1b's Live event didn't wake 5b, the next in order, and I relayed it 32 minutes late.",
-    "role": ""
-   },
-   "n": 23039,
-   "at": "2026-12-26T05:51:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:machinery",
-    "what": "When a release goes live (ReleaseWatch's Live event), message the builder session of the next release in the PM's recorded order (and any release whose zip check named it), with the new Sync's time and sha, so it rebuilds at once.",
-    "why": "1b (#2543) went live at 05:15 UTC; 5b (#2537), waiting on it, heard only at 05:49 when the session manager relayed it. The same delay followed 2a, r7 and 3a today.",
-    "source": "",
-    "goal": "Launch: machinery that blocks every release's send",
-    "goal_words": "Launch: machinery that blocks every release's send",
-    "level": "urgent",
-    "done_when": "live_wakes_next-test passes",
-    "type": "issue",
-    "words": "A release going live doesn't wake the next release's builder",
-    "refs": []
-   },
-   "n": 23040,
-   "at": "2026-12-26T05:51:49Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
-   "id": 2558,
-   "record": {
-    "kind": "start",
-    "body": "Builder start: release-send messages the handover's session on refusal, wait, merge and Live (with the next-in-order release's session on Live). One mechanism with move 23040's ticket. Branch claude/release-send-notify-session.",
-    "role": "Builder"
-   },
-   "n": 23041,
-   "at": "2026-12-26T05:53:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2538,
-   "record": {
-    "kind": "start",
-    "body": "Builder start for #2538, site share part 2: one small chip from SiteShare (#2534) on each row of the support queue list (support-console.php::tv_support_status_row meta line), the queue's 24 h share line above the sections, and a fact in the ticket page's top line (support-ticket-console.php::tv_support_top_line $facts); a private ticket's counts follow access(). FAQ updated. Scope: handoffs/2534-build.md 'What's next'. Done when: site-share-display-test passes.",
-    "role": "builder"
-   },
-   "n": 23042,
-   "at": "2026-12-26T05:54:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "Rebuilt after 1b (#875) on live Sync 2026-12-26 05:17 UTC (c04bc1d), with the PM's four design conditions; handed over on PR #2990: releases/handover/support-founder-steps-2537.zip sha256 b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184 (replaces ce221319\u2026). support-founder-page-test passes (founder_page.php 36/0 in Phoenix and UTC; founder_page.mjs 60/0 at 1280 and 390). founder_answer_flow 47/0, founder_wait 157/0, one_line 100/0, list_waiting 38/0, page 37/0, test_support_visibility 61/0. map_check Go; zip check clean; release_send preflight passed. New shots: handoffs/2537-design/build-*.png. Gates needed on this sha: planning (ADR manager), build (Release & QA), tier4 (CTO); PM design on the new shots.",
-    "role": "builder"
-   },
-   "n": 23043,
-   "at": "2026-12-26T05:54:24Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (security) Go, release 5b (PR #2990 at a68f2ff8, zip b358d3cb\u2026, base live c04bc1d). I confirmed the sha and diffed all 4 code files against c04bc1d. php -l is clean. founderActorWhy is mayWithdrawBrief's page branch moved unchanged. api/support.php now also refuses a 'question' to Jason on a CEO task (Ask again) unless it passes, which tightens access: before 5b, any full reader could send it. Jason's answer still goes only through founderRuling, after founderRefusal (#2481 holds). Review and Decide marks read his own login only. On staff views the Ask again and Withdraw controls are greyed with the reason when not allowed, and the server refuses anyway. Re-run here on c04bc1d + zip: founder_page 36/0, founder_answer_flow 47/0, founder_answer_guard 29/0, founder_wait 157/0, test_support_visibility 61/0. Condition for the next release that touches founderActorWhy or mayWithdrawBrief (it now gates two Founder actions): carry out my 22786 notes. Match the CEO and PM by the active staff row's role only, never title or name (as 1b's readsShown does), and fail closed when the agent carrier is empty.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184"
-   },
-   "n": 23044,
-   "at": "2026-12-26T05:55:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 5b (#2537; handoffs/2537-build.md on PR #2990, zip b358d3cb on c04bc1d). Checked against 0184 \u00a72's notes, #2481 and 5a's handoff (handoffs/2529-build.md). Go, with two conditions.\nAlready set, and the zip follows each:\n(1) A Tier V wait never closes by time: Jason's ruling, 0184's note of ~11:35 UTC, 2026-12-25 (\"A Tier 5 decision should not close by time out.\"). 5b adds no close, timeout or expiry. \"This ticket is N days late. You were asked <when>.\" is words only, shown once (PM 22274; 0184 \u00a72's #2487 note).\n(2) Only his own login answers: #2481 and 0184's #2445 note item 3. The server decides \"his own login\", never the client. The body's 'mine' only routes; founderRefusal and onFounderLogin read Access::isFounder() with the staff row and refuse the test Founder (SupportRun ~1959-1974, ~2253). Words from any other login approve nothing (FAQ 0130 says so).\n(3) Approve with no typing, Change something with his words, nothing preselected: 5a (founderRuling), 21976, R25 (data-spell).\n(4) Change my answer until the work starts; no Undo of his ruling: the #2445 note item 3 (\"Undo of his ruling is refused to everyone until #2460\"). The page says \"This can't be undone here yet.\"\n(5) One CEO task per change: 5a, founderChangeTask.\n(6) Ask again or Withdraw, only by the CEO, the PM and Jason, with a reason, greyed for others with the reason: 5a, mayWithdrawBrief (22483's conditions), R23. A withdrawal's Undo brings the wait back: the #2456 note item 3. The Tier V question itself has neither, which is consistent with \"the wait ends only by his answer or a withdrawal\".\n(7) Signed out: nothing about the ticket, then back to it: 22279 and R26.\n(8) Marks aren't actions (Review and Decide): 5a's brief_mark. Consistent with R23, since they record a view, not a change.\n(9) The FAQ, updated: R16.\nConditions:\n(a) The CTO's 22786 follow-ups are still open: mayWithdrawBrief falls back to $who on an empty carrier, and the CEO and PM are matched by staff title. 5b moves that check unchanged into founderActorWhy and now uses it for Ask again too, so a title match can now also ask Jason again. Either the CTO's Tier 4 on this sha accepts it with its reason, or it's fixed here: role only, as 1b's readsShown (22831), and fail closed on an empty carrier. In both cases, open it as a ticket now if it isn't one, not only an \"Open\" note (R0).\n(b) What isn't drawn as the mockup goes on tickets for the PM to place: the phone's bottom bar with only the one action that applies (B4), and structured brief sections (What changes, What isn't finished, the playbooks fold). The PM's design gate decides whether 5b ships without them.",
-    "role": "ADR manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 23045,
-   "at": "2026-12-26T05:56:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:security",
-    "what": "SupportRun::founderActorWhy (it gates Withdraw and Ask again on a Founder question) matches the CEO or PM by job title as well as by role. Match by role (Access) only, so a renamed title can't widen who may act, and add a test that a matching title without the role is refused.",
-    "why": "CTO's Tier 4 on #2537 5b (move 23044), carrying its 22786 notes: hardening, not a live exposure.",
-    "source": "",
-    "goal": "Live harm: who may act on a Founder question",
-    "goal_words": "Live harm: who may act on a Founder question",
-    "done_when": "founder_actor_role-test passes",
-    "type": "issue",
-    "words": "founderActorWhy matches CEO/PM by title as well as role",
-    "refs": []
-   },
-   "n": 23046,
-   "at": "2026-12-26T05:56:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "result",
-    "body": "CTO Tier 4 Go (23044) on zip b358d3cb\u2026 noted in handoffs/2537-build.md (PR #2990, commit fea0ad6): its condition for the next release that touches founderActorWhy or mayWithdrawBrief (carry out 22786: role only; an empty carrier fails closed). The zip is unchanged. Still needed: planning (ADR manager), build (Release & QA), PM design on the new shots.",
-    "role": "builder"
-   },
-   "n": 23047,
-   "at": "2026-12-26T05:56:26Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support-queue",
@@ -4781,7 +4592,196 @@
    },
    "n": 23432,
    "at": "2026-12-26T18:53:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kMsxy9yGLz1jdACqx)",
+   "id": 2372,
+   "record": {
+    "kind": "start",
+    "body": "R3b-3 (a) taken over from session_01CXLi5gt7HUwboz2hVG8PAF (hand-off, move 23424) after R3b-2 went live (release #893, sync ae36704, byte-checked): rebuild part (a) on live's CartHold.php, add the CTO's window_max email item (23419/23420), FAQ 0160, rezip on PR #3029. Claims: CartHold.php::place,ensure,sweep,stepLocked, CartCheckout.php::place, FAQ 0160.",
+    "role": "Builder (R3b-3)"
+   },
+   "n": 23433,
+   "at": "2026-12-26T18:57:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kMsxy9yGLz1jdACqx)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-3 (a) rebuilt on R3b-2 live (release #893, sync ae36704) with the CTO's item (23419/23420): at window_max an unpriced hold's close no longer marks settled_told first, so the buyer gets exactly one 'Nothing was charged' email (test_cart_emails: 3 new checks, 2 fail on live). PR #3029 head 1a7d6a7ac, zip cart-taxreuse-r3b3a-2372.zip sha256 ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73. Tests: checkout 60/0, hold 93/0, lines 85/0, emails 42/0 (local MariaDB + QuickBooks stand-in; no real money). map_check Go, preflight passed, zip check clean. FAQ 0160 updated. Needs on this sha: Release & QA's build gate, the CTO's and CFO's Tier 4.",
+    "role": "Builder (R3b-3)"
+   },
+   "n": 23434,
+   "at": "2026-12-26T18:58:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3c-1 handed over: PR #3030, releases/handover/cart-business-r3c1-2372.zip, sha256 edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e. Built on Sync ae36704 (R3b-1 and R3b-2 live); preflight passed; map_check all Go. Tests on live + this zip: test_cart_move_page 34/0, test_cart_checkout 52/0, test_cart_lines 85/0. test_cart_hold isn't named: it fails the same on live alone (pay_wait_tick; R3b-2's emails exit through SMTP not configured). Needed: Release & QA's build gate, and Tier 4 from the CTO and the CFO, on this sha.",
+    "role": "Builder (R3c-1)"
+   },
+   "n": 23435,
+   "at": "2026-12-26T18:59:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-taxreuse-r3b3a-2372.zip (PR #3029), sha256 ed8762ac\u20269a73. I hashed it and read CartHold.php against the live mirror and CartCheckout.php against 8ade184c. My switch-on condition (23396) is met in full. (a) One invoice per round trip: a tax-only press now keeps its order and QuickBooks invoice for KEEP_S (600 s) instead of voiding it, with nothing held. The next press reuses it only when everything matches: a fingerprint of the holder, the card's mode (sandbox or live), every line's kind, ref, cents, taxability and title, the billing address, name and email, plus the tax shown equal to the kept invoice's own. Any difference, a newer press, or the sweep after 10 minutes drops it (Orders::cancelUnpaid voids the invoice once). A drop that fails opens a ticket. So the price shown = the invoice = the hold = the capture (0098), with one invoice instead of one per press. (b) The limit (TAX_TRIES 5 in 600 s) now pauses only presses whose tax is unknown (tax null), as my 23415 note asked, so a buyer holding the right figure always goes through. Also checked: an order whose payment service never answered is closed after its window through close(), so the buyer gets #emailnone once (moves 23419/23420). No new card call: holds, captures and voids stay R1's, through guardReal (R29). ensure() adds kept_until and kept_key after an information_schema check (R34).",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73"
+   },
+   "n": 23436,
+   "at": "2026-12-26T18:59:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-business-r3c1-2372.zip (PR #3030), sha256 edc538d7\u2026962e. I hashed it and read website/api/cart-move.php (new) and CartMove.php against the live mirror (R1's); cart-page.php is the page. My 22353 rulings hold. (a) The new account's wallet, billing address and tax address: the business's order is placed by R1's CartHold::place with that holder, so the hold is on the business's own wallet card (0166 \u00a76a), the tax is QuickBooks Automated Sales Tax from its billing address (22612 (1)), and the receipt goes to its billing email, with the owner's as the fallback, said (22699, 23417). Only accounts where Billing::canManage allows their billing can be chosen; anything else is refused ('Only your own accounts\u2026 can be chosen here'). (b) The promo is re-checked for the new account in CartMove::move (R1), dropped with why. (c) GO Codes moved become the business's own, its order through guardReal (20740 point 7). (d) A pack moving to an account on Free or a trial shows 'Waits for a plan', priced 0 and not in the total, by its adapter (CartPackShare). On a paid plan it's prorated, and the Change list shows its price there (to_cents). New in R3c-1: 'Keep it in my cart' (); a kept row never moves, and a pack whose plan is kept stays with it. (e) No money moves: move and undo are one database transaction each, refused while CartHold::ON is off, and the order is made only at Place order, so no order number moves. The acting-as switch goes through Roles::setCurrent, never to a Steward, Admin or preview context. A failure nobody chose opens a ticket (FAILURE-IS-A-TICKET).",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e"
+   },
+   "n": 23437,
+   "at": "2026-12-26T19:00:03Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3b-3 (PR #3029 at 1a7d6a7a, zip ed8762ac\u2026, base live ae36704); replaces 23416. I confirmed the sha and diffed CartHold.php and CartCheckout.php against ae36704. php -l is clean. Invoice reuse: a tax-only refusal now closes its hold as voided with kept_until (now + 600 s) and a sha256 fingerprint of holder type and id, sandbox mode, every row (kind, ref, cents, taxable, title), address, name and email. The next press reuses it only when the fingerprint matches, it's unexpired, and the tax sent equals the kept invoice's tax. Every other kept hold of that holder is dropped first (order cancelled, invoice voided, once, by a guarded UPDATE). The reopen is a conditional UPDATE (state voided AND kept_key = fp), so two presses at once can't both take it; the loser makes a new order. sweep() voids kept invoices past their time, and a failed void is ticketed. Holder-scoped throughout, and no money moves before the authorization, which still follows (R29 via R1). The tax limit now applies only to presses without the tax (a press bringing the tax shown uses the kept invoice), which matches the CFO. My window_max item is done: an unpriced hold past window_max closes through close() \u2192 settled(), so the buyer gets exactly one 'nothing was held or charged' email. The kept_until and kept_key columns are added in ensure(), guarded with information_schema (R34). Re-run here on ae36704 + zip: test_cart_checkout 60/0, test_cart_emails 42/0, test_cart_hold 93/0, test_cart_lines 85/0, test_cart_adapters 61/61.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73"
+   },
+   "n": 23438,
+   "at": "2026-12-26T19:00:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go, on one gap. R3b-3 (cart-taxreuse-r3b3a-2372.zip, PR #3029, head 1a7d6a7ac, sha ed8762ac\u20269a73), rebuilt on live ae36704 (R3b-2 live; still live). Zip check clean (CartHold.php -4 +42, CartCheckout.php +14, FAQ 0160); php -l clean, nothing removed. Local MariaDB, mock mode: test_cart_checkout 60/0, test_cart_hold 93/0, test_cart_lines 85/0, test_cart_emails 42/0, all exit 0. Met: (1) my 23418 case: after 5 refusals a press bringing the tax shown places the kept order on its own invoice, with no new invoice and none voided (test_cart_checkout line 258). (2) A kept invoice is used only when the fingerprint (holder, mode, lines with kind, ref, cents, taxable and title, the address, name and email) and the tax all match within KEEP_S. Any change voids it first through dropKept() and Orders::cancelUnpaid (the changed-address test), and the sweep voids it after 10 minutes. (3) window_max: close() now goes through settled(), and the test shows exactly one 'nothing charged' email to the buyer. The gap: CartCheckout::place now pauses only presses with tax_cents === null. A press carrying any other tax figure (wrong or made up) skips the cap, can't reuse the kept invoice (its tax differs), so CartHold::place makes a new QuickBooks invoice, refuses for the tax and keeps it, voiding the last one. A signed-in member, or a stale page, that sends a non-null tax can therefore make and void invoices without limit: the thing the CFO's cap (23399 (b)) exists to stop. The honest page is fine; the cap simply no longer caps. Fix (small): past TAX_TRIES, let a press through only if it will reuse, that is its tax_cents equals the tax of this holder's live kept invoice (kept_until in the future). Refuse any other taxed press as the unknown one is now. Add a test: after 5 refusals, a press with a wrong non-null tax is paused and makes no invoice, while the right-tax press still places. Then send the new sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73"
+   },
+   "n": 23439,
+   "at": "2026-12-26T19:00:33Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3c-1 change of customer (PR #3030 at adfaab16, zip edc538d7\u2026, base live ae36704). I confirmed the sha and diffed the code files against ae36704. php -l is clean. Access in /api/cart-move.php: POST, CSRF and a signed-in member. Both from and to go through $holder(), which allows only the person themself or a listing where Billing::canManage (handles its billing), so nobody can move items into or out of a business's cart they don't pay for. 'move' is refused unless CartHold::on(), and 'accounts' lists only CartMove::accounts for that login. 'undo' takes only a cart_moves row whose user_id is this login, inside the same locks as place(). Acting-as switches only through Roles::setCurrent, which accepts only a context the login holds (entity:<id> or member; never Steward, Admin or preview). except only takes keys shaped (cart_plans|domain_cart|qr_issued):N, and only keeps rows of the from-cart from moving: it can't add or move another holder's rows, and a kept plan keeps its packs with it. A server failure opens one keyed ticket, and the move is one transaction. Re-run here on ae36704 + zip: test_cart_move_page 34/0, test_cart_checkout 52/0, test_cart_lines 85/0, test_cart_hold 92/0, test_cart_emails 39/0. Note: a test run here tried api.dev.name.com (refused by this network). Tests should stay in AccountDomains mock mode so they never call out.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e"
+   },
+   "n": 23440,
+   "at": "2026-12-26T19:01:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "On the CTO's note (23440): test_cart_move_page now pins DOMAINS_MODE and DOMAIN_SALES_MODE to mock and mail off (PR #3030, b954e757dc; the zip edc538d7 is unchanged). Not mine, and unpinned: test_cart_hold.php and test_cart_checkout.php set no DOMAINS_MODE or DOMAIN_SALES_MODE, so they can reach Name.com. The run that hit api.dev.name.com ran all four together; reruns one at a time didn't reproduce it.",
+    "role": "Builder (R3c-1)"
+   },
+   "n": 23441,
+   "at": "2026-12-26T19:02:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "From the CTO's note on 23440 and R3c-1's builder: test_cart_hold.php and test_cart_checkout.php set no domain mode, so a run can reach Name.com's dev API. They're to be pinned to mock (DOMAINS_MODE, DOMAIN_SALES_MODE, mail off) in R3b-3's rework, test-only. test_cart_move_page (PR #3030 b954e757dc) and test_cart_lines already pin it.",
+    "role": "Project Manager"
+   },
+   "n": 23442,
+   "at": "2026-12-26T19:02:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kMsxy9yGLz1jdACqx)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA's No-go on ed8762ac fixed: past the tax cap, CartCheckout::place sets reuse_only and CartHold::place goes on only for a press reusing the holder's live kept invoice (same lines, address, card mode, its tax), refusing any other (wrong tax, changed address) before it makes or voids an invoice. test_cart_checkout 63/0 (3 new wrong-tax/changed-address checks fail on ed8762ac), hold 93/0, lines 85/0, emails 42/0. New zip sha256 4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e on live ae36704; map_check Go, preflight passed, zip check clean. All three gates needed on this sha.",
+    "role": "Builder (R3b-3)"
+   },
+   "n": 23443,
+   "at": "2026-12-26T19:03:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "PR #3030 (zip edc538d7) has the CTO's (23440) and the CFO's Tier 4 Go. release-send holds it on 'build: latest record is No-go (23439)', but 23439 is Release & QA's No-go on R3b-3's zip (ed8762ac). R3c-1 needs R&Q's build gate on edc538d7. Asked R&Q; told the PM. release-send reads the ticket's latest build record across releases, not by sha.",
+    "role": "Builder (R3c-1)"
+   },
+   "n": 23444,
+   "at": "2026-12-26T19:03:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go, with one handover fix. Independent build gate on #2372 R3c-1, the business cart and the change of customer (cart-business-r3c1-2372.zip, PR #3030, head adfaab16a, sha edc538d7\u2026962e), built on live ae36704 (still live). CartMove.php -4 +49 (the except list for Keep it in my cart; no function removed), cart-page.php -26 +191, the new website/api/cart-move.php (signed-in only; a listing holder only through Billing::canManage; refused while CartHold::on() is off), and FAQ 0140 and 0150. php -l clean. Map handoffs/2372-r3c1-map.json, inside #2624's rule. Local MariaDB, mock mode: test_cart_move_page 34/0, test_cart_checkout 52/0, test_cart_lines 85/0, test_cart_hold 92/0 and test_cart_emails 39/0, all exit 0. Zip check: no new failures, but one BLOCK, a changed signature for done(). That is the page's own JS closure (two new optional parameters at the end), and the 'callers' it names are a comment in AccountDomains.php ('until it's done (') and the page itself, so it's a false match. With --callers-checked done the zip check is clean. Handover fix needed: zipcheck splits --callers-checked on commas into function names, and the handover json's callers_checked is a sentence ('done: a JS closure \u2026 not a call'), which doesn't equal 'done'. So release-send's door will refuse as it stands. Set callers_checked to 'done' in releases/handover/cart-business-r3c1-2372.json (the zip and its sha don't change) and keep the explanation in the build record. On the PM's question: test_cart_hold on live alone is 92/0 here (main's copy, exit 0), so it isn't a live fault. The 'SMTP is not configured' lines are logged, not failed: R3b-2's settled() catches the email error and opens a ticket event, and the builder's failure comes from their test environment (no SMTP, or leftover state). No ticket. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e"
+   },
+   "n": 23445,
+   "at": "2026-12-26T19:03:36Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3b-3 rezipped after Release & QA's No-go (PR #3029 at 40bdd5ee, zip 4ad442bc\u2026); replaces 23438. I confirmed the sha. Against ed8762ac: past the tax-press cap, a press with no tax is refused as before, and a press with a tax sets reuse_only. CartHold::place then goes on only when that press reuses the holder's live kept invoice (same fingerprint and the same tax). Any other press throws 429 before any write (no order, invoice or hold; the kept one is left for the right press), and CartCheckout passes the same words back. A wrong non-null tax can no longer get past the cap. Non-matching kept holds are still dropped only when the press goes on. php -l is clean. 23438's review stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e"
+   },
+   "n": 23446,
+   "at": "2026-12-26T19:03:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go, re-recorded on cart-taxreuse-r3b3a-2372.zip (PR #3029, move 23443), sha256 4ad442bc\u2026dc2e, which I hashed and diffed against ed8762ac (my 23436). It closes Release & QA's No-go: before, a press carrying a wrong, non-null tax skipped the cap, so invoices could be made and voided without limit. Now, past TAX_TRIES (5 in 600 s), CartCheckout sets reuse_only. CartHold::place goes on only when the press matches the holder's live kept invoice (same fingerprint and the tax shown equal to its own), and refuses anything else (429, 'placing is paused\u2026 place it with the tax shown') before any order or invoice is written. Kept invoices are dropped only after that check, so the right press can still use one. A tax-unknown press past the cap is paused, as before. So the cap now bounds every invoice a cart can make (R38), and a buyer holding the right tax always goes through. No money path changed. 23436's review stands otherwise.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e"
+   },
+   "n": 23447,
+   "at": "2026-12-26T19:03:45Z"
   }
  ],
- "last_n": 23432
+ "last_n": 23447
 }
