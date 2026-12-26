@@ -1,0 +1,73 @@
+{
+ "ticket": 2527,
+ "title": "The support ticket's page as drawn: its title as its heading, Details in order with who can see it, tasks with Done and Withdrawn folds, and what has happened with system steps behind a switch",
+ "why": "Design #2487 v5 (PM approval 22429; t6-running, t5-thread, t5-thread-system, t2-long; audit B2, B9, C3, C4, F4; ); ADR planning Go with conditions (22938: the Who-can-see row is 1b's; raw fold and tab by the access rule); the PM's design conditions (22958); release 3b of #2527 after 3a (Release #870). Plan handoffs/2527-plan-3b.md. Rebuilt for Release & QA's No-go (move 23006): one task count, and the Status select whole at 1280 (the PM's condition 4, 22958).",
+ "scope": [
+  "app/admin/support-ticket-console.php",
+  "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md"
+ ],
+ "changes": [
+  {
+   "what": "The heading is the ticket's short title (shortTitle) with its badge, and the phone shows it above the number (C4, C3)",
+   "where": "support-ticket-console.php: tv_support_ticket_page"
+  },
+  {
+   "what": "Details in the drawn order: Ticket #, Sent by, Channel, Category, Area, Assigned, (Waiting on, while it waits), Date with its time, Due, Tier, Done-when ('None set yet' when empty); the Status and Priority rows go, both show once by the actions (C3); no Who can see it row of its own (1b's, #2543)",
+   "where": "tv_support_ticket_page"
+  },
+  {
+   "what": "Tasks: 'N of M done, K running' from standing()['tasks']; open tasks as rows (words, '#id · started', Who is the task's agent, the chip, No-go reading 'Stopped'; the wheel only while a call is live); Done and Withdrawn folds that say what they hold ('N tasks', 'N set aside, not counted'); the finished hand-offs fold's rows go into them (B9, F4)",
+   "where": "tv_support_ticket_page"
+  },
+  {
+   "what": "One count (Release & QA 23006): the Done fold counts what the heading counts (taskCounts leaves 'Resolve task #' resolvers out); a resolver stays in the fold, named 'and 1 resolving step not counted'; the dead $left closure goes",
+   "where": "tv_support_ticket_page"
+  },
+  {
+   "what": "What has happened: When, What, Who; 'Decisions, replies, results and status changes, newest first' and a 'System steps too' switch (its listener in tv_support_ticket_script); each line's raw record in its fold, its moments as <time> in their zone (R27); 'Show older lines' (B2)",
+   "where": "tv_support_ticket_page, tv_support_ticket_script (one listener), tv_support_thread_sys (new)"
+  },
+  {
+   "what": "The Status select shows whole at 1280 (no 16rem cap for the status; its row already wraps; never wider than its column): the PM's condition 4 (22958), Release & QA 23006",
+   "where": "tv_support_ticket_page (CSS)"
+  },
+  {
+   "what": "The phone's page ends above its bottom bar (C2); a gap between a task's Who and Run",
+   "where": "tv_support_ticket_page (CSS)"
+  },
+  {
+   "what": "FAQ: where a ticket's details, tasks and history are, and that a resolving step is kept under Done, not counted (new 0160)",
+   "where": "app/ui/faq/180-work-queue/"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/ticket_layout.php",
+  "tools/support-step5-tests/ticket.php",
+  "tools/support-step5-tests/ticket_true.php",
+  "tools/support-step5-tests/ticket_true.mjs",
+  "tools/support-step5-tests/support-one-line-test.php",
+  "tools/support-step5-tests/founder_wait.php",
+  "tools/support-step5-tests/no_dead_ends.php",
+  "tools/support-step5-tests/b1_actions.php",
+  "tools/support-step5-tests/support-action-result-test.php",
+  "tools/support-step5-tests/action_result.mjs"
+ ],
+ "evidence": "Rebuilt on the live mirror main c3f228b (Sync 2026-12-26 04:20 UTC; support-ticket-console.php unchanged since d0d55bd), fetched again before zipping. On a copy, MariaDB 10.11, PHP 8.3: ticket_layout 18/0 (new: no $left closure; the Status select's cap gone with its row wrapping), ticket 27/0, ticket.mjs 47/0 with the website (new: at 1280 the Status select fits 'Pending · Requester reply (now)' with room for its arrow; it fails on the previous zip), ticket_true 16/0 (new: the Done fold's number is the heading's done number, the resolver kept and named as not counted: '2 of 3 done' over 'Done 2 tasks, and 1 resolving step not counted'), ticket_true.mjs 14/0, support-one-line-test 0 fails (one_line 100, one_line_mask 30), founder_wait 157/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test and action_result.mjs 38/0, test_support_visibility 61/0. Shots at 1280 and 390 (pending; a ticket with a resolver, Done open) in handoffs/2527-release-3b/shots/. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/ticket_layout.php",
+   "what": "The title is the heading; Details in the drawn order with no Status, Priority or Who-can-see row of its own; the tasks count is the line's; Done and Withdrawn fold and say what they hold; system steps are marked and wait behind their switch; each thread line has its raw record; on a private ticket, none of it for staff outside it; the Done fold's number is the heading's (a resolver kept, not counted)"
+  },
+  {
+   "test": "tools/support-step5-tests/ticket_true.mjs",
+   "what": "At 1280 and 390: the Done fold starts closed and opens on tap, no sideways scroll, what the ticket waits on is within the width"
+  },
+  {
+   "test": "tools/support-step5-tests/ticket.mjs",
+   "what": "At 1280 the Status select shows 'Pending · Requester reply (now)' whole, within its column"
+  }
+ ],
+ "done_when_live": "On live, a ticket page read by the test Executive (live-read support) shows its short title as the heading, 'Tasks N of M done' with Done and Withdrawn folds, and 'What has happened' with 'System steps too'.",
+ "map": "handoffs/2527-map.json",
+ "high_risk": "privacy: the thread's raw records on a restricted ticket, drawn only past the private-page return (Tier 4, the CTO)"
+}
