@@ -4,21 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:releases",
-    "what": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but missing from the repo (#2523, #2534), plus the three listed in handoffs/2523-build.md. Every refusal release-send can make runs in preflight, from t",
-    "why": "Each miss costs a push, a refused run, a rebuild and new gates, which spends the usage limit the account is close to (5-hour limit hit at 16:22 UTC; 7-day warning).",
-    "source": "",
-    "goal": "live harm: releases refused after their gates, rework and usage",
-    "goal_words": "live harm: releases refused after their gates, rework and usage",
-    "level": "urgent",
-    "done_when": "preflight-parity-test passes"
-   },
-   "n": 22691,
-   "at": "2026-12-25T19:50:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
     "what": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other reads, using the test Executive login.",
     "why": "#2534 is live (19:14 UTC) but its measure can't be read; Jason's ~15:00 ruling depends on watching that number.",
     "source": "",
@@ -4795,7 +4780,21 @@
    },
    "n": 23090,
    "at": "2026-12-26T06:47:50Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2590,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go (PR #2994 at d53e8e8b, zip 7ee03d25\u2026, base live c29b958). I confirmed the sha. The only change against c29b958 is one CSS line in support-console.php: Date and Due cells wrap (with a min width), .sq-date stays on one line, and the late/active sub-lines wrap. No PHP logic, data or access change. php -l is clean. No security surface.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af"
+   },
+   "n": 23091,
+   "at": "2026-12-26T06:48:20Z"
   }
  ],
- "last_n": 23090
+ "last_n": 23091
 }
