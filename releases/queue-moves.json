@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (privacy and access) Go, release 6a Create ticket (PR #2979, zip 576ac41b\u2026, base live 44e8c4b). I confirmed the sha and diffed all 6 files against 44e8c4b. php -l is clean. Access: support-create.php requires a session, POST, CSRF, a staff row and Access::can('support.create'). The member search is only for logins with Back-Office and returns 8 accounts at most with a masked email. 'created' answers only the login whose made_by_uid matches. close_test closes only is_test tickets by their maker. channel=Founder comes from Access::isFounder(), never the form. Critical is refused from the form. A ticket about a member, or with held or sensitive words, is restricted from its first save (visibilityFor). Test tickets never take the queue's turn or start an agent run. Failures open one system ticket without the form's words. The fail-closed private page (#2549) is done: missing access() gives the private line. Re-run here on 44e8c4b + zip: support-create-ticket-test 80/80 (with PR #2978's map as the repo copy; 79/80 against main's map), test_support_visibility 61/0, session_door 113/115 (the same 2 fail on live alone). Conditions: (1) PR #2978, the repo's copy of the map, merges with this release (its map is byte-equal to the zip's). (2) made_subject is written raw, beside 1b's maskCards. Whichever of #2530 6a and #2543 1b goes live second (both are on 44e8c4b and share SupportQueue, SupportRun and the console) must run made_subject through maskCards on write and add it to maskStored's columns. That rebase comes back to me.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30"
-   },
-   "n": 22892,
-   "at": "2026-12-26T01:20:16Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2530,
    "record": {
@@ -4788,7 +4774,21 @@
    },
    "n": 23291,
    "at": "2026-12-26T15:06:52Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3a-2a (PR #3014 at 52bcf364, zip 35f45d81\u2026, base live 65cf139). I confirmed the sha and diffed the 4 code files against 65cf139. php -l is clean. The new cart page shows only while CartHold::on(), for a test account, or with ?look=new, and is otherwise today's /qr/cart.php unchanged. Its data is the signed-in person's own cart (CartLines::lines), a business's only if Billing::canManage (?for=listing:N is checked server-side). The config is json_encode'd with JSON_HEX_TAG|AMP; line names, issues and keys go through esc() before innerHTML; the promo value is reduced to [A-Za-z0-9-]. Check out still goes to today's checkout, so no money path changed (R29). My R3a-1 note is done: tokensNeeded skips a group whose lines are all gone. Billing's released-renewal email uses CartHold::RELEASE_ALL, reached only through heldRenewals(), which loads CartHold first. Re-run here on 65cf139 + zip: test_cart_lines 67/0, test_cart_hold 92/0, test_cart_adapters 61/61.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "35f45d812c2db35be56b313ce0346708f98538a458f9e99242aaae6d5bcadaa5"
+   },
+   "n": 23292,
+   "at": "2026-12-26T15:07:43Z"
   }
  ],
- "last_n": 23291
+ "last_n": 23292
 }
