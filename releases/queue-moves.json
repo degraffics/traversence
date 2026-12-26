@@ -5,17 +5,6 @@
    "id": 2530,
    "record": {
     "kind": "result",
-    "body": "6a drafted on branch claude/2530-create-ticket (handoffs/2530-draft/, tools/support-create-tests/support-create-ticket-test.php: 69/69 on a site copy with #2525 stood in; six planted faults each caught). Needed: the PM's Planning Go on plan r2 and the test-ticket answer; #2525 live, then rebase, zip, Release & QA build gate, CTO Tier 4.",
-    "role": ""
-   },
-   "n": 22505,
-   "at": "2026-12-25T15:01:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
     "body": "Condition 6 built on branch claude/2530-create-ticket: on the site a test ticket never takes the queue's turn (nextInOrder) and starts no agent run (startTask); only its maker closes it (SupportIntake::closeTest, act close_test). support-create-ticket-test 76/76; each new guard, when taken out, fails its test. Waiting for #2525 to go live, then rebase, zip and the gates.",
     "role": ""
    },
@@ -4718,7 +4707,18 @@
    },
    "n": 22904,
    "at": "2026-12-26T01:23:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "All gates are Go on sha 6a58cf04\u2026: the CTO's Tier 4 (22898) and Release & QA's build gate (22900, which also confirms tv_support_private_page is byte-identical to live). zipcheck is clean on main's fixed parser (PR #2980). PR #2981 is updated with main and waits for release-send to send and merge it by code.",
+    "role": "builder"
+   },
+   "n": 22905,
+   "at": "2026-12-26T01:24:05Z"
   }
  ],
- "last_n": 22904
+ "last_n": 22905
 }
