@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2541,
-   "record": {
-    "kind": "result",
-    "body": "r2 on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 2df54b24: #2541's must-fix from Release & QA (22726) fixed (the site-share read's path inside the evaled function, tested from its source alone); send_check reads both streams. Needed: Build and Tier 4 again on 2df54b24.",
-    "role": "builder"
-   },
-   "n": 22729,
-   "at": "2026-12-25T20:07:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2540,
    "record": {
     "kind": "decision",
@@ -4786,7 +4775,21 @@
    },
    "n": 23128,
    "at": "2026-12-26T08:18:18Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2563,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 3c (PR #2998 at 3a9e95e2, zip 48d12de8\u2026); replaces my No-go 23125. I confirmed the sha. Against 2680acbe only two lines changed: setTitle runs the value through maskCards before the length check and the write, so the column, the thread line and undo_data's 'new' are masked, and 'old' is always an earlier masked title. maskStored's columns include title. php -l is clean. Note: on live, maskStored's _done mark is already set (1b ran), so adding title there doesn't run again. It doesn't need to: the column is new and is only ever written masked. The sha changes after #2583, and that rebuild comes back to me.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "48d12de82c5034892f3a5d04e4a01ad3a5e9c49a789322ecb6c79b463734ab8e"
+   },
+   "n": 23129,
+   "at": "2026-12-26T08:18:23Z"
   }
  ],
- "last_n": 23128
+ "last_n": 23129
 }
