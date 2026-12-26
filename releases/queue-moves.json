@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iVGuxPLSUtiQR31d8)",
-   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
-   "record": {
-    "kind": "result",
-    "body": "PM's scope change done on PR #2974 (https://github.com/degraffics/traversence/pull/2974): queue.py also refuses at record time a planning, build or tier4 gate from the ticket's builder (the session that recorded its start); release_send's build gate has the same check. test_gate_role_accepted.py 12 OK. Handoff: handoffs/22833-gate-role-build.md. Awaiting Release & QA review; Jason merges.",
-    "role": "builder"
-   },
-   "n": 22852,
-   "at": "2026-12-26T00:05:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
    "record": {
@@ -4788,7 +4777,18 @@
    },
    "n": 23251,
    "at": "2026-12-26T13:54:56Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2968 cart-lines-r3a1-2372.zip (sha256 87c86311359647e5fba0202d0465626ee52bd9e5190995ccee42654c63eff8b0): cart-lines-r3a1-2372.zip is in main (e053d197e, PR #2968), run https://github.com/degraffics/traversence/actions/runs/51956413057.",
+    "role": "release-send"
+   },
+   "n": 23252,
+   "at": "2026-12-26T13:55:21Z"
   }
  ],
- "last_n": 23251
+ "last_n": 23252
 }
