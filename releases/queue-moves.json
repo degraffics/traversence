@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (subagent of session_01CXLi5iw2xqDQ7UNECzJGqw)",
-   "id": 2522,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. ADR check of handoffs/2522-plan.md r1: Go with conditions. Already set, kept: only main's code runs (release-send.yml:8,52; 2383-build.md:105) - the kick only dispatches release-send --ref main, no checkout/secret; public repo, no mirror contents/test output/diff (release_send.py:9, release-send.yml:7, 2397-refusal-reasons-plan.md:21); hook fails open (align.py:17, 2383-build.md:84, 15 s PreToolUse timeout in .claude/settings.json); once per head+reason via refusal_key (release_send.py:286, CTO M6). No ruling found that refusals live only on the ticket or that nothing is posted on a PR. R3: the pull_request_target trigger is replaced in place by the kick (its job moved, not dropped); zip-check --drops does not apply to a workflow trigger. Conditions: (1) the PR comment text is exactly refusal_reasons.render()/public() output from main's code (release_send.py:280,790), never send.py output, send.txt or a git diff; the no-ticket handover_pair comment likewise codes+paths only. (2) Pre-flight hook stays within the 15 s timeout incl. git fetch, fails open, and never blocks a push that adds no releases/handover/. (3) release-send never trusts the dispatch's actor or inputs as a fact (2383-build.md:104); it keeps scanning every open PR. (4) This PR changes .github/ so the workflow token cannot merge it (2383-build.md:93): merged once the ordinary way, with a CTO Tier 4 record as for #2448 (release_send.py:24). Open: the startup_failure cause stays unread (plan A1 measures the kick instead).",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22527,
-   "at": "2026-12-25T15:09:33Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4738,7 +4725,18 @@
    },
    "n": 22926,
    "at": "2026-12-26T03:01:50Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 5026f9456fb8f179faf4a1ccb75541c31c5a6b6d for PR #2981 support-one-line-2527.zip (sha256 e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 22927,
+   "at": "2026-12-26T03:08:01Z"
   }
  ],
- "last_n": 22926
+ "last_n": 22927
 }
