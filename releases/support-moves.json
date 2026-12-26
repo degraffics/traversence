@@ -6374,6 +6374,22 @@
     }
    ],
    "session": "st-1137-261226192003"
+  },
+  {
+   "n": 476,
+   "event": "new",
+   "key": "sm-support-only-gates",
+   "subject": "Release-send and the gate records read the support queue, not the Work queue",
+   "request": "Jason, 2026-12-26 ~19:35 UTC: 'You also need to stop using old work queue numbers, support queue numbers only.' Today release-send's gates (planning, build, tier4, design) and every session record are read from the Work queue (releases/queue-moves.json, queue.py) under Work numbers (#2372, #2534, #2622...). Move them to the support queue: support numbers only, gates recorded on the support ticket's thread (support_move.py record), release.json naming the support ticket, and release-send reading gates there.",
+   "category": "machinery",
+   "area": "config/control",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Release-send and the gate records read the support queue, not the Work queue",
+   "priority": 2,
+   "done_when": "A release names its support ticket; release-send finds its gates on that ticket's thread; queue.py refuses new records with a pointer to support_move.py; a test covers a release gated only on support.",
+   "asked_by": "Jason"
   }
  ]
 }
