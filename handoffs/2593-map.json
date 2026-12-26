@@ -1,0 +1,70 @@
+{
+ "ticket": 2593,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-waiting-words-2593",
+ "checked_against": "degraffics/traverse-3way-sync main f685c3d (Sync: 2026-12-26 12:41 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_waiting_lines"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingLines"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:waitingLines",
+  "app/lib/SupportRun.php:pause"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/support_waiting_words.php (the turn line together, one, none)",
+   "expected": "8 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_waiting_words.php"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 1280,
+   "element": "table.sq-t",
+   "expected": "the support list loads; with several tickets running it reads 'Running together: …', never 'One at a time'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 390,
+   "element": "table.sq-t",
+   "expected": "the support list loads, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
