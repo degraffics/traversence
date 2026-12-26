@@ -5165,6 +5165,33 @@
    "run": "51886350679",
    "evidence": "Actions run 51886350679 started (call st-867-261226025003)",
    "session": "st-867-261226025003"
+  },
+  {
+   "n": 399,
+   "task": 867,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL on 3 checks (mirrored+migration, all three live:true, no migration still marked) because markDelivery's require_once of DocsRepo.php is not stripped. Proved the fix on a temp copy: appending \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list gives all 5 ok. The strip list is line 12 of the file, not line 14 (line 14 is eval($src)); the earlier tasks #819/#839 named the wrong line, which may be why the build job returned no usable release twice (machinery tickets TRV-20261225-00148, TRV-20261226-00003). ReleaseWatch.php itself needs no change.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #839 is withdrawn and replaced with one that names the right line (12). The only change: line 12 of tools/release-gate-tests/test_markdelivery_migration.php, add \"require_once __DIR__ . '/DocsRepo.php';\" as a third entry of the str_replace strip list. Nothing else changes.",
+     "cite": "R0 (only machinery bypasses the site); ReleaseWatch.php:30-31; test run, 5 checks ok on a temp copy"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 839,
+     "reason": "Named line 14 (eval) instead of line 12 (the strip list); replaced by a task with the exact edit"
+    },
+    {
+     "type": "task_add",
+     "task": "Return the whole tools/release-gate-tests/test_markdelivery_migration.php as one FILE block with one change: line 12 (the str_replace strip list, not line 14) gets a third entry \"require_once __DIR__ . '/DocsRepo.php';\" after the Releases.php one: $src = str_replace([\"require_once __DIR__ . '/Database.php';\", \"require_once __DIR__ . '/Releases.php';\", \"require_once __DIR__ . '/DocsRepo.php';\"], '', $src); Nothing else changes. Run with $SITE_APP: all 5 checks print ok.",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "st-867-261226025003"
   }
  ]
 }
