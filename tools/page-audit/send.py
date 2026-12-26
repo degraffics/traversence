@@ -18,6 +18,7 @@ import glob, json, argparse, os, re, shutil, subprocess, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402
+import zipcheck  # noqa: E402  (#2622: the add-only rule and its comment-free SQL)
 from donewhen import ticket_done_when  # noqa: E402  (guard()'s; #2397 moved it beside what reads it)
 import donewhen  # noqa: E402
 import rules_gen  # noqa: E402
@@ -120,8 +121,8 @@ def take_claims(a, name):
 
 # What the site's Releases page refuses or strands, caught before sending (session manager, 2026-11-18, after #70, #106,
 # #108 and #109): the same add-only rule as Releases.php's checks, a switch the site knows, a name never sent before.
-NOT_ADD_ONLY = re.compile(r'\b(DROP\s+(TABLE|COLUMN|INDEX|KEY|DATABASE|VIEW|TRIGGER)|RENAME\s+(TABLE|COLUMN|TO)|TRUNCATE|DELIMITER'
-                          r'|CREATE\s+(DEFINER\S*\s+)?PROCEDURE|MODIFY\s+(COLUMN\s+)?\w+|CHANGE\s+(COLUMN\s+)?\w+)\b', re.I)
+# #2622: one copy of the rule, zipcheck's (Releases::addOnlyProblem's twin), read without comments
+NOT_ADD_ONLY = zipcheck.NOT_ADD_ONLY
 
 
 MIG_TABLE = re.compile(r'\b(?:ALTER\s+TABLE|CREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?|INSERT\s+(?:IGNORE\s+)?INTO|REPLACE\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+(?:UNIQUE\s+)?INDEX\s+\S+\s+ON)\s+`?(\w+)`?(?!\s*\.)', re.I)
@@ -285,7 +286,7 @@ def guard(a, name, plan, z):
     for p in z.namelist():
         if not (p.startswith('app/migrations/') and p.endswith('.sql')):
             continue
-        sql = re.sub(r'--[^\n]*|/\*.*?\*/', ' ', z.read(p).decode('utf-8', 'replace'), flags=re.S)
+        sql = zipcheck._sql_clean(z.read(p).decode('utf-8', 'replace'))   # comments out, outside quotes (#2622: as the site reads it)
         why = migration_db_problem(sql, moved)
         if why:
             refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + p + ' ' + why + '.', 'wrong-database', path=p)
