@@ -16,7 +16,7 @@ against its cron starts and its longest run against its class's kill timer, read
 in one `dispatch_runs` row (cls `check`) each Routine run updates; 26 checks on MariaDB, 7 of them fail on release 1's code).
 Run as r1. r1's running section now clears the measuring plan's start first (the plan counts as a start since #744).
 
-`r2626.php` (ticket #2626, the Daily report's late alarm flapping): a class's lock is a lease the live run renews (`Dispatcher::beat()`); a call SIGKILLed mid-job frees its class within `LEASE` (before, Routine stood down for 900 s); a job whose own run finished well when the call died takes no strike; 13 checks on MariaDB with real processes, a 120 s child, a second run refused meanwhile, the longest hold kept (about 2.5 minutes). Run as r1.
+`r2626.php` (ticket #2626, the Daily report's late alarm flapping): a class's lock is a lease the live run renews (`Dispatcher::beat()`); a call SIGKILLed mid-job frees its class within `LEASE` (before, Routine stood down for 900 s); a job whose own run finished well when the call died takes no strike; 14 checks on MariaDB with real processes (lease and beat shortened to 6 s and 1 s): a child three leases long, a second run refused meanwhile, the longest hold kept (about 25 s). Run as r1.
 
 `r3.php` (ticket #1200, the one scheduler call; decisions/0183 §9): `Dispatcher::callAll()` runs Fast, then Routine, then
 Heavy in turn within one total budget (a class's first job keeps its full kill timer) and each class's lock; Lead scores
