@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2531,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on handoffs/2531-plan.md r2 (8557f2a12), with the ADR manager's six conditions (22482). Done-when: support-reply-drafts-test (support_reply_drafts.php and .mjs, checks 1\u20136). The tv_support_ticket_page change waits for #2525, #2527 and #2528 to be live.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22496,
-   "at": "2026-12-25T14:54:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2531,
    "design": {
     "kind": "approve",
     "role": "Project Manager",
@@ -4710,7 +4697,18 @@
    },
    "n": 22895,
    "at": "2026-12-26T01:20:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Release order on SupportQueue.php, SupportRun.php and support-ticket-console.php: #2527 3a, then #2530 6a, then #2543 1b. 6a returns its claim on tv_support_private_page so 3a can send (a checkout.py misread, 22889) and re-claims it after 3a is live. 1b rebuilds on 6a's live Sync and masks made_subject (maskCards, maskStored) per CTO 22892, then CTO re-gates.",
+    "role": "Project Manager"
+   },
+   "n": 22896,
+   "at": "2026-12-26T01:21:01Z"
   }
  ],
- "last_n": 22895
+ "last_n": 22896
 }
