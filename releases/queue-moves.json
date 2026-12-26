@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, 6a rebuilt (PR #2979, zip 53ffe581\u2026, base live 57ecf82, Sync 03:10 UTC, 3a live); replaces 22892. I confirmed the sha. I compared 6a's changes against 57ecf82 line by line with 576ac41b's against 44e8c4b: the same, except the 22893 fix, where receive() now sets made_subject and is_test before addTask, only for the staff door ($code is set only when source = staff). That closes the test ticket's first-run race. Condition (1) is met: the branch's releases/support-intake-map.json is byte-equal to the zip's app/data map and rides on #2979. Condition (2) (made_subject through maskCards and maskStored) moves to #2543 1b, which the PM's order puts after 6a. php -l is clean. Re-run here on 57ecf82 + zip: support-create-ticket-test 80/80 (with the branch's map), test_support_visibility 61/0. My 22904 replies stand: members() and Look now are kept as built.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "53ffe58190537e175d97ddf9dc4cb858fa1fe5538d7a85f41d0e60cd8c66cada"
-   },
-   "n": 22933,
-   "at": "2026-12-26T03:15:23Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2530,
    "record": {
@@ -4813,7 +4799,21 @@
    },
    "n": 23332,
    "at": "2026-12-26T16:16:29Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3a-2b stepped checkout (PR #3020 at 401881e0, zip ecca9d54\u2026, base live 52b0d89). I confirmed the sha and diffed all 5 code files against 52b0d89. php -l is clean. Guest data: the card never reaches our server. Go.tokenize sends it from the browser to Intuit only at Place order, and only the one-time token goes to today's pay (QrIssue::payCard, through guardReal, R29). The card fields carry cc-* autocomplete and are kept nowhere (no storage, no log). Only the Undo key uses sessionStorage. The guest's email and billing address go to today's QrIssue::checkout order, as now. The checkout answer returns that order's own number, email and city/state to the same browser session that made it. CartLines::billTo fills Billed to only for the signed-in person's own cart (holder type user; a business's address is R3c), from their newest order. A member's Place order stays greyed until R3b, so no new money path (R29). Re-run here on 52b0d89 + zip: test_cart_lines 85/0, test_cart_hold 92/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ecca9d5418f8b02938868ba3f102f9a65f0539b84763e88398abf5934c515bff"
+   },
+   "n": 23333,
+   "at": "2026-12-26T16:17:23Z"
   }
  ],
- "last_n": 23332
+ "last_n": 23333
 }
