@@ -94,9 +94,11 @@ $s = $call(['act' => 'stamp', 'id' => $c]); $max = (int) $pdo->query("SELECT MAX
 $ok('stamp: the ticket\'s newest thread line, when (ISO, UTC) and who', ($s['line'] ?? 0) === $max && preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/', (string) ($s['at'] ?? '')) && ($s['by'] ?? '') !== '', $s);
 
 // ---- 5. a late step and Restart it ----------------------------------------------------------------------------------------------------------
-$L = $mk(); foreach (['picked_up' => ['owner' => 'Sam']] as $ev => $x) $S::apply($pdo, $L, $ev, $x + ['reason' => 'test'], 'Code');
-$S::apply($pdo, $L, 'time_exceeded', ['reason' => '700 minutes in Diagnosing, 480 allowed'], 'Code');
-$ok('late: the clock\'s escalation with no question since is a late step', $tk($L)['status'] === 'Escalated' && $A::lateStep($pdo, $tk($L)) && $A::restartWhy($pdo, $tk($L)) === '', $tk($L)['status']);
+// a late step as #2527's one line reads it (SupportQueue::standing, ADR A of move 22470): Escalated with no question open (as one_line.php makes it)
+$late = function () use ($pdo, $mk, $S): int { $i = $mk(); $S::apply($pdo, $i, 'picked_up', ['owner' => 'Sam', 'reason' => 'test'], 'Code');
+    $pdo->prepare("UPDATE support_tickets SET status = 'Escalated', resume_status = 'Diagnosing', status_at = ? WHERE id = ?")->execute([gmdate('Y-m-d H:i:s', time() - 30 * 3600), $i]); return $i; };
+$L = $late();
+$ok('late: an escalation with no question open is a late step (standing()[\'kind\'] = late_step)', $tk($L)['status'] === 'Escalated' && $A::lateStep($pdo, $tk($L)) && $A::restartWhy($pdo, $tk($L)) === '', $tk($L)['status']);
 $P = $mk(); $S::apply($pdo, $P, 'picked_up', ['owner' => 'Sam', 'reason' => 'x'], 'Code'); $S::escalate($pdo, $P, 'Needs the CTO', 'Sam');
 $ok('late: a person\'s Escalate is a question, not a late step; Restart it says why', $tk($P)['status'] === 'Escalated' && !$A::lateStep($pdo, $tk($P)) && strpos($A::restartWhy($pdo, $tk($P)), 'late step') !== false);
 $ok('late: a ticket that isn\'t escalated has no Restart it', strpos($A::restartWhy($pdo, $tk($c)), 'escalated') !== false);
@@ -110,7 +112,7 @@ $r2 = $call(['act' => 'move', 'id' => $L, 'event' => 'higher_tier_acted', 'reaso
 $ok('restart: Restart it sends it back to Diagnosing at once; sent twice, once', ($r['ok'] ?? false) && ($r2['ok'] ?? false) && $tk($L)['status'] === 'Diagnosing' && !$A::lateStep($pdo, $tk($L)), [$r, $r2]);
 
 // ---- 6. the router for action_result.mjs ----------------------------------------------------------------------------------------------------
-$B = $mk(); $late = []; $RP = $mk(); $pdo->exec("UPDATE support_tickets SET sender_uid = 7 WHERE id = $RP");   // a requester with an account: Respond is live
-foreach (['1280', '390'] as $w) { $L2 = $mk(); $S::apply($pdo, $L2, 'picked_up', ['owner' => 'Sam', 'reason' => 'test'], 'Code'); $S::apply($pdo, $L2, 'time_exceeded', ['reason' => '700 minutes in Diagnosing, 480 allowed'], 'Code'); $late[$w] = $L2; }
-file_put_contents($out . '/ar.json', json_encode(['root' => $tmp, 'ticket' => $B, 'late' => $late, 'reply' => $RP, 'b1' => json_decode((string) @file_get_contents($out . '/b1.json'), true)]));
+$B = $mk(); $lates = [];
+foreach (['1280', '390'] as $w) $lates[$w] = $late();
+file_put_contents($out . '/ar.json', json_encode(['root' => $tmp, 'ticket' => $B, 'late' => $lates, 'b1' => json_decode((string) @file_get_contents($out . '/b1.json'), true)]));
 echo "\n$n checks, $fails failed\n"; exit($fails ? 1 : 0);

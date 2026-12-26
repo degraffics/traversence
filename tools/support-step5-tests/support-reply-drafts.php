@@ -17,7 +17,7 @@ putenv('TV_TEST=1');
 $tmp = sys_get_temp_dir() . '/sq-r7-' . bin2hex(random_bytes(3));
 foreach (['/website/api', '/app/lib', '/app/admin', '/app/data'] as $d) mkdir($tmp . $d, 0777, true);
 copy($web . '/api/support.php', $tmp . '/website/api/support.php');
-foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php', 'FounderMail.php'] as $f) if (is_file($app . '/lib/' . $f)) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);   // as api.php; Landmarks is left out, so the held-place check is not run here
+foreach (['SupportQueue.php', 'ControlLog.php', 'SupportRun.php', 'FounderMail.php', 'SupportAct.php'] as $f) if (is_file($app . '/lib/' . $f)) copy($app . '/lib/' . $f, $tmp . '/app/lib/' . $f);   // as api.php; Landmarks is left out, so the held-place check is not run here
 copy($app . '/admin/manifests.php', $tmp . '/app/admin/manifests.php');
 file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"r7 test: no runner starts"}');
 file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { return new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', ' . var_export($pass, true) . ', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); } }');

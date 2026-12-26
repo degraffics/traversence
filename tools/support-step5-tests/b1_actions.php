@@ -23,7 +23,7 @@ file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access {
   public static function can(string $a, array $d = []): array { return getenv("T_DENY") === "1" ? [false, "Needs a Manager or above"] : [true, ""]; }
 }');
 file_put_contents($tmp . '/app/bootstrap.php', '<?php require_once __DIR__ . "/lib/Database.php";
-final class Auth { public static function currentUser(): ?array { return ["id" => 7, "display_name" => Access::role() === "founder" ? "Jason" : "Sam"]; } }
+final class Auth { public static function currentUser(): ?array { return ["id" => 7, "display_name" => Access::role() === "founder" ? "Jason" : "Sam"]; } public static function currentUserId(): ?int { return 7; } }   // currentUserId: asked by the page of #2531 (its drafts)
 final class Response {
   public static function requireMethod(string $m): void {}
   public static function requireCsrf(): void {}
