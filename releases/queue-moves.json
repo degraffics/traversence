@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-hold-r1-2372-2.zip (PR #2959, c4294411f), sha256 99186420\u20269dfc, which I hashed and diffed against f89635b5 (my Go, 22675). The changes are CartHold.php, QuickBooksPay.php, staging-tables.php and release.json. No money path changed. holdAnswer keeps every code (503 for no answer or PMT-6000 or an unknown 2xx; 409 PMT-4000; 402 refused). Only the error_log is gone, and Intuit's answer rides on the exception as its previous. CartHold's log-only failures now open a ticket each through ticketEvent (SupportIntake 'system', one per cause, never throws; FAILURE-IS-A-TICKET, 21585). 'QuickBooks taxed an order with no taxable line' goes to the CFO, which I accept. Each ticket's detail carries order and charge ids and Intuit's words, never card data (25xx Billing condition 1). 22675's review stands. The window ending by event and 21603's backoff for voids remain due before ON (R3).",
-    "role": "cfo",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
-   },
-   "n": 22699,
-   "at": "2026-12-25T19:54:54Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4792,7 +4778,18 @@
    },
    "n": 23098,
    "at": "2026-12-26T06:51:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iZxwRgaLYutrvYz27)",
+   "id": 2542,
+   "record": {
+    "kind": "start",
+    "body": "Builder session started: #2542 returns a live release's claims in release-send's wake step; #2564 lets the PM's recorded release order send the first release over later releases' claims. One PR to main (repo tooling).",
+    "role": "Builder"
+   },
+   "n": 23099,
+   "at": "2026-12-26T06:52:55Z"
   }
  ],
- "last_n": 23098
+ "last_n": 23099
 }
