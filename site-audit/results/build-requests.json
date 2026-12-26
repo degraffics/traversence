@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T02:01:21.215Z",
+ "at": "2026-12-26T02:25:48.576Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -524,7 +524,7 @@
   {
    "id": 2553,
    "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-26T01:18:49Z"
@@ -532,7 +532,7 @@
   {
    "id": 2554,
    "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": 2,
    "offered_utc": "",
    "at_utc": "2026-12-26T01:19:16Z"
@@ -18740,12 +18740,12 @@
    "was": "task",
    "why": "A release's map file can't reach main: the handover PR may not carry it and the builder can't merge it",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:18 UTC · Create new ticket, draft #110",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 1,
-   "build_brief": "",
+   "build_brief": "Task #2553: A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data\nWhy: A release's map file can't reach main: the handover PR may not carry it and the builder can't merge it (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:18 UTC · Create new ticket, draft #110)\nGoal: Launch: machinery that blocks every release's send\nIn scope: In scope:\nA release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0029 (Admin Auth Uses Shared Session, Not a Separate Login System), decisions/0029-admin-auth-shared-session.md; 0078 (The admin dashboard: one menu of areas, each area one page of tools), decisions/0078-admin-dashboard.md; 0089 (No session files for machines; empty sessions go after a day), decisions/0089-no-session-files-for-machines.md; 0116 (The catalog in the business portal (step 2, first tool)), decisions/0116-catalog-in-the-business-portal.md.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: handover_records-test passes\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0078 The admin dashboard: one menu of areas, each area one page of tools; 0089 No session files for machines; empty sessions go after a day; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
    "done_when": "handover_records-test passes",
    "session": "",
    "returned": "",
@@ -18758,6 +18758,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Ready",
@@ -18773,12 +18775,12 @@
    "was": "task",
    "why": "checkout.py's PHP parser gets function bounds wrong, so claims seem to overlap",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:19 UTC · Create new ticket, draft #111",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #2554: checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove\nWhy: checkout.py's PHP parser gets function bounds wrong, so claims seem to overlap (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:19 UTC · Create new ticket, draft #111)\nGoal: Launch: machinery that blocks every release's send\nIn scope: In scope:\ncheckout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request; development is one kind of task), decisions/0184-the-support-queue.md; 0016 (Verification Review Queue — `admin/claims.php`), decisions/0016-verification-review-queue-admin-claims.md; \"I'm on the Traversence team. When does a release count as live, and who runs the sync after it?\", faq.md#i-m-on-the-traversence-team-when-does-a-release-count-as-liv; \"I'm on the Traversence team. Who closes a ticket once its change is live?\", faq.md#i-m-on-the-traversence-team-who-closes-a-ticket-once-its-cha.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: checkout_blocks_php-test passes\nDecisions: 0016 Verification Review Queue — `admin/claims.php`; 0184 The support queue: a ticket is the request; development is one kind of task",
    "done_when": "checkout_blocks_php-test passes",
    "session": "",
    "returned": "",
@@ -18791,6 +18793,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Ready",
@@ -18849,7 +18853,46 @@
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "",
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2556 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2557,
+   "at_utc": "2026-12-26T02:25:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: W2 Keeping listings current stays down",
+   "what": "Alarm: W2 Keeping listings current stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 26, 01:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/identity: received 4, accounted for 1 (received 4, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "source": "The system: an alarm (ep:crawl/identity:count)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
@@ -18857,9 +18900,9 @@
    "hold": "",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2556 mockup --link \"…-1280.png …-390.png\""
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2557 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -19450,7 +19493,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13809,
+   "agent": 13811,
    "escalation": 133,
    "substitution": 1717,
    "person": 4111,
@@ -19564,7 +19607,7 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 49,
+    "agent": 51,
     "escalation": 0,
     "substitution": 45,
     "person": 9,
@@ -19574,7 +19617,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 264,
+    "agent": 265,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19670,7 +19713,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9349,
+    "agent": 9350,
     "escalation": 116,
     "substitution": 1056,
     "person": 1442,
@@ -20911,7 +20954,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 10,
+    "agent": 11,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20938,7 +20981,7 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 34,
+    "agent": 35,
     "escalation": 0,
     "substitution": 5,
     "person": 0,
@@ -21134,12 +21177,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 341,
+  "planning": 342,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 117,
   "stuck": 47,
-  "done": 58
+  "done": 57
  }
 }
