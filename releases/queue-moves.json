@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2523,
-   "stage": "confirmation",
-   "n": 22670,
-   "at": "2026-12-25T19:07:04Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2539,
    "record": {
@@ -4793,7 +4786,21 @@
    },
    "n": 23069,
    "at": "2026-12-26T06:08:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Site share part 2 build gate, separate session, zip 45a9139f\u202627a9 (PR #2992, head b60b1f731). Laid over fresh copies of live c04bc1d (Sync 05:17 UTC, still live), paused (support-paused.json) and unpaused, a new copy per test. Both named tests exit 0 both ways: site_share_display.php 33/0 and site_share_display.mjs 18/0. site_share_display.php fails on live alone (9 fails). The shared ticket-page and list tests also pass both ways: ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-visibility-details-test 39/0, test_support_visibility 61/0, support-one-line-test 130/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. founder_wait: the branch's copy fails 3/157 on live alone too, because it is behind main's. Main's copy passes 157/0 both ways (the branch should take main's copy when it rebases). Zip check: no function is removed. support-ticket-console.php +9 -1 (tv_support_top_line only); support-console.php +31 -4 (adds tv_support_site_share); SiteShare.php +5 -7; api/site-share.php +10 -1. A three-way merge of this file with 5b's (b358d3cb, Go 23050), both on c04bc1d, has no conflicts and passes php -l, so whichever goes second can rebuild cleanly. php -l clean, with no 8.1+ syntax. The API's ids are cast with intval before the IN list; private tickets' counts are filtered by hiddenSql, and a failure or a missing method is caught and returns a 500 with a ticket event, failing closed; staff only (canOpen backoffice). Values on the page are escaped. No alert, confirm or prompt calls. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
+   },
+   "n": 23070,
+   "at": "2026-12-26T06:11:09Z"
   }
  ],
- "last_n": 23069
+ "last_n": 23070
 }
