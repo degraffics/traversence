@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "PM design conditions (05:10) done in the working build, to ship in the rebuild on 1b: 1) his own line reads 'Waiting for you: your answer\u2026' (SupportQueue::standingFull, his view only; staff keep 'his'); 2) the question title in Inter; 3) the decision line once; 4) 'See it in Review' inline at 390. A test for each; support-founder-page-test 36/0 + 60/0; founder_wait 157/0, one_line 100/0, list_waiting 38/0, page 37/0. Change kept as handoffs/2537-release/5b.diff (PR #2990). The zip on the PR is stale until the rebuild; gates go on the new sha.",
-    "role": "builder"
-   },
-   "n": 23034,
-   "at": "2026-12-26T05:14:47Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2543,
    "record": {
@@ -4781,7 +4770,18 @@
    },
    "n": 23433,
    "at": "2026-12-26T18:57:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kMsxy9yGLz1jdACqx)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-3 (a) rebuilt on R3b-2 live (release #893, sync ae36704) with the CTO's item (23419/23420): at window_max an unpriced hold's close no longer marks settled_told first, so the buyer gets exactly one 'Nothing was charged' email (test_cart_emails: 3 new checks, 2 fail on live). PR #3029 head 1a7d6a7ac, zip cart-taxreuse-r3b3a-2372.zip sha256 ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73. Tests: checkout 60/0, hold 93/0, lines 85/0, emails 42/0 (local MariaDB + QuickBooks stand-in; no real money). map_check Go, preflight passed, zip check clean. FAQ 0160 updated. Needs on this sha: Release & QA's build gate, the CTO's and CFO's Tier 4.",
+    "role": "Builder (R3b-3)"
+   },
+   "n": 23434,
+   "at": "2026-12-26T18:58:34Z"
   }
  ],
- "last_n": 23433
+ "last_n": 23434
 }
