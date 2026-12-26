@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2536,
-   "design": {
-    "kind": "approve",
-    "note": "PM approves 2b's build shots (handoffs/2536-release/shots, 1280 and 390, 82d0691e): the 'N tickets wait for your answer' line above the tabs, with links to each ticket, matches the design at both widths, with no sideways scroll at 390. One wording fix that doesn't block: 'No task is open: it has no tasks' should say 'No tasks yet' (R7, words kept short and true)."
-   },
-   "n": 22984,
-   "at": "2026-12-26T04:08:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2536,
    "record": {
@@ -4797,7 +4787,21 @@
    },
    "n": 23383,
    "at": "2026-12-26T17:47:37Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2626,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, r2 (PR #3025 at 6bf2c433, zip f42bf32a\u2026); replaces my No-go 23370. I confirmed the sha. Against 4e55c382: crashes() keeps a job marked running while its own job_runs row (started at or after running_since) is open and running_since + its class kill + 60 hasn't passed, and tick() skips any marked job, so no second copy of a job can start beside its orphan. The fix is met. I accept the per-job skip in place of standing the class down. The class lock's purpose is one dispatcher per class, which the lease still gives. At most one orphan per killed call overlaps another job of its class, and only for kill + 60, while standing the class down would bring back the 15-minute lateness this ticket fixes. The diagnostics are read-only: each call's job_runs note records CLI or web, max_execution_time, memory_limit and pid. Where pcntl exists, SIGTERM, INT and HUP free the class lock and leave a 'Stopped by signal' line. A failed marker opens one keyed ticket. php -l is clean. The builder reports r2626 21/21, including a double-run reproduction on the first handover.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856"
+   },
+   "n": 23384,
+   "at": "2026-12-26T17:47:58Z"
   }
  ],
- "last_n": 23383
+ "last_n": 23384
 }
