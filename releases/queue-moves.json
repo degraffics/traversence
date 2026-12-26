@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-   "id": 2539,
-   "record": {
-    "kind": "result",
-    "body": "Built, and PR #2961 is open: https://github.com/degraffics/traversence/pull/2961. The record is handoffs/2539-build.md. Planning, design (notpage), ADR and Build are Go. Waiting on the CTO's Tier 4; the builder merges once it is Go.",
-    "role": "Builder"
-   },
-   "n": 22665,
-   "at": "2026-12-25T19:06:15Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
    "id": 2534,
    "record": {
@@ -4793,7 +4782,24 @@
    },
    "n": 23064,
    "at": "2026-12-26T06:08:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "Two awkward empty-state lines on the ticket page: the top line 'No task is open: it has no tasks' should read 'No tasks yet'. Tasks' empty text 'No tasks yet: the playbook adds them as the ticket moves on; \u00b7\u00b7\u00b7 Add a task adds one it does not.' should read 'No tasks yet. The playbook adds them as the ticket moves on, or add one with \u00b7\u00b7\u00b7'. Both come from #2527's standing() and the Tasks fold.",
+    "why": "PM's design reviews of 2b (22984) and the site-share display (#2538): the wording was asked for, but it's still live.",
+    "source": "",
+    "goal": "Launch: the support queue page (words kept true and short)",
+    "goal_words": "Launch: the support queue page (words kept true and short)",
+    "done_when": "support_empty_words-test passes",
+    "type": "issue",
+    "words": "Ticket page: two empty-state lines read awkwardly",
+    "refs": []
+   },
+   "n": 23065,
+   "at": "2026-12-26T06:08:13Z"
   }
  ],
- "last_n": 23064
+ "last_n": 23065
 }
