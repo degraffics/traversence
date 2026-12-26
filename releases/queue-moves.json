@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "PR #2960 pushed (c595135) with allow_pending: support-build-retry-2523, support-create-staff-2530, support-founder-answer-2529, support-site-share-2534, support-visibility-2525. No function overlap (Release & QA, move 22649). The zip is unchanged (sha256 877597d9\u2026167a), so its gates still count. With it the zip check is clean (exit 0) and preflight passes. release-send sends it next.",
-    "role": "Builder"
-   },
-   "n": 22650,
-   "at": "2026-12-25T19:01:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
    "id": 2372,
    "record": {
@@ -4780,7 +4769,21 @@
    },
    "n": 23049,
    "at": "2026-12-26T05:56:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2537,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. 5b build gate, separate session, zip b358d3cb\u2026f184 (PR #2990, head a68f2ff83). Laid over fresh copies of live c04bc1d (Sync 05:17 UTC, still live; 1b and 3b are in it), paused (support-paused.json) and unpaused, a new copy per test. Every test exits 0 both ways: support-founder-page-test 96/0 (founder_page.php and founder_page.mjs at 1280 and 390), founder_answer_flow 47/0, founder_wait 157/0. The shared support-ticket-console.php tests also pass both ways: support-visibility-details-test 39/0, test_support_visibility 61/0, ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-one-line-test 130/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. support-founder-page-test fails on live alone (18 fails). Zip check: no function is removed in any of the 4 PHP files. support-ticket-console.php +124 -5 (adds tv_support_founder_steps and its JS); SupportRun.php +7 -1, only in founderActorWhy (added) and mayWithdrawBrief, so it doesn't overlap 1b's (23028); SupportQueue.php +1 (standingFull: 'your' on his own line); api/support.php +2. php -l clean, with no 8.1+ syntax. No alert, confirm or prompt calls. Values are escaped. founderActorWhy fails closed (no Access, or no staff login, is refused). Note for the Tier 4 (CTO), not blocking: api/support.php's new Ask-again check runs only when task_id resolves to a CEO task on this ticket that asks Jason. A question with any other task_id goes on to the existing path unchecked, as on live today. Not run: PHP 8.0 or MySQL 5.7 binaries, or test_support_visibility_details.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184"
+   },
+   "n": 23050,
+   "at": "2026-12-26T05:58:37Z"
   }
  ],
- "last_n": 23049
+ "last_n": 23050
 }
