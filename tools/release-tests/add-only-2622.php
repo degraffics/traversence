@@ -7,6 +7,7 @@
 $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/Releases.php")) { fwrite(STDERR, "Usage: php add-only-2622.php <app folder>\n"); exit(2); }
 require_once "$app/lib/Releases.php";
+if (!method_exists('Releases', 'addOnlyProblem')) { echo "  FAIL Releases::addOnlyProblem is not in this copy (the live files before #2622)\n1 failed\n"; exit(1); }
 $f = 0; $ok = function (bool $c, string $w) use (&$f) { echo ($c ? '  ok  ' : '  FAIL') . " $w\n"; if (!$c) $f++; };
 $cases = json_decode((string) file_get_contents(__DIR__ . '/add-only-2622-cases.json'), true);
 foreach ($cases as $c) {
