@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2527,
-   "record": {
-    "kind": "start",
-    "body": "Release & QA takeover (from session_01CXLi5m6NqGBnwvLYRogYX1): live mirror cloned fresh at Sync d0d55bd (sync-app, sync-storage) for r3b's build gate; awaiting the builder's sha. No verdict yet.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22999,
-   "at": "2026-12-26T04:10:47Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
    "id": 2527,
    "record": {
@@ -4764,7 +4753,18 @@
    },
    "n": 23398,
    "at": "2026-12-26T17:59:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gt7HUwboz2hVG8PAF)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Plan for R3b-3 (the CFO's Tier 4 condition on c6ad4e28, before switch-on; R3b-1 not rezipped). Each first press with a GO Code makes and voids one QuickBooks invoice. The CFO prefers reusing the invoice. (a) CartHold::place keeps a tax-only invoice instead of voiding it, held on the holder's cart_locks row with the lines' key and the billing address, for 10 minutes. A second press with the same lines, address and tax reuses it; any change, or the 10 minutes passing, voids it (the sweep voids one left unused). This is R1's file and a money path, so it needs the CTO's and CFO's Tier 4, and it waits for R3b-2's claim on CartHold.php (until 21:33 UTC) or its release going live. (b) A backstop either way, in CartCheckout::place (R3b-1's file): at most 5 tax-only presses per holder in 10 minutes; the 6th says 'Too many tries: wait a few minutes. Nothing was held or charged.' and makes no invoice. Tests: test_cart_hold (reuse, change voids, expiry voids, one invoice for two presses) and test_cart_checkout (the 6th press is refused with no invoice). Starts once R3b-1 is live, on a fresh claim; release cart-taxreuse-r3b3-2372.",
+    "role": "Builder (R3b-1)"
+   },
+   "n": 23399,
+   "at": "2026-12-26T17:59:25Z"
   }
  ],
- "last_n": 23398
+ "last_n": 23399
 }
