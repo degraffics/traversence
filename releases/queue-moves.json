@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go on zip 5c2c74ad (Release & QA, independent run, own database qa2523). zipcheck exit 0 (-6/+91 in 4 files). php -l clean; no 8.1+ features in the added lines. build_job_retry 24/0 on the change, exit 1 on live; build_job_finish 4/4 on the change, 1 of 4 on live; lost_calls 4/0, queue_turn 62/0, no_dead_ends 40/0, tier_true 90/0, task_states 37/0, the same on live. 13 breaks: 6 caught at first; the gaps (a Closed ticket, the pause, a hold whatever the ledger says, a missing row with no settle) now each have a check: the test is at 29/0 and catches all four (the zip is unchanged). Conditions: (1) those checks, met; (2) a row the orphan sweep marks failed ('left sending') is re-sent although its first batch may exist: at most about $0.13 more, and no duplicate release, because that batch is never read; stated in the handoff; (3) not run: PHP 8.0, MySQL 5.7, live.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "5c2c74ad17478e2a0d840826abfd166001622eeb372023a848077e14e687850f"
-   },
-   "n": 22454,
-   "at": "2026-12-25T14:48:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4712,7 +4698,18 @@
    },
    "n": 22853,
    "at": "2026-12-26T00:06:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
+   "id": 2531,
+   "record": {
+    "kind": "result",
+    "body": "#2549 folded in (CTO ruling 22847): api/support.php refuses every act as private when access() is missing; support-reply-drafts.php 50/0 (its new check fails on live's API). Held for #2526; then rebase, re-zip, gates from the Release & QA session and the CTO.",
+    "role": ""
+   },
+   "n": 22854,
+   "at": "2026-12-26T00:06:15Z"
   }
  ],
- "last_n": 22853
+ "last_n": 22854
 }
