@@ -1,0 +1,73 @@
+{
+ "ticket": 2563,
+ "title": "The support ticket's title gets its pencil: a new title with a reason, kept on the thread with the old one, and Undo; the tab reads the title",
+ "why": "Design #2487 v5 B15 (x-ticket; PM approval 22429) and C4 (the title is the heading and the tab); release 3c of the ticket page, proposed in handoffs/2527-build-3b.md (the tab moved here from 3b, move 23002). shortTitle (#2526, live) already reads a stored title first; no column held one. Planning Go with a condition (23124) and Tier 4 No-go (23125): mask card numbers in the title; done. Design approved with one condition (PM): the thread line in people's words; done.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportRun.php",
+  "app/admin/support-ticket-console.php",
+  "website/admin/support-ticket.php",
+  "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md",
+  "app/ui/faq/180-work-queue/0165-support-ticket-title.md"
+ ],
+ "changes": [
+  {
+   "what": "support_tickets.title (VARCHAR(255) NULL): added by ensure when missing, guarded by information_schema, safe twice (R34); it runs itself (R11); no row is changed",
+   "where": "SupportQueue::ensureTaskColumns"
+  },
+  {
+   "what": "Find a ticket also matches the title, only where the login reads the ticket in full (as the subject)",
+   "where": "SupportQueue::listByStatus"
+  },
+  {
+   "what": "set_field title through the one applier: a person's only, from the page (code and agents refused), with its reason; 4 to 90 characters (refused with its length, never cut); the line reads 'Title: \"<old>\" to \"<new>\" (why: …)' and keeps the stored old value for Undo",
+   "where": "SupportRun::setTitle and titleMax (new), applyActions (SET_FIELDS unchanged)"
+  },
+  {
+   "what": "A card number typed in a title is stored masked (SupportQueue::maskCards before the length check and the write: the column, the thread line and its Undo record), and maskStored's one pass covers the title column: the CFO's condition 1 (22517), the ADR manager's planning condition (23124) and the CTO's Tier 4 No-go (23125)",
+   "where": "SupportRun::setTitle, SupportQueue::maskStored"
+  },
+  {
+   "what": "Undo of a title: refused while the title has changed since (undo the later change first); the old value comes back (none stored: the subject's first sentence again); its own line",
+   "where": "SupportRun::undo"
+  },
+  {
+   "what": "What has happened says a title change in people's words: 'Sam changed the title from \"…\" to \"…\" (why: …)', and its Undo 'Sam changed the title back from \"…\" to \"…\" (Undo; why: …)'; the raw line stays in its fold (the PM's design condition)",
+   "where": "tv_support_ticket_page (the thread rows)"
+  },
+  {
+   "what": "The pencil beside the heading at 1280 and beside the phone's title at 390 ('Change the title', 30px); its form (the title filled in, at most 90, spell-checked; Why, kept on the thread; Save title, Cancel; Esc closes); greyed with its reason on a merged ticket; none for staff outside a private ticket (its page is the private one)",
+   "where": "tv_support_ticket_page, tv_support_ticket_script"
+  },
+  {
+   "what": "The tab is '<title> · <number>' for a login that reads the ticket in full, else 'Support ticket <number>'; without SupportQueue::access it fails closed",
+   "where": "website/admin/support-ticket.php"
+  },
+  {
+   "what": "FAQ: how to change a ticket's title (new 0165); 0160 no longer calls the tab and the pencil coming",
+   "where": "app/ui/faq/180-work-queue/"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support_title_edit-test.php",
+  "tools/support-step5-tests/support_title_edit.php",
+  "tools/support-step5-tests/support_title_edit.mjs",
+  "tools/support-step5-tests/ticket_layout.php",
+  "tools/support-step5-tests/ticket.php",
+  "tools/support-step5-tests/ticket_true.php",
+  "tools/support-step5-tests/b1_actions.php",
+  "tools/support-step5-tests/support-visibility-test.php",
+  "tools/support-step5-tests/list_status.php"
+ ],
+ "evidence": "Rebuilt on the live mirror main ef65d1b (Sync 2026-12-26 10:08 UTC, after #2583, Release #879), fetched again before zipping. handoffs/2563-release/edit.py applies every change to a fresh copy. On a copy, MariaDB, PHP 8.3: support_title_edit-test 42/0 (PHP; new: a card number in a title is stored masked in the column, the line and its Undo, and maskStored's pass covers the title) and 34/0 (Chromium at 1280 and 390, through the real endpoint, with Undo and a private ticket); on live's copy it fails (no title column). Before and after, the same on both: ticket_layout 18/0 (its phone-title check takes the pencil and the form between), ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, b1_actions 35/0, b1_actions.mjs 70/0, support-action-result-test 38/0, action_result.mjs 38/0, no_dead_ends 40/0, support-one-line-test 30/0, list_status 47/0, support-visibility-test 61/0, support-visibility-details-test 39/0, test_support_visibility_details 39/0 (maskStored), related 34/0, page 37/0, r4a 33/0, support-reply-drafts 51/0, site_share_display 33/0. r4b (1 fail) and api.php (its stand-in Database) fail the same on live's copy, unchanged by this release. Shots at 1280 and 390 in handoffs/2563-release/shots/. Not run: PHP 8.0, MySQL 5.7, the live site. On ef65d1b, founder_wait (6 of 157) and founder_page (3 of 36) fail the same before and after this release (#2583's role-only reading against their stand-ins): ticketed, move 23147.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support_title_edit-test.php",
+   "what": "The title column is added once and safe twice; a title is set only from the page with a reason, within 4 to 90 characters; the thread keeps old, new and the reason; Undo in order brings the old back; staff outside a private ticket are refused and never find or see its title; the pencil at both widths, greyed on a merged ticket; the tab is the title only for a login that reads the ticket in full; in Chromium at 1280 and 390 the whole path through the endpoint, with Undo"
+  }
+ ],
+ "done_when_live": "On live, a ticket page read by the test Executive (live-read support) shows the pencil 'Change the title' beside its short title at 1280 and 390, and the tab reads the title and the ticket number.",
+ "map": "handoffs/2563-map.json",
+ "high_risk": "privacy: a private ticket's title in the tab, the list's search and the thread (Tier 4, the CTO)",
+ "way_back": "Withdraw the release: the six files return to live's copies (ef65d1b). The title column stays (add-only, NULL unless set) and is unread without this release's code; titles set are kept in it and on the thread."
+}
