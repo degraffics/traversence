@@ -1,0 +1,52 @@
+{
+ "ticket": 2372,
+ "title": "Cart R3b-3 (part a): a tax-only press keeps its QuickBooks invoice 10 minutes and the next press uses it (the CFO's preference, Tier 4 condition on R3b-1); the press limit counts only unknown-tax presses",
+ "why": "The CFO's Tier 4 on R3b-1 (c6ad4e28) and its condition; the plan, move 23399; the CFO's note on #3029 (count only presses where the tax is unknown), relayed by the PM; CartHold.php returned by R3b-2 (move 23413).",
+ "switch": "",
+ "high_risk": true,
+ "tier4_roles": [
+  "cfo",
+  "cto"
+ ],
+ "scope": [
+  "app/lib/CartHold.php",
+  "app/lib/CartCheckout.php",
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md"
+ ],
+ "changes": [
+  {
+   "what": "CartHold::place: a press refused for the tax no longer voids its order's invoice. Nothing is held; the hold row is closed (voided, settled_told) with the invoice's tax and kept_until = now + KEEP_S (600 s) and kept_key, a fingerprint of the holder, the card's mode, each line (kind, ref, cents, taxable, title), the billing address, name and email. The next press whose fingerprint matches and whose tax is the kept tax re-opens that row under its own key (held, its window restarted, its card) and goes on with the same order, lines, items and invoice: no new invoice. Any other press first lets every kept one go (Orders::cancelUnpaid: the order void, the invoice voided). The sweep (on each place and pay_wait_tick) lets go one past KEEP_S. ensure() adds kept_until and kept_key, guarded by information_schema.",
+   "where": "app/lib/CartHold.php (place, ensure, sweep, dropKept; KEEP_S)",
+   "source": "the CFO's preference (move 23399); R29: no money moves in any of this, and the authorization path is unchanged"
+  },
+  {
+   "what": "The press limit (R3b-3 b) counts and pauses only presses with the tax still unknown, so a buyer holding the right figure is never paused",
+   "where": "app/lib/CartCheckout.php (place)",
+   "source": "the CFO's note on #3029"
+  },
+  {
+   "what": "FAQ 0160: the second press uses the same invoice within 10 minutes; when working out the tax pauses",
+   "where": "app/ui/faq/080-\u2026/0160",
+   "source": "R16"
+  }
+ ],
+ "tests": [
+  "tools/cart-tests/test_cart_checkout.php",
+  "tools/cart-tests/test_cart_hold.php",
+  "tools/cart-tests/test_cart_lines.php"
+ ],
+ "evidence": "Built on the live mirror (Sync 2026-12-26 18:09 UTC, 778876a), CartHold.php from its live copy; CartCheckout.php is R3b-3 (b)'s (PR #3029) plus the one line. Local MariaDB and the QuickBooks stand-in on 127.0.0.1 (R29): test_cart_checkout 60/0 (the round trip now uses one invoice; a changed address voids the kept one; the sweep voids one past 10 minutes; the limit spares a press with the tax shown), test_cart_hold 93/0 (R1's fix-1 test now expects the invoice kept, then voided by the sweep), test_cart_lines 85/0. php -l clean; PHP 8.0.",
+ "notes": "Includes R3b-3 (b)'s CartCheckout.php: send after cart-taxlimit-r3b3-2372, or in its place if (b) hasn't gone yet. An order kept for a tax-only press stays 'pending' (unpaid) for up to 10 minutes before it's voided.",
+ "done_when": [
+  {
+   "test": "tools/cart-tests/test_cart_checkout.php",
+   "what": "one invoice for the tax round trip; kept invoices voided on change or after 10 minutes"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_hold.php",
+   "what": "R1's place with the kept invoice"
+  }
+ ],
+ "done_when_live": "Switched off: nothing changes on the page; CartHold::place is reached only while CartHold is on.",
+ "map": "handoffs/2372-r3b3a-map.json"
+}

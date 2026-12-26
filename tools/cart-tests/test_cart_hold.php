@@ -300,9 +300,11 @@ $g = $code($U, 500); $n = count($reqs()); $o0 = (int) $pdo->query('SELECT MAX(id
 $m = $thrown(fn () => CartHold::place($pdo, 7, $U, [['kind' => 'go_code', 'ref' => (string) $g, 'title' => 'GO Code', 'cents' => 500]], ['token' => 'tok-r2-tax'], $B(0), $key()));
 $hv = $hold($lastId()); $iv = $inv(); $lb = json_decode((string) end($iv)['body'], true);
 $t('fix 1: the tax is QuickBooks\' (the order\'s invoice, the GO Code line TAX); the page\'s differs: refused 409 with old → new', str_contains($m, 'The tax changed since you looked: $0.00 → $0.43') && ($lb['Line'][0]['SalesItemLineDetail']['TaxCodeRef']['value'] ?? '') === 'TAX', $m);
-$t('fix 1: …nothing held (no charge sent), the invoice voided, the order void, the code still in the cart, the cart open', $sent('#/payments/charges$#') === count(array_filter(array_slice($reqs(), 0, $n), fn ($x) => preg_match('#/payments/charges$#', $x['path'])))
-    && count(array_filter(array_slice($reqs(), $n), fn ($x) => str_contains((string) $x['qs'], 'operation=void'))) === 1 && Orders::get($pdo, (int) $hv['order_id'])['status'] === 'void'
+$t('fix 1: …nothing held (no charge sent), the invoice kept for the next press (R3b-3: not voided yet, its order unpaid), the code still in the cart, the cart open', $sent('#/payments/charges$#') === count(array_filter(array_slice($reqs(), 0, $n), fn ($x) => preg_match('#/payments/charges$#', $x['path'])))
+    && count(array_filter(array_slice($reqs(), $n), fn ($x) => str_contains((string) $x['qs'], 'operation=void'))) === 0 && Orders::get($pdo, (int) $hv['order_id'])['status'] !== 'void' && $hv['kept_until'] !== null && (int) $hv['tax_cents'] === 43
     && $pdo->query("SELECT status FROM qr_issued WHERE id = $g")->fetchColumn() === 'cart' && CartHold::locked($pdo, $U) === null && (int) $hv['settled_told'] === 1, [$hv, array_slice($reqs(), $n)]);
+CartHold::$now = time() + CartHold::KEEP_S + 1; CartHold::sweep($pdo); CartHold::$now = null;
+$t('R3b-3: not placed within KEEP_S, the sweep voids that invoice once and the order is void', count(array_filter(array_slice($reqs(), $n), fn ($x) => str_contains((string) $x['qs'], 'operation=void'))) === 1 && Orders::get($pdo, (int) $hv['order_id'])['status'] === 'void' && $hold((int) $hv['id'])['kept_until'] === null, array_slice($reqs(), $n));
 $n = count($reqs());
 $m = $thrown(fn () => CartHold::place($pdo, 7, $U, [['kind' => 'go_code', 'ref' => (string) $g, 'title' => 'GO Code', 'cents' => 500]], ['token' => 'tok-r2-addr'], ['tax_cents' => 43], $key()));
 $t('fix 1: no billing address: refused before anything is written or sent', str_contains($m, 'Add the billing address') && count($reqs()) === $n, $m);

@@ -166,17 +166,17 @@ $c0 = $charges();
 $r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), null, $W, $Bm, $key());
 $inv = $state()['invoices'] ?? []; $lastInv = end($inv) ?: [];
 $t('the first press with GO Codes in it: "tax" with the invoice\'s own figure ($0.43 on the $5.00 GO Code), no words to show', ($r['result'] ?? '') === 'tax' && ($r['tax_cents'] ?? -1) === 43 && ($r['why'] ?? 'x') === '', $r);
-$t('…and nothing was held: no authorization sent, that invoice voided, no order left open', $charges() === $c0 && !empty($lastInv['void']) && CartHold::locked($pdo, $U) === null, $lastInv);
+$t('…and nothing was held: no authorization sent, no order left open, and that invoice kept (not voided) for the next press (R3b-3)', $charges() === $c0 && empty($lastInv['void']) && CartHold::locked($pdo, $U) === null, $lastInv);
 $k2 = $key();
 $r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, $W, $Bm, $k2);
 $id = (int) ($r['id'] ?? 0); $h = $hold($id);
-$t('the second press with that tax: one order, $21.42 held (the items and their $0.43), one authorization', $id > 0 && (int) $h['held_cents'] === 2142 && (int) $h['tax_cents'] === 43 && $charges() === $c0 + 1, $r);
+$t('the second press with that tax: one order, $21.42 held (the items and their $0.43), one authorization, on the kept invoice (no new one)', count($state()['invoices'] ?? []) === count($inv) && $id > 0 && (int) $h['held_cents'] === 2142 && (int) $h['tax_cents'] === 43 && $charges() === $c0 + 1, $r);
 $r2 = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, $W, $Bm, $key());
 $t('a second press while it\'s open (a new key): the same order, never a second hold', (int) ($r2['id'] ?? 0) === $id && $charges() === $c0 + 1, $r2);
 $r2 = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, $W, $Bm, $k2);
 $t('the same key again (Try again after a lost answer): the same order', (int) ($r2['id'] ?? 0) === $id && $charges() === $c0 + 1, $r2);
 $r2 = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), null, $W, $Bm, $key());
-$t('…even with the tax unknown: the open order is shown, no invoice made only to read a tax', (int) ($r2['id'] ?? 0) === $id && count($state()['invoices'] ?? []) === count($inv) + 1, $r2);
+$t('…even with the tax unknown: the open order is shown, no invoice made only to read a tax', (int) ($r2['id'] ?? 0) === $id && count($state()['invoices'] ?? []) === count($inv), $r2);
 
 echo "The order as the page draws it (CartCheckout::view)\n";
 ScriptedHeld::$script = [(string) $d1 => [['state' => 'pending', 'why' => 'Name.com hasn\'t answered yet.'], ['state' => 'pending'], ['state' => 'pending']]];
@@ -241,27 +241,45 @@ $t('QuickBooks unreachable for the invoice: "unavailable" (#neterr), no open ord
 $t('someone who may not pay for it can\'t view it', str_contains($thrown(fn () => CartCheckout::view($pdo, 8, $id)), 'isn\'t here'));
 $t('every request reached only the stand-in (R29)', !array_filter($reqs(), fn ($x) => !str_starts_with((string) $x['host'], '127.0.0.1')));
 
-echo "R3b-3: at most 5 tax-only presses per holder in 10 minutes (the CFO's Tier 4 condition, move 23399)\n";
-CartHold::$now = time() + 700;   // a fresh 10 minutes: the presses above are outside it
+echo "R3b-3: a tax-only press keeps its invoice for the next press; at most 5 unknown-tax presses per cart in 10 minutes (the CFO's Tier 4, move 23399)\n";
+$invs = fn () => $state()['invoices'] ?? []; $voided = fn () => count(array_filter($invs(), fn ($i) => !empty($i['void'])));
+$kept = fn () => $pdo->query("SELECT id, tax_cents FROM cart_holds WHERE kept_until IS NOT NULL")->fetchAll(PDO::FETCH_ASSOC);
+$T = time() + 700; CartHold::$now = $T;   // a fresh 10 minutes: the presses above are outside it
+CartHold::sweep($pdo);   // (anything kept above is let go first)
 $clear(); $code($U, 495, 'Taco night');
 $q = CartCheckout::quote($pdo, 7, $U, $O);
-$inv0 = count($state()['invoices'] ?? []); $res = [];
+$i0 = count($invs()); $v0 = $voided(); $res = [];
 for ($i = 0; $i < 5; $i++) $res[] = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), $i % 2 ? 1 : null, ['token' => 'tok-ck-t' . $i], $Bm, $key())['result'] ?? '';
-$t('five tax-only presses (unknown, or a stale figure) each come back "tax", one invoice each', $res === array_fill(0, 5, 'tax') && count($state()['invoices'] ?? []) === $inv0 + 5, [$res, count($state()['invoices'] ?? []) - $inv0]);
+$t('five tax-only presses (unknown, or a stale figure) each come back "tax" with one invoice; each new one voids the one kept before it, so one is kept', $res === array_fill(0, 5, 'tax') && count($invs()) === $i0 + 5 && $voided() === $v0 + 4 && count($kept()) === 1, [$res, count($invs()) - $i0, $voided() - $v0, $kept()]);
 $m6 = $thrown(fn () => CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), null, ['token' => 'tok-ck-t5'], $Bm, $key()));
-$t('the sixth is refused with its reason, and no invoice is made', str_contains($m6, 'placing is paused for this cart') && str_contains($m6, 'Nothing was held or charged') && count($state()['invoices'] ?? []) === $inv0 + 5, $m6);
-$m7 = $thrown(fn () => CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, ['token' => 'tok-ck-t6'], $Bm, $key()));
-$t('…even with the right tax: placing waits out the 10 minutes, no invoice', str_contains($m7, 'placing is paused') && count($state()['invoices'] ?? []) === $inv0 + 5, $m7);
-$t('another holder is not paused (the business\'s cart counts on its own)', (function () use ($pdo) { $r = new ReflectionMethod('CartCheckout', 'taxTries'); $r->setAccessible(true); return $r->invoke(null, $pdo, ['type' => 'listing', 'id' => 99]) === 0; })());
-CartHold::$now = time() + 700 + CartCheckout::TAX_TRIES_S + 1;
-$id = (int) (CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, ['token' => 'tok-ck-t7'], $Bm, $key())['id'] ?? 0);
-$t('after the 10 minutes, the right tax places the order', $id > 0 && count($state()['invoices'] ?? []) === $inv0 + 6, $id);
-if ($id) $thrown(fn () => CartHold::cancel($pdo, 7, $id));   // a GO Code alone may be captured already
+$t('the sixth with the tax still unknown is refused with its reason, and no invoice is made', str_contains($m6, 'placing is paused for this cart') && str_contains($m6, 'Nothing was held or charged') && count($invs()) === $i0 + 5, $m6);
+$kr = $kept()[0] ?? ['id' => 0, 'tax_cents' => -1];
+$r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), (int) $kr['tax_cents'], ['token' => 'tok-ck-t6'], $Bm, $key());
+$t('…but a press that brings the tax shown is never paused: it places the kept order on its own invoice, no new one, none voided', (int) ($r['id'] ?? 0) === (int) $kr['id'] && count($invs()) === $i0 + 5 && $voided() === $v0 + 4 && !$kept(), [$r, $kr]);
+$h = CartHold::get($pdo, (int) $kr['id']);
+$t('…the order held for its lines and that tax, and no longer kept', $h && (int) $h['held_cents'] === 495 + (int) $kr['tax_cents'] && $h['kept_until'] === null && in_array($h['state'], ['held', 'confirming', 'captured'], true), $h);
+$thrown(fn () => CartHold::cancel($pdo, 7, (int) $kr['id']));
+
+CartHold::$now = $T + 2 * CartCheckout::TAX_TRIES_S;   // a fresh 10 minutes again
+$clear(); $code($U, 495, 'Brunch'); $q = CartCheckout::quote($pdo, 7, $U, $O);
+$r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), null, ['token' => 'tok-ck-t7'], $Bm, $key());
+$i1 = count($invs()); $v1 = $voided();
+$r2 = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), (int) $r['tax_cents'], ['token' => 'tok-ck-t8'], ['zip' => '86004'] + $Bm, $key());
+$t('a changed address: the kept invoice is voided and a new one is made for the new address', count($invs()) === $i1 + 1 && $voided() === $v1 + 1, [$r2, count($invs()) - $i1, $voided() - $v1]);
+if (isset($r2['id'])) $thrown(fn () => CartHold::cancel($pdo, 7, (int) $r2['id']));
+CartHold::sweep($pdo);
+$clear(); $code($U, 495, 'Supper club'); $q = CartCheckout::quote($pdo, 7, $U, $O);
+$r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), null, ['token' => 'tok-ck-t9'], $Bm, $key());
+$v2 = $voided();
+CartHold::$now += CartHold::KEEP_S + 1; CartHold::sweep($pdo);
+$t('not placed within 10 minutes: the sweep voids the kept invoice and cancels its order', ($r['result'] ?? '') === 'tax' && $voided() === $v2 + 1 && !$kept(), [$r, $voided() - $v2, $kept()]);
+
 $clear(); $dom('tacos.net', 1599); $q2 = CartCheckout::quote($pdo, 7, $U, $O);
-CartHold::$now = time() + 700;
-$r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q2), null, ['token' => 'tok-ck-t8'], $Bm, $key());
+CartHold::$now = $T;
+$r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q2), null, ['token' => 'tok-ck-t10'], $Bm, $key());
 $t('a cart with nothing taxed is never paused (it makes no tax-only invoice)', isset($r['id']), $r);
-if (isset($r["id"])) $thrown(fn () => CartHold::cancel($pdo, 7, (int) $r["id"]));
+if (isset($r['id'])) $thrown(fn () => CartHold::cancel($pdo, 7, (int) $r['id']));
+$t('another holder is not paused (the business\'s cart counts on its own)', (function () use ($pdo) { $r = new ReflectionMethod('CartCheckout', 'taxTries'); $r->setAccessible(true); return $r->invoke(null, $pdo, ['type' => 'listing', 'id' => 99]) === 0; })());
 CartHold::$now = null;
 
 echo "The endpoint and the page\n";
