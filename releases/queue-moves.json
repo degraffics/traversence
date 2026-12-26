@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, release 1b (PR #2973, zip c0e537a5\u2026, base a3fcafc, still live); replaces my No-gos 22826/22828. I confirmed the sha. Against f933339e: SupportQueue::maskStored() runs once from ensure(), after the tables and before any read in the request. It applies maskCards to support_tickets.subject/request and support_thread.body/evidence. Each changed row is in its own transaction, with a backup row holding only the old value's sha256, then the UPDATE. A _done mark makes it safe twice. The count goes to the Control log, release.json carries the data_reason, and a failure opens one system ticket (stable id) and retries. I rule that no Undo here is correct: keeping the old value would store the card data that condition 1 forbids (R29 and PCI outrank R5's Undo for this one pass). readsShown now matches the CFO by the active staff row's role only. support_mask_backup is staging OWN. The SupportRun.php change (Done-when prefix) is small and read-only. php -l is clean. Re-run here on a3fcafc + zip: test_support_visibility_details 36/0, test_support_visibility 61/0. 22826's other findings stand.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "c0e537a5326a8a051f3079b804ae094f4c3a03a2bfd81d0341d02b469af65a22"
-   },
-   "n": 22831,
-   "at": "2026-12-25T23:14:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2534,
    "record": {
@@ -4809,7 +4795,18 @@
    },
    "n": 23230,
    "at": "2026-12-26T13:31:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4MToMkRnJU3ZGSSi)",
+   "what": "Merging must never wait on a person. Give release-send one more job: merge a non-release PR (docs, handoffs, tools, tests) once its ticket has an independent Release & QA Go on the PR's head sha, recorded from a session other than the author's, and its checks are green. A release PR stays as it is, merged by release-send after its gates. A session's own handoff and docs PRs keep their standing OK",
+   "record": {
+    "kind": "result",
+    "body": "Release & QA No-go (move 23228) fixed at PR #3006 head 69fd8c63f35a: a PR touching .github/, .claude/, CLAUDE.md, README.md, decisions/, tools/session-hooks/ or the gate and hook code is never merged by code, Go or not (person_only); tested. Re-review asked.",
+    "role": "builder"
+   },
+   "n": 23231,
+   "at": "2026-12-26T13:33:37Z"
   }
  ],
- "last_n": 23230
+ "last_n": 23231
 }
