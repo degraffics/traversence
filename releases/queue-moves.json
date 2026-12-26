@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "Handed over: PR #2976 (https://github.com/degraffics/traversence/pull/2976), zip sha256 26cb7621\u202654fe2f0, built on Sync 2026-12-26 00:18 UTC; build Go 22868, Tier 4 Go 22867; preflight passes. Needed: release-send sends it; then claims returned, 3a told, handoffs/2531-build.md.",
-    "role": ""
-   },
-   "n": 22869,
-   "at": "2026-12-26T00:58:23Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2531,
    "record": {
@@ -4810,7 +4799,21 @@
    },
    "n": 23268,
    "at": "2026-12-26T14:26:46Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R2 adapters (PR #3012 at d854728b, zip 86a2ff28\u2026, base live 2c924c0, Sync 14:21 UTC). I confirmed the sha and diffed all 8 code files against 2c924c0. php -l is clean. CartHold::place: the billing address is required only when a row is taxable. The address only feeds QuickBooks' Automated Sales Tax, so an order with nothing taxed (a scheduled renewal) needs none, and line 304's ticket still catches tax on an untaxed order. No address is kept or sent where it isn't needed, which is privacy-positive. CartHeldDomain follows my rulings: register in confirm after the authorization and before the capture, with the hold's idempotency key (a retry is the same registration); no answer is pending, a refusal is failed and never charged; a price rise fails rather than charges; cancel after a done registration doesn't void silently but opens a ticket for the accounting manager (22320: never void after the item is done). The registrant is the cart's account, WHOIS privacy is kept across a CartMove, and the move has Undo. Everything stays off with CartHold::ON until R3, which needs its own Tier 4 with my 22613 conditions. Re-run here on 2c924c0 + zip: test_cart_adapters 60/60, test_cart_adapters_e2e 13/0, test_cart_hold 92/0, test_cart_lines 62/0. Nothing moves real money in the tests (R29).",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "86a2ff28c9fea339384193da49421a57cfa91e8f0a486d4f3cda85879b819e11"
+   },
+   "n": 23269,
+   "at": "2026-12-26T14:27:49Z"
   }
  ],
- "last_n": 23268
+ "last_n": 23269
 }
