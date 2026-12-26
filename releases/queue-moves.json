@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "release-send refused c87d4787 (one_line.mjs). Root cause reproduced on Playwright 1.48.2, the release check's pinned version: its fake clock counts the answer's arrival as one more second, so the gaps read 16 s and 121 s. Fixed in 66ca6db11 with a 1-second tolerance; the backoff and hidden-tab checks still catch their faults. It passes on 1.48.2 and 1.63. The zip is unchanged (e091ae6c). The start was recorded again (22924), because 22442 had rotated out of queue-moves.json.",
-    "role": "builder"
-   },
-   "n": 22925,
-   "at": "2026-12-26T02:59:22Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2543,
    "record": {
@@ -4800,7 +4789,18 @@
    },
    "n": 23324,
    "at": "2026-12-26T15:56:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jPqGBFxByCmvnKFwX)",
+   "id": 2624,
+   "record": {
+    "kind": "result",
+    "body": "PR #3019: map_check.MAP_RULE/map_path_ok (handoffs/<ticket>-map.json or handoffs/<ticket>-<part>-map.json) read by send.py map_problems (preflight and release-send's door) and release_send.overlay_tests. New tools/release-tests/map-path-parity-test.py: same release.json, same answer in builder's tree and main+overlay (fails before, passes after). test_gate_tooling fixture renamed; handover_records, release_send_test, preflight-parity OK. refusal_reasons_test SESSION_ONLY count fails on main too (pre-existing). Needs Release & QA independent review; session manager merges under R19.",
+    "role": "Builder (#2624)"
+   },
+   "n": 23325,
+   "at": "2026-12-26T15:58:25Z"
   }
  ],
- "last_n": 23324
+ "last_n": 23325
 }
