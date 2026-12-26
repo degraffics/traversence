@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2487,
-   "record": {
-    "kind": "result",
-    "body": "ADR manager: Jason's direction of 2026-12-25 ~15:00 UTC ('\u2026stepping in for machinery fixes is expedited and is the only work that can bypass site functions.') recorded as a dated note on 0184 \u00a78 beside zero session moves, measured by move 22459, and one line under CLAUDE.md R0; in main by PR #2952 (921d04b20e313f3f0cb7bb0559afe0a99059cd7d).",
-    "role": "adr-manager"
-   },
-   "n": 22480,
-   "at": "2026-12-25T14:52:24Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2527,
    "record": {
@@ -4704,7 +4693,24 @@
    },
    "n": 22879,
    "at": "2026-12-26T01:13:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+    "why": "Found in Release & QA's build gate on #2543 1b: check (d) fails on live 44e8c4b and with 1b, because tv_support_status_list (#2526 2a, live) shows each status's private count ('3 private', '1 private'), not a total. No hidden word shows and the private sentence is in place, so it's the test's words, not a leak; but a named test failing on every run guards nothing.",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "tools/support-step5-tests/test_support_visibility.php exits 0 on a copy of the live mirror, check (d) reading the per-status private counts",
+    "type": "issue",
+    "words": "Found in Release & QA's build gate on #2543 1b: check (d) fails on live 44e8c4b and with 1b, because tv_support_status_list (#2526 2a, live) shows each status's private count ('3 private', '1 private'), not a total. No hidden word shows and the private sentence is in place, so it's the test's words, not a leak; but a named test failing on every run guards nothing.",
+    "refs": []
+   },
+   "n": 22880,
+   "at": "2026-12-26T01:13:37Z"
   }
  ],
- "last_n": 22879
+ "last_n": 22880
 }
