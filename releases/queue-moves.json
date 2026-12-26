@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. r3b build gate, separate session, zip 273cc14b\u20268f4b7c (PR #2988, head e1e23ab; byte-equal to handoffs/2527-release-3b/files); replaces my No-go 23006. Laid over fresh copies of live c3f228b (Sync 04:20 UTC, still live; support-ticket-console.php unchanged since d0d55bd, so every removed line is r3b's own rewrite and nothing live is dropped), paused (support-paused.json) and unpaused, a new copy per test: all exit 0 both ways: ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-one-line-test 130/0, founder_wait 157/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. ticket_layout fails on live alone (4/16), so it tests the change. 23006's blockers cleared: (1) the Done fold counts what taskCounts counts, with 'Resolve task #' resolvers named 'and N resolving step(s) not counted' (line 389/392), and the dead $left is gone; (2) .st-dd.stat select{max-width:none}: the 1280 shot shows 'Pending \u00b7 Requester reply (now)' whole, and ticket.mjs measures it. php -l clean; one function added (tv_support_thread_sys), none removed; output escaped (tv_w_e); ADR 22938 (a) and (c) still met (title, raw fold and the system-steps switch drawn only after tv_support_private_page's fail-closed return). Not run: PHP 8.0 or MySQL 5.7 binaries (I read the diff for 8.1+ syntax and found none).",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "273cc14be0f6316d6a7effcc0932e0d4c5e45dcb4ebf498073135438c88f4b7c"
-   },
-   "n": 23013,
-   "at": "2026-12-26T04:37:15Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2527,
    "record": {
@@ -4759,7 +4745,18 @@
    },
    "n": 23412,
    "at": "2026-12-26T18:31:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3b-2 handed over: releases/handover/cart-emails-r3b2-2372.zip, sha256 eb4dffb8e16c4175eb57decc983d3a45f0a864fa92f66315d2bacfb30f29ed85, on PR #3026 (https://github.com/degraffics/traversence/pull/3026). Rebuilt on live 778876a (R3b-1 live as #892; live's CartHold.php unchanged since 03e8bdb). Three files: app/lib/CartHoldEmails.php (new), app/lib/CartHold.php (two loads added, -2 +9), FAQ 080/0170 (new). Tests over live: emails 39/0, hold 92/0, lines 85/0, adapters 61/61, e2e 13/0. Preflight passed and the zip check is clean. high_risk money. Needed on this sha: Release & QA's build gate, and Tier 4 from the CTO (CartHold.php's two fixes: settled() loads the emails before settled_told, which was losing emails; builtIn() loads R2's adapters, so the sweep voids an abandoned domain order) and from the CFO (the receipt adds up or isn't sent; RELEASE_ALL and RELEASE_WORDS). The CartHold.php claim is returned for R3b-3.",
+    "role": "Builder (R3b-2)"
+   },
+   "n": 23413,
+   "at": "2026-12-26T18:32:01Z"
   }
  ],
- "last_n": 23412
+ "last_n": 23413
 }
