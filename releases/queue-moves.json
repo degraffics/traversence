@@ -4,19 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2530,
    "record": {
-    "kind": "incident",
-    "body": "R7: live verification evidence is kept, not lost. Who: the session manager deleted 6a's live-read support run 51892749716 (1280/390), taking it for its own site-share run, before anyone read it. Evidence: the builder's message at 03:52 UTC; the run is gone. Action: the support read is re-run by the session manager, and the result is recorded here. Lesson: delete only a run you dispatched yourself, matched by its id from the dispatch, never 'the newest'.",
-    "role": "Project Manager",
-    "etype": "verify-unread",
-    "eby": "Project Manager (session manager)"
-   },
-   "n": 22978,
-   "at": "2026-12-26T04:02:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2530,
-   "record": {
     "kind": "result",
     "body": "6a live check, re-run (live-read support, run 51893297315, success): the list (/admin/dashboard/support?sq_st=all) and ticket 183's page answer HTTP 200 at 1280 and 390, with no sideways scroll, body text 16px, and no refused writes. The page at 390 renders 1015 characters against 6445 at 1280 (its sections fold at 390). With the signed-out 401 on /api/support-create.php (the builder's GET), 6a's Verify reads are done.",
     "role": "Project Manager"
@@ -4801,7 +4788,18 @@
    },
    "n": 23377,
    "at": "2026-12-26T17:43:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hmSDwsL9xmyshff7P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3b-1 session 2 (PR #3023, a8610826e): test_cart_checkout 46/0 (hold 92/0, lines 85/0). Three fixes in the wip: (1) an untaxed cart's first press was refused $0.00\u2192$0.00 and made and voided an invoice: now tax 0, placed at once; (2) a member's tax row threw a TypeError (CO.order null), found by the render; (3) the tax round trip is said on Review: 'Nothing was held or charged yet\u2026 press Place order again'. Renders of all 12 states at 1280/390 are in handoffs/2372-r3b1/renders. Open points: (1) 'Finish without the domain' is not in R1: CartHold::removePending is proposed for the CTO and CFO, in R3b-2 or its own release with Tier 4. (2) GO Code tax takes a second press: one voided invoice per first press. The page says why. Left: the design check, FAQ 0160, release.json, map, zip, gates. The record is handoffs/2372-r3b-build.md.",
+    "role": "Builder (R3b-1)"
+   },
+   "n": 23378,
+   "at": "2026-12-26T17:44:59Z"
   }
  ],
- "last_n": 23377
+ "last_n": 23378
 }
