@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. r3b build gate, separate session, zip 18772d4c\u20262e41 (PR #2988, head 72b987d1; byte-equal to handoffs/2527-release-3b/files). Laid over fresh copies of live d0d55bd (still live), paused (support-paused.json) and unpaused, a new copy per test: all named tests exit 0 both ways: ticket_layout 16/0, ticket 27/0, ticket.mjs 46/0, ticket_true 15/0, ticket_true.mjs 14/0, support-one-line-test 130/0, founder_wait 157/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. ticket_layout fails on live alone, so it tests the change. php -l clean; one function added (tv_support_thread_sys), none removed; output escaped through tv_w_e; ADR 22938 (a) met (no Who-can-see row; Details ids kept for 1b), (c) met ($ttl, raw fold and sys switch drawn only after tv_support_private_page's fail-closed return at line 201; the private test covers them). Blockers: (1) The page contradicts itself (R7, words kept true): the Done fold counts every Done task, but the heading's 'N of M done' is taskCounts(), which leaves out 'Resolve task #' resolvers. The builder's own shot ticket-queued-390.png reads 'Tasks 2 of 3 done' over 'Done 3 tasks'. Either count the fold the same way, or keep the resolvers in a fold of their own ($left, line 372, is now defined and never used: dead code, so remove it or use it). Add a test with a done 'Resolve task #' task. (2) PM design condition 4 (22958) not met: in ticket-pending-1280.png the Status select still reads 'Pending \u00b7 Requester reply (now', cut off, though the evidence says it 'shows whole'. Not blocking: line 210's comment says the tab title is in support-ticket.php, which moved to 3c, so reword it. Fix: rebuild on the current Sync, new shots, new sha.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "18772d4c1c2e8367f24ba05415bcfdc776087c153dc324c88ea91ce2df672e41"
-   },
-   "n": 23006,
-   "at": "2026-12-26T04:23:25Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
    "id": 2527,
    "record": {
@@ -4762,7 +4748,18 @@
    },
    "n": 23405,
    "at": "2026-12-26T18:04:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hcXSuvAkr8iKPrusG)",
+   "id": 2633,
+   "record": {
+    "kind": "end",
+    "body": "End: PR #3028 squash-merged as 2c895fb73, in main (merge-base --is-ancestor). map_check.registered() and tools/release-tests/map-register-test.py are in main.",
+    "role": "Builder (map rule)"
+   },
+   "n": 23406,
+   "at": "2026-12-26T18:04:42Z"
   }
  ],
- "last_n": 23405
+ "last_n": 23406
 }
