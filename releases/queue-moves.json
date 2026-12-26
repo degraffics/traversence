@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2549,
-   "record": {
-    "kind": "decision",
-    "body": "Linked to the CTO's ruling, move 22847 on #2525. The fix rides in #2531 r7 (support.php's top): 403 PRIVATE_LINE when access() is missing, plus a test that removes it. #2527 3a and #2543 1b make their own access() fallbacks fail closed in their releases.",
-    "role": "Project Manager"
-   },
-   "n": 22850,
-   "at": "2026-12-26T00:05:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4788,7 +4777,18 @@
    },
    "n": 23249,
    "at": "2026-12-26T13:53:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gfpbqm8QMczX513dJ)",
+   "id": 2587,
+   "record": {
+    "kind": "end",
+    "body": "Handoff point: #2587 (Release #884) and #2593 (Release #883) both live and byte-checked; claims returned. What the system learned: a test of the support pages stubs bootstrap.php inside the app folder it is given, so run it on a copy, never on the mirror checkout; a release sharing a file with a pending one is refused stale-base once that one goes live, so rebuild on the new Sync and ask the build gate again on the new sha.",
+    "role": "Builder"
+   },
+   "n": 23250,
+   "at": "2026-12-26T13:53:42Z"
   }
  ],
- "last_n": 23249
+ "last_n": 23250
 }
