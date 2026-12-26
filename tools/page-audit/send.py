@@ -286,7 +286,7 @@ def guard(a, name, plan, z):
     for p in z.namelist():
         if not (p.startswith('app/migrations/') and p.endswith('.sql')):
             continue
-        sql = zipcheck._sql_clean(z.read(p).decode('utf-8', 'replace'))   # comments out, outside quotes (#2622: as the site reads it)
+        sql = zipcheck._sql_clean(zipcheck.unwrap_exec(z.read(p).decode('utf-8', 'replace')))   # comments out, outside quotes (#2622: as the site reads it)
         why = migration_db_problem(sql, moved)
         if why:
             refuse('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + p + ' ' + why + '.', 'wrong-database', path=p)
