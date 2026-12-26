@@ -33,6 +33,9 @@ gate wins (a later No-go undoes a Go):
   "high_risk": true for one of 0180's seven territories; drops also need a Prior Ruling Check record.
 #2522: a refusal is also told on the PR (tell_pr, once per head and reason), and a builder's `release_send.py preflight` (and the git-push hook)
 runs the same pre-door refusals (handover_refusals) before the push. Its test: tools/release-tests/release-send-refusal-test.py.
+#2558, move 23040 (session_tell.py): the handover's session is told on its PR at each refusal, wait, merge and Live, and on Live the releases
+next in line are told on theirs (`release_send.py wake`); the builder subscribes its session to the PR. Tests: tools/workflow-tests/
+test_refusal_reaches_builder.py, tools/workflow-tests/test_live_wakes_next.py.
 Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
 import argparse, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -42,6 +45,7 @@ DOCS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
 import refusal_reasons  # noqa: E402
+import session_tell  # noqa: E402   #2558, move 23040: the builder's session told on its PR
 
 HANDOVER = 'releases/handover/'
 INBOX = 'releases/inbox/'
@@ -468,15 +472,17 @@ def record(ticket, kind, note, cwd=DOCS):
 TOLD = '<!-- %s -->'   # the refusal key a PR comment carries (#2522): one comment per head and reason
 
 
-def told_text(key, pr, text):
+def told_text(key, pr, text, session=''):
     """Pure (#2522): the PR comment for a refusal. text is what main's code wrote on the ticket (its reasons and their fix, already public
-    in releases/queue-moves.json), never send.py's output, a test's or a diff (ADR condition 1, move 22527)."""
-    return ('**release-send did not send this handover** (head %s).\n\n%s\n\nFix it, then push a new commit to this branch: a refused head '
+    in releases/queue-moves.json), never send.py's output, a test's or a diff (ADR condition 1, move 22527). #2558: it names the builder's
+    session (the handover's "session"), whose subscription to the PR wakes it."""
+    to = ('release-send → %s: refused. ' % session) if session_tell.SESSION.fullmatch(str(session or '')) else ''
+    return ('**' + to + 'release-send did not send this handover** (head %s).\n\n%s\n\nFix it, then push a new commit to this branch: a refused head '
             'is never tried again (`python3 tools/page-audit/release_send.py preflight` runs the same checks before the push).\n\n%s') % (
         key.split()[1] if len(key.split()) > 1 else '?', text.strip()[:6000], TOLD % key)
 
 
-def tell_pr(gh, pr, key, text):
+def tell_pr(gh, pr, key, text, session=''):
     """The refusal on the PR itself (#2522), once for its key: the builder watching the PR sees it. -> posted. Never fails the run."""
     if not pr or not hasattr(gh, 'comment'):
         return False
@@ -484,7 +490,7 @@ def tell_pr(gh, pr, key, text):
         have = gh.comments(int(pr))
         if have is None or any(TOLD % key in b for b in have):
             return False
-        ok = gh.comment(int(pr), told_text(key, pr, text))
+        ok = gh.comment(int(pr), told_text(key, pr, text, session))
         print('PR #%d: refusal %s %s on the PR.' % (int(pr), key, 'posted' if ok else 'could not be posted'))
         return bool(ok)
     except Exception as e:   # a comment is a courtesy: the ticket's record stands
@@ -562,13 +568,14 @@ def candidate(pr, gh, cwd=DOCS, mirror=''):
                                          lambda p: show(head, p, cwd))
     if why:
         t = ((facts or {}).get('ho') or {}).get('ticket')
-        return 'refused', dict(info, why=why, **({'ticket': t} if t is not None else {}))
+        return 'refused', dict(info, why=why, session=str(((facts or {}).get('ho') or {}).get('session') or ''),
+                               **({'ticket': t} if t is not None else {}))
     ho, zsha = facts['ho'], facts['zsha']
     risky = high_risk(facts['names'], facts['plan'], ho, territories(mirror) if mirror else ())   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
     ok, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()))
-    info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky)
+    info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky, session=str(ho.get('session') or ''))
     if not ok:
-        return 'wait', dict(info, why=missing)
+        return 'wait', dict(info, why=missing, gates=True)
     c = checks_green(gh.check_runs(head))
     if c == 'pending':
         return 'wait', dict(info, why=['checks on %s still running' % head[:12]])
@@ -639,14 +646,17 @@ def cmd_next(a, gh=None, cwd=DOCS):
             if state == 'refused':
                 text = '%s: PR #%d (%s) not sent: %s. Next: the builder fixes it on the branch; the workflow runs again on its next push.' % (
                     key, info['pr'], info['stem'], why)
-                tell_pr(gh, info['pr'], key, text)
+                tell_pr(gh, info['pr'], key, text, info.get('session', ''))
                 if not recorded(key, cwd):
                     record(info['ticket'], 'result', text, cwd)
+            elif info.get('gates'):   # #2558: a gate not yet Go, told once per head and list, so the builder asks for it now
+                session_tell.tell(gh, info['pr'], info.get('session', ''), 'wait', 'wait ' + key, 'PR #%d (%s) waits for: %s. It is sent by '
+                                  'itself once these are recorded (queue.py record %s decision --gate …).' % (info['pr'], info['stem'], why, info['ticket']))
             print('PR #%d %s: %s' % (info['pr'], state, why[:400]))
             continue
         if state == 'refused':   # no ticket to record on (the PR's files): the PR is the only place it can be told
             why = '; '.join(info['why'])
-            tell_pr(gh, info['pr'], refusal_key(info['head'], why), 'PR #%d not sent: %s.' % (info['pr'], why))
+            tell_pr(gh, info['pr'], refusal_key(info['head'], why), 'PR #%d not sent: %s.' % (info['pr'], why), info.get('session', ''))
             print('PR #%d refused: %s' % (info['pr'], why[:400]))
             continue
         past = moves_history(info['ticket'], cwd) if not r and own_head(info['head'], cwd) else []
@@ -895,7 +905,7 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
     key = refusal_key(h['head'], refusal_reasons.dump(reasons))
     if recorded(key, cwd):
         print(public(reasons, rel_of(h, rc)))
-        tell_pr(gh, h.get('pr'), key, public(reasons, rel_of(h, rc)))   # recorded on an earlier run whose comment failed: told now
+        tell_pr(gh, h.get('pr'), key, public(reasons, rel_of(h, rc)), (h.get('ho') or {}).get('session', ''))   # recorded earlier, comment failed: told now
         return
     said = resolved(reasons, h, zp, at, cwd)
     try:
@@ -904,7 +914,7 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
         rel = dict(rel_of(h, rc), key=key)
     print(public(said, rel))
     text = refusal_reasons.render(said, rel)
-    tell_pr(gh, h.get('pr'), key, text)
+    tell_pr(gh, h.get('pr'), key, text, (h.get('ho') or {}).get('session', ''))
     record(h['ticket'], 'result', text, cwd)
 
 
@@ -969,7 +979,7 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
         why = '%s%s' % (('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600])
         key = refusal_key(h['head'], why)   # keyed on the head (CTO r9 M3): skipped until a new push, never re-sent every run
         text = '%s: PR #%d (%s) not merged: %s. Next: record the missing gate, then push to the branch.' % (key, h['pr'], zipname, why)
-        tell_pr(gh, h['pr'], key, text)
+        tell_pr(gh, h['pr'], key, text, h['ho'].get('session', ''))
         if not recorded(key, cwd):
             record(h['ticket'], 'result', text, cwd)
         return 1
@@ -992,6 +1002,9 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     landed, line = landing.land(zipname, landing.GH(REPO), cwd=cwd, expect=expect, pr_number=h['pr'], on_push=mine.append, kinds=kinds)
     if landed:
         gh.dispatch('queue-ping.yml')   # land() dispatched release-ping.yml; a push with the workflow's token starts no workflow
+        session_tell.tell(gh, h['pr'], h['ho'].get('session', ''), 'merged', 'merged %s' % h['zsha'][:12], 'PR #%d (%s, sha256 %s) is sent '
+                          'and merged. The site takes it onto staging and live by itself; release-send tells you here when its files are live '
+                          'on the mirror.' % (h['pr'], zipname, h['zsha']))
     run = os.environ.get('RUN_URL', '')
     # not merged: keyed on the last head this run pushed (CTO r5 must-fix 1; never a head someone else pushed meanwhile), so cmd_next
     # skips it until a new push, or until the 6-hour trim of the queue file lets it be tried once more; #2448: a passing reason, coded,
@@ -1135,6 +1148,10 @@ def preflight(cwd=DOCS, ref='HEAD', fetch=True, mirror='', door=True):
     return [], missing
 
 
+SUBSCRIBE = ('Once the handover PR is open, subscribe this session to it (subscribe_pr_activity): release-send tells its refusals, waits, '
+             'merge and Live there, and wakes the next release in line on theirs (#2558, move 23040).')
+
+
 def cmd_preflight(a, cwd=DOCS):
     why, waits = preflight(cwd, a.ref, not a.no_fetch, getattr(a, 'mirror', ''), not getattr(a, 'no_door', False))
     if why is None:
@@ -1149,7 +1166,80 @@ def cmd_preflight(a, cwd=DOCS):
     elif not why:
         print('Pre-flight passed: release-send refuses nothing here, send.py\'s own checks included (#2540). The zip check holds claims, so '
               'it runs on its own: python3 tools/page-audit/zipcheck.py releases/handover/<stem>.zip --mirror "<mirror folder>" --session <your session>.')
+    if why is not None:   # #2558: the only way release-send's word reaches a session is its subscription to the PR
+        print(SUBSCRIBE)
     return 1 if why else 0
+
+
+# ------------------------------------------------------------------ Live wakes the next (move 23040)
+
+def open_handovers(gh, cwd=DOCS):
+    """[{pr, stem, session, ticket, names, allow_pending}] for every open handover PR, read off its head as data."""
+    out = []
+    for pr in gh.open_prs():
+        n, head = pr['number'], str(pr['head']['sha'])
+        files = gh.files(n)
+        stem, _ = handover_pair(files)
+        if not stem:
+            continue
+        git('fetch', '-q', 'origin', '+refs/pull/%d/head:refs/remotes/origin/pr-%d' % (n, n), cwd=cwd, check=False)
+        try:
+            ho = json.loads(show(head, HANDOVER + stem + '.json', cwd) or b'')
+            with zipfile.ZipFile(io.BytesIO(show(head, HANDOVER + stem + '.zip', cwd))) as z:
+                names = [x for x in z.namelist() if not x.endswith('/')]
+        except (ValueError, zipfile.BadZipFile, RuntimeError):
+            continue
+        out.append({'pr': n, 'stem': stem, 'session': str(ho.get('session') or ''), 'ticket': ho.get('ticket'), 'names': names,
+                    'allow_pending': str(ho.get('allow_pending') or '')})
+    return out
+
+
+def cmd_wake(a, gh=None, cwd=DOCS):
+    """Move 23040: each release this workflow merged (the queue's last 6 hours) whose files are now byte-equal on the live mirror is Live:
+    recorded on its ticket once, told to its builder on its PR, and told to every release next in line (session_tell.next_in_line) on
+    theirs. Never fails the run."""
+    gh = gh or GH()
+    mirror = find_mirror(cwd, getattr(a, 'mirror', ''))
+    if not mirror:
+        print('wake: no live mirror; nothing read.')
+        return 0
+    sync_at, sync_sha = session_tell.mirror_sync(mirror)
+    waiting = None
+    for rel in session_tell.merged_releases(main_moves(cwd), WORKFLOW):
+        key = 'release-send live %s' % rel['zsha'][:12]
+        if recorded(key, cwd):
+            continue
+        try:
+            zb = show('origin/main', INBOX + rel['stem'] + '.zip', cwd)
+            builder = str(json.loads(show('origin/main', HANDOVER + rel['stem'] + '.json', cwd) or b'{}').get('session') or '')
+        except (RuntimeError, ValueError):
+            continue
+        if hashlib.sha256(zb).hexdigest() != rel['zsha']:
+            continue
+        blobs = session_tell.zip_blobs(zb)
+        if not session_tell.is_live(blobs, session_tell.mirror_tree(mirror, {session_tell.mirror_path(n) for n in blobs})):
+            continue
+        if waiting is None:
+            waiting = open_handovers(gh, cwd)
+        nxt = session_tell.next_in_line(rel['stem'], list(blobs), waiting, _claims_at('origin/main', cwd)['claims'])
+        live = '%s.zip (#%s, PR #%d) is live: its %d synced files are byte-equal on the mirror at Sync %s (%s)' % (
+            rel['stem'], rel['ticket'], rel['pr'], len(blobs), sync_at, sync_sha)
+        told = '; '.join('%s (%s, %s)' % (n['session'] or '?', ('PR #%d' % n['pr']) if n['pr'] else 'no PR yet: its ticket #%s' % n['ticket'],
+                                           n['why']) for n in nxt) or 'none'
+        if not record(rel['ticket'], 'result', '%s: %s. Told: its builder %s on PR #%d; next in line: %s.' % (
+                key, live, builder or '?', rel['pr'], told), cwd):
+            continue   # told on the next run, once the record is written
+        session_tell.tell(gh, rel['pr'], builder, 'live', 'live %s' % rel['zsha'][:12], live + '. Its Live, sync and byte check are '
+                          'the Project Manager\'s to record on the ticket.')
+        for n in nxt:
+            say = '%s, and %s. Rebuild on this Sync\'s live copies now (note: "built on Sync: %s"), then push to your handover PR.' % (
+                live, n['why'], sync_at)
+            if n['pr']:
+                session_tell.tell(gh, n['pr'], n['session'], 'next', 'next %s' % rel['zsha'][:12], say)
+            elif n['ticket']:
+                record(n['ticket'], 'result', 'release-send next %s %s: %s (for %s)' % (rel['zsha'][:12], n['session'][:20], say, n['session']), cwd)
+        print('wake: %s' % live)
+    return 0
 
 
 def main(argv=None):
@@ -1162,8 +1252,10 @@ def main(argv=None):
     f.add_argument('--ref', default='HEAD'); f.add_argument('--no-fetch', action='store_true')
     f.add_argument('--mirror', default='', help='#2540: the live mirror send.py\'s checks read (else $TV_MIRROR, else ../traverse-3way-sync)')
     f.add_argument('--no-door', action='store_true', help='only the checks before send.py (the push hook\'s): never a pass')
+    w = sp.add_parser('wake', help='move 23040: a merged release now live on the mirror tells its builder and the next in line')
+    w.add_argument('--mirror', default='')
     a = ap.parse_args(argv)
-    return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land, 'preflight': cmd_preflight}[a.cmd](a)
+    return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land, 'preflight': cmd_preflight, 'wake': cmd_wake}[a.cmd](a)
 
 
 if __name__ == '__main__':
