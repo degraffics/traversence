@@ -2,34 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/Dispatcher.php",
-   "functions": [
-    "callAll",
-    "crashes",
-    "lock",
-    "spawn",
-    "start",
-    "tick",
-    "unlock"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
-   "why": "#2626 \u00b7 #2626 r2: the call records how it runs and a signal marker (CTO's No-go 23370)",
-   "since": "2026-12-26T17:14:53Z",
-   "expires": "2026-12-26T21:56:22Z",
-   "release": "dispatcher-lease-2626.zip",
-   "callers": {
-    "tick": [
-     "app/scripts/dispatch_fast.php",
-     "app/scripts/dispatch_heavy.php",
-     "app/scripts/dispatch_routine.php"
-    ],
-    "callAll": [
-     "app/scripts/scheduler_call.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/CartHoldEmails.php",
    "functions": [],
    "kind": "add",
@@ -60,17 +32,6 @@
    "since": "2026-12-26T17:33:45Z",
    "expires": "2026-12-26T21:33:45Z",
    "release": "cart-emails-r3b2-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/140-how-the-site-works/0990-why-would-a-background-job-be-reported-late.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
-   "why": "#2626 \u00b7 #2626: FAQ 0990, a stopped scheduler run holds the others back about 90 s at most",
-   "since": "2026-12-26T17:34:49Z",
-   "expires": "2026-12-26T21:56:22Z",
-   "release": "dispatcher-lease-2626.zip",
    "callers": {}
   },
   {
@@ -129,21 +90,6 @@
    "callers": {}
   },
   {
-   "path": "app/ui/cart-page.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gt7HUwboz2hVG8PAF",
-   "why": "#2372 \u00b7 #2372 R3b-1: member Place order and its result states (session 3)",
-   "since": "2026-12-26T17:47:29Z",
-   "expires": "2026-12-26T22:05:46Z",
-   "release": "cart-placing-r3b1-2372.zip",
-   "callers": {
-    "tv_cart_page": [
-     "website/qr/cart.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/CartCheckout.php",
    "functions": [],
    "kind": "add",
@@ -188,14 +134,27 @@
    "callers": {}
   },
   {
-   "path": "website/api/go-codes.php",
-   "functions": [],
-   "kind": "add",
+   "path": "app/lib/CartCheckout.php",
+   "functions": [
+    "place"
+   ],
+   "kind": "change",
    "session": "session_01CXLi5gt7HUwboz2hVG8PAF",
-   "why": "release cart-placing-r3b1-2372.zip",
-   "since": "2026-12-26T18:05:46Z",
-   "expires": "2026-12-26T22:05:46Z",
-   "release": "cart-placing-r3b1-2372.zip",
+   "why": "#2372 \u00b7 #2372 R3b-3: at most 5 tax-only presses per holder in 10 minutes (the CFO's Tier 4 condition, move 23399, part b)",
+   "since": "2026-12-26T18:28:31Z",
+   "expires": "2026-12-26T22:28:31Z",
+   "release": "cart-taxlimit-r3b3-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gt7HUwboz2hVG8PAF",
+   "why": "#2372 \u00b7 #2372 R3b-3: the FAQ says when placing pauses after several tax checks",
+   "since": "2026-12-26T18:29:59Z",
+   "expires": "2026-12-26T22:29:59Z",
+   "release": "cart-taxlimit-r3b3-2372",
    "callers": {}
   }
  ],

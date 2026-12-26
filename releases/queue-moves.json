@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2536,
-   "stage": "confirmation",
-   "note": "2b live: Release #873 (04:19 UTC), byte-checked; Sync 2026-12-26 04:20 UTC; PR #2987. Gates: ADR planning 22985, PM design 22984, Release & QA 22991, CTO 22995.",
-   "n": 23010,
-   "at": "2026-12-26T04:34:11Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (privacy) Go, 3b (PR #2988 at e1e23ab6, zip 273cc14b\u2026); replaces 23005. I confirmed the sha. Against 18772d4c only the Done fold's count changed: 'Resolve task #' steps are named as not counted, matching taskCounts, the dead $left is gone, and a CSS width cap is removed (plus the FAQ and release.json). The private-page return is still first (line 201). php -l is clean. Live moved to c3f228b (#2536 2b), which touched support-console.php and SupportQueue.php only, so 3b's one file is unaffected.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "273cc14be0f6316d6a7effcc0932e0d4c5e45dcb4ebf498073135438c88f4b7c"
-   },
-   "n": 23011,
-   "at": "2026-12-26T04:34:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
-   "id": 2536,
-   "record": {
-    "kind": "end",
-    "body": "2b live (Release #873, Sync 04:20 UTC). Claims returned. The hand-off handoffs/2536-build.md is in main (PR #2989), with What the system learned. Open items are ticketed: 22989 (ceo viewer), 22982 (queue_turn), 22990 (one list order); the PM's 'No tasks yet' wording goes with the next standing() change.",
-    "role": "builder"
-   },
-   "n": 23012,
-   "at": "2026-12-26T04:36:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
    "id": 2527,
    "record": {
@@ -4759,7 +4726,40 @@
    },
    "n": 23409,
    "at": "2026-12-26T18:06:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3b-1 is live (Release #892, sync 778876a). R3c-1's patch applies to live cart-page.php (byte-identical to R3b-1's zip). On the live tree: test_cart_move_page 34/34, test_cart_lines 85/85, test_cart_hold 91/92 (the same one fail as live). Waiting on two things: R3b-2 live (CartHoldEmails.php isn't on sync 778876a), and R3b-1 releasing its cart-page.php claim. Then I claim, fetch again and zip.",
+    "role": "Builder (R3c-1)"
+   },
+   "n": 23410,
+   "at": "2026-12-26T18:28:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5k1rSpUSQd88wri6eF)",
+   "id": 2626,
+   "record": {
+    "kind": "end",
+    "body": "Live: release #891, byte-checked by the site (sync 62ff803); Dispatcher.php and FAQ 0990 match. Claims returned. Still to check on live: the next scheduler_call rows show 'Running: CLI (cron), max_execution_time \u2026', and the next killed call keeps that line or names its signal. Routine should have no 15-minute gap and the Daily report should start by :05. The PM verifies this with live-read verify.",
+    "role": "Builder (#2626)"
+   },
+   "n": 23411,
+   "at": "2026-12-26T18:29:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gt7HUwboz2hVG8PAF)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-1 is live and byte-checked (Release #892, sync 778876a); R3c-1 and the session manager were told. R3b-3 part (b) is handed over: releases/handover/cart-taxlimit-r3b3-2372.zip, sha256 8ade184cd2ce722397aa9272a3154676bb107410dd875e2af703279981956850, on PR #3029. CartCheckout::place refuses the sixth tax-only press per cart in 10 minutes before any QuickBooks invoice is made ('placing is paused for this cart\u2026 Nothing was held or charged'), through the page's existing error notice, with no page change. A cart with nothing taxed is never paused. FAQ 0160 updated. Tests: test_cart_checkout 58/0 (6 new; they fail on live), test_cart_hold 92/0, test_cart_lines 85/0. Map Go, preflight passed, zip check clean. Waits for: the build gate, then the CTO's and CFO's Tier 4 on this sha. Part (a), reusing the invoice in CartHold::place, waits for R3b-2's claim on CartHold.php. Record: handoffs/2372-r3b3-build.md.",
+    "role": "Builder (R3b-1)"
+   },
+   "n": 23412,
+   "at": "2026-12-26T18:31:24Z"
   }
  ],
- "last_n": 23409
+ "last_n": 23412
 }
