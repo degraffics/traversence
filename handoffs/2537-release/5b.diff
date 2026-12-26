@@ -1,0 +1,215 @@
+--- a/app/admin/support-ticket-console.php
++++ b/app/admin/support-ticket-console.php
+@@ -104,23 +104,30 @@
+ }
+ 
+ /** The ticket page's body for one ticket (the frame is drawn by website/admin/support-ticket.php). */
+-/** #2445: what Jason is asked on this ticket, for the page: ['asks' => SupportRun::founderAsks, 'jason' => his own login, 'wait' => founderWait while Pending for him, 'turn', 'link', 'answered' => he has recorded a ruling, 'open']; null when he was never asked. */
++/** #2445: what Jason is asked on this ticket, for the page: ['asks' => SupportRun::founderAsks, 'jason' => his own login, 'wait' => founderWait while Pending for him, 'turn', 'link', 'answered' => he has recorded a ruling, 'open']; null when he was never asked.
++ *  #2537 (5b): also 'id', 'tier', 'late' (lateness()), 'lines' => [question line => ['at', 'tz', 'agent']] (for "You were asked" and "Why it's yours", 22191, 22274),
++ *  'marks' => his own Review and Decide marks (SupportQueue::briefMarks, his login only), 'actor' => SupportRun::founderActorWhy() (Ask again and Withdraw, move 21931 (1)). */
+ function tv_support_founder(PDO $pdo, array $t): ?array
+ {
+     $id = (int) $t['id']; $asks = SupportRun::founderAsks($pdo, $t); $own = array_filter(SupportRun::ownRulings($pdo, $id), fn ($x) => $x['brief'] > 0 || $x['asked'] > 0);
+     if (!$asks && !$own) return null;
+-    return ['asks' => $asks, 'jason' => SupportRun::onFounderLogin(), 'wait' => (string) $t['status'] === 'Pending' && (string) $t['pending_kind'] === SupportQueue::FOUNDER_KIND ? SupportQueue::founderWait($pdo, $t) : null,
+-        'when' => SupportQueue::founderWhen($pdo, $id), 'link' => SupportRun::ticketLink($id), 'open' => count(array_filter($asks, fn ($x) => !$x['had']))];
++    $jason = SupportRun::onFounderLogin(); $lines = []; $ids = array_values(array_filter(array_map(fn ($x) => (int) $x['line'], $asks)));
++    if ($ids) { $q = $pdo->query('SELECT id, at, tz, agent FROM support_thread WHERE ticket_id = ' . $id . ' AND id IN (' . implode(',', $ids) . ')'); foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) $lines[(int) $r['id']] = ['at' => (string) $r['at'], 'tz' => (string) ($r['tz'] ?? ''), 'agent' => (string) $r['agent']]; }
++    $marks = []; if ($jason && method_exists('SupportQueue', 'briefMarks')) { try { $marks = SupportQueue::briefMarks($pdo, $id, (int) ((class_exists('Access') ? Access::staff() : null)['user_id'] ?? 0)); } catch (Throwable $x) { $marks = []; } }   // his view only; a failed read opens Review, never a wrong mark
++    return ['asks' => $asks, 'jason' => $jason, 'wait' => (string) $t['status'] === 'Pending' && (string) $t['pending_kind'] === SupportQueue::FOUNDER_KIND ? SupportQueue::founderWait($pdo, $t) : null,
++        'when' => SupportQueue::founderWhen($pdo, $id), 'link' => SupportRun::ticketLink($id), 'open' => count(array_filter($asks, fn ($x) => !$x['had'])),
++        'id' => $id, 'tier' => (int) $t['tier'], 'late' => SupportQueue::lateness($t), 'lines' => $lines, 'marks' => $marks, 'actor' => method_exists('SupportRun', 'founderActorWhy') ? SupportRun::founderActorWhy() : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason'];
+ }
+ /** One thing he is asked, in its own words. */
+ function tv_support_ask(array $x): string { return ($x['id'] > 0 ? 'Task #' . $x['id'] . ', the CEO asks: ' : 'The question: ') . SupportQueue::quoted(SupportQueue::founderQuote($x['q'])); }
+ /** Our own addresses in a line are links, whole and pressable. */
+ function tv_support_links(string $html): string { return (string) preg_replace('~https://traversence\.com/[^\s<"]*[^\s<".,;:)]~', '<a href="$0">$0</a>', $html); }
+ 
+-/** The line at the top of an open wait, or the box while the ticket waits for Jason. */
++/** The line at the top of an open wait, or the box while the ticket waits for Jason. #2537 (5b): on his own login, the box is his steps (tv_support_founder_steps); for anyone else, the live box and the question's own fold (Ask again, Withdraw). */
+ function tv_support_wait_box(string $wait, ?array $f): string
+ {
+     $e = 'tv_w_e'; if ($f === null || $f['wait'] === null) return $wait !== '' ? '<p class="st-waitl" id="st-wait">' . $e($wait) . '</p>' : '';
++    if ($f['jason'] && $f['open'] > 0 && isset($f['id'])) return tv_support_founder_steps($f);
+     $j = $f['jason']; $w = $f['wait']; $b = $w['briefs']; $many = count($b) > 1; $when = $f['when'] === 'now' ? '' : ' ' . $f['when'];
+     $q = array_values(array_filter($f['asks'], fn ($x) => !$x['had'])); $five = !array_filter($q, fn ($x) => $x['asked'] < 1);   // Tier V: his ruling closes the question
+     $mix = count($q) > 1 && !$five && array_filter($q, fn ($x) => $x['asked'] > 0);   // a Tier V question and a brief together
+@@ -129,8 +136,120 @@
+     return '<div class="st-waitl" id="st-wait">' . $p($j ? 'This ticket waits for your answer. What it asks isn\'t approved until you record your answer here.' : 'This ticket waits for Jason\'s answer. What it asks isn\'t approved until he records his answer here.', ' class="hd"')
+         . implode('', array_map(fn ($x) => $p(tv_support_ask($x), ' class="q"'), $q))
+         . ($j ? $p('Answer on this page, with Record ruling. ' . $runs) . $p('A reply to an email moves nothing. This page: ' . $f['link']) . $p(tv_support_wait_status(true), ' class="sm" id="st-swhy"') . '<div class="row"><button class="st-b fill" type="button" data-st="ruling">Record ruling</button></div>'
+-            : $p('Only Jason can answer, with Record ruling on his own login. ' . $runs) . $p('A reply to an email moves nothing.') . $p(tv_support_wait_status(false), ' class="sm" id="st-swhy"') . $p('The page to send him: ' . $f['link'])) . '</div>';
++            : $p('Only Jason can answer, with Record ruling on his own login. ' . $runs) . $p('A reply to an email moves nothing.') . $p(tv_support_wait_status(false), ' class="sm" id="st-swhy"') . $p('The page to send him: ' . $f['link'])) . tv_support_founder_steps($f, true) . '</div>';   // #2537: the question's own fold (Ask again, Withdraw)
+ }
++/**
++ * #2537 (support queue release 5b; design #2487 v5, t5-review … t5-two-answered, t5-staff; moves 22166, 22184, 22186 (1)(2), 22191, 22274, 21931 (1)):
++ * Jason's own steps on the ticket, Review, Decide, Done, one block per thing he is asked. Review: what he is asked, in its own words, and "Why it's yours"
++ * from the record (which line asks, who wrote it, when). Decide: nothing chosen; Approve needs no typing (the server writes it, quoting what it approves);
++ * Change something needs his words (1,500 at most). One press sends, through TvAct.send (#2528: Sending, Done, Not done, not known with Look now, signed
++ * out with his words kept). Done: the server's own words, and Change my answer until the work starts (there is no Undo for an answer yet: 0184).
++ * Review and Decide are marks only (brief_mark: no thread line, approve nothing). The box opens at the first step he hasn't marked, with no fragment
++ * (#st-wait is lost through the login POST, 2529 r2 condition 6). $acts: only the question's own fold (Ask again, Withdraw), for the staff view.
++ */
++function tv_support_founder_steps(array $f, bool $acts = false): string
++{
++    $e = 'tv_w_e'; $id = (int) $f['id']; $five = $f['tier'] >= 5;
++    $tm = function (string $at, string $tz = '') use ($e) { $u = (int) strtotime($at . ' UTC'); return '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', $u)) . '" data-tv-time data-tv-short' . (preg_match('~^[A-Za-z_]+(?:/[A-Za-z0-9_+\-]+){0,2}$~', $tz) ? ' data-tz="' . $e($tz) . '"' : '') . '>' . $e(gmdate('n/j/y g:i A', $u)) . ' UTC</time>'; };
++    $open = array_values(array_filter($f['asks'], fn ($x) => !$x['had']));
++    // Ask again and Withdraw: for the CEO, the Project Manager and Jason, inside the question, away from the answer; greyed with the reason for anyone else (R23)
++    $qa = function (array $x) use ($e, $f, $id): string {
++        if ((int) $x['id'] < 1) return '';   // the ticket's own Tier V question is closed by his ruling, or escalated again: it has no task to withdraw
++        $why = (string) $f['actor']; $off = $why !== '' ? ' aria-disabled="true" data-why="' . $e($why . '.') . '" title="' . $e($why . '.') . '"' : '';
++        $again = $x['had'] ? '' : ' aria-disabled="true" data-why="' . $e('Jason hasn\'t answered this yet: it is already waiting for him.') . '" title="' . $e('Jason hasn\'t answered this yet: it is already waiting for him.') . '"';
++        return '<details class="fs-q" data-fs-q="' . (int) $x['id'] . '"><summary>This question: Ask again or Withdraw it</summary>'
++            . '<p class="sm">' . $e('Only the CEO, the Project Manager and Jason ask a question again or withdraw it. Ask again asks Jason anew, so an earlier answer no longer counts. Withdraw sets it aside, with your reason on the thread, and Undo there.') . '</p>'
++            . '<label for="fs-why-' . (int) $x['id'] . '">Why (kept on the thread)</label><input id="fs-why-' . (int) $x['id'] . '" class="fs-why" autocomplete="off" maxlength="400" data-spell' . ($why !== '' ? ' disabled' : '') . '>'
++            . '<div class="row" data-act-row><button class="st-b" type="button" data-fs="again" data-task="' . (int) $x['id'] . '" data-q="' . $e(SupportQueue::founderQuote((string) $x['q'])) . '"' . ($off !== '' ? $off : $again) . '>Ask again</button>'
++            . '<button class="st-b" type="button" data-fs="withdraw" data-task="' . (int) $x['id'] . '"' . $off . '>Withdraw the question</button></div></details>';
++    };
++    $css = '<style>.st-fstep{--fs-ink:var(--tv-ink,#2A1D14);--fs-meta:var(--tv-meta,#5E4F3C);--fs-edge:var(--tv-line,#DBD2BA);--fs-brown:#92400E;--fs-dark:#3A2A1E;border-left:4px solid #C2410C}'
++        . '.st-fstep *{box-sizing:border-box}.fs-one+.fs-one{border-top:1px solid var(--fs-edge);margin-top:1rem;padding-top:1rem}.fs-one h2{font:700 1.2rem/1.35 Inter,system-ui,sans-serif;margin:0 0 .3rem;overflow-wrap:anywhere}'
++        . '.st-fstep .sm{font-size:.85rem;color:var(--fs-meta);margin:.15rem 0}.fs-bar{display:flex;margin:.8rem 0;border:1px solid var(--fs-edge);border-radius:.3rem;overflow:hidden;padding:0;list-style:none}'
++        . '.fs-bar li{flex:1}.fs-bar button{width:100%;min-height:42px;border:0;background:#F1EAD8;color:var(--fs-ink);font:600 .95rem Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer}'
++        . '.fs-bar li+li button{border-left:1px solid var(--fs-edge)}.fs-bar button[aria-current=step]{background:var(--fs-dark);color:#FFF8EC}.fs-bar .n{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-size:.75rem}'
++        . '.fs-bar button[disabled]{cursor:not-allowed;opacity:.55}.fs-rec{background:#EFE7D3;border-radius:.3rem;padding:.7rem .9rem;margin:.6rem 0;overflow-wrap:anywhere;white-space:pre-wrap}.fs-rec b{display:block;margin-bottom:.2rem}'
++        . '.fs-ch{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;border:0;padding:0;margin:.5rem 0}.fs-ch legend{font-weight:700;margin-bottom:.4rem;padding:0}@media(max-width:767px){.fs-ch{grid-template-columns:1fr}.fs-bar button{font-size:.85rem}}'
++        . '.fs-ch label{display:flex;gap:.7rem;align-items:flex-start;border:1px solid #B9AE93;border-radius:.4rem;padding:.8rem .9rem;background:#FBF7EC;cursor:pointer}.fs-ch label:has(input:checked){border-color:var(--fs-brown);box-shadow:inset 0 0 0 1px var(--fs-brown)}'
++        . '.fs-ch input{accent-color:var(--fs-brown);width:20px;height:20px;margin:.1rem 0 0;flex:none}.fs-ch b{display:block}.fs-ch span span{color:var(--fs-meta);font-size:.9rem}'
++        . '.st-fstep textarea{width:100%;min-height:6rem;font:inherit;padding:.5rem;border:1px solid #B9AE93;border-radius:.3rem;background:#FFFDF7}.fs-cnt{font-size:.8rem;color:var(--fs-meta);text-align:right}'
++        . '.st-fstep .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.fs-q{margin-top:.9rem;border:1px solid var(--fs-edge);border-radius:.3rem;padding:.5rem .8rem;background:#FBF7EC}.fs-q summary{cursor:pointer;font-weight:600;min-height:30px}'
++        . '.fs-q input{width:100%;font:inherit;padding:.4rem;border:1px solid #B9AE93;border-radius:.3rem;margin-top:.2rem}.st-fstep .lk{display:inline;min-height:0;padding:0;margin:0;border:0;background:none;font:inherit;line-height:inherit;color:#92400E;text-decoration:underline;cursor:pointer;vertical-align:baseline}.fs-done{border-left:4px solid #2F6B4F;background:#EEF4EC;padding:.7rem .9rem;border-radius:.2rem;margin:.6rem 0;font-weight:600}</style>';
++    if ($acts) { $h = implode('', array_map($qa, $f['asks'])); return $h === '' ? '' : $css . $h . tv_support_founder_steps_js($id); }
++    $late = preg_match('/^Late by (\d+) day/', (string) $f['late'], $m) ? 'This ticket is ' . $m[1] . ' day' . ($m[1] === '1' ? '' : 's') . ' late. ' : '';
++    $when = $f['when'] === 'now' ? 'now' : $f['when'];
++    $h = '<div class="st-waitl st-fstep" id="st-wait" data-fs-root data-act-top>' . $css;
++    if (count($open) > 1) $h .= '<p class="hd">' . $e('This ticket asks you ' . count($open) . ' things. Each has its own answer; nothing is approved until you answer it here.') . '</p>';
++    foreach ($open as $i => $x) {
++        $line = (int) $x['line']; $l = $f['lines'][$line] ?? null; $mk = $f['marks'][$line] ?? [];
++        $start = isset($mk['decide']) || isset($mk['review']) ? 'decide' : 'review';
++        $isQ = (int) $x['asked'] > 0 && (int) $x['id'] < 1; $raw = (string) $x['q'];
++        $title = SupportQueue::founderQuote($raw); $short = mb_strimwidth((string) (preg_match('/^.*?[?](?=\s|$)/us', $title, $mm) ? $mm[0] : $title), 0, 220, '…');
++        $kind = $isQ ? 'Founder ruling (Tier V), asked by ' . $x['by'] . ':' : ((int) $x['asked'] > 0 ? 'Founder ruling (Tier V), asked by the CEO in task #' . (int) $x['id'] . ':' : 'Approval, asked by the CEO in task #' . (int) $x['id'] . ':');
++        $dec = stripos($raw, 'Decision (nothing changes on the site yet)') !== false || $five ? 'Decision: nothing changes on the site yet' : '';
++        $asked = $l !== null ? 'You were asked ' . $tm($l['at'], $l['tz']) . '.' : '';
++        $whyYours = $l === null ? '' : ($isQ ? 'This ticket is at Tier V, a Founder ruling: ' . $e($l['agent'] !== '' ? $l['agent'] : $x['by']) . ' escalated its question to you on ' . $tm($l['at'], $l['tz']) . ' (thread line #' . $line . ').'
++            : 'The CEO\'s brief, task #' . (int) $x['id'] . ', asks for your answer: ' . $e($l['agent'] !== '' ? $l['agent'] : 'the CEO') . ' wrote that on ' . $tm($l['at'], $l['tz']) . ' (thread line #' . $line . ').');
++        $next = $isQ ? 'Your ruling closes the question.' : 'The brief\'s task then runs with your answer ' . $when . '.';
++        $chg = $isQ ? 'Say what. The CEO revises the brief with your words and asks you again. Nothing is approved until then.' : 'Say what. The brief\'s task runs with your words ' . $when . ', and the CEO asks you again if it needs your approval.';
++        $p = 'fs' . $id . '-' . $i; $brief = (string) (int) $x['id'];
++        $h .= '<section class="fs-one" data-fs-one data-line="' . $line . '" data-brief="' . $e($brief) . '" data-start="' . $start . '" aria-labelledby="' . $p . '-h">'
++            . '<p class="sm">' . $e($kind) . '</p><h2 id="' . $p . '-h">' . $e($short) . '</h2>' . ($dec !== '' ? '<p class="sm">' . $e($dec) . '</p>' : '') . ($late !== '' || $asked !== '' ? '<p class="sm" data-fs-late>' . $e($late) . $asked . '</p>' : '')
++            . '<ol class="fs-bar" aria-label="Your steps">'
++            . '<li><button type="button" data-fs-go="review"><span class="n" aria-hidden="true">1</span>Review</button></li>'
++            . '<li><button type="button" data-fs-go="decide"><span class="n" aria-hidden="true">2</span>Decide</button></li>'
++            . '<li><button type="button" data-fs-go="done" disabled title="' . $e('Done comes when your answer is sent.') . '"><span class="n" aria-hidden="true">3</span>Done</button></li></ol>'
++            . '<div data-fs-step="review"><div class="fs-rec"><b>' . $e($isQ ? 'The question' : 'What the CEO asks') . '</b>' . tv_support_links($e($title)) . '</div>'
++            . '<p class="sm">' . $e('The ticket\'s request, tasks and thread are below, unchanged. ') . '</p>'
++            . ($whyYours !== '' ? '<p><b>Why it\'s yours:</b> ' . $whyYours . '</p>' : '')
++            . '<div class="row"><button class="st-b fill" type="button" data-fs="next">Next: decide</button></div></div>'
++            . '<div data-fs-step="decide" hidden>'   // the decision line is once, under the question (PM, #2537 design condition 3)
++            . '<p class="sm"><b>What you\'re asked:</b> ' . $e($short) . ' <button class="lk" type="button" data-fs-go="review">See it in Review</button></p>'
++            . '<fieldset class="fs-ch"><legend>Your answer</legend>'
++            . '<label><input type="radio" name="' . $p . '-c" value="approve"><span><b>Approve</b><span>' . $e('It stands as asked. ' . $next) . '</span></span></label>'
++            . '<label><input type="radio" name="' . $p . '-c" value="change"><span><b>Change something</b><span>' . $e($chg) . '</span></span></label></fieldset>'
++            . '<div data-fs-words hidden><label for="' . $p . '-t">What to change, in your own words</label><textarea id="' . $p . '-t" maxlength="1500" data-spell spellcheck="true"></textarea><p class="fs-cnt" data-fs-cnt>0 of 1,500</p></div>'
++            . '<p class="sm">' . $e('This can\'t be undone here yet. You can answer again until the work starts; your latest answer counts.') . '</p>'
++            . '<div class="row" data-act-row><button class="st-b fill" type="button" data-fs="send" aria-disabled="true" data-why="Choose Approve or Change something first.">Send my answer</button><button class="st-b" type="button" data-fs-go="review">Back to the review</button></div></div>'
++            . '<div data-fs-step="done" hidden><p class="fs-done" data-fs-said role="status"></p><p class="sm">' . $e('Your answer is on the thread below, with your name and the time. A newer answer replaces it until the work starts.') . '</p>'
++            . '<div class="row"><button class="st-b" type="button" data-fs="again-mine">Change my answer</button></div></div>'
++            . $qa($x) . '</section>';
++    }
++    $h .= '<p class="sm">' . $e('A reply to an email moves nothing. This page: ') . tv_support_links($e((string) $f['link'])) . '</p><p class="sm" id="st-swhy">' . $e(tv_support_wait_status(true)) . '</p>';
++    return $h . tv_support_founder_steps_js($id) . '</div>';
++}
++/** The steps' script (#2537): marks, the choice, Send through TvAct.send, Ask again and Withdraw through the one applier. No browser dialogs (R24). */
++function tv_support_founder_steps_js(int $id): string
++{
++    return '<script>(function(){var ID=' . $id . ',tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}'
++        . 'function go(){if(!window.TvAct){return setTimeout(go,50);}'
++        . 'document.querySelectorAll("[data-fs-one]").forEach(function(S){if(S.dataset.fsOn)return;S.dataset.fsOn=1;var line=+S.dataset.line,brief=S.dataset.brief,sent=false;'
++        . 'var q=function(s){return S.querySelector(s)},qq=function(s){return S.querySelectorAll(s)};'
++        . 'function show(n){qq("[data-fs-step]").forEach(function(d){d.hidden=d.getAttribute("data-fs-step")!==n;});qq(".fs-bar [data-fs-go]").forEach(function(b){if(b.getAttribute("data-fs-go")===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});'
++        . 'var d=q(".fs-bar [data-fs-go=done]");d.disabled=!sent;if(n==="decide")mark("review");}'
++        . 'var marked={};function mark(st){if(marked[st])return;marked[st]=1;'   // a mark only (no thread line, approves nothing): a failed one is tried again on the next press
++        . 'fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json();}).then(function(k){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":(k&&k.csrf_token)||""},body:JSON.stringify({act:"brief_mark",id:ID,tz:tz,line:line,step:st})});}).then(function(r){if(!r.ok)marked[st]=0;}).catch(function(){marked[st]=0;});}'
++        . 'qq("[data-fs-go]").forEach(function(b){b.addEventListener("click",function(){if(!b.disabled)show(b.getAttribute("data-fs-go"));});});'
++        . 'q("[data-fs=next]").addEventListener("click",function(){show("decide");var r=q(".fs-ch input");if(r)r.focus();});'
++        . 'var send=q("[data-fs=send]"),words=q("[data-fs-words]"),ta=q("textarea"),cnt=q("[data-fs-cnt]");'
++        . 'function pick(){var c=q(".fs-ch input:checked");return c?c.value:"";}'
++        . 'function ready(){var c=pick(),w=(ta.value||"").trim();words.hidden=c!=="change";cnt.textContent=ta.value.length.toLocaleString("en-US")+" of 1,500";'
++        . 'var why=c===""?"Choose Approve or Change something first.":(c==="change"&&w===""?"Write what to change first.":(ta.value.length>1500?"Shorten your words to 1,500 characters.":""));'
++        . 'if(why){send.setAttribute("aria-disabled","true");send.setAttribute("data-why",why);}else{send.removeAttribute("aria-disabled");send.removeAttribute("data-why");}}'
++        . 'qq(".fs-ch input").forEach(function(r){r.addEventListener("change",function(){mark("decide");ready();if(pick()==="change")ta.focus();});});ta.addEventListener("input",ready);'
++        . 'send.addEventListener("click",function(){if(send.getAttribute("aria-disabled")==="true")return;var c=pick();'
++        . 'TvAct.send(send,{act:"actions",id:ID,tz:tz,one:1,actions:[{type:"ruling",mine:1,choice:c,text:c==="change"?ta.value:"",brief:brief}]},{reload:false,quiet:true}).then(function(r){if(!r||r.state!=="done")return;'
++        . 'sent=true;var j=r.json||{};q("[data-fs-said]").textContent=(j.message||(j.data&&j.data.message)||"Your answer is recorded.");show("done");q(".fs-bar [data-fs-go=done]").focus();});});'
++        . 'q("[data-fs=again-mine]").addEventListener("click",function(){show("decide");});ready();show(S.dataset.start||"review");});'
++        . 'document.querySelectorAll("[data-fs-q]").forEach(function(Q){if(Q.dataset.fsOn)return;Q.dataset.fsOn=1;var tid=+Q.getAttribute("data-fs-q"),why=Q.querySelector(".fs-why");'
++        . 'function act(b,a){if(b.getAttribute("aria-disabled")==="true")return;var w=(why.value||"").trim();if(!w){why.focus();if(window.TvAsk&&TvAsk.say)TvAsk.say("Say why first: it is kept on the thread.",{anchor:why,bad:true});return;}a.reason=w;'
++        . 'TvAct.send(b,{act:"actions",id:ID,tz:tz,one:1,actions:[a]},{});}'
++        . 'var ag=Q.querySelector("[data-fs=again]"),wd=Q.querySelector("[data-fs=withdraw]");'
++        . 'ag.addEventListener("click",function(){act(ag,{type:"question",task_id:tid,to:"Jason",question:ag.getAttribute("data-q")});});'
++        . 'wd.addEventListener("click",function(){act(wd,{type:"task_withdraw",task_id:tid});});});}'
++        . 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>';
++}
++
+ function tv_support_wait_status(bool $jason): string { return 'Status is greyed while this ticket waits for ' . ($jason ? 'you' : 'Jason') . ': nobody can mark it done.'; }
+ 
+ /** Record ruling's form ($live) for this reader: his own answer on his login, a note about whose approval it is on anyone else's. */
+--- a/app/lib/SupportRun.php
++++ b/app/lib/SupportRun.php
+@@ -2189,10 +2189,16 @@
+         if ($source !== 'page' && $source !== 'agent') return '';   // code's own withdrawals
+         if (!array_filter(SupportQueue::openBriefs($pdo, (int) $task['ticket_id']), fn ($b) => $b['id'] === (int) $task['id'])) return '';   // not a question waiting on him
+         if ($source === 'agent') return preg_match('/^(the )?(CEO|Project Manager)$/i', trim(self::$carrier !== '' ? self::$carrier : $who)) ? '' : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';   // an agent's result: the agent on the task that carries it (applyResult); a call made in code names its role
++        return self::founderActorWhy();
++    }
++    /** #2537 (move 21931 (1)): the one role check for the page's Ask again and Withdraw of a question asked of Jason: the Founder, the CEO or the Project Manager
++     *  signed in; '' when allowed, else the reason. No staff login (or a failed read) is refused. The same reading as 5a's mayWithdrawBrief (CTO 22786's notes stay open). */
++    public static function founderActorWhy(): string
++    {
+         if (class_exists('Access') && method_exists('Access', 'isFounder') && Access::isFounder()) return '';
+         $st = class_exists('Access') && method_exists('Access', 'staff') ? Access::staff() : null;
+         if ($st !== null && preg_match('/project[ _-]?manager|\bceo\b|chief executive/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return '';
+-        return 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';
++        return 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason, or asks it again';
+     }
+ 
+     /** What the form says when he chose none: a ticket can ask him a Tier V question and a brief together. */
+--- a/app/lib/SupportQueue.php
++++ b/app/lib/SupportQueue.php
+@@ -2021,6 +2021,7 @@
+                     $what = (string) preg_replace('/^' . preg_quote((string) (self::PENDING[$pk] ?? '-'), '/') . ',?\s*/', '', $body);
+                     if (FounderMail::openTask($pdo, $id) !== null) { $who = 'the CEO'; $what = $body; }
+                     $s['next'] = $pk === 'requester' ? 'a reminder after 2 days; it closes after 7 with no reply' : ($pk === 'date' ? 'it goes back when the date comes' : '');
++                    if ($who === 'Jason' && $who === $me) $what = (string) preg_replace('/\bhis\b/u', 'your', $what);   // #2537 (PM's design condition 1): his own line says "your", never a guessed pronoun
+                     return ['kind' => 'waiting', 'who' => $who, 'line' => $for($who !== '' ? $who : 'a named action') . ($what !== '' ? ': ' . $cut($what) : '')] + $s;
+                 }
+                 $five = (int) $t['tier'] >= 5 && !empty((self::founderAsked($pdo, $id) ?? [])['open']);
+--- a/website/api/support.php
++++ b/website/api/support.php
+@@ -144,6 +144,8 @@
+                 if ($isTier) { require_once __DIR__ . '/../../app/lib/SupportRun.php'; $tw = SupportRun::tierWhy(); if ($tw !== '') Response::error($tw . '.', 403, 'not_allowed'); }
+                 if (($a['type'] ?? '') === 'task_withdraw') require_once __DIR__ . '/../../app/lib/SupportRun.php';
+                 if (($a['type'] ?? '') === 'task_withdraw' && ($wk = SupportRun::task($pdo, (int) ($a['task_id'] ?? 0))) && (int) $wk['ticket_id'] === $id && ($ww = SupportRun::mayWithdrawBrief($pdo, $wk)) !== '') Response::error($ww . '.', 403, 'not_allowed');   // #2529: move 21931 (1)
++                if (($a['type'] ?? '') === 'question') { require_once __DIR__ . '/../../app/lib/SupportRun.php'; $qk = SupportRun::task($pdo, (int) ($a['task_id'] ?? 0));   // #2537: Ask again (a question to Jason on a CEO task) is the CEO's, the Project Manager's and Jason's only (move 21931 (1))
++                    if ($qk && (int) $qk['ticket_id'] === $id && SupportQueue::isCeo((string) $qk['agent']) && SupportQueue::asksFounder('Question to ' . trim((string) preg_replace('/\s+/', ' ', (string) ($a['to'] ?? ''))) . ': x') && ($qw = SupportRun::founderActorWhy()) !== '') Response::error($qw . '.', 403, 'not_allowed'); }
+             }
+             $rs = $apply($acts, !empty($in['one']));
+             $okN = count(array_filter($rs, fn ($x) => $x['ok']));
+--- a/app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md
++++ b/app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md
+@@ -5,10 +5,10 @@
+ 
+ Until the work on his answer starts, he can answer again, and his newer answer replaces the last one. If the earlier answer had made a task for the CEO that hasn't started, the site withdraws it and says why on the thread. Once the work has started, a new answer to a brief isn't recorded: the ticket says so, and he can add a task instead. A new answer to a Tier V question is still recorded, and the thread names the tasks that already started with his earlier answer. An answer can't be undone yet.
+ 
+-Only the CEO, the Project Manager and Jason can withdraw a question that waits for him. Anyone else sees the reason when they try.
++Only the CEO, the Project Manager and Jason can withdraw a question that waits for him, or ask it again once he has answered. Both sit inside the question, under "This question: Ask again or Withdraw it", and each needs a reason, kept on the thread. Anyone else sees those buttons greyed, with the reason when they press them.
+ 
+ A link to the ticket opened while signed out shows nothing about the ticket: it asks you to sign in, then takes you back to the ticket.
+ 
+-The page that takes Jason through it in steps (Review, Decide, then the result) is coming. The site remembers which of those steps he has finished, for him only, and that approves nothing.
++On his own login, the ticket takes him through it in three steps, one set for each thing he is asked. **Review** shows what he is asked, in its own words, and "Why it's yours": which line on the ticket asks for his answer, who wrote it and when. If the ticket is late, it says once how late, and when he was asked. **Decide** shows the two answers, with nothing chosen, and **Send my answer**. One press sends once; if the answer can't be sent, or the page can't tell whether it arrived, it says so, keeps his words, and offers the next step. **Done** shows what happens next, and **Change my answer** while the work hasn't started. He can skip straight to Decide. The site remembers which steps he has finished, for him only, so the ticket opens where he left off; that approves nothing and adds nothing to the ticket. Anyone else sees that the ticket waits for Jason, and that only he can answer it.
+ 
+ Staff only: this is the team's page.
