@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "start",
-    "body": "Builder for support queue release 5 of 7 (Jason's answer on the ticket), session_01CXLi5go9soxaWpXig1nB4B. Built in parallel with releases 3 and 4 against their plans (Jason, 2026-12-25 ~14:50 UTC).",
-    "role": ""
-   },
-   "n": 22444,
-   "at": "2026-12-25T14:45:44Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4719,7 +4708,18 @@
    },
    "n": 22843,
    "at": "2026-12-26T00:01:49Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2526,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: another release that isn't live yet has the same file.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\nFile: app/lib/SupportQueue.php\nHeld by: support-visibility-1b-2543\nSession: session_01CXLi5kGhuzTQ8wb6JEXG6b\nHeld since: 2026-12-25 22:54 UTC\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file. Once it is released, the builder merges main into PR #2970's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/support-list-status-2526.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #2970. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the file is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2970's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/support-list-status-2526.zip --mirror \"<mirror folder>\" --session session_01CXLi5kdMP55av9FwGq3dpX --allow-pending support-reply-drafts-2531\n\nRelease: support-list-status-2526.zip, PR #2970\nReason code: in-flight/claim (exit 1)\nrelease-send 5700f06fe848 118fb90685",
+    "role": "release-send"
+   },
+   "n": 22844,
+   "at": "2026-12-26T00:02:07Z"
   }
  ],
- "last_n": 22843
+ "last_n": 22844
 }
