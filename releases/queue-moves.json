@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Release order on SupportQueue.php, SupportRun.php and support-ticket-console.php: #2527 3a, then #2530 6a, then #2543 1b. 6a returns its claim on tv_support_private_page so 3a can send (a checkout.py misread, 22889) and re-claims it after 3a is live. 1b rebuilds on 6a's live Sync and masks made_subject (maskCards, maskStored) per CTO 22892, then CTO re-gates.",
-    "role": "Project Manager"
-   },
-   "n": 22896,
-   "at": "2026-12-26T01:21:01Z"
-  },
-  {
    "session": "Session (session_01CXLi5h3CyUTvX4JXQjaDzj)",
    "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
    "record": {
@@ -4794,7 +4783,18 @@
    },
    "n": 23295,
    "at": "2026-12-26T15:07:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Tooling PR #3016 (zip check's add-only rule) merged by the session manager under R19 (PR #3008), on Release & QA's independent Go on head 9bf0c0cc (move 23294), merge pinned to that sha. The CTO's suggested /*! DROP */ test case wasn't in that head; it goes to a follow-up.",
+    "role": "Project Manager"
+   },
+   "n": 23296,
+   "at": "2026-12-26T15:08:39Z"
   }
  ],
- "last_n": 23295
+ "last_n": 23296
 }
