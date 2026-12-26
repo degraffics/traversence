@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2585,
-   "record": {
-    "kind": "decision",
-    "body": "Fixed by #2538's release support-site-share-display-2538 (PR #2992, zip 45a9139f\u2026), whose test site_share_display.php covers it (section 7). Closes with #2538 when it goes live (the ADR manager's planning condition b, move 23062); nothing to build here.",
-    "role": "builder"
-   },
-   "n": 23066,
-   "at": "2026-12-26T06:08:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2586,
    "record": {
     "kind": "decision",
@@ -4760,7 +4749,21 @@
    },
    "n": 23465,
    "at": "2026-12-26T19:30:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2534's site-share build rule (support-site-share-build-rule-2534.zip, PR #3032, head 93a26a21d, sha 24656b93\u20268f57), built on live aa97620 (Sync 19:20 UTC, still live). SiteShare.php (BUILD_KINDS, isBuild, buildLineSql, buildMoveSql, buildMoves; nothing removed), api/site-share.php (adds a 'build' count beside site and session, never in all or pct) and FAQ 0140. php -l clean. Local MariaDB: test_site_share 40/0 (exit 0); on live alone it errors (the new API is missing). Read against the PM's checks: (1) Only the four kinds are left out. isBuild() needs a role beginning 'Builder' (any case) and a kind of start, result, release or end. Support thread lines match on SupportIntake::record's evidence prefix; queue moves match on 'recorded (kind\u2026)' and are capped per (Work ticket, session) by the Builder-role records in control_ticket_sessions, so a session's start recorded under another role still counts. (2) A Builder's decision still counts: the test records decisions with role Builder and counts them. Stage moves ('stage build'), gates (kind decision), planning and design and the PM's moves are none of the four kinds, so they still count and are flagged. SQL: kinds come from a constant and task ids are int array keys, with the window bound as a parameter. Note, not blocking: the rule trusts the recorded role, as the ruling's words do; nothing checks that the Builder-role session is that ticket's starter.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "24656b931362e9262259a0ce0df81a2902458df340626e4dba59b03df6168f57"
+   },
+   "n": 23466,
+   "at": "2026-12-26T19:30:46Z"
   }
  ],
- "last_n": 23465
+ "last_n": 23466
 }
