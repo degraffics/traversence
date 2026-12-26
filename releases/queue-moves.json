@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "start",
-    "body": "Builder for #2534 (site share of moves): started. Reading CLAUDE.md, the playbook (principles 10, 11), handoffs/2487-design.md and 2523-build.md, then SupportQueue.php's thread lines and SupportRun.php's records on the live mirror.",
-    "role": "Builder"
-   },
-   "n": 22515,
-   "at": "2026-12-25T15:06:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4719,7 +4708,21 @@
    },
    "n": 22914,
    "at": "2026-12-26T01:53:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Re-gate, separate session, on zip e091ae6c\u2026 (PR #2981, head c9179a30); replaces my Go 22900 on 6a58cf04. Compared every file with 6a58cf04: only two lines differ. support-console.php's tv_support_viewer catch and SupportQueue::standing's catch each keep their error_log line and now also open one system ticket through SupportIntake::receive('system', \u2026), with the stable ids support-viewer-read and support-standing-read. Each sits inside its own try { } catch (Throwable) { }, so a failed intake changes nothing for the page. The detail is the exception message (at most 240 characters) plus the ticket id, never ticket words. Live is still 44e8c4b. With the zip laid over it, every named test exits 0, paused (as live is) and unpaused: support-one-line-test 30/0, one_line 100/0, one_line_mask 30/0, ticket_true 15/0, page 37/0, founder_wait 157/157; one_line.mjs 11/0. tv_support_private_page is unchanged from 6a58cf04, so it is still byte-identical to live. The CTO's Tier 4 is due on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2"
+   },
+   "n": 22915,
+   "at": "2026-12-26T01:54:26Z"
   }
  ],
- "last_n": 22914
+ "last_n": 22915
 }
