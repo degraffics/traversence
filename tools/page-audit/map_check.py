@@ -8,7 +8,8 @@ The map is handoffs/<ticket>-map.json, or handoffs/<ticket>-<part>-map.json for 
                  manifest  "<module>/<section>"  (a section key in app/admin/manifests.php, live or zip)
                  route/render/endpoint/library/file   a site path (app/..., website/..., trvgo/...), optionally "path:function"
                  table     a table name: must be created by code live keeps (a CREATE TABLE outside app/migrations/, live or zip)
-  data[]       {"kind": "table"|"file", "name", "access": "read"|"write", "where": "live-code"|"zip"|"migration", "migration": "app/migrations/<file>.sql"}
+  data[]       {"kind": "table"|"file", "name", "access": "read"|"write", "where": "live-code"|"zip"|"migration"|"live-db", "migration": "app/migrations/<file>.sql"}
+               live-db: a table older than the migration log, known by its class in live's app/lib/staging-tables.php (decisions/0165 §3; #2372 move 23389)
                  where it lives on live. A table counts when code live keeps creates it, or a delivered migration (a deliveries/*.json record,
                  status live, that carried the named file) created it: migrations run at release, so the table is in live's database though live
                  keeps no app/migrations/. The Support blank page was not a missing table: code read the migration FILE at run time (the lint refuses that)
@@ -132,6 +133,24 @@ def table_where(tree, name):
         mig = next((p for p, t in tree.zip.items() if p.startswith('app/migrations/') and pat.search(t)), None)
         cache[key] = ('code', hit) if hit else (('migration-only', mig) if mig else (None, None))
     return cache[key]
+
+
+REGISTER = 'app/lib/staging-tables.php'
+REGISTER_CLASSES = ('RECORDS', 'MONEY', 'FOLLOWS', 'OWN', 'NEVER')   # decisions/0165 §3's five classes; FOLLOWS_LIKE patterns name no table
+
+
+def registered(tree, name):
+    """True when live's own register (the mirror's copy, never the zip's) names `name` in a class list: a table older than the migration
+    log (qr_issued) is in live's database by this evidence, as the zip check's R14 keeps every table there."""
+    if '_register' not in tree.tables:
+        t = _live_text(tree, REGISTER) or ''
+        names = set()
+        for c in REGISTER_CLASSES:
+            m = re.search(r'const\s+%s\s*=\s*\[(.*?)\];' % c, t, re.S)
+            if m:
+                names |= set(re.findall(r"'([A-Za-z0-9_]+)'", re.sub(r'/\*.*?\*/|//[^\n]*', '', m.group(1), flags=re.S)))
+        tree.tables['_register'] = names
+    return name in tree.tables['_register']
 
 
 def delivered_migration(docs, path):
@@ -275,8 +294,9 @@ def judge(m, tree, tools_reg, docs=DOCS):
             w, f = table_where(tree, n)
             if w == 'code': add(item, True, 'created by %s' % f)
             elif (dm := delivered_migration(docs, str(s.get('migration', '')))) and s.get('migration'): add(item, True, 'created by delivered migration %s (%s): in live\'s database' % (s['migration'], dm))
+            elif registered(tree, n): add(item, True, 'in live\'s database: classed in live\'s %s (decisions/0165 §3)' % REGISTER)
             elif w == 'migration-only': add(item, False, 'its only CREATE is in %s, a migration this release carries and no delivery has run yet: name a delivered one in "migration", or create the table in code live keeps' % f)
-            else: add(item, False, 'no CREATE TABLE `%s` on live or in the zip, and no delivered "migration" named for it' % n)
+            else: add(item, False, 'no CREATE TABLE `%s` on live or in the zip, no delivered "migration" named for it, and no class in live\'s %s' % (n, REGISTER))
         else:
             p, fn = split_ref(n)
             text, where = tree.read(p)
@@ -286,14 +306,18 @@ def judge(m, tree, tools_reg, docs=DOCS):
     for d in m.get('data') or []:
         k, n = (d.get('kind'), str(d.get('name', '')).strip()) if isinstance(d, dict) else (None, '')
         item = 'data %s %s %s' % (k, n, (d or {}).get('access') if isinstance(d, dict) else '')
-        if k not in ('table', 'file') or not n or d.get('access') not in ('read', 'write') or d.get('where') not in ('live-code', 'zip', 'migration'):
-            add(item, False, 'data needs kind table|file, a name, access read|write and where live-code|zip (where it lives on live)'); continue
+        if k not in ('table', 'file') or not n or d.get('access') not in ('read', 'write') or d.get('where') not in ('live-code', 'zip', 'migration', 'live-db'):
+            add(item, False, 'data needs kind table|file, a name, access read|write and where live-code|zip|migration|live-db (where it lives on live)'); continue
         if k == 'table':
             w, f = table_where(tree, n)
             dm = delivered_migration(docs, str(d.get('migration', ''))) if d.get('migration') else ''
             if dm and w != 'code': add(item, True, 'created by delivered migration %s (%s): in live\'s database' % (d['migration'], dm))
+            elif w != 'code' and registered(tree, n):
+                if d['where'] == 'live-db': add(item, True, 'in live\'s database: classed in live\'s %s (decisions/0165 §3)' % REGISTER)
+                else: add(item, False, 'no CREATE for it in code, but live\'s %s classes it: say where "live-db"' % REGISTER)
+            elif d['where'] == 'live-db': add(item, False, 'says "live-db" but live\'s %s names no `%s`' % (REGISTER, n))
             elif w == 'migration-only': add(item, False, 'lives only in a migration (%s) that no delivery has run yet: name a delivered one in "migration", or create it in code live keeps' % f)
-            elif w is None: add(item, False, 'no CREATE TABLE `%s` on live or in the zip, and no delivered "migration" named for it' % n)
+            elif w is None: add(item, False, 'no CREATE TABLE `%s` on live or in the zip, no delivered "migration" named for it, and no class in live\'s %s' % (n, REGISTER))
             else:
                 lf = tree.live_file(f); lt = open(lf, encoding='utf-8', errors='replace').read() if lf and os.path.isfile(lf) else ''
                 on_live = bool(re.search(r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?%s`?\s*\(' % re.escape(n), lt, re.I))   # live's own copy of that file, before the zip
