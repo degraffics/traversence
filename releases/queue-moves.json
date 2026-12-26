@@ -5,17 +5,6 @@
    "id": 2530,
    "record": {
     "kind": "decision",
-    "body": "Handed SupportQueue::nextInOrder's claim to #2532 (its Planning Go 22560 needs a skip list there); asked its builder to fold in 6a's test-ticket filter, guarded by method_exists until 6a is live. Otherwise 6a adds it on #2532's live copy.",
-    "role": ""
-   },
-   "n": 22563,
-   "at": "2026-12-25T15:35:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
     "body": "Order agreed with #2532's builder: #2532 ships nextInOrder(PDO, array $skip = []) first; 6a then adds its test-ticket filter on that live copy. 6a's handover waits for #2525 and #2532.",
     "role": ""
    },
@@ -4743,7 +4732,21 @@
    },
    "n": 22962,
    "at": "2026-12-26T03:36:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Re-gate, separate session, on zip 2cc718dd\u2026 (PR #2984, head 675857da). It replaces my Go 22959 on 01733d33 and closes my R24 point (22952). Only website/js/tv-act.js differs from 01733d33: busy now calls TvAsk.busy(b, true) when sending and TvAsk.busy(b, false) on leaving it, and in free(), with 'Sending\u2026' as the words; the button's own label is put back after the busy state is cleared. Fresh copies of 57ecf82 with the zip laid over: support-action-result-test 38/0 paused and 38/0 unpaused, exit 0 (action_result.php, then action_result.mjs at 1280 and 390); the browser regressions pass too: r4b.mjs 49/0, one_line.mjs 11/0, support-reply-drafts.mjs 90/0. The rebuild expected on 6a's live copy needs its own gate.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "2cc718dd03dbad56428f9bce5b2a3d49af5c1bce091f62067f584a9adb847b6f"
+   },
+   "n": 22963,
+   "at": "2026-12-26T03:38:48Z"
   }
  ],
- "last_n": 22962
+ "last_n": 22963
 }
