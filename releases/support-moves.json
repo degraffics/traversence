@@ -5585,6 +5585,22 @@
    "run": "51919364923",
    "evidence": "Actions run 51919364923 started (call st-998-261226080503)",
    "session": "st-998-261226080503"
+  },
+  {
+   "n": 425,
+   "task": 997,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. The question is the one the CEO answered in task #936: the only remaining change is a third entry, require_once __DIR__ . '/DocsRepo.php';, in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php (the packet's copy still has only two entries, so the test's 'no migration still marked' check fails). ReleaseWatch.php stays as is. This round was queued only because the build job keeps failing (task #874), which is machinery ticket TRV-20261226-00017, not an open decision. I ran no tests this round.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): #936 stands, Tier IV, decided here and not sent to Jason. Add require_once __DIR__ . /DocsRepo.php; as a third entry in the line-12 strip list of test_markdelivery_migration.php; leave ReleaseWatch.php unchanged. Task #874 is blocked by machinery ticket TRV-20261226-00017, not by a question. The Project Manager re-sends #874 when that ticket is fixed. Nothing more to escalate.",
+     "cite": "decisions/0184 s2; R20; thread task #936 and task #874"
+    }
+   ],
+   "session": "st-997-261226080502"
   }
  ]
 }
