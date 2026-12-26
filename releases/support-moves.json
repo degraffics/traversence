@@ -6225,6 +6225,25 @@
    ],
    "evidence": "r2 handed over on PR #3025 (head 6bf2c43, zip sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856), for the CTO's No-go (move 23370). (1) A killed call's orphaned child is never started twice. crashes() keeps its job marked running while its own run, started since, is still open within its class's kill timer plus 60 s. tick() never starts a job that is marked running. The rest of the class runs on time, not stood down. Past that window it is a crash, as before. (2) callMarker(): the call's own job_runs row says at its start how it runs (CLI or web, max_execution_time, memory_limit, pid). Where pcntl exists, SIGTERM, SIGINT and SIGHUP free the class at once and are recorded as the call's last line. A SIGKILL leaves the 'Running:' line, so the next kill tells us what it was. Tests: r2626.php 21/21 with the zip, 9/21 on live, 14/21 on the first handover (the double run reproduced there: audit_clock_tick started beside its orphan). r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean; waiting on the build gate and the CTO's Tier 4.",
    "ticket": 2626
+  },
+  {
+   "n": 466,
+   "event": "verify_ticket",
+   "ticket": 281,
+   "task": 0,
+   "call": "sv-281-261226175909",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51986303182",
+   "items": [
+    {
+     "n": 1,
+     "item": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+     "verdict": "Unread",
+     "evidence": "Its alarm clears and is not raised again for a day: not read (no selector, quoted words or test in it for the code to read); the ticket closes by itself: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 51986303182)",
+   "by": "the site (ReleaseWatch)"
   }
  ]
 }
