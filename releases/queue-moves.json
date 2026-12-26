@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Claims narrowed to the functions changed (SupportRun build*, lostBuilds, onBuildAnswer, sweep, toBuildJob; SupportQueue::working; BatchRun::finish; ReleaseJob::send). Handoff names PR #2951. release-send's pull_request_target runs on #2951 ended in startup_failure (51802326490, 51802932920; the known fault); its schedule or the next queue-moves push takes it. Needed: release-send's send, then Live by the PM.",
-    "role": "Builder"
-   },
-   "n": 22498,
-   "at": "2026-12-25T14:55:22Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2530,
    "record": {
@@ -4708,7 +4697,21 @@
    },
    "n": 22897,
    "at": "2026-12-26T01:21:30Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 3a on its final zip (6a58cf04\u2026, branch claude/support-one-line-2527 at 6e2323fa, base live 44e8c4b after r7); confirms my early Go 22821. I confirmed the sha and diffed all 4 code files against 44e8c4b. php -l is clean. standing() now fails closed: access() missing or throwing reads as outside, and the full line is never built for a non-full viewer; tasks is null and the count ''. act standing sits after the file's POST, CSRF and Back-Office checks; it refuses non-numeric or duplicate ids and more than 100, and masks each ticket on its own. 22481 is carried out (answerHolder). Re-run here on 44e8c4b + zip: one_line 100/0, one_line_mask 30/0, ticket_true 15/0, founder_wait 157/0, page 37/0, list_status 45/0, test_support_visibility 61/0. Note: 3a, #2530 6a and #2543 1b are all built on 44e8c4b and share SupportQueue.php and support-ticket-console.php. The PM orders them, and each one after the first comes back to me rebased.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607"
+   },
+   "n": 22898,
+   "at": "2026-12-26T01:21:34Z"
   }
  ],
- "last_n": 22897
+ "last_n": 22898
 }
