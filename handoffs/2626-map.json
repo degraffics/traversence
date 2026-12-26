@@ -14,6 +14,10 @@
   },
   {
    "kind": "library",
+   "name": "app/lib/Dispatcher.php:callMarker"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/Dispatcher.php:callAll"
   },
   {
@@ -68,6 +72,28 @@
      "decisions/: none set a lock length (Dispatcher::CLASSES only; the ADR manager's Go on #2626)"
     ]
    }
+  },
+  {
+   "ref": "app/lib/Dispatcher.php:callMarker",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "pcntl_signal",
+     "max_execution_time",
+     "Stopped by signal",
+     "SIGTERM"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Scheduler.php:206 (run's shutdown: keeps the call's last line, reused)",
+     "none catching a signal on live"
+    ]
+   }
   }
  ],
  "done_when": [
@@ -76,7 +102,7 @@
    "account": "none",
    "width": 1280,
    "element": "tools/dispatch-tests/r2626.php (a call SIGKILLed mid-job frees its class within LEASE; a 120 s child keeps it renewed; a second run is refused; the job that finished well takes no strike)",
-   "expected": "13 passed, 0 failed",
+   "expected": "21 passed, 0 failed",
    "stage": "Build",
    "tool": "tools/dispatch-tests/r2626.php"
   },

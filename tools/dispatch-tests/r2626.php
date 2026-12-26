@@ -7,7 +7,7 @@
 // lease that lapses within LEASE, so the next call runs the class instead of standing down; the job that finished well is recorded
 // as the call's stop, not a failure; a job with no finished run keeps the crash and its strike.
 // Run: DB_HOST=localhost DB_DATABASE=tvtest DB_USERNAME=tv DB_PASSWORD=tv php r2626.php <mirror>/sync-app (the release's app/ laid
-// over it; about 30 s). On the code before #2626 the lease and take-over checks fail (its lock lasts 900 s).
+// over it; about 50 s). On the code before #2626 the lease and take-over checks fail (its lock lasts 900 s).
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
 if (!is_file($src . '/lib/Dispatcher.php')) { fwrite(STDERR, "usage: php r2626.php <root>/sync-app\n"); exit(2); }
@@ -25,10 +25,10 @@ Dispatcher::ensure($pdo); Scheduler::ensure($pdo); Dispatcher::setMode($pdo, 'ru
 $lease = 6; $hook = 'if (property_exists("Dispatcher", "leaseS")) { Dispatcher::$leaseS = 6; Dispatcher::$beatS = 1; }';
 $t('production: a 90 s lease renewed every 15 s (several renewals per lease)', defined('Dispatcher::LEASE') && Dispatcher::LEASE === 90 && Dispatcher::BEAT * 4 <= Dispatcher::LEASE);
 
-// the stand-in job: records its own start, runs 20 s (over three of the test's leases), then records a good finish (as Scheduler::run's shutdown would)
+// the stand-in job: records its own start, runs 30 s (five of the test's leases), then records a good finish (as Scheduler::run's shutdown would)
 $jobFile = dirname($app) . '/job.txt';
 file_put_contents($app . '/scripts/zz_live.php', '<?php require ' . var_export($app . '/lib/Database.php', true) . '; $pdo = Database::connection(); $job = trim(file_get_contents(' . var_export($jobFile, true) . '));'
-    . ' $pdo->prepare("INSERT INTO job_runs (job, started_at) VALUES (?, NOW())")->execute([$job]); $id = (int) $pdo->lastInsertId(); sleep(20);'
+    . ' $pdo->prepare("INSERT INTO job_runs (job, started_at) VALUES (?, NOW())")->execute([$job]); $id = (int) $pdo->lastInsertId(); sleep(30);'
     . ' $pdo->prepare("UPDATE job_runs SET finished_at = NOW(), ok = 1, note = \'fine\' WHERE id = ?")->execute([$id]);');
 // the call: a Routine run whose first job is the stand-in (the rest end at once), as the one scheduler call runs it
 file_put_contents(dirname($app) . '/call.php', '<?php require ' . var_export($app . '/lib/Database.php', true) . '; require ' . var_export($app . '/lib/Dispatcher.php', true) . ';'
@@ -42,14 +42,22 @@ $p = proc_open([PHP_BINARY, dirname($app) . '/call.php'], [0 => ['file', '/dev/n
 $pid = (int) proc_get_status($p)['pid'];
 sleep(2); $a = $lock(); $job = trim((string) @file_get_contents($jobFile));
 $t('a live run holds Routine as a lease, not its 900 s life', $a && (int) $a['expires_at'] - time() <= $lease + 1, [$a, time()]);
-sleep(12); $b = $lock();   // 14 s in: two leases past the take, the 20 s child still running
-$t('… renewed while its 20 s job runs: still held two leases past its take', $a && $b && (int) $b['expires_at'] > time() && (int) $b['expires_at'] > (int) $a['expires_at'] + 10 && $b['holder'] === $a['holder'], [$a, $b, time()]);
+sleep(12); $b = $lock();   // 14 s in: two leases past the take, the 30 s child still running
+$t('… renewed while its 30 s job runs: still held two leases past its take', $a && $b && (int) $b['expires_at'] > time() && (int) $b['expires_at'] > (int) $a['expires_at'] + 10 && $b['holder'] === $a['holder'], [$a, $b, time()]);
 $t('… and a second run during the renewed lease is refused', $b && !Dispatcher::lock($pdo, 'routine', 'second.1', $lease) && ($lock()['holder'] ?? '') === $b['holder']);
 $t('… never renewed past the class\'s longest hold (budget + kill + 60)', $b && (int) $b['expires_at'] <= (int) $b['taken_at'] + 55 + 300 + 60, $b);
 posix_kill($pid, 9); proc_close($p);   // the call killed mid-job, as on 2026-12-26 at 16:01 UTC: no shutdown, no unlock
 $c = $lock(); $st = $pdo->prepare('SELECT running_by FROM dispatch_state WHERE job = ?'); $st->execute([$job]);
 $t('killed mid-job: its lock and its job\'s running mark stay behind', $c !== null && $job !== '' && (string) $st->fetchColumn() === (string) $c['holder'], [$c, $job]);
-sleep(9);   // the job itself lives on and finishes well (guide_live_tick's run 139132 finished at 09:03:10 AZ)
+// #2626 r2 (the CTO's No-go, move 23370): the killed call's child is an orphan, still running with no kill timer. Once the dead lease
+// lapses the next call takes the class, but it never starts a second copy of the orphan's job while its run is open in its window
+sleep(8); $calls = []; Dispatcher::$runner = function ($j, $k) use (&$calls) { $calls[] = $j; return ['ok', '']; };
+$o = $pdo->prepare('SELECT COUNT(*) FROM job_runs WHERE job = ? AND finished_at IS NULL'); $o->execute([$job]); $open = (int) $o->fetchColumn();
+$line0 = Dispatcher::tick($pdo, 'routine', 55, false);
+$t('orphan: the next call runs the class once the dead lease lapsed', $open === 1 && !str_contains($line0, 'stood down') && $calls !== [], [$open, $line0]);
+$t('… but never a second copy of the orphan\'s job while its run is open', !in_array($job, $calls, true) && !str_contains($line0, 'crash recorded'), [$job, $calls, $line0]);
+$st->execute([$job]); $t('… which stays marked running', (string) $st->fetchColumn() === (string) $c['holder']);
+sleep(11);   // the job itself lives on and finishes well (guide_live_tick's run 139132 finished at 09:03:10 AZ)
 $r = $pdo->prepare('SELECT ok FROM job_runs WHERE job = ? ORDER BY id DESC LIMIT 1'); $r->execute([$job]);
 $t('… and its job finished well after the call died', (string) $r->fetchColumn() === '1');
 
@@ -62,6 +70,13 @@ $s = $pdo->prepare('SELECT strikes, last_result, running_by FROM dispatch_state 
 $t('the job whose own run finished well: the call\'s stop, not its failure (no strike)', (int) $s['strikes'] === 0 && $s['last_result'] === 'ok' && $s['running_by'] === null, $s);
 $t('… and the run line says so', str_contains($line, $job . ' (the call stopped; its own run finished)'), $line);
 
+// an orphan past its kill timer plus a minute: the crash it always was, its mark cleared, so the job can run again
+$pdo->exec("INSERT INTO job_runs (job, started_at) VALUES ('takedowns_tick', NOW() - INTERVAL 400 SECOND)");
+$pdo->exec("UPDATE dispatch_state SET running_by = 'gone.7', running_since = " . (time() - 400) . ", strikes = 0 WHERE job = 'takedowns_tick'");
+Dispatcher::$now = null; $out7 = Dispatcher::crashes($pdo, 'run');
+$k = $pdo->query("SELECT running_by, last_result FROM dispatch_state WHERE job = 'takedowns_tick'")->fetch(PDO::FETCH_ASSOC);
+$t('an orphan past its kill timer + 60 s: a crash, its mark cleared', in_array('takedowns_tick', $out7, true) && $k['running_by'] === null && $k['last_result'] === 'crash', [$out7, $k]);
+
 // a job with no finished run since the call started it keeps the crash and its strike (r1's two-in-a-row still holds)
 $pdo->exec("UPDATE dispatch_state SET running_by = 'gone.1', running_since = " . (time() + 100) . ", strikes = 0 WHERE job = 'heritage_tick'");
 $out = Dispatcher::crashes($pdo, 'run');
@@ -71,5 +86,23 @@ $t('no finished run since it started: still a crash, one strike', in_array('heri
 Dispatcher::$now = null; $t('a live lease still stands others down', Dispatcher::lock($pdo, 'fast', 'live.1', $lease) && !Dispatcher::lock($pdo, 'fast', 'other.2', $lease));
 Dispatcher::unlock($pdo, 'fast', 'live.1');
 $t('beat() outside a run changes nothing and never throws', (function () { if (method_exists('Dispatcher', 'beat')) Dispatcher::beat(true); return true; })());
+
+// #2626 r2 (the CTO): the call says how it runs at its start, and a caught signal is its last line, the class freed at once
+foreach (['dispatch_locks', 'dispatch_state'] as $x) $pdo->exec("DELETE FROM $x");
+file_put_contents(dirname($app) . '/sig.php', '<?php require ' . var_export($app . '/lib/Database.php', true) . '; require ' . var_export($app . '/lib/Dispatcher.php', true) . ';'
+    . ' $pdo = Database::connection(); $pdo->exec("INSERT INTO job_runs (job, started_at) VALUES (\'scheduler_call\', NOW())"); $id = (int) $pdo->lastInsertId();'
+    . ' register_shutdown_function(function () use ($pdo, $id) { $o = (string) ob_get_clean(); $l = array_values(array_filter(array_map("trim", explode("\n", $o))));'
+    . ' $pdo->prepare("UPDATE job_runs SET finished_at = NOW(), ok = 1, note = ? WHERE id = ?")->execute([mb_substr((string) end($l), 0, 255), $id]); }); ob_start();'
+    . ' Dispatcher::$runner = function ($j, $k) { if ($j === "batch_tick") return ["ok", ""]; sleep(6); return ["ok", ""]; };'
+    . ' echo Dispatcher::callAll($pdo);');
+$q = proc_open([PHP_BINARY, dirname($app) . '/sig.php'], [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $qp, null, $env);
+$qpid = (int) proc_get_status($q)['pid']; sleep(3);
+$n = $pdo->query("SELECT note, finished_at FROM job_runs WHERE job = 'scheduler_call' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$t('the call\'s own row says how it runs, while it runs', $n && $n['finished_at'] === null && str_contains((string) $n['note'], 'Running: CLI (cron), max_execution_time') && str_contains((string) $n['note'], 'pid'), $n);
+$held = (int) $pdo->query('SELECT COUNT(*) FROM dispatch_locks')->fetchColumn();
+posix_kill($qpid, 15); for ($i = 0; $i < 30 && proc_get_status($q)['running']; $i++) usleep(100000); proc_close($q);
+$n = $pdo->query("SELECT note, finished_at FROM job_runs WHERE job = 'scheduler_call' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$t('SIGTERM: its last line says the signal and how it ran', $n && $n['finished_at'] !== null && str_contains((string) $n['note'], 'Stopped by signal 15 (SIGTERM)') && str_contains((string) $n['note'], 'max_execution_time'), $n);
+$t('… and its class freed at once', $held === 1 && (int) $pdo->query('SELECT COUNT(*) FROM dispatch_locks')->fetchColumn() === 0, $held);
 
 echo "\n$pass passed, $fail failed\n"; exit($fail ? 1 : 0);
