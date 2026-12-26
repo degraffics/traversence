@@ -3,11 +3,11 @@
 // (guide_live_tick, 2-3 minutes, which finished well), and Routine's lock, taken for its whole 900 s life, stood every call down for
 // 15 minutes, so every Routine job (the Daily report among them) started late. The lock is now a lease (Dispatcher::LEASE) that a
 // live run renews every BEAT seconds (Dispatcher::beat()), and a job whose own run finished well when the call died takes no strike.
-// Checks, on real processes: a live run renews its lease while its job runs; a call killed mid-job (SIGKILL, no shutdown) leaves a
+// Checks, on real processes: a live run renews its lease while its 120 s job runs, and a second run is refused meanwhile; a call killed mid-job (SIGKILL, no shutdown) leaves a
 // lease that lapses within LEASE, so the next call runs the class instead of standing down; the job that finished well is recorded
 // as the call's stop, not a failure; a job with no finished run keeps the crash and its strike.
 // Run: DB_HOST=localhost DB_DATABASE=tvtest DB_USERNAME=tv DB_PASSWORD=tv php r2626.php <mirror>/sync-app (the release's app/ laid
-// over it; about 40 s). On the code before #2626 the lease and take-over checks fail (its lock lasts 900 s).
+// over it; about 2.5 minutes). On the code before #2626 the lease and take-over checks fail (its lock lasts 900 s).
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
 if (!is_file($src . '/lib/Dispatcher.php')) { fwrite(STDERR, "usage: php r2626.php <root>/sync-app\n"); exit(2); }
@@ -22,10 +22,10 @@ foreach (['dispatch_locks', 'dispatch_state', 'dispatch_runs', 'job_runs', 'job_
 Dispatcher::ensure($pdo); Scheduler::ensure($pdo); Dispatcher::setMode($pdo, 'run');
 $lease = defined('Dispatcher::LEASE') ? Dispatcher::LEASE : 90;
 
-// the stand-in job: records its own start, runs 20 s, then records a good finish (as Scheduler::run's shutdown would)
+// the stand-in job: records its own start, runs 120 s (longer than LEASE: the ADR manager's condition on #2626), then records a good finish (as Scheduler::run's shutdown would)
 $jobFile = dirname($app) . '/job.txt';
 file_put_contents($app . '/scripts/zz_live.php', '<?php require ' . var_export($app . '/lib/Database.php', true) . '; $pdo = Database::connection(); $job = trim(file_get_contents(' . var_export($jobFile, true) . '));'
-    . ' $pdo->prepare("INSERT INTO job_runs (job, started_at) VALUES (?, NOW())")->execute([$job]); $id = (int) $pdo->lastInsertId(); sleep(20);'
+    . ' $pdo->prepare("INSERT INTO job_runs (job, started_at) VALUES (?, NOW())")->execute([$job]); $id = (int) $pdo->lastInsertId(); sleep(120);'
     . ' $pdo->prepare("UPDATE job_runs SET finished_at = NOW(), ok = 1, note = \'fine\' WHERE id = ?")->execute([$id]);');
 // the call: a Routine run whose first job is the stand-in (the rest end at once), as the one scheduler call runs it
 file_put_contents(dirname($app) . '/call.php', '<?php require ' . var_export($app . '/lib/Database.php', true) . '; require ' . var_export($app . '/lib/Dispatcher.php', true) . ';'
@@ -39,12 +39,14 @@ $p = proc_open([PHP_BINARY, dirname($app) . '/call.php'], [0 => ['file', '/dev/n
 $pid = (int) proc_get_status($p)['pid'];
 sleep(2); $a = $lock(); $job = trim((string) @file_get_contents($jobFile));
 $t('a live run holds Routine as a lease, not its 900 s life', $a && (int) $a['expires_at'] - time() <= $lease + 1, [$a, time()]);
-sleep(16); $b = $lock();
-$t('… renewed while its job runs (every BEAT seconds)', $a && $b && (int) $b['expires_at'] > (int) $a['expires_at'] + 10 && $b['holder'] === $a['holder'], [$a, $b]);
+sleep(98); $b = $lock();   // 100 s in: past the first lease, the 120 s child still running
+$t('… renewed while its 120 s job runs: still held past the first lease', $a && $b && (int) $b['expires_at'] > time() && (int) $b['expires_at'] > (int) $a['expires_at'] + 10 && $b['holder'] === $a['holder'], [$a, $b, time()]);
+$t('… and a second run during the renewed lease is refused', $b && !Dispatcher::lock($pdo, 'routine', 'second.1', $lease) && ($lock()['holder'] ?? '') === $b['holder']);
+$t('… never renewed past the class\'s longest hold (budget + kill + 60)', $b && (int) $b['expires_at'] <= (int) $b['taken_at'] + 55 + 300 + 60, $b);
 posix_kill($pid, 9); proc_close($p);   // the call killed mid-job, as on 2026-12-26 at 16:01 UTC: no shutdown, no unlock
 $c = $lock(); $st = $pdo->prepare('SELECT running_by FROM dispatch_state WHERE job = ?'); $st->execute([$job]);
 $t('killed mid-job: its lock and its job\'s running mark stay behind', $c !== null && $job !== '' && (string) $st->fetchColumn() === (string) $c['holder'], [$c, $job]);
-sleep(5);   // the job itself lives on and finishes well (guide_live_tick's run 139132 finished at 09:03:10 AZ)
+sleep(24);   // the job itself lives on and finishes well (guide_live_tick's run 139132 finished at 09:03:10 AZ)
 $r = $pdo->prepare('SELECT ok FROM job_runs WHERE job = ? ORDER BY id DESC LIMIT 1'); $r->execute([$job]);
 $t('… and its job finished well after the call died', (string) $r->fetchColumn() === '1');
 
