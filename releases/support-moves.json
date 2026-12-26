@@ -6023,6 +6023,22 @@
    "run": "51964847320",
    "evidence": "Actions run 51964847320 started (call st-1091-261226150005)",
    "session": "st-1091-261226150005"
+  },
+  {
+   "n": 452,
+   "task": 1091,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Nothing new is asked: task #874 (the one-line fix to line 12 of tools/release-gate-tests/test_markdelivery_migration.php) is blocked by machinery ticket TRV-20261226-00017 (build job returned no release), not by a question. Line 12 on main still lacks the DocsRepo.php entry, so the earlier rulings (#936, #997, #1029, #1057) are unchanged and not yet applied.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rulings of #936, #997, #1029 and #1057 stand, Tier IV, decided here, not sent to Jason. Add require_once __DIR__ . \"/DocsRepo.php\"; as a third entry in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php; ReleaseWatch.php stays unchanged. Task #874 waits on machinery ticket TRV-20261226-00017, not on a question: the Project Manager re-sends it when that is fixed, and does not re-escalate. Nothing to escalate.",
+     "cite": "decisions/0184 s2; R20; thread tasks #936, #997, #1029, #1057"
+    }
+   ],
+   "session": "st-1091-261226150005"
   }
  ]
 }
