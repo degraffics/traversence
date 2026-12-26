@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2527,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2981 support-one-line-2527.zip (sha256 e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2): support-one-line-2527.zip is in main (5026f9456, PR #2981), run https://github.com/degraffics/traversence/actions/runs/51887318779.",
-    "role": "release-send"
-   },
-   "n": 22928,
-   "at": "2026-12-26T03:08:12Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4807,7 +4796,21 @@
    },
    "n": 23327,
    "at": "2026-12-26T15:59:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2624,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA independent review of tooling PR #3019, head 33d4a42ddbafb2b73f6a7f6cbfc5b23b628cb7c4 (one map-path rule): Go. map_check.map_path_ok() and MAP_RULE are now the one rule: handoffs/<ticket>-map.json or handoffs/<ticket>-<part>-map.json. send.py's map_problems (and with it preflight and release-send's door) and release_send.overlay_tests both read it, so a map that preflight passes is one release-send lays over (the R3a-2a map/no-file, 23306). Checked directly: 2372-map.json and 2372-r3a2a-map.json pass, and '#2372' as the ticket passes too. 23720-map.json, another ticket's map, a path with '..', '.bak', upper case and an empty ticket are refused. overlay_tests still lays over only data under handoffs/, with that ticket's number, so no code is laid over main's tools. Tests on the head, all exit 0: map-path-parity-test (new), test_gate_tooling, release_send_test, preflight-parity-test, release-send-refusal-test, gates_test, add-only-2622-test. The session manager merges it under R19.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "33d4a42ddbafb2b73f6a7f6cbfc5b23b628cb7c4"
+   },
+   "n": 23328,
+   "at": "2026-12-26T15:59:52Z"
   }
  ],
- "last_n": 23327
+ "last_n": 23328
 }
