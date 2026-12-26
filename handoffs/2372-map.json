@@ -1,0 +1,117 @@
+{
+ "ticket": 2372,
+ "release": "cart-lines-r3a1-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 2cd8699",
+ "path": [
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartLines.php:lines"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartPlans.php:groups"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QrIssue.php:cart"
+  },
+  {
+   "kind": "table",
+   "name": "cart_plans",
+   "migration": "app/migrations/2027-03-01_video_cart_trial.sql"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_plans",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-01_video_cart_trial.sql"
+  },
+  {
+   "kind": "table",
+   "name": "domain_cart",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-10_account_domains_wallet.sql"
+  },
+  {
+   "kind": "table",
+   "name": "wallet_cards",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-10_account_domains_wallet.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartPlans.php:groups",
+  "app/lib/QrIssue.php:withPromo",
+  "app/lib/Wallet.php:cards",
+  "app/lib/Wallet.php:shape",
+  "app/lib/Billing.php:canManage",
+  "app/lib/CartHold.php:locked",
+  "app/lib/QrIssue.php:owner"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/CartLines.php:lines",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "save for later",
+     "saved for later",
+     "saved_at",
+     "unit_cents",
+     "stillFree",
+     "CartLines"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0101-client-orders-and-catalog.md:189 (order_lines.unit_cents: another table)",
+     "app/lib/CartMove.php:230 (R1 calls CartLines::reprice, agreed)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/AccountDomains.php:stillFree",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "checkAvailability",
+     "stillFree"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AccountDomains.php:132 (search(): asks for every ending, too heavy for a cart read)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "the cart's lines (status.lines)",
+   "expected": "tools/cart-tests/test_cart_lines.php passes: one list and total, saved for later, quantity, remove with Undo, price at add, the domain re-check, the wallet",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_lines.php"
+  }
+ ],
+ "note": "qr_issued (GO Codes) is also read and written: it is in live's database (QrIssue::ready reads it on every GO Codes call), but its CREATE predates the delivery log, so no delivered migration can be named for it; this release adds its two columns in 2027-04-01_cart_lines.sql."
+}
