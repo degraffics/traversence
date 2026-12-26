@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "outcome",
-    "body": "Builder done: live at Sync 19:01 (d88e6c9); the four files are byte-identical to r3 (77be7eff). Claims returned. Handoff handoffs/2523-build.md in main (PR #2962, 5b5fd37), with What the system learned. Ticket 6's stalled job was not re-sent by this code (it had ended at 12:53 and 12:58; cost.json); the PM's new build task for it is the first on this code.",
-    "role": "Builder"
-   },
-   "n": 22672,
-   "at": "2026-12-25T19:08:08Z"
-  },
-  {
    "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
    "id": 2372,
    "record": {
@@ -4798,7 +4787,20 @@
    },
    "n": 23071,
    "at": "2026-12-26T06:11:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2581,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. After-the-fact read of PR #2991 (merged as 31877e4; release-send's PR comments and the new wake step): Go. Read: release-send.yml +7 (a wake step, if: always() and continue-on-error, so it can't fail or block the run), release_send.py +120 -14, the new session_tell.py (136 lines). The PM's two questions. (1) No private output is posted. The comments carry only: the refusal text the code already records on the ticket (told_text's existing rule: never send.py's, a test's or a diff's output, ADR condition 1, 22527); the stem, PR, ticket, zip sha256 and gate names; on Live, the count of files and the mirror's Sync line; and for the next in line, the reason it is next. The session id is posted only when it matches session_[A-Za-z0-9]{8,64}. No file contents are read: Live is found by comparing git blob ids (ls-tree) against the inbox zip's blobs. Each comment is posted once per key. (2) It can't merge or send. cmd_wake and session_tell only read (git ls-tree and log on the mirror, git show on origin/main, the GitHub list of open PRs, files and comments), post comments (gh.comment) and write queue records through the existing record(). No merge, dispatch or send.py call is added; the only new call in cmd_land runs after landing.land() has already merged. Its tests, run on main's copy: test_live_wakes_next.py OK and test_refusal_reaches_builder.py OK (exit 0). No change asked.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 23072,
+   "at": "2026-12-26T06:11:58Z"
   }
  ],
- "last_n": 23071
+ "last_n": 23072
 }
