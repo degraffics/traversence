@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T09:01:21.974Z",
+ "at": "2026-12-26T09:16:56.411Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -16003,7 +16003,7 @@
    "item": "Alarm: stage:preflight keeps flapping",
    "what": "Alarm: stage:preflight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6503. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "why": "It stays down: open since Dec 26, 09:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 0 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6537. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
    "source": "The system: an alarm (ops:pf:stopped)",
    "owner": "system · Project Manager",
    "release": "",
@@ -20392,7 +20392,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -20404,6 +20404,45 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2602,
+   "at_utc": "2026-12-26T09:15:39Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2581: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the s",
+   "what": "Split from task #2581: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the s",
+   "was": "task",
+   "why": "Trimmed from task #2581 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the T; \"I'm on the Traversence team. When does a release count",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2581)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2602 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Waiting on approval",
    "late": false
   }
  ],
@@ -20842,8 +20881,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 89,
+   "count": 91,
    "last_day": [
+    {
+     "record": 44710,
+     "ticket": 2467,
+     "kind": "incident",
+     "words": "0182: ticket #2467 · task #2467 · 2026-12-26 09:05 UTC · No activity for 24.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 44708,
+     "ticket": 2266,
+     "kind": "incident",
+     "words": "0182: ticket #2266 · task #2266 · 2026-12-26 09:05 UTC · A fetched batch answer (Dec 26, 03:17 UTC) not applied: no fil…"
+    },
+    {
+     "record": 44707,
+     "ticket": 2266,
+     "kind": "incident",
+     "words": "0182: ticket #2266 · task #2266 · 2026-12-26 09:05 UTC · No activity for 4 hours at Planning (Priority 2: its stall tim…"
+    },
     {
      "record": 44696,
      "ticket": 2463,
@@ -20945,24 +21002,6 @@
      "ticket": 2537,
      "kind": "incident",
      "words": "0182: ticket #2537 · task #2537 · 2026-12-26 06:08 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 44550,
-     "ticket": 2438,
-     "kind": "incident",
-     "words": "0182: ticket #2438 · task #2438 · 2026-12-26 06:05 UTC · No activity for 16.7 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 44522,
-     "ticket": 2464,
-     "kind": "incident",
-     "words": "R6: PM task call (2464-261225092921) · task #2464 · 2026-12-26 05:30 UTC · claim held with no sign of work since Dec 25…"
-    },
-    {
-     "record": 44520,
-     "ticket": 2525,
-     "kind": "incident",
-     "words": "0182: ticket #2525 · task #2525 · 2026-12-26 05:20 UTC · No activity for 5.3 hours at Confirmation (Priority 2: its sta…"
     }
    ]
   },
@@ -20995,7 +21034,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13944,
+   "agent": 13949,
    "escalation": 133,
    "substitution": 1828,
    "person": 4145,
@@ -21109,7 +21148,7 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 184,
+    "agent": 189,
     "escalation": 0,
     "substitution": 156,
     "person": 43,
@@ -21119,7 +21158,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 318,
+    "agent": 319,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21143,7 +21182,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 37,
+    "agent": 38,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21151,7 +21190,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 35,
+    "agent": 36,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21215,7 +21254,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9407,
+    "agent": 9409,
     "escalation": 116,
     "substitution": 1092,
     "person": 1450,
@@ -22456,7 +22495,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 64,
+    "agent": 65,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22465,7 +22504,7 @@
    {
     "day": "2026-12-26",
     "role": "Chief Information Officer",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22474,7 +22513,7 @@
    {
     "day": "2026-12-26",
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22510,7 +22549,7 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 92,
+    "agent": 94,
     "escalation": 0,
     "substitution": 41,
     "person": 8,
@@ -22715,7 +22754,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 375,
+  "planning": 376,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
