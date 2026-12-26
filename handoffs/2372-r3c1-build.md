@@ -44,7 +44,10 @@ first; then cart-page.php is re-patched from the live copy (`patch_cart_page.py`
 6. **The storage line's words** come from R2's adapter note, not the drawing's fixed text.
 7. **The serif "Checkout" heading** (round 33) had been lost on the live page: the shell's h1 rule beat R3a-2b's styles. R3c-1 adds
    `.tvc .cohd h1` with the site's heading font, scoped to the cart (PM, 2026-12-26).
-8. **map_check:** qr_issued's CREATE predates the delivery log (no delivered migration to name); CartCheckout (R3b-1) passes once live.
+8. **map_check:** one No-go, and it stays as it is: qr_issued. Its CREATE predates the delivery log, so live code, the zip and the delivered
+   migrations have none (the only CREATE in git is a test fixture). Release & QA (2026-12-26): keep the row; no fake CREATE or migration name.
+   It waits on the map rule ticketed at move 23389 (a table in live's app/lib/staging-tables.php, line 83, counts as 'live-db'). The handover's
+   release.json carries the same evidence, and the PM orders the map rule or this release first. CartCheckout (R3b-1) passes once live.
 
 ## What the system learned
 - The site's bootstrap treats a "HeadlessChrome" user agent without a cookie as a machine (no session), so a render harness signs in under
