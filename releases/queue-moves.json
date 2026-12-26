@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2527,
-   "stage": "confirmation",
-   "note": "3b live: Release #874 (04:42 UTC), byte-checked; PR #2988. Gates: Release & QA 23013, CTO on 273cc14b. 3c (title pencil, 22937) follows.",
-   "n": 23016,
-   "at": "2026-12-26T04:50:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2534,
    "record": {
     "kind": "result",
@@ -4759,7 +4751,21 @@
    },
    "n": 23415,
    "at": "2026-12-26T18:32:14Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3b-3 (b), the tax-press limit (PR #3029 at 3a867a43, zip 8ade184c\u2026, base live 778876a). I confirmed the sha and diffed CartCheckout.php against 778876a. php -l is clean. The count isn't a counter: it's derived from cart_holds rows for this holder (holder_type AND holder_id) that were voided for 'The tax changed since you looked' in the last 600 s. So it is per holder and can never cross holders, and it needs no state of its own to drift or reset. The clock and format match CartHold's own ($now ?? time(), date('Y-m-d H:i:s')). It applies only when the quote is taxed, and the refusal is checked before any invoice is made (nothing held or charged). Under concurrent presses it is a soft limit: two presses at the same moment can both read 4 and both go on, so the overshoot is bounded by the number of simultaneous presses on one cart. Each extra press only makes and voids one QuickBooks invoice and moves no money, so that's acceptable as built. A row lock (SELECT \u2026 FOR UPDATE on the holder) would make it exact if the CFO wants it. Re-run here on 778876a + zip: test_cart_checkout 58/0, test_cart_hold 92/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "8ade184cd2ce722397aa9272a3154676bb107410dd875e2af703279981956850"
+   },
+   "n": 23416,
+   "at": "2026-12-26T18:32:45Z"
   }
  ],
- "last_n": 23415
+ "last_n": 23416
 }
