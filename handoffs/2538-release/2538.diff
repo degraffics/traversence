@@ -1,0 +1,175 @@
+--- a/app/admin/support-console.php
++++ b/app/admin/support-console.php
+@@ -42,7 +42,7 @@
+  * The top row is the queue's statuses with their counts; All open is grouped by status, the first 5 of each with See all; each section folds, kept
+  * for this login on this device (status names only, 22414); priority, then tier, then due inside a status; every sort and filter works inside it.
+  */
+-function tv_support_status_row(array $t, string $base, ?PDO $pdo = null, string $viewer = ''): string
++function tv_support_status_row(array $t, string $base, ?PDO $pdo = null, string $viewer = '', ?array $share = null): string   // #2538: $share, this row's SiteShare::forTickets counts (null: none drawn)
+ {
+     $one = $pdo !== null ? SupportQueue::standing($pdo, $t, $viewer) : null;   // #2536: #2527's line, wheel and Late by on each row (masked for a private row: the wheel only)
+     $e = 'tv_w_e'; $id = (int) $t['id']; $no = (string) $t['ticket_no']; $url = $base . '/' . $id; $st = (string) $t['status'];
+@@ -71,7 +71,7 @@
+     $due = $date((string) $t['due_at'], 'Due by the end of this day, UTC');
+     return '<tr class="sq-row" data-sq="' . $id . '" data-st="' . $e($st) . '"><td class="c-bm">' . $badge . '</td>'
+         . '<td class="c-n">' . $tg . '<a href="' . $e($url) . '">' . $noH . '</a></td>'
+-        . '<td class="c-s"><a class="sq-ti" href="' . $e($url) . '" title="' . $e((string) $t['subject']) . '">' . $e($title) . '</a>' . ($one ? tv_support_line($one, $id) : '') . '</td><td class="c-c">' . $e((string) $t['category']) . '</td><td class="c-a">' . $e($who) . '</td><td class="c-st">' . $e($stat) . ($one ? tv_support_wheel($one, $id) : '') . '</td>'
++        . '<td class="c-s"><a class="sq-ti" href="' . $e($url) . '" title="' . $e((string) $t['subject']) . '">' . $e($title) . '</a>' . ($one ? tv_support_line($one, $id) : '') . tv_support_site_share($share) . '</td><td class="c-c">' . $e((string) $t['category']) . '</td><td class="c-a">' . $e($who) . '</td><td class="c-st">' . $e($stat) . ($one ? tv_support_wheel($one, $id) : '') . '</td>'
+         . '<td class="c-d">' . $date((string) $t['at']) . ($actW !== '' ? '<span class="sq-sub">' . $e($actW) . '</span>' : '') . '</td><td class="c-du">' . $due . ($one ? tv_support_late($one, $id) : '') . '</td><td class="c-bd">' . $badge . ' <span class="sq-pw">' . $e($b['priority']) . '</span></td>'
+         . '<td class="c-m">' . $e($b['priority']) . ' · by ' . $due . ' · ' . $e($stat) . ' · ' . $e(substr($no, -10)) . ($one && (string) $one['late'] !== '' ? ' · ' . tv_support_late($one, $id) : '') . '</td><td class="c-tg">' . $tg . '</td></tr>'
+         . '<tr class="sq-det" id="sq-d' . $id . '" data-st="' . $e($st) . '" hidden><td colspan="9"><p class="sq-rq">' . nl2br($e($req)) . '</p>'
+@@ -135,7 +135,9 @@
+         . '.sq-t tr.sq-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.55rem;align-items:start;background:var(--sq-card);border:1px solid var(--sq-edge);border-radius:.5rem;padding:.5rem .6rem;margin-bottom:3px}.sq-t td{border:0;padding:0}'
+         . '.sq-t td.c-bm{display:block;grid-column:1;grid-row:1 / 3}.sq-t td.c-s{grid-column:2;grid-row:1;width:auto}.sq-t td.c-tg{display:block;grid-column:3;grid-row:1 / 3}.sq-t td.c-tg .sq-tg{margin:0;width:44px;height:44px}.sq-t td.c-n,.sq-t td.c-c,.sq-t td.c-a,.sq-t td.c-st,.sq-t td.c-d,.sq-t td.c-du,.sq-t td.c-bd{display:none}'
+         . '.sq-t td.c-m{display:block;grid-column:2;grid-row:2;font-size:.78rem;color:var(--sq-meta)}.sq-t tr.sq-row.open{border-radius:.5rem .5rem 0 0;margin-bottom:0}.sq-t tr.sq-det{display:block;background:var(--sq-card);border:1px solid var(--sq-edge);border-top:0;border-radius:0 0 .5rem .5rem;margin-bottom:3px}.sq-t tr.sq-det td{display:block;padding:.2rem .7rem .7rem}'
+-        . '.sq-cnt{padding:0 .5rem}}*[hidden]{display:none!important}'
++        . '.sq-cnt{padding:0 .5rem}.sq .sq-share{margin:0 .4rem .5rem}}*[hidden]{display:none!important}'
++        . '.sq-ss{display:inline-block;margin-top:.2rem;padding:0 .45rem;border:1px solid var(--sq-edge);border-radius:99px;font-size:.72rem;font-weight:600;line-height:1.35;color:var(--sq-meta);white-space:nowrap}.sq-ss.ses{border-color:var(--sq-copper);color:var(--sq-brown)}.sq-ss.all{border-color:#3F6B3A;color:#3F6B3A}'
++        . '.sq-share{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .5rem;font-size:.85rem;color:var(--sq-meta)}.sq-share svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--sq-brown);stroke-width:1.8;stroke-linecap:round}.sq-share b{font-weight:600;color:var(--sq-ink)}'
+         . '.sq-ask,.sq-stop{display:flex;gap:.5rem;align-items:flex-start;margin:0 0 .6rem;font-size:.95rem;color:var(--sq-ink)}.sq-ask svg,.sq-stop svg,.sq-turn svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:var(--sq-brown);stroke-width:1.8;stroke-linecap:round}.sq-ask.ok svg{stroke:#3F6B3A}.sq-ask a,.sq-stop a,.sq-turn a{color:var(--sq-brown);font-weight:600;display:inline-block;padding:4px 0}'
+         . '.sq-stop{background:var(--sq-card);border-left:4px solid #B7791F;border-radius:.5rem;padding:.6rem .9rem}.sq-turn{margin-right:auto;font-size:.88rem;color:var(--sq-meta)}.sq-turn summary{list-style:none;display:inline-flex;gap:.4rem;align-items:center;min-height:34px;cursor:pointer}.sq-turn summary::-webkit-details-marker{display:none}.sq-turn p{margin:0 0 .2rem}.sq-turn .po{display:none!important}.sq-rst{color:var(--sq-red);font-weight:600}.sq-stop a{display:inline;padding:0}.sq-turn .ch{width:14px;height:14px;margin:0;transition:transform 150ms ease-out}.sq-turn[open] .ch{transform:rotate(180deg)}'
+         . '@media (min-width:768px){.sq-turn{display:flex;gap:.4rem;align-items:center}.sq-turn summary{pointer-events:none;min-height:0}.sq-turn p{margin:0}}@media (max-width:767px){.sq-turn{width:100%}.sq-turn .po{display:inline!important}.sq-turn .do{display:none}.sq-ask,.sq-stop{margin:0 .4rem .6rem}}</style>';
+@@ -197,6 +199,20 @@
+         return '<th' . ($k === 'badge' ? ' class="c-b"' : '') . ' aria-sort="' . ($explicit && $f['sort'] === $k ? ($f['dir'] === 'asc' ? 'ascending' : 'descending') : 'none') . '"><span class="sq-hd"><a href="' . $href . '"' . ($k === 'badge' && !$explicit ? ' title="Inside each status: Critical first, then the highest tier, then the due date"' : '') . '>' . $e($sorts[$k]) . $arrow($k) . '</a>'
+             . $colF($k, $sorts[$k]) . '<a class="sq-so" href="' . $href . '" title="Sort by ' . $e(strtolower($sorts[$k])) . ' inside each status" aria-label="Sort by ' . $e(strtolower($sorts[$k])) . '">' . $icoS . '</a></span></th>';
+     };
++    // #2538: the site's share of the moves (SiteShare, #2534): one read for the page's rows a reader sees in full (a private row is masked by listByStatus: no
++    // counts, failing closed), and the queue's last 24 hours on its own line above the sections. A failed read draws nothing rather than a wrong count.
++    $shares = []; $shareLine = '';
++    if (is_file(__DIR__ . '/../lib/SiteShare.php')) {
++        try {
++            require_once __DIR__ . '/../lib/SiteShare.php';
++            $sids = []; foreach ($r['sections'] as $s) foreach ($s['rows'] as $t) if (empty($t['private'])) $sids[] = (int) $t['id'];
++            if ($sids) $shares = SiteShare::forTickets($pdo, $sids);
++            $sum = SiteShare::summary($pdo, 24);
++            if ((int) $sum['all'] > 0) $shareLine = '<p class="sq-share" data-sq-share="' . (int) ($sum['pct'] ?? -1) . '" title="Moves made by the site\'s own code and agents, against moves made by sessions, on every ticket">'
++                . '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><span><b>Last 24 hours:</b> ' . $e(SiteShare::words($sum)) . '</span></p>';
++        } catch (Throwable $x) { $shares = []; $shareLine = ''; if (class_exists('SiteShare')) SiteShare::ticketEvent($pdo, 'support list', $x); else error_log('site share (support list): ' . $x->getMessage()); }
++    }
++    $h .= $shareLine;
+     $chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+     $h .= '<table class="sq-t"><thead><tr>' . $th('ticket') . $th('subject') . $th('category') . $th('assigned') . $th('status') . $th('date') . $th('due') . $th('badge') . '</tr></thead>';
+     foreach ($r['sections'] as $s) {
+@@ -207,7 +223,7 @@
+         $h .= '<tbody class="sq-grp" data-st="' . $e($st) . '" data-n="' . (int) $s['total'] . '" data-rows="' . count($s['rows']) . '"><tr class="sq-sec"><th colspan="9"><span class="hd">'
+             . ($one ? '<span class="sq-fold">' . $head . '</span>' : '<button class="sq-fold" type="button" aria-expanded="true" title="Fold ' . $e($st) . '" data-sq-fold="' . $e($st) . '">' . $chev . '<span>' . $head . '</span></button>')
+             . $see . '</span></th></tr>';
+-        foreach ($s['rows'] as $t) $h .= tv_support_status_row($t, $base, $pdo, $viewer);
++        foreach ($s['rows'] as $t) $h .= tv_support_status_row($t, $base, $pdo, $viewer, empty($t['private']) ? ($shares[(int) $t['id']] ?? null) : null);
+         $h .= '</tbody>';
+     }
+     $h .= '</table>';
+@@ -295,6 +311,17 @@
+ /** '' when the count isn't the reader's to see (a masked ticket: tasks null), never a false "No tasks yet". */
+ function tv_support_count_words(?array $c): string { if ($c === null) return ''; [$n, $d] = $c; return $n < 1 ? 'No tasks yet' : $d . ' of ' . $n . ' task' . ($n === 1 ? '' : 's') . ' done'; }
+ 
++/**
++ * #2538 (site share, part 2; #2534's SiteShare): a row's chip, "Site 85%", its full words ("Site 12 of 14 moves (85%) · 2 by sessions") on its title and
++ * for a screen reader. Copper while a session made a move, green at 100%. Nothing for a row with no moves yet, nor without counts (a private row: null).
++ */
++function tv_support_site_share(?array $s): string
++{
++    if ($s === null || (int) ($s['all'] ?? 0) < 1 || !class_exists('SiteShare')) return '';
++    $w = SiteShare::words($s); $ses = (int) ($s['session'] ?? 0); $pct = (int) ($s['pct'] ?? 0);
++    return ' <span class="sq-ss ' . ($ses > 0 ? 'ses' : 'all') . '" data-site-share="' . $pct . '" title="' . tv_w_e($w) . '" role="img" aria-label="' . tv_w_e($w) . '">Site ' . $pct . '%</span>';
++}
++
+ function tv_support_line_css(): string
+ {
+     return '<style>.sq-ln{display:block;font-size:.8rem;font-weight:400;color:var(--tv-meta,#5E4F3C);white-space:normal}.sq-ov{font-size:.8rem;color:#a62b2b}.sq-late{display:block;font-size:.75rem;color:var(--tv-meta,#5E4F3C)}.sq-late.on{color:#a62b2b;font-weight:600}.c-m .sq-late{display:inline}'
+--- a/app/admin/support-ticket-console.php
++++ b/app/admin/support-ticket-console.php
+@@ -459,7 +459,15 @@
+     $since = (string) $s['since'] !== '' && in_array((string) $s['kind'], ['running', 'stopped', 'waiting', 'late_step', 'new', 'queued'], true)
+         ? '<span class="sq-since">' . ((string) $s['kind'] === 'late_step' ? 'Its time ran out ' : 'Since ') . '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime((string) $s['since'] . ' UTC'))) . '" data-tv-time data-tv-short>'
+             . $e(gmdate('n/j/y g:i A', (int) strtotime((string) $s['since'] . ' UTC'))) . '</time></span>' : '';
+-    $facts = array_filter([$since, (string) $s['late'] !== '' ? tv_support_late($s, $id) : '', tv_support_count($s, $id)]);
++    // #2538: the site's share of this ticket's moves (SiteShare, #2534), for a reader who sees the ticket in full only (fails closed: no access(), no count)
++    $share = '';
++    if (is_file(__DIR__ . '/../lib/SiteShare.php')) {
++        try {
++            require_once __DIR__ . '/../lib/SiteShare.php';
++            if (method_exists('SupportQueue', 'access') && SupportQueue::access($pdo, $t) === 'full') { $c = SiteShare::forTickets($pdo, [$id])[$id] ?? null; if ($c !== null) $share = SiteShare::html($c); }
++        } catch (Throwable $x) { $share = ''; if (class_exists('SiteShare')) SiteShare::ticketEvent($pdo, 'ticket page', $x); else error_log('site share (ticket page): ' . $x->getMessage()); }
++    }
++    $facts = array_filter([$since, (string) $s['late'] !== '' ? tv_support_late($s, $id) : '', tv_support_count($s, $id), $share]);
+     return tv_support_line_css() . '<style>.st-one{margin:.5rem 0;padding:.7rem .9rem;border:1px solid var(--tv-line,#DBD2BA);border-left:4px solid #C85A17;border-radius:.5rem;background:var(--st-card,#F6F1E4)}.st-one .sq-ln{display:inline;font-size:1.1rem;font-weight:600;line-height:1.3;color:inherit}.st-one .sq-ov{font-weight:600;color:#92400E}'
+         . '.st-one .sq-f{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.2rem;font-size:.8rem;color:var(--tv-meta,#5E4F3C)}.st-one .sq-late{display:inline}.st-one .sq-nx{margin:.2rem 0 0;font-size:.82rem}</style>'
+         . '<div class="st-one"' . ($box === '' && in_array((string) $s['kind'], ['waiting', 'late_step'], true) ? ' id="st-wait"' : ' id="st-one"') . ' data-sq-id="' . $id . '"><p style="margin:0">' . tv_support_line($s, $id) . tv_support_wheel($s, $id) . '</p>'
+--- a/app/lib/SiteShare.php
++++ b/app/lib/SiteShare.php
+@@ -94,16 +94,14 @@
+         $ids = array_values(array_unique(array_filter(array_map('intval', $ids), fn ($i) => $i > 0)));
+         $out = []; foreach ($ids as $i) $out[$i] = ['site' => 0, 'session' => 0];
+         if (!$ids) return [];
+-        $in = implode(',', $ids);
+-        try {
+-            foreach ($pdo->query("SELECT ticket_id, agent AS who, COUNT(*) c FROM support_thread WHERE ticket_id IN ($in) GROUP BY ticket_id, agent")->fetchAll(PDO::FETCH_ASSOC) as $r)
+-                $out[(int) $r['ticket_id']][self::isSession((string) $r['who']) ? 'session' : 'site'] += (int) $r['c'];
+-        } catch (Throwable $x) { self::ticketEvent($pdo, 'thread count', $x); }
++        $in = implode(',', $ids);   // #2538 (move 23052): a failed read throws, never a partial count; the caller draws nothing and tickets it (ticketEvent)
++        foreach ($pdo->query("SELECT ticket_id, agent AS who, COUNT(*) c FROM support_thread WHERE ticket_id IN ($in) GROUP BY ticket_id, agent")->fetchAll(PDO::FETCH_ASSOC) as $r)
++            $out[(int) $r['ticket_id']][self::isSession((string) $r['who']) ? 'session' : 'site'] += (int) $r['c'];
+         try {
+             foreach ($pdo->query("SELECT t.id, g.session AS who, COUNT(*) c FROM support_tickets t JOIN control_gauge_task_git g ON g.task_id = t.legacy_task_id
+                                   WHERE t.id IN ($in) AND t.legacy_task_id IS NOT NULL GROUP BY t.id, g.session")->fetchAll(PDO::FETCH_ASSOC) as $r)
+                 $out[(int) $r['id']][self::isSession((string) $r['who']) ? 'session' : 'site'] += (int) $r['c'];
+-        } catch (Throwable $x) { if (self::hasGit($pdo)) self::ticketEvent($pdo, 'queue move count', $x); }
++        } catch (Throwable $x) { if (self::hasGit($pdo)) throw $x; }   // #2538: a fault is the caller's to ticket, never a count without the queue moves
+         foreach ($out as $i => $s) $out[$i] = self::shape($s['site'], $s['session']);
+         return $out;
+     }
+@@ -148,7 +146,7 @@
+         try {
+             $q = $pdo->prepare("SELECT t.id, g.session AS who, COUNT(*) c FROM control_gauge_task_git g JOIN support_tickets t ON t.legacy_task_id = g.task_id WHERE g.at >= ? GROUP BY t.id, g.session"); $q->execute([$since]);
+             foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) { $k = self::isSession((string) $r['who']) ? 'session' : 'site'; $by[(int) $r['id']][$k] = ($by[(int) $r['id']][$k] ?? 0) + (int) $r['c']; }
+-        } catch (Throwable $x) { if (self::hasGit($pdo)) self::ticketEvent($pdo, 'queue move summary', $x); }
++        } catch (Throwable $x) { if (self::hasGit($pdo)) throw $x; }   // #2538 (move 23052): never a share without the queue moves; the caller tickets it
+         $list = [];
+         $ids = array_keys(array_filter($by, fn ($b) => (int) ($b['session'] ?? 0) > 0));
+         $rows = [];
+--- a/website/api/site-share.php
++++ b/website/api/site-share.php
+@@ -2,6 +2,8 @@
+ // /api/site-share.php — #2534: how much of the work the site does (decisions/0184 §8's note, move 22459; app/lib/SiteShare.php).
+ //   GET ?hours=24   → the queue's share over the window: {hours, since_utc, site, session, all, pct, words, tickets: [{id, ticket_no, status, machinery, site, session, all, pct}]}
+ //   GET ?ids=1,2,3  → per ticket: {tickets: {id: {site, session, all, pct, words}}}
++// #2538 (move 23051): a restricted ticket's counts follow SupportQueue::access(): only a login that reads it in full gets them (?ids= leaves it out;
++// ?hours= lists it by its number and status alone, and says how many it held back). The queue's totals stay whole: they name no ticket. Fails closed.
+ // Read-only. Staff with Back-Office (Access::canOpen('backoffice')), the same audience as the support queue's page and /api/support.php.
+ // The session manager's check-in reads ?hours=1 through live-read.yml as the test Executive.
+ declare(strict_types=1);
+@@ -22,10 +24,17 @@
+     if ($ids !== '') {
+         $list = array_slice(array_filter(array_map('intval', explode(',', $ids)), fn ($i) => $i > 0), 0, 200);
+         $out = [];
++        $full = $list ? array_flip(array_map('intval', $pdo->query('SELECT id FROM support_tickets WHERE id IN (' . implode(',', $list) . ') AND NOT ' . SupportQueue::hiddenSql($pdo))->fetchAll(PDO::FETCH_COLUMN))) : [];
++        $list = array_values(array_filter($list, fn ($i) => isset($full[$i])));   // #2538: only the tickets this login reads in full
+         foreach (SiteShare::forTickets($pdo, $list) as $id => $s) $out[$id] = $s + ['words' => SiteShare::words($s)];
+         Response::json(['ok' => true, 'tickets' => $out]);
+     }
+-    Response::json(['ok' => true] + SiteShare::summary($pdo, (int) ($_GET['hours'] ?? 24)));
++    $sum = SiteShare::summary($pdo, (int) ($_GET['hours'] ?? 24)); $held = 0;
++    if ($sum['tickets']) {
++        $full = array_flip(array_map('intval', $pdo->query('SELECT id FROM support_tickets WHERE id IN (' . implode(',', array_map(fn ($t) => (int) $t['id'], $sum['tickets'])) . ') AND NOT ' . SupportQueue::hiddenSql($pdo))->fetchAll(PDO::FETCH_COLUMN)));
++        foreach ($sum['tickets'] as &$t) if (!isset($full[(int) $t['id']])) { $t = ['id' => (int) $t['id'], 'ticket_no' => $t['ticket_no'], 'status' => $t['status'], 'private' => 1]; $held++; } unset($t);   // #2538: its number and status, as the list shows it
++    }
++    Response::json(['ok' => true, 'private_held' => $held] + $sum);
+ } catch (Throwable $x) {
+     SiteShare::ticketEvent($pdo, 'the endpoint', $x);
+     Response::error('The share couldn\'t be read just now: try again in a minute, or ask the Project Manager on the support queue.', 500, 'unavailable');
+--- a/app/ui/faq/180-work-queue/0140-support-ticket-site-share.md
++++ b/app/ui/faq/180-work-queue/0140-support-ticket-site-share.md
+@@ -1,6 +1,10 @@
+ ### What will "Site 12 of 14 moves" mean on a support ticket?
+-Coming: the words aren't on the support queue's list or the ticket page yet. The count already runs. It will show how much of a ticket's work the site did itself. Every move on a ticket counts: each line on its thread and each change to its Work ticket. A move by the site's own code or agents counts for the site. That includes the system, task runs, Verify by code, release jobs, Project Manager task calls and staff using the page. A move that a Claude Code session made by hand counts for sessions. "Site 12 of 14 moves (85%) · 2 by sessions" means 12 of the ticket's 14 moves were the site's. The aim is no session moves at all, which reads as "Site 14 of 14 moves". A ticket with nothing on it yet says "No moves yet".
++It shows how much of a ticket's work the site did itself. Every move on a ticket counts: each line on its thread and each change to its Work ticket. A move by the site's own code or agents counts for the site. That includes the system, task runs, Verify by code, release jobs, Project Manager task calls and staff using the page. A move that a Claude Code session made by hand counts for sessions.
++
++On the support queue's list, each ticket has a small chip under its line, such as "Site 85%". Hold the pointer on it to read the counts. The chip is green at 100%, when no session made a move, and copper when a session did. A ticket with no moves yet has no chip. At the top of a ticket, its counts are written out beside the task count: "Site 12 of 14 moves (85%) · 2 by sessions" means 12 of the ticket's 14 moves were the site's. The aim is no session moves at all, which reads as "Site 14 of 14 moves". Above the list, one line gives the whole queue's share for the last 24 hours.
++
++A private ticket's counts show only to someone who can read that ticket in full. Everyone else sees its number and status, as before. The 24-hour line counts every ticket's moves but names none. If the count can't be read, no chip or line is shown rather than a wrong one, and the site opens a ticket about it.
+ 
+ Sessions are only meant to step in to fix the site's own machinery. When a session makes a move on a ticket that isn't machinery work, the site opens a ticket about itself. That ticket names the step the site should have taken. A ticket counts as machinery work if the site opened it about itself, or if the site or the Project Manager gave it one of the areas that the site's own alerts go to. An area a session chose, including when it opened the ticket, doesn't count.
+ 
+-The list will show the queue's share for the last 24 hours. Staff only: this is the team's page (Dashboard & Pulse, Support queue).
++Staff only: this is the team's page (Dashboard & Pulse, Support queue).
