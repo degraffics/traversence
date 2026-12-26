@@ -1,6 +1,6 @@
 # #2569: the CEO's ask line, in its tasks' packets (not a page viewer)
 
-**Handed over** as `releases/handover/support-ceo-ask-line-2569.zip` (sha256 a30a65786853b9780add167be8855cb69ccf538129a7b8a45f85b92aa9b4addf), built on the live mirror 832a2f7 (Sync 2026-12-26 10:52 UTC, holding #2563). Code in `2569-release/zip/` (with `release.json`), the diff in `2569-release/release.diff`. Map `2569-map.json` (map_check Go).
+**Live** as Release #881 (the PM, 12:51 UTC; the ticket at confirmation). Claims returned. Handed over on PR #3000 (merged by release-send) as `releases/handover/support-ceo-ask-line-2569.zip` (sha256 a30a65786853b9780add167be8855cb69ccf538129a7b8a45f85b92aa9b4addf), built on the live mirror 832a2f7 (Sync 2026-12-26 10:52 UTC, holding #2563). Code in `2569-release/zip/` (with `release.json`), the diff in `2569-release/release.diff`. Map `2569-map.json` (map_check Go).
 Claims: `SupportQueue.php::waitingLines`, `SupportRun.php::packet` (change); FAQ `0155-support-list-waiting-lines.md` (change).
 Zip check clean (one warning: #2563's claim on `SupportRun::applyActions`. #2563 is already in 832a2f7, which this was built on, and no function is shared).
 
