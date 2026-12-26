@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "3a rebased on live a3fcafc after #2525 went live: one_line.php 100/0, one_line.mjs 11/0, visibility, ticket and founder tests pass. Release record handoffs/2527-release/release.json; commit c46a896c2. Release & QA re-review and the CTO's Tier 4 asked early, as the PM ordered (2a, then 7, then 3a). Handover after release 7 is live: rebase, preflight, re-gate on the new sha.",
-    "role": "builder"
-   },
-   "n": 22818,
-   "at": "2026-12-25T22:55:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
    "id": 2543,
    "design": {
@@ -4795,7 +4784,18 @@
    },
    "n": 23217,
    "at": "2026-12-26T13:24:00Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: release.json's ticket isn't open.\nNext, the Project Manager: reopen the ticket, or say on it which open ticket this release belongs to.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\nIf it was reopened: the builder merges main into PR #2968's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another ticket was named: the builder puts it in release.json and in \"ticket\" in releases/handover/cart-lines-r3a1-2372.json, and pushes the new zip to PR #2968. That ticket needs its own start, Planning, design and Build records, and a Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the Project Manager's ticket record: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nRelease: cart-lines-r3a1-2372.zip, PR #2968\nReason code: ticket (exit 1)\nrelease-send 85f3054cfd33 29d272d75b",
+    "role": "release-send"
+   },
+   "n": 23218,
+   "at": "2026-12-26T13:24:46Z"
   }
  ],
- "last_n": 23217
+ "last_n": 23218
 }
