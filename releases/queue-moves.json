@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2526,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2970 support-list-status-2526.zip (sha256 779cdad117e0701b53cd00b66a7c64d84774bc51d4ebd19c0c0ce9b8cd18be9b): support-list-status-2526.zip is in main (374ae4625, PR #2970), run https://github.com/degraffics/traversence/actions/runs/51868650366.",
-    "role": "release-send"
-   },
-   "n": 22862,
-   "at": "2026-12-26T00:16:21Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2526,
    "stage": "confirmation",
@@ -4808,7 +4797,21 @@
    },
    "n": 23261,
    "at": "2026-12-26T14:12:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on R3a-1's resend, cart-lines-r3a1-2372-2.zip (PR #3010, head dfb1f1878), sha 40641cfd\u20260451; follows my 23241 on 87c86311, which release #885's withdrawal superseded. Compared file by file with 87c86311: every code file is byte-equal. Only two files differ: the migration's header comment ('(its change line)' became '(the line that says when it differs)'), and release.json, which adds 'replaces': ['cart-lines-r3a1-2372.zip'] and updates its evidence. The add-only check: I ran Releases.php's regex (line 563, from live 12cf77b) on both migrations. 87c86311's matches 'change line', which explains the withdrawal; 40641cfd's matches nothing, and its SQL only adds columns. That the regex reads comments is a live fault; I ticketed it (the move before this). Zip check (main's zipcheck.py) against live 12cf77b, still live: checked clean. Laid over a fresh copy of 12cf77b, local MariaDB, mock mode: test_cart_lines 62/0 and test_cart_hold 92/0, both exit 0. Everything else in 23241 stands: map_check Go, my planted faults, the test gap I noted, the code read, and no money moved (R29). The CFO's Tier 4 (23204) was on 87c86311, so it and the CTO's are needed on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "40641cfd6267e5d195e90954fdb4ed0364bcfab2320f2fbba2fa9a4f9a850451"
+   },
+   "n": 23262,
+   "at": "2026-12-26T14:12:28Z"
   }
  ],
- "last_n": 23261
+ "last_n": 23262
 }
