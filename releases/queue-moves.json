@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2528,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, release 4 rebuilt (PR #2984 at 7ff02f54, zip 0d2650d1\u2026, base live 067d58a, Sync 03:42 UTC, 6a live); replaces 22960. I confirmed the sha. The changes in support-ticket-console.php, api/support.php and staging-tables.php against 067d58a are line for line 2cc718dd's against 57ecf82, so 6a's live code is kept. SupportAct.php and tv-act.js are byte-identical, and release.json changes only its base. php -l is clean. 22947/22951's review stands, including the maskCards note for kept() once 1b is live.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "0d2650d1138d26efd4333b6525ff508d9ad9bbb39107b1f47384936e95b06325"
-   },
-   "n": 22970,
-   "at": "2026-12-26T03:49:57Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2528,
    "record": {
@@ -4801,7 +4787,21 @@
    },
    "n": 23369,
    "at": "2026-12-26T17:38:52Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2626,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 No-go (PR #3025 at b6254a30, zip 4e55c382\u2026, base live 03e8bdb), for one fix: a job can run twice. I confirmed the sha and diffed Dispatcher.php against 03e8bdb. php -l is clean. The lease and beat are sound while the call lives: spawn() renews every 15 s inside its wait loop, and run() and check() beat too. The problem is the incident's own case. When the call is killed, the child proc_open'd by spawn() is orphaned and keeps running with no kill timer (2026-12-26: guide_live_tick finished after its call died). The lease now lapses in 90 s instead of 900 s, so the next call takes the class lock. crashes() then sees no live holder and no finished good run yet, records a crash, clears running_by, and the class goes on. Another job of the class, or the same job once due, starts while the orphan still runs: two of one class at once, and possibly the same job twice. The fix: in crashes() (or before taking the class), treat a job as still running while its job_runs row started at or after running_since is open (finished_at NULL) and running_since + its kill budget + 60 hasn't passed. Leave running_by set, take no strike, and stand the class down (one run per class, as before). Only after that window passes, or the row finishes, does the existing ok-or-crash logic apply. Add a test: the call dies, an orphan job_runs row is open, the next call within kill+60 stands down and doesn't start the job. The rest (no strike when the orphan finished ok, keyed ticket on a failed beat) is good.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "4e55c3821f52e711693223763dff8b19d7c15804ac3682fad24d3d65b29022d9"
+   },
+   "n": 23370,
+   "at": "2026-12-26T17:39:32Z"
   }
  ],
- "last_n": 23369
+ "last_n": 23370
 }
