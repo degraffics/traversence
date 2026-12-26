@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "design": {
-    "kind": "approve",
-    "note": "PM approves the 1b mockup (1280 and 390, bc5fbd62) with conditions: 1) checkboxes and radios in the site's brand style with a gap before each label (they touch at both widths); 2) in B, each greyed checkbox carries its reason (title), as All staff does; 3) the evidence box wraps rather than clipping at 390 (item 2's text is cut off)."
-   },
-   "n": 22822,
-   "at": "2026-12-25T22:56:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4796,7 +4786,20 @@
    },
    "n": 23221,
    "at": "2026-12-26T13:26:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2539,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent read of PR #2961 at head 8047fa2 (the zip check compares in-flight claims by function): Go. Read: zipcheck.py +75 (touched, claim_clash, zip_touched; others_pending gains mirror), release_send.py +16 -6 (holders and resolved pass the mirror, and #2564's order_over is kept in holders after the merge), refusal_reasons.py +4 (an optional 'Part' line). It stays safe because it only narrows claims, never delivery records: a release already sent still holds the whole file. With the mirror, a claim holds a file only where claim_clash finds a shared function. A claim on no function (the whole file), a change outside any function (TOP, including class constants and a file new to the mirror) and any non-PHP or JS file all still clash. Without the mirror the old whole-file rule stands. The zip that goes second is then held by the existing stale-copy check, which I saw work today when release-send refused #2587's f6d4cb90 as stale-base after #2570 went live. A real zip checked against live 525758d: #2587's 9a1f9153 reads SupportQueue.php {standingFull} and support-ticket-console.php {tv_support_top_line, tv_support_ticket_page}, matching my diff read at 23196 and 23219, and the FAQ files read as (top). claim_clash(['listOrder','listPage'], {'standingFull'}) gives [], so #2570's claim wouldn't have held it. Tests on the branch, all exit 0: zipcheck-function-claims-test, release_send_test, gates_test, test_order_over_claims, claims-return-on-live-test, test_tier4_roles_required, test_live_wakes_next, test_refusal_reaches_builder, release-send-refusal-test, preflight-parity-test. refusal_reasons_test fails only test_every_refusal_in_send_py_has_a_code (2 != 1), the same as on main (the ticket from move 23110), so it isn't this PR's. The PM may merge on Jason's authorization.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 23222,
+   "at": "2026-12-26T13:28:53Z"
   }
  ],
- "last_n": 23221
+ "last_n": 23222
 }
