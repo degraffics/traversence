@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2541,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go on r2. Tier 4 (CTO, separate session) re-recorded on PR #2965 at head 2df54b2417a878b8a7295f4b0809e50795384329 (diff from 4ef8e138, my Go 22722/22723). live-read-site-share.mjs names the endpoint path inside readSiteShare, so the page can evaluate the function from its source alone (Release & QA's 22726), still a GET of /api/site-share.php, with the hours checked as before. release_send's check reads stdout and stderr together, so a warning on one never hides a refusal (22725). A new test evaluates the function's source on its own. Ran at this head: live-read-site-share-test OK, preflight-parity-test OK. Everything else stands.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 22733,
-   "at": "2026-12-25T20:07:31Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2372,
    "record": {
@@ -4786,7 +4773,21 @@
    },
    "n": 23132,
    "at": "2026-12-26T08:51:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2583,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2583 (PR #2997, zip c8e658a6 on 6867c56). Go. Already set:\n- Who may withdraw or ask again a question to Jason: the CEO, the PM and Jason (5a, mayWithdrawBrief; ADR 22483; 0184's #2445 note item 3).\n- Matched by role only, never by title, and an empty carrier fails closed: the CTO's 22786 notes, made a condition of 5b's Tier 4 (23044), my 5b condition (a) (23045) and the PM's 23049. 1b's readsShown is the same reading (22831).\n- An agent's withdrawal is known by its task's role through applyResult's carrier, never a typed name: 5a's lesson ('a role check on an agent's result reads the task row'; handoffs/2529-build.md).\n- The FAQ: R16 (0130, one sentence).\nNo new setting, no data change. The two test fixtures now carry the task's role as applyResult does; that's a test change, not a behaviour change.\nSuggest, not a condition: the role names are a fixed list in code (CEO, Chief Executive Officer, Project Manager). The CTO's 22826 offered 'role (or an Access permission)'. A later 'support.ask_founder' permission in Access::can() would put it in the one place permissions live (22279's rule). The CTO's call, at Tier 4.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "c8e658a6f6bd686c7d3441e1c20d1c81dbd15ceae5fb046bdc2c049d3d4459bd"
+   },
+   "n": 23133,
+   "at": "2026-12-26T08:52:15Z"
   }
  ],
- "last_n": 23132
+ "last_n": 23133
 }
