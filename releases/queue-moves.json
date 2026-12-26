@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "Hand-off updated on PR #2988 (handoffs/2527-build-3b.md): handed over, waits on build and tier4 on sha 18772d4c\u2026; the rules_check gap is move 23002.",
-    "role": "builder"
-   },
-   "n": 23004,
-   "at": "2026-12-26T04:18:55Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2527,
    "record": {
@@ -4762,7 +4751,21 @@
    },
    "n": 23403,
    "at": "2026-12-26T18:02:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2633,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA independent review of tooling PR #3028, head 917c9683e939a81ed52f6fc74311fa592b66abea (map_check +29 -5; map-register-test): Go. registered() reads only live's own app/lib/staging-tables.php (_live_text, the mirror's copy) and its five class lists (RECORDS, MONEY, FOLLOWS, OWN, NEVER), comments stripped; FOLLOWS_LIKE patterns name no table. Checked against live 03e8bdb with a zip whose own register adds a table: qr_issued, orders, support_action_keys and auth_throttle are registered (500 names read); 'zz_only_in_zip', added only in the zip's copy, is not; 'not_a_table' is not. The rules: a path table passes when created in code, by a delivered migration, or classed in live's register, and still fails when none of those holds. A data table needs where 'live-db' to pass on the register; it is refused when it is registered but says another where, or says 'live-db' but isn't registered. Tests on the head, all exit 0: map-register-test (new), map-path-parity-test, release_send_test, preflight-parity-test. This unblocks R3c-1's qr_issued row (move 23389). The session manager merges it under R19.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "917c9683e939a81ed52f6fc74311fa592b66abea"
+   },
+   "n": 23404,
+   "at": "2026-12-26T18:04:09Z"
   }
  ],
- "last_n": 23403
+ "last_n": 23404
 }
