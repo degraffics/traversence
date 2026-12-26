@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T04:09:38.194Z",
+ "at": "2026-12-26T04:11:43.752Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10177,7 +10177,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -12510,7 +12510,7 @@
    "build_brief": "",
    "done_when": "tools/support-step5-tests/session_door.php and tools/support-step5-tests/test_support_move_session.py pass on staging; on live a support_move.py new move opens a support ticket whose thread shows the session's records, and a new Work ticket opens its support ticket",
    "session": "",
-   "returned": "Returned to the queue Dec 25, 04:10 UTC: PM task call (2374-261224160929) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -19301,6 +19301,156 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2569,
+   "at_utc": "2026-12-26T04:09:43Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "The support queue list's ask line for the CEO: a 'ceo' viewer",
+   "what": "The support queue list's ask line for the CEO: a 'ceo' viewer",
+   "was": "task",
+   "why": "Approved design (#2487, moves 22388, 22415: list-escalated-ceo) shows the CEO 'N tickets wait for your answer'. tv_support_viewer() returns only founder and pm, so #2536 (2b) draws the ask line for Jason and the PM only. Add 'ceo' to tv_support_viewer and SupportQueue::waitingLines' me (the ADR manager's condition (b), move 22985).",
+   "source": "Session (session_01CXLi5jwr6bS69HXyKpQJfg), in Create new ticket, 2026-12-26 04:09 UTC · Create new ticket, draft #122",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "list_waiting.php: as the CEO, a ticket waiting for the CEO shows in '1 ticket waits for your answer'",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2570,
+   "at_utc": "2026-12-26T04:09:54Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Merge SupportQueue::listByStatus's order with listPage's into one",
+   "what": "Merge SupportQueue::listByStatus's order with listPage's into one",
+   "was": "task",
+   "why": "#2526's ADR condition 5: the list by status and listPage each carry their own ORDER BY (SORTS' badge), and #2536 added the private-row ticket-number order to listByStatus only. Two orders can drift. Merge once no release holds listPage (the ADR manager's condition (c), move 22985).",
+   "source": "Session (session_01CXLi5jwr6bS69HXyKpQJfg), in Create new ticket, 2026-12-26 04:09 UTC · Create new ticket, draft #123",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "one order function used by listByStatus, listPage and nextInOrder; list_status.php and page.php pass",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2570 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2571,
+   "at_utc": "2026-12-26T04:10:30Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Put the 'Restart it' action on the list's Escalated row (tv_support_status_row), now that release 2 owns the row. The PM only, per 0184 §2's #2487 note.",
+   "what": "Put the 'Restart it' action on the list's Escalated row (tv_support_status_row), now that release 2 owns the row. The PM only, per 0184 §2's #2487 note.",
+   "was": "task",
+   "why": "Support list: Restart on the Escalated row",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 04:10 UTC · Create new ticket, draft #124",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "support_list_restart-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2571 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2572,
+   "at_utc": "2026-12-26T04:10:52Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Run maskCards on SupportAct::kept()'s messages before they're stored or shown, once #2543 1b (maskStored, made_subject) is live.",
+   "what": "Run maskCards on SupportAct::kept()'s messages before they're stored or shown, once #2543 1b (maskStored, made_subject) is live.",
+   "was": "task",
+   "why": "Mask card numbers in SupportAct::kept() messages",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 04:10 UTC · Create new ticket, draft #125",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "support_act_kept_masked-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2572 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -19735,7 +19885,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 85,
+   "count": 84,
    "last_day": [
     {
      "record": 44412,
@@ -19888,9 +20038,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13845,
+   "agent": 13850,
    "escalation": 133,
-   "substitution": 1757,
+   "substitution": 1762,
    "person": 4125,
    "governance": 102
   },
@@ -20002,9 +20152,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 85,
+    "agent": 90,
     "escalation": 0,
-    "substitution": 85,
+    "substitution": 90,
     "person": 23,
     "governance": 0
    }
@@ -20012,7 +20162,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 277,
+    "agent": 282,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20078,7 +20228,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 431,
+    "substitution": 435,
     "person": 1508,
     "governance": 22
    },
@@ -20110,7 +20260,7 @@
     "role": "Project Manager",
     "agent": 9363,
     "escalation": 116,
-    "substitution": 1058,
+    "substitution": 1059,
     "person": 1442,
     "governance": 34
    },
@@ -21349,7 +21499,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 23,
+    "agent": 28,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21369,7 +21519,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 78,
+    "substitution": 82,
     "person": 23,
     "governance": 0
    },
@@ -21387,7 +21537,7 @@
     "role": "Project Manager",
     "agent": 48,
     "escalation": 0,
-    "substitution": 7,
+    "substitution": 8,
     "person": 0,
     "governance": 0
    },
@@ -21402,6 +21552,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T04:10:27Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2536,
+    "at_utc": "2026-12-26T04:10:13Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2536,
+    "at_utc": "2026-12-26T04:10:11Z",
+    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2536,
+    "at_utc": "2026-12-26T04:10:09Z",
+    "who": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2536,
+    "at_utc": "2026-12-26T04:10:05Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2536,
     "at_utc": "2026-12-26T04:08:21Z",
@@ -21541,47 +21726,12 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2528,
-    "at_utc": "2026-12-26T03:32:53Z",
-    "who": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T03:32:14Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "move:building",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T03:32:14Z",
-    "who": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2528,
-    "at_utc": "2026-12-26T03:29:27Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2528,
-    "at_utc": "2026-12-26T03:28:24Z",
-    "who": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 350,
+  "planning": 354,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
