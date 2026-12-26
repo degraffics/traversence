@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "All gates are Go on sha 6a58cf04\u2026: the CTO's Tier 4 (22898) and Release & QA's build gate (22900, which also confirms tv_support_private_page is byte-identical to live). zipcheck is clean on main's fixed parser (PR #2980). PR #2981 is updated with main and waits for release-send to send and merge it by code.",
-    "role": "builder"
-   },
-   "n": 22905,
-   "at": "2026-12-26T01:24:05Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2527,
    "record": {
@@ -4794,7 +4783,18 @@
    },
    "n": 23304,
    "at": "2026-12-26T15:11:51Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: the integration map isn't in the repo.\nNext, the builder: add it to PR #3014's branch as handoffs/2372-map.json.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nMap: handoffs/2372-r3a2a-map.json\n\nThen the builder pushes to PR #3014. The zip is unchanged, so its Build and Tier 4 records still count.\nIf release.json names another path: the builder corrects \"map\" there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: cart-page-r3a2a-2372.zip, PR #3014\nReason code: map/no-file (exit 1)\nrelease-send 52bcf3644fe3 682cbb2c6e",
+    "role": "release-send"
+   },
+   "n": 23305,
+   "at": "2026-12-26T15:13:49Z"
   }
  ],
- "last_n": 23304
+ "last_n": 23305
 }
