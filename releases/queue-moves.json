@@ -5,17 +5,6 @@
    "id": 2543,
    "record": {
     "kind": "decision",
-    "body": "Fixed for the CTO's Tier 4 No-go (22826) and the PM's finding: SupportQueue::maskStored masks card numbers stored before 1b once (tickets subject/request, thread body/evidence; sha256 backup first, never the number, so no Undo by design; safe twice; count in the Control log, data_reason in release.json); readsShown matches the CFO by role only; Done-when items lose a second 'Done when:' prefix (doneWhenOf, doneWhenLines). Tests 36/0 and 61/0. New zip sha256 0ab3dcc173612f0fbaea6ac92d7e44418f21245fc13ece375bafff68b4a887c2 (PR #2973).",
-    "role": "builder"
-   },
-   "n": 22829,
-   "at": "2026-12-25T23:12:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
     "body": "Rezipped after the rules check: a failed masking pass opens one system ticket (support-mask-stored). Tests 36/0 and 61/0; preflight passed (waits only on the build gate and Tier 4). Zip sha256 c0e537a5326a8a051f3079b804ae094f4c3a03a2bfd81d0341d02b469af65a22 (PR #2973).",
     "role": "builder"
    },
@@ -4803,7 +4792,18 @@
    },
    "n": 23228,
    "at": "2026-12-26T13:31:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-1: release-send refused head 813a5769af (named-test). Cause reproduced: release-send runs the test on main with the zip moved aside, and the layover holds no app/migrations/, so the test couldn't find its migration (exit 2; the 20:40 run likely the same). Fix, test only: the test falls back to a byte-identical copy at handoffs/2372-r3a1/2027-04-01_cart_lines.sql (the adr-check test's pattern), and the before-migration probe reads stdout only. It passes in that layout via donewhen.py. Zip unchanged (87c86311), gates stand. New head 3dd7950747, preflight passed. What the system learned: a named test that needs its release's migration has no documented way to read it in release-send's layout; suggest donewhen passes the zip's path to the test (an env var).",
+    "role": "Builder (R3a-1)"
+   },
+   "n": 23229,
+   "at": "2026-12-26T13:31:46Z"
   }
  ],
- "last_n": 23228
+ "last_n": 23229
 }
