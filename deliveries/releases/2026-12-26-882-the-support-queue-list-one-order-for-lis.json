@@ -1,0 +1,39 @@
+{
+    "id": 882,
+    "title": "The support queue list: one order for listByStatus, listPage and nextInOrder",
+    "why": "#2526's ADR condition 5 and the ADR manager's condition (c) on #2536 (move 22985): listByStatus and listPage each carried their own ORDER BY, and #2536 added the private-row ticket-number order (the CTO's note in handoffs/2526-build.md) to listByStatus only, so the two had drifted. The ticket's Done-when (move 22990): one order function used by listByStatus, listPage and nextInOrder; list_status.php and page.php pass.",
+    "proposals": "",
+    "zip": "support-list-order-2570.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0145-support-list-by-status.md": {
+            "sha": "ca455eea05032418cf3eb27f9b1b931831fb2f2fda9aa11ac321d477743a9fa0",
+            "size": 1864,
+            "live_was": "a4e1072701f10709fdfd584fe784df47ec19dd49bf986287877284f16cc2f132"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "f5b2c7cab0bcaff73e5d520ae197fd80682db8b11e4b6a68c42ad8f9c2edbfe5",
+            "size": 268073,
+            "live_was": "7d36b117ad895efc25e7c8da80a393a7c6c30927fac7eaf9aeba0179257d9296"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-26T13:07:43+00:00",
+            "by": 0,
+            "msg": "Uploaded support-list-order-2570.zip: 2 files."
+        }
+    ]
+}
