@@ -1,0 +1,31 @@
+{
+ "ticket": 2622,
+ "title": "The add-only migration check reads the SQL without its comments",
+ "why": "#2622: Releases' \"Migrations only add\" check matched its pattern over a migration's whole text, comments included, and withdrew release #885 (cart R3a-1) at 13:55 UTC for a header comment saying \"its change line\", though its SQL only added columns (moves 23257, 23258, 23261).",
+ "scope": [
+  "app/lib/Releases.php",
+  "app/ui/faq/030-the-directory-get-local/0330-i-m-on-the-traversence-team-what-happens-to-the-database-whe.md"
+ ],
+ "changes": [
+  {
+   "what": "The add-only rule moves into Releases::addOnlyProblem and reads the SQL as MySQL runs it: comments (--, #, block comments) taken out outside quotes (DbUpdates::statements). Quoted text is kept: the information_schema guard (R34) runs its string through PREPARE, so a CHANGE there is still refused. migrationChecks calls it; its messages are unchanged.",
+   "where": "app/lib/Releases.php: addOnlyProblem (new), migrationChecks"
+  },
+  {
+   "what": "FAQ 0330: the check reads each update as the database runs it; a comment doesn't hold a release back, a real change does; heading and anchor unchanged",
+   "where": "app/ui/faq/030-the-directory-get-local/"
+  }
+ ],
+ "tests": [
+  "tools/release-tests/add-only-2622.php"
+ ],
+ "evidence": "Built on the live mirror main 65cf139 (Sync: 2026-12-26 14:37 UTC), fetched again before zipping, files unchanged. PHP 8.3 (written to 8.0: no readonly, enum or first-class callables): add-only-2622.php 14/14 (#885's header-comment shape, #, block and trailing comments pass; a real CHANGE, CHANGE COLUMN, a CHANGE inside the guard's PREPARE string, MODIFY, an unnamed drop, DELIMITER, '--' without a space and an executable /*! … */ comment's DROP or CHANGE refused; a named recorded leftover's drop passes). The zip check's twin (tools/page-audit/zipcheck.py add_only_problem, send.py) is on its own tooling PR with add-only-2622-test.py on the same cases. Not run: PHP 8.0, the live site.",
+ "done_when": [
+  {
+   "test": "tools/release-tests/add-only-2622.php",
+   "what": "A migration whose only CHANGE is in a comment passes Releases::addOnlyProblem; a real ALTER … CHANGE (also inside the guard's PREPARE string) is refused"
+  }
+ ],
+ "done_when_live": "A release whose migration mentions 'change' only in a comment passes the staging look's 'Migrations only add' (cart R3a-1's resend, #885's shape); a real ALTER … CHANGE is still withdrawn there.",
+ "map": "handoffs/2622-map.json"
+}

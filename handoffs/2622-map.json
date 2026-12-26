@@ -1,0 +1,95 @@
+{
+ "ticket": 2622,
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "Unified technical administration panels covering branding"
+ },
+ "release": "migration-comments-2622",
+ "checked_against": "degraffics/traverse-3way-sync main 65cf139 (Sync: 2026-12-26 14:37 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/releases"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:migrationChecks"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Releases.php:addOnlyProblem"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DbUpdates.php:statements"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SchemaUpkeep.php:drops"
+  }
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/DbUpdates.php:statements",
+  "app/lib/SchemaUpkeep.php:drops",
+  "app/lib/SchemaUpkeep.php:removable"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/Releases.php:addOnlyProblem",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Migrations only add",
+     "NOT_ADD_ONLY",
+     "function statements",
+     "function strip",
+     "addOnly"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Releases.php:563 (the match this replaces, moved in)",
+     "app/lib/DbUpdates.php:187 (statements, reused)",
+     "app/lib/DbCopies.php:24 (strip: private, the same reuse of statements)",
+     "tools/page-audit/send.py:123 (NOT_ADD_ONLY, its twin: tooling PR)",
+     "tools/page-audit/zipcheck.py:61 (_sql_clean, statements' twin: reused by the tooling PR)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/releases",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/release-tests/add-only-2622.php (comments pass, a real CHANGE is refused)",
+   "expected": "14 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/release-tests/add-only-2622.php"
+  },
+  {
+   "page": "/admin/config/releases",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Releases page, read signed in (verify)",
+   "expected": "the Releases page loads; a resent #885 shape passes 'Migrations only add' on staging",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/config/releases",
+   "account": "executive",
+   "width": 390,
+   "element": "the Releases page, read signed in (verify)",
+   "expected": "the Releases page loads, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ]
+}
