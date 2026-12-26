@@ -2,16 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2540,
-   "design": {
-    "kind": "notpage",
-    "note": "No page drawn: docs-repo tooling only."
-   },
-   "n": 22709,
-   "at": "2026-12-25T19:56:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2541,
    "design": {
     "kind": "notpage",
@@ -4783,7 +4773,20 @@
    },
    "n": 23108,
    "at": "2026-12-26T07:02:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2578,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. After-the-fact read of PR #2995 (merged as b59114b; release-send waits for each Tier 4 executive's own Go): Go. Read: release_send.py +120 -14 (tier4_roles, exec_role, named_roles, ticket_roles, tier4_missing; gates() gains roles; candidate, cmd_land and preflight pass them). (1) A builder's own record can't pass it. tier4_missing takes the latest tier4 record per role (exec_role of --role) and refuses a No-go, a record with no session_ or pm-run id, the builder's own session, a different sha, and a session that already gave another required executive's Go. The session is the move's own session field, which queue.py fills; the free-text role alone isn't enough. tier4_roles named in the handover json, release.json or the ticket's moves can only add executives, never remove one, so a builder naming fewer roles weakens nothing. (2) It doesn't block every release. tier4_roles() returns () unless high_risk() is true, so ordinary releases are unchanged: support-console.php alone gives (), as #2590 does. A migration gives ('cto',); a money territory adds the CFO; any other high-risk reason, or no roles found, gives the CTO. exec_role reads 'Release & QA Engineering Lead', 'Project Manager' and 'Coordinator' as no executive, and 'CTO' or 'Chief Technology Officer' as the CTO. Tests on main's copy, all exit 0: test_tier4_roles_required.py OK, release_send_test.py OK, gates_test.py OK. One behaviour change to know: before this, any executive's tier4 Go cleared a high-risk release; now a non-territory high-risk release waits for the CTO's own Go, so an in-flight release with only another executive's Tier 4 will wait (as intended). No change asked.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 23109,
+   "at": "2026-12-26T07:02:41Z"
   }
  ],
- "last_n": 23108
+ "last_n": 23109
 }
