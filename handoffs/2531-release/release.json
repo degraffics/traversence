@@ -1,0 +1,59 @@
+{
+ "ticket": 2531,
+ "title": "Support queue release 7 of 7: replies and drafts",
+ "why": "Design #2487 v5 (move 22429; x-reply*, x-record*, t5-draft); rulings 22268 and 22274 (the stricter draft limits; a held reply is edited, never overridden); Reply and Record are separate actions (P2, audit item 6). ADR manager Go with conditions (move 22482). Also #2549 (the CTO's rulings 22847, 22848): fail closed when access() is missing.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/admin/support-ticket-console.php",
+  "website/api/support.php",
+  "website/js/tv-draft.js",
+  "app/ui/faq/180-work-queue/0135-support-replies-and-drafts.md",
+  "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md"
+ ],
+ "changes": [
+  {
+   "what": "A reply the check holds back is answered as held, with nothing sent or written; the box shows why and keeps Send off until the words change; no flag gets past the check (move 22274)",
+   "where": "SupportQueue::replyHeld; api/support.php reply; tv_support_box_script"
+  },
+  {
+   "what": "Reply and Record what someone said are two actions and two boxes, each opening with who will see it; Record writes one line, sent to nobody, and moves nothing; \"They replied to us\" is kept as its own box, \"They replied another way\" (inbound(), unchanged)",
+   "where": "SupportQueue::note, NOTE_WHERE, replyTo; api/support.php note; tv_support_reply_box, tv_support_record_box; tv_support_ticket_page (the buttons and the boxes in place of r4b's composer, whose script and styles are removed)"
+  },
+  {
+   "what": "Drafts on the device only: one per login, ticket and box; a reply and Record on a member's ticket until the tab closes, else 7 days; gone when sent, thrown away or the ticket closes; never in an address or a log, never a password, secret or payment field (moves 22268, 22274)",
+   "where": "website/js/tv-draft.js (TvDraft, also for #2530's form)"
+  },
+  {
+   "what": "FAQ: how replies, notes and drafts work; 0020's words kept true",
+   "where": "app/ui/faq/180-work-queue/0135, 0020"
+  },
+  {
+   "what": "#2549 (the CTO's ruling 22847): with no access() in SupportQueue, the endpoint refuses every act on a ticket as private (403), failing closed, never open; the ticket page likewise shows only that it is private (live gave a fatal error there, move 22848)",
+   "where": "website/api/support.php (top); app/admin/support-ticket-console.php tv_support_ticket_page"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support-reply-drafts.php",
+  "tools/support-step5-tests/support-reply-drafts.mjs",
+  "tools/support-step5-tests/r4b.php",
+  "tools/support-step5-tests/r4b.mjs"
+ ],
+ "map": "handoffs/2531-map.json",
+ "high_risk": "privacy: what a reply may carry, and drafts of members' words on staff devices (Tier 4, the CTO)",
+ "evidence": "Built on Sync: 2026-12-26 00:18 UTC (71fe201; #2529 r5a and #2526 2a live). support-reply-drafts.php 51/0 on MariaDB, PHP 8.3 (fails on live: no replyHeld, and live's API and page don't fail closed without access()); support-reply-drafts.mjs 90/0 and r4b.mjs 49/0 in Chromium at 1280 and 390 (r4b's composer checks moved to the Reply box; r4b.php reads the page as the Project Manager since #2525). r4b.php 38/1 on both trees (its child connects as root). Earlier, on 2f86cb9, the same pass and fail counts on live and with this release: r4a.php 33/0, page.php 36/0, page.mjs 32/0, reply_step.php 57/0, api.php 50/5. Release & QA's conditions (move 22798, voided as a gate by 22838) are done: focus back to ⋯ at 390, 2.5 s wait after a reply not delivered, never-kept fields tested, FAQ 0135's words. The PM's 22800: keep r4b's bottom sheet at 390. Not run: PHP 8.0, MySQL 5.7, b1_actions (needs root), the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support-reply-drafts.php",
+   "what": "A held reply is never sent or written and goes only once edited; Record is one line, sent to nobody, moving nothing; a login outside a restricted ticket can do neither; with access() missing, every act is refused as private (#2549)"
+  },
+  {
+   "test": "tools/support-step5-tests/support-reply-drafts.mjs",
+   "what": "A held reply is sent only after an edit; a member draft is gone when the tab closes; no words show to another login (after sign-out); drafts go when sent, thrown away, Closed or after 7 days"
+  }
+ ],
+ "done_when_live": "On live, the test Executive's read of a ticket shows Reply and Record what someone said as two buttons (and in ⋯ at 390), and no Respond composer (live-read support).",
+ "scope_tickets": [
+  2531,
+  2549
+ ]
+}
