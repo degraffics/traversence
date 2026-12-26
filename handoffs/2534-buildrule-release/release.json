@@ -1,0 +1,40 @@
+{
+ "ticket": 2534,
+ "title": "Site share: a builder's own build records count apart and are never flagged",
+ "why": "Jason's ruling, 2026-12-26 ~19:05 UTC (decisions/0184 §8's note, PR #3031; moves 23454, 23455, 23457): a builder's own build records no longer count against the site's share. Builds need a session; counting them hid which routine steps the site still leaves to sessions.",
+ "scope": [
+  "app/lib/SiteShare.php",
+  "website/api/site-share.php",
+  "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md"
+ ],
+ "map": "handoffs/2534-buildrule-map.json",
+ "changes": [
+  {
+   "what": "A record whose role starts with 'Builder' (any case) and whose kind is start, result, release or end, on the ticket it is recorded on, is counted apart as 'build': never in site, session, all or pct. Support thread lines by their evidence ({\"record\":kind,\"role\":…}); queue moves by their result ('recorded (kind…)') capped per Work ticket and session by that ticket's Builder records (control_ticket_sessions), so a start recorded as another role still counts as a session move",
+   "where": "SiteShare::isBuild, BUILD_KINDS, buildLineSql, buildMoveSql, buildMoves, forTickets, summary, shape"
+  },
+  {
+   "what": "The flagger never opens a site-share-<source>-<step> System ticket for a builder's build record; every other session move (stages, planning, design, release order, claims, gates, the session manager's moves) is flagged as before",
+   "where": "SiteShare::afterMoves"
+  },
+  {
+   "what": "The words add ' · N build records' when there are any; the endpoint's ?hours= and ?ids= output carry 'build' (live-read's site-share notice lists every number, so it shows with no change there)",
+   "where": "SiteShare::words; website/api/site-share.php (header comment)"
+  },
+  {
+   "what": "FAQ: one paragraph on build records",
+   "where": "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/test_site_share.php"
+ ],
+ "evidence": "Built on the live mirror main aa97620 (Sync 2026-12-26 19:20 UTC; the three files unchanged since 4031d6f). test_site_share.php 40/0 on MariaDB, PHP 8.3, against the real SupportQueue, SupportIntake, SupportRun, GaugeTasks, QueueDispatch and SiteShare; its new section 7: a ticket with only a builder's 8 records (4 support, 4 queue through GaugeTasks::fromGit) plus site moves reads 100%, opens no System ticket, and the summary shows build 8; a builder's decision, a start as Release & QA and a goal move still count and flag. Five earlier checks that used a Builder role for start/result/end to mean a session move now name another role. Planted faults caught: support lines not counted apart (7c, 7e-7g, 7i), the flagger's skip removed (7d, 7h), the role cap removed (7g, 7i). Neighbours: site_share_display 33/0, test_support_visibility 61/0, live-read-site-share-test OK. Not run: PHP 8.0, MySQL 5.7, the live site. No migration, no write path added.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/test_site_share.php",
+   "what": "A builder's start, result, release and end records on the ticket count apart as 'build' (forTickets, summary, endpoint), never as session moves and never flagged; every other session move still counts and flags"
+  }
+ ],
+ "way_back": "Withdraw the release: SiteShare.php, site-share.php and the FAQ entry return to live's copies (aa97620). Nothing is stored by this change, so nothing to undo in data."
+}

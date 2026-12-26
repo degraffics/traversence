@@ -1,0 +1,110 @@
+{
+ "ticket": 2534,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-site-share-build-rule",
+ "checked_against": "degraffics/traverse-3way-sync main aa97620 (Sync 2026-12-26 19:20 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/site-share.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SiteShare.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_task_git",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_ticket_sessions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SiteShare.php:forTickets",
+  "app/lib/SiteShare.php:summary",
+  "app/lib/SiteShare.php:afterMoves",
+  "app/lib/QueueDispatch.php:record",
+  "app/lib/SupportIntake.php:record",
+  "app/lib/Rescues.php:bySession"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SiteShare.php:isBuild",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "isBuild",
+     "build record",
+     "Builder role",
+     "BUILD_KINDS"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:267"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/api/site-share.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/test_site_share.php on MariaDB",
+   "expected": "PASS all 40",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/test_site_share.php"
+  },
+  {
+   "page": "/api/site-share.php?hours=1",
+   "account": "executive",
+   "width": 1280,
+   "element": "the JSON body",
+   "expected": "\"ok\":true with numeric site, session, all and build, and pct a number or null",
+   "stage": "Verify",
+   "tool": "live-read:site-share"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the support queue's list",
+   "expected": "draws as before; a ticket whose only session moves are a builder's build records reads Site 100%",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

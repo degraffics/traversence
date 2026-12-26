@@ -2,137 +2,83 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/Dispatcher.php",
-   "functions": [
-    "crashes",
-    "lock",
-    "spawn",
-    "start",
-    "tick",
-    "unlock"
-   ],
+   "path": "app/lib/legal-seed.php",
+   "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
-   "why": "#2626 \u00b7 #2626: the class lock as a renewed lease, so a killed scheduler call frees Routine in ~90 s, not 15 min",
-   "since": "2026-12-26T17:14:53Z",
-   "expires": "2026-12-26T21:14:53Z",
-   "release": "",
+   "session": "session_01CXLi5i44MZh8GgKMLEH8sR",
+   "why": "#2372 \u00b7 #2372 R3c-2: the Terms of purchase (v2026.2, needs acceptance, published when the cart's hold is switched on) and the business-checkout FAQ",
+   "since": "2026-12-26T17:38:43Z",
+   "expires": "2026-12-26T21:38:43Z",
+   "release": "cart-terms-r3c2-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/LegalTexts.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5i44MZh8GgKMLEH8sR",
+   "why": "#2372 \u00b7 #2372 R3c-2: the Terms of purchase (v2026.2, needs acceptance, published when the cart's hold is switched on) and the business-checkout FAQ",
+   "since": "2026-12-26T17:38:43Z",
+   "expires": "2026-12-26T21:38:43Z",
+   "release": "cart-terms-r3c2-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/080-go-codes-and-short-links/0180-can-i-check-out-as-my-business-instead-of-myself.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5i44MZh8GgKMLEH8sR",
+   "why": "#2372 \u00b7 #2372 R3c-2: the Terms of purchase (v2026.2, needs acceptance, published when the cart's hold is switched on) and the business-checkout FAQ",
+   "since": "2026-12-26T17:38:46Z",
+   "expires": "2026-12-26T21:38:46Z",
+   "release": "cart-terms-r3c2-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SiteShare.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iEh4b1m6f2PM8C2j4",
+   "why": "#2534 \u00b7 #2534 move 23454: builders' build records count apart (new helpers at the top, afterMoves too)",
+   "since": "2026-12-26T19:28:25Z",
+   "expires": "2026-12-26T23:38:36Z",
+   "release": "support-site-share-build-rule-2534.zip",
    "callers": {
-    "tick": [
-     "app/scripts/dispatch_fast.php",
-     "app/scripts/dispatch_heavy.php",
-     "app/scripts/dispatch_routine.php"
+    "forTickets": [
+     "app/admin/support-console.php",
+     "app/admin/support-ticket-console.php",
+     "website/api/site-share.php"
+    ],
+    "summary": [
+     "app/admin/support-console.php",
+     "website/api/site-share.php"
+    ],
+    "words": [
+     "app/admin/support-console.php",
+     "website/api/site-share.php"
     ]
    }
   },
   {
-   "path": "website/api/go-codes.php",
+   "path": "website/api/site-share.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5hmSDwsL9xmyshff7P",
-   "why": "#2372 \u00b7 #2372 R3b-1: member Place order and result states",
-   "since": "2026-12-26T17:25:00Z",
-   "expires": "2026-12-26T21:25:00Z",
-   "release": "cart-placing-r3b1-2372",
+   "session": "session_01CXLi5iEh4b1m6f2PM8C2j4",
+   "why": "#2534 \u00b7 #2534 move 23454: builders' build records count apart",
+   "since": "2026-12-26T19:28:28Z",
+   "expires": "2026-12-26T23:38:36Z",
+   "release": "support-site-share-build-rule-2534.zip",
    "callers": {}
   },
   {
-   "path": "app/ui/cart-page.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hmSDwsL9xmyshff7P",
-   "why": "#2372 \u00b7 #2372 R3b-1: member Place order and result states",
-   "since": "2026-12-26T17:25:00Z",
-   "expires": "2026-12-26T21:25:00Z",
-   "release": "cart-placing-r3b1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartCheckout.php",
+   "path": "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md",
    "functions": [],
    "kind": "add",
-   "session": "session_01CXLi5hmSDwsL9xmyshff7P",
-   "why": "#2372 \u00b7 #2372 R3b-1: member Place order and result states",
-   "since": "2026-12-26T17:25:03Z",
-   "expires": "2026-12-26T21:25:03Z",
-   "release": "cart-placing-r3b1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hmSDwsL9xmyshff7P",
-   "why": "#2372 \u00b7 #2372 R3b-1: member Place order and result states",
-   "since": "2026-12-26T17:25:03Z",
-   "expires": "2026-12-26T21:25:03Z",
-   "release": "cart-placing-r3b1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartHoldEmails.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iYW8oAwavi8AT4P9c",
-   "why": "#2372 \u00b7 #2372 R3b-2: the two order emails (round 33 #emailok #emailnone) on CartHold::$onSettled",
-   "since": "2026-12-26T17:33:42Z",
-   "expires": "2026-12-26T21:33:42Z",
-   "release": "cart-emails-r3b2-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0170-what-emails-will-i-get-after-i-place-an-order-in-the-new-cart.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iYW8oAwavi8AT4P9c",
-   "why": "#2372 \u00b7 #2372 R3b-2: the two order emails (round 33 #emailok #emailnone) on CartHold::$onSettled",
-   "since": "2026-12-26T17:33:42Z",
-   "expires": "2026-12-26T21:33:42Z",
-   "release": "cart-emails-r3b2-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartHold.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iYW8oAwavi8AT4P9c",
-   "why": "#2372 \u00b7 #2372 R3b-2: CartHold loads the emails before a hold settles (settled_told is set once) and the R2 adapters for the sweep",
-   "since": "2026-12-26T17:33:45Z",
-   "expires": "2026-12-26T21:33:45Z",
-   "release": "cart-emails-r3b2-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/140-how-the-site-works/0990-why-would-a-background-job-be-reported-late.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
-   "why": "#2626 \u00b7 #2626: FAQ 0990, a stopped scheduler run holds the others back about 90 s at most",
-   "since": "2026-12-26T17:34:49Z",
-   "expires": "2026-12-26T21:34:49Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "website/api/cart-move.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: the change-of-customer endpoint (accounts, move, undo)",
-   "since": "2026-12-26T17:35:47Z",
-   "expires": "2026-12-26T21:35:47Z",
-   "release": "cart-business-r3c1-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartMove.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: CartMove::move takes an except list (Keep it in my cart)",
-   "since": "2026-12-26T17:35:50Z",
-   "expires": "2026-12-26T21:35:50Z",
-   "release": "cart-business-r3c1-2372",
+   "session": "session_01CXLi5iEh4b1m6f2PM8C2j4",
+   "why": "release support-site-share-build-rule-2534.zip",
+   "since": "2026-12-26T19:38:36Z",
+   "expires": "2026-12-26T23:38:36Z",
+   "release": "support-site-share-build-rule-2534.zip",
    "callers": {}
   }
  ],

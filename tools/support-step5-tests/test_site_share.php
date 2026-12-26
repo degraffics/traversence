@@ -12,7 +12,7 @@ require_once __DIR__ . '/../test-db.php';
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php'; require_once $app . '/lib/SiteShare.php'; require_once $app . '/lib/GaugeTasks.php';
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-foreach (['control_gauge_tasks', 'control_gauge_task_steps', 'control_gauge_task_moves', 'support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied', 'control_log', 'control_alarms', 'control_gauge_task_git', 'site_share_flags'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
+foreach (['control_gauge_tasks', 'control_gauge_task_steps', 'control_gauge_task_moves', 'support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied', 'control_log', 'control_alarms', 'control_gauge_task_git', 'site_share_flags', 'control_ticket_sessions'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
 $pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null; @unlink($pf);
 SupportQueue::reset(); SupportQueue::ensure($pdo); SiteShare::reset();
 SupportRun::$sender = fn (string $ev, array $p): string => '';
@@ -40,7 +40,7 @@ $ok('1c no session moves reads "Site 8 of 8 moves"', SiteShare::words($base) ===
 SupportQueue::line($pdo, $t1, 'action', $B, 'a session record');
 $pdo->exec("INSERT INTO control_gauge_task_git (n, at, task_id, session, result) VALUES (1, UTC_TIMESTAMP(), 501, 'Session (session_01AbCdEfGhIjKlMn)', 'Move 1: stage build'), (2, UTC_TIMESTAMP(), 501, 'release-send (workflow)', 'ok'), (3, UTC_TIMESTAMP(), 999, 'Session (session_01AbCdEfGhIjKlMn)', 'other ticket')");
 $s = $S($t1);
-$ok('1d a session\'s record and its queue move are sessions\'; the workflow\'s queue move is the site\'s; another ticket\'s isn\'t counted', $s === ['site' => 9, 'session' => 2, 'all' => 11, 'pct' => 81], $s);
+$ok('1d a session\'s record and its queue move are sessions\'; the workflow\'s queue move is the site\'s; another ticket\'s isn\'t counted', $s === ['site' => 9, 'session' => 2, 'all' => 11, 'pct' => 81, 'build' => 0], $s);
 $ok('1e words', SiteShare::words($s) === 'Site 9 of 11 moves (81%) · 2 by sessions', SiteShare::words($s));
 $ok('1f no moves', SiteShare::words(['site' => 0, 'session' => 0, 'all' => 0, 'pct' => null]) === 'No moves yet');
 $ok('1g the page\'s span is escaped and carries the percent', strpos(SiteShare::html($s), 'data-site-share="81"') !== false && strpos(SiteShare::html($s), 'Site 9 of 11 moves (81%)') !== false, SiteShare::html($s));
@@ -60,7 +60,7 @@ $move(['event' => 'record', 'ticket' => $t2, 'kind' => 'decision', 'role' => 'Bu
 $f2 = $flags();
 $more = (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $fid AND body LIKE 'Another session move:%'")->fetchColumn();
 $ok('2c the same step on a second ticket: still one machinery ticket, one more line on it', count($f2) === 1 && $more === 1, [count($f2), $more]);
-$move(['event' => 'record', 'ticket' => $t1, 'kind' => 'result', 'role' => 'Builder', 'note' => 'other step', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t1, 'kind' => 'result', 'role' => 'Release & QA', 'note' => 'other step', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $ok('2c2 another kind of step is its own machinery ticket', count($flags()) === 2, count($flags()));
 $ok('2c3 the machinery ticket adds no line to the ticket it counts', $S($t1)['site'] === 9, $S($t1));
 $again = SiteShare::afterMoves($pdo, 'support', [['n' => $m1, 'event' => 'record', 'ticket' => $t1, 'kind' => 'decision', 'session' => 'session_01AbCdEfGhIjKlMn']]);
@@ -72,9 +72,9 @@ $byStep = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_k
 // 3. machinery tickets and the site's own moves open nothing
 $before = count($flags());
 $t3 = $open('dashboard/support');
-$move(['event' => 'record', 'ticket' => $t3, 'kind' => 'start', 'role' => 'Builder', 'note' => 'machinery fix', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t3, 'kind' => 'start', 'role' => 'Release & QA', 'note' => 'machinery fix', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $t3b = $open($plain, 'System');
-$move(['event' => 'record', 'ticket' => $t3b, 'kind' => 'start', 'role' => 'Builder', 'note' => 'machinery fix', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t3b, 'kind' => 'start', 'role' => 'Release & QA', 'note' => 'machinery fix', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $t3c = $open($plain);
 $move(['event' => 'record', 'ticket' => $t3c, 'kind' => 'start', 'role' => 'Verify', 'note' => 'by code', 'evidence' => 'x', 'session' => 'st-98-777777']);
 $ok('3a a machinery area, a System ticket, and a task run\'s move open nothing', count($flags()) === $before, count($flags()) - $before);
@@ -82,11 +82,11 @@ $ok('3a a machinery area, a System ticket, and a task run\'s move open nothing',
 $t3d = $open($plain);
 SupportQueue::line($pdo, $t3d, 'action', $B, 'Area ' . $plain . ' → dashboard/support');
 $pdo->prepare('UPDATE support_tickets SET area = ? WHERE id = ?')->execute(['dashboard/support', $t3d]);
-$move(['event' => 'record', 'ticket' => $t3d, 'kind' => 'start', 'role' => 'Builder', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t3d, 'kind' => 'start', 'role' => 'Release & QA', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $fl = fn (int $id): int => (int) $pdo->query('SELECT COUNT(*) FROM site_share_flags WHERE ticket_id = ' . $id)->fetchColumn();
 $ok('3b an area a session gave itself doesn\'t exempt it', $fl($t3d) === 1, $fl($t3d));
 SupportQueue::line($pdo, $t3d, 'action', 'Project Manager (session_01PmPmPmPmPmPmPm)', 'Area dashboard/support → dashboard/support: a role named in free text');
-$move(['event' => 'record', 'ticket' => $t3d, 'kind' => 'end', 'role' => 'Builder', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t3d, 'kind' => 'end', 'role' => 'Release & QA', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $ok('3c a session naming itself Project Manager doesn\'t exempt it (Tier IV ruling (a), move 22539)', $fl($t3d) === 2, $fl($t3d));
 SupportQueue::line($pdo, $t3d, 'action', 'Project Manager (pm-run 4242)', 'Area dashboard/support → dashboard/support: the Project Manager\'s run');
 $move(['event' => 'record', 'ticket' => $t3d, 'kind' => 'question', 'role' => 'Builder', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
@@ -95,10 +95,10 @@ $t3e = $open($plain);
 SupportQueue::line($pdo, $t3e, 'action', 'Maria Staff', 'Area ' . $plain . ' → dashboard/supportx');
 $pdo->prepare('UPDATE support_tickets SET area = ? WHERE id = ?')->execute(['dashboard/support', $t3e]);
 SupportQueue::line($pdo, $t3e, 'action', $B, 'Area dashboard/supportx → dashboard/support');
-$move(['event' => 'record', 'ticket' => $t3e, 'kind' => 'start', 'role' => 'Builder', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t3e, 'kind' => 'start', 'role' => 'Release & QA', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $t3f = $open('dashboard/support');
 $pdo->prepare('UPDATE support_tickets SET intake_key = ? WHERE id = ?')->execute(['session:k-3f', $t3f]);   // a session opened it, naming that area (the session door)
-$move(['event' => 'record', 'ticket' => $t3f, 'kind' => 'start', 'role' => 'Builder', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$move(['event' => 'record', 'ticket' => $t3f, 'kind' => 'start', 'role' => 'Release & QA', 'note' => 'n', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
 $ok('3c4 a ticket a session opened in a machinery area isn\'t exempt by that area (QA, move 22540)', $fl($t3f) === 1, $fl($t3f));
 $ok('3c3 a longer area starting with the same text is not that area', $fl($t3e) === 1, $fl($t3e));
 $move(['event' => 'record', 'ticket' => $t3c, 'kind' => 'start', 'role' => 'Builder', 'note' => 'x', 'evidence' => '', 'session' => 'session_01AbCdEfGhIjKlMn']);   // refused: no evidence
@@ -135,6 +135,40 @@ $row = array_values(array_filter($sum['tickets'], fn ($r) => $r['id'] === $t3));
 $ok('5b a machinery ticket is marked so in the summary', $row && $row[0]['machinery'] === true, $row);
 $ep = (string) file_get_contents(dirname($app) . '/' . (is_dir(dirname($app) . '/website') ? 'website' : 'sync-storage') . '/api/site-share.php');
 $ok('5c the endpoint is GET, signed-in Back-Office staff only, and read-only', strpos($ep, "Auth::currentUser()") !== false && strpos($ep, "Access::canOpen('backoffice')") !== false && strpos($ep, "requireMethod('GET')") !== false && !preg_match('/\b(INSERT|UPDATE|DELETE)\b|afterMoves/', $ep));
+
+// 7. a builder's own build records (Jason, 2026-12-26 ~19:05 UTC; 0184 §8's note, move 23454): start, result, release and end with a Builder
+// role, on the ticket it builds, count apart as 'build' and are never flagged; every other session move still counts
+$pdo->exec('DROP TABLE site_share_flags'); SiteShare::reset();
+$ok('7a isBuild: a Builder role (any case, any words after) and a build kind only', SiteShare::isBuild('Builder (site share build rule)', 'start') && SiteShare::isBuild('builder', 'end') && SiteShare::isBuild('Builder', 'release') && SiteShare::isBuild('Builder', 'result')
+    && !SiteShare::isBuild('Builder', 'decision') && !SiteShare::isBuild('Release & QA', 'start') && !SiteShare::isBuild('Not a Builder', 'start') && !SiteShare::isBuild('', 'start'));
+$pdo->exec("INSERT INTO control_gauge_tasks (kind, gauge, item, at) VALUES ('fix', 'qa', 'Build rule test ticket', UTC_TIMESTAMP())");
+$w7 = (int) $pdo->lastInsertId();
+$t7 = $open($plain, 'Staff', $w7);
+SupportQueue::line($pdo, $t7, 'action', 'the system', 'a site move');
+SupportQueue::line($pdo, $t7, 'action', 'release-send (workflow)', 'a site move');
+$sysBefore = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_key LIKE 'system:site-share-%'")->fetchColumn();
+$BR = 'Builder (site share build rule)';
+foreach (['start', 'result', 'release', 'end'] as $k) $move(['event' => 'record', 'ticket' => $t7, 'kind' => $k, 'role' => $BR, 'note' => 'build ' . $k, 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+$qn = 9100; $qm = [];
+foreach (['start', 'result', 'release', 'end'] as $k) $qm[] = ['n' => ++$qn, 'id' => $w7, 'record' => ['kind' => $k, 'body' => 'Build ' . $k . ': tests 31/0', 'role' => $BR], 'session' => 'Builder (session_01AbCdEfGhIjKlMn)'];
+$res7 = GaugeTasks::fromGit($pdo, json_encode(['moves' => $qm]));
+$applied = count(array_filter($res7, fn ($l) => strpos($l, 'recorded (') !== false));
+$s7 = $S($t7);
+$sysAfter = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_key LIKE 'system:site-share-%'")->fetchColumn();
+$ok('7b the build records were applied (4 support records, 4 queue records)', $applied === 4 && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $t7 AND agent LIKE 'Builder%'")->fetchColumn() === 4, [$res7]);
+$ok('7c a ticket with only a builder\'s records plus site moves reads 100%, the build records counted apart', $s7['session'] === 0 && $s7['pct'] === 100 && $s7['build'] === 8 && $s7['site'] === 3, $s7);
+$ok('7d they open no System ticket and flag nothing', $sysAfter === $sysBefore && (int) $pdo->query('SELECT COUNT(*) FROM site_share_flags WHERE ticket_id = ' . $t7)->fetchColumn() === 0, [$sysBefore, $sysAfter]);
+$ok('7e the words name the build records', SiteShare::words($s7) === 'Site 3 of 3 moves · 8 build records', SiteShare::words($s7));
+$sum7 = SiteShare::summary($pdo, 24);
+$ok('7f the summary shows the build count, beside the share, and doesn\'t list the ticket', ($sum7['build'] ?? -1) >= 8 && !in_array($t7, array_column($sum7['tickets'], 'id'), true) && $sum7['all'] === $sum7['site'] + $sum7['session'] && strpos($sum7['words'], 'build record') !== false, array_diff_key($sum7, ['tickets' => 1]));
+// everything else still counts: the same session's start recorded as another role, a builder's decision, its stage move
+$move(['event' => 'record', 'ticket' => $t7, 'kind' => 'decision', 'role' => $BR, 'note' => 'a decision', 'evidence' => 'x', 'session' => 'session_01AbCdEfGhIjKlMn']);
+GaugeTasks::fromGit($pdo, json_encode(['moves' => [['n' => ++$qn, 'id' => $w7, 'record' => ['kind' => 'start', 'body' => 'Gate work started', 'role' => 'Release & QA'], 'session' => 'Builder (session_01AbCdEfGhIjKlMn)'],
+    ['n' => ++$qn, 'id' => $w7, 'goal' => 'a goal set by hand', 'session' => 'Builder (session_01AbCdEfGhIjKlMn)']]]));
+$s7b = $S($t7);
+$ok('7g a builder\'s decision, a start as another role and a goal move still count as session moves', $s7b['session'] === 3 && $s7b['build'] === 8 && $s7b['pct'] === 50, $s7b);
+$ok('7h and they are flagged (one each)', (int) $pdo->query('SELECT COUNT(*) FROM site_share_flags WHERE ticket_id = ' . $t7)->fetchColumn() === 3, $pdo->query('SELECT source, n, step FROM site_share_flags WHERE ticket_id = ' . $t7)->fetchAll(PDO::FETCH_ASSOC));
+$ok('7i words with both', SiteShare::words($s7b) === 'Site 3 of 6 moves (50%) · 3 by sessions · 8 build records', SiteShare::words($s7b));
 
 // 6. afterMoves never throws into fromGit: with its table broken, the moves still apply
 $pdo->exec('DROP TABLE site_share_flags'); $pdo->exec('CREATE TABLE site_share_flags (x INT)'); SiteShare::reset();

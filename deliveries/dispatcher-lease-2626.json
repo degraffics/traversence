@@ -1,0 +1,18 @@
+{
+    "zip": "dispatcher-lease-2626.zip",
+    "built_on": "03e8bdb Sync: 2026-12-26 16:26 UTC",
+    "recorded": "2026-12-26 17:56 UTC",
+    "note": "Door-only in release-send.yml (its named tests ran in the send job): #2626 r2: Routine's lock is a renewed 90 s lease, so a killed scheduler call frees the class within 90 s, not 15 minutes. The orphaned job is never started twice inside its kill window (the CTO's No-go, move 23370). The call records how it runs and any caught signal. A job that finished well takes no strike. FAQ 0990 updated. Test tools/dispatch-tests/r2626.php: 21/21 with the zip, 9/21 on live, 14/21 on the first handover; built on Sync: 2026-12-26 16:26 UTC Sent through git (releases/inbox).",
+    "status": "live",
+    "live_in": "Release #891 (byte-checked by the site, sync 62ff803)",
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha256": "2c692e9c63570f4b54ba7d74ade451354ac34b7bd47c1814047ebef0d4cb879d",
+            "live": true
+        },
+        "app/ui/faq/140-how-the-site-works/0990-why-would-a-background-job-be-reported-late.md": {
+            "sha256": "922290da216ae905cea228e75cf3710f33735ca85ade2b7a515845a0a7c17cb7",
+            "live": true
+        }
+    }
+}

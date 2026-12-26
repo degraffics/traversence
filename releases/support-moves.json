@@ -6199,6 +6199,223 @@
    "links": [],
    "evidence": "Cause found (live-read job_runs and dispatch_runs, runs deleted after reading). A real fault, not a one-off. The one scheduler call that started at 09:01 AZ (16:01 UTC; job_runs 139130) was killed while it waited on guide_live_tick, which ran 2 min 8 s and finished OK (139132). The call never reached its shutdown: no finished_at. Routine run 26496 never finished either, so its class lock stayed held for its whole 900 s lifetime (Dispatcher::CLASSES routine). Every call from 16:02 to 16:16 UTC said 'Routine: the last run still holds its lock; this one stood down.' Routine ran again only at 16:17, where Fast recorded the crash against guide_live_tick. daily_report (due at :02 hourly) started at 16:17. ControlAlarms counts it late at last start (15:04) + 60 min + 5 min + 300 s grace = 16:14, so the alarm was raised and then cleared at 16:17. The same thing happened at 06:01 and 07:01 AZ (13:17 and 14:17 UTC starts, crash recorded each time): 3 raises in a day is flapping. Every Routine job loses about 15 minutes each time, not only the daily report. The fix at the cause: the class lock becomes a short lease that the live run renews while it waits (heartbeat), so a killed call frees Routine within about 90 s, not 15 min. A crash on a job whose own run finished OK is recorded as the call's stop, not as the job's failure. The alarm's thresholds are right for an hourly-checked daily job: the delay was real.",
    "ticket": 2626
+  },
+  {
+   "n": 464,
+   "event": "record",
+   "kind": "result",
+   "note": "Handover on PR #3025 (dispatcher-lease-2626, zip sha256 4e55c3821f52e711693223763dff8b19d7c15804ac3682fad24d3d65b29022d9). Now: the Daily report ran on time at 10:04 AZ (17:04 UTC, job_runs 139407), so the alarm cleared by itself after 16:17; the fault returns on the next killed call. Fix: every class's lock is a 90 s lease renewed every 15 s from spawn's wait loop, capped at the class's longest hold (the ADR condition is met). crashes() gives no strike to a job whose own run finished well. FAQ 0990 updated. Tests: r2626.php 14/14 with the zip, 6/14 on live (real processes, SIGKILLed call); r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean. Waiting on the build gate. What the system learned: a lock held for a run's whole life turns one killed process into 15 minutes of lateness for a whole class; locks for live work should be renewed leases. The late alarm's threshold (60 + 5 min + kill timer) is right for an hourly-checked daily job: it caught a real delay. Still open: what kills the one call after about 1-2 min while a child runs (the host's process limits are suspected; a 56-64 s wait survived). That is not fixed here; the lease bounds its harm.",
+   "role": "Builder (#2626)",
+   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3025"
+   ],
+   "evidence": "Handover on PR #3025 (dispatcher-lease-2626, zip sha256 4e55c3821f52e711693223763dff8b19d7c15804ac3682fad24d3d65b29022d9). Now: the Daily report ran on time at 10:04 AZ (17:04 UTC, job_runs 139407), so the alarm cleared by itself after 16:17; the fault returns on the next killed call. Fix: every class's lock is a 90 s lease renewed every 15 s from spawn's wait loop, capped at the class's longest hold (the ADR condition is met). crashes() gives no strike to a job whose own run finished well. FAQ 0990 updated. Tests: r2626.php 14/14 with the zip, 6/14 on live (real processes, SIGKILLed call); r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean. Waiting on the build gate. What the system learned: a lock held for a run's whole life turns one killed process into 15 minutes of lateness for a whole class; locks for live work should be renewed leases. The late alarm's threshold (60 + 5 min + kill timer) is right for an hourly-checked daily job: it caught a real delay. Still open: what kills the one call after about 1-2 min while a child runs (the host's process limits are suspected; a 56-64 s wait survived). That is not fixed here; the lease bounds its harm.",
+   "ticket": 2626
+  },
+  {
+   "n": 465,
+   "event": "record",
+   "kind": "release",
+   "note": "r2 handed over on PR #3025 (head 6bf2c43, zip sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856), for the CTO's No-go (move 23370). (1) A killed call's orphaned child is never started twice. crashes() keeps its job marked running while its own run, started since, is still open within its class's kill timer plus 60 s. tick() never starts a job that is marked running. The rest of the class runs on time, not stood down. Past that window it is a crash, as before. (2) callMarker(): the call's own job_runs row says at its start how it runs (CLI or web, max_execution_time, memory_limit, pid). Where pcntl exists, SIGTERM, SIGINT and SIGHUP free the class at once and are recorded as the call's last line. A SIGKILL leaves the 'Running:' line, so the next kill tells us what it was. Tests: r2626.php 21/21 with the zip, 9/21 on live, 14/21 on the first handover (the double run reproduced there: audit_clock_tick started beside its orphan). r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean; waiting on the build gate and the CTO's Tier 4.",
+   "role": "Builder (#2626)",
+   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3025"
+   ],
+   "evidence": "r2 handed over on PR #3025 (head 6bf2c43, zip sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856), for the CTO's No-go (move 23370). (1) A killed call's orphaned child is never started twice. crashes() keeps its job marked running while its own run, started since, is still open within its class's kill timer plus 60 s. tick() never starts a job that is marked running. The rest of the class runs on time, not stood down. Past that window it is a crash, as before. (2) callMarker(): the call's own job_runs row says at its start how it runs (CLI or web, max_execution_time, memory_limit, pid). Where pcntl exists, SIGTERM, SIGINT and SIGHUP free the class at once and are recorded as the call's last line. A SIGKILL leaves the 'Running:' line, so the next kill tells us what it was. Tests: r2626.php 21/21 with the zip, 9/21 on live, 14/21 on the first handover (the double run reproduced there: audit_clock_tick started beside its orphan). r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean; waiting on the build gate and the CTO's Tier 4.",
+   "ticket": 2626
+  },
+  {
+   "n": 466,
+   "event": "verify_ticket",
+   "ticket": 281,
+   "task": 0,
+   "call": "sv-281-261226175909",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51986303182",
+   "items": [
+    {
+     "n": 1,
+     "item": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+     "verdict": "Unread",
+     "evidence": "Its alarm clears and is not raised again for a day: not read (no selector, quoted words or test in it for the code to read); the ticket closes by itself: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 51986303182)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 467,
+   "task": 1124,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-1124-261226180003",
+   "run": "51986418713",
+   "evidence": "Actions run 51986418713 started (call st-1124-261226180003)",
+   "session": "st-1124-261226180003"
+  },
+  {
+   "n": 468,
+   "task": 1124,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. No new question: the 17:55 escalation is only the 60-minute clock on Evaluating. Open item unchanged: task #808 (leftover Issue step r0) waits on machinery ticket TRV-20261225-00146. Rulings of #1107, #1095, #1090, #1065, #1041, #1028 stand. Nothing here is for Jason (Tier IV, R20).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO, Tier IV: rulings of #1107 and earlier stand, nothing new to decide. Task #808 runs again, text unchanged, once TRV-20261225-00146 is fixed; no session hand-edits the playbook files meanwhile. Then re-run playbook_check.py and resubmit to the CTO. Nothing goes to Jason.",
+     "cite": "decisions/0184 s1, s5, s8; CLAUDE.md R0, R20; rulings of tasks 1107, 1095, 1090"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1124,
+     "evidence": "Ruling recorded; no new question."
+    }
+   ],
+   "session": "st-1124-261226180003"
+  },
+  {
+   "n": 469,
+   "task": 1126,
+   "ticket": 7,
+   "event": "started",
+   "call": "st-1126-261226182003",
+   "run": "51988896814",
+   "evidence": "Actions run 51988896814 started (call st-1126-261226182003)",
+   "session": "st-1126-261226182003"
+  },
+  {
+   "n": 470,
+   "task": 1126,
+   "ticket": 7,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and full thread (161 lines). No question is open: the only waiting item is the Resolving clock (121 of 120 min), which the machinery tickets TRV-20261226-00051, 62 and 74 answer (build job ended with no release for tasks 999, 1034, 1080). Rulings of tasks 425, 824, 1076 and 1100 stand.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO (Tier IV, nothing to Jason): no question is open. Ruling of task 1100 stands unchanged: task 1080 (A1) is re-run once as written after machinery ticket TRV-20261226-00074 is resolved; scope, conditions (test accounts only, nothing private to external models, unmatched mail held for staff, idempotent on Message-ID) unchanged. The Resolving timer is answered by that machinery ticket, not by another CEO ruling.",
+     "cite": "decisions/0184 section 5; R0; R6; R35; rulings of tasks 425, 824, 1076, 1100"
+    }
+   ],
+   "session": "st-1126-261226182003"
+  },
+  {
+   "n": 471,
+   "event": "record",
+   "kind": "end",
+   "note": "Live: release #891, byte-checked by the site (sync 62ff803); Dispatcher.php and FAQ 0990 match. Claims returned. Still to check on live: the next scheduler_call rows show 'Running: CLI (cron), max_execution_time \u2026', and the next killed call keeps that line or names its signal. Routine should have no 15-minute gap and the Daily report should start by :05. The PM verifies this with live-read verify.",
+   "role": "Builder (#2626)",
+   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
+   "links": [],
+   "evidence": "Live: release #891, byte-checked by the site (sync 62ff803); Dispatcher.php and FAQ 0990 match. Claims returned. Still to check on live: the next scheduler_call rows show 'Running: CLI (cron), max_execution_time \u2026', and the next killed call keeps that line or names its signal. Routine should have no 15-minute gap and the Daily report should start by :05. The PM verifies this with live-read verify.",
+   "ticket": 2626
+  },
+  {
+   "n": 472,
+   "task": 1133,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-1133-261226191003",
+   "run": "51994941053",
+   "evidence": "Actions run 51994941053 started (call st-1133-261226191003)",
+   "session": "st-1133-261226191003"
+  },
+  {
+   "n": 473,
+   "task": 1133,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. No new question: the 60-minute Evaluating overrun is the wait on machinery ticket TRV-20261225-00146; #808 (leftover Issue step r0) is still unreleased. Rulings of #1124, #1107 and earlier stand.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO, Tier IV: rulings of #1124 and earlier stand, nothing new to decide. Task #808 runs again, text unchanged, once TRV-20261225-00146 is fixed; no session hand-edits the playbook files meanwhile. Then re-run playbook_check.py and resubmit to the CTO. Nothing goes to Jason.",
+     "cite": "decisions/0184 s1, s5, s8; CLAUDE.md R0, R20; rulings of tasks 1124, 1107, 1095"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1133,
+     "evidence": "ruling recorded; no new question"
+    }
+   ],
+   "session": "st-1133-261226191003"
+  },
+  {
+   "n": 474,
+   "task": 1137,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-1137-261226192003",
+   "run": "51996141235",
+   "evidence": "Actions run 51996141235 started (call st-1137-261226192003)",
+   "session": "st-1137-261226192003"
+  },
+  {
+   "n": 475,
+   "task": 1137,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. No open question: the escalation is only the 'time allowed passed' clock on Resolving. Rulings #936, #997, #1029, #1057, #1091, #1111 stand. Fix is one line in tools/release-gate-tests/test_markdelivery_migration.php (line-12 strip list gets require_once __DIR__ . \"/DocsRepo.php\";); ReleaseWatch.php unchanged. Task #874 waits on machinery ticket TRV-20261226-00017, not on a decision.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): earlier rulings (#936, #997, #1029, #1057, #1091, #1111) stand, Tier IV, decided here, not sent to Jason. Add require_once __DIR__ . \"/DocsRepo.php\"; as a third entry in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php; ReleaseWatch.php stays unchanged. Task #874 waits on machinery ticket TRV-20261226-00017; the Project Manager re-sends it when fixed and does not re-escalate. Nothing to escalate.",
+     "cite": "decisions/0184 s2; R20; thread tasks #936, #997, #1029, #1057, #1091, #1111"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1137,
+     "evidence": "Ruling recorded; no open question remains."
+    }
+   ],
+   "session": "st-1137-261226192003"
+  },
+  {
+   "n": 476,
+   "event": "new",
+   "key": "sm-support-only-gates",
+   "subject": "Release-send and the gate records read the support queue, not the Work queue",
+   "request": "Jason, 2026-12-26 ~19:35 UTC: 'You also need to stop using old work queue numbers, support queue numbers only.' Today release-send's gates (planning, build, tier4, design) and every session record are read from the Work queue (releases/queue-moves.json, queue.py) under Work numbers (#2372, #2534, #2622...). Move them to the support queue: support numbers only, gates recorded on the support ticket's thread (support_move.py record), release.json naming the support ticket, and release-send reading gates there.",
+   "category": "machinery",
+   "area": "config/control",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Release-send and the gate records read the support queue, not the Work queue",
+   "priority": 2,
+   "done_when": "A release names its support ticket; release-send finds its gates on that ticket's thread; queue.py refuses new records with a pointer to support_move.py; a test covers a release gated only on support.",
+   "asked_by": "Jason"
+  },
+  {
+   "n": 477,
+   "event": "record",
+   "kind": "end",
+   "note": "R3c-1 (cart-business-r3c1-2372) is live: Release #894, byte-checked by the site, sync 4031d6f, all five files: website/api/cart-move.php; CartMove's except list for Keep it in my cart; cart-page.php with the business cart on acting-as, Customer \u2192 Change, #switched/#undone; FAQ 0140/0150. Claims released. Build record handoffs/2372-r3c1-build.md; its Live line and What the system learned are on docs PR #3033. Next: R3c-2 (Terms of purchase, the FAQ 'Can I check out as my business?').",
+   "role": "Builder (R3c-1)",
+   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3033"
+   ],
+   "evidence": "R3c-1 (cart-business-r3c1-2372) is live: Release #894, byte-checked by the site, sync 4031d6f, all five files: website/api/cart-move.php; CartMove's except list for Keep it in my cart; cart-page.php with the business cart on acting-as, Customer \u2192 Change, #switched/#undone; FAQ 0140/0150. Claims released. Build record handoffs/2372-r3c1-build.md; its Live line and What the system learned are on docs PR #3033. Next: R3c-2 (Terms of purchase, the FAQ 'Can I check out as my business?').",
+   "ticket": 58
+  },
+  {
+   "n": 478,
+   "event": "record",
+   "kind": "decision",
+   "note": "R3c-2 (cart-terms-r3c2-2372) is built and waiting to zip; recorded under the old Work numbers as moves 23369 (start) and 23376 (build). The Terms of purchase go through legal-seed.php, with a new #cart section and reworded #buying and #plans. LegalTexts::UPDATES publishes v2026.2, needs acceptance, the day CartHold::on() turns true; if anyone's words are in the way, it holds as one ticket for the editor. Added FAQ 0180 'Can I check out as my business instead of myself?'. Tests: update.php 28 passed, launch.php 42 passed. Renders are in handoffs/2372-r3c2/. Gates asked: Release & QA build, CTO and CFO Tier 4, the content editor's check of FAQ 0180. The zip waits until R3b-1, R3b-2 and R3c-1 are live and byte-checked (R10).",
+   "role": "Builder (R3c-2)",
+   "session": "session_01CXLi5i44MZh8GgKMLEH8sR",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3027"
+   ],
+   "evidence": "R3c-2 (cart-terms-r3c2-2372) is built and waiting to zip; recorded under the old Work numbers as moves 23369 (start) and 23376 (build). The Terms of purchase go through legal-seed.php, with a new #cart section and reworded #buying and #plans. LegalTexts::UPDATES publishes v2026.2, needs acceptance, the day CartHold::on() turns true; if anyone's words are in the way, it holds as one ticket for the editor. Added FAQ 0180 'Can I check out as my business instead of myself?'. Tests: update.php 28 passed, launch.php 42 passed. Renders are in handoffs/2372-r3c2/. Gates asked: Release & QA build, CTO and CFO Tier 4, the content editor's check of FAQ 0180. The zip waits until R3b-1, R3b-2 and R3c-1 are live and byte-checked (R10).",
+   "ticket": 58
   }
  ]
 }
