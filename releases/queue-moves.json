@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/cart-tests/test_cart_lines.php\n\nIf only the test changed: the builder pushes it to PR #2968. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2968. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2968's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/cart-lines-r3a1-2372.zip --mirror \"<mirror folder>\" --test tools/cart-tests/test_cart_lines.php\n\nRelease: cart-lines-r3a1-2372.zip, PR #2968\nReason code: named-test (exit 1)\nrelease-send 6eb4aafae565 70943f2a53",
-    "role": "release-send"
-   },
-   "n": 22762,
-   "at": "2026-12-25T20:40:01Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2532,
    "record": {
@@ -4785,7 +4774,18 @@
    },
    "n": 23161,
    "at": "2026-12-26T10:53:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h1EuuzqvpSb5BoAq1)",
+   "id": 2565,
+   "record": {
+    "kind": "end",
+    "body": "Test, not code: live passes queue_turn.php 62/62 (sync 832a2f7 and d0d55bd). Move 22982's failure reproduces only on an app copy without data/support-queue-playbooks.json (derive reads steps from the playbook, 0184 \u00a71 note 2026-12-18, r5t #2263). The test now refuses such a copy with the cause. Test-only PR #2999; queue_turn-test passes.",
+    "role": "Builder"
+   },
+   "n": 23162,
+   "at": "2026-12-26T10:54:43Z"
   }
  ],
- "last_n": 23161
+ "last_n": 23162
 }
