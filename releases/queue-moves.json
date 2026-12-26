@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "start",
-    "body": "Builder for support queue release 1 of 7 (who can see a ticket); design #2487 move 22429; rulings 22279, 22285, 22313.",
-    "role": "builder"
-   },
-   "n": 22448,
-   "at": "2026-12-25T14:46:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2527,
    "record": {
@@ -4723,7 +4712,18 @@
    },
    "n": 22847,
    "at": "2026-12-26T00:04:05Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "Correction to my 22847: tv_support_ticket_page_1b (#2543) does not treat a missing access() as full. It returns the base ticket page unchanged and skips its own additions, so it doesn't fail open itself. Whatever guard the base page (support-ticket-console.php) uses should be checked to fail closed. SupportQueue::standing (#2527 draft) does fail open on a missing access(): it returns the unmasked line. The rest of 22847 stands.",
+    "role": "cto"
+   },
+   "n": 22848,
+   "at": "2026-12-26T00:04:23Z"
   }
  ],
- "last_n": 22847
+ "last_n": 22848
 }
