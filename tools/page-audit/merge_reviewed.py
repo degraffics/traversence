@@ -17,7 +17,8 @@ merged when:
   (b) its checks are green (release_send.checks_green).
 Otherwise it waits, and the reason is told on the PR once per head and reason (session_tell.tell), like release-send's other comments.
 Release PRs are left to release_send.py next/send/land, unchanged. A PR touching the workflows, .claude/, CLAUDE.md, README.md, decisions/ or the
-gate and hook code (PERSON_ONLY, GATE_CODE; Release & QA, move 23228) is never merged here, Go or not: it stays for a person. Draft PRs and PRs with no ticket are skipped (a session's own
+gate and hook code (PERSON_ONLY, GATE_CODE; Release & QA, move 23228) is never merged here, Go or not: it stays for a person, and
+the PR is told so once per head. Draft PRs and PRs with no ticket are skipped (a session's own
 handoff and docs PRs keep their standing OK). Test: tools/workflow-tests/test_merge_reviewed_pr.py.
 """
 import hashlib, re
@@ -116,7 +117,13 @@ def run(gh, cwd=rs.DOCS):
     for pr in gh.open_prs():
         n, head = pr['number'], str(pr['head']['sha'])
         files = gh.files(n)
-        if is_release(files) or person_only(files) or pr.get('draft') or not str(pr['head']['ref']).startswith('claude/'):
+        if is_release(files) or pr.get('draft') or not str(pr['head']['ref']).startswith('claude/'):
+            continue
+        kept = person_only(files)
+        if kept:   # PM, move 23228: told once per head that it waits for a person or the Tier 5 route
+            session_tell.tell(gh, n, '', 'wait', 'reviewed person %s' % head[:12], 'PR #%d touches the guard rails (%s), so release-send never '
+                              'merges it: it waits for a person, or for the Tier 5 route (a Decision Brief through the CEO).' % (n, ', '.join(kept[:6])))
+            print('PR #%d kept for a person: %s' % (n, ', '.join(kept[:6])))
             continue
         rs.git('fetch', '-q', 'origin', '+refs/pull/%d/head:refs/remotes/origin/pr-%d' % (n, n), cwd=cwd, check=False)
         try:

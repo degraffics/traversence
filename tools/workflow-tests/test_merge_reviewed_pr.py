@@ -109,7 +109,10 @@ class Verdict(unittest.TestCase):
         with mock.patch.object(rs, 'git', return_value=MSGS), mock.patch.object(rs, 'moves_history', return_value=[qa(2, QA)]), \
                 mock.patch.object(rs, 'record', return_value=True):
             self.assertEqual(mr.run(gh, cwd=DOCS), [])
-        self.assertEqual((gh.merges, gh.posted), ([], []))
+            self.assertEqual(mr.run(gh, cwd=DOCS), [])   # a second run tells it no second time
+        self.assertEqual(gh.merges, [])
+        self.assertEqual(len(gh.posted), 1)
+        self.assertIn('waits for a person, or for the Tier 5 route', gh.posted[0][1])
 
     def test_other_tools_still_merge_with_a_go(self):
         self.assertEqual(self.v([qa(2, QA)], files=[{'filename': 'tools/page-audit/session_tell.py'}, {'filename': 'tools/x-tests/t.py'}])[0], 'merge')
