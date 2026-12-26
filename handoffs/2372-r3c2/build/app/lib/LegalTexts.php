@@ -340,7 +340,17 @@ final class LegalTexts
         $t = ContentTemplates::get($pdo, self::slug($doc));
         if (!self::isLegal($t) || !in_array('launch:' . self::LAUNCH['label'], (array) ($t['spec']['added'] ?? []), true)) { self::seedOnce($pdo); $t = ContentTemplates::get($pdo, self::slug($doc)); }   // the launch publish (#113), once
         if (!self::isLegal($t)) return null;
-        if (self::updateDue($t)) { try { if (self::update($pdo, $doc)) $t = ContentTemplates::get($pdo, self::slug($doc)); } catch (Throwable $x) { error_log('legal update: ' . $x->getMessage()); } }
+        if (self::updateDue($t)) {
+            try { if (self::update($pdo, $doc)) $t = ContentTemplates::get($pdo, self::slug($doc)); }
+            catch (Throwable $x) {   // the page keeps the version in effect; a ticket says why, and the next look tries again
+                error_log('legal update: ' . $x->getMessage());
+                try {
+                    require_once __DIR__ . '/SupportIntake.php';
+                    SupportIntake::receive('system', ['id' => mb_substr('legal-update-failed-' . $doc, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ': a new version could not publish: ' . $x->getMessage(), 0, 190),
+                        'detail' => 'LegalTexts::update failed; the page shows the version in effect and tries again on the next look. The CTO\'s area: fix the cause; the editor can publish it by hand in Content templates (decisions/0142 §1).', 'component' => 'legal'], $pdo);
+                } catch (Throwable $y) { /* no ticket door either: the next look tries again, and the page is unaffected */ }
+            }
+        }
         $now = null; $today = date('Y-m-d');
         foreach ((array) ($t['spec']['published'] ?? []) as $p) if (($p['effective'] ?? '9') <= $today && (!$now || $p['effective'] >= $now['effective'])) $now = $p;
         if (!$now) return null;
