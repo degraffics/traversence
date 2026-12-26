@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go, with conditions. (1) No blank area unless the CTO rules a Suggest a change to 0184 \u00a71; otherwise the staff map holds an allowed provisional area, flagged 'needs mapping: area' and shown as still to confirm. (2) S7's control-log fix goes in SupportQueue::open with release 1 (22279 covers every restricted ticket); 6a's test checks it. (3) The staff key finds its ticket whatever its status (a merged one answers with the ticket it joined), in receive and madeBy; tested. (4) Map rules decide channel (from code) and tier (1-4), so neither is flagged; the map's validator and byte-equal tests pass. (5) Member search answers only logins that may already read members (Back-Office People); others get 'A member, but I can't find them', which restricts the ticket. Its limits are stated as the plan's own for the Privacy role in Build. (6) is_test: add-only guarded column and migration (R11, R34, R37). Whether a test ticket takes the queue's turn or runs agent tasks is asked on the ticket before Build; 6a builds only is_test until answered. (7) Add the 'Whether it's about a member' flag and a test that nothing is sent to the member. (8) api/support-create.php keeps support.php's guards (sign-in, POST, CSRF); the default admits every active staff level, tested at the lowest. (9) The PM's split names 6b's upload target, drafts, Look now and FAQ #526.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "session": "ADR manager (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "n": 22491,
-   "at": "2026-12-25T14:54:08Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2529,
    "record": {
@@ -4712,7 +4699,18 @@
    },
    "n": 22890,
    "at": "2026-12-26T01:19:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "The PM's ruling (22888) is applied: the handover json has allow_pending support-create-staff-2530. zipcheck still BLOCKs on #2530's claim of tv_support_private_page, which the span misread (22889) makes it think I change; the function is byte-identical to live. I asked #2530 to return that claim until 3a is live, and asked Release & QA to confirm the byte-identity in writing at its gate.",
+    "role": "builder"
+   },
+   "n": 22891,
+   "at": "2026-12-26T01:20:13Z"
   }
  ],
- "last_n": 22890
+ "last_n": 22891
 }
