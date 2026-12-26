@@ -13,14 +13,13 @@
   }
  ],
  "tests": [
-  "tools/support-step5-tests/support-list-status-test.php",
-  "tools/support-step5-tests/list_status.php",
-  "tools/support-step5-tests/list_status.mjs"
+  "tools/support-step5-tests/support-list-wrap-test.php",
+  "tools/support-step5-tests/support-list-status-test.php"
  ],
  "evidence": "Built on the live mirror c29b958 (Sync: 2026-12-26 06:30 UTC, after #2538). list_status.php now puts two late tickets on the pages ('Late by 12 days' under Due). list_status.mjs then checks the table beside a 240px side rail at 1280. On live it fails: table 1060px in 1010, page 1316 wide in 1280. With this release: list_status 46/0 and 47/0. Unchanged: list_waiting 38/0 and 24/0, site_share_display 33/0 and 18/0. Shots: handoffs/2590-design. One CSS rule, no data, no outside service. Not run: the live site (live-read support at Verify).",
  "done_when": [
   {
-   "test": "tools/support-step5-tests/list_status.mjs",
+   "test": "tools/support-step5-tests/support-list-wrap-test.php",
    "what": "At 1280 beside a 240px side rail, with Late by rows, the list's table fits and the page doesn't scroll sideways"
   }
  ],
