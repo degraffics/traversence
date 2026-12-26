@@ -49,7 +49,16 @@ cart-page.php re-patched from the live copy (`patch_cart_page.py`, every anchor 
    `.tvc .cohd h1` with the site's heading font, scoped to the cart (PM, 2026-12-26).
 8. **map_check:** all Go. qr_issued is `where: live-db` (the register rule, #2633, PR #3028: it's in live's app/lib/staging-tables.php).
 
+## Live
+- Release #894, byte-checked by the site (sync 4031d6f), 2026-12-26: all five files. Gates on edc538d7: build Go (Release & QA, 23445),
+  Tier 4 CTO Go (23440) and CFO Go. PR #3030 merged by release-send. Claims released (checkout.py release-live).
+
 ## What the system learned
+- A branch built by deleting a scratch copy of a test that is tracked on main loses that test (here test_cart_checkout.php); preflight's
+  missing-tests check caught it. Copy a main-only test into the scratch tree, never into the working tree.
+- A handover's `callers_checked` is a comma list of function names, not prose: the reason goes in the build record.
+- A named test receives `<root>/app` from the staging look (donewhen.run_tests); a test that needs website/ strips it.
+- Tests that don't pin DOMAINS_MODE/DOMAIN_SALES_MODE can reach Name.com (test_cart_hold, test_cart_checkout; the CTO's 23440).
 - The site's bootstrap treats a "HeadlessChrome" user agent without a cookie as a machine (no session), so a render harness signs in under
   a browser UA. Suggest: the page probes share render-router.php's login.
 - A patch script with each anchor checked once is how a release that sits on another unreleased release stays rebuildable from the live copy.
