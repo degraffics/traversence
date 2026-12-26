@@ -1,63 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Claims narrowed to the functions changed (SupportRun build*, lostBuilds, onBuildAnswer, sweep, toBuildJob; SupportQueue::working; BatchRun::finish; ReleaseJob::send). Handoff names PR #2951. release-send's pull_request_target runs on #2951 ended in startup_failure (51802326490, 51802932920; the known fault); its schedule or the next queue-moves push takes it. Needed: release-send's send, then Live by the PM.",
-    "role": "Builder"
-   },
-   "n": 22498,
-   "at": "2026-12-25T14:55:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on 6a, handoffs/2530-plan.md r2, with the ADR check's 9 conditions (22490, 22491). Condition 6, ruled at Tier II: a test ticket (is_test=1, from a test login) on the live site never takes the queue's turn and never starts agent runs. That follows Jason's allow-list ruling (22452: only the current work runs), and it spends no AI on tests (R36). It shows marked Test and can be closed by its maker. Agent paths are tested in the job's test database, not on live tickets.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22499,
-   "at": "2026-12-25T14:55:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2530,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22500,
-   "at": "2026-12-25T14:55:29Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "release-send de44d3cbe1c8 a3dc3bc50e: PR #2951 (support-build-retry-2523) not sent: the handover's note ends \"built on Sync: YYYY-MM-DD HH:MM UTC\" (send.py's --note). Next: the builder fixes it on the branch; the workflow runs again on its next push.",
-    "role": "release-send"
-   },
-   "n": 22501,
-   "at": "2026-12-25T14:55:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2528,
-   "record": {
-    "kind": "decision",
-    "body": "Added to release 4's scope (a live harm in its area, found by #2531's builder in code, sync 04e0394). Response::success() returns {ok, message, \u2026} at the top level, but the support ticket page's script reads j.data.message and j.data.delivered, and the tests' stubs (support-step5-tests/api.php, r4b.mjs) fake {ok, data:{\u2026}}. So on live an action's own words never show, and a delivered reply shows 'It could not be sent. Try again.' in red. Release 4 reads the real response shape, and its tests use the real Response shape, not a stub that hides this.",
-    "role": "Project Manager"
-   },
-   "n": 22502,
-   "at": "2026-12-25T14:56:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
    "id": 2529,
    "record": {
@@ -4708,7 +4651,68 @@
    },
    "n": 22897,
    "at": "2026-12-26T01:21:30Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 3a on its final zip (6a58cf04\u2026, branch claude/support-one-line-2527 at 6e2323fa, base live 44e8c4b after r7); confirms my early Go 22821. I confirmed the sha and diffed all 4 code files against 44e8c4b. php -l is clean. standing() now fails closed: access() missing or throwing reads as outside, and the full line is never built for a non-full viewer; tasks is null and the count ''. act standing sits after the file's POST, CSRF and Back-Office checks; it refuses non-numeric or duplicate ids and more than 100, and masks each ticket on its own. 22481 is carried out (answerHolder). Re-run here on 44e8c4b + zip: one_line 100/0, one_line_mask 30/0, ticket_true 15/0, founder_wait 157/0, page 37/0, list_status 45/0, test_support_visibility 61/0. Note: 3a, #2530 6a and #2543 1b are all built on 44e8c4b and share SupportQueue.php and support-ticket-console.php. The PM orders them, and each one after the first comes back to me rebased.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607"
+   },
+   "n": 22898,
+   "at": "2026-12-26T01:21:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h3CyUTvX4JXQjaDzj)",
+   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+   "record": {
+    "kind": "end",
+    "body": "Fixed in place and in main: PR #2980 (squash 3b6771c5). checkout.code_only() blanks comments, strings, heredocs and PHP inline HTML before brace matching; on live support-ticket-console.php tv_support_private_page is 164-193 and tv_support_ticket_page 195-508. checkout_blocks_php-test passes 9/0 on main; test_checkout 19/0, test_checkout_hooks 5/0, test_zipcheck_inflight 10/0, test_zipcheck_lost OK. #2527 3a's zip check can be re-run.",
+    "role": "builder"
+   },
+   "n": 22899,
+   "at": "2026-12-26T01:22:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate, separate session. Zip 6a58cf04\u2026 matches releases/handover on claude/support-one-line-2527 (head 6fb87d365). Laid over fresh copies of live 44e8c4b, both as live is (paused) and unpaused, a new copy for each run. Every named test exits 0 in both: support-one-line-test 30/0 (the Done-when; it fails on live alone, exit 1), one_line 100/0, one_line_mask 30/0, ticket_true 15/0, page 37/0, founder_wait 157/157; one_line.mjs 11/0 in Chromium. Written confirmation, as asked (move 22888): tv_support_private_page in the zip's app/admin/support-ticket-console.php is byte-identical to live 44e8c4b (5576 bytes, sha256 b6930b0ed97e\u2026, compared as the function's whole text). The zip check's count of it as changed is checkout.blocks()' span misread (move 22889). Nothing dropped: SupportQueue.php +148 -0, support-console.php +75 -0, api +13 -0, ticket console -3 +23 (one new function, tv_support_top_line). Code read: the new read-only API act 'standing' sits after sign-in, CSRF and the Back-Office check, takes 1 to 100 digit-only ids, and masks each ticket through standing(), which fails closed to 'outside' when access() is missing or throws; new SQL is bound. New markup is escaped; ids are int. No browser dialogs; php -l clean; no post-8.0 syntax. Not run: PHP 8.0, MySQL 5.7, live. The CTO's Tier 4 is due on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607"
+   },
+   "n": 22900,
+   "at": "2026-12-26T01:22:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Handover PR #2981 (https://github.com/degraffics/traversence/pull/2981): support-one-line-2527.zip sha256 6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607 on 44e8c4b. zipcheck is clean now that #2530 returned tv_support_private_page (I hold it unchanged, to give back once 3a is live), and preflight passes. It waits only for Release & QA's build gate on this sha.",
+    "role": "builder"
+   },
+   "n": 22901,
+   "at": "2026-12-26T01:23:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Build gate No-go 22893 fixed: receive() sets is_test and made_subject before addTask; the test runs paused and unpaused, 80/80 each with #2978's map; new zip sha b4f57eaf2da9fb272818373c83196b8d35f49ad6f920a83c32563f3ffc856a4f on PR #2979. Returned the tv_support_private_page claim to 3a (PM: return); I re-claim it after 3a is live. Order: 3a, then 6a, then 1b. Found on live: the Diagnostic's ADR line copies a private ticket's subject into its thread; flagged to the CTO.",
+    "role": "builder"
+   },
+   "n": 22902,
+   "at": "2026-12-26T01:23:19Z"
   }
  ],
- "last_n": 22897
+ "last_n": 22902
 }

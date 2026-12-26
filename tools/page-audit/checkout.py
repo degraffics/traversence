@@ -620,11 +620,64 @@ def call_counts(text, name):
         out.append(0 if not inner.strip() else len(split_args(inner)))
     return out
 
+HEREDOC_RX = re.compile(r'<<<[ \t]*(["\']?)([A-Za-z_]\w*)\1[ \t]*\r?\n')
+
+def code_only(text, ext):
+    """The text with comments, string contents and (PHP) inline HTML and heredocs blanked to spaces, newlines and
+    length kept, so brace matching and DEF_RX see only code. Machinery ticket from move 22889: an apostrophe in a
+    `// the viewer's zone` comment opened a "string" that swallowed braces, so support-ticket-console.php's
+    tv_support_private_page ran to 228 and tv_support_ticket_page stopped at 202 (test_checkout_blocks_php.py)."""
+    php = ext == '.php'
+    out = list(text)
+    n = len(text)
+
+    def blank(a, b):
+        for k in range(a, min(b, n)):
+            if out[k] != '\n':
+                out[k] = ' '
+
+    i = 0
+    if php:   # a .php file starts as HTML until its first <?php / <?= / <?
+        j = text.find('<?')
+        j = n if j < 0 else j
+        blank(0, j); i = j
+    while i < n:
+        ch = text[i]
+        two = text[i:i + 2]
+        if php and two == '?>':   # back to HTML until the next open tag
+            j = text.find('<?', i + 2)
+            j = n if j < 0 else j
+            blank(i, j); i = j; continue
+        if two == '//' or (php and ch == '#' and text[i + 1:i + 2] != '['):   # a line comment (#[ is a PHP 8 attribute)
+            j = i
+            while j < n and text[j] != '\n' and not (php and text[j:j + 2] == '?>'):
+                j += 1
+            blank(i, j); i = j; continue
+        if two == '/*':
+            j = text.find('*/', i + 2)
+            j = n if j < 0 else j + 2
+            blank(i, j); i = j; continue
+        if php and text.startswith('<<<', i):
+            m = HEREDOC_RX.match(text, i)
+            if m:
+                end = re.compile(r'^[ \t]*' + m.group(2) + r'(?!\w)', re.M).search(text, m.end())
+                j = n if end is None else end.end()
+                blank(i, j); i = j; continue
+        if ch in '\'"`':   # a string: its quotes and contents go, its escapes skipped
+            j = i + 1
+            while j < n and text[j] != ch:
+                j += 2 if text[j] == '\\' else 1
+            j = min(j + 1, n)
+            blank(i, j); i = j; continue
+        i += 1
+    return ''.join(out)
+
 def blocks(text, ext):
-    """[(name, start_line, end_line)] for each function (1-based, inclusive), by brace matching."""
+    """[(name, start_line, end_line)] for each function (1-based, inclusive), by brace matching on code_only()."""
     out = []
     if ext not in ('.php', '.js'):
         return out
+    text = code_only(text, ext)
     lines_at = [0]
     for i, ch in enumerate(text):
         if ch == '\n':
