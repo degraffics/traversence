@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2523,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on support-build-retry-2523.zip (claude/2523-build at 371055e1), sha256 5c2c74ad\u2026850f, which I hashed from git. Its four files (BatchRun.php, a PIPELINE file; ReleaseJob.php; SupportQueue.php; SupportRun.php) are byte-identical to handoffs/2523-release/files, which I diffed against the live mirror 4c5d45f; php -l is clean.\nBatchRun::finish tells a support build task at once when its batch ends with nothing to send, using the service's own words. ReleaseJob's refusal of a rel-st job goes to the same place. buildFailed is the existing stop rule (block): one re-send with a new call, then one question and ONE machinery ticket per task (intake id build-job-st<task>, found again by key, never one per call). lostBuilds catches up only on ended or missing batches, after BUILD_SETTLE_MIN, never one in progress, and nothing is re-sent on time. A successful build marks its task Done in the same call (onBuildAnswer true), so the catch-up can't take a working release for a lost one. working() holds the clock while a build batch is out, up to BUILD_HOLD_MIN (25 h, past the service's 24).\nOn 0184 \u00a72: confirmed as already set, by the note from 21247 ('the time allowed measures waiting, never working'). This carries it out for build jobs, with no change to \u00a72.\nSpend: at most one extra paid Batch build job per task, inside the AI cap and Batch's own limits (R36). Should-fix, not blocking: release.json has no high_risk or data_reason, though its PIPELINE file already requires this gate. Add both, saying it writes task states and machinery tickets and re-sends one paid build job per task.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "5c2c74ad17478e2a0d840826abfd166001622eeb372023a848077e14e687850f"
-   },
-   "n": 22447,
-   "at": "2026-12-25T14:46:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4726,7 +4712,18 @@
    },
    "n": 22846,
    "at": "2026-12-26T00:02:34Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2525,
+   "record": {
+    "kind": "decision",
+    "body": "CTO ruling on the fail-open finding (Release & QA 22841; the new security ticket of move 22845). Not a live risk today. On live a3fcafc, website/api/support.php:21 require_once's app/lib/SupportQueue.php unconditionally, and that file defines access() (line 354). So method_exists('SupportQueue','access') at line 40 is always true and the check always runs. It can only fail open if an older SupportQueue.php without access() runs with this support.php, which means a partial rollback or out-of-order sync. That is a latent fault, not an exposure. Tier: Tier 4 hardening at routine-plus priority. It does NOT jump the order and needs no expedite. Fold it into the release that next holds website/api/support.php's top (r7, #2531, which holds it now), or the one right after if r7's zip is already gated. The fix: refuse (403, PRIVATE_LINE) when access() is missing, plus a test that removes the method and expects the refusal. Fix the same pattern wherever access() is guarded the same way: SupportQueue::standing (#2527 3a draft) and tv_support_ticket_page_1b (#2543) both treat a missing access() as full. They must treat it as outside.",
+    "role": "cto"
+   },
+   "n": 22847,
+   "at": "2026-12-26T00:04:05Z"
   }
  ],
- "last_n": 22846
+ "last_n": 22847
 }
