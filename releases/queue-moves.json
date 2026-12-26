@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on handoffs/2532-plan.md r2 (067d8ea), with the ADR conditions (22558). The list is 15 tickets: 5, 6, 169, 58, 125, 171\u2013177, 168, 180 and 178. Condition 3, ruled at Tier II: when a later release edits the list, the off-list holder keeps the turn, as at the switch, so editing the list never stops a running ticket. If the holder joins the list, the first off-list ticket in order gets the turn. This refines #2426 item 3's 'starts the turn again' for list edits only.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22560,
-   "at": "2026-12-25T15:34:19Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2522,
    "record": {
@@ -4741,7 +4728,21 @@
    },
    "n": 22959,
    "at": "2026-12-26T03:34:55Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 4 (PR #2984 at 675857da, zip 2cc718dd\u2026); replaces 22951. I confirmed the sha. The builder's first message named the wrong sha (cb2d3591, commit c3c82a9), since corrected. Against 01733d33 only website/js/tv-act.js changed: 'Sending\u2026' now uses TvAsk.busy (R24, Release & QA 22952). SupportAct and the API are byte-identical, so 22951's review stands, including the note to run kept()'s messages through maskCards once 1b is live. The rebuild on 6a's live Sync comes back for re-gate.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "2cc718dd03dbad56428f9bce5b2a3d49af5c1bce091f62067f584a9adb847b6f"
+   },
+   "n": 22960,
+   "at": "2026-12-26T03:35:09Z"
   }
  ],
- "last_n": 22959
+ "last_n": 22960
 }
