@@ -6,62 +6,74 @@
     "zip": "cart-adapters-r2-2372.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 14:35:30",
     "staged_at": "2026-12-26 14:35:32",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 14:35:35",
+    "live_at": "2026-12-26 14:35:35",
     "files": {
         "app/lib/CartHeldDomain.php": {
             "sha": "1f7e314b64f1e7c860e955284dccb6ea522077d9121b8cbec4e072490a56550f",
             "size": 8726,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/CartHeldRenewal.php": {
             "sha": "4ed03dd807679e94f2efb80c5c6c964e435924c4f9ca4adc8bc0923759608e5a",
             "size": 2173,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/CartHold.php": {
             "sha": "bd16dea75d15b818f93280158b9587f67a3e8a15417c5eb9c2c81d8bd7de70e5",
             "size": 54922,
-            "live_was": "81fce124bb264bf5c5526cc6e9bc420a66b277582ab82f81a1ca2d7762aacdbb"
+            "live_was": "81fce124bb264bf5c5526cc6e9bc420a66b277582ab82f81a1ca2d7762aacdbb",
+            "existed": true,
+            "old_sha": "81fce124bb264bf5c5526cc6e9bc420a66b277582ab82f81a1ca2d7762aacdbb"
         },
         "app/lib/Billing.php": {
             "sha": "037d07c2756435d45b2ba610285cfa47d5b1748e96843d00193c7313bb0eded3",
             "size": 62527,
-            "live_was": "8d67f81657196b53de265637075dcf24fd0e241e828199966f28263bead04a5b"
+            "live_was": "8d67f81657196b53de265637075dcf24fd0e241e828199966f28263bead04a5b",
+            "existed": true,
+            "old_sha": "8d67f81657196b53de265637075dcf24fd0e241e828199966f28263bead04a5b"
         },
         "app/lib/CartPackShare.php": {
             "sha": "b8cb8ff994ddf6de914c765eafdfe90b11734c3c40394369b434be2735a274bf",
             "size": 4808,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/CartPaidItems.php": {
             "sha": "48c92c61887a8e420ddd7e3003d5e85d3e6cf65c4de998407be240590398e04b",
             "size": 9947,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/AccountDomains.php": {
             "sha": "1d02643a18d386623a3acf67e969c682a60b22eee981d4fc62d21d42d65346d6",
             "size": 116577,
-            "live_was": "099a1942e6932d1509c1105963efaf2def92d1fe130a1ba11026f853304d5fcd"
+            "live_was": "099a1942e6932d1509c1105963efaf2def92d1fe130a1ba11026f853304d5fcd",
+            "existed": true,
+            "old_sha": "099a1942e6932d1509c1105963efaf2def92d1fe130a1ba11026f853304d5fcd"
         },
         "app/lib/OneOffs.php": {
             "sha": "582cd692566643b5bc8a2a42f51424aaff240a130f3cac0f78a8451fa08d1730",
             "size": 11203,
-            "live_was": "d09c19896ae6ca949c622a70b49355b629922376aed8a6c577f93815d0759849"
+            "live_was": "d09c19896ae6ca949c622a70b49355b629922376aed8a6c577f93815d0759849",
+            "existed": true,
+            "old_sha": "d09c19896ae6ca949c622a70b49355b629922376aed8a6c577f93815d0759849"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T14:35:33+00:00",
+        "where": "live",
+        "at": "2026-12-26T14:35:38+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -71,27 +83,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "8 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -116,6 +113,21 @@
             "at": "2026-12-26T14:35:33+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T14:35:35+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T14:35:35+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T14:35:38+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
