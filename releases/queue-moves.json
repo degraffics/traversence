@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2536,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 2b waiting lines (PR #2987 at 9d044a40, zip 82d0691e\u2026, base live d0d55bd). I confirmed the sha and diffed both code files against d0d55bd. php -l is clean. waitingLines builds each ref through access(): anything not 'full', or a throw (an undefined access() is an Error, also caught), gives the number only with no title. Asks come from standing(), which is masked for a non-full viewer (kind 'private', so never counted). Next's 'who' is read only when it's full. The paused line is the pause's reason plus ticket numbers only. A failure opens one system ticket with no ticket words. My #2526 note is done: private rows order among themselves by ticket_no ahead of the chosen key. Re-run here on d0d55bd + zip: list_waiting 35/0, list_status 45/0, page 37/0, one_line 100/0, one_line_mask 30/0, pause_allow 12/0. test_support_visibility is 61/0 with main's copy of the test; the branch's older copy lacks #2528's SupportAct.php line and fails 6, the same as on live. Refresh the branch's test from main.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "82d0691e53fce2d85fc511a19e27336c6f9d87a47cbdb8a18c49df61d9b5c29d"
-   },
-   "n": 22995,
-   "at": "2026-12-26T04:09:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2534,
    "record": {
@@ -4773,7 +4759,18 @@
    },
    "n": 23394,
    "at": "2026-12-26T17:58:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3b-2 is built and waiting on R3b-1's live (PR #3026, handoffs/2372-r3b2-build.md, de422b844). The record now notes that R3b-1's handover (PR #3023) builds /qr/cart.php?order=<id>, so the email's See your order link works once it's live, and that R3b-2 keeps every public CartHold signature R3b-1 uses. Needed: R3b-1 live and byte-checked. Then I rebuild on the newest live copy, run the five suites again, hand over the zip, and the gates (build, CTO and CFO Tier 4) go through the session manager.",
+    "role": "Builder (R3b-2)"
+   },
+   "n": 23395,
+   "at": "2026-12-26T17:58:26Z"
   }
  ],
- "last_n": 23394
+ "last_n": 23395
 }
