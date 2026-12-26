@@ -83,6 +83,127 @@
    "expires": "2026-12-26T10:26:52Z",
    "release": "support-site-share-display-2538.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "founderActorWhy",
+    "mayWithdrawBrief"
+   ],
+   "kind": "change",
+   "session": "#2583 builder (session_01CXLi5hxAeCYEBBBLRDSEmW)",
+   "why": "#2583 \u00b7 #2583: match the CEO/PM by role only; an empty carrier fails closed (CTO 22786, 23044)",
+   "since": "2026-12-26T07:53:05Z",
+   "expires": "2026-12-26T11:53:05Z",
+   "release": "founder-actor-role-2583",
+   "callers": {
+    "founderActorWhy": [
+     "app/admin/support-ticket-console.php",
+     "website/api/support.php"
+    ],
+    "mayWithdrawBrief": [
+     "website/api/support.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "ensureTaskColumns",
+    "listByStatus"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: the stored title column (guarded, safe twice) and search by it",
+   "since": "2026-12-26T07:54:28Z",
+   "expires": "2026-12-26T11:54:28Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "applyActions",
+    "undo"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: set_field title from the page, with reason and Undo",
+   "since": "2026-12-26T07:54:30Z",
+   "expires": "2026-12-26T11:54:30Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "setTitle"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: setTitle",
+   "since": "2026-12-26T07:54:36Z",
+   "expires": "2026-12-26T11:54:36Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page",
+    "tv_support_ticket_script"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: the title's pencil and its form",
+   "since": "2026-12-26T07:54:39Z",
+   "expires": "2026-12-26T11:54:39Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/admin/support-ticket.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: the tab reads the title, fails closed",
+   "since": "2026-12-26T07:54:41Z",
+   "expires": "2026-12-26T11:54:41Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: the title's pencil is no longer coming",
+   "since": "2026-12-26T07:56:44Z",
+   "expires": "2026-12-26T11:56:44Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0165-support-ticket-title.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
+   "why": "#2563 \u00b7 #2563: FAQ for the title's pencil",
+   "since": "2026-12-26T07:56:47Z",
+   "expires": "2026-12-26T11:56:47Z",
+   "release": "support-title-edit-2563.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md",
+   "functions": [],
+   "kind": "change",
+   "session": "#2583 builder (session_01CXLi5hxAeCYEBBBLRDSEmW)",
+   "why": "#2583 \u00b7 #2583: who may withdraw or ask again is known by role, never title",
+   "since": "2026-12-26T07:59:30Z",
+   "expires": "2026-12-26T11:59:30Z",
+   "release": "founder-actor-role-2583",
+   "callers": {}
   }
  ],
  "lapsed": [

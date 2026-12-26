@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Not sent, 2 reasons. The first: the release changes a page and names no integration map.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. The release changes a page and names no integration map (no-map)\nNext, the builder: add handoffs/2525-map.json to PR #2964's branch and name it as \"map\" in release.json.\n\n2. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nFile: app/lib/SupportQueue.php, line 1740\nThe log line may stay.\n\nWhen all are done: the builder merges main into PR #2964's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nRelease: support-visibility-2525.zip, PR #2964\nrelease-send cf1dffec36a8 1c3d9cc55d",
-    "role": "release-send"
-   },
-   "n": 22719,
-   "at": "2026-12-25T20:03:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2540,
-   "record": {
-    "kind": "result",
-    "body": "Built on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 4ef8e138, branch claude/2540-2541-preflight-site-share; record handoffs/2540-build.md. Tests pass: preflight-parity-test.py (7), live-read-site-share-test.py (5), release-send-refusal-test.py (17). Needed: Planning Go (session manager), Build (Release & QA, in review), Tier 4 (CTO, asked); then merge.",
-    "role": "builder"
-   },
-   "n": 22720,
-   "at": "2026-12-25T20:04:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2541,
    "record": {
@@ -4791,7 +4769,29 @@
    },
    "n": 23118,
    "at": "2026-12-26T07:51:03Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
+   "id": 2563,
+   "record": {
+    "kind": "start",
+    "body": "Start: 3c, the title's pencil with a reason and Undo (B15): stored title column (ensure, guarded by information_schema, safe twice), set_field title through the one applier (page only), Undo, tab title (fails closed). Building on live Sync 6867c56.",
+    "role": "builder"
+   },
+   "n": 23119,
+   "at": "2026-12-26T07:54:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hxAeCYEBBBLRDSEmW)",
+   "id": 2583,
+   "record": {
+    "kind": "start",
+    "body": "Builder: founderActorWhy by role only, mayWithdrawBrief's empty carrier fails closed (CTO 22786/23044). Claims SupportRun.php::founderActorWhy,mayWithdrawBrief and FAQ 0130; built on mirror 6867c56.",
+    "role": "builder"
+   },
+   "n": 23120,
+   "at": "2026-12-26T08:00:20Z"
   }
  ],
- "last_n": 23118
+ "last_n": 23120
 }
