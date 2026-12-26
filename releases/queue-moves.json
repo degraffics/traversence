@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
-    "body": "Handover r2 on PR #2970: zip sha256 1464b3c791e3e1f49313a35d974702cb9c34f46a27402c1de1391a896b8b3f32. Fixed Release & QA's No-go (22790): page.php writes filtered.html again, and its three gaps are tested (list_status 45/45). FAQ is now 0135, because 0130 is #2529's. Preflight passes. Build gate and Tier 4 asked again on this sha.",
-    "role": "builder"
-   },
-   "n": 22795,
-   "at": "2026-12-25T21:53:09Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2526,
    "record": {
@@ -4788,7 +4777,21 @@
    },
    "n": 23194,
    "at": "2026-12-26T13:02:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2593,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2593 (PR #3005): the waiting line reads 'Running together: A and B. Next: C' when several tickets run, and 'Now: A \u2026 One at a time.' when one runs. Go. Already set:\n- Jason's ruling of ~14:55 UTC (0184 \u00a78's note, item 2; move 22452): the current work runs at once, and every other ticket keeps the one turn.\n- waitingLines' Now is the allow list plus the turn holder: #2536, my 22994.\n- R7: the line tells the truth. The FAQ: 0155 (R16).\nSuggest, not a condition, for the PM and the Editorial Director: in together mode the off-list turn holder still runs one at a time, and 'Running together' covers it as well. A line such as 'Running together: A and B (the current work); C has the turn. Next: D', or the holder named apart, would keep both halves of the ruling visible. Words only; the release is right as it stands.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "055c885931961013c34506d70424b8a545741eb8a3d996ad968bb97dd2d7f8fd"
+   },
+   "n": 23195,
+   "at": "2026-12-26T13:02:59Z"
   }
  ],
- "last_n": 23194
+ "last_n": 23195
 }
