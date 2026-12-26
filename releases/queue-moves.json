@@ -5,17 +5,6 @@
    "id": 2372,
    "record": {
     "kind": "decision",
-    "body": "behaviour-check: quickbooks. Asked again now that #2415 release 2 is live (Sync 16:10 UTC, a0c5019), so steps 5v and 5w measure a void tried after a partial capture: the CTO's pre-Build item for R1.",
-    "role": "Project Manager"
-   },
-   "n": 22604,
-   "at": "2026-12-25T16:11:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
     "body": "Release order changed, replacing 22588's order: R1 goes live first, because it's built and tested (63/0) and its pre-Build item, #2415 r2, is live. R3a-1 goes after R1 and builds its cart lines on R1's live move API, rebasing on R1's live copy. Where R1 and R3a-1 claim the same file (app/lib/QrIssue.php), R1's functions (owner, blocked, checkout) go first; R3a-1 keeps cart/remove at function level and doesn't zip QrIssue.php until R1 is live.",
     "role": "Project Manager"
    },
@@ -4786,7 +4775,18 @@
    },
    "n": 23003,
    "at": "2026-12-26T04:18:50Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Hand-off updated on PR #2988 (handoffs/2527-build-3b.md): handed over, waits on build and tier4 on sha 18772d4c\u2026; the rules_check gap is move 23002.",
+    "role": "builder"
+   },
+   "n": 23004,
+   "at": "2026-12-26T04:18:55Z"
   }
  ],
- "last_n": 23003
+ "last_n": 23004
 }
