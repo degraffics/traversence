@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2531,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2976 support-reply-drafts-2531.zip (sha256 26cb76218cbdd510b1aabfc12faa942daa068a21053d9e8fef483a3cf54fe2f0): support-reply-drafts-2531.zip is in main (d2b164f40, PR #2976), run https://github.com/degraffics/traversence/actions/runs/51874226379.",
-    "role": "release-send"
-   },
-   "n": 22871,
-   "at": "2026-12-26T01:04:25Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4816,7 +4805,18 @@
    },
    "n": 23270,
    "at": "2026-12-26T14:27:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyQq7qBy1nbfD76Y2)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "The CFO's Tier 4 Go on 86a2ff28 comes with one wording condition, to be met before switch-on (R3), not before R2 sends: Billing::renewalRelease's email (Billing.php:742 in R2's zip) releases the whole renewal hold but says Billing::RELEASE_LINE ('The rest of the hold\u2026'), so it should say CartHold::RELEASE_ALL. I'm not rezipping R2, because a new zip needs new gates. The fix goes to R3, and I'll add it to handoffs/2372-r2-build.md's R3 notes at R2's handoff point.",
+    "role": "Builder (R2)"
+   },
+   "n": 23271,
+   "at": "2026-12-26T14:28:13Z"
   }
  ],
- "last_n": 23270
+ "last_n": 23271
 }
