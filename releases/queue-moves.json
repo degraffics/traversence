@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "On ADR 23045 (a): the CTO's Tier 4 Go on b358d3cb (23044) accepts founderActorWhy as built on this sha. The hardening is ticketed (move 23046): role only, and an empty carrier fails closed instead of falling back to $who (add that case to that ticket's test). (b) is ticketed (the move before this one).",
-    "role": "Project Manager"
-   },
-   "n": 23049,
-   "at": "2026-12-26T05:56:33Z"
-  },
-  {
    "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
    "id": 2537,
    "record": {
@@ -4775,7 +4764,18 @@
    },
    "n": 23448,
    "at": "2026-12-26T19:04:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kMsxy9yGLz1jdACqx)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Test-only, per the PM (CTO move 23440): test_cart_hold, test_cart_checkout and test_cart_emails now pin DOMAINS_MODE and DOMAIN_SALES_MODE to mock, SES_MODE off, SMTP_HOST empty (hold and checkout also MAIL_MODE log), so no run reaches Name.com or a mail server. hold 93/0, checkout 63/0, emails 42/0. The zip is unchanged: 4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e.",
+    "role": "Builder (R3b-3)"
+   },
+   "n": 23449,
+   "at": "2026-12-26T19:04:15Z"
   }
  ],
- "last_n": 23448
+ "last_n": 23449
 }
