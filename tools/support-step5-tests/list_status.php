@@ -165,6 +165,9 @@ $ok('a list that fails to read draws nothing wrong and says what to do', strpos(
 
 // #2590: a late ticket on the pages the 1280 check reads, so "Late by N days" under Due is in them (2b's line made the list scroll sideways at 1280)
 $pdo->exec("UPDATE support_tickets SET due_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 12 DAY) WHERE status IN ('Incoming', 'Diagnosing', 'Evaluating', 'Resolving', 'Escalated', 'Pending', 'Verifying') AND visibility = 'staff' ORDER BY id LIMIT 2");
+$css = (string) preg_replace('~\s+~', '', implode('', preg_match_all('~<style>(.*?)</style>~s', $page(), $mm) ? $mm[1] : []));
+$nowrap = fn (string $cell) => preg_match_all('~([^{}]*)\{[^}]*white-space:nowrap[^}]*\}~', $css, $rr) ? count(array_filter($rr[1], fn ($sel) => preg_match('~(^|,)\.sq-ttd\.' . $cell . '(,|$)~', $sel) === 1)) : 0;
+$ok('#2590: the Date and Due cells are never kept on one line (only their date is: .sq-date), so "Active …" and "Late by …" wrap and the list fits the admin at 1280', $nowrap('c-du') === 0 && $nowrap('c-d') === 0 && strpos($css, '.sq-t.sq-date{white-space:nowrap}') !== false, [$nowrap('c-du'), $nowrap('c-d')]);
 $ok('#2590: the pages for the browser check hold a "Late by" line under Due', preg_match('~<td class="c-du">.*?Late by \d+ days~s', $page()) === 1);
 foreach (['all' => [], 'folded' => [], 'search' => ['sq_q' => 'zebra'], 'incoming' => ['sq_st' => 'Incoming'], 'order' => ['sq_sort' => 'subject']] as $name => $get) file_put_contents("$out/$name.html", $shell($page($get)));
 echo ($fails ? "FAILED $fails of $n" : "ALL $n PASSED") . "\n"; exit($fails ? 1 : 0);
