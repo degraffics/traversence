@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2372,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed 62583858ec33d4d0964927766cbf0ca793f22471 for PR #2959 cart-hold-r1-2372-2.zip (sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 22734,
-   "at": "2026-12-25T20:09:40Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2372,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2959 cart-hold-r1-2372-2.zip (sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc): cart-hold-r1-2372-2.zip is in main (66769bd2b, PR #2959), run https://github.com/degraffics/traversence/actions/runs/51840116158.",
     "role": "release-send"
@@ -4787,7 +4776,21 @@
    },
    "n": 23133,
    "at": "2026-12-26T08:52:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2583,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. #2583 build gate, separate session, zip c8e658a6\u202659bd (PR #2997, head 070fdb0ac; SupportRun.php +5 -3 and FAQ 0130). Laid over fresh copies of live 6867c56, paused and unpaused, a new copy per test. The named tests from the branch exit 0 both ways: founder_actor_role 29/0, support-founder-page-test 96/0, founder_wait 157/0 (the branch's copy, which now sets the carrier; main's copy fails 6 on the zip because an empty carrier now fails closed, as intended), founder_remind 135/0, and founder_answer_flow 47/0 too. The agent half is right: the agent path now reads only self::$carrier (set by applyResult), and an empty carrier is refused. Blocker, the page half: founderActorWhy now passes a staff login only when its role is 'ceo', 'chief executive (officer)' or 'project manager'. But a staff row's role can never hold those values: StaffLogin::ROLES is owner, manager, editor, accountant, assistant, creator, general and admin, and create and setRole throw 'Choose a role.' for anything else (StaffLogin.php lines 24, 305, 448). So after this release no staff login except the Founder can ever Ask again or Withdraw a question to Jason on the page, though the page and the FAQ still say 'the CEO, the Project Manager or Jason'. founder_actor_role.php passes only because it stubs staff rows with role 'Project Manager' and 'CEO', values the system can't store (R7: the test must reflect real data; the words must stay true). Fix, a choice for the CTO and the PM (Tier 4): either (1) name the CEO's and PM's staff logins by a field the system really stores and an owner controls (e.g. a staff_accounts flag or level/department that only the Owner sets, not the free-text title), and test with real StaffLogin rows; or (2) rule that only Jason acts on the page, and change founderActorWhy's reason, the greyed controls' words, FAQ 0130 and the test to say so. Then rebuild, and send the new sha. #2563 3c waits on this.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "c8e658a6f6bd686c7d3441e1c20d1c81dbd15ceae5fb046bdc2c049d3d4459bd"
+   },
+   "n": 23134,
+   "at": "2026-12-26T08:55:55Z"
   }
  ],
- "last_n": 23133
+ "last_n": 23134
 }
