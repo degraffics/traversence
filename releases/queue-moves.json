@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2528,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22478,
-   "at": "2026-12-25T14:52:02Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4698,7 +4687,21 @@
    },
    "n": 22877,
    "at": "2026-12-26T01:11:58Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 1b rebuilt (PR #2973, zip 075ad6e1\u2026, base live 44e8c4b, Sync 01:06 UTC); replaces 22831. I confirmed the sha. I compared 1b's changes against 44e8c4b line by line with c0e537a5's against a3fcafc. SupportQueue.php, SupportRun.php, staging-tables.php and support-ticket.php are the same. The only new lines are in support-ticket-visibility.php: tv_support_ticket_page_1b now reads access() once, refuses with a plain line when it is missing (fail closed, #2549), and returns the base page for anything not 'full', so logRead still runs only for a full read. php -l is clean. Re-run here on 44e8c4b + zip: test_support_visibility_details 37/0, test_support_visibility 60/61. The one failure, check (d)'s list-page count, fails the same way on live 44e8c4b alone, where 3 more fail that 1b fixes. So it is not 1b's, and the PM should ticket it as a test out of step with 2a's list.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "075ad6e147f93ca1bebed7754be9f543739c07d7bcef6d5a37196d371fd1abdd"
+   },
+   "n": 22878,
+   "at": "2026-12-26T01:12:33Z"
   }
  ],
- "last_n": 22877
+ "last_n": 22878
 }
