@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/support-step5-tests/one_line.mjs\n\nIf only the test changed: the builder pushes it to PR #2981. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2981. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/support-one-line-2527.zip --mirror \"<mirror folder>\" --test tools/support-step5-tests/one_line.mjs\n\nRelease: support-one-line-2527.zip, PR #2981\nReason code: named-test (exit 1)\nrelease-send c87d4787f75e db104f2753",
-    "role": "release-send"
-   },
-   "n": 22923,
-   "at": "2026-12-26T02:56:48Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4797,7 +4786,21 @@
    },
    "n": 23322,
    "at": "2026-12-26T15:55:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA build Go on docs PR #3018's head 7341ba9edde482dc9a7e4e0b3282336d9e5a8fbb, recorded with --gate build because release-send's merge of a non-release PR reads only that. The review is as in 23321 (a build record only, facts matching my gates). No #2372 release is waiting on a build gate now; R3a-2b gets its own. The clash between a docs PR's Go and a release's build slot is on #2624.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "7341ba9edde482dc9a7e4e0b3282336d9e5a8fbb"
+   },
+   "n": 23323,
+   "at": "2026-12-26T15:56:10Z"
   }
  ],
- "last_n": 23322
+ "last_n": 23323
 }
