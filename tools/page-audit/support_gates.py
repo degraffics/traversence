@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""A release's gates read from its support ticket's thread, not the Work queue (support move 476, key sm-support-only-gates).
+"""A release's gates read from its support ticket's thread, not the Work queue (Work #2334's first release, support key sm-work-2334;
+decisions/0184 §1 and its Consequences' order of work, release-path fixes first; the ADR manager's limits, support move 489).
 
 Jason, 2026-12-26 ~19:35 UTC: "You also need to stop using old work queue numbers, support queue numbers only." A release's release.json (and
 its handover json) names its SUPPORT ticket; the gates (planning, adr, build, tier4, design) are recorded on that ticket's thread with
