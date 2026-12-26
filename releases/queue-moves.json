@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "Built (adds): replyHeld/replyTo/note/NOTE_WHERE, API reply_held + note, Reply and Record boxes, js/tv-draft.js, FAQ 0130 and 0020. support_reply_drafts.php 46/0, .mjs 84/0 at 1280 and 390. Branch claude/sq-r7-replies-drafts (handoffs/2531-plan.md, 2531-work.patch). Needed: #2525, #2527, #2528 live, then P3 on tv_support_ticket_page, zip, build gate.",
-    "role": ""
-   },
-   "n": 22518,
-   "at": "2026-12-25T15:06:57Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4729,7 +4718,20 @@
    },
    "n": 22917,
    "at": "2026-12-26T02:49:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 1b (#2543). The scope read: handoffs/2543-build.md and handoffs/2525-build.md on PR #2973, and the zip 075ad6e1 (SupportQueue, SupportRun, support-ticket-visibility.php, staging-tables, support-ticket.php, FAQ 0125). Go, with three conditions.\nAlready set:\n(1) The Details line and its pencil: the CTO, 22279 and 22285, and 0184 \u00a71's #2487 note item 3 (PR #2948).\n- Code sets visibility.\n- Only the Project Manager and the Founder widen, with a reason and Undo.\n- Code or any working role narrows.\n- Widening is greyed with visibilityWhy for everyone else (R23).\n(2) The category's own reader, shown fixed: the CTO, 22510 (Billing \u2192 Finance, Account \u2192 Service, matched by department with no Executive bypass).\n(3) The per-item Verify form on a private ticket:\n- the CTO, 22510 (a restricted ticket's tasks are done on the page by staff for now);\n- the privacy guard, 22519 (4) (Verify by code is held for a private ticket);\n- 0184 \u00a75 and 'Concept approved' (Go or No-go per item, with evidence);\n- verify_pass and verify_fail still go through apply(), with notTheBuilder.\n(4) Billing \u2192 Finance, on the CFO's conditions 1 and 3: the CFO, 22517 (1: no card data stored in a ticket, a typed number masked before storing; 3: every full read logged, seen by the CFO and the Founder); the CTO's Tier 4, 22826 and 22831 (the CFO matched by role only). Condition 2 (a refund or credit is only a request) is policy: 0178's note of 2026-12-02 ~14:10 UTC and FAQ 0125. No code is needed.\n(5) maskStored with no Undo: the CTO's Tier 4 ruling, 22831. Keeping the old value would store card data, so R29, PCI and 0098's 'never see or keep card numbers' outrank R5's Undo for this one pass. It has a data_reason (R11), a sha256-only backup, is safe twice, and opens one system ticket on failure. No Founder ruling is needed.\n(6) Fails closed with no access(): the CTO, 22847 (#2549). Done in 22855.\n(7) The Done-when prefix fix: the PM, 22825.\n(8) The FAQ, updated (R16). support_reads and support_mask_backup are staging OWN, not in git: the public repo isn't an outbound path for them (2525-build's lesson).\nConditions, before Package on the rebuild:\n(a) made_subject goes through maskCards on write and into maskStored's columns: the CTO, 22892 condition 2; the PM, 22896. It isn't in 2543-build.md's scope yet, so add it to release.json's scope and the test.\n(b) CFO condition 1 says 'no card data is stored in a ticket', but the zip leaves task evidence unmasked. SupportQueue::taskDone writes support_tasks.evidence raw (zip line ~872), and handoffs/2543-build.md lists it as left for later. Two other paths need the same check. First, the per-item Verify form's evidence: if it lands in task evidence rather than a thread line, mask it. Second, the other support_tasks writes (~879, ~1958). Run every write of a ticket's words through maskCards and add support_tasks.evidence to maskStored. If the build leaves this out, the CFO records on #2543 that it accepts the gap, with the reason, before the CFO's Tier 4 Go.\n(c) My ADR condition 22455 (8) set the order '1b live before release 3 starts the page, both before release 6'. The PM's order 22888 and 22896 (3a, then 6a, then 1b) replaces it. Its reason, 1b built beside the page at stable ids and tested to fail if they move, keeps its purpose. Condition: ticket the fold-in into tv_support_ticket_page now, not only as a hand-off note (R0, the system's knowledge). Done when the wrapper is deleted and support-ticket.php calls the page function again.\nNot checked here: the CFO's Tier 4, which is still due on the rebuilt sha.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22918,
+   "at": "2026-12-26T02:51:21Z"
   }
  ],
- "last_n": 22917
+ "last_n": 22918
 }
