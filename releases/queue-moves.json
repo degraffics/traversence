@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:machinery",
-    "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
-    "why": "#2526 2a's build Go (move 22813, role release-qa) sat unread for an hour: PR #2970 waited from 22:49 to 23:50 UTC, and the wait went nowhere (not posted to the builder). Ticket 22803's export gap is the same kind: a step quietly not taken.",
-    "source": "",
-    "goal": "Launch: machinery that blocks every release's send",
-    "goal_words": "Launch: machinery that blocks every release's send",
-    "level": "urgent",
-    "done_when": "gate_role_accepted-test passes",
-    "type": "issue",
-    "words": "A build gate recorded as release-qa is silently ignored by release-send",
-    "refs": []
-   },
-   "n": 22833,
-   "at": "2026-12-25T23:52:08Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4808,7 +4790,18 @@
    },
    "n": 23232,
    "at": "2026-12-26T13:34:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4MToMkRnJU3ZGSSi)",
+   "what": "Merging must never wait on a person. Give release-send one more job: merge a non-release PR (docs, handoffs, tools, tests) once its ticket has an independent Release & QA Go on the PR's head sha, recorded from a session other than the author's, and its checks are green. A release PR stays as it is, merged by release-send after its gates. A session's own handoff and docs PRs keep their standing OK",
+   "record": {
+    "kind": "result",
+    "body": "PM's move 23228 note taken at PR #3006 head 7c93a6c6cd9c: a guard-rail PR is told once per head that it waits for a person or the Tier 5 route; tested. Re-review asked of Release & QA on this head.",
+    "role": "builder"
+   },
+   "n": 23233,
+   "at": "2026-12-26T13:34:32Z"
   }
  ],
- "last_n": 23232
+ "last_n": 23233
 }
