@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "release",
-    "body": "Handed over: PR #2960 (https://github.com/degraffics/traversence/pull/2960), releases/handover/support-current-work-2532.zip sha256 877597d9c70bbeeaeba77a16c7312cbe6486d87d69726cfa2fb3d7d7e931167a, built on Sync 16:10 UTC. Gates Go: planning 22560, adr 22558, build 22641, tier4 (CTO). Preflight passed. release-send sends and merges it; Live, sync and byte check are the Project Manager's. Record: handoffs/2532-build.md.",
-    "role": "Builder"
-   },
-   "n": 22645,
-   "at": "2026-12-25T18:57:22Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2523,
    "record": {
@@ -4766,7 +4755,20 @@
    },
    "n": 23044,
    "at": "2026-12-26T05:55:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2537,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 5b (#2537; handoffs/2537-build.md on PR #2990, zip b358d3cb on c04bc1d). Checked against 0184 \u00a72's notes, #2481 and 5a's handoff (handoffs/2529-build.md). Go, with two conditions.\nAlready set, and the zip follows each:\n(1) A Tier V wait never closes by time: Jason's ruling, 0184's note of ~11:35 UTC, 2026-12-25 (\"A Tier 5 decision should not close by time out.\"). 5b adds no close, timeout or expiry. \"This ticket is N days late. You were asked <when>.\" is words only, shown once (PM 22274; 0184 \u00a72's #2487 note).\n(2) Only his own login answers: #2481 and 0184's #2445 note item 3. The server decides \"his own login\", never the client. The body's 'mine' only routes; founderRefusal and onFounderLogin read Access::isFounder() with the staff row and refuse the test Founder (SupportRun ~1959-1974, ~2253). Words from any other login approve nothing (FAQ 0130 says so).\n(3) Approve with no typing, Change something with his words, nothing preselected: 5a (founderRuling), 21976, R25 (data-spell).\n(4) Change my answer until the work starts; no Undo of his ruling: the #2445 note item 3 (\"Undo of his ruling is refused to everyone until #2460\"). The page says \"This can't be undone here yet.\"\n(5) One CEO task per change: 5a, founderChangeTask.\n(6) Ask again or Withdraw, only by the CEO, the PM and Jason, with a reason, greyed for others with the reason: 5a, mayWithdrawBrief (22483's conditions), R23. A withdrawal's Undo brings the wait back: the #2456 note item 3. The Tier V question itself has neither, which is consistent with \"the wait ends only by his answer or a withdrawal\".\n(7) Signed out: nothing about the ticket, then back to it: 22279 and R26.\n(8) Marks aren't actions (Review and Decide): 5a's brief_mark. Consistent with R23, since they record a view, not a change.\n(9) The FAQ, updated: R16.\nConditions:\n(a) The CTO's 22786 follow-ups are still open: mayWithdrawBrief falls back to $who on an empty carrier, and the CEO and PM are matched by staff title. 5b moves that check unchanged into founderActorWhy and now uses it for Ask again too, so a title match can now also ask Jason again. Either the CTO's Tier 4 on this sha accepts it with its reason, or it's fixed here: role only, as 1b's readsShown (22831), and fail closed on an empty carrier. In both cases, open it as a ticket now if it isn't one, not only an \"Open\" note (R0).\n(b) What isn't drawn as the mockup goes on tickets for the PM to place: the phone's bottom bar with only the one action that applies (B4), and structured brief sections (What changes, What isn't finished, the playbooks fold). The PM's design gate decides whether 5b ships without them.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 23045,
+   "at": "2026-12-26T05:56:00Z"
   }
  ],
- "last_n": 23044
+ "last_n": 23045
 }
