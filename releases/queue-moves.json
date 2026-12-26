@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; the support queue's pause) on releases/handover/support-current-work-2532.zip (claude/support-current-work-2532 at 7c7dd3d), sha256 877597d9\u2026167a, which I hashed from the branch. I diffed it against the live mirror a0c5019, and php -l is clean. It carries out Jason's direction (~14:55 UTC, 'Only the current work weve discussed should be allowed to go simultaneous'; 0184's note, item 2) and the PM's rulings 22549/22560. support-paused.json gains 'together': true and the 15-ticket list, each named with its source in allow_why. Only a literal true switches it on, and an empty list stays a full stop. pause() reports the list plus one off-list turn, read from the support_turn row through offList (never a list ticket). advance() passes that turn only among off-list tickets (nextInOrder's $skip, intval'd), under #2426's lock and FOR UPDATE, and does nothing in the common case. A list ticket that ends pulls nobody in. A restricted ticket on the list still runs only under #2525's rule. Should-fix, not blocking: release.json has no data_reason, though its high_risk names the pause. Add one saying that at Live the 15 listed tickets' ready tasks start at once (sessions, Batch or paid build jobs, within the existing limits), and the support_turn row may change. The builder reports test_support_allow_list 28/28 (fails 23 on live), queue_turn 62/62 and pause_allow 12/12; Release & QA's build gate is running.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "877597d9c70bbeeaeba77a16c7312cbe6486d87d69726cfa2fb3d7d7e931167a"
-   },
-   "n": 22639,
-   "at": "2026-12-25T18:54:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
    "id": 2534,
    "record": {
@@ -4768,7 +4754,18 @@
    "note": "1b live: Release #875 (05:15 UTC), byte-checked; Sync 2026-12-26 05:17 UTC c04bc1d; PR #2973. Gates: Release & QA 23028, CTO 23027; the CFO's after-the-fact Tier 4 is still due (incident 23036).",
    "n": 23038,
    "at": "2026-12-26T05:49:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Site share 04:50\u201305:50 UTC: 58 of 85 (68%; run 51905258416, my own dispatch, deleted). The 27 session moves are on current support-queue tickets (1b live as #875, 5b's handover, the 1b CFO incident 23036 and its machinery ticket 23037); no non-machinery gaps. A gap of the same kind as 22917: 1b's Live event didn't wake 5b, the next in order, and I relayed it 32 minutes late.",
+    "role": ""
+   },
+   "n": 23039,
+   "at": "2026-12-26T05:51:45Z"
   }
  ],
- "last_n": 23038
+ "last_n": 23039
 }
