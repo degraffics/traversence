@@ -1740,7 +1740,7 @@ final class SupportRun
     /** A result's outcomes. */
     public const OUTCOMES = ['done', 'nogo', 'question'];
     /** The ticket fields a set_field action may set, each with a cite. */
-    public const SET_FIELDS = ['done_when', 'tier', 'visibility', 'title'];   // title: #2563, a person's only, from the page
+    public const SET_FIELDS = ['done_when', 'tier', 'visibility'];
     /** #2525: why a restricted ticket's task isn't sent to the task job (its run is in a public repository). */
     /** Verify now on a restricted ticket (22519 (4)): held, greyed with this reason, until a private runner exists (the CTO's ruling, 22510). */
     public const PRIVATE_VERIFY = 'A private ticket is not verified by code yet: its Done-when would go to a public run. Someone working on it, not its builder, checks each item and records it Go or No-go with its evidence: ask the Project Manager';
@@ -1775,27 +1775,26 @@ final class SupportRun
         $word = fn (array $x) => SupportQueue::seeLine(['visibility' => $x[0], 'visibility_also' => $x[1]]);
         return ['Who can see it: "' . $word($from) . '" to "' . $word($to) . '"', ['type' => 'set_field', 'field' => 'visibility', 'old' => $from[0] . ($from[1] !== '' ? '+' . $from[1] : ''), 'new' => $to[0] . ($to[1] !== '' ? '+' . $to[1] : '')]];
     }
-    /** #2563: a title is at most this long, so the heading and the list show it whole (shortTitle cuts at 90). */
-    public const TITLE_MAX = 90;
-
-    /**
-     * #2563 (design #2487 B15): set the ticket's title (its heading, its tab and its list row) from the page, with its thread line and Undo. A
-     * person's only: code and agents are refused. The subject stays the record. The line keeps the stored old value (NULL: the subject's first
-     * sentence was shown) and the words shown before and after.
-     */
+    public static function titleMax(): int
+    {
+        // #2563: a title is at most this long, so the heading and the list show it whole (shortTitle cuts at 90)
+        return 90;
+    }
     private static function setTitle(PDO $pdo, array $tk, string $value, string $source): array
     {
+        // #2563 (design #2487 B15): set the ticket's title (its heading, its tab and its list row) from the page, with its thread line and Undo. A
+        // person's only: code and agents are refused. The subject stays the record. The line keeps the stored old value (NULL: the subject's first
+        // sentence was shown) and the words shown before and after.
         if ($source !== 'page') throw new RuntimeException('only a person renames a ticket, with the pencil on its page');
-        $v = self::one($value);
+        $v = self::one($value); $max = self::titleMax();
         if (mb_strlen($v) < 4) throw new RuntimeException('write the new title: a few words that say what the ticket is about');
-        if (mb_strlen($v) > self::TITLE_MAX) throw new RuntimeException('a title is at most ' . self::TITLE_MAX . ' characters, so it shows whole; this one is ' . mb_strlen($v) . ' (nothing was cut)');
+        if (mb_strlen($v) > $max) throw new RuntimeException('a title is at most ' . $max . ' characters, so it shows whole; this one is ' . mb_strlen($v) . ' (nothing was cut)');
         $was = SupportQueue::shortTitle($tk); $now = SupportQueue::shortTitle(['title' => $v] + $tk);
         if ($now === $was) throw new RuntimeException('the title is already that');
         $old = (($tk['title'] ?? null) !== null && (string) $tk['title'] !== '') ? (string) $tk['title'] : null;
         $pdo->prepare('UPDATE support_tickets SET title = ? WHERE id = ?')->execute([$v, (int) $tk['id']]);
         return ['Title: "' . $was . '" to "' . $now . '"', ['type' => 'set_field', 'field' => 'title', 'old' => $old, 'new' => $v, 'old_shown' => $was]];
     }
-
     /** #2263 B1: the actions a person on the ticket page takes only with a reason (kept on the thread), each line holding the old value and offering Undo. */
     public const PAGE_REASON = ['set_field', 'ruling', 'task_withdraw', 'undo'];
 
@@ -2277,7 +2276,7 @@ final class SupportRun
                 switch ($type) {
                     case 'set_field':
                         $f = (string) ($a['field'] ?? ''); $v = $a['value'] ?? '';
-                        if (!in_array($f, self::SET_FIELDS, true)) throw new RuntimeException('the field is ' . implode(' or ', self::SET_FIELDS));
+                        if (!in_array($f, self::SET_FIELDS, true) && $f !== 'title') throw new RuntimeException('the field is ' . implode(' or ', array_merge(self::SET_FIELDS, ['title'])));   // title: #2563, a person's only, from the page
                         // B1: a Done-when carries its cite (the ruling or approval it carries out); a person's tier change rests on its reason when it names no cite
                         if ($cite === '' && !((($f === 'tier' && $source === 'page') || $f === 'visibility' || $f === 'title') && $why !== '')) throw new RuntimeException($f === 'done_when' ? 'a field is set with its cite: a Done-when names the ruling or approval it carries out' : 'a field is set with its cite (the ruling, decision or record it rests on)');
                         if ($f === 'done_when') {

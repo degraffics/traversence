@@ -1,6 +1,6 @@
 # #2563: support queue release 3c, the title's pencil with a reason and Undo (design #2487 B15, C4)
 
-**Status (08:10 UTC, session_01CXLi5gvhKLzenPqmh8fCFw): built and handed over** on live 6867c56 (Sync 07:04 UTC). Zip
+**Status (08:25 UTC, session_01CXLi5gvhKLzenPqmh8fCFw): built and handed over** on live 6867c56 (Sync 07:04 UTC). **The zip check blocks it until #2583 (founder-actor-role-2583, also app/lib/SupportRun.php) is live: then rebuild with edit.py on the new Sync, rerun, rezip, re-gate the new sha.** SupportRun's class top (SET_FIELDS, held by #2583's claim) is left alone: applyActions takes 'title' beside SET_FIELDS, and the limit is titleMax(). Zip
 `releases/handover/support-title-edit-2563.zip` (copy and parts in `handoffs/2563-release/`), sha256 in the handover PR.
 Waits on: planning (ADR manager), build (Release & QA), Tier 4 (the CTO: privacy of a private ticket's title in the tab, search and thread), design (PM, shots in `2563-release/shots/`).
 
@@ -18,6 +18,7 @@ Waits on: planning (ADR manager), build (Release & QA), Tier 4 (the CTO: privacy
 `php tools/support-step5-tests/support_title_edit-test.php <root>/app <root>/website <shots>`, and the suite listed in release.json's evidence; rezip from release.json's scope.
 
 ## What the system learned
+- **A claim on a file's (top) blocks even a constant**: #2583 held SupportRun.php's between-functions text, so SET_FIELDS and a new const were refused; the change went inside claimed functions (applyActions, a new titleMax()) with comments inside the bodies.
 - **A form inside the phone's flex column overflows when its inputs are width:100% without box-sizing**, and a `.ts` hint (nowrap) inside a label pushes the page sideways: the browser test measures the form's box and the page's scrollWidth.
 - **The test fixture's subject decides the heading**: shortTitle keeps the whole subject when its first sentence is under 12 characters ("Hours." …), so a test asserting the first sentence alone fails on live behaviour; assert what shortTitle gives.
 - **The tab can be tested without the admin shell** by running `website/admin/support-ticket.php` in its own process with stand-in `admin-hub.php`, `sections.php` and `support-ticket-visibility.php` that record the title passed to `tv_admin_start`.

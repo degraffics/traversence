@@ -31,9 +31,10 @@ sub('app/lib/SupportQueue.php',
     "$w[] = '(ticket_no LIKE ? OR ' . $open('(subject LIKE ? OR COALESCE(title, \\'\\') LIKE ?)') . ')'; $a[] = $like; $a[] = $like; $a[] = $like; }   // #2563: and by its title")
 
 # ---- SupportRun: set_field title (page only, a reason, its old value kept for Undo) ---------------------------------------------------------
+# SET_FIELDS (class top, claimed by #2583) is left as it is: applyActions takes 'title' beside it (#2563)
 sub('app/lib/SupportRun.php',
-    "    public const SET_FIELDS = ['done_when', 'tier', 'visibility'];",
-    "    public const SET_FIELDS = ['done_when', 'tier', 'visibility', 'title'];   // title: #2563, a person's only, from the page")
+    "                        if (!in_array($f, self::SET_FIELDS, true)) throw new RuntimeException('the field is ' . implode(' or ', self::SET_FIELDS));",
+    "                        if (!in_array($f, self::SET_FIELDS, true) && $f !== 'title') throw new RuntimeException('the field is ' . implode(' or ', array_merge(self::SET_FIELDS, ['title'])));   // title: #2563, a person's only, from the page")
 sub('app/lib/SupportRun.php',
     "if ($cite === '' && !((($f === 'tier' && $source === 'page') || $f === 'visibility') && $why !== ''))",
     "if ($cite === '' && !((($f === 'tier' && $source === 'page') || $f === 'visibility' || $f === 'title') && $why !== ''))")
@@ -46,27 +47,26 @@ sub('app/lib/SupportRun.php',
     "                            [$w, $u] = self::setTitle($pdo, $tk, (string) $v, $source);\n")
 sub('app/lib/SupportRun.php',
     "    /** #2263 B1: the actions a person on the ticket page takes only with a reason (kept on the thread), each line holding the old value and offering Undo. */",
-    "    /** #2563: a title is at most this long, so the heading and the list show it whole (shortTitle cuts at 90). */\n"
-    "    public const TITLE_MAX = 90;\n"
-    "\n"
-    "    /**\n"
-    "     * #2563 (design #2487 B15): set the ticket's title (its heading, its tab and its list row) from the page, with its thread line and Undo. A\n"
-    "     * person's only: code and agents are refused. The subject stays the record. The line keeps the stored old value (NULL: the subject's first\n"
-    "     * sentence was shown) and the words shown before and after.\n"
-    "     */\n"
+    "    public static function titleMax(): int\n"
+    "    {\n"
+    "        // #2563: a title is at most this long, so the heading and the list show it whole (shortTitle cuts at 90)\n"
+    "        return 90;\n"
+    "    }\n"
     "    private static function setTitle(PDO $pdo, array $tk, string $value, string $source): array\n"
     "    {\n"
+    "        // #2563 (design #2487 B15): set the ticket's title (its heading, its tab and its list row) from the page, with its thread line and Undo. A\n"
+    "        // person's only: code and agents are refused. The subject stays the record. The line keeps the stored old value (NULL: the subject's first\n"
+    "        // sentence was shown) and the words shown before and after.\n"
     "        if ($source !== 'page') throw new RuntimeException('only a person renames a ticket, with the pencil on its page');\n"
-    "        $v = self::one($value);\n"
+    "        $v = self::one($value); $max = self::titleMax();\n"
     "        if (mb_strlen($v) < 4) throw new RuntimeException('write the new title: a few words that say what the ticket is about');\n"
-    "        if (mb_strlen($v) > self::TITLE_MAX) throw new RuntimeException('a title is at most ' . self::TITLE_MAX . ' characters, so it shows whole; this one is ' . mb_strlen($v) . ' (nothing was cut)');\n"
+    "        if (mb_strlen($v) > $max) throw new RuntimeException('a title is at most ' . $max . ' characters, so it shows whole; this one is ' . mb_strlen($v) . ' (nothing was cut)');\n"
     "        $was = SupportQueue::shortTitle($tk); $now = SupportQueue::shortTitle(['title' => $v] + $tk);\n"
     "        if ($now === $was) throw new RuntimeException('the title is already that');\n"
     "        $old = (($tk['title'] ?? null) !== null && (string) $tk['title'] !== '') ? (string) $tk['title'] : null;\n"
     "        $pdo->prepare('UPDATE support_tickets SET title = ? WHERE id = ?')->execute([$v, (int) $tk['id']]);\n"
     "        return ['Title: \"' . $was . '\" to \"' . $now . '\"', ['type' => 'set_field', 'field' => 'title', 'old' => $old, 'new' => $v, 'old_shown' => $was]];\n"
     "    }\n"
-    "\n"
     "    /** #2263 B1: the actions a person on the ticket page takes only with a reason (kept on the thread), each line holding the old value and offering Undo. */")
 sub('app/lib/SupportRun.php',
     "        } elseif ($u['type'] === 'task_withdraw') {\n"
@@ -91,8 +91,8 @@ sub(C,
     "    // #2563 (design #2487 B15): the title's pencil, beside the heading at both widths; its form asks the new title and why (kept on the thread, with Undo)\n"
     "    $ttWhy = $t['merged_into'] !== null ? 'It is merged into another ticket: rename that one' : '';\n"
     "    $tpen = '<button class=\"st-ic st-tpen\" type=\"button\" data-st=\"ttledit\" aria-controls=\"st-ttlform\"' . ($ttWhy !== '' ? ' disabled title=\"' . tv_w_e($ttWhy) . '\" aria-label=\"Change the title: ' . tv_w_e($ttWhy) . '\"' : ' title=\"Change the title\" aria-label=\"Change the title\"') . '><svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/></svg></button>';\n"
-    "    $tform = $ttWhy !== '' ? '' : '<div class=\"st-rf st-ttf\" id=\"st-ttlform\" role=\"group\" aria-label=\"Change the title\" hidden><label for=\"ttl-v\">Title <span class=\"st-hint\">(a few words; at most ' . SupportRun::TITLE_MAX . ' characters. The subject stays as it was sent)</span></label>'\n"
-    "        . '<input id=\"ttl-v\" maxlength=\"' . SupportRun::TITLE_MAX . '\" value=\"' . tv_w_e($ttl) . '\" autocomplete=\"off\" data-spell><label for=\"ttl-why\">Why (kept on the thread)</label><input id=\"ttl-why\" autocomplete=\"off\" data-spell>'\n"
+    "    $tform = $ttWhy !== '' ? '' : '<div class=\"st-rf st-ttf\" id=\"st-ttlform\" role=\"group\" aria-label=\"Change the title\" hidden><label for=\"ttl-v\">Title <span class=\"st-hint\">(a few words; at most ' . SupportRun::titleMax() . ' characters. The subject stays as it was sent)</span></label>'\n"
+    "        . '<input id=\"ttl-v\" maxlength=\"' . SupportRun::titleMax() . '\" value=\"' . tv_w_e($ttl) . '\" autocomplete=\"off\" data-spell><label for=\"ttl-why\">Why (kept on the thread)</label><input id=\"ttl-why\" autocomplete=\"off\" data-spell>'\n"
     "        . '<p class=\"ak-note\" data-st-ttl hidden></p><div class=\"row\"><button class=\"st-b fill\" type=\"button\" data-st=\"ttlapply\">Save title</button><button class=\"st-b\" type=\"button\" data-st=\"ttlcancel\">Cancel</button></div></div>';")
 # CSS: desktop hides the phone's title row; the form spans the grid above the two columns; on the phone it sits under the title
 sub(C,
