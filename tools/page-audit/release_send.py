@@ -53,6 +53,7 @@ DOCS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
 import refusal_reasons  # noqa: E402
+import gate_roles  # noqa: E402
 import session_tell  # noqa: E402   #2558, move 23040: the builder's session told on its PR
 
 HANDOVER = 'releases/handover/'
@@ -378,11 +379,11 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
             missing.append('%s: its latest record is No-go (move %s)' % (g, m.get('n')))
         elif g in ('planning', 'build', 'tier4') and not ident(m):
             missing.append('%s: its Go (move %s) names no session_ or pm-run id (%r); a gate comes from an identified maker' % (g, m.get('n'), str(m.get('session'))[:60]))
-        elif g in ('planning', 'tier4') and builder and ident(m) == builder:
+        elif g in ('planning', 'build', 'tier4') and builder and ident(m) == builder:   # build too (move 22833's ticket; R3a: never the builder)
             missing.append('%s: recorded by the builder\'s own session (move %s); it comes from another session' % (g, m.get('n')))
-        elif g == 'build' and not re.search(r'release\s*&?\s*(and\s*)?qa', str(r.get('role') or ''), re.I):
+        elif g == 'build' and gate_roles.problem(g, r.get('role')):   # gate_roles: the one rule, refused by queue.py at record time too
             missing.append('build: its Go (move %s) is recorded as %r, not the Release & QA Engineering Lead' % (m.get('n'), r.get('role') or 'no role'))
-        elif g == 'tier4' and not str(r.get('role') or '').strip():
+        elif g == 'tier4' and gate_roles.problem(g, r.get('role')):
             missing.append('tier4: its Go (move %s) names no executive role (--role cto, cio, …)' % m.get('n'))
         elif g in ('build', 'tier4') and r.get('sha') != zsha:
             missing.append('%s: its Go (move %s) cites %s, not this zip (%s)' % (g, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
@@ -393,7 +394,7 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
 
 def builder_problem(moves, ticket, builder):
     """Pure (CTO M3; Release & QA r1 must-fix 1): the handover's session is the ticket's builder: it recorded the build's start on the
-    ticket (queue.py record <id> start). '' when it did. The rule that Planning and Tier 4 come from another session rests on it."""
+    ticket (queue.py record <id> start). '' when it did. The rule that Planning, Build and Tier 4 come from another session rests on it."""
     starts = [m for m in moves if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start']
     if any(sess_of(m) == builder for m in starts):
         return ''
@@ -956,7 +957,7 @@ def _utc(t):
     return checkout.parse(t).strftime('%Y-%m-%d %H:%M') if t else ''
 
 
-def holders(h, zp, at, cwd=DOCS):
+def holders(h, zp, at, cwd=DOCS, mirror=None):
     """{path: [reason]} for the files another release holds: looked up on main where the zip check looks (claims as they stood when send.py ran, and
     delivery records on main and on branches pushed lately), never taken from the send job."""
     import checkout, zipcheck
@@ -965,7 +966,7 @@ def holders(h, zp, at, cwd=DOCS):
     me = h['ho']['session']
     allowed = {d.strip() for d in (h['ho'].get('allow_pending') or '').split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(zp)} | checkout.replaced_names(zp)
     allowed |= set(order_over(h, cwd))   # #2564: the PM's recorded order sends it over later releases' claims
-    out = {}
+    out, changes = {}, None
     for name, files, where in zipcheck.others_pending(cwd, zp, allowed, me, claims={'claims': []}, fetch=False):   # delivery records: sent already
         for p in files:
             out.setdefault(p, []).append({'code': 'in-flight/sent', 'path': p, 'release': name})
@@ -980,6 +981,12 @@ def holders(h, zp, at, cwd=DOCS):
         if not STEM.fullmatch(rel) or not SESSION.fullmatch(str(c.get('session') or '')) or any(r['release'] == rel for r in out.get(c['path'], [])):
             continue
         r = {'code': 'in-flight/claim', 'path': c['path'], 'release': rel, 'session': c['session'], 'since': _utc(c.get('since'))}
+        if mirror:   # the same test as the zip check's (move 22634): a claim on other functions of the file holds nothing of this zip's
+            changes = zipcheck.zip_touched(zp, mirror) if changes is None else changes
+            hit = zipcheck.claim_clash(c.get('functions') or [], changes.get(c['path'], set()))
+            if not hit:
+                continue
+            r['name'] = ', '.join(hit)
         if not held(now, c):
             r['released'] = released_at(ref, c, held, cwd)
             if not r['released']:
@@ -1028,7 +1035,7 @@ def tool_ticket(reason, cwd=DOCS):
     return {'code': 'unclassified/new-ticket', 'ticket_title': title}
 
 
-def resolved(reasons, h, zp, at, cwd=DOCS, open_ticket=tool_ticket):
+def resolved(reasons, h, zp, at, cwd=DOCS, open_ticket=tool_ticket, mirror=None):
     """The reasons as the record gives them: who holds a file or a part, a rule's name, and the ticket for a refusal with no code."""
     import audit
     held, titles, out = None, None, []
@@ -1037,7 +1044,7 @@ def resolved(reasons, h, zp, at, cwd=DOCS, open_ticket=tool_ticket):
         nonlocal held, titles
         code = r['code']
         if code == 'in-flight':
-            held = holders(h, zp, at, cwd) if held is None else held
+            held = holders(h, zp, at, cwd, mirror) if held is None else held
             return held.get(r.get('path')) or [dict(r, code='in-flight/unread')]
         if code == 'claimed':
             return claimed_by(r, h, zp, at, cwd)
@@ -1071,7 +1078,7 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
         print(public(reasons, rel_of(h, rc)))
         tell_pr(gh, h.get('pr'), key, public(reasons, rel_of(h, rc)), (h.get('ho') or {}).get('session', ''))   # recorded earlier, comment failed: told now
         return
-    said = resolved(reasons, h, zp, at, cwd)
+    said = resolved(reasons, h, zp, at, cwd, mirror=mirror)
     try:
         rel = dict(rel_of(h, rc, facts), key=key)
     except Exception:   # a file of the mirror that can't be read

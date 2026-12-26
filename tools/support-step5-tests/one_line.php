@@ -77,7 +77,7 @@ foreach ($cases as $st => [$id, $kind, $line]) {
         $ok("$st: the list and the page show the same $what (\"$a\")", $a !== null && $a !== '' && $a === $b, [$a, $b]);
     }
     [$cn, $cd] = $S::taskCounts($pdo, $id);
-    $ok("$st: the count is taskCounts ($cd of $cn), on the row and in the page's task panel", $txt($r, 'data-sq-count', $id) === tv_support_count_words([$cn, $cd]) && strpos($h, 'id="st-tcount">' . $cd . ' of ' . $cn . ' done') !== false);
+    $ok("$st: the count is taskCounts ($cd of $cn), on the row and in the page's task panel", $txt($r, 'data-sq-count', $id) === tv_support_count_words([$cn, $cd]) && ($cn > 0 ? strpos($h, 'id="st-tcount">' . $cd . ' of ' . $cn . ' done') !== false : strpos($h, 'id="st-tcount"') === false));   // #2587: no "0 of 0 done" heading with no tasks
     $ok("$st: the page's line sits at the top, before the tasks", strpos($h, 'data-sq-line="' . $id . '"') !== false && strpos($h, 'data-sq-line="' . $id . '"') < strpos($h, 'id="st-tasks"'));
 }
 [$eid] = $cases['Escalated']; $s = $S::standing($pdo, $T($eid));
@@ -112,7 +112,7 @@ $id = $mk('Counts'); $set($id, ['status' => 'Resolving']);
 $task($id, 'A', 'Builder', 'Done'); $task($id, 'B', 'Builder'); $w = $task($id, 'C', 'Builder', 'Withdrawn'); $task($id, 'Resolve task #' . $w . ': run it again', 'Project Manager', 'Done');
 $ok('counts: 1 of 2 on the row and on the page', $txt($row($id), 'data-sq-count', $id) === '1 of 2 tasks done' && strpos($page($id), 'id="st-tcount">1 of 2 done') !== false);
 $id = $mk('No tasks'); $set($id, ['status' => 'Diagnosing']);
-$ok('counts: none reads "No tasks yet"; the line says what to do', $txt($row($id), 'data-sq-count', $id) === 'No tasks yet' && $S::standing($pdo, $T($id))['line'] === 'No task is open: it has no tasks', $S::standing($pdo, $T($id)));
+$ok('counts: none reads "No tasks yet"; the line says "No tasks yet" too (#2587)', $txt($row($id), 'data-sq-count', $id) === 'No tasks yet' && $S::standing($pdo, $T($id))['line'] === 'No tasks yet', $S::standing($pdo, $T($id)));
 
 // (6) edges and failures
 $id = $mk('Long'); $set($id, ['status' => 'Pending', 'pending_kind' => 'service', 'pending_detail' => str_repeat('a very long word list ', 11)]);
