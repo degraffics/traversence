@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2529,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on 5a, handoffs/2529-plan.md r2 (1bbe631), with the ADR gate's 8 conditions (22483). Recorded for condition 7: Jason, 2026-12-25 ~14:50 UTC: 'allow all of these jobs to be worked on so that they dont have to follow the one-by-one gate.' Split approved: 5a is the server side, with Done-when support-founder-answer-test (founder_answer_flow.php, points 1\u20135, run in America/Phoenix and UTC); 5b is the page, with its own ticket, after 3a, 3b and 4 are live. The #2481 guarantee, that only Jason's own account answers, must hold.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22492,
-   "at": "2026-12-25T14:54:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2529,
    "design": {
     "kind": "approve",
     "role": "Project Manager",
@@ -4710,7 +4697,21 @@
    },
    "n": 22891,
    "at": "2026-12-26T01:20:13Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy and access) Go, release 6a Create ticket (PR #2979, zip 576ac41b\u2026, base live 44e8c4b). I confirmed the sha and diffed all 6 files against 44e8c4b. php -l is clean. Access: support-create.php requires a session, POST, CSRF, a staff row and Access::can('support.create'). The member search is only for logins with Back-Office and returns 8 accounts at most with a masked email. 'created' answers only the login whose made_by_uid matches. close_test closes only is_test tickets by their maker. channel=Founder comes from Access::isFounder(), never the form. Critical is refused from the form. A ticket about a member, or with held or sensitive words, is restricted from its first save (visibilityFor). Test tickets never take the queue's turn or start an agent run. Failures open one system ticket without the form's words. The fail-closed private page (#2549) is done: missing access() gives the private line. Re-run here on 44e8c4b + zip: support-create-ticket-test 80/80 (with PR #2978's map as the repo copy; 79/80 against main's map), test_support_visibility 61/0, session_door 113/115 (the same 2 fail on live alone). Conditions: (1) PR #2978, the repo's copy of the map, merges with this release (its map is byte-equal to the zip's). (2) made_subject is written raw, beside 1b's maskCards. Whichever of #2530 6a and #2543 1b goes live second (both are on 44e8c4b and share SupportQueue, SupportRun and the console) must run made_subject through maskCards on write and add it to maskStored's columns. That rebase comes back to me.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30"
+   },
+   "n": 22892,
+   "at": "2026-12-26T01:20:16Z"
   }
  ],
- "last_n": 22891
+ "last_n": 22892
 }
