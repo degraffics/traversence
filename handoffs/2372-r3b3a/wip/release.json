@@ -1,0 +1,62 @@
+{
+ "ticket": 2372,
+ "title": "Cart R3b-3 (part a): a tax-only press keeps its QuickBooks invoice 10 minutes and the next press uses it (the CFO's preference, Tier 4 condition on R3b-1); the press limit counts only unknown-tax presses; at window_max an unpriced hold's close tells the buyer once (the CTO's 23419/23420)",
+ "why": "The CFO's Tier 4 on R3b-1 (c6ad4e28) and its condition; the plan, move 23399; the CFO's note on #3029 (count only presses where the tax is unknown), relayed by the PM; CartHold.php returned by R3b-2 (move 23413). The CTO's Tier 4 on R3b-2 (moves 23419/23420): a hold voided at the window's end must send one 'nothing charged' email. Rebuilt on R3b-2 live (release #893, sync ae36704).",
+ "switch": "",
+ "high_risk": true,
+ "tier4_roles": [
+  "cfo",
+  "cto"
+ ],
+ "scope": [
+  "app/lib/CartHold.php",
+  "app/lib/CartCheckout.php",
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md"
+ ],
+ "changes": [
+  {
+   "what": "CartHold::place: a press refused for the tax no longer voids its order's invoice. Nothing is held; the hold row is closed (voided, settled_told) with the invoice's tax and kept_until = now + KEEP_S (600 s) and kept_key, a fingerprint of the holder, the card's mode, each line (kind, ref, cents, taxable, title), the billing address, name and email. The next press whose fingerprint matches and whose tax is the kept tax re-opens that row under its own key (held, its window restarted, its card) and goes on with the same order, lines, items and invoice: no new invoice. Any other press first lets every kept one go (Orders::cancelUnpaid: the order void, the invoice voided). The sweep (on each place and pay_wait_tick) lets go one past KEEP_S. ensure() adds kept_until and kept_key, guarded by information_schema.",
+   "where": "app/lib/CartHold.php (place, ensure, sweep, dropKept; KEEP_S)",
+   "source": "the CFO's preference (move 23399); R29: no money moves in any of this, and the authorization path is unchanged"
+  },
+  {
+   "what": "CartHold::stepLocked: an unpriced hold (place() stopped while getting its invoice) closed at window_max no longer marks settled_told before close(), so close() reaches settled() once and the buyer gets exactly one #emailnone ('nothing was held or charged; everything's still in your cart'). settled()'s UPDATE … WHERE settled_told = 0 keeps it to one; a tax-only refusal (kept for the next press) and refuse() still send none (the page said it).",
+   "where": "app/lib/CartHold.php (stepLocked)",
+   "source": "the CTO, #2372 moves 23419 and 23420 (a switch-on condition); R26"
+  },
+  {
+   "what": "The press limit (R3b-3 b): past 5 tax-only presses in 10 minutes, a press with the tax unknown is paused, and any other goes on only if it uses the holder's live kept invoice (same lines, address, card mode and its tax): CartHold::place refuses every other press (a wrong tax, a changed address) before it makes or voids an invoice, leaving the kept one for the right press",
+   "where": "app/lib/CartCheckout.php (place); app/lib/CartHold.php (place: reuse_only)",
+   "source": "the CFO's note on #3029; Release & QA's No-go on ed8762ac (a wrong non-null tax skipped the cap)"
+  },
+  {
+   "what": "FAQ 0160: the second press uses the same invoice within 10 minutes; when working out the tax pauses; an order cut off before its hold is made is closed within 10 minutes with one email",
+   "where": "app/ui/faq/080-…/0160",
+   "source": "R16"
+  }
+ ],
+ "tests": [
+  "tools/cart-tests/test_cart_checkout.php",
+  "tools/cart-tests/test_cart_hold.php",
+  "tools/cart-tests/test_cart_lines.php",
+  "tools/cart-tests/test_cart_emails.php"
+ ],
+ "evidence": "Rebuilt on the live mirror after R3b-2 (Sync 2026-12-26 18:52 UTC, ae36704; R3b-2's CartHold.php and CartHoldEmails.php byte-identical to zip eb4dffb8): part (a) three-way merged from 778876a onto live's CartHold.php (clean), CartCheckout.php unchanged on live since 778876a (R3b-3 (b)'s plus the one line). Local MariaDB and the QuickBooks stand-in on 127.0.0.1 (R29; no real money): test_cart_checkout 63/0 (3 new: past the cap a wrong tax, another wrong tax and the right tax with a changed address are each refused with no invoice made or voided; they and the right-tax check fail on ed8762ac), test_cart_hold 93/0, test_cart_lines 85/0, test_cart_emails 42/0 (the three new window_max checks fail 2 of 3 on live's CartHold.php: no email). php -l clean; PHP 8.0.",
+ "notes": "Includes R3b-3 (b)'s CartCheckout.php: it replaces cart-taxlimit-r3b3-2372 ((b)), which never went. An order kept for a tax-only press stays 'pending' (unpaid) for up to 10 minutes before it's voided.",
+ "done_when": [
+  {
+   "test": "tools/cart-tests/test_cart_checkout.php",
+   "what": "one invoice for the tax round trip; kept invoices voided on change or after 10 minutes"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_hold.php",
+   "what": "R1's place with the kept invoice"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_emails.php",
+   "what": "an unpriced hold at window_max: voided, exactly one nothing-charged email, never two"
+  }
+ ],
+ "done_when_live": "Switched off: nothing changes on the page; CartHold::place is reached only while CartHold is on.",
+ "map": "handoffs/2372-r3b3a-map.json"
+}

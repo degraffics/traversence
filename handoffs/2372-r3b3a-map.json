@@ -1,0 +1,108 @@
+{
+ "ticket": 2372,
+ "release": "cart-taxreuse-r3b3a-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 778876a",
+ "path": [
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:dropKept"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Orders.php:cancelUnpaid"
+  },
+  {
+   "kind": "table",
+   "name": "cart_holds"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_holds",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "orders",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartHold.php:place",
+  "app/lib/CartHold.php:sweep",
+  "app/lib/CartHold.php:ensure",
+  "app/lib/Orders.php:cancelUnpaid",
+  "app/lib/CartCheckout.php:place"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/CartHold.php:dropKept",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "kept_until",
+     "reuse the invoice",
+     "tax-only",
+     "invoice_void"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartHold.php:254 (place(): the tax refusal voided the invoice at once; nothing kept one)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "Place order",
+   "expected": "tools/cart-tests/test_cart_checkout.php passes: the tax round trip makes one invoice, a changed address voids the kept one, the sweep voids one past 10 minutes, a press with the tax shown is never paused",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_checkout.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "CartHold",
+   "expected": "tools/cart-tests/test_cart_hold.php passes",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_hold.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "CartHold",
+   "expected": "an unpriced hold closed at window_max sends exactly one 'Nothing was charged' email (the CTO, 23419/23420)",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_emails.php"
+  }
+ ]
+}

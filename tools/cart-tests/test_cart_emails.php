@@ -28,7 +28,7 @@ $adm = new PDO("mysql:host=$host", $user, $pw, [PDO::ATTR_ERRMODE => PDO::ERRMOD
 $adm->exec('DROP DATABASE IF EXISTS cart_emails_test'); $adm->exec('CREATE DATABASE cart_emails_test');
 foreach (['DB_HOST' => $host, 'DB_DATABASE' => 'cart_emails_test', 'DB_USERNAME' => $user, 'DB_PASSWORD' => $pw, 'APP_SECRET' => 'cart-hold-test', 'QB_ENV' => '',
     'QB_SANDBOX_CLIENT_ID' => 'sandbox-id', 'QB_SANDBOX_CLIENT_SECRET' => 'sandbox-secret', 'QB_CLIENT_ID' => 'prod-id', 'QB_CLIENT_SECRET' => 'prod-secret',
-    'QB_TEST_API' => 'http://127.0.0.1:' . $port] as $k => $v) putenv("$k=$v");
+    'QB_TEST_API' => 'http://127.0.0.1:' . $port, 'DOMAINS_MODE' => 'mock', 'DOMAIN_SALES_MODE' => 'mock', 'SES_MODE' => 'off', 'SMTP_HOST' => ''] as $k => $v) { putenv("$k=$v"); $_ENV[$k] = $v; }   // no Name.com; no mail server (its sends go to CartHoldEmails::$send or fail), the CTO, move 23440
 require_once $root . '/app/lib/Database.php';
 require_once $root . '/app/lib/CartMove.php';
 require_once $root . '/app/lib/QrIssue.php';
@@ -182,6 +182,18 @@ $m = $mail[0] ?? ['text' => ''];
 $t('to Pat and to Brew House\'s billing email', array_column($mail, 'to') === ['pat@example.com', 'billing@brewhouse.example'], array_column($mail, 'to'));
 $t('"Good news, Pat: Brew House\'s order is confirmed." and See your order in Brew House\'s cart', str_starts_with($m['text'], 'Good news, Pat: Brew House\'s order is confirmed.') && str_contains($m['text'], '/qr/cart.php?order=' . $id . '&for=listing:40'), $m['text']);
 
+echo "Left unpriced past window_max: closed once, the buyer told once (#emailnone; the CTO, #2372 moves 23419/23420)\n";
+$c11 = $code($U, 500, 'Porch sale');
+$id = CartHold::place($pdo, 7, $U, [['kind' => 'go_code', 'ref' => (string) $c11, 'title' => 'Porch sale', 'cents' => 500]], ['token' => 'tok-stuck-1'], $B(43), $key());
+// as if place() stopped while getting its invoice: nothing held, not priced, still open, never told
+$pdo->prepare("UPDATE cart_holds SET state = 'held', priced = 0, charge_id = '', captured_cents = 0, settled_told = 0, closed_at = NULL, window_max = ? WHERE id = ?")->execute([date('Y-m-d H:i:s', time() - 60), $id]);
+$pdo->prepare("UPDATE orders SET status = 'pending' WHERE id = ?")->execute([(int) $hold($id)['order_id']]);
+$mail = [];
+$st = CartHold::step($pdo, $id);
+$t('at window_max an unpriced hold is voided and marked told', $st === 'voided' && (int) $hold($id)['settled_told'] === 1, $hold($id));
+$t('exactly one "nothing charged" email to the buyer (released, nothing held or charged; the cart waits)', count($mail) === 1 && $mail[0]['to'] === 'pat@example.com' && str_starts_with($mail[0]['subj'], 'Nothing was charged; your cart is waiting')
+    && str_contains($mail[0]['text'], 'nothing was held or charged') && str_contains($mail[0]['text'], 'Everything\'s still in your cart.'), $mail);
+$t('never two: stepping and sweeping again send nothing more', (function () use ($pdo, $id, &$mail) { CartHold::step($pdo, $id); CartHold::sweep($pdo); CartHold::step($pdo, $id); return count($mail) === 1; })(), count($mail));
 echo "The receipt adds up, or nothing is sent\n";
 foreach ([$id0] as $hid) { $hh = $hold($hid); $kk = array_filter($items($hid), fn ($i) => $i['state'] === 'done');
     $t('a real order: its kept lines plus their tax equal the amount charged', array_sum(array_map(fn ($i) => (int) $i['cents'] + (int) $i['tax_cents'], $kk)) === (int) $hh['captured_cents']); }

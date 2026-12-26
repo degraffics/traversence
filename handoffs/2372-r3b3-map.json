@@ -1,0 +1,75 @@
+{
+ "ticket": 2372,
+ "release": "cart-taxlimit-r3b3-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 778876a",
+ "path": [
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:taxTries"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:place"
+  },
+  {
+   "kind": "table",
+   "name": "cart_holds"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_holds",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartCheckout.php:place",
+  "app/lib/CartHold.php:place",
+  "app/lib/CartHold.php:ensure"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/CartCheckout.php:taxTries",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tax-only",
+     "TAX_TRIES",
+     "The tax changed since you looked",
+     "rate limit",
+     "RateLimit"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartHold.php:254 (place(): the tax refusal that voids the invoice; nothing counts them)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "Place order",
+   "expected": "tools/cart-tests/test_cart_checkout.php passes: five tax-only presses each make one invoice, the sixth is refused with its reason and makes none, an untaxed cart is never paused, the 10 minutes end the pause",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_checkout.php"
+  }
+ ]
+}
