@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T04:56:17.795Z",
+ "at": "2026-12-26T05:06:17.027Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8296,7 +8296,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (38 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (39 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10944,7 +10944,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/release-gate-tests/markdelivery-migration.php passes: a delivery of two mirrored files and one app/migrations file, byte-matching the sync, is written live:true on all three with status live; a delivery with a mirrored file that does not match stays pending; a delivery of migrations only is not marked; the Release test with no migration still marks as before (stage: Build test)",
-   "session": "",
+   "session": "PM task call (2266-261226050246)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -10957,7 +10957,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -19436,12 +19436,51 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2576 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2577,
+   "at_utc": "2026-12-26T05:05:36Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "Split from task #2559: Needs:",
+   "what": "Split from task #2559: Needs:",
+   "was": "task",
+   "why": "Trimmed from task #2559 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: Needs:; The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request; development is one kind of task), decisions/0184-the-support-queue.md; 0016 (Verificat",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2559)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2577 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -19883,8 +19922,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 88,
+   "count": 83,
    "last_day": [
+    {
+     "record": 44501,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2026-12-26 05:02 UTC · No activity for 6 hours at Building (Priority 2: its stall tim…"
+    },
+    {
+     "record": 44499,
+     "ticket": 2261,
+     "kind": "incident",
+     "words": "0182: ticket #2261 · task #2261 · 2026-12-26 05:02 UTC · No activity for 6 hours at Building (Priority 2: its stall tim…"
+    },
+    {
+     "record": 44496,
+     "ticket": 2244,
+     "kind": "incident",
+     "words": "0182: ticket #2244 · task #2244 · 2026-12-26 05:02 UTC · No activity for 6 hours at Building (Priority 1: its stall tim…"
+    },
+    {
+     "record": 44494,
+     "ticket": 2182,
+     "kind": "incident",
+     "words": "0182: ticket #2182 · task #2182 · 2026-12-26 05:02 UTC · No activity for 6 hours at Building (Priority 1: its stall tim…"
+    },
     {
      "record": 44475,
      "ticket": 2434,
@@ -19980,30 +20043,6 @@
      "ticket": 2531,
      "kind": "incident",
      "words": "0182: ticket #2531 · task #2531 · 2026-12-26 01:06 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 44236,
-     "ticket": 2266,
-     "kind": "incident",
-     "words": "0182: ticket #2266 · task #2266 · 2026-12-26 00:25 UTC · A fetched batch answer (Dec 26, 00:10 UTC) not applied: no fil…"
-    },
-    {
-     "record": 44233,
-     "ticket": 2526,
-     "kind": "incident",
-     "words": "0182: ticket #2526 · task #2526 · 2026-12-26 00:18 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 44222,
-     "ticket": 2272,
-     "kind": "incident",
-     "words": "0182: ticket #2272 · task #2272 · 2026-12-26 00:10 UTC · A fetched batch answer (Dec 25, 20:42 UTC) not applied: no fil…"
-    },
-    {
-     "record": 44214,
-     "ticket": 2266,
-     "kind": "incident",
-     "words": "0182: ticket #2266 · task #2266 · 2026-12-26 00:08 UTC · A fetched batch answer (Dec 25, 21:47 UTC) not applied: no fil…"
     }
    ]
   },
@@ -20036,9 +20075,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13865,
+   "agent": 13877,
    "escalation": 133,
-   "substitution": 1770,
+   "substitution": 1772,
    "person": 4131,
    "governance": 102
   },
@@ -20150,9 +20189,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 105,
+    "agent": 117,
     "escalation": 0,
-    "substitution": 98,
+    "substitution": 100,
     "person": 29,
     "governance": 0
    }
@@ -20160,7 +20199,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 287,
+    "agent": 288,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20226,7 +20265,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 442,
+    "substitution": 444,
     "person": 1514,
     "governance": 22
    },
@@ -20256,7 +20295,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9371,
+    "agent": 9382,
     "escalation": 116,
     "substitution": 1060,
     "person": 1442,
@@ -21497,7 +21536,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 33,
+    "agent": 34,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21517,7 +21556,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 89,
+    "substitution": 91,
     "person": 29,
     "governance": 0
    },
@@ -21533,7 +21572,7 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 56,
+    "agent": 67,
     "escalation": 0,
     "substitution": 9,
     "person": 0,
@@ -21550,6 +21589,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T05:04:59Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T05:03:07Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2534,
     "at_utc": "2026-12-26T04:51:55Z",
@@ -21710,31 +21763,17 @@
     "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T03:36:31Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T03:35:41Z",
-    "who": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 353,
+  "planning": 354,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
   "confirmation": 120,
   "stuck": 47,
-  "done": 57
+  "done": 56
  }
 }
