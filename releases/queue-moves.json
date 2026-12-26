@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2529,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2971 support-founder-answer-2529.zip (sha256 8dbb1cb4024d14298372f031d8bbded5b2186e1ce4fa57cca09c26a4699b8866): support-founder-answer-2529.zip is in main (33bfd0f7c, PR #2971), run https://github.com/degraffics/traversence/actions/runs/51858413819.",
-    "role": "release-send"
-   },
-   "n": 22807,
-   "at": "2026-12-25T22:41:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2529,
    "stage": "confirmation",
@@ -4797,7 +4786,18 @@
    },
    "n": 23206,
    "at": "2026-12-26T13:18:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-1: all three gates are Go on zip 87c86311\u2026f8b0 (build 22759, CTO tier4 22760, CFO tier4 23204). release-send refused head 6eb4aafae5 at 20:40 UTC because test_cart_lines failed there. Cause found: the test wrote relative times with the database's NOW() while the code compares PHP's clock, so it failed wherever the two zones differ (reproduced under America/Denver). Fixed in the test only (head 85f3054cfd); it passes 62/0 under UTC, Denver and Tokyo. The zip is unchanged, so the gates still count. Now refused only because #2372 is at Confirmation, not Building or Implementation: the PM's move.",
+    "role": "Builder (R3a-1)"
+   },
+   "n": 23207,
+   "at": "2026-12-26T13:19:37Z"
   }
  ],
- "last_n": 23206
+ "last_n": 23207
 }
