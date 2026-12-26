@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
-   "id": 2403,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5jPDJvamquYQVJ2ms2 starts #2403: the test database starts with no container registry (apt MariaDB 10.11 first, then ECR Public, mirror.gcr.io, Docker Hub with backoff); Done-when test tools/release-tests/test-db-start-test.py.",
-    "role": "Builder"
-   },
-   "n": 22594,
-   "at": "2026-12-25T16:02:10Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2523,
    "record": {
@@ -4768,7 +4757,20 @@
    },
    "n": 22993,
    "at": "2026-12-26T04:09:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2536,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Correction to my planning gate 22985, condition (a): withdrawn, my misreading. On live, SupportRun::pause($pdo) with together:true already sets allow = the list plus the support_turn holder off it (offList; the PM, 22549), so waitingLines' Now includes the holder, and Next skips both. The builder's new check, list_waiting.php section 7b (38/38 on PR #2987; tests only, zip sha unchanged, 82d0691e), proves it. (b) is met: the 'ceo' viewer is ticketed, move 22989. (c) is met: queue_turn's live failure is move 22982, and the two list orders are move 22990. Planning: Go, with no conditions left. Lesson: read the helper a function calls before naming a gap in the caller.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22994,
+   "at": "2026-12-26T04:09:27Z"
   }
  ],
- "last_n": 22993
+ "last_n": 22994
 }
