@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2526,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go again, release 2a (zip 1464b3c7\u2026, PR #2970); replaces 22787 on ae798234. I confirmed the sha. Compared file by file with ae798234: the PHP is byte-identical; the FAQ file is the same bytes, renamed 0130 \u2192 0135; release.json changes only that path and its evidence. So 22787's review stands. Still built on base 2f86cb9: by the PM's order it rebases onto #2529 r5a's live Sync and comes back for a re-gate. Note: #2531 r7 also adds a 0135-\u2026 FAQ file in 180-work-queue (a different name, so no overwrite). One of the two may want another number.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "1464b3c791e3e1f49313a35d974702cb9c34f46a27402c1de1391a896b8b3f32"
-   },
-   "n": 22796,
-   "at": "2026-12-25T21:53:25Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4791,7 +4777,21 @@
    },
    "n": 23195,
    "at": "2026-12-26T13:02:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2587,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2587 build gate, separate session, zip f6d4cb90\u2026ff8f (PR #3004, head 2761ba58d; support-ticket-console.php +3 -3, SupportQueue.php +1 -1, FAQ 0150 and 0160). Laid over fresh copies of live f685c3d (still live), paused and unpaused, a new copy per test. Every test exits 0 both ways: support_empty_words (the Done-when) 10/0, support-one-line-test 130/0, ticket 27/0, ticket.mjs 47/0, ticket_layout 18/0, ticket_true 16/0, ticket_true.mjs 14/0, support-list-waiting-test 38/0, founder_wait 157/0, support-founder-page-test 96/0, no_dead_ends 40/0, support_title_edit-test 76/0. The Done-when fails on live alone (6 fails). Overlap with #2570, for allow_pending support-list-order-2570, confirmed: #2587's one SupportQueue.php hunk is in standingFull (line 2169), and #2570's are listOrder (added), nextInOrder, listPage and listByStatus. No function is shared, and a three-way merge of the two SupportQueue.php copies over live f685c3d has no conflicts and passes php -l. Read: words only (a ticket with no tasks reads 'No tasks yet', the empty task count is hidden and not repeated in the top line, the empty tasks note is shorter); escaped as before; nothing removed; php -l clean.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "f6d4cb906e4a9e8ab7991e2924790d73bd9ac83ed1553cd6e5fd960fa929ff8f"
+   },
+   "n": 23196,
+   "at": "2026-12-26T13:05:25Z"
   }
  ],
- "last_n": 23195
+ "last_n": 23196
 }
