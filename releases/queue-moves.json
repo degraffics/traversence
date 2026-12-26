@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "1a: the privacy guard's conditions 2 and 4-8 (22519) fixed on branch claude/support-visibility-r1 (b3cf550): multi-ticket API acts check every ticket and a merge carries restricted; Verify by code held for a private ticket (a person records it, API only until 1b's form) and packetFor refused; releases/support-private.json (ids and keys, written by the site through DocsRepo::saveSupportPrivate) and support_move.py refuses words on a private ticket; alarms, No-go and system tickets by number (outWords); Account and Billing restricted by category. test_support_visibility.php 58/0, 4 planted faults fail it; test_support_move_private.py 9/0; area tests equal to the live mirror's own run (reply_step opens its sample to staff). 9-10 to ticket before release 6. Waiting: #2523 live for condition 3 (toBuildJob), then the zip, Release & QA, the CTO's Tier 4.",
-    "role": "builder"
-   },
-   "n": 22547,
-   "at": "2026-12-25T15:24:21Z"
-  },
-  {
    "session": "Release & QA (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
    "id": 2534,
    "record": {
@@ -4741,7 +4730,21 @@
    },
    "n": 22946,
    "at": "2026-12-26T03:28:23Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 No-go, release 4 (PR #2984, zip d17ad0b4\u2026, base live 57ecf82), for two fixes. I confirmed the sha and diffed every file against 57ecf82. php -l is clean. What holds: SupportAct::begin sits after the file's POST, CSRF, Back-Office and #2525/#2549 access block, so a refused login stores nothing. Keys are 32 hex characters with primary key (k, uid); a replay is the same login only, a key from another ticket is refused, and reads (look, stamp, standing) store nothing. Rows are pruned after 7 days on write, and the table is staging OWN. finish() stores failures and fatals as failed. Restart it is the existing move higher_tier_acted through apply(). Save's conflict names stamp's agent, on a ticket the login reads in full. FIX 1: the stored answer is the whole JSON the page was told, and it can hold ticket words, against the file's own 'keys hold no words' and against the CFO's condition 1 once 1b is live. The conflict answer carries 'theirs' and 'yours' (a subject as typed, so possibly a card number before masking), and act actions returns line texts and results. Store only ok, the code, the message and non-word fields (status, delivered, run, go, added), and drop fields, results and line texts. Or run the stored JSON through maskCards and add support_action_keys.answer to 1b's maskStored. The first is preferred. FIX 2: test_support_visibility.php gives 6 of 61 failed with this zip here, because its site copy doesn't include app/lib/SupportAct.php (require_once fails). Add it to that test's file list so the named privacy test passes with 4. TIER IV RULING (my role, the PM's routing) on 'Suggest a change to 0184 \u00a75': Go, worded as 'every page action carries a one-time key; a repeat by the same login on the same ticket returns the stored answer and runs nothing, and Look now reads it. Keys hold no ticket words and are kept 7 days.' The ADR manager writes it into 0184 \u00a75's note citing this move.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "d17ad0b4f05efda9d497bd50588a87223839e556e2a0a75efd0ec24f6023d37a"
+   },
+   "n": 22947,
+   "at": "2026-12-26T03:29:21Z"
   }
  ],
- "last_n": 22946
+ "last_n": 22947
 }
