@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2525,
-   "record": {
-    "kind": "incident",
-    "body": "R3a: a stage's go/no-go is checked by code and never by the builder. Who: the builders of 1a (#2525, moves 22698/22748/22767), 5a (#2529, 22788), 2a (#2526, 22813) and r7 (#2531, 22798) each recorded the build gate from their own session. Evidence: releases/queue-moves.json (each move's session = the builder's); release_send.py line ~251 checks the builder's session only for planning and tier4. Action: the fix is on move 22833's ticket; the independent Release & QA session (session_01CXLi5m6NqGBnwvLYRogYX1) gates 2a, then r7, then reviews the live 1a and 5a after the fact, and a finding opens a ticket.",
-    "role": "Project Manager",
-    "etype": "session-rule",
-    "eby": "builder session (build gate)"
-   },
-   "n": 22836,
-   "at": "2026-12-25T23:54:07Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2529,
    "record": {
     "kind": "incident",
@@ -4801,7 +4788,18 @@
    },
    "n": 23235,
    "at": "2026-12-26T13:35:32Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2587,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #3004 support-empty-words-2587.zip (sha256 9a1f915396610f8916080f118eabe3b3bda60193952456fd250e0f83171e8043): support-empty-words-2587.zip is in main (bd7c41d58, PR #3004), run https://github.com/degraffics/traversence/actions/runs/51954485718.",
+    "role": "release-send"
+   },
+   "n": 23236,
+   "at": "2026-12-26T13:35:36Z"
   }
  ],
- "last_n": 23235
+ "last_n": 23236
 }
