@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
-   "record": {
-    "kind": "result",
-    "body": "Cause found, and it's a stale test on 1b's branch, not a release and not a privacy harm. main's test_support_visibility.php (since 2a's integration, f7d73cb) already reads (d) as per-status splits summing to 4: with main's test, 61/0 on 2a over a3fcafc, on 71fe201 (2a live) and on live 44e8c4b. 1b's PR #2973 (head a65b4109) carries an older copy of the file: its line 117 is the pre-2a '4 private' check, so the PR would put the stale check back on main. With main's line 117 spliced into 1b's file, it's 61/0 on the 1b zip over 44e8c4b. On every tree, no hidden word is on the list and the private sentence shows. Fix: 1b's builder takes main's line 117 (rebase the test onto main); nothing to change on the site. This ticket closes when that lands.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22881,
-   "at": "2026-12-26T01:14:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2543,
    "record": {
     "kind": "result",
@@ -4797,7 +4786,18 @@
    },
    "n": 23280,
    "at": "2026-12-26T14:53:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "design": {
+    "kind": "approve",
+    "role": "Project Manager",
+    "note": "Design approve for cart R3a-2 (the cart and stepped checkout pages, member and guest): built to round 33's mockups, design/2372-cart/*-1280.png and *-390.png (commit 255972c11, #2942), drawn by the design owner (Cart/Shop) and re-checked by round 32's nine reviewers, the CFO and CTO among them (#2940, #2941). Anything the build changes from these drawings comes back for review before handover."
+   },
+   "n": 23281,
+   "at": "2026-12-26T14:55:24Z"
   }
  ],
- "last_n": 23280
+ "last_n": 23281
 }
