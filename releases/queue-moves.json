@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Ruling, choice (a), the recorded text. Jason's words were 'Only the current work weve discussed should be allowed to go simultaneous.' They make only the list run at once and leave every other ticket under #2426's one turn. My brief's 'every other ticket stays paused' over-read them. So the list tickets run at once, and one off-list ticket holds the #2426 turn, which advance() passes in order, skipping list tickets; a list ticket that ends pulls in nothing (ADR conditions 1\u20134). Tier II: at the switch, the off-list turn goes to the current support_turn holder if it's off the list, else the first in #2426's order. The list is the 12 tickets read on live (5, 6, 169, 58, 125, 171\u2013177), plus the support tickets linked to the machinery fixes started since then: #2522, #2534 and #2532 itself, where they exist.",
-    "role": "Project Manager"
-   },
-   "n": 22549,
-   "at": "2026-12-25T15:24:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
@@ -4738,7 +4727,18 @@
    "note": "Back to building for release 3b (3a is live as Release #870; 3b's zip support-ticket-layout-2527 is built on 57ecf82). The PM's 22930 moved it to confirmation for 3a only.",
    "n": 22948,
    "at": "2026-12-26T03:31:57Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "3b built on live 57ecf82: support-ticket-layout-2527.zip sha256 ca61a3573c3b5d3ef58bd3f800459d2411d1b5b8d3c500dd447d27b4a67f1225 (branch claude/2527-r3b-plan, 37d8d24; plan handoffs/2527-plan-3b.md). Title as heading and tab (masked when private, fails closed), Details as drawn (Status/Priority out per C3, Who can see it), Tasks with Done and Withdrawn folds (B9), thread with System steps too and raw folds (B2). Tests: ticket_layout 15/0, ticket 27/0, ticket.mjs 46/0, ticket_true 15/0 and .mjs 14/0, one_line 100/0, founder_wait 157/0. Not handed over: zipcheck refuses while #2527 is at confirmation; asked the PM to move it back to Building. Proposed 3c: the title pencil with reason and Undo (B15), needs a stored title.",
+    "role": "builder"
+   },
+   "n": 22949,
+   "at": "2026-12-26T03:32:04Z"
   }
  ],
- "last_n": 22948
+ "last_n": 22949
 }
