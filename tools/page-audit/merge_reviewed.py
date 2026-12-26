@@ -16,7 +16,8 @@ merged when:
       session that recorded a start on the ticket;
   (b) its checks are green (release_send.checks_green).
 Otherwise it waits, and the reason is told on the PR once per head and reason (session_tell.tell), like release-send's other comments.
-Release PRs are left to release_send.py next/send/land, unchanged. Draft PRs and PRs with no ticket are skipped (a session's own
+Release PRs are left to release_send.py next/send/land, unchanged. A PR touching the workflows, .claude/, CLAUDE.md, README.md, decisions/ or the
+gate and hook code (PERSON_ONLY, GATE_CODE; Release & QA, move 23228) is never merged here, Go or not: it stays for a person. Draft PRs and PRs with no ticket are skipped (a session's own
 handoff and docs PRs keep their standing OK). Test: tools/workflow-tests/test_merge_reviewed_pr.py.
 """
 import hashlib, re
@@ -30,6 +31,19 @@ BRANCH_ID = re.compile(r'-(\d{3,6})$')
 TICKET_LINE = re.compile(r'^\W*Ticket\W[^\n#]*#(\d{3,6})\b', re.M | re.I)
 QA_ROLE = re.compile(r'release\s*&?\s*(and\s*)?qa', re.I)
 HEAD = re.compile(r'[0-9a-f]{40}')
+# Release & QA No-go, move 23228: a PR touching any of these is never merged by code, Go or not: it stays for a person.
+PERSON_ONLY = ('.github/', '.claude/', 'CLAUDE.md', 'README.md', 'decisions/', 'tools/session-hooks/')
+GATE_CODE = re.compile(r'^tools/page-audit/(release_send|merge_reviewed|gate_roles|queue|send|zipcheck|checkout)\.py$|^tools/page-audit/[^/]*hook[^/]*$', re.I)
+
+
+def person_only(files):
+    """Pure: the PR's files that keep it for a person (move 23228): the workflows, Claude settings, the rule files, decisions, gates and hooks."""
+    out = []
+    for f in files:
+        for name in (str(f.get('filename', '')), str(f.get('previous_filename') or '')):
+            if name and (name.startswith(PERSON_ONLY) or GATE_CODE.match(name)):
+                out.append(name)
+    return out
 
 
 def is_release(files):
@@ -82,7 +96,7 @@ def review_problem(moves, ticket, head, authors):
 def verdict(pr, files, moves, commit_messages, runs):
     """Pure: ('skip'|'wait'|'merge', ticket, [why], authors) for one open PR."""
     head, branch = str(pr['head']['sha']), str(pr['head']['ref'])
-    if (is_release(files) or pr.get('draft') or not branch.startswith('claude/')
+    if (is_release(files) or person_only(files) or pr.get('draft') or not branch.startswith('claude/')
             or (pr['head'].get('repo') or {}).get('full_name') != rs.REPO or not HEAD.fullmatch(head)):
         return 'skip', None, [], set()
     ticket = ticket_of(branch, pr.get('body'))
@@ -102,7 +116,7 @@ def run(gh, cwd=rs.DOCS):
     for pr in gh.open_prs():
         n, head = pr['number'], str(pr['head']['sha'])
         files = gh.files(n)
-        if is_release(files) or pr.get('draft') or not str(pr['head']['ref']).startswith('claude/'):
+        if is_release(files) or person_only(files) or pr.get('draft') or not str(pr['head']['ref']).startswith('claude/'):
             continue
         rs.git('fetch', '-q', 'origin', '+refs/pull/%d/head:refs/remotes/origin/pr-%d' % (n, n), cwd=cwd, check=False)
         try:

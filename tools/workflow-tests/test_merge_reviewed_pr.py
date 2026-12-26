@@ -96,12 +96,23 @@ class Verdict(unittest.TestCase):
         for p in (pr(draft=True), pr(repo='someone/fork'), pr(ref='feature/x-%d' % T), pr(ref='claude/x', body='no ticket here')):
             self.assertEqual(self.v([qa(2, QA)], p=p)[0], 'skip')
 
-    def test_gate_code_changes_need_the_same_review(self):
-        gate = [{'filename': 'tools/page-audit/release_send.py'}, {'filename': 'tools/page-audit/merge_reviewed.py'},
-                {'filename': '.github/workflows/release-send.yml'}]
-        self.assertEqual(self.v([start(1, AUTHOR)], files=gate)[0], 'wait')
-        self.assertEqual(self.v([qa(2, AUTHOR)], files=gate)[0], 'wait')
-        self.assertEqual(self.v([qa(2, QA)], files=gate)[0], 'merge')
+    def test_gate_rule_and_hook_files_are_never_merged_even_with_a_go(self):
+        # Release & QA No-go, move 23228: these stay for a person, whatever the review and checks say
+        for f in ('.github/workflows/release-send.yml', '.claude/settings.json', 'CLAUDE.md', 'README.md', 'decisions/0184-support-queue.md',
+                  'tools/page-audit/release_send.py', 'tools/page-audit/merge_reviewed.py', 'tools/page-audit/gate_roles.py', 'tools/page-audit/queue.py',
+                  'tools/page-audit/send.py', 'tools/page-audit/zipcheck.py', 'tools/page-audit/checkout.py', 'tools/page-audit/test_checkout_hooks.py',
+                  'tools/session-hooks/align.py'):
+            self.assertEqual(self.v([start(1, AUTHOR), qa(2, QA)], files=DOCS_FILES + [{'filename': f}])[0], 'skip', f)
+        renamed = [{'filename': 'handoffs/old.py', 'previous_filename': 'tools/page-audit/queue.py'}]
+        self.assertEqual(self.v([qa(2, QA)], files=renamed)[0], 'skip')
+        gh = FakeGH([pr(9)], {9: [{'filename': 'tools/page-audit/release_send.py'}]}, GREEN)
+        with mock.patch.object(rs, 'git', return_value=MSGS), mock.patch.object(rs, 'moves_history', return_value=[qa(2, QA)]), \
+                mock.patch.object(rs, 'record', return_value=True):
+            self.assertEqual(mr.run(gh, cwd=DOCS), [])
+        self.assertEqual((gh.merges, gh.posted), ([], []))
+
+    def test_other_tools_still_merge_with_a_go(self):
+        self.assertEqual(self.v([qa(2, QA)], files=[{'filename': 'tools/page-audit/session_tell.py'}, {'filename': 'tools/x-tests/t.py'}])[0], 'merge')
 
 
 class Ticket(unittest.TestCase):
