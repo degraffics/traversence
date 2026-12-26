@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
-    "body": "Claims taken for r5a: SupportRun.php::founderRuling, founderAsks, founderChangeTask (add); SupportQueue.php::briefMarks, markBrief (add); api/support.php::brief_mark (add). applyActions is held by #2525 until 18:54 UTC: its builder asked to fold in one call to a new SupportRun::mayWithdrawBrief, or to order it after theirs. #2523 (PR #2951) changes both files: 5a is rebased on its live copy before zipping. Waiting for the PM's Planning Go and the split.",
-    "role": ""
-   },
-   "n": 22503,
-   "at": "2026-12-25T14:56:20Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4712,7 +4701,24 @@
    },
    "n": 22902,
    "at": "2026-12-26T01:23:19Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "new": {
+    "gauge": "area:security",
+    "what": "On a private support ticket, the Diagnostic's ADR line copies the ticket's subject into the thread ('ADR check (Go): open: nothing set covers \"<subject>\"')",
+    "why": "Found by #2530's builder on live (reported to the CTO, 2026-12-26 01:23 UTC). The thread is as private as the ticket, but #2530's fix (c) keeps a staff ticket's words out of its thread, and a ticket about a member can hold the member's details in its subject. Any path that carries thread lines beyond the ticket's readers (agent packets, public runs, digests) would then carry them too. The CTO rule",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "On a restricted ticket the Diagnostic's ADR line names the ticket number, never its subject or request; a test makes a restricted ticket with a marked subject and finds the mark in no support_thread line written by code",
+    "type": "issue",
+    "words": "Found by #2530's builder on live (reported to the CTO, 2026-12-26 01:23 UTC). The thread is as private as the ticket, but #2530's fix (c) keeps a staff ticket's words out of its thread, and a ticket about a member can hold the member's details in its subject. Any path that carries thread lines beyond the ticket's readers (agent packets, public runs, digests) would then carry them too. The CTO rules it a routine privacy fix, not a live exposure, as long as thread lines stay under access().",
+    "refs": []
+   },
+   "n": 22903,
+   "at": "2026-12-26T01:23:27Z"
   }
  ],
- "last_n": 22902
+ "last_n": 22903
 }
