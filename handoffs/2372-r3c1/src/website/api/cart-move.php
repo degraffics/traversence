@@ -37,6 +37,16 @@ $switch = function (array $h) use ($pdo, $uid): bool {
 };
 $go = fn (array $h, bool $switched) => '/qr/cart.php' . ($h['type'] === 'listing' && !$switched ? '?for=listing:' . (int) $h['id'] : '');
 
+/** A failure nobody chose (the database, a bug): a support ticket for the CTO's area, never only a log line. Nothing moved: move() is one transaction. */
+$tvcFail = function (Throwable $e) use ($pdo, $action): void {
+    error_log('api/cart-move.php: ' . $e->getMessage());
+    try {
+        require_once __DIR__ . '/../../app/lib/SupportIntake.php';
+        SupportIntake::receive('system', ['id' => 'cart-move-' . preg_replace('/[^a-z]/', '', $action), 'what' => 'Change of customer (' . $action . ') failed on the server: ' . mb_substr($e->getMessage(), 0, 160),
+            'detail' => 'The buyer was told nothing moved (CartMove::move and undo roll back in one transaction). Next: the CTO\'s area reads the server error log (api/cart-move.php) and fixes the cause; the buyer can press again.', 'component' => 'cart'], $pdo);
+    } catch (Throwable) {}
+};
+
 try {
     if ($action === 'accounts') {
         $from = $holder($b['from'] ?? []);
@@ -70,9 +80,9 @@ try {
 } catch (InvalidArgumentException $e) {
     Response::error($e->getMessage(), 422, 'bad_request');
 } catch (RuntimeException $e) {
-    if ($e instanceof PDOException) { error_log('api/cart-move.php: ' . $e->getMessage()); Response::error('That didn\'t work, and nothing moved. Try again, or ask our team at support@traversence.com.', 500, 'server_error'); }
+    if ($e instanceof PDOException) { $tvcFail($e); Response::error('That didn\'t work, and nothing moved. Try again, or ask our team at support@traversence.com.', 500, 'server_error'); }
     Response::error($e->getMessage(), 409, 'refused');
 } catch (Throwable $e) {
-    error_log('api/cart-move.php: ' . $e->getMessage());
+    $tvcFail($e);
     Response::error('That didn\'t work, and nothing moved. Try again, or ask our team at support@traversence.com.', 500, 'server_error');
 }
