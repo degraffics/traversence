@@ -4,33 +4,19 @@ Read with `handoffs/2372-cart-build.md` (the order, the rules, the ruled money d
 R2's start is move 22581 on #2372; its build result 22627. Planning's scope note 22590 (R2 also builds the not-held kinds' fulfil adapters);
 Cart/Shop's ruling on held renewals (its message of ~16:04 UTC: the scheduled Billing::renew is held, no cart line, no "Renew now").
 
-## State (2026-12-26 14:05 UTC: handed to a fresh session, R6 context)
-- R1 is live (move 22740). R3a-1 (`cart-lines-r3a1-2372`) was sent and merged (move 23252, PR #2968, e053d197e) and goes live on the next sync.
-- R2's zip `cart-adapters-r2-2372` (sha 47451388cd8d…, built on Sync 2026-12-25 20:18 UTC) passed preflight. It's on branch
-  `claude/2372-r2-adapters` at releases/handover/ with its .json, and was **never handed over** (no PR). It is the source for the rebuild: unzip it.
-  The zip check blocked it only on R3a-1's in-flight files.
-- R2 released its claims on app/lib/AccountDomains.php and app/lib/OneOffs.php for R3a-1 (move 22750). Its other claims (release 2372-r2)
-  may have lapsed: claim them all again first.
+## State (2026-12-26 14:55 UTC: R2 live; Builder R2, session_01CXLi5iyQq7qBy1nbfD76Y2)
+- **R2 is live as release #887** (`cart-adapters-r2-2372.zip`, sha256 86a2ff28c9fe…, handover PR #3012, merged by release-send 14:35 UTC).
+  Rebuilt on the live mirror (Sync 2026-12-26 14:21 UTC: R1 live, R3a-1 live as #886). Billing.php and CartHold.php were unchanged since
+  R2's base; AccountDomains.php and OneOffs.php rebased onto R3a-1's live copies by a three-way merge (`git merge-file`), no conflicts.
+- Gates on 86a2ff28: the CTO's Tier 4 Go (23269), the CFO's Tier 4 Go, the build gate from Release & QA. All R2 claims returned.
+- Tests on the mirror + R3a-1 + R2: test_cart_adapters 60/60, e2e 13/13, test_cart_hold 92/92, test_cart_lines 62/62, test_plans_qr_maps 26/26.
+- The zip's earlier build (sha 47451388…, Sync 2026-12-25 20:18) on branch `claude/2372-r2-adapters` was never sent: superseded.
 
-## The rebuild (the next session)
-1. Wait for R3a-1 to be live (a Sync after 2026-12-26 14:00 UTC with its byte-check). Fetch the mirror (`traverse-3way-sync`, sparse:
-   sync-app/lib, sync-app/vendor, sync-app/scripts).
-2. Claim at function level, release 2372-r2: add app/lib/CartPaidItems.php, CartPackShare.php, CartHeldDomain.php, CartHeldRenewal.php;
-   AccountDomains.php change register, renewAt and add specOf, heldPrice, registerHeld, renewHeld, setRegistrant, registrantOf; Billing.php
-   change charge, renew and add paidByHold, receipt, mailReceipt, ticketEvent, declined, heldRenewals, renewHeld, renewalHeld, heldItems,
-   renewalConfirm, renewalRelease, renewalCaptured; OneOffs.php change pay and add fulfil; CartHold.php change place.
-3. Rebase the changed files onto their live copies. AccountDomains.php and OneOffs.php now carry R3a-1's stillFree, liveLine, addToCart,
-   renewToCart, addProMonth and addKeep4k: diff R2's zip copy against its base (Sync 20:18) and apply that diff to the new live copy.
-   Billing.php and CartHold.php: check them against live too. The four new files go in as they are.
-4. Test (local MariaDB, tv/tv on 127.0.0.1): `php tools/cart-adapter-tests/test_cart_adapters.php <root>/app` (60/60), `php tools/cart-adapter-tests/
-   test_cart_adapters_e2e.php <root>` (13/13), `php tools/order-tests/test_plans_qr_maps.php <root>` (26/26), `php tools/cart-tests/test_cart_hold.php
-   <root>` (with app/scripts in the tree). <root>/app = the mirror's sync-app with the zip over it, vendor included.
-5. Zip with the same release.json (update its evidence's Sync time), `git pull`, `python3 tools/page-audit/release_send.py preflight`, then
-   `zipcheck.py`, push the handover pair on a claude/ PR. Never send or merge.
-6. Gates on the new zip's sha256: Release & QA's build gate, then Tier 4 from the CTO (session_01CXLi5hT79qEYe9Kewj454P) and the CFO
-   (session_01CXLi5kBbLr8WzVJkKrC5iu); high_risk (money). Point them at the CartHold::place change (the address only when a line is taxed)
-   and at the held renewal booked by the order's invoice with no Sales Receipt of its own.
-7. Tell the Cart/Shop session (session_01CXLi5heu59kLvKgXXmErQ8) and the session manager (session_01CXLi5i9BvotZMgLbweXvpN) when it's live.
+## For R3 (before switch-on)
+- **The CFO's condition (move 23271):** `Billing::renewalRelease`'s email releases the whole renewal hold but says `Billing::RELEASE_LINE`
+  ("The rest of the hold…", the partial words). It must say `CartHold::RELEASE_ALL`. Before switch-on, not before R2 sent; the session manager
+  routed it to R3a-2.
+- R3 shows quote()'s notes, "Waits for a plan" and the registrant and WHOIS privacy on Review, and turns `CartHold::on()` on.
 
 ## What R2 does
 - Adapters on R1's `CartHoldAdapter`, registered by kind and by item (CartHold looks the item up first): `plan` (and each paid plan key),
@@ -73,3 +59,10 @@ Cart/Shop's ruling on held renewals (its message of ~16:04 UTC: the scheduled Bi
 - The door refuses an error_log with no ticket on the same path: route failures through a ticketEvent (SupportIntake::receive) with noGo as its
   own fallback, as CartHold does. Run preflight early, not only at the end.
 - Two releases carrying one file are serialised by file, not function: when a parallel build shares a file, settle which goes first at claim time.
+- A release that rebases on another's in-flight files can be prepared before that one is live: three-way merge onto its zip copy, test, and
+  compare byte for byte with the live copy once it lands (here they were identical, so the prepared tree was zipped as it was). It saved the
+  wait for its Live without zipping ahead of it.
+- "Merged by release-send" is not "live": #885 was merged and then withdrawn on staging by its migration check. Before rebasing, read the
+  release's own record (deliveries/releases/*.json state) and the mirror, not the PR.
+- A Tier 4 Go can carry a condition for a later release: record it on the ticket and in the hand-off rather than rezip (a new zip needs new gates).
+- A local MariaDB started with mysqld_safe in a cloud session can stop between turns: check it before a test run reads a PDO error as a failure.
