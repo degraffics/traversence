@@ -4,22 +4,6 @@
    "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
    "new": {
     "gauge": "area:support-queue",
-    "what": "The support queue list's ask line for the CEO: a 'ceo' viewer",
-    "why": "Approved design (#2487, moves 22388, 22415: list-escalated-ceo) shows the CEO 'N tickets wait for your answer'. tv_support_viewer() returns only founder and pm, so #2536 (2b) draws the ask line for Jason and the PM only. Add 'ceo' to tv_support_viewer and SupportQueue::waitingLines' me (the ADR manager's condition (b), move 22985).",
-    "source": "#2536 ADR planning Go 22985",
-    "goal": "",
-    "done_when": "list_waiting.php: as the CEO, a ticket waiting for the CEO shows in '1 ticket waits for your answer'",
-    "type": "idea",
-    "words": "Approved design (#2487, moves 22388, 22415: list-escalated-ceo) shows the CEO 'N tickets wait for your answer'. tv_support_viewer() returns only founder and pm, so #2536 (2b) draws the ask line for Jason and the PM only. Add 'ceo' to tv_support_viewer and SupportQueue::waitingLines' me (the ADR manager's condition (b), move 22985).",
-    "refs": []
-   },
-   "n": 22989,
-   "at": "2026-12-26T04:09:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
-   "new": {
-    "gauge": "area:support-queue",
     "what": "Merge SupportQueue::listByStatus's order with listPage's into one",
     "why": "#2526's ADR condition 5: the list by status and listPage each carry their own ORDER BY (SORTS' badge), and #2536 added the private-row ticket-number order to listByStatus only. Two orders can drift. Merge once no release holds listPage (the ADR manager's condition (c), move 22985).",
     "source": "#2526 ADR condition 5; #2536 ADR 22985",
@@ -4784,7 +4768,23 @@
    },
    "n": 23388,
    "at": "2026-12-26T17:52:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "map_check can't place a table that predates the migrations and the delivery log: qr_issued (GO Codes) has no CREATE TABLE in live code, the zip or any delivered migration, so every map naming it gets a No-go (R3a-1 noted it, and R3c-1's builder session_01CXLi5gizr6fPMjVfLHQnAV is blocked on it now). Suggest a change to map_check.table_where(): a table named in live's app/lib/staging-tables.php (de",
+    "why": "A map is required for a page release (send.py map_problems), so a release that reads a pre-log table can't pass its own map honestly; the builder must either leave the table out of the map (the map then lies about the path) or wait. The register is code live keeps and the zip check already enforces it, so it is evidence, not a hand list.",
+    "source": "Release & QA, on the PM's question from R3c-1 (#2372)",
+    "goal": "",
+    "done_when": "map_check passes a data or path entry for qr_issued with where 'live-db' because staging-tables.php lists it, refuses a table that is neither created nor registered, and a test in tools/release-tests covers both",
+    "type": "issue",
+    "words": "A map is required for a page release (send.py map_problems), so a release that reads a pre-log table can't pass its own map honestly; the builder must either leave the table out of the map (the map then lies about the path) or wait. The register is code live keeps and the zip check already enforces it, so it is evidence, not a hand list.",
+    "refs": []
+   },
+   "n": 23389,
+   "at": "2026-12-26T17:54:23Z"
   }
  ],
- "last_n": 23388
+ "last_n": 23389
 }
