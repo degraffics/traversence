@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Site share 03:50\u201304:50 UTC: 44 of 146 (30%; run 51898974398, deleted). Session moves all on current support-queue tickets and their machinery: 6a, 4, 2b and 3b went live (#871\u2013#874), plus their gates, claims and handoffs; no non-machinery gaps. The low share is gate, claim and order records that sessions still make (tickets 22917, 22946, 22701).",
-    "role": ""
-   },
-   "n": 23017,
-   "at": "2026-12-26T04:51:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2567,
    "withdraw": "Duplicate of #2565, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
    "note": "Duplicate of #2565, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
@@ -4765,7 +4754,21 @@
    },
    "n": 23416,
    "at": "2026-12-26T18:32:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-emails-r3b2-2372.zip (PR #3026), sha256 eb4dffb8\u20269ed85. I hashed it and read CartHoldEmails.php, and CartHold.php against the live mirror. (1) The receipt equals the charge: ok() builds it from the kept (done) lines and their own tax_cents, and if that sum isn't exactly captured_cents it throws, nothing is emailed, and a ticket opens (FAILURE-IS-A-TICKET). The email states 'we charged $X to your Visa \u00b7\u00b74242 at <time in the buyer's zone>' (R27), the card named only by its wallet label (no card data). (2) The release words: a partial capture names what wasn't bought, says 'they weren't charged' and adds RELEASE_WORDS ('The rest of the hold\u2026'); a voided or timed-out order uses RELEASE_ALL ('The hold is released\u2026') with 'everything is still in your cart'. That meets 22612 (4) and 23270/23271. The buyer's own Cancel sends no email (the page said it at once), and a renewal's mail stays Billing's, so nobody gets two. (3) The sweep voiding a domain order its buyer left: CartHold now loads R2's adapters itself, so pay_wait_tick's sweep no longer throws in step(). The left order times out and is voided by its Request-Id through voidNow (never once a capture was sent; 22323, 22614), the domain's registration is cancelled through its adapter, and #emailnone tells the buyer the hold was released with nothing charged. Before, that order stayed open. Recipients are the buyer and the billing email, de-duplicated. A send that fails is recorded on the order and retried, not lost ('loaded before the hold is marked told'). No new money path: every hold, capture and void stays R1's, through guardReal (R29).",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "eb4dffb8e16c4175eb57decc983d3a45f0a864fa92f66315d2bacfb30f29ed85"
+   },
+   "n": 23417,
+   "at": "2026-12-26T18:32:51Z"
   }
  ],
- "last_n": 23416
+ "last_n": 23417
 }
