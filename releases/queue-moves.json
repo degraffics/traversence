@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 5b (#2537; handoffs/2537-build.md on PR #2990, zip b358d3cb on c04bc1d). Checked against 0184 \u00a72's notes, #2481 and 5a's handoff (handoffs/2529-build.md). Go, with two conditions.\nAlready set, and the zip follows each:\n(1) A Tier V wait never closes by time: Jason's ruling, 0184's note of ~11:35 UTC, 2026-12-25 (\"A Tier 5 decision should not close by time out.\"). 5b adds no close, timeout or expiry. \"This ticket is N days late. You were asked <when>.\" is words only, shown once (PM 22274; 0184 \u00a72's #2487 note).\n(2) Only his own login answers: #2481 and 0184's #2445 note item 3. The server decides \"his own login\", never the client. The body's 'mine' only routes; founderRefusal and onFounderLogin read Access::isFounder() with the staff row and refuse the test Founder (SupportRun ~1959-1974, ~2253). Words from any other login approve nothing (FAQ 0130 says so).\n(3) Approve with no typing, Change something with his words, nothing preselected: 5a (founderRuling), 21976, R25 (data-spell).\n(4) Change my answer until the work starts; no Undo of his ruling: the #2445 note item 3 (\"Undo of his ruling is refused to everyone until #2460\"). The page says \"This can't be undone here yet.\"\n(5) One CEO task per change: 5a, founderChangeTask.\n(6) Ask again or Withdraw, only by the CEO, the PM and Jason, with a reason, greyed for others with the reason: 5a, mayWithdrawBrief (22483's conditions), R23. A withdrawal's Undo brings the wait back: the #2456 note item 3. The Tier V question itself has neither, which is consistent with \"the wait ends only by his answer or a withdrawal\".\n(7) Signed out: nothing about the ticket, then back to it: 22279 and R26.\n(8) Marks aren't actions (Review and Decide): 5a's brief_mark. Consistent with R23, since they record a view, not a change.\n(9) The FAQ, updated: R16.\nConditions:\n(a) The CTO's 22786 follow-ups are still open: mayWithdrawBrief falls back to $who on an empty carrier, and the CEO and PM are matched by staff title. 5b moves that check unchanged into founderActorWhy and now uses it for Ask again too, so a title match can now also ask Jason again. Either the CTO's Tier 4 on this sha accepts it with its reason, or it's fixed here: role only, as 1b's readsShown (22831), and fail closed on an empty carrier. In both cases, open it as a ticket now if it isn't one, not only an \"Open\" note (R0).\n(b) What isn't drawn as the mockup goes on tickets for the PM to place: the phone's bottom bar with only the one action that applies (B4), and structured brief sections (What changes, What isn't finished, the playbooks fold). The PM's design gate decides whether 5b ships without them.",
-    "role": "ADR manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 23045,
-   "at": "2026-12-26T05:56:00Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:security",
@@ -4780,7 +4767,21 @@
    },
    "n": 23444,
    "at": "2026-12-26T19:03:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go, with one handover fix. Independent build gate on #2372 R3c-1, the business cart and the change of customer (cart-business-r3c1-2372.zip, PR #3030, head adfaab16a, sha edc538d7\u2026962e), built on live ae36704 (still live). CartMove.php -4 +49 (the except list for Keep it in my cart; no function removed), cart-page.php -26 +191, the new website/api/cart-move.php (signed-in only; a listing holder only through Billing::canManage; refused while CartHold::on() is off), and FAQ 0140 and 0150. php -l clean. Map handoffs/2372-r3c1-map.json, inside #2624's rule. Local MariaDB, mock mode: test_cart_move_page 34/0, test_cart_checkout 52/0, test_cart_lines 85/0, test_cart_hold 92/0 and test_cart_emails 39/0, all exit 0. Zip check: no new failures, but one BLOCK, a changed signature for done(). That is the page's own JS closure (two new optional parameters at the end), and the 'callers' it names are a comment in AccountDomains.php ('until it's done (') and the page itself, so it's a false match. With --callers-checked done the zip check is clean. Handover fix needed: zipcheck splits --callers-checked on commas into function names, and the handover json's callers_checked is a sentence ('done: a JS closure \u2026 not a call'), which doesn't equal 'done'. So release-send's door will refuse as it stands. Set callers_checked to 'done' in releases/handover/cart-business-r3c1-2372.json (the zip and its sha don't change) and keep the explanation in the build record. On the PM's question: test_cart_hold on live alone is 92/0 here (main's copy, exit 0), so it isn't a live fault. The 'SMTP is not configured' lines are logged, not failed: R3b-2's settled() catches the email error and opens a ticket event, and the builder's failure comes from their test environment (no SMTP, or leftover state). No ticket. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e"
+   },
+   "n": 23445,
+   "at": "2026-12-26T19:03:36Z"
   }
  ],
- "last_n": 23444
+ "last_n": 23445
 }
