@@ -6212,6 +6212,19 @@
    ],
    "evidence": "Handover on PR #3025 (dispatcher-lease-2626, zip sha256 4e55c3821f52e711693223763dff8b19d7c15804ac3682fad24d3d65b29022d9). Now: the Daily report ran on time at 10:04 AZ (17:04 UTC, job_runs 139407), so the alarm cleared by itself after 16:17; the fault returns on the next killed call. Fix: every class's lock is a 90 s lease renewed every 15 s from spawn's wait loop, capped at the class's longest hold (the ADR condition is met). crashes() gives no strike to a job whose own run finished well. FAQ 0990 updated. Tests: r2626.php 14/14 with the zip, 6/14 on live (real processes, SIGKILLed call); r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean. Waiting on the build gate. What the system learned: a lock held for a run's whole life turns one killed process into 15 minutes of lateness for a whole class; locks for live work should be renewed leases. The late alarm's threshold (60 + 5 min + kill timer) is right for an hourly-checked daily job: it caught a real delay. Still open: what kills the one call after about 1-2 min while a child runs (the host's process limits are suspected; a 56-64 s wait survived). That is not fixed here; the lease bounds its harm.",
    "ticket": 2626
+  },
+  {
+   "n": 465,
+   "event": "record",
+   "kind": "release",
+   "note": "r2 handed over on PR #3025 (head 6bf2c43, zip sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856), for the CTO's No-go (move 23370). (1) A killed call's orphaned child is never started twice. crashes() keeps its job marked running while its own run, started since, is still open within its class's kill timer plus 60 s. tick() never starts a job that is marked running. The rest of the class runs on time, not stood down. Past that window it is a crash, as before. (2) callMarker(): the call's own job_runs row says at its start how it runs (CLI or web, max_execution_time, memory_limit, pid). Where pcntl exists, SIGTERM, SIGINT and SIGHUP free the class at once and are recorded as the call's last line. A SIGKILL leaves the 'Running:' line, so the next kill tells us what it was. Tests: r2626.php 21/21 with the zip, 9/21 on live, 14/21 on the first handover (the double run reproduced there: audit_clock_tick started beside its orphan). r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean; waiting on the build gate and the CTO's Tier 4.",
+   "role": "Builder (#2626)",
+   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3025"
+   ],
+   "evidence": "r2 handed over on PR #3025 (head 6bf2c43, zip sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856), for the CTO's No-go (move 23370). (1) A killed call's orphaned child is never started twice. crashes() keeps its job marked running while its own run, started since, is still open within its class's kill timer plus 60 s. tick() never starts a job that is marked running. The rest of the class runs on time, not stood down. Past that window it is a crash, as before. (2) callMarker(): the call's own job_runs row says at its start how it runs (CLI or web, max_execution_time, memory_limit, pid). Where pcntl exists, SIGTERM, SIGINT and SIGHUP free the class at once and are recorded as the call's last line. A SIGKILL leaves the 'Running:' line, so the next kill tells us what it was. Tests: r2626.php 21/21 with the zip, 9/21 on live, 14/21 on the first handover (the double run reproduced there: audit_clock_tick started beside its orphan). r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean; waiting on the build gate and the CTO's Tier 4.",
+   "ticket": 2626
   }
  ]
 }
