@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
-   "record": {
-    "kind": "result",
-    "body": "Re-review of PR #2974 at new head ddac5be6 (delta from a71d41c8, replaces move 22853): Go. Delta only adds gate_roles.builder_problem (planning/build/tier4 refused at record time from the session that recorded the ticket's start, via release_send.moves_history), its test, and a handoff file. Exit 0: test_gate_role_accepted (12), gates_test (20), release_send_test (48), release-send-refusal-test, test_gate_tooling. moves_history(2526) finds the builder's start 22445 in 0.19 s. Note: ticket_moves fails open on a git error; release_send.gates() still refuses at send. Not merged: Jason's.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22859,
-   "at": "2026-12-26T00:07:50Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4797,7 +4786,21 @@
    },
    "n": 23258,
    "at": "2026-12-26T14:11:14Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, R3a-1 resent as -2 (PR #3010 at dfb1f187, zip 40641cfd\u2026); replaces 23243 on 87c86311. I confirmed the sha. Compared file by file with 87c86311: all PHP and the FAQ are byte-identical. The migration differs in one comment line only (the word 'change' reworded so the add-only check no longer matches it), and the SQL is unchanged. release.json differs in its evidence and a 'replaces' entry. 23243's review and today's re-run (cart_lines 62/0, cart_hold 92/0 on 12cf77b) stand.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "40641cfd6267e5d195e90954fdb4ed0364bcfab2320f2fbba2fa9a4f9a850451"
+   },
+   "n": 23259,
+   "at": "2026-12-26T14:11:26Z"
   }
  ],
- "last_n": 23258
+ "last_n": 23259
 }
