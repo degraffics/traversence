@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go on r3. sha matches; GaugeTasks, SiteShare, SupportRun, site-share.php and the FAQ byte-identical to r2 (8b3811f); staging-tables.php against mirror a0c5019 differs only by site_share_flags in OWN after control_gauge_task_git; data_reason true to SiteShare::afterMoves (INSERT IGNORE flags, SupportIntake::receive system tickets per step and site-share-fault-, thread lines; no UPDATE or DELETE of existing rows). Nit, not blocking: the row just inserted then gets flag_ticket_id set (one UPDATE on its own new row), which data_reason's column list leaves out. site-share.php 31/0; the 6a SQL error line is the planted broken table.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "026a6c3581aeb6405c1aa6dd323e112048bb977a98399af116ed0dbf74469e99"
-   },
-   "n": 22643,
-   "at": "2026-12-25T18:56:36Z"
-  },
-  {
    "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
    "id": 2534,
    "record": {
@@ -4766,7 +4752,18 @@
    },
    "n": 23042,
    "at": "2026-12-26T05:54:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
+   "id": 2537,
+   "record": {
+    "kind": "decision",
+    "body": "Rebuilt after 1b (#875) on live Sync 2026-12-26 05:17 UTC (c04bc1d), with the PM's four design conditions; handed over on PR #2990: releases/handover/support-founder-steps-2537.zip sha256 b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184 (replaces ce221319\u2026). support-founder-page-test passes (founder_page.php 36/0 in Phoenix and UTC; founder_page.mjs 60/0 at 1280 and 390). founder_answer_flow 47/0, founder_wait 157/0, one_line 100/0, list_waiting 38/0, page 37/0, test_support_visibility 61/0. map_check Go; zip check clean; release_send preflight passed. New shots: handoffs/2537-design/build-*.png. Gates needed on this sha: planning (ADR manager), build (Release & QA), tier4 (CTO); PM design on the new shots.",
+    "role": "builder"
+   },
+   "n": 23043,
+   "at": "2026-12-26T05:54:24Z"
   }
  ],
- "last_n": 23042
+ "last_n": 23043
 }
