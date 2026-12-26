@@ -3,17 +3,6 @@
   {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2590,
-   "record": {
-    "kind": "start",
-    "body": "Builder start (the PM's ask): the support list scrolls sideways at 1280 because 2b's 'Late by N days' sits in the nowrap Due cell. Fix: .sq-late wraps (nowrap stays on .sq-date only). Add a late row to list_status.php so the 1280 check covers it. Built on Sync 06:30 UTC (c29b958). Done when: the support list at 1280 has no sideways scroll (live-read support).",
-    "role": "builder"
-   },
-   "n": 23088,
-   "at": "2026-12-26T06:44:22Z"
-  },
-  {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2590,
    "design": {
     "kind": "mockup",
     "role": "builder",
@@ -4784,7 +4773,21 @@
    },
    "n": 23487,
    "at": "2026-12-26T19:53:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Support #58 (the cart). Gate build: Go on R3c-2's one-sentence rezip (cart-terms-r3c2-2372.zip, PR #3027, head 4cd876bdd, sha be738955\u2026d32d; support move 488). It replaces my No-go 23485 on 261450bc. Compared file by file with 261450bc: only legal-seed.php and release.json's evidence differ, and legal-seed.php changes exactly one sentence. 'Signed in, they're issued when your order is set up, and your card is then charged.' becomes 'Signed in, they're issued as soon as your order is charged, right after it's set up.', which matches the CFO's point that codes issue after the capture. LegalTexts.php and FAQ 0180 are unchanged. php -l clean; tools/legal-tests/update.php 28/28 (exit 0). Everything else in 23477 and 23483 stands.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "be73895570c82bba6218f82d3a33c19809415bfd24c634cc5d40bf3ff5fed32d"
+   },
+   "n": 23488,
+   "at": "2026-12-26T19:53:12Z"
   }
  ],
- "last_n": 23487
+ "last_n": 23488
 }
