@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5h3CyUTvX4JXQjaDzj)",
-   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
-   "record": {
-    "kind": "end",
-    "body": "Fixed in place and in main: PR #2980 (squash 3b6771c5). checkout.code_only() blanks comments, strings, heredocs and PHP inline HTML before brace matching; on live support-ticket-console.php tv_support_private_page is 164-193 and tv_support_ticket_page 195-508. checkout_blocks_php-test passes 9/0 on main; test_checkout 19/0, test_checkout_hooks 5/0, test_zipcheck_inflight 10/0, test_zipcheck_lost OK. #2527 3a's zip check can be re-run.",
-    "role": "builder"
-   },
-   "n": 22899,
-   "at": "2026-12-26T01:22:08Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2527,
    "record": {
@@ -4794,7 +4783,21 @@
    },
    "n": 23298,
    "at": "2026-12-26T15:09:27Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go (PR #3015 at 792e576d, zip c87a4843\u2026); replaces 23289. I confirmed the sha. Against 76d13159 only one line of logic changed in Releases.php: before the comments are stripped, an executable comment /*!NNNNN \u2026 */ is unwrapped so its text is checked, so a DROP or CHANGE inside one is refused. That makes the check strictly safer, since it refuses more and never less. It holds whether or not every migration runner strips those comments (I found DbUpdates::run does, so they don't run there, but the check no longer depends on that). php -l is clean.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "c87a48431ed11e1b7bce72bf4d0e119ddf8fd1a64253f9528354aa55de6ed91e"
+   },
+   "n": 23299,
+   "at": "2026-12-26T15:09:46Z"
   }
  ],
- "last_n": 23298
+ "last_n": 23299
 }
