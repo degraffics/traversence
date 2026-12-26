@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "result",
-    "body": "CTO Tier 4 Go (23044) on zip b358d3cb\u2026 noted in handoffs/2537-build.md (PR #2990, commit fea0ad6): its condition for the next release that touches founderActorWhy or mayWithdrawBrief (carry out 22786: role only; an empty carrier fails closed). The zip is unchanged. Still needed: planning (ADR manager), build (Release & QA), PM design on the new shots.",
-    "role": "builder"
-   },
-   "n": 23047,
-   "at": "2026-12-26T05:56:26Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support-queue",
@@ -4778,7 +4767,21 @@
    },
    "n": 23446,
    "at": "2026-12-26T19:03:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go, re-recorded on cart-taxreuse-r3b3a-2372.zip (PR #3029, move 23443), sha256 4ad442bc\u2026dc2e, which I hashed and diffed against ed8762ac (my 23436). It closes Release & QA's No-go: before, a press carrying a wrong, non-null tax skipped the cap, so invoices could be made and voided without limit. Now, past TAX_TRIES (5 in 600 s), CartCheckout sets reuse_only. CartHold::place goes on only when the press matches the holder's live kept invoice (same fingerprint and the tax shown equal to its own), and refuses anything else (429, 'placing is paused\u2026 place it with the tax shown') before any order or invoice is written. Kept invoices are dropped only after that check, so the right press can still use one. A tax-unknown press past the cap is paused, as before. So the cap now bounds every invoice a cart can make (R38), and a buyer holding the right tax always goes through. No money path changed. 23436's review stands otherwise.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e"
+   },
+   "n": 23447,
+   "at": "2026-12-26T19:03:45Z"
   }
  ],
- "last_n": 23446
+ "last_n": 23447
 }
