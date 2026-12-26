@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "Every gate is Go on sha ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59: planning 22560, adr 22558, build 22694, tier4 (the CTO, on the rebuild). PR #2960 is ready for release-send. Build record: handoffs/2532-build.md.",
-    "role": "Builder"
-   },
-   "n": 22696,
-   "at": "2026-12-25T19:53:57Z"
-  },
-  {
    "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
    "id": 2372,
    "record": {
@@ -4792,7 +4781,21 @@
    },
    "n": 23095,
    "at": "2026-12-26T06:48:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2590,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2590 build gate, separate session, zip 7ee03d25\u202692af (PR #2994, head d53e8e8be; one file, app/admin/support-console.php). Laid over fresh copies of live c29b958 (Sync 06:30 UTC, still live), paused (support-paused.json) and unpaused, a new copy per test. Every test exits 0 both ways: support-list-wrap-test (the Done-when) 93/0, support-list-status-test 46/0, page.php 37/0 and page.mjs 32/0, list_waiting 38/0 with its mjs, site-share-display-test 33/0, site_share_display.mjs 18/0, no_dead_ends 40/0, test_support_visibility 61/0. The wrap test fails on live alone: beside the 240px rail the table is 1060px in 1010px and the page 1316px wide, which matches my cause read (move 23082). The change is one CSS line: c-d and c-du wrap (min-width 5.5rem), .sq-date stays nowrap, and the Late by and Active notes wrap; c-bd keeps nowrap. Nothing else changes and nothing is removed; php -l clean. No FAQ entry, which is fine for a layout fix with nothing new for a visitor.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af"
+   },
+   "n": 23096,
+   "at": "2026-12-26T06:49:36Z"
   }
  ],
- "last_n": 23095
+ "last_n": 23096
 }
