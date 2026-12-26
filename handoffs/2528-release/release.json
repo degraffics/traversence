@@ -1,0 +1,65 @@
+{
+ "ticket": 2528,
+ "title": "Every action on a support ticket ends in a result: Sending, Done, Not done (nothing changed) or not known with Look now; never done twice",
+ "why": "Design #2487 v5 (move 22429; README Actions, states action-*, t6-*, t4-late); R23, R24, R26; 0184 §5; move 22223 (Restart it); the ADR manager's Planning check (move 22467); the Project Manager's added scope (the real Response shape).",
+ "scope": [
+  "app/lib/SupportAct.php",
+  "app/lib/staging-tables.php",
+  "website/js/tv-act.js",
+  "website/api/support.php",
+  "app/admin/support-ticket-console.php",
+  "app/ui/faq/180-work-queue/0130-support-action-results.md",
+  "app/ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md"
+ ],
+ "changes": [
+  {
+   "what": "One pattern for every button: Sending… (off, and says why when pressed), Done beside the same button after the reload, \"Not done. Nothing changed.\" with Try again, signed out, or after 20 s \"We can't tell if it was done\" with Look now; greyed buttons stay focusable and say why",
+   "where": "website/js/tv-act.js (TvAct.send)"
+  },
+  {
+   "what": "A one-time key per press: a repeat returns the stored answer and runs nothing; one still running says so; a key keeps only ok, the message, an error's code and message and its number and true/false fields, never typed words (the CTO, move 22947); Look now reads done, failed, running or \"It isn't there\"; keys kept 7 days, pruned on write; a key that can't be kept opens one system ticket",
+   "where": "app/lib/SupportAct.php (begin, finish, look); support_action_keys made by ensure(); app/lib/staging-tables.php OWN (staging keeps its own presses, never carried)"
+  },
+  {
+   "what": "The endpoint: the key hook after release 1's access check; look and stamp (read only); Save refuses a field someone else changed since the page loaded, with theirs, yours and who",
+   "where": "website/api/support.php"
+  },
+  {
+   "what": "The ticket page's script in its own function, every send through TvAct, read in the real Response shape; Not saved yet beside Save; leaving asks Save and leave / Leave without saving / Stay; the conflict's Keep theirs / Use mine; \"This ticket changed at …, by …\" when the tab comes back; Restart it on a late step (standing()'s late_step), the move act's higher_tier_acted",
+   "where": "app/admin/support-ticket-console.php: tv_support_ticket_script (new), tv_support_ticket_page (one call)"
+  },
+  {
+   "what": "FAQ: what each result means, Look now, unsaved changes, conflicts and Restart it (new 0130); the save conflict (0050)",
+   "where": "app/ui/faq/180-work-queue/"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support-action-result-test.php",
+  "tools/support-step5-tests/action_result.php",
+  "tools/support-step5-tests/action_result.mjs",
+  "tools/support-step5-tests/b1_actions.php",
+  "tools/support-step5-tests/api.php",
+  "tools/support-step5-tests/r4b.mjs",
+  "tools/support-step5-tests/one_line.mjs",
+  "tools/support-step5-tests/support-reply-drafts.mjs",
+  "tools/support-step5-tests/test_support_visibility.php"
+ ],
+ "high_risk": "a new stored record of every page action (support_action_keys) and the endpoint's answers replayed from it (Tier 4, the CTO); the Suggest a change to 0184 §5: every page action carries a one-time key",
+ "evidence": "Built on the live mirror main 067d58a (Sync 2026-12-26 03:42 UTC, after releases 1a, 3a, 6a and 7). action_result.php 31/0 and action_result.mjs 38/0 (1280 and 390) on MariaDB 10.11, PHP 8.3, Chromium; b1_actions 35/0 and 70/0; r4b.mjs 49/0; one_line.php 100/0 and one_line.mjs 11/0; support-reply-drafts 90/0; r4a 33/0; page 37/0; founder_wait 157/0; founder_answer_guard 29/0; no_dead_ends 40/0. api.php 5 fail, b2_verify and done_when_whole stop, ticket_true 2 of 14 fail: the same on the live code without this release. With the stand-ins on the real Response shape, the live page fails r4b's delivered-reply checks (the bug this release fixes). test_support_visibility.php 61/0. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support-action-result-test.php",
+   "what": "support-action-result-test passes: action_result.php, then action_result.mjs on the copy it laid out"
+  },
+  {
+   "test": "tools/support-step5-tests/action_result.php",
+   "what": "A press sent twice with one key is done once; Look now reads done, failed, running or isn't there; a failure changes nothing; a Save meeting another login's change is a conflict with theirs and yours; Restart it only on a late step"
+  },
+  {
+   "test": "tools/support-step5-tests/action_result.mjs",
+   "what": "With its answer cut off, a button shows We can't tell and Look now and is never done twice; failed says Nothing changed; offline says so; a greyed button says why on Enter; unsaved, leave, conflict, changed elsewhere and Restart it as drawn, at 1280 and 390"
+  }
+ ],
+ "done_when_live": "On live, the ticket page read by the test Executive (live-read support) loads /js/tv-act.js and its buttons carry no disabled attribute (aria-disabled with data-why instead).",
+ "map": "handoffs/2528-map.json"
+}

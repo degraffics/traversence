@@ -16,13 +16,14 @@ const b = await chromium.launch(); const p = await b.newPage(); const dialogs = 
 let mode = 'ok', running = true, bodies = [], tokens = 0;
 await p.clock.install({ time: 0 });
 // the page counts its own asks and what is in flight, so the test never races a slow runner (release-send's refusal at 01:59 UTC)
-await p.addInitScript(() => { window.__asks = []; window.__fly = 0; const f = window.fetch; window.fetch = function (u, o) { if (String(u).indexOf('/api/support.php') > -1) window.__asks.push(Date.now()); window.__fly++; return f.apply(this, arguments).finally(() => { window.__fly--; }); }; });
+await p.addInitScript(() => { window.__asks = []; window.__fly = 0; const f = window.fetch; window.fetch = function (u, o) { if (String(u).indexOf('/api/support.php') > -1 && !/"act":"stamp"/.test(String((o && o.body) || ''))) window.__asks.push(Date.now());   /* #2528's stamp is not the line's ask */ window.__fly++; return f.apply(this, arguments).finally(() => { window.__fly--; }); }; });
 await p.route('**/*', async r => {
   const u = new URL(r.request().url());
   if (u.pathname === '/') return r.fulfill({ contentType: 'text/html', body: html });
   if (u.pathname === '/api/auth/session.php') { tokens++; return r.fulfill({ contentType: 'application/json', body: '{"csrf_token":"T"}' }); }
   if (u.pathname === '/api/support.php') {
-    const body = JSON.parse(r.request().postData() || '{}'); bodies.push({ body, tok: r.request().headers()['x-csrf-token'] }); 
+    const body = JSON.parse(r.request().postData() || '{}'); if (body.act === 'stamp') return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, line: 0, at: '', by: '' }) });   // #2528: the page's own "changed elsewhere" read, answered as unchanged
+    bodies.push({ body, tok: r.request().headers()['x-csrf-token'] }); 
     if (mode === 'err') return r.fulfill({ status: 500, body: 'x' });
     const st = {}; for (const id of body.ids) st[id] = { kind: running ? 'running' : 'idle', line: running ? 'Running now: <img src=x onerror=alert(1)>' : 'No task is open: it has no tasks', over: '', late: 'Late by 7 days', running, count: '2 of 2 tasks done' };
     return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, standing: st }) });
