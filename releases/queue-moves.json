@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "rules_check reads website/admin/*.php (admin pages) as public pages",
-    "why": "#2527 r3b: a one-line change to website/admin/support-ticket.php (the tab title) made rules_check ask for a public_page placement and a live-read Done-when on a non-/admin page; an admin page can't give one, so the change moved to 3c. Its page kinds should treat website/admin/ as admin_section.",
-    "source": "",
-    "goal": "",
-    "done_when": "A release changing only website/admin/support-ticket.php passes rules_check with an /admin live-read Done-when signed in",
-    "type": "issue",
-    "words": "#2527 r3b: a one-line change to website/admin/support-ticket.php (the tab title) made rules_check ask for a public_page placement and a live-read Done-when on a non-/admin page; an admin page can't give one, so the change moved to 3c. Its page kinds should treat website/admin/ as admin_section.",
-    "refs": []
-   },
-   "n": 23002,
-   "at": "2026-12-26T04:18:33Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2536,
    "record": {
@@ -4767,7 +4751,18 @@
    },
    "n": 23401,
    "at": "2026-12-26T18:01:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hcXSuvAkr8iKPrusG)",
+   "id": 2633,
+   "record": {
+    "kind": "start",
+    "body": "Start: map_check.registered() reads live's app/lib/staging-tables.php (the mirror's copy, class lists RECORDS/MONEY/FOLLOWS/OWN/NEVER) so a pre-log table such as qr_issued counts as in live's database (path step, or data with where 'live-db'); test tools/release-tests/map-register-test.py. One tooling PR from latest main.",
+    "role": "Builder (map rule)"
+   },
+   "n": 23402,
+   "at": "2026-12-26T18:02:34Z"
   }
  ],
- "last_n": 23401
+ "last_n": 23402
 }
