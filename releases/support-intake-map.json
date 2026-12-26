@@ -153,6 +153,44 @@
     "request": {"join": [["what", ""], ["detail", "Detail: "], ["line", "Line: "]]},
     "sent_by": {"first_of": ["by", "component"]}
    }
+  },
+  "staff": {
+   "about": "A signed-in staff login's form on the support queue (Create ticket; the CTO's Tier IV ruling, move 22301; Jason's direction, move 22289): SupportIntake::fromStaff builds this record from the form and from code. The person writes the subject and the request and may choose a category, an area and a priority (Urgent, Due or Routine); whatever is left at Not sure is flagged 'needs mapping' with its provisional value, never defaulted without saying so. Code sets the channel (founder: Access::isFounder() on the POST, never the form) and the tier (Tier I; higher only by escalation, as for a session, #2380). Its key is the form's one-time key, so a second send of the same form finds its ticket whatever its status (SupportIntake::byStaffKey). A ticket about a member, or one whose words hold sensitive details or a held place (0066), is restricted from its first save (SupportQueue::visibilityFor; moves 22279, 22451). The form's words are the ticket's subject and request only, never copied into its thread or a log.",
+   "id_field": "key",
+   "legacy_column": "support_tickets.intake_key (staff:<key>)",
+   "info_fields": [],
+   "provisional": {"channel": "Staff", "category": "Request", "area": "dashboard/support", "priority": 4, "tier": 1},
+   "fields": {
+    "channel": {
+     "rules": [
+      {"op": "eq", "field": "founder", "value": "1", "then": "Founder", "why": "Jason is signed in on his own staff login (Access::isFounder() on the POST, set by code, never the form)"},
+      {"op": "nonempty", "field": "login", "then": "Staff", "why": "made on the support queue's form by a staff login"}
+     ]
+    },
+    "category": {
+     "rules": [
+      {"op": "allowed", "field": "category", "why": "the person chose a category"}
+     ]
+    },
+    "area": {
+     "rules": [
+      {"op": "allowed", "field": "area", "why": "the person chose an admin page"}
+     ]
+    },
+    "priority": {
+     "rules": [
+      {"op": "int_in", "field": "priority", "value": [2, 3, 4], "why": "the person chose Urgent, Due or Routine (Critical is the Project Manager's, on evidence: move 22301 (2))"}
+     ]
+    },
+    "tier": {
+     "rules": [
+      {"op": "nonempty", "field": "login", "then": 1, "why": "a staff form enters at Tier I; a higher tier comes only by escalation (move 22301 (3), #2380)"}
+     ]
+    },
+    "subject": {"copy": "subject", "max": 255},
+    "request": {"join": [["request", ""]]},
+    "sent_by": {"first_of": ["login"]}
+   }
   }
  },
  "first_batch": {
