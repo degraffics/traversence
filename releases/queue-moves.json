@@ -1,61 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
-    "body": "r5a built on mirror 04e0394 (branch claude/2529-plan b74b3930a: handoffs/2529-release/ release.json, 5a.diff, the FAQ entry; handoffs/2529-map.json, map check Go; tools/support-step5-tests/founder_answer_flow.php 45/0 in America/Phoenix and UTC, fails on the live code; founder_answer_guard 29/0, founder_wait 157/0, founder_remind 135/0 unchanged). Zip check: clean but BLOCK, another zip not yet live has the same files (#2523 PR #2951; #2525). Next: once both are live, rebuild on the live copy, then Release & QA's build gate and the CTO's Tier 4, then handover.",
-    "role": ""
-   },
-   "n": 22520,
-   "at": "2026-12-25T15:07:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Hand-off mid-build (context limit): handoffs/2525-build.md on claude/support-visibility-r1 (034348c), with the built files and the release record draft. Next builder: fix the privacy guard's conditions 1-7 (22519) and re-run Release & QA, then the CTO's Tier 4, then rebuild after #2523 is live and hand over. Not live.",
-    "role": "builder"
-   },
-   "n": 22521,
-   "at": "2026-12-25T15:07:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Hand-off updated (handoffs/2525-build.md on claude/support-visibility-r1): #2523 hands over SupportRun::toBuildJob for the restricted-ticket guard (the privacy guard's condition 3) once #2523 is live; #2529 waits for 1a to be live.",
-    "role": "builder"
-   },
-   "n": 22522,
-   "at": "2026-12-25T15:08:38Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a failure would only be logged, and no ticket would open.\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/lib/BatchRun.php, line 787\n\nThe log line may stay.\nThen the builder pushes the new zip to PR #2951. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-build-retry-2523.zip, PR #2951\nReason code: failure-no-ticket (exit 1)\nrelease-send e5df82e35aee cf454f6f5f",
-    "role": "release-send"
-   },
-   "n": 22523,
-   "at": "2026-12-25T15:08:41Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-   "id": 2528,
-   "record": {
-    "kind": "result",
-    "body": "Build is ready in this session; it waits for the Project Manager's Planning Go and for release 3's lateness function. Plan and tests are on claude/2528-plan (7ef332b): handoffs/2528-plan.md, tools/support-step5-tests/action_result.php (29/0, MariaDB) and action_result.mjs (38/0, Chromium 1280/390). b1_actions (35/0, 70/0) and api.php (same 5 failures as live) are unchanged. Mirror work (local, not yet zipped): app/lib/SupportAct.php, website/js/tv-act.js, website/api/support.php (key hook, look, stamp, save conflict), support-ticket-console.php tv_support_ticket_script, FAQ 0130 and 0050. Needed: the Planning Go; then a rebase on release 3 once it is live.",
-    "role": "builder"
-   },
-   "n": 22524,
-   "at": "2026-12-25T15:08:46Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4731,7 +4676,68 @@
    },
    "n": 22919,
    "at": "2026-12-26T02:51:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "Fold 1b's wrapper (app/admin/support-ticket-visibility.php, which wraps the page) into tv_support_ticket_page in support-ticket-console.php, now that r7, 3a and 6a hold no claims there. No behaviour change; tests unchanged.",
+    "why": "ADR manager's condition (c) on #2543 (move 22918): the PM's order 22888/22896 replaced 22455 (8); 1b was built beside the page only because r7 held it.",
+    "source": "",
+    "goal": "Launch: the support queue page (one place for its code)",
+    "goal_words": "Launch: the support queue page (one place for its code)",
+    "done_when": "support_visibility_details-test passes",
+    "type": "idea",
+    "words": "Fold 1b's visibility wrapper into the ticket page",
+    "refs": []
+   },
+   "n": 22920,
+   "at": "2026-12-26T02:52:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Order kept: #2527 3a first (its named-test refusal at 01:59 is being fixed), then 6a rebuilds on 3a's live Sync and is gated on that zip. If 3a isn't sent by 04:00 UTC, 6a goes first on b4f57eaf and 3a rebuilds.",
+    "role": "Project Manager"
+   },
+   "n": 22921,
+   "at": "2026-12-26T02:52:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "release-send refused c9179a30 at 01:59 UTC: one_line.mjs exited 1 there, though it passes locally (a timing race on the runner). Fixed in c87d4787f: the test reads the page's own ask times and waits for requests in flight. It passes 4 of 4 runs through donewhen.py, one of them under CPU load. The zip is unchanged (e091ae6c), so the Build (22915) and Tier 4 (22914) Gos still count. PR #2981 is pushed, and I'm subscribed to its activity.",
+    "role": "builder"
+   },
+   "n": 22922,
+   "at": "2026-12-26T02:52:25Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/support-step5-tests/one_line.mjs\n\nIf only the test changed: the builder pushes it to PR #2981. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2981. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/support-one-line-2527.zip --mirror \"<mirror folder>\" --test tools/support-step5-tests/one_line.mjs\n\nRelease: support-one-line-2527.zip, PR #2981\nReason code: named-test (exit 1)\nrelease-send c87d4787f75e db104f2753",
+    "role": "release-send"
+   },
+   "n": 22923,
+   "at": "2026-12-26T02:56:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "start",
+    "body": "Builder of release 3a (support-one-line-2527, PR #2981); my first start, move 22442, has rotated out of releases/queue-moves.json",
+    "role": "builder"
+   },
+   "n": 22924,
+   "at": "2026-12-26T02:58:19Z"
   }
  ],
- "last_n": 22919
+ "last_n": 22924
 }
