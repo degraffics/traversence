@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 No-go, release 1b (PR #2973, zip 955012c2\u2026). There's one fix. I confirmed the sha and diffed all 5 files against live a3fcafc. php -l is clean. Re-run here on mirror + zip: test_support_visibility_details 33/0, test_support_visibility 61/0. What holds: the luhn-checked maskCards covers 13-19 digits and keeps the last four, applied in open, save and line (body and evidence); the support_reads log (safe twice, OWN in staging) writes before the page is drawn; the reads list goes only to the Founder or the CFO; the widen check stays SupportRun::visibilityWhy server-side; verify_pass/verify_fail still go through apply(), which enforces notTheBuilder and Go with evidence. The fix: this release turns on Billing \u2192 Finance for every private Billing ticket, including ones stored before maskCards existed, so any card number already in a subject, request or thread line becomes readable by Finance unmasked. That fails the CFO's condition 1 (22517: no card data is stored in a ticket). Add a one-time pass, safe to run twice, that applies maskCards to existing support_tickets.subject/request and support_thread.body/evidence (Billing tickets at least), with its data_reason, a backup first, and a count recorded on the ticket. Or show in the record that the live data has none (a live-read count). Note, not a blocker: readsShown matches 'cfo' in the viewer's names, which include the staff row's title and name. Match on role (or an Access permission) so a title can't grant it.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "955012c26df58e3ffb8c7fed0136e95a4fe001aac36893739a685061a5625b00"
-   },
-   "n": 22826,
-   "at": "2026-12-25T23:09:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
    "id": 2543,
    "record": {
@@ -4799,7 +4785,24 @@
    },
    "n": 23225,
    "at": "2026-12-26T13:29:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "SupportQueue::listPage has no live caller since #2526's list by status replaced it. Delete it (R11: dead code goes), with its tests' references, after checking the live mirror for callers (git grep in sync-app and sync-storage).",
+    "why": "Found by #2570's builder (handoffs/2570-build.md): code nothing calls.",
+    "source": "",
+    "goal": "Launch: the support queue code kept clean",
+    "goal_words": "Launch: the support queue code kept clean",
+    "done_when": "list_order-test passes",
+    "type": "issue",
+    "words": "Remove SupportQueue::listPage, which nothing calls",
+    "refs": []
+   },
+   "n": 23226,
+   "at": "2026-12-26T13:29:46Z"
   }
  ],
- "last_n": 23225
+ "last_n": 23226
 }
