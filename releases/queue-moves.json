@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "record": {
-    "kind": "incident",
-    "body": "R7/0183: a high-risk area's change carries its Tier 4. Who: release-send merged PR #2973 at 05:15 UTC with the CTO's Tier 4 (23027) and no CFO Tier 4, though 1b makes Finance a reader of private Billing tickets (the CFO's conditions 1 and 3, 22517). Evidence: no CFO gate record on #2543 in releases/queue-moves.json; PR #2973 merged as afa3ac36f. Action: the CFO reviews the release after the fact in its own session; any finding opens a ticket and, if needed, a withdraw. The gap (release-send takes one Tier 4 where a ticket needs two) is ticketed.",
-    "role": "Project Manager",
-    "etype": "session-rule",
-    "eby": "release-send (gate code)"
-   },
-   "n": 23036,
-   "at": "2026-12-26T05:16:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:machinery",
     "what": "release-send takes any one Tier 4 Go, even when a ticket needs a second executive's Tier 4 (e.g. the CFO for a Billing or money change). Let a ticket or its handover json name the Tier 4 roles it needs (or derive them from TeamRunner's territories for every area the zip touches), and have release-send wait for each.",
@@ -4781,7 +4768,21 @@
    },
    "n": 23435,
    "at": "2026-12-26T18:59:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-taxreuse-r3b3a-2372.zip (PR #3029), sha256 ed8762ac\u20269a73. I hashed it and read CartHold.php against the live mirror and CartCheckout.php against 8ade184c. My switch-on condition (23396) is met in full. (a) One invoice per round trip: a tax-only press now keeps its order and QuickBooks invoice for KEEP_S (600 s) instead of voiding it, with nothing held. The next press reuses it only when everything matches: a fingerprint of the holder, the card's mode (sandbox or live), every line's kind, ref, cents, taxability and title, the billing address, name and email, plus the tax shown equal to the kept invoice's own. Any difference, a newer press, or the sweep after 10 minutes drops it (Orders::cancelUnpaid voids the invoice once). A drop that fails opens a ticket. So the price shown = the invoice = the hold = the capture (0098), with one invoice instead of one per press. (b) The limit (TAX_TRIES 5 in 600 s) now pauses only presses whose tax is unknown (tax null), as my 23415 note asked, so a buyer holding the right figure always goes through. Also checked: an order whose payment service never answered is closed after its window through close(), so the buyer gets #emailnone once (moves 23419/23420). No new card call: holds, captures and voids stay R1's, through guardReal (R29). ensure() adds kept_until and kept_key after an information_schema check (R34).",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73"
+   },
+   "n": 23436,
+   "at": "2026-12-26T18:59:26Z"
   }
  ],
- "last_n": 23435
+ "last_n": 23436
 }
