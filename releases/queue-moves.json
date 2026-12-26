@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Rezipped after the rules check: a failed masking pass opens one system ticket (support-mask-stored). Tests 36/0 and 61/0; preflight passed (waits only on the build gate and Tier 4). Zip sha256 c0e537a5326a8a051f3079b804ae094f4c3a03a2bfd81d0341d02b469af65a22 (PR #2973).",
-    "role": "builder"
-   },
-   "n": 22830,
-   "at": "2026-12-25T23:13:39Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2543,
    "record": {
@@ -4803,7 +4792,24 @@
    },
    "n": 23229,
    "at": "2026-12-26T13:31:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "release-send runs a release's named tests on main with the zip set aside, where files the release adds (e.g. migrations; live keeps no migrations folder) don't exist, so tests that read them fail. Have donewhen.py pass each test the path of its release zip (or an extracted copy), so tests read the release's own files instead of copies kept in handoffs/.",
+    "why": "Cart R3a-1 (#2372, PR #2968) was refused at head 813a5769af; the builder worked around it with a byte copy in handoffs/2372-r3a1/ (move 23229).",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "done_when": "donewhen_zip_path-test passes",
+    "type": "issue",
+    "words": "Named tests can't see the release's own new files when release-send runs them",
+    "refs": []
+   },
+   "n": 23230,
+   "at": "2026-12-26T13:31:59Z"
   }
  ],
- "last_n": 23229
+ "last_n": 23230
 }
