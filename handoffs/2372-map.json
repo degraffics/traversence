@@ -1,7 +1,7 @@
 {
  "ticket": 2372,
- "release": "cart-page-r3a2a-2372",
- "checked_against": "degraffics/traverse-3way-sync main 65cf139",
+ "release": "cart-checkout-r3a2b-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 52b0d89",
  "path": [
   {
    "kind": "render",
@@ -21,7 +21,19 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/CartPlans.php:tokensNeeded"
+   "name": "app/lib/CartLines.php:wallet"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartLines.php:billTo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QrIssue.php:checkout"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QrIssue.php:payCard"
   },
   {
    "kind": "table",
@@ -40,24 +52,27 @@
  ],
  "reuse": [
   "app/lib/CartLines.php:lines",
+  "app/lib/CartLines.php:wallet",
   "app/lib/CartLines.php:ready",
+  "app/lib/QrIssue.php:checkout",
+  "app/lib/QrIssue.php:payCard",
+  "app/lib/QrIssue.php:cancelMine",
+  "app/lib/Orders.php:no",
   "app/lib/CartHold.php:on",
   "app/lib/TestAccounts.php:isTestUser",
   "app/lib/Billing.php:canManage",
-  "app/lib/Billing.php:owner",
   "app/ui/go-codes.php:tv_go_head"
  ],
  "new": [
   {
-   "ref": "app/ui/cart-page.php:tv_cart_page",
+   "ref": "app/lib/CartLines.php:billTo",
    "kind": "other",
    "search": {
     "terms": [
-     "tv_cart_page",
-     "tv_cart_new",
-     "cart-page",
-     "look=new",
-     "Saved for later"
+     "billTo",
+     "Billed to",
+     "bill_street",
+     "last checked out"
     ],
     "over": [
      "decisions/",
@@ -66,8 +81,30 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/CartLines.php:9 (Save for later: the backend this page calls, R3a-1)",
-     "website/qr/cart.php:20 (today's cart page, kept for ?look=classic and while switched off)"
+     "website/api/go-codes.php:52 (status: a returning guest's last name and email, from QrIssue::orders; no street, and members not covered)",
+     "app/lib/QrIssue.php:527 (orders(): reads bill_name and bill_email only)"
+    ]
+   }
+  },
+  {
+   "ref": "app/ui/cart-page.php:tv_cart_page",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tvc-s-billing",
+     "stepped checkout",
+     "Continue to review",
+     "Place order"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/ui/cart-page.php:26 (R3a-2a's cart page, tv_cart_page; its Check out went to ?look=classic until this release)",
+     "website/qr/cart.php:20 (calls tv_cart_new and tv_cart_page; today's checkout kept for ?look=classic)"
     ]
    }
   }
@@ -77,8 +114,8 @@
    "page": "/qr/cart.php",
    "account": "member",
    "width": 1280,
-   "element": "which cart is shown, and tokensNeeded",
-   "expected": "tools/cart-tests/test_cart_lines.php passes: switched off, today's cart; ?look=new and a test account, the new one; ?look=classic, today's checkout; a registered-elsewhere domain group needs no card token",
+   "element": "Billed to, and the stepped checkout",
+   "expected": "tools/cart-tests/test_cart_lines.php passes: CartLines::billTo fills Billing from the newest order with an address (none for a guest or a business); the page carries Customer, Billing, Shipping, Review and Done, every id once, the promo line not a data-tv-status line, Check out to the steps, a member's Place order greyed with its reason",
    "stage": "Verify",
    "tool": "tools/cart-tests/test_cart_lines.php"
   },
@@ -87,7 +124,7 @@
    "account": "member",
    "width": 1280,
    "element": "#tvc",
-   "expected": "A test account sees the new cart: the heading Cart, its lines or Your cart is empty, and Check out to today's checkout (?look=classic); no sideways scroll at 390",
+   "expected": "A test account sees the new cart; Check out opens Checkout with the steps Customer, Billing, Not needed, Review and the wallet; no sideways scroll at 390",
    "stage": "Verify",
    "tool": "live-read:support"
   },
@@ -96,7 +133,7 @@
    "account": "member",
    "width": 390,
    "element": "#tvc",
-   "expected": "A test account sees the new cart: the heading Cart, its lines or Your cart is empty, and Check out to today's checkout (?look=classic); no sideways scroll at 390",
+   "expected": "A test account sees the new cart; Check out opens Checkout with the steps Customer, Billing, Not needed, Review and the wallet; no sideways scroll at 390",
    "stage": "Verify",
    "tool": "live-read:support"
   },
