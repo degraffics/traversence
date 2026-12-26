@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
-   "id": 2536,
-   "record": {
-    "kind": "result",
-    "body": "ADR 22985's conditions met. (a) The together turn holder is in Now and never Next; tested in list_waiting.php 7b (38/38, PR #2987, tests only, zip sha unchanged). (b) The ceo viewer is ticketed (move 22989). (c) queue_turn's failure (22982) and the two list orders (22990) are ticketed.",
-    "role": "builder"
-   },
-   "n": 22993,
-   "at": "2026-12-26T04:09:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2536,
    "record": {
@@ -4775,7 +4764,18 @@
    },
    "n": 23392,
    "at": "2026-12-26T17:57:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gt7HUwboz2hVG8PAF)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-1 handed over: releases/handover/cart-placing-r3b1-2372.zip, sha256 c6ad4e28cc6052548edc66b6426cc24daaa01f31b51af4187a14449fd97676f7, on PR #3023 (cf629e9c2). The PM's three fixes (23379): (1) the 390 bar: its id tvc-bar was also js/consent.js's (consent's CSS ballooned it and showed it at 1280, its Choices removes it, its banner hid on the cart): now tvc-dock, one line, no 'held' before Place order; the empty 'Success:' toast was Place order's own click reaching the greyed-press handler: stopped, and a greyed press speaks only with a reason. (2) regfail's Remove it and pay removes a FAILED item through hold_remove_failed -> CartHold::removeFailed (live, CartHold.php:615), tested regfail -> partial; removePending is only #resolving's 'Finish without' (pending item), not built, no button calls it (tested). (3) the $5.00 was the render fixture; the page draws the order's own lines; fixtures now $4.95. Also ?order=<id> (R3b-2's ask). Tests: test_cart_checkout 52/0, test_cart_hold 92/0, test_cart_lines 85/0. All 12 states re-rendered at 1280/390 (handoffs/2372-r3b1/renders). Map Go, preflight passed, zip check clean. Waits for: Release & QA build gate, CTO and CFO Tier 4 on this sha. Lesson: page ids share one namespace with site scripts (suggest a zip check for ids a live js/css already names).",
+    "role": "Builder (R3b-1)"
+   },
+   "n": 23393,
+   "at": "2026-12-26T17:57:40Z"
   }
  ],
- "last_n": 23392
+ "last_n": 23393
 }
