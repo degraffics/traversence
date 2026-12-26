@@ -227,6 +227,24 @@ $c->exec("INSERT INTO domain_cart (user_id, owner_type, owner_id, kind, domain, 
 $c->exec("INSERT INTO cart_plans (user_id, owner_type, owner_id, item, qty, cycle, created_at, checked_at, gone_why) VALUES (3, 'oneoff', " . (int) $c->lastInsertId() . ", 'domain_purchase', 1, 'year', NOW(), '" . date('Y-m-d H:i:s') . "', 'Someone registered this domain while it was in your cart, so it\'s not in your total.')");
 $paid = CartPlans::pay($pdo, 3, ['tok-unused-123']);
 $ok($paid === [] && (int) $c->query("SELECT COUNT(*) FROM cart_plans WHERE user_id = 3")->fetchColumn() === 1, 'checkout skips a name someone registered: not paid, still in the cart with its line');
+$ok(CartPlans::tokensNeeded($pdo, 3) === 0, 'R3a-2a: a domain group whose names were all registered elsewhere needs no card token (tokensNeeded; the CTO\'s R3a-1 note)');
+
+// ---- R3a-2a: which cart /qr/cart.php shows (app/ui/cart-page.php's tv_cart_new) --------------------------------------
+if (is_file($root . '/app/ui/cart-page.php')) {
+    require_once $root . '/app/lib/CartHold.php';
+    require_once $root . '/app/ui/cart-page.php';
+    $c->exec('CREATE TABLE IF NOT EXISTS test_records (id INT AUTO_INCREMENT PRIMARY KEY)');
+    require_once $root . '/app/lib/TestAccounts.php';
+    (new ReflectionProperty('TestAccounts', 'ready'))->setValue(null, null);   // read again now that test_records exists
+    $look = function (string $l, ?array $who) use ($pdo) { $_GET = $l === '' ? [] : ['look' => $l]; $r = tv_cart_new($pdo, $who); $_GET = []; return $r; };
+    $ok(!CartHold::ON && !$look('', null) && !$look('', ['id' => 1]), 'switched off: a guest and a member get the cart as it is today');
+    $ok($look('new', null) && $look('new', ['id' => 1]), '?look=new shows the new cart');
+    $c->exec('UPDATE users SET is_test = 1 WHERE id = 2');
+    $ok($look('', ['id' => 2]) && !$look('classic', ['id' => 2]), 'a test account gets the new cart; ?look=classic is the checkout as it is today');
+    CartHold::$testOn = true;
+    $ok($look('', null) && $look('', ['id' => 1]) && !$look('classic', null), 'switched on: everyone gets the new cart');
+    CartHold::$testOn = false;
+}
 
 // ---- nothing charged ------------------------------------------------------------------------------------------------------
 $ok((int) $c->query('SELECT COUNT(*) FROM subscriptions')->fetchColumn() === 0 && (int) $c->query('SELECT COUNT(*) FROM subscription_charges')->fetchColumn() === 0

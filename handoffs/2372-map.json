@@ -1,8 +1,16 @@
 {
  "ticket": 2372,
- "release": "cart-lines-r3a1-2372-2",
- "checked_against": "degraffics/traverse-3way-sync main 2cd8699",
+ "release": "cart-page-r3a2a-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 65cf139",
  "path": [
+  {
+   "kind": "render",
+   "name": "website/qr/cart.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/cart-page.php"
+  },
   {
    "kind": "endpoint",
    "name": "website/api/go-codes.php"
@@ -13,11 +21,7 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/CartPlans.php:groups"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/QrIssue.php:cart"
+   "name": "app/lib/CartPlans.php:tokensNeeded"
   },
   {
    "kind": "table",
@@ -29,46 +33,31 @@
   {
    "kind": "table",
    "name": "cart_plans",
-   "access": "write",
+   "access": "read",
    "where": "migration",
    "migration": "app/migrations/2027-03-01_video_cart_trial.sql"
-  },
-  {
-   "kind": "table",
-   "name": "domain_cart",
-   "access": "read",
-   "where": "migration",
-   "migration": "app/migrations/2027-03-10_account_domains_wallet.sql"
-  },
-  {
-   "kind": "table",
-   "name": "wallet_cards",
-   "access": "read",
-   "where": "migration",
-   "migration": "app/migrations/2027-03-10_account_domains_wallet.sql"
   }
  ],
  "reuse": [
-  "app/lib/CartPlans.php:groups",
-  "app/lib/QrIssue.php:withPromo",
-  "app/lib/Wallet.php:cards",
-  "app/lib/Wallet.php:shape",
+  "app/lib/CartLines.php:lines",
+  "app/lib/CartLines.php:ready",
+  "app/lib/CartHold.php:on",
+  "app/lib/TestAccounts.php:isTestUser",
   "app/lib/Billing.php:canManage",
-  "app/lib/CartHold.php:locked",
-  "app/lib/QrIssue.php:owner"
+  "app/lib/Billing.php:owner",
+  "app/ui/go-codes.php:tv_go_head"
  ],
  "new": [
   {
-   "ref": "app/lib/CartLines.php:lines",
+   "ref": "app/ui/cart-page.php:tv_cart_page",
    "kind": "other",
    "search": {
     "terms": [
-     "save for later",
-     "saved for later",
-     "saved_at",
-     "unit_cents",
-     "stillFree",
-     "CartLines"
+     "tv_cart_page",
+     "tv_cart_new",
+     "cart-page",
+     "look=new",
+     "Saved for later"
     ],
     "over": [
      "decisions/",
@@ -77,27 +66,8 @@
      "live mirror"
     ],
     "found": [
-     "decisions/0101-client-orders-and-catalog.md:189 (order_lines.unit_cents: another table)",
-     "app/lib/CartMove.php:230 (R1 calls CartLines::reprice, agreed)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/AccountDomains.php:stillFree",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "checkAvailability",
-     "stillFree"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/AccountDomains.php:132 (search(): asks for every ending, too heavy for a cart read)"
+     "app/lib/CartLines.php:9 (Save for later: the backend this page calls, R3a-1)",
+     "website/qr/cart.php:20 (today's cart page, kept for ?look=classic and while switched off)"
     ]
    }
   }
@@ -107,11 +77,42 @@
    "page": "/qr/cart.php",
    "account": "member",
    "width": 1280,
-   "element": "the cart's lines (status.lines)",
-   "expected": "tools/cart-tests/test_cart_lines.php passes: one list and total, saved for later, quantity, remove with Undo, price at add, the domain re-check, the wallet",
+   "element": "which cart is shown, and tokensNeeded",
+   "expected": "tools/cart-tests/test_cart_lines.php passes: switched off, today's cart; ?look=new and a test account, the new one; ?look=classic, today's checkout; a registered-elsewhere domain group needs no card token",
    "stage": "Verify",
    "tool": "tools/cart-tests/test_cart_lines.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "#tvc",
+   "expected": "A test account sees the new cart: the heading Cart, its lines or Your cart is empty, and Check out to today's checkout (?look=classic); no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 390,
+   "element": "#tvc",
+   "expected": "A test account sees the new cart: the heading Cart, its lines or Your cart is empty, and Check out to today's checkout (?look=classic); no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "guest",
+   "width": 390,
+   "element": "#go-items",
+   "expected": "Switched off, a guest gets today's GO Codes cart, unchanged",
+   "stage": "Verify",
+   "tool": "live-read:support"
   }
  ],
- "note": "qr_issued (GO Codes) is also read and written: it is in live's database (QrIssue::ready reads it on every GO Codes call), but its CREATE predates the delivery log, so no delivered migration can be named for it; this release adds its two columns in 2027-04-01_cart_lines.sql."
+ "public_page": {
+  "pages_entry": "/qr/cart.php",
+  "menu": "none",
+  "quote": "their tools are the help pages (Help Center, Our approach, Privacy, Terms), in the rail on wider screens"
+ }
 }
