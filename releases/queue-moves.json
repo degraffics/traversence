@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Handover note fixed: it now ends 'built on Sync: 2026-12-25 14:14 UTC' (4c5d45f), commit e5df82e35 on PR #2951; the zip is unchanged (sha 5c2c74ad). Needed: release-send's run.",
-    "role": "Builder"
-   },
-   "n": 22516,
-   "at": "2026-12-25T15:06:49Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4722,7 +4711,18 @@
    },
    "n": 22915,
    "at": "2026-12-26T01:54:26Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/support-step5-tests/one_line.mjs\n\nIf only the test changed: the builder pushes it to PR #2981. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2981. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/support-one-line-2527.zip --mirror \"<mirror folder>\" --test tools/support-step5-tests/one_line.mjs\n\nRelease: support-one-line-2527.zip, PR #2981\nReason code: named-test (exit 1)\nrelease-send c9179a30ec5b db104f2753",
+    "role": "release-send"
+   },
+   "n": 22916,
+   "at": "2026-12-26T01:59:53Z"
   }
  ],
- "last_n": 22915
+ "last_n": 22916
 }
