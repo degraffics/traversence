@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T06:50:39.119Z",
+ "at": "2026-12-26T07:06:54.812Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -19928,11 +19928,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": 1,
    "build_brief": "",
    "done_when": "the support list at 1280 has no sideways scroll for the Founder and the Executive (live-read support)",
-   "session": "",
+   "session": "PM task call (2590-261226070422)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -19941,47 +19941,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 2590 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 2590 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for the simplicity veto and the brand's voice; record it: queue.py design 2590 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 2590 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 2590 review --role adr-manager --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for the page as a member sees it; record it: queue.py design 2590 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png) for the admin page as staff see it; record it: queue.py design 2590 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -20100,6 +20064,78 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2594,
+   "at_utc": "2026-12-26T07:01:55Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "Suggest a change to decisions/0180 §4: name the Tier 4 owner for tribal nations' land (decisions/0066). Its guard role (25) is retired, so release-send's new Tier 4 roles (#2578, PR #2995) send nations changes to the CTO by default. The ADR manager checks",
+   "what": "Suggest a change to decisions/0180 §4: name the Tier 4 owner for tribal nations' land (decisions/0066). Its guard role (25) is retired, so release-send's new Tier 4 roles (#2578, PR #2995) send nations changes to the CTO by default. The ADR manager checks what's set and proposes an owner (the CTO, the CMO for content, or another).",
+   "was": "task",
+   "why": "Who owns Tier 4 for tribal nations' land now that role 25 is retired",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 07:01 UTC · Create new ticket, draft #136",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "tier4_nations_owner-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2595,
+   "at_utc": "2026-12-26T07:06:12Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "tools/workflow-tests/refusal_reasons_test.py fails on main: test_every_refusal_in_send_py_has_a_code (AssertionError: 2 != 1), so one refusal in tools/page-audit/send.py has no refusal code. It fails the same on main at b59114b and on PR #2996's branch; f",
+   "what": "tools/workflow-tests/refusal_reasons_test.py fails on main: test_every_refusal_in_send_py_has_a_code (AssertionError: 2 != 1), so one refusal in tools/page-audit/send.py has no refusal code. It fails the same on main at b59114b and on PR #2996's branch; found in PR #2996's review.",
+   "was": "task",
+   "why": "Every send.py refusal must carry a code so release-send can tell it on the PR and the ticket (#2522, refusal_reasons). A release-machinery test left red on main hides the next real failure.",
+   "source": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS), in Create new ticket, 2026-12-26 07:06 UTC · Create new ticket, draft #137",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "python3 tools/workflow-tests/refusal_reasons_test.py exits 0 on main",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2595 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -20195,12 +20231,13 @@
     "label": "An apply blocked at send (its files held by another release)",
     "step": "apply",
     "role": "release-qa-lead",
-    "total": 12,
+    "total": 13,
     "new_since_last_audit": 2,
     "trend": "up",
     "by": {
      "apply call": 1,
      "auto-mode classifier / send.py": 1,
+     "builder": 1,
      "release check (before and after)": 2,
      "Senior CEO / batch.py": 1,
      "SupportRun dispatch": 1,
@@ -20492,6 +20529,7 @@
    "builder session (build gate)": 3,
    "senior CEO": 3,
    "apply call": 2,
+   "builder": 2,
    "release check (before and after)": 2,
    "CEO review": 2,
    "CEO (session_01CXLi5mM77PWuhiT35XmXdo)": 2,
@@ -20509,7 +20547,6 @@
    "GaugeTasks::advance": 1,
    "Release & QA Engineering Lead (Build gate)": 1,
    "Senior CEO": 1,
-   "builder": 1,
    "builder (session_01CXLi5kzMCLnwJ34QqnHrwU)": 1,
    "builder session (release #476, #609)": 1,
    "CEO": 1,
@@ -20536,8 +20573,44 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 80,
+   "count": 86,
    "last_day": [
+    {
+     "record": 44639,
+     "ticket": 2450,
+     "kind": "incident",
+     "words": "0182: ticket #2450 · task #2450 · 2026-12-26 07:05 UTC · No activity for 17.7 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 44636,
+     "ticket": 2590,
+     "kind": "incident",
+     "words": "0182: ticket #2590 · task #2590 · 2026-12-26 07:04 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 44625,
+     "ticket": 2449,
+     "kind": "incident",
+     "words": "0182: ticket #2449 · task #2449 · 2026-12-26 07:00 UTC · No activity for 17.6 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 44623,
+     "ticket": 2448,
+     "kind": "incident",
+     "words": "0182: ticket #2448 · task #2448 · 2026-12-26 07:00 UTC · No activity for 17.6 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 44621,
+     "ticket": 2447,
+     "kind": "incident",
+     "words": "0182: ticket #2447 · task #2447 · 2026-12-26 06:55 UTC · No activity for 17.6 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 44613,
+     "ticket": 2446,
+     "kind": "incident",
+     "words": "0182: ticket #2446 · task #2446 · 2026-12-26 06:50 UTC · No activity for 17.5 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 44600,
      "ticket": 2538,
@@ -20621,42 +20694,6 @@
      "ticket": 2432,
      "kind": "incident",
      "words": "0182: ticket #2432 · task #2432 · 2026-12-26 04:40 UTC · No activity for 17.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 44457,
-     "ticket": 2536,
-     "kind": "incident",
-     "words": "0182: ticket #2536 · task #2536 · 2026-12-26 04:21 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 44453,
-     "ticket": 2532,
-     "kind": "incident",
-     "words": "0182: ticket #2532 · task #2532 · 2026-12-26 04:20 UTC · No activity for 5.3 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 44412,
-     "ticket": 2528,
-     "kind": "incident",
-     "words": "0182: ticket #2528 · task #2528 · 2026-12-26 04:01 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 44405,
-     "ticket": 2541,
-     "kind": "incident",
-     "words": "0182: ticket #2541 · task #2541 · 2026-12-26 03:55 UTC · No activity for 7.6 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 44403,
-     "ticket": 2540,
-     "kind": "incident",
-     "words": "0182: ticket #2540 · task #2540 · 2026-12-26 03:55 UTC · No activity for 7.6 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 44393,
-     "ticket": 2530,
-     "kind": "incident",
-     "words": "0182: ticket #2530 · task #2530 · 2026-12-26 03:42 UTC · At Confirmation with no release named and no \"Landed on main\" …"
     }
    ]
   },
@@ -20664,7 +20701,7 @@
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
    "verify-unread (55): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
    "session-rule (21): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
-   "apply-send-blocked (12): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
+   "apply-send-blocked (13): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "review-unverified-cause (9): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 planning",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
@@ -20689,13 +20726,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13911,
+   "agent": 13922,
    "escalation": 133,
-   "substitution": 1808,
-   "person": 4141,
+   "substitution": 1812,
+   "person": 4145,
    "governance": 102
   },
-  "agent_share": 0.878,
+  "agent_share": 0.877,
   "days": [
    {
     "day": "2026-12-13",
@@ -20803,17 +20840,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 151,
+    "agent": 162,
     "escalation": 0,
-    "substitution": 136,
-    "person": 39,
+    "substitution": 140,
+    "person": 43,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 307,
+    "agent": 310,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20909,17 +20946,17 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9390,
+    "agent": 9396,
     "escalation": 116,
-    "substitution": 1081,
-    "person": 1446,
+    "substitution": 1084,
+    "person": 1450,
     "governance": 34
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 6,
-    "substitution": 223,
+    "substitution": 224,
     "person": 582,
     "governance": 33
    },
@@ -20989,7 +21026,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1051,
+    "agent": 1053,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22150,7 +22187,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 53,
+    "agent": 56,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22186,10 +22223,10 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 75,
+    "agent": 81,
     "escalation": 0,
-    "substitution": 30,
-    "person": 4,
+    "substitution": 33,
+    "person": 8,
     "governance": 0
    },
    {
@@ -22197,14 +22234,14 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 1,
+    "substitution": 2,
     "person": 0,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "the deciding PM (#2035)",
-    "agent": 18,
+    "agent": 20,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22212,6 +22249,34 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2564,
+    "at_utc": "2026-12-26T07:06:37Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 2542,
+    "at_utc": "2026-12-26T07:06:35Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2578,
+    "at_utc": "2026-12-26T07:03:06Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T06:50:52Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2590,
     "at_utc": "2026-12-26T06:49:49Z",
@@ -22358,44 +22423,16 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2538,
-    "at_utc": "2026-12-26T06:08:36Z",
-    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2537,
-    "at_utc": "2026-12-26T06:07:57Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2538,
-    "at_utc": "2026-12-26T06:07:14Z",
-    "who": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2537,
-    "at_utc": "2026-12-26T06:06:35Z",
-    "who": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 366,
+  "planning": 368,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
-  "confirmation": 123,
+  "confirmation": 124,
   "stuck": 47,
   "done": 56
  }
