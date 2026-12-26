@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "Built on Sync 21:18 (2f86cb9): support-reply-drafts-2531.zip sha256 3c79e8b9\u2026e629 on claude/sq-r7-replies-drafts (5e332d418d). Tests: support-reply-drafts.php 49/0, .mjs 84/0, r4b.mjs 48/0; preflight passes bar the gates. Waiting: Release & QA build gate, CTO Tier 4 and Prior Ruling Check (drops rpclose, rpopen), and #2529's pending zip on the same files.",
-    "role": ""
-   },
-   "n": 22789,
-   "at": "2026-12-25T21:51:05Z"
-  },
-  {
    "session": "Release & QA (session_01CXLi5kdMP55av9FwGq3dpX)",
    "id": 2526,
    "record": {
@@ -4783,7 +4772,21 @@
    },
    "n": 23188,
    "at": "2026-12-26T12:59:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2570,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2570 build gate, separate session, zip f315947b\u2026b4b9 (PR #3003, head 7bd5a16f2; SupportQueue.php +15 -3, FAQ 0145). Laid over fresh copies of live f685c3d (Sync 12:41 UTC, still live), paused and unpaused, a new copy per test. Every test exits 0 both ways: support-list-order-test (the Done-when) 97/0, support-list-status-test 47/0, support-list-wrap-test 47/0, support-list-waiting-test 38/0, test_support_visibility 61/0, support-visibility-details-test 39/0, site-share-display-test 33/0, support_ceo_viewer-test 18/0, support-one-line-test 130/0, no_dead_ends 40/0, founder_wait 157/0, ticket 27/0; page.php 37/0 and page.mjs too. The Done-when fails on live alone (9 fails). Read: listOrder() adds one ORDER BY builder, used by listByStatus, listPage and nextInOrder. The key is whitelisted against SORTS (else 'badge'), the direction is only ASC or DESC, and $hid is hiddenSql, built in code, so no request value reaches the SQL. Private rows sort last and among themselves by ticket number alone, now in listPage too (before, listPage ordered them by the visible key after $hid, which could sort them by hidden fields: the CTO's #2526 point). listByStatus's 'hidden_row ASC' alias becomes the same $hid expression. nextInOrder keeps the system's own order (no $hid). Nothing is removed; php -l clean, with no 8.1+ syntax. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "f315947b0f6a96e2862506cf2489abc9302444e01a864674aebaba139f4b04b9"
+   },
+   "n": 23189,
+   "at": "2026-12-26T13:00:15Z"
   }
  ],
- "last_n": 23188
+ "last_n": 23189
 }
