@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2541,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. No-go. Reviewed origin/main...4ef8e1386a5c (PR #2965). Must-fix: live-read.mjs runs readSiteShare.toString() in the page via eval, but its body uses the module constant ENDPOINT, which is undefined there: every in-page run returns status 0 'ReferenceError: ENDPOINT is not defined' -> ::error, exit 1 (reproduced in a node vm context). Inline '/api/site-share.php' in the function (or pass it as an argument) and add a test that evals the serialized function without module scope. Otherwise fine: GET with same-origin from SITE/admin/, hours checked 1-720 in workflow and mjs, JSON to log only base64 with to_log, check-tools.json matches options. Tests: live-read-site-share 5 OK (does not catch it), gate_tooling 23 OK.",
-    "role": "release-qa",
-    "gate": "build",
-    "verdict": "nogo"
-   },
-   "n": 22726,
-   "at": "2026-12-25T20:06:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
    "id": 2532,
    "record": {
@@ -4786,7 +4773,17 @@
    },
    "n": 23125,
    "at": "2026-12-26T08:16:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2563,
+   "design": {
+    "kind": "approve",
+    "note": "PM approves 3c's shots (handoffs/2563-release/shots, 1280 and 390, 2680acbe): the pencil by the title, the Title and Why form, the done notice with Undo on its thread line, and the subject kept as sent. One condition for the rebuild: the thread line reads 'Applied (page, Sam): set_field: Title: \u2026'. Say it in words people use, e.g. 'Sam changed the title from \"\u2026\" to \"\u2026\" (why: \u2026)', with no internal names like set_field (R7)."
+   },
+   "n": 23126,
+   "at": "2026-12-26T08:16:17Z"
   }
  ],
- "last_n": 23125
+ "last_n": 23126
 }
