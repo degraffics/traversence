@@ -5,17 +5,6 @@
    "id": 2525,
    "record": {
     "kind": "result",
-    "body": "release-send: PR #2964 (support-visibility-2525.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
-    "role": "release-send"
-   },
-   "n": 22769,
-   "at": "2026-12-25T21:10:11Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
     "body": "release-send pushed f24905d5005a529d1478c88235d940e5e4c69f38 for PR #2964 support-visibility-2525.zip (sha256 8db2100713f90102d43d3a6d0240b226c58ef24bc4571738260f49a7975e268a): send.py passed; merging.",
     "role": "release-send"
    },
@@ -4780,7 +4769,25 @@
    },
    "n": 23168,
    "at": "2026-12-26T11:51:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "A release's gate requests (planning to the ADR manager, build to Release & QA, Tier 4 to the executives) rely on the builder messaging those sessions, and they sit unread when a session is idle or full. Have release-send's wait comment (PR #2991) also open, or re-ask, a gate task for each missing gate on the site's queue (TaskCall, R0: sessions mirror the agents), so the gate's role picks it up fr",
+    "why": "Today #2583 and #2569 each waited about 45 minutes for planning or build gates until the session manager relayed them; #2970 waited an hour earlier for the same reason.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "gate_task_queued-test passes",
+    "type": "issue",
+    "words": "Gate requests wait unread: release-send should queue a gate task per missing gate",
+    "refs": []
+   },
+   "n": 23169,
+   "at": "2026-12-26T11:51:42Z"
   }
  ],
- "last_n": 23168
+ "last_n": 23169
 }
