@@ -1,0 +1,47 @@
+{
+ "ticket": 2587,
+ "title": "A ticket with no tasks says \"No tasks yet\": the top line and the Tasks fold",
+ "why": "#2587: the ticket page's top line read 'No task is open: it has no tasks' and the Tasks fold 'No tasks yet: the playbook adds them as the ticket moves on; ⋯ Add a task adds one it does not.' Both come from SupportQueue::standing() (#2527) and the Tasks fold of tv_support_ticket_page.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/admin/support-ticket-console.php",
+  "app/ui/faq/180-work-queue/0150-support-ticket-one-line.md",
+  "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md"
+ ],
+ "changes": [
+  {
+   "what": "standing()'s idle line for a ticket with no tasks reads 'No tasks yet' (phaseWhy's 'it has no tasks'); every other idle line unchanged",
+   "where": "app/lib/SupportQueue.php: standing"
+  },
+  {
+   "what": "The Tasks fold's empty text: 'No tasks yet. The playbook adds them as the ticket moves on, or add one with ⋯'",
+   "where": "app/admin/support-ticket-console.php: tv_support_ticket_page"
+  },
+  {
+   "what": "The PM's design conditions (#2587's design move): with no tasks, the top card drops its count (it repeated 'No tasks yet') and the Tasks heading shows no '0 of 0 done'; with tasks, both counts as before",
+   "where": "app/admin/support-ticket-console.php: tv_support_top_line, tv_support_ticket_page"
+  },
+  {
+   "what": "FAQ: 'No tasks yet' among the one line's examples (0150), and the Tasks fold's empty words with where Add a task is (0160); headings and anchors unchanged",
+   "where": "app/ui/faq/180-work-queue/"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support_empty_words.php",
+  "tools/support-step5-tests/one_line.php",
+  "tools/support-step5-tests/one_line_mask.php",
+  "tools/support-step5-tests/ticket.php",
+  "tools/support-step5-tests/ticket_layout.php",
+  "tools/support-step5-tests/ticket_true.php",
+  "tools/support-step5-tests/list_waiting.php"
+ ],
+ "evidence": "Rebuilt on the live mirror main 525758d (Sync 2026-12-26 13:15 UTC, after #2570 and #2593 went live; release-send's stale-base refusal on SupportQueue.php), fetched again before zipping, files unchanged. On a copy, MariaDB 10.11, PHP 8.3: support_empty_words 10/10 (adds the PM's two design conditions), one_line 100/0 (expects 'No tasks yet' as the line and no '0 of 0 done' heading with no tasks), one_line_mask 30/0, ticket 27/0, ticket_layout 18/0, ticket_true 16/0, list_waiting 39/0. Shots at 1280 and 390 in handoffs/2587-release/shots/, no sideways scroll. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support_empty_words.php",
+   "what": "A ticket with no tasks: standing() and the page's top line read 'No tasks yet', never 'No task is open: it has no tasks'; the Tasks fold reads 'No tasks yet. The playbook adds them as the ticket moves on, or add one with ⋯'; the top card shows no count repeating it and the Tasks heading no '0 of 0 done'"
+  }
+ ],
+ "done_when_live": "On live, a support ticket with no tasks (live-read support) shows 'No tasks yet' at the top and the Tasks fold's new words.",
+ "map": "handoffs/2587-map.json"
+}
