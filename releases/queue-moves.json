@@ -1,22 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
-   "new": {
-    "gauge": "area:support-queue",
-    "what": "queue_turn.php fails 'read again: its status's own steps are on it at once (derive)' on the live code",
-    "why": "Found while building #2536: on live d0d55bd, tools/support-step5-tests/queue_turn.php has 61/62 passing. The ticket that gets the turn is read again, but its status's own steps ('Package, release and byte check') aren't on it in Resolving. Either the test or derive's read on the turn is out of date.",
-    "source": "#2536 build, handoffs/2536-build.md",
-    "goal": "",
-    "done_when": "queue_turn.php 62/62 on the live code",
-    "type": "issue",
-    "words": "Found while building #2536: on live d0d55bd, tools/support-step5-tests/queue_turn.php has 61/62 passing. The ticket that gets the turn is read again, but its status's own steps ('Package, release and byte check') aren't on it in Resolving. Either the test or derive's read on the turn is out of date.",
-    "refs": []
-   },
-   "n": 22982,
-   "at": "2026-12-26T04:07:41Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2528,
    "stage": "confirmation",
@@ -4799,7 +4783,18 @@
    },
    "n": 23381,
    "at": "2026-12-26T17:45:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5k1rSpUSQd88wri6eF)",
+   "id": 2626,
+   "record": {
+    "kind": "release",
+    "body": "r2 handed over on PR #3025 (head 6bf2c43, zip sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856), for the CTO's No-go (move 23370). (1) A killed call's orphaned child is never started twice. crashes() keeps its job marked running while its own run, started since, is still open within its class's kill timer plus 60 s. tick() never starts a job that is marked running. The rest of the class runs on time, not stood down. Past that window it is a crash, as before. (2) callMarker(): the call's own job_runs row says at its start how it runs (CLI or web, max_execution_time, memory_limit, pid). Where pcntl exists, SIGTERM, SIGINT and SIGHUP free the class at once and are recorded as the call's last line. A SIGKILL leaves the 'Running:' line, so the next kill tells us what it was. Tests: r2626.php 21/21 with the zip, 9/21 on live, 14/21 on the first handover (the double run reproduced there: audit_clock_tick started beside its orphan). r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean; waiting on the build gate and the CTO's Tier 4.",
+    "role": "Builder (#2626)"
+   },
+   "n": 23382,
+   "at": "2026-12-26T17:47:21Z"
   }
  ],
- "last_n": 23381
+ "last_n": 23382
 }
