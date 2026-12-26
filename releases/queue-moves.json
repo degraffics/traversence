@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5nmRqrRSE4oNodHEWj takes #2532 (move 22452): support-paused.json's allow list = the current work's tickets, all running at once; advance() never passes the turn off the list.",
-    "role": "Builder"
-   },
-   "n": 22477,
-   "at": "2026-12-25T14:51:53Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2528,
    "design": {
@@ -4691,7 +4680,25 @@
    },
    "n": 22876,
    "at": "2026-12-26T01:11:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either the code or the test.",
+    "why": "Reported by #2543's builder (move 22875): visibility 60/61 on live 44e8c4b. A private-ticket visibility test failing on live is a possible privacy harm until it's explained.",
+    "source": "",
+    "goal": "Live harm: a private ticket's privacy",
+    "goal_words": "Live harm: a private ticket's privacy",
+    "level": "urgent",
+    "done_when": "support_visibility-test passes",
+    "type": "issue",
+    "words": "Visibility test fails its list count on live 44e8c4b",
+    "refs": []
+   },
+   "n": 22877,
+   "at": "2026-12-26T01:11:58Z"
   }
  ],
- "last_n": 22876
+ "last_n": 22877
 }
