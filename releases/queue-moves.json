@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
-   "id": 2529,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. sha ok. Zip=mirror 2f86cb9+5a.diff (patch -p1) byte-equal, 4 files + new FAQ; no fn dropped (adds founderChangeTask, mayWithdrawBrief, markBrief, briefMarks); php -l clean; no >8.0 syntax. founder_answer_flow 47/0 Phoenix and UTC (MariaDB 10.11, PHP 8.3); mirror alone fails (markBrief missing). Other 50 step5 scripts: 1567 pass/24 fail on both, identical lines bar timestamps (fails are setup: paused copy, DB users). map_check Go; rules_check Go, 32 gaps; zipcheck (as builder) clean but BLOCKs on files shared with in-flight 2531. Overlap: 2530 no (startTask, nextInOrder); 2531 no (note, replyHeld, replyTo, NOTE_WHERE; api reply/note/inbound; 5a: founderRuling, applyActions, applyResult, api actions, brief_mark). #2481 holds: founderRefusal gates unchanged; change task only on own rulings; agent withdraw reads task row. Not run: PHP 8.0, MySQL 5.7, browser, live.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "8dbb1cb4024d14298372f031d8bbded5b2186e1ce4fa57cca09c26a4699b8866"
-   },
-   "n": 22788,
-   "at": "2026-12-25T21:50:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4783,7 +4769,21 @@
    },
    "n": 23187,
    "at": "2026-12-26T12:59:26Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2570,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go (PR #3003 at 7bd5a16f, zip f315947b\u2026, base live f685c3d). I confirmed the sha. The only code change is in SupportQueue.php: one listOrder() builds the order for listByStatus, listPage and nextInOrder. The key is whitelisted against SORTS and the direction is normalized. With hiddenSql a private row runs last, and among private rows by ticket_no alone. listPage now does this too: before, it sorted private rows by the chosen key, which hinted at their hidden fields. My #2526 note is carried out in both lists. nextInOrder (no viewer) keeps the badge order, the same as before. php -l is clean. Re-run here on f685c3d + zip: list_order 13/0, list_status 47/0, test_support_visibility 61/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "f315947b0f6a96e2862506cf2489abc9302444e01a864674aebaba139f4b04b9"
+   },
+   "n": 23188,
+   "at": "2026-12-26T12:59:30Z"
   }
  ],
- "last_n": 23187
+ "last_n": 23188
 }
