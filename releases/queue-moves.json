@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a test this release names isn't in the repo.\nNext, the builder: add each test file listed to PR #2960's branch, under tools/<area>-tests/.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: support-allow-list-test\n\nThen the builder pushes to PR #2960. The zip is unchanged, so its Build and Tier 4 records still count.\nIf release.json has the wrong name: the builder corrects it there and pushes the new zip. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the ticket's Done when has the wrong name: the builder says so on this ticket, and the Project Manager corrects it there. Then the builder merges main into PR #2960's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\n\nTime allowed for the Project Manager, counted from the builder's ticket record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\nTime allowed for the builder, counted from the Project Manager's ticket record: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nRelease: support-current-work-2532.zip, PR #2960\nReason code: missing-tests (exit 1)\nrelease-send 125319ceb704 800665d51d",
-    "role": "release-send"
-   },
-   "n": 22717,
-   "at": "2026-12-25T19:58:51Z"
-  },
-  {
    "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
    "id": 2530,
    "record": {
@@ -4794,7 +4783,15 @@
    },
    "n": 23116,
    "at": "2026-12-26T07:23:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2590,
+   "stage": "confirmation",
+   "note": "Live: Sync 2026-12-26 07:04 UTC 6867c56, byte-identical to 7ee03d25 (23114); PR #2994; verified live at 1280 and 390.",
+   "n": 23117,
+   "at": "2026-12-26T07:23:13Z"
   }
  ],
- "last_n": 23116
+ "last_n": 23117
 }
