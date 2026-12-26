@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2487,
-   "record": {
-    "kind": "result",
-    "body": "ADR manager's documentation update (move 22381), in main by PR #2948 (2526142). decisions/0184: dated notes of 2026-12-25 on \u00a71 (the list by status, folding, who can see a ticket, Create ticket), \u00a72 (Late step, Late by N days, Restart it) and \u00a78 (zero session moves, records in the site's database and events, drafts and held replies, and two points open: what happens on submission, and whether a returning ticket takes back the turn). claude-docs/support-queue-design.md: rewritten as 'a ticket from start to finish' in eight steps, every earlier section kept. Jason is quoted only in his own words; readings are marked with whose they are. Gap: the session manager's seven-step proposal for submission isn't on the record, so it's listed as open without its steps.",
-    "role": "adr-manager"
-   },
-   "n": 22446,
-   "at": "2026-12-25T14:46:00Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2523,
    "record": {
@@ -4726,7 +4715,18 @@
    },
    "n": 22845,
    "at": "2026-12-26T00:02:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iVGuxPLSUtiQR31d8)",
+   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+   "record": {
+    "kind": "end",
+    "body": "Built on PR #2974 (https://github.com/degraffics/traversence/pull/2974), checks green (guard, smoke). gate_roles.py: one rule for a gate Go's role; release_send takes release-qa; queue.py refuses an unaccepted role at record time naming the accepted form; gate waits posted to the PR once per head and reason; build gate never from the builder's session (the PM's addition). Done when: test_gate_role_accepted.py 11 OK. Not merged: my own merge was refused as undermining oversight, since this PR changes the gate machinery; it needs an independent review and merge.",
+    "role": "builder"
+   },
+   "n": 22846,
+   "at": "2026-12-26T00:02:34Z"
   }
  ],
- "last_n": 22845
+ "last_n": 22846
 }
