@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support-queue",
-    "what": "Two awkward empty-state lines on the ticket page: the top line 'No task is open: it has no tasks' should read 'No tasks yet'. Tasks' empty text 'No tasks yet: the playbook adds them as the ticket moves on; \u00b7\u00b7\u00b7 Add a task adds one it does not.' should read 'No tasks yet. The playbook adds them as the ticket moves on, or add one with \u00b7\u00b7\u00b7'. Both come from #2527's standing() and the Tasks fold.",
-    "why": "PM's design reviews of 2b (22984) and the site-share display (#2538): the wording was asked for, but it's still live.",
-    "source": "",
-    "goal": "Launch: the support queue page (words kept true and short)",
-    "goal_words": "Launch: the support queue page (words kept true and short)",
-    "done_when": "support_empty_words-test passes",
-    "type": "issue",
-    "words": "Ticket page: two empty-state lines read awkwardly",
-    "refs": []
-   },
-   "n": 23065,
-   "at": "2026-12-26T06:08:13Z"
-  },
-  {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2585,
    "record": {
@@ -4763,7 +4746,21 @@
    },
    "n": 23464,
    "at": "2026-12-26T19:29:39Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, site-share build rule (PR #3032 at 93a26a21, zip 24656b93\u2026, base live aa97620), carrying out Jason's ~19:05 UTC ruling (0184 \u00a78's note). I confirmed the sha and diffed SiteShare.php and api/site-share.php against aa97620. php -l is clean. Reads only: it adds a 'build' count, kept apart from site and session and out of all and pct. A builder's build record is a session record whose role starts with Builder and whose kind is start, result, release or end, matched from the thread line's evidence JSON prefix and from queue moves capped by control_ticket_sessions' Builder records per task and session. The SQL is built only from the constant BUILD_KINDS (no input in it). The ?ids and ?hours access and #2538's hiddenSql masking are unchanged. No money and no data writes. Re-run here on aa97620 + zip: test_site_share 40/40. Note for the measure's owner, not a blocker: the role is what the session records, so a session could label non-build moves 'Builder' and lower its session count. If the share becomes a target, cross-check build records against the ticket's claimed builder (checkout.py) or a handover on its branch.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "24656b931362e9262259a0ce0df81a2902458df340626e4dba59b03df6168f57"
+   },
+   "n": 23465,
+   "at": "2026-12-26T19:30:41Z"
   }
  ],
- "last_n": 23464
+ "last_n": 23465
 }
