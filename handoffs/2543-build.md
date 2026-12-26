@@ -2,7 +2,7 @@
 
 - Scope (from `handoffs/2525-build.md`, "Left for later"): the Details line and ✎ (plan item 7: narrow or widen, a reason, Undo on the thread line); the page form for a person's per-item Verify on a private ticket (22519 (4)); Billing → Finance with the CFO's conditions 1 and 3 (22517).
 - Design: `handoffs/2543-design/mockup.html`, `mockup-1280.png`, `mockup-390.png` (first committed under design/, move 22819) (move 22819). Build shots of the real page (sample data): `handoffs/2543-design/build-{pm,inside,cfo}-{1280,390}.png`, no sideways scroll at 390.
-- Zip: `releases/handover/support-visibility-1b-2543.zip` (sha256 ef321a7d1aa99b12e6f7ac8cc5a239dc4151b695443eb03b8298a933d694439b), built on live Sync 22:44 UTC (a3fcafc). Map `handoffs/2543-map.json` (map_check Go).
+- Zip: `releases/handover/support-visibility-1b-2543.zip` (sha256 075ad6e147f93ca1bebed7754be9f543739c07d7bcef6d5a37196d371fd1abdd), rebuilt on live Sync 2026-12-26 01:06 UTC (44e8c4b, after #2531 r7; three-way merge from a3fcafc, no conflicts). Map `handoffs/2543-map.json` (map_check Go).
 - Tests: `tools/support-step5-tests/support-visibility-details-test.php` (the Done-when; runs `test_support_visibility_details.php`), 37/0; four planted faults each fail it (no mask in `line()`, no `logRead`, widening not greyed, no Billing reader). `test_support_visibility.php` 61/0 (three of 1a's checks changed with the default: Finance now reads Billing by category, and the Details line names it). page.php 36/0 and related.php equal to the live mirror's own run here.
 
 ## What it does
@@ -17,6 +17,8 @@
 - CTO Tier 4 No-go on 955012c2 (22826): card numbers stored before 1b. `SupportQueue::maskStored()`, run once from `ensure()` (marked done in `support_mask_backup`, safe twice): masks `support_tickets.subject/request` and `support_thread.body/evidence`, a backup row first with each old value's sha256 (never the number: keeping it would store card data, so this has no Undo by design), a failure opens one system ticket (id support-mask-stored); the count in the Control log ("Support queue: N card numbers stored before masking were masked in M rows"). `readsShown()` matches the CFO by role only.
 
 - CTO ruling 22847 (#2549), from the PM: `tv_support_ticket_page_1b` fails closed: with no `SupportQueue::access`, nobody gets the ticket (a way back, no words, no read logged); tested.
+
+- On 44e8c4b: details 37/0; visibility 60/61, its one failure (the list page's "4 private" count) failing on the live mirror's own run too, from a change that landed with r7 or 2a, not 1b's. The zip check's only block is the SupportQueue.php claim, released for 2a and 3a (PM, 01:09): claim it again once 3a is live, and rebuild on 3a's Sync if it lands first.
 
 ## Left for later
 - **Release order:** the zip check blocks while #2531 r7's zip (`support-reply-drafts-2531`, also `SupportQueue.php`) is not live. Whichever has every gate Go first goes first; if r7 lands first, rebuild this zip on the new live copy (three-way merge from a3fcafc), re-run both tests and the zip check, and get the build and Tier 4 gates on the new sha.
