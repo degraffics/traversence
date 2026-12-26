@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2586,
-   "record": {
-    "kind": "decision",
-    "body": "Fixed by #2538's release support-site-share-display-2538 (PR #2992, zip 45a9139f\u2026), whose test site_share_display.php covers it (section 5). Closes with #2538 when it goes live (the ADR manager's planning condition b, move 23062); nothing to build here.",
-    "role": "builder"
-   },
-   "n": 23067,
-   "at": "2026-12-26T06:08:37Z"
-  },
-  {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2538,
    "record": {
     "kind": "decision",
@@ -4763,7 +4752,18 @@
    },
    "n": 23466,
    "at": "2026-12-26T19:30:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Follow-up from the CTO's Tier 4 (23465) and Release & QA's build Go on the site-share build rule: the 'Builder' role is self-recorded, so a session could label any move a build record. Before the share is used as a target, SiteShare should exclude a record only when its session is the ticket's own builder (the session that recorded the build's start, as release_send.builder_problem reads it). Logged here as the next step on #2534, not built now.",
+    "role": "Project Manager"
+   },
+   "n": 23467,
+   "at": "2026-12-26T19:30:55Z"
   }
  ],
- "last_n": 23466
+ "last_n": 23467
 }
