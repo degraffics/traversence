@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T17:36:33.692Z",
+ "at": "2026-12-26T17:55:38.538Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21315,12 +21315,51 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2632 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2633,
+   "at_utc": "2026-12-26T17:54:49Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "map_check can't place a table that predates the migrations and the delivery log: qr_issued (GO Codes) has no CREATE TABLE in live code, the zip or any delivered migration, so every map naming it gets a No-go (R3a-1 noted it, and R3c-1's builder session_01",
+   "what": "map_check can't place a table that predates the migrations and the delivery log: qr_issued (GO Codes) has no CREATE TABLE in live code, the zip or any delivered migration, so every map naming it gets a No-go (R3a-1 noted it, and R3c-1's builder session_01CXLi5gizr6fPMjVfLHQnAV is blocked on it now). Suggest a change to map_check.table_where(): a table named in live's app/lib/staging-tables.php (de",
+   "was": "task",
+   "why": "A map is required for a page release (send.py map_problems), so a release that reads a pre-log table can't pass its own map honestly; the builder must either leave the table out of the map (the map then lies about the path) or wait. The register is code live keeps and the zip check already enforces it, so it is evidence, not a hand list.",
+   "source": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS), in Create new ticket, 2026-12-26 17:54 UTC · Create new ticket, draft #153",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "map_check passes a data or path entry for qr_issued with where 'live-db' because staging-tables.php lists it, refuses a table that is neither created nor registered, and a test in tools/release-tests covers both",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2633 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -21920,13 +21959,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14457,
+   "agent": 14459,
    "escalation": 133,
-   "substitution": 1943,
-   "person": 4190,
+   "substitution": 1963,
+   "person": 4191,
    "governance": 102
   },
-  "agent_share": 0.874,
+  "agent_share": 0.873,
   "days": [
    {
     "day": "2026-12-13",
@@ -22034,17 +22073,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 697,
+    "agent": 699,
     "escalation": 0,
-    "substitution": 271,
-    "person": 88,
+    "substitution": 291,
+    "person": 89,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 350,
+    "agent": 352,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22142,8 +22181,8 @@
     "role": "Project Manager",
     "agent": 9503,
     "escalation": 116,
-    "substitution": 1178,
-    "person": 1486,
+    "substitution": 1198,
+    "person": 1487,
     "governance": 34
    },
    {
@@ -23381,7 +23420,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 96,
+    "agent": 98,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23464,8 +23503,8 @@
     "role": "Project Manager",
     "agent": 188,
     "escalation": 0,
-    "substitution": 127,
-    "person": 44,
+    "substitution": 147,
+    "person": 45,
     "governance": 0
    },
    {
@@ -23508,6 +23547,146 @@
   "substitutions": [
    {
     "ticket": 2372,
+    "at_utc": "2026-12-26T17:55:26Z",
+    "who": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:53:00Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:52:21Z",
+    "who": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T17:51:20Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2626,
+    "at_utc": "2026-12-26T17:49:59Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2626,
+    "at_utc": "2026-12-26T17:48:13Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2626,
+    "at_utc": "2026-12-26T17:47:31Z",
+    "who": "Session (session_01CXLi5k1rSpUSQd88wri6eF)",
+    "step": "release",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:46:25Z",
+    "who": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:46:22Z",
+    "who": "Session (session_01CXLi5hmSDwsL9xmyshff7P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:45:43Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:45:13Z",
+    "who": "Session (session_01CXLi5hmSDwsL9xmyshff7P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:44:09Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:43:45Z",
+    "who": "Session (session_01CXLi5i44MZh8GgKMLEH8sR)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:42:23Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:42:21Z",
+    "who": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2626,
+    "at_utc": "2026-12-26T17:41:40Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:41:38Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T17:41:12Z",
+    "who": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2626,
+    "at_utc": "2026-12-26T17:40:04Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2626,
+    "at_utc": "2026-12-26T17:38:45Z",
+    "who": "Session (session_01CXLi5k1rSpUSQd88wri6eF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
     "at_utc": "2026-12-26T17:35:59Z",
     "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
     "step": "decision",
@@ -23540,157 +23719,17 @@
     "who": "Session (session_01CXLi5hzMMY6Lma6gannJS6)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2626,
-    "at_utc": "2026-12-26T17:15:36Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2625,
-    "at_utc": "2026-12-26T16:56:20Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2625,
-    "at_utc": "2026-12-26T16:55:54Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T16:51:37Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:25:56Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:25:16Z",
-    "who": "Session (session_01CXLi5hDBzZyKB1BMmYAQQx)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:18:07Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:17:40Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:17:38Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:16:43Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T16:16:07Z",
-    "who": "Session (session_01CXLi5hDBzZyKB1BMmYAQQx)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2624,
-    "at_utc": "2026-12-26T16:00:29Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2624,
-    "at_utc": "2026-12-26T16:00:08Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2624,
-    "at_utc": "2026-12-26T15:58:38Z",
-    "who": "Session (session_01CXLi5jPqGBFxByCmvnKFwX)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T15:56:49Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T15:54:54Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T15:51:55Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T15:32:19Z",
-    "who": "Session (session_01CXLi5m6jvHCnUDmReK3FF3)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:25:51Z",
-    "who": "Builder (#2622) (session_01CXLi5ifng5QWBLR7i7T3Q3)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:16:08Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 391,
+  "planning": 392,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
   "confirmation": 131,
   "stuck": 49,
-  "done": 48
+  "done": 47
  }
 }
