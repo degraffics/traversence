@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2527,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2988 support-ticket-layout-2527.zip (sha256 273cc14be0f6316d6a7effcc0932e0d4c5e45dcb4ebf498073135438c88f4b7c): support-ticket-layout-2527.zip is in main (528fb6764, PR #2988), run https://github.com/degraffics/traversence/actions/runs/51897599160.",
-    "role": "release-send"
-   },
-   "n": 23015,
-   "at": "2026-12-26T04:42:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2527,
    "stage": "confirmation",
@@ -4756,7 +4745,21 @@
    },
    "n": 23414,
    "at": "2026-12-26T18:32:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-taxlimit-r3b3-2372.zip (PR #3029), sha256 8ade184c\u20266850, which I hashed and diffed against R3b-1 (c6ad4e28): only CartCheckout.php, an FAQ entry and release.json changed. It meets the backstop half of my 23396 condition. Before CartHold::place makes any QuickBooks invoice, CartCheckout::place counts the cart's orders voided for 'The tax changed since you looked' in the last 600 s. At 5 or more it refuses with 'placing is paused for this cart\u2026 Nothing was held or charged', and no invoice is made (R38). No money path changed. A note for part (a), not blocking: the limit also applies to a press that carries the tax already shown. A buyer can only reach it after 5 tax refusals in 10 minutes, so it's rare and costs nothing, but when part (a) reuses the invoice, count only presses with the tax unknown (tax null), so a buyer holding the right figure is never paused. Part (a), reusing the order's invoice for the second press, still follows after R3b-2, and its Tier 4 is mine then.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "8ade184cd2ce722397aa9272a3154676bb107410dd875e2af703279981956850"
+   },
+   "n": 23415,
+   "at": "2026-12-26T18:32:14Z"
   }
  ],
- "last_n": 23414
+ "last_n": 23415
 }
