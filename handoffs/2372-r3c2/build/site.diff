@@ -1,0 +1,159 @@
+diff --git a/sync-app/lib/LegalTexts.php b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/LegalTexts.php
+index a4e7f2a..d6ed45a 100644
+--- a/sync-app/lib/LegalTexts.php
++++ b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/LegalTexts.php
+@@ -44,6 +44,21 @@ final class LegalTexts
+      *  in decisions/0019, 0090, 0101; Jason's value, #113 move 13920). */
+     public const LAUNCH = ['label' => 'v2026.1', 'needs' => ['seller'], 'phone' => '(602) 708-3795'];
+ 
++    /** Versions the code publishes once a change they describe is switched on, so the published words stay true (R0; #2372 R3c-2,
++     *  the ADR manager's check 23365): label => doc, needs acceptance, the switch [file in app/lib, static method] that must say yes
++     *  first, the sections reworded (key => sha1 of the published words they replace: replaced only if still exactly those) and the
++     *  sections added (key => the key it goes after), each from legal-seed.php. Published only when the draft holds nobody's
++     *  unpublished edits; otherwise held, once, as a ticket for the Content templates editor (0142 §1), who publishes it by hand.
++     *  v2026.2, the Terms of purchase for the cart's one held order (#2372; the hold 20854, 20865, 20898, CTO 22321; release words
++     *  CFO 22335; domains 20743, 20755, 22350, 0169 §1a; packs 0108's plans note, CFO 22353 (d), 0154 'Built: one cart'; renewals
++     *  20895, 20768; a business's order 0154's note, 0166 §6a, 0055, CFO 22353 (a) (e), privacy 22359): needs acceptance, since
++     *  payment moves from a charge at Pay to a hold (0142), published the day CartHold is switched on. */
++    public const UPDATES = [
++        'v2026.2' => ['doc' => 'terms', 'needs' => true, 'when' => ['CartHold.php', 'CartHold', 'on'],
++            'reword' => ['buying' => 'b0929f5cf20463c1d593e97f40d714e015177ca8', 'plans' => '9a5aba02df6e2304819df0498723133db1a5a8f2'],
++            'add' => ['cart' => 'buying']],
++    ];
++
+     /** Jason's values (#113, move 13920) for what the drafts left [in brackets]: doc => [[the draft's words, the value]].
+      *  Applied to a text someone edited by exact words; the first drafts (legal-seed.php) already carry them. */
+     public const FILLS = [
+@@ -162,6 +177,81 @@ final class LegalTexts
+         return $out;
+     }
+ 
++    /** Whether one of UPDATES for this template is still to do (cheap: no switch is loaded once each is marked). */
++    private static function updateDue(array $t): bool
++    {
++        $done = (array) ($t['spec']['added'] ?? []);
++        foreach (self::UPDATES as $label => $u) if ($u['doc'] === ($t['spec']['doc'] ?? '') && !in_array('update:' . $label, $done, true)) return true;
++        return false;
++    }
++
++    /** UPDATES for a doc whose switch is on: the reworded and added sections from legal-seed.php, then the version published
++     *  (today, needs acceptance as listed), once, under a lock. Returns the labels it published. Held (marked, one ticket, nothing
++     *  published) when a reworded section isn't the published words any more, or the draft differs from the published version
++     *  elsewhere: a person's unpublished edits are never published for them. */
++    public static function update(PDO $pdo, string $doc): array
++    {
++        $out = [];
++        foreach (self::UPDATES as $label => $u) {
++            if ($u['doc'] !== $doc) continue;
++            [$file, $class, $method] = $u['when'];
++            if (!class_exists($class) && is_file(__DIR__ . '/' . $file)) require_once __DIR__ . '/' . $file;
++            if (!class_exists($class) || !$class::$method()) continue;
++            $got = (int) $pdo->query("SELECT GET_LOCK('tv_legal_update', 0)")->fetchColumn();
++            if ($got !== 1) continue;
++            try {
++                $t = ContentTemplates::get($pdo, self::slug($doc));   // read again inside the lock
++                if (!self::isLegal($t)) continue;
++                $spec = $t['spec']; $mark = 'update:' . $label;
++                if (in_array($mark, (array) ($spec['added'] ?? []), true)) continue;
++                $spec['added'] = array_merge((array) ($spec['added'] ?? []), [$mark]);
++                if (in_array($label, array_column((array) ($spec['published'] ?? []), 'label'), true)) { ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, 'Noted: ' . $label . ' was published already.'); continue; }
++                $why = self::updateHeld($pdo, $doc, $t, $u);
++                if ($why !== '') {   // the ticket first: if it can't be opened, nothing is marked and the next look tries again
++                    require_once __DIR__ . '/SupportIntake.php';
++                    SupportIntake::receive('system', ['id' => mb_substr('legal-update-' . $doc . '-' . $label, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ' ' . $label . ' is ready but held: publish it in Content templates', 0, 190),
++                        'detail' => mb_substr($why . ' The new sections are in app/lib/legal-seed.php; publish with "needs acceptance" ' . ($u['needs'] ? 'on' : 'off') . ' (decisions/0142 §1).', 0, 600), 'component' => 'legal'], $pdo);
++                    ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, $label . ' held: ' . $why);
++                    continue;
++                }
++                $seed = array_column(self::clean((array) ((require __DIR__ . '/legal-seed.php')[$doc] ?? [])), null, 'key');
++                $was = json_encode(self::clean((array) $spec['sections']));
++                foreach ($spec['sections'] as $i => $sec) if (isset($u['reword'][$sec['key']])) $spec['sections'][$i] = $seed[$sec['key']];
++                foreach ($u['add'] as $key => $after) {
++                    if (in_array($key, array_column($spec['sections'], 'key'), true)) continue;   // there already, in these words (updateHeld)
++                    $at = array_search($after, array_column($spec['sections'], 'key'), true);
++                    array_splice($spec['sections'], $at === false ? count($spec['sections']) : $at + 1, 0, [$seed[$key]]);
++                }
++                if (json_encode(self::clean((array) $spec['sections'])) === $was) { ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, 'Noted: ' . $label . '\'s words are published already.'); continue; }   // a site first set up with them
++                ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, 'Updated for ' . $label . ': ' . implode(', ', array_map(fn ($k) => $seed[$k]['title'], array_merge(array_keys($u['reword']), array_keys($u['add'])))) . '.');
++                self::publish($pdo, (int) $t['id'], $label, date('Y-m-d'), (bool) $u['needs'], 0);
++                $out[] = $label;
++            } finally { $pdo->query("SELECT RELEASE_LOCK('tv_legal_update')"); }
++        }
++        return $out;
++    }
++
++    /** Why an update can't publish by itself ('' when it can): a reworded section changed since, a section missing from the first
++     *  drafts, or a draft that differs from the published version. */
++    private static function updateHeld(PDO $pdo, string $doc, array $t, array $u): string
++    {
++        $seed = array_column(self::clean((array) ((require __DIR__ . '/legal-seed.php')[$doc] ?? [])), null, 'key');
++        foreach (array_merge(array_keys($u['reword']), array_keys($u['add'])) as $k) if (!isset($seed[$k])) return 'the first drafts have no "' . $k . '" section.';
++        $live = null;   // the last version published (publish() itself saves once more, so the draft's number is always higher)
++        foreach ((array) ($t['spec']['published'] ?? []) as $p) if (!$live || (int) ($p['version'] ?? 0) > (int) $live['version']) $live = $p;
++        if (!$live) return 'nothing is published yet.';
++        $st = $pdo->prepare('SELECT spec FROM content_template_versions WHERE template_id = ? AND version = ?'); $st->execute([(int) $t['id'], (int) $live['version']]);
++        $pub = (array) ((json_decode((string) $st->fetchColumn(), true) ?: [])['sections'] ?? []);
++        if (json_encode(self::clean($pub)) !== json_encode(self::clean((array) $t['spec']['sections']))) return 'the draft has changes nobody has published yet.';
++        $have = array_column((array) $t['spec']['sections'], null, 'key');
++        foreach ($u['reword'] as $k => $sha) {
++            $b = isset($have[$k]) ? trim((string) $have[$k]['body']) : null;
++            if ($b === null || (sha1($b) !== $sha && $b !== $seed[$k]['body'])) return 'the "' . $k . '" section was changed since it was published, so its new words need a person.';
++        }
++        foreach ($u['add'] as $k => $after) if (isset($have[$k]) && trim((string) $have[$k]['body']) !== $seed[$k]['body']) return 'a different "' . $k . '" section is there already.';
++        return '';
++    }
++
+     /** FILLS applied to sections, by exact words (a value already there is left as it is). */
+     public static function fills(string $doc, array $secs): array
+     {
+@@ -250,6 +340,17 @@ final class LegalTexts
+         $t = ContentTemplates::get($pdo, self::slug($doc));
+         if (!self::isLegal($t) || !in_array('launch:' . self::LAUNCH['label'], (array) ($t['spec']['added'] ?? []), true)) { self::seedOnce($pdo); $t = ContentTemplates::get($pdo, self::slug($doc)); }   // the launch publish (#113), once
+         if (!self::isLegal($t)) return null;
++        if (self::updateDue($t)) {
++            try { if (self::update($pdo, $doc)) $t = ContentTemplates::get($pdo, self::slug($doc)); }
++            catch (Throwable $x) {   // the page keeps the version in effect; a ticket says why, and the next look tries again
++                error_log('legal update: ' . $x->getMessage());
++                try {
++                    require_once __DIR__ . '/SupportIntake.php';
++                    SupportIntake::receive('system', ['id' => mb_substr('legal-update-failed-' . $doc, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ': a new version could not publish: ' . $x->getMessage(), 0, 190),
++                        'detail' => 'LegalTexts::update failed; the page shows the version in effect and tries again on the next look. The CTO\'s area: fix the cause; the editor can publish it by hand in Content templates (decisions/0142 §1).', 'component' => 'legal'], $pdo);
++                } catch (Throwable $y) { /* no ticket door either: the next look tries again, and the page is unaffected */ }
++            }
++        }
+         $now = null; $today = date('Y-m-d');
+         foreach ((array) ($t['spec']['published'] ?? []) as $p) if (($p['effective'] ?? '9') <= $today && (!$now || $p['effective'] >= $now['effective'])) $now = $p;
+         if (!$now) return null;
+diff --git a/sync-app/lib/legal-seed.php b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/legal-seed.php
+index bc28cbf..f423210 100644
+--- a/sync-app/lib/legal-seed.php
++++ b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/legal-seed.php
+@@ -4,6 +4,8 @@
+ // the checkout line. Read once, by LegalTexts::seed, when each template is first set up; from then on the templates in
+ // System Configuration → Content templates are the text. Filled with Jason's values and published as v2026.1 for launch
+ // (LegalTexts::launch; decisions/0142's note of 2026-12-16): an attorney's review is advised, not required.
++// A section changed after launch is published by LegalTexts::UPDATES once its switch is on (the Terms' buying, cart and plans for
++// v2026.2: #2372 R3c-2), so these drafts can carry words a little before they're live.
+ return json_decode(<<<'JSON'
+ {
+  "terms": [
+@@ -60,12 +62,17 @@ return json_decode(<<<'JSON'
+   {
+    "key": "buying",
+    "title": "Buying GO Codes",
+-   "body": "- **Prices** are shown before you buy (a GO Code is $4.95 once, per code), plus sales tax where it applies, worked out from your billing address.\n- **Payment** is by card on our checkout page, processed by QuickBooks Payments (Intuit): your card number goes from your browser straight to Intuit, which handles it under its own terms; we never see or keep it. You can also pay on QuickBooks' own invoice page (card or bank transfer). Your card is charged when you tap Pay, the full amount at once, and your codes are issued as soon as the payment goes through.\n- **Fixing a mistake:** you can change a code yourself while it's in your cart. Once it's issued, write to us and our team corrects it; because it goes through trvgo.us, the code you printed stays the same (a Wi-Fi code is a new picture to download).\n- **If something's wrong:** see [Fix it, credit, then refund](#fix-credit-refund) below.\n- **Guests** can buy without an account. Keep your receipt email: its link opens your codes on any device.\n- **Plans** renew until you cancel: see [Plans and automatic renewal](#plans)."
++   "body": "- **Prices** are shown before you buy (a GO Code is $4.95 once, per code), plus sales tax where it applies, worked out from your billing address.\n- **Payment** is by card on our checkout page, processed by QuickBooks Payments (Intuit): your card number goes from your browser straight to Intuit, which handles it under its own terms; we never see or keep it. You can also pay on QuickBooks' own invoice page (card or bank transfer). As a guest, your card is charged when you tap Pay, the full amount at once. Signed in, an order from your cart is held on your card first and charged once it's set up: see [Ordering from your cart](#cart). Either way, your codes are issued as soon as the payment goes through.\n- **Fixing a mistake:** you can change a code yourself while it's in your cart. Once it's issued, write to us and our team corrects it; because it goes through trvgo.us, the code you printed stays the same (a Wi-Fi code is a new picture to download).\n- **If something's wrong:** see [Fix it, credit, then refund](#fix-credit-refund) below.\n- **Guests** can buy without an account. Keep your receipt email: its link opens your codes on any device.\n- **Plans** renew until you cancel: see [Plans and automatic renewal](#plans)."
++  },
++  {
++   "key": "cart",
++   "title": "Ordering from your cart",
++   "body": "- **One order, held first.** When you're signed in and place an order from your cart, its whole amount is held on your card (an authorization) and nothing is charged yet. It's charged once, when everything in it is set up: in full, or, if something couldn't be set up and you remove it, for the rest.\n- **If it can't be finished.** If nothing in it can be set up, if you cancel, or if it can't be set up in time (10 minutes at most), the hold is released, nothing is charged and everything stays in your cart. The hold is released by your bank. It usually leaves your statement within 10 business days, but your bank decides. After a charge for part of the order, the rest of the hold is released the same way.\n- **Domains** are held while they register and charged once registered. A registered domain is non-refundable, and we say so before you pay. A domain bought for a business is registered to that business, with WHOIS privacy on.\n- **Renewals that need confirming.** When a plan, pack or domain renewal has to be confirmed first, its amount is held, then charged once it's confirmed. If it can't be, the hold is released and Needs attention tells you, so nothing lapses without a word.\n- **Buying for a business.** When you check out as a business whose billing you handle, the order and everything in it are the business's: it's paid from the business's own wallet and taxed from its billing address, the people who handle its billing see it, and its receipt goes to its billing email (or its owner's, until it has one). Items you move from your cart into a business's cart become the business's in the same way."
+   },
+   {
+    "key": "plans",
+    "title": "Plans and automatic renewal",
+-   "body": "- **Prices.** Each plan's price, what it includes and how often it's billed (monthly, or yearly at 10 months' price for 12) are on the Plans page before you choose. Storage and AI Assist packs are billed at full price on your plan's schedule. Sales tax is added to plans where the law requires it.\n- **Automatic renewal.** By choosing a paid plan and adding a card, you authorize us to charge that card for the plan and any packs at the start of each period, at the price shown, until you cancel. Each charge is processed by QuickBooks Payments (Intuit), which keeps the card; we never see or keep the number. A receipt is emailed each time, and a yearly plan gets a reminder 7 days before it renews.\n- **Cancelling.** Choose *Stop at the end of this period* on the Plans page, any time. You keep the plan until the end of the period you've paid for and aren't charged again. Periods already started aren't refunded.\n- **Changes.** Moving to a bigger plan starts at once and the difference for the rest of the period is charged then; moving to a smaller one starts at your next renewal. If we change a plan's price, we tell you at least 30 days before it applies to you, and it starts at your next renewal after that.\n- **Trials.** A free trial starts only after you review it and agree to these Terms. It needs no card, and nothing is charged during it. We email you 5 days and 1 day before it ends, and on the day. To keep the plan, set up billing (add a card and choose *Keep my plan*); the plan's price is then charged from the day the trial ends, renewing as above. If you don't, the account goes back to the free plan on its own when the trial ends: nothing is charged, your listing and content stay, and the paid tools pause. You can end a trial early any time on the Plans page.\n- **Promo codes.** A code gives the offer it describes, between its dates, once per account, and only to whom it's for (anyone with it, or one business or person). It can't be exchanged for cash or combined with another code on the same purchase, and it never applies to storage or AI Assist packs. A percentage off a plan applies to the payments it says, then the plan's full price applies. We can end an offer at any time; codes already used keep what they gave.\n- **Declined payments.** If a renewal is declined we try again after 3 and 7 days; if it's still declined, the plan ends and the account goes back to the free plan. Your listing stays up."
++   "body": "- **Prices.** Each plan's price, what it includes and how often it's billed (monthly, or yearly at 10 months' price for 12) are on the Plans page before you choose. Storage and AI Assist packs are billed at full price on your plan's schedule: a pack added mid-period is charged for the rest of that period, then on the plan's schedule. A pack for an account on Free or on a trial waits until the account has a plan, and nothing is charged for it before then. Sales tax is added to plans where the law requires it.\n- **Automatic renewal.** By choosing a paid plan and adding a card, you authorize us to charge that card for the plan and any packs at the start of each period, at the price shown, until you cancel. Each charge is processed by QuickBooks Payments (Intuit), which keeps the card; we never see or keep the number. A receipt is emailed each time, and a yearly plan gets a reminder 7 days before it renews.\n- **Cancelling.** Choose *Stop at the end of this period* on the Plans page, any time. You keep the plan until the end of the period you've paid for and aren't charged again. Periods already started aren't refunded.\n- **Changes.** Moving to a bigger plan starts at once and the difference for the rest of the period is charged then; moving to a smaller one starts at your next renewal. If we change a plan's price, we tell you at least 30 days before it applies to you, and it starts at your next renewal after that.\n- **Trials.** A free trial starts only after you review it and agree to these Terms. It needs no card, and nothing is charged during it. We email you 5 days and 1 day before it ends, and on the day. To keep the plan, set up billing (add a card and choose *Keep my plan*); the plan's price is then charged from the day the trial ends, renewing as above. If you don't, the account goes back to the free plan on its own when the trial ends: nothing is charged, your listing and content stay, and the paid tools pause. You can end a trial early any time on the Plans page.\n- **Promo codes.** A code gives the offer it describes, between its dates, once per account, and only to whom it's for (anyone with it, or one business or person). It can't be exchanged for cash or combined with another code on the same purchase, and it never applies to storage or AI Assist packs. A percentage off a plan applies to the payments it says, then the plan's full price applies. We can end an offer at any time; codes already used keep what they gave.\n- **Declined payments.** If a renewal is declined we try again after 3 and 7 days; if it's still declined, the plan ends and the account goes back to the free plan. Your listing stays up."
+   },
+   {
+    "key": "white-glove",
