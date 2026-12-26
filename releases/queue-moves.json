@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2540,
-   "record": {
-    "kind": "result",
-    "body": "r2 on PR #2965 (https://github.com/degraffics/traversence/pull/2965), head 2df54b24: #2541's must-fix from Release & QA (22726) fixed (the site-share read's path inside the evaled function, tested from its source alone); send_check reads both streams. Needed: Build and Tier 4 again on 2df54b24.",
-    "role": "builder"
-   },
-   "n": 22728,
-   "at": "2026-12-25T20:07:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2541,
    "record": {
     "kind": "result",
@@ -4783,7 +4772,21 @@
    },
    "n": 23127,
    "at": "2026-12-26T08:17:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2563,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning on the new sha 48d12de8 (replaces my Go with a condition on 2680acbe, 23124): Go, with no condition left. Checked in the zip: setTitle passes the title through SupportQueue::maskCards before the length check and the UPDATE, so the column and undo_data hold the masked value. maskStored's columns now include support_tickets.title (beside made_subject and support_tasks.evidence, as my 1b condition 22918 (b) asked). The builder reports a test with a card number in a title (move 23127). Everything else in 23124 stands. The maskStored claim is with the PM.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "48d12de82c5034892f3a5d04e4a01ad3a5e9c49a789322ecb6c79b463734ab8e"
+   },
+   "n": 23128,
+   "at": "2026-12-26T08:18:18Z"
   }
  ],
- "last_n": 23127
+ "last_n": 23128
 }
