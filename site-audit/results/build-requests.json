@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T13:19:39.087Z",
+ "at": "2026-12-26T13:21:37.985Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -480,6 +480,14 @@
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-18T21:12:26Z"
+  },
+  {
+   "id": 2372,
+   "what": "Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-24T13:17:16Z"
   },
   {
    "id": 2377,
@@ -12444,27 +12452,29 @@
    "was": "task",
    "why": "Refresher given in the Cart/Shop session. Recommendations: (1) Delete with Undo, Save for later, Share text links, qty -/+ for plans/packs/domains; suggest a change to 0096. (2) Cart and Shop open with the rail narrowed (the existing Hide labels state); suggest a change to 0154 §6. (3) One list for all cart lines, sticky Subtotal panel with promo and one Proceed to checkout, checkout as the next s",
    "source": "Session (session_01CXLi5heu59kLvKgXXmErQ8), in Create new ticket, 2026-12-24 13:17 UTC · Create new ticket, draft #44",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #2372: Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout\nWhy: Refresher given in the Cart/Shop session. Recommendations: (1) Delete with Undo, Save for later, Share text links, qty -/+ for plans/packs/domains; suggest a change to 0096. (2) Cart and Shop open with the rail narrowed (the existing Hide labels state); suggest a change to 0154 §6. (3) One list for all cart lines, sticky Subtotal panel with promo and one Proceed to checkout, checkout as the next s (source: Session (session_01CXLi5heu59kLvKgXXmErQ8), in Create new ticket, 2026-12-24 13:17 UTC · Create new ticket, draft #44)\nGoal: The revenue goal: the one cart's checkout (0154 §6)\nIn scope: In scope:\nCart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found 0096 (GO Codes: no account needed, a cart, guest checkout, Manage GO Codes), decisions/0096-go-codes-guest-checkout-and-manage.md).\nSomeone to have it (Take it) once it is queued.\nThe launch gate it serves, a live harm, the revenue goal or the money it protects (0181 §2, R5): otherwise it is logged, not built.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nEvery page it changes checked at 1280 and 390 with no sideways scroll (R7, R17).\nIts FAQ entry, from a visitor's view (R16).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Money, billing, refunds above the threshold, contracts beyond what this names: its own ticket, with its review (0180 §4).\nDone when: /qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.\nDecisions: 0052 One Messaging System, Open Links, and the Private Address Book; 0096 GO Codes: no account needed, a cart, guest checkout, Manage GO Codes; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0154 Free, Creator and Business: Who Pays for What, and How Upgrades Are Offered\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "/qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.",
    "session": "",
    "returned": "Returned to the queue Dec 26, 08:14 UTC: PM task call (2372-261225201216) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Ready",
    "late": false
   },
   {
@@ -21498,9 +21508,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14308,
+   "agent": 14309,
    "escalation": 133,
-   "substitution": 1861,
+   "substitution": 1863,
    "person": 4161,
    "governance": 102
   },
@@ -21612,9 +21622,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 548,
+    "agent": 549,
     "escalation": 0,
-    "substitution": 189,
+    "substitution": 191,
     "person": 59,
     "governance": 0
    }
@@ -21718,9 +21728,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9488,
+    "agent": 9489,
     "escalation": 116,
-    "substitution": 1112,
+    "substitution": 1114,
     "person": 1460,
     "governance": 34
    },
@@ -23022,9 +23032,9 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 173,
+    "agent": 174,
     "escalation": 0,
-    "substitution": 61,
+    "substitution": 63,
     "person": 18,
     "governance": 0
    },
@@ -23066,6 +23076,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T13:20:27Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T13:19:48Z",
+    "who": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2543,
     "at_utc": "2026-12-26T13:18:15Z",
@@ -23226,20 +23250,6 @@
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T10:51:11Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T10:50:22Z",
-    "who": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
