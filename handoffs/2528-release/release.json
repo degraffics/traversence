@@ -4,6 +4,7 @@
  "why": "Design #2487 v5 (move 22429; README Actions, states action-*, t6-*, t4-late); R23, R24, R26; 0184 §5; move 22223 (Restart it); the ADR manager's Planning check (move 22467); the Project Manager's added scope (the real Response shape).",
  "scope": [
   "app/lib/SupportAct.php",
+  "app/lib/staging-tables.php",
   "website/js/tv-act.js",
   "website/api/support.php",
   "app/admin/support-ticket-console.php",
@@ -17,7 +18,7 @@
   },
   {
    "what": "A one-time key per press: a repeat returns the stored answer and runs nothing; one still running says so; Look now reads done, failed, running or \"It isn't there\"; keys kept 7 days, pruned on write; a key that can't be kept opens one system ticket",
-   "where": "app/lib/SupportAct.php (begin, finish, look); support_action_keys made by ensure()"
+   "where": "app/lib/SupportAct.php (begin, finish, look); support_action_keys made by ensure(); app/lib/staging-tables.php OWN (staging keeps its own presses, never carried)"
   },
   {
    "what": "The endpoint: the key hook after release 1's access check; look and stamp (read only); Save refuses a field someone else changed since the page loaded, with theirs, yours and who",
