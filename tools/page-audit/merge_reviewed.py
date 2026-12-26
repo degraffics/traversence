@@ -10,7 +10,7 @@ the workflow is merged only through the same review, like any other).
 A non-release PR (no releases/handover/ or releases/inbox/ file: docs, handoffs, tools, tests) on a claude/ branch of this repository is
 merged when:
   (a) its ticket, named by the branch (a trailing -<id>), else a "Ticket: #<id>" line in the body, else the one #<id> the body names,
-      has a Release & QA Go recorded on the PR's head sha (queue.py record <id> decision --gate build --role "Release & QA"
+      has a Release & QA Go recorded on the PR's head sha (support_move.py record decision --ticket <support id> --gate build --role "Release & QA"
       --verdict go --sha <head sha, 40 hex>), the latest Release & QA record on that sha, from an identified session (ident()) that is
       none of the PR author's sessions: a Claude-Session trailer on the PR's commits, a claude.ai/code/session_… link in its body, or a
       session that recorded a start on the ticket;
@@ -53,6 +53,9 @@ def is_release(files):
     return any(str(f.get('filename', '')).startswith((rs.HANDOVER, rs.INBOX)) for f in files)
 
 
+SUPPORT_KEY = re.compile(r'^\s*Support ticket:\s*(?:key\s+)?([a-z][a-z0-9-]{2,119})\s*$', re.M | re.I)
+
+
 def ticket_of(branch, body):
     """Pure: the PR's ticket id (int) or None: the branch's trailing -<id>, else a "Ticket: #<id>" line, else the body's one #<id>."""
     m = BRANCH_ID.search(str(branch or ''))
@@ -61,6 +64,9 @@ def ticket_of(branch, body):
     m = TICKET_LINE.search(str(body or ''))
     if m:
         return int(m.group(1))
+    m = SUPPORT_KEY.search(str(body or ''))   # support move 476: a support ticket named by its key before its number shows
+    if m:
+        return m.group(1)
     ids = set(rs.TICKET_REF.findall(str(body or '')))
     return int(ids.pop()) if len(ids) == 1 else None
 
@@ -82,7 +88,7 @@ def review_problem(moves, ticket, head, authors):
                    and QA_ROLE.search(str(m['record'].get('role') or '')) and m['record'].get('sha') == head],
                   key=lambda m: int(m.get('n') or 0))
     if not mine:
-        return ('no Release & QA Go on head %s (queue.py record %s decision --gate build --role "Release & QA" --verdict go --sha %s, '
+        return ('no Release & QA Go on head %s (support_move.py record decision --ticket %s --gate build --role "Release & QA" --verdict go --sha %s, '
                 'from a session that did not write the PR)' % (head[:12], ticket, head))
     m = mine[-1]
     who = rs.ident(m)

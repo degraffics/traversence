@@ -56,7 +56,7 @@ class ToldOnThePR(Fixture):
         self.run_next(gh); self.run_next(gh)
         self.assertEqual(len(self.told(gh)), 1, 'one comment for one head, however many runs')
         body = self.told(gh)[0]
-        self.assertIn('recorded no start on #2379', body); self.assertIn('queue.py record 2379 start', body)   # the reason and its exact fix
+        self.assertIn('recorded no start on #2379', body); self.assertIn('support_move.py record start --ticket 2379', body)   # the reason and its exact fix
         self.assertIn('<!-- release-send %s ' % self.head[:12], body)   # its key: one comment per head and reason
         self.assertIn('push a new commit', body)
         self.assertEqual(len(self.recorded), 1, 'the ticket record stays as it was')

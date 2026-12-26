@@ -724,6 +724,28 @@ def report(wait=600):
     return text
 
 
+SUPPORT_POINTER = ('python3 tools/page-audit/support_move.py record <start|decision|question|answer|action|files|release|result|end> '
+                   '(--ticket <support id> | --key <its key>) --role "<role>" --note "…"')
+
+
+def support_only(cmd, gate='', sha='', env=None):
+    """Pure (support move 476, Jason 2026-12-26 ~19:35 UTC: "stop using old work queue numbers, support queue numbers only"): why queue.py
+    refuses this new record, else ''. A gate (record --gate/--sha, design) is refused from anyone: release-send reads gates from the release's
+    support ticket only (support_gates.py). Any other record is refused from a session; the workflows' own run records (pm-run, pm-task,
+    run-failures) still land here until their own move to the support thread."""
+    env = os.environ if env is None else env
+    if cmd == 'design' or (cmd == 'record' and (str(gate or '').strip() or str(sha or '').strip())):
+        return ('Refused (support move 476): gates are recorded on the release\'s SUPPORT ticket, not the Work queue (Jason, 2026-12-26: '
+                '"support queue numbers only"): python3 tools/page-audit/support_move.py record decision --ticket <support id> --gate '
+                'planning|adr|build|tier4|design --verdict go|nogo (design: approve|notpage|changes|reopen) [--sha <zip sha256 | PR head>] '
+                '--role "<role>" --note "…". Find a Work ticket\'s support ticket: support_move.py find --work <id>.')
+    if cmd == 'record' and str(env.get('GITHUB_ACTIONS') or '').lower() != 'true':
+        return ('Refused (support move 476): a session records on its SUPPORT ticket, not the Work queue (Jason, 2026-12-26: "support queue '
+                'numbers only"): %s. Open one first if it has none: support_move.py new … (--work <Work id> links an in-flight Work ticket).'
+                % SUPPORT_POINTER)
+    return ''
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
     p.add_argument('cmd', choices=['report', 'new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'clean', 'correct', 'switch', 'pm', 'open-work'])
@@ -751,6 +773,9 @@ def main(argv=None):
     p.add_argument('--as', dest='as_')
     p.add_argument('--local', action='store_true')
     a = p.parse_args(argv)
+    why = support_only(a.cmd, a.gate, a.sha, os.environ)   # support move 476: gates and session records live on the support ticket
+    if why:
+        raise SystemExit(why)
     if a.cmd == 'report':   # #2090: read only, nothing committed
         sys.stdout.write(report())
         return 0

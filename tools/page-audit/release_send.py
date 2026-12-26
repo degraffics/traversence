@@ -23,7 +23,9 @@ A merge refused only for a passing reason gets ONE automatic retry, with no push
 workflow just pushed, or main moving between the verify and the merge (#2448; CTO, Tier 4; land.py PASSING). Every other refusal waits
 for a new push: a gate, check, door, conflict, missing test or claim.
 
-Gates (gates()): read from releases/queue-moves.json's git history on main (the file is trimmed to 6 hours), the latest record per
+Gates (gates()): read from the release's SUPPORT ticket's thread on main (support move 476, Jason 2026-12-26: "support queue numbers only";
+releases/support-moves.json, recorded with support_move.py record decision --ticket <support id> --gate … --verdict … [--sha …]; read by
+support_gates.py; until support_gates.GRACE_UNTIL also releases/queue-moves.json's git history, then never), the latest record per
 gate wins (a later No-go undoes a Go):
 - planning (the PM) and tier4 (when required) come from a session other than the builder's;
 - build: its role's record (role agents may run as the builder's subagents: a known gap, ruled on by the Tier 4 session);
@@ -58,6 +60,7 @@ import refusal_reasons  # noqa: E402
 import gate_roles  # noqa: E402
 import session_tell  # noqa: E402   #2558, move 23040: the builder's session told on its PR
 import map_check  # noqa: E402   #2624: the map path rule send.py refuses by
+import support_gates as sg  # noqa: E402   support move 476: the gates on the release's support ticket, not the Work queue
 
 HANDOVER = 'releases/handover/'
 INBOX = 'releases/inbox/'
@@ -73,7 +76,8 @@ PIPELINE = ('app/lib/TaskCall.php', 'app/lib/QueueReview.php', 'app/lib/QueueDis
             'app/lib/TeamRunner.php', 'app/lib/ReleaseWatch.php', 'app/lib/PmCommand.php', 'app/lib/QueueTruth.php', 'app/lib/BatchRun.php',
             'app/lib/Releases.php', 'app/lib/StagingSync.php', 'app/lib/UsageMeter.php')   # send.py PIPELINE (test_release_send keeps them equal)
 OPTIONAL = {'drops': str, 'callers_checked': str, 'allow_pending': str, 'team_ticket': int, 'records': list,
-            'tier4_roles': (str, list)}   # #2578: executives whose Tier 4 Go this release needs, besides its territories'
+            'tier4_roles': (str, list),   # #2578: executives whose Tier 4 Go this release needs, besides its territories'
+            'key': str}   # support move 476: the support ticket's key, so gates recorded by key (before its number shows) count
 # move 22886: a records file the release's own zip ships (releases/<name>-map.json, byte-equal to the zip's app/data/<name>-map.json),
 # declared in the handover json's "records", rides on the handover PR and merges with the release; nothing else under releases/ does
 RECORD = re.compile(r'releases/([a-z0-9][a-z0-9-]*-map\.json)')
@@ -143,6 +147,8 @@ def handover_problems(pr, ho, plan):
         out.append('the handover json names its ticket as a number ("ticket": 2383)')
     elif plan.get('ticket') != t and str(plan.get('ticket')) != str(t):
         out.append('the zip\'s release.json names ticket %r, the handover %r' % (plan.get('ticket'), t))
+    # support move 476: "ticket" is the release's SUPPORT ticket (Jason, 2026-12-26: "support queue numbers only"); its gates are read from
+    # that ticket's thread (support_gates.py). A Work-queue number still finds its gates until support_gates.GRACE_UNTIL, then never.
     if re.search(r'YYYY|HH:MM', str(ho.get('note') or '')):   # #2951 (#2522): the template's placeholder left in
         out.append('the handover\'s note still holds the placeholder "YYYY-MM-DD HH:MM": put the mirror\'s last sync time in its place, '
                    'e.g. "built on Sync: 2026-12-25 13:21 UTC" (send.py\'s --note)')
@@ -343,7 +349,7 @@ def tier4_missing(mine, builder, zsha, roles):
         ms = [m for m in mine if (m.get('record') or {}).get('gate') == 'tier4' and (m['record'].get('verdict') in ('go', 'nogo'))
               and exec_role(m['record'].get('role')) == role]
         if not ms:
-            missing.append('tier4 (%s): no Tier 4 record from the %s (queue.py record <id> decision --gate tier4 --role %s --verdict go --sha <zip sha256>)'
+            missing.append('tier4 (%s): no Tier 4 record from the %s (support_move.py record decision --ticket <support id> --gate tier4 --role %s --verdict go --sha <zip sha256>)'
                            % (role, role.upper(), role))
             continue
         m = latest_on(ms, zsha)   # #2625: a Go on another sha (a PR head) never replaces this zip's
@@ -368,6 +374,7 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
     """Pure: (ok, missing) for a ticket's gate moves [{n, session, id, record|design…}]. missing names each gate still not Go.
     roles: tier4_roles()'s executives; when risky and given, each needs its own Go (#2578), otherwise any one executive's Go."""
     mine = sorted([m for m in moves if str(m.get('id')) == str(ticket)], key=lambda m: int(m.get('n') or 0))
+    ptr = [m['pointer'] for m in mine if m.get('pointer')]   # support move 476: gates left on the Work queue after the switch
     latest, design = {}, None
     for m in mine:
         r = m.get('record') or {}
@@ -388,11 +395,11 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
     for g in need:
         if g == 'design':
             if not design or (design.get('design') or {}).get('kind') not in ('approve', 'notpage'):
-                missing.append('design: no approve or notpage on the ticket (DesignGate; queue.py design %s notpage --note …)' % ticket)
+                missing.append('design: no approve or notpage on the ticket (DesignGate; support_move.py record decision --ticket %s --gate design --verdict notpage --role … --note …)' % ticket)
             continue
         m = latest.get(g)
         if not m:
-            missing.append('%s: no gate record (queue.py record %s decision --gate %s --verdict go …)' % (g, ticket, g))
+            missing.append('%s: no gate record (support_move.py record decision --ticket %s --gate %s --verdict go --role … --note …)' % (g, ticket, g))
             continue
         r = m['record']
         if r['verdict'] != 'go':
@@ -409,17 +416,20 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
             missing.append('%s: its Go (move %s) cites %s, not this zip (%s)' % (g, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
     if drops and not any('Prior Ruling Check' in str((m.get('record') or {}).get('body', '')) for m in mine):
         missing.append('drops: no Prior Ruling Check recorded on the ticket (R3)')
+    if missing and ptr:
+        missing.extend(ptr[:1])
     return not missing, missing
 
 
 def builder_problem(moves, ticket, builder):
     """Pure (CTO M3; Release & QA r1 must-fix 1): the handover's session is the ticket's builder: it recorded the build's start on the
-    ticket (queue.py record <id> start). '' when it did. The rule that Planning, Build and Tier 4 come from another session rests on it."""
+    support ticket (support_move.py record start --ticket <id>). '' when it did. The rule that Planning, Build and Tier 4 come from another session rests on it."""
     starts = [m for m in moves if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start']
     if any(sess_of(m) == builder for m in starts):
         return ''
-    return ('the handover names %s as its builder, but that session recorded no start on #%s (queue.py record %s start --note …); '
-            'the builder is whoever started the build' % (builder, ticket, ticket))
+    ptr = [m['pointer'] for m in moves if m.get('pointer') and str(m.get('id')) == str(ticket)]
+    return ('the handover names %s as its builder, but that session recorded no start on #%s, its support ticket (support_move.py record start '
+            '--ticket %s --role "Builder (…)" --note …); the builder is whoever started the build' % (builder, ticket, ticket)) + ('; ' + ptr[0] if ptr else '')
 
 
 def checks_green(runs):
@@ -487,7 +497,22 @@ class GH:
         return self.api('issues/%d/comments' % n, 'POST', {'body': body})[0]
 
 
-def moves_history(ticket, cwd=DOCS, limit=300):
+def moves_history(ticket, cwd=DOCS, limit=300, key='', now=None):
+    """Support move 476: the moves the gates read for the release's ticket: its support ticket's thread on main (releases/support-moves.json,
+    by number or key), and until support_gates.GRACE_UNTIL the Work queue's moves on the same number too. After the switch a ticket whose
+    gates sit only on the Work queue gets a pointer move ({id, pointer}) that gates() and builder_problem() name in their refusal."""
+    if not str(ticket).isdigit():   # a support ticket named by its key (merge_reviewed's "Support ticket: <key>")
+        key = key or str(ticket)
+    support = sg.thread(sg.read_main(cwd), ticket, key, now)
+    work = work_history(ticket, cwd, limit) if str(ticket).isdigit() else []
+    out = sg.combine(work, support, now)
+    p = sg.pointer(work, ticket, now)
+    if p and not any((m.get('record') or {}).get('gate') or m.get('design') for m in support):
+        out.append({'n': 0, 'id': ticket, 'pointer': p})
+    return out
+
+
+def work_history(ticket, cwd=DOCS, limit=300):
     """Every move on the ticket that main's releases/queue-moves.json has ever held (the file is trimmed; its history isn't)."""
     shas = git('log', '--format=%H', '-n', str(limit), '-G', '"id": %d,' % int(ticket), 'origin/main', '--', MOVES, cwd=cwd).split()
     seen = {}
@@ -502,11 +527,13 @@ def moves_history(ticket, cwd=DOCS, limit=300):
     return [seen[k] for k in sorted(seen)]
 
 
-def main_moves(cwd=DOCS):
+def main_moves(cwd=DOCS, now=None):
+    """Support move 476: the support file's records on main (as gates() reads them), and the Work queue's until the switch ends."""
     try:
-        return json.loads(git('show', 'origin/main:' + MOVES, cwd=cwd)).get('moves', [])
+        work = json.loads(git('show', 'origin/main:' + MOVES, cwd=cwd)).get('moves', []) if sg.in_grace(now) else []
     except (RuntimeError, ValueError, AttributeError):
-        return []
+        work = []
+    return work + sg.all_records(sg.read_main(cwd))
 
 
 # ------------------------------------------------------------------ pure: the one retry (#2448)
@@ -572,14 +599,44 @@ def ask_spent(ticket, head, pr, zsha, moves, cwd=DOCS):
 
 
 def recorded(key, cwd=DOCS):
+    for path in (sg.SUPPORT, MOVES):   # support move 476: release-send's own records go to the support ticket now
+        try:
+            if key in git('show', 'origin/main:' + path, cwd=cwd):
+                return True
+        except RuntimeError:
+            pass
+    return False
+
+
+def record_target(ticket, cwd=DOCS, now=None):
+    """Support move 476: where release-send's own record on the ticket goes: ('support', ticket, key) on its support ticket's thread; during
+    the switch a Work-queue number with no support thread yet goes to its linked support ticket (support_move.py new --work), else
+    ('work', ticket, '') as before; after it, always the support ticket."""
+    if not str(ticket).isdigit():
+        return 'support', 0, str(ticket)
+    smoves = sg.read_main(cwd)
+    if not sg.in_grace(now):
+        return 'support', ticket, ''
+    if any(str(m.get('ticket') or '') == str(ticket) for m in smoves):
+        return 'support', ticket, ''
+    _, keys = sg.linked(smoves, ticket, '', work=True)
+    if keys:
+        return 'support', 0, sorted(keys)[0]
     try:
-        return key in git('show', 'origin/main:' + MOVES, cwd=cwd)
-    except RuntimeError:
-        return False
+        on_work = bool(work_history(ticket, cwd, 50))
+    except Exception:   # unreadable: the support ticket, the place every record goes after the switch
+        on_work = False
+    return ('work', ticket, '') if on_work else ('support', ticket, '')
 
 
 def record(ticket, kind, note, cwd=DOCS):
-    """A record on the ticket, as the workflow (QUEUE_AS). -> it was written."""
+    """A record on the release's support ticket, as the workflow (role release-send, session WORKFLOW). -> it was written."""
+    where, tid, key = record_target(ticket, cwd)
+    if where == 'support':
+        if kind not in ('start', 'decision', 'question', 'answer', 'action', 'files', 'release', 'result', 'end'):
+            kind = 'result'
+        return subprocess.run([sys.executable, os.path.join(HERE, 'support_move.py'), 'record', kind] + (['--ticket', str(tid)] if tid else ['--key', key])
+                              + ['--role', 'release-send', '--session', WORKFLOW, '--note', note[:3000]], cwd=cwd, check=False).returncode == 0
     env = dict(os.environ, QUEUE_AS=WORKFLOW)
     return subprocess.run([sys.executable, os.path.join(HERE, 'queue.py'), 'record', str(ticket), kind, '--role', 'release-send', '--note', note[:3000]],
                           cwd=cwd, env=env, check=False).returncode == 0
@@ -660,7 +717,7 @@ def handover_refusals(pr, files, zb, jb, moves_of, sent=False, read_head=lambda 
             probs = record_problems(ho, files, names, lambda n: z.read(n) if n in names else None, read_head)
     if probs:
         return stem, facts, probs
-    why = builder_problem(moves_of(ho['ticket']), ho['ticket'], ho['session'])
+    why = builder_problem(moves_of(ho['ticket'], *([ho['key']] if ho.get('key') else [])), ho['ticket'], ho['session'])
     return stem, facts, [why] if why else []
 
 
@@ -680,7 +737,7 @@ def candidate(pr, gh, cwd=DOCS, mirror=''):
         return 'skip', {}
     info = {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem, 'sent': bool(sent)}
     moves = {}
-    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)), stem if sent else False,
+    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t, *k: moves.setdefault(t, moves_history(t, cwd, **({'key': k[0]} if k else {}))), stem if sent else False,
                                          lambda p: show(head, p, cwd))
     if why:
         t = ((facts or {}).get('ho') or {}).get('ticket')
@@ -769,7 +826,7 @@ def cmd_next(a, gh=None, cwd=DOCS):
                     record(info['ticket'], 'result', text, cwd)
             elif info.get('gates'):   # #2558: a gate not yet Go, told once per head and list, so the builder asks for it now
                 session_tell.tell(gh, info['pr'], info.get('session', ''), 'wait', 'wait ' + key, 'PR #%d (%s) waits for: %s. It is sent by '
-                                  'itself once these are recorded (queue.py record %s decision --gate …).' % (info['pr'], info['stem'], why, info['ticket']))
+                                  'itself once these are recorded (support_move.py record decision --ticket %s --gate …).' % (info['pr'], info['stem'], why, info['ticket']))
             print('PR #%d %s: %s' % (info['pr'], state, why[:400]))
             continue
         if state == 'refused':   # no ticket to record on (the PR's files): the PR is the only place it can be told
@@ -1331,7 +1388,7 @@ def preflight(cwd=DOCS, ref='HEAD', fetch=True, mirror='', door=True):
     stem, _ = handover_pair(files)
     zb, jb = (show(ref, HANDOVER + stem + '.zip', cwd), show(ref, HANDOVER + stem + '.json', cwd)) if stem else (b'', b'')
     moves = {}
-    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)), read_head=lambda p: show(ref, p, cwd))
+    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t, *k: moves.setdefault(t, moves_history(t, cwd, **({'key': k[0]} if k else {}))), read_head=lambda p: show(ref, p, cwd))
     if why:
         return why, []
     ho = facts['ho']
