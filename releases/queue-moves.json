@@ -4,21 +4,6 @@
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:issues",
-    "what": "The support queue's one-ticket mode allows only the current work, per Jason's ruling. app/data/support-paused.json's allow list names exactly the support tickets of the work under way: tickets 5 and 6, and the support tickets linked to Work #2523, #2415, #2372, #2481 and #2525\u2013#2531. Those run at the same time; every other ticket stays paused; a ticket is added only by a new ruling. SupportRun::ad",
-    "why": "Jason, 2026-12-25 ~14:55 UTC, answering whether the queue should stop running one ticket at a time: 'Only the current work weve discussed should be allowed to go simultaneous.'",
-    "source": "",
-    "goal": "live harm: ready tickets of the current work sit behind one turn",
-    "goal_words": "live harm: ready tickets of the current work sit behind one turn",
-    "level": "urgent",
-    "done_when": "support-allow-list-test passes"
-   },
-   "n": 22452,
-   "at": "2026-12-25T14:47:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
     "what": "Ticket submission, steps 3 and 4 of Jason's rule (2026-12-25): the requester is told the ticket number, what's next and by when; and the first task's agent starts at once on submission, as the event (R38), not when a runner happens to look. Today a new ticket waits for its first task's runner (capacity_wait).",
     "why": "Jason ruled the seven submission steps as the rule ('Yes'); release 6 builds the form, and these two steps are outside it.",
     "source": "",
@@ -4720,7 +4705,18 @@
    },
    "n": 22851,
    "at": "2026-12-26T00:05:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iVGuxPLSUtiQR31d8)",
+   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+   "record": {
+    "kind": "result",
+    "body": "PM's scope change done on PR #2974 (https://github.com/degraffics/traversence/pull/2974): queue.py also refuses at record time a planning, build or tier4 gate from the ticket's builder (the session that recorded its start); release_send's build gate has the same check. test_gate_role_accepted.py 12 OK. Handoff: handoffs/22833-gate-role-build.md. Awaiting Release & QA review; Jason merges.",
+    "role": "builder"
+   },
+   "n": 22852,
+   "at": "2026-12-26T00:05:47Z"
   }
  ],
- "last_n": 22851
+ "last_n": 22852
 }
