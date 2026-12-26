@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
-    "body": "Send held at the PM's order change (21:52 UTC): #2529 r5a goes first on SupportQueue.php. Once 5a is live, 2a is rebased on its Sync, tests are re-run, and the build gate and Tier 4 are asked again on the new sha. The re-gate check on 1464b3c7 was stopped before it recorded.",
-    "role": "builder"
-   },
-   "n": 22797,
-   "at": "2026-12-25T21:53:37Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4791,7 +4780,21 @@
    },
    "n": 23196,
    "at": "2026-12-26T13:05:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2593,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2593 build gate, separate session, zip 055c8859\u2026f8fd (PR #3005, head 76b746026; support-console.php +3 -2, FAQ 0155). Laid over fresh copies of live f685c3d (still live), paused and unpaused, a new copy per test. Every test exits 0 both ways: support_waiting_words (the Done-when) 8/0, support-list-waiting-test 38/0, support-list-status-test 47/0, support-list-wrap-test 47/0, site-share-display-test 33/0, support_ceo_viewer-test 18/0, no_dead_ends 40/0. The Done-when fails on live alone (4 fails). Read: words only. When more than one ticket runs, the line reads 'Running together: \u2026' and 'One at a time.' is dropped (#2532, Jason's ruling 22452). Ticket names still go through $lk and $e as before; nothing removed; php -l clean.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "055c885931961013c34506d70424b8a545741eb8a3d996ad968bb97dd2d7f8fd"
+   },
+   "n": 23197,
+   "at": "2026-12-26T13:05:28Z"
   }
  ],
- "last_n": 23196
+ "last_n": 23197
 }
