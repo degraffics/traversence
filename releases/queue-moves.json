@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Independent build gate, separate session, on zip 53ffe581\u2026 (PR #2979, head 05315d0e); replaces my No-go 22893. Rebuilt on live 57ecf82 (Sync 03:10 UTC, still live): its hunks against 57ecf82 match b4f57eaf's against 44e8c4b, line for line, in all four changed files, so 3a's live code is kept and nothing is dropped (no function or const removed). The 22893 fix holds: receive() sets is_test and made_subject after open() and before addTask. Fresh copies of 57ecf82 with the zip laid over, paused (as live is) and unpaused, a new copy for each run: support-create-ticket-test 80/80 both ways (the Done-when; the branch's releases/support-intake-map.json is byte-equal to the zip's map); test_support_visibility 61/0 both ways; session_door 114/115 both ways, and its one failure (every caller's component maps to an area) fails the same on live alone. php -l clean. support-create.php read at 22904 and unchanged since: auth and permission before any act, bound SQL, maker-only acts. The CTO's two notes from 22904 stand for Tier 4, which is due on this sha.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "53ffe58190537e175d97ddf9dc4cb858fa1fe5538d7a85f41d0e60cd8c66cada"
-   },
-   "n": 22934,
-   "at": "2026-12-26T03:16:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support-queue",
@@ -4813,7 +4799,21 @@
    },
    "n": 23333,
    "at": "2026-12-26T16:17:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-checkout-r3a2b-2372.zip (PR #3020), sha256 ecca9d54\u20265bff, which I hashed and read (app/ui/cart-page.php, website/qr/cart.php and js/go-codes.js against the live mirror). (1) Where the guest's tax comes from: QuickBooks. Billing calls today's 'checkout' (QrIssue::checkout), which makes the order's QuickBooks invoice with Automated Sales Tax from the billing address (0098). Review shows that order's own subtotal_cents, tax_cents and total_cents ($0.82 on $9.90, Show Low AZ), never a page estimate. Going back to Billing cancels that unpaid order and makes a new one, so the figure shown is always the order's. The member's total says '+ tax' until R3b, and no amount is ever shown that isn't charged. (2) What the guest's Place order does: today's live guest path, unchanged. The card goes from the browser to Intuit (Go.tokenize, no <form>), and only the one-time token reaches 'pay' (QrIssue::payCard, through chargeCard and guardReal, one lock and one Request-Id per order). The page sits under tv_card_page_csp, set before it's drawn (SAQ A-EP, 0098). The new page shows only with CartHold on, for a test account, or with ?look=new. A test account is always in the sandbox (testHere), and the 'Test mode (QuickBooks sandbox)' notice shows whenever pay.test, as 20740 point 8 asked. A real guest on ?look=new pays a real order exactly as on the classic page. That's a real sale through the same guarded path, not a test, so R29 holds. (3) The member's Place order is greyed ('R3b'), says so when pressed, and calls nothing. CartHold::place stays off until R3b. Nothing else on the page charges: wallet and lines only read, and promo and line actions are never money.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ecca9d5418f8b02938868ba3f102f9a65f0539b84763e88398abf5934c515bff"
+   },
+   "n": 23334,
+   "at": "2026-12-26T16:17:27Z"
   }
  ],
- "last_n": 23333
+ "last_n": 23334
 }
