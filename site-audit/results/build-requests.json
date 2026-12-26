@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T01:24:20.054Z",
+ "at": "2026-12-26T02:01:21.215Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -520,14 +520,6 @@
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-26T00:02:43Z"
-  },
-  {
-   "id": 2551,
-   "what": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either the code or the test.",
-   "owner": "system · Project Manager",
-   "tier": 1,
-   "offered_utc": "",
-   "at_utc": "2026-12-26T01:12:12Z"
   },
   {
    "id": 2553,
@@ -6385,7 +6377,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 992 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 754.7 h (about 2 an hour, done in about 248 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 982 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 760.8 h (about 2 an hour, done in about 250 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10684,7 +10676,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 00:36 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 20, accounted for 1 (received 20, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control",
+   "why": "It stays down: open since Dec 26, 00:36 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18706,39 +18698,6 @@
    "late": false
   },
   {
-   "id": 2551,
-   "at_utc": "2026-12-26T01:12:12Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either t",
-   "what": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either the code or the test.",
-   "was": "task",
-   "why": "Visibility test fails its list count on live 44e8c4b",
-   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:12 UTC · Create new ticket, draft #108",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": 1,
-   "build_brief": "",
-   "done_when": "support_visibility-test passes",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Ready",
-   "late": false
-  },
-  {
    "id": 2552,
    "at_utc": "2026-12-26T01:13:51Z",
    "gauge": "area:issues",
@@ -18867,6 +18826,45 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2556,
+   "at_utc": "2026-12-26T02:00:47Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2547: Needs:",
+   "what": "Split from task #2547: Needs:",
+   "was": "task",
+   "why": "Trimmed from task #2547 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: Needs:; The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"Why might a lead's score or a new release take a few minutes to show?\", faq.md#why-mi; \"I'm on the Traversence team. What happens when",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2547)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2556 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -19452,10 +19450,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13807,
+   "agent": 13809,
    "escalation": 133,
-   "substitution": 1711,
-   "person": 4109,
+   "substitution": 1717,
+   "person": 4111,
    "governance": 102
   },
   "agent_share": 0.882,
@@ -19566,17 +19564,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 47,
+    "agent": 49,
     "escalation": 0,
-    "substitution": 39,
-    "person": 7,
+    "substitution": 45,
+    "person": 9,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 263,
+    "agent": 264,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19642,8 +19640,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 388,
-    "person": 1492,
+    "substitution": 393,
+    "person": 1494,
     "governance": 22
    },
    {
@@ -19672,9 +19670,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9348,
+    "agent": 9349,
     "escalation": 116,
-    "substitution": 1055,
+    "substitution": 1056,
     "person": 1442,
     "governance": 34
    },
@@ -20913,7 +20911,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 9,
+    "agent": 10,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20933,16 +20931,16 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 35,
-    "person": 7,
+    "substitution": 40,
+    "person": 9,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 33,
+    "agent": 34,
     "escalation": 0,
-    "substitution": 4,
+    "substitution": 5,
     "person": 0,
     "governance": 0
    },
@@ -20957,6 +20955,48 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:54:50Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:53:44Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:53:07Z",
+    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T01:51:18Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T01:32:26Z",
+    "who": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:24:45Z",
+    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2530,
     "at_utc": "2026-12-26T01:24:06Z",
@@ -21089,48 +21129,6 @@
     "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-26T01:13:11Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-26T01:11:41Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2530,
-    "at_utc": "2026-12-26T01:10:34Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-26T00:58:36Z",
-    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-26T00:57:19Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-26T00:55:04Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
@@ -21142,6 +21140,6 @@
   "implementation": 0,
   "confirmation": 117,
   "stuck": 47,
-  "done": 57
+  "done": 58
  }
 }
