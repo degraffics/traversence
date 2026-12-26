@@ -35,17 +35,18 @@ const adv = async s => { for (let i = 0; i < s; i++) { await p.clock.runFor(1000
 const pageAsks = async () => p.evaluate(() => window.__asks.slice());
 let gapsNow = [];
 const gaps = () => gapsNow;
+const near = (g, want) => Math.abs(g - want) <= 1;   // the next ask is timed from the answer's arrival, so a gap is its cadence plus the answer's time (Playwright 1.48's clock counts it as a second)
 const take = async () => { const a = (await pageAsks()).slice(base); gapsNow = a.slice(1).map((t, i) => Math.round((t - a[i]) / 1000)); return a; };
 let base = 0; const reset = async () => { base = (await pageAsks()).length; };
 const ids = await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-sq-line]')].map(x => x.getAttribute('data-sq-line')))]);
 await adv(50); const a1 = await take();
-ok('while a wheel shows, it asks every 15 s', a1.length >= 3 && gaps().every(g => g === 15), gaps());
+ok('while a wheel shows, it asks every 15 s', a1.length >= 3 && gaps().every(g => near(g, 15)), gaps());
 ok('one request carries every ticket on the page, with the CSRF token', bodies.length > 0 && bodies.every(x => x.body.act === 'standing' && JSON.stringify(x.body.ids) === JSON.stringify(ids) && x.tok === 'T'), bodies[0]);
 ok('the CSRF token is asked once, not before every ask', tokens === 1, tokens);
 ok('the answer is drawn as text, never as markup', await p.evaluate(() => !document.querySelector('.st-one img') && /<img/.test(document.querySelector('[data-sq-line]').textContent)));
 ok('the lateness and count are redrawn from the answer', await p.evaluate(() => document.querySelector('[data-sq-late]').textContent === 'Late by 7 days' && document.querySelector('[data-sq-count]').textContent === '2 of 2 tasks done'));
 running = false; await reset(); await adv(16); await adv(130); await take();
-ok('once nothing runs, the wheel goes without a reload, and it asks every 60 s', await p.evaluate(() => document.querySelector('[data-sq-wheel]').hidden) && gaps().length >= 1 && gaps().every(g => g === 60), gaps());
+ok('once nothing runs, the wheel goes without a reload, and it asks every 60 s', await p.evaluate(() => document.querySelector('[data-sq-wheel]').hidden) && gaps().length >= 1 && gaps().every(g => near(g, 60)), gaps());
 await reset(); await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
 await adv(200);
 const a3 = await take(); ok('a hidden tab asks nothing', a3.length === 0, a3.length);
@@ -53,7 +54,7 @@ await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurabl
 await adv(1);
 const a4 = await take(); ok('it asks at once when the tab shows again', a4.length === 1, a4.length);
 mode = 'err'; await reset(); await adv(60 + 120 + 240 + 10); await take();
-ok('after a failure it backs off (120 s, then 240 s), never hammering', gaps().length >= 2 && gaps()[0] === 120 && gaps()[1] === 240, gaps());
+ok('after a failure it backs off (120 s, then 240 s), never hammering', gaps().length >= 2 && near(gaps()[0], 120) && near(gaps()[1], 240), gaps());
 ok('a failed ask asks for a new token', tokens >= 2, tokens);
 ok('no browser dialog, ever (R24)', dialogs.length === 0, dialogs);
 await b.close();
