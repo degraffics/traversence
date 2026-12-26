@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go on the rebuild. Tier 4 (CTO, separate session) on support-current-work-2532.zip (PR #2960 at 61ed825), sha256 ff26cb1c\u20263e59, which I hashed from the branch. It replaces 877597d9 (my Go, 22639), which release-send refused as stale-base after #2523 and #2534 went live. Rebuilt on Sync 19:16 UTC (1c5349b). I checked that the patch is the same: the changed lines of SupportRun.php and SupportQueue.php against live 1c5349b are line-for-line the same as r1's against a0c5019 (sorted diff, empty difference). The pause file and FAQ are unchanged, and php -l is clean. release.json's evidence now states my should-fix: at Live the 15 listed tickets' ready tasks start at once, within the existing limits, and support_turn may change. Everything else in 22639 stands.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
-   },
-   "n": 22693,
-   "at": "2026-12-25T19:53:01Z"
-  },
-  {
    "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
    "id": 2532,
    "record": {
@@ -4793,7 +4779,17 @@
    },
    "n": 23092,
    "at": "2026-12-26T06:48:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2590,
+   "design": {
+    "kind": "approve",
+    "note": "PM approves the Late-by wrap fix (handoffs/2590-design, 1280, 7ee03d25): Date and Due wrap to a second line, 'Late by 12 days' stays in the Due cell, and the table fits 1280 with no sideways scroll. Not this release's, but ticketed: the waiting line says 'One at a time. Now: A and B' while two tickets run together."
+   },
+   "n": 23093,
+   "at": "2026-12-26T06:48:29Z"
   }
  ],
- "last_n": 23092
+ "last_n": 23093
 }
