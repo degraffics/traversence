@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Hand-off updated (handoffs/2525-build.md on claude/support-visibility-r1): #2523 hands over SupportRun::toBuildJob for the restricted-ticket guard (the privacy guard's condition 3) once #2523 is live; #2529 waits for 1a to be live.",
-    "role": "builder"
-   },
-   "n": 22522,
-   "at": "2026-12-25T15:08:38Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2523,
    "record": {
@@ -4737,7 +4726,18 @@
    },
    "n": 22921,
    "at": "2026-12-26T02:52:08Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "release-send refused c9179a30 at 01:59 UTC: one_line.mjs exited 1 there, though it passes locally (a timing race on the runner). Fixed in c87d4787f: the test reads the page's own ask times and waits for requests in flight. It passes 4 of 4 runs through donewhen.py, one of them under CPU load. The zip is unchanged (e091ae6c), so the Build (22915) and Tier 4 (22914) Gos still count. PR #2981 is pushed, and I'm subscribed to its activity.",
+    "role": "builder"
+   },
+   "n": 22922,
+   "at": "2026-12-26T02:52:25Z"
   }
  ],
- "last_n": 22921
+ "last_n": 22922
 }
