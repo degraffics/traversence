@@ -2967,8 +2967,7 @@ SQL;
 
     // ---- #2536 (support queue release 2b): the waiting lines above the list (design #2487 v5: list-staff, list-jason*, list-paused, list-escalated; build-notes.md) --
     /**
-     * What waits, for the lines above the list. $viewer: tv_support_viewer() ('' | 'pm' | 'founder'), or 'ceo' for the CEO task's packet (#2569, PM 23160:
-     * the CEO is an agent role with no staff login, so its ask line is read there, never on the page). Reads only; never throws.
+     * What waits, for the lines above the list. $viewer: tv_support_viewer() ('' | 'pm' | 'founder'). Reads only; never throws.
      * Returns ['ok' => false] when it can't be read (a ticket is opened, one id), else ['ok' => true,
      *  'paused' => '' or the pause's words (SupportRun's paused, read with the database) when the queue is stopped outright (no ticket has a turn),
      *  'now' => [ticket refs] holding the queue's turn while it is paused with a turn, else those with a live call, 'next' => a ref or null (nextInOrder
@@ -2996,7 +2995,7 @@ SQL;
             if ($n !== null) { $out['next'] = $ref($n); if ($out['next']['full']) { $s = self::standing($pdo, $n, $viewer); if ($s['kind'] === 'waiting' && $s['who'] !== '') $out['next']['who'] = $s['who']; } }
             // whose answer waits: Pending and Escalated tickets, and any with a stopped task (its one question); the PM's late steps counted apart
             $rows = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND (status IN ('Pending', 'Escalated') OR (status NOT IN ('Resolved', 'Closed') AND id IN (SELECT ticket_id FROM support_tasks WHERE status = 'No-go'))) ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 300')->fetchAll(PDO::FETCH_ASSOC);
-            $me = ['pm' => 'the Project Manager', 'founder' => 'Jason', 'ceo' => 'the CEO'][$viewer] ?? ''; $out['me'] = $me;   // 'ceo': standing()'s own name for it (#2569)
+            $me = ['pm' => 'the Project Manager', 'founder' => 'Jason', 'ceo' => 'the CEO'][$viewer] ?? ''; $out['me'] = $me;   // 'ceo': for the CEO task's packet, never the page (#2569, PM 23160: the CEO has no staff login); standing()'s own name for it
             foreach ($rows as $t) {
                 if ($me === '') break;
                 $s = self::standing($pdo, $t, $viewer);   // masked when it isn't this login's to read: kind 'private', never counted as theirs

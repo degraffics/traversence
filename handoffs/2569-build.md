@@ -1,7 +1,8 @@
 # #2569: the CEO's ask line, in its tasks' packets (not a page viewer)
 
-**Handed over** as `releases/handover/support-ceo-ask-line-2569.zip` (sha256 37cf39c9934889fc49f06626b8ba6dee8af9d4f5805a9ebcb297140a689b4d90), built on the live mirror 832a2f7 (Sync 2026-12-26 10:52 UTC, holding #2563). Code in `2569-release/zip/` (with `release.json`), the diff in `2569-release/release.diff`. Map `2569-map.json` (map_check Go).
+**Handed over** as `releases/handover/support-ceo-ask-line-2569.zip` (sha256 a30a65786853b9780add167be8855cb69ccf538129a7b8a45f85b92aa9b4addf), built on the live mirror 832a2f7 (Sync 2026-12-26 10:52 UTC, holding #2563). Code in `2569-release/zip/` (with `release.json`), the diff in `2569-release/release.diff`. Map `2569-map.json` (map_check Go).
 Claims: `SupportQueue.php::waitingLines`, `SupportRun.php::packet` (change); FAQ `0155-support-list-waiting-lines.md` (change).
+Zip check clean (one warning: #2563's claim on `SupportRun::applyActions`. #2563 is already in 832a2f7, which this was built on, and no function is shared).
 
 ## Why not a page viewer (move 23159, PM ruling 23160)
 The ticket asked for a 'ceo' viewer in `tv_support_viewer()`. The CEO never reads the page as a person: `StaffLogin::ROLES` has no CEO, #2583 removed title matching, `FounderMail`'s byCeo reads "The page is never the CEO", and sessions read the list as the test Executive. A page viewer would be code no login reaches. The design's list-escalated-ceo exists so the CEO sees what waits for it. That now happens where the CEO reads: each CEO task's packet.
