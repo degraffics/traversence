@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "R3a split, ruled at Tier II (blocker 22586). Round 33 draws cart controls with no backend on live: saved for later, pack quantity, remove with Undo, the price at add with its change line, the domain re-check, one wallet list, and one cart list and total. Building pages over them would ship controls that don't work (R7). R3a-1 is the cart-lines backend, in this session, with migrations (R11, R34) and tests; it defines the lines R1's move API moves, agreed with R1's builder. Release order: R3a-1 goes live before R1, and R1 rebases on it. R3a-2 is the pages, in a fresh session after R3a-1, R1 and R2. No change to the approved design.",
-    "role": "Project Manager"
-   },
-   "n": 22588,
-   "at": "2026-12-25T15:57:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5k9Di97XKCgHKqDY9d)",
    "id": 2372,
    "record": {
@@ -4748,7 +4737,24 @@
    },
    "n": 22987,
    "at": "2026-12-26T04:08:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "SupportQueue::listByStatus and listPage order rows two different ways (ADR condition 5 of #2526). Make one order rule, priority then tier within each status, with private rows by number last (22279/22285), used by both. Add a test that the two agree.",
+    "why": "ADR manager's condition (c) on #2536 (move 22985).",
+    "source": "",
+    "goal": "Launch: the support queue page",
+    "goal_words": "Launch: the support queue page",
+    "done_when": "support_list_order-test passes",
+    "type": "issue",
+    "words": "The support list orders rows two ways (listByStatus vs listPage)",
+    "refs": []
+   },
+   "n": 22988,
+   "at": "2026-12-26T04:08:43Z"
   }
  ],
- "last_n": 22987
+ "last_n": 22988
 }
