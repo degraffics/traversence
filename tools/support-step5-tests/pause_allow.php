@@ -64,7 +64,8 @@ try {
     $open = $S::listPage($pdo, ['status' => 'open'], 50, 0); $res = $S::listPage($pdo, ['status' => 'Resolved'], 50, 0);
     $ok('done means Resolved: the Open list leaves a Resolved ticket out; the Resolved filter shows it', !in_array($b, array_map('intval', array_column($open['rows'], 'id')), true) && in_array($a, array_map('intval', array_column($open['rows'], 'id')), true) && in_array($b, array_map('intval', array_column($res['rows'], 'id')), true) && array_unique(array_column($res['rows'], 'status')) === ['Resolved'], [$open['total'], $res['total']]);
     $con = (string) file_get_contents($app . '/admin/support-console.php');
-    $ok('done means Resolved: the status filter says Open is not Resolved or Closed', substr_count($con, "'Open (not Resolved or Closed)'") === 2 && strpos($con, "'Open (not Closed)'") === false);
+    // #2526: the list by status: All open is the seven open statuses (LIST_OPEN, no Resolved or Closed), its filter says "All open", Resolved has its own tab
+    $ok('done means Resolved: All open is the seven open statuses, never Resolved or Closed, and the filter says "All open"', !in_array('Resolved', $S::LIST_OPEN, true) && !in_array('Closed', $S::LIST_OPEN, true) && count($S::LIST_OPEN) === 7 && strpos($con, "'open' => 'All open'") !== false && strpos($con, "'Open (not Closed)'") === false);
 } finally {
     if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept);
 }
