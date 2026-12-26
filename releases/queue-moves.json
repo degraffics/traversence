@@ -3,17 +3,6 @@
   {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2538,
-   "record": {
-    "kind": "decision",
-    "body": "Build done, handed over on PR #2992: releases/handover/support-site-share-display-2538.zip sha256 45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9, on live Sync 2026-12-26 05:17 UTC (c04bc1d). site-share-display-test passes: site_share_display.php 33/0 on MariaDB, site_share_display.mjs 18/0 at 1280 and 390. It fails 9 on live, and two planted faults each fail it. Neighbours unchanged: test_site_share 31/0, list_waiting 38/0, list_status 45/0, ticket 27/0, ticket_true 16/0, founder_wait 157/0, one_line 100/0, page 37/0, visibility_details 39/0. Two catches ticketed and fixed here: /api/site-share.php gave a private ticket's counts to any Back-Office login (move 23051), and SiteShare carried on with a partial count after a failed read (move 23052). Door check clean (package_gate, map, failures). The zip check blocks only on #2537 5b: it holds the whole support-ticket-console.php. Waiting for: PM design approval, planning gate (ADR manager), build gate (Release & QA), Tier 4 (CTO; it touches an endpoint's access), and the PM's order with 5b. Record: handoffs/2538-build.md.",
-    "role": "builder"
-   },
-   "n": 23056,
-   "at": "2026-12-26T06:06:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2538,
    "design": {
     "kind": "mockup",
     "role": "builder",
@@ -4768,7 +4757,21 @@
    },
    "n": 23455,
    "at": "2026-12-26T19:15:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA review of guard-rail docs PR #3031, head 1e72e6da766b990e489e43ecfcababd49346e1a2 (decisions/0184-the-support-queue.md, +1 line in \u00a78): Go on its scope. The added note says only this: a builder's own build records (start, results, release, end, with a Builder role, on the ticket it builds) stop counting against the site's share, and every other session move still counts (stage moves, planning and design, release order, claims returned, the executives' and Release & QA's gates, the session manager's own). The count changes in SiteShare's code, ticketed at move 23454. It is an 'Added' note, nothing is removed, and it matches the session manager's record of the ruling (23455) word for word in scope. One limit of this review: Jason's answer ('Yes', ~19:05 UTC) is quoted from the session manager's exchange with him, and I have no record of it beyond 23455; the quote is the session manager's to stand behind (R20). The session manager merges it under R19.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "1e72e6da766b990e489e43ecfcababd49346e1a2"
+   },
+   "n": 23456,
+   "at": "2026-12-26T19:15:57Z"
   }
  ],
- "last_n": 23455
+ "last_n": 23456
 }
