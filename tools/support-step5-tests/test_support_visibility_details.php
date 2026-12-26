@@ -13,7 +13,7 @@ putenv('TV_TEST=1');
 $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr((string) json_encode($got, JSON_UNESCAPED_UNICODE), 0, 600) : '') . "\n"; if (!$c) $fails++; };
 if (!is_file($app . '/admin/support-ticket-visibility.php')) { echo "FAIL release 1b: app/admin/support-ticket-visibility.php is missing\n"; exit(1); }
-foreach (['/admin/widgets.php', '/admin/Access.php', '/admin/support-ticket-visibility.php', '/lib/SupportQueue.php', '/lib/SupportRun.php'] as $f) require_once $app . $f;
+foreach (['/admin/widgets.php', '/admin/Access.php', '/admin/support-ticket-visibility.php', '/lib/SupportQueue.php', '/lib/SupportRun.php', '/lib/SupportIntake.php'] as $f) require_once $app . $f;
 $S = 'SupportQueue'; $R = 'SupportRun';
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $R::$staging = false; $R::$runnerState = fn (string $f): ?string => 'active'; $R::$sender = fn (string $ev, array $p) => '';
@@ -51,18 +51,30 @@ try {
     $as('pm'); $S::save($pdo, $B, ['subject' => 'Refund 378282246310005', 'reason' => 'card 378282246310005'], 'Sample PM');
     $th = implode(' ', array_column($S::thread($pdo, $B), 'body'));
     $ok('(1) a changed subject and its reason are stored masked', strpos((string) $S::ticket($pdo, $B)['subject'], '3782') === false && strpos($th, '378282246310005') === false, [$S::ticket($pdo, $B)['subject'], $th]);
+    // the CTO's 22892/22933: 6a's made_subject (the subject as its maker sent it) is masked as it is written; the ADR manager's 22918 (b): so is a task's evidence
+    $SI = 'SupportIntake'; $SI::ensureStaff($pdo);
+    $mk = $SI::receive('staff', ['key' => 'sample-1b-made', 'login' => 'Sample PM', 'subject' => 'Paid with 4111 1111 1111 1111', 'request' => 'my card 4111 1111 1111 1111 was charged', 'category' => 'Billing', 'area' => 'dashboard/support', 'priority' => 3,
+        '_code' => ['made_by_uid' => 7, 'about_uid' => null, 'about_member' => false, 'sensitive' => '', 'is_test' => 0, 'made_subject' => 'Paid with 4111 1111 1111 1111', 'flags' => []]], $pdo, 'Sample PM');
+    $ms = (string) $pdo->query('SELECT CONCAT_WS(" ", subject, request, made_subject) FROM support_tickets WHERE id = ' . (int) $mk['id'])->fetchColumn();
+    $ok('(1, 22892) a staff ticket\'s made_subject is stored masked, as its subject and request are', strpos($ms, '4111') === false && substr_count($ms, '[card ending 1111, masked]') === 3, $ms);
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status) VALUES (?, UTC_TIMESTAMP(), 'Check the charge', 'task', 'Support agent', 'Queued')")->execute([$B]);
+    $tk = (int) $pdo->lastInsertId(); $S::taskDone($pdo, $tk, 'Checked the charge on 5500 0000 0000 0004: one refund requested', 'Support agent');
+    $te = (string) $pdo->query("SELECT evidence FROM support_tasks WHERE id = $tk")->fetchColumn();
+    $ok('(1, 22918 b) a task done with a card number in its evidence stores it masked', strpos($te, '5500') === false && strpos($te, '[card ending 0004, masked]') !== false, $te);
+    $pdo->exec("DELETE FROM support_tasks WHERE id = $tk"); $pdo->exec('DELETE FROM support_thread WHERE ticket_id = ' . (int) $mk['id']); $pdo->exec('DELETE FROM support_tasks WHERE ticket_id = ' . (int) $mk['id']); $pdo->exec('DELETE FROM support_tickets WHERE id = ' . (int) $mk['id']);
     $all = $pdo->query('SELECT CONCAT_WS(" ", t.subject, t.request, h.body, h.evidence) FROM support_tickets t JOIN support_thread h ON h.ticket_id = t.id')->fetchAll(PDO::FETCH_COLUMN);
     // the CTO's Tier 4 (22826): card numbers stored before 1b are masked once, a backup row first (its sha256, never the number), safe twice
     $pdo->exec("INSERT INTO support_tickets (ticket_no, at, channel, category, area, subject, request, status, status_at, due_at, visibility) VALUES ('TRV-OLD-00009', NOW(), 'Customer', 'Billing', 'dashboard/support', 'Old 4111 1111 1111 1111', 'paid with 5500-0000-0000-0004, order 4111111111111112', 'Incoming', NOW(), NOW(), 'restricted')");
-    $old = (int) $pdo->lastInsertId();
+    $old = (int) $pdo->lastInsertId(); $pdo->exec("UPDATE support_tickets SET made_subject = 'Old 4111 1111 1111 1111' WHERE id = $old");
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, evidence) VALUES (?, NOW(), 'Old task', 'task', 'x', 'Done', 'saw 6011 0009 9013 9424')")->execute([$old]);
     $pdo->prepare("INSERT INTO support_thread (ticket_id, at, kind, agent, body, evidence) VALUES (?, NOW(), 'action', 'x', 'card 378282246310005', '')")->execute([$old]);
     $pdo->exec("DELETE FROM support_mask_backup");
     $c1 = $S::maskStored($pdo); $c2 = $S::maskStored($pdo);
-    $o = $pdo->query("SELECT subject, request FROM support_tickets WHERE id = $old")->fetch(PDO::FETCH_ASSOC);
+    $o = $pdo->query("SELECT subject, request, made_subject FROM support_tickets WHERE id = $old")->fetch(PDO::FETCH_ASSOC); $oe = (string) $pdo->query("SELECT evidence FROM support_tasks WHERE ticket_id = $old")->fetchColumn();
     $bk = $pdo->query("SELECT tbl, col, old_sha256 FROM support_mask_backup WHERE tbl <> '_done' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
-    $ok('(1, 22826) the one-time pass masks card numbers stored before (3 in 2 rows); an order number is kept; run twice it does nothing', $c1 === 3 && $c2 === 0 && $o['subject'] === 'Old [card ending 1111, masked]' && $o['request'] === 'paid with [card ending 0004, masked], order 4111111111111112' && strpos(implode(' ', array_column($S::thread($pdo, $old), 'body')), '378282') === false, [$c1, $c2, $o]);
-    $ok('(1, 22826) its backup comes first and keeps each old value\'s sha256, never the card number; the count is in the Control log', count($bk) === 3 && !preg_grep('/4111|5500|3782/', array_column($bk, 'old_sha256')) && $bk[0]['old_sha256'] === hash('sha256', 'Old 4111 1111 1111 1111') && strpos((string) $pdo->query("SELECT GROUP_CONCAT(what) FROM control_log")->fetchColumn(), '3 card numbers stored before masking were masked in 2 rows') !== false, $bk);
-    $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $old"); $pdo->exec("DELETE FROM support_tickets WHERE id = $old");
+    $ok('(1, 22826) the one-time pass masks card numbers stored before (5 in 3 rows: subject, request, made_subject, a thread line, a task\'s evidence); an order number is kept; run twice it does nothing', $c1 === 5 && $c2 === 0 && $o['subject'] === 'Old [card ending 1111, masked]' && $o['made_subject'] === 'Old [card ending 1111, masked]' && $oe === 'saw [card ending 9424, masked]' && $o['request'] === 'paid with [card ending 0004, masked], order 4111111111111112' && strpos(implode(' ', array_column($S::thread($pdo, $old), 'body')), '378282') === false, [$c1, $c2, $o, $oe]);
+    $ok('(1, 22826) its backup comes first and keeps each old value\'s sha256, never the card number; the count is in the Control log', count($bk) === 5 && in_array('task', array_column($bk, 'tbl'), true) && in_array('made_subject', array_column($bk, 'col'), true) && !preg_grep('/4111|5500|3782/', array_column($bk, 'old_sha256')) && $bk[0]['old_sha256'] === hash('sha256', 'Old 4111 1111 1111 1111') && strpos((string) $pdo->query("SELECT GROUP_CONCAT(what) FROM control_log")->fetchColumn(), '5 card numbers stored before masking were masked in 3 rows') !== false, $bk);
+    $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $old"); $pdo->exec("DELETE FROM support_tasks WHERE ticket_id = $old"); $pdo->exec("DELETE FROM support_tickets WHERE id = $old");
     $ok('(1) no card number anywhere in the ticket\'s rows', !preg_grep('/4111[ -]?1111|5500[ -]?0000|3782822/', $all), $all);
 
     // ---- Billing → Finance, and the CFO's condition 3: every full read logged ------------------------------------------------------------------
