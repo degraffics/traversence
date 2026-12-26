@@ -1,0 +1,127 @@
+{
+ "ticket": 2626,
+ "placement": {
+  "module": "config",
+  "aos_workspace": 11,
+  "quote": "Unified technical administration panels covering branding"
+ },
+ "release": "dispatcher-lease-2626",
+ "checked_against": "degraffics/traverse-3way-sync main 03e8bdb (Sync: 2026-12-26 16:26 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/scheduler"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:callMarker"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:callAll"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:lock"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:beat"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:spawn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:crashes"
+  }
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/Dispatcher.php:lock",
+  "app/lib/Dispatcher.php:unlock",
+  "app/lib/Dispatcher.php:result",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/Dispatcher.php:beat",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "function beat",
+     "expires_at = GREATEST",
+     "renew",
+     "lease",
+     "heartbeat"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TeamRunner.php:745 (renew: the Team runner's own tick_lock in team_settings, a different table; not reusable for dispatch_locks)",
+     "app/lib/crawler/Frontier.php:133 (beat: the crawler frontier's progress, not a lock)",
+     "decisions/: none set a lock length (Dispatcher::CLASSES only; the ADR manager's Go on #2626)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/Dispatcher.php:callMarker",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "pcntl_signal",
+     "max_execution_time",
+     "Stopped by signal",
+     "SIGTERM"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Scheduler.php:206 (run's shutdown: keeps the call's last line, reused)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/scheduler",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/dispatch-tests/r2626.php (a call SIGKILLed mid-job frees its class within LEASE; a 120 s child keeps it renewed; a second run is refused; the job that finished well takes no strike)",
+   "expected": "21 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/dispatch-tests/r2626.php"
+  },
+  {
+   "page": "/admin/config/scheduler",
+   "account": "executive",
+   "width": 1280,
+   "element": "Scheduled tasks, read signed in (verify): the Daily report's runs and the Routine class",
+   "expected": "the page loads; the Daily report starts by :05 each hour, and no Routine gap of 15 minutes after a killed call",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/config/scheduler",
+   "account": "executive",
+   "width": 390,
+   "element": "Scheduled tasks, read signed in (verify)",
+   "expected": "the page loads, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ]
+}
