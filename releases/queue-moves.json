@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2507,
-   "record": {
-    "kind": "decision",
-    "body": "Added to #2507's scope, from the CTO's ruling on #2525 (by message, 2026-12-25): restricted support tickets' tasks can't run in the public repo's Actions. For now staff do them on the page, option (b). The later lane, option (a), is agent runs for restricted tickets in a private repository's Actions, or on the site itself. It belongs with this ticket, because both need the docs repo or the task runner off public Actions.",
-    "role": "Project Manager"
-   },
-   "n": 22513,
-   "at": "2026-12-25T15:05:53Z"
-  },
-  {
    "session": "Session (session_01CXLi5iw2xqDQ7UNECzJGqw)",
    "id": 2522,
    "record": {
@@ -4716,7 +4705,18 @@
    "note": "Duplicate of #2552 (Release & QA, move 22880), which records the cause: a stale copy of the test on PR #2973 (1b), fixed there (22884); main and live are 61/0 (22881/22882). Nothing changes on the site.",
    "n": 22912,
    "at": "2026-12-26T01:51:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "release-send refused PR #2981 at 01:31 UTC (FAILURE-IS-A-TICKET). Fixed in c9179a30e: the catches in SupportQueue::standing and tv_support_viewer each open one system ticket through SupportIntake::receive('system', ...) (ids support-standing-read and support-viewer-read); rules_check Go, zipcheck clean, preflight passes. New zip sha256 e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2; Release & QA and the CTO are asked to re-gate.",
+    "role": "builder"
+   },
+   "n": 22913,
+   "at": "2026-12-26T01:52:55Z"
   }
  ],
- "last_n": 22912
+ "last_n": 22913
 }
