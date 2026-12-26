@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "start",
-    "body": "Builder start for 5b: the Founder's Review / Decide / Done steps on the ticket page (tv_support_founder_steps replacing tv_support_wait_box; Send through TvAct.send with choice approve|change; Ask again / Withdraw in the task fold, greyed with reason for others; the waiting step open for Jason by default; FAQ update). Scope: handoffs/2529-plan.md 5b (G, H). Done when: support-founder-page-test passes.",
-    "role": "builder"
-   },
-   "n": 23021,
-   "at": "2026-12-26T04:53:19Z"
-  },
-  {
    "session": "Session (session_01CXLi5jmB9i6j5S5bJetcW3)",
    "id": 2527,
    "record": {
@@ -4783,7 +4772,21 @@
    },
    "n": 23420,
    "at": "2026-12-26T18:34:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on #2372 R3b-2, the two order emails (cart-emails-r3b2-2372.zip, PR #3026, head e47e1246f, sha eb4dffb8\u2026ed85), rebuilt on live 778876a (still live). CartHold.php +9 -2, the new CartHoldEmails.php (215 lines) and FAQ 0170; nothing removed; php -l clean. Laid over a fresh copy of 778876a, local MariaDB, mock mode: test_cart_emails 39/0, test_cart_hold 92/0, test_cart_lines 85/0, test_cart_adapters 61/61, test_cart_adapters_e2e 13/0 and R3b-1's test_cart_checkout 52/0, all exit 0. The PM's checks: (1) compose() for a captured or partial hold sums the kept lines plus their tax and throws ('The receipt doesn't add up \u2026 Nothing was emailed') unless that equals captured_cents. My planted fault removing that check fails test_cart_emails (38/39). The throw is caught in CartHold::settled() and opens a ticket event, so the hold itself still settles. (2) Test sends: the tests capture mail through CartHoldEmails::$send and nothing goes out. On the site, Mailer::send returns HELD_TEST for a test account's address (TestAccounts::isTestEmail), so a test account is never mailed. (3) CartHold::settled() requires CartHoldEmails.php before marking the hold told (settled_told), so the email is never lost to an unloaded handler. builtIn() requires CartPaidItems, CartHeldDomain and CartHeldRenewal, keeping any adapter registered earlier ($before + \u2026), so pay_wait_tick's sweep has the domain adapter. Zip check (main's zipcheck.py, builder's session) is clean of failures but currently BLOCKS on an in-flight claim: cart-taxreuse-r3b3a-2372 (session_01CXLi5gt7HUwboz2hVG8PAF) holds app/lib/CartHold.php (top), and this zip changes CartHold.php's top with no change claim of its own. The PM's order decides it: release r3b3a's claim or set the order, then the builder claims and release-send sends. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "eb4dffb8e16c4175eb57decc983d3a45f0a864fa92f66315d2bacfb30f29ed85"
+   },
+   "n": 23421,
+   "at": "2026-12-26T18:34:36Z"
   }
  ],
- "last_n": 23420
+ "last_n": 23421
 }
