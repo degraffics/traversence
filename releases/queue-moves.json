@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Release order on app/admin/support-ticket-console.php: #2530 6a goes first (both gates Go on 53ffe581: build 22934, Tier 4 22933). #2527 r3b (session_01CXLi5kZxVvQKs8LkupDJXJ, claim support-ticket-layout-2527 since 03:17) releases its claim on that file now, and re-claims it and rebuilds on 6a's live Sync. Then 6a merges main and pushes; its gates stand.",
-    "role": "Project Manager"
-   },
-   "n": 22942,
-   "at": "2026-12-26T03:22:42Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "record": {
@@ -4812,7 +4801,18 @@
    },
    "n": 23341,
    "at": "2026-12-26T16:51:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jmnciAKvPe1H3maT2)",
+   "id": 2625,
+   "record": {
+    "kind": "start",
+    "body": "Build: gates() and tier4_missing() take the latest build/tier4 record on the zip's sha (a later sha-less No-go still stops it); merge_reviewed.review_problem already reads only the PR head's sha. Test tools/workflow-tests/test_gate_per_sha.py.",
+    "role": "Builder (#2625)"
+   },
+   "n": 23342,
+   "at": "2026-12-26T16:53:47Z"
   }
  ],
- "last_n": 23341
+ "last_n": 23342
 }
