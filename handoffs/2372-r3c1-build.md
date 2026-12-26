@@ -1,8 +1,8 @@
 # #2372 R3c-1: the business cart on acting-as, and the change of customer (build record, 2026-12-26)
 
 Builder (R3c-1): session_01CXLi5gizr6fPMjVfLHQnAV. Release `cart-business-r3c1-2372`. Start move 23366. Plan: handoffs/2372-r3c-build.md (PR #3024).
-Built on Sync 03e8bdb with R3b-1's handover zip (PR #3023, cart-placing-r3b1-2372.zip, sha c6ad4e28) under it. **Not zipped:** R3b-1 and R3b-2 go live
-first; then cart-page.php is re-patched from the live copy (`patch_cart_page.py`, every anchor checked once) and fetched again before the zip (R10).
+Built on Sync 03e8bdb with R3b-1's handover zip (PR #3023, cart-placing-r3b1-2372.zip, sha c6ad4e28) under it. **Zipped** on Sync ae36704 (R3b-1 #892 and R3b-2 #893 live): releases/handover/cart-business-r3c1-2372.zip, sha256 edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e;
+cart-page.php re-patched from the live copy (`patch_cart_page.py`, every anchor once). Preflight passed.
 
 ## What's built (handoffs/2372-r3c1/)
 - **app/lib/CartMove.php (change, CTO Tier 4):** `plan/fit/move` take `$except` (row keys `domain_cart:12`…): "Keep it in my cart" (22375 (1)).
