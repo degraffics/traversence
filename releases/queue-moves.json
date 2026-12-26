@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2538,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2538, site share part 2 (PR #2992, zip 45a9139f on c04bc1d; handoffs/2538-build.md; scope from handoffs/2534-build.md, 'What's next'). Go, with two conditions.\nAlready set:\n(1) The share on the ticket and the list: Jason's direction of ~15:00 UTC, 2026-12-25 (0184 \u00a78's note; move 22459: \"the share shows on the ticket and on the queue's list\").\n(2) What counts as a session's move: Rescues::bySession (#2061, reused, one definition). What machinery work is: the CTO's Tier IV, 22539 (read from SupportIntake::map(), never a hand list).\n(3) Private tickets fail closed through access(): 22279, 22285, 22847. The endpoint gets the same rule (move 23051).\n(4) A failed read throws, and one fault ticket opens: 0184 \u00a75, 'failure is a ticket' (move 23052). Never a partial count (R7, the UI tells the truth).\n(5) The 24-hour line is a line above the sections, not a view: Jason 22354, 0184 \u00a71's #2487 note item 1.\n(6) The FAQ: R16. The question is kept word for word (the zip check).\nConditions:\n(a) Design: the PM's 22533 ruled 'notpage' as \"one muted line of text in places release 2a and 3a already draw; no new drawing\". The build draws a coloured chip on every row (copper or green), a line above the sections and a fact on the ticket. The chip is more than one muted line, so the PM confirms 22533 covers it, or approves the shots in handoffs/2538-design (1280 and 390) as a design gate (R7, DesignGate), before Package.\n(b) 23051 and 23052 are fixed by this release, with the same Done-when. Link them to #2538, so they close when it's verified, and they don't run as separate work (R3: no twins).\nCarried: at Verifying I write the CTO's Tier IV ruling 22539 (what machinery work is) into 0184 \u00a78 as a note (2534-build, 'At Verifying').",
-    "role": "ADR manager",
-    "gate": "planning",
-    "verdict": "go",
-    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
-   },
-   "n": 23062,
-   "at": "2026-12-26T06:07:59Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2538,
    "record": {
@@ -4766,7 +4752,20 @@
    },
    "n": 23461,
    "at": "2026-12-26T19:25:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go for the site-share build rule on #2534 (Jason's ruling, 23455; the 0184 \u00a78 note, PR #3031, 23457): SiteShare leaves out a builder's own build records (start, result, release, end with a Builder role on the ticket it builds) from the session count and the System-ticket flags, and reports them as a separate 'build' count. Built here because the ticket opened at 23454 isn't readable in the stale export; it's a duplicate to close.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 23462,
+   "at": "2026-12-26T19:25:11Z"
   }
  ],
- "last_n": 23461
+ "last_n": 23462
 }
