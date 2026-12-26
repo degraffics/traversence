@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "r2 for release-send's refusal of r1 (BatchRun::finish's catch only logged): it now also opens a system ticket (build-job-end-<call>); release.json gains the CTO's high_risk and data_reason. Zip sha256 9be742ff24f7cb52c79e04ef61f8fc77d8ebaf92a36b3cd80cda22f84b35e95a, commit 4c75f01 on PR #2951, built on Sync 04e0394 (the four files unchanged since 4c5d45f). build_job_retry 30/0. allow_pending names 8 unsent builds that claim other functions in these files. Needed: Build Go and Tier 4 on the new sha (both re-asked).",
-    "role": "Builder"
-   },
-   "n": 22570,
-   "at": "2026-12-25T15:46:45Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2523,
    "record": {
@@ -4743,7 +4732,21 @@
    "note": "6a live: Release #871 (03:40 UTC), byte-checked; Sync 2026-12-26 03:42 UTC 067d58a; PR #2979. Gates: Release & QA 22934, CTO 22933. Live check (live-read support at 1280/390, 401 on signed-out POST /api/support-create.php) by the builder.",
    "n": 22969,
    "at": "2026-12-26T03:49:44Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 4 rebuilt (PR #2984 at 7ff02f54, zip 0d2650d1\u2026, base live 067d58a, Sync 03:42 UTC, 6a live); replaces 22960. I confirmed the sha. The changes in support-ticket-console.php, api/support.php and staging-tables.php against 067d58a are line for line 2cc718dd's against 57ecf82, so 6a's live code is kept. SupportAct.php and tv-act.js are byte-identical, and release.json changes only its base. php -l is clean. 22947/22951's review stands, including the maskCards note for kept() once 1b is live.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "0d2650d1138d26efd4333b6525ff508d9ad9bbb39107b1f47384936e95b06325"
+   },
+   "n": 22970,
+   "at": "2026-12-26T03:49:57Z"
   }
  ],
- "last_n": 22969
+ "last_n": 22970
 }
