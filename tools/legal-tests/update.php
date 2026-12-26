@@ -3,13 +3,22 @@
 // order (v2026.2, needs acceptance) publish by themselves only once CartHold is switched on, only over the published words they
 // replace, and never with a person's unpublished edits (held, once, as one ticket). Safe twice. A site first set up with the
 // new words publishes nothing new.
-//   php update.php <build app with lib/LegalTexts.php, legal-seed.php> <the mirror's sync-app> <the seed before this release>
-//   (a local MariaDB, root; the seed before: git show <live>:sync-app/lib/legal-seed.php)
+//   php update.php <app root: the live mirror with the release laid over it>   (a local MariaDB, root; as donewhen.py runs it)
+// The seed as it was before this release is made from the release's own: v2026.1's buying and plans (below, checked against
+// UPDATES' sha1s) and no cart section.
 declare(strict_types=1);
-[$_, $build, $mirror, $oldSeed] = $argv + [null, null, null, null];
-if (!$build || !$mirror || !$oldSeed) exit("php update.php <build app> <mirror sync-app> <old legal-seed.php>\n");
+[$_, $build] = $argv + [null, null];
+if (!$build) exit("php update.php <app root>\n");
+$mirror = $build;
 $root = sys_get_temp_dir() . '/legal-update-' . getmypid();
 @mkdir("$root/lib", 0777, true);
+$OLD = ['buying' => "- **Prices** are shown before you buy (a GO Code is \$4.95 once, per code), plus sales tax where it applies, worked out from your billing address.\n- **Payment** is by card on our checkout page, processed by QuickBooks Payments (Intuit): your card number goes from your browser straight to Intuit, which handles it under its own terms; we never see or keep it. You can also pay on QuickBooks' own invoice page (card or bank transfer). Your card is charged when you tap Pay, the full amount at once, and your codes are issued as soon as the payment goes through.\n- **Fixing a mistake:** you can change a code yourself while it's in your cart. Once it's issued, write to us and our team corrects it; because it goes through trvgo.us, the code you printed stays the same (a Wi-Fi code is a new picture to download).\n- **If something's wrong:** see [Fix it, credit, then refund](#fix-credit-refund) below.\n- **Guests** can buy without an account. Keep your receipt email: its link opens your codes on any device.\n- **Plans** renew until you cancel: see [Plans and automatic renewal](#plans).",
+    'plans' => "- **Prices.** Each plan's price, what it includes and how often it's billed (monthly, or yearly at 10 months' price for 12) are on the Plans page before you choose. Storage and AI Assist packs are billed at full price on your plan's schedule. Sales tax is added to plans where the law requires it.\n- **Automatic renewal.** By choosing a paid plan and adding a card, you authorize us to charge that card for the plan and any packs at the start of each period, at the price shown, until you cancel. Each charge is processed by QuickBooks Payments (Intuit), which keeps the card; we never see or keep the number. A receipt is emailed each time, and a yearly plan gets a reminder 7 days before it renews.\n- **Cancelling.** Choose *Stop at the end of this period* on the Plans page, any time. You keep the plan until the end of the period you've paid for and aren't charged again. Periods already started aren't refunded.\n- **Changes.** Moving to a bigger plan starts at once and the difference for the rest of the period is charged then; moving to a smaller one starts at your next renewal. If we change a plan's price, we tell you at least 30 days before it applies to you, and it starts at your next renewal after that.\n- **Trials.** A free trial starts only after you review it and agree to these Terms. It needs no card, and nothing is charged during it. We email you 5 days and 1 day before it ends, and on the day. To keep the plan, set up billing (add a card and choose *Keep my plan*); the plan's price is then charged from the day the trial ends, renewing as above. If you don't, the account goes back to the free plan on its own when the trial ends: nothing is charged, your listing and content stay, and the paid tools pause. You can end a trial early any time on the Plans page.\n- **Promo codes.** A code gives the offer it describes, between its dates, once per account, and only to whom it's for (anyone with it, or one business or person). It can't be exchanged for cash or combined with another code on the same purchase, and it never applies to storage or AI Assist packs. A percentage off a plan applies to the payments it says, then the plan's full price applies. We can end an offer at any time; codes already used keep what they gave.\n- **Declined payments.** If a renewal is declined we try again after 3 and 7 days; if it's still declined, the plan ends and the account goes back to the free plan. Your listing stays up."];
+$secs = require "$build/lib/legal-seed.php";
+foreach ($secs['terms'] as $i => $sec) if (isset($OLD[$sec['key']])) $secs['terms'][$i]['body'] = $OLD[$sec['key']];
+$secs['terms'] = array_values(array_filter($secs['terms'], fn ($sec) => $sec['key'] !== 'cart'));
+$oldSeed = "$root/legal-seed-before.php";
+file_put_contents($oldSeed, '<?php return ' . var_export($secs, true) . ';');
 copy("$build/lib/LegalTexts.php", "$root/lib/LegalTexts.php");
 copy("$mirror/lib/ContentTemplates.php", "$root/lib/ContentTemplates.php");
 file_put_contents("$root/lib/EnvSettings.php", '<?php final class EnvSettings { public static function set(string $k, string $v): array { putenv("$k=$v"); return ["", $v]; } }');
@@ -21,6 +30,7 @@ $seed($oldSeed);
 require "$root/lib/LegalTexts.php";
 require "$root/lib/CartHold.php";
 require "$root/lib/SupportIntake.php";
+foreach (LegalTexts::UPDATES['v2026.2']['reword'] as $k => $sha) if (sha1(trim($OLD[$k])) !== $sha) exit("the test's v2026.1 words for $k don't match UPDATES\n");
 
 $fail = 0; $n = 0;
 $ok = function (bool $c, string $what) use (&$fail, &$n) { $n++; if (!$c) { $fail++; echo "FAIL $what\n"; } };

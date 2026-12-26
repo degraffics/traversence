@@ -1,15 +1,96 @@
 {
  "ticket": 2372,
  "release": "cart-terms-r3c2-2372",
- "checked_against": "degraffics/traverse-3way-sync main 03e8bdb",
+ "checked_against": "degraffics/traverse-3way-sync main aa97620 (Sync 2026-12-26 19:20 UTC; LegalTexts.php and legal-seed.php unchanged since 03e8bdb)",
  "path": [
-  {"kind": "render", "name": "website/terms.php"},
-  {"kind": "library", "name": "app/lib/LegalTexts.php:live"},
-  {"kind": "library", "name": "app/lib/LegalTexts.php:update"},
-  {"kind": "library", "name": "app/lib/LegalTexts.php:publish"},
-  {"kind": "library", "name": "app/lib/legal-seed.php"},
-  {"kind": "library", "name": "app/lib/CartHold.php:on"},
-  {"kind": "render", "name": "website/faq.php"},
-  {"kind": "library", "name": "app/ui/faq-source.php"}
+  {
+   "kind": "render",
+   "name": "website/terms.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/LegalTexts.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/legal-seed.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/faq.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/faq-source.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "content_templates",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "content_template_versions",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/LegalTexts.php:live",
+  "app/lib/LegalTexts.php:publish",
+  "app/lib/LegalTexts.php:clean",
+  "app/lib/ContentTemplates.php:save",
+  "app/lib/CartHold.php:on",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/LegalTexts.php:update",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "UPDATES",
+     "needs acceptance",
+     "publish by code",
+     "LAUNCH"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0142-terms-policies-and-acceptance-log.md:40"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/terms.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/legal-tests/update.php on MariaDB",
+   "expected": "PASS all 28: off keeps v2026.1; on publishes v2026.2 (needs acceptance) with #cart after #buying; held for a person's words; safe twice",
+   "stage": "Build",
+   "tool": "tools/legal-tests/update.php"
+  },
+  {
+   "page": "/terms.php",
+   "account": "guest",
+   "width": 390,
+   "element": "the page",
+   "expected": "answers 200 and still shows v2026.1 while CartHold is off (v2026.2 and 'non-refundable' arrive with the switch-on release)",
+   "stage": "Verify",
+   "tool": "smoke"
+  }
  ]
 }
