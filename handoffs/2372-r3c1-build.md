@@ -1,7 +1,7 @@
 # #2372 R3c-1: the business cart on acting-as, and the change of customer (build record, 2026-12-26)
 
 Builder (R3c-1): session_01CXLi5gizr6fPMjVfLHQnAV. Release `cart-business-r3c1-2372`. Start move 23366. Plan: handoffs/2372-r3c-build.md (PR #3024).
-Built on Sync 03e8bdb with R3b-1's cart-page.php (PR #3023, handoffs/2372-r3b1/wip) under it. **Not zipped:** R3b-1 and R3b-2 go live
+Built on Sync 03e8bdb with R3b-1's handover zip (PR #3023, cart-placing-r3b1-2372.zip, sha c6ad4e28) under it. **Not zipped:** R3b-1 and R3b-2 go live
 first; then cart-page.php is re-patched from the live copy (`patch_cart_page.py`, every anchor checked once) and fetched again before the zip (R10).
 
 ## What's built (handoffs/2372-r3c1/)
@@ -38,8 +38,7 @@ first; then cart-page.php is re-patched from the live copy (`patch_cart_page.py`
 2. **Customer for a business** shows its owner's email (there's no billing-email field: R1's open point); the receipt line always offers
    "Add a billing email".
 3. **"Held while its domains register"** (#bizreview, 22365 (8)) isn't added: Review's lines are R3b-1's quote.
-4. **The bottom bar at 390** is tall and dark in every checkout state: the page shell's inline `#tvc-bar{…}` rule (an id rule) beats the
-   cart's `.tvc .bar`, and with R3b-1's `flex-direction:column` it stands ~334px. Not R3c's code; sent to R3b-1.
+4. **The bottom bar:** fixed by R3b-1 (id tvc-dock; tvc-bar was js/consent.js's banner id). Rendered again on its zip: below 768px only.
 5. **#switchreview** is #bizreview after a move (the same Customer line with Change).
 6. **The storage line's words** come from R2's adapter note, not the drawing's fixed text.
 7. **The serif "Checkout" heading** (round 33) had been lost on the live page: the shell's h1 rule beat R3a-2b's styles. R3c-1 adds

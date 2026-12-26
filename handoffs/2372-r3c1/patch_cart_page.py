@@ -41,8 +41,8 @@ rep("""    $bizName = $holder['type'] === 'listing' ? (string) (Billing::owner($
     }
     $biz = $holder['type'] === 'listing' ? Billing::owner($pdo, 'listing', $holder['id']) : [];
     $bizName = (string) ($biz['name'] ?? '');""")
-rep("""            'hold' => ($me && CartHold::on()""", """            'role' => $role !== '' ? $role : 'Billing', 'bizEmail' => (string) ($biz['email'] ?? ''), 'bizBilling' => $biz ? '/plans.php?listing=' . (int) $holder['id'] : '',
-            'hold' => ($me && CartHold::on()""")
+rep("""            'hold' => $hold,""", """            'role' => $role !== '' ? $role : 'Billing', 'bizEmail' => (string) ($biz['email'] ?? ''), 'bizBilling' => $biz ? '/plans.php?listing=' . (int) $holder['id'] : '',
+            'hold' => $hold,""")
 
 # ---- styles -------------------------------------------------------------------------------------------------------------------------
 rep("""</style>
@@ -146,8 +146,8 @@ rep("""  function nextLbl() { var f = flow(), n = f[f.indexOf(CO.step) + 1]; ret
     if (CO.step === 'switch') return MV.pick && !MV.pick.cur ? 'Check out as ' + MV.pick.name : 'Continue to billing';
     var f = flow(), n = f[f.indexOf(CO.step) + 1]; return n ? 'Continue to ' + n : 'Place order';
   }""")
-rep("""    $('bstep').textContent = 'Step ' + (STEPS.indexOf(s) + 1) + ' of 4 \\u00b7 ' + (s === 'review' && C.member ? 'held: ' : '') + totTxt(m);""",
-    """    $('bstep').textContent = 'Step ' + (s === 'switch' ? 1 : STEPS.indexOf(s) + 1) + ' of 4' + (s === 'switch' ? '' : ' \\u00b7 ' + (s === 'review' && C.member ? 'held: ' : '') + totTxt(m));""")
+rep("""    $('bstep').textContent = 'Step ' + (STEPS.indexOf(s) + 1) + ' of 4 \\u00b7 ' + totTxt(m);""",
+    """    $('bstep').textContent = 'Step ' + (s === 'switch' ? 1 : STEPS.indexOf(s) + 1) + ' of 4' + (s === 'switch' ? '' : ' \\u00b7 ' + totTxt(m));""")
 
 # the done states for a business's order (#bizdone)
 rep("""    var V = CO.hold, st = hstate(V), card = esc(cardLbl()), held = money(V.held_cents), h = '', first = (C.name || '').split(' ')[0];""",
