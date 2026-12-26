@@ -236,6 +236,10 @@ ok($q("SELECT period_end FROM subscriptions WHERE id = $sid") === '2027-01-24', 
 $rn->cancel($pdo, $ri, $hA);
 ok($q("SELECT CONCAT(status, '|', period_end, '|', fails, '|', next_try) FROM subscriptions WHERE id = $sid") === 'past_due|2026-12-20|1|2026-12-23' && $q("SELECT status FROM subscription_charges WHERE id = $row") === 'released', 'renewal released (not confirmed in time): the period as it was, nothing charged');
 ok(strpos(Billing::RELEASE_LINE, 'your bank decides') !== false && stripos(Billing::RELEASE_LINE, 'at once') === false, 'the release line: the bank decides, never "at once"');
+// the released renewal's email: nothing was captured, so the whole hold goes back (CartHold::RELEASE_ALL; the CFO's condition, move 23271, R3a-2a)
+$src = (string) file_get_contents((new ReflectionClass('Billing'))->getFileName());
+$at = strpos($src, "'Your renewal is released: '"); $blk = $at === false ? '' : substr($src, $at, 600);
+ok($blk !== '' && strpos($blk, 'CartHold::RELEASE_ALL') !== false && strpos($blk, 'self::RELEASE_LINE') === false, 'the released renewal\'s email says the whole hold is released (RELEASE_ALL), never "the rest of"');
 $hB = $hold(2, 'user', 2);
 $rn->confirm($pdo, $ri, $hB);
 $rn->fulfil($pdo, $ri, $captured($hB));
