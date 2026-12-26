@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "The probe's second run is record 43648 (16:13 UTC, for ask 43645). The void-after-partial-capture answer:\n- 5v: a void through txn-requests/{rid}/void on the $10 hold after its $6 capture was refused, HTTP 400 PMT-6000 'A temporary issue prevented this request from being processed.' (intuit_tid 1-6b2e961a-1c68d950410b75727db4fe26).\n- 5w: the charge read back is still CAPTURED (MT3847315905), so the $6 stands.\nThe sandbox did not let the void cancel the partial capture, but its refusal is a generic temporary-error code, not a stated rule, so it proves nothing about production. The never-void-after-partial-capture rule stands (CTO 22321, CFO 22323).\nRepeated from 43369: partial capture works; a second capture is refused (PMT-4000 captureNotAllowed); a void before capture gives VOIDED, read back as CANCELLED; the same Request-Id returns the same charge.\nThe run stopped at a0: createFromToken returned 409 PMT-4009 'Card already exists' because the first run saved the test card. That's a defect in the probe, recorded on #2415, and the steps after it (a, b, c) didn't run this time. They passed in 43369.",
-    "role": ""
-   },
-   "n": 22615,
-   "at": "2026-12-25T16:19:30Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4789,7 +4778,18 @@
    },
    "n": 23014,
    "at": "2026-12-26T04:42:04Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2988 support-ticket-layout-2527.zip (sha256 273cc14be0f6316d6a7effcc0932e0d4c5e45dcb4ebf498073135438c88f4b7c): support-ticket-layout-2527.zip is in main (528fb6764, PR #2988), run https://github.com/degraffics/traversence/actions/runs/51897599160.",
+    "role": "release-send"
+   },
+   "n": 23015,
+   "at": "2026-12-26T04:42:29Z"
   }
  ],
- "last_n": 23014
+ "last_n": 23015
 }
