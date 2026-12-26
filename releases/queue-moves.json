@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2540,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Go. Reviewed origin/main...4ef8e1386a5c (PR #2965, no zip). send.py --check-only stops after guard+pipeline_check, before mirror put-back/claims/zipcheck/delivery/inbox (AST parity test); --check-only+--door-only refused; cmd_send/door argv unchanged via send_args(); TOKEN/SECRET env stripped; no mirror = refusal. Must-fix: none. Should-fix: send_check takes stderr OR stdout, so a stderr warning hides send.py's stdout refusal text (join both); --no-door exits 0 though it says not a pass; preflight runs the branch's send.py, the send job main's (say so). Tests: preflight-parity 7 OK, release-send-refusal 17 OK, release_send_test 48 OK, test_gate_tooling 23 OK (1 skip), live-read-site-share 5 OK.",
-    "role": "release-qa",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 22725,
-   "at": "2026-12-25T20:06:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2541,
    "record": {
     "kind": "decision",
@@ -4785,7 +4772,21 @@
    },
    "n": 23124,
    "at": "2026-12-26T08:16:06Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2563,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 (privacy) No-go, release 3c (PR #2998 at ff85e6ab, zip 2680acbe\u2026, base live 6867c56), for one fix. I confirmed the sha and diffed all 4 code files against 6867c56. php -l is clean. What holds: a title is set only from the page (source 'page'; code and agents are refused), and through the api's access() gate, so outside staff and the maker can't change it or Undo it. masked() keeps only id, number, status, owner, merged_into and visibility, so the title is blanked on private rows. Search matches the title only inside $open(). The tab shows the title only for a full reader, and otherwise 'Support ticket <number>'. The column is add-only and guarded (R34). The fix: 1b is live, and the CFO's condition 1 (22517) holds that no card number is stored in a ticket. setTitle stores the typed title raw in support_tickets.title and in the thread line's undo_data ('new' and 'old'); only the line's body is masked by line(). Run the value through SupportQueue::maskCards before it is stored (title and undo_data), and add support_tickets.title to maskStored's columns. Add a test that a card number typed as a title is stored masked.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "2680acbe5a71c66d64e458538211a019243755340598eccb68edc83cbb74199f"
+   },
+   "n": 23125,
+   "at": "2026-12-26T08:16:10Z"
   }
  ],
- "last_n": 23124
+ "last_n": 23125
 }
