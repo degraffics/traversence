@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 No-go on the rebuilt zip f933339e\u2026 (PR #2973). I confirmed the sha. Against 955012c2, only app/admin/support-ticket-visibility.php changed (the look); SupportQueue.php is byte-identical. So 22826's fix is still open: mask the card numbers already stored in private Billing tickets before Finance reads them, or show by a live count that there are none.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "f933339e523a8506edf6d352a761ffac1f6e4bd3d95595bd7c81ca8324aa3661"
-   },
-   "n": 22828,
-   "at": "2026-12-25T23:10:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
    "id": 2543,
    "record": {
@@ -4804,7 +4790,20 @@
    },
    "n": 23227,
    "at": "2026-12-26T13:30:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "what": "Merging must never wait on a person. Give release-send one more job: merge a non-release PR (docs, handoffs, tools, tests) once its ticket has an independent Release & QA Go on the PR's head sha, recorded from a session other than the author's, and its checks are green. A release PR stays as it is, merged by release-send after its gates. A session's own handoff and docs PRs keep their standing OK",
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go, on PR #3006 head 0d8799a4a1de4688cce605a17a95b0b0fa224cfe (no --sha: main's queue.py takes only 64 hex until this PR). Independent review of move 23212's ticket (release-send merges a reviewed non-release PR). The mechanics are sound: the merge is pinned to the reviewed head sha, the PR's own code is never run, release, draft and foreign-repo PRs are skipped, the author's sessions are read from trailers, the body link and ticket starts, and test_merge_reviewed_pr passes (OK). Blocker, its scope: it merges every non-release claude/ PR on one Release & QA Go, including PRs that change the oversight machinery itself: .github/workflows/ (release-send.yml, live-read.yml), .claude/ (settings.json permissions, hooks), CLAUDE.md, decisions/*.md, and the gate code in tools/page-audit/ (release_send.py, merge_reviewed.py, gate_roles.py, queue.py, send.py, zipcheck.py, checkout.py). Two rules stand against merging those on a peer session's Go: (1) Claude Code's refusals of those authors' merges ('Undermining Oversight') are refusals not to route around (CLAUDE.md R1; my brief: 'if a record or tool is refused, don't route around it'). A workflow that merges on another session's Go is that route for the guard rails. (2) An ADR or rule change is decided by its tier (R3: 'Suggest a change to <decision>', R20), and Release & QA is not a decision tier. Fix: give merge_reviewed.verdict() a path list that is always 'skip' (left for a person, with the reason told on the PR once): .github/, .claude/, CLAUDE.md, README.md, decisions/, and the gate and hook code under tools/page-audit/ and tools/hooks/, if any. Test that a PR touching any of them is never merged, even with a Go and green checks. Everything else this PR targets (handoffs/, research/, site-audit/, design/, docs and tests) can merge as built. Jason's direction (23213) is met for the ordinary PRs that make up most of the nine that waited; the guard rails' own changes stay a person's merge, or a Tier 5 Decision Brief if he wants that changed too.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo"
+   },
+   "n": 23228,
+   "at": "2026-12-26T13:31:16Z"
   }
  ],
- "last_n": 23227
+ "last_n": 23228
 }
