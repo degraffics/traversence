@@ -241,6 +241,29 @@ $t('QuickBooks unreachable for the invoice: "unavailable" (#neterr), no open ord
 $t('someone who may not pay for it can\'t view it', str_contains($thrown(fn () => CartCheckout::view($pdo, 8, $id)), 'isn\'t here'));
 $t('every request reached only the stand-in (R29)', !array_filter($reqs(), fn ($x) => !str_starts_with((string) $x['host'], '127.0.0.1')));
 
+echo "R3b-3: at most 5 tax-only presses per holder in 10 minutes (the CFO's Tier 4 condition, move 23399)\n";
+CartHold::$now = time() + 700;   // a fresh 10 minutes: the presses above are outside it
+$clear(); $code($U, 495, 'Taco night');
+$q = CartCheckout::quote($pdo, 7, $U, $O);
+$inv0 = count($state()['invoices'] ?? []); $res = [];
+for ($i = 0; $i < 5; $i++) $res[] = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), $i % 2 ? 1 : null, ['token' => 'tok-ck-t' . $i], $Bm, $key())['result'] ?? '';
+$t('five tax-only presses (unknown, or a stale figure) each come back "tax", one invoice each', $res === array_fill(0, 5, 'tax') && count($state()['invoices'] ?? []) === $inv0 + 5, [$res, count($state()['invoices'] ?? []) - $inv0]);
+$m6 = $thrown(fn () => CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), null, ['token' => 'tok-ck-t5'], $Bm, $key()));
+$t('the sixth is refused with its reason, and no invoice is made', str_contains($m6, 'placing is paused for this cart') && str_contains($m6, 'Nothing was held or charged') && count($state()['invoices'] ?? []) === $inv0 + 5, $m6);
+$m7 = $thrown(fn () => CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, ['token' => 'tok-ck-t6'], $Bm, $key()));
+$t('…even with the right tax: placing waits out the 10 minutes, no invoice', str_contains($m7, 'placing is paused') && count($state()['invoices'] ?? []) === $inv0 + 5, $m7);
+$t('another holder is not paused (the business\'s cart counts on its own)', (function () use ($pdo) { $r = new ReflectionMethod('CartCheckout', 'taxTries'); $r->setAccessible(true); return $r->invoke(null, $pdo, ['type' => 'listing', 'id' => 99]) === 0; })());
+CartHold::$now = time() + 700 + CartCheckout::TAX_TRIES_S + 1;
+$id = (int) (CartCheckout::place($pdo, 7, $U, $O, $sentQ($q), 43, ['token' => 'tok-ck-t7'], $Bm, $key())['id'] ?? 0);
+$t('after the 10 minutes, the right tax places the order', $id > 0 && count($state()['invoices'] ?? []) === $inv0 + 6, $id);
+if ($id) $thrown(fn () => CartHold::cancel($pdo, 7, $id));   // a GO Code alone may be captured already
+$clear(); $dom('tacos.net', 1599); $q2 = CartCheckout::quote($pdo, 7, $U, $O);
+CartHold::$now = time() + 700;
+$r = CartCheckout::place($pdo, 7, $U, $O, $sentQ($q2), null, ['token' => 'tok-ck-t8'], $Bm, $key());
+$t('a cart with nothing taxed is never paused (it makes no tax-only invoice)', isset($r['id']), $r);
+if (isset($r["id"])) $thrown(fn () => CartHold::cancel($pdo, 7, (int) $r["id"]));
+CartHold::$now = null;
+
 echo "The endpoint and the page\n";
 $api = (string) file_get_contents($root . '/website/api/go-codes.php');
 $t('CartHold::ON is false: the cart\'s Place order stays switched off', CartHold::ON === false);

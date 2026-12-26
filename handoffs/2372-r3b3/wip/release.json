@@ -1,0 +1,42 @@
+{
+ "ticket": 2372,
+ "title": "Cart R3b-3 (part b): at most 5 tax-only presses per cart in 10 minutes, the CFO's Tier 4 condition on R3b-1 (before switch-on)",
+ "why": "The CFO's Tier 4 Go on R3b-1 (c6ad4e28) with its condition, relayed by the PM; the plan, move 23399 (part b; part a, reusing the invoice in CartHold, follows once R3b-2's claim on CartHold.php ends).",
+ "switch": "",
+ "high_risk": true,
+ "tier4_roles": [
+  "cfo",
+  "cto"
+ ],
+ "scope": [
+  "app/lib/CartCheckout.php",
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md"
+ ],
+ "changes": [
+  {
+   "what": "CartCheckout::place counts the cart's orders refused for the tax in the last 10 minutes (cart_holds voided with R1's 'The tax changed since you looked' words, each with a QuickBooks invoice made and voided). At 5 (TAX_TRIES), a press on a cart with a GO Code in it is refused before CartHold::place, so no invoice is made: 'placing is paused for this cart. Try again in about 10 minutes. Nothing was held or charged.' (400, shown by the page's own error notice; the key is reset). A cart with nothing taxed is never paused. CartHold::ensure first, so a site with no cart_holds table yet still answers.",
+   "where": "app/lib/CartCheckout.php (place, taxTries; TAX_TRIES, TAX_TRIES_S)",
+   "source": "the CFO's Tier 4 condition (move 23399); R29, R36"
+  },
+  {
+   "what": "FAQ 0160 says when placing pauses and why",
+   "where": "app/ui/faq/080-\u2026/0160",
+   "source": "R16"
+  }
+ ],
+ "tests": [
+  "tools/cart-tests/test_cart_checkout.php",
+  "tools/cart-tests/test_cart_hold.php",
+  "tools/cart-tests/test_cart_lines.php"
+ ],
+ "evidence": "Built on the live mirror (Sync 2026-12-26 18:09 UTC, 778876a: R3b-1 live, #892), every file from its live copy. Local MariaDB and the QuickBooks stand-in on 127.0.0.1 (R29): test_cart_checkout 58/0 (6 new; on live's CartCheckout they fail), test_cart_hold 92/0, test_cart_lines 85/0. php -l clean; PHP 8.0.",
+ "notes": "Part (a), the CFO's preference (the second press reuses the tax-only invoice instead of voiding it), changes R1's CartHold::place: it waits for R3b-2's claim on CartHold.php and is its own release with the CTO's and CFO's Tier 4. This limit stays as the backstop.",
+ "done_when": [
+  {
+   "test": "tools/cart-tests/test_cart_checkout.php",
+   "what": "the sixth tax-only press is refused with no invoice; an untaxed cart never paused"
+  }
+ ],
+ "done_when_live": "Switched off: nothing changes on the page; CartCheckout::place is reached only while CartHold is on.",
+ "map": "handoffs/2372-r3b3-map.json"
+}
