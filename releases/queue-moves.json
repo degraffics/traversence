@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Re-gate, separate session, on zip e091ae6c\u2026 (PR #2981, head c9179a30); replaces my Go 22900 on 6a58cf04. Compared every file with 6a58cf04: only two lines differ. support-console.php's tv_support_viewer catch and SupportQueue::standing's catch each keep their error_log line and now also open one system ticket through SupportIntake::receive('system', \u2026), with the stable ids support-viewer-read and support-standing-read. Each sits inside its own try { } catch (Throwable) { }, so a failed intake changes nothing for the page. The detail is the exception message (at most 240 characters) plus the ticket id, never ticket words. Live is still 44e8c4b. With the zip laid over it, every named test exits 0, paused (as live is) and unpaused: support-one-line-test 30/0, one_line 100/0, one_line_mask 30/0, ticket_true 15/0, page 37/0, founder_wait 157/157; one_line.mjs 11/0. tv_support_private_page is unchanged from 6a58cf04, so it is still byte-identical to live. The CTO's Tier 4 is due on this sha.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2"
-   },
-   "n": 22915,
-   "at": "2026-12-26T01:54:26Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2527,
    "record": {
@@ -4813,7 +4799,18 @@
    },
    "n": 23314,
    "at": "2026-12-26T15:25:30Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 67ce29d7511bc5adec67770b9ba8a6d15098d670 for PR #3014 cart-page-r3a2a-2372.zip (sha256 f7e22407bc1e30a35526035f94be37298456780b2d13c6cb49218353281af5a1): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 23315,
+   "at": "2026-12-26T15:30:29Z"
   }
  ],
- "last_n": 23314
+ "last_n": 23315
 }
