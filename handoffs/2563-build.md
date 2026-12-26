@@ -1,6 +1,6 @@
 # #2563: support queue release 3c, the title's pencil with a reason and Undo (design #2487 B15, C4)
 
-**Status (08:35 UTC: card numbers in a title masked for planning 23124 and Tier 4 23125; earlier 08:25 UTC, session_01CXLi5gvhKLzenPqmh8fCFw): built and handed over** on live 6867c56 (Sync 07:04 UTC). **The zip check blocks it until #2583 (founder-actor-role-2583, also app/lib/SupportRun.php) is live: then rebuild with edit.py on the new Sync, rerun, rezip, re-gate the new sha.** SupportRun's class top (SET_FIELDS, held by #2583's claim) is left alone: applyActions takes 'title' beside SET_FIELDS, and the limit is titleMax(). Zip
+**Status (10:40 UTC: rebuilt on ef65d1b after #2583; earlier 08:35 UTC: card numbers in a title masked for planning 23124 and Tier 4 23125; earlier 08:25 UTC, session_01CXLi5gvhKLzenPqmh8fCFw): built and handed over** on live 6867c56 (Sync 07:04 UTC). **The zip check blocks it until #2583 (founder-actor-role-2583, also app/lib/SupportRun.php) is live: then rebuild with edit.py on the new Sync, rerun, rezip, re-gate the new sha.** SupportRun's class top (SET_FIELDS, held by #2583's claim) is left alone: applyActions takes 'title' beside SET_FIELDS, and the limit is titleMax(). Zip
 `releases/handover/support-title-edit-2563.zip` (copy and parts in `handoffs/2563-release/`), sha256 in the handover PR.
 Waits on: planning (ADR manager), build (Release & QA), Tier 4 (the CTO: privacy of a private ticket's title in the tab, search and thread), design (PM, shots in `2563-release/shots/`).
 

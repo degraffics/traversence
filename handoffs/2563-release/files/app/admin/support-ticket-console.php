@@ -116,7 +116,7 @@ function tv_support_founder(PDO $pdo, array $t): ?array
     $marks = []; if ($jason && method_exists('SupportQueue', 'briefMarks')) { try { $marks = SupportQueue::briefMarks($pdo, $id, (int) ((class_exists('Access') ? Access::staff() : null)['user_id'] ?? 0)); } catch (Throwable $x) { $marks = []; } }   // his view only; a failed read opens Review, never a wrong mark
     return ['asks' => $asks, 'jason' => $jason, 'wait' => (string) $t['status'] === 'Pending' && (string) $t['pending_kind'] === SupportQueue::FOUNDER_KIND ? SupportQueue::founderWait($pdo, $t) : null,
         'when' => SupportQueue::founderWhen($pdo, $id), 'link' => SupportRun::ticketLink($id), 'open' => count(array_filter($asks, fn ($x) => !$x['had'])),
-        'id' => $id, 'tier' => (int) $t['tier'], 'late' => SupportQueue::lateness($t), 'lines' => $lines, 'marks' => $marks, 'actor' => method_exists('SupportRun', 'founderActorWhy') ? SupportRun::founderActorWhy() : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason'];
+        'id' => $id, 'tier' => (int) $t['tier'], 'late' => SupportQueue::lateness($t), 'lines' => $lines, 'marks' => $marks, 'actor' => method_exists('SupportRun', 'founderActorWhy') ? SupportRun::founderActorWhy() : 'Only Jason withdraws a question asked of him, or asks it again, on this page; the CEO and the Project Manager do it through their own tasks'];
 }
 /** One thing he is asked, in its own words. */
 function tv_support_ask(array $x): string { return ($x['id'] > 0 ? 'Task #' . $x['id'] . ', the CEO asks: ' : 'The question: ') . SupportQueue::quoted(SupportQueue::founderQuote($x['q'])); }
@@ -152,13 +152,13 @@ function tv_support_founder_steps(array $f, bool $acts = false): string
     $e = 'tv_w_e'; $id = (int) $f['id']; $five = $f['tier'] >= 5;
     $tm = function (string $at, string $tz = '') use ($e) { $u = (int) strtotime($at . ' UTC'); return '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', $u)) . '" data-tv-time data-tv-short' . (preg_match('~^[A-Za-z_]+(?:/[A-Za-z0-9_+\-]+){0,2}$~', $tz) ? ' data-tz="' . $e($tz) . '"' : '') . '>' . $e(gmdate('n/j/y g:i A', $u)) . ' UTC</time>'; };
     $open = array_values(array_filter($f['asks'], fn ($x) => !$x['had']));
-    // Ask again and Withdraw: for the CEO, the Project Manager and Jason, inside the question, away from the answer; greyed with the reason for anyone else (R23)
+    // Ask again and Withdraw: for Jason on the page (#2583, PM 23135; the CEO and the PM act through their tasks), inside the question, away from the answer; greyed with the reason for anyone else (R23)
     $qa = function (array $x) use ($e, $f, $id): string {
         if ((int) $x['id'] < 1) return '';   // the ticket's own Tier V question is closed by his ruling, or escalated again: it has no task to withdraw
         $why = (string) $f['actor']; $off = $why !== '' ? ' aria-disabled="true" data-why="' . $e($why . '.') . '" title="' . $e($why . '.') . '"' : '';
         $again = $x['had'] ? '' : ' aria-disabled="true" data-why="' . $e('Jason hasn\'t answered this yet: it is already waiting for him.') . '" title="' . $e('Jason hasn\'t answered this yet: it is already waiting for him.') . '"';
         return '<details class="fs-q" data-fs-q="' . (int) $x['id'] . '"><summary>This question: Ask again or Withdraw it</summary>'
-            . '<p class="sm">' . $e('Only the CEO, the Project Manager and Jason ask a question again or withdraw it. Ask again asks Jason anew, so an earlier answer no longer counts. Withdraw sets it aside, with your reason on the thread, and Undo there.') . '</p>'
+            . '<p class="sm">' . $e('Only Jason asks a question again or withdraws it here; the CEO and the Project Manager do it through their own tasks. Ask again asks Jason anew, so an earlier answer no longer counts. Withdraw sets it aside, with the reason on the thread, and Undo there.') . '</p>'
             . '<label for="fs-why-' . (int) $x['id'] . '">Why (kept on the thread)</label><input id="fs-why-' . (int) $x['id'] . '" class="fs-why" autocomplete="off" maxlength="400" data-spell' . ($why !== '' ? ' disabled' : '') . '>'
             . '<div class="row" data-act-row><button class="st-b" type="button" data-fs="again" data-task="' . (int) $x['id'] . '" data-q="' . $e(SupportQueue::founderQuote((string) $x['q'])) . '"' . ($off !== '' ? $off : $again) . '>Ask again</button>'
             . '<button class="st-b" type="button" data-fs="withdraw" data-task="' . (int) $x['id'] . '"' . $off . '>Withdraw the question</button></div></details>';

@@ -2200,7 +2200,8 @@ final class SupportRun
     }
 
     /**
-     * #2529 (move 21931 (1)): who may withdraw a question asked of Jason (a CEO brief waiting on him) from the page: the CEO, the Project Manager and the Founder.
+     * #2529 (move 21931 (1)): who may withdraw a question asked of Jason (a CEO brief waiting on him): on the page, the Founder only (#2583, PM 23135); an agent's
+     * result, only from a CEO or Project Manager task.
      * '' when allowed, else the reason, as tierWhy(). Code's own withdrawals (Verify by code, FounderMail, a newer answer) never come through this door.
      */
     /** #2529: while applyResult applies an agent's actions, the agent named on the task that carries them ('' otherwise). */
@@ -2209,17 +2210,16 @@ final class SupportRun
     {
         if ($source !== 'page' && $source !== 'agent') return '';   // code's own withdrawals
         if (!array_filter(SupportQueue::openBriefs($pdo, (int) $task['ticket_id']), fn ($b) => $b['id'] === (int) $task['id'])) return '';   // not a question waiting on him
-        if ($source === 'agent') return preg_match('/^(the )?(CEO|Project Manager)$/i', trim(self::$carrier !== '' ? self::$carrier : $who)) ? '' : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';   // an agent's result: the agent on the task that carries it (applyResult); a call made in code names its role
+        if ($source === 'agent') return preg_match('/^(the )?(CEO|Project Manager)$/i', trim(self::$carrier)) ? '' : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';   // #2583 (CTO 22786, 23044): only the role of the task that carries the result (applyResult); an empty carrier fails closed, never the caller's $who (a session's name)
         return self::founderActorWhy();
     }
-    /** #2537 (move 21931 (1)): the one role check for the page's Ask again and Withdraw of a question asked of Jason: the Founder, the CEO or the Project Manager
-     *  signed in; '' when allowed, else the reason. No staff login (or a failed read) is refused. The same reading as 5a's mayWithdrawBrief (CTO 22786's notes stay open). */
+    /** #2537 (move 21931 (1)): the one check for the page's Ask again and Withdraw of a question asked of Jason; '' when allowed, else the reason. #2583 (PM 23135,
+     *  Release & QA 23134): on the page only Jason (Access::isFounder). The CEO and the Project Manager are agent roles no staff login can hold (StaffLogin::ROLES),
+     *  so they act through their tasks (mayWithdrawBrief's agent path, the carrier). No login, any other login or a failed read is refused; a title never counts. */
     public static function founderActorWhy(): string
     {
-        if (class_exists('Access') && method_exists('Access', 'isFounder') && Access::isFounder()) return '';
-        $st = class_exists('Access') && method_exists('Access', 'staff') ? Access::staff() : null;
-        if ($st !== null && preg_match('/project[ _-]?manager|\bceo\b|chief executive/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return '';
-        return 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason, or asks it again';
+        if (class_exists('Access') && method_exists('Access', 'isFounder') && Access::isFounder()) return '';   // a failed staff read is nobody (Access::staff), so refused
+        return 'Only Jason withdraws a question asked of him, or asks it again, on this page; the CEO and the Project Manager do it through their own tasks';
     }
 
     /** What the form says when he chose none: a ticket can ask him a Tier V question and a brief together. */
