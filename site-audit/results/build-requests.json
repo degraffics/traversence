@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T14:48:28.093Z",
+ "at": "2026-12-26T14:53:49.801Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -12455,7 +12455,7 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "Task #2372: Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout\nWhy: Refresher given in the Cart/Shop session. Recommendations: (1) Delete with Undo, Save for later, Share text links, qty -/+ for plans/packs/domains; suggest a change to 0096. (2) Cart and Shop open with the rail narrowed (the existing Hide labels state); suggest a change to 0154 §6. (3) One list for all cart lines, sticky Subtotal panel with promo and one Proceed to checkout, checkout as the next s (source: Session (session_01CXLi5heu59kLvKgXXmErQ8), in Create new ticket, 2026-12-24 13:17 UTC · Create new ticket, draft #44)\nGoal: The revenue goal: the one cart's checkout (0154 §6)\nIn scope: In scope:\nCart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found 0096 (GO Codes: no account needed, a cart, guest checkout, Manage GO Codes), decisions/0096-go-codes-guest-checkout-and-manage.md).\nSomeone to have it (Take it) once it is queued.\nThe launch gate it serves, a live harm, the revenue goal or the money it protects (0181 §2, R5): otherwise it is logged, not built.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nEvery page it changes checked at 1280 and 390 with no sideways scroll (R7, R17).\nIts FAQ entry, from a visitor's view (R16).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Money, billing, refunds above the threshold, contracts beyond what this names: its own ticket, with its review (0180 §4).\nDone when: /qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.\nDecisions: 0052 One Messaging System, Open Links, and the Private Address Book; 0096 GO Codes: no account needed, a cart, guest checkout, Manage GO Codes; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0154 Free, Creator and Business: Who Pays for What, and How Upgrades Are Offered\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "/qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.",
@@ -12472,9 +12472,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -21046,39 +21046,6 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2623,
-   "at_utc": "2026-12-26T14:12:43Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Releases.php's 'Migrations only add' check (line 563) runs its regex over a migration's whole text, comments included, so ordinary words in a comment ('change line', 'rename to', 'drop table' in prose) withdraw a release that only adds columns. It withdre",
-   "what": "Releases.php's 'Migrations only add' check (line 563) runs its regex over a migration's whole text, comments included, so ordinary words in a comment ('change line', 'rename to', 'drop table' in prose) withdraw a release that only adds columns. It withdrew #2372 R3a-1 (release #885) at 13:55 UTC on '-- … (its change line) …' (incident move 23257).",
-   "was": "task",
-   "why": "A false withdrawal costs a rebuild and a full gate round, and pushes builders to reword comments instead of the check reading SQL. Release & QA confirmed it with the regex against both zips: 87c86311 matches 'change line'; 40641cfd matches nothing.",
-   "source": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS), in Create new ticket, 2026-12-26 14:12 UTC · Create new ticket, draft #148",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 2,
-   "build_brief": "",
-   "done_when": "the add-only check strips SQL comments (-- …, # …, /* … */) before matching, and a test shows a comment saying 'change line' passes while an ALTER … CHANGE COLUMN still fails",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -21518,7 +21485,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 110,
+   "count": 109,
    "last_day": [
     {
      "record": 45264,
@@ -21673,7 +21640,7 @@
   "totals": {
    "agent": 14328,
    "escalation": 133,
-   "substitution": 1892,
+   "substitution": 1895,
    "person": 4178,
    "governance": 102
   },
@@ -21787,7 +21754,7 @@
     "day": "2026-12-26",
     "agent": 568,
     "escalation": 0,
-    "substitution": 220,
+    "substitution": 223,
     "person": 76,
     "governance": 0
    }
@@ -21893,7 +21860,7 @@
     "role": "Project Manager",
     "agent": 9498,
     "escalation": 116,
-    "substitution": 1141,
+    "substitution": 1144,
     "person": 1477,
     "governance": 34
    },
@@ -23206,7 +23173,7 @@
     "role": "Project Manager",
     "agent": 183,
     "escalation": 0,
-    "substitution": 90,
+    "substitution": 93,
     "person": 35,
     "governance": 0
    },
@@ -23248,6 +23215,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T14:53:42Z",
+    "who": "Session (session_01CXLi5m6jvHCnUDmReK3FF3)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T14:53:14Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "move:building",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T14:51:23Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-26T14:29:16Z",
@@ -23401,38 +23389,17 @@
     "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
     "step": "decision",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2539,
-    "at_utc": "2026-12-26T13:27:26Z",
-    "who": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T13:26:47Z",
-    "who": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2587,
-    "at_utc": "2026-12-26T13:26:07Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 385,
+  "planning": 384,
   "briefs_being_completed": 10,
-  "building": 2,
+  "building": 3,
   "implementation": 0,
-  "confirmation": 131,
+  "confirmation": 130,
   "stuck": 49,
-  "done": 47
+  "done": 48
  }
 }
