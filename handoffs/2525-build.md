@@ -50,3 +50,13 @@ Fix 2 (the API's multi-ticket acts), 3 (`toBuildJob`, which is #2523's, so it go
 - **A three-way merge can drop a condition silently.** One `set_field` line merged two rules (tier page-only, visibility by reason) and lost `$source === 'page'`. Write a test for the rule you're not changing whenever you edit its line.
 - **A rule that makes member tickets private also turns off code that sends them out.** Verify by code, the build job, the task job and the packet all needed holds. The privacy guard's list of every outbound path is the checklist; it belongs in Planning (as builder 1 said).
 - **Tools a release needs, outside the site, go by their own PR** (`tools/page-audit/` is refused in a handover). Plan that split at Planning, so the tool's PR is ready when the release is.
+
+## Live (builder 2, 21:35 UTC)
+- **1a is live:** release-send merged PR #2964 at 21:16 UTC (zip r4 8db2100713f9…268a, move 22771); Sync 21:18 UTC (traverse-3way-sync 2f86cb9) carries all 10 files byte for byte. The branch is in main. Claims returned. Builders 2a, 6a, 7 and 5a told. Ticket record: move 22772.
+- **Rounds to live:** r1 build No-go (22686: a lost cite rule, a test fatal, tests' samples); r2 refused by release-send (no integration map; a failure with no ticket); r3 refused as stale-base (#2532 went live); r4 live. Every round re-ran the build gate and the CTO's Tier 4 on the new sha.
+- **Still open:** PR #2963 (support_move.py's refusal) to merge; 1b; 22519 (9) and (10) with 6a.
+
+## What the system learned (builder 2, at live)
+- **A release behind others on shared files is rebuilt every time one goes live.** Three-way merge (`git merge-file`, old live as base) was clean each time and kept 1a's lines exact; the CTO and Release & QA could check it as "r_n against live_n equals r_(n-1) against live_(n-1)". That check belongs in the zip check for a rebuilt zip.
+- **release-send's refusals the old preflight missed** (the map, a log-only failure on a changed line, the ticket's Done-when test name, a named test needing an extra argument) are now in preflight (#2540); run it after every change, not only before the first push.
+- **A changed line is a new line to the failure check**, even when only its words are wrapped: keep the live call byte-identical and change its input on the line before.
