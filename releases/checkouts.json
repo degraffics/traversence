@@ -1,6 +1,31 @@
 {
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
- "claims": [],
+ "claims": [
+  {
+   "path": "app/lib/Dispatcher.php",
+   "functions": [
+    "crashes",
+    "lock",
+    "spawn",
+    "start",
+    "tick",
+    "unlock"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
+   "why": "#2626 \u00b7 #2626: the class lock as a renewed lease, so a killed scheduler call frees Routine in ~90 s, not 15 min",
+   "since": "2026-12-26T17:14:53Z",
+   "expires": "2026-12-26T21:14:53Z",
+   "release": "",
+   "callers": {
+    "tick": [
+     "app/scripts/dispatch_fast.php",
+     "app/scripts/dispatch_heavy.php",
+     "app/scripts/dispatch_routine.php"
+    ]
+   }
+  }
+ ],
  "lapsed": [
   {
    "path": "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md",
