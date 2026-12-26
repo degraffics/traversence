@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "3b built on live 57ecf82: support-ticket-layout-2527.zip sha256 ca61a3573c3b5d3ef58bd3f800459d2411d1b5b8d3c500dd447d27b4a67f1225 (branch claude/2527-r3b-plan, 37d8d24; plan handoffs/2527-plan-3b.md). Title as heading and tab (masked when private, fails closed), Details as drawn (Status/Priority out per C3, Who can see it), Tasks with Done and Withdrawn folds (B9), thread with System steps too and raw folds (B2). Tests: ticket_layout 15/0, ticket 27/0, ticket.mjs 46/0, ticket_true 15/0 and .mjs 14/0, one_line 100/0, founder_wait 157/0. Not handed over: zipcheck refuses while #2527 is at confirmation; asked the PM to move it back to Building. Proposed 3c: the title pencil with reason and Undo (B15), needs a stored title.",
-    "role": "builder"
-   },
-   "n": 22949,
-   "at": "2026-12-26T03:32:04Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "record": {
@@ -4808,7 +4797,25 @@
    },
    "n": 23348,
    "at": "2026-12-26T17:12:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "merge_reviewed.py reads a PR's ticket from its branch's trailing -<id>, a 'Ticket: #<id>' line, or the body's one #<id>. Docs PR #3021 (branch claude/2372-r3a2b-handoff, body naming PR #3020) gave none, so release-send skipped it silently, with no comment or move, although Release & QA's Go was on its head (23339). The PM added 'Ticket: #2372' to the body, and it merged on the next run.",
+    "why": "A silent skip leaves reviewed work outside main with nobody told (R2); every hand-off PR a builder opens can hit it.",
+    "source": "",
+    "goal": "the money it protects",
+    "goal_words": "the money it protects",
+    "level": "urgent",
+    "done_when": "A PR whose branch and body name no ticket either merges on its recorded Go or gets one comment saying what to add, with a test.",
+    "type": "issue",
+    "words": "When a non-draft PR has a Release & QA build Go on its head sha in any ticket's moves but no ticket can be read off it, merge_reviewed uses that ticket; with none, it comments once on the PR saying to add 'Ticket: #<id>'.",
+    "refs": []
+   },
+   "n": 23349,
+   "at": "2026-12-26T17:13:14Z"
   }
  ],
- "last_n": 23348
+ "last_n": 23349
 }
