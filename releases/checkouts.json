@@ -2,28 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "website/api/cart-move.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: the change-of-customer endpoint (accounts, move, undo)",
-   "since": "2026-12-26T17:35:47Z",
-   "expires": "2026-12-26T23:10:27Z",
-   "release": "cart-business-r3c1-2372.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartMove.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: CartMove::move takes an except list (Keep it in my cart)",
-   "since": "2026-12-26T17:35:50Z",
-   "expires": "2026-12-26T23:10:27Z",
-   "release": "cart-business-r3c1-2372.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/legal-seed.php",
    "functions": [],
    "kind": "change",
@@ -54,99 +32,6 @@
    "since": "2026-12-26T17:38:46Z",
    "expires": "2026-12-26T21:38:46Z",
    "release": "cart-terms-r3c2-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: FAQ words for acting-as and Change (R16)",
-   "since": "2026-12-26T17:49:44Z",
-   "expires": "2026-12-26T23:10:27Z",
-   "release": "cart-business-r3c1-2372.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0150-how-does-checkout-work-in-the-new-cart.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: FAQ words for acting-as and Change (R16)",
-   "since": "2026-12-26T17:49:44Z",
-   "expires": "2026-12-26T23:10:27Z",
-   "release": "cart-business-r3c1-2372.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/cart-page.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
-   "why": "#2372 \u00b7 #2372 R3c-1: the business cart on acting-as and the change of customer (patch over R3b-1, live)",
-   "since": "2026-12-26T18:32:06Z",
-   "expires": "2026-12-26T23:10:27Z",
-   "release": "cart-business-r3c1-2372.zip",
-   "callers": {
-    "tv_cart_page": [
-     "website/qr/cart.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/CartHold.php",
-   "functions": [
-    "ensure",
-    "place",
-    "stepLocked",
-    "sweep"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kMsxy9yGLz1jdACqx",
-   "why": "#2372 \u00b7 #2372 R3b-3 (a), taken over from session_01CXLi5gt7HUwboz2hVG8PAF: a tax-only press keeps its invoice; window_max close tells the buyer once (CTO 23419/23420)",
-   "since": "2026-12-26T18:54:06Z",
-   "expires": "2026-12-26T23:17:35Z",
-   "release": "cart-taxreuse-r3b3a-2372.zip",
-   "callers": {
-    "place": [
-     "app/lib/Billing.php",
-     "app/lib/CartCheckout.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/CartCheckout.php",
-   "functions": [
-    "place"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kMsxy9yGLz1jdACqx",
-   "why": "#2372 \u00b7 #2372 R3b-3 (a), taken over from session_01CXLi5gt7HUwboz2hVG8PAF: a tax-only press keeps its invoice; window_max close tells the buyer once (CTO 23419/23420)",
-   "since": "2026-12-26T18:54:06Z",
-   "expires": "2026-12-26T22:54:06Z",
-   "release": "cart-taxreuse-r3b3a-2372",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5kMsxy9yGLz1jdACqx",
-   "why": "#2372 \u00b7 #2372 R3b-3 (a), taken over from session_01CXLi5gt7HUwboz2hVG8PAF: a tax-only press keeps its invoice; window_max close tells the buyer once (CTO 23419/23420)",
-   "since": "2026-12-26T18:54:06Z",
-   "expires": "2026-12-26T23:17:35Z",
-   "release": "cart-taxreuse-r3b3a-2372.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/CartCheckout.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kMsxy9yGLz1jdACqx",
-   "why": "release cart-taxreuse-r3b3a-2372.zip",
-   "since": "2026-12-26T19:17:35Z",
-   "expires": "2026-12-26T23:17:35Z",
-   "release": "cart-taxreuse-r3b3a-2372.zip",
    "callers": {}
   },
   {
