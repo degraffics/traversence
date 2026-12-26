@@ -1,0 +1,43 @@
+# #2537: support queue release 5b, Jason's steps on the ticket page (handed over)
+
+**Release:** `releases/handover/support-founder-steps-2537.zip`, sha256 ce221319822995566d83e361bc772bc2e394a705180fbb63c3658530769a45c0, built on the live mirror
+dc77b80 (Sync 2026-12-26 04:44 UTC). Map `2537-map.json` (map_check Go). Start: move 23021. Zip check clean with `allow_pending` support-visibility-1b-2543
+(#2543 shares the file `app/lib/SupportRun.php`, no function: it changes doneWhenOf/doneWhenLines and the top; this changes mayWithdrawBrief and adds founderActorWhy).
+Gates needed: PM design (the shots below), Planning (ADR manager), Release & QA build, CTO Tier 4 (security: who asks Jason again or withdraws his question).
+
+## What it does
+- `tv_support_founder_steps($f)`: on his own login, while the ticket waits for him, the box at the top is his steps, one block per thing asked: Review (kind, the
+  question in its own words, "Why it's yours" from the question's thread line: who wrote it, when, its number, 22191; "This ticket is N days late. You were asked
+  <when>." once, 22274), Decide (nothing chosen; Approve / Change something; 1,500 characters, `data-spell`; the undo line; Send greyed with its reason), Done (the
+  server's words; Change my answer). Opens at the first step he hasn't marked (`briefMarks`), no fragment (2529 r2 condition 6).
+- `tv_support_founder_steps_js`: Send through `TvAct.send` with `{type:'ruling', mine:1, choice, text, brief}`; Review and Decide marks to `brief_mark` (plain fetch,
+  no result shown: a mark is not an action). `reload:false`, so Done shows his answer's words; the next load has no steps (the wait is over).
+- Ask again / Withdraw: in a fold inside each question ("This question: Ask again or Withdraw it"), with a reason; greyed with the reason for anyone else. Ask again is
+  offered once he has answered (the live `question` action); the Tier V question itself (no task) has neither.
+- `SupportRun::founderActorWhy()`: mayWithdrawBrief's page branch, moved unchanged (role + title, as 5a); api/support.php asks it before a `question` to Jason on a
+  CEO task, as it asks mayWithdrawBrief before a withdrawal.
+- `tv_support_wait_box` returns the steps on his login; the staff box is as live, plus the question's fold. The call site in `tv_support_ticket_page` is unchanged
+  (that function is claimed by #2527), so `tv_support_founder` carries what the steps need (marks, lateness, question lines, the role check).
+- FAQ 0130: the "coming" line replaced by the steps; who asks again or withdraws.
+
+## Tests (tools/support-step5-tests/)
+- `support-founder-page-test.php` (the Done-when) runs `founder_page.php` (33 checks, server and words; America/Phoenix and UTC) then `founder_page.mjs` (56, Chromium
+  at 1280 and 390: no sideways scroll, every send's body, refused / signed out / our fault / not known keep his words). Fails on live (16 of 29). Planted faults
+  (never opening at Decide, founderActorWhy allowing anyone, Send on with nothing chosen) each fail it.
+- `founder_wait.php`: three checks read his old box's words; changed to the steps' words (157/0). Others unchanged against live (see release.json's evidence).
+
+## Design check (PM, at 1280 and 390)
+`handoffs/2537-design/build-<state>-<width>.png`: review, decide, yes, approved, change, changes-sent, fail-signedout, fail-drop, two, staff.
+
+## Not done / open
+- Not drawn as the mockup: the phone's bottom bar still holds the live buttons (B4 wants only the one action that applies now); the Review's rich sections
+  (What changes, What isn't finished, the playbooks fold) aren't data on a brief yet, so Review shows the brief's own words. Both are later releases' (suggest a
+  ticket for structured brief sections).
+- Ask again/Withdraw sit in the steps box, not in the task row's fold: the task rows are in `tv_support_ticket_page`, claimed by #2527.
+- CTO 22786's notes stay open (fail closed on an empty carrier; role-only match): founderActorWhy keeps 5a's reading, so the page's greying and the door agree.
+- Not run: PHP 8.0, MySQL 5.7, the live site.
+
+## What the system learned
+- **A greyed button isn't "enabled" to a browser test.** Playwright waits on `aria-disabled` buttons; a test that presses a greyed button to read its reason needs `force`.
+- **Marks aren't actions.** Sending a mark through the one action helper would put a "Not done" line under a button he didn't press; a mark is a quiet fetch, retried on the next press.
+- **A shared test fixture outlives its sample data.** 5a's `$fresh` drops the support tables but not `support_brief_marks`, so marks from a previous run leak; a new table belongs in the fixture's drop list.
