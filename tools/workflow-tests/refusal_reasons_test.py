@@ -66,7 +66,7 @@ class World:
         for d in ('page-audit', 'pm-task'):
             shutil.copytree(os.path.join(DOCS, 'tools', d), os.path.join(self.docs, 'tools', d), ignore=shutil.ignore_patterns('__pycache__', 'node_modules', 'test_*'))
         put(self.docs, {'tools/test-db.json': open(os.path.join(DOCS, 'tools', 'test-db.json'), encoding='utf-8').read(), 'releases/rules.json': open(os.path.join(DOCS, 'releases', 'rules.json'), encoding='utf-8').read(), 'deliveries/README.md': 'log\n',
-                        'releases/inbox/.gitkeep': '', 'releases/queue-moves.json': {'moves': []}, 'releases/checkouts.json': self.claims_file(claims),
+                        'releases/inbox/.gitkeep': '', 'releases/queue-moves.json': {'moves': []}, 'releases/support-moves.json': {'moves': []}, 'releases/checkouts.json': self.claims_file(claims),
                         'site-audit/results/build-requests.json': {'requests': [{'id': 2393, 'what': 'The Reply step', 'stage': 'building', 'ticket': 'work', 'done_when': ''}]},
                         'site-audit/pages.md': '', 'site-audit/services-ignore.txt': '', 'decisions/0001-x.md': '# 0001. X\n', 'architecture.md': '', 'README.md': '',
                         rr.CHAIN_TEST: "<?php\nt('chain r12', 'the owner\\'s gate opens');\nt('approve', 'the filled gate is approved');\n"})
@@ -136,7 +136,11 @@ class World:
         rc, self.land_log = self.step('land')
         sh('git', 'fetch', '-q', 'origin', '+main:refs/remotes/origin/main', cwd=self.docs)
         self.moves = json.loads(sh('git', 'show', 'origin/main:releases/queue-moves.json', cwd=self.docs))['moves']
-        self.records = [m['record']['body'] for m in self.moves if m.get('record')]
+        try:   # support move 476: release-send's own records land on the release's support ticket
+            sup = json.loads(sh('git', 'show', 'origin/main:releases/support-moves.json', cwd=self.docs))['moves']
+        except Exception:
+            sup = []
+        self.records = [m['record']['body'] for m in self.moves if m.get('record')] + [m['note'] for m in sup if m.get('event') == 'record']
         self.record = self.records[-1] if self.records else ''
         return rc
 

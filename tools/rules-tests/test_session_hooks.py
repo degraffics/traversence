@@ -106,7 +106,7 @@ class Stop(unittest.TestCase):
         code, msg = align.stop({}, CLOUD, c)
         self.assertEqual(code, 2)
         self.assertIn('Refused by the session-alignment hook (#2276 move 20505): this session changed something', msg)
-        self.assertIn('python3 tools/page-audit/queue.py record 2276 result --note', msg)
+        self.assertIn('python3 tools/page-audit/support_move.py record result --ticket 2276', msg)
         self.assertIn('Next: record it on the ticket, then end the turn', msg)
         add_move(o, 'session_01TESTSESSION', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 5)))
         self.assertEqual(align.stop({}, CLOUD, c)[0], 0)
@@ -184,7 +184,7 @@ class RoleParameters(unittest.TestCase):
         self.assertEqual(align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'python3 x.py'}, 'cwd': REPO}, env, root)[0], 0)
         c, o = repo(); open(os.path.join(c, 'a.txt'), 'w').write('x')
         code, msg = align.stop({}, env, c)   # (the roles file is read from the module's own root: Builder is generic there)
-        self.assertEqual(code, 2); self.assertIn('Required before it ends (generic role): a record on the ticket (queue.py record)', msg)
+        self.assertEqual(code, 2); self.assertIn('Required before it ends (generic role): a record on its support ticket (support_move.py record)', msg)
         self.assertIn('Your role: generic', align.start({}, CLOUD, ROOT)[1])
 
 

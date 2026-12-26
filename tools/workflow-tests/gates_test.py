@@ -50,7 +50,7 @@ class Gates(unittest.TestCase):
     def test_a_missing_gate_names_the_command_that_records_it(self):
         moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'planning']
         ok, missing = rs.gates(moves, 2379, B, Z, risky=False)
-        self.assertFalse(ok); self.assertTrue(any(x.startswith('planning: no gate record (queue.py record 2379 decision --gate planning') for x in missing))
+        self.assertFalse(ok); self.assertTrue(any(x.startswith('planning: no gate record (support_move.py record decision --ticket 2379 --gate planning') for x in missing))
 
     def test_adr_is_recorded_but_not_required_on_its_own(self):
         moves = [m for m in r2379() if (m.get('record') or {}).get('gate') != 'adr']
@@ -145,35 +145,26 @@ class NoPerson(unittest.TestCase):
 
 
 class QueueGateFlags(unittest.TestCase):
-    """queue.py record … --gate/--verdict/--sha: refused unless whole (each refusal before anything is written)."""
-    def run_q(self, *a):
+    """Support move 476: queue.py no longer records a gate (from anyone) or a session's record: it refuses with a pointer to
+    support_move.py, where the same form, sha and role checks run (tools/workflow-tests/test_support_only_gates.py)."""
+    def run_q(self, *a, env=None):
         import subprocess
         return subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', *a, '--local'],
-                              capture_output=True, text=True, cwd=DOCS)
+                              capture_output=True, text=True, cwd=DOCS, env=env)
 
-    def test_a_gate_needs_decision_a_known_gate_and_go_or_nogo(self):
-        for args in (('decision', '--gate', 'bogus', '--verdict', 'go', '--note', 'x'), ('decision', '--gate', 'build', '--verdict', 'pass', '--note', 'x'),
-                     ('result', '--gate', 'build', '--verdict', 'go', '--note', 'x'), ('decision', '--verdict', 'go', '--note', 'x')):
-            p = self.run_q(*args)
-            self.assertNotEqual(p.returncode, 0, args); self.assertIn('--gate', p.stderr + p.stdout, args)
+    def test_a_gate_on_the_work_queue_is_refused_with_the_support_form(self):
+        for env in (dict(os.environ, GITHUB_ACTIONS='true'), {k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}):
+            for args in (('decision', '--gate', 'build', '--verdict', 'go', '--sha', 'a' * 64, '--note', 'x'), ('decision', '--gate', 'bogus', '--note', 'x'),
+                         ('decision', '--sha', 'abc', '--note', 'x')):
+                p = self.run_q(*args, env=env)
+                self.assertNotEqual(p.returncode, 0, args); self.assertIn('support_move.py record decision --ticket <support id> --gate', p.stderr + p.stdout, args)
 
-    def test_as_may_change_the_role_never_the_session(self):
-        import subprocess
-        env = dict(os.environ, CLAUDE_CODE_REMOTE_SESSION_ID='cse_01MINEaaaaaaaaaaaa')
-        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
-                            '--verdict', 'go', '--note', 'x', '--local', '--as', 'cto (session_01OTHERbbbbbbbbbbb)'], capture_output=True, text=True, cwd=DOCS, env=env)
-        self.assertNotEqual(p.returncode, 0); self.assertIn('never as another session', open(os.path.join(DOCS, 'tools', 'page-audit', 'queue.py')).read())
-        self.assertIn('names session_01OTHERbbbbbbbbbbb', p.stderr + p.stdout)
-        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
-                            '--verdict', 'go', '--note', 'x', '--local', '--as', 'cto (session_01MINEaaaaaaaaaaaa)'], capture_output=True, text=True, cwd=DOCS, env=env)
-        self.assertNotIn('names session_', p.stderr + p.stdout)   # its own id passes (then the bogus gate is refused)
-        p = subprocess.run([sys.executable, os.path.join(DOCS, 'tools', 'page-audit', 'queue.py'), 'record', '2383', 'decision', '--gate', 'bogus',
-                            '--verdict', 'go', '--note', 'x', '--local', '--as', 'Project Manager (pm-run 49945618118)'], capture_output=True, text=True, cwd=DOCS, env=env)
-        self.assertIn('names a pm-run id', p.stderr + p.stdout)   # a session is never a pm-run
+    def test_a_sessions_record_is_refused_with_a_pointer(self):
+        p = self.run_q('result', '--note', 'x', env={k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'})
+        self.assertNotEqual(p.returncode, 0); self.assertIn('support_move.py record', p.stderr + p.stdout)
 
-    def test_a_sha_is_the_zips_sha256(self):
-        p = self.run_q('decision', '--gate', 'build', '--verdict', 'go', '--sha', 'abc', '--note', 'x')
-        self.assertNotEqual(p.returncode, 0); self.assertIn('sha256', p.stderr + p.stdout)
+    def test_as_may_change_the_role_never_the_session(self):   # who() still guards every queue.py move that remains
+        self.assertIn('never as another session', open(os.path.join(DOCS, 'tools', 'page-audit', 'queue.py')).read())
 
 
 if __name__ == '__main__':

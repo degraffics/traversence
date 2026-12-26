@@ -21,10 +21,13 @@ flagged "needs mapping"), and the session's records land on that ticket's thread
                   --role "<the role it acts as>" --session <session id> [--key <its own key>] [--link <url>]... [--work <Work id>] [--local]
   support_move.py record (--ticket <id> | --key <key>) <start|decision|question|answer|action|files|release|result|end> --note "..."
                   --role "<role>" --session <session id> [--link <PR, commit or queue move>]... [--context <k>] [--cost <usd>] [--local]
+  support_move.py record decision (--ticket <id> | --key <key>) --gate planning|adr|build|tier4|design --verdict go|nogo (design: approve|notpage|
+                  changes|reopen) [--sha <zip sha256 | PR head>] --role "<role>" --note "…"   # support move 476: a release's gates live here
+  support_move.py find (--key <key> | --work <Work id>)   # the support ticket a key or an in-flight Work ticket names
 new's key (default: made from the session and the subject) finds the ticket again, so a record can name it before its number is known.
 --work names the Work-queue ticket it is about: that Work ticket's support ticket is the one (linked, never a second).
 """
-import argparse, json, os, re, sys
+import argparse, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', 'support-moves.json')
@@ -314,7 +317,48 @@ def add_new(d, subject, request, category, area, role, session, tier=None, prior
     return n, m['key']
 
 
-def add_record(d, kind, note, role, session, ticket=0, key='', links=None, context=None, cost=None):
+GATE_WORDS = ('planning', 'adr', 'build', 'tier4', 'design')   # support move 476: a release's gates, on its support ticket's thread
+
+
+def gate_fields(d, kind, note, role, session, ticket, key, gate, verdict, sha):
+    """Support move 476 (sm-support-only-gates): a gate's verdict, structured for release_send.gates() (support_gates.py reads it), refused
+    here at record time as queue.py refused it: the form, the sha, the role the gate takes (gate_roles) and never the builder's own session.
+    -> {} when no gate is given, else {gate, verdict[, sha]}."""
+    gate, verdict, sha = str(gate or '').strip(), str(verdict or '').strip(), str(sha or '').strip()
+    if not (gate or verdict or sha):
+        return {}
+    import gate_roles, support_gates
+    if kind != 'decision' or gate not in GATE_WORDS:
+        raise SystemExit('refused: a gate is recorded as: record decision --ticket <support id> --gate %s --verdict go|nogo --note "…" '
+                         '[--sha <the zip\'s sha256>] (design: --gate design --verdict approve|notpage|changes|reopen)' % '|'.join(GATE_WORDS[:4]))
+    if verdict not in (support_gates.DESIGN if gate == 'design' else ('go', 'nogo')):
+        raise SystemExit('refused: --verdict for the %s gate is %s' % (gate, '|'.join(support_gates.DESIGN if gate == 'design' else ('go', 'nogo'))))
+    if sha and not re.fullmatch(r'[0-9a-f]{64}|[0-9a-f]{40}', sha):
+        raise SystemExit("refused: --sha is the zip's sha256 (64 hex, sha256sum <zip>), or for a non-release PR its head commit (40 hex)")
+    if gate in ('build', 'tier4') and verdict == 'go' and not sha:
+        raise SystemExit('refused: a %s Go cites the zip it approves (--sha <its sha256>, or a non-release PR\'s head): a Go on no sha never counts' % gate)
+    bad = gate_roles.problem(gate, role) or support_gates.builder_problem(gate, session, d.get('moves') or [], ticket, key)
+    if bad:
+        raise SystemExit('refused: ' + bad)
+    out = {'gate': gate, 'verdict': verdict}
+    if sha:
+        out['sha'] = sha
+    return out
+
+
+def find(d, key='', work=0):
+    """Support move 476: the support ticket a key or a Work ticket names: [(ticket number or None, key)]."""
+    import support_gates
+    out = []
+    for m in d.get('moves') or []:
+        if m.get('event') != 'new' or not ((key and m.get('key') == key) or (work and str(m.get('work') or '') == str(work))):
+            continue
+        ids, _ = support_gates.linked(d['moves'], '', m.get('key'))
+        out.append((sorted(ids)[0] if ids else None, m.get('key')))
+    return out
+
+
+def add_record(d, kind, note, role, session, ticket=0, key='', links=None, context=None, cost=None, gate='', verdict='', sha='', now=None):
     """A session's record on its support ticket {n, event: record, ticket|key, kind, note, role, session, links, context_k, cost_usd, evidence}.
     Pure: edits d, returns n."""
     if kind not in RECORD_KINDS:
@@ -327,6 +371,11 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
         raise SystemExit('refused: name the role the session acts as (--role) and the session (--session)')
     if not int(ticket or 0) and not str(key or '').strip():
         raise SystemExit('refused: a record names its ticket (--ticket <id>) or its key (--key)')
+    g = gate_fields(d, kind, note, role, session, ticket, key, gate, verdict, sha)
+    if g.get('gate'):
+        word = 'Go' if g['verdict'] == 'go' else 'No-go' if g['verdict'] == 'nogo' else g['verdict']
+        if not re.match(r'\s*Gate %s: %s\b' % (g['gate'], re.escape(word)), str(note)):
+            note = 'Gate %s: %s. %s' % (g['gate'], word, str(note).strip())
     n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
     m = {'n': n, 'event': 'record', 'kind': kind, 'note': str(note).strip()[:8000], 'role': str(role).strip()[:40], 'session': str(session).strip()[:80],
          'links': [str(x).strip()[:300] for x in (links or []) if str(x).strip()], 'evidence': str(note).strip()[:2000]}
@@ -338,6 +387,8 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
         m['context_k'] = max(0, min(int(context), 100000))
     if cost is not None:
         m['cost_usd'] = round(max(0.0, min(float(cost), 100000.0)), 2)
+    m.update(g)
+    m['at'] = (now or datetime.datetime.now(datetime.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')   # the stop hook and release-send's retry read it
     d['moves'].append(m)
     return n
 
@@ -378,13 +429,26 @@ if __name__ == '__main__':
         a.add_argument('kind', choices=RECORD_KINDS); a.add_argument('--ticket', type=int, default=0); a.add_argument('--key', default='')
         a.add_argument('--note', default=''); a.add_argument('--role', default=''); a.add_argument('--session', default='')
         a.add_argument('--link', action='append', default=[]); a.add_argument('--context', type=int); a.add_argument('--cost', type=float)
+        a.add_argument('--gate', default='', help='support move 476: a release gate (planning|adr|build|tier4|design) on this support ticket')
+        a.add_argument('--verdict', default='', help='go|nogo (design: approve|notpage|changes|reopen)')
+        a.add_argument('--sha', default='', help="the zip's sha256 (build, tier4), or a non-release PR's head commit")
         a.add_argument('--local', action='store_true')
         x = a.parse_args(sys.argv[2:])
         ses = x.session or (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
-        print('move', send(lambda d: add_record(d, x.kind, x.note, x.role, ses, x.ticket, x.key, x.link, x.context, x.cost),
+        print('move', send(lambda d: add_record(d, x.kind, x.note, x.role, ses, x.ticket, x.key, x.link, x.context, x.cost, x.gate, x.verdict, x.sha),
                            'Support move: %s record (%s)' % (x.kind, ses[:40]), x.local))
         sys.exit(0)
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'find':
+        a = argparse.ArgumentParser(prog='support_move.py find')
+        a.add_argument('--key', default=''); a.add_argument('--work', type=int, default=0)
+        x = a.parse_args(sys.argv[2:])
+        import subprocess, support_gates
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=os.path.dirname(os.path.abspath(__file__)), capture_output=True, timeout=60)
+        got = find({'moves': support_gates.read_main(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))}, x.key, x.work)
+        for t, k in got:
+            print('support ticket %s key %s' % ('#%s' % t if t else '(number not yet on main)', k))
+        sys.exit(0 if got else 1)
     if len(sys.argv) > 1 and sys.argv[1] == 'result':
         a = argparse.ArgumentParser(prog='support_move.py result')
         a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--outcome', required=True, choices=OUTCOMES)

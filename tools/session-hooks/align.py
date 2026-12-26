@@ -9,7 +9,7 @@ Run by .claude/settings.json for every cloud session on this repo:
                      (and the other tools/page-audit scripts), and `git push` of a claude/ branch for a PR. Refused: a push to main or any
                      other branch, a write to main through the GitHub API (contents, git refs, merges), a mutating request to the live site.
     align.py stop    Stop: refuses to end a turn that changed something (a dirty tree, or commits not in origin/main) unless this session recorded
-                     on its ticket (releases/queue-moves.json on origin/main, by queue.py record) after the change.
+                     on its ticket (releases/support-moves.json by support_move.py record, or queue-moves.json, on origin/main) after the change.
 
 Only cloud sessions are held to it (CLAUDE_CODE_REMOTE=true, not GitHub Actions: the PM's runs have their own gates). The words and lists are in
 releases/rules.json "session_hooks". A hook that breaks fails open and says so on stderr: it never leaves a session stuck.
@@ -48,7 +48,7 @@ def git(root, *a, timeout=20):
 # source (the playbook roster, TaskCall::RULES, TeamRunner::ruleData and DesignGate::ROLES) at releases/roles.json; nothing else changes.
 ROLES_FILE = os.path.join('releases', 'roles.json')
 GENERIC = {'role': 'generic', 'tier': None, 'tools': None, 'areas': None, 'budget': None,
-           'outputs': ['a record on the ticket (queue.py record)'], 'escalation': 'the Project Manager, on the ticket\'s thread'}
+           'outputs': ['a record on its support ticket (support_move.py record)'], 'escalation': 'the Project Manager, on the ticket\'s thread'}
 
 
 def role_of(env):
@@ -322,7 +322,7 @@ def pre(event, env, root=ROOT):
         if why:
             return 2, ('Refused by the session-alignment hook (#2383): %s, in `%s`. Next: commit releases/handover/<stem>.zip and <stem>.json '
                        '({"ticket", "note": "… built on Sync: <time>", "session"}) on a claude/ branch and open its PR; record each gate with '
-                       'queue.py record <id> decision --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, seg[:120]))
+                       'support_move.py record decision --ticket <support id> --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, seg[:120]))
         if rp['tools'] is not None and cmd not in rp['tools']:
             return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s). Next: do it through the role that owns it, or '
                        'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), rp['escalation']))
@@ -381,11 +381,14 @@ def moves(root, fetch=True):
             git(root, 'fetch', '-q', 'origin', 'main', timeout=20)
         except (OSError, subprocess.SubprocessError):
             pass
-    rc, out = git(root, 'show', 'origin/main:releases/queue-moves.json')
-    try:
-        return json.loads(out if rc == 0 and out else open(os.path.join(root, 'releases', 'queue-moves.json'), encoding='utf-8').read()).get('moves') or []
-    except (OSError, ValueError):
-        return []
+    got = []
+    for name in ('queue-moves.json', 'support-moves.json'):   # support move 476: a session's records land on its support ticket
+        rc, out = git(root, 'show', 'origin/main:releases/' + name)
+        try:
+            got += json.loads(out if rc == 0 and out else open(os.path.join(root, 'releases', name), encoding='utf-8').read()).get('moves') or []
+        except (OSError, ValueError):
+            pass
+    return got
 
 
 def recorded_since(moves_, sid, t):
@@ -412,7 +415,8 @@ def stop(event, env, root=ROOT, fetch=True):
     rp = role_params(role_of(env), root)
     return 2, ('Refused by the session-alignment hook (#2276 move 20505): this session changed something (%s) and has not recorded it on its ticket since. '
                'Required before it ends (%s role): %s. '
-               'Record what changed and where it is: python3 tools/page-audit/queue.py record %s result --note "<what is done, its link, what is needed>"'
+               'Record what changed and where it is, on its support ticket (support move 476): python3 tools/page-audit/support_move.py record result '
+               '--ticket %s (or --key <its key>) --role "<role>" --note "<what is done, its link, what is needed>"'
                ' (a failure: kind incident). Next: record it on the ticket, then end the turn; owner this session, now.' % (
                    time.strftime('%H:%M UTC', time.gmtime(t)), rp['role'], '; '.join(rp['outputs']), tk))
 
