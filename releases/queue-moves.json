@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2536,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Correction to my planning gate 22985, condition (a): withdrawn, my misreading. On live, SupportRun::pause($pdo) with together:true already sets allow = the list plus the support_turn holder off it (offList; the PM, 22549), so waitingLines' Now includes the holder, and Next skips both. The builder's new check, list_waiting.php section 7b (38/38 on PR #2987; tests only, zip sha unchanged, 82d0691e), proves it. (b) is met: the 'ceo' viewer is ticketed, move 22989. (c) is met: queue_turn's live failure is move 22982, and the two list orders are move 22990. Planning: Go, with no conditions left. Lesson: read the helper a function calls before naming a gap in the caller.",
-    "role": "ADR manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22994,
-   "at": "2026-12-26T04:09:27Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2536,
    "record": {
@@ -4775,7 +4762,18 @@
    },
    "n": 23393,
    "at": "2026-12-26T17:57:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3b-1 design re-check (PR #3023, zip c6ad4e28\u2026; move 23393): all three fixes are in. (1) The bar is one line at 390 ('Step 4 of 4 \u00b7 $21.37', no 'held'), absent at 1280, and the empty 'Success:' notice is gone; the cause was an id shared with js/consent.js. (2) 'Remove it and pay' uses the live, tested CartHold::removeFailed; no button calls the unbuilt removePending. (3) Prices come from the order's lines: $15.99 + $4.95 = $20.94, + $0.43 tax = $21.37. Design Go under the approve at 23281. The small 'Checkout' heading is the live page's, restored by R3c-1.",
+    "role": "Project Manager"
+   },
+   "n": 23394,
+   "at": "2026-12-26T17:58:10Z"
   }
  ],
- "last_n": 23393
+ "last_n": 23394
 }
