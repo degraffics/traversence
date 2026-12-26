@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2528,
-   "record": {
-    "kind": "decision",
-    "body": "Release order on support-ticket-console.php: #2530 6a, then #2528 release 4 (ready on 57ecf82, gates due), then #2527 r3b (still building) and #2543 1b. 4 asks for its gates now; if 6a lands first, 4 rebuilds on 6a's Sync and re-gates. r3b doesn't hold tv_support_ticket_page against 4; it re-claims after 4 is live.",
-    "role": "Project Manager"
-   },
-   "n": 22944,
-   "at": "2026-12-26T03:27:30Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "record": {
@@ -4812,7 +4801,21 @@
    },
    "n": 23343,
    "at": "2026-12-26T16:54:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2625,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA independent review of tooling PR #3022, head e8054fc31a9a7e2796c568c036ad4d09a1689fbd (release_send.py +21 -2; test_gate_per_sha.py): Go. on_zip() treats a record as speaking to a zip when it cites the zip's sha, or when it is a No-go citing no sha. In gates(), a build or tier4 record on another sha no longer replaces one on the zip, and tier4_missing() uses latest_on(). Checked with gates() directly (pure): (1) a zip Go followed by a docs PR's Go on its head passes (the #2372 clash); (2) only an old zip's Go is refused ('cites bbbb\u2026, not this zip'); (3) a zip Go then a sha-less No-go blocks; (4) a zip Go, a PR Go, then a sha-less No-go blocks; (5) a zip No-go then a PR Go still blocks; (6) a No-go on a different zip doesn't block this one. Tests on the head, all exit 0: test_gate_per_sha (new), gates_test, release_send_test, test_tier4_roles_required, test_gate_role_accepted, release-send-refusal-test, preflight-parity-test. The session manager merges it under R19.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "e8054fc31a9a7e2796c568c036ad4d09a1689fbd"
+   },
+   "n": 23344,
+   "at": "2026-12-26T16:55:37Z"
   }
  ],
- "last_n": 23343
+ "last_n": 23344
 }
