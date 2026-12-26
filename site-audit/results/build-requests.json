@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T23:48:13.589Z",
+ "at": "2026-12-26T00:03:02.332Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -512,6 +512,14 @@
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-24T23:51:54Z"
+  },
+  {
+   "id": 2549,
+   "what": "In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T00:02:43Z"
   }
  ],
  "requests": [
@@ -18526,6 +18534,111 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2547,
+   "at_utc": "2026-12-25T23:52:35Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role t",
+   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+   "was": "task",
+   "why": "A build gate recorded as release-qa is silently ignored by release-send",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 23:52 UTC · Create new ticket, draft #105",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "gate_role_accepted-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2548,
+   "at_utc": "2026-12-26T00:02:25Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "api.php, a named test of #2525 1a, fails 5 of 50 on live and before 1a",
+   "what": "api.php, a named test of #2525 1a, fails 5 of 50 on live and before 1a",
+   "was": "task",
+   "why": "Found in Release & QA's after-the-fact review of 1a (move 22841): tools/support-step5-tests/api.php exits 1 with the same 5 failures on mirror abbb113 (before 1a), 2f86cb9 and with 1a: its temp copy of the site lacks app/lib/FounderMail.php (task_done: 'Failed opening required …/FounderMail.php'), merge, unmerge and unmerge-with-reason return an empty body, and mark_done then fails on the undone t",
+   "source": "Session (session_01CXLi5m6NqGBnwvLYRogYX1), in Create new ticket, 2026-12-26 00:02 UTC · Create new ticket, draft #106",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "tools/support-step5-tests/api.php exits 0 on a copy of the live mirror with the test database from tools/test-db.json",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2548 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2549,
+   "at_utc": "2026-12-26T00:02:43Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test t",
+   "what": "In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.",
+   "was": "task",
+   "why": "Support API's access check fails open when its method is missing",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 00:02 UTC · Create new ticket, draft #107",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "support_access_fails_closed-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
+   "late": false
   }
  ],
  "corrections": {
@@ -18587,11 +18700,12 @@
     "label": "A session broke a working rule (its rule code on the incident)",
     "step": "session",
     "role": "project-manager",
-    "total": 16,
+    "total": 19,
     "new_since_last_audit": 4,
     "trend": "up",
     "by": {
      "builder (session_01CXLi5kzMCLnwJ34QqnHrwU)": 1,
+     "builder session (build gate)": 3,
      "builder session (release #476, #609)": 1,
      "CEO": 1,
      "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2,
@@ -18911,6 +19025,7 @@
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
    "collect call": 3,
+   "builder session (build gate)": 3,
    "senior CEO": 3,
    "apply call": 2,
    "release check (before and after)": 2,
@@ -18954,8 +19069,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 72,
+   "count": 73,
    "last_day": [
+    {
+     "record": 44179,
+     "ticket": 2407,
+     "kind": "incident",
+     "words": "0182: ticket #2407 · task #2407 · 2026-12-25 23:55 UTC · No activity for 24.1 hours at Building (Priority 4: its stall …"
+    },
     {
      "record": 43967,
      "ticket": 2387,
@@ -19069,19 +19190,13 @@
      "ticket": 2497,
      "kind": "incident",
      "words": "0182: ticket #2497 · task #2497 · 2026-12-25 19:40 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 43771,
-     "ticket": 2494,
-     "kind": "incident",
-     "words": "0182: ticket #2494 · task #2494 · 2026-12-25 19:40 UTC · No activity for 8.1 hours at Planning (Priority 2: its stall t…"
     }
    ]
   },
   "proposals": [
    "call-lost (108): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 confirmation",
    "verify-unread (54): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
-   "session-rule (16): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
+   "session-rule (19): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "apply-send-blocked (12): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
    "review-unverified-cause (9): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 planning",
@@ -19097,7 +19212,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-12-12T00:00:00Z",
+   "from_utc": "2026-12-13T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -19107,22 +19222,14 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 15274,
-   "escalation": 144,
-   "substitution": 1760,
-   "person": 4151,
-   "governance": 125
+   "agent": 13777,
+   "escalation": 133,
+   "substitution": 1674,
+   "person": 4103,
+   "governance": 102
   },
-  "agent_share": 0.889,
+  "agent_share": 0.884,
   "days": [
-   {
-    "day": "2026-12-12",
-    "agent": 1519,
-    "escalation": 11,
-    "substitution": 91,
-    "person": 49,
-    "governance": 23
-   },
    {
     "day": "2026-12-13",
     "agent": 2655,
@@ -19221,17 +19328,25 @@
    },
    {
     "day": "2026-12-25",
-    "agent": 596,
+    "agent": 601,
     "escalation": 0,
-    "substitution": 716,
+    "substitution": 719,
     "person": 240,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "agent": 17,
+    "escalation": 0,
+    "substitution": 2,
+    "person": 1,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 253,
+    "agent": 257,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19255,7 +19370,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 37,
+    "agent": 36,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19288,7 +19403,7 @@
    {
     "role": "Customer Service Manager",
     "agent": 0,
-    "escalation": 1,
+    "escalation": 0,
     "substitution": 2,
     "person": 65,
     "governance": 0
@@ -19297,13 +19412,13 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 351,
-    "person": 1485,
+    "substitution": 355,
+    "person": 1486,
     "governance": 22
    },
    {
     "role": "Guard rails",
-    "agent": 1403,
+    "agent": 1326,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19327,18 +19442,18 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10585,
-    "escalation": 121,
-    "substitution": 1122,
-    "person": 1486,
-    "governance": 57
+    "agent": 9329,
+    "escalation": 116,
+    "substitution": 1051,
+    "person": 1442,
+    "governance": 34
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 8,
-    "substitution": 233,
-    "person": 586,
+    "escalation": 6,
+    "substitution": 222,
+    "person": 582,
     "governance": 33
    },
    {
@@ -19352,9 +19467,9 @@
    {
     "role": "System Architect",
     "agent": 0,
-    "escalation": 3,
-    "substitution": 9,
-    "person": 58,
+    "escalation": 0,
+    "substitution": 1,
+    "person": 57,
     "governance": 0
    },
    {
@@ -19415,7 +19530,7 @@
    },
    {
     "role": "the queue review (#618)",
-    "agent": 236,
+    "agent": 69,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19431,69 +19546,6 @@
    }
   ],
   "day_role": [
-   {
-    "day": "2026-12-12",
-    "role": "Chief Information Officer",
-    "agent": 1,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-12",
-    "role": "Customer Service Manager",
-    "agent": 0,
-    "escalation": 1,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-12",
-    "role": "Guard rails",
-    "agent": 77,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-12",
-    "role": "Project Manager",
-    "agent": 1274,
-    "escalation": 5,
-    "substitution": 72,
-    "person": 44,
-    "governance": 23
-   },
-   {
-    "day": "2026-12-12",
-    "role": "Release & QA Engineering Lead",
-    "agent": 0,
-    "escalation": 2,
-    "substitution": 11,
-    "person": 4,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-12",
-    "role": "System Architect",
-    "agent": 0,
-    "escalation": 3,
-    "substitution": 8,
-    "person": 1,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-12",
-    "role": "the queue review (#618)",
-    "agent": 167,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-13",
     "role": "ADR check",
@@ -20514,7 +20566,7 @@
    {
     "day": "2026-12-25",
     "role": "ADR check",
-    "agent": 125,
+    "agent": 126,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20552,7 +20604,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 298,
+    "substitution": 300,
     "person": 68,
     "governance": 0
    },
@@ -20577,9 +20629,9 @@
    {
     "day": "2026-12-25",
     "role": "Project Manager",
-    "agent": 128,
+    "agent": 132,
     "escalation": 0,
-    "substitution": 383,
+    "substitution": 384,
     "person": 140,
     "governance": 0
    },
@@ -20627,9 +20679,71 @@
     "substitution": 0,
     "person": 0,
     "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "role": "ADR check",
+    "agent": 3,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "role": "Editorial Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 2,
+    "person": 1,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "role": "Project Manager",
+    "agent": 14,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2529,
+    "at_utc": "2026-12-26T00:01:44Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2525,
+    "at_utc": "2026-12-26T00:01:42Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2526,
+    "at_utc": "2026-12-25T23:57:48Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2526,
+    "at_utc": "2026-12-25T23:53:28Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-25T23:51:45Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2543,
     "at_utc": "2026-12-25T23:15:15Z",
@@ -20769,52 +20883,17 @@
     "who": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2529,
-    "at_utc": "2026-12-25T22:37:14Z",
-    "who": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2529,
-    "at_utc": "2026-12-25T22:36:22Z",
-    "who": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
-    "step": "release",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-25T22:01:35Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-25T22:00:47Z",
-    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-25T21:57:16Z",
-    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 334,
+  "planning": 337,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 115,
   "stuck": 47,
-  "done": 63
+  "done": 61
  }
 }
