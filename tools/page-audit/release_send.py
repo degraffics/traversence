@@ -42,6 +42,8 @@ test_refusal_reaches_builder.py, tools/workflow-tests/test_live_wakes_next.py.
 #2542: on Live, `wake` also gives the release's file claims back on main (return_claims; claims-return-on-live-test.py). #2564: the Project
 Manager's latest recorded release order ("#X goes first, then #Y") lets X send over Y's claims, as allow_pending does (order_over, send.py
 --ahead-of); Y's claims stay for Y's own zip check (test_order_over_claims.py).
+Move 23212: `release_send.py reviewed` merges a non-release PR (docs, handoffs, tools, tests) once Release & QA, from a session that did not
+write it, recorded a Go on its head sha and its checks are green (merge_reviewed.py; tools/workflow-tests/test_merge_reviewed_pr.py).
 Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
 import argparse, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -1452,6 +1454,16 @@ def cmd_wake(a, gh=None, cwd=DOCS):
     return 0
 
 
+def cmd_reviewed(a, gh=None, cwd=DOCS):
+    """Move 23212: a reviewed non-release PR is merged by code (merge_reviewed.py). Never fails the run."""
+    import merge_reviewed
+    try:
+        merge_reviewed.run(gh or GH(), cwd)
+    except Exception as e:   # noqa: B902: the next run tries again
+        print('reviewed: stopped (%s).' % (str(e)[:200] or type(e).__name__))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest='cmd', required=True)
@@ -1464,8 +1476,9 @@ def main(argv=None):
     f.add_argument('--no-door', action='store_true', help='only the checks before send.py (the push hook\'s): never a pass')
     w = sp.add_parser('wake', help='move 23040: a merged release now live on the mirror tells its builder and the next in line')
     w.add_argument('--mirror', default='')
+    sp.add_parser('reviewed', help='move 23212: merge a non-release PR once Release & QA, another session, recorded a Go on its head and its checks are green')
     a = ap.parse_args(argv)
-    return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land, 'preflight': cmd_preflight, 'wake': cmd_wake}[a.cmd](a)
+    return {'next': cmd_next, 'send': cmd_send, 'land': cmd_land, 'preflight': cmd_preflight, 'wake': cmd_wake, 'reviewed': cmd_reviewed}[a.cmd](a)
 
 
 if __name__ == '__main__':

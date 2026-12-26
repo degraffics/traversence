@@ -288,8 +288,8 @@ def move_of(a):
         if a.gate or a.sha:   # #2383: a stage gate's verdict, structured, for release-send.yml's gates.py (the words stay in the body too)
             if a.arg != 'decision' or a.gate not in GATES or a.verdict not in ('go', 'nogo'):
                 raise SystemExit('A gate is recorded as: record <id> decision --gate %s --verdict go|nogo --note "…" [--sha <the zip\'s sha256>].' % '|'.join(GATES))
-            if a.sha and not re.fullmatch(r'[0-9a-f]{64}', a.sha):
-                raise SystemExit('--sha is the zip\'s sha256: 64 hex characters (sha256sum <zip>).')
+            if a.sha and not re.fullmatch(r'[0-9a-f]{64}|[0-9a-f]{40}', a.sha):   # move 23212: a non-release PR's review cites its head commit
+                raise SystemExit('--sha is the zip\'s sha256 (64 hex, sha256sum <zip>), or for a non-release PR its head commit (40 hex).')
             bad = gate_roles.problem(a.gate, m['record']['role'])   # move 22833: refused now, not ignored later by release_send
             if not bad and m.get('id'):   # the PM's addition (R3a): a gate from the ticket's own builder is refused now, not ignored later
                 bad = gate_roles.builder_problem(a.gate, m['session'], ticket_moves(m['id']), m['id'])
