@@ -12,7 +12,7 @@ and opens a ticket for the tool.
     releases/handover/<stem>.zip    the release zip, exactly as send.py would take it
     releases/handover/<stem>.json   {"ticket": 2383, "note": "… built on Sync: YYYY-MM-DD HH:MM UTC", "session": "session_…",
                                      "drops": "", "callers_checked": "", "allow_pending": "", "team_ticket": 0,
-                                     "records": ["releases/<name>-map.json"]}   # move 22886: each byte-equal to the zip's app/data/<name>-map.json,
+                                     "tier4_roles": ["cfo"], "records": ["releases/<name>-map.json"]}   # move 22886: each byte-equal to the zip's app/data/<name>-map.json,
                                                                                 # carried on the same PR and merged with the release
 
     python3 tools/page-audit/release_send.py next --out <dir>       # pick the first open handover PR that is ready; write <dir>/handover.env
@@ -31,6 +31,9 @@ gate wins (a later No-go undoes a Go):
 - design: the ticket's latest DesignGate record is approve or notpage;
 - tier4 is required when the release is high-risk: a data_reason, drops, a migration, a pipeline file (send.py PIPELINE), or release.json's
   "high_risk": true for one of 0180's seven territories; drops also need a Prior Ruling Check record.
+- tier4, #2578: every executive tier4_roles() derives waits for its own Go on this zip's sha (exec_role of the record's --role), each from
+  its own session: a territory's owner (TIER4_OWNER: money the CFO; data, address, privacy the CTO), the CTO for any other high-risk
+  reason, and any the handover json, release.json or the ticket's moves name in "tier4_roles". One executive's Go never stands for another's.
 #2522: a refusal is also told on the PR (tell_pr, once per head and reason), and a builder's `release_send.py preflight` (and the git-push hook)
 runs the same pre-door refusals (handover_refusals) before the push. Its test: tools/release-tests/release-send-refusal-test.py.
 #2558, move 23040 (session_tell.py): the handover's session is told on its PR at each refusal, wait, merge and Live, and on Live the releases
@@ -60,7 +63,8 @@ EXTRA_OK = re.compile(r'^(handoffs/[^/]+(/[^/]+)*|tools/[\w-]+-tests/.+)$')
 PIPELINE = ('app/lib/TaskCall.php', 'app/lib/QueueReview.php', 'app/lib/QueueDispatch.php', 'app/lib/GaugeTasks.php', 'app/lib/DraftCheck.php',
             'app/lib/TeamRunner.php', 'app/lib/ReleaseWatch.php', 'app/lib/PmCommand.php', 'app/lib/QueueTruth.php', 'app/lib/BatchRun.php',
             'app/lib/Releases.php', 'app/lib/StagingSync.php', 'app/lib/UsageMeter.php')   # send.py PIPELINE (test_release_send keeps them equal)
-OPTIONAL = {'drops': str, 'callers_checked': str, 'allow_pending': str, 'team_ticket': int, 'records': list}
+OPTIONAL = {'drops': str, 'callers_checked': str, 'allow_pending': str, 'team_ticket': int, 'records': list,
+            'tier4_roles': (str, list)}   # #2578: executives whose Tier 4 Go this release needs, besides its territories'
 # move 22886: a records file the release's own zip ships (releases/<name>-map.json, byte-equal to the zip's app/data/<name>-map.json),
 # declared in the handover json's "records", rides on the handover PR and merges with the release; nothing else under releases/ does
 RECORD = re.compile(r'releases/([a-z0-9][a-z0-9-]*-map\.json)')
@@ -139,7 +143,7 @@ def handover_problems(pr, ho, plan):
         out.append('the handover names the builder\'s session ("session": "session_…"): its files are claimed for it (R10)')
     for k, typ in OPTIONAL.items():
         if k in ho and not isinstance(ho[k], typ):
-            out.append('the handover\'s %s is a %s' % (k, typ.__name__))
+            out.append('the handover\'s %s is a %s' % (k, ' or '.join(t.__name__ for t in (typ if isinstance(typ, tuple) else (typ,)))))
     extra = sorted(set(ho) - set(OPTIONAL) - {'ticket', 'note', 'session'})
     if extra:
         out.append('the handover json has keys send.py has no flag for: %s' % ', '.join(extra))
@@ -239,6 +243,59 @@ def high_risk(names, plan, ho, terr=()):
     return ''
 
 
+# Whose Tier 4 each territory needs (#2578; 0179's note of 2026-12-02 item 2: money to the CFO; TeamRunner::tier4EngFrom: data,
+# address and privacy are the CTO's). A territory not named here, and every other high-risk reason (a migration, the pipeline, the
+# services' lists, data_reason, drops, release.json's high_risk, unreadable territories), is the platform's: the CTO.
+TIER4_OWNER = {'money': 'cfo', 'data': 'cto', 'address': 'cto', 'privacy': 'cto'}
+EXECS = {'ceo': 'executive officer', 'coo': 'operating officer', 'cfo': 'financial officer', 'cto': 'technology officer',
+         'cio': 'information officer', 'cmo': 'marketing officer'}
+
+
+def exec_role(role):
+    """Pure: 'cfo', 'cto', … from a recorded role ('CFO', 'Chief Financial Officer (4)'); '' when it names no executive."""
+    r = str(role or '').strip().lower()
+    for k, words in EXECS.items():
+        if re.search(r'\b%s\b' % k, r) or words in r:
+            return k
+    return ''
+
+
+def named_roles(v):
+    """Pure: the executives a 'tier4_roles' value names ('cfo, cto' or ['CFO', 'cto'])."""
+    items = v if isinstance(v, (list, tuple)) else re.split(r'[,;\s]+', str(v or ''))
+    return {exec_role(x) for x in items if exec_role(x)}
+
+
+def ticket_roles(moves, ticket):
+    """Pure: the Tier 4 roles a ticket's moves name ('tier4_roles' on the move, its new, record or brief)."""
+    out = set()
+    for m in moves or ():
+        if str(m.get('id')) != str(ticket):
+            continue
+        for d in (m, m.get('new'), m.get('record'), m.get('brief')):
+            if isinstance(d, dict) and d.get('tier4_roles'):
+                out |= named_roles(d['tier4_roles'])
+    return out
+
+
+def tier4_roles(names, plan, ho, terr=(), moves=(), ticket=None):
+    """Pure (#2578): every executive whose Tier 4 Go this release needs, sorted; () when it is not high-risk. Each territory the
+    zip touches brings its owner; any other high-risk reason brings the CTO; the handover's and the ticket's tier4_roles add theirs."""
+    if not high_risk(names, plan, ho, terr):
+        return ()
+    roles = named_roles(ho.get('tier4_roles')) | named_roles(plan.get('tier4_roles')) | ticket_roles(moves, ticket)
+    platform = bool(plan.get('data_reason') or (ho.get('drops') or '').strip() or plan.get('high_risk') or terr is None)
+    for n in names:
+        t = in_territory(n, terr) if terr else ''
+        if t:
+            roles.add(TIER4_OWNER.get(t.split(':')[0], 'cto'))
+        elif high_risk([n], {}, {}, ()):
+            platform = True
+    if platform or not roles:
+        roles.add('cto')
+    return tuple(sorted(roles))
+
+
 # ------------------------------------------------------------------ pure: the gates
 
 PMRUN = re.compile(r'\bpm-run \d{6,}\b|\bpm-\d{6,}(?:-\d{3})?\b')   # pm-run.yml's QUEUE_AS: "Project Manager (pm-run <run id>)"
@@ -255,8 +312,38 @@ def ident(move):
     return m.group(0) if m else ''
 
 
-def gates(moves, ticket, builder, zsha, risky, drops=False):
-    """Pure: (ok, missing) for a ticket's gate moves [{n, session, id, record|design…}]. missing names each gate still not Go."""
+def tier4_missing(mine, builder, zsha, roles):
+    """Pure (#2578): what is missing for each required executive: its own latest tier4 record, Go, on this zip's sha, from an
+    identified session that is not the builder's and that no other required executive's Go came from (one session, one role)."""
+    missing, by = [], {}
+    for role in roles:
+        ms = [m for m in mine if (m.get('record') or {}).get('gate') == 'tier4' and (m['record'].get('verdict') in ('go', 'nogo'))
+              and exec_role(m['record'].get('role')) == role]
+        if not ms:
+            missing.append('tier4 (%s): no Tier 4 record from the %s (queue.py record <id> decision --gate tier4 --role %s --verdict go --sha <zip sha256>)'
+                           % (role, role.upper(), role))
+            continue
+        m = ms[-1]
+        r, who = m['record'], ident(m)
+        if r['verdict'] != 'go':
+            missing.append('tier4 (%s): its latest record is No-go (move %s)' % (role, m.get('n')))
+        elif not who:
+            missing.append('tier4 (%s): its Go (move %s) names no session_ or pm-run id' % (role, m.get('n')))
+        elif builder and who == builder:
+            missing.append('tier4 (%s): recorded by the builder\'s own session (move %s); it comes from another session' % (role, m.get('n')))
+        elif r.get('sha') != zsha:
+            missing.append('tier4 (%s): its Go (move %s) cites %s, not this zip (%s)' % (role, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
+        elif who in by:
+            missing.append('tier4 (%s): its Go (move %s) comes from the session that gave the %s\'s (%s); each executive\'s from its own session'
+                           % (role, m.get('n'), by[who].upper(), who))
+        else:
+            by[who] = role
+    return missing
+
+
+def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
+    """Pure: (ok, missing) for a ticket's gate moves [{n, session, id, record|design…}]. missing names each gate still not Go.
+    roles: tier4_roles()'s executives; when risky and given, each needs its own Go (#2578), otherwise any one executive's Go."""
     mine = sorted([m for m in moves if str(m.get('id')) == str(ticket)], key=lambda m: int(m.get('n') or 0))
     latest, design = {}, None
     for m in mine:
@@ -269,6 +356,9 @@ def gates(moves, ticket, builder, zsha, risky, drops=False):
     need = ['planning', 'design', 'build'] + (['tier4'] if risky else [])   # plan r3 (7): planning, build, tier4; design from DesignGate.
     # 'adr' is recorded (the ADR manager's Planning check) but not required on its own: the PM's Planning Go comes after it.
     missing = []
+    if risky and roles:
+        need.remove('tier4')
+        missing.extend(tier4_missing(mine, builder, zsha, roles))
     for g in need:
         if g == 'design':
             if not design or (design.get('design') or {}).get('kind') not in ('approve', 'notpage'):
@@ -571,9 +661,11 @@ def candidate(pr, gh, cwd=DOCS, mirror=''):
         return 'refused', dict(info, why=why, session=str(((facts or {}).get('ho') or {}).get('session') or ''),
                                **({'ticket': t} if t is not None else {}))
     ho, zsha = facts['ho'], facts['zsha']
-    risky = high_risk(facts['names'], facts['plan'], ho, territories(mirror) if mirror else ())   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
-    ok, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()))
-    info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky, session=str(ho.get('session') or ''))
+    terr = territories(mirror) if mirror else ()
+    risky = high_risk(facts['names'], facts['plan'], ho, terr)   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
+    roles = tier4_roles(facts['names'], facts['plan'], ho, terr, moves[ho['ticket']], ho['ticket'])   # #2578: each executive's own Go
+    ok, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()), roles)
+    info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky, roles=list(roles), session=str(ho.get('session') or ''))
     if not ok:
         return 'wait', dict(info, why=missing, gates=True)
     c = checks_green(gh.check_runs(head))
@@ -972,9 +1064,11 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     with zipfile.ZipFile(zp) as z:
         plan = json.loads(z.read('release.json'))
         names = [x for x in z.namelist() if not x.endswith('/')]
-    risky = high_risk(names, plan, h['ho'], territories(a.mirror))   # Tier 4 (2): recomputed here, with the mirror's territories
+    terr = territories(a.mirror)
+    risky = high_risk(names, plan, h['ho'], terr)   # Tier 4 (2): recomputed here, with the mirror's territories
     moves = moves_history(h['ticket'], cwd)   # CTO r2 S2: a No-go recorded while send.py ran stops it here
-    ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(risky), bool((h['ho'].get('drops') or '').strip()))
+    roles = tier4_roles(names, plan, h['ho'], terr, moves, h['ticket'])   # #2578: each executive's own Go on this zip
+    ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(risky), bool((h['ho'].get('drops') or '').strip()), roles)
     if not ok:
         why = '%s%s' % (('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600])
         key = refusal_key(h['head'], why)   # keyed on the head (CTO r9 M3): skipped until a new push, never re-sent every run
@@ -1143,8 +1237,10 @@ def preflight(cwd=DOCS, ref='HEAD', fetch=True, mirror='', door=True):
         why = send_check(stem, zb, ho, m, cwd) if m else [NO_MIRROR]
         if why:
             return why, []
-    risky = high_risk(facts['names'], facts['plan'], ho, territories(m) if door and m else ())
-    _, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], facts['zsha'], bool(risky), bool((ho.get('drops') or '').strip()))
+    terr = territories(m) if door and m else ()
+    risky = high_risk(facts['names'], facts['plan'], ho, terr)
+    roles = tier4_roles(facts['names'], facts['plan'], ho, terr, moves[ho['ticket']], ho['ticket'])
+    _, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], facts['zsha'], bool(risky), bool((ho.get('drops') or '').strip()), roles)
     return [], missing
 
 
