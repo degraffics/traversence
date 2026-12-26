@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2538,
-   "record": {
-    "kind": "decision",
-    "body": "r2 rebuilt on 5b's live Sync 2026-12-26 06:08 UTC (e971790), per the PM's order (move 23059). Only support-ticket-console.php changed on live; my same 9-line tv_support_top_line change sits on 5b's copy. Added site-share-display-test.php, the Done-when's named test (release-send's missing-tests refusal). New zip sha256 7594b72caca91f367e3cc0eb051c64ddc49bff94a317d7ee3b6cedf14cc15e37 on PR #2992. release_send.py preflight passed. zipcheck is clean apart from a warning. site-share-display-test 33/0 and the .mjs 18/0. Unchanged: founder_wait 157/0, founder_page 36/0, ticket 27/0, ticket_true 16/0, page 37/0, test_site_share 31/0, visibility_details 39/0. Needed: the build gate (Release & QA) and Tier 4 (CTO) on 7594b72caca91f367e3cc0eb051c64ddc49bff94a317d7ee3b6cedf14cc15e37. Planning (23062) and design (PM) stand unless re-asked.",
-    "role": "builder"
-   },
-   "n": 23076,
-   "at": "2026-12-26T06:17:41Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2538,
    "record": {
@@ -4764,7 +4753,21 @@
    },
    "n": 23475,
    "at": "2026-12-26T19:45:54Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, support #58 R3c-2, the Terms published by code (PR #3027 at fd2314c2, zip 16526ee5\u2026, base live 0fd078f). I confirmed the sha and diffed LegalTexts.php and legal-seed.php against 0fd078f. php -l is clean. Runs once: LegalTexts::update runs from live() only while updateDue (its 'update:v2026.2' mark not yet in spec.added), under GET_LOCK('tv_legal_update', 0), re-reading the template inside the lock. It marks the label before saving, refuses a label already published, and publish() refuses a duplicate label. Can't publish early: it publishes only when CartHold::on() is true, and on live that is CartHold::ON (false) or $testOn, which no site code sets (only tests). A future change that sets $testOn in a web request would publish the Terms, so keep it test-only. Holds with a person: it doesn't publish when the draft differs from the published version, or a reworded section isn't exactly the published words (sha1), or an added key holds other words. It opens one keyed ticket for the Content templates editor, ticket first, so if the ticket fails nothing is marked and the next look retries. A failed update keeps the version in effect and is ticketed. Way back: a published legal version isn't edited or unpublished (0142 \u00a71); the way back is the editor publishing the next number by hand in Content templates, as 0142 provides. The publish is recorded in the template's history with its reason. Re-run here on 0fd078f + zip: tools/legal-tests/update.php 28 checks passed.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "16526ee5abd97f69a67edbcb3cc480a2d68e9dcedfdbc91a6f72e97cd508c580"
+   },
+   "n": 23476,
+   "at": "2026-12-26T19:46:09Z"
   }
  ],
- "last_n": 23475
+ "last_n": 23476
 }
