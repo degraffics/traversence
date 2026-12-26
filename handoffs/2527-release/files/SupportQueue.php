@@ -1923,8 +1923,9 @@ SQL;
      */
     public static function standing(PDO $pdo, array $t, string $viewer = ''): array
     {
-        if (method_exists(self::class, 'access')) {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5)
-            try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; }
+        {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5). Fails closed (the CTO, 22847/22848): no access(), or one that throws, reads as 'outside'
+            $a = 'outside';
+            if (method_exists(self::class, 'access')) { try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; } }
             if ($a !== 'full') return ['kind' => 'private', 'line' => (string) ($t['status'] ?? '') . ' · ' . ((string) ($t['assigned'] ?? '') !== '' ? (string) $t['assigned'] : 'Unassigned'),
                 'who' => '', 'since' => '', 'over' => '', 'late' => '', 'next' => '', 'tasks' => null, 'running' => self::liveCall($pdo, (int) ($t['id'] ?? 0))];   // the wheel stays: it carries no words (#2525); no count, never "No tasks yet" (Release & QA 1)
         }

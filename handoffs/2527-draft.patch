@@ -147,10 +147,10 @@ index 1bb3633..cdf38b9 100644
      // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
      // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
 diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
-index 735cd03..8c80345 100644
+index 735cd03..775ed88 100644
 --- a/sync-app/lib/SupportQueue.php
 +++ b/sync-app/lib/SupportQueue.php
-@@ -1874,6 +1874,153 @@ SQL;
+@@ -1874,6 +1874,154 @@ SQL;
          return 'Waiting on: ' . $role . ($b !== '' ? ', ' . mb_strimwidth(self::one($b), 0, 200, '…') : '');
      }
  
@@ -203,8 +203,9 @@ index 735cd03..8c80345 100644
 +     */
 +    public static function standing(PDO $pdo, array $t, string $viewer = ''): array
 +    {
-+        if (method_exists(self::class, 'access')) {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5)
-+            try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; }
++        {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5). Fails closed (the CTO, 22847/22848): no access(), or one that throws, reads as 'outside'
++            $a = 'outside';
++            if (method_exists(self::class, 'access')) { try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; } }
 +            if ($a !== 'full') return ['kind' => 'private', 'line' => (string) ($t['status'] ?? '') . ' · ' . ((string) ($t['assigned'] ?? '') !== '' ? (string) $t['assigned'] : 'Unassigned'),
 +                'who' => '', 'since' => '', 'over' => '', 'late' => '', 'next' => '', 'tasks' => null, 'running' => self::liveCall($pdo, (int) ($t['id'] ?? 0))];   // the wheel stays: it carries no words (#2525); no count, never "No tasks yet" (Release & QA 1)
 +        }

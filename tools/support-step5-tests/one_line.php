@@ -128,7 +128,17 @@ $ok('a failed read says so, never a wrong line, and never throws', $s['kind'] ==
 $ok('Jason on his own login reads "Waiting for you" where it waits for Jason; others read his name', (function () use ($S, $pdo, $mk, $set, $T) { $i = $mk('For Jason', 3, 5); $set($i, ['status' => 'Pending', 'pending_kind' => 'founder', 'pending_detail' => 'approve the playbooks draft']); $a = $S::standing($pdo, $T($i), 'founder')['line']; $b = $S::standing($pdo, $T($i))['line']; return strpos($a, 'Waiting for you') === 0 && strpos($b, 'Waiting for Jason') === 0; })());
 
 // (7) release 1's guard: the mask against the real access() is one_line_mask.php's (Release & QA's re-review, finding 2). Here: while access() is missing, nothing is masked.
-if (!method_exists($S, 'access')) $ok('release 1 guard: while access() is missing, nothing is masked', $S::standing($pdo, $T($cases['Pending'][0]))['kind'] === 'waiting');
+// Fails closed (the CTO, 22847/22848): a copy of SupportQueue with access() taken out masks every line.
+$gone = sys_get_temp_dir() . '/ol-gone-' . bin2hex(random_bytes(3)); @mkdir($gone . '/lib', 0777, true);
+foreach (glob($app . '/lib/*.php') as $f) if (basename($f) !== 'SupportQueue.php') @symlink($f, $gone . '/lib/' . basename($f));
+@symlink($app . '/data', $gone . '/data'); @symlink($app . '/admin', $gone . '/admin');
+$src = (string) file_get_contents($app . '/lib/SupportQueue.php'); $cut = (string) preg_replace('/public static function access\(/', 'public static function accessTakenOut(', $src, 1, $hits);
+file_put_contents($gone . '/lib/SupportQueue.php', $cut);
+file_put_contents($gone . '/child.php', '<?php require ' . var_export(__DIR__ . '/../test-db.php', true) . '; require ' . var_export($gone . '/lib/SupportQueue.php', true) . '; $pdo = new PDO(getenv("MYSQL_TEST_DSN"), getenv("MYSQL_TEST_USER") ?: "root", getenv("MYSQL_TEST_PASS") ?: "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); echo json_encode([method_exists("SupportQueue", "access"), SupportQueue::standing($pdo, SupportQueue::ticket($pdo, (int) $argv[1]))]);');
+$pp = proc_open([PHP_BINARY, $gone . '/child.php', (string) $cases['Diagnosing'][0]], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, getenv()); $o = stream_get_contents($pipes[1]); $er = stream_get_contents($pipes[2]); proc_close($pp);
+[$has, $m] = json_decode($o, true) ?: [true, []]; $t0 = $T($cases['Diagnosing'][0]);
+$ok('release 1 guard fails closed: with access() taken out, the line is masked to "<status> · <owner>" (the CTO, 22847/22848)', ($hits ?? 0) === 1 && $has === false && ($m['kind'] ?? '') === 'private' && ($m['line'] ?? '') === $t0['status'] . ' · ' . ($t0['assigned'] !== '' ? $t0['assigned'] : 'Unassigned') && array_key_exists('tasks', $m) && $m['tasks'] === null && ($m['late'] ?? 'x') === '', [$hits ?? 0, $o . $er]);
+exec('rm -rf ' . escapeshellarg($gone));
 
 // (7b) the edges Release & QA found: a zero or unreadable due date; "you" only for the one it waits for; a late step's time never in the future; a stale Running task (the CEO's reminder words are not tested yet)
 $ok('lateness: a zero or unreadable due date says nothing (MySQL 5.7 imports)', $S::lateness(['status' => 'Resolving', 'due_at' => '0000-00-00 00:00:00']) === '' && $S::lateness(['status' => 'Resolving', 'due_at' => 'soon']) === '');
