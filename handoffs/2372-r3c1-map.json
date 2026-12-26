@@ -1,0 +1,177 @@
+{
+ "ticket": 2372,
+ "release": "cart-business-r3c1-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 03e8bdb, with R3b-1's cart-page.php (PR #3023, handoffs/2372-r3b1/wip) under it",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/qr/cart.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/cart-page.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/cart-move.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/user/api/context.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartMove.php:accounts"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartMove.php:fit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartMove.php:move"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartMove.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Roles.php:setCurrent"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Roles.php:current"
+  },
+  {
+   "kind": "table",
+   "name": "cart_moves",
+   "migration": "app/lib/CartMove.php:ensure"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_plans",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-01_video_cart_trial.sql"
+  },
+  {
+   "kind": "table",
+   "name": "domain_cart",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-11_domain_cart_years.sql"
+  },
+  {
+   "kind": "table",
+   "name": "qr_issued",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cart_moves",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartMove.php:accounts",
+  "app/lib/CartMove.php:plan",
+  "app/lib/CartMove.php:move",
+  "app/lib/CartMove.php:undo",
+  "app/lib/CartHold.php:on",
+  "app/lib/CartHold.php:locked",
+  "app/lib/Billing.php:canManage",
+  "app/lib/Billing.php:owner",
+  "app/lib/Roles.php:current",
+  "app/lib/Roles.php:contexts",
+  "app/lib/Roles.php:setCurrent",
+  "app/lib/CartLines.php:wallet"
+ ],
+ "new": [
+  {
+   "ref": "website/api/cart-move.php",
+   "kind": "endpoint",
+   "search": {
+    "terms": [
+     "cart-move",
+     "CartMove::move",
+     "CartMove::accounts",
+     "Check out as"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartMove.php:14 (R1's library, no endpoint: 'Acting-as is switched by R3 through the one switcher (tv_acting; ADR 22350)')",
+     "website/user/api/context.php:4 (the one switcher: POST {context: \"entity:12\"} \u2192 Roles::setCurrent)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/CartMove.php:fit",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "fit(",
+     "except",
+     "Keep it in my cart",
+     "KEPT"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartMove.php:9 (move(): 'rows that can't move stay, with their reason'; no way to keep a row that could move)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "Customer \u2192 Change",
+   "expected": "tools/cart-tests/test_cart_move_page.php passes: fit (move, merge, stay, waits, kept), move with except, the endpoint as a signed-in member (accounts, move, undo, acting-as switched, refused while off), each id once",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_move_page.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "#tvc",
+   "expected": "Acting as a business: the acting band and its cart; Check out opens its wallet; Change lists the accounts; no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 390,
+   "element": "#tvc",
+   "expected": "the same at 390, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "public_page": {
+  "pages_entry": "/qr/cart.php",
+  "menu": "none",
+  "quote": "their tools are the help pages (Help Center, Our approach, Privacy, Terms), in the rail on wider screens"
+ }
+}
