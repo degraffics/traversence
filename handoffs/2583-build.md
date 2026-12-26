@@ -1,6 +1,6 @@
 # #2583: who may withdraw or ask again a question to Jason, by role only (handed over)
 
-**Release (rebuilt after Release & QA's No-go 23134, PM ruling 23135):** `releases/handover/founder-actor-role-2583.zip`, sha256 1b6e3924c48d8f1fb91a939ea46a60a6c180a035845c2daf268602fd477b6dad (the first build c8e658a6… is replaced), built on the live mirror
+**Release (rebuilt after Release & QA's No-go 23134, PM ruling 23135):** `releases/handover/founder-actor-role-2583.zip`, sha256 34f25613b3de5b30d03e3b156008a9132c1d624ba3abd846cd843147a42de4b4 (the first build c8e658a6… is replaced), built on the live mirror
 6867c56 (Sync 2026-12-26 07:04 UTC; 5b live as Release #876). Carries out the CTO's 22786 notes, the condition on 5b's Tier 4 Go (23044); ADR 23045 (a), PM 23049.
 Map `2583-map.json` (map_check Go). Claims: `app/lib/SupportRun.php::founderActorWhy,mayWithdrawBrief,(top)`, `app/admin/support-ticket-console.php::tv_support_founder,tv_support_founder_steps` and FAQ 0130 (change). allow_pending support-title-edit-2563, support-site-share-display-2538 (no shared function).
 Gates needed: Planning (ADR manager), Release & QA build, CTO Tier 4 (who may act on a question to Jason).
