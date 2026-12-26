@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. r3 sha verified. Diff vs r2 (72a4955): only SupportQueue::roundAlarm (outWords applied to $what before the try; ControlAlarms::raise live, mb_substr($what)) and release.json (+map handoffs/2525-map.json). map_check Go; rules_check 26 Go, 32 GAP, no refusal; zipcheck (allow-pending #2532) clean, no new failures. Mirror d6190fa, support-paused.json removed, 49 step5 tests at 150 s: mirror 32 rc=0, mirror+zip 33 rc=0; only change test_support_visibility FAIL (access missing) -> 61 checks 0 failed; all other results identical line for line.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "7b0c1edea30439c234f80b12acbd64a9b44288d85a686c09f30475945ba65103"
-   },
-   "n": 22748,
-   "at": "2026-12-25T20:25:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
    "id": 2372,
    "record": {
@@ -4792,7 +4778,18 @@
    },
    "n": 23147,
    "at": "2026-12-26T10:36:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
+   "id": 2563,
+   "record": {
+    "kind": "release",
+    "body": "Rebuilt on live ef65d1b (Sync 10:08 UTC, after #2583) with handoffs/2563-release/edit.py; zip check clean. Final zip sha256 71d65da75054158b6737a3cda561f45d33ecfd0b34531e0e4615150d360f02ae on PR #2998. support_title_edit-test 42/0 + 34/0 (fails on live's copy); the suite the same before and after; founder_wait and founder_page fail on live itself (ticketed, move 23147). Asked: build (Release & QA) and Tier 4 (CTO) on this sha.",
+    "role": "builder"
+   },
+   "n": 23148,
+   "at": "2026-12-26T10:38:17Z"
   }
  ],
- "last_n": 23147
+ "last_n": 23148
 }
