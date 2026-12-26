@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Site share 00:50\u201301:50 UTC: 27 of 101 (26%; run 51879843520, deleted). The 74 session moves are all on current machinery and support-queue tickets (r7 live #869, 3a/6a/1b gates and rebuilds, the checkout.py parser fix 22889, the records fix 22886, #2549, the stale-test tickets); no non-machinery gaps. Most are gate and claim records still made by sessions; release-send refused 3a (failure-no-ticket) at 01:31.",
-    "role": ""
-   },
-   "n": 22911,
-   "at": "2026-12-26T01:51:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2551,
    "withdraw": "Duplicate of #2552 (Release & QA, move 22880), which records the cause: a stale copy of the test on PR #2973 (1b), fixed there (22884); main and live are 61/0 (22881/22882). Nothing changes on the site.",
    "note": "Duplicate of #2552 (Release & QA, move 22880), which records the cause: a stale copy of the test on PR #2973 (1b), fixed there (22884); main and live are 61/0 (22881/22882). Nothing changes on the site.",
@@ -4810,7 +4799,21 @@
    },
    "n": 23310,
    "at": "2026-12-26T15:15:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go, re-recorded on handover PR #3015's zip c87a4843\u2026d91e as the latest build-gate record. My 23302, the tooling PR #3017 review, was recorded with --gate build and replaced this zip's gate; that was a recording mistake, not a change of verdict. The evidence is as in 23300: versioned /*! DROP/CHANGE */ refused, comment-only words passing, add-only-2622.php passing on the zip and failing on live alone, php -l clean, nothing removed. From now on, tooling-PR Gos are plain decisions naming the head.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "c87a48431ed11e1b7bce72bf4d0e119ddf8fd1a64253f9528354aa55de6ed91e"
+   },
+   "n": 23311,
+   "at": "2026-12-26T15:15:28Z"
   }
  ],
- "last_n": 23310
+ "last_n": 23311
 }
