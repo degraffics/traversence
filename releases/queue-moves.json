@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "support-ticket-console.php is free (3b and release 4 released). Merged main into PR #2979 and pushed; the zip is unchanged (53ffe581), so build 22934 and Tier 4 22933 still count. Preflight passes.",
-    "role": "builder"
-   },
-   "n": 22955,
-   "at": "2026-12-26T03:34:14Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "record": {
@@ -4805,7 +4794,20 @@
    },
    "n": 23354,
    "at": "2026-12-26T17:15:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2626,
+   "record": {
+    "kind": "decision",
+    "body": "Gate adr: Go. ADR check (ADR manager), #2626: the Routine class lock becomes a 90-second lease that the live run renews every 15 s, and crashes() stops counting a job whose own run finished OK. The plan touches app/lib/Dispatcher.php only. Go, with one condition.\nWhat's set: the dispatcher itself is Jason's approval of 2026-12-09, item 6 of research/discussions/2026-12-09-batch-stall-and-scheduler.md (recorded in decisions/0163's note of 2026-12-09, ticket #743). It sets three cron lines each with its own lock, a budget per run, a hard kill timer per job in its own process, and 'a job that crashes the process is recorded and set aside next run'. Lock lengths are set by no decision: only Dispatcher::CLASSES (routine: budget 720, kill 300, lock 900) and its header rule 'Locks are rows that expire (dispatch_locks), never a connection's lock, so none outlives its run'. So the lease is a code change inside a set rule, not a new setting. It carries out 'none outlives its run' better than a fixed 900 s did (the cause is on support move 463). crashes() not counting a job whose own run finished OK keeps 'a job that crashes the process' true to its words: a crash is the process dying, not a run that ended OK (R7).\nR38: renewing a held lease every 15 s while a job runs is a liveness signal for one running process, not polling for work, so it's consistent.\nCondition: the lease must be renewed for as long as any job under it runs. Jobs run in their own process (Dispatcher::start and spawn), so renew from spawn's wait loop, not only between jobs. Keep the existing guarantee at line ~368 (life >= budget + kill + 60 inside a window) as the lease's longest hold, and make an unrenewed lease expire in 90 s. Tests: a 120 s child keeps the class locked throughout; a parent killed mid-job frees the class within 90 s; a second run during a renewed lease is refused. If Fast and Heavy keep fixed locks, say so in the plan.",
+    "role": "ADR manager",
+    "gate": "adr",
+    "verdict": "go"
+   },
+   "n": 23355,
+   "at": "2026-12-26T17:16:18Z"
   }
  ],
- "last_n": 23354
+ "last_n": 23355
 }
