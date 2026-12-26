@@ -51,6 +51,7 @@ DOCS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
 import refusal_reasons  # noqa: E402
+import gate_roles  # noqa: E402
 import session_tell  # noqa: E402   #2558, move 23040: the builder's session told on its PR
 
 HANDOVER = 'releases/handover/'
@@ -376,11 +377,11 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
             missing.append('%s: its latest record is No-go (move %s)' % (g, m.get('n')))
         elif g in ('planning', 'build', 'tier4') and not ident(m):
             missing.append('%s: its Go (move %s) names no session_ or pm-run id (%r); a gate comes from an identified maker' % (g, m.get('n'), str(m.get('session'))[:60]))
-        elif g in ('planning', 'tier4') and builder and ident(m) == builder:
+        elif g in ('planning', 'build', 'tier4') and builder and ident(m) == builder:   # build too (move 22833's ticket; R3a: never the builder)
             missing.append('%s: recorded by the builder\'s own session (move %s); it comes from another session' % (g, m.get('n')))
-        elif g == 'build' and not re.search(r'release\s*&?\s*(and\s*)?qa', str(r.get('role') or ''), re.I):
+        elif g == 'build' and gate_roles.problem(g, r.get('role')):   # gate_roles: the one rule, refused by queue.py at record time too
             missing.append('build: its Go (move %s) is recorded as %r, not the Release & QA Engineering Lead' % (m.get('n'), r.get('role') or 'no role'))
-        elif g == 'tier4' and not str(r.get('role') or '').strip():
+        elif g == 'tier4' and gate_roles.problem(g, r.get('role')):
             missing.append('tier4: its Go (move %s) names no executive role (--role cto, cio, …)' % m.get('n'))
         elif g in ('build', 'tier4') and r.get('sha') != zsha:
             missing.append('%s: its Go (move %s) cites %s, not this zip (%s)' % (g, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
@@ -391,7 +392,7 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
 
 def builder_problem(moves, ticket, builder):
     """Pure (CTO M3; Release & QA r1 must-fix 1): the handover's session is the ticket's builder: it recorded the build's start on the
-    ticket (queue.py record <id> start). '' when it did. The rule that Planning and Tier 4 come from another session rests on it."""
+    ticket (queue.py record <id> start). '' when it did. The rule that Planning, Build and Tier 4 come from another session rests on it."""
     starts = [m for m in moves if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start']
     if any(sess_of(m) == builder for m in starts):
         return ''

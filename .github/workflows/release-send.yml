@@ -22,6 +22,7 @@ name: Release send (a handed-over release, sent and merged by code)
 # #2558 / move 23040: Actions holds no credential for Claude's sessions, so the handover's session is told by a PR comment addressed to it
 # (refused, wait, merged, live), which wakes it through its PR subscription; pick's wake step finds a merged release live on the mirror and
 # tells the next releases in line on their PRs (tools/page-audit/session_tell.py).
+# A gate role release_send would ignore, or a gate from the builder's own session, is refused by queue.py at record time (gate_roles.py; move 22833).
 on:
   push:
     branches: [main]

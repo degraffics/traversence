@@ -106,6 +106,7 @@ import argparse, datetime, glob, json, os, re, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402  (its git helpers and the commit straight to main)
+import gate_roles  # noqa: E402  (the role a gate's Go must carry, as release_send reads it)
 
 REL = 'releases/queue-moves.json'
 DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -149,6 +150,15 @@ def who(a):
     if not w:
         raise SystemExit('Say who you are: --as "<role> (<session id>)" (it shows on the ticket as who has it).')
     return w[:80]
+
+
+def ticket_moves(ticket):
+    """Every move on the ticket main's queue file has held (release_send.moves_history); [] when git can't say."""
+    try:
+        import release_send
+        return release_send.moves_history(int(ticket), checkout.DOCS)
+    except Exception:
+        return []
 
 
 def move_of(a):
@@ -280,6 +290,11 @@ def move_of(a):
                 raise SystemExit('A gate is recorded as: record <id> decision --gate %s --verdict go|nogo --note "…" [--sha <the zip\'s sha256>].' % '|'.join(GATES))
             if a.sha and not re.fullmatch(r'[0-9a-f]{64}', a.sha):
                 raise SystemExit('--sha is the zip\'s sha256: 64 hex characters (sha256sum <zip>).')
+            bad = gate_roles.problem(a.gate, m['record']['role'])   # move 22833: refused now, not ignored later by release_send
+            if not bad and m.get('id'):   # the PM's addition (R3a): a gate from the ticket's own builder is refused now, not ignored later
+                bad = gate_roles.builder_problem(a.gate, m['session'], ticket_moves(m['id']), m['id'])
+            if bad:
+                raise SystemExit('Not recorded: %s (release_send.py takes no other).' % bad)
             m['record']['gate'], m['record']['verdict'] = a.gate, a.verdict
             if a.sha:
                 m['record']['sha'] = a.sha
