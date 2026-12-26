@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2541,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session; release authority) on PR #2965 at head 4ef8e1386a5c33d48b35e7ca68dc343dff9e7774, covering #2540 and #2541: an expedited machinery fix to release tooling and live-read.yml, no zip. #2540: send.py --check-only runs exactly the send job's checks (the door, the guard, the named tests, the chain test) and stops before claims, the zip check, the delivery record and the inbox copy. It never changes the mirror, and it refuses --door-only. release_send.py preflight runs it on the handover zip, and cmd_send, door and preflight build their flags in one place (send_args), so they can't drift. It's advisory: release-send's own door and land stay the authority, and the push hook stays pre-door. #2541: live-read.yml adds read=site-share with an hours input checked twice (1-720, a whole number), before any sign-in and again in live-read.mjs. It is a GET of /api/site-share.php in the test Executive's signed-in page, with the JSON written to the log only when to_log is set. That endpoint's output is counts and ticket numbers and statuses, no ticket content (22569, 22279), and the run's log is deleted after reading as for every live read. Ran at this head: preflight-parity-test OK, live-read-site-share-test OK, release-send-refusal-test OK, release_send_test OK, test_session_hooks 22 passed. It changes .github, so it merges the ordinary way while no release-send run is in progress.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go"
-   },
-   "n": 22723,
-   "at": "2026-12-25T20:06:00Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:releases",
@@ -4788,7 +4775,18 @@
    },
    "n": 23122,
    "at": "2026-12-26T08:03:02Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
+   "id": 2563,
+   "record": {
+    "kind": "release",
+    "body": "Handed over on PR #2998: releases/handover/support-title-edit-2563.zip sha256 2680acbe5a71c66d64e458538211a019243755340598eccb68edc83cbb74199f, on live 6867c56. support_title_edit-test 40/0 + 34/0 (Chromium 1280/390, Undo, a private ticket); the support-step5 suite the same before and after. Held by the zip check until #2583 (SupportRun.php) is live, then rebuilt with handoffs/2563-release/edit.py (new sha). Asked: planning (ADR manager), build (Release & QA), Tier 4 (CTO), design (PM, shots in handoffs/2563-release/shots/).",
+    "role": "builder"
+   },
+   "n": 23123,
+   "at": "2026-12-26T08:15:18Z"
   }
  ],
- "last_n": 23122
+ "last_n": 23123
 }
