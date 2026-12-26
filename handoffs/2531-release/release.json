@@ -1,7 +1,7 @@
 {
  "ticket": 2531,
  "title": "Support queue release 7 of 7: replies and drafts",
- "why": "Design #2487 v5 (move 22429; x-reply*, x-record*, t5-draft); rulings 22268 and 22274 (the stricter draft limits; a held reply is edited, never overridden); Reply and Record are separate actions (P2, audit item 6). ADR manager Go with conditions (move 22482).",
+ "why": "Design #2487 v5 (move 22429; x-reply*, x-record*, t5-draft); rulings 22268 and 22274 (the stricter draft limits; a held reply is edited, never overridden); Reply and Record are separate actions (P2, audit item 6). ADR manager Go with conditions (move 22482). Also #2549 (the CTO's rulings 22847, 22848): fail closed when access() is missing.",
  "scope": [
   "app/lib/SupportQueue.php",
   "app/admin/support-ticket-console.php",
@@ -40,7 +40,7 @@
  ],
  "map": "handoffs/2531-map.json",
  "high_risk": "privacy: what a reply may carry, and drafts of members' words on staff devices (Tier 4, the CTO)",
- "evidence": "Built on Sync: 2026-12-25 21:18 UTC (2f86cb9). support-reply-drafts.php 49/0 on MariaDB, PHP 8.3 (fails on live: no replyHeld); support-reply-drafts.mjs 90/0 and r4b.mjs 49/0 in Chromium at 1280 and 390 (r4b's composer checks moved to the Reply box; r4b.php reads the page as the Project Manager since #2525). The same pass and fail counts on live and with this release: r4a.php 33/0, page.php 36/0 and page.mjs 32/0, reply_step.php 57/0, api.php 50/5, r4b.php 39/1 (its child needs root; both trees). Not run: PHP 8.0, MySQL 5.7, b1_actions (needs root), the live site. Release & QA's conditions (move 22798) done: focus back to ⋯ at 390, 2.5 s before the reload after a reply not delivered, a test that password, one-time code, card, hidden and data-no-draft fields are never kept, and FAQ 0135's words.",
+ "evidence": "Built on Sync: 2026-12-26 00:18 UTC (71fe201; #2529 r5a and #2526 2a live). support-reply-drafts.php 51/0 on MariaDB, PHP 8.3 (fails on live: no replyHeld, and live's API and page don't fail closed without access()); support-reply-drafts.mjs 90/0 and r4b.mjs 49/0 in Chromium at 1280 and 390 (r4b's composer checks moved to the Reply box; r4b.php reads the page as the Project Manager since #2525). r4b.php 38/1 on both trees (its child connects as root). Earlier, on 2f86cb9, the same pass and fail counts on live and with this release: r4a.php 33/0, page.php 36/0, page.mjs 32/0, reply_step.php 57/0, api.php 50/5. Release & QA's conditions (move 22798, voided as a gate by 22838) are done: focus back to ⋯ at 390, 2.5 s wait after a reply not delivered, never-kept fields tested, FAQ 0135's words. The PM's 22800: keep r4b's bottom sheet at 390. Not run: PHP 8.0, MySQL 5.7, b1_actions (needs root), the live site.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/support-reply-drafts.php",
