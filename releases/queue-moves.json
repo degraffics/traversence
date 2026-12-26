@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R1 r2: the CFO's Tier 4 fix (on a partial capture the kept invoice carries the lines' own tax as charged, so the capture equals the figure pressed), his before-ON condition (a failed void of the replaced invoice is retried by the sweep), and Release & QA's should-fixes (a 2xx with an unknown status on a capture or void is 503; the first authorization under the hold's lock). New zip cart-hold-r1-2372-2.zip sha256 f89635b58798bfdec77dcfcb75d66b37dc420a81bb5f9b0decb09ad1757f7597 on PR #2959 (88f59588f), test_cart_hold 92/92. Needed: build, CFO and CTO gates on this sha. The zip check's staging-tables clash with #2534 remains (both constants read as the file's top).",
-    "role": "Builder R1"
-   },
-   "n": 22673,
-   "at": "2026-12-25T19:08:41Z"
-  },
-  {
    "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
    "id": 2539,
    "record": {
@@ -4800,7 +4789,18 @@
    },
    "n": 23072,
    "at": "2026-12-26T06:11:58Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2538,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/admin/support-ticket-console.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-site-share-display-2538.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2992. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-site-share-display-2538.zip, PR #2992\nReason code: stale-base (exit 1)\nrelease-send 4a076ed4c43c 6fad98186e",
+    "role": "release-send"
+   },
+   "n": 23073,
+   "at": "2026-12-26T06:15:34Z"
   }
  ],
- "last_n": 23072
+ "last_n": 23073
 }
