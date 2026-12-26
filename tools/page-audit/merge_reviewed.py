@@ -17,7 +17,8 @@ merged when:
   (b) its checks are green (release_send.checks_green).
 Otherwise it waits, and the reason is told on the PR once per head and reason (session_tell.tell), like release-send's other comments.
 Release PRs are left to release_send.py next/send/land, unchanged. A PR touching the workflows, .claude/, CLAUDE.md, README.md, decisions/ or the
-gate and hook code (PERSON_ONLY, GATE_CODE; Release & QA, move 23228) is never merged here, Go or not: it stays for a person, and
+code the workflow runs, all of tools/page-audit/ and tools/pm-task/ but their test folders, and releases/rules.json (PERSON_ONLY, GATE_CODE;
+Release & QA, moves 23228, 23232) is never merged here, Go or not: it stays for a person, and
 the PR is told so once per head. Draft PRs and PRs with no ticket are skipped (a session's own
 handoff and docs PRs keep their standing OK). Test: tools/workflow-tests/test_merge_reviewed_pr.py.
 """
@@ -32,9 +33,9 @@ BRANCH_ID = re.compile(r'-(\d{3,6})$')
 TICKET_LINE = re.compile(r'^\W*Ticket\W[^\n#]*#(\d{3,6})\b', re.M | re.I)
 QA_ROLE = re.compile(r'release\s*&?\s*(and\s*)?qa', re.I)
 HEAD = re.compile(r'[0-9a-f]{40}')
-# Release & QA No-go, move 23228: a PR touching any of these is never merged by code, Go or not: it stays for a person.
+# Release & QA No-go, moves 23228, 23232: a PR touching any of these is never merged by code, Go or not: it stays for a person.
 PERSON_ONLY = ('.github/', '.claude/', 'CLAUDE.md', 'README.md', 'decisions/', 'tools/session-hooks/')
-GATE_CODE = re.compile(r'^tools/page-audit/(release_send|merge_reviewed|gate_roles|queue|send|zipcheck|checkout)\.py$|^tools/page-audit/[^/]*hook[^/]*$', re.I)
+GATE_CODE = re.compile(r'^tools/(page-audit|pm-task)/(?!(tests?|[\w-]+-tests)/)|^releases/rules\.json$')   # move 23232: all the code the workflow runs, not its test folders
 
 
 def person_only(files):

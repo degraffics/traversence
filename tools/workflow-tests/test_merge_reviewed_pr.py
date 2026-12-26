@@ -101,7 +101,8 @@ class Verdict(unittest.TestCase):
         for f in ('.github/workflows/release-send.yml', '.claude/settings.json', 'CLAUDE.md', 'README.md', 'decisions/0184-support-queue.md',
                   'tools/page-audit/release_send.py', 'tools/page-audit/merge_reviewed.py', 'tools/page-audit/gate_roles.py', 'tools/page-audit/queue.py',
                   'tools/page-audit/send.py', 'tools/page-audit/zipcheck.py', 'tools/page-audit/checkout.py', 'tools/page-audit/test_checkout_hooks.py',
-                  'tools/session-hooks/align.py'):
+                  'tools/session-hooks/align.py', 'tools/page-audit/session_tell.py', 'tools/page-audit/refusal_reasons.py',
+                  'tools/pm-task/land.py', 'tools/pm-task/gate.py', 'releases/rules.json'):   # move 23232: directory-wide
             self.assertEqual(self.v([start(1, AUTHOR), qa(2, QA)], files=DOCS_FILES + [{'filename': f}])[0], 'skip', f)
         renamed = [{'filename': 'handoffs/old.py', 'previous_filename': 'tools/page-audit/queue.py'}]
         self.assertEqual(self.v([qa(2, QA)], files=renamed)[0], 'skip')
@@ -114,8 +115,9 @@ class Verdict(unittest.TestCase):
         self.assertEqual(len(gh.posted), 1)
         self.assertIn('waits for a person, or for the Tier 5 route', gh.posted[0][1])
 
-    def test_other_tools_still_merge_with_a_go(self):
-        self.assertEqual(self.v([qa(2, QA)], files=[{'filename': 'tools/page-audit/session_tell.py'}, {'filename': 'tools/x-tests/t.py'}])[0], 'merge')
+    def test_other_tools_and_test_folders_still_merge_with_a_go(self):
+        for f in ('tools/batch/batch.py', 'tools/page-audit/tests/t.py', 'tools/pm-task/x-tests/t.py', 'releases/batch.json'):
+            self.assertEqual(self.v([qa(2, QA)], files=[{'filename': f}])[0], 'merge', f)
 
 
 class Ticket(unittest.TestCase):
