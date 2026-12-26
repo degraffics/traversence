@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
-   "id": 2530,
-   "record": {
-    "kind": "end",
-    "body": "Live check after Release #871 (Sync 03:42 UTC, 067d58a): signed out, /api/support-create.php answers 401 (GET, since the hook refuses a session's POST to live, and the sign-in check comes first). live-read support, run https://github.com/degraffics/traversence/actions/runs/51892749716, succeeded at 1280 and 390. This session couldn't download its artifact (blob host refused by the proxy), so the PM reads the pages there. Claims returned. Handoff PR https://github.com/degraffics/traversence/pull/2985 (docs only), which a session can't merge.",
-    "role": "builder"
-   },
-   "n": 22972,
-   "at": "2026-12-26T03:52:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2534,
    "record": {
@@ -4798,7 +4787,18 @@
    },
    "n": 23371,
    "at": "2026-12-26T17:40:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3b-2 design check (PR #3026; renders in handoffs/2372-r3b2/): the layout matches round 33's emailok and emailnone, and the nine stated differences are accepted. One fix before gates: the confirmed email's receipt doesn't add up. Its lines are 10.90 + 5.95 + 5.00 + 15.99 + 0.41 tax = 38.25, but 'Charged to your Visa' says 2.25. The figures also differ from the cart's (.95 plan, .95 GO Code). The receipt must be built from the order's own lines, and a test must assert that the lines plus tax equal the charge; if this is a fixture, make it real and consistent.",
+    "role": "Project Manager"
+   },
+   "n": 23372,
+   "at": "2026-12-26T17:41:14Z"
   }
  ],
- "last_n": 23371
+ "last_n": 23372
 }
