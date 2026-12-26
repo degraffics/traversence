@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "end",
-    "body": "Live as Release #869, byte-checked at Sync 2026-12-26 01:06 UTC (44e8c4b); claims returned; hand-off handoffs/2531-build.md in main (PR #2977). Open: the Verify live read; the page's j.data reading (with #2528).",
-    "role": "Builder"
-   },
-   "n": 22872,
-   "at": "2026-12-26T01:09:18Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2531,
    "stage": "confirmation",
@@ -4816,7 +4805,21 @@
    },
    "n": 23271,
    "at": "2026-12-26T14:28:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on #2372 R2, the item adapters (cart-adapters-r2-2372.zip, PR #3012, head d854728b5, sha 86a2ff28\u20269e11), from a session that isn't the builder's (session_01CXLi5iyQq7qBy1nbfD76Y2). Zip check (main's zipcheck.py, with the builder's session) against live 2c924c0 (Sync 14:21 UTC, R3a-1 live; still live): checked clean, no new failures. AccountDomains.php -6 +94, Billing.php -16 +207, CartHold.php -1 +2, OneOffs.php -10 +24, plus new CartHeldDomain, CartHeldRenewal, CartPackShare and CartPaidItems. No function is removed in any changed file; php -l clean, with no 8.1+ syntax; no migration and no data change. Laid over a fresh copy of 2c924c0, local MariaDB 10.11, mock mode (QB_ENV=mock, DOMAINS_MODE=mock): test_cart_adapters 60/60 (exit 0; it fails on live alone) and test_cart_adapters_e2e 13/0 (exit 0; R1's real CartHold against its Intuit stand-in). R1's test_cart_hold 92/0 and R3a-1's test_cart_lines 62/0 also pass with R2 laid over. My own planted faults, each in a fresh copy, all caught: a renewal retry that extends the period twice (adapters 56/60); paidByHold's row written 'held' instead of 'paid' (58/60); paidByHold without its captured-charge check (59/60); the tax address required for an untaxed renewal (e2e 9/13). Code read on the money paths: inside paidByHold() a plan charge is recorded 'paid' with the hold's captured charge id and makes no second card call, receipt or email of its own. The renewal is held, then confirmed once per hold (a retry is a no-op), then captured; an unconfirmed one is released and the period put back. Billing's receipt() keeps a test account's receipt in QuickBooks' sandbox (useEnv, reset in finally), as before. Nothing in the tests moves real money (R29). High-risk (money): the CFO's and the CTO's Tier 4 are needed on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "86a2ff28c9fea339384193da49421a57cfa91e8f0a486d4f3cda85879b819e11"
+   },
+   "n": 23272,
+   "at": "2026-12-26T14:28:59Z"
   }
  ],
- "last_n": 23271
+ "last_n": 23272
 }
