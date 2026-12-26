@@ -6586,6 +6586,20 @@
    ],
    "evidence": "Switch-on conditions on live mirror 0fd078f: (1) CFO tax-invoice MET: CartHold::KEEP_S/kept_key reuse + CartCheckout::TAX_TRIES cap and reuse_only (release #895, 23397/23399). (2) CTO window_max email MET: stepLocked's unpriced branch closes via close() at window_max with no settled_told first (CartHold.php ~436, 23419/23420). (3) R3a-1 item MET: CartCheckout::quote takes CartLines::lines (l.30), place() passes only those lines to CartHold::place (l.75-92). (4) Terms v2026.2 by code on CartHold::on() NOT MET: PR #3027 (R3c-2) still open/unmerged; LegalTexts.php on live has no CartHold hook and only v2026.1. (5) MET: header.php l.380 shows the cart icon to all (not gated); qr/cart.php shows the new cart when CartHold::on() (cart-page.php tv_cart_new). (6) Guest path MET: cart-page.php R3a-2b guest #guest..#gdone, guestOrder/place via QrIssue::payCard (guardReal). Stopped: no build until R3c-2 is live and byte-checked.",
    "ticket": 58
+  },
+  {
+   "n": 492,
+   "event": "new",
+   "key": "sm-work-2372",
+   "subject": "Work #2372's release in flight (R3c-2, PR #3027): its support ticket, where its gates now live",
+   "request": "Support move 476 (Jason, 2026-12-26: 'support queue numbers only'): Work ticket #2372's release in flight (PR #3027, cart-terms-r3c2-2372) is linked to this support ticket so release-send finds its gates and records here. Its Work-queue gates count until support_gates.GRACE_UNTIL (2026-12-27 20:00 UTC); after that, record them here with support_move.py record decision --key sm-work-2372 --gate ...",
+   "category": "Request",
+   "area": "config/workflows",
+   "role": "Builder (support-only gates)",
+   "session": "session_01CXLi5iqoC52hSof3BgcC4G",
+   "links": [],
+   "evidence": "Session session_01CXLi5iqoC52hSof3BgcC4G (Builder (support-only gates)) opens a support ticket: Work #2372's release in flight (R3c-2, PR #3027): its support ticket, where its gates now live",
+   "work": 2372
   }
  ]
 }
