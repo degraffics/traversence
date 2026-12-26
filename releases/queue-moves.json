@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/admin/support-console.php, line 256\n- app/lib/SupportQueue.php, line 2057\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/2527-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #2981's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2527-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-one-line-2527.zip\n\nRelease: support-one-line-2527.zip, PR #2981\nrelease-send 7e2b6f103e17 28a07d34ae",
-    "role": "release-send"
-   },
-   "n": 22906,
-   "at": "2026-12-26T01:26:53Z"
-  },
-  {
    "session": "Session (session_01CXLi5jLKg68U5DqiaqjRXU)",
    "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
    "record": {
@@ -4794,7 +4783,18 @@
    },
    "n": 23305,
    "at": "2026-12-26T15:13:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6jvHCnUDmReK3FF3)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-2a: release-send refused head 52bcf3644 with map/no-file. release.json named handoffs/2372-r3a2a-map.json, but release-send lays over only handoffs/<ticket>-map.json (release_send.py overlay_tests). release.json now names handoffs/2372-map.json, which holds the same map content; R3a-1's map is in git history. New zip sha256 f7e22407bc1e30a35526035f94be37298456780b2d13c6cb49218353281af5a1 on PR #3014 (it replaces 35f45d81\u2026). Only release.json's map line changed: every site file is byte-identical to 35f45d81. Map Go, zip check clean, preflight passed. The build and Tier 4 Gos need recording again on the new sha. What the system learned: preflight passes a map path that release-send then refuses; suggest that send.py's map_problems (or preflight) require handoffs/<ticket>-map.json, matching overlay_tests.",
+    "role": "Builder (R3a-2)"
+   },
+   "n": 23306,
+   "at": "2026-12-26T15:14:40Z"
   }
  ],
- "last_n": 23305
+ "last_n": 23306
 }
