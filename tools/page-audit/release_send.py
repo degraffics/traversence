@@ -11,7 +11,9 @@ and opens a ticket for the tool.
 
     releases/handover/<stem>.zip    the release zip, exactly as send.py would take it
     releases/handover/<stem>.json   {"ticket": 2383, "note": "… built on Sync: YYYY-MM-DD HH:MM UTC", "session": "session_…",
-                                     "drops": "", "callers_checked": "", "allow_pending": "", "team_ticket": 0}
+                                     "drops": "", "callers_checked": "", "allow_pending": "", "team_ticket": 0,
+                                     "records": ["releases/<name>-map.json"]}   # move 22886: each byte-equal to the zip's app/data/<name>-map.json,
+                                                                                # carried on the same PR and merged with the release
 
     python3 tools/page-audit/release_send.py next --out <dir>       # pick the first open handover PR that is ready; write <dir>/handover.env
     python3 tools/page-audit/release_send.py send --dir <dir> --mirror <mirror>   # send.py with CHECKOUT_LOCAL=1 (no PR code holds a token)
@@ -33,7 +35,7 @@ gate wins (a later No-go undoes a Go):
 runs the same pre-door refusals (handover_refusals) before the push. Its test: tools/release-tests/release-send-refusal-test.py.
 Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
-import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.dirname(os.path.dirname(HERE))
@@ -54,13 +56,42 @@ EXTRA_OK = re.compile(r'^(handoffs/[^/]+(/[^/]+)*|tools/[\w-]+-tests/.+)$')
 PIPELINE = ('app/lib/TaskCall.php', 'app/lib/QueueReview.php', 'app/lib/QueueDispatch.php', 'app/lib/GaugeTasks.php', 'app/lib/DraftCheck.php',
             'app/lib/TeamRunner.php', 'app/lib/ReleaseWatch.php', 'app/lib/PmCommand.php', 'app/lib/QueueTruth.php', 'app/lib/BatchRun.php',
             'app/lib/Releases.php', 'app/lib/StagingSync.php', 'app/lib/UsageMeter.php')   # send.py PIPELINE (test_release_send keeps them equal)
-OPTIONAL = {'drops': str, 'callers_checked': str, 'allow_pending': str, 'team_ticket': int}
+OPTIONAL = {'drops': str, 'callers_checked': str, 'allow_pending': str, 'team_ticket': int, 'records': list}
+# move 22886: a records file the release's own zip ships (releases/<name>-map.json, byte-equal to the zip's app/data/<name>-map.json),
+# declared in the handover json's "records", rides on the handover PR and merges with the release; nothing else under releases/ does
+RECORD = re.compile(r'releases/([a-z0-9][a-z0-9-]*-map\.json)')
+
+
+def records_of(ho):
+    """Pure: the handover json's declared records files that may ride on its PR ([] when none or not a list)."""
+    rec = (ho or {}).get('records') if isinstance(ho, dict) else None
+    return [r for r in rec if isinstance(r, str) and RECORD.fullmatch(r)] if isinstance(rec, list) else []
+
+
+def record_problems(ho, files, names, read_zip, read_head):
+    """Pure but for its readers: why a declared records file can't ride ([] when each can). read_zip(name)/read_head(path) -> bytes or None."""
+    out, listed = [], {f.get('filename', ''): f.get('status') for f in files}
+    for r in ho.get('records') or []:
+        m = RECORD.fullmatch(r) if isinstance(r, str) else None
+        if not m:
+            out.append('the handover\'s records names %r: only a releases/<name>-map.json the zip ships as app/data/<name>-map.json rides' % (r,))
+            continue
+        twin = 'app/data/' + m.group(1)
+        if listed.get(r) not in ('added', 'modified'):
+            out.append('%s is declared in the handover\'s records but the PR doesn\'t add or change it' % r)
+        elif twin not in names:
+            out.append('%s: the zip ships no %s to be byte-equal to' % (r, twin))
+        else:
+            a, b = read_head(r), read_zip(twin)
+            if a is None or a != b:
+                out.append('%s is not byte-equal to the zip\'s %s' % (r, twin))
+    return out
 
 
 # ------------------------------------------------------------------ pure: the handover
 
-def handover_pair(files):
-    """Pure: (stem, problems) from a PR's files [{filename, status}]."""
+def handover_pair(files, records=()):
+    """Pure: (stem, problems) from a PR's files [{filename, status}]. records: the handover json's declared records files (move 22886)."""
     names = [f.get('filename', '') for f in files]
     zips = [n for n in names if n.startswith(HANDOVER) and n.endswith('.zip')]
     jsons = [n for n in names if n.startswith(HANDOVER) and n.endswith('.json')]
@@ -76,9 +107,9 @@ def handover_pair(files):
             if f.get('status') not in ('added', 'modified'):
                 out.append('%s is %s: the handover adds it' % (n, f.get('status')))
             continue
-        if not EXTRA_OK.match(n):
-            out.append('%s: a handover PR changes only its pair, handoffs/ and tools/<area>-tests/ (never .github/, tools/page-audit/, '
-                       'a site path or releases/inbox/)' % n)
+        if not EXTRA_OK.match(n) and n not in records:
+            out.append('%s: a handover PR changes only its pair, handoffs/, tools/<area>-tests/ and the records files its json declares '
+                       '(never .github/, tools/page-audit/, a site path or releases/inbox/)' % n)
     return stem, out
 
 
@@ -480,18 +511,21 @@ def show(sha, path, cwd=DOCS):
 
 # ------------------------------------------------------------------ commands
 
-def handover_refusals(pr, files, zb, jb, moves_of, sent=False):
+def handover_refusals(pr, files, zb, jb, moves_of, sent=False, read_head=lambda p: None):
     """Pure but for moves_of(ticket) (#2522): the refusals before send.py's door, the same for the workflow's candidate() and a builder's
     preflight, so the two can't drift. -> (stem, facts, why): facts {ho, plan, names, zsha} when why is []; stem '' when the pair can't be named."""
+    try:
+        declared = records_of(json.loads(jb or b''))
+    except ValueError:
+        declared = []
     if not sent:
-        stem, probs = handover_pair(files)
+        stem, probs = handover_pair(files, declared)
         if probs:
             return stem, None, probs
     else:
         stem = sent
     try:
         ho = json.loads(jb or b'')
-        import io
         with zipfile.ZipFile(io.BytesIO(zb or b'')) as z:
             plan = json.loads(z.read('release.json'))
             names = [x for x in z.namelist() if not x.endswith('/')]
@@ -499,6 +533,9 @@ def handover_refusals(pr, files, zb, jb, moves_of, sent=False):
         return stem, None, ['the handover\'s zip or json can\'t be read (%s)' % type(e).__name__]
     facts = {'ho': ho, 'plan': plan, 'names': names, 'zsha': hashlib.sha256(zb).hexdigest()}
     probs = handover_problems(pr, ho, plan)
+    if not probs and ho.get('records'):
+        with zipfile.ZipFile(io.BytesIO(zb)) as z:
+            probs = record_problems(ho, files, names, lambda n: z.read(n) if n in names else None, read_head)
     if probs:
         return stem, facts, probs
     why = builder_problem(moves_of(ho['ticket']), ho['ticket'], ho['session'])
@@ -521,7 +558,8 @@ def candidate(pr, gh, cwd=DOCS, mirror=''):
         return 'skip', {}
     info = {'pr': n, 'head': head, 'branch': pr['head']['ref'], 'stem': stem, 'sent': bool(sent)}
     moves = {}
-    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)), stem if sent else False)
+    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)), stem if sent else False,
+                                         lambda p: show(head, p, cwd))
     if why:
         t = ((facts or {}).get('ho') or {}).get('ticket')
         return 'refused', dict(info, why=why, **({'ticket': t} if t is not None else {}))
@@ -557,14 +595,20 @@ def sent_handover(files, head, cwd=DOCS):
     if len(zips) != 1 or any(x.startswith(HANDOVER) for x in names):
         return None
     stem = zips[0][len(INBOX):-4]
-    if not STEM.fullmatch(stem) or any(n not in OUTPUTS(stem) and not EXTRA_OK.match(n) for n in names):
+    if not STEM.fullmatch(stem):
         return None
     try:
         msgs = git('log', '--format=%B%x00', 'origin/main..' + head, cwd=cwd)   # this PR's own commits only (CTO r3 D: never main's history)
     except RuntimeError:
         return None
     m = SENT_LINE.search(msgs)   # release-send's commit, or land's rebuild of it (which carries the same line)
-    return (stem, m.group(1).encode()) if m else None
+    try:
+        declared = records_of(json.loads(m.group(1))) if m else []
+    except ValueError:
+        declared = []
+    if not m or any(n not in OUTPUTS(stem) and not EXTRA_OK.match(n) and n not in declared for n in names):
+        return None
+    return stem, m.group(1).encode()
 
 
 def cmd_next(a, gh=None, cwd=DOCS):
@@ -627,13 +671,13 @@ def cmd_next(a, gh=None, cwd=DOCS):
     return 0
 
 
-def overlay_tests(head, ticket, cwd=DOCS):
-    """Only the PR's tools/<area>-tests/ files and its handoffs/<ticket>-map.json are laid over main's code (CTO M1): send.py's own
-    tools stay main's."""
+def overlay_tests(head, ticket, cwd=DOCS, records=()):
+    """Only the PR's tools/<area>-tests/ files, its handoffs/<ticket>-map.json and its declared records files (move 22886; byte-checked
+    against the zip by pick) are laid over main's code (CTO M1): send.py's own tools stay main's."""
     names = git('diff', '--name-only', 'origin/main...%s' % head, cwd=cwd).split()
     took = []
     for n in names:
-        if re.match(r'^tools/[\w-]+-tests/', n) or n == 'handoffs/%s-map.json' % ticket:
+        if re.match(r'^tools/[\w-]+-tests/', n) or n == 'handoffs/%s-map.json' % ticket or n in records_of({'records': list(records)}):
             b = show(head, n, cwd)
             if b is not None:
                 os.makedirs(os.path.dirname(os.path.join(cwd, n)), exist_ok=True)
@@ -867,8 +911,8 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
 def cmd_send(a, cwd=DOCS):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
-    took = overlay_tests(h['head'], h['ticket'], cwd)
     ho = h['ho']
+    took = overlay_tests(h['head'], h['ticket'], cwd, records_of(ho))
     cmd = [sys.executable, os.path.join(HERE, 'send.py'), os.path.join(a.dir, h['stem'] + '.zip'), '--mirror', a.mirror] + send_args(ho)   # #2540: preflight's too
     env = dict(os.environ, CHECKOUT_LOCAL='1')   # claims in the working copy only; taken on main by `land`, which runs no PR code
     for k in [k for k in env if re.search(r'TOKEN|SECRET', k)]:
@@ -931,7 +975,7 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
         return 1
     # Tier 4 (1): send.py's data-only door again, here, with main's code and no PR code: the package gate, map and failure checks,
     # guard's static checks, the zip check (no service-defs php), the claims (main's checkout.py) and main's own delivery record
-    overlay_tests(h['head'], h['ticket'], cwd)   # the PR's tests and map as files the door checks for (never run in this job)
+    overlay_tests(h['head'], h['ticket'], cwd, records_of(h['ho']))   # the PR's tests, map and records as files the door checks for (never run in this job)
     at = datetime.datetime.now(UTC)
     rc, reasons = door(h, zp, a.mirror, cwd)
     if rc != 0:
@@ -1077,7 +1121,7 @@ def preflight(cwd=DOCS, ref='HEAD', fetch=True, mirror='', door=True):
     stem, _ = handover_pair(files)
     zb, jb = (show(ref, HANDOVER + stem + '.zip', cwd), show(ref, HANDOVER + stem + '.json', cwd)) if stem else (b'', b'')
     moves = {}
-    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)))
+    stem, facts, why = handover_refusals(pr, files, zb, jb, lambda t: moves.setdefault(t, moves_history(t, cwd)), read_head=lambda p: show(ref, p, cwd))
     if why:
         return why, []
     ho = facts['ho']

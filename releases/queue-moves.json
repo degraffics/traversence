@@ -1,115 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
-    "body": "Claims taken for r5a: SupportRun.php::founderRuling, founderAsks, founderChangeTask (add); SupportQueue.php::briefMarks, markBrief (add); api/support.php::brief_mark (add). applyActions is held by #2525 until 18:54 UTC: its builder asked to fold in one call to a new SupportRun::mayWithdrawBrief, or to order it after theirs. #2523 (PR #2951) changes both files: 5a is rebased on its live copy before zipping. Waiting for the PM's Planning Go and the split.",
-    "role": ""
-   },
-   "n": 22503,
-   "at": "2026-12-25T14:56:20Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
-    "body": "2a built beside the held functions: SupportQueue::listByStatus and the new list (tv_support_status_list). list_status.php 32/32 on MariaDB, list_status.mjs 46/46 in Chromium at 1280 and 390, the same layout as the mockup's list-staff pictures. FAQ 180/0125. Handover waits for #2525 to be live, then the switch in tv_admin_mod_support, a rebase on live, the build gate and Tier 4. handoffs/2526-build.md on claude/sq-list-2526.",
-    "role": "builder"
-   },
-   "n": 22504,
-   "at": "2026-12-25T15:00:50Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "6a drafted on branch claude/2530-create-ticket (handoffs/2530-draft/, tools/support-create-tests/support-create-ticket-test.php: 69/69 on a site copy with #2525 stood in; six planted faults each caught). Needed: the PM's Planning Go on plan r2 and the test-ticket answer; #2525 live, then rebase, zip, Release & QA build gate, CTO Tier 4.",
-    "role": ""
-   },
-   "n": 22505,
-   "at": "2026-12-25T15:01:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "Condition 6 built on branch claude/2530-create-ticket: on the site a test ticket never takes the queue's turn (nextInOrder) and starts no agent run (startTask); only its maker closes it (SupportIntake::closeTest, act close_test). support-create-ticket-test 76/76; each new guard, when taken out, fails its test. Waiting for #2525 to go live, then rebase, zip and the gates.",
-    "role": ""
-   },
-   "n": 22506,
-   "at": "2026-12-25T15:03:28Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Build 1a done locally on live mirror 04e0394: zip support-visibility-2525.zip sha256 29fd588e\u20263222 (9 files). test_support_visibility.php 47/0, each of fixes (a)-(d) with an inside and an outside login; 4 planted faults each fail it; the area's other tests at baseline (5 updated to read as the PM). Zip check: clean except in-flight zips of releases 2-7 on the same files (ordering, for the PM). Release & QA's build gate and the privacy guard's review running; then the CTO's Tier 4.",
-    "role": "builder"
-   },
-   "n": 22507,
-   "at": "2026-12-25T15:04:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Release order for the files the support releases share: #2523 first (handed over, PR #2951, every gate Go), then #2525 1a, then each other support release only after the one it needs is live (2a after 1a; 3a; 4 after 3a; 5a; 6a and 7 after 1a). A builder doesn't hand over a zip that shares files with another in-flight zip until that one is live, so the zip check never sees two at once.",
-    "role": "Project Manager"
-   },
-   "n": 22508,
-   "at": "2026-12-25T15:04:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "design": {
-    "kind": "approve",
-    "note": "approved on #2487, 22429"
-   },
-   "n": 22509,
-   "at": "2026-12-25T15:04:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "CTO Tier IV (by message, 14:51 UTC): restricted tickets' tasks are done on the page by staff for now, and the hold and its one PM question are approved. A private repo's Actions comes later as its own ticket; the Batch lane isn't used. Readers approved: Billing \u2192 Finance, Account \u2192 Service, the rest none, matched exactly by department with no Executive bypass. The CFO's concurrence for Billing has been asked of the PM. Added: visibilityFor restricts on 'sensitive', for #2530 (test 48/0).",
-    "role": "builder"
-   },
-   "n": 22510,
-   "at": "2026-12-25T15:05:11Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "Door passes sensitive => true to SupportQueue::visibilityFor, as agreed with #2525's builder (15:04 UTC); test 76/76. Waiting for #2525 live.",
-    "role": ""
-   },
-   "n": 22511,
-   "at": "2026-12-25T15:05:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "Plan updated on branch claude/2530-create-ticket: 6b's interfaces (release 7's tv-draft.js, 6a's endpoint acts) written down for the 6b builder. No site code changed. Waiting for #2525 live.",
-    "role": ""
-   },
-   "n": 22512,
-   "at": "2026-12-25T15:05:43Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2507,
    "record": {
@@ -4712,7 +4603,120 @@
    },
    "n": 22902,
    "at": "2026-12-26T01:23:19Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "new": {
+    "gauge": "area:security",
+    "what": "On a private support ticket, the Diagnostic's ADR line copies the ticket's subject into the thread ('ADR check (Go): open: nothing set covers \"<subject>\"')",
+    "why": "Found by #2530's builder on live (reported to the CTO, 2026-12-26 01:23 UTC). The thread is as private as the ticket, but #2530's fix (c) keeps a staff ticket's words out of its thread, and a ticket about a member can hold the member's details in its subject. Any path that carries thread lines beyond the ticket's readers (agent packets, public runs, digests) would then carry them too. The CTO rule",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "On a restricted ticket the Diagnostic's ADR line names the ticket number, never its subject or request; a test makes a restricted ticket with a marked subject and finds the mark in no support_thread line written by code",
+    "type": "issue",
+    "words": "Found by #2530's builder on live (reported to the CTO, 2026-12-26 01:23 UTC). The thread is as private as the ticket, but #2530's fix (c) keeps a staff ticket's words out of its thread, and a ticket about a member can hold the member's details in its subject. Any path that carries thread lines beyond the ticket's readers (agent packets, public runs, digests) would then carry them too. The CTO rules it a routine privacy fix, not a live exposure, as long as thread lines stay under access().",
+    "refs": []
+   },
+   "n": 22903,
+   "at": "2026-12-26T01:23:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Pre-read for the next build gate (not a gate: the sha changes on 3a's Sync). On zip b4f57eaf\u2026 (PR #2979), the 22893 fix reads right: receive() sets made_subject and is_test straight after open() and before addTask's synchronous onTask; open() itself starts no task; fromStaff's later UPDATE is gone. The test's TV_TEST-unset creation is safe: SupportRun::$sender is stubbed at the top, so no call leaves the test. Read of website/api/support-create.php: sign-in, POST, CSRF, Access::staff() and Access::can('support.create') come before any act; every query in fromStaff, madeBy, closeTest, byStaffKey and members is bound (LIKE escaped, LIMIT 8); created/madeBy answer only the login that made the key; close_test only the maker, only an is_test ticket, in a transaction; the error path logs class and line, never the form's words. Two notes for the CTO's Tier 4, neither blocking: (1) members() searches every user by name or email fragment for any Back-Office login, so it confirms an email exists even though the answer masks it (a***@domain); (2) byStaffKey follows merges, so the maker's Look now can name the ticket theirs was merged into (number and status only), even a restricted one. I'll run the tests both paused and unpaused on the rebuilt sha.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22904,
+   "at": "2026-12-26T01:23:45Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "All gates are Go on sha 6a58cf04\u2026: the CTO's Tier 4 (22898) and Release & QA's build gate (22900, which also confirms tv_support_private_page is byte-identical to live). zipcheck is clean on main's fixed parser (PR #2980). PR #2981 is updated with main and waits for release-send to send and merge it by code.",
+    "role": "builder"
+   },
+   "n": 22905,
+   "at": "2026-12-26T01:24:05Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/admin/support-console.php, line 256\n- app/lib/SupportQueue.php, line 2057\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/2527-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #2981's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2527-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-one-line-2527.zip\n\nRelease: support-one-line-2527.zip, PR #2981\nrelease-send 7e2b6f103e17 28a07d34ae",
+    "role": "release-send"
+   },
+   "n": 22906,
+   "at": "2026-12-26T01:26:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jLKg68U5DqiaqjRXU)",
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
+   "record": {
+    "kind": "result",
+    "body": "Start (builder, move 22886's ticket): branch claude/handover-records from origin/main ca4c2c4.",
+    "role": "builder"
+   },
+   "n": 22907,
+   "at": "2026-12-26T01:29:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jLKg68U5DqiaqjRXU)",
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
+   "record": {
+    "kind": "result",
+    "body": "End (builder): PR #2982 merged, 7155f86 in main. handover_records-test (tools/workflow-tests/test_handover_records.py) 8/8 OK on main; release_send_test, gates_test, session-hook tests (111 passed) and release-tests' refusal/preflight-parity tests OK. refusal_reasons_test has 1 failure, which main already had before this change. A handover json may now declare \"records\": [\"releases/<name>-map.json\"], each byte-equal to the zip's app/data/<name>-map.json, carried and merged with the release. Next for #2530 6a: declare releases/support-intake-map.json in its handover json and carry it on PR #2979; #2978 can close.",
+    "role": "builder"
+   },
+   "n": 22908,
+   "at": "2026-12-26T01:30:44Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/admin/support-console.php, line 256\n- app/lib/SupportQueue.php, line 2057\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/2527-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #2981's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2527-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-one-line-2527.zip\n\nRelease: support-one-line-2527.zip, PR #2981\nrelease-send f6ae0bda774f 28a07d34ae",
+    "role": "release-send"
+   },
+   "n": 22909,
+   "at": "2026-12-26T01:31:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Records: releases/support-intake-map.json now rides on PR #2979 as a declared record (\"records\" in the handover json, PR #2982); #2978 closed as replaced. Preflight passes; it waits only on the build re-gate and Tier 4 on the zip (b4f57eaf now, rebuilt after 3a is live).",
+    "role": "builder"
+   },
+   "n": 22910,
+   "at": "2026-12-26T01:32:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Site share 00:50\u201301:50 UTC: 27 of 101 (26%; run 51879843520, deleted). The 74 session moves are all on current machinery and support-queue tickets (r7 live #869, 3a/6a/1b gates and rebuilds, the checkout.py parser fix 22889, the records fix 22886, #2549, the stale-test tickets); no non-machinery gaps. Most are gate and claim records still made by sessions; release-send refused 3a (failure-no-ticket) at 01:31.",
+    "role": ""
+   },
+   "n": 22911,
+   "at": "2026-12-26T01:51:04Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2551,
+   "withdraw": "Duplicate of #2552 (Release & QA, move 22880), which records the cause: a stale copy of the test on PR #2973 (1b), fixed there (22884); main and live are 61/0 (22881/22882). Nothing changes on the site.",
+   "note": "Duplicate of #2552 (Release & QA, move 22880), which records the cause: a stale copy of the test on PR #2973 (1b), fixed there (22884); main and live are 61/0 (22881/22882). Nothing changes on the site.",
+   "n": 22912,
+   "at": "2026-12-26T01:51:16Z"
   }
  ],
- "last_n": 22902
+ "last_n": 22912
 }
