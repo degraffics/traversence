@@ -64,6 +64,9 @@ try {
                 if ($ot && SupportQueue::access($pdo, $ot) !== 'full') Response::error(SupportQueue::PRIVATE_LINE, 403, 'private');
             }
         }
+    } else {
+        // #2549 (the CTO's ruling 22847): without the check of who can see a ticket, nothing is done on any ticket: it fails closed, never open
+        Response::error(defined('SupportQueue::PRIVATE_LINE') ? SupportQueue::PRIVATE_LINE : 'This ticket is private to the people working on it. Ask the Project Manager if you need it.', 403, 'private');
     }
     // the one applier (SupportRun::applyActions): each action applied or refused with a thread line; a single refused action is the page's error
     $apply = function (array $acts, bool $strict = true) use ($pdo, $id, $who, $tz): array {
@@ -137,11 +140,15 @@ try {
         case 'mark_done':
             Response::success(['message' => SupportQueue::markDone($pdo, $id, $who, $tz)]);
         case 'reply':   // Respond (0184 §5): checked, sent through Notify, delivered only when Pulse has it and the email went; a bounce escalates
+            // #2531 (move 22274): words the check holds back are answered as held, with nothing sent or written; they go only once edited (never overridden)
+            if (($held = SupportQueue::replyHeld($pdo, trim((string) ($in['body'] ?? '')))) !== '') Response::error($held, 422, 'reply_held', ['held' => hash('sha256', trim((string) ($in['body'] ?? '')))]);
             $r = SupportQueue::reply($pdo, $id, (string) ($in['body'] ?? ''), $who, $tz);
             Response::success(['message' => $r['message'], 'delivered' => $r['delivered']]);
+        case 'note':   // #2531: Record what someone said, its own action (P2): kept on the thread, sent to nobody
+            Response::success(['message' => SupportQueue::note($pdo, $id, (string) ($in['said_by'] ?? ''), (string) ($in['where'] ?? ''), (string) ($in['body'] ?? ''), $who, $tz)]);
         case 'inbound':   // what the requester wrote to us by mail, kept on the thread (no inbound channel yet)
             Response::success(['message' => SupportQueue::inbound($pdo, $id, (string) ($in['body'] ?? ''), (string) ($in['from'] ?? ''), $tz)]);
-        default: Response::error('Say what to do: move, save, merge, unmerge, link, task_all, diagnose, escalate, task_add, task_done, actions, verify, task_run, mark_done, reply or inbound.', 422, 'bad_act');
+        default: Response::error('Say what to do: move, save, merge, unmerge, link, task_all, diagnose, escalate, task_add, task_done, actions, verify, task_run, mark_done, reply, note or inbound.', 422, 'bad_act');
     }
 } catch (RuntimeException $x) {
     Response::error($x->getMessage(), 422, 'not_allowed');

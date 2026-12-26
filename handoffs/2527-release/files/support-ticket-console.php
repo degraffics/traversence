@@ -15,6 +15,93 @@ require_once __DIR__ . '/../lib/SupportRun.php';
 require_once __DIR__ . '/../lib/FounderMail.php';
 require_once __DIR__ . '/support-console.php';
 
+/**
+ * #2531 (support queue release 7; design #2487 v5, x-reply*; moves 22268 and 22274): the Reply box. It opens by saying who will see it (P2), keeps its
+ * words as a draft until the tab closes (replies go to members), and a reply the check holds back is edited, then sent: Send stays off until the words
+ * change, and the server checks every send (no way past it). $login is the signed-in login's id (drafts are this login's only). Closed by ×, Cancel, Esc.
+ */
+function tv_support_reply_box(PDO $pdo, array $t, int $login): string
+{
+    $e = 'tv_w_e'; $to = SupportQueue::replyTo($t); $no = (string) $t['ticket_no'];
+    $title = 'A reply to your request: ' . mb_strimwidth((string) $t['subject'], 0, 120, '…');
+    return '<div class="st-bx" id="st-reply" hidden role="region" aria-labelledby="rpx-h" data-draft-box="reply" data-id="' . (int) $t['id'] . '" data-login="' . $login . '" data-ticket="' . $e($no) . '" data-tab="1">'
+        . '<div class="st-bxh"><h2 id="rpx-h">' . $e('Reply to ' . $to) . '</h2><span class="sp"></span><button class="st-x" type="button" data-bx="close" aria-label="Close" title="Close">&times;</button></div>'
+        . '<p class="st-see"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>' . $e(ucfirst($to) . ' will see this') . '</b>, by email and in their account inbox. The people who can see this ticket see it here.</span></p>'
+        . '<div class="st-bxmsg" data-bx="fail" role="alert" hidden><b>' . $e('Not sent. ' . ucfirst($to) . ' hasn\'t seen this.') . '</b> <span>Your words are kept below.</span></div>'
+        . '<p class="st-bxt">Email title: ' . $e($title) . '</p>'
+        . '<label for="rpx-body"><b>Your message</b></label><textarea id="rpx-body" rows="5" maxlength="2000" data-spell></textarea>'
+        . '<p class="st-kept" data-bx="kept" hidden><span data-bx="keptw">Kept until you close this tab.</span> <button class="ln" type="button" data-bx="throw">Throw it away</button></p>'
+        . '<div class="st-bxmsg" data-bx="held" role="alert" hidden><b></b></div><p class="ak-note" data-bx="note" hidden></p>'
+        . '<div class="row"><button class="st-b fill" type="button" data-bx="send" data-act="reply">' . $e('Send to ' . $to) . '</button><button class="st-b" type="button" data-bx="close">Cancel</button></div></div>';
+}
+
+/**
+ * #2531 (P2, audit item 6): Record what someone said, its own action apart from Reply, and "They replied another way" (kept from live, inbound(); ADR
+ * manager move 22482, condition 1) on a ticket waiting for the member. Record opens by saying only the people who can see the ticket will see it, and
+ * sends nothing. Its draft is kept until the tab closes on a member's ticket ($member), else on this device for 7 days.
+ */
+function tv_support_record_box(PDO $pdo, array $t, int $login, bool $member): string
+{
+    $e = 'tv_w_e'; $no = (string) $t['ticket_no'];
+    $opts = '<option value="">Choose</option>' . implode('', array_map(fn ($k, $v) => '<option value="' . $e($k) . '">' . $e($v) . '</option>', array_keys(SupportQueue::NOTE_WHERE), SupportQueue::NOTE_WHERE));
+    $kept = $member ? 'Kept until you close this tab.' : 'Draft kept on this device.';
+    $h = '<div class="st-bx" id="st-record" hidden role="region" aria-labelledby="rcx-h" data-draft-box="record" data-id="' . (int) $t['id'] . '" data-login="' . $login . '" data-ticket="' . $e($no) . '" data-tab="' . ($member ? 1 : 0) . '">'
+        . '<div class="st-bxh"><h2 id="rcx-h">Record what someone said</h2><span class="sp"></span><button class="st-x" type="button" data-bx="close" aria-label="Close" title="Close">&times;</button></div>'
+        . '<p class="st-see"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Only the people who can see this ticket will see this.</b> Nothing is sent to anyone.</span></p>'
+        . '<div class="st-two"><div><label for="rcx-who"><b>Who said it</b></label><input id="rcx-who" autocomplete="off" maxlength="80" data-spell></div><div><label for="rcx-where"><b>Where</b></label><select id="rcx-where">' . $opts . '</select></div></div>'
+        . '<label for="rcx-body"><b>Their words</b></label><textarea id="rcx-body" rows="4" maxlength="4000" data-spell></textarea>'
+        . '<p class="st-kept" data-bx="kept" hidden><span data-bx="keptw">' . $e($kept) . '</span> <button class="ln" type="button" data-bx="throw">Throw it away</button></p><p class="ak-note" data-bx="note" hidden></p>'
+        . '<div class="row"><button class="st-b fill" type="button" data-bx="send" data-act="note">Keep this note</button><button class="st-b" type="button" data-bx="close">Cancel</button></div></div>';
+    if ((string) $t['status'] === 'Pending' && (string) $t['pending_kind'] === 'requester') $h .= '<div class="st-bx" id="st-replied" hidden role="region" aria-labelledby="rdx-h" data-draft-box="replied" data-id="' . (int) $t['id'] . '" data-login="' . $login . '" data-ticket="' . $e($no) . '" data-tab="1">'
+        . '<div class="st-bxh"><h2 id="rdx-h">They replied another way</h2><span class="sp"></span><button class="st-x" type="button" data-bx="close" aria-label="Close" title="Close">&times;</button></div>'
+        . '<p class="st-see"><span><b>Only the people who can see this ticket will see this.</b> Their answer goes on the ticket, and the ticket goes on.</span></p>'
+        . '<label for="rdx-body"><b>What did they say, and where?</b></label><textarea id="rdx-body" rows="4" maxlength="4000" data-spell></textarea>'
+        . '<p class="st-kept" data-bx="kept" hidden><span data-bx="keptw">Kept until you close this tab.</span> <button class="ln" type="button" data-bx="throw">Throw it away</button></p><p class="ak-note" data-bx="note" hidden></p>'
+        . '<div class="row"><button class="st-b fill" type="button" data-bx="send" data-act="inbound">Go on with the ticket</button><button class="st-b" type="button" data-bx="close">Cancel</button></div></div>';
+    return $h . tv_support_box_script((string) $t['status'] === 'Closed', $login, $no);
+}
+
+/**
+ * #2531: the boxes' one script and look: open from [data-bx-open], close by ×, Cancel, Esc and (phone) the backdrop, focus back to the opener (R24, C5);
+ * drafts through js/tv-draft.js; a held reply keeps Send off until its words change, and a pressed off button says why (R23); a cut-off answer keeps
+ * the words and says nothing was sent (R26). On a Closed ticket every draft of it goes. Results through TvAsk.say; no browser dialog.
+ */
+function tv_support_box_script(bool $closed, int $login, string $ticketNo): string
+{
+    $j = fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+    return '<style>.st-bx{margin:0 0 .8rem;padding:.9rem 1rem;background:var(--st-card);border:1px solid var(--st-edge);border-left:4px solid #C65A1E;border-radius:.5rem}.st-bx[hidden],.st-bxbg[hidden]{display:none}'
+        . '.st-bx .st-bxh,.st-bx .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.st-bx .sp{flex:1}.st-bx h2{font-size:1.15rem;margin:0}.st-bx .st-x{background:none;border:1px solid currentColor;border-radius:50%;font-size:1.2rem;line-height:1;width:36px;height:36px;min-width:36px;cursor:pointer;color:inherit}'
+        . '.st-bx .st-see{display:flex;gap:.5rem;align-items:flex-start;background:var(--st-sec);border-radius:.4rem;padding:.5rem .7rem;margin:.6rem 0;font-size:.9rem}.st-bx .st-see .i{flex:none;width:18px;height:18px;margin-top:.1rem}'
+        . '.st-bx label{display:block;margin:.6rem 0 .25rem}.st-bx textarea,.st-bx input,.st-bx select{width:100%;box-sizing:border-box;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.4rem .55rem;background:var(--st-card);color:var(--st-ink);min-height:40px}'
+        . '.st-bx .st-two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.st-bx .st-bxt,.st-bx .st-kept{font-size:.85rem;color:var(--st-meta);margin:.4rem 0}.st-bx .ln{background:none;border:0;padding:0;font:inherit;color:#8A3A0E;text-decoration:underline;cursor:pointer;font-weight:600}'
+        . '.st-bx .st-bxmsg{border:1px solid #B07A1E;border-left-width:4px;padding:.5rem .7rem;margin:.6rem 0;background:#F4ECDC;overflow-wrap:anywhere}.st-bx .row{margin-top:.6rem}.st-bx [aria-disabled=true]{background:none;color:var(--st-meta);border-style:dashed;cursor:not-allowed}.st-bx .st-see .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+        . '@media (max-width:767px){.st-bx{position:fixed;left:3px;right:3px;bottom:0;z-index:60;margin:0;border-radius:.75rem .75rem 0 0;max-height:85vh;overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.28)}.st-bx .st-two{grid-template-columns:1fr}.st-bxbg:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.4)}}</style>'
+        . '<div class="st-bxbg" id="st-bxbg" hidden></div><script src="/js/tv-draft.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-draft.js') . '"></script><script>(function(){"use strict";var L=' . $j($login) . ',T=' . $j($ticketNo) . ',CL=' . ($closed ? 'true' : 'false') . ';'
+        . 'if(CL&&window.TvDraft)TvDraft.closed(L,T);var bg=document.getElementById("st-bxbg"),tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(x){}'
+        . 'var say=function(m,a,bad){if(window.TvAsk&&TvAsk.say)TvAsk.say(m,{anchor:a,bad:!!bad});};var busy=function(b,on){if(window.TvAsk&&TvAsk.busy)TvAsk.busy(b,on);else b.disabled=on;};'
+        . 'var post=function(b){return fetch("/api/auth/session.php",{credentials:"include"}).then(function(r){return r.json();}).then(function(s){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":(s&&s.csrf_token)||""},body:JSON.stringify(b)});}).then(function(r){return r.json();});};'
+        . 'var open=null,from=null,all=[].slice.call(document.querySelectorAll("[data-draft-box]"));'
+        . 'function shut(){if(!open)return;var nm=open.getAttribute("data-draft-box");open.hidden=true;bg.hidden=true;var f=from,vis=function(x){var d=x&&x.closest("details");return !!x&&x.getClientRects().length>0&&!(d&&!d.open&&!x.closest("summary"));};open=null;from=null;if(f&&!vis(f)){var dm=f.closest("details"),sm=dm&&dm.querySelector("summary");f=vis(sm)?sm:[].filter.call(document.querySelectorAll("[data-bx-open=\""+nm+"\"]"),vis)[0]||f;}if(f&&f.focus)f.focus();}'
+        . 'all.forEach(function(bx){var name=bx.getAttribute("data-draft-box"),q=function(s){return bx.querySelector(s);},body=q("textarea"),send=q("[data-bx=send]"),kept=q("[data-bx=kept]"),held=q("[data-bx=held]"),note=q("[data-bx=note]"),fail=q("[data-bx=fail]"),heldAt=null;'
+        . 'var d=(window.TvDraft&&!CL)?TvDraft.bind(bx,{login:L,ticket:T,box:name,tab:bx.getAttribute("data-tab")==="1"}):null;'
+        . 'var shown=function(){kept.hidden=!(d&&d.words());};shown();'
+        . 'var off=function(why){send.setAttribute("aria-disabled","true");send.setAttribute("data-why",why);};var on=function(){send.removeAttribute("aria-disabled");send.removeAttribute("data-why");};'
+        . 'bx.addEventListener("input",function(){shown();if(note)note.hidden=true;if(heldAt!==null&&body.value.trim()!==heldAt){heldAt=null;held.hidden=true;on();}});'
+        . 'q("[data-bx=throw]").addEventListener("click",function(){if(d)d.drop();[].forEach.call(bx.querySelectorAll("textarea,input,select"),function(f){f.value="";});heldAt=null;if(held)held.hidden=true;if(fail)fail.hidden=true;on();shown();say("Draft thrown away.",body);body.focus();});'
+        . '[].forEach.call(bx.querySelectorAll("[data-bx=close]"),function(b){b.addEventListener("click",shut);});'
+        . 'document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest?ev.target.closest("[data-bx-open=\""+name+"\"]"):null;if(!b||b.getAttribute("aria-disabled")==="true"||b.disabled)return;var m=b.closest("details");if(m)m.open=false;if(open&&open!==bx)shut();open=bx;from=b;bx.hidden=false;bg.hidden=window.innerWidth>=768;shown();(name==="record"?q("input"):body).focus();});'
+        . 'send.addEventListener("click",function(){var why=send.getAttribute("data-why");if(why){say(why,send,true);body.focus();return;}var v=body.value.trim(),a=send.getAttribute("data-act"),pk={act:a,id:+bx.getAttribute("data-id"),tz:tz,body:v};'
+        . 'var need=function(m,f){note.textContent=m;note.hidden=false;f.focus();};'
+        . 'if(a==="note"){var w=q("#rcx-who"),p=q("#rcx-where");if(!w.value.trim())return need("Write who said it first.",w);if(!p.value)return need("Choose where it was said.",p);pk.said_by=w.value.trim();pk.where=p.value;}'
+        . 'if(!v)return need(a==="reply"?"Write your message first.":a==="note"?"Write their words first.":"Write what they said first.",body);if(a==="inbound")pk.from="The requester";'
+        . 'note.hidden=true;if(fail)fail.hidden=true;busy(send,true);'
+        . 'post(pk).then(function(j){busy(send,false);if(j&&j.ok){var dt=j.data||j;if(d)d.drop();[].forEach.call(bx.querySelectorAll("textarea,input,select"),function(f){f.value="";});var m=dt.message||"Done.";var bad=a==="reply"&&dt.delivered===false;shut();say(m,null,bad);setTimeout(function(){location.reload();},bad?2500:1200);return;}'
+        . 'var er=(j&&j.error)||{};if(er.code==="reply_held"){heldAt=v;held.querySelector("b").textContent=er.message;held.hidden=false;off("Change your words first. "+er.message);return;}'
+        . 'note.textContent=(er.message||"It couldn\u2019t be done.")+" Your words are kept.";note.hidden=false;})'
+        . '.catch(function(){busy(send,false);if(fail){fail.hidden=false;}else{note.textContent="Not sent: the connection dropped. Your words are kept; try again.";note.hidden=false;}});});});'
+        . 'bg.addEventListener("click",shut);document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&open)shut();});})();</script>';
+}
+
 /** The ticket page's body for one ticket (the frame is drawn by website/admin/support-ticket.php). */
 /** #2445: what Jason is asked on this ticket, for the page: ['asks' => SupportRun::founderAsks, 'jason' => his own login, 'wait' => founderWait while Pending for him, 'turn', 'link', 'answered' => he has recorded a ruling, 'open']; null when he was never asked. */
 function tv_support_founder(PDO $pdo, array $t): ?array
@@ -126,6 +213,8 @@ function tv_support_top_line(PDO $pdo, array $t, array $s, string $box = ''): st
 
 function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): string
 {
+    // #2549 (the CTO's ruling 22848): without the check of who can see a ticket, the page shows nothing of it: it fails closed, never open
+    if (!method_exists('SupportQueue', 'access')) return '<div class="sqp tv-bleed" data-private="outside"><p class="sqp-say">' . tv_w_e(defined('SupportQueue::PRIVATE_LINE') ? SupportQueue::PRIVATE_LINE : 'This ticket is private to the people working on it. Ask the Project Manager if you need it.') . '</p><p><a href="/admin/dashboard/support">Back to the support queue</a></p></div>';
     if (($p = tv_support_private_page($pdo, $t)) !== '') return $p;   // #2525 fix c, d: nothing past this line for a login outside a restricted ticket
     $e = 'tv_w_e'; $id = (int) $t['id']; $no = (string) $t['ticket_no']; $back = '/admin/dashboard/support';
     // #2379 (Jason's screenshot 2026-12-24: 13:15 UTC read "1:15 PM"): the page never loaded js/tv-time.js, so the server's UTC text showed, unlabelled.
@@ -155,7 +244,9 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
     $dwN = $dw === '' ? 0 : count(array_filter(preg_split('/\R/', $dw), fn ($x) => trim($x) !== ''));
     $dwLine = $dw === '' ? 'None set: ✎ sets it, with what it carries out' : ($dwN === 1 ? '1 item' : $dwN . ' items') . ' · from ' . $dwFrom;
     $vfWhy = SupportRun::verifyWhy($pdo, $t);   // #2263 B2: Verify now, greyed with its reason when the ticket has no Done-when (or one is under way)
-    $dgWhy = SupportQueue::diagnoseWhy($t); $esWhy = SupportQueue::escalateWhy($t); $tkWhy = SupportQueue::taskWhy($t); $mdWhy = SupportQueue::markDoneWhy($pdo, $t); $rpWhy = SupportQueue::replyWhy($t);
+    $dgWhy = SupportQueue::diagnoseWhy($t); $esWhy = SupportQueue::escalateWhy($t); $tkWhy = SupportQueue::taskWhy($t); $mdWhy = SupportQueue::markDoneWhy($pdo, $t); $rpWhy = SupportQueue::replyWhy($t); $bxLogin = class_exists('Auth') ? (int) (Auth::currentUserId() ?? 0) : 0; $bxMember = (string) ($t['visibility'] ?? '') === 'restricted';   // #2531: drafts are this login's; a member's ticket keeps them only until the tab closes (#2525's stored setting)
+    $rcWhy = $t['merged_into'] !== null ? 'It is merged into another ticket: record it there' : ((string) $t['status'] === 'Closed' ? 'It is closed: reopen it first' : ''); $bxWait = (string) $t['status'] === 'Pending' && (string) $t['pending_kind'] === 'requester';
+    $bxo = fn (string $box, string $label, string $why, bool $menu = false) => '<button' . ($menu ? '' : ' class="st-b"') . ' type="button" data-bx-open="' . $box . '"' . ($why !== '' ? $off($why) : '') . '>' . $label . '</button>';   // #2531: Reply and Record are two actions (P2)
     // r4a's buttons: each is live when the engine would take it, and greyed with the reason when not (R23: never hidden)
     $act = fn (string $st, string $label, string $why, string $cls = '') => '<button class="st-b' . $cls . '" type="button" data-st="' . $st . '"' . ($why !== '' ? $off($why) : '') . '>' . $label . '</button>';
     $mi = fn (string $st, string $label, string $why) => '<button type="button" data-st="' . $st . '"' . ($why !== '' ? $off($why) : '') . '>' . $label . '</button>';
@@ -176,7 +267,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . '.st-req{padding:.7rem}.st-req p{margin:.2rem 0}.st-req input{width:100%;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.3rem .5rem;background:var(--st-card);color:var(--st-ink);min-height:34px}'
         . '.st table.g{width:100%;border-collapse:collapse}.st table.g th{background:var(--st-sec);text-align:left;font-weight:600;font-size:.8rem;padding:.35rem .6rem;white-space:nowrap}.st table.g td{padding:.35rem .6rem;border-top:1px solid var(--st-edge);vertical-align:middle}'
         . '.st .ts{color:var(--st-meta);white-space:nowrap}.st .chip{display:inline-block;border:1px solid var(--st-edge);background:var(--st-card);border-radius:99px;padding:.05rem .55rem;font-size:.75rem;white-space:nowrap}'
-        . '.st-acts{display:flex;gap:.6rem;justify-content:flex-end;margin:0 0 .7rem;flex-wrap:wrap}.st-mvp{margin:0 0 .7rem;padding:.7rem;background:var(--st-card);border:1px solid var(--st-edge);display:none}.st-mvp.on{display:block}.st-rp{margin:0 0 .7rem;padding:.7rem;background:var(--st-card);border:1px solid var(--st-edge);border-radius:.5rem}.st-rp[hidden],.st-rpbg{display:none}.st-rp .st-rph,.st-rp .row{display:flex;gap:.5rem;align-items:center}.st-rp .sp{flex:1}.st-rp textarea{width:100%;box-sizing:border-box;margin:.5rem 0;font:inherit}.st-rp .st-rpto{margin:.3rem 0;font-size:.82rem}.st-rp .st-x{background:none;border:0;font-size:1.4rem;line-height:1;min-width:44px;min-height:44px;cursor:pointer;color:inherit}.st .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
+        . '.st-acts{display:flex;gap:.6rem;justify-content:flex-end;margin:0 0 .7rem;flex-wrap:wrap}.st-mvp{margin:0 0 .7rem;padding:.7rem;background:var(--st-card);border:1px solid var(--st-edge);display:none}.st-mvp.on{display:block}.st .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
         . '.st-mvp label{display:block;font-size:.8rem;color:var(--st-meta);margin:.4rem 0 .15rem}.st-mvp input,.st-mvp select{width:100%;font:inherit;border:1px solid #8D7E68;border-radius:.3rem;padding:.3rem .5rem;background:var(--st-card);color:var(--st-ink);min-height:34px}.st-mvp .row{display:flex;gap:.5rem;margin-top:.6rem}'
         . '.st-shall{background:none;border:0;color:var(--st-brown);text-decoration:underline;cursor:pointer;padding:.4rem .6rem;font:inherit}.st .hid{display:none}'
         . '.st-badge svg{width:26px;height:26px;vertical-align:middle}'
@@ -209,7 +300,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . '.st table.g tr.trow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 .5rem;align-items:center;padding:.5rem .6rem;border-top:1px solid var(--st-edge)}.st table.g tr.trow .ts,.st table.g tr.trow .dash,.st table.g tr.trow td.ag{display:none}.st table.g .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st table.g tr.tdet{display:block}.st table.g tr.tdet[hidden]{display:none}.st table.g tr.tdet td{display:block;padding:.3rem .8rem .6rem 2.4rem}.st table.g tr.trow td.ck{width:auto}.st table.g td.ag{min-width:0}'
         . '.st table.g tr.hrow td.ts,.st table.g tr.hrow td.ag{display:block;font-size:.75rem}.st-rb .x3{display:none}.st-rb .mo2{display:inline-flex}'
         . '.st table.g,.st table.g tbody{display:block}.st table.g thead{display:none}.st table.g tr{display:grid;grid-template-columns:1fr;padding:.5rem .6rem;border-top:1px solid var(--st-edge)}.st table.g td{border:0;padding:0}'
-        . '.st-sbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:.5rem;padding:.5rem .7rem;background:var(--st-sec);border-top:1px solid var(--st-edge);z-index:9}.st-sbar .st-b{flex:1;justify-content:center}.st-rp{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;border-radius:.75rem .75rem 0 0;max-height:85vh;overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.28);padding:.8rem .8rem 1rem}.st-rpbg:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.4)}}'
+        . '.st-sbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:.5rem;padding:.5rem .7rem;background:var(--st-sec);border-top:1px solid var(--st-edge);z-index:9}.st-sbar .st-b{flex:1;justify-content:center}}'
         . '.st .st-shall{display:none}.st .st-shall[hidden]{display:none!important}.st #st-thread:not(.all) tr.hrow.x3{display:none}.st .latest{display:none}.st-sbar .more{position:relative;flex:none}.st-sbar .more>summary{min-width:48px;justify-content:center}.st-sbar .more .menu{top:auto;bottom:110%}'
         . '@media (min-width:768px){.st-mvp .only-m{display:none}.st .st-shall.d{display:inline-block}}'
         . '@media (max-width:767px){.st .st-shall.m{display:inline-block}.st #st-thread:not(.all) tr.hrow.x1{display:none}.st .latest{display:block;font-weight:400;text-transform:none;font-size:.8rem;color:var(--st-meta);flex-basis:100%;order:100;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st details[open] .latest{display:none}.st details.th-b>summary{flex-wrap:wrap}.st-sbar .st-b,.st-sbar .more>summary{min-height:44px}}</style>';
@@ -318,7 +409,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
             : '<div class="st-req"><p>No tasks yet: the playbook adds them as the ticket moves on; ⋯ Add a task adds one it does not.</p></div>') . '</details>';
 
-    $h .= '<div class="st-acts">' . $act('ruling', 'Record ruling', '') . $act('respond', 'Respond', $rpWhy) . '<button class="st-b fill" type="button" data-st="save" disabled title="Change a field first">Save</button>'
+    $h .= '<div class="st-acts">' . $act('ruling', 'Record ruling', '') . $bxo('reply', 'Reply', $rpWhy) . $bxo('record', 'Record what someone said', $rcWhy) . ($bxWait ? $bxo('replied', 'They replied another way', '') : '') . '<button class="st-b fill" type="button" data-st="save" disabled title="Change a field first">Save</button>'
         . '' . $act('mdone', 'Mark Done', $mdWhy) . str_replace('<button ', '<button' . ($vfWhy === '' ? ' title="Read each Done-when item on the live site as the Test Executive at 1280 and 390 and run the tests it names: Go or No-go per item, and the status follows"' : '') . ' ', $act('verify', 'Verify now', $vfWhy)) . '</div>'   // B2: after Mark Done (Resolving → Verifying), the next step
         . '<p class="ak-note" data-st-save hidden></p>'
         // B1: Record ruling: the quoted words, who said them and when, where (optional) and why it is recorded
@@ -326,11 +417,8 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . '<label for="rl-by">Who said it</label><input id="rl-by" autocomplete="off" placeholder="Jason (the Founder)"><label for="rl-at">When it was said (your time)</label><input id="rl-at" type="datetime-local">'
         . '<label for="rl-cite">Where it was said (optional: a move, a message, a decision)</label><input id="rl-cite" autocomplete="off"><label for="rl-why">Why it is recorded here (kept on the thread)</label><input id="rl-why" autocomplete="off" data-spell>'
         . '<p class="ak-note" data-st-rl hidden></p><div class="row"><button class="st-b fill" type="button" data-st="rlapply">Record ruling</button><button class="st-b" type="button" data-st="rlcancel">Cancel</button></div></div>', $fd)
-        // Respond (r4b): the composer is in place under the buttons at 1280 and a bottom sheet at 390; it closes with ×, Esc and (on the phone) a click outside (R24)
-        . '<div class="st-rpbg" id="st-rpbg" hidden></div><div class="st-rp" id="st-rp" hidden role="region" aria-label="Reply to the requester"><div class="st-rph"><b id="rp-title">Reply to the requester</b><span class="sp"></span><button class="st-x" type="button" data-st="rpx" aria-label="Close" title="Close">&times;</button></div>'
-        . '<p class="st-rpto" id="rp-to">It goes to ' . $e((string) $t['sent_by'] !== '' ? (string) $t['sent_by'] : 'the requester') . ' in their Pulse and by email. It is checked first: nothing private or held goes out.</p>'
-        . '<label for="rp-body" class="vh">Your reply</label><textarea id="rp-body" rows="6" maxlength="2000" data-spell placeholder="Write in plain words"></textarea><p class="ak-note" data-st-rp hidden></p>'
-        . '<div class="row"><button class="st-b fill" type="button" data-st="rpsend">Send reply</button><button class="st-b" type="button" data-st="rpx">Cancel</button><span class="sp"></span><button class="st-b" type="button" data-st="rpmode" title="They wrote to us by mail: keep what they said on this thread">They replied to us</button></div></div>';
+        // #2531: Reply and Record what someone said, two boxes (design #2487 v5, x-reply*, x-record*); they replace r4b's one composer and its "They replied to us" mode
+        . tv_support_reply_box($pdo, $t, $bxLogin) . tv_support_record_box($pdo, $t, $bxLogin, $bxMember);
 
     $rows = ''; $n = 0;
     foreach ($thread as $l) {
@@ -344,7 +432,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
     $h .= '<details class="blk th-b" id="st-thread" open><summary>Activity &amp; response thread<span class="sp"></span>' . $chev . ($lat !== '' ? '<span class="latest">Latest: ' . $e($lat) . '</span>' : '') . '</summary><table class="g"><thead><tr><th>Timestamp</th><th>Action / response</th><th class="ag">Agent</th></tr></thead><tbody>' . $rows . '</tbody></table>'
         . ($n > 1 ? '<button class="st-shall' . ($n > 3 ? ' d' : '') . ' m" type="button" data-st="all">Show all (' . $n . ')</button>' : '') . '</details></div></div>'
         . '<div class="st-sbar" id="st-sbar"><button class="st-b fill" type="button" data-st="save" disabled title="Change a field first">Save</button>' . $act('mdone', 'Mark Done', $mdWhy)
-        . '<details class="more up"><summary class="st-b" aria-label="More: Escalate, Respond, Record ruling, Verify now"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></summary><div class="menu">' . $mi('esc', 'Escalate', $esWhy) . '' . $mi('respond', 'Respond', $rpWhy) . $mi('ruling', 'Record ruling', '') . $mi('verify', 'Verify now', $vfWhy) . '</div></details></div></div>';   // B2: on the phone, Verify now is under ⋯ with the others
+        . '<details class="more up"><summary class="st-b" aria-label="More: Escalate, Reply, Record what someone said, Record ruling, Verify now"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></summary><div class="menu">' . $mi('esc', 'Escalate', $esWhy) . '' . $bxo('reply', 'Reply', $rpWhy, true) . $bxo('record', 'Record what someone said', $rcWhy, true) . ($bxWait ? $bxo('replied', 'They replied another way', '', true) : '') . $mi('ruling', 'Record ruling', '') . $mi('verify', 'Verify now', $vfWhy) . '</div></details></div></div>';   // B2: on the phone, Verify now is under ⋯ with the others
 
     // the script: dirty fields → Save; the Status control chooses an event and the panel asks what the engine needs; both post to /api/support.php (CSRF), answers by TvAsk.say (R24)
     $needs = []; foreach ($moves as $ev => [$lbl, $to, $nd]) $needs[$ev] = $nd;
@@ -406,14 +494,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         // the status panel closes with Esc and with a click outside it (R24), as the filter popovers do
         . 'document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&mvp.classList.contains("on")&&!document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))$("[data-st=cancel]").click();});'
         . 'document.addEventListener("click",function(ev){if(!mvp.classList.contains("on"))return;var t=ev.target;if(!t.isConnected||mvp.contains(t)||(t.closest&&t.closest(".st-dd.stat,[data-st=mvopen],.tv-ask,.tv-note,[role=dialog]")))return;$("[data-st=cancel]").click();});'
-        // Respond: open, send (act reply) or record what they wrote to us (act inbound); close with ×, Cancel, Esc, and on the phone a click on the backdrop
-        . 'var rp=$("#st-rp"),rbg=$("#st-rpbg"),rpm="reply";function rpclose(){if(!rp)return;rp.hidden=true;rbg.hidden=true;}'
-        . 'function rpopen(m){rpm=m;$("#rp-title").textContent=m==="reply"?"Reply to the requester":"What the requester wrote to us";$("[data-st=rpsend]").textContent=m==="reply"?"Send reply":"Record it";$("[data-st=rpmode]").textContent=m==="reply"?"They replied to us":"Reply to them";rp.hidden=false;rbg.hidden=window.innerWidth>=768;$("#rp-body").focus();}'
-        . 'if(rp){$$("[data-st=respond]").forEach(function(b){b.addEventListener("click",function(){more(b);rpopen("reply");});});'
-        . '$$("[data-st=rpx]").forEach(function(b){b.addEventListener("click",rpclose);});$("[data-st=rpmode]").addEventListener("click",function(){rpopen(rpm==="reply"?"inbound":"reply");});'
-        . 'rbg.addEventListener("click",rpclose);document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!rp.hidden&&!document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))rpclose();});'
-        . '$("[data-st=rpsend]").addEventListener("click",function(){var b=$("[data-st=rpsend]"),v=$("#rp-body").value.trim(),n=$("[data-st-rp]");if(!v){n.textContent=rpm==="reply"?"Write the reply first.":"Write what they said first.";n.hidden=false;return;}n.hidden=true;if(window.TvAsk)TvAsk.busy(b,true);'
-        . 'post(rpm==="reply"?{act:"reply",body:v}:{act:"inbound",body:v}).then(function(j){if(window.TvAsk)TvAsk.busy(b,false);var d=(j&&j.ok&&j.data)||{},m=(d.message)||(j&&j.error&&j.error.message)||"It could not be sent. Try again.";var bad=!(j&&j.ok)||(rpm==="reply"&&!d.delivered);say(m,b,bad);if(j&&j.ok){setTimeout(function(){location.reload()},bad?2500:1000);}}).catch(function(){if(window.TvAsk)TvAsk.busy(b,false);say("The connection dropped. Try again.",b,true);});});}'
+        // #2531: Respond's one composer and its "They replied to us" mode are gone: Reply, Record and "They replied another way" are their own boxes (tv_support_box_script)
         // #2263 B1: the page's own actions, each one typed action through the one applier ({act: actions, one: 1}); each asks its reason, and its thread line offers Undo
         . 'function one(b,a,def,note){var n=note?$(note):null;if(n)n.hidden=true;if(window.TvAsk)TvAsk.busy(b,true);return post({act:"actions",one:1,actions:[a]}).then(function(j){if(window.TvAsk)TvAsk.busy(b,false);if(j&&j.ok){say((j.data&&j.data.message)||def,b);setTimeout(function(){location.reload()},900);}else{var m=(j&&j.error&&j.error.message)||"It couldn\'t be done. Try again.";if(n){m=m.charAt(0).toUpperCase()+m.slice(1);if(!/[.?!]$/.test(m))m+=".";n.textContent=m;n.hidden=false;}else say(m,b,true);}}).catch(function(){if(window.TvAsk)TvAsk.busy(b,false);say("The connection dropped. Try again.",b,true);});}'
         . 'function need(sel,msg,note){var f=$(sel);if(f&&f.value.trim())return f.value.trim();var n=$(note);if(n){n.textContent=msg;n.hidden=false;}if(f)f.focus();return null;}'

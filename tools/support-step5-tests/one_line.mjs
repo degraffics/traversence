@@ -24,7 +24,7 @@ await p.route('**/*', async r => {
   return r.fulfill({ status: 404, body: '' });
 });
 await p.goto('http://ol.test/');
-const adv = async s => { for (let i = 0; i < s; i++) { await p.clock.runFor(1000); await p.waitForTimeout(10); } };
+const adv = async s => { for (let i = 0; i < s; i++) { await p.clock.runFor(1000); await p.waitForTimeout(25); } };   // room for the fetch chain on a slow runner (one flake in six at 10 ms)
 const gaps = () => asks.slice(1).map((t, i) => Math.round((t - asks[i]) / 1000));
 const ids = await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-sq-line]')].map(x => x.getAttribute('data-sq-line')))]);
 await adv(50);

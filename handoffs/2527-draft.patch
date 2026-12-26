@@ -1,9 +1,9 @@
 diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
-index a354dcf..b75b620 100644
+index dedbaee..f341ae6 100644
 --- a/sync-app/admin/support-console.php
 +++ b/sync-app/admin/support-console.php
-@@ -188,3 +188,78 @@ function tv_admin_mod_support(PDO $pdo): string
-         . '})();</script>';
+@@ -243,3 +243,78 @@ function tv_support_status_list(PDO $pdo): string
+         . 'var T=fil?[].map.call(r.querySelectorAll(".sq-grp"),function(g){return g.getAttribute("data-st");}):[];draw();})();</script>';
      return $h;
  }
 +
@@ -82,10 +82,10 @@ index a354dcf..b75b620 100644
 +        . 'window.TvLine={refresh:ask};next();})();</script>';
 +}
 diff --git a/sync-app/admin/support-ticket-console.php b/sync-app/admin/support-ticket-console.php
-index 1bb3633..cdf38b9 100644
+index dfba817..20c84ed 100644
 --- a/sync-app/admin/support-ticket-console.php
 +++ b/sync-app/admin/support-ticket-console.php
-@@ -105,6 +105,25 @@ function tv_support_private_page(PDO $pdo, array $t): string
+@@ -192,6 +192,25 @@ function tv_support_private_page(PDO $pdo, array $t): string
      return $h . '</div></div>';
  }
  
@@ -110,8 +110,8 @@ index 1bb3633..cdf38b9 100644
 +
  function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): string
  {
-     if (($p = tv_support_private_page($pdo, $t)) !== '') return $p;   // #2525 fix c, d: nothing past this line for a login outside a restricted ticket
-@@ -121,7 +140,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+     // #2549 (the CTO's ruling 22848): without the check of who can see a ticket, the page shows nothing of it: it fails closed, never open
+@@ -210,7 +229,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
      $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
      $fd = tv_support_founder($pdo, $t); $fw = $fd !== null && $fd['wait'] !== null; $wait = SupportQueue::waitingOn($pdo, $t, $fd !== null && $fd['jason']);   // Jason, 2026-12-24 (#2263 move 20666): an Escalated ticket names the role it waits on at its tier; Jason only at Tier V
      $tasks = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $tasks->execute([$id]); $tasks = $tasks->fetchAll(PDO::FETCH_ASSOC);
@@ -120,7 +120,7 @@ index 1bb3633..cdf38b9 100644
      $thread = array_reverse(SupportQueue::thread($pdo, $id));
      $moves = SupportQueue::moves($t); $noMove = $fw ? tv_support_wait_status($fd['jason']) : 'No status change is open from ' . $stat;   // #2445
      $areas = array_combine(SupportQueue::areas(), array_map('tv_support_area', SupportQueue::areas()));
-@@ -249,7 +268,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+@@ -340,7 +359,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
      $h .= '<div class="r"><div class="st-top">' . $act('diag', 'Diagnostic', $dgWhy) . $act('esc', 'Escalate', $esWhy) . '<span class="sp"></span>'
          . '<span class="st-dd stat"><label for="st-status">Status</label><select id="st-status" data-st="status"' . ($moves ? '' : $off($noMove)) . '>' . $mopts . '</select></span>'
          . '<span class="st-dd"><label for="st-pri">Priority</label>' . str_replace('data-f="priority" class=""', 'id="st-pri" data-f="priority"', $sel('priority', SupportQueue::PRIORITIES, (string) $t['priority'])) . '</span></div>'
@@ -129,7 +129,7 @@ index 1bb3633..cdf38b9 100644
          // the move panel: what the engine wants besides the reason (only for the event chosen)
          . '<div class="st-mvp" id="st-mvp" role="group" aria-label="Change status"><span class="only-m"><label for="st-status-m">Move to</label><select id="st-status-m" data-st="status-m">' . $mopts . '</select></span>'
          . '<div data-need="owner" hidden><label for="mv-owner">Who has it</label><input id="mv-owner" data-mv="owner" autocomplete="off"></div>'
-@@ -293,7 +312,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+@@ -384,7 +403,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
          if ($isLeft) $lrs .= $row; else $trs .= $row;
      }
      $leftFold = $nLeft ? '<details class="grp" id="st-tleft"><summary>Finished hand-offs <span class="cnt2">(' . $nLeft . ': withdrawn or answered, kept for the record)</span><span class="sp"></span>' . $chev . '</summary><table class="g"><tbody>' . $lrs . '</tbody></table></details>' : '';
@@ -138,7 +138,7 @@ index 1bb3633..cdf38b9 100644
          . '<div class="st-tm" id="st-tm" hidden><button class="st-b" type="button" data-st="tadd"' . ($tkWhy !== '' ? $off($tkWhy) : ' title="Add a task the playbook does not add by itself"') . '>Add a task</button></div>'
          . '<div class="st-rf" id="st-tf" hidden><label for="tf-task">The task (what is to be done)</label><input id="tf-task" autocomplete="off" data-spell>' . ($fw ? '<p class="st-ynote" id="tf-note">' . $e('The ticket works this task ' . $fd['when'] . ', then waits for Jason again.') . '</p>' : '') . '<p class="ak-note" data-st-tf hidden></p><div class="row"><button class="st-b fill" type="button" data-st="tfapply">Add task</button><button class="st-b" type="button" data-st="tfcancel">Cancel</button></div></div>'
          . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
-@@ -417,6 +436,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+@@ -498,6 +517,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
          . 'document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))return;["#st-dwform","#st-tierform","#st-rl"].forEach(function(id){var p=$(id);if(p&&!p.hidden)p.hidden=true;});});'
          . 'if(window.innerWidth<768){var s=$("#st-sum");if(s)s.open=false;var rl=$("#st-rel");if(rl)rl.open=false;var th=$("#st-thread");if(th)th.open=false;}'
          . '})();</script>';
@@ -147,10 +147,10 @@ index 1bb3633..cdf38b9 100644
      // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
      // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
 diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
-index 735cd03..775ed88 100644
+index db99413..85ca1d3 100644
 --- a/sync-app/lib/SupportQueue.php
 +++ b/sync-app/lib/SupportQueue.php
-@@ -1874,6 +1874,154 @@ SQL;
+@@ -1921,6 +1921,154 @@ SQL;
          return 'Waiting on: ' . $role . ($b !== '' ? ', ' . mb_strimwidth(self::one($b), 0, 200, '…') : '');
      }
  
@@ -333,7 +333,7 @@ index 0000000..a4aaece
 +
 +Staff only: this is the team's page.
 diff --git a/sync-storage/api/support.php b/sync-storage/api/support.php
-index 5a3828a..5f2ab50 100644
+index db844f6..31dfc24 100644
 --- a/sync-storage/api/support.php
 +++ b/sync-storage/api/support.php
 @@ -33,6 +33,19 @@ $in = Response::jsonBody();
