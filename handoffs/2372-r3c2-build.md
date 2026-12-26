@@ -28,10 +28,15 @@ Builder (R3c-2): session_01CXLi5i44MZh8GgKMLEH8sR. Release `cart-terms-r3c2-2372
 - Run: `php tools/legal-tests/update.php handoffs/2372-r3c2/build/app <mirror sync-app> <git show 03e8bdb:sync-app/lib/legal-seed.php>`.
 - Renders (outside the site's shell): `2372-r3c2/terms-1280.png`, `-390.png`, `faq-1280.png`, `-390.png`; no sideways scroll at 390.
 
-## Still to do (this release)
-- Zip only once R3b-1, R3b-2 and R3c-1 are live and byte-checked: fetch the mirror again, re-apply `site.diff` onto the newest copies.
-- After Live: live-read /terms.php. It shows v2026.1 until `CartHold::ON` is switched on; then v2026.2 with "non-refundable once
-  registered" (Done-when 20795). The live-read of the new words belongs to the switch-on release.
+## Handover (2026-12-26, after R3b-3 and R3c-1 went live, Release #894)
+- `releases/handover/cart-terms-r3c2-2372.zip` built on Sync 19:41 UTC (0fd078f; LegalTexts.php and legal-seed.php unchanged since
+  03e8bdb). Preflight passed; zip check clean; map check Go. Gates: Release & QA build, CTO Tier 4 (publishing by code), CFO Tier 4
+  (wording), content editor (FAQ 0180).
+- Changes since the build above, from the preflight's rules: a held update opens its ticket before it's marked (if the ticket can't
+  open, the next look tries again); a failed update in live() is a ticket too, and the page keeps the version in effect.
+- After Live: live-read /terms.php (v2026.1 until `CartHold::ON` is switched on; then v2026.2 with "non-refundable once registered",
+  Done-when 20795, read with the switch-on release) and /faq.php for 0180. Re-acceptance of a "needs acceptance" version isn't built
+  yet (0142, "Not yet"): the flag is kept.
 
 ## What the system learned
 - A legal text's change that depends on a feature switch can't be written as an edit to the page or a hand publish without being
