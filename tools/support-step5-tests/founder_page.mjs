@@ -45,12 +45,14 @@ for (const w of [1280, 390]) {
   ok(`${w} Review shows first; Decide and Done are closed; the step is marked as current`, await seen(p, S + ' [data-fs-step=review]') && !(await seen(p, S + ' [data-fs-step=decide]')) && (await p.locator(S + ' .fs-bar [data-fs-go=review]').getAttribute('aria-current')) === 'step');
   ok(`${w} Review reads the question and "Why it's yours"`, /What the CEO asks Approve the draft as the Done-when asks\?/.test(await words(p, S + ' [data-fs-step=review]')) && /Why it's yours: The CEO's brief, task #\d+, asks for your answer/.test(await words(p, S + ' [data-fs-step=review]')), await words(p, S + ' [data-fs-step=review]'));
   ok(`${w} the Review step's top is in view without scrolling (#st-wait lands clear)`, await p.evaluate(() => { const r = document.querySelector('#st-wait .fs-bar').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 2000; }));
+  ok(`${w} the question's title is in the brand's UI font, Inter (condition 2)`, /^Inter\b/.test(await p.locator(S + ' h2').evaluate(e => getComputedStyle(e).fontFamily)), await p.locator(S + ' h2').evaluate(e => getComputedStyle(e).fontFamily));
   await shot(p, 'review', w);
   await p.locator(S + ' [data-fs=next]').click(); await p.waitForTimeout(150);
   let ps = await posts(p);
   ok(`${w} Next: decide opens Decide, nothing chosen, and marks Review (brief_mark, his view only)`, await seen(p, S + ' [data-fs-step=decide]') && !(await seen(p, S + ' [data-fs-step=review]')) && (await p.locator(S + ' .fs-ch input:checked').count()) === 0 && ps.length === 1 && ps[0].act === 'brief_mark' && ps[0].step === 'review' && ps[0].line > 0, ps);
+  ok(`${w} "See it in Review" sits in the line, with no wide gap (condition 4)`, await p.locator(S + ' [data-fs-step=decide] p.sm').first().evaluate(e => { const lh = parseFloat(getComputedStyle(e).lineHeight) || 20; const b = e.querySelector('.lk').getBoundingClientRect(); return b.height <= lh * 1.6; }));
   await shot(p, 'decide', w);
-  await p.locator(S + ' [data-fs=send]').click({ force: true }); await p.waitForTimeout(150);
+  await p.locator(S + ' [data-fs=send]').evaluate(e => e.scrollIntoView({ block: 'center' })); await p.locator(S + ' [data-fs=send]').click({ force: true });   // centred: at 390 the phone's bar sits over the page's bottom edge await p.waitForTimeout(150);
   ok(`${w} Send with nothing chosen says why and sends nothing`, (await posts(p)).filter(x => x.act === 'actions').length === 0 && /Choose Approve or Change something first/.test(await p.evaluate(() => document.body.innerText)));
   await p.locator(S + ' .fs-ch input[value=approve]').check(); await p.waitForTimeout(100);
   ok(`${w} Approve chosen: no box to type in; Send is on; Decide is marked`, !(await seen(p, S + ' [data-fs-words]')) && (await p.locator(S + ' [data-fs=send]').getAttribute('aria-disabled')) === null && (await posts(p)).some(x => x.act === 'brief_mark' && x.step === 'decide'));

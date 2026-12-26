@@ -103,6 +103,9 @@ try {
         && strpos($t, 'This can\'t be undone here yet. You can answer again until the work starts; your latest answer counts.') !== false && preg_match('~data-fs="send" aria-disabled="true" data-why="Choose Approve or Change something first\.">Send my answer~', $h) === 1 && strpos($t, 'Back to the review') !== false, $box($h));
     $ok('1. his words: Change something has its box, 1,500 at most, with spell check (R25)', preg_match('~<textarea id="fs' . $id . '-0-t" maxlength="1500" data-spell~', $h) === 1, $box($h));
     $ok('1. the old box and its Record ruling button are gone from his steps; Record ruling stays under Actions', strpos($box($h), 'data-st="ruling"') === false && strpos($box($h), 'This ticket waits for your answer.') === false && strpos($h, 'data-st="rlapply"') !== false, $box($h));
+    $ok('1. his own line says "your", never a guessed pronoun (PM\'s design condition 1)', strpos($t, 'Waiting for you: your answer to the CEO\'s brief, task #' . $a) !== false && strpos($t, 'Waiting for you: his') === false, mb_substr($t, (int) mb_strpos($t, 'Waiting for'), 200));
+    $ok('1. "Decision: nothing changes on the site yet" once in his steps (condition 3)', substr_count($text($box($h)), 'Decision: nothing changes on the site yet') === 1, $text($box($h)));
+    $ok('1. staff still read "his answer" (the line is about Jason, not to him)', strpos($text($page($id, 'staff')), 'you: your') === false);
     $ok('1. no lateness line before the due date', strpos($t, 'days late') === false && strpos($t, 'You were asked ') !== false, mb_substr($t, 0, 600));
     $pdo->exec("UPDATE support_tickets SET due_at = DATE_SUB(UTC_DATE(), INTERVAL 6 DAY) WHERE id = $id"); $t6 = $text($page($id, 'founder'));
     $ok('1. late: "This ticket is 6 days late. You were asked <when>." once (22274)', substr_count($t6, 'This ticket is 6 days late. You were asked ') === 1, mb_substr($t6, (int) mb_strpos($t6, 'This ticket is'), 200));
