@@ -114,7 +114,7 @@ try {
     $ok('(d) search, outside: a private ticket is found by its number', $list('outside', ['ticket' => substr($no, -5)])['total'] === 1);
     $ok('(d) search, inside: the tickets they work (A, and M by its task) are found by their words, the others stay private', $list('inside', ['subject' => 'SECRET'])['total'] === 2 && empty($list('inside')['rows'][0]['private']));
     $as('outside'); $html = $text(tv_admin_mod_support($pdo));
-    $ok('(d) the list page, outside: no hidden word, the sentence in place, "4 private" in the count', strpos($html, 'SECRET') === false && strpos($html, $S::PRIVATE_LINE) !== false && strpos($html, '4 private') !== false, mb_substr($html, 0, 600));
+    $ok('(d) the list page, outside: no hidden word, the sentence in place, "N private" in the status splits, 4 in all', strpos($html, 'SECRET') === false && strpos($html, $S::PRIVATE_LINE) !== false && array_sum(array_map('intval', preg_match_all('/(\d+) private/', $html, $pm) ? $pm[1] : [])) === 4, mb_substr($html, 0, 600));   // #2526: counted in each status's split ("Incoming 4: 3 private"), 4 in all
     $as('pm'); $ok('(d) the list page, PM: everything', strpos($text(tv_admin_mod_support($pdo)), 'SECRET-SUBJ-A') !== false);
 
     // ---- (d) related tickets and likely duplicates ----------------------------------------------------------------------------------------------

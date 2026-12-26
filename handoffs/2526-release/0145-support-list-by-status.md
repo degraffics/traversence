@@ -1,0 +1,8 @@
+### How is the support queue list laid out?
+The row at the top is the queue's statuses, in order: All open, Incoming, Diagnosing, Evaluating, Resolving, Escalated, Pending and Verifying, then Resolved, set apart. Each shows how many tickets it holds, 0 included. All open is the seven open statuses together; Resolved and Closed tickets aren't in it. Closed, and Open and closed, are under the Status filter, with "Pending: waiting for Jason".
+
+All open is where the list opens. Its tickets sit under a heading for each status, so statuses never mix. Each heading gives the count and how many are at each priority, and shows the first 5, with See all to open that status on its own. Inside a status the most urgent come first: Critical, Urgent, Due, then Routine, and within each the highest tier, then the soonest due. Sorting a column sorts inside each status.
+
+Press a heading to fold its section, and again to unfold it; Fold all and Unfold all do every section. What you fold stays folded for your login on that device, through a reload, a ticket, another status or a sort. Only the status names are kept, never a ticket or a search. While a search or a filter is on, a folded section that has a match opens; clearing it folds it again.
+
+Find a ticket searches the ticket number and the subject. To clear it, press its × or empty the box and press Enter. The search and the filters stay on when you change status. Each ticket shows a short title, its subject's first sentence up to 90 characters; the whole subject shows when you point at it and on the ticket. Staff only: this is the team's page (Dashboard & Pulse, Support queue).

@@ -1,0 +1,180 @@
+{
+ "ticket": 2526,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-list-status-2526",
+ "checked_against": "degraffics/traverse-3way-sync main 04e0394 (rebased on the newest live copy before zipping)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_admin_mod_support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_status_list"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:listByStatus"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:badge",
+  "app/lib/SupportQueue.php:orderBy",
+  "app/lib/SupportQueue.php:lastActivity",
+  "app/admin/support-console.php:tv_support_badge",
+  "app/admin/support-console.php:tv_support_area"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:listByStatus",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "listByStatus",
+     "by status",
+     "statusCounts"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:shortTitle",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "shortTitle",
+     "short title"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:statusCounts",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "statusCounts"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:statusSplit",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "statusSplit"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/admin/support-console.php:tv_support_status_list",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_status_list"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/admin/support-console.php:tv_support_status_row",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_status_row"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the status row and the sections of All open",
+   "expected": "All open, the seven open statuses and Resolved with counts; a heading per status with rows",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the phone rows",
+   "expected": "cards 3px from the edges, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
