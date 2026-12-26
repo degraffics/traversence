@@ -1,4 +1,8 @@
-# #2527: support queue release 3a, the one true line (built, waiting on #2525 and #2528 to go live)
+# #2527: support queue release 3a, the one true line (built and live, 2026-12-26)
+
+**Live** as Release #870 (merged from PR #2981 at 03:08 UTC), byte-checked against Sync 2026-12-26 03:10 UTC (57ecf82): `support-one-line-2527.zip`, sha256 e091ae6c4d4f3f2f…, built on 44e8c4b after release 7.
+Gates: start (22442, again as 22924), ADR Go with conditions A–H (22470), the CTO's Tier IV answer (22476), Planning Go and design approve (the PM), Build Go (Release & QA, 22900, then 22915 on this sha), Tier 4 Go (the CTO, 22898, then 22914). Claims returned.
+**Next:** 3b (Details, tasks, thread and titles as drawn) in a fresh session; release 2 places `tv_support_line` in its rows (the list half of the Done-when shows there); release 4 zips on 57ecf82.
 
 **Status:** built and tested against the live mirror at 04e0394 (Sync 2026-12-25 14:45 UTC). **Not handed over yet.** Two of its edits are in functions other releases hold:
 `support-ticket-console.php::tv_support_ticket_page` (#2525; agreed: I make my three lines after #2525 is live and rebase) and `website/api/support.php::(top)` (#2528; asked).
@@ -32,6 +36,10 @@ The whole support-step5 suite was run on a copy, with and without the change. Th
 Not run: PHP 8.0, MySQL 5.7, the live site, a real browser poll against staging.
 
 ## What the system learned
+- **Know the release check's versions and test on them.** It pins Playwright 1.48.2, and a fake clock there counts an answer's arrival as one more second; on 1.63 it doesn't. One cause cost two refusals. Reproduce on the pinned version first (`npm install playwright@1.48.2`, `executablePath` to the local Chromium).
+- **The queue file keeps only the newest moves.** A start recorded early rotated out, and release-send then said the builder had none. Check it with `release_send.py preflight` after every long wait.
+- **A failure is a ticket, at the catch itself.** rules_check reads the literal `SupportIntake::receive('system', …)` in each catch that logs; a helper that opens it isn't seen. Give each one a fixed id, so a page that asks every 15 s makes one ticket.
+- **Gates come from separate sessions.** A reviewer agent inside the builder's own session gives findings, never a gate record (the PM, incidents 22836–22838).
 - **Never point a test at the mirror through symlinks.** Several support tests write stubs (`Database.php`, `Access.php`, `bootstrap.php`) into the app they are given. Run them on a copy (`cp -r`), or the mirror's real files are overwritten, and so is a stash.
 - **A sparse copy hides test inputs.** Tests that read `scripts/` fail only because the folder isn't checked out. Compare with and without the change on the same tree, from `git archive` for the baseline.
 - **Parallel releases on one page split by function, then by line.** Claims refused on `tv_support_ticket_page` and `api/support.php::(top)` were settled by naming the exact lines and agreeing who rebases. Six builders on two files need that before the first edit.
