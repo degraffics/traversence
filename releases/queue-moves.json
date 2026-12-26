@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Release order for the shared files, updated: #2523 (PR #2951, handed over), then #2534 (PR #2956, handed over), then #2532 (small and urgent), then #2525 1a (still fixing Release & QA's no-go), then the others as their needs go live. #2532 rebuilds on the live copy after #2534 syncs, then asks for the build gate and Tier 4 on that final zip.",
-    "role": "Project Manager"
-   },
-   "n": 22567,
-   "at": "2026-12-25T15:41:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
    "id": 2532,
    "record": {
@@ -4749,7 +4738,18 @@
    },
    "n": 22966,
    "at": "2026-12-26T03:40:10Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2528,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/admin/support-ticket-console.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-action-result-2528.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2984. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-action-result-2528.zip, PR #2984\nReason code: stale-base (exit 1)\nrelease-send 675857da8ad2 6fad98186e",
+    "role": "release-send"
+   },
+   "n": 22967,
+   "at": "2026-12-26T03:45:35Z"
   }
  ],
- "last_n": 22966
+ "last_n": 22967
 }
