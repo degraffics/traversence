@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T03:20:39.082Z",
+ "at": "2026-12-26T03:32:52.888Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -17895,7 +17895,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "done_when": "support-one-line-test passes",
@@ -17910,9 +17910,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -19024,7 +19024,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 03:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner (job) failed (Stopped: ran past its 37 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 37 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -19080,7 +19080,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: Where do you see it: which page or record? What should happen instead of what you see now? The ADR manager's check (asked on ticket #2562): The site can't tell which of these sets it: \"I'm on the Traversence team. Does the release check test a ticket's \"Done when\" before a release goes live?\", faq.md#i-m-on-the-traversence-team-does-the-release-check-test-a-ti; \"",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -19124,6 +19124,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2564,
+   "at_utc": "2026-12-26T03:29:05Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "When the PM records a release order on a ticket (e.g. 'X goes first, then Y'), release-send still refuses X while Y's session holds claims on the same file. Have release-send read the recorded order and let the first-ordered release send over later releas",
+   "what": "When the PM records a release order on a ticket (e.g. 'X goes first, then Y'), release-send still refuses X while Y's session holds claims on the same file. Have release-send read the recorded order and let the first-ordered release send over later releases' claims (as allow_pending does), so no session has to give up claims by hand. Claims stay for the zip check of the later ones.",
+   "was": "task",
+   "why": "A recorded release order doesn't let the first release send over later claims",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 03:29 UTC · Create new ticket, draft #117",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "order_over_claims-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -19709,10 +19742,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13829,
+   "agent": 13832,
    "escalation": 133,
-   "substitution": 1728,
-   "person": 4117,
+   "substitution": 1736,
+   "person": 4118,
    "governance": 102
   },
   "agent_share": 0.881,
@@ -19823,17 +19856,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 69,
+    "agent": 72,
     "escalation": 0,
-    "substitution": 56,
-    "person": 15,
+    "substitution": 64,
+    "person": 16,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 272,
+    "agent": 273,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19899,8 +19932,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 403,
-    "person": 1500,
+    "substitution": 411,
+    "person": 1501,
     "governance": 22
    },
    {
@@ -19921,7 +19954,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 20,
+    "agent": 22,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21170,7 +21203,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 18,
+    "agent": 19,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21190,14 +21223,14 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 50,
-    "person": 15,
+    "substitution": 58,
+    "person": 16,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 1,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21225,6 +21258,62 @@
   "substitutions": [
    {
     "ticket": 2527,
+    "at_utc": "2026-12-26T03:32:14Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "move:building",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T03:32:14Z",
+    "who": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2528,
+    "at_utc": "2026-12-26T03:29:27Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2528,
+    "at_utc": "2026-12-26T03:28:24Z",
+    "who": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2528,
+    "at_utc": "2026-12-26T03:27:44Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2528,
+    "at_utc": "2026-12-26T03:27:42Z",
+    "who": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T03:23:25Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T03:22:46Z",
+    "who": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
     "at_utc": "2026-12-26T03:19:26Z",
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
@@ -21241,13 +21330,6 @@
     "ticket": 2527,
     "at_utc": "2026-12-26T03:18:58Z",
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2530,
-    "at_utc": "2026-12-26T03:17:06Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
     "step": "decision",
     "role": "Editorial Director"
    },
@@ -21348,72 +21430,16 @@
     "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2530,
-    "at_utc": "2026-12-26T01:24:06Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2530,
-    "at_utc": "2026-12-26T01:23:41Z",
-    "who": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T01:23:38Z",
-    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T01:22:59Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T01:21:42Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-26T01:21:40Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2530,
-    "at_utc": "2026-12-26T01:21:38Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2530,
-    "at_utc": "2026-12-26T01:21:00Z",
-    "who": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 347,
+  "planning": 348,
   "briefs_being_completed": 10,
-  "building": 2,
+  "building": 3,
   "implementation": 0,
-  "confirmation": 118,
+  "confirmation": 117,
   "stuck": 47,
   "done": 57
  }
