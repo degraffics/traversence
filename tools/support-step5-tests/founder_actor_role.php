@@ -1,7 +1,8 @@
 <?php
-// #2583 (CTO 22786 and 23044, ADR 23045 (a), PM 23049): who may Withdraw or Ask again a question asked of Jason is matched by the active staff row's role
-// only, never its title or name, and an agent's withdrawal is judged by the agent on the task that carries it: an empty carrier is refused, never read
-// from the caller's $who (a session's name). founder_actor_role-test (the Done-when). Real classes on MariaDB, SAMPLE DATA, the set-up of founder_page.php.
+// #2583 (CTO 22786 and 23044, ADR 23045 (a), PM 23049; Release & QA's No-go 23134, PM 23135): who may Withdraw or Ask again a question asked of Jason.
+// On the page, only Jason (Access::isFounder): the CEO and the Project Manager are agent roles no staff login can hold (StaffLogin::ROLES), so every
+// storable staff role is refused, whatever its title. An agent's withdrawal is judged by the role of the task that carries it: an empty carrier is refused,
+// never read from the caller's $who (a session's name). founder_actor_role-test (the Done-when). Real classes on MariaDB, SAMPLE DATA, founder_page.php's set-up.
 //   php founder_actor_role.php <site root copy>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
@@ -53,27 +54,30 @@ $carrier = new ReflectionProperty($R, 'carrier'); $carrier->setAccessible(true);
 $brief = function () use ($mk, $task, $ask, $Q, $S, $pdo) { $S::$follow = false; $id = $mk('Resolving', 4); $a = $task($id, 'Decision Brief to Jason: approve the draft', 'CEO', 'Running', 'decide'); $S::$follow = true; $ask($id, $a, $Q); $S::derive($pdo, $id); return [$id, $a]; };
 $open = fn (int $id, int $a) => (bool) array_filter($S::openBriefs($pdo, $id), fn ($b) => $b['id'] === $a);
 $NO = 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';
+$WHY = 'Only Jason withdraws a question asked of him, or asks it again, on this page; the CEO and the Project Manager do it through their own tasks';
 
 try {
-    // ---- 1. founderActorWhy: the role decides, the title never ---------------------------------------------------------------------------------
+    // ---- 1. founderActorWhy: on the page, Jason only; every role a staff login can hold is refused, whatever its title ---------------------------
     $fresh();
-    foreach (['CEO', 'the CEO', 'Project Manager', 'project manager', 'Chief Executive Officer'] as $r) { $asStaff($r); $ok("1. role '$r' may act", $R::founderActorWhy() === '', $R::founderActorWhy()); }
-    $as('founder'); $ok('1. the Founder may act', $R::founderActorWhy() === ''); $as('staff');
-    foreach ([['Support agent', 'Project Manager'], ['Support agent', 'CEO'], ['general', 'Chief Executive Officer'], ['', 'Project Manager']] as [$r, $t]) {
-        $asStaff($r, $t); $w = $R::founderActorWhy(); $ok("1. a title '$t' without the role (role '$r') is refused, with the reason", strpos($w, 'Only the CEO, the Project Manager or Jason') === 0, $w);
-    }
-    foreach (['Assistant to the Project Manager', 'CEO office', 'Project Manager (acting)', 'Support agent'] as $r) { $asStaff($r); $ok("1. role '$r' is not the CEO or the PM: refused", $R::founderActorWhy() !== '', $R::founderActorWhy()); }
-    $asStaff('Project Manager', '', 'ended'); $ok('1. an ended staff row with the PM role is refused', $R::founderActorWhy() !== '');
-    $noStaff(); $ok('1. no staff login is refused', $R::founderActorWhy() !== ''); $as('staff');
+    if (!class_exists('StaffLogin')) require_once $app . '/lib/StaffLogin.php';
+    $roles = array_keys(StaffLogin::ROLES) === range(0, count(StaffLogin::ROLES) - 1) ? StaffLogin::ROLES : array_keys(StaffLogin::ROLES);
+    $ok('1. the set-up: the roles a staff login can hold (StaffLogin::ROLES) include manager and admin', in_array('manager', $roles, true) && in_array('admin', $roles, true), $roles);
+    $ok('1. no storable role is the CEO or the Project Manager (they are agent roles)', !preg_grep('/ceo|chief executive|project manager/i', $roles), $roles);
+    $as('founder'); $ok('1. Jason, on his own login, may act', $R::founderActorWhy() === '', $R::founderActorWhy()); $as('staff');
+    foreach ($roles as $r) { $asStaff($r); $w = $R::founderActorWhy(); $ok("1. a staff login with role '$r' is refused, with the reason", $w === $WHY, $w); }
+    foreach ([['manager', 'Project Manager'], ['admin', 'CEO'], ['general', 'Chief Executive Officer']] as [$r, $ti]) { $asStaff($r, $ti); $w = $R::founderActorWhy(); $ok("1. role '$r' with the title '$ti' is refused: a title never counts", $w === $WHY, $w); }
+    $noStaff(); $ok('1. no staff login is refused', $R::founderActorWhy() === $WHY); $as('staff');
 
-    // ---- 2. the page's Withdraw door (mayWithdrawBrief, source page) reads the same: a title alone opens nothing ------------------------------
+    // ---- 2. the page's Withdraw door (mayWithdrawBrief, source page) reads the same -----------------------------------------------------------------
     [$id, $a] = $brief(); $t = $k($a);
     $ok('2. the set-up: the CEO\'s brief waits on Jason', $open($id, $a), $S::openBriefs($pdo, $id));
-    $asStaff('Support agent', 'Project Manager'); $w = $R::mayWithdrawBrief($pdo, $t); $ok('2. page: a PM title without the role may not withdraw, with the reason', strpos($w, $NO) === 0, $w);
-    $asStaff('Support agent', 'CEO'); $w = $R::mayWithdrawBrief($pdo, $t); $ok('2. page: a CEO title without the role may not withdraw', strpos($w, $NO) === 0, $w);
-    $asStaff('Project Manager'); $ok('2. page: the PM role may withdraw', $R::mayWithdrawBrief($pdo, $t) === ''); $as('staff');
+    $asStaff('manager', 'Project Manager'); $w = $R::mayWithdrawBrief($pdo, $t); $ok('2. page: a staff manager titled Project Manager may not withdraw, with the reason', $w === $WHY, $w);
+    $asStaff('admin'); $w = $R::mayWithdrawBrief($pdo, $t); $ok('2. page: a staff admin may not withdraw', $w === $WHY, $w);
+    $as('founder'); $ok('2. page: Jason may withdraw', $R::mayWithdrawBrief($pdo, $t) === ''); $as('staff');
     $api = (string) file_get_contents(dirname($app) . '/website/api/support.php');
     $ok('2. the api\'s door asks mayWithdrawBrief before a withdrawal, and founderActorWhy before an Ask again', strpos($api, 'SupportRun::mayWithdrawBrief($pdo, $wk)) !== \'\') Response::error') !== false && strpos($api, 'SupportRun::founderActorWhy()) !== \'\') Response::error') !== false);
+    $con = (string) file_get_contents($app . '/admin/support-ticket-console.php'); $faq = (string) file_get_contents($app . '/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md');
+    $ok('2. the words say so: the page and the FAQ name Jason on the page, the CEO and the PM through their tasks', strpos($con, 'Only Jason asks a question again or withdraws it here; the CEO and the Project Manager do it through their own tasks.') !== false && strpos($faq, 'On the ticket\'s page, only Jason can withdraw') !== false && strpos($con . $faq, 'Only the CEO, the Project Manager and Jason') === false);
 
     // ---- 3. an agent's withdrawal: the carrier decides; empty fails closed, never the caller's $who ---------------------------------------------
     $carrier->setValue(null, ''); $w = $R::mayWithdrawBrief($pdo, $t, 'agent', 'CEO');
@@ -87,9 +91,10 @@ try {
     $ok('3. an agent-source withdrawal outside a result (no carrier), named CEO, is refused; the brief still waits', !$r['ok'] && $open($id, $a) && $k($a)['status'] !== 'Withdrawn', $r);
     $ok('3. its refusal is on the thread with the reason', (bool) $lines($id, 'Refused (agent, CEO): task_withdraw%' . $NO . '%'), $lines($id, 'Refused%'));
 
-    // ---- 4. the doors still open for the roles ---------------------------------------------------------------------------------------------------
-    $asStaff('CEO'); $r = $act($id, ['type' => 'task_withdraw', 'task_id' => $a, 'reason' => 'Sample: the CEO withdraws it']); $as('staff');
-    $ok('4. page: the CEO role withdraws the question', $r['ok'] && $k($a)['status'] === 'Withdrawn', $r);
+    // ---- 4. the CEO's own task withdraws it, through applyResult (the carrier is its row's agent) --------------------------------------------------
+    $c = $task($id, 'Withdraw the brief: asked twice', 'CEO', 'Running', 'task');
+    $res = $R::applyResult($pdo, ['task' => $c, 'outcome' => 'done', 'evidence' => 'Sample: the brief was asked twice', 'actions' => [['type' => 'task_withdraw', 'task_id' => $a, 'reason' => 'Sample: asked twice']]], 'Sample CEO session', 'agent');
+    $ok('4. a CEO task\'s result withdraws the question (the carrier is its row\'s agent)', $k($a)['status'] === 'Withdrawn', [$res, $k($a)['status']]);
 } catch (Throwable $x) { $ok('ran without an error', false, $x->getMessage() . ' @ ' . $x->getFile() . ':' . $x->getLine()); }
 finally { if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
 echo "\n" . ($n - $fails) . " passed, $fails failed\n"; exit($fails ? 1 : 0);

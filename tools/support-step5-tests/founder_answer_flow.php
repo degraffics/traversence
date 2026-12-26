@@ -3,7 +3,7 @@
 // A test Founder question goes from the wait to its result: Approve needs no typing and the server quotes what it approves; Change something on a Tier V
 // question makes exactly one CEO task (once per ruling line, a resend included), whose revised brief waits on him again; on a CEO brief the one task is the
 // brief's own, re-queued; Change my answer withdraws an unstarted change task by code; Review and Decide marks make no thread line and approve nothing;
-// only the CEO, the Project Manager and Jason withdraw a question asked of him; no other login's answer approves (#2481 stays true).
+// only Jason (on the page) and the CEO's or the PM's own tasks withdraw a question asked of him (#2583); no other login's answer approves (#2481 stays true).
 // Rulings: moves 22166, 22186 (1)(2), 21931 (1); the ADR gate's conditions, move 22483. Real classes on MariaDB, SAMPLE DATA, founder_answer_guard.php's set-up.
 //   php founder_answer_flow.php <site root copy>/app    (FR_TZ=UTC runs it in UTC; the default is live's zone, America/Phoenix)
 declare(strict_types=1);
@@ -145,7 +145,8 @@ try {
         $ok("5. $nm's Approve approves nothing", $asks($id, $a) && $revs($id) === 0, [$r, $is($id), $k($a)['status']]);
     }
     $fresh(); [$id, $a] = $brief(); $kb = $k($a);
-    foreach (['staff' => false, 'Project Manager' => true, 'CEO' => true, 'founder' => true] as $lv => $may) { $as($lv); $w = $R::mayWithdrawBrief($pdo, $kb); $as('staff'); $ok("5. withdraw his question as $lv: " . ($may ? 'allowed' : 'refused, with why'), $may ? $w === '' : strpos($w, 'Only the CEO, the Project Manager or Jason') === 0, $w); }
+    // #2583 (PM 23135): on the page only Jason; a staff login (any level) is refused; the CEO and the PM withdraw through their tasks (the agent results below)
+    foreach (['staff' => false, 'manager' => false, 'admin' => false, 'founder' => true] as $lv => $may) { $as($lv); $w = $R::mayWithdrawBrief($pdo, $kb); $as('staff'); $ok("5. withdraw his question on the page as $lv: " . ($may ? 'allowed' : 'refused, with why'), $may ? $w === '' : strpos($w, 'Only Jason withdraws a question asked of him') === 0, $w); }
     $res = function (int $id, int $carrier, int $target) use ($R) { try { return $R::applyResult($GLOBALS['pdo'], ['task' => $carrier, 'ticket' => $id, 'outcome' => 'done', 'evidence' => 'checked the brief', 'actions' => [['type' => 'task_withdraw', 'task_id' => $target, 'reason' => 'no longer needed']]], 'Session (sample)'); } catch (Throwable $x) { return 'thrown: ' . $x->getMessage(); } };
     foreach (['Support agent' => false, 'CEO' => true] as $ag => $may) {
         $fresh(); [$id, $a] = $brief(); $c = $task($id, 'Look at the brief', $ag, 'Running'); $res($id, $c, $a);

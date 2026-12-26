@@ -3,7 +3,7 @@
 // On his own login a ticket waiting for him shows his steps, one block per thing asked: Review (the question in its own words, "Why it's yours" from the
 // record, the lateness once), Decide (nothing chosen; Approve needs no typing; Change something needs words), Done; it opens at the first step he hasn't
 // marked, with no fragment. The page's own sends are the server's: the ruling body it posts approves only from his login; marks make no thread line.
-// Ask again and Withdraw sit inside the question, for the CEO, the Project Manager and Jason only, greyed with the reason for anyone else.
+// Ask again and Withdraw sit inside the question, for Jason only on the page (#2583, PM 23135: the CEO and the PM act through their tasks), greyed with the reason for anyone else.
 // Rulings: moves 22166, 22184, 22186 (1)(2), 22191, 22274, 21931 (1); 2529 r2 (ADR conditions, 22483). Real classes on MariaDB, SAMPLE DATA.
 //   php founder_page.php <site root copy>/app [<pages out dir>]    (FR_TZ=UTC runs it in UTC; the default is live's zone, America/Phoenix)
 //   node founder_page.mjs <pages out dir> [<shots dir>]
@@ -147,17 +147,17 @@ try {
     $fresh(); [$id, $a] = $brief();
     $hs = $page($id, 'staff'); $ts = $text($hs); $save('staff', $hs);
     $ok('6. staff: no steps; the box says only Jason answers, signed in as himself', $blocks($hs) === [] && strpos($ts, 'This ticket waits for Jason\'s answer.') !== false && strpos($ts, 'Only Jason can answer, with Record ruling on his own login.') !== false, mb_substr($ts, (int) mb_strpos($ts, 'This ticket waits'), 600));
-    $why = 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason, or asks it again.';
+    $why = 'Only Jason withdraws a question asked of him, or asks it again, on this page; the CEO and the Project Manager do it through their own tasks.';
     $ok('6. staff: Ask again and Withdraw are inside the question, greyed with the reason (R23)', preg_match('~data-fs="again"[^>]*aria-disabled="true" data-why="' . preg_quote($why, '~') . '"~', $hs) === 1 && preg_match('~data-fs="withdraw"[^>]*aria-disabled="true" data-why="' . preg_quote($why, '~') . '"~', $hs) === 1 && strpos($ts, 'This question: Ask again or Withdraw it') !== false, $box($hs));
-    $hp = $pageAs($id, 'Project Manager'); $save('pm', $hp);
-    $ok('6. the Project Manager: Withdraw is open; Ask again is greyed, since Jason hasn\'t answered yet', preg_match('~data-fs="withdraw" data-task="' . $a . '">~', $hp) === 1 && preg_match('~data-fs="again"[^>]*aria-disabled="true" data-why="Jason hasn&#039;t answered this yet~', $hp) === 1, $box($hp));
-    $asRole('Support agent'); $w1 = $R::founderActorWhy(); $asRole('Project Manager'); $w2 = $R::founderActorWhy(); $asRole('CEO'); $w3 = $R::founderActorWhy(); $as('founder'); $w4 = $R::founderActorWhy(); $as('staff');
-    $asRole('Support agent'); $mw = $R::mayWithdrawBrief($pdo, $k($a)); $as('staff');
-    $ok('6. the one role check: staff refused; the Project Manager, the CEO and Jason allowed; withdraw reads the same', $w1 . '.' === $why && $w2 === '' && $w3 === '' && $w4 === '' && $mw === $w1, [$w1, $w2, $w3, $w4, $mw]);
+    $hp = $page($id, 'founder'); $save('pm', $hp);   // #2583: on the page, Jason's own login is the one that may (the file keeps its name for the browser half)
+    $ok('6. Jason: Withdraw is open; Ask again is greyed, since he hasn\'t answered yet', preg_match('~data-fs="withdraw" data-task="' . $a . '">~', $hp) === 1 && preg_match('~data-fs="again"[^>]*aria-disabled="true" data-why="Jason hasn&#039;t answered this yet~', $hp) === 1, $box($hp));
+    $asRole('general'); $w1 = $R::founderActorWhy(); $asRole('manager'); $w2 = $R::founderActorWhy(); $asRole('admin'); $w3 = $R::founderActorWhy(); $as('founder'); $w4 = $R::founderActorWhy(); $as('staff');
+    $asRole('manager'); $mw = $R::mayWithdrawBrief($pdo, $k($a)); $as('staff');
+    $ok('6. the one check: staff logins (general, manager, admin) refused; Jason allowed; withdraw reads the same', $w1 . '.' === $why && $w2 === $w1 && $w3 === $w1 && $w4 === '' && $mw === $w1, [$w1, $w2, $w3, $w4, $mw]);
     $api = (string) file_get_contents(dirname($app) . '/website/api/support.php');
     $ok('6. the api\'s door asks it before an Ask again (a question to Jason on a CEO task)', preg_match("~=== 'question'.*?isCeo.*?asksFounder.*?SupportRun::founderActorWhy\(\)\) !== ''\) Response::error~s", $api) === 1);
-    $r = $act($id, ['type' => 'task_withdraw', 'task_id' => $a, 'reason' => 'Asked twice'], 'Project Manager');
-    $ok('6. Withdraw the question, by the Project Manager through the one applier: done, with Undo on its line', $r['ok'] && $k($a)['status'] === 'Withdrawn', [$r, $k($a)['status']]);
+    $as('founder'); $r = $act($id, ['type' => 'task_withdraw', 'task_id' => $a, 'reason' => 'Asked twice'], 'Jason'); $as('staff');
+    $ok('6. Withdraw the question, by Jason through the one applier: done, with Undo on its line', $r['ok'] && $k($a)['status'] === 'Withdrawn', [$r, $k($a)['status']]);
 
     // ---- 7. answered but not started: Ask again offered to those who may; his page shows no steps until he is asked again -----------------------
     $fresh(); [$id, $a] = $brief(); $asJ(fn () => $act($id, ['type' => 'ruling', 'mine' => 1, 'choice' => 'approve', 'text' => '', 'brief' => (string) $a], 'Jason'));
