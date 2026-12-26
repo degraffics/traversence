@@ -3,18 +3,6 @@
   {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2590,
-   "design": {
-    "kind": "mockup",
-    "role": "builder",
-    "ref": "handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png",
-    "note": "Built page shots: the list at 1280, with 'Late by 12 days' and 'Active \u2026' wrapping under their dates, and at 390 unchanged. One CSS rule, no new element."
-   },
-   "n": 23089,
-   "at": "2026-12-26T06:47:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-   "id": 2590,
    "record": {
     "kind": "decision",
     "body": "Build done, handed over on PR #2994: releases/handover/support-list-wrap-2590.zip sha256 7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af, on Sync 06:30 UTC (c29b958). Cause: 2b's Late by sat in a no-wrap Due cell, so the table's least width was 1060px, wider than the admin beside its rail at 1280. Fix: Date and Due wrap their second line and the date stays on one line, giving 1005px. support-list-wrap-test.php (list_status.php with late rows 46/0, then list_status.mjs 47/0 with the 240px rail check) fails on live and passes with the fix. Unchanged: list_waiting 38/0, site_share_display 33/0. Preflight passed, zipcheck clean. Waiting for: planning (ADR manager), build (Release & QA), Tier 4 (CTO), PM design. Record: handoffs/2590-build.md.",
@@ -4787,7 +4775,21 @@
    },
    "n": 23488,
    "at": "2026-12-26T19:53:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO), support #58 R3c-2 (recorded in queue.py until support move 476): Go on sha256 be738955\u2026d32d (PR #3027), which I hashed and diffed against 261450bc (my No-go, 23484). The only change in legal-seed.php is my correction, word for word ('Signed in, they're issued as soon as your order is charged, right after it's set up.'), plus release.json. The section now matches the money paths as built (23475, 23484), and it's published only when CartHold::on() turns true.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "be73895570c82bba6218f82d3a33c19809415bfd24c634cc5d40bf3ff5fed32d"
+   },
+   "n": 23489,
+   "at": "2026-12-26T19:53:18Z"
   }
  ],
- "last_n": 23488
+ "last_n": 23489
 }
