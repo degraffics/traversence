@@ -85,29 +85,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "(top)",
-    "founderActorWhy",
-    "mayWithdrawBrief"
-   ],
-   "kind": "change",
-   "session": "#2583 builder (session_01CXLi5hxAeCYEBBBLRDSEmW)",
-   "why": "#2583 \u00b7 #2583: founderActorWhy's docblock (between functions) says the role-only reading",
-   "since": "2026-12-26T07:53:05Z",
-   "expires": "2026-12-26T12:01:53Z",
-   "release": "founder-actor-role-2583",
-   "callers": {
-    "founderActorWhy": [
-     "app/admin/support-ticket-console.php",
-     "website/api/support.php"
-    ],
-    "mayWithdrawBrief": [
-     "website/api/support.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "ensureTaskColumns",
@@ -198,15 +175,27 @@
    "callers": {}
   },
   {
-   "path": "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md",
-   "functions": [],
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "founderActorWhy",
+    "mayWithdrawBrief"
+   ],
    "kind": "change",
-   "session": "#2583 builder (session_01CXLi5hxAeCYEBBBLRDSEmW)",
-   "why": "#2583 \u00b7 #2583: who may withdraw or ask again is known by role, never title",
-   "since": "2026-12-26T07:59:30Z",
-   "expires": "2026-12-26T11:59:30Z",
+   "session": "session_01CXLi5hxAeCYEBBBLRDSEmW",
+   "why": "#2583 \u00b7 #2583: on the page only Jason; the CEO and PM through their tasks; an empty carrier fails closed",
+   "since": "2026-12-26T09:58:38Z",
+   "expires": "2026-12-26T13:58:38Z",
    "release": "founder-actor-role-2583",
-   "callers": {}
+   "callers": {
+    "founderActorWhy": [
+     "app/admin/support-ticket-console.php",
+     "website/api/support.php"
+    ],
+    "mayWithdrawBrief": [
+     "website/api/support.php"
+    ]
+   }
   },
   {
    "path": "app/admin/support-ticket-console.php",
@@ -215,10 +204,21 @@
     "tv_support_founder_steps"
    ],
    "kind": "change",
-   "session": "#2583 builder (session_01CXLi5hxAeCYEBBBLRDSEmW)",
-   "why": "#2583 \u00b7 #2583 (PM 23135): on the page only Jason may Ask again or Withdraw; the words say so",
-   "since": "2026-12-26T08:57:12Z",
-   "expires": "2026-12-26T12:57:12Z",
+   "session": "session_01CXLi5hxAeCYEBBBLRDSEmW",
+   "why": "#2583 \u00b7 #2583 (PM 23135): the fold's words: only Jason on the page",
+   "since": "2026-12-26T09:58:44Z",
+   "expires": "2026-12-26T13:58:44Z",
+   "release": "founder-actor-role-2583",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hxAeCYEBBBLRDSEmW",
+   "why": "#2583 \u00b7 #2583: FAQ 0130 says who may withdraw or ask again",
+   "since": "2026-12-26T09:58:48Z",
+   "expires": "2026-12-26T13:58:48Z",
    "release": "founder-actor-role-2583",
    "callers": {}
   }
