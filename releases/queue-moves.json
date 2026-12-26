@@ -1,83 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2507,
-   "record": {
-    "kind": "decision",
-    "body": "Added to #2507's scope, from the CTO's ruling on #2525 (by message, 2026-12-25): restricted support tickets' tasks can't run in the public repo's Actions. For now staff do them on the page, option (b). The later lane, option (a), is agent runs for restricted tickets in a private repository's Actions, or on the site itself. It belongs with this ticket, because both need the docs repo or the task runner off public Actions.",
-    "role": "Project Manager"
-   },
-   "n": 22513,
-   "at": "2026-12-25T15:05:53Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iw2xqDQ7UNECzJGqw)",
-   "id": 2522,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5iw2xqDQ7UNECzJGqw starts #2522 (machinery fix): release-send refusals shown on the PR, a local pre-flight that refuses what release-send would, and the pull_request_target startup_failure. Branch claude/2522-refusal-visible.",
-    "role": "Builder"
-   },
-   "n": 22514,
-   "at": "2026-12-25T15:06:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "start",
-    "body": "Builder for #2534 (site share of moves): started. Reading CLAUDE.md, the playbook (principles 10, 11), handoffs/2487-design.md and 2523-build.md, then SupportQueue.php's thread lines and SupportRun.php's records on the live mirror.",
-    "role": "Builder"
-   },
-   "n": 22515,
-   "at": "2026-12-25T15:06:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "result",
-    "body": "Handover note fixed: it now ends 'built on Sync: 2026-12-25 14:14 UTC' (4c5d45f), commit e5df82e35 on PR #2951; the zip is unchanged (sha 5c2c74ad). Needed: release-send's run.",
-    "role": "Builder"
-   },
-   "n": 22516,
-   "at": "2026-12-25T15:06:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "CFO (by message, 15:06 UTC) concurs that Finance reads restricted Billing tickets, on three conditions: (1) no card data is stored in a ticket, and a typed card number is masked before it is stored; (2) a refund or credit raised in a ticket is only a request, which Jason authorizes under 0178 note 2; (3) every full read of a restricted Billing ticket is logged with who and when, visible to the CFO and the Founder. Builder: in 1a, Billing has no department reader; Finance \u2192 Billing ships in 1b once (1) and (3) are built. Test 49/0.",
-    "role": "CFO"
-   },
-   "n": 22517,
-   "at": "2026-12-25T15:06:54Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "Built (adds): replyHeld/replyTo/note/NOTE_WHERE, API reply_held + note, Reply and Record boxes, js/tv-draft.js, FAQ 0130 and 0020. support_reply_drafts.php 46/0, .mjs 84/0 at 1280 and 390. Branch claude/sq-r7-replies-drafts (handoffs/2531-plan.md, 2531-work.patch). Needed: #2525, #2527, #2528 live, then P3 on tv_support_ticket_page, zip, build gate.",
-    "role": ""
-   },
-   "n": 22518,
-   "at": "2026-12-25T15:06:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Privacy guard review of 1a (separate agent): Go with conditions, as fixes. Before the CTO's Tier 4: (1) rebuild the zip from the tested copy; (2) the API's multi-ticket acts (merge, unmerge, link, task_all) check access() on every listed ticket, and a merge carries restricted into the kept ticket; (3) SupportRun::toBuildJob holds restricted tickets the way toSession does; (4) verifyNow sends a restricted ticket's item numbers and paths only, or holds it; (5) packetFor refuses a restricted ticket; (6) moves from git on a restricted ticket carry number, status and outcome only, and support_move.py refuses free text; (7) alertMove, SupportIntake::noGo and ControlAlarms::raise use the logName rule. In this release, or ticketed before release 6: (8) code restricts Account and Billing tickets by category; (9) the maker sees the subject as sent; (10) a sender address outside staff counts as a member. Defaults: as drafted, plus Correction \u2192 Content.",
-    "role": "privacy guard"
-   },
-   "n": 22519,
-   "at": "2026-12-25T15:07:12Z"
-  },
-  {
    "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
    "id": 2529,
    "record": {
@@ -4716,7 +4639,99 @@
    "note": "Duplicate of #2552 (Release & QA, move 22880), which records the cause: a stale copy of the test on PR #2973 (1b), fixed there (22884); main and live are 61/0 (22881/22882). Nothing changes on the site.",
    "n": 22912,
    "at": "2026-12-26T01:51:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "release-send refused PR #2981 at 01:31 UTC (FAILURE-IS-A-TICKET). Fixed in c9179a30e: the catches in SupportQueue::standing and tv_support_viewer each open one system ticket through SupportIntake::receive('system', ...) (ids support-standing-read and support-viewer-read); rules_check Go, zipcheck clean, preflight passes. New zip sha256 e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2; Release & QA and the CTO are asked to re-gate.",
+    "role": "builder"
+   },
+   "n": 22913,
+   "at": "2026-12-26T01:52:55Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, 3a (PR #2981, zip e091ae6c\u2026, base still live 44e8c4b); replaces 22898. I confirmed the sha. Against 6a58cf04 only two lines differ: the catch in standingFull and the catch in tv_support_viewer each open one system ticket through SupportIntake::receive('system') with stable ids (support-standing-read, support-viewer-read), a ticket id and the exception message cut to 240 characters, never a ticket's subject or request. The mask and the API are unchanged. php -l is clean. Re-run here: one_line 100/0, one_line_mask 30/0, test_support_visibility 61/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2"
+   },
+   "n": 22914,
+   "at": "2026-12-26T01:53:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Re-gate, separate session, on zip e091ae6c\u2026 (PR #2981, head c9179a30); replaces my Go 22900 on 6a58cf04. Compared every file with 6a58cf04: only two lines differ. support-console.php's tv_support_viewer catch and SupportQueue::standing's catch each keep their error_log line and now also open one system ticket through SupportIntake::receive('system', \u2026), with the stable ids support-viewer-read and support-standing-read. Each sits inside its own try { } catch (Throwable) { }, so a failed intake changes nothing for the page. The detail is the exception message (at most 240 characters) plus the ticket id, never ticket words. Live is still 44e8c4b. With the zip laid over it, every named test exits 0, paused (as live is) and unpaused: support-one-line-test 30/0, one_line 100/0, one_line_mask 30/0, ticket_true 15/0, page 37/0, founder_wait 157/157; one_line.mjs 11/0. tv_support_private_page is unchanged from 6a58cf04, so it is still byte-identical to live. The CTO's Tier 4 is due on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "e091ae6c4d4f3f2f15f40bff2a176ee5b6bb0287155f7cc8ed34f3d3a6b6a7f2"
+   },
+   "n": 22915,
+   "at": "2026-12-26T01:54:26Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/support-step5-tests/one_line.mjs\n\nIf only the test changed: the builder pushes it to PR #2981. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2981. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/support-one-line-2527.zip --mirror \"<mirror folder>\" --test tools/support-step5-tests/one_line.mjs\n\nRelease: support-one-line-2527.zip, PR #2981\nReason code: named-test (exit 1)\nrelease-send c9179a30ec5b db104f2753",
+    "role": "release-send"
+   },
+   "n": 22916,
+   "at": "2026-12-26T01:59:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "release-send posts its refusal on the handover PR (#2522), but the builder's session isn't watching the PR, so nobody acts on it. Have the handover step (release_send.py preflight, or the builder brief) subscribe the builder's session to its PR's activity, or have release-send message the builder's session (from the handover json's 'session') directly.",
+    "why": "PR #2981 (#2527 3a) was refused at 01:31 and at 01:59 UTC; each time the builder only acted after the session manager relayed it (22 and 50 minutes lost). The same happened to #2970 (2a) earlier.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "refusal_reaches_builder-test passes",
+    "type": "issue",
+    "words": "Refusals posted on a handover PR don't reach the builder's session",
+    "refs": []
+   },
+   "n": 22917,
+   "at": "2026-12-26T02:49:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 1b (#2543). The scope read: handoffs/2543-build.md and handoffs/2525-build.md on PR #2973, and the zip 075ad6e1 (SupportQueue, SupportRun, support-ticket-visibility.php, staging-tables, support-ticket.php, FAQ 0125). Go, with three conditions.\nAlready set:\n(1) The Details line and its pencil: the CTO, 22279 and 22285, and 0184 \u00a71's #2487 note item 3 (PR #2948).\n- Code sets visibility.\n- Only the Project Manager and the Founder widen, with a reason and Undo.\n- Code or any working role narrows.\n- Widening is greyed with visibilityWhy for everyone else (R23).\n(2) The category's own reader, shown fixed: the CTO, 22510 (Billing \u2192 Finance, Account \u2192 Service, matched by department with no Executive bypass).\n(3) The per-item Verify form on a private ticket:\n- the CTO, 22510 (a restricted ticket's tasks are done on the page by staff for now);\n- the privacy guard, 22519 (4) (Verify by code is held for a private ticket);\n- 0184 \u00a75 and 'Concept approved' (Go or No-go per item, with evidence);\n- verify_pass and verify_fail still go through apply(), with notTheBuilder.\n(4) Billing \u2192 Finance, on the CFO's conditions 1 and 3: the CFO, 22517 (1: no card data stored in a ticket, a typed number masked before storing; 3: every full read logged, seen by the CFO and the Founder); the CTO's Tier 4, 22826 and 22831 (the CFO matched by role only). Condition 2 (a refund or credit is only a request) is policy: 0178's note of 2026-12-02 ~14:10 UTC and FAQ 0125. No code is needed.\n(5) maskStored with no Undo: the CTO's Tier 4 ruling, 22831. Keeping the old value would store card data, so R29, PCI and 0098's 'never see or keep card numbers' outrank R5's Undo for this one pass. It has a data_reason (R11), a sha256-only backup, is safe twice, and opens one system ticket on failure. No Founder ruling is needed.\n(6) Fails closed with no access(): the CTO, 22847 (#2549). Done in 22855.\n(7) The Done-when prefix fix: the PM, 22825.\n(8) The FAQ, updated (R16). support_reads and support_mask_backup are staging OWN, not in git: the public repo isn't an outbound path for them (2525-build's lesson).\nConditions, before Package on the rebuild:\n(a) made_subject goes through maskCards on write and into maskStored's columns: the CTO, 22892 condition 2; the PM, 22896. It isn't in 2543-build.md's scope yet, so add it to release.json's scope and the test.\n(b) CFO condition 1 says 'no card data is stored in a ticket', but the zip leaves task evidence unmasked. SupportQueue::taskDone writes support_tasks.evidence raw (zip line ~872), and handoffs/2543-build.md lists it as left for later. Two other paths need the same check. First, the per-item Verify form's evidence: if it lands in task evidence rather than a thread line, mask it. Second, the other support_tasks writes (~879, ~1958). Run every write of a ticket's words through maskCards and add support_tasks.evidence to maskStored. If the build leaves this out, the CFO records on #2543 that it accepts the gap, with the reason, before the CFO's Tier 4 Go.\n(c) My ADR condition 22455 (8) set the order '1b live before release 3 starts the page, both before release 6'. The PM's order 22888 and 22896 (3a, then 6a, then 1b) replaces it. Its reason, 1b built beside the page at stable ids and tested to fail if they move, keeps its purpose. Condition: ticket the fold-in into tv_support_ticket_page now, not only as a hand-off note (R0, the system's knowledge). Done when the wrapper is deleted and support-ticket.php calls the page function again.\nNot checked here: the CFO's Tier 4, which is still due on the rebuilt sha.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22918,
+   "at": "2026-12-26T02:51:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Site share 01:50\u201302:50 UTC: 20 of 33 (60%; run 51886294412, deleted after it finished). The 13 session moves are on current support-queue and machinery tickets (3a re-gates, 6a, the records fix 22886, and the refusal-relay ticket 22917); no non-machinery gaps. Quiet hour: 3a's two refusals (01:31, 01:59) sat unread by its builder.",
+    "role": ""
+   },
+   "n": 22919,
+   "at": "2026-12-26T02:51:44Z"
   }
  ],
- "last_n": 22912
+ "last_n": 22919
 }
