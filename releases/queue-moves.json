@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2537,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2990 support-founder-steps-2537.zip (sha256 b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184): support-founder-steps-2537.zip is in main (a1e865791, PR #2990), run https://github.com/degraffics/traversence/actions/runs/51906120150.",
-    "role": "release-send"
-   },
-   "n": 23054,
-   "at": "2026-12-26T06:05:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
    "id": 2537,
    "record": {
@@ -4761,7 +4750,25 @@
    },
    "n": 23453,
    "at": "2026-12-26T19:11:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "Jason's ruling 2026-12-26 ~19:05 UTC (decisions/0184 \u00a78 note): a builder's own build records on the ticket it builds (start, result, release, end, recorded with a Builder role) no longer count as session moves in SiteShare's count or its per-step System tickets. Every other session move still counts.",
+    "why": "Builds need a session; counting them hid which routine steps the site still leaves to sessions (stage moves, planning, release order, claims, gates), the steps to move to the site next.",
+    "source": "",
+    "goal": "the money it protects",
+    "goal_words": "the money it protects",
+    "level": "urgent",
+    "done_when": "On a ticket with only a builder's records plus site moves, the share is 100%, no System ticket opens for those records, and the summary shows the build count separately; with a test.",
+    "type": "issue",
+    "words": "In SiteShare (forTickets, summary, and the flagger that opens site-share-<source>-<step> tickets), exclude records whose role starts with 'Builder' and whose kind is start, result, release or end, from the session count and the flags; report them as a separate 'build' count.",
+    "refs": []
+   },
+   "n": 23454,
+   "at": "2026-12-26T19:15:12Z"
   }
  ],
- "last_n": 23453
+ "last_n": 23454
 }
