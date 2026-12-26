@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "PM design conditions (22822) met: brand-coloured checkboxes and radios with a gap before each label; each greyed department carries its reason as All staff does; the evidence box is a wrapping textarea at 390 (handoffs/2543-design/build-inside-open-390.png). Test 33/0, 61/0. New zip sha256 f933339e523a8506edf6d352a761ffac1f6e4bd3d95595bd7c81ca8324aa3661 (PR #2973); gates go on this sha.",
-    "role": "builder"
-   },
-   "n": 22827,
-   "at": "2026-12-25T23:09:40Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2543,
    "record": {
@@ -4802,7 +4791,20 @@
    },
    "n": 23226,
    "at": "2026-12-26T13:29:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Delta read of PR #2974 (gate roles, the ticket from move 22833; reviewed at ddac5be6 as 22859), now at head 4e15a54f with main merged in: Go. The delta against ddac5be6: (1) its own tell_wait and wait_text are removed, and the gate wait is now told only by #2558's session_tell.tell(\u2026, 'wait', \u2026) in cmd_next, so there are no double posts (no tell_wait is left in release_send.py). (2) Both imports are kept: gate_roles and session_tell. (3) The gates() hunks now sit on the merged gates(\u2026, roles=()) from #2995, and the build gate refuses the builder's own session too, with gate_roles.problem() for build and tier4. tier4_missing (#2995), which runs when roles are given, is untouched. (4) The workflow comment is rebased under #2558's. gate_roles.problem('build', \u2026) accepts 'Release & QA Engineering Lead', 'release-qa' and 'Release and QA', and refuses 'Builder' and an empty role with the fix. Tests on the head, all exit 0: test_gate_role_accepted, gates_test (its build Go now comes from a separate QA session), release_send_test, test_refusal_reaches_builder, test_live_wakes_next, test_tier4_roles_required, test_order_over_claims, claims-return-on-live-test, release-send-refusal-test, preflight-parity-test. The PM may merge it (recorded here on #2534 because move 22833's ticket number isn't in git).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go"
+   },
+   "n": 23227,
+   "at": "2026-12-26T13:30:24Z"
   }
  ],
- "last_n": 23226
+ "last_n": 23227
 }
