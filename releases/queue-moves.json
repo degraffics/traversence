@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
-    "kind": "start",
-    "body": "Builder of release 3a (support-one-line-2527, PR #2981); my first start, move 22442, has rotated out of releases/queue-moves.json",
-    "role": "builder"
-   },
-   "n": 22924,
-   "at": "2026-12-26T02:58:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-   "id": 2527,
-   "record": {
     "kind": "result",
     "body": "release-send refused c87d4787 (one_line.mjs). Root cause reproduced on Playwright 1.48.2, the release check's pinned version: its fake clock counts the answer's arrival as one more second, so the gaps read 16 s and 121 s. Fixed in 66ca6db11 with a 1-second tolerance; the backoff and hidden-tab checks still catch their faults. It passes on 1.48.2 and 1.63. The zip is unchanged (e091ae6c). The start was recorded again (22924), because 22442 had rotated out of queue-moves.json.",
     "role": "builder"
@@ -4800,7 +4789,18 @@
    },
    "n": 23323,
    "at": "2026-12-26T15:56:10Z"
+  },
+  {
+   "session": "Builder (#2622) (session_01CXLi5ifng5QWBLR7i7T3Q3)",
+   "id": 2622,
+   "record": {
+    "kind": "end",
+    "body": "Builder (#2622): live as Release #888, byte-checked (sync 372c713; deliveries/migration-comments-2622.json). Releases::addOnlyProblem reads migrations without comments (executable /*! */ text kept; quoted guard strings kept); zip check twin in main via #3016 and #3017. Claims returned. What the system learned: a check that matches a pattern over source text must read it as its runner does (comments out, executable comments in); its twin lives in zipcheck.py so builders see the site's verdict first; add-only-2622 tests pin both.",
+    "role": "Builder (#2622)"
+   },
+   "n": 23324,
+   "at": "2026-12-26T15:56:41Z"
   }
  ],
- "last_n": 23323
+ "last_n": 23324
 }
