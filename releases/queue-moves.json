@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-   "id": 2372,
-   "record": {
-    "kind": "start",
-    "body": "R1 rework r2 (cart-hold-r1-2372-2), continuing from the first R1 builder's end record 22625: the nine fixes from the CFO's 22612, the CTO's 22614 and Release & QA's 22620, per handoffs/2372-r1-build.md Rework r2. Claimed CartHold.php, CartMove.php, CartHoldGoCodes.php; the rest re-claimed when the r1 claims lapse (19:57-20:15 UTC).",
-    "role": "Builder R1"
-   },
-   "n": 22651,
-   "at": "2026-12-25T19:01:36Z"
-  },
-  {
    "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
    "id": 2539,
    "record": {
@@ -4783,7 +4772,25 @@
    },
    "n": 23050,
    "at": "2026-12-26T05:58:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "/api/site-share.php (#2534) returns each ticket's site and session move counts for ?ids= and in ?hours='s ticket list without SupportQueue::access(): a restricted ticket's counts go to staff who can't read it. Filter by access() === 'full', failing closed.",
+    "why": "Found building #2538 (the display): the page shows a private ticket's counts only to a reader who sees it in full; the endpoint must follow the same rule (PM, #2538 brief: access checks fail closed).",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "site-share-display-test passes",
+    "type": "issue",
+    "words": "A private support ticket's site-share counts reach any Back-Office staff through /api/site-share.php",
+    "refs": []
+   },
+   "n": 23051,
+   "at": "2026-12-26T05:58:58Z"
   }
  ],
- "last_n": 23050
+ "last_n": 23051
 }
