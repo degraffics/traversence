@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T08:49:32.232Z",
+ "at": "2026-12-26T08:57:46.759Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10711,7 +10711,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (2,237 ms for 7 records (usual 11 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,026 ms for 3 records (usual 11 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -20327,6 +20327,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2600,
+   "at_utc": "2026-12-26T08:57:10Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Replace the fixed role list in SupportRun::founderActorWhy (who may Withdraw or Ask again on a Founder question) with an Access::can permission, e.g. support.founder_question.manage. Its defaults are set by the CIO under decisions/0109 (Access::can, greye",
+   "what": "Replace the fixed role list in SupportRun::founderActorWhy (who may Withdraw or Ask again on a Founder question) with an Access::can permission, e.g. support.founder_question.manage. Its defaults are set by the CIO under decisions/0109 (Access::can, greyed with the reason). Today only Jason may act on the page, and the CEO and PM act through their agent tasks.",
+   "was": "task",
+   "why": "Founder question actions: an Access::can permission instead of a role list",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 08:57 UTC · Create new ticket, draft #139",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "founder_question_permission-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2600 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -20917,9 +20956,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13941,
+   "agent": 13943,
    "escalation": 133,
-   "substitution": 1823,
+   "substitution": 1828,
    "person": 4145,
    "governance": 102
   },
@@ -21031,9 +21070,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 181,
+    "agent": 183,
     "escalation": 0,
-    "substitution": 151,
+    "substitution": 156,
     "person": 43,
     "governance": 0
    }
@@ -21041,7 +21080,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 315,
+    "agent": 317,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21139,7 +21178,7 @@
     "role": "Project Manager",
     "agent": 9407,
     "escalation": 116,
-    "substitution": 1087,
+    "substitution": 1092,
     "person": 1450,
     "governance": 34
    },
@@ -22378,7 +22417,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 61,
+    "agent": 63,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22434,7 +22473,7 @@
     "role": "Project Manager",
     "agent": 92,
     "escalation": 0,
-    "substitution": 36,
+    "substitution": 41,
     "person": 8,
     "governance": 0
    },
@@ -22458,6 +22497,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2583,
+    "at_utc": "2026-12-26T08:57:05Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2583,
+    "at_utc": "2026-12-26T08:57:02Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2583,
+    "at_utc": "2026-12-26T08:56:21Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2583,
+    "at_utc": "2026-12-26T08:52:23Z",
+    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T08:52:20Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2563,
     "at_utc": "2026-12-26T08:20:33Z",
@@ -22597,47 +22671,12 @@
     "who": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
     "step": "design:mockup",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2590,
-    "at_utc": "2026-12-26T06:48:01Z",
-    "who": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2538,
-    "at_utc": "2026-12-26T06:26:26Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2536,
-    "at_utc": "2026-12-26T06:26:23Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2538,
-    "at_utc": "2026-12-26T06:21:58Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2538,
-    "at_utc": "2026-12-26T06:18:21Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 373,
+  "planning": 374,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
