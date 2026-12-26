@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iVGuxPLSUtiQR31d8)",
-   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
-   "record": {
-    "kind": "start",
-    "body": "Builder starts: accept the release-qa slug in release_send, refuse unaccepted gate roles in queue.py at record time, post gate waits to the PR once; plus the PM's addition (build gate never from the builder's session). Branch claude/gate-role-accepted.",
-    "role": "builder"
-   },
-   "n": 22840,
-   "at": "2026-12-25T23:59:39Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2525,
    "record": {
@@ -4792,7 +4781,18 @@
    },
    "n": 23239,
    "at": "2026-12-26T13:38:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-26 ~13:40 UTC: 'Merge 3006'. PR #3006 (move 23212's ticket) is merged at b6df033b by the session manager on his word. Release & QA reviewed 128c0a8c as ready, but its record was refused by Claude Code's auto-mode check, so Jason's OK is the approval of record. From now on release-send merges a non-release PR once an independent Release & QA Go is on its head sha and its checks are green. Guard-rail paths (.github/, .claude/, CLAUDE.md, README.md, decisions/, session-hooks, rules.json, tools/page-audit/ and tools/pm-task/ except tests) wait for a person.",
+    "role": "Project Manager"
+   },
+   "n": 23240,
+   "at": "2026-12-26T13:38:59Z"
   }
  ],
- "last_n": 23239
+ "last_n": 23240
 }
