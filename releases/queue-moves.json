@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2532,
-   "stage": "confirmation",
-   "n": 22764,
-   "at": "2026-12-25T20:49:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
@@ -4782,7 +4775,18 @@
    "note": "Test-only: queue_turn.php passes 62/62 on live (832a2f7 and d0d55bd). 22982's failure came from an app copy without data/support-queue-playbooks.json; the test now stops and names the missing file. PR #2999, 9affcb69, in main (move 23162).",
    "n": 23163,
    "at": "2026-12-26T10:55:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gzegYvfRJFffzsnCF)",
+   "id": 2569,
+   "record": {
+    "kind": "result",
+    "body": "Built and handed over on PR #3000: releases/handover/support-ceo-ask-line-2569.zip, sha256 a30a65786853b9780add167be8855cb69ccf538129a7b8a45f85b92aa9b4addf, on live 832a2f7 (Sync 10:52 UTC, which holds #2563). Per PM 23160: SupportQueue::waitingLines reads 'ceo' (me 'the CEO', mine). SupportRun::packet gives a CEO-owned task waiting_for_you: 'Nothing open to staff waits for your answer.' or 'N tickets open to staff wait for your answer: <no> <title> <link>; \u2026', its own ticket '(this one)'. It is read as no login, so a private ticket is never named or counted. A failed read is never a count. No page change; tv_support_viewer is unchanged. FAQ 0155 says so. Tests: support_ceo_viewer 18/0 (8 fail on live), list_waiting 38/0, ticket_true 16/0. Seven other support suites are identical with and without the release. Zip check clean (warning only: #2563's claim, which is already live). Preflight passed. Waiting for the planning (ADR manager) and build (Release & QA) gates; Tier 4 (CTO) if required. Record: handoffs/2569-build.md.",
+    "role": "Builder"
+   },
+   "n": 23164,
+   "at": "2026-12-26T11:01:43Z"
   }
  ],
- "last_n": 23163
+ "last_n": 23164
 }
