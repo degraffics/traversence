@@ -6188,6 +6188,17 @@
     }
    ],
    "session": "st-1111-261226171003"
+  },
+  {
+   "n": 463,
+   "event": "record",
+   "kind": "decision",
+   "note": "Cause found (live-read job_runs and dispatch_runs, runs deleted after reading). A real fault, not a one-off. The one scheduler call that started at 09:01 AZ (16:01 UTC; job_runs 139130) was killed while it waited on guide_live_tick, which ran 2 min 8 s and finished OK (139132). The call never reached its shutdown: no finished_at. Routine run 26496 never finished either, so its class lock stayed held for its whole 900 s lifetime (Dispatcher::CLASSES routine). Every call from 16:02 to 16:16 UTC said 'Routine: the last run still holds its lock; this one stood down.' Routine ran again only at 16:17, where Fast recorded the crash against guide_live_tick. daily_report (due at :02 hourly) started at 16:17. ControlAlarms counts it late at last start (15:04) + 60 min + 5 min + 300 s grace = 16:14, so the alarm was raised and then cleared at 16:17. The same thing happened at 06:01 and 07:01 AZ (13:17 and 14:17 UTC starts, crash recorded each time): 3 raises in a day is flapping. Every Routine job loses about 15 minutes each time, not only the daily report. The fix at the cause: the class lock becomes a short lease that the live run renews while it waits (heartbeat), so a killed call frees Routine within about 90 s, not 15 min. A crash on a job whose own run finished OK is recorded as the call's stop, not as the job's failure. The alarm's thresholds are right for an hourly-checked daily job: the delay was real.",
+   "role": "Builder (#2626)",
+   "session": "session_01CXLi5k1rSpUSQd88wri6eF",
+   "links": [],
+   "evidence": "Cause found (live-read job_runs and dispatch_runs, runs deleted after reading). A real fault, not a one-off. The one scheduler call that started at 09:01 AZ (16:01 UTC; job_runs 139130) was killed while it waited on guide_live_tick, which ran 2 min 8 s and finished OK (139132). The call never reached its shutdown: no finished_at. Routine run 26496 never finished either, so its class lock stayed held for its whole 900 s lifetime (Dispatcher::CLASSES routine). Every call from 16:02 to 16:16 UTC said 'Routine: the last run still holds its lock; this one stood down.' Routine ran again only at 16:17, where Fast recorded the crash against guide_live_tick. daily_report (due at :02 hourly) started at 16:17. ControlAlarms counts it late at last start (15:04) + 60 min + 5 min + 300 s grace = 16:14, so the alarm was raised and then cleared at 16:17. The same thing happened at 06:01 and 07:01 AZ (13:17 and 14:17 UTC starts, crash recorded each time): 3 raises in a day is flapping. Every Routine job loses about 15 minutes each time, not only the daily report. The fix at the cause: the class lock becomes a short lease that the live run renews while it waits (heartbeat), so a killed call frees Routine within about 90 s, not 15 min. A crash on a job whose own run finished OK is recorded as the call's stop, not as the job's failure. The alarm's thresholds are right for an hourly-checked daily job: the delay was real.",
+   "ticket": 2626
   }
  ]
 }
