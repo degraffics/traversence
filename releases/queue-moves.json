@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "release-send pushed 31cea2096a28b87e613b9455b5ed6e2acabbb0ff for PR #2960 support-current-work-2532.zip (sha256 ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 22738,
-   "at": "2026-12-25T20:16:36Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2532,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2960 support-current-work-2532.zip (sha256 ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59): support-current-work-2532.zip is in main (cb9cd56d0, PR #2960), run https://github.com/degraffics/traversence/actions/runs/51841117794.",
-    "role": "release-send"
-   },
-   "n": 22739,
-   "at": "2026-12-25T20:16:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R1 is live: cart-hold-r1-2372-2 (PR #2959 merged 9f93b1d, zip sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc), Sync 2026-12-25 20:12 UTC, all 8 files byte-identical on the mirror. Switched off until R3 (CartHold::ON = false). R2 and R3a-1 rebase on it; the build record is handoffs/2372-r1-build.md, 'Live'.",
-    "role": "Builder R1"
-   },
-   "n": 22740,
-   "at": "2026-12-25T20:18:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2540,
-   "record": {
-    "kind": "end",
-    "body": "Merged into main: PR #2965 (https://github.com/degraffics/traversence/pull/2965), squash 98d4e69d, all gates Go (ADR 22715/22716, Planning, design notpage, Build 22730/22731, Tier 4 CTO at 2df54b24). Handoff handoffs/2540-build.md. Next: #2541's first live dispatch (read=site-share hours=1) by the session manager's check-in.",
-    "role": "builder"
-   },
-   "n": 22741,
-   "at": "2026-12-25T20:18:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2541,
    "record": {
@@ -4793,7 +4749,54 @@
    },
    "n": 23137,
    "at": "2026-12-26T08:56:52Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hxAeCYEBBBLRDSEmW)",
+   "id": 2583,
+   "record": {
+    "kind": "end",
+    "body": "Rebuilt on PM 23135 (Release & QA No-go 23134): on the page only Jason (Access::isFounder) may Ask again or Withdraw; the CEO and PM through their tasks (carrier, empty fails closed). Zip sha256 34f25613b3de5b30d03e3b156008a9132c1d624ba3abd846cd843147a42de4b4 on mirror 6867c56, PR #2997. founder_actor_role 29/0 (19 fail on live; storable roles only); support-founder-page-test passes; founder_answer_flow 47/0; founder_wait 157/0; founder_remind 135/0. Words and FAQ 0130 changed (shots handoffs/2583-design). Preflight passed. Needs fresh build (Release & QA) and Tier 4 (CTO) on this sha; planning's Go was on c8e658a6.",
+    "role": "builder"
+   },
+   "n": 23138,
+   "at": "2026-12-26T09:03:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Site share 08:50\u201309:50 UTC: words Site 37 of 51 moves (72%) \u00b7 14 by sessions (run 51930564564, my own dispatch, deleted). Session moves are on #2583 (the ruling and its rebuild), #2563 and the follow-up tickets; no non-machinery gaps. #2583's re-gate waited 45 minutes because the Release & QA session went idle on its question; I relayed the ruling.",
+    "role": ""
+   },
+   "n": 23139,
+   "at": "2026-12-26T09:51:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2583,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2583 rebuild, separate session, zip 34f25613\u2026b4b4 (PR #2997, head c2d74f0e4); replaces my No-go 23134 and follows option (2), PM 23135 and CTO 23136. Laid over fresh copies of live 6867c56 (still live), paused and unpaused, a new copy per test. Every test exits 0 both ways: founder_actor_role 29/0, support-founder-page-test 96/0, founder_answer_flow 47/0, founder_wait 157/0, founder_remind 135/0, and the shared ticket-page tests ticket_layout 18/0, ticket 27/0, ticket_true 16/0, support-visibility-details-test 39/0, test_support_visibility 61/0, b1_actions 35/0, no_dead_ends 40/0, support-one-line-test 130/0. founder_actor_role fails on live alone (19 fails, among them 'role owner is refused'): it now tests real StaffLogin::ROLES values, not stubbed CEO/PM roles. Read: founderActorWhy passes Access::isFounder() only, and every other login, no login or a failed staff read is refused. The agent path reads only self::$carrier, and an empty carrier fails closed. The words now say what is true: the reason, the greyed controls' note in support-ticket-console.php (lines 119, 155, 161) and FAQ 0130 all say only Jason acts on the page, and the CEO and the PM through their tasks. api/support.php's Ask-again check (5b) uses the same founderActorWhy. Nothing is removed; php -l clean, with no 8.1+ syntax. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "34f25613b3de5b30d03e3b156008a9132c1d624ba3abd846cd843147a42de4b4"
+   },
+   "n": 23140,
+   "at": "2026-12-26T09:52:54Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2583,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: another session has claimed this part.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\n- app/admin/support-ticket-console.php, part tv_support_founder, claimed by not shown (the command below shows it), since not shown (the command below shows it)\n- app/admin/support-ticket-console.php, part tv_support_founder_steps, claimed by not shown (the command below shows it), since not shown (the command below shows it)\n- app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md, part (top), claimed by not shown (the command below shows it), since not shown (the command below shows it)\n- app/lib/SupportRun.php, part (top), claimed by not shown (the command below shows it), since not shown (the command below shows it)\n- and 2 more like these\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release its claim. Once it is released, the builder merges main into PR #2997's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/founder-actor-role-2583.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #2997. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the claim is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2997's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/founder-actor-role-2583.zip --mirror \"<mirror folder>\" --session session_01CXLi5hxAeCYEBBBLRDSEmW --allow-pending support-title-edit-2563,support-site-share-display-2538\n\nRelease: founder-actor-role-2583.zip, PR #2997\nReason code: claimed (exit 1)\nrelease-send c2d74f0e4895 97345063d7",
+    "role": "release-send"
+   },
+   "n": 23141,
+   "at": "2026-12-26T09:57:38Z"
   }
  ],
- "last_n": 23137
+ "last_n": 23141
 }
