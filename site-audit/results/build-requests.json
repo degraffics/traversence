@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T12:41:21.254Z",
+ "at": "2026-12-26T13:02:11.556Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -19156,16 +19156,10 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2570 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning · design",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   },
@@ -20389,7 +20383,7 @@
    "item": "Alarm: W2 Keeping listings current stays down",
    "what": "Alarm: W2 Keeping listings current stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 08:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/identity: received 6, accounted for 1 (received 6, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It stays down: open since Dec 26, 08:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/identity: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/identity:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -20829,12 +20823,51 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2616 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2617,
+   "at_utc": "2026-12-26T13:01:31Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "On the support list, an Escalated row reads 'Late step: … · 24 days over' while its Due column says 'in 7 days' (seen in #2593's shot, 1280). Say which clock is over: 'Step 24 days over' (its step's time), distinct from the ticket's Due, or show only one.",
+   "what": "On the support list, an Escalated row reads 'Late step: … · 24 days over' while its Due column says 'in 7 days' (seen in #2593's shot, 1280). Say which clock is over: 'Step 24 days over' (its step's time), distinct from the ticket's Due, or show only one. Check where the 24 days comes from on a test ticket created today; it may be a wrong start time.",
+   "was": "task",
+   "why": "Support list: 'Late step · 24 days over' beside 'Due in 7 days'",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 13:01 UTC · Create new ticket, draft #142",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "support_late_step_words-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2617 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -21279,7 +21312,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 106,
+   "count": 105,
    "last_day": [
     {
      "record": 45137,
@@ -21432,13 +21465,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14299,
+   "agent": 14300,
    "escalation": 133,
-   "substitution": 1844,
+   "substitution": 1852,
    "person": 4155,
    "governance": 102
   },
-  "agent_share": 0.879,
+  "agent_share": 0.878,
   "days": [
    {
     "day": "2026-12-13",
@@ -21546,9 +21579,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 539,
+    "agent": 540,
     "escalation": 0,
-    "substitution": 172,
+    "substitution": 180,
     "person": 53,
     "governance": 0
    }
@@ -21556,7 +21589,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 333,
+    "agent": 334,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21654,7 +21687,7 @@
     "role": "Project Manager",
     "agent": 9486,
     "escalation": 116,
-    "substitution": 1097,
+    "substitution": 1105,
     "person": 1454,
     "governance": 34
    },
@@ -22893,7 +22926,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 79,
+    "agent": 80,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22958,7 +22991,7 @@
     "role": "Project Manager",
     "agent": 171,
     "escalation": 0,
-    "substitution": 46,
+    "substitution": 54,
     "person": 12,
     "governance": 0
    },
@@ -23000,6 +23033,62 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2593,
+    "at_utc": "2026-12-26T13:01:26Z",
+    "who": "Session (session_01CXLi5gfpbqm8QMczX513dJ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2570,
+    "at_utc": "2026-12-26T13:00:46Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2570,
+    "at_utc": "2026-12-26T12:59:49Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2570,
+    "at_utc": "2026-12-26T12:59:47Z",
+    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2587,
+    "at_utc": "2026-12-26T12:59:39Z",
+    "who": "Session (session_01CXLi5gfpbqm8QMczX513dJ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2587,
+    "at_utc": "2026-12-26T12:58:59Z",
+    "who": "Session (session_01CXLi5gfpbqm8QMczX513dJ)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2570,
+    "at_utc": "2026-12-26T12:58:56Z",
+    "who": "Session (session_01CXLi5i3pDcuQ6KNiUkPTYK)",
+    "step": "files",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T12:51:25Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2569,
     "at_utc": "2026-12-26T12:01:18Z",
@@ -23118,68 +23207,12 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2583,
-    "at_utc": "2026-12-26T08:57:02Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2583,
-    "at_utc": "2026-12-26T08:56:21Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2583,
-    "at_utc": "2026-12-26T08:52:23Z",
-    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T08:52:20Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T08:20:33Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T08:19:51Z",
-    "who": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T08:18:36Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T08:18:33Z",
-    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 383,
+  "planning": 384,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
