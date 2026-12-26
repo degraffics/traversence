@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-   "id": 2527,
-   "record": {
-    "kind": "start",
-    "body": "Builder for support queue release 3 of 7 (move 22433); covers the page part of 1218-00003 and 1219-00004",
-    "role": "builder"
-   },
-   "n": 22442,
-   "at": "2026-12-25T14:45:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4713,7 +4702,18 @@
    },
    "n": 22841,
    "at": "2026-12-26T00:01:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2529,
+   "record": {
+    "kind": "result",
+    "body": "After-the-fact build review of live 5a, zip 8dbb1cb4024d\u20268866 (PR #2971, release-send 33bfd0f, Release #867), independent session. sha matches the inbox zip; all 5 files byte-equal to the mirror at a3fcafc (Sync 22:44 UTC). Named tests on a copy of a3fcafc (MariaDB, PHP 8.3), exit 0 each: founder_answer_flow 47/47, founder_answer_guard 29/29, founder_wait 157/157, founder_remind 135/135; test_support_visibility 61/0. Code read of the added lines: markBrief calls founderRefusal first, checks the step is in BRIEF_STEPS and the line is a question waiting on him, writes with bound parameters; the API's task_withdraw calls mayWithdrawBrief only for a task on this ticket; staging-tables keeps support_brief_marks as OWN (never carried); php -l clean, no post-8.0 syntax, no browser dialogs. The CTO's two follow-ups (mayWithdrawBrief on an empty carrier; CEO/PM matched on title) stand as recorded at 22792. Verdict: Go after the fact.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22842,
+   "at": "2026-12-26T00:01:32Z"
   }
  ],
- "last_n": 22841
+ "last_n": 22842
 }
