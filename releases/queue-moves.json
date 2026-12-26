@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a failure would only be logged, and no ticket would open.\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/CartHold.php, line 304\n- app/lib/CartHold.php, line 420\n- app/lib/CartHold.php, line 577\n- app/lib/CartHold.php, line 589\n- and 5 more like these\n\nThe log line may stay.\nThen the builder pushes the new zip to PR #2959. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: cart-hold-r1-2372-2.zip, PR #2959\nReason code: failure-no-ticket (exit 1)\nrelease-send 88f59588fdc4 8de50f72c3",
-    "role": "release-send"
-   },
-   "n": 22682,
-   "at": "2026-12-25T19:17:40Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
@@ -4802,7 +4791,18 @@
    },
    "n": 23081,
    "at": "2026-12-26T06:23:48Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2536,
+   "record": {
+    "kind": "result",
+    "body": "Cause of the support list's sideways scroll at 1280 (the ticket from move 23080, no ticket number in git yet): release 2b (#2536, Sync c3f228b 04:20 UTC). Since 03:55 only 2b changed app/admin/support-console.php; 3b, 1b and 5b change only the ticket page. 2b puts tv_support_late ('Late by N days', .sq-late inline) inside the Due cell, and td.c-du is white-space:nowrap, so on a late ticket the Due column grows instead of wrapping. Measured in Chromium at 1280 on list_status.php's page, for each version (57ecf82 before 2b, c3f228b, e971790 live, e971790 with #2538's zip 7594b72c): with no late row, the table's narrowest width is 1046px in all four. With 'Late by 12 days' in the Due cells, it is 1060px (+14px) on e971790 and on #2538, matching the live overflow (the table ends at 1294 in a 1280 window). #2538's Site chip ('Site N%', nowrap, in the wrapping subject cell) adds 0px, and its Last-24-hours line is a wrapping flex line outside the table. So #2538 doesn't make it worse and needn't hold. Fix (for the new ticket): let the late note wrap, either .sq-late{display:block} under the date with white-space:normal in td.c-du, or drop nowrap from c-du and keep it on .sq-date only; add a late row to list_status.php so page.mjs's 1280 no-sideways-scroll check covers it (today's test pages have no late row, which is why 2b's gate passed).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 23082,
+   "at": "2026-12-26T06:26:11Z"
   }
  ],
- "last_n": 23081
+ "last_n": 23082
 }
