@@ -1,6 +1,6 @@
-# #2526: the support queue list by status (release 2a; rebased on live a3fcafc after #2529 r5a, gates asked again)
+# #2526: the support queue list by status (release 2a; live, 2026-12-26)
 
-**State:** built and tested beside the held functions; the handover waits for #2525 (release 1) to be live, then the one-line switch, a rebase on the newest live copy, the zip, Release & QA's build gate and the CTO's Tier 4 (private rows).
+**Live** as Release #868 (00:16 UTC, byte-checked; Sync 00:18 UTC, 71fe201): `support-list-status-2526.zip`, sha256 779cdad1…be9b, PR #2970. Gates: ADR Go with conditions (22473), Planning Go and design (the Project Manager), build Go (Release & QA Engineering Lead's own session, after 22813 was read as the wrong role), Tier 4 Go (CTO, 22812). The ticket is at confirmation (22863). Claims returned.
 Plan `2526-plan.md` (r2); map `2526-map.json`; the code as snippets in `2526-release/` (`sq-add.php.txt` into `SupportQueue.php`, `console-add.php.txt` into `support-console.php`), the FAQ entry `2526-release/0145-support-list-by-status.md` (→ `app/ui/faq/180-work-queue/`).
 Gates: start (move 22445), ADR Go with conditions (22473), Planning Go on 2a and design approval (the Project Manager, 2026-12-25 ~14:53 UTC). 2b has its own ticket and starts after #2527 (3a) is live.
 
@@ -19,7 +19,17 @@ Gates: start (move 22445), ADR Go with conditions (22473), Planning Go on 2a and
 - `tools/support-step5-tests/page.php` and `page.mjs` test the old list's markup: update them to the new list (each kept behaviour listed: open in place, Show N, paging, the column funnels, the empty and failed lists) in the same release.
 - Run `list_status.php` with #2525's functions present (private rows last, masked, a hidden word never matches).
 
+## Open, for 2b and later
+- 2b (its own ticket): the waiting lines above the list (Now and Next, a question waits for you), the paused line, each row's line and Late by (from #2527's `standing`), Escalated's "N to restart".
+- The CTO's note: private rows sort among themselves by the chosen key; order them by ticket number alone.
+- Release & QA's gap: `listByStatus`'s `all` count includes merged tickets (it only decides "No open tickets"). Merge `listByStatus`'s order with `listPage`'s once nobody holds it (ADR condition 5).
+- #2534 (site share) and #2528 (Restart it) add to `tv_support_status_row` after this, as agreed by message.
+
 ## What the system learned
 - **A whole-file claim and function claims both block a function.** `SupportQueue.php` was held whole by #2523 and in parts by #2525 and #2527. Building new beside the old function (an add) let the release go on without waiting, at the cost of a second order to merge later.
 - **A fold key read a field that doesn't exist** (`Access::staff()['id']`), so every login shared one key; only the browser test with two logins caught it. Read the identity through the one function that owns it (`SupportQueue::viewer()`).
 - **A page's script holds the words a test looks for.** `strpos($h, 'data-sq-otag')` was true on every page because the script names the attribute. Test the element, not the name.
+- **A reviewer run as an agent inside the builder's session isn't the role's own record.** release-send read the build Go as `release-qa`, and re-recording it from the builder's session was refused as undermining oversight. A gate that code reads by role comes from that role's own session.
+- **A test that reads a file left by an earlier run passes on stale output.** page.mjs read an old filtered.html after page.php stopped writing it. Run every browser test on a fresh, empty folder.
+- **FAQ numbers clash across parallel releases.** 0125, 0130 and 0135 were each taken by another release in the same folder. Claim the FAQ file's number before writing, and check open claims, not only live.
+- **A rebase changes the sha, so every gate is asked again.** Hold reviews until the release order is settled: the order changed twice here and one re-check had to be stopped.
