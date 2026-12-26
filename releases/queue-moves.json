@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:machinery",
-    "what": "release-send posts its refusal on the handover PR (#2522), but the builder's session isn't watching the PR, so nobody acts on it. Have the handover step (release_send.py preflight, or the builder brief) subscribe the builder's session to its PR's activity, or have release-send message the builder's session (from the handover json's 'session') directly.",
-    "why": "PR #2981 (#2527 3a) was refused at 01:31 and at 01:59 UTC; each time the builder only acted after the session manager relayed it (22 and 50 minutes lost). The same happened to #2970 (2a) earlier.",
-    "source": "",
-    "goal": "Launch: machinery that blocks every release's send",
-    "goal_words": "Launch: machinery that blocks every release's send",
-    "level": "urgent",
-    "done_when": "refusal_reaches_builder-test passes",
-    "type": "issue",
-    "words": "Refusals posted on a handover PR don't reach the builder's session",
-    "refs": []
-   },
-   "n": 22917,
-   "at": "2026-12-26T02:49:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2543,
    "record": {
@@ -4810,7 +4792,18 @@
    },
    "n": 23316,
    "at": "2026-12-26T15:30:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6jvHCnUDmReK3FF3)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-2a (PR #3014, zip f7e22407) merged by release-send (f35449f64); it goes live on the next Sync. The build record and the hand-off for R3a-2b are handoffs/2372-r3a2a-build.md, on a docs PR for Release & QA's reviewed merge. Claims are returned at Live, then this session ends at the handoff point.",
+    "role": "Builder (R3a-2)"
+   },
+   "n": 23317,
+   "at": "2026-12-26T15:32:07Z"
   }
  ],
- "last_n": 23316
+ "last_n": 23317
 }
