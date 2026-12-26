@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2526,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, release 2a, the list by status (zip ae798234\u2026, branch claude/sq-list-2526). I confirmed the sha and diffed all 3 code files against the live mirror 2f86cb9. php -l is clean. Privacy: listByStatus applies #2525's hiddenSql for the viewer, and every filter but ticket_no and assigned is wrapped NOT hidden. Private rows are masked() before use, get no last line or activity, and are counted apart from the priority split. The row markup draws only number, status, owner and PRIVATE_LINE. Sort keys are whitelisted (SORTS), LIMIT and OFFSET are ints, and status input is whitelisted. Prior Ruling Check for the replaced body of tv_admin_mod_support: a replacement in place, carried out under Jason's 22354/22402 and design #2487 v5 (22429). Its kept behaviours (filters, sorts, paging, the private row, the error note, R27 dates) are in tv_support_status_list and _row; nothing is dropped. Re-run here on mirror + zip: list_status 42/0, page 37/0, ticket_tz 8/0, pause_allow 12/0, test_support_visibility 61/0 (the browser tests are not re-run here). Two notes, not blockers: (1) private rows sort among themselves by the chosen key (priority, date, due), which hints at their order; order them by ticket_no alone in a later release. (2) #2529 r5a also changes SupportQueue.php on the same base, so whichever goes live second needs a rebase and a re-gate.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ae798234ce5b07b0f56b4179c8247ae7e67d349ea88a16210ca2217867015d9c"
-   },
-   "n": 22787,
-   "at": "2026-12-25T21:50:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
    "id": 2529,
    "record": {
@@ -4787,7 +4773,17 @@
    },
    "n": 23186,
    "at": "2026-12-26T12:59:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2587,
+   "design": {
+    "kind": "approve",
+    "note": "PM approves #2587's shots (1280 and 390, e048e528): 'No tasks yet' on the top line, and Tasks' empty text reads cleanly. Conditions, in this release since they're the same empty state: 1) the top card says 'No tasks yet' twice (the line and its count from tv_support_count_words); drop the count when there are no tasks. 2) the Tasks heading reads '0 of 0 done'; with no tasks, show the heading alone."
+   },
+   "n": 23187,
+   "at": "2026-12-26T12:59:26Z"
   }
  ],
- "last_n": 23186
+ "last_n": 23187
 }
