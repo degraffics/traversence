@@ -1,0 +1,46 @@
+
+    // ---- #2536 (support queue release 2b): the waiting lines above the list (design #2487 v5: list-staff, list-jason*, list-paused, list-escalated; build-notes.md) --
+    /**
+     * What waits, for the lines above the list. $viewer: tv_support_viewer() ('' | 'pm' | 'founder'). Reads only; never throws.
+     * Returns ['ok' => false] when it can't be read (a ticket is opened, one id), else ['ok' => true,
+     *  'paused' => '' or SupportRun::paused()'s words when the queue is stopped outright (no ticket has a turn),
+     *  'now' => [ticket refs] holding the queue's turn while it is paused with a turn, else those with a live call, 'next' => a ref or null (nextInOrder
+     *  past 'now'), 'asks' => [refs] waiting for this viewer's answer (standing()'s who is "you"), 'restart' => late steps in Escalated (the PM only),
+     *  'mine' => whether the viewer is one a question can wait for]. A ref: id, no, title ('' when private for this login: its number stands in), who.
+     */
+    public static function waitingLines(PDO $pdo, string $viewer = '', ?array $login = null): array
+    {
+        try {
+            self::ensure($pdo); require_once __DIR__ . '/SupportRun.php';
+            $ref = function (array $t) use ($pdo, $login): array {
+                $full = false; try { $full = self::access($pdo, $t, $login) === 'full'; } catch (Throwable $x) { $full = false; }   // fails closed: a private ticket is its number only
+                return ['id' => (int) $t['id'], 'no' => (string) $t['ticket_no'], 'title' => $full ? self::shortTitle($t) : '', 'who' => '', 'full' => $full];
+            };
+            $get = function (array $ids) use ($pdo): array { $ids = array_values(array_filter(array_map('intval', $ids))); if (!$ids) return [];
+                return $pdo->query('SELECT * FROM support_tickets WHERE merged_into IS NULL AND id IN (' . implode(',', $ids) . ") AND status NOT IN ('Resolved', 'Closed') ORDER BY " . self::orderBy('badge', 'ASC'))->fetchAll(PDO::FETCH_ASSOC); };
+            $out = ['ok' => true, 'paused' => '', 'now' => [], 'next' => null, 'asks' => [], 'restart' => 0, 'mine' => in_array($viewer, ['pm', 'founder'], true)];
+            $d = SupportRun::pause($pdo);
+            if ($d !== null && !$d['allow']) $out['paused'] = (string) preg_replace('/^paused: /', '', SupportRun::paused(0, $pdo));   // a full stop: nothing has the turn
+            $nowIds = $d !== null ? $d['allow'] : array_map('intval', $pdo->query("SELECT DISTINCT ticket_id FROM support_tasks WHERE status IN ('Queued', 'Running') AND call_id LIKE 'st-%' LIMIT 50")->fetchAll(PDO::FETCH_COLUMN));
+            $nowT = $get($nowIds);
+            if ($d === null) $nowT = array_values(array_filter($nowT, fn ($t) => self::liveCall($pdo, (int) $t['id'])));   // no pause: only a ticket whose call is live is "now" (the wheel's one rule)
+            $out['now'] = array_map($ref, $nowT);
+            $n = SupportQueue::nextInOrder($pdo, array_merge($nowIds, $d !== null && $d['together'] ? $d['list'] : []));
+            if ($n !== null) { $out['next'] = $ref($n); if ($out['next']['full']) { $s = self::standing($pdo, $n, $viewer); if ($s['kind'] === 'waiting' && $s['who'] !== '') $out['next']['who'] = $s['who']; } }
+            // whose answer waits: Pending and Escalated tickets, and any with a stopped task (its one question); the PM's late steps counted apart
+            $rows = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND (status IN ('Pending', 'Escalated') OR (status NOT IN ('Resolved', 'Closed') AND id IN (SELECT ticket_id FROM support_tasks WHERE status = 'No-go'))) ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 300')->fetchAll(PDO::FETCH_ASSOC);
+            $me = ['pm' => 'the Project Manager', 'founder' => 'Jason'][$viewer] ?? '';
+            foreach ($rows as $t) {
+                if ($me === '') break;
+                $s = self::standing($pdo, $t, $viewer);   // masked when it isn't this login's to read: kind 'private', never counted as theirs
+                if ($s['kind'] === 'late_step') { if ($viewer === 'pm' && (string) $t['status'] === 'Escalated') $out['restart']++; continue; }
+                if (in_array($s['kind'], ['waiting', 'stopped'], true) && $s['who'] === $me) $out['asks'][] = ['line' => (string) $s['line']] + $ref($t);
+            }
+            return $out;
+        } catch (Throwable $x) {
+            error_log('support waiting lines: ' . $x->getMessage());
+            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-waiting-lines-read', 'what' => 'The support queue\'s waiting lines could not be read', 'component' => 'support-queue', 'detail' => mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at SupportQueue::waitingLines; the list says "What waits couldn\'t be read just now" meanwhile.'], $pdo); } catch (Throwable $y) {}   // FAILURE-IS-A-TICKET: one id, one ticket
+            return ['ok' => false];
+        }
+    }
+}

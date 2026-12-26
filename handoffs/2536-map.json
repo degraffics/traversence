@@ -1,0 +1,129 @@
+{
+ "ticket": 2536,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-list-waiting-2536",
+ "checked_against": "degraffics/traverse-3way-sync main d0d55bd (fetched again before zipping)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_status_list"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_waiting_lines"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:waitingLines"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:standing"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:standing",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportQueue.php:nextInOrder",
+  "app/lib/SupportQueue.php:shortTitle",
+  "app/lib/SupportRun.php:pause",
+  "app/lib/SupportRun.php:paused",
+  "app/admin/support-console.php:tv_support_viewer",
+  "app/admin/support-console.php:tv_support_line",
+  "app/admin/support-console.php:tv_support_wheel",
+  "app/admin/support-console.php:tv_support_late",
+  "app/admin/support-console.php:tv_support_count",
+  "app/admin/support-console.php:tv_support_line_script"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:waitingLines",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "waitingLines",
+     "waiting lines",
+     "waits for your answer",
+     "to restart"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/admin/support-console.php:tv_support_waiting_lines",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_waiting_lines",
+     "sq-turn",
+     "sq-ask"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the lines above the list and each row's line",
+   "expected": "Now and Next (or the paused line) beside Find a ticket; each row's line under its title, Late by under Due",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the turn line and the phone rows",
+   "expected": "the turn line folded to its count; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "ticket": 2536,
+ "title": "The support queue list: the waiting lines (release 2b of 7)",
+ "why": "Design approved on #2487 (mockup v5, move 22429: list-staff, list-jason, list-jason-two, list-jason-none, list-paused, list-escalated; build-notes.md's Escalated 'N to restart'). Scope from handoffs/2526-build.md's Open for later: 2b; the CTO's note on private-row order; Release & QA's gap on 'No open tickets'. #2527 (3a) is live, so its line, wheel and Late by are carried into the rows.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/admin/support-console.php",
+  "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md"
+ ],
+ "changes": [
+  {
+   "what": "The lines above the list: what waits for your answer (Jason and the Project Manager), with a link to each ticket, or 'Nothing waits for your answer.'; Now and Next, one at a time (the turn while paused with a turn, else the tickets whose call is live; Next is nextInOrder past them, never Pending), folded to its count on a phone; the paused line when nothing has the turn, with why, who starts it and what runs first. A ticket private for this login is its number only; a failed read says so and draws no line",
+   "where": "SupportQueue::waitingLines (add); support-console.php tv_support_waiting_lines (add), tv_support_status_list"
+  },
+  {
+   "what": "Each row: #2527's line under the title, the wheel beside the status (private rows: the wheel only), Late by under Due and on the phone line, and the task count when opened in place; #2527's line script on the list, so they stay true without a reload",
+   "where": "tv_support_status_row, tv_support_status_list"
+  },
+  {
+   "what": "For the Project Manager, the Escalated heading says how many late steps wait for a restart ('2 to restart'), shown while folded",
+   "where": "tv_support_status_list"
+  },
+  {
+   "what": "Private rows sort among themselves by ticket number alone, whatever the sort, so no hidden field orders them (the CTO's note on #2526)",
+   "where": "SupportQueue::listByStatus"
+  },
+  {
+   "what": "'No open tickets' comes from the open count on All open with no search or filter, so merged or closed tickets never turn it into 'Nothing is in open' (Release & QA's gap on #2526)",
+   "where": "tv_support_status_list"
+  },
+  {
+   "what": "FAQ: the lines above the list (R16)",
+   "where": "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support-list-waiting-test.php",
+  "tools/support-step5-tests/list_waiting.php",
+  "tools/support-step5-tests/list_status.php",
+  "tools/support-step5-tests/page.php",
+  "tools/support-step5-tests/one_line.php",
+  "tools/support-step5-tests/one_line_mask.php",
+  "tools/support-step5-tests/pause_allow.php",
+  "tools/support-step5-tests/test_support_visibility.php"
+ ],
+ "map": "handoffs/2536-map.json",
+ "high_risk": "privacy: the waiting lines name tickets; a ticket private for this login is its number only, read through #2525's access(), failing closed (Tier 4, the CTO)",
+ "evidence": "Built on the live mirror main d0d55bd (Sync: 2026-12-26 04:01 UTC; this release's two code files unchanged since 067d58a). list_waiting.php 35/35 on MariaDB 10.11, PHP 8.3 (support-list-waiting-test passes; the merged-count test Release & QA asked for is its section 1); list_waiting.mjs 24/24 in Chromium at 1280 and 390 (no sideways scroll; the turn line folds on a phone); list_status.php 45/45 and list_status.mjs 46/46 (its c-st read updated for the wheel); page.php 37/37 (the same) and page.mjs 32/32; one_line.php 100/100, one_line_mask.php 30/30, one_line.mjs 11/11; pause_allow.php 12/12; test_support_visibility.php 61/61; queue_turn.php 61/62, its one failure the same on the live code (derive's steps on read again). Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support-list-waiting-test.php",
+   "what": "The ask line, Now and Next, the paused line, each row's line, wheel and Late by, the PM's 'N to restart', private tickets as their number only and by ticket number alone, and 'No open tickets' with only merged and closed tickets, each read from the words a person sees"
+  }
+ ]
+}
