@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "3b rebuilt on live d0d55bd (after release 4) and handed over: PR #2988, releases/handover/support-ticket-layout-2527.zip sha256 18772d4c1c2e8367f24ba05415bcfdc776087c153dc324c88ea91ce2df672e41; preflight passes; waits on build (Release & QA) and tier4 (the CTO) on this sha. ADR 22938 and the PM's design conditions applied; the raw fold's times as <time> (R27). The tab title moved to 3c: rules_check reads website/admin/*.php as public pages (ticketed).",
-    "role": "builder"
-   },
-   "n": 23000,
-   "at": "2026-12-26T04:18:25Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2536,
    "record": {
@@ -4764,7 +4753,21 @@
    },
    "n": 23399,
    "at": "2026-12-26T17:59:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on #2372 R3b-1, placing and its result states (cart-placing-r3b1-2372.zip, PR #3023, head cf629e9c2, sha c6ad4e28\u202676f7). Zip check (main's zipcheck.py, with the builder's session) against live 03e8bdb (Sync 16:26 UTC, still live): checked clean. cart-page.php -21 +167, api/go-codes.php +33, the new app/lib/CartCheckout.php (131 lines) and FAQ 0160. Nothing removed; php -l clean. Map handoffs/2372-r3b1-map.json is inside #2624's rule. Laid over a fresh copy of 03e8bdb, local MariaDB, mock mode: test_cart_checkout 52/0 (it can't run on live alone: CartCheckout is new), test_cart_hold 92/0 and test_cart_lines 85/0, all exit 0. My planted faults: placing without the 'your order changed' price check fails 8 checks; dropping the open-order lock makes the test error out (exit 255). The PM's three checks: (1) 'Remove it and pay' is go-codes.php's hold_remove_failed, which calls CartHold::removeFailed($pdo, $uid, $id) only, behind CartHold::mine(), so only one who may pay for that order. (2) Every charge passes guardReal: CartCheckout moves no money itself; placing is CartHold::place, which checks Billing::canManage on the holder, and its holdCharge, captureHold, voidHold and readHold each call QuickBooksPay::guardReal first (QuickBooksPay.php lines 1020, 1037, 1046, 1054). All six hold_* actions refuse unless signed in and CartHold::on(), so nothing is placed while the new checkout is switched off. (3) The tvc-bar rename: js/consent.js finds its privacy bar by id 'tvc-bar' (it skips showing it if that id exists, and removes it on a choice). The cart page's own bar had that id, so on the new cart consent's bar never showed and a choice would remove the cart's bar. cart-page.php now has no 'tvc-bar' (it's tvc-dock), so consent's bar works again there. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "c6ad4e28cc6052548edc66b6426cc24daaa01f31b51af4187a14449fd97676f7"
+   },
+   "n": 23400,
+   "at": "2026-12-26T17:59:42Z"
   }
  ],
- "last_n": 23399
+ "last_n": 23400
 }
