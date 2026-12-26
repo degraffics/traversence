@@ -36,3 +36,6 @@ zip sha 576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30. **Wait
 the session manager (the hook stops a session merging; a handover PR can't carry releases/); then the named test is 80/80. The build gate (Release & QA) and
 Tier 4 (the CTO) were asked. If 3a (#2527) or 1b (#2543) lands first, rebuild on that Sync (console and SupportRun/SupportQueue), rezip, and get the gates again on the new sha.
 - **What the system learned:** a release that changes a repo-side reference file (releases/*.json) needs that file in its own PR, merged before the handover, because release-send allows only the pair, handoffs/ and tools/<area>-tests/.
+- **01:20 UTC:** Order (PM move 22888): 3a (#2527) first; then 6a and 1b (#2543) rebuild on 3a's live Sync. Tier 4 Go (CTO move 22892) on 576ac41b, with two conditions:
+  (1) #2978 merges with this release; (2) made_subject is written raw, so whichever of 6a or 1b goes live second runs it through maskCards on write, adds it
+  to maskStored's columns, and sends that rebuild back to the CTO. After a rebuild the zip sha changes, so the build gate and Tier 4 are asked again.
