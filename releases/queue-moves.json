@@ -5,20 +5,6 @@
    "id": 2534,
    "record": {
     "kind": "decision",
-    "body": "Gate tier4: No-go. One cause, one change. What passes: it fits 0184's one state model (the machinery ticket comes through the door, SupportIntake::receive('system'), stable id, no new status or field; System channel is exempt, so its own tickets never flag again); it runs on events (R38: after each fromGit loop, no timer); it reuses what exists (Rescues::bySession and isRescue, receive and map, SupportQueue::line and ensure) and adds one table, site_share_flags, keyed (source, n), INSERT IGNORE, safe twice; it can't break SupportRun::fromGit or GaugeTasks::fromGit (the hook comes after the loop, on the same slice of moves just applied, wrapped twice in try, and afterMoves never throws). What fails: flooding. The id site-share-<ticket_no> opens one System ticket for each touched ticket. On origin/main, 2026-12-25 shows 347 session queue moves on 36 tickets. The PM session (session_01CXLi5i9\u2026) alone made 96 moves on 34 tickets, and 22471 keeps the cart's releases in their sessions. So most active tickets would get a twin machinery ticket each day, and each twin names one of the same ~10 missing steps (step()'s vocabulary: a gate recorded by hand, a design record, a stage\u2026). It counts the PM's moves as the measure intends (0184 \u00a78 item 1: zero session moves), but it needs a bound. Each twin would be worked by sessions in git, which is the cost 22277 measured. Required change: key the machinery ticket by the step the site didn't take, not by the ticket: id site-share-<source>-<step kind>, e.g. site-share-queue-gate-planning. Keep one open ticket per step kind. Each further move adds a line to its thread (ticket_no, n, who). forTickets and the per-ticket share stay as built, so the share still shows on every ticket. This matches 0184 \u00a78's 'naming the step the site didn't take' and 0184 \u00a78 item 6, where a machinery fix is per step. Advisory, not blocking: (a) sesSql's REGEXP 'session_[0-9A-Za-z]{8}' has no word boundary, and MariaDB matches it case-insensitively, so it can drift from Rescues::bySession; test both on one set of names. (b) Memoize machineryAreas() per request: today it reads the map once per move. (c) isMachinery's LIKE '%Area % \u2192 <area>%' also matches a longer area that starts with the same text. (d) The PM exemption checks the role text (stripos 'Project Manager'), so any session can claim it: see the Tier IV ruling. Rebuild, test (test_site_share.php plus a case where moves on two tickets and the same step make one ticket), and send the new sha back for Tier 4.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "ca06c139d226f8b77796b1050768167ea8999072c05db86ba3b5533ec7ab59b3"
-   },
-   "n": 22538,
-   "at": "2026-12-25T15:19:00Z"
-  },
-  {
-   "session": "CTO (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "decision",
     "body": "Tier IV ruling on the Suggest a change to 0184 \u00a78 (machinery work): Approved with changes. It carries out Jason's ruling 22459 and the ~15:05 note (22471): 'machinery fixes \u2026 the only work that can bypass site functions'. It leaves those rulings as they are, so it sits within the CTO's Tier IV (R20) and is not a Founder matter. Approved: (1) A ticket is machinery work when its channel is System, or when its area is one of the system source's areas in the intake map: the component table's values plus the provisional area (config/alarms). The areas are read from SupportIntake::map() (app/data/support-intake-map.json) at run time, never from a hand list (R3; 0184 \u00a78 item 6, where a step code can't take opens a machinery ticket; 0183 l.152). (2) A session's own area change never exempts it, because that change is itself a counted session move (0184 \u00a78 item 1: zero session moves). Changes: (a) 'Given by the Project Manager' means the Project Manager as the site records it: its runs (Project Manager (pm-run\u2026), PM task call (\u2026)), or the session the queue records as the Project Manager for that ticket. A thread line whose free-text role happens to say 'Project Manager' doesn't count. R0 (#1136) has sessions mirror their role's agent, so the role must be the one the site holds, not one a session gives itself. (b) A machinery ticket the rule itself opens is machinery work by its System channel, so it never opens another one. (c) A machinery ticket names a step the site didn't take, with one open ticket per step kind (see the Tier 4 review), not one per ticket worked. That gives 0184 \u00a78's 'naming the step the site didn't take' and item 6 the same unit, the fix. (d) A ticket made machinery by an area change keeps its reason on its thread (Save, existing), and no new setting is added. Written into 0184 \u00a78 as a note citing this move once support-site-share-2534's rebuilt release is live.",
     "role": "CTO"
    },
@@ -4745,7 +4731,20 @@
    },
    "n": 22937,
    "at": "2026-12-26T03:18:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 3b (#2527; the plan is handoffs/2527-plan-3b.md on claude/2527-r3b-plan at 275d87c). Go, with three conditions.\nAlready set, and each cite checked in design/mockups/2487/README.md and audit.md:\n- Title as heading and tab, in sentence case: C4, SupportQueue::shortTitle.\n- Status and Priority once, by the actions, with Tier's own control in Details: C3.\n- Thread: decisions first, 'System steps too' as a switch, the raw line in its fold: B2.\n- Withdrawn tasks leave both numbers: B9, move 22183 (8).\n- Every closed fold says what it holds: F4, the page's half.\n- No sideways scroll with every fold open: F3. Add it to the plan's cites: the test already covers it.\n- A private ticket shows only its number: 22279, 22285, access().\n- Date with its zone: R27. The FAQ entry: R16.\n- Pulling B15, the title's pencil, out as 3c is a Suggest a change to handoffs/2487-design.md's release 3 scope, which listed 'titles as drawn'. It's the Project Manager's to decide (Tier 2), recorded on #2527. That's consistent, because it needs a stored column and a save path.\nConditions:\n(a) One 'Who can see it' row. Release 1b (#2543) adds that row and its pencil through a wrapper, tv_support_ticket_page_1b, at st-sum's table end, and its test fails if the ids move. The order is 3a, 6a, 1b (PM 22896). Whichever of 3b and 1b goes live second folds the other's row into one row in the drawn place, and runs both releases' tests. Best: 3b leaves the row to 1b, or takes 1b's fold-in (my 1b condition (c), move 22918). The Project Manager settles which, before Build.\n(b) The row's words come from SupportQueue::seeLine(), never fixed text. Since 1b, Billing names its reader: '\u2026, and Finance (reads Billing)'. The plan's 'all staff' / 'the people working on it' would undo that (handoffs/2543-build.md, 'What the system learned').\n(c) The raw fold and the tab show stored words only through the access rule: full readers only; the maker sees what they sent; everyone else, the number (22313). Its body and evidence are the stored, masked text (1b's maskCards), never a re-read of the request. The private-ticket tests cover the fold and the tab.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22938,
+   "at": "2026-12-26T03:18:52Z"
   }
  ],
- "last_n": 22937
+ "last_n": 22938
 }
