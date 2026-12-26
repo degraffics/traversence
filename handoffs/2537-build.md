@@ -1,7 +1,8 @@
 # #2537: support queue release 5b, Jason's steps on the ticket page (handed over)
 
-**Release:** `releases/handover/support-founder-steps-2537.zip`, sha256 ce221319822995566d83e361bc772bc2e394a705180fbb63c3658530769a45c0, built on the live mirror
-dc77b80 (Sync 2026-12-26 04:44 UTC). Map `2537-map.json` (map_check Go). Start: move 23021. Zip check clean with `allow_pending` support-visibility-1b-2543
+**Release (rebuilt after 1b, #875):** `releases/handover/support-founder-steps-2537.zip`, sha256 b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184, built on the live
+mirror c04bc1d (Sync 2026-12-26 05:17 UTC), with the PM's four design conditions (his line says "your", the title in Inter, the decision line once, the link inline
+at 390; `SupportQueue::standingFull` for the first). The first build (ce221319…, dc77b80) is replaced. The change as a diff: `2537-release/5b.diff`. Map `2537-map.json` (map_check Go). Start: move 23021. Zip check clean with `allow_pending` support-visibility-1b-2543
 (#2543 shares the file `app/lib/SupportRun.php`, no function: it changes doneWhenOf/doneWhenLines and the top; this changes mayWithdrawBrief and adds founderActorWhy).
 Gates needed: PM design (the shots below), Planning (ADR manager), Release & QA build, CTO Tier 4 (security: who asks Jason again or withdraws his question).
 
