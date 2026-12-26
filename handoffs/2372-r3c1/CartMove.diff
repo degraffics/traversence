@@ -1,0 +1,107 @@
+diff --git a/sync-app/lib/CartMove.php b/tmp/claude-0/s/571952046513/scratchpad/work/app/lib/CartMove.php
+index faea84c..c13b69a 100644
+--- a/sync-app/lib/CartMove.php
++++ b/tmp/claude-0/s/571952046513/scratchpad/work/app/lib/CartMove.php
+@@ -9,6 +9,10 @@
+ //                         read again (old → new for any that change); a move id with a compare-and-set Undo; a duplicate domain becomes one line;
+ //                         a second plan of the same kind is refused and stays put with its packs; rows that can't move stay, with their reason;
+ //                         the promo code is checked again for the new account (kept, or dropped with a line saying why, never silently).
++//   fit(uid, from, to, except)  each row's fate for the Change list (#2372 R3c-1): move, merge, stay (with why), waits (a pack priced
++//                         at 0 until the account has a plan) or kept (the person chose "Keep it in my cart").
++//   $except (plan, fit, move): row keys ('domain_cart:12', 'cart_plans:5', 'qr_issued:7') the person keeps in their own cart (R3c-1;
++//                         "Keep it in my cart", 22375 (1)); they stay, with "You're keeping it in your cart.", and never move.
+ //   undo(uid, move_id)    puts back exactly what moved, only if nothing moved since (each row still as the move left it); refused once an
+ //                         order is placed, with the reason. Acting-as is switched by R3 through the one switcher (tv_acting; ADR 22350).
+ // No order exists before Place order (the CFO), so a move never meets a live authorization; CartHold::locked() refuses it after.
+@@ -20,6 +24,33 @@ require_once __DIR__ . '/CartHold.php';
+ final class CartMove
+ {
+     public const NOTHING = 'Nothing in this cart can move here';
++    public const KEPT = 'You\'re keeping it in your cart.';
++
++    /** A row's key for $except: its table and id ('domain_cart:12'). */
++    public static function rowKey(array $r): string { return $r['table'] . ':' . (int) $r['id']; }
++
++    /**
++     * The Change list's per-item fit for one account (R3c-1, #switchacct): [{key, kind, item, title, cents, fit, why}], fit one of
++     * move, merge ("already in X's cart"), stay (why), waits (moves, but X has no plan, so nothing is charged for it now) or kept;
++     * a row that moves carries its adapter's note and its price there (to_cents).
++     */
++    public static function fit(PDO $pdo, int $uid, array $from, array $to, array $except = []): array
++    {
++        $p = self::plan($pdo, $uid, $from, $to, $except);
++        $name = self::name($pdo, $to); $out = [];
++        $one = fn (array $r, string $fit, string $why) => ['key' => self::rowKey($r), 'kind' => $r['kind'], 'item' => $r['item'], 'title' => $r['title'], 'cents' => (int) $r['cents'], 'fit' => $fit, 'why' => $why];
++        foreach ($p['move'] as $r) {
++            $pr = [];   // its price in $to's account, by its own adapter: a pack prorated on that plan, or "Waits for a plan"
++            if (($a = self::adapterOf($r))) { try { $pr = $a->price($pdo, ['kind' => $r['kind'], 'ref' => (string) $r['id'], 'title' => $r['title'], 'cents' => $r['cents']], $to); } catch (Throwable) {} }
++            $waits = (string) ($pr['waits'] ?? '');
++            $out[] = $one($r, $waits !== '' ? 'waits' : 'move', $waits) + ['note' => (string) ($pr['note'] ?? ''), 'to_cents' => isset($pr['cents']) ? (int) $pr['cents'] : (int) $r['cents']];
++        }
++        foreach ($p['merge'] as $r) $out[] = $one($r, 'merge', 'It\'s in ' . $name . '\'s cart already, so we won\'t add it twice.');
++        foreach ($p['stay'] as $s) $out[] = $one($s['row'], !empty($s['kept']) ? 'kept' : 'stay', $s['why']);
++        $at = array_flip(array_map([self::class, 'rowKey'], self::rows($pdo, $uid, $from)));   // in the cart's own order
++        usort($out, fn ($x, $y) => ($at[$x['key']] ?? 0) <=> ($at[$y['key']] ?? 0));
++        return $out;
++    }
+ 
+     public static function ensure(PDO $pdo): void
+     {
+@@ -101,8 +132,9 @@ final class CartMove
+      * the Maps add-on only where its plan allows; domains go to any account (the registrant becomes it; WHOIS privacy kept); GO Codes to a
+      * business too (20740 point 7). A second plan of the same kind is refused and stays put with its packs.
+      */
+-    public static function plan(PDO $pdo, int $uid, array $from, array $to): array
++    public static function plan(PDO $pdo, int $uid, array $from, array $to, array $except = []): array
+     {
++        $keep = array_flip(array_map('strval', $except));
+         $src = self::rows($pdo, $uid, $from); $dst = self::rows($pdo, $uid, $to);
+         $move = []; $stay = []; $merge = [];
+         $dstPlans = []; foreach ($dst as $r) if ($r['kind'] === 'plan') $dstPlans[Billing::kind($r['item'])] = $r['item'];
+@@ -134,6 +166,19 @@ final class CartMove
+                     $move[] = $r; break;
+             }
+         }
++        if ($keep) {   // "Keep it in my cart" (R3c-1): a row the person keeps never moves, and a pack whose plan they keep stays with it
++            $kept = fn ($r) => isset($keep[self::rowKey($r)]);
++            $planKept = (bool) array_filter($move, fn ($r) => $r['kind'] === 'plan' && Billing::kind($r['item']) === '' && $kept($r));
++            $go = [];
++            foreach ($move as $r) {
++                if ($kept($r)) $stay[] = ['row' => $r, 'why' => self::KEPT, 'kept' => true];
++                elseif ($planKept && $r['kind'] === 'pack') $stay[] = ['row' => $r, 'why' => 'It stays with its plan.'];
++                else $go[] = $r;
++            }
++            $move = $go;
++            $go = []; foreach ($merge as $r) { if ($kept($r)) $stay[] = ['row' => $r, 'why' => self::KEPT, 'kept' => true]; else $go[] = $r; }
++            $merge = $go;
++        }
+         if ($to['type'] === 'user' && (int) $to['id'] !== $uid) { $stay = array_merge($stay, array_map(fn ($r) => ['row' => $r, 'why' => 'Only your own accounts can be chosen.'], $move, $merge)); $move = $merge = []; }
+         return ['move' => $move, 'stay' => $stay, 'merge' => $merge];
+     }
+@@ -200,7 +245,7 @@ final class CartMove
+      * Moves what can move from $from's cart to $to's. $promo: the code on the order, checked again for $to. Returns ['move_id', 'moved'
+      * [{kind, title}], 'stayed' [{kind, title, why}], 'merged' [{title, why}], 'prices' [{title, old, new}], 'promo' ['code', 'kept', 'why']].
+      */
+-    public static function move(PDO $pdo, int $uid, array $from, array $to, string $promo = ''): array
++    public static function move(PDO $pdo, int $uid, array $from, array $to, string $promo = '', array $except = []): array
+     {
+         if (!CartHold::on()) throw new RuntimeException('Changing the customer at checkout isn\'t switched on yet.');
+         self::ensure($pdo);
+@@ -210,7 +255,7 @@ final class CartMove
+         try {
+             self::lockBoth($pdo, $from, $to);
+             self::guard($pdo, $uid, $from, $to);   // inside the locks: canManage and no order going through, on both
+-            $p = self::plan($pdo, $uid, $from, $to);
++            $p = self::plan($pdo, $uid, $from, $to, $except);
+             $last = (int) $pdo->query('SELECT COALESCE(MAX(id), 0) FROM cart_holds')->fetchColumn();   // an order placed after this move ends its Undo
+             $pdo->prepare('INSERT INTO cart_moves (user_id, from_type, from_id, to_type, to_id, rows_json, last_hold, state, created_at) VALUES (?, ?, ?, ?, ?, \'[]\', ?, \'done\', ?)')
+                 ->execute([$uid, $from['type'], $from['id'], $to['type'], $to['id'], $last, self::now()]);
+@@ -244,7 +289,7 @@ final class CartMove
+             $pdo->commit();
+         } catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $e; }
+         return ['move_id' => $mid, 'moved' => $moved, 'merged' => $merged, 'prices' => $prices,
+-            'stayed' => array_map(fn ($s) => ['kind' => $s['row']['kind'], 'title' => $s['row']['title'], 'why' => $s['why']], $p['stay']),
++            'stayed' => array_map(fn ($s) => ['kind' => $s['row']['kind'], 'title' => $s['row']['title'], 'why' => $s['why'], 'kept' => !empty($s['kept'])], $p['stay']),
+             'promo' => self::promo($pdo, $uid, $to, $promo)];
+     }
+ 
