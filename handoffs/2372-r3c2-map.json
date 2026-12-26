@@ -85,12 +85,26 @@
   },
   {
    "page": "/terms.php",
-   "account": "guest",
+   "account": "executive",
    "width": 390,
-   "element": "the page",
-   "expected": "answers 200 and still shows v2026.1 while CartHold is off (v2026.2 and 'non-refundable' arrive with the switch-on release)",
+   "element": "the Terms page (it reads the same signed in or out)",
+   "expected": "loads with no sideways scroll; v2026.1 while CartHold is off; once the switch-on release is live, v2026.2 with #cart and 'non-refundable'",
    "stage": "Verify",
-   "tool": "smoke"
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "executive",
+   "width": 1280,
+   "element": "the GO Codes and short links topic",
+   "expected": "'Can I check out as my business instead of myself?' shows after the order-emails entry, beginning 'Coming with the new cart'",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
- ]
+ ],
+ "public_page": {
+  "pages_entry": "Terms and privacy",
+  "menu": "compass",
+  "quote": "Set location, Our approach, Privacy, Terms."
+ }
 }

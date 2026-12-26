@@ -1,7 +1,7 @@
-diff --git a/sync-app/lib/LegalTexts.php b/sync-app/lib/LegalTexts.php
-index a4e7f2a..6f4298d 100644
+diff --git a/sync-app/lib/LegalTexts.php b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/LegalTexts.php
+index a4e7f2a..89f60e9 100644
 --- a/sync-app/lib/LegalTexts.php
-+++ b/sync-app/lib/LegalTexts.php
++++ b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/LegalTexts.php
 @@ -44,6 +44,21 @@ final class LegalTexts
       *  in decisions/0019, 0090, 0101; Jason's value, #113 move 13920). */
      public const LAUNCH = ['label' => 'v2026.1', 'needs' => ['seller'], 'phone' => '(602) 708-3795'];
@@ -24,7 +24,7 @@ index a4e7f2a..6f4298d 100644
      /** Jason's values (#113, move 13920) for what the drafts left [in brackets]: doc => [[the draft's words, the value]].
       *  Applied to a text someone edited by exact words; the first drafts (legal-seed.php) already carry them. */
      public const FILLS = [
-@@ -162,6 +177,84 @@ final class LegalTexts
+@@ -162,6 +177,81 @@ final class LegalTexts
          return $out;
      }
  
@@ -58,14 +58,11 @@ index a4e7f2a..6f4298d 100644
 +                $spec['added'] = array_merge((array) ($spec['added'] ?? []), [$mark]);
 +                if (in_array($label, array_column((array) ($spec['published'] ?? []), 'label'), true)) { ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, 'Noted: ' . $label . ' was published already.'); continue; }
 +                $why = self::updateHeld($pdo, $doc, $t, $u);
-+                if ($why !== '') {
++                if ($why !== '') {   // the ticket first: if it can't be opened, nothing is marked and the next look tries again
++                    require_once __DIR__ . '/SupportIntake.php';
++                    SupportIntake::receive('system', ['id' => mb_substr('legal-update-' . $doc . '-' . $label, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ' ' . $label . ' is ready but held: publish it in Content templates', 0, 190),
++                        'detail' => mb_substr($why . ' The new sections are in app/lib/legal-seed.php; publish with "needs acceptance" ' . ($u['needs'] ? 'on' : 'off') . ' (decisions/0142 §1).', 0, 600), 'component' => 'legal'], $pdo);
 +                    ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, $label . ' held: ' . $why);
-+                    error_log('legal update: ' . $doc . ' ' . $label . ' held: ' . $why);
-+                    try {
-+                        require_once __DIR__ . '/SupportIntake.php';
-+                        SupportIntake::receive('system', ['id' => mb_substr('legal-update-' . $doc . '-' . $label, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ' ' . $label . ' is ready but held: publish it in Content templates', 0, 190),
-+                            'detail' => mb_substr($why . ' The new sections are in app/lib/legal-seed.php; publish with "needs acceptance" ' . ($u['needs'] ? 'on' : 'off') . ' (decisions/0142 §1).', 0, 600), 'component' => 'legal'], $pdo);
-+                    } catch (Throwable $x) { error_log('legal update ticket: ' . $x->getMessage()); }
 +                    continue;
 +                }
 +                $seed = array_column(self::clean((array) ((require __DIR__ . '/legal-seed.php')[$doc] ?? [])), null, 'key');
@@ -109,7 +106,7 @@ index a4e7f2a..6f4298d 100644
      /** FILLS applied to sections, by exact words (a value already there is left as it is). */
      public static function fills(string $doc, array $secs): array
      {
-@@ -250,6 +343,7 @@ final class LegalTexts
+@@ -250,6 +340,7 @@ final class LegalTexts
          $t = ContentTemplates::get($pdo, self::slug($doc));
          if (!self::isLegal($t) || !in_array('launch:' . self::LAUNCH['label'], (array) ($t['spec']['added'] ?? []), true)) { self::seedOnce($pdo); $t = ContentTemplates::get($pdo, self::slug($doc)); }   // the launch publish (#113), once
          if (!self::isLegal($t)) return null;
@@ -117,10 +114,10 @@ index a4e7f2a..6f4298d 100644
          $now = null; $today = date('Y-m-d');
          foreach ((array) ($t['spec']['published'] ?? []) as $p) if (($p['effective'] ?? '9') <= $today && (!$now || $p['effective'] >= $now['effective'])) $now = $p;
          if (!$now) return null;
-diff --git a/sync-app/lib/legal-seed.php b/sync-app/lib/legal-seed.php
+diff --git a/sync-app/lib/legal-seed.php b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/legal-seed.php
 index bc28cbf..f423210 100644
 --- a/sync-app/lib/legal-seed.php
-+++ b/sync-app/lib/legal-seed.php
++++ b/tmp/claude-0/s/818467239582/scratchpad/zip/app/lib/legal-seed.php
 @@ -4,6 +4,8 @@
  // the checkout line. Read once, by LegalTexts::seed, when each template is first set up; from then on the templates in
  // System Configuration → Content templates are the text. Filled with Jason's values and published as v2026.1 for launch

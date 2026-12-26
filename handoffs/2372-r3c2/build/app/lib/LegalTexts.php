@@ -207,14 +207,11 @@ final class LegalTexts
                 $spec['added'] = array_merge((array) ($spec['added'] ?? []), [$mark]);
                 if (in_array($label, array_column((array) ($spec['published'] ?? []), 'label'), true)) { ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, 'Noted: ' . $label . ' was published already.'); continue; }
                 $why = self::updateHeld($pdo, $doc, $t, $u);
-                if ($why !== '') {
+                if ($why !== '') {   // the ticket first: if it can't be opened, nothing is marked and the next look tries again
+                    require_once __DIR__ . '/SupportIntake.php';
+                    SupportIntake::receive('system', ['id' => mb_substr('legal-update-' . $doc . '-' . $label, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ' ' . $label . ' is ready but held: publish it in Content templates', 0, 190),
+                        'detail' => mb_substr($why . ' The new sections are in app/lib/legal-seed.php; publish with "needs acceptance" ' . ($u['needs'] ? 'on' : 'off') . ' (decisions/0142 §1).', 0, 600), 'component' => 'legal'], $pdo);
                     ContentTemplates::save($pdo, (int) $t['id'], ['spec' => $spec], 0, $label . ' held: ' . $why);
-                    error_log('legal update: ' . $doc . ' ' . $label . ' held: ' . $why);
-                    try {
-                        require_once __DIR__ . '/SupportIntake.php';
-                        SupportIntake::receive('system', ['id' => mb_substr('legal-update-' . $doc . '-' . $label, 0, 60), 'what' => mb_substr(self::DOCS[$doc][0] . ' ' . $label . ' is ready but held: publish it in Content templates', 0, 190),
-                            'detail' => mb_substr($why . ' The new sections are in app/lib/legal-seed.php; publish with "needs acceptance" ' . ($u['needs'] ? 'on' : 'off') . ' (decisions/0142 §1).', 0, 600), 'component' => 'legal'], $pdo);
-                    } catch (Throwable $x) { error_log('legal update ticket: ' . $x->getMessage()); }
                     continue;
                 }
                 $seed = array_column(self::clean((array) ((require __DIR__ . '/legal-seed.php')[$doc] ?? [])), null, 'key');
