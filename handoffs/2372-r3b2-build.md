@@ -18,6 +18,8 @@ then rebuild each file from the newest live copy and fetch again before zipping 
   - **To the buyer and the order's billing email** (a business's, or the owner fallback), once each. The site's own Mailer, as ORDERS (R36).
     Staging keeps it; a test account's address is held ("held: test account"). Each send is an order event; a failed one throws, and
     CartHold::settled opens the ticket.
+  - **The receipt adds up or isn't sent** (the PM's design check): it comes from the order's own kept lines and their tax, and it must equal
+    captured_cents, or compose() refuses (nothing emailed, CartHold opens the ticket). The renders use the cart's own figures ($32.27).
 - **app/lib/CartHold.php (two loads; the CTO's Tier 4):**
   - `settled()` loads CartHoldEmails.php before it marks `settled_told`. A hold that settled with no handler was marked told and its email lost
     for good. A GO-Code-only timeout or cancel never calls an adapter, so builtIn can't be relied on to have loaded it.
@@ -25,13 +27,13 @@ then rebuild each file from the newest live copy and fetch again before zipping 
     pay_wait_tick's sweep loaded none of them. So a domain's order its buyer left threw in step() ("That item can't be checked out here yet")
     before the timeout check, was never voided, and opened a ticket on every sweep.
 - **The FAQ 080/0170** (R16): what emails come after Place order.
-- **tools/cart-tests/test_cart_emails.php:** 37 passed, 0 failed. It uses test_cart_hold's stand-in and setup. `RENDER_DIR=<folder>` writes
+- **tools/cart-tests/test_cart_emails.php:** 39 passed, 0 failed. It uses test_cart_hold's stand-in and setup. `RENDER_DIR=<folder>` writes
   round 33's order as HTML and text.
 - **The map:** handoffs/2372-r3b2-map.json. map_check is Go with a draft zip.
 - The written files are in handoffs/2372-r3b2/wip/ at their zip paths. CartHold.diff is against 03e8bdb.
 
 ## Tests on the mirror with this release over it
-- test_cart_emails 37/37; test_cart_hold 92/0; test_cart_lines 85/0; test_cart_adapters 61/61; test_cart_adapters_e2e 13/0.
+- test_cart_emails 39/39; test_cart_hold 92/0; test_cart_lines 85/0; test_cart_adapters 61/61; test_cart_adapters_e2e 13/0.
 - Every file `php -l` clean, and written for PHP 8.0 (R37).
 
 ## Renders (handoffs/2372-r3b2/email{ok,none}-{1280,390}.png; no sideways scroll at 390). Differences from round 33

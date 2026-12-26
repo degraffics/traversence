@@ -182,6 +182,13 @@ $m = $mail[0] ?? ['text' => ''];
 $t('to Pat and to Brew House\'s billing email', array_column($mail, 'to') === ['pat@example.com', 'billing@brewhouse.example'], array_column($mail, 'to'));
 $t('"Good news, Pat: Brew House\'s order is confirmed." and See your order in Brew House\'s cart', str_starts_with($m['text'], 'Good news, Pat: Brew House\'s order is confirmed.') && str_contains($m['text'], '/qr/cart.php?order=' . $id . '&for=listing:40'), $m['text']);
 
+echo "The receipt adds up, or nothing is sent\n";
+foreach ([$id0] as $hid) { $hh = $hold($hid); $kk = array_filter($items($hid), fn ($i) => $i['state'] === 'done');
+    $t('a real order: its kept lines plus their tax equal the amount charged', array_sum(array_map(fn ($i) => (int) $i['cents'] + (int) $i['tax_cents'], $kk)) === (int) $hh['captured_cents']); }
+$bad = $hold($id0); $bad['captured_cents'] = (int) $bad['captured_cents'] + 600;
+$m = $thrown(fn () => CartHoldEmails::compose($pdo, $bad, $items($id0)));
+$t('a receipt that doesn\'t match the charge is refused (nothing sent; CartHold opens the ticket)', str_contains($m, 'doesn\'t add up'), $m);
+
 echo "A send that fails: recorded, and CartHold opens the ticket\n";
 CartHoldEmails::$send = function (string $to) { throw new RuntimeException('Bluehost refused it'); };
 $c9 = $code($U, 500, 'Yard sale');
@@ -199,15 +206,15 @@ $e = implode(' | ', array_merge($ev($id, 'emailed'), $ev($id, 'email_failed')));
 $t('held: test account (decisions/0145 §3), never sent', str_contains($e, 'held: test account') && !str_contains($e, ': sent'), $e);
 
 
-// The renders for the design check (RENDER_DIR=<folder>): round 33's order (Sam, $32.25 on Visa ··4242), each email's HTML as a mail app shows it
+// The renders for the design check (RENDER_DIR=<folder>): the cart's own figures (Sam: Personal Plus $4.95, +50 GB $5.95, Garage sale $4.95 + $0.43 tax, the domain $15.99 = $32.27 on Visa ··4242), each email's HTML as a mail app shows it
 if (($dir = (string) getenv('RENDER_DIR')) !== '') {
     $pdo->exec("UPDATE users SET email = 'sam@example.com', display_name = 'Sam Rivera' WHERE id = 8");
     $pdo->exec("REPLACE INTO comms_quiet VALUES (8, 0, 0, 'America/Phoenix')");
     $pdo->exec("INSERT INTO orders (id, status, user_id, access_token, bill_name, bill_email, order_no) VALUES (10482, 'paid', 8, '" . str_repeat('a', 40) . "', 'Sam Rivera', 'sam@example.com', 10482)");
-    $h0 = ['id' => 482, 'order_id' => 10482, 'holder_type' => 'user', 'holder_id' => 8, 'user_id' => 8, 'card_id' => 3, 'charge_id' => 'ch-1', 'held_cents' => 3225, 'captured_cents' => 3225, 'why' => '', 'closed_at' => '2026-12-24 14:19:00', 'updated_at' => '2026-12-24 14:19:00'];
+    $h0 = ['id' => 482, 'order_id' => 10482, 'holder_type' => 'user', 'holder_id' => 8, 'user_id' => 8, 'card_id' => 3, 'charge_id' => 'ch-1', 'held_cents' => 3227, 'captured_cents' => 3227, 'why' => '', 'closed_at' => '2026-12-24 14:19:00', 'updated_at' => '2026-12-24 14:19:00'];
     $it = fn ($k, $t, $c, $tax, $held, $st) => ['kind' => $k, 'title' => $t, 'cents' => $c, 'tax_cents' => $tax, 'held' => $held, 'state' => $st, 'why' => ''];
-    $ok = CartHoldEmails::compose($pdo, $h0 + ['state' => 'captured'], [$it('personal_plus', 'Personal Plus', 1090, 0, 0, 'done'), $it('storage_50', '+50 GB storage', 595, 0, 0, 'done'), $it('go_code', 'Garage sale', 500, 41, 0, 'done'), $it('domain_purchase', 'samrivera-photos.com', 1599, 0, 1, 'done')]);
-    $none = CartHoldEmails::compose($pdo, $h0 + ['state' => 'timed_out', 'captured_cents' => 0], [$it('personal_plus', 'Personal Plus', 1090, 0, 0, 'cancelled'), $it('storage_50', '+50 GB storage', 595, 0, 0, 'cancelled'), $it('go_code', 'Garage sale', 500, 41, 0, 'cancelled'), $it('domain_purchase', 'samrivera-photos.com', 1599, 0, 1, 'cancelled')]);
+    $ok = CartHoldEmails::compose($pdo, $h0 + ['state' => 'captured'], [$it('personal_plus', 'Personal Plus', 495, 0, 0, 'done'), $it('storage_50', '+50 GB storage', 595, 0, 0, 'done'), $it('go_code', 'Garage sale', 495, 43, 0, 'done'), $it('domain_purchase', 'samrivera-photos.com', 1599, 0, 1, 'done')]);
+    $none = CartHoldEmails::compose($pdo, $h0 + ['state' => 'timed_out', 'captured_cents' => 0], [$it('personal_plus', 'Personal Plus', 495, 0, 0, 'cancelled'), $it('storage_50', '+50 GB storage', 595, 0, 0, 'cancelled'), $it('go_code', 'Garage sale', 495, 43, 0, 'cancelled'), $it('domain_purchase', 'samrivera-photos.com', 1599, 0, 1, 'cancelled')]);
     foreach (['emailok' => $ok, 'emailnone' => $none] as $n => $m) {
         $head = '<div style="font:13px/1.5 Segoe UI,Roboto,Arial,sans-serif;color:#555;padding:12px 16px;border-bottom:1px solid #ddd;background:#fff"><b>From</b> Traversence &lt;orders@traversence.com&gt;<br><b>To</b> ' . htmlspecialchars(implode(', ', $m['to'])) . '<br><b>Subject</b> ' . htmlspecialchars($m['subject']) . '</div>';
         file_put_contents($dir . '/' . $n . '.html', '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#fff">' . $head . $m['html'] . '</body>');

@@ -89,6 +89,8 @@ final class CartHoldEmails
         $receipt = [];
         foreach ($kept as $i) $receipt[] = [(string) $i['title'], (int) $i['cents']];
         $tax = array_sum(array_map(fn ($i) => (int) $i['tax_cents'], $kept));
+        $sum = array_sum(array_column($receipt, 1)) + $tax;
+        if ($sum !== $cents) throw new RuntimeException('The receipt doesn\'t add up: its lines and tax come to ' . Orders::usd($sum) . ', but ' . Orders::usd($cents) . ' was charged. Nothing was emailed; the CFO compares the order\'s lines with its charge.');   // never a receipt that doesn't match the charge (the PM's design check)
         $see = [['See your order', $site . '/qr/cart.php?order=' . (int) $h['id'] . ($for !== '' ? '&' . substr($for, 1) : '')]];
         return ['kind' => 'ok', 'subject' => 'You\'re all set · Order ' . $no, 'title' => $title]
             + self::render($title, $p, $rows, $after, ['lines' => $receipt, 'tax' => $tax, 'total' => $cents, 'card' => $card, 'no' => $no], $see);
