@@ -2,20 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. r3b build gate, separate session: No-go on zip ca61a357\u2026 (handoffs/2527-release-3b on claude/2527-r3b-plan). The zip is the 37d8d24 build, but the branch has moved on. 3af0882d (ADR 22938's conditions) removes the 'Who can see it' Details row (it is 1b's, #2543) from the hand-off files and from ticket_layout.php's check, yet the zip was not rebuilt: its app/admin/support-ticket-console.php line 329 still draws that row. Laid over fresh copies of live 57ecf82, paused and unpaused, ticket_layout.php from the branch head exits 1 (17/18), failing on that row. The other named tests exit 0 both ways: ticket 27/0, ticket_true 15/0, ticket_true.mjs 14/14, support-one-line-test 30/0, founder_wait 157/157, no_dead_ends 40/0. Otherwise the zip is clean: one new function (tv_support_thread_sys), none removed, php -l clean. Fix: rebuild the zip from the current hand-off files (after fd1b237d's design conditions), and send the new sha. Note: release 4 (#2528) and 6a (#2530) also change support-ticket-console.php, so the order the PM set decides which one rebuilds on whose Sync.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "ca61a3573c3b5d3ef58bd3f800459d2411d1b5b8d3c500dd447d27b4a67f1225"
-   },
-   "n": 22962,
-   "at": "2026-12-26T03:36:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2528,
    "record": {
     "kind": "decision",
@@ -4801,7 +4787,18 @@
    },
    "n": 23361,
    "at": "2026-12-26T17:33:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gwJmaEojA7Qs9LXho)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3c split to fit a session (R6): R3c-1, release cart-business-r3c1-2372: the business cart on acting-as (the one switcher, /user/api/context.php) and its checkout (#bizcart #bizbilling #bizreview #bizdone), and the change of customer on CartMove (#switchacct #switched #switchreview #switchfree #undone), with a new website/api/cart-move.php so it shares no endpoint file with R3b; zipped after R3b-1 (PR #3023) is live. R3c-2, release cart-terms-r3c2-2372: the Terms of purchase (terms.php #buying, #plans) and the FAQ (22367), after R3c-1 is live. #cancelled is R3b-1's (memberDone); R3c-1 only checks it for a business order. Open for R1's owner: 'Keep it in my cart' (22363, 22375) needs an except list on CartMove::move. The plan, each line with its source: handoffs/2372-r3c-build.md (docs PR to follow). This session hands off at this point (context): the build of R3c-1 starts in a fresh session from that file.",
+    "role": "Builder (R3c)"
+   },
+   "n": 23362,
+   "at": "2026-12-26T17:34:16Z"
   }
  ],
- "last_n": 23361
+ "last_n": 23362
 }
