@@ -6,7 +6,11 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 import fs from 'fs';
-const html = fs.readFileSync(process.argv[2] + '/ticket-running.html', 'utf8');
+import { execFileSync } from 'child_process'; import path from 'path'; import os from 'os';
+// given one_line.php's out dir, read its page; given the site's app (as the release check does), make the page first with one_line.php
+let dir = process.argv[2] || '';
+if (!fs.existsSync(dir + '/ticket-running.html')) { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'olm-')); execFileSync('php', [path.join(path.dirname(new URL(import.meta.url).pathname), 'one_line.php'), dir, path.join(path.dirname(dir), 'website'), out], { stdio: 'ignore' }); dir = out; }
+const html = fs.readFileSync(dir + '/ticket-running.html', 'utf8');
 let fails = 0, n = 0; const ok = (name, c, got) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + name + (!c && got !== undefined ? ' — ' + JSON.stringify(got).slice(0, 400) : '')); if (!c) fails++; };
 const b = await chromium.launch(); const p = await b.newPage(); const dialogs = []; p.on('dialog', d => { dialogs.push(d.type()); d.dismiss(); });
 let mode = 'ok', running = true, bodies = [], tokens = 0, asks = [];

@@ -6,7 +6,7 @@
 // {act: standing} of /api/support.php. Real classes on MariaDB. "support-one-line-test" is this file passing.
 //   php one_line.php <site root>/app <site root>/website [<out dir>]      (OL_TZ=UTC runs it in UTC; America/Phoenix, live's zone, by default)
 declare(strict_types=1);
-$app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/'); $out = rtrim($argv[3] ?? '', '/') ?: sys_get_temp_dir() . '/ol-' . bin2hex(random_bytes(3));
+$app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/') ?: dirname(rtrim($argv[1] ?? '', '/')) . '/website'; $out = rtrim($argv[3] ?? '', '/') ?: sys_get_temp_dir() . '/ol-' . bin2hex(random_bytes(3));   // the release check passes the app only: the website sits beside it
 if (!is_file($app . '/admin/support-ticket-console.php') || !is_file($web . '/api/support.php')) { fwrite(STDERR, "usage: php one_line.php <site root>/app <site root>/website [<out dir>]\n"); exit(2); }
 date_default_timezone_set(getenv('OL_TZ') ?: 'America/Phoenix');   // #2456's lesson: run in live's zone
 require_once __DIR__ . '/../test-db.php';
