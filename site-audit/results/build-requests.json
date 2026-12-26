@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T20:13:39.180Z",
+ "at": "2026-12-26T20:49:51.459Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10659,7 +10659,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 6, accounted for 1 (received 6, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,129 ms for 4 records (usual 11 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18903,7 +18903,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 20:10 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22034,7 +22034,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 108,
+   "count": 106,
    "last_day": [
     {
      "record": 45642,
@@ -22189,8 +22189,8 @@
   "totals": {
    "agent": 14473,
    "escalation": 133,
-   "substitution": 2031,
-   "person": 4212,
+   "substitution": 2032,
+   "person": 4213,
    "governance": 102
   },
   "agent_share": 0.87,
@@ -22303,8 +22303,8 @@
     "day": "2026-12-26",
     "agent": 713,
     "escalation": 0,
-    "substitution": 359,
-    "person": 110,
+    "substitution": 360,
+    "person": 111,
     "governance": 0
    }
   ],
@@ -22409,8 +22409,8 @@
     "role": "Project Manager",
     "agent": 9506,
     "escalation": 116,
-    "substitution": 1263,
-    "person": 1508,
+    "substitution": 1264,
+    "person": 1509,
     "governance": 34
    },
    {
@@ -23731,8 +23731,8 @@
     "role": "Project Manager",
     "agent": 191,
     "escalation": 0,
-    "substitution": 212,
-    "person": 66,
+    "substitution": 213,
+    "person": 67,
     "governance": 0
    },
    {
@@ -23773,6 +23773,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T20:37:26Z",
+    "who": "Session (session_01CXLi5i44MZh8GgKMLEH8sR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2372,
     "at_utc": "2026-12-26T19:53:40Z",
@@ -23938,13 +23945,6 @@
     "ticket": 2534,
     "at_utc": "2026-12-26T19:16:36Z",
     "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T19:15:45Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
     "role": "Project Manager"
    }
