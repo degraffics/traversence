@@ -24,17 +24,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/CartHold.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iYW8oAwavi8AT4P9c",
-   "why": "#2372 \u00b7 #2372 R3b-2: CartHold loads the emails before a hold settles (settled_told is set once) and the R2 adapters for the sweep",
-   "since": "2026-12-26T17:33:45Z",
-   "expires": "2026-12-26T21:33:45Z",
-   "release": "cart-emails-r3b2-2372",
-   "callers": {}
-  },
-  {
    "path": "website/api/cart-move.php",
    "functions": [],
    "kind": "add",
@@ -90,28 +79,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/CartCheckout.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gt7HUwboz2hVG8PAF",
-   "why": "#2372 \u00b7 #2372 R3b-1: CartCheckout and FAQ 0160",
-   "since": "2026-12-26T17:47:31Z",
-   "expires": "2026-12-26T22:05:46Z",
-   "release": "cart-placing-r3b1-2372.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5gt7HUwboz2hVG8PAF",
-   "why": "#2372 \u00b7 #2372 R3b-1: CartCheckout and FAQ 0160",
-   "since": "2026-12-26T17:47:31Z",
-   "expires": "2026-12-26T22:05:46Z",
-   "release": "cart-placing-r3b1-2372.zip",
-   "callers": {}
-  },
-  {
    "path": "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md",
    "functions": [],
    "kind": "change",
@@ -155,6 +122,32 @@
    "since": "2026-12-26T18:29:59Z",
    "expires": "2026-12-26T22:29:59Z",
    "release": "cart-taxlimit-r3b3-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/cart-page.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gizr6fPMjVfLHQnAV",
+   "why": "#2372 \u00b7 #2372 R3c-1: the business cart on acting-as and the change of customer (patch over R3b-1, live)",
+   "since": "2026-12-26T18:32:06Z",
+   "expires": "2026-12-26T22:32:06Z",
+   "release": "cart-business-r3c1-2372",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartHold.php",
+   "functions": [
+    "ensure",
+    "place",
+    "sweep"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5gt7HUwboz2hVG8PAF",
+   "why": "#2372 \u00b7 #2372 R3b-3 (a): a tax-only press keeps its invoice 10 minutes; the next press with the same lines, address and tax uses it (the CFO's preference, move 23399)",
+   "since": "2026-12-26T18:32:56Z",
+   "expires": "2026-12-26T22:32:56Z",
+   "release": "cart-taxreuse-r3b3a-2372",
    "callers": {}
   }
  ],
