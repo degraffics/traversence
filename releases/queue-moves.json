@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go on 1a r2. Tier 4 (CTO, separate session) on support-visibility-2525.zip (PR #2964 at 72a4955), sha256 5a7b446e\u2026b63a, which I hashed from the branch. I compared it with 7abdea33 (my Go, 22685): two code lines differ, plus release.json, and php -l is clean. (1) SupportRun::applyActions set_field: a tier with a reason and no cite is again allowed only from the page (a person). An agent needs its cite, as live has it, closing Release & QA's 22686. Visibility keeps its reason rule, and widening stays the PM's and the Founder's only (22285). (2) SupportQueue::viewer reads Access::who() only when it exists, so a missing department fails closed. Everything else in 22685 stands.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a"
-   },
-   "n": 22688,
-   "at": "2026-12-25T19:47:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2534,
    "record": {
@@ -4793,7 +4779,18 @@
    "note": "Site share part 2 live: Sync 2026-12-26 06:30 UTC c29b958, byte-identical to zip 7594b72c (move 23086); PR #2992. Gates: ADR 23062, PM design, Release & QA 23079, CTO. Verify: live-read support at 1280/390, after the Late-by wrap fix (ticket from 23080).",
    "n": 23087,
    "at": "2026-12-26T06:44:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2590,
+   "record": {
+    "kind": "start",
+    "body": "Builder start (the PM's ask): the support list scrolls sideways at 1280 because 2b's 'Late by N days' sits in the nowrap Due cell. Fix: .sq-late wraps (nowrap stays on .sq-date only). Add a late row to list_status.php so the 1280 check covers it. Built on Sync 06:30 UTC (c29b958). Done when: the support list at 1280 has no sideways scroll (live-read support).",
+    "role": "builder"
+   },
+   "n": 23088,
+   "at": "2026-12-26T06:44:22Z"
   }
  ],
- "last_n": 23087
+ "last_n": 23088
 }
