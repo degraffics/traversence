@@ -1,0 +1,38 @@
+{
+ "ticket": 2583,
+ "title": "Who may withdraw or ask again a question to Jason: the CEO or the PM by role only; an empty carrier fails closed",
+ "why": "SupportRun::founderActorWhy gates Withdraw and Ask again on a question asked of Jason, and matched the CEO or the Project Manager by the staff row's job title as well as its role (an unanchored match, so 'Assistant to the Project Manager' passed too); mayWithdrawBrief fell back to the caller's $who, a session's name, when an agent's result carried no task role. CTO notes 22786 and 23044 (the condition on 5b's Tier 4 Go), ADR 23045 (a), PM 23049.",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md"
+ ],
+ "map": "handoffs/2583-map.json",
+ "changes": [
+  {
+   "what": "founderActorWhy: the Founder, or an active staff row whose role is exactly the CEO (Chief Executive Officer) or the Project Manager; the title is never read; an inactive row, no login or a failed read is refused",
+   "where": "SupportRun.php: founderActorWhy"
+  },
+  {
+   "what": "mayWithdrawBrief, an agent's source: only the role of the task that carries the result (applyResult's carrier); an empty carrier is refused, never read from $who",
+   "where": "SupportRun.php: mayWithdrawBrief"
+  },
+  {
+   "what": "FAQ 0130: the CEO and the PM are known by the role on their staff login, never a job title; an agent's withdrawal counts only from a CEO or PM task",
+   "where": "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/founder_actor_role.php",
+  "tools/support-step5-tests/support-founder-page-test.php",
+  "tools/support-step5-tests/founder_wait.php",
+  "tools/support-step5-tests/founder_remind.php"
+ ],
+ "evidence": "Built on the live mirror 6867c56 (Sync: 2026-12-26 07:04 UTC; 5b live as Release #876). founder_actor_role 29/0 with this release, 14/15 on live (titles without the role, a non-anchored role, an ended row and an empty carrier all pass on live). Unchanged and rerun: support-founder-page-test passes (server 36/0, browser 60/0), founder_answer_flow 47/0, founder_answer_guard 29/0, task_contract 31/0, b1_actions 35/0, tier_true 90/0, action_result 31/0, test_support_visibility 61/0. founder_wait 157/0 and founder_remind 135/0 after their fixtures' agent withdrawals carry the task's role as applyResult does (they used the no-carrier path this release closes; no live caller does: every source-agent withdrawal comes through applyResult). Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/founder_actor_role.php",
+   "what": "A matching title without the role is refused, and an empty carrier is refused; the CEO and PM roles still may act"
+  }
+ ],
+ "way_back": "Withdraw the release: SupportRun.php and FAQ 0130 return to live's copies (6867c56). Nothing is written."
+}

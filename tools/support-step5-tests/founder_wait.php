@@ -41,7 +41,12 @@ $task = function (int $id, string $words, string $agent = 'Support agent', strin
     $t = (int) $pdo->lastInsertId(); $S::line($pdo, $id, 'action', 'the system', 'Task added: ' . $words); return $t;
 };
 $ask = fn (int $id, int $t, string $q, string $to = 'Jason', string $who = 'CEO') => $R::applyActions($pdo, $id, [['type' => 'question', 'task_id' => $t, 'to' => $to, 'question' => $q]], $who, 'agent');
-$act = fn (int $id, array $a, string $who = 'Sample staff', string $src = 'page') => $R::applyActions($pdo, $id, [$a], $who, $src)[0];
+/** An action; an agent's is applied as applyResult applies it, carried by its task's role (#2583: an empty carrier is refused, never read from $who). */
+$act = function (int $id, array $a, string $who = 'Sample staff', string $src = 'page') use ($pdo, $R) {
+    if ($src !== 'agent') return $R::applyActions($pdo, $id, [$a], $who, $src)[0];
+    $c = new ReflectionProperty($R, 'carrier'); $c->setAccessible(true); $was = $c->getValue(); $c->setValue(null, (string) preg_replace('/^the /i', '', $who));
+    try { return $R::applyActions($pdo, $id, [$a], $who, $src)[0]; } finally { $c->setValue(null, $was); }
+};
 $rule = function (int $id, string $text, $brief = null) use ($act, $as) { $as('founder'); $r = $act($id, ['type' => 'ruling', 'mine' => 1, 'text' => $text] + ($brief === null ? [] : ['brief' => $brief]), 'Jason'); $as('staff'); return $r; };
 $tk = fn (int $id) => $S::ticket($pdo, $id); $k = fn (int $t) => $R::task($pdo, $t);
 $is = fn (int $id) => $tk($id)['status'] . ($tk($id)['pending_kind'] !== '' ? ' · ' . $tk($id)['pending_kind'] : '');
