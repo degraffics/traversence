@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
    "id": 2581,
    "record": {
-    "kind": "start",
-    "body": "Builder start, built together with #2558 (one mechanism): release-send's wake step tells the next releases in line on Live.",
-    "role": "Builder"
-   },
-   "n": 23060,
-   "at": "2026-12-26T06:07:52Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
-   "id": 2581,
-   "record": {
     "kind": "end",
     "body": "Merged to main as 31877e4 (PR #2991, https://github.com/degraffics/traversence/pull/2991). 'release_send.py wake' runs in release-send's pick job. A release that release-send merged counts as Live once its synced files' git blobs match the mirror's HEAD. It is recorded once on its ticket, and its builder is told on its PR. Every release next in line is also told on its PR, with the Sync time and sha: open handovers that share a file or list it in allow_pending, and sessions holding claims on its files (with no PR, a record on its ticket). Only sessions subscribed to their PR are woken. Live is seen within 15 min of the sync, not on ReleaseWatch's own event. live_wakes_next-test 6/6 passes. Full record: #2558 move 23058.",
     "role": "Builder",
@@ -4768,7 +4757,18 @@
    },
    "n": 23459,
    "at": "2026-12-26T19:18:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iEh4b1m6f2PM8C2j4)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Move 23454 (build records count apart): SiteShare change built on mirror 4031d6f (Sync 19:13 UTC), not yet handed over. forTickets, summary and afterMoves leave Builder start/result/release/end records out of the session count and the flags, reported as 'build' (endpoint and FAQ too); live-read needs no change. test_site_share.php 40/0 with new section 7; 3 planted faults caught; display 33/0, visibility 61/0. Branch claude/site-share-build-rule (local). Needed: the Work ticket id move 23454 created (asked of the session manager), then start record, zip and handover PR.",
+    "role": "Builder (site share build rule)"
+   },
+   "n": 23460,
+   "at": "2026-12-26T19:22:17Z"
   }
  ],
- "last_n": 23459
+ "last_n": 23460
 }
