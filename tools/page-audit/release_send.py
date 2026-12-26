@@ -36,6 +36,9 @@ runs the same pre-door refusals (handover_refusals) before the push. Its test: t
 #2558, move 23040 (session_tell.py): the handover's session is told on its PR at each refusal, wait, merge and Live, and on Live the releases
 next in line are told on theirs (`release_send.py wake`); the builder subscribes its session to the PR. Tests: tools/workflow-tests/
 test_refusal_reaches_builder.py, tools/workflow-tests/test_live_wakes_next.py.
+#2542: on Live, `wake` also gives the release's file claims back on main (return_claims; claims-return-on-live-test.py). #2564: the Project
+Manager's latest recorded release order ("#X goes first, then #Y") lets X send over Y's claims, as allow_pending does (order_over, send.py
+--ahead-of); Y's claims stay for Y's own zip check (test_order_over_claims.py).
 Tests: tools/workflow-tests/release_send_test.py, tools/workflow-tests/gates_test.py, tools/workflow-tests/refusal_reasons_test.py.
 """
 import argparse, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -780,6 +783,72 @@ def read_marker(text, now=None):
 CLAIMS = 'releases/checkouts.json'
 
 
+# ------------------------------------------------------------------ #2564: the PM's recorded release order
+# "X goes first, then Y" (a decision record, role Project Manager, naming the tickets): X sends over Y's claims, as allow_pending does. Y's
+# claims stay, for Y's own zip check. Test: tools/workflow-tests/test_order_over_claims.py.
+TICKET_REF = re.compile(r'(?<!PR )(?<!PR)#(\d{3,6})\b')   # "#2526", never "PR #2970"
+ORDER_WORD = re.compile(r'\border\b', re.I)
+
+
+def pm_order(moves, ticket, builder=''):
+    """Pure: the tickets, in order, of the Project Manager's latest release-order decision that names this ticket ([] when none). A record
+    from the builder's own session, or with no identified maker, never counts (as gates()' planning)."""
+    best, seq_of = None, []
+    for m in moves:
+        r = m.get('record') or {}
+        if r.get('kind') != 'decision' or str(r.get('role') or '').strip().lower() != 'project manager':
+            continue
+        if not ident(m) or (builder and ident(m) == builder):
+            continue
+        body = str(r.get('body') or '')
+        if not ORDER_WORD.search(body):
+            continue
+        seq = []
+        for t in TICKET_REF.findall(body):
+            if t not in seq:
+                seq.append(t)
+        if str(ticket) not in seq or len(seq) < 2:
+            continue
+        if best is None or int(m.get('n') or 0) > int(best.get('n') or 0):
+            best, seq_of = m, seq
+    return seq_of
+
+
+def claim_ticket_of(c):
+    """Pure: a claim's ticket: its why ('#<id> · '), its task call's name, else its release's trailing '-<id>'."""
+    import checkout
+    t = checkout.claim_ticket(c)
+    if t:
+        return t
+    m = re.search(r'-(\d{3,6})(?:\.zip)?$', str(c.get('release') or ''))
+    return m.group(1) if m else ''
+
+
+def ahead_of(moves, ticket, builder, claims):
+    """Pure: the releases (stems) of later-ordered tickets' claims, which this ticket's release sends over."""
+    order = pm_order(moves, ticket, builder)
+    if str(ticket) not in order:
+        return []
+    later = set(order[order.index(str(ticket)) + 1:])
+    return sorted({os.path.splitext(str(c.get('release')))[0] for c in claims
+                   if c.get('release') and claim_ticket_of(c) in later and STEM.fullmatch(os.path.splitext(str(c['release']))[0])})
+
+
+def order_over(h, cwd=DOCS):
+    """ahead_of() for a handover, read from main (the ticket's records and the queue file; the claims). [] when it can't be read."""
+    try:
+        ho = h.get('ho') or {}
+        moves = moves_history(h['ticket'], cwd) + main_moves(cwd)
+        got = ahead_of(moves, h['ticket'], str(ho.get('session') or ''), _claims_at('origin/main', cwd)['claims'])
+    except Exception as e:   # never stops a send: without it, the claims refuse as before
+        print('Release order: not read (%s).' % type(e).__name__)
+        return []
+    if got:
+        print('Release order (the Project Manager\'s latest): #%s sends over the claims of %s.' % (h['ticket'], ', '.join(got)))
+    return got
+
+
+
 def _claims_at(ref, cwd):
     try:
         d = json.loads(git('show', '%s:%s' % (ref, CLAIMS), cwd=cwd))
@@ -801,6 +870,7 @@ def holders(h, zp, at, cwd=DOCS):
     then, now = _claims_at(ref, cwd), _claims_at('origin/main', cwd)
     me = h['ho']['session']
     allowed = {d.strip() for d in (h['ho'].get('allow_pending') or '').split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(zp)} | checkout.replaced_names(zp)
+    allowed |= set(order_over(h, cwd))   # #2564: the PM's recorded order sends it over later releases' claims
     out = {}
     for name, files, where in zipcheck.others_pending(cwd, zp, allowed, me, claims={'claims': []}, fetch=False):   # delivery records: sent already
         for p in files:
@@ -921,7 +991,7 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
 def cmd_send(a, cwd=DOCS):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
-    ho = h['ho']
+    ho = dict(h['ho'], ahead_of=order_over(h, cwd))   # #2564: never read from the PR
     took = overlay_tests(h['head'], h['ticket'], cwd, records_of(ho))
     cmd = [sys.executable, os.path.join(HERE, 'send.py'), os.path.join(a.dir, h['stem'] + '.zip'), '--mirror', a.mirror] + send_args(ho)   # #2540: preflight's too
     env = dict(os.environ, CHECKOUT_LOCAL='1')   # claims in the working copy only; taken on main by `land`, which runs no PR code
@@ -1027,7 +1097,7 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
 def door(h, zp, mirror, cwd=DOCS):
     """send.py --door-only on the gated zip, from main's tree: (exit code, its reasons). 0: it passed, with the inbox zip and its delivery record
     written by main's code."""
-    ho = h['ho']
+    ho = dict(h['ho'], ahead_of=order_over(h, cwd))   # #2564: read again here, with main's code
     cmd = [sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror] + send_args(ho) + ['--door-only']
     rc, reasons = run_send(cmd, cwd, os.environ)
     print('send.py --door-only: ' + ('passed' if rc == 0 else 'refused') + ' (exit %d)' % rc)
@@ -1080,8 +1150,11 @@ def find_mirror(cwd=DOCS, given=''):
 
 
 def send_args(ho):
-    """send.py's flags from the handover json, as cmd_send and door give them (one list for the three)."""
+    """send.py's flags from the handover json, as cmd_send and door give them (one list for the three). ho's "ahead_of" is never the
+    builder's: cmd_send and door set it from the PM's recorded order (#2564, order_over())."""
     cmd = ['--note', ho.get('note') or '', '--session', ho.get('session') or '']
+    if ho.get('ahead_of'):
+        cmd += ['--ahead-of', ','.join(ho['ahead_of'])]
     for k, flag in (('drops', '--drops'), ('callers_checked', '--callers-checked'), ('allow_pending', '--allow-pending')):
         if (ho.get(k) or '').strip():
             cmd += [flag, ho[k]]
@@ -1194,6 +1267,35 @@ def open_handovers(gh, cwd=DOCS):
     return out
 
 
+def return_claims(stem, builder='', names=(), cwd=DOCS):
+    """#2542: a release Live on the mirror gives its claims back on main at once: every claim naming it as its release, and its builder's
+    claims with no release on its files. -> the claims returned ([] when none held), or None when main couldn't be written. Never raises.
+    Test: tools/workflow-tests/claims-return-on-live-test.py."""
+    import checkout
+    mine = {stem, stem + '.zip'}
+    names = set(names)
+
+    def held(c):
+        return c.get('release') in mine or (not c.get('release') and builder and c.get('session') == builder and c.get('path') in names)
+
+    if not any(held(c) for c in _claims_at('origin/main', cwd)['claims']):
+        return []
+
+    def drop(d):
+        gone = [c for c in d['claims'] if held(c)]
+        d['claims'] = [c for c in d['claims'] if not held(c)]
+        return gone
+
+    try:
+        gone = checkout.save(drop, 'Check-in: %s.zip is live on the mirror, its claims returned (#2542)' % stem, docs=cwd) or []
+    except (SystemExit, Exception) as e:   # noqa: B014: the next wake run tries again
+        print('wake: %s.zip\'s claims not returned (%s).' % (stem, str(e)[:200] or type(e).__name__))
+        return None
+    for c in gone:
+        print('wake: returned (live): ' + checkout.describe(c))
+    return gone
+
+
 def cmd_wake(a, gh=None, cwd=DOCS):
     """Move 23040: each release this workflow merged (the queue's last 6 hours) whose files are now byte-equal on the live mirror is Live:
     recorded on its ticket once, told to its builder on its PR, and told to every release next in line (session_tell.next_in_line) on
@@ -1207,27 +1309,32 @@ def cmd_wake(a, gh=None, cwd=DOCS):
     waiting = None
     for rel in session_tell.merged_releases(main_moves(cwd), WORKFLOW):
         key = 'release-send live %s' % rel['zsha'][:12]
-        if recorded(key, cwd):
-            continue
+        done = recorded(key, cwd)
         try:
             zb = show('origin/main', INBOX + rel['stem'] + '.zip', cwd)
             builder = str(json.loads(show('origin/main', HANDOVER + rel['stem'] + '.json', cwd) or b'{}').get('session') or '')
         except (RuntimeError, ValueError):
+            if done:
+                return_claims(rel['stem'], cwd=cwd)
             continue
         if hashlib.sha256(zb).hexdigest() != rel['zsha']:
             continue
         blobs = session_tell.zip_blobs(zb)
+        if done:   # #2542: Live already; a claim still held (a failed push, or taken before this) goes now
+            return_claims(rel['stem'], builder, list(blobs), cwd)
+            continue
         if not session_tell.is_live(blobs, session_tell.mirror_tree(mirror, {session_tell.mirror_path(n) for n in blobs})):
             continue
         if waiting is None:
             waiting = open_handovers(gh, cwd)
         nxt = session_tell.next_in_line(rel['stem'], list(blobs), waiting, _claims_at('origin/main', cwd)['claims'])
+        back = return_claims(rel['stem'], builder, list(blobs), cwd)   # #2542: after next_in_line read them, before the record says Live
         live = '%s.zip (#%s, PR #%d) is live: its %d synced files are byte-equal on the mirror at Sync %s (%s)' % (
             rel['stem'], rel['ticket'], rel['pr'], len(blobs), sync_at, sync_sha)
         told = '; '.join('%s (%s, %s)' % (n['session'] or '?', ('PR #%d' % n['pr']) if n['pr'] else 'no PR yet: its ticket #%s' % n['ticket'],
                                            n['why']) for n in nxt) or 'none'
-        if not record(rel['ticket'], 'result', '%s: %s. Told: its builder %s on PR #%d; next in line: %s.' % (
-                key, live, builder or '?', rel['pr'], told), cwd):
+        if not record(rel['ticket'], 'result', '%s: %s. Claims returned: %s. Told: its builder %s on PR #%d; next in line: %s.' % (
+                key, live, 'not written (the next run tries again)' if back is None else len(back), builder or '?', rel['pr'], told), cwd):
             continue   # told on the next run, once the record is written
         session_tell.tell(gh, rel['pr'], builder, 'live', 'live %s' % rel['zsha'][:12], live + '. Its Live, sync and byte check are '
                           'the Project Manager\'s to record on the ticket.')
