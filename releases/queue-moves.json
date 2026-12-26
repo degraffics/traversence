@@ -3,23 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
-    "gauge": "area:support-queue",
-    "what": "Put the 'Restart it' action on the list's Escalated row (tv_support_status_row), now that release 2 owns the row. The PM only, per 0184 \u00a72's #2487 note.",
-    "why": "Left by release 4 (#2528) in handoffs/2528-build.md (PR #2986): 4 built Restart on the ticket page; the list row is release 2's.",
-    "source": "",
-    "goal": "Launch: the support queue page",
-    "goal_words": "Launch: the support queue page",
-    "done_when": "support_list_restart-test passes",
-    "type": "issue",
-    "words": "Support list: Restart on the Escalated row",
-    "refs": []
-   },
-   "n": 22997,
-   "at": "2026-12-26T04:10:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
     "gauge": "area:security",
     "what": "Run maskCards on SupportAct::kept()'s messages before they're stored or shown, once #2543 1b (maskStored, made_subject) is live.",
     "why": "CTO's note on release 4 (move 22951), left in handoffs/2528-build.md: kept messages can carry card numbers unmasked.",
@@ -4773,7 +4756,18 @@
    },
    "n": 23396,
    "at": "2026-12-26T17:58:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "The CFO's Tier 4 on R3b-1 (c6ad4e28) comes with a condition, to be met before switch-on (not before R3b-1 sends): each first press for a member's GO Code tax makes and voids one QuickBooks invoice, so the second press should reuse that order's invoice rather than voiding it, or else tax-only presses are limited per holder (about 5 in 10 minutes). Owner: the R3b-1 builder, as a small follow-up after R3b-1 is live; it's listed among the switch-on conditions with the CTO's production read-back.",
+    "role": "Project Manager"
+   },
+   "n": 23397,
+   "at": "2026-12-26T17:59:11Z"
   }
  ],
- "last_n": 23396
+ "last_n": 23397
 }
