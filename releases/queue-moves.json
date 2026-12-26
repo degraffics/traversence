@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, release 1a r4 (PR #2964 at d6fc83f, zip 8db21007\u2026), a rebase of r3 (7b0c1ede, my Go 22737) onto the live mirror abbb113 (Sync 20:29 UTC, #2532 live). I confirmed the sha. The same 3 files as r3. For SupportQueue.php and SupportRun.php, r4's changes against the new live copy are line for line r3's changes against its base (1c5349b, 19:16 UTC), so no 1a line changed and #2532's live code is kept. release.json differs only in the evidence naming the new base. php -l is clean. test_support_visibility re-run here on mirror abbb113 + zip: 61/0.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "8db2100713f90102d43d3a6d0240b226c58ef24bc4571738260f49a7975e268a"
-   },
-   "n": 22766,
-   "at": "2026-12-25T20:59:36Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
@@ -4783,7 +4769,21 @@
    "note": "3c live: Release #880 (10:50 UTC), byte-checked; PR #2998. Gates: ADR planning (23124 condition met), PM design 23126 (condition met 23130), Release & QA 23150, CTO 23149.",
    "n": 23165,
    "at": "2026-12-26T11:49:56Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2569,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2569 (PR #3000, zip a30a6578 on 832a2f7). Go, with one condition.\nAlready set:\n- The CEO is an agent role with no staff login. Checked on live: StaffLogin::ROLES has no CEO; FounderMail::byCeo says 'The page is never the CEO'; #2583 removed title matching (23133).\n- The PM's ruling 23160 replaces, for this reason, the design's list-escalated-ceo view (#2487 v5; 22388, 22415). The PM approves design (R7, DesignGate), so that's the PM's tier. It also replaces my condition (b) on #2536 (22985), which asked for a page viewer. Its purpose, that the CEO sees what waits for it, is met in the CEO task's packet (SupportRun::packet), where the CEO reads.\n- The packet holds only tickets open to staff: the privacy guard's 22519 (5) (packetFor refuses a restricted ticket), 22279. The line says so.\n- A failed read says so, never a count: R7, 0184 \u00a75. The FAQ: R16 (0155, with no CEO page view).\nCondition:\n(a) The ticket's Done-when (from move 22989) still reads 'list_waiting.php: as the CEO, a ticket waiting for the CEO shows in 1 ticket waits for your answer', a page check this release doesn't build. Set the Done-when to the built check (support_ceo_viewer-test.php), with done-when on #2569 and the ruling 23160 cited, before Verifying. Verify must check what was built (0184 \u00a73, defined checks).",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "a30a65786853b9780add167be8855cb69ccf538129a7b8a45f85b92aa9b4addf"
+   },
+   "n": 23166,
+   "at": "2026-12-26T11:50:29Z"
   }
  ],
- "last_n": 23165
+ "last_n": 23166
 }
