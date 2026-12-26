@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
-   "id": 2536,
-   "record": {
-    "kind": "end",
-    "body": "2b live (Release #873, Sync 04:20 UTC). Claims returned. The hand-off handoffs/2536-build.md is in main (PR #2989), with What the system learned. Open items are ticketed: 22989 (ceo viewer), 22982 (queue_turn), 22990 (one list order); the PM's 'No tasks yet' wording goes with the next standing() change.",
-    "role": "builder"
-   },
-   "n": 23012,
-   "at": "2026-12-26T04:36:07Z"
-  },
-  {
    "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
    "id": 2527,
    "record": {
@@ -4759,7 +4748,18 @@
    },
    "n": 23411,
    "at": "2026-12-26T18:29:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gt7HUwboz2hVG8PAF)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-1 is live and byte-checked (Release #892, sync 778876a); R3c-1 and the session manager were told. R3b-3 part (b) is handed over: releases/handover/cart-taxlimit-r3b3-2372.zip, sha256 8ade184cd2ce722397aa9272a3154676bb107410dd875e2af703279981956850, on PR #3029. CartCheckout::place refuses the sixth tax-only press per cart in 10 minutes before any QuickBooks invoice is made ('placing is paused for this cart\u2026 Nothing was held or charged'), through the page's existing error notice, with no page change. A cart with nothing taxed is never paused. FAQ 0160 updated. Tests: test_cart_checkout 58/0 (6 new; they fail on live), test_cart_hold 92/0, test_cart_lines 85/0. Map Go, preflight passed, zip check clean. Waits for: the build gate, then the CTO's and CFO's Tier 4 on this sha. Part (a), reusing the invoice in CartHold::place, waits for R3b-2's claim on CartHold.php. Record: handoffs/2372-r3b3-build.md.",
+    "role": "Builder (R3b-1)"
+   },
+   "n": 23412,
+   "at": "2026-12-26T18:31:24Z"
   }
  ],
- "last_n": 23411
+ "last_n": 23412
 }
