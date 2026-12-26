@@ -111,13 +111,14 @@
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "ensureTaskColumns",
-    "listByStatus"
+    "listByStatus",
+    "maskStored"
    ],
    "kind": "change",
    "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
-   "why": "#2563 \u00b7 #2563: the stored title column (guarded, safe twice) and search by it",
+   "why": "#2563 \u00b7 #2563 planning 23124 / Tier 4 23125: maskStored covers the title column (CFO 22517 cond. 1)",
    "since": "2026-12-26T07:54:28Z",
-   "expires": "2026-12-26T11:54:28Z",
+   "expires": "2026-12-26T12:16:32Z",
    "release": "support-title-edit-2563.zip",
    "callers": {}
   },
@@ -138,13 +139,14 @@
   {
    "path": "app/lib/SupportRun.php",
    "functions": [
-    "setTitle"
+    "setTitle",
+    "titleMax"
    ],
    "kind": "add",
    "session": "session_01CXLi5gvhKLzenPqmh8fCFw",
-   "why": "#2563 \u00b7 #2563: setTitle",
+   "why": "#2563 \u00b7 #2563: titleMax, the title's limit for the page and the applier",
    "since": "2026-12-26T07:54:36Z",
-   "expires": "2026-12-26T11:54:36Z",
+   "expires": "2026-12-26T12:11:50Z",
    "release": "support-title-edit-2563.zip",
    "callers": {}
   },
@@ -203,6 +205,20 @@
    "why": "#2583 \u00b7 #2583: who may withdraw or ask again is known by role, never title",
    "since": "2026-12-26T07:59:30Z",
    "expires": "2026-12-26T11:59:30Z",
+   "release": "founder-actor-role-2583",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_founder",
+    "tv_support_founder_steps"
+   ],
+   "kind": "change",
+   "session": "#2583 builder (session_01CXLi5hxAeCYEBBBLRDSEmW)",
+   "why": "#2583 \u00b7 #2583 (PM 23135): on the page only Jason may Ask again or Withdraw; the words say so",
+   "since": "2026-12-26T08:57:12Z",
+   "expires": "2026-12-26T12:57:12Z",
    "release": "founder-actor-role-2583",
    "callers": {}
   }
