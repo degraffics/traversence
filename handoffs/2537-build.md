@@ -1,10 +1,18 @@
-# #2537: support queue release 5b, Jason's steps on the ticket page (handed over)
+# #2537: support queue release 5b, Jason's steps on the ticket page (live, Release #876, Sync 2026-12-26 06:08 UTC)
 
 **Release (rebuilt after 1b, #875):** `releases/handover/support-founder-steps-2537.zip`, sha256 b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184, built on the live
 mirror c04bc1d (Sync 2026-12-26 05:17 UTC), with the PM's four design conditions (his line says "your", the title in Inter, the decision line once, the link inline
 at 390; `SupportQueue::standingFull` for the first). The first build (ce221319…, dc77b80) is replaced. The change as a diff: `2537-release/5b.diff`. Map `2537-map.json` (map_check Go). Start: move 23021. Zip check clean with `allow_pending` support-visibility-1b-2543
 (#2543 shares the file `app/lib/SupportRun.php`, no function: it changes doneWhenOf/doneWhenLines and the top; this changes mayWithdrawBrief and adds founderActorWhy).
 Gates needed: PM design (the shots below), Planning (ADR manager), Release & QA build, CTO Tier 4 (security: who asks Jason again or withdraws his question).
+
+## Live
+- **Live as Release #876 (06:06 UTC), Sync 2026-12-26 06:08 UTC (traverse-3way-sync e971790):** PR #2990 merged by release-send at 06:05 UTC; the five files are
+  byte-equal on the mirror. Gates on b358d3cb…: CTO Tier 4 Go 23044 (with its condition below), Release & QA build Go 23050, planning and the PM's design on the ticket.
+- Live check (live-read support, as the test Founder, run 51908544628): /admin/dashboard/support/183 HTTP 200 at 1280 and 390, no sideways scroll, no write.
+  No live ticket waits for Jason right now, so his steps weren't drawn live; they are covered by support-founder-page-test. The run's logs are deleted.
+- Found on the way: the support list scrolls sideways at 1280 (its table ends at 1294); not this release's. Ticketed, move 23080.
+- Claims returned.
 
 ## What it does
 - `tv_support_founder_steps($f)`: on his own login, while the ticket waits for him, the box at the top is his steps, one block per thing asked: Review (kind, the
@@ -40,6 +48,13 @@ Gates needed: PM design (the shots below), Planning (ADR manager), Release & QA 
 - Not run: PHP 8.0, MySQL 5.7, the live site.
 
 ## What the system learned
+- **A ruling about the order of releases should reach the builder before it hands over.** 5b was handed over beside 1b's pending zip with `allow_pending`; the PM's
+  "1b goes first" came 10 minutes later and cost a rebuild. The PM's order on a shared file belongs on both tickets before either builder hands over.
+- **Keep the change as a diff once a rebuild is likely.** `2537-release/5b.diff` applied cleanly on 1b's live copy, so the rebuild took minutes.
+- **The handover note's last words are read by code.** Text after "built on Sync: …" makes release-send refuse, and the hook then blocks every commit until the
+  fix is committed: change the note in its own step, then commit.
+- **A live check of a page that only shows in one state needs that state.** No live ticket waits for Jason, so live-read can't show his steps; a test ticket
+  that waits for the test Founder would let the Verify read them.
 - **A greyed button isn't "enabled" to a browser test.** Playwright waits on `aria-disabled` buttons; a test that presses a greyed button to read its reason needs `force`.
 - **Marks aren't actions.** Sending a mark through the one action helper would put a "Not done" line under a button he didn't press; a mark is a quiet fetch, retried on the next press.
 - **A shared test fixture outlives its sample data.** 5a's `$fresh` drops the support tables but not `support_brief_marks`, so marks from a previous run leak; a new table belongs in the fixture's drop list.
