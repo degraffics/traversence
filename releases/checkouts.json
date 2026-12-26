@@ -4,6 +4,7 @@
   {
    "path": "app/lib/Dispatcher.php",
    "functions": [
+    "callAll",
     "crashes",
     "lock",
     "spawn",
@@ -13,15 +14,18 @@
    ],
    "kind": "change",
    "session": "session_01CXLi5k1rSpUSQd88wri6eF",
-   "why": "#2626 \u00b7 #2626: the class lock as a renewed lease, so a killed scheduler call frees Routine in ~90 s, not 15 min",
+   "why": "#2626 \u00b7 #2626 r2: the call records how it runs and a signal marker (CTO's No-go 23370)",
    "since": "2026-12-26T17:14:53Z",
-   "expires": "2026-12-26T21:14:53Z",
+   "expires": "2026-12-26T21:40:14Z",
    "release": "",
    "callers": {
     "tick": [
      "app/scripts/dispatch_fast.php",
      "app/scripts/dispatch_heavy.php",
      "app/scripts/dispatch_routine.php"
+    ],
+    "callAll": [
+     "app/scripts/scheduler_call.php"
     ]
    }
   },
