@@ -24,3 +24,21 @@ def problem(gate, role):
     if gate == 'tier4' and not role:
         return 'the tier4 gate names its executive; use %s' % ACCEPTED['tier4']
     return ''
+
+
+SESSION = re.compile(r'session_[A-Za-z0-9]{8,64}')
+
+
+def builder_problem(gate, maker, moves, ticket):
+    """Pure (the PM's addition to move 22833's ticket; R3a): '' unless a planning, build or tier4 gate is being recorded by the ticket's
+    builder, the session that recorded a start on it (release_send.builder_problem's rule), which release_send would never count."""
+    if gate not in ('planning', 'build', 'tier4'):
+        return ''
+    me = SESSION.search(str(maker or '').replace('cse_', 'session_'))
+    if not me:
+        return ''
+    for m in moves:
+        if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start' and me.group(0) in str(m.get('session') or ''):
+            return ('the %s gate is never the builder\'s: %s recorded the start on #%s (move %s); another session records it' % (
+                gate, me.group(0), ticket, m.get('n')))
+    return ''

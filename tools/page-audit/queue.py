@@ -152,6 +152,15 @@ def who(a):
     return w[:80]
 
 
+def ticket_moves(ticket):
+    """Every move on the ticket main's queue file has held (release_send.moves_history); [] when git can't say."""
+    try:
+        import release_send
+        return release_send.moves_history(int(ticket), checkout.DOCS)
+    except Exception:
+        return []
+
+
 def move_of(a):
     m = {'session': who(a)}
     if a.cmd == 'new':
@@ -282,6 +291,8 @@ def move_of(a):
             if a.sha and not re.fullmatch(r'[0-9a-f]{64}', a.sha):
                 raise SystemExit('--sha is the zip\'s sha256: 64 hex characters (sha256sum <zip>).')
             bad = gate_roles.problem(a.gate, m['record']['role'])   # move 22833: refused now, not ignored later by release_send
+            if not bad and m.get('id'):   # the PM's addition (R3a): a gate from the ticket's own builder is refused now, not ignored later
+                bad = gate_roles.builder_problem(a.gate, m['session'], ticket_moves(m['id']), m['id'])
             if bad:
                 raise SystemExit('Not recorded: %s (release_send.py takes no other).' % bad)
             m['record']['gate'], m['record']['verdict'] = a.gate, a.verdict

@@ -82,6 +82,11 @@ class ReleaseSendTakesTheSlug(unittest.TestCase):
 
 
 class QueueRefusesAtRecordTime(unittest.TestCase):
+    def setUp(self):
+        real = q.ticket_moves
+        self.addCleanup(setattr, q, 'ticket_moves', real)
+        q.ticket_moves = lambda t: []
+
     def test_the_slug_and_the_name_are_recorded(self):
         for role in ('release-qa', None):   # None: the role comes from --as, 'Release & QA'
             m = q.move_of(rec(role=role))
@@ -91,6 +96,20 @@ class QueueRefusesAtRecordTime(unittest.TestCase):
         with self.assertRaises(SystemExit) as e:
             q.move_of(rec(role='cto'))
         self.assertIn('--role release-qa', str(e.exception)); self.assertIn('Not recorded', str(e.exception))
+
+    def test_a_gate_from_the_tickets_builder_is_refused_at_record_time(self):
+        start = {'n': 22800, 'id': 2526, 'session': 'Builder (session_01CXLi5kdMP55av9FwGq3dpX)', 'record': {'kind': 'start', 'body': 'x'}}
+        real = q.ticket_moves
+        self.addCleanup(setattr, q, 'ticket_moves', real)
+        q.ticket_moves = lambda t: [start]
+        for gate in ('build', 'planning', 'tier4'):
+            with self.assertRaises(SystemExit) as e:   # move 22813's shape: a reviewer inside the builder's own session
+                q.move_of(rec(gate=gate, role='release-qa' if gate == 'build' else 'cto'))
+            self.assertIn("never the builder's", str(e.exception))
+        other = rec(as_='Release & QA (session_01CXLi5m6NqGBnwvLYRogYX1)')
+        self.assertEqual(q.move_of(other)['record']['gate'], 'build', 'another session records it')
+        q.ticket_moves = lambda t: []
+        self.assertEqual(q.move_of(rec())['record']['gate'], 'build')
 
     def test_a_planning_go_takes_any_role(self):
         self.assertEqual(q.move_of(rec(gate='planning', role='project-manager'))['record']['gate'], 'planning')
