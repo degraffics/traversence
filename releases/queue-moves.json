@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Order rule from now on, replacing the fixed order for the shared support files: the first release whose every gate is Go goes first, and the rest rebuild on its Sync. #2532's zip is current on Sync 16:10 (a0c5019), so it may go ahead of #2523 and #2534 if it's ready before them. A queue that waits on a stuck release ahead wastes the time and usage the 5-hour limit allows.",
-    "role": "Project Manager"
-   },
-   "n": 22633,
-   "at": "2026-12-25T18:51:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:releases",
     "what": "The zip check's in-flight test counts any claim on a file as a clash, even when the claims are on different functions. #2534's one line in SupportRun::fromGit was refused because #2523, #2525, #2529 and #2532 each held claims on other functions in SupportRun.php (release-send on 7c09f1add). The check should compare the functions the zip actually changes with the functions others claim, and refuse ",
@@ -4768,7 +4757,18 @@
    },
    "n": 23032,
    "at": "2026-12-26T05:11:04Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2543,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 24ddcc7e118140d8998142c45a95b78cf5274f15 for PR #2973 support-visibility-1b-2543.zip (sha256 85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 23033,
+   "at": "2026-12-26T05:14:45Z"
   }
  ],
- "last_n": 23032
+ "last_n": 23033
 }
