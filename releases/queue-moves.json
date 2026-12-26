@@ -1,248 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2528,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22478,
-   "at": "2026-12-25T14:52:02Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
-    "body": "Plan r2 (ADR conditions from move 22473 taken in) sent to the Project Manager for the Planning Go, with the 2a/2b split and one open point (the short title's length). https://github.com/degraffics/traversence/blob/claude/sq-list-2526/handoffs/2526-plan.md",
-    "role": "builder"
-   },
-   "n": 22479,
-   "at": "2026-12-25T14:52:14Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2487,
-   "record": {
-    "kind": "result",
-    "body": "ADR manager: Jason's direction of 2026-12-25 ~15:00 UTC ('\u2026stepping in for machinery fixes is expedited and is the only work that can bypass site functions.') recorded as a dated note on 0184 \u00a78 beside zero session moves, measured by move 22459, and one line under CLAUDE.md R0; in main by PR #2952 (921d04b20e313f3f0cb7bb0559afe0a99059cd7d).",
-    "role": "adr-manager"
-   },
-   "n": 22480,
-   "at": "2026-12-25T14:52:24Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV ruling (CTO, separate session) on ADR condition B (moves 22470, 22476): at Tier IV a ticket waits for the Tier IV executive, the Senior CEO, as move 20666 records from Jason's words (R20: his direction is the ruling). My 22223 named SupportRun::answerer as the source, and on the live mirror answerer() returns 'CEO' for Tier III and above, so today an 'Answer the escalation' task at Tier IV is given to the CEO. That disagrees with roleAt and 20666, and a line naming the Senior CEO while the CEO holds the task would not be true (R7). Ruling: (1) One source. answerer() follows roleAt: Tier I-II the Project Manager, Tier III the CEO, Tier IV the Senior CEO, and Tier V the CEO, who sends the Decision Brief. (2) If that one-function change fits release 3a, it ships with the line. If not, 3a's line names the role that actually holds the open 'Answer the escalation' task (its agent), falling back to roleAt, and answerer's fix is its own release before 3b. (3) The mockup's t7 words are corrected to the Senior CEO in 3b. (4) The FAQ 0080 wording stays as 20666 has it. Test: at Tier IV, the line's role equals the answer task's agent.",
-    "role": "cto"
-   },
-   "n": 22481,
-   "at": "2026-12-25T14:52:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Planning ADR check, Go with conditions. Already set and cited correctly: privacy() refuses before anything is sent or written (0184 \u00a75; live SupportQueue::reply); Reply is Go only once delivered (0184 \u00a75); the held words match the mockup check table (README x-reply-held); the draft limits are 22274's stricter ones, which replace 22268's (0184 note of 2026-12-25 #2508/#2487 item 3; README Drafts): per login, ticket and box, on the device only; hidden after sign-out until the same login; dropped on send, discard, Closed or 7 days; tab-only for replies to members and Record on a member's ticket; never for passwords, secrets or payment. A held reply is edited, never overridden (22274; README Actions). The thread kind 'note' is new but fits: support_thread.kind is VARCHAR(10), no reader filters on it, it never counts as a delivered reply, and 0184's thread records every action with its agent. Conditions: (1) Keep 'They replied another way' as its own action on a ticket waiting for the member (README 'Kept from live', x-reply-sent; records.json 'kept: R3'), calling inbound() unchanged. The plan's 'replaced by Record' drops it. Record (note()) moves no status and writes exactly one line, so it doesn't call inbound(). (2) Record never ends a wait on Jason (Pending, founder kind): words passed on approve nothing (0184 #2445 note item 3). (3) A1: the server runs the privacy check on every send, with no override flag; the hash only tells the page the words changed. (4) new-draft is in scope, so J1 covers release 6's Create ticket form: its one-time key, choosing a member drops the device copy and switches to tab-only, and after a send with no answer the form shows 'We can't tell', never a plain draft (README Create ticket). Agree this with release 6's builder, or take new-draft out of scope. (5) Note lines on restricted tickets follow 22279 and 22313: no content in log lines, none shown to the maker or other staff, tested in each place. (6) Confirm visibilityFor with #2525 before building.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22482,
-   "at": "2026-12-25T14:52:59Z"
-  },
-  {
-   "session": "ADR manager (subagent of session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go with conditions, plan r1 on mirror 04e0394. A MET 22186(1) \"kept for Jason's view only, never a thread line, a ruling or an input to any agent's packet\". B MET 22166 \"approve, or name what to change, in one press\"; 0184 s5 \"answered by a button\". C MET 22186(2), on a Tier V question. D MET 0184 #2445 note 3 \"newer answer replaces the older one for work that hasn't started\"; \"Undo of his ruling is refused\". E MET 21931(1) via README Answers; live task_withdraw has no role check (new, correctly named). F MET live: sync-app/bootstrap.php sends a signed-out GET under /admin to /admin/login.php?next=<REQUEST_URI> before any page code; login.php returns to next. Nothing to build. G MET README Answers (22191, 22274(3)); 5b. H MET R16.\nConditions: (1) B: Approve needs no typing; the server writes the choice and quotes the recommendation it approves; words required only for Change; rulings without choice keep counting as today; code never reads yes/no from words. (2) C: on a CEO brief the one CEO task is the brief's own task re-queued with his words (live founderRuling); a new task only for the Tier V question (asked>0), its id kept in the ruling's undo_data. (3) D: keep live: a brief's newer answer after start is refused (ALREADY_STARTED); a Tier V newer answer is recorded and names started tasks (CTO 22000/22045), not refused. The code withdrawal goes through applyActions source code, cites the line, is marked the builder's reading of 0184, and its Undo is greyed \"A newer ruling replaced this one\" (founderUndoWhy). (4) E: Ask again reuses the live question action (R3), no new type; the role check is one function, actor from the server (2456-plan B2), for page and agent sources only; code withdrawals (SupportQueue Verify, FounderMail) unchanged. (5) A: brief_mark outside the applier, his own login only (founderRefusal); stores login, ticket, question line, step, time, no words; read by no packet, count, clock, derive or Verify; migration add-only, safe twice, in the support tables' database (R11, R34, 0110). (6) F: #st-wait is lost through the login POST: test it; carry it or open the waiting step for Jason. (7) Split: consistent only if 5a doesn't touch support-ticket-console.php (the fold's two buttons go to 5b; 2487-design \"aren't built at the same time\"). Jason's parallel direction is cited only in 22444: record his words on the ticket. Claim functions shared with #2523 (Tier 4 Go 22447), 3 and 4; fetch live again before zipping (R10). (8) H: 5a's FAQ says \"coming\" for the page steps.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22483,
-   "at": "2026-12-25T14:53:06Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on 3a, handoffs/2527-plan.md r2 (a4377f3), with the ADR gate's conditions A\u2013H (22470). Point B (who a Tier IV ticket's line names) is the CTO's Tier IV (22476); build it to the CTO's answer.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22484,
-   "at": "2026-12-25T14:53:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2527,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22485,
-   "at": "2026-12-25T14:53:20Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2526,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on 2a, handoffs/2526-plan.md r2, with the ADR conditions (22473). Split approved under the 200k limit: 2a is in this session, and 2b gets its own ticket. Tier II ruling: a short title is cut at 90 characters, at a word break with an ellipsis; the whole title shows on hover and on the ticket page.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22486,
-   "at": "2026-12-25T14:53:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2526,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22487,
-   "at": "2026-12-25T14:53:26Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "Support queue release 2b: the waiting lines above the list (Now and Next, a question waiting for you), the paused line, each row's line and Late by, and Escalated's 'N to restart'. Built after #2527 (3a) is live, on its standing() function. Scope: handoffs/2526-plan.md, part 2b.",
-    "why": "Split from #2526 (release 2) to fit the 200k limit; design approved on #2487 (22429).",
-    "source": "",
-    "goal": "launch checklist: the support queue works for staff",
-    "goal_words": "launch checklist: the support queue works for staff",
-    "level": "due",
-    "done_when": "support-list-waiting-test passes"
-   },
-   "n": 22488,
-   "at": "2026-12-25T14:53:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
-    "body": "Plan r2 (handoffs/2529-plan.md, branch claude/2529-plan 1bbe631) takes in the ADR gate's 8 conditions (move 22483) and the interfaces agreed with releases 3a and 4. Sent to the PM for Planning Go and the 5a/5b split. Claims wait on #2523's whole-file hold.",
-    "role": ""
-   },
-   "n": 22489,
-   "at": "2026-12-25T14:53:57Z"
-  },
-  {
-   "id": 2530,
-   "record": {
-    "kind": "answer",
-    "body": "ADR check, 6a plan (handoffs/2530-plan.md r1). Already set: S1 source and key, 22301(1); provisional Request/Routine/tier I, README Create ticket. S2 22301(2), 0184 \u00a71, SupportIntake's flags. S3 22301(3), Access::isFounder, tier 1-4 as the session source (#2380). S4 22279(1), 22301(4). S6 ticket's own words (move 22436) and 22279's conditions. S7 22279's conditions. S8 22301 Duplicates, byKey under the lock (#2380). S9 README new-unknown, 22313. S11 22301(1), as Access::can('support.tier'). S12 22301(1), Workspaces::isTestLogin. A1 design row 1. A3 holds. Contradicts: a blank area (S1, A2) vs 0184 \u00a71 ('can't enter without a category and an area'), SupportQueue::open and SupportIntake::conform (each source's map has a provisional area). Open: S5's flag name and refusing staff accounts, and S10's limits and audience, are the plan's own; what a test ticket changes beyond is_test (the turn, agent runs, counts) is unruled (0165: test data); the map needs rules deciding channel and tier, else conform flags them; byKey skips Closed and merged tickets, so the one-time key needs its own lookup. Missed: the 'Whether it's about a member' flag for Not sure (README); nothing sent to the member (22301(4)); is_test's add-only column and migration (R11, R34); the control log line is written in SupportQueue::open (release 1's claim). Split: 6b must carry upload-targets.php and 'files follow the ticket's visibility' (README; design row 6), drafts within release 7's limits, Look now as release 4 draws it, and FAQ #526 updated (R16).",
-    "role": "ADR manager"
-   },
-   "session": "ADR manager (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "n": 22490,
-   "at": "2026-12-25T14:54:08Z"
-  },
-  {
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go, with conditions. (1) No blank area unless the CTO rules a Suggest a change to 0184 \u00a71; otherwise the staff map holds an allowed provisional area, flagged 'needs mapping: area' and shown as still to confirm. (2) S7's control-log fix goes in SupportQueue::open with release 1 (22279 covers every restricted ticket); 6a's test checks it. (3) The staff key finds its ticket whatever its status (a merged one answers with the ticket it joined), in receive and madeBy; tested. (4) Map rules decide channel (from code) and tier (1-4), so neither is flagged; the map's validator and byte-equal tests pass. (5) Member search answers only logins that may already read members (Back-Office People); others get 'A member, but I can't find them', which restricts the ticket. Its limits are stated as the plan's own for the Privacy role in Build. (6) is_test: add-only guarded column and migration (R11, R34, R37). Whether a test ticket takes the queue's turn or runs agent tasks is asked on the ticket before Build; 6a builds only is_test until answered. (7) Add the 'Whether it's about a member' flag and a test that nothing is sent to the member. (8) api/support-create.php keeps support.php's guards (sign-in, POST, CSRF); the default admits every active staff level, tested at the lowest. (9) The PM's split names 6b's upload target, drafts, Look now and FAQ #526.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "session": "ADR manager (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "n": 22491,
-   "at": "2026-12-25T14:54:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2529,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on 5a, handoffs/2529-plan.md r2 (1bbe631), with the ADR gate's 8 conditions (22483). Recorded for condition 7: Jason, 2026-12-25 ~14:50 UTC: 'allow all of these jobs to be worked on so that they dont have to follow the one-by-one gate.' Split approved: 5a is the server side, with Done-when support-founder-answer-test (founder_answer_flow.php, points 1\u20135, run in America/Phoenix and UTC); 5b is the page, with its own ticket, after 3a, 3b and 4 are live. The #2481 guarantee, that only Jason's own account answers, must hold.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22492,
-   "at": "2026-12-25T14:54:15Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2529,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22493,
-   "at": "2026-12-25T14:54:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-   "id": 2487,
-   "record": {
-    "kind": "result",
-    "body": "ADR manager: Jason's ~15:05 UTC direction (#2372 move 22471: 'let the cart continue, but quite pushing sessions and harness the site\u2026') added to 0184 \u00a78's ~15:00 note and to CLAUDE.md R0's line; in main by PR #2954 (e5c2b55361e6eae0839bfaf0a604656d860f7c1d).",
-    "role": "adr-manager"
-   },
-   "n": 22494,
-   "at": "2026-12-25T14:54:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "Support queue release 5b: the Founder's Review / Decide / Done steps on the ticket page, built on 5a's server side, 3b's layout and 4's action pattern. Scope: handoffs/2529-plan.md, part 5b.",
-    "why": "Split from #2529 (release 5) to fit the 200k limit; design approved on #2487 (22429).",
-    "source": "",
-    "goal": "launch checklist: Founder decisions in one guided flow",
-    "goal_words": "launch checklist: Founder decisions in one guided flow",
-    "level": "due",
-    "done_when": "support-founder-page-test passes"
-   },
-   "n": 22495,
-   "at": "2026-12-25T14:54:38Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2531,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on handoffs/2531-plan.md r2 (8557f2a12), with the ADR manager's six conditions (22482). Done-when: support-reply-drafts-test (support_reply_drafts.php and .mjs, checks 1\u20136). The tv_support_ticket_page change waits for #2525, #2527 and #2528 to be live.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22496,
-   "at": "2026-12-25T14:54:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2531,
-   "design": {
-    "kind": "approve",
-    "role": "Project Manager",
-    "note": "Approved on #2487 (move 22429)."
-   },
-   "n": 22497,
-   "at": "2026-12-25T14:55:02Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4698,7 +4456,259 @@
    },
    "n": 22877,
    "at": "2026-12-26T01:11:58Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 1b rebuilt (PR #2973, zip 075ad6e1\u2026, base live 44e8c4b, Sync 01:06 UTC); replaces 22831. I confirmed the sha. I compared 1b's changes against 44e8c4b line by line with c0e537a5's against a3fcafc. SupportQueue.php, SupportRun.php, staging-tables.php and support-ticket.php are the same. The only new lines are in support-ticket-visibility.php: tv_support_ticket_page_1b now reads access() once, refuses with a plain line when it is missing (fail closed, #2549), and returns the base page for anything not 'full', so logRead still runs only for a full read. php -l is clean. Re-run here on 44e8c4b + zip: test_support_visibility_details 37/0, test_support_visibility 60/61. The one failure, check (d)'s list-page count, fails the same way on live 44e8c4b alone, where 3 more fail that 1b fixes. So it is not 1b's, and the PM should ticket it as a test out of step with 2a's list.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "075ad6e147f93ca1bebed7754be9f543739c07d7bcef6d5a37196d371fd1abdd"
+   },
+   "n": 22878,
+   "at": "2026-12-26T01:12:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate, separate session. Zip 075ad6e1\u2026 matches releases/handover on PR #2973 (head a65b4109). Laid over a fresh mirror at 44e8c4b (Sync 2026-12-26 01:06 UTC, still live), unpaused: support-visibility-details-test 37/0 exit 0 (the Done-when; on live alone it fails: the new file is missing), test_support_visibility_details 37/0. test_support_visibility 60/61, exit 1; the same check fails on live (live 57/61: three more, each 1b's new Billing reader, fixed by the zip). That check, (d), is stale words, not a leak: it wants '4 private' in the list, and since 2a the list splits private counts by status ('3 private', '1 private'); no hidden word on the page and the private sentence present (checked). Ticketed. Nothing dropped: SupportQueue.php's 9 removed lines are the same lines changed (maskCards on subject/request/line body, READ_DEFAULTS gains Billing \u2192 Finance, Details names it); SupportRun two Done-when parsing lines; support-ticket.php calls tv_support_ticket_page_1b (which wraps the live page); staging-tables adds support_mask_backup to OWN. Code read: maskStored runs once (a _done row), backs up each value's sha256 before a bound UPDATE in a transaction, table and column names fixed, data_reason in release.json; irreversible by design (CFO condition 1: no card number kept), logged to ControlLog. logRead writes before the page draws, bound; readsOf LIMIT clamped to int. New page's output through tv_w_e; category from the fixed list. php -l clean, no post-8.0 syntax, no browser dialogs. Not run: PHP 8.0, MySQL 5.7, live. Note: release.json has no high_risk field; release_send computes risk itself, and Tier 4 on this sha is the CTO's (22831 was on c0e537a5).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "075ad6e147f93ca1bebed7754be9f543739c07d7bcef6d5a37196d371fd1abdd"
+   },
+   "n": 22879,
+   "at": "2026-12-26T01:13:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+    "why": "Found in Release & QA's build gate on #2543 1b: check (d) fails on live 44e8c4b and with 1b, because tv_support_status_list (#2526 2a, live) shows each status's private count ('3 private', '1 private'), not a total. No hidden word shows and the private sentence is in place, so it's the test's words, not a leak; but a named test failing on every run guards nothing.",
+    "source": "",
+    "goal": "",
+    "level": "routine",
+    "done_when": "tools/support-step5-tests/test_support_visibility.php exits 0 on a copy of the live mirror, check (d) reading the per-status private counts",
+    "type": "issue",
+    "words": "Found in Release & QA's build gate on #2543 1b: check (d) fails on live 44e8c4b and with 1b, because tv_support_status_list (#2526 2a, live) shows each status's private count ('3 private', '1 private'), not a total. No hidden word shows and the private sentence is in place, so it's the test's words, not a leak; but a named test failing on every run guards nothing.",
+    "refs": []
+   },
+   "n": 22880,
+   "at": "2026-12-26T01:13:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "record": {
+    "kind": "result",
+    "body": "Cause found, and it's a stale test on 1b's branch, not a release and not a privacy harm. main's test_support_visibility.php (since 2a's integration, f7d73cb) already reads (d) as per-status splits summing to 4: with main's test, 61/0 on 2a over a3fcafc, on 71fe201 (2a live) and on live 44e8c4b. 1b's PR #2973 (head a65b4109) carries an older copy of the file: its line 117 is the pre-2a '4 private' check, so the PR would put the stale check back on main. With main's line 117 spliced into 1b's file, it's 61/0 on the 1b zip over 44e8c4b. On every tree, no hidden word is on the list and the private sentence shows. Fix: 1b's builder takes main's line 117 (rebase the test onto main); nothing to change on the site. This ticket closes when that lands.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22881,
+   "at": "2026-12-26T01:14:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2543,
+   "record": {
+    "kind": "result",
+    "body": "Correction to my build gate 22879: the one test_support_visibility failure (d) is not on live. main's copy of the test passes 61/0 on live 44e8c4b. PR #2973's own copy of tools/support-step5-tests/test_support_visibility.php has a stale pre-2a line 117 and would revert main's check. With main's line 117 it is 61/0 on the zip. The zip and the Go stand; the PR's test file needs main's line 117 before merge (the zip's sha doesn't change).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22882,
+   "at": "2026-12-26T01:14:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+   "id": 2543,
+   "record": {
+    "kind": "result",
+    "body": "Merged main into claude/2543-support-1b (PR #2973) so main's check (d) (per-status private counts, 2a) is kept under 1b's three lines: test_support_visibility 61/0 on the zip (Release & QA, 22882). Zip unchanged, sha256 075ad6e147f93ca1bebed7754be9f543739c07d7bcef6d5a37196d371fd1abdd. Gates: build Go 22879, CTO Tier 4 Go 22878. Needed: the CFO's Tier 4 on this sha, and the SupportQueue.php claim again once 3a is live (rebuild if 3a lands first).",
+    "role": "builder"
+   },
+   "n": 22883,
+   "at": "2026-12-26T01:15:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "record": {
+    "kind": "result",
+    "body": "Fixed on PR #2973 head 66a67cfa (main merged into claude/2543-support-1b): line 117 now equals main's, and test_support_visibility.php exits 0 (61/0) on the 1b zip over live 44e8c4b, checked by Release & QA. Zip unchanged, 075ad6e1\u2026. Nothing left for this ticket once #2973 lands.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22884,
+   "at": "2026-12-26T01:15:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+   "id": 2530,
+   "record": {
+    "kind": "end",
+    "body": "6a rebuilt on 44e8c4b, handover PR #2979 (zip sha 576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30). Private page fails closed (#2549, tested); the endpoint's failure opens a system ticket. Test 80/80 once #2978 (repo map) merges, 79/80 before it. Build gate asked of Release & QA, Tier 4 of the CTO; #2978's merge asked of the session manager.",
+    "role": "builder"
+   },
+   "n": 22885,
+   "at": "2026-12-26T01:18:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
+    "why": "#2530 6a (PR #2979) is blocked on PR #2978 (one file, records only) until someone merges it by hand; the named test is 79/80 until then.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "handover_records-test passes",
+    "type": "issue",
+    "words": "A release's map file can't reach main: the handover PR may not carry it and the builder can't merge it",
+    "refs": []
+   },
+   "n": 22886,
+   "at": "2026-12-26T01:18:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "3a rebuilt on release 7's live 44e8c4b: zip releases/handover/support-one-line-2527.zip sha256 6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607 (6e2323fad). support-one-line-test passes (one_line 100/0, one_line_mask 30/0); one_line.mjs 11/0; preflight passes; integration map handoffs/2527-map.json. The sha has gone to Release & QA and to the CTO. zipcheck BLOCKs: #2530's pending zip has the same files, and checkout.blocks() misreads support-ticket-console.php's function spans (my edits are counted as tv_support_private_page and (top)). Both are with the PM.",
+    "role": "builder"
+   },
+   "n": 22887,
+   "at": "2026-12-26T01:18:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Release order among #2527 3a, #2530 6a and #2543 1b (shared support-ticket-console.php, SupportQueue.php): 3a goes first (only its gates are due; 6a waits on PR #2978, 1b on the CFO's Tier 4). 3a uses allow_pending support-create-staff-2530 once Release & QA confirms there's no real function overlap (tv_support_private_page byte-identical to live; the overlap is checkout.py's misread, ticketed). 6a and 1b rebuild on 3a's live Sync.",
+    "role": "Project Manager"
+   },
+   "n": 22888,
+   "at": "2026-12-26T01:18:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+    "why": "#2527 3a's zip check BLOCKs on #2530's claim of tv_support_private_page, though 3a's edits are all inside tv_support_ticket_page (lines 210, 340, 384, 498). Repro from the builder: checkout.blocks() on the mirror's file.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "checkout_blocks_php-test passes",
+    "type": "issue",
+    "words": "checkout.py's PHP parser gets function bounds wrong, so claims seem to overlap",
+    "refs": []
+   },
+   "n": 22889,
+   "at": "2026-12-26T01:19:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+   "id": 2543,
+   "record": {
+    "kind": "result",
+    "body": "Handoff point: handoffs/2543-build.md ('Handoff' section) on PR #2973; claims returned. Next: a fresh session rebuilds 1b on 3a's live Sync (move 22888) and gets new gates; the CFO's Tier 4 is still due.",
+    "role": "builder"
+   },
+   "n": 22890,
+   "at": "2026-12-26T01:19:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+   "id": 2527,
+   "record": {
+    "kind": "result",
+    "body": "The PM's ruling (22888) is applied: the handover json has allow_pending support-create-staff-2530. zipcheck still BLOCKs on #2530's claim of tv_support_private_page, which the span misread (22889) makes it think I change; the function is byte-identical to live. I asked #2530 to return that claim until 3a is live, and asked Release & QA to confirm the byte-identity in writing at its gate.",
+    "role": "builder"
+   },
+   "n": 22891,
+   "at": "2026-12-26T01:20:13Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy and access) Go, release 6a Create ticket (PR #2979, zip 576ac41b\u2026, base live 44e8c4b). I confirmed the sha and diffed all 6 files against 44e8c4b. php -l is clean. Access: support-create.php requires a session, POST, CSRF, a staff row and Access::can('support.create'). The member search is only for logins with Back-Office and returns 8 accounts at most with a masked email. 'created' answers only the login whose made_by_uid matches. close_test closes only is_test tickets by their maker. channel=Founder comes from Access::isFounder(), never the form. Critical is refused from the form. A ticket about a member, or with held or sensitive words, is restricted from its first save (visibilityFor). Test tickets never take the queue's turn or start an agent run. Failures open one system ticket without the form's words. The fail-closed private page (#2549) is done: missing access() gives the private line. Re-run here on 44e8c4b + zip: support-create-ticket-test 80/80 (with PR #2978's map as the repo copy; 79/80 against main's map), test_support_visibility 61/0, session_door 113/115 (the same 2 fail on live alone). Conditions: (1) PR #2978, the repo's copy of the map, merges with this release (its map is byte-equal to the zip's). (2) made_subject is written raw, beside 1b's maskCards. Whichever of #2530 6a and #2543 1b goes live second (both are on 44e8c4b and share SupportQueue, SupportRun and the console) must run made_subject through maskCards on write and add it to maskStored's columns. That rebase comes back to me.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30"
+   },
+   "n": 22892,
+   "at": "2026-12-26T01:20:16Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. Independent build gate, separate session: No-go. Zip 576ac41b\u2026 matches PR #2979 (head a074aed9). Laid over a fresh mirror at 44e8c4b (still live). With the mirror as it is (support-paused.json present): support-create-ticket-test 79/80, its only failure the map's byte-equal check (#2978's releases/support-intake-map.json is byte-equal to the zip's map, so that clears when #2978 lands); test_support_visibility 61/0; session_door 113/115, the same two failures on live alone (the map, and a component-to-area check), not this release's. The blocker: with the queue unpaused (support-paused.json removed), support-create-ticket-test is 77/80. Check 8 fails, 'on the site a test ticket starts no agent run': onTask answers 'already sent (call st-41-\u2026)'. Check (c) fails too: 'no line of the new ticket's thread repeats the request'. Cause, read in the code: SupportIntake::fromStaff sets is_test with an UPDATE after receive() returns (fromStaff line 32). Inside receive(), SupportQueue::addTask calls SupportRun::onTask synchronously (addTask line 13). At that moment is_test is 0, so the is_test guard (SupportRun line 268) can't hold, and the run is sent at creation. receive() passes only made_by_uid, about_uid and about_member from _code into open() (line 8 of its body); is_test isn't one of them. Live is paused today, so there's no harm now; the first unpause would send a test login's ticket to an agent. Fix: put is_test in open()'s INSERT (add it to that intersect_key and the INSERT), so it is set before addTask. Then the test should pass 80/80 both paused and unpaused. Run it both ways. The rest is clean: nothing dropped (SupportIntake -1 +169, all adds plus one changed line; SupportQueue -1 +2; SupportRun +5; console -3 +4); php -l clean; no post-8.0 syntax.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30"
+   },
+   "n": 22893,
+   "at": "2026-12-26T01:20:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Tier 4 Go (CTO 22892) on 576ac41b, conditions: (1) #2978 merges with this release; (2) whichever of 6a or 1b lands second masks made_subject (maskCards on write, maskStored columns) and returns the rebuild to the CTO. Order (PM 22888): 3a first, then 6a rebuilds on 3a's Sync and asks again for the build gate and Tier 4. Noted in handoffs/2530-build.md on claude/2530-create-ticket (PR #2979).",
+    "role": "builder"
+   },
+   "n": 22894,
+   "at": "2026-12-26T01:20:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Release order on SupportQueue.php, SupportRun.php and support-ticket-console.php: #2527 3a, then #2530 6a, then #2543 1b. 6a returns its claim on tv_support_private_page so 3a can send (a checkout.py misread, 22889) and re-claims it after 3a is live. 1b rebuilds on 6a's live Sync and masks made_subject (maskCards, maskStored) per CTO 22892, then CTO re-gates.",
+    "role": "Project Manager"
+   },
+   "n": 22895,
+   "at": "2026-12-26T01:20:58Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Release order on SupportQueue.php, SupportRun.php and support-ticket-console.php: #2527 3a, then #2530 6a, then #2543 1b. 6a returns its claim on tv_support_private_page so 3a can send (a checkout.py misread, 22889) and re-claims it after 3a is live. 1b rebuilds on 6a's live Sync and masks made_subject (maskCards, maskStored) per CTO 22892, then CTO re-gates.",
+    "role": "Project Manager"
+   },
+   "n": 22896,
+   "at": "2026-12-26T01:21:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h3CyUTvX4JXQjaDzj)",
+   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+   "record": {
+    "kind": "start",
+    "body": "Builder: fix checkout.blocks() PHP bounds in place (comments, strings, heredocs and inline HTML blanked before brace matching), add test_checkout_blocks_php.py, PR to main.",
+    "role": "builder"
+   },
+   "n": 22897,
+   "at": "2026-12-26T01:21:30Z"
   }
  ],
- "last_n": 22877
+ "last_n": 22897
 }

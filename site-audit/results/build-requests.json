@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T00:51:19.978Z",
+ "at": "2026-12-26T01:19:29.197Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -516,10 +516,34 @@
   {
    "id": 2549,
    "what": "In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-26T00:02:43Z"
+  },
+  {
+   "id": 2551,
+   "what": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either the code or the test.",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T01:12:12Z"
+  },
+  {
+   "id": 2553,
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T01:18:49Z"
+  },
+  {
+   "id": 2554,
+   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T01:19:16Z"
   }
  ],
  "requests": [
@@ -10660,7 +10684,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 00:36 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 3, counted 4). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It stays down: open since Dec 26, 00:36 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 20, accounted for 1 (received 20, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18029,11 +18053,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "support-reply-drafts-test passes",
-   "session": "",
+   "session": "PM task call (2531-261226010654)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -18044,9 +18068,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -18617,12 +18641,12 @@
    "was": "task",
    "why": "Support API's access check fails open when its method is missing",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 00:02 UTC · Create new ticket, draft #107",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 1,
-   "build_brief": "",
+   "build_brief": "Task #2549: In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.\nWhy: Support API's access check fails open when its method is missing (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 00:02 UTC · Create new ticket, draft #107)\nGoal: Live harm: a private ticket's privacy\nIn scope: In scope:\nIn website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request; development is one kind of task), decisions/0184-the-support-queue.md; \"I'm on the Traversence team. Does the release check test a ticket's \"Done when\" before a release goes live?\", faq.md#i-m-on-the-traversence-team-does-the-release-check-test-a-ti; 0033 (Offsite Website Deployment — Static Export/Redeploy Model, Not a Live Public API), decisions/0033-offsite-website-static-export.md; \"I'm on the Traversence team. What does a ticket's check read before it says whether a live release did its job?\", fa.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: support_access_fails_closed-test passes\nDecisions: 0026 Data Subject Access Request (DSAR) Export & Erasure Pipeline; 0033 Offsite Website Deployment — Static Export/Redeploy Model, Not a Live Public API; 0102 Roles and support access (RBAC master); 0113 Scheduled tasks, set from the admin through the cPanel API; 0184 The support queue: a ticket is the request; development is one kind of task",
    "done_when": "support_access_fails_closed-test passes",
    "session": "",
    "returned": "",
@@ -18635,6 +18659,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "shown": "planning",
    "shown_stage": "Planning",
    "status": "Ready",
@@ -18665,7 +18691,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18676,7 +18702,139 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Waiting on approval",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2551,
+   "at_utc": "2026-12-26T01:12:12Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either t",
+   "what": "test_support_visibility.php fails one check (the list count) on the live copy 44e8c4b. It passed 61/0 on 2a's zip over a3fcafc (Release & QA 22839) and at r7's gate. Find which live release changed it (2a Release #868 or r7 Release #869), and fix either the code or the test.",
+   "was": "task",
+   "why": "Visibility test fails its list count on live 44e8c4b",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:12 UTC · Create new ticket, draft #108",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "support_visibility-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
+   "late": false
+  },
+  {
+   "id": 2552,
+   "at_utc": "2026-12-26T01:13:51Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "was": "task",
+   "why": "Found in Release & QA's build gate on #2543 1b: check (d) fails on live 44e8c4b and with 1b, because tv_support_status_list (#2526 2a, live) shows each status's private count ('3 private', '1 private'), not a total. No hidden word shows and the private sentence is in place, so it's the test's words, not a leak; but a named test failing on every run guards nothing.",
+   "source": "Session (session_01CXLi5m6NqGBnwvLYRogYX1), in Create new ticket, 2026-12-26 01:13 UTC · Create new ticket, draft #109",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "tools/support-step5-tests/test_support_visibility.php exits 0 on a copy of the live mirror, check (d) reading the per-status private counts",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2553,
+   "at_utc": "2026-12-26T01:18:49Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is r",
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data",
+   "was": "task",
+   "why": "A release's map file can't reach main: the handover PR may not carry it and the builder can't merge it",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:18 UTC · Create new ticket, draft #110",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 1,
+   "build_brief": "",
+   "done_when": "handover_records-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
+   "late": false
+  },
+  {
+   "id": 2554,
+   "at_utc": "2026-12-26T01:19:16Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508",
+   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164–228 and tv_support_ticket_page 195–202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
+   "was": "task",
+   "why": "checkout.py's PHP parser gets function bounds wrong, so claims seem to overlap",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 01:19 UTC · Create new ticket, draft #111",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "checkout_blocks_php-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
    "late": false
   }
  ],
@@ -19108,8 +19266,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 77,
+   "count": 78,
    "last_day": [
+    {
+     "record": 44251,
+     "ticket": 2531,
+     "kind": "incident",
+     "words": "0182: ticket #2531 · task #2531 · 2026-12-26 01:06 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 44236,
      "ticket": 2266,
@@ -19223,12 +19387,6 @@
      "ticket": 2508,
      "kind": "incident",
      "words": "0182: ticket #2508 · task #2508 · 2026-12-25 19:50 UTC · No activity for 6 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 43791,
-     "ticket": 2507,
-     "kind": "incident",
-     "words": "0182: ticket #2507 · task #2507 · 2026-12-25 19:50 UTC · No activity for 4.7 hours at Planning (Priority 2: its stall t…"
     }
    ]
   },
@@ -19261,13 +19419,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13795,
+   "agent": 13806,
    "escalation": 133,
-   "substitution": 1684,
-   "person": 4106,
+   "substitution": 1699,
+   "person": 4109,
    "governance": 102
   },
-  "agent_share": 0.884,
+  "agent_share": 0.883,
   "days": [
    {
     "day": "2026-12-13",
@@ -19375,17 +19533,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 35,
+    "agent": 46,
     "escalation": 0,
-    "substitution": 12,
-    "person": 4,
+    "substitution": 27,
+    "person": 7,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 258,
+    "agent": 262,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19425,7 +19583,7 @@
    },
    {
     "role": "Chief Marketing Officer",
-    "agent": 7,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19451,8 +19609,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 364,
-    "person": 1489,
+    "substitution": 376,
+    "person": 1492,
     "governance": 22
    },
    {
@@ -19481,9 +19639,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9344,
+    "agent": 9348,
     "escalation": 116,
-    "substitution": 1052,
+    "substitution": 1055,
     "person": 1442,
     "governance": 34
    },
@@ -19561,7 +19719,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1035,
+    "agent": 1037,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20722,7 +20880,16 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 4,
+    "agent": 8,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "role": "Chief Marketing Officer",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20733,23 +20900,23 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 11,
-    "person": 4,
+    "substitution": 23,
+    "person": 7,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 29,
+    "agent": 33,
     "escalation": 0,
-    "substitution": 1,
+    "substitution": 4,
     "person": 0,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "the deciding PM (#2035)",
-    "agent": 2,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20757,6 +20924,111 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:19:12Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:19:10Z",
+    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2552,
+    "at_utc": "2026-12-26T01:16:17Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:15:39Z",
+    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:15:04Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2552,
+    "at_utc": "2026-12-26T01:15:04Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:13:48Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:13:11Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:11:41Z",
+    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T01:10:34Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2531,
+    "at_utc": "2026-12-26T00:58:36Z",
+    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2531,
+    "at_utc": "2026-12-26T00:57:19Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2531,
+    "at_utc": "2026-12-26T00:55:04Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2531,
+    "at_utc": "2026-12-26T00:53:59Z",
+    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T00:51:58Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2526,
     "at_utc": "2026-12-26T00:09:54Z",
@@ -20826,121 +21098,16 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2529,
-    "at_utc": "2026-12-26T00:01:44Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2525,
-    "at_utc": "2026-12-26T00:01:42Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2526,
-    "at_utc": "2026-12-25T23:57:48Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2526,
-    "at_utc": "2026-12-25T23:53:28Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-25T23:51:45Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:15:15Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:13:52Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:13:07Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:10:19Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:09:53Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:09:27Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:09:00Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-25T23:08:11Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-25T23:02:37Z",
-    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-25T22:56:35Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 337,
+  "planning": 340,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
-  "confirmation": 116,
+  "confirmation": 117,
   "stuck": 47,
   "done": 57
  }
