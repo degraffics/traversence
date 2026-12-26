@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T11:03:32.564Z",
+ "at": "2026-12-26T11:05:19.617Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -7686,41 +7686,6 @@
    "late": false
   },
   {
-   "id": 1208,
-   "at_utc": "2026-12-12T13:13:02Z",
-   "gauge": "area:corrections",
-   "build": "",
-   "item": "Make this a check or rule: A verify call's live read couldn't reach the site",
-   "what": "Make this a check or rule: A verify call's live read couldn't reach the site",
-   "was": "task",
-   "why": "Corrected 12 times (on #22, #612, #921, #924, #994, #996, #1011; made by TaskCall 12). Points to: pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15). The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follow",
-   "source": "The system: the daily audit's corrections tally (item 9, #612): site-unreachable",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Tools-only ticket (no site file). The rule already exists: check-kit.mjs reaching() retries staffIn 3x; pm-task.yml 'read' step retries the job 3x (0/60/180 s); outcome.py MACHINERY_SITE types the miss 'site-unreachable' (not counted, verify called again; test question-verdict.php G15). The error still recurs, so the gap is a persistent outage outlasting ~4 min and the live read's failure text not naming the cause.\n- tools/page-audit/live-read.mjs: on a final unreachable sign-in, exit 3 (not 1) with a one-line cause (bot check 409 humans_ / refused / timeout) before the ::error::; exit 2 stays the reader-empty code.\n- tools/pm-task/outcome.py (main 'read'): map READ_OK=3 to MACHINERY_SITE with the cause appended, so TaskCall::machinery still reads 'site-unreachable'; keep MACHINERY_SITE's leading words unchanged.\n- Test: apply session adds cases to tools/pm-task/test_outcome.py (READ_OK 0/2/3 map to site, reader, site+cause lines) and keeps G15 green.\n- Follow-up, not in scope: lengthening the 0/60/180 s waits in .github/workflows/pm-task.yml (needs Tier 4 review of its draft); a Thresholds setting for them.",
-   "done_when": "site-unreachable-retry-test passes (tools/pm-task/test_outcome.py: a live read that can't reach the site is retried 3 times with waits, posts the site-unreachable machinery type and doesn't count as a failure; TaskCall::outcome calls the verify again up to TaskCall::MAX_FAILS)",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:30:21Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Delayed",
-   "late": false
-  },
-  {
    "id": 1214,
    "at_utc": "2026-12-12T16:09:46Z",
    "gauge": "area:records",
@@ -8331,7 +8296,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (39 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (40 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11136,7 +11101,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -18953,7 +18918,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It stays down: open since Dec 26, 11:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -20525,7 +20490,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 26, 10:00 AM UTC · last started Dec 26, 9:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6541. Opened by the sys",
+   "why": "It stays down: open since Dec 26, 11:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 26, 11:00 AM UTC · last started Dec 26, 10:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6543. Opened by ",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -20795,7 +20760,7 @@
     "logic": "pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15)",
     "ticket": {
      "id": 1208,
-     "state": "confirmation",
+     "state": "done",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-1208"
     },
     "reopened": 0
@@ -21103,8 +21068,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 98,
+   "count": 99,
    "last_day": [
+    {
+     "record": 45082,
+     "ticket": 2274,
+     "kind": "incident",
+     "words": "0182: ticket #2274 · task #2274 · 2026-12-26 11:05 UTC · A fetched batch answer (Dec 26, 10:53 UTC) not applied: no fil…"
+    },
     {
      "record": 45030,
      "ticket": 2095,
@@ -21218,12 +21189,6 @@
      "ticket": 2462,
      "kind": "incident",
      "words": "0182: ticket #2462 · task #2462 · 2026-12-26 08:26 UTC · No activity for 24.2 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 44688,
-     "ticket": 2274,
-     "kind": "incident",
-     "words": "0182: ticket #2274 · task #2274 · 2026-12-26 08:25 UTC · A fetched batch answer (Dec 26, 08:14 UTC) not applied: no fil…"
     }
    ]
   },
@@ -21232,7 +21197,7 @@
    "verify-unread (55): live-read.mjs reads every page the Done when names (donewhen.py pages) and the live schema; pm-task.yml re-reads once; after 2 tries TaskCall::onVerifyUnread gives it to the Release & QA lead; typed on a failed verify, its verify starts again (#2067 r2j) · #2198 withdrawn",
    "session-rule (21): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "apply-send-blocked (13): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 confirmation",
-   "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 confirmation",
+   "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 done",
    "review-unverified-cause (9): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 confirmation",
    "usage-stopped (9): TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns · #2197 planning",
    "mirror-unreadable (6): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
@@ -21256,13 +21221,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14231,
+   "agent": 14266,
    "escalation": 133,
    "substitution": 1840,
    "person": 4152,
    "governance": 102
   },
-  "agent_share": 0.878,
+  "agent_share": 0.879,
   "days": [
    {
     "day": "2026-12-13",
@@ -21370,7 +21335,7 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 471,
+    "agent": 506,
     "escalation": 0,
     "substitution": 168,
     "person": 50,
@@ -21476,7 +21441,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9448,
+    "agent": 9473,
     "escalation": 116,
     "substitution": 1096,
     "person": 1454,
@@ -21556,7 +21521,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1108,
+    "agent": 1118,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22780,7 +22745,7 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 133,
+    "agent": 158,
     "escalation": 0,
     "substitution": 45,
     "person": 12,
@@ -22816,7 +22781,7 @@
    {
     "day": "2026-12-26",
     "role": "the deciding PM (#2035)",
-    "agent": 75,
+    "agent": 85,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23009,6 +22974,6 @@
   "implementation": 0,
   "confirmation": 127,
   "stuck": 47,
-  "done": 51
+  "done": 52
  }
 }
