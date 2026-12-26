@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Release order for the files the support releases share: #2523 first (handed over, PR #2951, every gate Go), then #2525 1a, then each other support release only after the one it needs is live (2a after 1a; 3a; 4 after 3a; 5a; 6a and 7 after 1a). A builder doesn't hand over a zip that shares files with another in-flight zip until that one is live, so the zip check never sees two at once.",
-    "role": "Project Manager"
-   },
-   "n": 22508,
-   "at": "2026-12-25T15:04:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "design": {
@@ -4718,7 +4707,18 @@
    },
    "n": 22907,
    "at": "2026-12-26T01:29:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jLKg68U5DqiaqjRXU)",
+   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
+   "record": {
+    "kind": "result",
+    "body": "End (builder): PR #2982 merged, 7155f86 in main. handover_records-test (tools/workflow-tests/test_handover_records.py) 8/8 OK on main; release_send_test, gates_test, session-hook tests (111 passed) and release-tests' refusal/preflight-parity tests OK. refusal_reasons_test has 1 failure, which main already had before this change. A handover json may now declare \"records\": [\"releases/<name>-map.json\"], each byte-equal to the zip's app/data/<name>-map.json, carried and merged with the release. Next for #2530 6a: declare releases/support-intake-map.json in its handover json and carry it on PR #2979; #2978 can close.",
+    "role": "builder"
+   },
+   "n": 22908,
+   "at": "2026-12-26T01:30:44Z"
   }
  ],
- "last_n": 22907
+ "last_n": 22908
 }
