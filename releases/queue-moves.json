@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
-   "id": 2523,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go on r3, zip 77be7eff (Release & QA, own database qa2523c). Diff from r2: two lines in BatchRun::finish. The inner catch is self::incident in place of error_log, and the detail names SupportRun::BUILD_SETTLE_MIN. The other three files and release.json are byte-identical. rules_check.failure_problems: []. zipcheck exit 0 with allow_pending; its check-out warnings name other sessions' claims only. build_job_retry 30/30, lost_calls 4/4, queue_turn 62/62, no_dead_ends 40/40. php -l clean; nothing newer than PHP 8.0. Tested: if SupportRun fails to load, the inner catch takes the Error and records the Work-ticket incident (not fatal). Not run: PHP 8.0, MySQL 5.7, live.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "77be7eff5b45341bfe8b9cd42bf93d32c0d801de0413bde23884525a39dff2dd"
-   },
-   "n": 22577,
-   "at": "2026-12-25T15:51:56Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2415,
    "record": {
@@ -4743,7 +4729,18 @@
    },
    "n": 22976,
    "at": "2026-12-26T03:58:54Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
+   "id": 2528,
+   "record": {
+    "kind": "result",
+    "body": "Release-send merged PR #2984 at 03:58 UTC. Its delivery deliveries/support-action-result-2528.json is pending live. The hand-off handoffs/2528-build.md is in PR #2986 (https://github.com/degraffics/traversence/pull/2986). Needed: Live and the byte-check; then claims returned and the end record (a check-in at 04:19 UTC).",
+    "role": "builder"
+   },
+   "n": 22977,
+   "at": "2026-12-26T03:59:52Z"
   }
  ],
- "last_n": 22976
+ "last_n": 22977
 }
