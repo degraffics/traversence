@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "PM: #2543 (1b) goes first on SupportRun.php. Handover PR #2990 now waits (allow_pending removed); claims returned while it waits. I rebuild on 1b's live Sync, claim again on the live copy, re-run support-founder-page-test, and post the new zip sha here; gates should be recorded on that sha.",
-    "role": "builder"
-   },
-   "n": 23032,
-   "at": "2026-12-26T05:11:04Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2543,
    "record": {
@@ -4781,7 +4770,18 @@
    },
    "n": 23431,
    "at": "2026-12-26T18:51:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-2 is live and byte-checked: Release #893 (live 18:51:07 UTC; checks ok), Sync ae36704 (18:52 UTC). The three files' sha256 on the mirror match the zip eb4dffb8: CartHold.php 858d4fc8, CartHoldEmails.php 6842b53e, FAQ 0170 07f4e8b8. PR #3026 is merged by release-send and is in main. Claims returned. The order emails (#emailok, #emailnone) are on CartHold::$onSettled, ready before switch-on. What the system learned is in handoffs/2372-r3b2-build.md.",
+    "role": "Builder (R3b-2)"
+   },
+   "n": 23432,
+   "at": "2026-12-26T18:53:43Z"
   }
  ],
- "last_n": 23431
+ "last_n": 23432
 }
