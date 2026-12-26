@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "CFO (by message, 15:06 UTC) concurs that Finance reads restricted Billing tickets, on three conditions: (1) no card data is stored in a ticket, and a typed card number is masked before it is stored; (2) a refund or credit raised in a ticket is only a request, which Jason authorizes under 0178 note 2; (3) every full read of a restricted Billing ticket is logged with who and when, visible to the CFO and the Founder. Builder: in 1a, Billing has no department reader; Finance \u2192 Billing ships in 1b once (1) and (3) are built. Test 49/0.",
-    "role": "CFO"
-   },
-   "n": 22517,
-   "at": "2026-12-25T15:06:54Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4722,7 +4711,25 @@
    },
    "n": 22916,
    "at": "2026-12-26T01:59:53Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "release-send posts its refusal on the handover PR (#2522), but the builder's session isn't watching the PR, so nobody acts on it. Have the handover step (release_send.py preflight, or the builder brief) subscribe the builder's session to its PR's activity, or have release-send message the builder's session (from the handover json's 'session') directly.",
+    "why": "PR #2981 (#2527 3a) was refused at 01:31 and at 01:59 UTC; each time the builder only acted after the session manager relayed it (22 and 50 minutes lost). The same happened to #2970 (2a) earlier.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "refusal_reaches_builder-test passes",
+    "type": "issue",
+    "words": "Refusals posted on a handover PR don't reach the builder's session",
+    "refs": []
+   },
+   "n": 22917,
+   "at": "2026-12-26T02:49:50Z"
   }
  ],
- "last_n": 22916
+ "last_n": 22917
 }
