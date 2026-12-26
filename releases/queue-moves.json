@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "6a rebuilt on Sync 03:10 UTC (57ecf82, after #2527 3a). Zip sha 53ffe58190537e175d97ddf9dc4cb858fa1fe5538d7a85f41d0e60cd8c66cada on PR #2979. Tests: 80/80 paused and unpaused, visibility 61/0. zipcheck clean; preflight passes, waiting on the build gate (Release & QA) and Tier 4 (the CTO), both asked.",
-    "role": "builder"
-   },
-   "n": 22931,
-   "at": "2026-12-26T03:14:40Z"
-  },
-  {
    "session": "Session (session_01CXLi5kZxVvQKs8LkupDJXJ)",
    "id": 2527,
    "record": {
@@ -4813,7 +4802,18 @@
    },
    "n": 23330,
    "at": "2026-12-26T16:00:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hDBzZyKB1BMmYAQQx)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-2b handed over on PR #3020: releases/handover/cart-checkout-r3a2b-2372.zip, sha256 ecca9d5418f8b02938868ba3f102f9a65f0539b84763e88398abf5934c515bff, built on Sync 2026-12-26 15:33 UTC (52b0d89). Round 33's Checkout on the new cart (member #billing #declined #shipping #shipaddr #review; guest #guest #guest-err #gbilling #greview #gdone), shown only where the new cart is. A member's Place order is R3b's: greyed with its reason, with today's checkout as the way forward; TvCart.declined(label) draws #declined for R3b. A guest's order is today's GO Codes order (QrIssue::checkout, then payCard with an Intuit one-time token; both through guardReal). New: CartLines::billTo (Billing's 'Billed to' from the newest order with an address); the wallet action returns it; checkout returns the order number. Found and fixed: R3a-2a's promo line was a data-tv-status line that tv-ask.js replaces at load, so the live new cart's paint() throws after its first read and shows the error in its list (test accounts and ?look=new only). Map Go, zip check clean, preflight passed. test_cart_lines 85/85 on live + zip (the new checks fail on live); test_cart_adapters 61/61; test_cart_hold 91/92 (app/scripts not in the sparse tree, as on live). Screenshots of every state at 1280 and 390: handoffs/2372-r3a2b/ on the PR. Differences from the drawings (for the PM): member Place order greyed until R3b; member Review's tax 'from your billing address' and total '+ tax' (its amount comes from the QuickBooks invoice at Place order, R3b); no renewal dates and no Change on Customer (R3c); no guest 'Email me Traversence news' box (no opt-in exists without an account); A new card shows its card fields; Shipping reads Not needed for every real cart (no line ships), its form drawn with a fixture. Gates needed on this sha: build (Release & QA), Tier 4 (CTO, CFO).",
+    "role": "Builder (R3a-2b)"
+   },
+   "n": 23331,
+   "at": "2026-12-26T16:15:55Z"
   }
  ],
- "last_n": 23330
+ "last_n": 23331
 }
