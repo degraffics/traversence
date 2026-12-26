@@ -5,23 +5,14 @@ Built on the live mirror (Sync 2026-12-25 14:45 UTC), with R1's zip (`releases/h
 under it for app/lib/QrIssue.php.
 
 ## State
-- **R1 is live** (move 22740, Sync 20:18 UTC). R3a-1 is rebuilt on its live copy, and I've claimed QrIssue.php again.
-- The zip is built: `releases/handover/cart-lines-r3a1-2372.zip`, sha 5128749611a6…, with its json, on this branch.
-- The map check (`handoffs/2372-map.json`) is Go.
-- **Zip check:** its only block is R2's in-flight claims on AccountDomains.php and OneOffs.php (release 2372-r2). I asked R2
-  (20:2x UTC) to release them so R3a-1 goes first, as R2 offered at 16:05. If R2 goes first instead, rebuild those two files
-  on R2's live copy and re-zip.
-- Then:
-  - Run `git pull` and `release_send.py preflight`, and push the handover PR.
-  - Gates: Release & QA (build), the CTO's and the CFO's Tier 4, each on the zip's sha.
-  - Tell Cart/Shop and the session manager when it's live.
-- Ruled:
-  - R1 agreed the line model.
-  - The CFO (22598): the price at add is the notice only, the wallet list is approved, and a re-added line takes today's price.
-  - The CTO: Undo lasts 24 hours, and the purge removes only the line; a GO Code's logo stays the member's (R31).
-  - R2 agreed `stillFree` is mine.
-- `qr_issued` is not in the map: its CREATE predates the delivery log, so `map_check` can't name a delivered migration for it.
-  Suggest a change to 0184 §3's map check: accept a table that live code reads in its `ready()`.
+- **Live:** release #886 (`cart-lines-r3a1-2372-2`), byte-checked, Sync 2026-12-26 14:21 UTC. Claims are returned.
+- **Gates on sha 40641cfd:** Release & QA's build Go, from another session, and Tier 4 from the CTO and the CFO.
+- **The first send, #885 (PR #2968, sha 87c86311), withdrew itself on staging** at "Migrations only add". The migration's comment
+  "(its change line)" matched the add-only check's regex, which also reads comments. The -2 resend rewords that comment only.
+- **For R3a-2:**
+  - `tokensNeeded` still counts a domain group whose names were all registered elsewhere (one unused token; the CTO).
+  - R1's `CartHoldGoCodes::price` accepts a code that's saved for later. Before the switch on, `place()` must take its lines from
+    `CartLines::lines()` (Release & QA).
 
 ## What it does (each with its source)
 - **One list and one subtotal per holder:** `CartLines::lines(PDO, uid, holder, ?o, ?promo)`. It covers plans, packs, domains,
@@ -88,6 +79,15 @@ under it for app/lib/QrIssue.php.
 - Tell Cart/Shop and the session manager when it's live.
 
 ## What the system learned
+- **release-send's test tree** is main with the zip moved aside and only the PR's `tools/<area>-tests/` laid over (no
+  `handoffs/`, no `app/migrations/`). A test that needs its release's migration keeps a byte-identical copy beside it. Suggest:
+  donewhen passes the zip's path to the test.
+- **The add-only check reads a migration's comments.** Keep the words DROP, RENAME, MODIFY and CHANGE (followed by a word) out
+  of them. Suggest: the zip check runs the same regex before handover.
+- **Times the code compares are written from PHP's clock in tests, never the database's `NOW()`.** The two can sit in different
+  zones.
+- **The build gate must come from a session other than the builder's.** release-send enforces this, so an agent the builder
+  starts doesn't count.
 - One release's call into another's code must match the signature that code actually has. R1 called
   `CartLines::reprice(pdo, key, cents)`, a signature I had proposed but not yet written. Agree an interface by signature in the
   first message, and read the other release's zip before writing yours. A check could compare the cross-release calls in the
