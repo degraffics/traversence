@@ -1,0 +1,38 @@
+--- a/app/lib/CartHold.php	2026-12-26 17:31:13.292532133 +0000
++++ b/app/lib/CartHold.php	2026-12-26 17:35:48.325183433 +0000
+@@ -77,7 +77,8 @@
+     /** Tests only: the switch, and the clock. */
+     public static bool $testOn = false;
+     public static ?int $now = null;
+-    /** R3's emails ("Keep trying and email me", the result): called once when a hold settles, fn (PDO, array $hold, array $items). */
++    /** R3's emails ("Keep trying and email me", the result): called once when a hold settles, fn (PDO, array $hold, array $items). CartHoldEmails.php
++     *  sets it, and settled() loads that file itself (#2372 R3b-2). */
+     public static $onSettled = null;
+ 
+     /** @var array<string, CartHoldAdapter> */
+@@ -107,11 +108,16 @@
+         return self::$adapters[$kind];
+     }
+ 
+-    /** The adapters R1 ships: GO Codes (20740 point 7). R2 adds domains and the renewals; each registers itself where it's defined. */
++    /** The adapters R1 ships: GO Codes (20740 point 7). R2 adds domains and the renewals; each registers itself where it's defined, and is
++     *  loaded here too, so every caller has them: pay_wait_tick's sweep loaded none, and a domain's order its buyer left threw in step() and
++     *  was never voided (#2372 R3b-2). One registered before (a test's) is kept. */
+     private static function builtIn(): void
+     {
+         require_once __DIR__ . '/CartHoldGoCodes.php';
+         self::$adapters += ['go_code' => new QrIssueHoldAdapter()];
++        $before = self::$adapters;
++        foreach (['CartPaidItems', 'CartHeldDomain', 'CartHeldRenewal'] as $f) if (is_file(__DIR__ . '/' . $f . '.php')) require_once __DIR__ . '/' . $f . '.php';
++        self::$adapters = $before + self::$adapters;
+     }
+ 
+     public static function ensure(PDO $pdo): void
+@@ -606,6 +612,7 @@
+     /** Once per hold: R3's emails hear it settled (the result, or "Keep trying and email me"). */
+     private static function settled(PDO $pdo, int $id): void
+     {
++        if (self::$onSettled === null && is_file(__DIR__ . '/CartHoldEmails.php')) require_once __DIR__ . '/CartHoldEmails.php';   // the emails (#2372 R3b-2), loaded before the hold is marked told: told once, never lost
+         $st = $pdo->prepare('UPDATE cart_holds SET settled_told = 1 WHERE id = ? AND settled_told = 0'); $st->execute([$id]);
+         if (!$st->rowCount() || !is_callable(self::$onSettled)) return;
+         try { (self::$onSettled)($pdo, self::get($pdo, $id), self::items($pdo, $id)); } catch (Throwable $e) { error_log('cart hold settled ' . $id . ': ' . $e->getMessage()); self::ticketEvent($pdo, 'cart-hold-settled-' . $id, 'A cart order\'s result email wasn\'t sent (hold #' . $id . ')', mb_substr($e->getMessage(), 0, 200) . '. Next: the Cart/Shop owner reads the error and sends the result from the order.'); }

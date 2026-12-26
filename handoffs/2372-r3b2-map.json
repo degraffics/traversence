@@ -1,0 +1,115 @@
+{
+ "ticket": 2372,
+ "release": "cart-emails-r3b2-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 03e8bdb",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:settled"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:builtIn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHoldEmails.php:settled"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHoldEmails.php:compose"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Mailer.php:send"
+  },
+  {
+   "kind": "table",
+   "name": "cart_holds"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_holds",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "cart_hold_items",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-16_test_accounts_and_switches.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartHold.php:settled",
+  "app/lib/CartHold.php:get",
+  "app/lib/CartHold.php:items",
+  "app/lib/Mailer.php:send",
+  "app/lib/Orders.php:get",
+  "app/lib/Orders.php:no",
+  "app/lib/Orders.php:usd",
+  "app/lib/Orders.php:event",
+  "app/lib/Billing.php:owner",
+  "app/lib/Billing.php:link",
+  "app/lib/AccountDomains.php:tabUrl",
+  "app/lib/QrIssue.php:manageUrl"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/CartHoldEmails.php:settled",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onSettled",
+     "You're all set",
+     "Nothing was charged; your cart is waiting",
+     "emailok",
+     "emailnone",
+     "CartHoldEmails"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartHold.php:81 ($onSettled: declared for R3's emails, set by nothing)",
+     "app/lib/CartHold.php:607 (settled(): marks settled_told and calls $onSettled; with no handler the hold is marked told and its email is lost)",
+     "design/2372-cart/cart-mockup.html:783 (round 33's #emailok and #emailnone)",
+     "app/lib/Billing.php:739 (the renewal's own release email: renewals are left to Billing)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "the order emails",
+   "expected": "tools/cart-tests/test_cart_emails.php passes (37): the emails load themselves before a hold is told; #emailok with each item's link and the receipt; partial with RELEASE_WORDS; #emailnone with RELEASE_ALL; none after the buyer's Cancel or for a renewal; a business's billing email; a failed send recorded and ticketed; a test account held by Mailer",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_emails.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "the money core with the loads",
+   "expected": "tools/cart-tests/test_cart_hold.php 92 passed and tools/cart-adapter-tests/test_cart_adapters.php 61 of 61, with this release over the live mirror",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_hold.php"
+  }
+ ],
+ "note": "Also read or written through the classes that own them, as R1's CartHold already does on live: orders and order_events (Orders::get, Orders::event), wallet_cards (the card's label), comms_quiet (Notify's quiet-hours zone, read in a try: absent, the site's zone). Their CREATE TABLE is in the 2026-10-28 base schema or migrations whose delivery records don't name them, so they aren't in data[]."
+}
