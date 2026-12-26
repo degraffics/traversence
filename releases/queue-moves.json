@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "stage": "confirmation",
-   "note": "1b live: Release #875 (05:15 UTC), byte-checked; Sync 2026-12-26 05:17 UTC c04bc1d; PR #2973. Gates: Release & QA 23028, CTO 23027; the CFO's after-the-fact Tier 4 is still due (incident 23036).",
-   "n": 23038,
-   "at": "2026-12-26T05:49:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2534,
    "record": {
     "kind": "result",
@@ -4778,7 +4770,21 @@
    },
    "n": 23437,
    "at": "2026-12-26T19:00:03Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3b-3 (PR #3029 at 1a7d6a7a, zip ed8762ac\u2026, base live ae36704); replaces 23416. I confirmed the sha and diffed CartHold.php and CartCheckout.php against ae36704. php -l is clean. Invoice reuse: a tax-only refusal now closes its hold as voided with kept_until (now + 600 s) and a sha256 fingerprint of holder type and id, sandbox mode, every row (kind, ref, cents, taxable, title), address, name and email. The next press reuses it only when the fingerprint matches, it's unexpired, and the tax sent equals the kept invoice's tax. Every other kept hold of that holder is dropped first (order cancelled, invoice voided, once, by a guarded UPDATE). The reopen is a conditional UPDATE (state voided AND kept_key = fp), so two presses at once can't both take it; the loser makes a new order. sweep() voids kept invoices past their time, and a failed void is ticketed. Holder-scoped throughout, and no money moves before the authorization, which still follows (R29 via R1). The tax limit now applies only to presses without the tax (a press bringing the tax shown uses the kept invoice), which matches the CFO. My window_max item is done: an unpriced hold past window_max closes through close() \u2192 settled(), so the buyer gets exactly one 'nothing was held or charged' email. The kept_until and kept_key columns are added in ensure(), guarded with information_schema (R34). Re-run here on ae36704 + zip: test_cart_checkout 60/0, test_cart_emails 42/0, test_cart_hold 93/0, test_cart_lines 85/0, test_cart_adapters 61/61.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73"
+   },
+   "n": 23438,
+   "at": "2026-12-26T19:00:07Z"
   }
  ],
- "last_n": 23437
+ "last_n": 23438
 }
