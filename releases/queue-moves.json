@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2536,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Independent build gate, separate session, on zip 82d0691e\u2026 (PR #2987, head 9d044a40), built on live d0d55bd (Sync 04:01 UTC, still live). Nothing dropped: support-console.php -14 +54 and SupportQueue.php -1 +46, with new functions tv_support_waiting_lines and waitingLines and none removed; php -l clean. Fresh copies of d0d55bd with the zip laid over, paused and unpaused, a new copy for each run, exit 0 each: support-list-waiting-test 35/35 (the Done-when; on live alone it fails, incl. my #2526 gap 'only merged and closed \u2192 No open tickets', now fixed), list_waiting 35/35, list_waiting.mjs 24/24 at 1280 and 390, list_status 45/45, page 37/0, one_line 100/0, one_line_mask 30/0, pause_allow 12/12. test_support_visibility from main is 61/0 both ways. The branch's older copy fails 6 (it doesn't copy release 4's SupportAct.php into its API sandbox), but the PR doesn't change that file, so main's copy stands. Code read: ids int-cast into IN (), the order from orderBy's whitelist, the rest fixed SQL; each ticket's access() is read with a try, failing closed to its number only, and standing() masks it; output escaped (titles and names through tv_w_e, hrefs int). The CTO's Tier 4 is due.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "82d0691e53fce2d85fc511a19e27336c6f9d87a47cbdb8a18c49df61d9b5c29d"
-   },
-   "n": 22991,
-   "at": "2026-12-26T04:09:05Z"
-  },
-  {
    "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
    "id": 2528,
    "record": {
@@ -4779,7 +4765,18 @@
    },
    "n": 23390,
    "at": "2026-12-26T17:55:13Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2626,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed ccd3fa4071465d559fb73d7ed25ca29e8ea8bd9b for PR #3025 dispatcher-lease-2626.zip (sha256 f42bf32a3413bed798d3095bf6b06c0660806743f1c339e95954f64735b5a856): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 23391,
+   "at": "2026-12-26T17:56:55Z"
   }
  ],
- "last_n": 23390
+ "last_n": 23391
 }
