@@ -2,20 +2,6 @@
  "moves": [
   {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2529,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (security) Go, r5a (zip 8dbb1cb4\u2026, branch claude/2529-handover). I confirmed the sha and diffed all 5 files against the live mirror 2f86cb9 (Sync 21:18 UTC, still live). php -l is clean. #2481 holds: founderRuling still calls founderRefusal first; Approve and Change are a press and never read from his words; founderChangeTask runs only from inside founderRuling, after that check, and its one bypass (task_withdraw, source 'code') only withdraws his own earlier answer's change task that is still Queued with no call. It makes one CEO task, kept in undo_data, so a line applied twice makes none more. markBrief calls founderRefusal too; its marks are a separate table keyed by login, read by nothing else, approve nothing, and are staging OWN (never carried). Withdrawing a brief: the agent path uses the task row's agent (self::$carrier, restored in finally); the page door asks mayWithdrawBrief (Founder, or a staff CEO or PM). Re-run here on mirror + zip: founder_answer_flow 47/0, founder_answer_guard 29/0, founder_wait 157/0, founder_remind 135/0. Two follow-ups for a later release, not blockers (withdrawing is not answering, and it has Undo): (1) mayWithdrawBrief falls back to the caller's $who when the carrier is empty (a task with no agent, or a source-agent call outside applyResult), and $who there is a session's name. Make it fail closed: an empty carrier on the agent path refuses. (2) The page check matches 'ceo' or 'project manager' in a staff row's role or title. Make sure the title isn't self-editable, or match on role alone.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "8dbb1cb4024d14298372f031d8bbded5b2186e1ce4fa57cca09c26a4699b8866"
-   },
-   "n": 22786,
-   "at": "2026-12-25T21:49:03Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2526,
    "record": {
     "kind": "decision",
@@ -4787,7 +4773,21 @@
    },
    "n": 23185,
    "at": "2026-12-26T12:59:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2570,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2570 (PR #3003, zip f315947b): one order, SupportQueue::listOrder, for listByStatus, listPage and nextInOrder. Go. Already set:\n- The default order is Critical first, then the highest tier, then the soonest due, then the oldest: 0184 \u00a71, and its #2426 note item 1 (0183 \u00a73's Dispatch order). SORTS' badge key is priority, tier reversed, due_at, id.\n- Inside each status: Jason 22354, PM 22358.\n- A private row runs last, by number alone, on every sort: the CTO (handoffs/2526-build.md), privacy 22386 and 22414.\n- One order for the lists: #2526's ADR condition 5, and my 22985 (c), ticketed as 22990.\nChecked in the zip: nextInOrder calls listOrder with no hiddenSql (the system's own order), so a private ticket's place in the queue's turn doesn't move. Privacy orders only what a login sees, never the turn (#2426 note item 4). The FAQ: 0145 (R16).\nA note, not a condition, from before this release: due_at ASC puts a NULL due date first in MySQL. 0184 \u00a71 sets Due by code at intake, so every open ticket should have one. If any doesn't, a 'due_at IS NULL' last term would keep 'soonest due' true. That's the CTO's call.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "f315947b0f6a96e2862506cf2489abc9302444e01a864674aebaba139f4b04b9"
+   },
+   "n": 23186,
+   "at": "2026-12-26T12:59:20Z"
   }
  ],
- "last_n": 23185
+ "last_n": 23186
 }
