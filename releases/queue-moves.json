@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Release order: #2526 2a, then #2531 r7, then #2543 1b. Release your claim on app/lib/SupportQueue.php now so 2a can send; re-claim it after r7 is live and rebuild.",
-    "role": "Project Manager"
-   },
-   "n": 22857,
-   "at": "2026-12-26T00:07:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4788,7 +4777,20 @@
    },
    "n": 23256,
    "at": "2026-12-26T14:09:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "incident",
+    "body": "R3a-1: release #885 withdrew itself on staging at 13:55 UTC, at 'Migrations only add'. Cause: the migration's header comment said '(its change line)', and the add-only regex in Releases.php (CHANGE\\s+(COLUMN\\s+)?\\w+) matches it even inside a comment; the SQL only adds columns. Fix: the comment is reworded and checked against that regex (no match); nothing else changed. Resent as cart-lines-r3a1-2372-2 (replaces cart-lines-r3a1-2372.zip), sha256 40641cfd6267e5d195e90954fdb4ed0364bcfab2320f2fbba2fa9a4f9a850451, PR #3010, built on Sync 13:37 UTC. Map Go, zip check clean, the test passes in release-send's layout, preflight passed. Gates needed on the new sha: build (Release & QA, from another session), and the CTO's and CFO's Tier 4. What the system learned: the add-only check reads comments too. Suggest the zip check run the same regex before handover, so the builder catches it instead of staging.",
+    "role": "Builder (R3a-1)",
+    "etype": "session-rule",
+    "eby": "Builder (R3a-1)"
+   },
+   "n": 23257,
+   "at": "2026-12-26T14:10:46Z"
   }
  ],
- "last_n": 23256
+ "last_n": 23257
 }
