@@ -4,43 +4,266 @@
   {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
-    "tv_support_ticket_page",
-    "tv_support_ticket_script"
+    "tv_support_founder",
+    "tv_support_wait_box"
    ],
    "kind": "change",
-   "session": "session_01CXLi5jmB9i6j5S5bJetcW3",
-   "why": "#2527 \u00b7 #2527 3b: Release & QA's No-go 23006 (task counts, Status select)",
-   "since": "2026-12-26T04:27:21Z",
-   "expires": "2026-12-26T08:41:43Z",
-   "release": "support-ticket-layout-2527.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   }
+   "session": "session_01CXLi5jmpMbrqDPr1pdftnK",
+   "why": "#2537 \u00b7 #2537 5b: the Founder's steps",
+   "since": "2026-12-26T04:55:07Z",
+   "expires": "2026-12-26T08:55:07Z",
+   "release": "support-founder-steps-2537.zip",
+   "callers": {}
   },
   {
    "path": "app/admin/support-ticket-console.php",
    "functions": [
-    "tv_support_thread_sys"
+    "tv_support_founder_steps"
    ],
    "kind": "add",
-   "session": "session_01CXLi5jmB9i6j5S5bJetcW3",
-   "why": "#2527 \u00b7 #2527 3b: system steps behind the switch",
-   "since": "2026-12-26T04:27:26Z",
-   "expires": "2026-12-26T08:27:26Z",
-   "release": "support-ticket-layout-2527.zip",
+   "session": "session_01CXLi5jmpMbrqDPr1pdftnK",
+   "why": "#2537 \u00b7 #2537 5b: the Founder's steps",
+   "since": "2026-12-26T04:55:11Z",
+   "expires": "2026-12-26T08:55:11Z",
+   "release": "support-founder-steps-2537.zip",
    "callers": {}
   },
   {
-   "path": "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md",
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "founderActorWhy"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5jmpMbrqDPr1pdftnK",
+   "why": "#2537 \u00b7 #2537 5b: the Founder's steps",
+   "since": "2026-12-26T04:55:11Z",
+   "expires": "2026-12-26T08:55:11Z",
+   "release": "support-founder-steps-2537.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "mayWithdrawBrief"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jmpMbrqDPr1pdftnK",
+   "why": "#2537 \u00b7 #2537 5b: Ask again's role check (move 21931 (1)); page branch role-only (CTO 22786)",
+   "since": "2026-12-26T04:55:15Z",
+   "expires": "2026-12-26T08:55:15Z",
+   "release": "support-founder-steps-2537.zip",
+   "callers": {
+    "mayWithdrawBrief": [
+     "website/api/support.php"
+    ]
+   }
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "actions"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jmpMbrqDPr1pdftnK",
+   "why": "#2537 \u00b7 #2537 5b: Ask again's role check (move 21931 (1)); page branch role-only (CTO 22786)",
+   "since": "2026-12-26T04:55:15Z",
+   "expires": "2026-12-26T08:55:15Z",
+   "release": "support-founder-steps-2537.zip",
+   "callers": {
+    "actions": [
+     "app/admin/automation-console.php",
+     "app/admin/operations-console.php",
+     "app/admin/support-console.php",
+     "app/admin/support-ticket-console.php",
+     "app/lib/Automation.php",
+     "app/lib/ListingActions.php",
+     "app/lib/Pulse.php",
+     "app/lib/Thread.php",
+     "app/ui/profile-header.php",
+     "website/js/admin-inbox.js",
+     "website/js/gallery.js",
+     "website/js/tv-pulse.js"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "READ_DEFAULTS",
+    "ensure",
+    "line",
+    "open",
+    "save",
+    "seeLine",
+    "taskDone",
+    "viewer"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b rebuild on Sync 04:44: Billing->Finance, masking (made_subject, task evidence), visibility line",
+   "since": "2026-12-26T04:59:01Z",
+   "expires": "2026-12-26T08:59:01Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {
+    "save": [
+     "website/api/support.php"
+    ],
+    "open": [
+     "app/lib/SupportIntake.php",
+     "website/api/support-create.php"
+    ],
+    "viewer": [
+     "app/admin/support-console.php",
+     "app/lib/SupportRun.php"
+    ],
+    "ensure": [
+     "app/lib/FounderMail.php",
+     "app/lib/SiteShare.php",
+     "app/lib/SupportIntake.php",
+     "app/lib/SupportRun.php"
+    ],
+    "line": [
+     "app/lib/FounderMail.php",
+     "app/lib/SiteShare.php",
+     "app/lib/SupportIntake.php",
+     "app/lib/SupportRun.php"
+    ],
+    "seeLine": [
+     "app/lib/SupportRun.php"
+    ],
+    "taskDone": [
+     "app/lib/SupportRun.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "ensureReads",
+    "logRead",
+    "maskCards",
+    "maskStored",
+    "readsOf",
+    "readsShown"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b: CFO conditions 1 and 3",
+   "since": "2026-12-26T04:59:12Z",
+   "expires": "2026-12-26T08:59:12Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "applyVerify",
+    "doneWhenLines",
+    "doneWhenOf",
+    "founderRuling",
+    "onWork",
+    "passVerify"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b: Done-when items; task evidence masked (22918 b)",
+   "since": "2026-12-26T04:59:24Z",
+   "expires": "2026-12-26T08:59:24Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {
+    "doneWhenLines": [
+     "app/admin/support-ticket-console.php"
+    ],
+    "doneWhenOf": [
+     "app/admin/support-ticket-console.php",
+     "app/lib/SupportQueue.php"
+    ],
+    "onWork": [
+     "app/lib/GaugeTasks.php",
+     "app/lib/ReleaseWatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/SupportIntake.php",
+   "functions": [
+    "receive"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b: made_subject masked on write (CTO 22892/22933)",
+   "since": "2026-12-26T04:59:33Z",
+   "expires": "2026-12-26T08:59:33Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {
+    "receive": [
+     "app/admin/support-console.php",
+     "app/lib/BatchRun.php",
+     "app/lib/CartHold.php",
+     "app/lib/Database.php",
+     "app/lib/DesignGate.php",
+     "app/lib/FounderMail.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/QbProbe.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/ReleaseJob.php",
+     "app/lib/SiteShare.php",
+     "app/lib/StaffLogin.php",
+     "app/lib/SupportAct.php",
+     "app/lib/SupportQueue.php",
+     "app/lib/SupportRun.php",
+     "app/lib/TestAccounts.php",
+     "website/api/queue-pull.php",
+     "website/api/support-create.php",
+     "website/api/support-packet.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/staging-tables.php",
+   "functions": [
+    "(top)",
+    "OWN"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b: support_reads, support_mask_backup are each site's own",
+   "since": "2026-12-26T04:59:37Z",
+   "expires": "2026-12-26T08:59:37Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-visibility.php",
    "functions": [],
    "kind": "add",
-   "session": "session_01CXLi5jmB9i6j5S5bJetcW3",
-   "why": "#2527 \u00b7 #2527 3b: FAQ 0160",
-   "since": "2026-12-26T04:27:28Z",
-   "expires": "2026-12-26T08:41:43Z",
-   "release": "support-ticket-layout-2527.zip",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b page",
+   "since": "2026-12-26T04:59:40Z",
+   "expires": "2026-12-26T08:59:40Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/admin/support-ticket.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b page",
+   "since": "2026-12-26T04:59:43Z",
+   "expires": "2026-12-26T08:59:43Z",
+   "release": "support-visibility-1b-2543.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ioPaDoR6ryeeTibf6",
+   "why": "#2543 \u00b7 #2543 1b page",
+   "since": "2026-12-26T04:59:43Z",
+   "expires": "2026-12-26T08:59:43Z",
+   "release": "support-visibility-1b-2543.zip",
    "callers": {}
   }
  ],
