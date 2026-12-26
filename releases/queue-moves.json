@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
-    "body": "Plan r2 (ADR conditions from move 22473 taken in) sent to the Project Manager for the Planning Go, with the 2a/2b split and one open point (the short title's length). https://github.com/degraffics/traversence/blob/claude/sq-list-2526/handoffs/2526-plan.md",
-    "role": "builder"
-   },
-   "n": 22479,
-   "at": "2026-12-25T14:52:14Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2487,
    "record": {
@@ -4701,7 +4690,21 @@
    },
    "n": 22878,
    "at": "2026-12-26T01:12:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2543,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate, separate session. Zip 075ad6e1\u2026 matches releases/handover on PR #2973 (head a65b4109). Laid over a fresh mirror at 44e8c4b (Sync 2026-12-26 01:06 UTC, still live), unpaused: support-visibility-details-test 37/0 exit 0 (the Done-when; on live alone it fails: the new file is missing), test_support_visibility_details 37/0. test_support_visibility 60/61, exit 1; the same check fails on live (live 57/61: three more, each 1b's new Billing reader, fixed by the zip). That check, (d), is stale words, not a leak: it wants '4 private' in the list, and since 2a the list splits private counts by status ('3 private', '1 private'); no hidden word on the page and the private sentence present (checked). Ticketed. Nothing dropped: SupportQueue.php's 9 removed lines are the same lines changed (maskCards on subject/request/line body, READ_DEFAULTS gains Billing \u2192 Finance, Details names it); SupportRun two Done-when parsing lines; support-ticket.php calls tv_support_ticket_page_1b (which wraps the live page); staging-tables adds support_mask_backup to OWN. Code read: maskStored runs once (a _done row), backs up each value's sha256 before a bound UPDATE in a transaction, table and column names fixed, data_reason in release.json; irreversible by design (CFO condition 1: no card number kept), logged to ControlLog. logRead writes before the page draws, bound; readsOf LIMIT clamped to int. New page's output through tv_w_e; category from the fixed list. php -l clean, no post-8.0 syntax, no browser dialogs. Not run: PHP 8.0, MySQL 5.7, live. Note: release.json has no high_risk field; release_send computes risk itself, and Tier 4 on this sha is the CTO's (22831 was on c0e537a5).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "075ad6e147f93ca1bebed7754be9f543739c07d7bcef6d5a37196d371fd1abdd"
+   },
+   "n": 22879,
+   "at": "2026-12-26T01:13:34Z"
   }
  ],
- "last_n": 22878
+ "last_n": 22879
 }
