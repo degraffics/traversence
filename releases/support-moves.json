@@ -6730,6 +6730,16 @@
    "evidence": "End: PR #3034 is in main as squash commit e22048944, its tools tree identical to the reviewed head 7398d6b3. What the system learned: (1) A release's gates now live on its support ticket. support_move.py record --gate/--verdict/--sha refuses a wrong form, sha, role or the builder's own session when the gate is recorded, and support_gates.py feeds gates() unchanged. (2) Support moves had no 'at' until now; records carry it, and the stop hook and the retry read it. (3) Ticket numbers are assigned by the site and never written to git, so a key-only ticket's number is learned only when a move carries both; support_move.py find --key/--work reads that. (4) Work gates stop counting at 2026-12-27 20:00 UTC; after that a Work-only release is refused with a pointer. (5) A squash merge leaves the reviewed head out of main's ancestry; confirm by comparing the tree, not with merge-base. Follow-up for the workflows' records: sm-runs-to-support (move 494).",
    "key": "sm-work-2334",
    "at": "2026-12-26T20:04:54Z"
+  },
+  {
+   "n": 503,
+   "task": 1165,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-1165-261226202502",
+   "run": "52003861547",
+   "evidence": "Actions run 52003861547 started (call st-1165-261226202502)",
+   "session": "st-1165-261226202502"
   }
  ]
 }
