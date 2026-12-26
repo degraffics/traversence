@@ -1,0 +1,141 @@
+{
+ "ticket": 2563,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-title-edit-2563",
+ "checked_against": "degraffics/traverse-3way-sync main 6867c56",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code",
+   "column": "title (new, VARCHAR(255) NULL, added by SupportQueue::ensureTaskColumns, guarded by information_schema)"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:undo",
+  "app/lib/SupportRun.php:undoOf",
+  "app/lib/SupportQueue.php:shortTitle",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportQueue.php:masked",
+  "app/lib/SupportQueue.php:addOnly",
+  "app/admin/support-ticket-console.php:tv_support_ticket_script",
+  "website/api/support.php (act: actions, one: 1; the private check)"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:setTitle",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "setTitle",
+     "title =",
+     "field' => 'title'",
+     "rename"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "design/mockups/2487/README.md B15 (the thread keeps the old title, the new one and the reason, with Undo)",
+     "handoffs/2527-build-3b.md 'Proposed 3c'",
+     "app/lib/SupportQueue.php:shortTitle already reads a stored title first (#2526)"
+    ]
+   }
+  },
+  {
+   "ref": "support_tickets.title",
+   "kind": "column",
+   "search": {
+    "terms": [
+     "support_tickets title",
+     "ADD COLUMN title"
+    ],
+    "over": [
+     "live mirror"
+    ],
+    "found": [
+     "none: shortTitle reads $t['title'] but no column held it"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "the title's pencil, its form, the thread line and Undo",
+   "expected": "the pencil beside the heading opens the form; Save title wants a reason; the new title is the heading and the tab; the thread keeps old and new and the reason with Undo; Undo brings the old back; staff outside a private ticket are refused",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_title_edit-test.php"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "the title's pencil and form",
+   "expected": "the pencil beside the phone's title; the form under it within the width; no sideways scroll",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_title_edit.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "a live ticket's heading",
+   "expected": "the pencil beside the short title (Change the title); the tab reads the title and the number",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "a live ticket's heading",
+   "expected": "the pencil beside the phone's title, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

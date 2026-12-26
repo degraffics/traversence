@@ -33,7 +33,7 @@ $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn' WHERE id = ?")->exe
 $pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$t2]);
 $t = $S::ticket($pdo, $id); $h = tv_support_ticket_page($pdo, $t); $one = $S::standing($pdo, $t, '');
 $ok('C4: the heading is the short title, the first sentence, in sentence case; the Subject stays the record', strpos($h, '<h1 id="st-h1">Releases with a migration are never marked live</h1>') !== false && strpos($h, 'ReleaseWatch::markDelivery returns early') !== false);
-$ok('C4: the phone shows the same title above the number', preg_match('~<div class="st-mtt" role="heading" aria-level="1">Releases with a migration are never marked live</div><div class="st-mh">~', $h) === 1);
+$ok('C4: the phone shows the same title above the number (#2563: with its pencil and the title\'s form between)', preg_match('~<div class="st-mtt" role="heading" aria-level="1">Releases with a migration are never marked live</div>(<button [^>]*data-st="ttledit"[^>]*>.*?</button></div><div class="st-rf st-ttf"[^>]*>.*?</div></div>)?<div class="st-mh">~s', $h) === 1);
 $sum = explode('</table>', explode('id="st-sum"', $h)[1] ?? '')[0];
 preg_match_all('~<tr><th>([^<]+)</th>~', $sum, $m);
 $ok('Details in the drawn order; Status and Priority show once, by the actions (C3); no Who can see it row of its own (it is 1b\'s, #2543; ADR 22938 (a))', $m[1] === ['Ticket #', 'Sent by', 'Channel', 'Category', 'Area', 'Assigned', 'Date', 'Due', 'Tier', 'Done-when'], $m[1]);
