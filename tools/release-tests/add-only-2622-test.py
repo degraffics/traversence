@@ -22,7 +22,7 @@ def review(sql, removes=None):
     fd, path = tempfile.mkstemp(suffix='.zip'); os.close(fd)
     try:
         with zipfile.ZipFile(path, 'w') as z:
-            z.writestr('release.json', json.dumps({'ticket': 2622, 'removes': removes or []}))
+            z.writestr('release.json', json.dumps({'ticket': 2622, 'removes': removes or [], 'data_reason': 'removes a rolled-back release\'s leftover column'}))
             z.writestr('app/migrations/2026-12-26_t2622.sql', sql)
         return zipcheck.migration_review(path)[0]
     finally:
@@ -41,11 +41,9 @@ class AddOnly(unittest.TestCase):
                 self.assertEqual(why == '', c['passes'], why)
 
     def test_zipcheck_blocks_a_real_change_only(self):
-        for c in CASES:
-            if c.get('removes') or (not c['passes'] and 'drop' in c['name']):
-                continue   # drops are said by migration_review's own "removes" line
+        for c in CASES:   # an unnamed drop is said by migration_review's own "removes" line, the rest as not add-only
             with self.subTest(c['name']):
-                probs = [w for _n, w in review(c['sql'], c.get('removes')) if 'add-only' in w]
+                probs = review(c['sql'], c.get('removes'))
                 self.assertEqual(not probs, c['passes'], probs)
 
     def test_send_prestage_reads_without_comments(self):
@@ -54,7 +52,7 @@ class AddOnly(unittest.TestCase):
             if c.get('removes'):
                 continue
             with self.subTest(c['name']):
-                hit = send.NOT_ADD_ONLY.search(zipcheck._sql_clean(c['sql']))
+                hit = send.NOT_ADD_ONLY.search(zipcheck._sql_clean(zipcheck.unwrap_exec(c['sql'])))
                 self.assertEqual(hit is None, c['passes'], hit and hit.group(0))
 
 
