@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T01:21:22.714Z",
+ "at": "2026-12-26T01:24:20.054Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -18836,6 +18836,39 @@
    "shown_stage": "Planning",
    "status": "Ready",
    "late": false
+  },
+  {
+   "id": 2555,
+   "at_utc": "2026-12-26T01:23:44Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "On a private support ticket, the Diagnostic's ADR line copies the ticket's subject into the thread ('ADR check (Go): open: nothing set covers \"<subject>\"')",
+   "what": "On a private support ticket, the Diagnostic's ADR line copies the ticket's subject into the thread ('ADR check (Go): open: nothing set covers \"<subject>\"')",
+   "was": "task",
+   "why": "Found by #2530's builder on live (reported to the CTO, 2026-12-26 01:23 UTC). The thread is as private as the ticket, but #2530's fix (c) keeps a staff ticket's words out of its thread, and a ticket about a member can hold the member's details in its subject. Any path that carries thread lines beyond the ticket's readers (agent packets, public runs, digests) would then carry them too. The CTO rule",
+   "source": "CTO (session_01CXLi5hT79qEYe9Kewj454P), in Create new ticket, 2026-12-26 01:23 UTC · Create new ticket, draft #112",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "On a restricted ticket the Diagnostic's ADR line names the ticket number, never its subject or request; a test makes a restricted ticket with a marked subject and finds the mark in no support_thread line written by code",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -19419,13 +19452,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13806,
+   "agent": 13807,
    "escalation": 133,
-   "substitution": 1704,
+   "substitution": 1711,
    "person": 4109,
    "governance": 102
   },
-  "agent_share": 0.883,
+  "agent_share": 0.882,
   "days": [
    {
     "day": "2026-12-13",
@@ -19533,9 +19566,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 46,
+    "agent": 47,
     "escalation": 0,
-    "substitution": 32,
+    "substitution": 39,
     "person": 7,
     "governance": 0
    }
@@ -19543,7 +19576,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 262,
+    "agent": 263,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19609,7 +19642,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 381,
+    "substitution": 388,
     "person": 1492,
     "governance": 22
    },
@@ -20880,7 +20913,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20900,7 +20933,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 28,
+    "substitution": 35,
     "person": 7,
     "governance": 0
    },
@@ -20924,6 +20957,55 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T01:24:06Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T01:23:41Z",
+    "who": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:23:38Z",
+    "who": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:22:59Z",
+    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2527,
+    "at_utc": "2026-12-26T01:21:42Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2543,
+    "at_utc": "2026-12-26T01:21:40Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2530,
+    "at_utc": "2026-12-26T01:21:38Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2530,
     "at_utc": "2026-12-26T01:21:00Z",
@@ -21049,61 +21131,12 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-26T00:53:59Z",
-    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T00:51:58Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2526,
-    "at_utc": "2026-12-26T00:09:54Z",
-    "who": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2531,
-    "at_utc": "2026-12-26T00:07:36Z",
-    "who": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-26T00:07:34Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2526,
-    "at_utc": "2026-12-26T00:07:32Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2543,
-    "at_utc": "2026-12-26T00:06:52Z",
-    "who": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-    "step": "decision",
-    "role": "Editorial Director"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 340,
+  "planning": 341,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
