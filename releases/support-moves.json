@@ -6629,6 +6629,20 @@
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: pm-run, pm-task and run-failures still write run records to the Work queue",
    "priority": 3,
    "done_when": "Those three workflows write their records with support_move.py to the ticket's support number; nothing new lands in queue-moves.json; with a test."
+  },
+  {
+   "n": 495,
+   "event": "new",
+   "key": "sm-work-2334",
+   "subject": "Work #2334: move the old Work queue into the Support queue (0184 \u00a71); release 1: gates and records on support numbers",
+   "request": "Work #2334 (the site moves the old Work queue into the Support queue 10 tickets at a time), linked as its support ticket. Release 1 (PR #3034): release-send, merge_reviewed and preflight read gates from the release's support ticket (Jason, 2026-12-26 ~19:35 UTC). The ADR manager's limits (support move 489): only tickets with a release in flight are mapped; the backlog migrates only once the queue is at zero, 10 at a time with no session; the migration map stays open in 0184's Consequences.",
+   "category": "Request",
+   "area": "config/workflows",
+   "role": "Builder (support-only gates)",
+   "session": "session_01CXLi5iqoC52hSof3BgcC4G",
+   "links": [],
+   "evidence": "Session session_01CXLi5iqoC52hSof3BgcC4G (Builder (support-only gates)) opens a support ticket: Work #2334: move the old Work queue into the Support queue (0184 \u00a71); release 1: gates and records on support numbers",
+   "work": 2334
   }
  ]
 }
