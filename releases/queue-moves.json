@@ -2,24 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:machinery",
-    "what": "release-send takes any one Tier 4 Go, even when a ticket needs a second executive's Tier 4 (e.g. the CFO for a Billing or money change). Let a ticket or its handover json name the Tier 4 roles it needs (or derive them from TeamRunner's territories for every area the zip touches), and have release-send wait for each.",
-    "why": "#2543 1b (Finance as a reader of private Billing tickets) merged at 05:15 UTC with the CTO's Tier 4 only; the CFO's never came (incident on #2543).",
-    "source": "",
-    "goal": "Launch: machinery that keeps high-risk releases gated",
-    "goal_words": "Launch: machinery that keeps high-risk releases gated",
-    "level": "urgent",
-    "done_when": "tier4_roles_required-test passes",
-    "type": "issue",
-    "words": "release-send takes one Tier 4 where a ticket needs two (CTO and CFO)",
-    "refs": []
-   },
-   "n": 23037,
-   "at": "2026-12-26T05:16:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2543,
    "stage": "confirmation",
    "note": "1b live: Release #875 (05:15 UTC), byte-checked; Sync 2026-12-26 05:17 UTC c04bc1d; PR #2973. Gates: Release & QA 23028, CTO 23027; the CFO's after-the-fact Tier 4 is still due (incident 23036).",
@@ -4782,7 +4764,21 @@
    },
    "n": 23436,
    "at": "2026-12-26T18:59:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-business-r3c1-2372.zip (PR #3030), sha256 edc538d7\u2026962e. I hashed it and read website/api/cart-move.php (new) and CartMove.php against the live mirror (R1's); cart-page.php is the page. My 22353 rulings hold. (a) The new account's wallet, billing address and tax address: the business's order is placed by R1's CartHold::place with that holder, so the hold is on the business's own wallet card (0166 \u00a76a), the tax is QuickBooks Automated Sales Tax from its billing address (22612 (1)), and the receipt goes to its billing email, with the owner's as the fallback, said (22699, 23417). Only accounts where Billing::canManage allows their billing can be chosen; anything else is refused ('Only your own accounts\u2026 can be chosen here'). (b) The promo is re-checked for the new account in CartMove::move (R1), dropped with why. (c) GO Codes moved become the business's own, its order through guardReal (20740 point 7). (d) A pack moving to an account on Free or a trial shows 'Waits for a plan', priced 0 and not in the total, by its adapter (CartPackShare). On a paid plan it's prorated, and the Change list shows its price there (to_cents). New in R3c-1: 'Keep it in my cart' (); a kept row never moves, and a pack whose plan is kept stays with it. (e) No money moves: move and undo are one database transaction each, refused while CartHold::ON is off, and the order is made only at Place order, so no order number moves. The acting-as switch goes through Roles::setCurrent, never to a Steward, Admin or preview context. A failure nobody chose opens a ticket (FAILURE-IS-A-TICKET).",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e"
+   },
+   "n": 23437,
+   "at": "2026-12-26T19:00:03Z"
   }
  ],
- "last_n": 23436
+ "last_n": 23437
 }
