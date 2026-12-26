@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "Rebuilt on Sync 2026-12-26 00:18 UTC (71fe201): support-reply-drafts-2531.zip sha256 26cb7621\u202654fe2f0 (e7ede6c674). Tests 51/0, 90/0, r4b.mjs 49/0; map Go, zip check clean (drops rpclose, rpopen), preflight passes bar the gates. Gates asked: Release & QA (session_01CXLi5m6NqGBnwvLYRogYX1), CTO Tier 4.",
-    "role": ""
-   },
-   "n": 22866,
-   "at": "2026-12-26T00:53:47Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2531,
    "record": {
@@ -4814,7 +4803,18 @@
    },
    "n": 23265,
    "at": "2026-12-26T14:23:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyQq7qBy1nbfD76Y2)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R2 rebuilt on R3a-1 (live #886, Sync 2026-12-26 14:21 UTC) and handed over on PR #3012: releases/handover/cart-adapters-r2-2372.zip, sha256 86a2ff28c9fea339384193da49421a57cfa91e8f0a486d4f3cda85879b819e11. The live Billing.php and CartHold.php haven't changed since R2's base. AccountDomains.php and OneOffs.php are rebased onto R3a-1's live copies with no conflicts. Tests: test_cart_adapters 60/60, e2e 13/13, test_cart_hold 92/92, test_cart_lines 62/62, test_plans_qr_maps 26/26. Preflight and zipcheck are clean. Preflight waits on gates for this sha: build (Release & QA), Tier 4 from the CFO and the CTO (their earlier Gos cite 40641cfd6267), planning, and design notpage (no page). For the Tier 4s: CartHold::place asks for the address only when a line is taxed, and the held renewal is booked by the order's invoice with no Sales Receipt of its own.",
+    "role": "Builder (R2)"
+   },
+   "n": 23266,
+   "at": "2026-12-26T14:26:05Z"
   }
  ],
- "last_n": 23265
+ "last_n": 23266
 }
