@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2527,
-   "record": {
-    "kind": "result",
-    "body": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/admin/support-console.php, line 256\n- app/lib/SupportQueue.php, line 2057\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/2527-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #2981's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #2981's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/2527-map.json --mirror \"<mirror folder>\" --zip releases/handover/support-one-line-2527.zip\n\nRelease: support-one-line-2527.zip, PR #2981\nrelease-send f6ae0bda774f 28a07d34ae",
-    "role": "release-send"
-   },
-   "n": 22909,
-   "at": "2026-12-26T01:31:48Z"
-  },
-  {
    "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
    "id": 2530,
    "record": {
@@ -4804,7 +4793,21 @@
    },
    "n": 23308,
    "at": "2026-12-26T15:15:08Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3a-2a re-zipped (PR #3014 at b5b6ae60, zip f7e22407\u2026); replaces 23292. I confirmed the sha. Every site file is byte-identical to 35f45d81. release.json differs only in its map path (handoffs/2372-map.json). 23292's review stands.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "f7e22407bc1e30a35526035f94be37298456780b2d13c6cb49218353281af5a1"
+   },
+   "n": 23309,
+   "at": "2026-12-26T15:15:14Z"
   }
  ],
- "last_n": 23308
+ "last_n": 23309
 }
