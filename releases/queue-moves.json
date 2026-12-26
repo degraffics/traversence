@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2541,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on handoffs/2540-plan.md (branch claude/2540-2541-preflight-site-share). Preflight runs send.py --check-only on the handover zip after handover_refusals (a missing mirror is a refusal); the push hook stays pre-door only. live-read gets read=site-share with hours (default 1): GET /api/site-share.php as the test Executive, with the JSON printed to the log and saved as site-share.json. Tests: preflight-parity-test.py and live-read-site-share-test.py. Also for this PR if it fits: 22701 (release-live after a byte-checked delivery).",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22713,
-   "at": "2026-12-25T19:56:56Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2541,
    "design": {
     "kind": "notpage",
     "role": "Project Manager",
@@ -4794,7 +4781,24 @@
    },
    "n": 23112,
    "at": "2026-12-26T07:06:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "release-send reads the PM's release order from free text (PR #2996). Tie it to a fixed form: a decision record that starts 'Release order on <path>:', followed by the tickets in order. Scope the order to the file it names, so an order on one file can't let a release send over claims on another.",
+    "why": "Release & QA's review of PR #2996 (moves 23111/23112), a non-blocking follow-up.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "done_when": "release_order_form-test passes",
+    "type": "issue",
+    "words": "Read the PM's release order from a fixed form, scoped to its file",
+    "refs": []
+   },
+   "n": 23113,
+   "at": "2026-12-26T07:06:41Z"
   }
  ],
- "last_n": 23112
+ "last_n": 23113
 }
