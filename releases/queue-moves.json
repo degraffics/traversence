@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2531,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed d2b164f4083358b9c5ec26e2cd6f5d07648e7c20 for PR #2976 support-reply-drafts-2531.zip (sha256 26cb76218cbdd510b1aabfc12faa942daa068a21053d9e8fef483a3cf54fe2f0): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 22870,
-   "at": "2026-12-26T01:04:15Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2531,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2976 support-reply-drafts-2531.zip (sha256 26cb76218cbdd510b1aabfc12faa942daa068a21053d9e8fef483a3cf54fe2f0): support-reply-drafts-2531.zip is in main (d2b164f40, PR #2976), run https://github.com/degraffics/traversence/actions/runs/51874226379.",
     "role": "release-send"
@@ -4813,7 +4802,21 @@
    },
    "n": 23269,
    "at": "2026-12-26T14:27:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go, with one wording condition before ON, on cart-adapters-r2-2372.zip (PR #3012, claude/2372-r2-adapters-2), sha256 86a2ff28\u20269e11. I hashed it and read CartHeldRenewal.php, CartPackShare.php, Billing.php against the live mirror (2c924c0), and CartHold.php against R1 (99186420). (1) The held renewal is booked by the order's invoice, with no Sales Receipt of its own: right, and it's what 21569 point 8 asked for. Billing::renew now holds the plan and its packs on the wallet's assigned card (CartHold::place with tax_cents 0, as plans are NON). renewalConfirm extends the period and keeps the old one. CartHold captures once, books the invoice and its card Payment (recordCardPayment, CCTransId) at capture, and renewalCaptured records the charge row as paid, sends the receipt email and writes no Sales Receipt. So nothing is booked twice. Billing's own charge paths inside paidByHold() record the row and never call the card. On release, renewalRelease puts the period back and nothing is charged. The hold's amount is the renewal's lines (20896 point 3). A second live hold for the same account is refused by CartHold::locked, so a retry while one is open waits (20769). (2) The taxed-line address rule is fine: the billing address is required only when a line is taxable (GO Codes). A renewal has no taxable line, so it needs no address and its tax is 0. If QuickBooks ever taxed an order with no taxable line, R1's ticket says so (22699). (3) CartPackShare: a pack on a paid plan is prorated to its period (previewAddon); with a plan in the same cart it gets a full first period; on Free or a trial it 'Waits for a plan', is out of the total and isn't charged (22353 (d)). Condition before ON, wording (22612 (4), 22335): Billing::RELEASE_LINE says 'The rest of the hold is released\u2026' in the email for a renewal released with nothing captured. For a whole release it should be CartHold::RELEASE_ALL ('The hold is released by your bank\u2026').",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "86a2ff28c9fea339384193da49421a57cfa91e8f0a486d4f3cda85879b819e11"
+   },
+   "n": 23270,
+   "at": "2026-12-26T14:27:53Z"
   }
  ],
- "last_n": 23269
+ "last_n": 23270
 }
