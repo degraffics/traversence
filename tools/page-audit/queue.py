@@ -278,8 +278,8 @@ def move_of(a):
         if a.gate or a.sha:   # #2383: a stage gate's verdict, structured, for release-send.yml's gates.py (the words stay in the body too)
             if a.arg != 'decision' or a.gate not in GATES or a.verdict not in ('go', 'nogo'):
                 raise SystemExit('A gate is recorded as: record <id> decision --gate %s --verdict go|nogo --note "…" [--sha <the zip\'s sha256>].' % '|'.join(GATES))
-            if a.sha and not re.fullmatch(r'[0-9a-f]{64}', a.sha):
-                raise SystemExit('--sha is the zip\'s sha256: 64 hex characters (sha256sum <zip>).')
+            if a.sha and not re.fullmatch(r'[0-9a-f]{64}|[0-9a-f]{40}', a.sha):   # move 23212: a non-release PR's review cites its head commit
+                raise SystemExit('--sha is the zip\'s sha256 (64 hex, sha256sum <zip>), or for a non-release PR its head commit (40 hex).')
             m['record']['gate'], m['record']['verdict'] = a.gate, a.verdict
             if a.sha:
                 m['record']['sha'] = a.sha

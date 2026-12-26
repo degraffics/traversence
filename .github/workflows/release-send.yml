@@ -11,6 +11,8 @@ name: Release send (a handed-over release, sent and merged by code)
 # Three jobs (Release & QA r1 should-fix (c)): pick (main's code, write: reads the gates, records refusals), send (read only: the PR's
 # tests run here, with no write token anywhere in the job), land (main's code, write: claims, the branch, the merge). The artifacts carry only
 # what reaches the public repo anyway (the handover zip, its delivery record), one day.
+# Move 23212: pick also merges a non-release PR (docs, handoffs, tools, tests) once Release & QA, from a session that did not write it, recorded a
+# Go on its head sha and its checks are green (release_send.py reviewed, merge_reviewed.py); a release PR is untouched by that step.
 # Stop it: gh workflow disable release-send.yml (the hook's release_send_only switch is the sessions' side only).
 # One release at a time (R10): one concurrency group, never cancelled; every run scans every open handover PR, so a dropped event is
 # picked up by the next. Events first (R38): a handover PR's push (through release-send-kick.yml), a new gate move on main; the 15-minute schedule only recovers a missed one.
@@ -73,6 +75,10 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 tools/page-audit/release_send.py wake --mirror traverse-3way-sync
+      - name: A reviewed non-release PR merged (move 23212; Release & QA's Go on its head from another session, checks green)
+        if: always()
+        continue-on-error: true
+        run: python3 tools/page-audit/release_send.py reviewed
       - uses: actions/upload-artifact@v4
         if: steps.next.outputs.pr != ''
         with: { name: handover, path: ho/, retention-days: 1 }
