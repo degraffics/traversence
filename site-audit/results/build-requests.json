@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T19:36:31.878Z",
+ "at": "2026-12-26T19:51:31.420Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -18080,11 +18080,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "site-share-test passes",
-   "session": "",
+   "session": "PM task call (2534-261226194200)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -18095,9 +18095,9 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -18903,7 +18903,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 19:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21517,6 +21517,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2638,
+   "at_utc": "2026-12-26T19:50:46Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2630: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. What does a ticket's check read b",
+   "what": "Split from task #2630: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. What does a ticket's check read b",
+   "was": "task",
+   "why": "Trimmed from task #2630 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"I'm on the Traversence team. What does a ticket's check read before it says whether a; 0088 (Search suggestions: read only the words needed, fi",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2630)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2638 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -21956,8 +21995,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 115,
+   "count": 109,
    "last_day": [
+    {
+     "record": 45642,
+     "ticket": 2534,
+     "kind": "incident",
+     "words": "0182: ticket #2534 · task #2534 · 2026-12-26 19:42 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
     {
      "record": 45572,
      "ticket": 2538,
@@ -22071,12 +22116,6 @@
      "ticket": 2587,
      "kind": "incident",
      "words": "0182: ticket #2587 · task #2587 · 2026-12-26 13:37 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 45214,
-     "ticket": 2274,
-     "kind": "incident",
-     "words": "0182: ticket #2274 · task #2274 · 2026-12-26 13:34 UTC · A fetched batch answer (Dec 26, 11:07 UTC) not applied: no fil…"
     }
    ]
   },
@@ -22109,13 +22148,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14467,
+   "agent": 14471,
    "escalation": 133,
-   "substitution": 2015,
-   "person": 4208,
+   "substitution": 2026,
+   "person": 4212,
    "governance": 102
   },
-  "agent_share": 0.871,
+  "agent_share": 0.87,
   "days": [
    {
     "day": "2026-12-13",
@@ -22223,17 +22262,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 707,
+    "agent": 711,
     "escalation": 0,
-    "substitution": 343,
-    "person": 106,
+    "substitution": 354,
+    "person": 110,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 356,
+    "agent": 357,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22329,10 +22368,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9504,
+    "agent": 9505,
     "escalation": 116,
-    "substitution": 1247,
-    "person": 1504,
+    "substitution": 1258,
+    "person": 1508,
     "governance": 34
    },
    {
@@ -22409,7 +22448,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1136,
+    "agent": 1138,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23570,7 +23609,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 102,
+    "agent": 103,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23651,10 +23690,10 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 189,
+    "agent": 190,
     "escalation": 0,
-    "substitution": 196,
-    "person": 62,
+    "substitution": 207,
+    "person": 66,
     "governance": 0
    },
    {
@@ -23687,7 +23726,7 @@
    {
     "day": "2026-12-26",
     "role": "the deciding PM (#2035)",
-    "agent": 103,
+    "agent": 105,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23695,6 +23734,83 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:49:55Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:49:52Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:49:50Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:49:11Z",
+    "who": "Session (session_01CXLi5i44MZh8GgKMLEH8sR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:47:13Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:46:53Z",
+    "who": "Session (session_01CXLi5i44MZh8GgKMLEH8sR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:46:50Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:46:47Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:46:08Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:45:34Z",
+    "who": "Session (session_01CXLi5i44MZh8GgKMLEH8sR)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T19:40:32Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2534,
     "at_utc": "2026-12-26T19:31:19Z",
@@ -23792,83 +23908,6 @@
     "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:04:27Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:03:48Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:03:46Z",
-    "who": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:03:43Z",
-    "who": "Session (session_01CXLi5kMsxy9yGLz1jdACqx)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:03:02Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:02:59Z",
-    "who": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:01:34Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:00:55Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:00:18Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T19:00:18Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T18:59:37Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  },
@@ -23878,7 +23917,7 @@
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
-  "confirmation": 132,
+  "confirmation": 133,
   "stuck": 49,
   "done": 43
  }
