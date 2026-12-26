@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2523,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CTO, separate session) on r2 of support-build-retry-2523.zip (claude/2523-build at 4c75f01d), sha256 9be742ff\u2026e95a, which I hashed from git. I compared it with r1 5c2c74ad (my Go, 22447): only BatchRun.php and release.json differ, and SupportRun, SupportQueue and ReleaseJob are byte-identical. In BatchRun::finish the catch around onBuildAnswer now also opens a system ticket (intake id build-job-end-<call>, keyed, so one per job), naming the job, batch, end and error, itself guarded by try, with error_log kept (FAILURE-IS-A-TICKET). $ticket and $bid are in scope (set at the top of finish), and php -l is clean. release.json now carries my should-fix: high_risk, and a data_reason (support_tasks moves, at most one system ticket per build task plus one per end it can't tell, and one paid re-send per task, about $0.13). Everything else in 22447 stands.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "9be742ff24f7cb52c79e04ef61f8fc77d8ebaf92a36b3cd80cda22f84b35e95a"
-   },
-   "n": 22571,
-   "at": "2026-12-25T15:47:25Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2534,
    "record": {
@@ -4746,7 +4732,21 @@
    },
    "n": 22970,
    "at": "2026-12-26T03:49:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Re-gate, separate session, on zip 0d2650d1\u2026 (PR #2984, head 7ff02f54), rebuilt on live 067d58a (Sync 03:42 UTC, 6a live, still live); replaces my Go 22963 on 2cc718dd. Every file's hunks against 067d58a match 2cc718dd's against 57ecf82, line for line, and the new files (SupportAct.php, tv-act.js, FAQ 0130) are byte-equal to 2cc718dd's, so 6a's live code is kept and release 4's code is unchanged. Fresh copies of 067d58a with the zip laid over, paused and unpaused, exit 0 each: support-action-result-test 38/0, test_support_visibility 61/0, b1_actions 35/0, and 6a's support-create-ticket-test 80/80 (no regression on the shared files). The CTO's Tier 4 is due on this sha (22960 was on 2cc718dd).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "0d2650d1138d26efd4333b6525ff508d9ad9bbb39107b1f47384936e95b06325"
+   },
+   "n": 22971,
+   "at": "2026-12-26T03:51:06Z"
   }
  ],
- "last_n": 22970
+ "last_n": 22971
 }
