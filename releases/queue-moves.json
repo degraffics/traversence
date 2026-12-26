@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
    "id": 2529,
    "record": {
-    "kind": "result",
-    "body": "handoffs/2529-build.md (with What the system learned) and the 5a map's live-read Done-when items at 1280 and 390 are on branch claude/2529-handover, head 0072e53e3e (zip unchanged, sha256 8dbb1cb4\u2026b8866). Needed from the PM: the Done-when set to founder_answer_flow.php, the order of 5a, #2530 and #2531, then the Release & QA and CTO gates and the handover PR.",
-    "role": ""
-   },
-   "n": 22781,
-   "at": "2026-12-25T21:40:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
-   "id": 2529,
-   "record": {
     "kind": "end",
     "body": "Handoff point (context limit): 5a built on Sync 21:18 UTC, zip sha256 8dbb1cb4\u2026b8866 on branch claude/2529-handover (ba8c63c01f), handoffs/2529-build.md there. A fresh 5a session runs preflight (allow_pending 2530 and 2531 after Release & QA's overlap check), Release & QA, the CTO's Tier 4, then the PR.",
     "role": ""
@@ -4788,7 +4777,18 @@
    },
    "n": 23180,
    "at": "2026-12-26T12:54:44Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i3pDcuQ6KNiUkPTYK)",
+   "id": 2570,
+   "record": {
+    "kind": "files",
+    "body": "Handed over on PR #3003: releases/handover/support-list-order-2570.zip, sha256 f315947b0f6a96e2862506cf2489abc9302444e01a864674aebaba139f4b04b9, built on Sync 12:41 UTC (f685c3d). SupportQueue::listOrder (add); listByStatus, listPage, nextInOrder order by it alone; FAQ 0145 one sentence. list_order.php 13/13 (live alone: 8 fail, listPage's private rows 52,51,50 vs listByStatus 50,51,52); support-list-order-test passes; list_status 47/47, page 37/37, list_waiting 38/38, site_share_display 33/33, queue_turn 62/62. Preflight passed, zip check clean. Waiting for: planning (ADR manager), design (notpage: the order is unchanged on the page), build (Release & QA), tier4 (CTO, privacy: private-row order). Finding: listPage has no caller on the live mirror since #2526's switch (R11 dead code); kept, as the Done-when names it.",
+    "role": "Builder"
+   },
+   "n": 23181,
+   "at": "2026-12-26T12:58:42Z"
   }
  ],
- "last_n": 23180
+ "last_n": 23181
 }
