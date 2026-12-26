@@ -4957,6 +4957,83 @@
     }
    ],
    "session": "st-824-261225223003"
+  },
+  {
+   "n": 385,
+   "event": "verify_ticket",
+   "ticket": 175,
+   "task": 0,
+   "call": "sv-175-261225224409",
+   "run": "https://github.com/degraffics/traversence/actions/runs/51859303547",
+   "items": [
+    {
+     "n": 1,
+     "item": "founder_answer_flow-test passes",
+     "verdict": "Go",
+     "evidence": "test tools/support-step5-tests/founder_answer_flow.php: passed"
+    }
+   ],
+   "evidence": "item 1 Go",
+   "session": "support-live-read (workflow run 51859303547)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 386,
+   "task": 828,
+   "ticket": 5,
+   "event": "started",
+   "call": "st-828-261225234002",
+   "run": "51865594741",
+   "evidence": "Actions run 51865594741 started (call st-828-261225234002)",
+   "session": "st-828-261225234002"
+  },
+  {
+   "n": 387,
+   "task": 828,
+   "ticket": 5,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. No new question: the 23:35 escalation is only the 60-minute clock on Evaluating. Open item is task #808 (leftover Issue step r0 still at json line 590, md lines 51/67 in main), stopped by build-job failures; machinery ticket TRV-20261225-00146 covers that, and sessions hold claims on SupportRun.php/SupportQueue.php (recent check-out commits). #823 ruling stands.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO, Tier IV: #823 stands, nothing new to decide. Task #808 runs again, text unchanged, once machinery ticket TRV-20261225-00146 is fixed (its fix is under claim on SupportRun.php/SupportQueue.php). No session hand-edits the playbook files meanwhile. After #808 releases: re-run playbook_check.py and resubmit to the CTO for approval. Nothing goes to Jason; the clock overrun is the wait on the machinery fix, not a new escalation.",
+     "cite": "decisions/0184 s1, s5, s8; CLAUDE.md R0, R20; task 823, 613, 609 rulings"
+    }
+   ],
+   "session": "st-828-261225234002"
+  },
+  {
+   "n": 388,
+   "task": 838,
+   "ticket": 6,
+   "event": "started",
+   "call": "st-838-261226000501",
+   "run": "51868337227",
+   "evidence": "Actions run 51868337227 started (call st-838-261226000501)",
+   "session": "st-838-261226000501"
+  },
+  {
+   "n": 389,
+   "task": 838,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL 'no migration still marked' (and mirrored+migration): the test's str_replace strip list (line 14) omits require_once __DIR__ . '/DocsRepo.php', so markDelivery (ReleaseWatch.php:379) loads a missing file. The code fix is already in ReleaseWatch.php:386-392 (migrations skipped with continue, matched<1 stays pending). Only the one-line test fix is open. Task #819 stopped twice because the batch returned no FILE block (machinery, TRV-20261225-00148), not because the task is wrong.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #819 is not changed or withdrawn: run it again, once the build-job fault in TRV-20261225-00148 is fixed. The code fix is in; only test_markdelivery_migration.php line 14 needs require_once __DIR__ . /DocsRepo.php; added to its strip list. Nothing else changes.",
+     "cite": "R0 (only machinery bypasses the site); ReleaseWatch.php:386-392; test run above"
+    },
+    {
+     "type": "task_add",
+     "task": "Return the whole corrected tools/release-gate-tests/test_markdelivery_migration.php as one FILE block: add the DocsRepo require_once line to the str_replace strip list on line 14; nothing else changes. Run with $SITE_APP until all 5 checks print ok.",
+     "action": "build",
+     "agent": "Support agent (builder)"
+    }
+   ],
+   "session": "st-838-261226000501"
   }
  ]
 }
