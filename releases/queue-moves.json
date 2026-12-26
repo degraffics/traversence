@@ -3,17 +3,6 @@
   {
    "id": 2530,
    "record": {
-    "kind": "answer",
-    "body": "ADR check, 6a plan (handoffs/2530-plan.md r1). Already set: S1 source and key, 22301(1); provisional Request/Routine/tier I, README Create ticket. S2 22301(2), 0184 \u00a71, SupportIntake's flags. S3 22301(3), Access::isFounder, tier 1-4 as the session source (#2380). S4 22279(1), 22301(4). S6 ticket's own words (move 22436) and 22279's conditions. S7 22279's conditions. S8 22301 Duplicates, byKey under the lock (#2380). S9 README new-unknown, 22313. S11 22301(1), as Access::can('support.tier'). S12 22301(1), Workspaces::isTestLogin. A1 design row 1. A3 holds. Contradicts: a blank area (S1, A2) vs 0184 \u00a71 ('can't enter without a category and an area'), SupportQueue::open and SupportIntake::conform (each source's map has a provisional area). Open: S5's flag name and refusing staff accounts, and S10's limits and audience, are the plan's own; what a test ticket changes beyond is_test (the turn, agent runs, counts) is unruled (0165: test data); the map needs rules deciding channel and tier, else conform flags them; byKey skips Closed and merged tickets, so the one-time key needs its own lookup. Missed: the 'Whether it's about a member' flag for Not sure (README); nothing sent to the member (22301(4)); is_test's add-only column and migration (R11, R34); the control log line is written in SupportQueue::open (release 1's claim). Split: 6b must carry upload-targets.php and 'files follow the ticket's visibility' (README; design row 6), drafts within release 7's limits, Look now as release 4 draws it, and FAQ #526 updated (R16).",
-    "role": "ADR manager"
-   },
-   "session": "ADR manager (session_01CXLi5gbPD46jV4SbbBuDji)",
-   "n": 22490,
-   "at": "2026-12-25T14:54:08Z"
-  },
-  {
-   "id": 2530,
-   "record": {
     "kind": "decision",
     "body": "Gate adr: Go, with conditions. (1) No blank area unless the CTO rules a Suggest a change to 0184 \u00a71; otherwise the staff map holds an allowed provisional area, flagged 'needs mapping: area' and shown as still to confirm. (2) S7's control-log fix goes in SupportQueue::open with release 1 (22279 covers every restricted ticket); 6a's test checks it. (3) The staff key finds its ticket whatever its status (a merged one answers with the ticket it joined), in receive and madeBy; tested. (4) Map rules decide channel (from code) and tier (1-4), so neither is flagged; the map's validator and byte-equal tests pass. (5) Member search answers only logins that may already read members (Back-Office People); others get 'A member, but I can't find them', which restricts the ticket. Its limits are stated as the plan's own for the Privacy role in Build. (6) is_test: add-only guarded column and migration (R11, R34, R37). Whether a test ticket takes the queue's turn or runs agent tasks is asked on the ticket before Build; 6a builds only is_test until answered. (7) Add the 'Whether it's about a member' flag and a test that nothing is sent to the member. (8) api/support-create.php keeps support.php's guards (sign-in, POST, CSRF); the default admits every active staff level, tested at the lowest. (9) The PM's split names 6b's upload target, drafts, Look now and FAQ #526.",
     "role": "ADR manager",
@@ -4712,7 +4701,18 @@
    },
    "n": 22889,
    "at": "2026-12-26T01:19:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
+   "id": 2543,
+   "record": {
+    "kind": "result",
+    "body": "Handoff point: handoffs/2543-build.md ('Handoff' section) on PR #2973; claims returned. Next: a fresh session rebuilds 1b on 3a's live Sync (move 22888) and gets new gates; the CFO's Tier 4 is still due.",
+    "role": "builder"
+   },
+   "n": 22890,
+   "at": "2026-12-26T01:19:46Z"
   }
  ],
- "last_n": 22889
+ "last_n": 22890
 }
