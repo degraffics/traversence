@@ -97,6 +97,13 @@ $g2 = $call(['act' => 'note', 'id' => $a, 'said_by' => 'Jo', 'where' => 'phone',
 $g3 = $call(['act' => 'move', 'id' => $a, 'event' => 'cause_found', 'reason' => 'x']);
 $ok('#2549: with access() missing, Reply, Record and a move are each refused as private, and nothing is written', ($g1['error']['code'] ?? '') === 'private' && ($g2['error']['code'] ?? '') === 'private' && ($g3['error']['code'] ?? '') === 'private' && strpos((string) ($g1['error']['message'] ?? ''), 'This ticket is private') === 0 && $count($a) === $c2, [$g1, $g2, $g3]);
 file_put_contents($tmp . '/app/lib/SupportQueue.php', $q);
+// … and the ticket page shows nothing of a ticket (a copy of the site's app with access() taken out, rendered in a child PHP)
+$app2 = $tmp . '/app2'; exec('cp -r ' . escapeshellarg($app) . ' ' . escapeshellarg($app2));
+file_put_contents($app2 . '/lib/SupportQueue.php', preg_replace('/public static function access\(/', 'public static function accessGone(', (string) file_get_contents($app2 . '/lib/SupportQueue.php'), 1));
+file_put_contents($tmp . '/render.php', '<?php putenv("TV_TEST=1"); require ' . var_export($app2 . '/admin/widgets.php', true) . '; require ' . var_export($app2 . '/admin/support-ticket-console.php', true) . '; $pdo = new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', ' . var_export($pass, true) . ', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); echo tv_support_ticket_page($pdo, SupportQueue::ticket($pdo, ' . (int) $a . '));');
+$pg = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($tmp . '/render.php') . ' 2>&1');
+$subj = (string) $pdo->query("SELECT subject FROM support_tickets WHERE id = $a")->fetchColumn();
+$ok('#2549: with access() missing, the ticket page says it is private and shows nothing of the ticket (no subject, no thread, no Reply)', strpos($pg, 'This ticket is private') !== false && strpos($pg, htmlspecialchars($subj, ENT_QUOTES)) === false && strpos($pg, 'st-reply') === false && strpos($pg, 'Fatal') === false, mb_substr($pg, 0, 300));
 
 // ---- Record: its own action, one line, sent to nobody, moves nothing ------------------------------------------------------------------------------
 $b = $mk('Hours again');
