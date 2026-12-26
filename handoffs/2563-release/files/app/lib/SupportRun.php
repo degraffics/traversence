@@ -1786,7 +1786,7 @@ final class SupportRun
         // person's only: code and agents are refused. The subject stays the record. The line keeps the stored old value (NULL: the subject's first
         // sentence was shown) and the words shown before and after.
         if ($source !== 'page') throw new RuntimeException('only a person renames a ticket, with the pencil on its page');
-        $v = self::one($value); $max = self::titleMax();
+        $v = SupportQueue::maskCards(self::one($value)); $max = self::titleMax();   // #2543 (the CFO's condition 1, 22517; planning 23124, Tier 4 23125): no card number is stored, in the column or its Undo
         if (mb_strlen($v) < 4) throw new RuntimeException('write the new title: a few words that say what the ticket is about');
         if (mb_strlen($v) > $max) throw new RuntimeException('a title is at most ' . $max . ' characters, so it shows whole; this one is ' . mb_strlen($v) . ' (nothing was cut)');
         $was = SupportQueue::shortTitle($tk); $now = SupportQueue::shortTitle(['title' => $v] + $tk);

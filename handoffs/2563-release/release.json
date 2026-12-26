@@ -1,7 +1,7 @@
 {
  "ticket": 2563,
  "title": "The support ticket's title gets its pencil: a new title with a reason, kept on the thread with the old one, and Undo; the tab reads the title",
- "why": "Design #2487 v5 B15 (x-ticket; PM approval 22429) and C4 (the title is the heading and the tab); release 3c of the ticket page, proposed in handoffs/2527-build-3b.md (the tab moved here from 3b, move 23002). shortTitle (#2526, live) already reads a stored title first; no column held one.",
+ "why": "Design #2487 v5 B15 (x-ticket; PM approval 22429) and C4 (the title is the heading and the tab); release 3c of the ticket page, proposed in handoffs/2527-build-3b.md (the tab moved here from 3b, move 23002). shortTitle (#2526, live) already reads a stored title first; no column held one. Planning Go with a condition (23124) and Tier 4 No-go (23125): mask card numbers in the title; done.",
  "scope": [
   "app/lib/SupportQueue.php",
   "app/lib/SupportRun.php",
@@ -22,6 +22,10 @@
   {
    "what": "set_field title through the one applier: a person's only, from the page (code and agents refused), with its reason; 4 to 90 characters (refused with its length, never cut); the line reads 'Title: \"<old>\" to \"<new>\" (why: …)' and keeps the stored old value for Undo",
    "where": "SupportRun::setTitle and titleMax (new), applyActions (SET_FIELDS unchanged)"
+  },
+  {
+   "what": "A card number typed in a title is stored masked (SupportQueue::maskCards before the length check and the write: the column, the thread line and its Undo record), and maskStored's one pass covers the title column: the CFO's condition 1 (22517), the ADR manager's planning condition (23124) and the CTO's Tier 4 No-go (23125)",
+   "where": "SupportRun::setTitle, SupportQueue::maskStored"
   },
   {
    "what": "Undo of a title: refused while the title has changed since (undo the later change first); the old value comes back (none stored: the subject's first sentence again); its own line",
@@ -51,7 +55,7 @@
   "tools/support-step5-tests/support-visibility-test.php",
   "tools/support-step5-tests/list_status.php"
  ],
- "evidence": "Built on the live mirror main 6867c56 (Sync 2026-12-26 07:04 UTC), fetched again before zipping (unchanged). handoffs/2563-release/edit.py applies every change to a fresh copy. On a copy, MariaDB, PHP 8.3: support_title_edit-test 40/0 (PHP) and 34/0 (Chromium at 1280 and 390, through the real endpoint, with Undo and a private ticket); on live's copy it fails (no title column). Before and after, the same on both: ticket_layout 18/0 (its phone-title check takes the pencil and the form between), ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, b1_actions 35/0, b1_actions.mjs 70/0, support-action-result-test 38/0, action_result.mjs 38/0, founder_wait 157/0, no_dead_ends 40/0, support-one-line-test 30/0, list_status 47/0, support-visibility-test 61/0, support-visibility-details-test 39/0, related 34/0, page 37/0, r4a 33/0, support-reply-drafts 51/0, founder_page 36/0, site_share_display 33/0. r4b (1 fail) and api.php (its stand-in Database) fail the same on live's copy, unchanged by this release. Shots at 1280 and 390 in handoffs/2563-release/shots/. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "evidence": "Built on the live mirror main 6867c56 (Sync 2026-12-26 07:04 UTC), fetched again before zipping (unchanged). handoffs/2563-release/edit.py applies every change to a fresh copy. On a copy, MariaDB, PHP 8.3: support_title_edit-test 42/0 (PHP; new: a card number in a title is stored masked in the column, the line and its Undo, and maskStored's pass covers the title) and 34/0 (Chromium at 1280 and 390, through the real endpoint, with Undo and a private ticket); on live's copy it fails (no title column). Before and after, the same on both: ticket_layout 18/0 (its phone-title check takes the pencil and the form between), ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, b1_actions 35/0, b1_actions.mjs 70/0, support-action-result-test 38/0, action_result.mjs 38/0, founder_wait 157/0, no_dead_ends 40/0, support-one-line-test 30/0, list_status 47/0, support-visibility-test 61/0, support-visibility-details-test 39/0, test_support_visibility_details 39/0 (maskStored), related 34/0, page 37/0, r4a 33/0, support-reply-drafts 51/0, founder_page 36/0, site_share_display 33/0. r4b (1 fail) and api.php (its stand-in Database) fail the same on live's copy, unchanged by this release. Shots at 1280 and 390 in handoffs/2563-release/shots/. Not run: PHP 8.0, MySQL 5.7, the live site.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/support_title_edit-test.php",

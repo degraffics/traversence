@@ -769,7 +769,7 @@ SQL;
         $re = "'[0-9][0-9 -]{11,}[0-9]'"; $n = 0; $rows = 0;
         $bk = $pdo->prepare('INSERT INTO support_mask_backup (tbl, row_id, col, old_sha256, at) VALUES (?, ?, ?, ?, ?)');
         $tag = ['support_tickets' => 'ticket', 'support_thread' => 'thread', 'support_tasks' => 'task'];
-        foreach (['support_tickets' => ['subject', 'request', 'made_subject'], 'support_thread' => ['body', 'evidence'], 'support_tasks' => ['evidence']] as $tbl => $cols) {   // made_subject (#2530, CTO 22892/22933) and task evidence (ADR manager 22918 (b)) too
+        foreach (['support_tickets' => ['subject', 'request', 'made_subject', 'title'], 'support_thread' => ['body', 'evidence'], 'support_tasks' => ['evidence']] as $tbl => $cols) {   // title: #2563 (planning 23124, Tier 4 23125)   // made_subject (#2530, CTO 22892/22933) and task evidence (ADR manager 22918 (b)) too
             $has = $pdo->prepare('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?'); $has->execute([$tbl]); $have = $has->fetchAll(PDO::FETCH_COLUMN);
             $cols = array_values(array_intersect($cols, $have)); if (!$cols) continue;   // a column a later release adds is masked as it is written
             $q = $pdo->query('SELECT id, ' . implode(', ', $cols) . ' FROM ' . $tbl . ' WHERE ' . implode(' OR ', array_map(fn ($c) => $c . ' REGEXP ' . $re, $cols)));

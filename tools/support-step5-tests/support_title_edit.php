@@ -98,6 +98,15 @@ $ok('Undo: the first change: no title is stored again, and the heading reads the
 $r = $R::applyActions($pdo, $id, [['type' => 'undo', 'line_id' => (int) $l1['id'], 'reason' => 'twice']], 'Project Manager', 'page');
 $ok('Undo: a line already undone is refused with the line that undid it', !$r[0]['ok'] && strpos($r[0]['line'], 'was already undone') !== false, $r);
 
+// a card number typed in a title (the CFO's condition 1, 22517; planning 23124, Tier 4 23125): stored masked, in the column, its Undo and the thread
+$idc = $mk('Card number in a title');
+$r = $R::applyActions($pdo, $idc, [['type' => 'set_field', 'field' => 'title', 'value' => 'Charge on 4111 1111 1111 1111 twice', 'reason' => 'the member asked']], 'Project Manager', 'page');
+$lc = $lastLine($idc); $raw = (string) $tk($idc)['title'] . ' ' . (string) $lc['body'] . ' ' . (string) $lc['undo_data'];
+$ok('a card number typed in a title is stored masked: in the column, the thread line and its Undo record; never the digits', $r[0]['ok'] && (string) $tk($idc)['title'] === 'Charge on ' . sprintf($S::CARD_MASK, '1111') . ' twice' && strpos($raw, '4111') === false && strpos($raw, '1111 1111') === false && substr_count($raw, 'card ending 1111') === 3, [$tk($idc)['title'], $lc['body'], $lc['undo_data']]);
+$pdo->prepare('UPDATE support_tickets SET title = ? WHERE id = ?')->execute(['Old 5500 0000 0000 0004 title', $idc]); $pdo->exec("DELETE FROM support_mask_backup WHERE tbl = '_done'");
+$S::maskStored($pdo);
+$ok('maskStored\'s pass covers the title column (a title stored before the masking)', (string) $tk($idc)['title'] === 'Old ' . sprintf($S::CARD_MASK, '0004') . ' title', $tk($idc)['title']);
+
 // ---- 3. the endpoint ---------------------------------------------------------------------------------------------------------------------
 $id2 = $mk('A staff ticket about the hours');
 $r = $call(['act' => 'actions', 'id' => $id2, 'one' => 1, 'actions' => [['type' => 'set_field', 'field' => 'title', 'value' => 'Hours on the member page', 'reason' => 'clearer']]], 'staff');

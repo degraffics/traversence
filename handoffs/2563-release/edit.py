@@ -25,6 +25,10 @@ sub('app/lib/SupportQueue.php',
     "        $q = $pdo->prepare(\"SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'title'\"); $q->execute();\n"
     "        if ((int) $q->fetchColumn() === 0) self::addOnly($pdo, 'ALTER TABLE support_tickets ADD COLUMN title VARCHAR(255) NULL');\n"
     "        foreach (['visibility_also' => \"VARCHAR(120) NOT NULL DEFAULT ''\", 'about_uid' => 'INT NULL', 'made_by_uid' => 'INT NULL'] as $col => $def) {")
+# maskStored's one pass covers the title too (planning 23124, Tier 4 23125); setTitle masks as it writes, so the column never holds a card number
+sub('app/lib/SupportQueue.php',
+    "foreach (['support_tickets' => ['subject', 'request', 'made_subject'], 'support_thread' => ['body', 'evidence'], 'support_tasks' => ['evidence']] as $tbl => $cols) {",
+    "foreach (['support_tickets' => ['subject', 'request', 'made_subject', 'title'], 'support_thread' => ['body', 'evidence'], 'support_tasks' => ['evidence']] as $tbl => $cols) {   // title: #2563 (planning 23124, Tier 4 23125)")
 # Find a ticket finds it by the title it shows (only where this login reads it in full, as the subject)
 sub('app/lib/SupportQueue.php',
     "$w[] = '(ticket_no LIKE ? OR ' . $open('subject LIKE ?') . ')'; $a[] = $like; $a[] = $like; }",
@@ -58,7 +62,7 @@ sub('app/lib/SupportRun.php',
     "        // person's only: code and agents are refused. The subject stays the record. The line keeps the stored old value (NULL: the subject's first\n"
     "        // sentence was shown) and the words shown before and after.\n"
     "        if ($source !== 'page') throw new RuntimeException('only a person renames a ticket, with the pencil on its page');\n"
-    "        $v = self::one($value); $max = self::titleMax();\n"
+    "        $v = SupportQueue::maskCards(self::one($value)); $max = self::titleMax();   // #2543 (the CFO's condition 1, 22517; planning 23124, Tier 4 23125): no card number is stored, in the column or its Undo\n"
     "        if (mb_strlen($v) < 4) throw new RuntimeException('write the new title: a few words that say what the ticket is about');\n"
     "        if (mb_strlen($v) > $max) throw new RuntimeException('a title is at most ' . $max . ' characters, so it shows whole; this one is ' . mb_strlen($v) . ' (nothing was cut)');\n"
     "        $was = SupportQueue::shortTitle($tk); $now = SupportQueue::shortTitle(['title' => $v] + $tk);\n"
