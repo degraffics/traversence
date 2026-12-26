@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. 1b build gate, separate session, zip 85cd00f9\u20268753 (PR #2973, head 78f76d473). Laid over fresh copies of live dc77b80 (Sync 04:44 UTC, still live; 3b is live in it), paused (support-paused.json) and unpaused, a new copy per test. 1b's tests exit 0 both ways: support-visibility-details-test 39/0, test_support_visibility_details 39/0, test_support_visibility 61/0; the details test fails on live alone. Because 1b goes live second, I also ran 3b's tests on 1b laid over live (ADR 22938 (a)), and all exit 0 both ways: ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-one-line-test 130/0, founder_wait 157/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. Zip check: nothing is removed. Function and const lists before and after: SupportQueue adds CARD_MASK, ensureReads, logRead, maskCards, maskStored, readsOf, readsShown; the new support-ticket-visibility.php has 5 functions; SupportRun, SupportIntake, staging-tables and support-ticket.php only change lines in place. The PM's overlap check: 1b's SupportRun hunks are in applyVerify, doneWhenLines, doneWhenOf, founderRuling, onWork and passVerify (+6 -5 lines), none in founderActorWhy or mayWithdrawBrief (5b's), so they don't overlap. Code read: php -l clean, with no 8.1+ syntax. tv_support_ticket_page_1b fails closed (no access() means no page). A full read is logged before anything is drawn, and the row and log only show for 'full' readers. The row's words come from seeLine() (22938 (b)). Every value is escaped (tv_w_e). SQL is prepared, except maskStored's fixed table and column names and its literal REGEXP. maskStored is safe twice ('_done' marker), records each value's sha256 before the UPDATE inside a transaction, carries its data_reason (by design it has no Undo: it is card data), and a failure opens a ticket (SupportIntake::receive). No alert, confirm or prompt calls. Not run: PHP 8.0 or MySQL 5.7 binaries, or the page at 390 in a browser (the 1b row's phone layout comes from 3b's tested .sum table).",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753"
-   },
-   "n": 23028,
-   "at": "2026-12-26T05:07:22Z"
-  },
-  {
    "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
    "id": 2537,
    "design": {
@@ -4783,7 +4769,18 @@
    },
    "n": 23427,
    "at": "2026-12-26T18:41:14Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "release-send: PR #3026 (cart-emails-r3b2-2372.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+    "role": "release-send"
+   },
+   "n": 23428,
+   "at": "2026-12-26T18:45:37Z"
   }
  ],
- "last_n": 23427
+ "last_n": 23428
 }
