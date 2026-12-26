@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder R1 (session_01CXLi5gc5NqXuyhHwawr1of)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R1 (cart-hold-r1-2372) built on Sync 2026-12-25 14:45 UTC (its files unchanged at 16:10): CartHold, CartMove, CartHoldGoCodes (new); QuickBooksPay holdCharge/captureHold/voidHold/readHold (guardReal first); QrIssue's business holder (20740 point 7); pay_wait_tick runs CartHold::sweep; staging-tables MONEY names the 4 new tables. tools/cart-tests/test_cart_hold.php: 63 passed, 0 failed (every path the hand-off names, plus R29). Test and build record on branch claude/2372-r1-money-core (handoffs/2372-r1-build.md); not in main yet. Handover waits on two file clashes the zip check names: QrIssue.php (R3a-1, session_01CXLi5kkNZwXmshVyL7G3MP, asked to release until R1 is live) and staging-tables.php's top (#2529 r5a, session_01CXLi5go9soxaWpXig1nB4B, asked to fold the 4 names or say when live). #2415 r2 (PR #2944) is live.",
-    "role": "Builder \u00b7 R1"
-   },
-   "n": 22606,
-   "at": "2026-12-25T16:13:01Z"
-  },
-  {
    "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
    "id": 2529,
    "record": {
@@ -4789,7 +4778,21 @@
    },
    "n": 23005,
    "at": "2026-12-26T04:19:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. r3b build gate, separate session, zip 18772d4c\u20262e41 (PR #2988, head 72b987d1; byte-equal to handoffs/2527-release-3b/files). Laid over fresh copies of live d0d55bd (still live), paused (support-paused.json) and unpaused, a new copy per test: all named tests exit 0 both ways: ticket_layout 16/0, ticket 27/0, ticket.mjs 46/0, ticket_true 15/0, ticket_true.mjs 14/0, support-one-line-test 130/0, founder_wait 157/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. ticket_layout fails on live alone, so it tests the change. php -l clean; one function added (tv_support_thread_sys), none removed; output escaped through tv_w_e; ADR 22938 (a) met (no Who-can-see row; Details ids kept for 1b), (c) met ($ttl, raw fold and sys switch drawn only after tv_support_private_page's fail-closed return at line 201; the private test covers them). Blockers: (1) The page contradicts itself (R7, words kept true): the Done fold counts every Done task, but the heading's 'N of M done' is taskCounts(), which leaves out 'Resolve task #' resolvers. The builder's own shot ticket-queued-390.png reads 'Tasks 2 of 3 done' over 'Done 3 tasks'. Either count the fold the same way, or keep the resolvers in a fold of their own ($left, line 372, is now defined and never used: dead code, so remove it or use it). Add a test with a done 'Resolve task #' task. (2) PM design condition 4 (22958) not met: in ticket-pending-1280.png the Status select still reads 'Pending \u00b7 Requester reply (now', cut off, though the evidence says it 'shows whole'. Not blocking: line 210's comment says the tab title is in support-ticket.php, which moved to 3c, so reword it. Fix: rebuild on the current Sync, new shots, new sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "18772d4c1c2e8367f24ba05415bcfdc776087c153dc324c88ea91ce2df672e41"
+   },
+   "n": 23006,
+   "at": "2026-12-26T04:23:25Z"
   }
  ],
- "last_n": 23005
+ "last_n": 23006
 }
