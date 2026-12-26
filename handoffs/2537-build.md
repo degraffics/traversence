@@ -36,6 +36,7 @@ Gates needed: PM design (the shots below), Planning (ADR manager), Release & QA 
   ticket for structured brief sections).
 - Ask again/Withdraw sit in the steps box, not in the task row's fold: the task rows are in `tv_support_ticket_page`, claimed by #2527.
 - CTO 22786's notes stay open (fail closed on an empty carrier; role-only match): founderActorWhy keeps 5a's reading, so the page's greying and the door agree.
+  **CTO Tier 4 Go (move 23044) carries a condition:** the next release that touches founderActorWhy or mayWithdrawBrief carries out 22786 (role only, never title or name; an empty carrier fails closed).
 - Not run: PHP 8.0, MySQL 5.7, the live site.
 
 ## What the system learned
