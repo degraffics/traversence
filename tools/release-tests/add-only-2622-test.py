@@ -22,7 +22,7 @@ def review(sql, removes=None):
     fd, path = tempfile.mkstemp(suffix='.zip'); os.close(fd)
     try:
         with zipfile.ZipFile(path, 'w') as z:
-            z.writestr('release.json', json.dumps({'ticket': 2622, 'removes': removes or []}))
+            z.writestr('release.json', json.dumps({'ticket': 2622, 'removes': removes or [], 'data_reason': 'removes a rolled-back release\'s leftover column'}))
             z.writestr('app/migrations/2026-12-26_t2622.sql', sql)
         return zipcheck.migration_review(path)[0]
     finally:
