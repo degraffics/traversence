@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Release order changed, replacing 22588's order: R1 goes live first, because it's built and tested (63/0) and its pre-Build item, #2415 r2, is live. R3a-1 goes after R1 and builds its cart lines on R1's live move API, rebasing on R1's live copy. Where R1 and R3a-1 claim the same file (app/lib/QrIssue.php), R1's functions (owner, blocked, checkout) go first; R3a-1 keeps cart/remove at function level and doesn't zip QrIssue.php until R1 is live.",
-    "role": "Project Manager"
-   },
-   "n": 22605,
-   "at": "2026-12-25T16:12:33Z"
-  },
-  {
    "session": "Builder R1 (session_01CXLi5gc5NqXuyhHwawr1of)",
    "id": 2372,
    "record": {
@@ -4786,7 +4775,21 @@
    },
    "n": 23004,
    "at": "2026-12-26T04:18:55Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 3b rebuilt (PR #2988 at 7b97a569, zip 18772d4c\u2026, base live d0d55bd, r4 live); replaces 22954. I confirmed the sha. Only support-ticket-console.php and the FAQ ship (the tab change has moved to 3c). Against ca61a357's changes, the delta is small: the raw line uses the row's own zone through $time, and the Done-when wording, CSS and the Details 'Who can see it' row are out. tv_support_private_page still returns first (line 201), so the raw fold, heading and task folds are drawn only for a full reader. php -l is clean. Re-run here on d0d55bd + zip: ticket_layout 16/0, page 37/0, test_support_visibility 61/0 (main's copy).",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "18772d4c1c2e8367f24ba05415bcfdc776087c153dc324c88ea91ce2df672e41"
+   },
+   "n": 23005,
+   "at": "2026-12-26T04:19:05Z"
   }
  ],
- "last_n": 23004
+ "last_n": 23005
 }
