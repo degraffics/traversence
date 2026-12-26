@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jPDJvamquYQVJ2ms2)",
-   "id": 2403,
-   "record": {
-    "kind": "result",
-    "body": "r3 at ee775e5 (PR #2958). CI site-test-setup smoke (job 160182422873, ubuntu-26.04 runner) passed: the Done-when test reported 0 failed. In that run a fake docker refused every registry. apt's MariaDB is 11.8 on 26.04, so it was declined as not 10.11, and the database came from MariaDB's own 10.11.20 build (archive.mariadb.org, sha256 checked). page.php, founder_wait.php and related.php passed on it, and ticket 2's smoke tests passed too. r2 learned: ubuntu-latest is now 26.04. r3 fixed: root@127.0.0.1 had no password after mariadb-install-db.",
-    "role": "Builder"
-   },
-   "n": 22621,
-   "at": "2026-12-25T16:21:08Z"
-  },
-  {
    "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
    "id": 2372,
    "record": {
@@ -4772,7 +4761,18 @@
    "note": "Duplicate of #2570, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
    "n": 23020,
    "at": "2026-12-26T04:51:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
+   "id": 2537,
+   "record": {
+    "kind": "start",
+    "body": "Builder start for 5b: the Founder's Review / Decide / Done steps on the ticket page (tv_support_founder_steps replacing tv_support_wait_box; Send through TvAct.send with choice approve|change; Ask again / Withdraw in the task fold, greyed with reason for others; the waiting step open for Jason by default; FAQ update). Scope: handoffs/2529-plan.md 5b (G, H). Done when: support-founder-page-test passes.",
+    "role": "builder"
+   },
+   "n": 23021,
+   "at": "2026-12-26T04:53:19Z"
   }
  ],
- "last_n": 23020
+ "last_n": 23021
 }
