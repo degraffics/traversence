@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2415,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2944 qb-probe-2415-2.zip (sha256 339e407e27ce331d8cd54c2d3dd05bf4d7e21593a76d12d71187fff5889a56fb): qb-probe-2415-2.zip is in main (372daccf8, PR #2944), run https://github.com/degraffics/traversence/actions/runs/51811323557.",
-    "role": "release-send"
-   },
-   "n": 22602,
-   "at": "2026-12-25T16:08:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
    "id": 2415,
    "record": {
@@ -4781,7 +4770,23 @@
    },
    "n": 23001,
    "at": "2026-12-26T04:18:29Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "rules_check reads website/admin/*.php (admin pages) as public pages",
+    "why": "#2527 r3b: a one-line change to website/admin/support-ticket.php (the tab title) made rules_check ask for a public_page placement and a live-read Done-when on a non-/admin page; an admin page can't give one, so the change moved to 3c. Its page kinds should treat website/admin/ as admin_section.",
+    "source": "",
+    "goal": "",
+    "done_when": "A release changing only website/admin/support-ticket.php passes rules_check with an /admin live-read Done-when signed in",
+    "type": "issue",
+    "words": "#2527 r3b: a one-line change to website/admin/support-ticket.php (the tab title) made rules_check ask for a public_page placement and a live-read Done-when on a non-/admin page; an admin page can't give one, so the change moved to 3c. Its page kinds should treat website/admin/ as admin_section.",
+    "refs": []
+   },
+   "n": 23002,
+   "at": "2026-12-26T04:18:33Z"
   }
  ],
- "last_n": 23001
+ "last_n": 23002
 }
