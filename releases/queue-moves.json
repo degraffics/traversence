@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2541,
-   "design": {
-    "kind": "notpage",
-    "note": "No page drawn: a workflow read option only."
-   },
-   "n": 22710,
-   "at": "2026-12-25T19:56:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2540,
    "record": {
@@ -4786,7 +4776,23 @@
    },
    "n": 23109,
    "at": "2026-12-26T07:02:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "new": {
+    "gauge": "area:issues",
+    "what": "tools/workflow-tests/refusal_reasons_test.py fails on main: test_every_refusal_in_send_py_has_a_code (AssertionError: 2 != 1), so one refusal in tools/page-audit/send.py has no refusal code. It fails the same on main at b59114b and on PR #2996's branch; found in PR #2996's review.",
+    "why": "Every send.py refusal must carry a code so release-send can tell it on the PR and the ticket (#2522, refusal_reasons). A release-machinery test left red on main hides the next real failure.",
+    "source": "Release & QA review of PR #2996",
+    "goal": "",
+    "done_when": "python3 tools/workflow-tests/refusal_reasons_test.py exits 0 on main",
+    "type": "issue",
+    "words": "Every send.py refusal must carry a code so release-send can tell it on the PR and the ticket (#2522, refusal_reasons). A release-machinery test left red on main hides the next real failure.",
+    "refs": []
+   },
+   "n": 23110,
+   "at": "2026-12-26T07:05:58Z"
   }
  ],
- "last_n": 23109
+ "last_n": 23110
 }
