@@ -57,7 +57,7 @@
   "app/lib/SupportQueue.php:masked",
   "app/lib/SupportQueue.php:addOnly",
   "app/admin/support-ticket-console.php:tv_support_ticket_script",
-  "website/api/support.php (act: actions, one: 1; the private check)"
+  "website/api/support.php"
  ],
  "new": [
   {
@@ -77,9 +77,9 @@
      "live mirror"
     ],
     "found": [
-     "design/mockups/2487/README.md B15 (the thread keeps the old title, the new one and the reason, with Undo)",
-     "handoffs/2527-build-3b.md 'Proposed 3c'",
-     "app/lib/SupportQueue.php:shortTitle already reads a stored title first (#2526)"
+     "design/mockups/2487/README.md:193 (B15: the thread keeps the old title, the new one and the reason, with Undo)",
+     "handoffs/2527-build-3b.md:22 (Proposed 3c: a stored title column and a save path)",
+     "app/lib/SupportQueue.php:2902 (shortTitle reads a stored title first, #2526; nothing stores one)"
     ]
    }
   },
@@ -92,10 +92,13 @@
      "ADD COLUMN title"
     ],
     "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
      "live mirror"
     ],
     "found": [
-     "none: shortTitle reads $t['title'] but no column held it"
+     "app/lib/SupportQueue.php:2902 (shortTitle reads $t['title']; no column holds it on live)"
     ]
    }
   }
