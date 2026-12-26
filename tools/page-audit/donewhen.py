@@ -397,10 +397,11 @@ def named_tests(text, rel=None):
 def test_found(spec, files):
     """Pure: whether the test spec is among files (repo paths). A path must be there as written; a name answers to a file under
     tools/*-tests/ whose name, up to its first dot, is the name or the name less its -test/-tests ("critical-lines-test" ->
-    tools/scheduler-tests/critical-lines.php), or to a folder tools/<name>/ holding a test ("team-tests passes")."""
+    tools/scheduler-tests/critical-lines.php), or that name after "test_", or to a folder tools/<name>/ holding a test ("team-tests passes")."""
     if '/' in spec:
         return spec in files
     names = {spec, re.sub(r'[-_]tests?$', '', spec)}
+    names |= {'test_' + n for n in names}   # move 22886: pytest's test_<name> form ("handover_records-test" -> test_handover_records.py)
     for f in files:
         m = re.fullmatch(r'tools/([\w-]+-tests)/(?:[\w.-]+/)*([\w-]+)[\w.-]*\.(?:php|py|mjs|cjs)', f)
         if m and (m.group(2) in names or m.group(1) == spec):
