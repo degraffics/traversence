@@ -5435,6 +5435,22 @@
    "run": "51903722155",
    "evidence": "Actions run 51903722155 started (call st-936-261226053502)",
    "session": "st-936-261226053502"
+  },
+  {
+   "n": 415,
+   "task": 936,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL no migration still marked, because markDelivery's require_once of DocsRepo.php is not stripped (line 12 strip list; line 14 is eval). ReleaseWatch.php needs no change. Build job failed twice on tasks 819/839/874 (machinery ticket TRV-20261226-00017 open).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason; Tier IV, decided here. The only remaining change is one line in tools/release-gate-tests/test_markdelivery_migration.php: add \"require_once __DIR__ . /DocsRepo.php;\" as a third entry in the str_replace strip list on line 12. ReleaseWatch.php stays as is. The build job failures are the machinery ticket TRV-20261226-00017, not a reason to re-escalate this ticket; the Project Manager re-sends the build once that is fixed.",
+     "cite": "decisions/0184 s2; R20; ticket thread task 867 result"
+    }
+   ],
+   "session": "st-936-261226053502"
   }
  ]
 }
