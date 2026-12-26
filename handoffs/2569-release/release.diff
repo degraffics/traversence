@@ -1,0 +1,77 @@
+diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
+index d7890b2..bd68626 100644
+--- a/sync-app/lib/SupportQueue.php
++++ b/sync-app/lib/SupportQueue.php
+@@ -2967,7 +2967,8 @@ SQL;
+ 
+     // ---- #2536 (support queue release 2b): the waiting lines above the list (design #2487 v5: list-staff, list-jason*, list-paused, list-escalated; build-notes.md) --
+     /**
+-     * What waits, for the lines above the list. $viewer: tv_support_viewer() ('' | 'pm' | 'founder'). Reads only; never throws.
++     * What waits, for the lines above the list. $viewer: tv_support_viewer() ('' | 'pm' | 'founder'), or 'ceo' for the CEO task's packet (#2569, PM 23160:
++     * the CEO is an agent role with no staff login, so its ask line is read there, never on the page). Reads only; never throws.
+      * Returns ['ok' => false] when it can't be read (a ticket is opened, one id), else ['ok' => true,
+      *  'paused' => '' or the pause's words (SupportRun's paused, read with the database) when the queue is stopped outright (no ticket has a turn),
+      *  'now' => [ticket refs] holding the queue's turn while it is paused with a turn, else those with a live call, 'next' => a ref or null (nextInOrder
+@@ -2984,7 +2985,7 @@ SQL;
+             };
+             $get = function (array $ids) use ($pdo): array { $ids = array_values(array_filter(array_map('intval', $ids))); if (!$ids) return [];
+                 return $pdo->query('SELECT * FROM support_tickets WHERE merged_into IS NULL AND id IN (' . implode(',', $ids) . ") AND status NOT IN ('Resolved', 'Closed') ORDER BY " . self::orderBy('badge', 'ASC'))->fetchAll(PDO::FETCH_ASSOC); };
+-            $out = ['ok' => true, 'paused' => '', 'now' => [], 'next' => null, 'asks' => [], 'restart' => 0, 'mine' => in_array($viewer, ['pm', 'founder'], true)];
++            $out = ['ok' => true, 'paused' => '', 'now' => [], 'next' => null, 'asks' => [], 'restart' => 0, 'mine' => in_array($viewer, ['pm', 'founder', 'ceo'], true)];
+             $d = SupportRun::pause($pdo);
+             if ($d !== null && !$d['allow']) $out['paused'] = (string) preg_replace('/^paused: /', '', SupportRun::paused(0, $pdo));   // a full stop: nothing has the turn
+             $nowIds = $d !== null ? $d['allow'] : array_map('intval', $pdo->query("SELECT DISTINCT ticket_id FROM support_tasks WHERE status IN ('Queued', 'Running') AND call_id LIKE 'st-%' LIMIT 50")->fetchAll(PDO::FETCH_COLUMN));
+@@ -2995,7 +2996,7 @@ SQL;
+             if ($n !== null) { $out['next'] = $ref($n); if ($out['next']['full']) { $s = self::standing($pdo, $n, $viewer); if ($s['kind'] === 'waiting' && $s['who'] !== '') $out['next']['who'] = $s['who']; } }
+             // whose answer waits: Pending and Escalated tickets, and any with a stopped task (its one question); the PM's late steps counted apart
+             $rows = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND (status IN ('Pending', 'Escalated') OR (status NOT IN ('Resolved', 'Closed') AND id IN (SELECT ticket_id FROM support_tasks WHERE status = 'No-go'))) ORDER BY " . self::orderBy('badge', 'ASC') . ' LIMIT 300')->fetchAll(PDO::FETCH_ASSOC);
+-            $me = ['pm' => 'the Project Manager', 'founder' => 'Jason'][$viewer] ?? ''; $out['me'] = $me;
++            $me = ['pm' => 'the Project Manager', 'founder' => 'Jason', 'ceo' => 'the CEO'][$viewer] ?? ''; $out['me'] = $me;   // 'ceo': standing()'s own name for it (#2569)
+             foreach ($rows as $t) {
+                 if ($me === '') break;
+                 $s = self::standing($pdo, $t, $viewer);   // masked when it isn't this login's to read: kind 'private', never counted as theirs
+diff --git a/sync-app/lib/SupportRun.php b/sync-app/lib/SupportRun.php
+index 8185ca1..1034668 100644
+--- a/sync-app/lib/SupportRun.php
++++ b/sync-app/lib/SupportRun.php
+@@ -1913,6 +1913,20 @@ final class SupportRun
+         if (trim((string) ($ticket['request'] ?? '')) === '' && $dw === '') $missing[] = 'the ticket\'s request or Done-when';
+         if ($action === 'verify' && $dw === '') $missing[] = 'the Done-when the verify reads';
+         if ($action === 'build' && !$files) $missing[] = 'a file the build changes (no named file is found)';
++        // #2569 (PM 23160; design #2487 v5 list-escalated-ceo, 22388, 22415): the CEO has no staff login (StaffLogin::ROLES; FounderMail's byCeo), so its
++        // ask line comes in its task's packet: what waits for the CEO's answer, with each ticket's link. Read as no login (a private ticket's packet never leaves
++        // the site, so a private ticket is never named here, and the line says it counts tickets open to staff); never throws (a failed read says so).
++        $asks = null;
++        if (preg_match('/^(the )?CEO$/i', trim((string) $t['agent']))) {
++            $w = SupportQueue::waitingLines($pdo, 'ceo', ['uid' => 0, 'founder' => false, 'pm' => false, 'names' => [], 'dept' => '', 'level' => '']);
++            if (empty($w['ok'])) $asks = ['line' => 'What waits for your answer couldn\'t be read just now, so no count is given rather than a wrong one. The support list has it: https://traversence.com/admin/dashboard/support', 'tickets' => []];
++            else {
++                $mine = array_values(array_filter($w['asks'], fn ($r) => !empty($r['full'])));
++                $tk = array_map(fn ($r) => ['id' => (int) $r['id'], 'no' => (string) $r['no'], 'title' => self::unmark((string) $r['title']), 'line' => self::unmark((string) $r['line']), 'link' => self::ticketLink((int) $r['id']), 'this' => (int) $r['id'] === (int) $ticket['id']], $mine);
++                $asks = ['line' => !$tk ? 'Nothing open to staff waits for your answer.' : (count($tk) === 1 ? '1 ticket' : count($tk) . ' tickets') . ' open to staff ' . (count($tk) === 1 ? 'waits' : 'wait') . ' for your answer: '
++                    . implode('; ', array_map(fn ($x) => $x['no'] . ' ' . $x['title'] . ($x['this'] ? ' (this one)' : '') . ' ' . $x['link'], $tk)) . '.', 'tickets' => $tk];
++            }
++        }
+         $inputs = ['the request', 'the Done-when (' . ($dwFrom !== '' ? $dwFrom : 'none') . ')', 'the thread (' . count($thread) . ' lines)', count($results) . ' earlier task result' . (count($results) === 1 ? '' : 's'), count($files) . ' named file' . (count($files) === 1 ? '' : 's')];
+         return ['ok' => !$missing, 'missing' => $missing,
+             'ticket' => ['id' => (int) $ticket['id'], 'no' => (string) $ticket['ticket_no'], 'subject' => self::unmark((string) $ticket['subject']), 'request' => self::unmark((string) ($ticket['request'] ?? '')),
+@@ -1920,7 +1934,7 @@ final class SupportRun
+                 'work' => (int) ($ticket['legacy_task_id'] ?? 0), 'thread' => $thread, 'rulings' => $rulings, 'results' => $results],
+             'step' => ['task' => (int) $t['id'], 'words' => self::unmark((string) $t['task']) . $note, 'action' => $action, 'owner' => self::unmark((string) $t['agent']), 'inputs' => $inputs, 'output' => $step[0],
+                 'size' => $step[1] . ' turns', 'minutes' => $step[2], 'test' => $step[3], 'after' => str_starts_with((string) $t['next_step'], 'after ') ? self::unmark((string) $t['next_step']) : ''],
+-            'files' => $files, 'not_found' => $notFound, 'tools' => array_values(array_unique($tools)),
++            'files' => $files, 'not_found' => $notFound, 'tools' => array_values(array_unique($tools))] + ($asks !== null ? ['waiting_for_you' => $asks] : []) + [
+             'return' => ['form' => '{task, outcome: done|nogo|question, evidence, actions: [...]}', 'actions' => self::ACTION_TYPES]];
+     }
+ 
+diff --git a/sync-app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md b/sync-app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md
+index 3278b00..fa5e339 100644
+--- a/sync-app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md
++++ b/sync-app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md
+@@ -1,5 +1,5 @@
+ ### What do the lines above the support queue list say?
+-They say what waits, before the list itself. If a question on a ticket waits for your answer, the top line says so, "1 ticket waits for your answer" or "2 tickets wait", with each ticket's short title as a link to it; with none it says "Nothing waits for your answer." That line is for Jason and the Project Manager, the two a question can wait for here.
++They say what waits, before the list itself. If a question on a ticket waits for your answer, the top line says so, "1 ticket waits for your answer" or "2 tickets wait", with each ticket's short title as a link to it; with none it says "Nothing waits for your answer." That line is for Jason and the Project Manager, the two who answer here on their own logins. The CEO has no login on this page: it works through its tasks, and each of its tasks carries the same line, "Nothing open to staff waits for your answer" or the tickets that do, each with its link (a private ticket never leaves the site in a task).
+ 
+ Beside Find a ticket, a line says which ticket is running now and which is next, one at a time, each a link: the next is the queue's own order, most urgent first, never a Pending ticket, since nothing on it can run. On a phone it folds to its count, such as "1 ticket is running, 1 is next"; tap it to see them. When the queue is paused outright, a line under the statuses says so, why, who starts it again, and which ticket runs first when it does; you can still create, read, answer and reply.
+ 
