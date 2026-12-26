@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R2 rebased on R1 live (22740, Sync 20:18): zip cart-adapters-r2-2372 built (sha 47451388cd8d\u2026), preflight passes, tests 60/60 and 13/13 end to end on live CartHold. Waits on R3a-1's cart-lines-r3a1-2372 (in flight, same AccountDomains.php and OneOffs.php): rebase on its live copies, then hand over. R2 carries one change to R1's CartHold::place: the billing address is asked for only when a line is taxed (the scheduled renewal has no address and nothing in it is taxed); for the CTO's and CFO's Tier 4. A held renewal is booked by the order's invoice and card payment, with no Sales Receipt of its own.",
-    "role": "builder"
-   },
-   "n": 22747,
-   "at": "2026-12-25T20:25:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
@@ -4787,7 +4776,23 @@
    "note": "Live: Release #879, byte-checked; Sync 2026-12-26 10:08 UTC ef65d1b; PR #2997. Gates: ADR planning Go, Release & QA 23140, CTO Tier 4. Only Jason acts on the page; the CEO and PM act via their tasks (PM 23135, CTO 23136).",
    "n": 23146,
    "at": "2026-12-26T10:33:29Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
+   "new": {
+    "gauge": "area:support",
+    "what": "founder_wait.php (6 of 157) and founder_page.php (3 of 36) fail on live ef65d1b after #2583",
+    "why": "Found by #2563's rebuild (session_01CXLi5gvhKLzenPqmh8fCFw): on the live mirror ef65d1b (Sync 10:08 UTC, Release #879 for #2583) both tests fail the same before and after 3c. Their stand-in Access has no role the new role-only reading (founderActorWhy, mayWithdrawBrief) accepts, so 'Only the CEO, the Project Manager or Jason withdraws\u2026' refuses the test's CEO and PM. Either the tests' stand-ins or",
+    "source": "",
+    "goal": "",
+    "done_when": "founder_wait.php and founder_page.php pass on the live mirror",
+    "type": "issue",
+    "words": "Found by #2563's rebuild (session_01CXLi5gvhKLzenPqmh8fCFw): on the live mirror ef65d1b (Sync 10:08 UTC, Release #879 for #2583) both tests fail the same before and after 3c. Their stand-in Access has no role the new role-only reading (founderActorWhy, mayWithdrawBrief) accepts, so 'Only the CEO, the Project Manager or Jason withdraws\u2026' refuses the test's CEO and PM. Either the tests' stand-ins or #2583's reading is stale.",
+    "refs": []
+   },
+   "n": 23147,
+   "at": "2026-12-26T10:36:53Z"
   }
  ],
- "last_n": 23146
+ "last_n": 23147
 }
