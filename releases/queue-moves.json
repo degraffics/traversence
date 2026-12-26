@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "r3 handed over on PR #2956 (https://github.com/degraffics/traversence/pull/2956): zip sha256 026a6c3581aeb6405c1aa6dd323e112048bb977a98399af116ed0dbf74469e99. Gates Go on that sha: build 22643 (Release & QA), tier4 by the CTO's own session. adr 22531 and planning 22532 still stand. Release & QA's note for r2 of the ticket: data_reason leaves out the UPDATE of flag_ticket_id on the new flag row. Needed: release-send's next run, then Live, the sync and the byte check.",
-    "role": "Builder"
-   },
-   "n": 22644,
-   "at": "2026-12-25T18:57:00Z"
-  },
-  {
    "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
    "id": 2532,
    "record": {
@@ -4763,7 +4752,21 @@
    },
    "n": 23043,
    "at": "2026-12-26T05:54:24Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2537,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (security) Go, release 5b (PR #2990 at a68f2ff8, zip b358d3cb\u2026, base live c04bc1d). I confirmed the sha and diffed all 4 code files against c04bc1d. php -l is clean. founderActorWhy is mayWithdrawBrief's page branch moved unchanged. api/support.php now also refuses a 'question' to Jason on a CEO task (Ask again) unless it passes, which tightens access: before 5b, any full reader could send it. Jason's answer still goes only through founderRuling, after founderRefusal (#2481 holds). Review and Decide marks read his own login only. On staff views the Ask again and Withdraw controls are greyed with the reason when not allowed, and the server refuses anyway. Re-run here on c04bc1d + zip: founder_page 36/0, founder_answer_flow 47/0, founder_answer_guard 29/0, founder_wait 157/0, test_support_visibility 61/0. Condition for the next release that touches founderActorWhy or mayWithdrawBrief (it now gates two Founder actions): carry out my 22786 notes. Match the CEO and PM by the active staff row's role only, never title or name (as 1b's readsShown does), and fail closed when the agent carrier is empty.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184"
+   },
+   "n": 23044,
+   "at": "2026-12-26T05:55:54Z"
   }
  ],
- "last_n": 23043
+ "last_n": 23044
 }
