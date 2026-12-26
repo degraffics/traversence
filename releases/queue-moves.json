@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2403,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on handoffs/2403-plan.md r1 (branch claude/2403-test-db-start), on condition that the ADR manager's check is recorded Go before Build is gated. tools/page-audit/test-db-start.sh tries apt's mariadb-server 10.11 first, then ECR Public, mirror.gcr.io and Docker Hub with backoff, naming each failure. The tv/lv_main values and #2377's single setup are kept. Done-when: test-db-start-test.py, with a docker that fails every call, then gate.php and ticket.php passing on the apt database. It changes .github, so the CTO's Tier 4 is required.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22596,
-   "at": "2026-12-25T16:03:18Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2403,
    "design": {
     "kind": "notpage",
     "role": "Project Manager",
@@ -4773,7 +4760,18 @@
    },
    "n": 22995,
    "at": "2026-12-26T04:09:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Release & QA handoff (session_01CXLi5m6NqGBnwvLYRogYX1, at a handoff point; nothing half-done). Gates recorded: #2526 2a Go 22839; #2525 and #2529 after-the-fact Go 22841 and 22842; PR #2974 Go 22859 (unmerged, Jason's); #2531 r7 Go 22868; #2543 1b Go 22879 (test fix 22884); #2530 6a No-go 22893, then Go 22934 on 53ffe581; #2527 3a Go 22915 on e091ae6c; #2528 release 4 Go 22971 on 0d2650d1 (latest); #2536 2b Go 22991 on 82d0691e. Open for the next Release & QA session: (1) #2527 r3b: its zip ca61a357 got a No-go (22962) and is superseded; the builder rebuilds after release 4 is live (ADR 22938 (a): no 'Who can see it' row) and sends a new sha. (2) Any further rebuild of #2528 or #2536 on a newer Sync needs a new gate. (3) CTO Tier 4 notes outstanding: 22841 (support.php's method_exists guard; ruled at 22847/22848); 22904 (members() confirms an email exists; Look now follows merges to a restricted ticket's number). (4) Tickets opened: 22843 (api.php fails 5/50: its sandbox lacks FounderMail.php; it needs a passwordless DB user); 22880/22881 closed by #2973's merge of main's line 117. What the system learned: always run a gate's tests both paused and unpaused (6a's is_test bug showed only unpaused); use main's copy of a shared test when a branch is behind (1b, 2b); several releases share support-ticket-console.php, so compare a rebuild's hunks against its new base; the test harness needs MYSQL_TEST_USER with an empty password (api.php, b1_actions).",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22996,
+   "at": "2026-12-26T04:10:18Z"
   }
  ],
- "last_n": 22995
+ "last_n": 22996
 }
