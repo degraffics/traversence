@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2528,
-   "record": {
-    "kind": "decision",
-    "body": "Added to release 4's scope (a live harm in its area, found by #2531's builder in code, sync 04e0394). Response::success() returns {ok, message, \u2026} at the top level, but the support ticket page's script reads j.data.message and j.data.delivered, and the tests' stubs (support-step5-tests/api.php, r4b.mjs) fake {ok, data:{\u2026}}. So on live an action's own words never show, and a delivered reply shows 'It could not be sent. Try again.' in red. Release 4 reads the real response shape, and its tests use the real Response shape, not a stub that hides this.",
-    "role": "Project Manager"
-   },
-   "n": 22502,
-   "at": "2026-12-25T14:56:15Z"
-  },
-  {
    "session": "Session (session_01CXLi5go9soxaWpXig1nB4B)",
    "id": 2529,
    "record": {
@@ -4712,7 +4701,18 @@
    },
    "n": 22901,
    "at": "2026-12-26T01:23:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Build gate No-go 22893 fixed: receive() sets is_test and made_subject before addTask; the test runs paused and unpaused, 80/80 each with #2978's map; new zip sha b4f57eaf2da9fb272818373c83196b8d35f49ad6f920a83c32563f3ffc856a4f on PR #2979. Returned the tv_support_private_page claim to 3a (PM: return); I re-claim it after 3a is live. Order: 3a, then 6a, then 1b. Found on live: the Diagnostic's ADR line copies a private ticket's subject into its thread; flagged to the CTO.",
+    "role": "builder"
+   },
+   "n": 22902,
+   "at": "2026-12-26T01:23:19Z"
   }
  ],
- "last_n": 22901
+ "last_n": 22902
 }
