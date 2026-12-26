@@ -6508,6 +6508,21 @@
    "links": [],
    "evidence": "Site share 18:50\u201319:50 UTC: Site 22 of 49 moves (44%), 27 by sessions, 8 build records left out under Jason's rule (now live). The session moves are the cart's gates and the R3c-2 wording rezip, my moves, and the support-only switch.",
    "key": "sm-site-share"
+  },
+  {
+   "n": 486,
+   "event": "new",
+   "key": "sm-pr-no-ticket",
+   "subject": "release-send skips a PR that names no ticket, without a word",
+   "request": "merge_reviewed.py reads a PR's ticket from its branch, a 'Ticket: #' line or one #id. Docs PR #3021 named none and was skipped silently despite a Release & QA Go on its head; the PM added the line by hand (also #3024). It should merge on a recorded Go, or comment once saying what to add.",
+   "category": "machinery",
+   "area": "config/control",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: release-send skips a PR that names no ticket, without a word",
+   "priority": 3,
+   "done_when": "A PR whose branch and body name no ticket either merges on its recorded Go or gets one comment saying what to add; with a test."
   }
  ]
 }
