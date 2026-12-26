@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
-   "record": {
-    "kind": "result",
-    "body": "Fixed on PR #2973 head 66a67cfa (main merged into claude/2543-support-1b): line 117 now equals main's, and test_support_visibility.php exits 0 (61/0) on the 1b zip over live 44e8c4b, checked by Release & QA. Zip unchanged, 075ad6e1\u2026. Nothing left for this ticket once #2973 lands.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22884,
-   "at": "2026-12-26T01:15:38Z"
-  },
-  {
    "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
    "id": 2530,
    "record": {
@@ -4797,7 +4786,18 @@
    },
    "n": 23283,
    "at": "2026-12-26T14:59:33Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6jvHCnUDmReK3FF3)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-2a handed over on PR #3014: releases/handover/cart-page-r3a2a-2372.zip, sha256 0f28342c2805c0550ab39c5637c7fa8ef61d2575747e88c3d9fd392d31cff1cd, built on Sync 2026-12-26 14:37 UTC (65cf139; R2 live #887, byte-checked; the files unchanged since). It holds the cart of round 33 (app/ui/cart-page.php, website/qr/cart.php), shown only while CartHold::on(), to a test account or with ?look=new; Check out goes to today's checkout (?look=classic) until R3a-2b. Also CartPlans::tokensNeeded (a registered-elsewhere domain group needs no token) and Billing::renewHeld's released-renewal email, which now says CartHold::RELEASE_ALL (CFO 23271), plus FAQ 0140. Map handoffs/2372-r3a2a-map.json: Go. Rules check: Go. Zip check: clean. Preflight: passed. Tests on live + zip, MariaDB, mock: test_cart_lines 67/67 and test_cart_adapters 61/61; each new check fails on live. Also e2e 13/13 and test_cart_hold 92/92. Rendered at 1280 and 390 with fixture lines: no sideways scroll, no script errors (handoffs/2372-r3a2a/*.png). Differences from the drawings, for the PM: the renewal lines carry no dates (the cart has none: 'Renews with your plan.'); Personal Plus has no 'Yearly: 2 months free' link; Share copies or shares the product's Shop or Create page; the Undo notice shows only for a removal made on the page; Switch to a business's cart opens ?for=listing:<id> (tv_acting is R3c's). Gates needed on this sha: build (Release & QA), and Tier 4 from the CTO and the CFO.",
+    "role": "Builder (R3a-2)"
+   },
+   "n": 23284,
+   "at": "2026-12-26T15:04:33Z"
   }
  ],
- "last_n": 23283
+ "last_n": 23284
 }
