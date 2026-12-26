@@ -32,6 +32,7 @@ Builder (R3c-2): session_01CXLi5i44MZh8GgKMLEH8sR. Release `cart-terms-r3c2-2372
 - `releases/handover/cart-terms-r3c2-2372.zip` built on Sync 19:41 UTC (0fd078f; LegalTexts.php and legal-seed.php unchanged since
   03e8bdb). Preflight passed; zip check clean; map check Go. Gates: Release & QA build, CTO Tier 4 (publishing by code), CFO Tier 4
   (wording), content editor (FAQ 0180).
+- Wording after review (one rezip, sha256 261450bc…): the CFO's Renewals fix ("we email you"); the content editor's move 23480 (Payment: codes issued as a guest on payment, signed in when the order is set up and then charged; FAQ 0180 in short paragraphs).
 - Changes since the build above, from the preflight's rules: a held update opens its ticket before it's marked (if the ticket can't
   open, the next look tries again); a failed update in live() is a ticket too, and the page keeps the version in effect.
 - After Live: live-read /terms.php (v2026.1 until `CartHold::ON` is switched on; then v2026.2 with "non-refundable once registered",
