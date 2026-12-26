@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Planning (the Cart/Shop session, keeping #2372's design and Planning), on R1's 22587. R2 builds the fulfil adapters for the not-held kinds (a plan started by the order, packs, the Pro month, Keep in 4K) against CartHoldAdapter, with the domain adapter and the held renewals. R1 builds the GO Code adapter with 20740 point 7. On R3's 22586: no approved item action is dropped. Remove plus Undo, Save for later, Share and quantity are Jason's first ask ('Amazon-style actions'), and the cart that drives to checkout is his third. A cart-lines backend release, R3a-1, comes before the pages, built alongside the others (Jason's 'all at once' ruling). The builders: R1 session_01CXLi5gc5NqXuyhHwawr1of, R2 session_01CXLi5iUE9kFn6JmUBU5D5u, R3 session_01CXLi5k9Di97XKCgHKqDY9d.",
-    "role": ""
-   },
-   "n": 22590,
-   "at": "2026-12-25T15:57:42Z"
-  },
-  {
    "session": "Session (session_01CXLi5k9Di97XKCgHKqDY9d)",
    "id": 2372,
    "record": {
@@ -4759,7 +4748,23 @@
    },
    "n": 22989,
    "at": "2026-12-26T04:09:00Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "Merge SupportQueue::listByStatus's order with listPage's into one",
+    "why": "#2526's ADR condition 5: the list by status and listPage each carry their own ORDER BY (SORTS' badge), and #2536 added the private-row ticket-number order to listByStatus only. Two orders can drift. Merge once no release holds listPage (the ADR manager's condition (c), move 22985).",
+    "source": "#2526 ADR condition 5; #2536 ADR 22985",
+    "goal": "",
+    "done_when": "one order function used by listByStatus, listPage and nextInOrder; list_status.php and page.php pass",
+    "type": "issue",
+    "words": "#2526's ADR condition 5: the list by status and listPage each carry their own ORDER BY (SORTS' badge), and #2536 added the private-row ticket-number order to listByStatus only. Two orders can drift. Merge once no release holds listPage (the ADR manager's condition (c), move 22985).",
+    "refs": []
+   },
+   "n": 22990,
+   "at": "2026-12-26T04:09:02Z"
   }
  ],
- "last_n": 22989
+ "last_n": 22990
 }
