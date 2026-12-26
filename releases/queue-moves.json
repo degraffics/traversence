@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. 5b build gate, separate session, zip b358d3cb\u2026f184 (PR #2990, head a68f2ff83). Laid over fresh copies of live c04bc1d (Sync 05:17 UTC, still live; 1b and 3b are in it), paused (support-paused.json) and unpaused, a new copy per test. Every test exits 0 both ways: support-founder-page-test 96/0 (founder_page.php and founder_page.mjs at 1280 and 390), founder_answer_flow 47/0, founder_wait 157/0. The shared support-ticket-console.php tests also pass both ways: support-visibility-details-test 39/0, test_support_visibility 61/0, ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-one-line-test 130/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. support-founder-page-test fails on live alone (18 fails). Zip check: no function is removed in any of the 4 PHP files. support-ticket-console.php +124 -5 (adds tv_support_founder_steps and its JS); SupportRun.php +7 -1, only in founderActorWhy (added) and mayWithdrawBrief, so it doesn't overlap 1b's (23028); SupportQueue.php +1 (standingFull: 'your' on his own line); api/support.php +2. php -l clean, with no 8.1+ syntax. No alert, confirm or prompt calls. Values are escaped. founderActorWhy fails closed (no Access, or no staff login, is refused). Note for the Tier 4 (CTO), not blocking: api/support.php's new Ask-again check runs only when task_id resolves to a CEO task on this ticket that asks Jason. A question with any other task_id goes on to the existing path unchecked, as on live today. Not run: PHP 8.0 or MySQL 5.7 binaries, or test_support_visibility_details.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184"
-   },
-   "n": 23050,
-   "at": "2026-12-26T05:58:37Z"
-  },
-  {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "new": {
     "gauge": "area:issues",
@@ -4775,7 +4761,21 @@
    },
    "n": 23449,
    "at": "2026-12-26T19:04:15Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. R3b-3 re-gate (cart-taxreuse-r3b3a-2372.zip, PR #3029, head 40bdd5ee4, sha 4ad442bc\u2026dc2e), on live ae36704 (still live); replaces my No-go 23439 on ed8762ac. The gap is closed. Past TAX_TRIES, CartCheckout::place refuses an unknown-tax press as before, and marks any other press reuse_only. CartHold::place then finds the reusable kept invoice first (the same fingerprint of lines, address and card mode, the same tax, inside KEEP_S) and refuses any non-reusing press before it writes, makes or voids anything: the dropKept loop runs only after that check (CartHold.php lines 240-244). The refusal comes back as 429 and reaches the page with its words. Tests, local MariaDB, mock mode: test_cart_checkout 63/0 (its new loop covers a wrong tax, another wrong tax, and the right tax with a changed address, each refused with no invoice made, none voided and the kept one left; the right-tax press still places), test_cart_hold 93/0, test_cart_lines 85/0 and test_cart_emails 42/0, all exit 0. Everything from 23439 still holds: the right-tax press after 5 places on the kept invoice, any change voids a kept invoice, and there's exactly one window_max email. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e"
+   },
+   "n": 23450,
+   "at": "2026-12-26T19:04:40Z"
   }
  ],
- "last_n": 23449
+ "last_n": 23450
 }
