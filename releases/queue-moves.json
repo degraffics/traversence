@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5heu59kLvKgXXmErQ8)",
-   "id": 2415,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build gate, release 3 (qb-probe-2415-3), Release & QA. GO. Zip sha256 81e7f5b0\u20264e95 confirmed (PR #2967, 4892bd09a); scope app/lib/QbProbe.php only, as release.json says. Mirror 2cd8699 (Sync 20:18 UTC): live QbProbe.php equals release 2's bytes. Diff read: at a0 the createFromToken answer goes through the new QbProbe::existingCard (only for a 409 with code PMT-4009 whose message or detail says 'Existing Card id is <4-64 safe chars>', else ''). The verdict is as expected for a 2xx with an id or for that 409, and the named card is used for a1-a4. Nothing else changed: no new call, host or write, sandbox only (R29). php -l clean. Runs (MariaDB 10.11, PHP 8.3, the zip over the mirror's sync-app as app/): qb-probe.php from the branch 93 passed, 0 failed. On the mirror alone the second run in a row stops at a0 ('the card wasn't kept on file'), the incident 22618 case, and the test stops there, so the test measures the fix. hook-e2e: still only the two anchored records ask. Untested: Intuit's real 409 wording (the regex expects 'Existing Card id is', from record 43648).",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "81e7f5b0da14f5f10e802c71c5d91f9ce1ac454a4fa92b1201813e21cd554e95"
-   },
-   "n": 22744,
-   "at": "2026-12-25T20:21:39Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2534,
    "record": {
@@ -4796,7 +4782,18 @@
    },
    "n": 23143,
    "at": "2026-12-26T10:05:36Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2583,
+   "record": {
+    "kind": "release",
+    "body": "Sent and merged by code (release-send): PR #2997 founder-actor-role-2583.zip (sha256 34f25613b3de5b30d03e3b156008a9132c1d624ba3abd846cd843147a42de4b4): founder-actor-role-2583.zip is in main (c52a9140f, PR #2997), run https://github.com/degraffics/traversence/actions/runs/51931552702.",
+    "role": "release-send"
+   },
+   "n": 23144,
+   "at": "2026-12-26T10:05:47Z"
   }
  ],
- "last_n": 23143
+ "last_n": 23144
 }
