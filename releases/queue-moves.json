@@ -3,17 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2529,
-   "record": {
-    "kind": "decision",
-    "body": "Order for the shared files: 5a goes first, as the design's order (5, then 6 and 7). It lists support-create-staff-2530 and support-reply-drafts-2531 in allow_pending once Release & QA confirms no function overlap; whichever lands second rebuilds. 5a's builder is at its context limit, so a fresh 5a session finishes it from handoffs/2529-release/5a.diff and the plan: the gates on the sha, the handover PR from claude/2529-handover, and any rebase.",
-    "role": "Project Manager"
-   },
-   "n": 22779,
-   "at": "2026-12-25T21:39:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2529,
    "done_when": "founder_answer_flow-test passes",
    "terms_why": "The name 'support-founder-answer-test' didn't resolve to a file (the naming error ticketed at 22724). 'founder_answer_flow-test' resolves to the real test 5a's release adds, tools/support-step5-tests/founder_answer_flow.php.",
    "n": 22780,
@@ -4785,7 +4774,18 @@
    },
    "n": 23178,
    "at": "2026-12-26T12:52:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i3pDcuQ6KNiUkPTYK)",
+   "id": 2570,
+   "record": {
+    "kind": "start",
+    "body": "Builder start (session_01CXLi5i3pDcuQ6KNiUkPTYK) on Sync f685c3d (12:41 UTC). Plan: one SupportQueue::listOrder(key, dir, hidden) used by listByStatus, listPage and nextInOrder: private rows last, among themselves by ticket number alone (the CTO, handoffs/2526-build.md; 22386), then SORTS' key (badge: priority, tier, due, id; 0184 \u00a71). Claims: SupportQueue.php::listByStatus,listPage,nextInOrder (change), ::listOrder (add). Test: list_order.php, the two lists agree per status.",
+    "role": "Builder"
+   },
+   "n": 23179,
+   "at": "2026-12-26T12:54:28Z"
   }
  ],
- "last_n": 23178
+ "last_n": 23179
 }
