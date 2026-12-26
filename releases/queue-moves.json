@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:security",
-    "what": "In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.",
-    "why": "Release & QA's after-the-fact review of the live 1a (move 22841) found it. Private tickets (R0, 0184 visibility) must never be readable because a helper went missing.",
-    "source": "",
-    "goal": "Live harm: a private ticket's privacy",
-    "goal_words": "Live harm: a private ticket's privacy",
-    "level": "urgent",
-    "done_when": "support_access_fails_closed-test passes",
-    "type": "issue",
-    "words": "Support API's access check fails open when its method is missing",
-    "refs": []
-   },
-   "n": 22845,
-   "at": "2026-12-26T00:02:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5iVGuxPLSUtiQR31d8)",
    "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
    "record": {
@@ -4792,7 +4774,18 @@
    },
    "n": 23244,
    "at": "2026-12-26T13:44:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3a-1: release-send refused head 3dd7950747 (named-test). Cause: release-send lays over only a PR's tools/<area>-tests/ files (release_send.py overlay_tests), so the migration copy in handoffs/ wasn't there. Moved the byte-identical copy to tools/cart-tests/2027-04-01_cart_lines.sql; the test passes in release-send's layout (donewhen.py, zip moved aside, no handoffs copy). Zip unchanged (87c86311); CTO and CFO Tier 4 stand; the build gate is waiting on a Release & QA session outside the builder's (asked of the PM). Head 0a4e267d9d, preflight passed.",
+    "role": "Builder (R3a-1)"
+   },
+   "n": 23245,
+   "at": "2026-12-26T13:45:25Z"
   }
  ],
- "last_n": 23244
+ "last_n": 23245
 }
