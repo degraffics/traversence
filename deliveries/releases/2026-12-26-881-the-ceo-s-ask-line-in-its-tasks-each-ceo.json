@@ -6,37 +6,43 @@
     "zip": "support-ceo-ask-line-2569.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 12:00:26",
     "staged_at": "2026-12-26 12:00:28",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 12:00:40",
+    "live_at": "2026-12-26 12:00:40",
     "files": {
         "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md": {
             "sha": "a8b4f2db9c89381d0b3287b26685663a267d861ac16c9ff17bbcae1df08d62c8",
             "size": 1733,
-            "live_was": "3f626710e591fc903ffe426855e557960378725c970d5009f3c8d65399bb01a0"
+            "live_was": "3f626710e591fc903ffe426855e557960378725c970d5009f3c8d65399bb01a0",
+            "existed": true,
+            "old_sha": "3f626710e591fc903ffe426855e557960378725c970d5009f3c8d65399bb01a0"
         },
         "app/lib/SupportRun.php": {
             "sha": "b9213ba8d6bddad4e56a0bee21ce541f57d7ac4b57cbaadfc13545c4ccd93fc7",
             "size": 260701,
-            "live_was": "4d70f6f868612187f3d83945085db5a417ea9c0f163907a9c05c6cdae32581a2"
+            "live_was": "4d70f6f868612187f3d83945085db5a417ea9c0f163907a9c05c6cdae32581a2",
+            "existed": true,
+            "old_sha": "4d70f6f868612187f3d83945085db5a417ea9c0f163907a9c05c6cdae32581a2"
         },
         "app/lib/SupportQueue.php": {
             "sha": "7d36b117ad895efc25e7c8da80a393a7c6c30927fac7eaf9aeba0179257d9296",
             "size": 267306,
-            "live_was": "e588fd6b2b6447d1eb948ef0d75b4775f80e1a59aa43f56b541d070957820a1c"
+            "live_was": "e588fd6b2b6447d1eb948ef0d75b4775f80e1a59aa43f56b541d070957820a1c",
+            "existed": true,
+            "old_sha": "e588fd6b2b6447d1eb948ef0d75b4775f80e1a59aa43f56b541d070957820a1c"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T12:00:38+00:00",
+        "where": "live",
+        "at": "2026-12-26T12:00:44+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,27 +52,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "3 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -91,6 +82,21 @@
             "at": "2026-12-26T12:00:38+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T12:00:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T12:00:40+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T12:00:43+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
