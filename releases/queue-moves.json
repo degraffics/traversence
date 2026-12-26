@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Site share 02:55\u201303:55 UTC: 51 of 114 (44%; run 51892998499, deleted). The 63 session moves are all on current support-queue and machinery tickets (3a live #870, 6a live #871, release 4, r3b, 1b, the claims-order ticket 22946, the refusal-relay ticket 22917); no non-machinery gaps. Most are gate, claim and order records still made by sessions.",
-    "role": ""
-   },
-   "n": 22973,
-   "at": "2026-12-26T03:54:26Z"
-  },
-  {
    "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
    "id": 2536,
    "record": {
@@ -4798,7 +4787,21 @@
    },
    "n": 23372,
    "at": "2026-12-26T17:41:14Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2626,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go. #2626 build gate on dispatcher-lease-2626.zip (PR #3025, head b6254a308, sha 4e55c382\u202622d9). Laid over a fresh copy of live 03e8bdb, local MariaDB: r2626.php 14/0 (exit 0), 6/8 on live alone. php -l clean, nothing removed. The ADR conditions are met as written: beat() renews in spawn's wait loop, and before each job and the check; the longest hold stays $life (>= budget + kill + 60); and the test covers a child longer than the lease, a killed parent and a refused second run. Blocker, 'no job can run twice': when the call is killed mid-job, the spawned job lives on (proc_open; nothing kills the orphan), but the class lease now lapses within LEASE = 90 s, while a Routine job's kill timer is 300 s (CLASSES). The next call's crashes() then clears the job's running_by as soon as the lease is gone, and tick() can start the same job again if its cron makes it due. Before this release the class lock stood for 900 s, longer than any orphan could live. Routine jobs due every minute or five (staging_carry_tick every minute; staging_scope_tick, team_vet_tick and guide_ondemand_tick every 5 min) can therefore run twice at once for up to about 210 s. r2626.php doesn't show it: it sleeps 9 s until the orphan has finished before the next call. My variant without that wait (the orphan still running: job_runs.finished_at NULL) took the lock and ran the Routine jobs. It didn't repeat the orphan's job only because that job (audit_clock_tick) wasn't due yet. Fix: keep a job marked running, and never start it, until running_since + its class kill + a margin (SIGKILL's 3 s, plus slack) has passed, even after the class lease lapses. crashes() leaves such a row alone, and the class can still move on to its other jobs. Add a test: kill the call mid-job, move the clock past LEASE but inside kill, with the job due: it isn't started again; past kill + margin it is handled as now (no strike if its own run finished well). Then send the new sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "4e55c3821f52e711693223763dff8b19d7c15804ac3682fad24d3d65b29022d9"
+   },
+   "n": 23373,
+   "at": "2026-12-26T17:41:23Z"
   }
  ],
- "last_n": 23372
+ "last_n": 23373
 }
