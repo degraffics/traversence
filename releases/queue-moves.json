@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "session_01CXLi5joPN3vo62VqSd7B9Y",
-   "id": 2538,
-   "record": {
-    "kind": "decision",
-    "body": "Claim released (#2061, Jason's move 14443): app/admin/support-ticket-console.php, held by session_01CXLi5jmpMbrqDPr1pdftnK for #2537, because its release support-founder-steps-2537.zip is Live and byte-checked; released by session_01CXLi5joPN3vo62VqSd7B9Y for #2538, which goes on.",
-    "role": "project-manager"
-   },
-   "n": 23075,
-   "at": "2026-12-26T06:16:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
    "id": 2538,
    "record": {
@@ -4761,7 +4750,21 @@
    },
    "n": 23474,
    "at": "2026-12-26T19:45:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO), support #58 (the cart; recorded here because release-send reads Tier 4 gates from queue.py until support move 476): Go, with one wording fix before ON, on R3c-2's zip (PR #3027), sha256 16526ee5\u2026c580. I hashed it and read the Terms' new 'Ordering from your cart' section (app/lib/legal-seed.php) against the money paths as built, R1 to R3c-1. (1) 'One order, held first\u2026 charged once\u2026 in full, or\u2026 for the rest': matches CartHold (one authorization, one capture, partial for the kept lines; 22675, 23436). It's for a signed-in order; the guest's GO Codes are charged at once on today's path (23334), and the text says 'signed in'. (2) 'If it can't be finished\u2026 10 minutes at most\u2026 released, nothing is charged, everything stays in your cart', with Intuit's release words (22335) and 'the rest of the hold' only after a partial charge: matches voidNow, RELEASE_ALL and RELEASE_WORDS (23417). (3) 'Domains\u2026 held while they register\u2026 non-refundable\u2026 we say so before you pay': matches 20743/20755 and the cart's line. (4) 'Buying for a business\u2026 its own wallet\u2026 taxed from its billing address\u2026 receipt to its billing email (or its owner's)': matches 23437 (0166 \u00a76a). The Plans section's pack 'waits' is consistent with 22353 (d). The fix, under 'Renewals that need confirming': 'Needs attention tells you' isn't how it's built. Needs attention is the order's flag for our team; the owner is told by email ('Your renewal is released', Billing::renewHeld, with RELEASE_ALL). Say: 'the hold is released and we email you, so nothing lapses without a word.' Make the fix in the next text edit, before CartHold::ON (words kept true, 0098).",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "16526ee5abd97f69a67edbcb3cc480a2d68e9dcedfdbc91a6f72e97cd508c580"
+   },
+   "n": 23475,
+   "at": "2026-12-26T19:45:54Z"
   }
  ],
- "last_n": 23474
+ "last_n": 23475
 }
