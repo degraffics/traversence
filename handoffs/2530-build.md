@@ -39,3 +39,11 @@ Tier 4 (the CTO) were asked. If 3a (#2527) or 1b (#2543) lands first, rebuild on
 - **01:20 UTC:** Order (PM move 22888): 3a (#2527) first; then 6a and 1b (#2543) rebuild on 3a's live Sync. Tier 4 Go (CTO move 22892) on 576ac41b, with two conditions:
   (1) #2978 merges with this release; (2) made_subject is written raw, so whichever of 6a or 1b goes live second runs it through maskCards on write, adds it
   to maskStored's columns, and sends that rebuild back to the CTO. After a rebuild the zip sha changes, so the build gate and Tier 4 are asked again.
+
+## 2026-12-26 03:55 UTC: live (Release #871, Sync 03:42 UTC, 067d58a), handoff point
+Sent by release-send after PR #2979 merged (zip 53ffe581; build 22934, Tier 4 22933). Live check: a signed-out request to /api/support-create.php answers 401
+(GET, since the hook refuses a session's POST to the live site, and the sign-in check comes first anyway). live-read.yml `support` run 51892749716 succeeded at 1280
+and 390, but this session couldn't download its artifact (the artifact store isn't on its network), so the Project Manager reads the pages from that run. Claims returned.
+Next: 6b (the form; see the plan's "For 6b"). Release 4 (#2528), then 3b (#2527), rebuild on 067d58a. 1b (#2543) carries the CTO's condition (2) (made_subject through maskCards and maskStored).
+- **What the system learned:** a session can't verify a live-read from inside: GitHub's artifact and log downloads go to a blob host the proxy refuses. A
+  live-read run should write its verdict (counts, sideways scroll, a named element found) to the run's job summary or a ticket record, not only to the artifact.
