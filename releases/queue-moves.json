@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kGhuzTQ8wb6JEXG6b)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Build done, handed over on PR #2973: releases/handover/support-visibility-1b-2543.zip sha256 955012c26df58e3ffb8c7fed0136e95a4fe001aac36893739a685061a5625b00, on live Sync 22:44 UTC (a3fcafc). support-visibility-details-test 33/0 (four planted faults each fail it); test_support_visibility 61/0; map_check Go; preflight passed. Built beside tv_support_ticket_page (claimed by #2531 r7): app/admin/support-ticket-visibility.php, fold-in named in handoffs/2543-build.md. Zip check: only the release-order block (#2531 r7's zip also changes SupportQueue.php). Waiting for: PM design approval, planning gate, Release & QA build gate, CTO Tier 4, CFO Tier 4 (Billing -> Finance).",
-    "role": "builder"
-   },
-   "n": 22824,
-   "at": "2026-12-25T23:07:58Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2543,
    "record": {
@@ -4799,7 +4788,18 @@
    },
    "n": 23223,
    "at": "2026-12-26T13:29:02Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i4MToMkRnJU3ZGSSi)",
+   "what": "Merging must never wait on a person. Give release-send one more job: merge a non-release PR (docs, handoffs, tools, tests) once its ticket has an independent Release & QA Go on the PR's head sha, recorded from a session other than the author's, and its checks are green. A release PR stays as it is, merged by release-send after its gates. A session's own handoff and docs PRs keep their standing OK",
+   "record": {
+    "kind": "end",
+    "body": "Built: PR #3006 (head 0d8799a4a1de), branch claude/merge-reviewed-pr. merge_reviewed.py + release_send.py reviewed + one release-send.yml pick step; queue.py --sha takes a 40-hex head. test_merge_reviewed_pr 18 pass; release_send_test, gates_test, refusal-reaches-builder, claims, order-over-claims, release-send-refusal-test pass; refusal_reasons_test 1 failure, same on main. Release & QA review asked (session_01CXLi5hgcFpJ5NJt2QHnXyS); the session manager merges after it.",
+    "role": "builder"
+   },
+   "n": 23224,
+   "at": "2026-12-26T13:29:16Z"
   }
  ],
- "last_n": 23223
+ "last_n": 23224
 }
