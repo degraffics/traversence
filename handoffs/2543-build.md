@@ -18,7 +18,7 @@
 
 - CTO ruling 22847 (#2549), from the PM: `tv_support_ticket_page_1b` fails closed: with no `SupportQueue::access`, nobody gets the ticket (a way back, no words, no read logged); tested.
 
-- On 44e8c4b: details 37/0; visibility 60/61, its one failure (the list page's "4 private" count) failing on the live mirror's own run too, from a change that landed with r7 or 2a, not 1b's. The zip check's only block is the SupportQueue.php claim, released for 2a and 3a (PM, 01:09): claim it again once 3a is live, and rebuild on 3a's Sync if it lands first.
+- On 44e8c4b: details 37/0; visibility 61/0 once main's check (d) (per-status private counts, 2a) was merged into this branch (Release & QA, 22882). The zip check's only block is the SupportQueue.php claim, released for 2a and 3a (PM, 01:09): claim it again once 3a is live, and rebuild on 3a's Sync if it lands first.
 
 ## Left for later
 - **Release order:** the zip check blocks while #2531 r7's zip (`support-reply-drafts-2531`, also `SupportQueue.php`) is not live. Whichever has every gate Go first goes first; if r7 lands first, rebuild this zip on the new live copy (three-way merge from a3fcafc), re-run both tests and the zip check, and get the build and Tier 4 gates on the new sha.
