@@ -42,7 +42,9 @@ first; then cart-page.php is re-patched from the live copy (`patch_cart_page.py`
    cart's `.tvc .bar`, and with R3b-1's `flex-direction:column` it stands ~334px. Not R3c's code; sent to R3b-1.
 5. **#switchreview** is #bizreview after a move (the same Customer line with Change).
 6. **The storage line's words** come from R2's adapter note, not the drawing's fixed text.
-7. **map_check:** qr_issued's CREATE predates the delivery log (no delivered migration to name); CartCheckout (R3b-1) passes once live.
+7. **The serif "Checkout" heading** (round 33) had been lost on the live page: the shell's h1 rule beat R3a-2b's styles. R3c-1 adds
+   `.tvc .cohd h1` with the site's heading font, scoped to the cart (PM, 2026-12-26).
+8. **map_check:** qr_issued's CREATE predates the delivery log (no delivered migration to name); CartCheckout (R3b-1) passes once live.
 
 ## What the system learned
 - The site's bootstrap treats a "HeadlessChrome" user agent without a cookie as a machine (no session), so a render harness signs in under

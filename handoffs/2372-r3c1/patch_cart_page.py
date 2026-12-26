@@ -54,7 +54,8 @@ rep("""</style>
   .tvc .fit li svg.i{width:16px;height:16px;margin-top:.15rem}.tvc .fit li.y svg{color:var(--sagedk)}.tvc .fit li.w svg{color:#8f5600}.tvc .fit li.n{color:var(--mut)}
   .tvc .fit button{font:inherit;font-weight:600;color:var(--link);background:none;border:0;padding:0 .15rem;cursor:pointer;min-height:30px;text-decoration:underline}
   .tvc .opt.dis small{white-space:normal}
-  @media (max-width:767px){.tvc .actband{margin:0 3px .6rem}.tvc .bizline{margin:-.3rem .6rem .5rem}.tvc .fit button{min-height:40px}}
+  .tvc .cohd h1{font:700 1.9rem var(--tv-font-head,Merriweather,Georgia,serif)}   /* round 33's serif Checkout (the shell's h1 rule won on the live page; PM 2026-12-26) */
+  @media (max-width:767px){.tvc .cohd h1{font-size:1.35rem}.tvc .actband{margin:0 3px .6rem}.tvc .bizline{margin:-.3rem .6rem .5rem}.tvc .fit button{min-height:40px}}
 </style>
 <div class="tvc" id="tvc" aria-busy="true">
   <div class="actband" id="tvc-act" hidden><svg class="i"><use href="#tvc-store"/></svg><span id="tvc-actt"></span><button type="button" data-switch="member">Switch</button></div>""")
