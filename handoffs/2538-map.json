@@ -1,0 +1,131 @@
+{
+ "ticket": 2538,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-site-share-display-2538",
+ "checked_against": "degraffics/traverse-3way-sync main e971790 (Sync: 2026-12-26 06:08 UTC; fetched again before zipping)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_status_list"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_status_row"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_site_share"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_top_line"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SiteShare.php:forTickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SiteShare.php:summary"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/site-share.php"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_task_git",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SiteShare.php:forTickets",
+  "app/lib/SiteShare.php:words",
+  "app/lib/SiteShare.php:html",
+  "app/lib/SiteShare.php:summary",
+  "app/lib/SiteShare.php:ticketEvent",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportQueue.php:hiddenSql",
+  "app/lib/SupportQueue.php:listByStatus"
+ ],
+ "new": [
+  {
+   "ref": "app/admin/support-console.php:tv_support_site_share",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_support_site_share",
+     "sq-ss",
+     "site share chip",
+     "Site 85%"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md:1",
+     "handoffs/2534-build.md:23"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/site_share_display.php on MariaDB, then site_share_display.mjs in Chromium",
+   "expected": "ALL 33 PASSED (site-share-display-test passes); ALL 18 PASSED",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/site_share_display.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "each row's chip under its line, and the 24-hour line above the sections",
+   "expected": "'Site N%' chips on rows with moves; 'Last 24 hours: Site N of M moves …' above the table",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the phone rows",
+   "expected": "each row's chip under its line; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

@@ -7,6 +7,9 @@
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
 if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php queue_turn.php <site root copy>/app\n"); exit(2); }
+// #2565: derive pulls a status's steps from the category's playbook (0184 §1's note of 2026-12-18, r5t #2263; SupportIntake::PLAYBOOK_FILE). A copy
+// without it loads no steps, and 11b's derive check failed for that alone (move 22982, a copy of lib/ only), not for anything live does.
+if (!is_file($app . '/data/support-queue-playbooks.json')) { fwrite(STDERR, "the copy has no data/support-queue-playbooks.json: copy the whole app/ (sync-app/), not lib/ alone\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';   // the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1');
@@ -244,7 +247,7 @@ try {
     $ok('no caller in the queue\'s code reads the pause without the database', preg_match_all('/(?:self|SupportRun)::(?:paused|pauseSql)\((?![^;{]{0,60}\$pdo\))/', $src) === 0);
 
     // ---- 13. the live file as it is today -----------------------------------------------------------------------------------------------------------------------------
-    if ($kept !== null) {
+    if ($kept !== null && (json_decode($kept, true)['together'] ?? false) !== true) {   // #2532: a together file runs its list at once (test_support_allow_list.php)
         $d = json_decode($kept, true); $fresh(); file_put_contents($pf, $kept);
         $t1 = $mk('one', 4, 1, $far); $t2 = $mk('two', 2, 1, $soon); $t3 = $mk('three', 1, 5, $soon); $t4 = $mk('four', 1, 1, $soon); $set($t1, 'Closed'); $set($t2, 'Resolved');
         $S::passTurn($pdo);

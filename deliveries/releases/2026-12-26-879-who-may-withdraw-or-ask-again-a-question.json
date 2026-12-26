@@ -1,0 +1,102 @@
+{
+    "id": 879,
+    "title": "Who may withdraw or ask again a question to Jason: on the page Jason only; the CEO and the PM through their tasks, an empty carrier failing closed",
+    "why": "SupportRun::founderActorWhy gates Withdraw and Ask again on a question asked of Jason, and matched the CEO or the Project Manager by the staff row's job title as well as its role (an unanchored match, so 'Assistant to the Project Manager' passed too); mayWithdrawBrief fell back to the caller's $who, a session's name, when an agent's result carried no task role. CTO notes 22786 and 23044 (the condition on 5b's Tier 4 Go), ADR 23045 (a), PM 23049. Release & QA's No-go 23134: no staff login can hold the CEO or PM role (StaffLogin::ROLES), so a role match on the page opened it to nobody while the words named them; the PM's ruling 23135 (option 2): on the page only Jason, the CEO and the PM act through their tasks.",
+    "proposals": "",
+    "zip": "founder-actor-role-2583.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-26 10:06:08",
+    "staged_at": "2026-12-26 10:06:10",
+    "vetted_at": "2026-12-26 10:06:22",
+    "live_at": "2026-12-26 10:06:22",
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "92717e7d6b661f0822cb86ecf81446bb272894a584ea16ef34f8008e1fcc785a",
+            "size": 132727,
+            "live_was": "8b65009e08c8000c1a44bc63c718d54f974840a460e67f800297a404167c7d6b",
+            "existed": true,
+            "old_sha": "8b65009e08c8000c1a44bc63c718d54f974840a460e67f800297a404167c7d6b"
+        },
+        "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md": {
+            "sha": "62c2221a58664b6c29044de1314b8acb67050aa21af52a1b64fd3413181dce28",
+            "size": 3116,
+            "live_was": "a74a561b140a854b490b8ac7571dbd177b83723d0cb43d958731212d26403641",
+            "existed": true,
+            "old_sha": "a74a561b140a854b490b8ac7571dbd177b83723d0cb43d958731212d26403641"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "270e012050dd3ae166aaed7872d40cf795c61a656fc9360e334f1036c0ceba34",
+            "size": 256015,
+            "live_was": "23b5725bc92d2dc7e8311534f0a2cbf0ff8f9c1581b1db958b7ffeebfc945a02",
+            "existed": true,
+            "old_sha": "23b5725bc92d2dc7e8311534f0a2cbf0ff8f9c1581b1db958b7ffeebfc945a02"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-26T10:06:26+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-26T10:06:06+00:00",
+            "by": 0,
+            "msg": "Uploaded founder-actor-role-2583.zip: 3 files."
+        },
+        {
+            "at": "2026-12-26T10:06:08+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/founder-actor-role-2583.zip (git 13353ebebc)."
+        },
+        {
+            "at": "2026-12-26T10:06:08+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-26T10:06:20+00:00",
+            "by": 0,
+            "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T10:06:22+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T10:06:22+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T10:06:25+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

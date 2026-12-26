@@ -1,0 +1,107 @@
+{
+ "ticket": 2525,
+ "title": "Who can see a support ticket: a member's ticket is private to the people working on it",
+ "why": "Support queue release 1 of 7 (1a). The CTO's Tier IV 22279, 22285 and 22313; design #2487 v5 (approved, move 22429; states x-private, new-made-member, list-filter); the ADR gate (move 22455). Before any member-facing form opens, a ticket about a member must stay with the people working on it.",
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportRun.php",
+  "app/lib/SupportIntake.php",
+  "app/lib/DocsRepo.php",
+  "app/admin/support-console.php",
+  "app/admin/support-ticket-console.php",
+  "app/admin/sections.php",
+  "website/api/support.php",
+  "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
+  "app/ui/faq/130-privacy-and-your-account/0115-who-on-the-team-sees-my-support-request.md"
+ ],
+ "changes": [
+  {
+   "what": "The stored setting: who can see it (visibility, default restricted so a row written without it fails closed), the departments it was widened to, the member it is about and the staff login that made it; added once, guarded, safe twice. Tickets made before it are open to staff unless they came from a member (data_reason: tickets made before the setting).",
+   "where": "SupportQueue::ensureTaskColumns, visibilityReady"
+  },
+  {
+   "what": "Code sets it at intake, never the caller: a member's channel, a member's account or a ticket about a member is restricted from its first save; a member's ticket is refused while the setting is missing; a change of category recomputes it and only narrows",
+   "where": "SupportQueue::visibilityFor, open, save, narrowByCode"
+  },
+  {
+   "what": "One rule for who reads a restricted ticket in full (the roles holding its tasks, its owner, the PM, the Founder, the department named for its category on Permissions, matched strictly so an Executive outside it is not let past), the maker's view, and everyone else's",
+   "where": "SupportQueue::viewer, access, readableIds, hiddenSql, masked, readRule, permRows; sections.php tv_admin_mod_permissions"
+  },
+  {
+   "what": "Staff outside it get only its number, status, owner and the sentence: the page, the list (last in either sort, counted as private), search and filters (hidden words never match), related tickets, the duplicate check and the API (403 on every act; Ask the Project Manager)",
+   "where": "tv_support_private_page, tv_support_ticket_page, tv_admin_mod_support, SupportQueue::listPage, related, duplicates, diagnose, askToSee; api/support.php"
+  },
+  {
+   "what": "The maker sees what they sent and nothing added later",
+   "where": "tv_support_private_page"
+  },
+  {
+   "what": "Logs carry a restricted ticket's number only",
+   "where": "SupportQueue::logName, open, save; SupportIntake::record"
+  },
+  {
+   "what": "Narrowing by code or any role working it; widening and every Undo of it only by the PM or the Founder, with a reason and Undo; agents and code never widen",
+   "where": "SupportRun::set_field visibility, setVisibility, visibilityWhy, undo"
+  },
+  {
+   "what": "A restricted ticket's task is never sent to the public task job (approved by the PM; where it runs instead is the CTO's ruling)",
+   "where": "SupportRun::toSession, PRIVATE_HOLD"
+  },
+  {
+   "what": "FAQ: who can see a support ticket (staff) and who on the team sees my support request (members, the request form coming)",
+   "where": "app/ui/faq/180-work-queue/0125, 130-privacy-and-your-account/0115"
+  },
+  {
+   "what": "Acts on several tickets (merge, unmerge, link, task-all) check every ticket named; a merge of a private ticket into an open one makes the kept one private, with its line and Undo, and its line quotes no subject (the privacy guard, 22519 (2))",
+   "where": "api/support.php; SupportQueue::merge, carryRestricted"
+  },
+  {
+   "what": "A private ticket is not verified by code (its Done-when would go to a public run): Verify now is greyed with the reason, and a person working on it (never its builder) records each item Go with its evidence through the Verifying move; its packet is never served (22519 (4), (5))",
+   "where": "SupportRun::verifyWhy, PRIVATE_VERIFY, packetFor; api/support.php move"
+  },
+  {
+   "what": "The private tickets' ids and session keys are kept in releases/support-private.json on main, written by the site when the set changes, so support_move.py refuses a session's words on one before they are committed (22519 (6)) (support_move.py's refusal goes in by its own PR, #2963)",
+   "where": "SupportQueue::publishPrivate; DocsRepo::saveSupportPrivate; SupportRun::onSessionNew"
+  },
+  {
+   "what": "Alarms, No-go lines and the system tickets raised about a private ticket carry its number and the kind of stop only (22519 (7))",
+   "where": "SupportQueue::outWords, roundAlarm; SupportRun::alarm, alertMove"
+  },
+  {
+   "what": "Account and Billing tickets are private by their category, whoever sent them; old ones stay private (22519 (8))",
+   "where": "SupportQueue::PRIVATE_CATEGORIES, visibilityFor, ensureTaskColumns"
+  }
+ ],
+ "data_reason": "Once, when the setting is first added: tickets made before it that don't involve a member are set to open to staff (UPDATE support_tickets SET visibility = 'staff' ...); a member's channel, any ticket with a requester account (sender_uid, whatever its channel: ADR condition 1), or an Account or Billing ticket stays restricted.",
+ "tests": [
+  "tools/support-step5-tests/test_support_visibility.php",
+  "tools/support-step5-tests/ticket.php",
+  "tools/support-step5-tests/related.php",
+  "tools/support-step5-tests/task_contract.php",
+  "tools/support-step5-tests/no_dead_ends.php",
+  "tools/support-step5-tests/r5t.php",
+  "tools/support-step5-tests/reply_step.php",
+  "tools/support-step5-tests/api.php",
+  "tools/support-step5-tests/lost_calls.php",
+  "tools/support-step5-tests/r5h.php",
+  "tools/support-step5-tests/task_states.php"
+ ],
+ "high_risk": "privacy and access: who can see a member's ticket (Tier 4, the CTO, with the privacy guards' review)",
+ "evidence": "Built on the live mirror main abbb113 (Sync 2026-12-25 20:29 UTC, after #2523, #2534 and #2532), three-way merged with no conflicts. test_support_visibility.php 61/0 on MariaDB 10.11, PHP 8.3, each fix with a login inside and one outside, plus the privacy guard's conditions 2-8 (22519) and set_field's cite rule kept for agents; planted faults each fail it. Every other support-step5 test, run with app and website on the mirror alone and with the zip, paused and with the pause file lifted, gives the same counts (api.php one fewer failure); six read their sample Customer tickets as the PM or open them to staff (api, lost_calls, r5h, task_states, reply_step and the five earlier). The private and maker pages at 390 and 1280: no sideways scroll; Status and Owner stack at 390. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/test_support_visibility.php",
+   "what": "test_support_visibility passes: fixes (a) to (d) with one login inside the ticket and one outside, on the page, the list, search, related tickets, the API and the logs; narrowing, widening and Undo; the privacy guard's conditions 2 to 8 (22519)"
+  },
+  {
+   "test": "tools/support-step5-tests/reply_step.php",
+   "what": "reply_step passes: the reply step on a ticket open to staff, unchanged"
+  },
+  {
+   "test": "tools/support-step5-tests/ticket.php",
+   "what": "ticket passes, read as the Project Manager"
+  }
+ ],
+ "done_when_live": "No member-facing intake exists yet (release 6), so no member's ticket is made on live by this release; old tickets are set once by the backfill. The live check: the test Executive's live read of a private ticket's page shows the private view (number, Status, Assigned, the sentence), and an open ticket's page is unchanged (live-read.yml).",
+ "map": "handoffs/2525-map.json"
+}

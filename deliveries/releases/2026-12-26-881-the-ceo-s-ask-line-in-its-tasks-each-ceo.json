@@ -1,0 +1,102 @@
+{
+    "id": 881,
+    "title": "The CEO's ask line in its tasks: each CEO task's packet says what waits for its answer, with each ticket's link (no page change)",
+    "why": "#2487 v5's list-escalated-ceo (moves 22388, 22415) shows the CEO 'N tickets wait for your answer'; ADR 22985 (b) ticketed a 'ceo' viewer (move 22989). The builder found (23159) that the CEO never views the page as a person: StaffLogin::ROLES has no CEO, FounderMail's byCeo reads 'The page is never the CEO', sessions read the list as the test Executive (PM 23135, CTO 23136). PM ruling 23160: the ask line goes in the CEO task's packet (SupportRun::packet, from waitingLines' me map), no page change; tested that the packet carries it and that it is true when nothing waits.",
+    "proposals": "",
+    "zip": "support-ceo-ask-line-2569.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-26 12:00:26",
+    "staged_at": "2026-12-26 12:00:28",
+    "vetted_at": "2026-12-26 12:00:40",
+    "live_at": "2026-12-26 12:00:40",
+    "files": {
+        "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md": {
+            "sha": "a8b4f2db9c89381d0b3287b26685663a267d861ac16c9ff17bbcae1df08d62c8",
+            "size": 1733,
+            "live_was": "3f626710e591fc903ffe426855e557960378725c970d5009f3c8d65399bb01a0",
+            "existed": true,
+            "old_sha": "3f626710e591fc903ffe426855e557960378725c970d5009f3c8d65399bb01a0"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "b9213ba8d6bddad4e56a0bee21ce541f57d7ac4b57cbaadfc13545c4ccd93fc7",
+            "size": 260701,
+            "live_was": "4d70f6f868612187f3d83945085db5a417ea9c0f163907a9c05c6cdae32581a2",
+            "existed": true,
+            "old_sha": "4d70f6f868612187f3d83945085db5a417ea9c0f163907a9c05c6cdae32581a2"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "7d36b117ad895efc25e7c8da80a393a7c6c30927fac7eaf9aeba0179257d9296",
+            "size": 267306,
+            "live_was": "e588fd6b2b6447d1eb948ef0d75b4775f80e1a59aa43f56b541d070957820a1c",
+            "existed": true,
+            "old_sha": "e588fd6b2b6447d1eb948ef0d75b4775f80e1a59aa43f56b541d070957820a1c"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-26T12:00:44+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-26T12:00:24+00:00",
+            "by": 0,
+            "msg": "Uploaded support-ceo-ask-line-2569.zip: 3 files."
+        },
+        {
+            "at": "2026-12-26T12:00:26+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-ceo-ask-line-2569.zip (git cfd9fd61ab)."
+        },
+        {
+            "at": "2026-12-26T12:00:26+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-26T12:00:38+00:00",
+            "by": 0,
+            "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T12:00:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T12:00:40+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T12:00:43+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

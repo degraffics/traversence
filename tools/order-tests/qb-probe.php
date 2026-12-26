@@ -150,6 +150,16 @@ $t('a second run on the same ask is refused, says so on the ticket, and sends no
 $t('the first run\'s entry is unchanged (never overwritten)', (QbProbe::runOf($pdo, 501)['state'] ?? '') === 'done' && count(QbProbe::runOf($pdo, 501)['items'] ?? []) === count($items));
 $t('with nothing asked, run() does nothing (QUIET: no run line)', QbProbe::run($pdo) === null && count($reqs()) === $n);
 
+echo "A second ask, a second run in a row (record 43648: the card an earlier run kept)\n";
+$recs = []; QbProbe::onRecord($pdo, 2415, 591, 'decision', 'behaviour-check: quickbooks for #2372', 'PM');
+$l4 = QbProbe::run($pdo); $e4 = QbProbe::runOf($pdo, 591); $by4 = array_column($e4['items'] ?? [], null, 'step');
+$t('the second run is done, not stopped at a0', ($e4['state'] ?? '') === 'done' && !str_contains((string) ($e4['stopped'] ?? ''), 'a0'), $e4['stopped'] ?? $l4);
+$t('  a0: Intuit\'s 409 PMT-4009 names the kept card, judged as expected', ($by4['a0']['code'] ?? 0) === 409 && str_contains($by4['a0']['error'] ?? '', 'PMT-4009') && ($by4['a0']['verdict'] ?? '') === QbProbe::AS_EXPECTED, $by4['a0'] ?? null);
+$t('  the hold on the card on file uses that card, and steps a, b and c all ran', ($by4['a1']['verdict'] ?? '') === QbProbe::AS_EXPECTED && isset($by4['b4'], $by4['c3v']), array_keys($by4));
+$t('existingCard: only a 409 PMT-4009 with a card id gives one', QbProbe::existingCard([409, ['errors' => [['code' => 'PMT-4009', 'message' => 'Card already exists.', 'detail' => 'Existing Card id is 1011469697.']]]]) === '1011469697'
+    && QbProbe::existingCard([409, ['errors' => [['code' => 'PMT-4000', 'message' => 'Existing Card id is 1011469697.']]]]) === '' && QbProbe::existingCard([201, ['id' => 'X']]) === '');
+$n = count($reqs());
+
 echo "A run refused before any call\n";
 putenv('QB_SANDBOX_CLIENT_SECRET='); $recs = [];
 QbProbe::onRecord($pdo, 2415, 502, 'decision', 'behaviour-check: quickbooks', 'CFO');

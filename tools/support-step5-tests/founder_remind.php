@@ -96,7 +96,12 @@ $mk = function (string $status, int $tier = 4, string $esc = '', int $pri = 2) u
 $task = function (int $id, string $words, string $agent = 'Support agent', string $st = 'Done', string $action = 'task') use ($pdo, $S) {
     $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, call_id, next_step, evidence, done_at) VALUES (?, UTC_TIMESTAMP(), ?, ?, ?, ?, '', '', ?, ?)")->execute([$id, $words, $action, $agent, $st, $st === 'Done' ? 'Sample evidence' : '', $st === 'Done' ? gmdate('Y-m-d H:i:s') : null]);
     $t = (int) $pdo->lastInsertId(); $S::line($pdo, $id, 'action', 'the system', 'Task added: ' . $words); return $t; };
-$act = fn (int $id, array $a, string $who = 'Sample staff', string $src = 'page') => $R::applyActions($pdo, $id, [$a], $who, $src)[0];
+/** An action; an agent's is applied as applyResult applies it, carried by its task's role (#2583: an empty carrier is refused, never read from $who). */
+$act = function (int $id, array $a, string $who = 'Sample staff', string $src = 'page') use ($pdo, $R) {
+    if ($src !== 'agent') return $R::applyActions($pdo, $id, [$a], $who, $src)[0];
+    $c = new ReflectionProperty($R, 'carrier'); $c->setAccessible(true); $was = $c->getValue(); $c->setValue(null, (string) preg_replace('/^the /i', '', $who));
+    try { return $R::applyActions($pdo, $id, [$a], $who, $src)[0]; } finally { $c->setValue(null, $was); }
+};
 $ask = fn (int $id, int $t, string $q) => $act($id, ['type' => 'question', 'task_id' => $t, 'to' => 'Jason', 'question' => $q], 'CEO', 'agent');
 $rule = function (int $id, string $text, $brief = null) use ($act, $as) { $as('founder'); $r = $act($id, ['type' => 'ruling', 'mine' => 1, 'text' => $text] + ($brief === null ? [] : ['brief' => $brief]), 'Jason'); $as('staff'); return $r; };
 $undo = function (int $id, int $line, string $lvl = 'staff') use ($act, $as) { $as($lvl); $r = $act($id, ['type' => 'undo', 'line_id' => $line, 'reason' => 'a mistake'], $lvl === 'founder' ? 'Jason' : 'Sample staff'); $as('staff'); return $r; };

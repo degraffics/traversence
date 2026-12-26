@@ -1,0 +1,129 @@
+{
+ "ticket": 2532,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-current-work-2532",
+ "checked_against": "degraffics/traverse-3way-sync main 04e0394",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:agentLine"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:paused"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pause"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:advance"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:nextInOrder"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:startReady",
+  "app/lib/SupportRun.php:sweep",
+  "app/lib/SupportRun.php:agentLine",
+  "app/lib/SupportRun.php:ticketNos",
+  "app/lib/SupportRun.php:wordList",
+  "app/lib/SupportQueue.php:passTurn",
+  "app/lib/SupportQueue.php:nextInOrder"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:offList",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "offList",
+     "off-list turn",
+     "together"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket off the current work's list, with a Queued task",
+   "expected": "its task says \"Only the current work runs at once\" and whose turn it is among the other tickets",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support/2",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket at phone width",
+   "expected": "the same line, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "element": "the together list",
+   "expected": "the list runs at once; off the list only the one turn runs, passed in order skipping the list; a list ticket that ends pulls in none; at the switch the holder keeps the turn",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/test_support_allow_list.php",
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280
+  }
+ ]
+}

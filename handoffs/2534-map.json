@@ -1,0 +1,232 @@
+{
+ "ticket": 2534,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-site-share-2534",
+ "checked_against": "degraffics/traverse-3way-sync main d88e6c9",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/site-share.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SiteShare.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/GaugeTasks.php:fromGit"
+  },
+  {
+   "kind": "table",
+   "name": "site_share_flags"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/staging-tables.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_task_git",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_moves_applied",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_share_flags",
+   "access": "write",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/Rescues.php:bySession",
+  "app/lib/Rescues.php:isRescue",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:map",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:ensure",
+  "app/lib/SupportRun.php:fromGit",
+  "app/lib/GaugeTasks.php:fromGit"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SiteShare.php:forTickets",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SiteShare",
+     "site share",
+     "share of moves",
+     "bySession"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Rescues.php:14",
+     "decisions/0184-the-support-queue.md:265"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SiteShare.php:afterMoves",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "machinery ticket",
+     "site-share-",
+     "afterMoves"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:265",
+     "decisions/0184-the-support-queue.md:275"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SiteShare.php:isMachinery",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "machinery work",
+     "isMachinery",
+     "MACHINERY"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0183-the-operating-model.md:152",
+     "app/lib/TaskCall.php:94"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SiteShare.php:summary",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "site-share.php",
+     "summary("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/SiteShare.php:stepKind",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "stepKind",
+     "site-share-",
+     "step the site didn't take"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:265"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/api/site-share.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/test_site_share.php on MariaDB",
+   "expected": "PASS all 23",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/test_site_share.php"
+  },
+  {
+   "page": "/api/site-share.php?hours=1",
+   "account": "executive",
+   "width": 1280,
+   "element": "the JSON body",
+   "expected": "\"ok\":true with numeric site, session and all, and pct a number or null",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/api/site-share.php?hours=1",
+   "account": "executive",
+   "width": 390,
+   "element": "the JSON body",
+   "expected": "\"ok\":true with numeric site, session and all",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the support queue's list",
+   "expected": "draws as before this release, its tickets listed (this release adds no words to the page; the share's words come with r2)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the support queue's list",
+   "expected": "draws as before this release, its tickets listed (this release adds no words to the page; the share's words come with r2)",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

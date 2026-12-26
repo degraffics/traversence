@@ -1,0 +1,52 @@
+{
+ "ticket": 2538,
+ "title": "Site share, part 2: the site's share of each support ticket's moves on the queue's list and at the top of the ticket",
+ "why": "Jason, 2026-12-25 ~15:00 UTC: the site does the work, and success is seen as the site's share of the moves (0184 §8's note, move 22459; R0). #2534 counted it (SiteShare, /api/site-share.php); this shows it where 2a (#2526) and 3a (#2527) draw the list and the ticket's top line (handoffs/2534-build.md, What's next).",
+ "scope": [
+  "app/admin/support-console.php",
+  "app/admin/support-ticket-console.php",
+  "app/lib/SiteShare.php",
+  "website/api/site-share.php",
+  "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md"
+ ],
+ "map": "handoffs/2538-map.json",
+ "changes": [
+  {
+   "what": "Each row of the list: a small chip under its line, 'Site 85%' (copper while a session made a move, green at 100%), its full words on its title and for a screen reader; none for a ticket with no moves",
+   "where": "support-console.php: tv_support_site_share (new), tv_support_status_row ($share), tv_support_status_list (one SiteShare::forTickets read for the page)"
+  },
+  {
+   "what": "The queue's last 24 hours on its own line above the sections: 'Last 24 hours: Site 7 of 11 moves (63%) · 4 by sessions'",
+   "where": "tv_support_status_list (SiteShare::summary)"
+  },
+  {
+   "what": "The ticket's top line: 'Site 3 of 4 moves (75%) · 1 by session' beside the task count",
+   "where": "support-ticket-console.php: tv_support_top_line's facts (SiteShare::html)"
+  },
+  {
+   "what": "A private ticket's counts follow access(): none on its masked row or top line for a reader outside it, failing closed; /api/site-share.php now does the same (?ids= leaves it out; ?hours= lists it by number and status, with private_held), move 23051",
+   "where": "tv_support_status_list, tv_support_top_line, website/api/site-share.php"
+  },
+  {
+   "what": "A failed read in the count throws instead of giving a partial count (move 23052): the page draws no chip or line rather than a wrong one, and the caller opens the one fault ticket (SiteShare::ticketEvent)",
+   "where": "SiteShare::forTickets, summary"
+  },
+  {
+   "what": "FAQ: what the chip and the words mean, no longer 'coming'",
+   "where": "app/ui/faq/180-work-queue/0140-support-ticket-site-share.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/site-share-display-test.php",
+  "tools/support-step5-tests/site_share_display.php",
+  "tools/support-step5-tests/site_share_display.mjs"
+ ],
+ "evidence": "Built on the live mirror e971790 (Sync: 2026-12-26 06:08 UTC, after #2537 5b), each file from its live copy; support-ticket-console.php rebuilt on 5b's copy with the same 9-line change. site_share_display.php ALL 33 PASSED on MariaDB, PHP 8.3, against the real SupportQueue, SiteShare and both consoles, and the endpoint run as a script with its viewer set; on the live copy it fails 9 (no chip, no line, no fact, the endpoint's private leak). Planted faults caught: the top line's access() guard removed (4d); SiteShare's old catch-and-carry-on (5a, 5b, 5d, 5e). site_share_display.mjs ALL 18 PASSED at 1280 and 390 (no sideways scroll; chip under 24px tall). Unchanged: test_site_share 31/0, list_waiting 38/0, list_status 45/0, ticket 27/0, ticket_true 16/0, founder_wait 157/0, one_line 100/0, page 37/0, test_support_visibility_details 39/0. Shots: handoffs/2538-design/. No outside service; no migration; no write. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/site-share-display-test.php",
+   "what": "Each readable row's chip from SiteShare::forTickets ('Site N%', its words on title and aria-label); the queue's 24-hour line above the sections; the ticket's top-line fact; a private ticket's counts never drawn or sent by the endpoint for a reader outside it (fails closed); a failed read draws nothing and opens a fault ticket; the consoles reuse SiteShare, never their own rule"
+  }
+ ],
+ "way_back": "Withdraw the release: the five files return to live's copies (e971790). Nothing is written, so nothing needs undoing."
+}

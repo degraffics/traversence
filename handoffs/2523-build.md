@@ -2,7 +2,7 @@
 
 **Release:** `support-build-retry-2523.zip`, sha256 77be7eff…f2dd (r3: release-send's door asked a ticket at BatchRun::finish's catch, and its fallback is the Work ticket's incident; high_risk and data_reason added), handover PR #2951, built on Sync 04e0394 (14:45 UTC). `app/lib/BatchRun.php`, `SupportRun.php`, `SupportQueue.php`, `ReleaseJob.php`.
 Plan `2523-plan.md` (r3); record `2523-release/release.json`. Gates: start (move 22426), ADR Planning GO with conditions (22427), Planning Go (PM, 22422, again for
-r3), design notpage (22423), Build Go (Release & QA, 22454), Tier 4 Go (CTO, on the sha). Live, sync and byte check: the Project Manager records them once release-send has sent it.
+r3), design notpage (22423), Build Go (Release & QA, 22454), Tier 4 Go (CTO, on the sha). **Live:** merged at 18:58 UTC and carried by Sync 19:01 (d88e6c9). The four files on the mirror are byte-identical to r3's, checked by the builder. The Project Manager recorded it, and #2523 is at Verifying. Claims returned at 19:10. Gates on r3 (77be7eff): Build Go move 22577; Tier 4 Go by the CTO's session.
 
 ## What it does
 - `BatchRun::finish`: when the service ends a `site:build-rel-st…` batch with nothing to send (errored, expired, canceled, blank), its task is told at once in the
@@ -35,6 +35,12 @@ the test. Ticket 6's next build job is the first to run on this code once it is 
 - Not run: PHP 8.0, MySQL 5.7, the live site.
 
 ## What the system learned
+- **Run release-send's own checks before a handover, not only zipcheck.** zipcheck passed r1 and r2. release-send then refused three times, each for something it checks and zipcheck doesn't:
+  the note's "built on Sync: <date time> UTC"; a catch that only logs (`rules_check.failure_problems`, which flags the fallback of a fallback too); and a test the
+  Done-when names ("build-job-retry-test") with no file of that name. `python3 tools/page-audit/release_send.py preflight` and `failure_problems` on the zip catch them first.
+- **A Done-when's test name is a file name.** Name the test file exactly as the Done-when names it, or add a file of that name that runs it.
+- **Other builders' claims on the same file block zipcheck even when the functions differ.** When those builds are claims with no zips and other functions,
+  `--allow-pending` with their stems lets it pass (Release & QA confirmed it). The handover json's `allow_pending` carries it.
 - **Read the answer's files before believing "nothing came back".** `research/ai-results/site-build-<call>/cost.json` has the end time of every build job. Ticket 6's had
   come back twice, and the stall was a refusal at ReleaseJob's door. The brief's premise would have built a timer for a job that had already answered.
 - **A path the PM names in a task becomes the release job's path.** ReleaseJob's `test_` rule refused it twice. Name tests `tools/<area>-tests/test_<name>.php` in any build

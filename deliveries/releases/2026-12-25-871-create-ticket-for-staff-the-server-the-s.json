@@ -1,0 +1,122 @@
+{
+    "id": 871,
+    "title": "Create ticket for staff, the server: the 'staff' door, its one-time key and the privacy fixes",
+    "why": "Support queue release 6a of #2487 (split approved, move 22458). The CTO's Tier IV 22301 (a staff intake source) with 22279, 22285 and 22313; Jason's submission rule, steps 1 and 2 (0184's note of ~14:55 UTC, move 22451); the ADR gate Go with conditions (22491); Planning Go (the PM, 14:55 UTC) with condition 6 on test tickets. The form itself is 6b.",
+    "proposals": "",
+    "zip": "support-create-staff-2530.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-26 03:39:58",
+    "staged_at": "2026-12-26 03:40:00",
+    "vetted_at": "2026-12-26 03:40:03",
+    "live_at": "2026-12-26 03:40:03",
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "a7033b81ef3d39e7cf6e39a6e5efcad4d95039dd0c1b3880f39a4624d14ccb43",
+            "size": 101338,
+            "live_was": "bfa3eeefcaa3863a30aa95104544e6e20db68c0601303cf2b1ec7e64a0516b3c",
+            "existed": true,
+            "old_sha": "bfa3eeefcaa3863a30aa95104544e6e20db68c0601303cf2b1ec7e64a0516b3c"
+        },
+        "app/data/support-intake-map.json": {
+            "sha": "fe04a20bac0d6ad98a1c887e4c1472d6707f1e122094283473e03722ae30b06c",
+            "size": 14097,
+            "live_was": "1dccd8d024cbe006f72c5bfaeabc499a34ba257a747c88c3681a800b5470cdf3",
+            "existed": true,
+            "old_sha": "1dccd8d024cbe006f72c5bfaeabc499a34ba257a747c88c3681a800b5470cdf3"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "fee89f270923f32dc3fd4303182023d0fc36ea8a20e3b5ae1b119947440c670b",
+            "size": 49033,
+            "live_was": "439cc9d8defd983003af6d99fa4c3607b7c414b31be6884c6cad156d51b7e5de",
+            "existed": true,
+            "old_sha": "439cc9d8defd983003af6d99fa4c3607b7c414b31be6884c6cad156d51b7e5de"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "570404cf231b1bcb0c0d5d83db6cfbbed8089761526cb19d5a5b5a8a15d893f2",
+            "size": 254955,
+            "live_was": "ce4ff33e66b82dc35620104ebc823534118b8a87b9db98d3df084da86b2f08ca",
+            "existed": true,
+            "old_sha": "ce4ff33e66b82dc35620104ebc823534118b8a87b9db98d3df084da86b2f08ca"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "b8acdee76d8ea5f4563f61631d67fb856755a73f5fa11d78edae3c267ef47a0a",
+            "size": 250778,
+            "live_was": "d0fe70a12474ed04aad50bf880c71bf3635c471e27fe5f822917bd4d19bad2cb",
+            "existed": true,
+            "old_sha": "d0fe70a12474ed04aad50bf880c71bf3635c471e27fe5f822917bd4d19bad2cb"
+        },
+        "website/api/support-create.php": {
+            "sha": "60e5a77a2435ea2f526915c7d3b279c2a488fb3434e462b51ef2aedcb57c2119",
+            "size": 5195,
+            "live_was": null,
+            "existed": false
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-26T03:40:07+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-26T03:39:56+00:00",
+            "by": 0,
+            "msg": "Uploaded support-create-staff-2530.zip: 6 files."
+        },
+        {
+            "at": "2026-12-26T03:39:58+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/support-create-staff-2530.zip (git 0cc53cecbc)."
+        },
+        {
+            "at": "2026-12-26T03:39:58+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-26T03:40:02+00:00",
+            "by": 0,
+            "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T03:40:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T03:40:03+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T03:40:07+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

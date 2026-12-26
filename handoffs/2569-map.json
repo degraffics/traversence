@@ -1,0 +1,52 @@
+{
+ "ticket": 2569,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-ceo-ask-line-2569",
+ "checked_against": "degraffics/traverse-3way-sync main 832a2f7 (Sync: 2026-12-26 10:52 UTC)",
+ "path": [
+  {"kind": "endpoint", "name": "website/api/support-packet.php"},
+  {"kind": "library", "name": "app/lib/SupportRun.php:packetFor"},
+  {"kind": "library", "name": "app/lib/SupportRun.php:packet"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:waitingLines"}
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/SupportQueue.php:standing",
+  "app/lib/SupportRun.php:ticketLink",
+  "app/lib/FounderMail.php:openTask"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/support_ceo_viewer-test.php (the CEO task's packet carries its ask line, true when nothing waits; no page viewer)",
+   "expected": "18 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/support_ceo_viewer-test.php"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 1280,
+   "element": "table.sq-t",
+   "expected": "the support list loads, unchanged: the release changes no page's words or layout",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 390,
+   "element": "table.sq-t",
+   "expected": "the support list loads, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

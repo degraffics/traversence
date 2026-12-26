@@ -1,0 +1,48 @@
+{
+ "ticket": 2532,
+ "title": "The support queue runs the current work at once; every other ticket keeps its one turn",
+ "why": "Jason, 2026-12-25 ~14:55 UTC: 'Only the current work weve discussed should be allowed to go simultaneous.' (decisions/0184's note of ~14:55 UTC, item 2). The Project Manager's rulings, Tier II: choice (a) and the switch (move 22549), a later edit of the list (move 22560). The ADR manager's Go with conditions (move 22558).",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/lib/SupportQueue.php",
+  "app/data/support-paused.json",
+  "app/ui/faq/180-work-queue/0120-support-queue-turn.md"
+ ],
+ "changes": [
+  {
+   "what": "\"together\": true in the pause file runs every ticket on its list at once; the list is the file's only, so a list ticket that ends pulls in none",
+   "where": "SupportRun::pause, pauseSql (unchanged), paused"
+  },
+  {
+   "what": "The other tickets keep #2426's one turn: one off-list ticket holds it, and it passes in the queue's order skipping the list; the holder keeps it at the switch and when a release edits the list, unless it joins the list",
+   "where": "SupportRun::advance, offList; SupportQueue::nextInOrder ($skip)"
+  },
+  {
+   "what": "A held ticket's tasks say the current work runs at once and whose turn it is among the others; FAQ 0120 says the same",
+   "where": "SupportRun::paused; app/ui/faq/180-work-queue/0120-support-queue-turn.md"
+  },
+  {
+   "what": "The pause file names the 15 tickets of the current work, read on live, and quotes the ruling",
+   "where": "app/data/support-paused.json"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/test_support_allow_list.php",
+  "tools/support-step5-tests/queue_turn.php",
+  "tools/support-step5-tests/pause_allow.php"
+ ],
+ "map": "handoffs/2532-map.json",
+ "high_risk": "the support queue's pause: which tickets' agents run on live (Tier 4, the CTO)",
+ "evidence": "Built on the live mirror main 1c5349b (Sync 2026-12-25 19:16 UTC, after #2523 and #2534 went live; SupportRun.php and SupportQueue.php rebuilt on it, the pause file and FAQ 0120 unchanged there). MariaDB 10.11, PHP 8.3: test_support_allow_list.php 28/0 (on the live code most of its checks fail: 21 to 23 of 28, by the copy's pause file), queue_turn.php 62/0, pause_allow.php 12/0 (each skips its one check of the old one-ticket file for a together file). At Live the 15 list tickets' ready tasks start at once, each within its own limits, and the support_turn row may change (the CTO's note). List read on live with live-read.yml rows (runs 51802779910-51807106908). Not run: PHP 8.0, MySQL 5.7, the browser tests, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/test_support_allow_list.php",
+   "what": "Every list ticket's ready task runs at once; off the list only the turn's ticket runs; a list ticket that ends pulls in no other; the turn passes in order skipping the list; the holder keeps it at the switch and on an edit of the list"
+  },
+  {
+   "test": "tools/support-step5-tests/queue_turn.php",
+   "what": "#2426's one turn is unchanged for a pause file without \"together\""
+  }
+ ],
+ "done_when_live": "On live, a ticket off the list and without the turn shows 'Only the current work runs at once (15 tickets); of the others, it is TRV-…'s turn' on its Queued task (live-read support)."
+}

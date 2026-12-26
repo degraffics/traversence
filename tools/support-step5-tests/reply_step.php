@@ -52,6 +52,7 @@ $mk = function (string $subj, ?string $dw, int $uid = 7, string $channel = 'Cust
     $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'done', call_id = '' WHERE ticket_id = $id");
     $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Package, release and byte check', 'release', 'Release & QA Engineering Lead', 'Done', UTC_TIMESTAMP(), 'release #900 live, byte-checked')")->execute([$id]);
     $pdo->prepare("UPDATE support_tickets SET status = 'Resolving', done_when = ?, sender_uid = ? WHERE id = ?")->execute([$dw, $uid, $id]);
+    try { $pdo->prepare("UPDATE support_tickets SET visibility = 'staff' WHERE id = ?")->execute([$id]); } catch (Throwable $x) { }   // #2525: Verify by code reads tickets open to staff only (a private one is verified on its page, 22519 (4)); this test is the reply step
     return $id;
 };
 $toVerifying = function (int $id) use ($pdo, $S) { try { $S::apply($pdo, $id, 'all_tasks_done', ['reason' => 'Every task is done'], 'the system (test)'); } catch (RuntimeException $x) { return $x->getMessage(); } return ''; };

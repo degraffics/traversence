@@ -1,0 +1,32 @@
+{
+ "ticket": 2593,
+ "title": "The list's turn line says \"Running together\" when tickets run together",
+ "why": "#2593: the list's waiting line said 'One at a time. Now: A and B' while the allow list runs tickets together (#2532; Jason's ruling 22452).",
+ "scope": [
+  "app/admin/support-console.php",
+  "app/ui/faq/180-work-queue/0155-support-list-waiting-lines.md"
+ ],
+ "changes": [
+  {
+   "what": "With more than one ticket running: 'Running together: A and B. Next: C', and no 'One at a time.'; one ticket keeps 'Now: A' and 'One at a time.'",
+   "where": "app/admin/support-console.php: tv_support_waiting_lines"
+  },
+  {
+   "what": "FAQ 0155: the two forms of the line; heading and anchor unchanged",
+   "where": "app/ui/faq/180-work-queue/"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/support_waiting_words.php",
+  "tools/support-step5-tests/list_waiting.php"
+ ],
+ "evidence": "Built on the live mirror main f685c3d (Sync 2026-12-26 12:41 UTC), fetched again before zipping, files unchanged. PHP 8.3, MariaDB 10.11: support_waiting_words 8/8 (4/8 on the live files), list_waiting 39/0. Shots at 1280 and 390 of the list in together mode and with one running, in handoffs/2593-release/shots/, no sideways scroll. Not run: PHP 8.0, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/support_waiting_words.php",
+   "what": "Together: 'Running together: A and B. Next: C', never 'One at a time' or 'Now:'; one running: 'Now: A. Next: C' and 'One at a time.'"
+  }
+ ],
+ "done_when_live": "On live, the support list (live-read support) shows 'Running together: …' while the allow list runs several tickets, else 'Now: …' with 'One at a time.'.",
+ "map": "handoffs/2593-map.json"
+}

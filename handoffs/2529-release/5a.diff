@@ -1,0 +1,173 @@
+--- a/app/lib/SupportRun.php	2026-12-25 21:33:44.792988273 +0000
++++ b/app/lib/SupportRun.php	2026-12-25 21:36:40.587925515 +0000
+@@ -2089,7 +2089,9 @@
+     {
+         if (($no = self::founderRefusal((int) $tk['id'])) !== '') throw new RuntimeException($no);   // #2481: the door checked again where his answer is written
+         $id = (int) $tk['id']; $txt = trim(str_replace(["\r\n", "\r"], "\n", (string) ($a['text'] ?? '')));
+-        if ($txt === '') throw new RuntimeException('Write your answer first.');
++        $choice = strtolower(trim((string) ($a['choice'] ?? '')));   // #2529: his press, Approve or Change something (moves 22166, 22186 (2)); code never reads yes or no from his words
++        if (!in_array($choice, ['', 'approve', 'change'], true)) throw new RuntimeException('Choose Approve or Change something.');
++        if ($txt === '' && $choice !== 'approve') throw new RuntimeException($choice === 'change' ? 'Write what to change first. Nothing was recorded.' : 'Write your answer first.');
+         if (mb_strlen($txt) > 1500) throw new RuntimeException('Your answer is over 1,500 characters, so it was not recorded. Your words are still in the form: shorten them.');
+         $named = trim((string) ($a['brief'] ?? '')); $x = null;
+         if ($named === '') { if (count($asks) > 1) throw new RuntimeException(self::chooseSay($asks)); $x = $asks[0] ?? null; }
+@@ -2100,8 +2102,10 @@
+                 throw new RuntimeException($mine ? ((string) $k['status'] === 'Withdrawn' ? self::WAS_WITHDRAWN : self::ALREADY_STARTED) : 'That brief isn\'t waiting for an answer on this ticket. Reload the page and choose again.');
+             }
+         }
++        if ($choice === 'approve') $txt = $txt === '' ? 'Approve, as asked: ' . SupportQueue::quoted(SupportQueue::founderQuote((string) ($x['q'] ?? ''))) : 'Approve. ' . $txt;   // #2529: Approve needs no typing: the server writes it, quoting what it approves
++        elseif ($choice === 'change') $txt = 'Change something: ' . $txt;
+         $why = self::one((string) ($a['reason'] ?? '')); $brief = (int) ($x['id'] ?? 0); $asked = (int) ($x['asked'] ?? 0); $had = !empty($x['had']); $at = self::now();
+-        $u = ['type' => 'ruling', 'own' => true, 'brief' => $brief, 'question' => (int) ($x['line'] ?? 0), 'asked' => $asked, 'was' => [], 'words' => $txt, 'done' => []];
++        $u = ['type' => 'ruling', 'own' => true, 'brief' => $brief, 'question' => (int) ($x['line'] ?? 0), 'asked' => $asked, 'was' => [], 'words' => $txt, 'done' => []] + ($choice !== '' ? ['choice' => $choice] : []);
+         $lock = "CONCAT('tv-st-', LEFT(MD5(DATABASE()), 12), '-', ?)"; $has = '';   // onTask's own lock: his new words are in the packet, or the task has started and they are refused
+         if ($brief > 0) { try { $q = $pdo->prepare("SELECT GET_LOCK($lock, 3)"); $q->execute([$brief]); $has = (string) $q->fetchColumn(); } catch (Throwable $e) { /* no such lock here (a test's own database) */ } if ($has === '0') throw new RuntimeException($had ? self::ALREADY_STARTED : 'This brief\'s task is being changed right now, so your answer was not recorded. Your words are still in the form: try again.'); }
+         $own = !$pdo->inTransaction(); if ($own) $pdo->beginTransaction();
+@@ -2141,8 +2145,51 @@
+             SupportQueue::derive($pdo, $id, 'the system', $tz);
+             if ($brief > 0) self::onTask($pdo, $brief, $tz);
+         }
++        if ($asked > 0 && self::founderChangeTask($pdo, $id, $lid, $asked, $choice, $tz) > 0) $say = 'Your changes are sent. The CEO revises the brief, and it comes back to you as a new question.';   // #2529: exactly one CEO task (22186 (2))
+         return ['type' => 'ruling', 'ok' => true, 'line' => $body, 'line_id' => $lid, 'say' => $say];
+     }
++    /**
++     * #2529 (move 22186 (2); the ADR gate's conditions 2 and 3, move 22483): his own answer $lid to the ticket's Tier V question $asked. With "Change something" it adds
++     * exactly one CEO task, which reads his words under Rulings (the server's mark) and asks him again with the question action: the revised brief is a new
++     * question, never approved. Its id is kept in the ruling's undo_data, so a line applied twice makes none more. A newer answer (Change my answer) first
++     * withdraws, by code, an earlier answer's change task that hasn't started (the builder's reading of 0184: a newer answer replaces the last until the work
++     * starts); one that has started stays, and the "again" line names it. On a CEO brief the one task is the brief's own, re-queued as before: nothing is added.
++     * Returns the change task's id, or 0.
++     */
++    public static function founderChangeTask(PDO $pdo, int $id, int $lid, int $asked, string $choice, string $tz = ''): int
++    {
++        $undo = function (int $line) use ($pdo): array { $q = $pdo->prepare('SELECT undo_data FROM support_thread WHERE id = ?'); $q->execute([$line]); $u = json_decode((string) $q->fetchColumn(), true); return is_array($u) ? $u : []; };
++        $u = $undo($lid); if (($u['type'] ?? '') !== 'ruling' || ($u['own'] ?? false) !== true || (int) ($u['asked'] ?? 0) !== $asked) return 0;
++        if (!empty($u['change_task'])) return (int) $u['change_task'];   // made once, per ruling line
++        foreach (self::ownRulings($pdo, $id) as $o) {
++            if ($o['asked'] !== $asked || $o['id'] >= $lid || ($ct = (int) ($undo($o['id'])['change_task'] ?? 0)) < 1) continue;
++            $k = self::task($pdo, $ct); if (!$k || (string) $k['status'] !== 'Queued' || (string) ($k['call_id'] ?? '') !== '') continue;
++            self::applyActions($pdo, $id, [['type' => 'task_withdraw', 'task_id' => $ct, 'reason' => 'Jason changed his answer on his own login (thread line #' . $lid . '); this task was made from his earlier one (line #' . $o['id'] . ') and hadn\'t started']], 'the system', 'code', $tz);
++        }
++        if ($choice !== 'change') return 0;
++        $tid = SupportQueue::addTask($pdo, $id, 'Revise the Decision Brief with Jason\'s changes: his own answer on thread line #' . $lid . ', under Rulings. Then ask him again with the question action: the revised brief is a new question, and nothing is approved until he answers it.', 'task', 'CEO', 'the system', $tz);
++        $q = $pdo->prepare('SELECT undo_data FROM support_thread WHERE id = ? FOR UPDATE'); $q->execute([$lid]);
++        $u = json_decode((string) $q->fetchColumn(), true); if (is_array($u)) { $u['change_task'] = $tid; $pdo->prepare('UPDATE support_thread SET undo_data = ? WHERE id = ?')->execute([json_encode($u, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), $lid]); }
++        return $tid;
++    }
++
++    /**
++     * #2529 (move 21931 (1)): who may withdraw a question asked of Jason (a CEO brief waiting on him) from the page: the CEO, the Project Manager and the Founder.
++     * '' when allowed, else the reason, as tierWhy(). Code's own withdrawals (Verify by code, FounderMail, a newer answer) never come through this door.
++     */
++    /** #2529: while applyResult applies an agent's actions, the agent named on the task that carries them ('' otherwise). */
++    private static string $carrier = '';
++    public static function mayWithdrawBrief(PDO $pdo, array $task, string $source = 'page', string $who = ''): string
++    {
++        if ($source !== 'page' && $source !== 'agent') return '';   // code's own withdrawals
++        if (!array_filter(SupportQueue::openBriefs($pdo, (int) $task['ticket_id']), fn ($b) => $b['id'] === (int) $task['id'])) return '';   // not a question waiting on him
++        if ($source === 'agent') return preg_match('/^(the )?(CEO|Project Manager)$/i', trim(self::$carrier !== '' ? self::$carrier : $who)) ? '' : 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';   // an agent's result: the agent on the task that carries it (applyResult); a call made in code names its role
++        if (class_exists('Access') && method_exists('Access', 'isFounder') && Access::isFounder()) return '';
++        $st = class_exists('Access') && method_exists('Access', 'staff') ? Access::staff() : null;
++        if ($st !== null && preg_match('/project[ _-]?manager|\bceo\b|chief executive/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return '';
++        return 'Only the CEO, the Project Manager or Jason withdraws a question asked of Jason';
++    }
++
+     /** What the form says when he chose none: a ticket can ask him a Tier V question and a brief together. */
+     public static function chooseSay(array $asks): string { return array_filter($asks, fn ($x) => $x['asked'] > 0) ? 'Choose which one you are answering.' : 'Choose which brief you are answering.'; }
+     private const JUST_CHANGED = 'This task has just changed. Reload the page.';
+@@ -2248,6 +2295,7 @@
+                         $t = self::task($pdo, $tid); if (!$t || (int) $t['ticket_id'] !== $ticketId) throw new RuntimeException('That task isn\'t on this ticket.');
+                         if ($why === '') throw new RuntimeException('say why it is withdrawn');
+                         if (in_array((string) $t['status'], ['Done', 'Withdrawn'], true)) throw new RuntimeException('task #' . $tid . ' is already ' . $t['status']);
++                        if ($source === 'agent' && ($ww = self::mayWithdrawBrief($pdo, $t, 'agent', $who)) !== '') throw new RuntimeException($ww);   // #2529: move 21931 (1); the page's door asks it too
+                         require_once __DIR__ . '/FounderMail.php'; if (!($source === 'page' && self::onFounderLogin()) && FounderMail::taskKey($pdo, $t) !== '') throw new RuntimeException(FounderMail::TASK_OFF);   // #2456
+                         $q = $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn', done_at = ?, call_id = '', next_step = ? WHERE id = ? AND status = ?"); $q->execute([self::now(), mb_substr('Withdrawn: ' . $why, 0, 400), $tid, (string) $t['status']]);
+                         if ($q->rowCount() < 1) throw new RuntimeException(self::JUST_CHANGED);
+@@ -2367,7 +2415,8 @@
+         $rec = $ev . ($outcome === 'question' ? ' (asked ' . self::one((string) ($m['to'] ?? '')) . ': ' . self::one((string) ($m['question'] ?? '')) . ')' : '');
+         if (FounderMail::late($pdo, $t, $rec)) return 'task #' . $tid . ' was withdrawn before this result: it is kept on the thread and changed nothing';   // #2456
+         if ($outcome === 'done' && (string) $t['status'] !== 'Done' && ($rk = FounderMail::taskKey($pdo, $t)) !== '') FounderMail::told($pdo, $t, $rk, $ev, $who, $source);   // #2456: checked before any of its actions is applied
+-        $res = self::applyActions($pdo, $kid, $acts, $who, $source);
++        $was = self::$carrier; self::$carrier = (string) $t['agent'];   // #2529: the role of the task this result answers, read from its row (never the session's name)
++        try { $res = self::applyActions($pdo, $kid, $acts, $who, $source); } finally { self::$carrier = $was; }
+         $n = count(array_filter($res, fn ($r) => $r['ok'])); $words = $acts ? $n . ' of ' . count($acts) . ' actions applied' : 'no actions';
+         $t = self::task($pdo, $tid);
+         if (FounderMail::late($pdo, $t, $rec, true)) return 'task #' . $tid . ' was withdrawn by the site, because what this result applied ended the question; its evidence is kept on the thread; ' . $words;   // #2456: never called Done
+--- a/app/lib/SupportQueue.php	2026-12-25 21:33:44.792926193 +0000
++++ b/app/lib/SupportQueue.php	2026-12-25 21:33:52.451818494 +0000
+@@ -700,6 +700,42 @@
+         return $st->fetchAll(PDO::FETCH_ASSOC);
+     }
+ 
++    /**
++     * #2529 (move 22186 (1); the ADR gate's condition 5, move 22483): Jason's Review and Decide marks, for his view only. Stored apart from support_thread:
++     * login, ticket, the line that asked, the step and the time; never words. No thread line, ruling, packet, count, clock, derive or Verify reads them, and
++     * they approve nothing. Taken only from his own login (SupportRun::founderRefusal()). Safe twice (CREATE TABLE IF NOT EXISTS; live keeps no migrations).
++     */
++    public const BRIEF_STEPS = ['review', 'decide'];
++    private const BRIEF_MARKS_DDL = 'CREATE TABLE IF NOT EXISTS support_brief_marks (
++  login_id INT UNSIGNED NOT NULL,
++  ticket_id INT UNSIGNED NOT NULL,
++  question_line INT UNSIGNED NOT NULL,
++  step VARCHAR(10) NOT NULL,
++  at DATETIME NOT NULL,
++  PRIMARY KEY (login_id, ticket_id, question_line, step)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
++
++    /** Mark a step done for the signed-in Founder. Throws with the reason it wasn't marked. */
++    public static function markBrief(PDO $pdo, int $id, int $line, string $step, int $login): void
++    {
++        require_once __DIR__ . '/SupportRun.php';
++        if (($no = SupportRun::founderRefusal($id)) !== '') throw new RuntimeException($no);
++        if (!in_array($step, self::BRIEF_STEPS, true)) throw new RuntimeException('That step isn\'t one of Review or Decide.');
++        $t = self::ticket($pdo, $id); if (!$t) throw new RuntimeException('No ticket #' . $id . '.');
++        if (!array_filter(SupportRun::founderAsks($pdo, $t), fn ($x) => (int) $x['line'] === $line)) throw new RuntimeException('That question isn\'t waiting for your answer on this ticket. Reload the page.');
++        $pdo->exec(self::BRIEF_MARKS_DDL);
++        $pdo->prepare('INSERT INTO support_brief_marks (login_id, ticket_id, question_line, step, at) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE at = at')->execute([$login, $id, $line, $step, self::now()]);
++    }
++
++    /** The steps this login has marked on this ticket: [question line => [step => at (UTC)]]. */
++    public static function briefMarks(PDO $pdo, int $id, int $login): array
++    {
++        $pdo->exec(self::BRIEF_MARKS_DDL);
++        $q = $pdo->prepare('SELECT question_line, step, at FROM support_brief_marks WHERE login_id = ? AND ticket_id = ? ORDER BY at'); $q->execute([$login, $id]); $o = [];
++        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) $o[(int) $r['question_line']][(string) $r['step']] = (string) $r['at'];
++        return $o;
++    }
++
+     public static function addTask(PDO $pdo, int $id, string $task, string $action, string $agent, string $who, string $tz = ''): int
+     {
+         self::ensure($pdo);
+--- a/website/api/support.php	2026-12-25 21:33:44.830651609 +0000
++++ b/website/api/support.php	2026-12-25 21:33:52.452139876 +0000
+@@ -97,6 +97,10 @@
+         case 'task_done':
+             $apply([['type' => 'task_done', 'task_id' => (int) ($in['task_id'] ?? 0), 'evidence' => (string) ($in['evidence'] ?? '')]]);
+             Response::success(['message' => 'Done.']);
++        case 'brief_mark':   // #2529: Jason's Review or Decide mark, his view only: no thread line, approves nothing (move 22186 (1))
++            try { SupportQueue::markBrief($pdo, $id, (int) ($in['line'] ?? 0), (string) ($in['step'] ?? ''), (int) $me['id']); }
++            catch (RuntimeException $x) { Response::error($x->getMessage(), 422, 'not_marked'); }
++            Response::success(['message' => 'Marked.']);
+         case 'actions':   // {act: actions, id, actions: [{type, ...}]}: typed actions (set_field, ruling, task_add, task_withdraw, task_done, move, reply, release, undo)
+             $acts = array_values(array_filter((array) ($in['actions'] ?? []), 'is_array'));
+             // #2263 B1: the tier is the Project Manager's and the Founder's only (Access::can('support.tier') and the role); so is the Undo of a tier change
+@@ -104,6 +108,8 @@
+                 $isTier = ($a['type'] ?? '') === 'set_field' && ($a['field'] ?? '') === 'tier';
+                 if (($a['type'] ?? '') === 'undo') { $q = $pdo->prepare('SELECT undo_data FROM support_thread WHERE id = ? AND ticket_id = ?'); $q->execute([(int) ($a['line_id'] ?? 0), $id]); $u = json_decode((string) $q->fetchColumn(), true); $isTier = is_array($u) && ($u['field'] ?? '') === 'tier'; }
+                 if ($isTier) { require_once __DIR__ . '/../../app/lib/SupportRun.php'; $tw = SupportRun::tierWhy(); if ($tw !== '') Response::error($tw . '.', 403, 'not_allowed'); }
++                if (($a['type'] ?? '') === 'task_withdraw') require_once __DIR__ . '/../../app/lib/SupportRun.php';
++                if (($a['type'] ?? '') === 'task_withdraw' && ($wk = SupportRun::task($pdo, (int) ($a['task_id'] ?? 0))) && (int) $wk['ticket_id'] === $id && ($ww = SupportRun::mayWithdrawBrief($pdo, $wk)) !== '') Response::error($ww . '.', 403, 'not_allowed');   // #2529: move 21931 (1)
+             }
+             $rs = $apply($acts, !empty($in['one']));
+             $okN = count(array_filter($rs, fn ($x) => $x['ok']));
+--- a/app/lib/staging-tables.php	2026-12-25 21:33:44.794620783 +0000
++++ b/app/lib/staging-tables.php	2026-12-25 21:33:52.469341156 +0000
+@@ -84,7 +84,7 @@
+     public const FOLLOWS_LIKE = ['/_cache$/', '/_counts?$/', '/_tally$/', '/_loads$/', '/^search_/', '/^crawl_/', '/^ip_/', '/_log$/', '/^tvchk_/', '/^_moved_/'];
+ 
+     /** Staging's own: kept; never carried. Views and taps from staging visits are staging's (Jason, 2026-11-15, choice 5). */
+-    public const OWN = ['dispatch_state', 'dispatch_runs' /* the scheduler's dispatcher (Dispatcher, #608): each site's own jobs, set-asides and runs */, 'founder_mail_sent' /* what the site emailed the Founder (FounderMail): each site its own; staging sends nothing */, 'control_gauge_task_git' /* the sessions' queue moves each site applied (GaugeTasks::fromGit): live's own; staging never reads git */, 'site_share_flags' /* each session move flagged once for its machinery ticket (SiteShare::afterMoves, #2534): keyed by the moves each site applied from git, so live's own, as control_gauge_task_git */, 'control_queue_apply' /* the queue review's apply, step by step with each ticket's row before it for Undo (QueueReview::apply, #618): run by a queue move from git, so live's own, as control_gauge_task_git */, 'help_g1_answered' /* Help plan G1's data fix (2026-12-10, #628): the stall help requests it answered, each with its answered_at before, for its Undo; live's own, as control_queue_apply */, 'help_g17_answered' /* Help plan G17's data fix (2026-12-10, #628): the help requests of calls that ended on their question, each with its answered_at before, for its Undo; live's own, as help_g1_answered */, 'open_load_batches' /* a load's batch keys (IR-0001, 2026-11-24): what each batch did, so a resend does nothing twice */, 'control_alarms' /* the Control Board's alarms (decisions/0171 §7): each site raises its own */, 'control_incidents' /* their Incident Reports, IR-#### (the one engine, P12): each site's own, as its alarms are */, 'control_errors' /* the board's sensor: server errors on every path since stage B (#2125), path and status only, 7 days (0171 §5's note) */, 'control_browser_errors' /* the catcher's browser reports (ControlSensor::browser, #2125): a page's path and a scrubbed message, 7 days; each site's own, as control_errors */, 'control_maintenance' /* and its maintenance windows (0171 §2.5): each site's own */, 'system_pauses' /* what the system paused at a fault, with its alarm (decisions/0175 §3): each site's own, as its alarms are */, 'control_readings' /* the historian's readings (0171 §6): each site's own */, 'control_daily' /* and its daily rows */, 'control_log' /* the board's logbook (0171 §10): each site's own */, 'team_runs' /* the Team's runner's log (TeamRunner, Piece 2 P2-3): it runs on each site (on live since decisions/0182 release 0), so its runs are each site's own; what they did travels in the queue's records */, 'pm_approvals', 'pm_flags', 'pm_watch', 'pm_spend' /* the Project Manager's approvals, flags, watch and spend ledger (PmCommand, decisions/0182 release 3): each site's own, as team_runs */, 'preflight_results' /* each site's own pre-flight diagnosis (Preflight.php) */, 'system_tickets' /* which ticket each red pre-flight line or alarm opened (SystemTickets, item 5): live's own; staging opens none */, 'ticket_guard' /* each system-made ticket's path and subject (TicketGuard, #2031): one per cause and the growth check; each site's own, as system_tickets */, 'preflight_runs' /* and its run log, each with its report */, 'staging_mail', 'staging_s3', 'staging_held', 'staging_allow', 'staging_pace', 'stg_plan', 'stg_base', 'stg_changes', 'stg_renumber', 'stg_id_refs', 'stg_conflicts', 'stg_outbox_seen', 'pub_journal', 'stg_bar_used',
++    public const OWN = ['support_brief_marks' /* Jason's Review and Decide marks on a ticket, his view only (SupportQueue::markBrief, #2529): never carried */, 'dispatch_state', 'dispatch_runs' /* the scheduler's dispatcher (Dispatcher, #608): each site's own jobs, set-asides and runs */, 'founder_mail_sent' /* what the site emailed the Founder (FounderMail): each site its own; staging sends nothing */, 'control_gauge_task_git' /* the sessions' queue moves each site applied (GaugeTasks::fromGit): live's own; staging never reads git */, 'site_share_flags' /* each session move flagged once for its machinery ticket (SiteShare::afterMoves, #2534): keyed by the moves each site applied from git, so live's own, as control_gauge_task_git */, 'control_queue_apply' /* the queue review's apply, step by step with each ticket's row before it for Undo (QueueReview::apply, #618): run by a queue move from git, so live's own, as control_gauge_task_git */, 'help_g1_answered' /* Help plan G1's data fix (2026-12-10, #628): the stall help requests it answered, each with its answered_at before, for its Undo; live's own, as control_queue_apply */, 'help_g17_answered' /* Help plan G17's data fix (2026-12-10, #628): the help requests of calls that ended on their question, each with its answered_at before, for its Undo; live's own, as help_g1_answered */, 'open_load_batches' /* a load's batch keys (IR-0001, 2026-11-24): what each batch did, so a resend does nothing twice */, 'control_alarms' /* the Control Board's alarms (decisions/0171 §7): each site raises its own */, 'control_incidents' /* their Incident Reports, IR-#### (the one engine, P12): each site's own, as its alarms are */, 'control_errors' /* the board's sensor: server errors on every path since stage B (#2125), path and status only, 7 days (0171 §5's note) */, 'control_browser_errors' /* the catcher's browser reports (ControlSensor::browser, #2125): a page's path and a scrubbed message, 7 days; each site's own, as control_errors */, 'control_maintenance' /* and its maintenance windows (0171 §2.5): each site's own */, 'system_pauses' /* what the system paused at a fault, with its alarm (decisions/0175 §3): each site's own, as its alarms are */, 'control_readings' /* the historian's readings (0171 §6): each site's own */, 'control_daily' /* and its daily rows */, 'control_log' /* the board's logbook (0171 §10): each site's own */, 'team_runs' /* the Team's runner's log (TeamRunner, Piece 2 P2-3): it runs on each site (on live since decisions/0182 release 0), so its runs are each site's own; what they did travels in the queue's records */, 'pm_approvals', 'pm_flags', 'pm_watch', 'pm_spend' /* the Project Manager's approvals, flags, watch and spend ledger (PmCommand, decisions/0182 release 3): each site's own, as team_runs */, 'preflight_results' /* each site's own pre-flight diagnosis (Preflight.php) */, 'system_tickets' /* which ticket each red pre-flight line or alarm opened (SystemTickets, item 5): live's own; staging opens none */, 'ticket_guard' /* each system-made ticket's path and subject (TicketGuard, #2031): one per cause and the growth check; each site's own, as system_tickets */, 'preflight_runs' /* and its run log, each with its report */, 'staging_mail', 'staging_s3', 'staging_held', 'staging_allow', 'staging_pace', 'stg_plan', 'stg_base', 'stg_changes', 'stg_renumber', 'stg_id_refs', 'stg_conflicts', 'stg_outbox_seen', 'pub_journal', 'stg_bar_used',
+         'journey_views', 'member_post_views', 'content_likes', 'journey_likes', 'gallery_downloads', 'gallery_uses', 'gallery_picks', 'gallery_pick_sends', 'gallery_guest', 'gallery_guest_items',
+         'gallery_guest_keys', 'market_saves', 'market_contacts', 'search_opens', 'member_post_holds', 'member_post_prefs', 'messages', 'message_threads', 'message_members', 'business_messages',
+         'comms_messages', 'comms_route' /* the one dispatcher's messages and their routes (decisions/0172): staging's own, as its messages are */, 'comms_setup_log' /* Communications' changes made on staging (0167) */, 'listing_requests', 'listing_request_sends' /* visitors' requests to unclaimed listings' emails and their pace (0172 §3.3): staging never sends them */, 'business_message_reads', 'business_message_mutes', 'guest_inquiries', 'guest_inquiry_messages', 'contact_requests', 'site_form_entries', 'verify_requests', 'verification_attempts',

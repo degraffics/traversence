@@ -26,6 +26,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
 import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 import { look, readDw } from './live-read-dw.mjs';   // #2067 r2j: a Done-when page's read
+import { hoursOf, readSiteShare, logLines } from './live-read-site-share.mjs';   // #2541: read=site-share
 
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
@@ -84,12 +85,14 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   support: () => [SUPPORT_LIST, ...(/^\d{1,9}$/.test(ID) ? [`/admin/dashboard/support/${ID}`] : [])],
   // founder (#2263 move 20671): the Founder-only pages as the test Founder reads them (Direct upload, with the ticket in the order/run field)
   founder: () => [`/admin/config/directupload${/^\d{1,9}$/.test(ID) ? '?ticket=' + ID : ''}`],
+  // #2541: /api/site-share.php?hours=N (#2534), read in the signed-in page below: no page is opened
+  'site-share': () => (hoursOf(process.env.HOURS) ? [] : null),
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
 if (!PAGES[READ]) fail(`READ must be one of: ${Object.keys(PAGES).join(', ')}.`);
 const paths = PAGES[READ]();
-if (!paths) fail(READ === 'card' ? 'For card, put the service\'s name (letters, digits, spaces and . ( ) & \' -) in the order/run field.' : READ === 'meta' || READ === 'rows' ? 'TABLE must be an operational table\'s name (letters, digits and _; no tables of people), and the search letters, digits and _ :.-' : 'ORDER_ID must be the order\'s number (digits only).');
+if (!paths) fail(READ === 'site-share' ? 'For site-share, hours must be a whole number from 1 to 720.' : READ === 'card' ? 'For card, put the service\'s name (letters, digits, spaces and . ( ) & \' -) in the order/run field.' : READ === 'meta' || READ === 'rows' ? 'TABLE must be an operational table\'s name (letters, digits and _; no tables of people), and the search letters, digits and _ :.-' : 'ORDER_ID must be the order\'s number (digits only).');
 const AS = READ === 'founder' || String(process.env.AS || '').trim() === 'founder' ? 'founder' : 'executive';   // #2263: the login the named pages are read as
 const NAME = { executive: 'the test Executive', founder: 'the test Founder' };
 const NO_FOUNDER = 'CHECK_ACCOUNTS has no staff.founder login yet (System Configuration → Test accounts: Replace sign-ins makes it and writes the secret)';
@@ -231,6 +234,15 @@ try {
       const b = Buffer.from(JSON.stringify(q)).toString('base64'); const n = Math.ceil(b.length / 60000);
       console.log('::group::queue.json'); for (let i = 0; i < n; i++) console.log(`QUEUEB64 ${i + 1}/${n} ` + b.slice(i * 60000, (i + 1) * 60000)); console.log('::endgroup::');
     }
+  }
+  if (READ === 'site-share') {   // #2541: the endpoint's JSON as the test Executive, GET only (the route above refuses anything else)
+    const hours = hoursOf(process.env.HOURS);
+    await p.goto(SITE + '/admin/', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});   // the fetch runs from the site's own origin, with its cookie
+    const res = await p.evaluate(async ([src, h]) => (0, eval)('(' + src + ')')(h), [readSiteShare.toString(), hours]);
+    if (res.json) writeFileSync(`${OUT}/site-share.json`, JSON.stringify(res.json, null, 1));
+    const out = logLines(res, hours, process.env.TO_LOG === '1');
+    for (const l of out.lines) console.log(l);
+    if (!out.ok) process.exit(1);
   }
   if (READ === 'verify' && TICKET > 0) {   // #2162: a Done when proved by the ticket's own records is read from its thread (control_ticket_sessions, GET only), kept as ticket-thread.json/.txt
     const th = await p.evaluate(async (ticket) => {

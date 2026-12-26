@@ -1,0 +1,95 @@
+{
+ "ticket": 2570,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-list-order-2570",
+ "checked_against": "degraffics/traverse-3way-sync main f685c3d (Sync: 2026-12-26 12:41 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_status_list"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:listByStatus"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:listOrder"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:advance"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:nextInOrder"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:orderBy",
+  "app/lib/SupportQueue.php:hiddenSql",
+  "app/lib/SupportQueue.php:listPage",
+  "app/lib/SupportQueue.php:nextInOrder",
+  "app/lib/SupportQueue.php:listByStatus"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:listOrder",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "listOrder",
+     "list order",
+     "one order"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "each status section's rows",
+   "expected": "inside each status: Critical first, then the highest tier, then due; a private row last, by number",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "each status section's rows",
+   "expected": "the same order on a phone; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

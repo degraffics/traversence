@@ -1,0 +1,207 @@
+{
+ "ticket": 2528,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-action-result-2528",
+ "checked_against": "degraffics/traverse-3way-sync main 067d58a",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/support.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportAct.php"
+  },
+  {
+   "kind": "table",
+   "name": "support_action_keys"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_action_keys",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:moves",
+  "app/lib/SupportQueue.php:save",
+  "app/lib/SupportQueue.php:standing",
+  "app/lib/SupportQueue.php:questionMarks",
+  "app/lib/SupportQueue.php:access",
+  "app/lib/SupportIntake.php:receive",
+  "website/js/tv-ask.js:choose",
+  "website/js/tv-strip.js:leave"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportAct.php:begin",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "idempoten",
+     "one-time key",
+     "requestid",
+     "X-Idempotency-Key"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AccountDomains.php:496 (an outside service's key, not our own endpoint's)",
+     "app/lib/Domains.php:406 (the same)",
+     "decisions/0098-order-system.md:209 (QuickBooks requestid: an outside service's key)",
+     "decisions/0184-the-support-queue.md:68 (a one-time key on Create ticket's form; this release asks it for every page action)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportAct.php:look",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Look now",
+     "We can't tell"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "design/mockups/2487/README.md:125 (the words, drawn)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportAct.php:conflicts",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Keep theirs",
+     "conflict",
+     "was changed"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "design/mockups/2487/README.md:278 (theirs or yours)"
+    ]
+   }
+  },
+  {
+   "ref": "website/js/tv-act.js",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "TvAsk.busy",
+     "Sending…",
+     "Nothing changed"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/js/tv-ask.js:545 (busy: a spinner only, no result; reused through TvAsk.choose and kept for the boxes)"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/support-ticket-console.php:tv_support_ticket_script",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "beforeunload",
+     "Not saved yet",
+     "visibilitychange"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/js/tv-strip.js:53 (the command strip's leave question and its words, reused)",
+     "website/js/tv-editor.js:604 (beforeunload: a browser dialog, not used, R24)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "a button whose answer is cut off",
+   "expected": "Sending…, then We can't tell with Look now; Look now finds it done; done once",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/action_result.mjs"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 390,
+   "element": "failed, offline, greyed, unsaved, leave, conflict, changed elsewhere, Restart it",
+   "expected": "as drawn in #2487's action-*, t6-* and t4-late",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/action_result.mjs"
+  },
+  {
+   "page": "/api/support.php",
+   "account": "executive",
+   "width": 1280,
+   "element": "one-time keys, look, stamp, the save conflict, the late step",
+   "expected": "a key is done once; failures change nothing; theirs and yours on a conflict",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/action_result.php"
+  },
+  {
+   "page": "/admin/dashboard/support/<id>",
+   "account": "executive",
+   "width": 1280,
+   "element": "a live ticket's page",
+   "expected": "loads /js/tv-act.js; its buttons carry aria-disabled with data-why, never disabled",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}

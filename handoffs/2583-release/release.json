@@ -1,0 +1,44 @@
+{
+ "ticket": 2583,
+ "title": "Who may withdraw or ask again a question to Jason: on the page Jason only; the CEO and the PM through their tasks, an empty carrier failing closed",
+ "why": "SupportRun::founderActorWhy gates Withdraw and Ask again on a question asked of Jason, and matched the CEO or the Project Manager by the staff row's job title as well as its role (an unanchored match, so 'Assistant to the Project Manager' passed too); mayWithdrawBrief fell back to the caller's $who, a session's name, when an agent's result carried no task role. CTO notes 22786 and 23044 (the condition on 5b's Tier 4 Go), ADR 23045 (a), PM 23049. Release & QA's No-go 23134: no staff login can hold the CEO or PM role (StaffLogin::ROLES), so a role match on the page opened it to nobody while the words named them; the PM's ruling 23135 (option 2): on the page only Jason, the CEO and the PM act through their tasks.",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/admin/support-ticket-console.php",
+  "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md"
+ ],
+ "map": "handoffs/2583-map.json",
+ "changes": [
+  {
+   "what": "founderActorWhy: on the page only Jason (Access::isFounder); any staff login, no login or a failed read is refused with 'Only Jason withdraws a question asked of him, or asks it again, on this page; the CEO and the Project Manager do it through their own tasks'. No title or role string is read",
+   "where": "SupportRun.php: founderActorWhy"
+  },
+  {
+   "what": "mayWithdrawBrief, an agent's source: only the role of the task that carries the result (applyResult's carrier); an empty carrier is refused, never read from $who",
+   "where": "SupportRun.php: mayWithdrawBrief"
+  },
+  {
+   "what": "The question's fold says who: 'Only Jason asks a question again or withdraws it here; the CEO and the Project Manager do it through their own tasks.' (and the fallback reason)",
+   "where": "support-ticket-console.php: tv_support_founder, tv_support_founder_steps"
+  },
+  {
+   "what": "FAQ 0130: on the page only Jason; the CEO and the PM through their own tasks, checked by the task's role, never a name or a job title",
+   "where": "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/founder_actor_role.php",
+  "tools/support-step5-tests/support-founder-page-test.php",
+  "tools/support-step5-tests/founder_answer_flow.php",
+  "tools/support-step5-tests/founder_wait.php",
+  "tools/support-step5-tests/founder_remind.php"
+ ],
+ "evidence": "Built on the live mirror 6867c56 (Sync: 2026-12-26 07:04 UTC). founder_actor_role 29/0 with this release, 19 fail on live: every StaffLogin::ROLES role refused on the page (manager, admin… with CEO/PM titles too), Jason allowed, the api door asks both checks, the words on the page and the FAQ, an empty carrier refused whatever $who says, a CEO task's result (applyResult) still withdraws. 5b's tests changed to the ruling (a staff CEO/PM login was a value no login can hold): support-founder-page-test passes (36/0, 60/0; Jason's own fold is the open one), founder_answer_flow 47/0. founder_wait 157/0 and founder_remind 135/0 (their agent withdrawals carry the task's role as applyResult does). Unchanged: founder_answer_guard 29/0, task_contract 31/0, b1_actions 35/0, tier_true 90/0, action_result 31/0, test_support_visibility 61/0. Shots: handoffs/2583-design. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/founder_actor_role.php",
+   "what": "On the page a staff login (any storable role, any title) is refused and Jason allowed; an empty carrier is refused; a CEO task's result still withdraws"
+  }
+ ],
+ "way_back": "Withdraw the release: SupportRun.php, support-ticket-console.php and FAQ 0130 return to live's copies (6867c56). Nothing is written."
+}

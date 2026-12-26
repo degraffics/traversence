@@ -70,3 +70,11 @@ Zip qb-probe-2415-2.zip (QbProbe.php only), built on Sync 2026-12-25 14:14 UTC; 
 The 0098 evidence note goes in its own docs PR.
 What the system learned: a handover PR carries only its pair, handoffs/ and tools/<area>-tests/, so a decision note
 for the same work goes in its own PR (release_send.py handover_pair).
+
+## Release 3 (2026-12-25): a second run reuses the kept card
+Record 43648 (release 2's first run): 5v, the void after the partial capture, was refused with 400 PMT-6000, and 5w read the charge as still
+CAPTURED. The never-void rule stands. The same run stopped at a0, with 409 PMT-4009 "Card already exists" (incident 22618).
+Release 3 takes the card id Intuit names and goes on (QbProbe::existingCard). The stand-in now answers the same way, and the test runs a
+second ask in a row. qb-probe.php gives 93 passed, 0 failed. Zip qb-probe-2415-3.zip, built on Sync 16:10 UTC.
+What the system learned: a check against an outside sandbox has to run again cleanly on its own leftovers (here, a saved card), and its
+stand-in has to keep that state too.
