@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
-    "kind": "end",
-    "body": "1a is live: merged by release-send at 21:16 UTC (PR #2964, zip 8db21007\u2026268a, move 22771), carried by Sync 21:18 UTC (traverse-3way-sync 2f86cb9); all 10 files byte-identical to the zip. Claims returned (support-visibility-2525). Builders 2a, 6a, 7, 5a told. Still open: PR #2963 (support_move.py, https://github.com/degraffics/traversence/pull/2963) to merge; 1b (Details line and pencil, per-item Verify form, Billing \u2192 Finance with the CFO's conditions); 22519 (9), (10) with 6a. Hand-off: handoffs/2525-build.md.",
-    "role": "builder"
-   },
-   "n": 22772,
-   "at": "2026-12-25T21:32:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
     "kind": "result",
     "body": "Hand-off at live on PR #2969 (https://github.com/degraffics/traversence/pull/2969, handoffs/2525-build.md only: rounds to live, what the system learned); builders 2a, 6a, 7, 5a and the PM told. Needed: merge PR #2969 and PR #2963 (https://github.com/degraffics/traversence/pull/2963).",
     "role": "builder"
@@ -4781,7 +4770,21 @@
    "note": "Not a fault: founder_wait and founder_page failed only in #2563's older branch copies; main's copies pass on live and with 3c (157/0, 36/0; Release & QA on #2583, builder move 23151).",
    "n": 23171,
    "at": "2026-12-26T11:52:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2569,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2569 build gate, separate session, zip a30a6578\u2026addf (PR #3000, head d2fcdb055; SupportRun.php +14 -1, SupportQueue.php +2 -2, FAQ 0155). Laid over fresh copies of live 832a2f7 (Sync 10:52 UTC, still live), paused and unpaused, a new copy per test. Every test exits 0 both ways: support_ceo_viewer-test (the Done-when) 18/0, support-list-waiting-test 38/0, ticket_true 16/0, ticket_true.mjs 14/0, founder_wait 157/0, founder_remind 135/0, founder_answer_flow 47/0, support-founder-page-test 96/0, support-list-status-test 47/0, support-list-wrap-test 47/0, ticket_layout 18/0, ticket 27/0, b1_actions 35/0, test_support_visibility 61/0, support-one-line-test 130/0, no_dead_ends 40/0, site-share-display-test 33/0. The Done-when fails on live alone (8 fails). Read: the CEO task's packet gains 'waiting_for_you', read as no login (uid 0) and keeping only rows with 'full' set, so a private ticket is never named in a packet that leaves the site. A failed read says so instead of giving a wrong count. The 'ceo' viewer comes only from this packet call: tv_support_viewer() never returns it, so the page is unchanged. The titles and lines are run through unmark(). Nothing is removed; php -l clean, with no 8.1+ syntax. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "a30a65786853b9780add167be8855cb69ccf538129a7b8a45f85b92aa9b4addf"
+   },
+   "n": 23172,
+   "at": "2026-12-26T11:53:25Z"
   }
  ],
- "last_n": 23171
+ "last_n": 23172
 }
