@@ -13,13 +13,14 @@ for (const w of [1280, 390]) {
   await p.goto('file://' + dir + '/true.html');
   ok(`${w} true: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth));
   ok(`${w} true: the current Done-when is shown, 3 items`, await p.locator('#st-dwnow').isVisible() && await p.locator('#st-dwnow li').count() === 3);
-  const f = p.locator('#st-tleft');
+  const f = p.locator('#st-tdone');   // #2527 r3b (B9): the done tasks, hand-offs among them, fold away under Done
   ok(`${w} true: the finished hand-offs fold starts closed, its rows hidden`, !(await f.evaluate((d) => d.open)) && !(await f.locator('tr.trow').first().isVisible()));
   await f.locator('summary').click();
   ok(`${w} true: a tap opens it, its 3 rows shown`, await f.evaluate((d) => d.open) && await f.locator('tr.trow').count() === 3 && await f.locator('tr.trow').first().isVisible());
   ok(`${w} true: still no sideways scroll with it open`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.goto('file://' + dir + '/escalated.html');
-  const wt = p.locator('#st-wait');
+  const wt = p.locator('#st-sum .st-wait');   // #2527 r3b: since 3a, #st-wait is the one true line at the top; waitingOn's own words are in Details' Waiting on row
+  if (!(await p.locator('#st-sum').evaluate((d) => d.open))) await p.locator('#st-sum > summary').click();   // Details starts folded at 390
   ok(`${w} escalated: "Waiting on: The Project Manager, …" is shown and within the width`, await wt.isVisible() && /^Waiting on: The Project Manager, /.test(await wt.innerText()) && await wt.evaluate((e) => e.getBoundingClientRect().right <= innerWidth + 1));
   ok(`${w} escalated: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
