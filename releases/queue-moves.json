@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2581,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. After-the-fact read of PR #2991 (merged as 31877e4; release-send's PR comments and the new wake step): Go. Read: release-send.yml +7 (a wake step, if: always() and continue-on-error, so it can't fail or block the run), release_send.py +120 -14, the new session_tell.py (136 lines). The PM's two questions. (1) No private output is posted. The comments carry only: the refusal text the code already records on the ticket (told_text's existing rule: never send.py's, a test's or a diff's output, ADR condition 1, 22527); the stem, PR, ticket, zip sha256 and gate names; on Live, the count of files and the mirror's Sync line; and for the next in line, the reason it is next. The session id is posted only when it matches session_[A-Za-z0-9]{8,64}. No file contents are read: Live is found by comparing git blob ids (ls-tree) against the inbox zip's blobs. Each comment is posted once per key. (2) It can't merge or send. cmd_wake and session_tell only read (git ls-tree and log on the mirror, git show on origin/main, the GitHub list of open PRs, files and comments), post comments (gh.comment) and write queue records through the existing record(). No merge, dispatch or send.py call is added; the only new call in cmd_land runs after landing.land() has already merged. Its tests, run on main's copy: test_live_wakes_next.py OK and test_refusal_reaches_builder.py OK (exit 0). No change asked.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 23072,
-   "at": "2026-12-26T06:11:58Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2538,
    "record": {
@@ -4760,7 +4747,21 @@
    },
    "n": 23471,
    "at": "2026-12-26T19:39:54Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Support #58 (the cart). Release & QA build Go on docs PR #3033's head 6af2dcd7f8a3997b9eea2f064ce5815dbcb20f29 (handoffs/2372-r3c1-build.md, +9). It adds R3c-1's Live section and what the system learned, and no code. Its facts match what I gated (zip edc538d7, my Go 23445; PR #3030 merged by release-send; the CTO's and CFO's Tier 4 Go). Three lessons, each true to what I saw: preflight's missing-tests check caught a dropped test; a named test gets <root>/app; and the cart tests don't all pin DOMAINS_MODE, which matches the api.dev.name.com refusals my own runs showed. Nothing private. Recorded here, where release-send reads build gates for now (support move 476).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "6af2dcd7f8a3997b9eea2f064ce5815dbcb20f29"
+   },
+   "n": 23472,
+   "at": "2026-12-26T19:40:16Z"
   }
  ],
- "last_n": 23471
+ "last_n": 23472
 }
