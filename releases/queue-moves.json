@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "Measure how much of the work the site does: for every support ticket, count the moves made by the site's own code and agents against those made by sessions, and show the share on the ticket and on the queue's list. A session move on a ticket that isn't machinery work opens a machinery ticket by code, naming the step the site didn't take. The session manager's check-in reads the share.",
-    "why": "Jason, 2026-12-25 ~15:00 UTC: 'I also want you to ensure the site is doing more of the work, so monitoring it and stepping in for machinery fixes is expedited and is the only work that can bypass site functions.' Today 711 of 713 queue records came from sessions (22277); without a count, success can't be seen.",
-    "source": "",
-    "goal": "launch checklist: tickets move with no session",
-    "goal_words": "launch checklist: tickets move with no session",
-    "level": "urgent",
-    "done_when": "site-share-test passes"
-   },
-   "n": 22459,
-   "at": "2026-12-25T14:49:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4707,7 +4692,18 @@
    },
    "n": 22858,
    "at": "2026-12-26T00:07:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+   "record": {
+    "kind": "result",
+    "body": "Re-review of PR #2974 at new head ddac5be6 (delta from a71d41c8, replaces move 22853): Go. Delta only adds gate_roles.builder_problem (planning/build/tier4 refused at record time from the session that recorded the ticket's start, via release_send.moves_history), its test, and a handoff file. Exit 0: test_gate_role_accepted (12), gates_test (20), release_send_test (48), release-send-refusal-test, test_gate_tooling. moves_history(2526) finds the builder's start 22445 in 0.19 s. Note: ticket_moves fails open on a git error; release_send.gates() still refuses at send. Not merged: Jason's.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22859,
+   "at": "2026-12-26T00:07:50Z"
   }
  ],
- "last_n": 22858
+ "last_n": 22859
 }
