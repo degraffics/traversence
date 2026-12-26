@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "Follow-ups from #2523: (1) batchrun_run_test fails on live's code, before #2523; (2) Scheduler's batch_tick description says 'for three hours \u2026 never a retry', which isn't what BatchRun does: make the words true; (3) the CTO's should-fix, adding high_risk and data_reason to the release.json of support build jobs; (4) fold ticket 6's two per-call machinery tickets from task #581 into one, now that ",
-    "why": "Left over from #2523 (handoffs/2523-build.md); deferred so the gated sha didn't change.",
-    "source": "",
-    "goal": "protects the release checks (gate evidence)",
-    "goal_words": "protects the release checks (gate evidence)",
-    "level": "due",
-    "done_when": "batchrun_run_test passes on live's code"
-   },
-   "n": 22468,
-   "at": "2026-12-25T14:50:39Z"
-  },
-  {
    "session": "Session (session_01CXLi5jBmyLrJmsHZRXthnp)",
    "id": 2525,
    "record": {
@@ -4701,7 +4686,21 @@
    },
    "n": 22867,
    "at": "2026-12-26T00:54:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2531,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate, separate session (replaces in-session 22798, voided 22838). Zip 26cb7621\u2026 matches releases/handover on claude/sq-r7-replies-drafts (e7ede6c674). Laid over a fresh mirror at 71fe201 (Sync 2026-12-26 00:18 UTC, still live), exit codes: support-reply-drafts.php 51/0 (fails on live alone: tests the change), support-reply-drafts.mjs 90/0 in Chromium, r4b.mjs 49/0; r4b.php 39/0 on zip and on live once the test DB's root takes a passwordless TCP login (38/1 before: its child connects as root, setup only). Drops: only the JS helpers rpclose/rpopen, replaced by tv_support_box_script, declared in the handover and cleared by the CTO's Prior Ruling Check 22793; SupportQueue.php adds only (note, replyHeld, replyTo, NOTE_WHERE); api adds case note, the held-reply 422 and #2549's fail-closed else (403 private when access() is missing; the page shows only the private line). Code read: SQL through existing line() and bound calls; new markup escaped (tv_w_e; login int; script data via json_encode with HEX flags); tv-draft.js restores by .value only, keys carry the login, skips password/hidden/file/data-no-draft and one-time-code/cc-/card/token names, 7-day sweep, member replies tab-only; no alert/confirm/prompt (R24); php -l clean, no post-8.0 syntax. Not run: PHP 8.0, MySQL 5.7, live. Tier 4 on this sha is the CTO's (22793 was on 3c79e8b9).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "26cb76218cbdd510b1aabfc12faa942daa068a21053d9e8fef483a3cf54fe2f0"
+   },
+   "n": 22868,
+   "at": "2026-12-26T00:56:45Z"
   }
  ],
- "last_n": 22867
+ "last_n": 22868
 }
