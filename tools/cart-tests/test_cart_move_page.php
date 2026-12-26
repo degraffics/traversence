@@ -15,7 +15,8 @@ $thrown = function (callable $f): string { try { $f(); return ''; } catch (Throw
 $host = getenv('DB_HOST') ?: '127.0.0.1'; $user = getenv('DB_USERNAME') ?: 'tv'; $pw = getenv('DB_PASSWORD') ?: 'tv';
 $adm = new PDO("mysql:host=$host", $user, $pw, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $adm->exec('DROP DATABASE IF EXISTS cart_move_page_test'); $adm->exec('CREATE DATABASE cart_move_page_test');
-$env = ['DB_HOST' => $host, 'DB_DATABASE' => 'cart_move_page_test', 'DB_USERNAME' => $user, 'DB_PASSWORD' => $pw, 'APP_SECRET' => 'cart-move-page-test', 'QB_ENV' => 'sandbox', 'QB_TEST_API' => 'http://127.0.0.1:9'];
+$env = ['DB_HOST' => $host, 'DB_DATABASE' => 'cart_move_page_test', 'DB_USERNAME' => $user, 'DB_PASSWORD' => $pw, 'APP_SECRET' => 'cart-move-page-test', 'QB_ENV' => 'sandbox', 'QB_TEST_API' => 'http://127.0.0.1:9',
+    'DOMAINS_MODE' => 'mock', 'DOMAIN_SALES_MODE' => 'mock', 'DOMAINS_MOCK_TAKEN' => '[]', 'SES_MODE' => 'off', 'MAIL_MODE' => 'log'];   // no test reaches Name.com or mail (the CTO, 23440)
 foreach ($env as $k => $v) putenv("$k=$v");
 require_once $root . '/app/lib/Database.php';
 require_once $root . '/app/lib/CartMove.php';
