@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Release & QA handoff (session_01CXLi5m6NqGBnwvLYRogYX1, at a handoff point; nothing half-done). Gates recorded: #2526 2a Go 22839; #2525 and #2529 after-the-fact Go 22841 and 22842; PR #2974 Go 22859 (unmerged, Jason's); #2531 r7 Go 22868; #2543 1b Go 22879 (test fix 22884); #2530 6a No-go 22893, then Go 22934 on 53ffe581; #2527 3a Go 22915 on e091ae6c; #2528 release 4 Go 22971 on 0d2650d1 (latest); #2536 2b Go 22991 on 82d0691e. Open for the next Release & QA session: (1) #2527 r3b: its zip ca61a357 got a No-go (22962) and is superseded; the builder rebuilds after release 4 is live (ADR 22938 (a): no 'Who can see it' row) and sends a new sha. (2) Any further rebuild of #2528 or #2536 on a newer Sync needs a new gate. (3) CTO Tier 4 notes outstanding: 22841 (support.php's method_exists guard; ruled at 22847/22848); 22904 (members() confirms an email exists; Look now follows merges to a restricted ticket's number). (4) Tickets opened: 22843 (api.php fails 5/50: its sandbox lacks FounderMail.php; it needs a passwordless DB user); 22880/22881 closed by #2973's merge of main's line 117. What the system learned: always run a gate's tests both paused and unpaused (6a's is_test bug showed only unpaused); use main's copy of a shared test when a branch is behind (1b, 2b); several releases share support-ticket-console.php, so compare a rebuild's hunks against its new base; the test harness needs MYSQL_TEST_USER with an empty password (api.php, b1_actions).",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22996,
-   "at": "2026-12-26T04:10:18Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:support-queue",
@@ -4770,7 +4759,21 @@
    },
    "n": 23395,
    "at": "2026-12-26T17:58:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go, with one condition before ON, on cart-placing-r3b1-2372.zip (PR #3023), sha256 c6ad4e28\u202676f7. I hashed and read CartCheckout.php and go-codes.php against the live mirror, and CartHold::place/removeFailed/cancel as live. (1) A member's tax takes a second press: accepted. With a GO Code in the cart and the tax unknown, CartCheckout::place sends tax -1, so CartHold::place makes the order's QuickBooks invoice (Automated Sales Tax from the billing address), refuses 409 with nothing held, voids that invoice, and the page shows the real figure before the buyer presses again. That's the price shown = price charged rule (0098, 22612 (1)) done with QuickBooks' own figure, never an estimate, and the page says why. An untaxed cart (plans, packs, domains, all NON) sends 0 and makes no invoice just to read it. Review's lines and prices come from the cart itself (CartLines plus each adapter's quote), never from the page, and a changed price or a line that left returns 'changed' with nothing held. (2) 'Remove it and pay $X' charges only the rest: CartHold::removeFailed cancels the failed item (its adapter's cancel, its order line cancelled, 'never charged' on the order), then step() captures the kept lines plus their own tax, as charged (22675). (3) Every action is a signed-in member's own order (CartHold::mine), and every action refuses with 'Nothing was held or charged' while CartHold::ON is off. Keep trying, Cancel (refused once a capture is sent) and view move no money themselves; all money is R1's, through guardReal (R29). Condition before ON (R38, polite to QuickBooks; book noise): each first press makes and voids one invoice, so a page or script resending tax null could make many voided invoices. Limit tax-only presses per holder (for example, 5 in 10 minutes, then 'Wait a moment', nothing made), or reuse that order's invoice for the second press inside the window instead of voiding it. Either is fine; reuse is better for the books.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "c6ad4e28cc6052548edc66b6426cc24daaa01f31b51af4187a14449fd97676f7"
+   },
+   "n": 23396,
+   "at": "2026-12-26T17:58:57Z"
   }
  ],
- "last_n": 23395
+ "last_n": 23396
 }
