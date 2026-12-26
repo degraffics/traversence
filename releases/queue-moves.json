@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-   "id": 2528,
-   "record": {
-    "kind": "start",
-    "body": "Release 4 of 7 (every action ends in a result) started; needs release 3 (#2527). Reading the design and live code.",
-    "role": "builder"
-   },
-   "n": 22441,
-   "at": "2026-12-25T14:45:28Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4713,7 +4702,18 @@
    },
    "n": 22840,
    "at": "2026-12-25T23:59:39Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2525,
+   "record": {
+    "kind": "result",
+    "body": "After-the-fact build review of live 1a (the PM's ask after incident moves 22836-22838), independent session. What went live is r4, zip 8db2100713f9\u2026268a (PR #2964, release-send f24905d, Release #866), not 5a7b446e (r2, gated at 22698); r4 is what I reviewed. sha matches the inbox zip; all 10 files byte-equal to the mirror at 2f86cb9 (Sync 21:18 UTC). Named tests on a copy of 2f86cb9 (MariaDB, PHP 8.3), exit codes: test_support_visibility 61/0 (also 61/0 on today's a3fcafc), ticket 27/0, related 34/0, task_contract 31/0, no_dead_ends 40/0, reply_step 57/0; on the copy unpaused (support-paused.json removed): r5t 59/0, lost_calls 4/0, r5h 9/0, task_states 37/0. api.php 45/5 (exit 1), the same 5 failures on the pre-1a mirror abbb113, so not caused by 1a: its temp copy lacks app/lib/FounderMail.php and merge/unmerge return empty; a named test that can't pass, ticketed separately. Code read of the added lines: SQL all bound or int-cast (hiddenSql ids intval, alias regex-checked); output escaped; the API checks access() on every ticket named in merge/unmerge/link/task_all; php -l clean, no post-8.0 syntax, no browser dialogs. Note for the CTO: the API's access check is inside if (method_exists('SupportQueue','access')), which fails open if access() were ever removed; the zip check's drop guard covers it today. Verdict: Go after the fact.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22841,
+   "at": "2026-12-26T00:01:29Z"
   }
  ],
- "last_n": 22840
+ "last_n": 22841
 }
