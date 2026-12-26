@@ -1,5 +1,5 @@
 diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
-index dedbaee..f341ae6 100644
+index dedbaee..761ed5f 100644
 --- a/sync-app/admin/support-console.php
 +++ b/sync-app/admin/support-console.php
 @@ -243,3 +243,78 @@ function tv_support_status_list(PDO $pdo): string
@@ -66,29 +66,65 @@ index dedbaee..f341ae6 100644
 +{
 +    return '<script>(function(){if(window.TvLine)return;var busy=false,timer=0,fails=0,tok=null;'
 +        . 'function ids(){var o={};document.querySelectorAll("[data-sq-line]").forEach(function(x){o[x.getAttribute("data-sq-line")]=1;});return Object.keys(o).slice(0,100);}'
-+        . 'function put(sel,id,f){document.querySelectorAll("["+sel+"=\\""+id+"\\"]").forEach(f);}'
-+        . 'function draw(r){Object.keys(r||{}).forEach(function(id){var s=r[id];if(!s)return;'
-+        . 'put("data-sq-line",id,function(x){x.textContent=s.line;x.setAttribute("data-sq-kind",s.kind);});'
-+        . 'put("data-sq-over",id,function(x){x.textContent=" · "+s.over;x.hidden=!s.over;});'
-+        . 'put("data-sq-late",id,function(x){x.textContent=s.late;x.hidden=!s.late;x.classList.toggle("on",/^Late/.test(s.late));});'
-+        . 'put("data-sq-count",id,function(x){x.textContent=s.count;x.hidden=!s.count;});'
-+        . 'put("data-sq-wheel",id,function(x){x.hidden=!s.running;});});}'
++        . 'function sqPut(sel,id,f){document.querySelectorAll("["+sel+"=\\""+id+"\\"]").forEach(f);}'
++        . 'function sqDraw(r){Object.keys(r||{}).forEach(function(id){var s=r[id];if(!s)return;'
++        . 'sqPut("data-sq-line",id,function(x){x.textContent=s.line;x.setAttribute("data-sq-kind",s.kind);});'
++        . 'sqPut("data-sq-over",id,function(x){x.textContent=" · "+s.over;x.hidden=!s.over;});'
++        . 'sqPut("data-sq-late",id,function(x){x.textContent=s.late;x.hidden=!s.late;x.classList.toggle("on",/^Late/.test(s.late));});'
++        . 'sqPut("data-sq-count",id,function(x){x.textContent=s.count;x.hidden=!s.count;});'
++        . 'sqPut("data-sq-wheel",id,function(x){x.hidden=!s.running;});});}'
 +        . 'function running(){return !!document.querySelector("[data-sq-wheel]:not([hidden])");}'
 +        . 'function next(){clearTimeout(timer);if(document.hidden)return;timer=setTimeout(ask,fails?Math.min(300000,60000*Math.pow(2,fails)):(running()?15000:60000));}'
 +        . 'function ask(){var l=ids();if(busy||!l.length||document.hidden)return next();busy=true;'
 +        . '(tok?Promise.resolve(tok):fetch("/api/auth/session.php",{credentials:"include"}).then(function(x){return x.json()}).then(function(s){tok=s.csrf_token||"";return tok;})).then(function(t){return fetch("/api/support.php",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","X-CSRF-Token":t},body:JSON.stringify({act:"standing",ids:l})});})'
-+        . '.then(function(x){if(!x.ok){tok=null;throw new Error(x.status);}return x.json();}).then(function(j){draw((j.data||j).standing);fails=0;}).catch(function(){fails++;}).then(function(){busy=false;next();});}'
++        . '.then(function(x){if(!x.ok){tok=null;throw new Error(x.status);}return x.json();}).then(function(j){sqDraw((j.data||j).standing);fails=0;}).catch(function(){fails++;}).then(function(){busy=false;next();});}'
 +        . 'document.addEventListener("visibilitychange",function(){if(!document.hidden)ask();else clearTimeout(timer);});'
 +        . 'window.TvLine={refresh:ask};next();})();</script>';
 +}
 diff --git a/sync-app/admin/support-ticket-console.php b/sync-app/admin/support-ticket-console.php
-index dfba817..20c84ed 100644
+index dfba817..709cb30 100644
 --- a/sync-app/admin/support-ticket-console.php
 +++ b/sync-app/admin/support-ticket-console.php
-@@ -192,6 +192,25 @@ function tv_support_private_page(PDO $pdo, array $t): string
-     return $h . '</div></div>';
+@@ -210,7 +210,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+     $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
+     $fd = tv_support_founder($pdo, $t); $fw = $fd !== null && $fd['wait'] !== null; $wait = SupportQueue::waitingOn($pdo, $t, $fd !== null && $fd['jason']);   // Jason, 2026-12-24 (#2263 move 20666): an Escalated ticket names the role it waits on at its tier; Jason only at Tier V
+     $tasks = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $tasks->execute([$id]); $tasks = $tasks->fetchAll(PDO::FETCH_ASSOC);
+-    $done = count(array_filter($tasks, fn ($x) => $x['status'] === 'Done'));
++    $one = SupportQueue::standing($pdo, $t, tv_support_viewer()); [$cnt, $done] = $one['tasks'];   // #2527: the count the list shows (taskCounts: a withdrawn task leaves both numbers, move 22183 (8))
+     $thread = array_reverse(SupportQueue::thread($pdo, $id));
+     $moves = SupportQueue::moves($t); $noMove = $fw ? tv_support_wait_status($fd['jason']) : 'No status change is open from ' . $stat;   // #2445
+     $areas = array_combine(SupportQueue::areas(), array_map('tv_support_area', SupportQueue::areas()));
+@@ -340,7 +340,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+     $h .= '<div class="r"><div class="st-top">' . $act('diag', 'Diagnostic', $dgWhy) . $act('esc', 'Escalate', $esWhy) . '<span class="sp"></span>'
+         . '<span class="st-dd stat"><label for="st-status">Status</label><select id="st-status" data-st="status"' . ($moves ? '' : $off($noMove)) . '>' . $mopts . '</select></span>'
+         . '<span class="st-dd"><label for="st-pri">Priority</label>' . str_replace('data-f="priority" class=""', 'id="st-pri" data-f="priority"', $sel('priority', SupportQueue::PRIORITIES, (string) $t['priority'])) . '</span></div>'
+-        . tv_support_wait_box($wait, $fd)
++        . tv_support_top_line($pdo, $t, $one, $fw ? tv_support_wait_box($wait, $fd) : '')   // #2527: the list's own line; the box only while he is waited for
+         // the move panel: what the engine wants besides the reason (only for the event chosen)
+         . '<div class="st-mvp" id="st-mvp" role="group" aria-label="Change status"><span class="only-m"><label for="st-status-m">Move to</label><select id="st-status-m" data-st="status-m">' . $mopts . '</select></span>'
+         . '<div data-need="owner" hidden><label for="mv-owner">Who has it</label><input id="mv-owner" data-mv="owner" autocomplete="off"></div>'
+@@ -384,7 +384,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+         if ($isLeft) $lrs .= $row; else $trs .= $row;
+     }
+     $leftFold = $nLeft ? '<details class="grp" id="st-tleft"><summary>Finished hand-offs <span class="cnt2">(' . $nLeft . ': withdrawn or answered, kept for the record)</span><span class="sp"></span>' . $chev . '</summary><table class="g"><tbody>' . $lrs . '</tbody></table></details>' : '';
+-    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . count($tasks) . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
++    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . $cnt . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
+         . '<div class="st-tm" id="st-tm" hidden><button class="st-b" type="button" data-st="tadd"' . ($tkWhy !== '' ? $off($tkWhy) : ' title="Add a task the playbook does not add by itself"') . '>Add a task</button></div>'
+         . '<div class="st-rf" id="st-tf" hidden><label for="tf-task">The task (what is to be done)</label><input id="tf-task" autocomplete="off" data-spell>' . ($fw ? '<p class="st-ynote" id="tf-note">' . $e('The ticket works this task ' . $fd['when'] . ', then waits for Jason again.') . '</p>' : '') . '<p class="ak-note" data-st-tf hidden></p><div class="row"><button class="st-b fill" type="button" data-st="tfapply">Add task</button><button class="st-b" type="button" data-st="tfcancel">Cancel</button></div></div>'
+         . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
+@@ -498,6 +498,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+         . 'document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))return;["#st-dwform","#st-tierform","#st-rl"].forEach(function(id){var p=$(id);if(p&&!p.hidden)p.hidden=true;});});'
+         . 'if(window.innerWidth<768){var s=$("#st-sum");if(s)s.open=false;var rl=$("#st-rel");if(rl)rl.open=false;var th=$("#st-thread");if(th)th.open=false;}'
+         . '})();</script>';
++    $h .= tv_support_line_script();   // #2527: the line and the wheel kept true without a reload
+     $h .= '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';
+     // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
+     // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
+@@ -506,3 +507,22 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
+         . 't.classList.add("tz-else");var m=document.createElement("span");m.className="tz-mine";m.textContent=TvTime.fmt(t.getAttribute("datetime"),TvTime.zone(),false,true)+" your time";t.insertAdjacentElement("afterend",m);});document.querySelectorAll(".due-mine[data-due]").forEach(function(d){var c=TvTime.fmt(d.getAttribute("data-due"),TvTime.zone(),false,true);if(c&&!/ UTC$/.test(c)){var n=document.createElement("span");n.className="due-at";n.textContent=c+" your time";d.textContent=" (";d.appendChild(n);d.appendChild(document.createTextNode(")"));}});});</script>';   // UI/UX note: the deadline's moment in the viewer's zone   // #2379, R27: every <time data-tv-time> in the viewer's zone, labelled
+     return $h;
  }
- 
++
 +/**
 + * #2527 (support queue release 3a; design #2487 audit A1, A5, A8): the one line at the top of the ticket, from SupportQueue::standing(), the same as its row on
 + * the list: the sentence, since when (R27), how far over, the lateness, the task count and the progress wheel (#2333). While the ticket waits for Jason the
@@ -107,45 +143,6 @@ index dfba817..20c84ed 100644
 +        . '<div class="sq-f">' . implode('', array_map(fn ($x) => '<span>' . $x . '</span>', $facts)) . '</div>'
 +        . ((string) $s['next'] !== '' ? '<p class="sq-nx"><b>Next:</b> ' . $e((string) $s['next']) . '.</p>' : '') . '</div>' . $box;
 +}
-+
- function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): string
- {
-     // #2549 (the CTO's ruling 22848): without the check of who can see a ticket, the page shows nothing of it: it fails closed, never open
-@@ -210,7 +229,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
-     $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
-     $fd = tv_support_founder($pdo, $t); $fw = $fd !== null && $fd['wait'] !== null; $wait = SupportQueue::waitingOn($pdo, $t, $fd !== null && $fd['jason']);   // Jason, 2026-12-24 (#2263 move 20666): an Escalated ticket names the role it waits on at its tier; Jason only at Tier V
-     $tasks = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $tasks->execute([$id]); $tasks = $tasks->fetchAll(PDO::FETCH_ASSOC);
--    $done = count(array_filter($tasks, fn ($x) => $x['status'] === 'Done'));
-+    $one = SupportQueue::standing($pdo, $t, tv_support_viewer()); [$cnt, $done] = $one['tasks'];   // #2527: the count the list shows (taskCounts: a withdrawn task leaves both numbers, move 22183 (8))
-     $thread = array_reverse(SupportQueue::thread($pdo, $id));
-     $moves = SupportQueue::moves($t); $noMove = $fw ? tv_support_wait_status($fd['jason']) : 'No status change is open from ' . $stat;   // #2445
-     $areas = array_combine(SupportQueue::areas(), array_map('tv_support_area', SupportQueue::areas()));
-@@ -340,7 +359,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
-     $h .= '<div class="r"><div class="st-top">' . $act('diag', 'Diagnostic', $dgWhy) . $act('esc', 'Escalate', $esWhy) . '<span class="sp"></span>'
-         . '<span class="st-dd stat"><label for="st-status">Status</label><select id="st-status" data-st="status"' . ($moves ? '' : $off($noMove)) . '>' . $mopts . '</select></span>'
-         . '<span class="st-dd"><label for="st-pri">Priority</label>' . str_replace('data-f="priority" class=""', 'id="st-pri" data-f="priority"', $sel('priority', SupportQueue::PRIORITIES, (string) $t['priority'])) . '</span></div>'
--        . tv_support_wait_box($wait, $fd)
-+        . tv_support_top_line($pdo, $t, $one, $fw ? tv_support_wait_box($wait, $fd) : '')   // #2527: the list's own line; the box only while he is waited for
-         // the move panel: what the engine wants besides the reason (only for the event chosen)
-         . '<div class="st-mvp" id="st-mvp" role="group" aria-label="Change status"><span class="only-m"><label for="st-status-m">Move to</label><select id="st-status-m" data-st="status-m">' . $mopts . '</select></span>'
-         . '<div data-need="owner" hidden><label for="mv-owner">Who has it</label><input id="mv-owner" data-mv="owner" autocomplete="off"></div>'
-@@ -384,7 +403,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
-         if ($isLeft) $lrs .= $row; else $trs .= $row;
-     }
-     $leftFold = $nLeft ? '<details class="grp" id="st-tleft"><summary>Finished hand-offs <span class="cnt2">(' . $nLeft . ': withdrawn or answered, kept for the record)</span><span class="sp"></span>' . $chev . '</summary><table class="g"><tbody>' . $lrs . '</tbody></table></details>' : '';
--    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . count($tasks) . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
-+    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . $cnt . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
-         . '<div class="st-tm" id="st-tm" hidden><button class="st-b" type="button" data-st="tadd"' . ($tkWhy !== '' ? $off($tkWhy) : ' title="Add a task the playbook does not add by itself"') . '>Add a task</button></div>'
-         . '<div class="st-rf" id="st-tf" hidden><label for="tf-task">The task (what is to be done)</label><input id="tf-task" autocomplete="off" data-spell>' . ($fw ? '<p class="st-ynote" id="tf-note">' . $e('The ticket works this task ' . $fd['when'] . ', then waits for Jason again.') . '</p>' : '') . '<p class="ak-note" data-st-tf hidden></p><div class="row"><button class="st-b fill" type="button" data-st="tfapply">Add task</button><button class="st-b" type="button" data-st="tfcancel">Cancel</button></div></div>'
-         . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
-@@ -498,6 +517,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
-         . 'document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))return;["#st-dwform","#st-tierform","#st-rl"].forEach(function(id){var p=$(id);if(p&&!p.hidden)p.hidden=true;});});'
-         . 'if(window.innerWidth<768){var s=$("#st-sum");if(s)s.open=false;var rl=$("#st-rel");if(rl)rl.open=false;var th=$("#st-thread");if(th)th.open=false;}'
-         . '})();</script>';
-+    $h .= tv_support_line_script();   // #2527: the line and the wheel kept true without a reload
-     $h .= '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';
-     // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
-     // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
 diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
 index db99413..85ca1d3 100644
 --- a/sync-app/lib/SupportQueue.php

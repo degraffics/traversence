@@ -192,25 +192,6 @@ function tv_support_private_page(PDO $pdo, array $t): string
     return $h . '</div></div>';
 }
 
-/**
- * #2527 (support queue release 3a; design #2487 audit A1, A5, A8): the one line at the top of the ticket, from SupportQueue::standing(), the same as its row on
- * the list: the sentence, since when (R27), how far over, the lateness, the task count and the progress wheel (#2333). While the ticket waits for Jason the
- * box of tv_support_wait_box stays under it as it was (release 5 replaces that box).
- */
-function tv_support_top_line(PDO $pdo, array $t, array $s, string $box = ''): string
-{
-    $e = 'tv_w_e'; $id = (int) $t['id'];
-    $since = (string) $s['since'] !== '' && in_array((string) $s['kind'], ['running', 'stopped', 'waiting', 'late_step', 'new', 'queued'], true)
-        ? '<span class="sq-since">' . ((string) $s['kind'] === 'late_step' ? 'Its time ran out ' : 'Since ') . '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime((string) $s['since'] . ' UTC'))) . '" data-tv-time data-tv-short>'
-            . $e(gmdate('n/j/y g:i A', (int) strtotime((string) $s['since'] . ' UTC'))) . '</time></span>' : '';
-    $facts = array_filter([$since, (string) $s['late'] !== '' ? tv_support_late($s, $id) : '', tv_support_count($s, $id)]);
-    return tv_support_line_css() . '<style>.st-one{margin:.5rem 0;padding:.7rem .9rem;border:1px solid var(--tv-line,#DBD2BA);border-left:4px solid #C85A17;border-radius:.5rem;background:var(--st-card,#F6F1E4)}.st-one .sq-ln{display:inline;font-size:1.1rem;font-weight:600;line-height:1.3;color:inherit}.st-one .sq-ov{font-weight:600;color:#92400E}'
-        . '.st-one .sq-f{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.2rem;font-size:.8rem;color:var(--tv-meta,#5E4F3C)}.st-one .sq-late{display:inline}.st-one .sq-nx{margin:.2rem 0 0;font-size:.82rem}</style>'
-        . '<div class="st-one"' . ($box === '' && in_array((string) $s['kind'], ['waiting', 'late_step'], true) ? ' id="st-wait"' : ' id="st-one"') . ' data-sq-id="' . $id . '"><p style="margin:0">' . tv_support_line($s, $id) . tv_support_wheel($s, $id) . '</p>'
-        . '<div class="sq-f">' . implode('', array_map(fn ($x) => '<span>' . $x . '</span>', $facts)) . '</div>'
-        . ((string) $s['next'] !== '' ? '<p class="sq-nx"><b>Next:</b> ' . $e((string) $s['next']) . '.</p>' : '') . '</div>' . $box;
-}
-
 function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): string
 {
     // #2549 (the CTO's ruling 22848): without the check of who can see a ticket, the page shows nothing of it: it fails closed, never open
@@ -525,4 +506,23 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . '<script>document.addEventListener("DOMContentLoaded",function(){if(!window.TvTime)return;document.querySelectorAll("time[data-tz]").forEach(function(t){if(!t.title||t.title.indexOf("Your time:")!==0)return;'
         . 't.classList.add("tz-else");var m=document.createElement("span");m.className="tz-mine";m.textContent=TvTime.fmt(t.getAttribute("datetime"),TvTime.zone(),false,true)+" your time";t.insertAdjacentElement("afterend",m);});document.querySelectorAll(".due-mine[data-due]").forEach(function(d){var c=TvTime.fmt(d.getAttribute("data-due"),TvTime.zone(),false,true);if(c&&!/ UTC$/.test(c)){var n=document.createElement("span");n.className="due-at";n.textContent=c+" your time";d.textContent=" (";d.appendChild(n);d.appendChild(document.createTextNode(")"));}});});</script>';   // UI/UX note: the deadline's moment in the viewer's zone   // #2379, R27: every <time data-tv-time> in the viewer's zone, labelled
     return $h;
+}
+
+/**
+ * #2527 (support queue release 3a; design #2487 audit A1, A5, A8): the one line at the top of the ticket, from SupportQueue::standing(), the same as its row on
+ * the list: the sentence, since when (R27), how far over, the lateness, the task count and the progress wheel (#2333). While the ticket waits for Jason the
+ * box of tv_support_wait_box stays under it as it was (release 5 replaces that box).
+ */
+function tv_support_top_line(PDO $pdo, array $t, array $s, string $box = ''): string
+{
+    $e = 'tv_w_e'; $id = (int) $t['id'];
+    $since = (string) $s['since'] !== '' && in_array((string) $s['kind'], ['running', 'stopped', 'waiting', 'late_step', 'new', 'queued'], true)
+        ? '<span class="sq-since">' . ((string) $s['kind'] === 'late_step' ? 'Its time ran out ' : 'Since ') . '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime((string) $s['since'] . ' UTC'))) . '" data-tv-time data-tv-short>'
+            . $e(gmdate('n/j/y g:i A', (int) strtotime((string) $s['since'] . ' UTC'))) . '</time></span>' : '';
+    $facts = array_filter([$since, (string) $s['late'] !== '' ? tv_support_late($s, $id) : '', tv_support_count($s, $id)]);
+    return tv_support_line_css() . '<style>.st-one{margin:.5rem 0;padding:.7rem .9rem;border:1px solid var(--tv-line,#DBD2BA);border-left:4px solid #C85A17;border-radius:.5rem;background:var(--st-card,#F6F1E4)}.st-one .sq-ln{display:inline;font-size:1.1rem;font-weight:600;line-height:1.3;color:inherit}.st-one .sq-ov{font-weight:600;color:#92400E}'
+        . '.st-one .sq-f{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.2rem;font-size:.8rem;color:var(--tv-meta,#5E4F3C)}.st-one .sq-late{display:inline}.st-one .sq-nx{margin:.2rem 0 0;font-size:.82rem}</style>'
+        . '<div class="st-one"' . ($box === '' && in_array((string) $s['kind'], ['waiting', 'late_step'], true) ? ' id="st-wait"' : ' id="st-one"') . ' data-sq-id="' . $id . '"><p style="margin:0">' . tv_support_line($s, $id) . tv_support_wheel($s, $id) . '</p>'
+        . '<div class="sq-f">' . implode('', array_map(fn ($x) => '<span>' . $x . '</span>', $facts)) . '</div>'
+        . ((string) $s['next'] !== '' ? '<p class="sq-nx"><b>Next:</b> ' . $e((string) $s['next']) . '.</p>' : '') . '</div>' . $box;
 }
