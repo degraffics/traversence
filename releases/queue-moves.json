@@ -5,17 +5,6 @@
    "id": 2526,
    "record": {
     "kind": "result",
-    "body": "2a integrated on live 2f86cb9: tv_admin_mod_support is one call to the new list, and #2525's private rows are in the new rows. list_status 42/42 and 46/46, page 37/37 and 32/32, ticket_tz 8/8, pause_allow 12/12, visibility 61/61. The zip check blocks only on order: #2529's and #2531's zips carry SupportQueue.php and aren't live. Rebuild after they're live, then the build gate and Tier 4. handoffs/2526-build.md.",
-    "role": "builder"
-   },
-   "n": 22784,
-   "at": "2026-12-25T21:45:13Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
     "body": "Handover PR https://github.com/degraffics/traversence/pull/2970: support-list-status-2526.zip, sha256 ae798234ce5b07b0f56b4179c8247ae7e67d349ea88a16210ca2217867015d9c, built on Sync 2026-12-25 21:18 UTC; allow_pending lists 2529 and 2531 (PM, 21:45). Preflight passes. The build gate (Release & QA) and Tier 4 (CTO) on this sha are requested.",
     "role": "builder"
    },
@@ -4788,7 +4777,17 @@
    },
    "n": 23183,
    "at": "2026-12-26T12:58:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2570,
+   "design": {
+    "kind": "notpage",
+    "note": "One order rule (SupportQueue::listOrder) shared by listByStatus, listPage and nextInOrder; the page's order as people see it is unchanged."
+   },
+   "n": 23184,
+   "at": "2026-12-26T12:59:06Z"
   }
  ],
- "last_n": 23183
+ "last_n": 23184
 }
