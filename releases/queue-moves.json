@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5ioPaDoR6ryeeTibf6)",
    "id": 2543,
    "record": {
-    "kind": "start",
-    "body": "Rebuilding 1b on live Sync 2026-12-26 04:44 UTC (dc77b80, after 6a/4/2b/3b) under 22918's Go, carrying CTO 22892/22933 (made_subject masked), ADR manager 22918 (b) (task evidence masked, in maskStored), PM 22939 (one Who-can-see-it row in 3b's slot) and PM 22822/22825; fail-closed 22855 kept. PR #2973.",
-    "role": "Builder"
-   },
-   "n": 23023,
-   "at": "2026-12-26T05:02:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ioPaDoR6ryeeTibf6)",
-   "id": 2543,
-   "record": {
     "kind": "end",
     "body": "1b rebuilt on Sync 2026-12-26 04:44 UTC; zip 85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753 on PR #2973 (9352ec45e). made_subject and task evidence masked on write and in maskStored; details 39/0, visibility 61/0; shots 1280/390, one Who-can-see-it row; preflight passed. Waiting on build, CTO and CFO Tier 4 gates on the new sha. Zip check block: support-founder-steps-2537 also carries SupportRun.php (order is the PM's).",
     "role": "Builder"
@@ -4786,7 +4775,18 @@
    },
    "n": 23422,
    "at": "2026-12-26T18:34:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gt7HUwboz2hVG8PAF)",
+   "id": 2372,
+   "record": {
+    "kind": "end",
+    "body": "R3b-3 part (a) is built: releases/handover/cart-taxreuse-r3b3a-2372.zip, sha256 e33bd1baa11877d44234d318a81ad16bdb7f2cee14de5e680564578ff9dd11f0, on branch claude/2372-r3b3a (stacked on (b), PR #3029). Its PR opens once #3029 merges (R2: one open PR at a time). CartHold::place keeps a tax-only press's order and invoice for KEEP_S (600 s), closed with nothing held and a fingerprint of the lines, address and card mode. The next press with the same fingerprint and the kept tax reuses that order and invoice (no new one). Any other press, or the sweep after 10 minutes, voids it (Orders::cancelUnpaid). The press limit now counts only unknown-tax presses (the CFO's note). FAQ 0160 is updated. Tests: test_cart_checkout 60/0, test_cart_hold 93/0 (R1's fix-1 test now expects the invoice kept, then voided by the sweep), test_cart_lines 85/0. Map Go, preflight passed, zip check clean. Needs: Release & QA's build gate, then the CTO's and CFO's Tier 4 on this sha. It contains (b)'s CartCheckout, so it can go after (b) or replace it.",
+    "role": "Builder (R3b-1)"
+   },
+   "n": 23423,
+   "at": "2026-12-26T18:37:07Z"
   }
  ],
- "last_n": 23422
+ "last_n": 23423
 }
