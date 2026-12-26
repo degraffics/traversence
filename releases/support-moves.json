@@ -5714,6 +5714,22 @@
    "run": "51933822200",
    "evidence": "Actions run 51933822200 started (call st-1029-261226102002)",
    "session": "st-1029-261226102002"
+  },
+  {
+   "n": 433,
+   "task": 1029,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Re-ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: 'ok migrations only not marked'; 'FAIL no migration still marked' because markDelivery's require_once of DocsRepo.php is not stripped (line 12 strip list has only Database.php and Releases.php). Same state as the rulings of tasks #936 and #997; no new question is open, so the earlier ruling stands.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rulings of #936 and #997 stand, Tier IV, decided here and not sent to Jason. Add require_once __DIR__ . '/DocsRepo.php'; as a third entry in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php; ReleaseWatch.php stays unchanged. Task #874 waits on machinery ticket TRV-20261226-00017, not on a question; the Project Manager re-sends it when that is fixed. Nothing to escalate.",
+     "cite": "decisions/0184 s2; R20; thread tasks #936, #997, #874"
+    }
+   ],
+   "session": "st-1029-261226102002"
   }
  ]
 }
