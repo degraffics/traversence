@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "design": {
-    "kind": "notpage",
-    "role": "Project Manager",
-    "note": "One muted line of text in places release 2a and 3a already draw; no new drawing."
-   },
-   "n": 22533,
-   "at": "2026-12-25T15:12:05Z"
-  },
-  {
    "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
    "id": 2534,
    "record": {
@@ -4727,7 +4716,21 @@
    },
    "n": 22932,
    "at": "2026-12-26T03:14:45Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2530,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, 6a rebuilt (PR #2979, zip 53ffe581\u2026, base live 57ecf82, Sync 03:10 UTC, 3a live); replaces 22892. I confirmed the sha. I compared 6a's changes against 57ecf82 line by line with 576ac41b's against 44e8c4b: the same, except the 22893 fix, where receive() now sets made_subject and is_test before addTask, only for the staff door ($code is set only when source = staff). That closes the test ticket's first-run race. Condition (1) is met: the branch's releases/support-intake-map.json is byte-equal to the zip's app/data map and rides on #2979. Condition (2) (made_subject through maskCards and maskStored) moves to #2543 1b, which the PM's order puts after 6a. php -l is clean. Re-run here on 57ecf82 + zip: support-create-ticket-test 80/80 (with the branch's map), test_support_visibility 61/0. My 22904 replies stand: members() and Look now are kept as built.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "53ffe58190537e175d97ddf9dc4cb858fa1fe5538d7a85f41d0e60cd8c66cada"
+   },
+   "n": 22933,
+   "at": "2026-12-26T03:15:23Z"
   }
  ],
- "last_n": 22932
+ "last_n": 22933
 }
