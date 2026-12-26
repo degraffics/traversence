@@ -2,23 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support-queue",
-    "what": "The session_door test's check 'every caller's component maps to an area' fails on live 57ecf82 by itself (no release applied). Find which caller's component has no area and map it, or fix the test if the mapping moved.",
-    "why": "Found by Release & QA at 6a's build gate (move 22934): it also fails on live alone, so it isn't 6a's; a failing check on live is a ticket (FAILURE-IS-A-TICKET).",
-    "source": "",
-    "goal": "Launch: the support queue's routing is complete",
-    "goal_words": "Launch: the support queue's routing is complete",
-    "done_when": "session_door-test passes",
-    "type": "issue",
-    "words": "session_door: a caller's component maps to no area on live",
-    "refs": []
-   },
-   "n": 22935,
-   "at": "2026-12-26T03:17:16Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2527,
    "record": {
     "kind": "decision",
@@ -4813,7 +4796,21 @@
    },
    "n": 23334,
    "at": "2026-12-26T16:17:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on #2372 R3a-2b, the stepped checkout (cart-checkout-r3a2b-2372.zip, PR #3020, head 401881e0b, sha ecca9d54\u20265bff). Zip check (main's zipcheck.py, with the builder's session) against live 52b0d89 (Sync 15:33 UTC; R3a-2a live; still live): checked clean. cart-page.php -8 +425, CartLines.php +14 (billTo), api/go-codes.php -2 +5 (wallet adds 'bill'; the order answer adds no, email and place), js/go-codes.js exports tokenize and luhn, qr/cart.php one comment line, and FAQ 0150. Nothing removed; php -l clean, node --check clean; no alert, confirm or prompt. Map: handoffs/2372-map.json, inside #2624's rule. Laid over a fresh copy of 52b0d89, local MariaDB, mock mode: test_cart_lines 85/0 (exit 0; it fails 2 on live alone), test_cart_adapters 60/60 and test_cart_hold 92/0, all exit 0. R29 and the guest's Place order: the page adds no money path. A guest pays through today's live GO Codes checkout and pay actions in /api/go-codes.php (QrIssue checkout, then pay with Intuit's one-time token from the browser), whose charge runs QuickBooksPay::guardReal() on the order (QuickBooksPay.php line 587, unchanged), so a test never moves real money. A member's Place order stays greyed (R3b's), pointing to today's checkout. The new cart itself shows only while CartHold is on, to a test account, or with ?look=new, so with CartHold off a real guest reaches it only by choosing ?look=new, and then pays exactly as on today's GO Codes checkout. billTo reads only the person's own newest order's address, with a prepared query, and only for their own cart. Not done: pressing the steps on the test site (Jason's call, R7). High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "ecca9d5418f8b02938868ba3f102f9a65f0539b84763e88398abf5934c515bff"
+   },
+   "n": 23335,
+   "at": "2026-12-26T16:17:54Z"
   }
  ],
- "last_n": 23334
+ "last_n": 23335
 }
