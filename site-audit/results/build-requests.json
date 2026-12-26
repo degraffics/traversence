@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T16:15:47.165Z",
+ "at": "2026-12-26T16:56:25.549Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10659,7 +10659,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (3,476 ms for 10 records (usual 11 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,129 ms for 4 records (usual 11 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14355,7 +14355,7 @@
    "build_brief": "",
    "done_when": "a live-read of table support_tickets, read=rows, shows tier 1 on ids 3 and 8, tier 2 on id 4 and tier 4 on ids 5, 6 and 7; a live-read of table support_thread, read=rows, has for ticket ids 3 and 8 a line by the system saying 'time alone never changes a tier'; tools/support-step5-tests/tier_true.php passes; /admin/dashboard/support/3 at 1280 and 390: the text of #st-tierv is exactly \"I\", not only containing it, and so on support/8; /admin/dashboard/support/4 at 1280 and 390: the text of #st-tierv is exactly \"II\"; /admin/dashboard/support/5 at 1280 and 390: the text of #st-tierv is exactly \"IV\", and so on support/6 and support/7",
    "session": "",
-   "returned": "Returned to the queue Dec 25, 16:55 UTC: PM task call (2427-261225045054) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18012,8 +18012,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "support-allow-list-test passes",
-   "session": "PM task call (2532-261225201858)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 26, 16:20 UTC: PM task call (2532-261225201858) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18150,8 +18150,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "support-list-waiting-test passes",
-   "session": "PM task call (2536-261226042102)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 26, 16:24 UTC: PM task call (2536-261226042102) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -21082,7 +21082,7 @@
    "item": "Alarm: Daily report keeps flapping",
    "what": "Alarm: Daily report keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 26, 16:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Daily report is late (due Dec 26, 4:04 PM UTC · last started Dec 26, 3:04 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6555. Opened by the sys",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Daily report is late (due Dec 26, 4:04 PM UTC · last started Dec 26, 3:04 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6555. Opened by the system; i",
    "source": "The system: an alarm (joblate:daily_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21105,6 +21105,117 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2626 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2627,
+   "at_utc": "2026-12-26T16:37:32Z",
+   "gauge": "area:ideas",
+   "build": "",
+   "item": "live-read site-share reports only the site's total moves (923 of 1817 in 24 h on 2026-12-26), not which functions made them; the session side is already broken down by step (#2534's site-share-<source>-<step> System tickets).",
+   "what": "live-read site-share reports only the site's total moves (923 of 1817 in 24 h on 2026-12-26), not which functions made them; the session side is already broken down by step (#2534's site-share-<source>-<step> System tickets).",
+   "was": "task",
+   "why": "Group the site's moves by source and kind in the site-share read, the same way the session side is grouped.",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 16:37 UTC · Create new ticket, draft #151",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "The site-share read lists the site's moves by kind.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2628,
+   "at_utc": "2026-12-26T16:55:39Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2617: Needs:",
+   "what": "Split from task #2617: Needs:",
+   "was": "task",
+   "why": "Trimmed from task #2617 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: Needs:; The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request; development is one kind of task), decisions/0184-the-support-queue.md; \"I'm on the Tra",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2617)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2628 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2629,
+   "at_utc": "2026-12-26T16:55:50Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "Split from task #2618: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"Where are my GO Codes after I pay?\", faq.md#where-are-my-go-co",
+   "what": "Split from task #2618: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"Where are my GO Codes after I pay?\", faq.md#where-are-my-go-co",
+   "was": "task",
+   "why": "Trimmed from task #2618 (one screen, one clear next action), on system · Cognitive Load & Simplicity Guardian's proposal: The ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: \"Where are my GO Codes after I pay?\", faq.md#where-are-my-go-codes-after-i-pay; \"Why was I told to wait after wrong passwords or codes?\", faq.md",
+   "source": "the Cognitive Load & Simplicity Guardian (split of task #2618)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Check the ticket against the decisions before Design (Planning, R3a): queue.py record 2629 decision --role \"ADR manager\" --note \"ADR check: already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -21551,8 +21662,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 115,
+   "count": 117,
    "last_day": [
+    {
+     "record": 45357,
+     "ticket": 2536,
+     "kind": "incident",
+     "words": "R6: PM task call (2536-261226042102) · task #2536 · 2026-12-26 16:24 UTC · claim held with no sign of work since Dec 26…"
+    },
+    {
+     "record": 45353,
+     "ticket": 2532,
+     "kind": "incident",
+     "words": "R6: PM task call (2532-261225201858) · task #2532 · 2026-12-26 16:20 UTC · claim held with no sign of work since Dec 26…"
+    },
+    {
+     "record": 45352,
+     "ticket": 2532,
+     "kind": "incident",
+     "words": "0182: ticket #2532 · task #2532 · 2026-12-26 16:20 UTC · No activity for 5.3 hours at Confirmation (Priority 2: its sta…"
+    },
     {
      "record": 45344,
      "ticket": 2528,
@@ -21654,24 +21783,6 @@
      "ticket": 2456,
      "kind": "incident",
      "words": "R6: PM task call (2456-261225113201) · task #2456 · 2026-12-26 12:00 UTC · claim held with no sign of work since Dec 26…"
-    },
-    {
-     "record": 45124,
-     "ticket": 2506,
-     "kind": "incident",
-     "words": "0182: ticket #2506 · task #2506 · 2026-12-26 11:55 UTC · No activity for 24.3 hours at Planning (Priority 3: its stall …"
-    },
-    {
-     "record": 45122,
-     "ticket": 2505,
-     "kind": "incident",
-     "words": "0182: ticket #2505 · task #2505 · 2026-12-26 11:55 UTC · No activity for 24.3 hours at Planning (Priority 3: its stall …"
-    },
-    {
-     "record": 45113,
-     "ticket": 2502,
-     "kind": "incident",
-     "words": "0182: ticket #2502 · task #2502 · 2026-12-26 11:45 UTC · No activity for 21.8 hours at Planning (Priority 3: its stall …"
     }
    ]
   },
@@ -21704,10 +21815,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14337,
+   "agent": 14343,
    "escalation": 133,
-   "substitution": 1927,
-   "person": 4186,
+   "substitution": 1937,
+   "person": 4189,
    "governance": 102
   },
   "agent_share": 0.874,
@@ -21818,17 +21929,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 577,
+    "agent": 583,
     "escalation": 0,
-    "substitution": 255,
-    "person": 84,
+    "substitution": 265,
+    "person": 87,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 344,
+    "agent": 346,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21844,7 +21955,7 @@
    },
    {
     "role": "Chief Financial Officer",
-    "agent": 7,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21852,7 +21963,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 38,
+    "agent": 39,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21860,7 +21971,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 36,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21916,7 +22027,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 26,
+    "agent": 27,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21926,8 +22037,8 @@
     "role": "Project Manager",
     "agent": 9501,
     "escalation": 116,
-    "substitution": 1162,
-    "person": 1482,
+    "substitution": 1172,
+    "person": 1485,
     "governance": 34
    },
    {
@@ -23165,7 +23276,16 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 90,
+    "agent": 92,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-26",
+    "role": "Chief Financial Officer",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23174,7 +23294,7 @@
    {
     "day": "2026-12-26",
     "role": "Chief Information Officer",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23183,7 +23303,7 @@
    {
     "day": "2026-12-26",
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23228,7 +23348,7 @@
    {
     "day": "2026-12-26",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 7,
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23239,8 +23359,8 @@
     "role": "Project Manager",
     "agent": 186,
     "escalation": 0,
-    "substitution": 111,
-    "person": 40,
+    "substitution": 121,
+    "person": 43,
     "governance": 0
    },
    {
@@ -23281,6 +23401,76 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2625,
+    "at_utc": "2026-12-26T16:56:20Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2625,
+    "at_utc": "2026-12-26T16:55:54Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T16:51:37Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:25:56Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:25:16Z",
+    "who": "Session (session_01CXLi5hDBzZyKB1BMmYAQQx)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:18:07Z",
+    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:17:40Z",
+    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:17:38Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:16:43Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2372,
+    "at_utc": "2026-12-26T16:16:07Z",
+    "who": "Session (session_01CXLi5hDBzZyKB1BMmYAQQx)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 2624,
     "at_utc": "2026-12-26T16:00:29Z",
@@ -23385,82 +23575,12 @@
     "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
     "step": "decision",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:11:34Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:10:24Z",
-    "who": "Builder (#2622) (session_01CXLi5ifng5QWBLR7i7T3Q3)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:10:24Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:10:24Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T15:09:43Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:09:24Z",
-    "who": "Builder (#2622) (session_01CXLi5ifng5QWBLR7i7T3Q3)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:08:52Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2372,
-    "at_utc": "2026-12-26T15:08:11Z",
-    "who": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:08:08Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2622,
-    "at_utc": "2026-12-26T15:08:05Z",
-    "who": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
  "sections": {
   "needs": 0,
-  "planning": 385,
+  "planning": 388,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
