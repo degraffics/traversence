@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "ADR manager (session_01CXLi5i5KkHhurc2KRDUT4n \u00b7 agent)",
-   "id": 2528,
-   "record": {
-    "kind": "answer",
-    "body": "Open points (rest already set):\nSet: one pattern Sending/Done/Not done. Nothing changed/We can't tell + Look now, 20 s: mockup 2487 README Actions + rare-states table; 0184 \u00a75 standard (every action a confirmed result, l.156) and its 2026-12-18 no-dead-ends note; R23, R24, R26. Success updates everything: README Actions. Greyed, focusable, says why: 0109 l.48, R23, README. Unsaved line + leave asks (TvAsk, no browser dialog): 0129 l.14-23, R15, R24; ticket page has no strip (move 22186 (6)). Conflict Keep theirs/mine: README Actions. Restart it = higher_tier_acted back to where it was, at once: 0184 \u00a72 table (Escalated row), move 22223, adr-review fix 15. Stamp on focus: R38. Table by ensure(): SupportQueue::ensure (SupportQueue.php:172) precedent. FAQ R16.\nopen 1 (invents): Restart for \"PM and Founder only\". Move 22223 names the Project Manager (or the clock's timeOnly catch-up); Founder is not set. And the live `move` act already takes higher_tier_acted for any role that may act (support.php:48-54, SupportQueue::moves l.376). R3: extend `move` (greyed with reason per adr-review fix 13), don't add a parallel `restart`; Founder needs a Suggest a change to 0184 \u00a72 (PM, Tier II/IV) or drop it.\nopen 2 (invents): \"late step\" = last move time_exceeded. Use the engine's own SupportQueue::questionOpen (l.1765) / timeOnly (l.1778), which derive() already uses to resume clock-only escalations by code (l.2045-2049, 22223's note), or release 3's function once confirmed.\nopen 3: one-time key (SupportAct, support_action_keys): no decision sets it; 7-day keep needs a stated pruner (R35 Scheduler::JOBS or prune on write) and R27 for stored times. Record as Suggest a change to 0184 \u00a75: \"every page action carries a one-time key; a repeat returns the stored answer\".\nopen 4: unsaved/leave: reuse tv-strip.js's unsaved judgement and words (\"Not saved yet: \u2026\", l.42-53; 0129 l.23) and add Save and leave as a third choice (TvAsk.choose), rather than a second implementation.\nopen 5: \"changed at <time>\" shown with its zone (R27, data-tv-time).\nopen 6: FAQ: new 0130 is fine (no entry covers results), but also update 0020-support-queue-ticket-actions.md (lists the buttons) with one line and a link, and 0050 for save conflicts; check faq.php# anchors.",
-    "role": "adr-manager"
-   },
-   "n": 22467,
-   "at": "2026-12-25T14:50:33Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:issues",
@@ -4698,7 +4687,21 @@
    },
    "n": 22866,
    "at": "2026-12-26T00:53:47Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2531,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 7 rebuilt (zip 26cb7621\u2026, branch claude/sq-r7-replies-drafts at e7ede6c6, base live 71fe201, Sync 00:18 UTC); replaces 22793. I confirmed the sha. I compared r7's changes against 71fe201 line by line with 3c79e8b9's against 2f86cb9. SupportQueue.php and tv-draft.js are the same; the only new lines are (a) the console's focus return and its not-delivered wait (page only), and (b) #2549 per my 22847/22848: api/support.php now refuses every act with 403 PRIVATE_LINE when access() is missing (the else of the guard), and tv_support_ticket_page shows only the private line when it is missing. Both now fail closed. php -l is clean. Re-run here on 71fe201 + zip: support-reply-drafts 51/0, test_support_visibility 61/0. 22793's privacy review stands. PRIOR RULING CHECK for the drops rpclose/rpopen, re-done on this sha: PASSES. On 71fe201 both appear only in support-ticket-console.php's old Respond script, which this release replaces in place (22429, P2/audit 6, 22482). There is no other caller and no Jason OK is needed.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "26cb76218cbdd510b1aabfc12faa942daa068a21053d9e8fef483a3cf54fe2f0"
+   },
+   "n": 22867,
+   "at": "2026-12-26T00:54:38Z"
   }
  ],
- "last_n": 22866
+ "last_n": 22867
 }
