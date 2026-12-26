@@ -48,7 +48,8 @@ $ok('look: a key that never arrived: "It isn\'t there", so the page offers Try a
 $ok('look: and reading writes nothing (no key is kept for look or stamp)', (int) $pdo->query('SELECT COUNT(*) FROM support_action_keys')->fetchColumn() === 1);
 $l = $call(['act' => 'look', 'id' => $mk(), 'key' => $k]);
 $ok('look: a key is read only on its own ticket', ($l['state'] ?? '') === 'none', $l);
-$k5 = $key(); $r = $call(['act' => 'diagnose', 'id' => $id, 'key' => $k5]); $n1 = $th($id); $r2 = $call(['act' => 'diagnose', 'id' => $id, 'key' => $k5]);
+$k5 = $key(); $r = $call(['act' => 'diagnose', 'id' => $id, 'key' => $k5]);
+$ok('keep: a kept answer keeps the message and its number and true/false fields', ($a5 = json_decode((string) $pdo->query("SELECT answer FROM support_action_keys WHERE k = '$k5'")->fetchColumn(), true)) && $a5['ok'] === true && isset($a5['message'], $a5['run']), $a5 ?? null); $n1 = $th($id); $r2 = $call(['act' => 'diagnose', 'id' => $id, 'key' => $k5]);
 $ok('key: the Diagnostic sent twice with one key runs once (its two lines, not four)', ($r['ok'] ?? false) && ($r2['ok'] ?? false) && $th($id) === $n1 && $msg($r2) === $msg($r), [$r, $r2]);
 $r = $call(['act' => 'diagnose', 'id' => $id]);
 $ok('key: a press with no key (an old page) works as before', ($r['ok'] ?? false) && $th($id) === $n1 + 2, $r);
@@ -79,7 +80,8 @@ $call(['act' => 'save', 'id' => $c, 'priority' => 2, 'reason' => 'the other logi
 $n0 = $th($c);
 $r = $call(['act' => 'save', 'id' => $c, 'priority' => 1, 'was' => ['priority' => '3'], 'key' => $key()]);
 $ok('conflict: a Save of a field someone else changed since the page loaded is refused, with theirs and yours', !($r['ok'] ?? true) && ($r['error']['code'] ?? '') === 'conflict' && (int) $tk($c)['priority'] === 2 && $th($c) === $n0 && strpos($msg($r), 'Priority') !== false, $r);
-$r = (array) json_decode((string) $pdo->query("SELECT answer FROM support_action_keys ORDER BY at DESC, k LIMIT 1")->fetchColumn(), true);
+$kc = (string) $pdo->query("SELECT answer FROM support_action_keys WHERE answer LIKE '%\"conflict\"%' ORDER BY at DESC LIMIT 1")->fetchColumn();
+$ok('keep: a kept answer holds no typed words (the CTO, move 22947): the conflict\'s code and message, never theirs or yours', $kc !== '' && strpos($kc, '"fields"') === false && strpos($kc, '"theirs"') === false && strpos($kc, '"yours"') === false, $kc);
 $f = $call(['act' => 'save', 'id' => $c, 'priority' => 1, 'was' => ['priority' => '3']]);
 $ok('conflict: the answer names each field\'s theirs and yours', ($f['error']['fields']['priority']['theirs'] ?? '') === '2' && ($f['error']['fields']['priority']['yours'] ?? '') === '1', $f);
 $r = $call(['act' => 'save', 'id' => $c, 'subject' => 'New words', 'was' => ['subject' => 'A subject']]);

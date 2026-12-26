@@ -14,7 +14,7 @@ $user = getenv('MYSQL_TEST_USER') ?: 'root';
 exec('cp -r ' . escapeshellarg($app) . ' ' . escapeshellarg($tmp . '/app') . ' && cp -r ' . escapeshellarg($web) . ' ' . escapeshellarg($tmp . '/website'));
 file_put_contents($tmp . '/app/data/support-paused.json', '{"why":"b1 test: no runner starts"}');   // the page's own actions only: no runner starts here (tasks stay Queued)
 // the stand-ins: who is signed in comes from the T_ROLE cookie or environment (founder, or staff: a Back-Office person who is not the PM)
-file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { static $p = null; return $p ?: ($p = new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', "", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION])); } public static function t(string $x): string { return $x; } }');
+file_put_contents($tmp . '/app/lib/Database.php', '<?php final class Database { public static function connection(): PDO { static $p = null; return $p ?: ($p = new PDO(' . var_export($dsn, true) . ', ' . var_export($user, true) . ', ' . var_export((string) (getenv('MYSQL_TEST_PASS') ?: ''), true) . ', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION])); } public static function t(string $x): string { return $x; } }');
 file_put_contents($tmp . '/app/admin/Access.php', '<?php final class Access {
   public static function role(): string { return (string) ($_COOKIE["T_ROLE"] ?? (getenv("T_ROLE") ?: "founder")); }
   public static function canOpen(string $m): bool { return true; }
