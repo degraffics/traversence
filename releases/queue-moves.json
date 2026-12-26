@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
-   "id": 2558,
-   "record": {
-    "kind": "end",
-    "body": "Merged to main as 31877e4 (PR #2991, https://github.com/degraffics/traversence/pull/2991). No path existed from Actions to a session (no credential; send_message is a session tool). Built on the one existing path: release-send posts a PR comment addressed to the handover json's session for each refusal, gate wait, merge and Live, and that comment wakes a session subscribed to the PR. 'release_send.py wake' (pick job, each run) reads a merged release as Live when its files' git blobs match the mirror's HEAD. It records that once and tells the next releases in line on their PRs: handovers that share a file or list it in allow_pending, and claims on its files (a claim with no PR gets a ticket record). Builders must subscribe_pr_activity (preflight and playbook say so). Live is seen within 15 min, not on ReleaseWatch's own event. Tests: refusal_reaches_builder 8/8, live_wakes_next 6/6. Covers move 23040's ticket as well (its id is not in build-requests.json yet). Release & QA has not reviewed it independently: the merge was not refused.",
-    "role": "Builder",
-    "context_k": 100000,
-    "cost_usd": 0.0
-   },
-   "n": 23058,
-   "at": "2026-12-26T06:07:18Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2537,
    "record": {
@@ -4770,7 +4757,18 @@
    },
    "n": 23457,
    "at": "2026-12-26T19:16:17Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "release-send pushed 44abd5c25237e3697f58d697422ea7a407cf3c9a for PR #3029 cart-taxreuse-r3b3a-2372.zip (sha256 4ad442bc64786ac1a15e7dcbc52be59b9a2184b3a6b0c0c29a5a329c4be8dc2e): send.py passed; merging.",
+    "role": "release-send"
+   },
+   "n": 23458,
+   "at": "2026-12-26T19:18:08Z"
   }
  ],
- "last_n": 23457
+ "last_n": 23458
 }
