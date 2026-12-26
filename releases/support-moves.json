@@ -5740,6 +5740,33 @@
    "run": "51936632592",
    "evidence": "Actions run 51936632592 started (call st-1033-261226104603)",
    "session": "st-1033-261226104603"
+  },
+  {
+   "n": 435,
+   "task": 1033,
+   "ticket": 7,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. No Tier V question is open. Rulings of tasks 425, 824, 843, 932 and 998 stand. The only open item is task 999: its build job returned no release twice, and machinery ticket TRV-20261226-00051 is open for that. One build for both gaps is too big for one run (R6), so I split it, one release per gap.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO (Tier IV, nothing to Jason): rulings of tasks 425/824/843/932/998 stand. Answer to the stopped task 999: withdraw it and build the two gaps as two releases, each fitting one run (R6). Release A is gap 1, the support@ reader that files replies on the thread and returns a Pending Requester reply ticket by itself. Release B is gap 2, the per-message bounce address that marks a reply Not delivered and escalates. Conditions unchanged: test accounts only (R29), nothing private to external models (0164), unmatched mail held for staff, idempotent on Message-ID. Each release is read on live via live-read support. The build-job failure belongs to machinery ticket TRV-20261226-00051 with the session manager.",
+     "cite": "decisions/0184 \u00a75; R6; R35; R36; rulings of tasks 425, 824, 998"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 999,
+     "reason": "Too big for one build run: failed twice with no release; split into two releases per R6"
+    },
+    {
+     "type": "task_add",
+     "task": "Build gap 1 (release A) per task 65 and the CEO rulings: the support@ reader (cPanel, R35) files each incoming message on its ticket thread by ticket number, idempotent on Message-ID, unmatched mail held for staff, and a Pending Requester reply ticket returns by itself; verified on live via live-read support",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-1033-261226104603"
   }
  ]
 }
