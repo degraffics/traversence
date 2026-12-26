@@ -5,19 +5,6 @@
    "id": 2539,
    "record": {
     "kind": "decision",
-    "body": "Gate adr: Go. Already set, consistent: decisions/0161 \u00a72 (a change claim holds only its named functions; another session may change a different function), \u00a78 (the zip check refuses a zip changing a function another holds; second builds on the live copy); 0183 \u00a76 (code by function); 0179 rule 1 (moved files refused loudly: the stale-copy check). No conflict.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22661,
-   "at": "2026-12-25T19:05:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-   "id": 2539,
-   "record": {
-    "kind": "decision",
     "body": "Gate build: Go. Build Go on 95d0676: zipcheck-function-claims-test 8/8, refusal_reasons_test 15/15, test_zipcheck_inflight 10/10, release_send_test 48/48. Planted fault (claim_clash passing a whole-file claim) failed the new test; restored. No bugs.",
     "role": "Release & QA",
     "gate": "build",
@@ -4793,7 +4780,20 @@
    },
    "n": 23060,
    "at": "2026-12-26T06:07:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
+   "id": 2581,
+   "record": {
+    "kind": "end",
+    "body": "Merged to main as 31877e4 (PR #2991, https://github.com/degraffics/traversence/pull/2991). 'release_send.py wake' runs in release-send's pick job. A release that release-send merged counts as Live once its synced files' git blobs match the mirror's HEAD. It is recorded once on its ticket, and its builder is told on its PR. Every release next in line is also told on its PR, with the Sync time and sha: open handovers that share a file or list it in allow_pending, and sessions holding claims on its files (with no PR, a record on its ticket). Only sessions subscribed to their PR are woken. Live is seen within 15 min of the sync, not on ReleaseWatch's own event. live_wakes_next-test 6/6 passes. Full record: #2558 move 23058.",
+    "role": "Builder",
+    "context_k": 100000,
+    "cost_usd": 0.0
+   },
+   "n": 23061,
+   "at": "2026-12-26T06:07:55Z"
   }
  ],
- "last_n": 23060
+ "last_n": 23061
 }
