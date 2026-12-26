@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "Pre-read for the next build gate (not a gate: the sha changes on 3a's Sync). On zip b4f57eaf\u2026 (PR #2979), the 22893 fix reads right: receive() sets made_subject and is_test straight after open() and before addTask's synchronous onTask; open() itself starts no task; fromStaff's later UPDATE is gone. The test's TV_TEST-unset creation is safe: SupportRun::$sender is stubbed at the top, so no call leaves the test. Read of website/api/support-create.php: sign-in, POST, CSRF, Access::staff() and Access::can('support.create') come before any act; every query in fromStaff, madeBy, closeTest, byStaffKey and members is bound (LIKE escaped, LIMIT 8); created/madeBy answer only the login that made the key; close_test only the maker, only an is_test ticket, in a transaction; the error path logs class and line, never the form's words. Two notes for the CTO's Tier 4, neither blocking: (1) members() searches every user by name or email fragment for any Back-Office login, so it confirms an email exists even though the answer masks it (a***@domain); (2) byStaffKey follows merges, so the maker's Look now can name the ticket theirs was merged into (number and status only), even a restricted one. I'll run the tests both paused and unpaused on the rebuilt sha.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 22904,
-   "at": "2026-12-26T01:23:45Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4794,7 +4783,18 @@
    },
    "n": 23303,
    "at": "2026-12-26T15:11:46Z"
+  },
+  {
+   "session": "Builder (#2622) (session_01CXLi5ifng5QWBLR7i7T3Q3)",
+   "id": 2622,
+   "record": {
+    "kind": "result",
+    "body": "Builder (#2622): tooling PR #3017 (executable /*! */ comments in the zip check) merged; 78f6c4d is in main. #3015 waits on tier4 (CTO) and build on zip c87a4843\u2026",
+    "role": "Builder (#2622)"
+   },
+   "n": 23304,
+   "at": "2026-12-26T15:11:51Z"
   }
  ],
- "last_n": 23303
+ "last_n": 23304
 }
