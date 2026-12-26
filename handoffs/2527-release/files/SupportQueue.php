@@ -2055,6 +2055,7 @@ SQL;
             return ['kind' => 'idle', 'who' => $why !== '' ? 'the Project Manager' : '', 'over' => $over, 'line' => $why !== '' ? 'No task is open: ' . $why : 'Its work is done here; code moves it on', 'next' => ''] + $s;
         } catch (Throwable $x) {
             error_log('support standing ' . $id . ': ' . $x->getMessage());
+            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-standing-read', 'what' => 'The support queue\'s one line could not be read for a ticket', 'component' => 'support-queue', 'detail' => 'Ticket id ' . $id . ': ' . mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at SupportQueue::standing; the page says "Its state couldn\'t be read just now" meanwhile.'], $pdo); } catch (Throwable $y) {}   // FAILURE-IS-A-TICKET: one id, one ticket
             return ['kind' => 'unknown', 'line' => 'Its state couldn\'t be read just now. Reload in a minute.'] + $s;
         }
     }

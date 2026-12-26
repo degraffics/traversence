@@ -253,7 +253,7 @@ function tv_support_viewer(): string
     try {
         if (class_exists('SupportRun') && SupportRun::onFounderLogin()) return 'founder';
         if (class_exists('Access') && method_exists('Access', 'staff') && ($st = Access::staff()) !== null && preg_match('/project[ _-]?manager/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return 'pm';
-    } catch (Throwable $x) { error_log('support viewer: ' . $x->getMessage()); }
+    } catch (Throwable $x) { error_log('support viewer: ' . $x->getMessage()); try { require_once __DIR__ . '/../lib/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-viewer-read', 'what' => 'The support queue could not tell who is reading its line', 'component' => 'support-queue', 'detail' => mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at tv_support_viewer (SupportRun::onFounderLogin, Access::staff); the line reads as for any staff meanwhile.']); } catch (Throwable $y) {} }
     return '';
 }
 

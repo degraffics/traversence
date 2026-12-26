@@ -1,5 +1,5 @@
 diff --git a/sync-app/admin/support-console.php b/sync-app/admin/support-console.php
-index dedbaee..761ed5f 100644
+index dedbaee..cd181a8 100644
 --- a/sync-app/admin/support-console.php
 +++ b/sync-app/admin/support-console.php
 @@ -243,3 +243,78 @@ function tv_support_status_list(PDO $pdo): string
@@ -16,7 +16,7 @@ index dedbaee..761ed5f 100644
 +    try {
 +        if (class_exists('SupportRun') && SupportRun::onFounderLogin()) return 'founder';
 +        if (class_exists('Access') && method_exists('Access', 'staff') && ($st = Access::staff()) !== null && preg_match('/project[ _-]?manager/i', (string) ($st['role'] ?? '') . ' ' . (string) ($st['title'] ?? ''))) return 'pm';
-+    } catch (Throwable $x) { error_log('support viewer: ' . $x->getMessage()); }
++    } catch (Throwable $x) { error_log('support viewer: ' . $x->getMessage()); try { require_once __DIR__ . '/../lib/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-viewer-read', 'what' => 'The support queue could not tell who is reading its line', 'component' => 'support-queue', 'detail' => mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at tv_support_viewer (SupportRun::onFounderLogin, Access::staff); the line reads as for any staff meanwhile.']); } catch (Throwable $y) {} }
 +    return '';
 +}
 +
@@ -144,10 +144,10 @@ index dfba817..709cb30 100644
 +        . ((string) $s['next'] !== '' ? '<p class="sq-nx"><b>Next:</b> ' . $e((string) $s['next']) . '.</p>' : '') . '</div>' . $box;
 +}
 diff --git a/sync-app/lib/SupportQueue.php b/sync-app/lib/SupportQueue.php
-index db99413..85ca1d3 100644
+index db99413..c01329f 100644
 --- a/sync-app/lib/SupportQueue.php
 +++ b/sync-app/lib/SupportQueue.php
-@@ -1921,6 +1921,154 @@ SQL;
+@@ -1921,6 +1921,155 @@ SQL;
          return 'Waiting on: ' . $role . ($b !== '' ? ', ' . mb_strimwidth(self::one($b), 0, 200, '…') : '');
      }
  
@@ -285,6 +285,7 @@ index db99413..85ca1d3 100644
 +            return ['kind' => 'idle', 'who' => $why !== '' ? 'the Project Manager' : '', 'over' => $over, 'line' => $why !== '' ? 'No task is open: ' . $why : 'Its work is done here; code moves it on', 'next' => ''] + $s;
 +        } catch (Throwable $x) {
 +            error_log('support standing ' . $id . ': ' . $x->getMessage());
++            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-standing-read', 'what' => 'The support queue\'s one line could not be read for a ticket', 'component' => 'support-queue', 'detail' => 'Ticket id ' . $id . ': ' . mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at SupportQueue::standing; the page says "Its state couldn\'t be read just now" meanwhile.'], $pdo); } catch (Throwable $y) {}   // FAILURE-IS-A-TICKET: one id, one ticket
 +            return ['kind' => 'unknown', 'line' => 'Its state couldn\'t be read just now. Reload in a minute.'] + $s;
 +        }
 +    }
