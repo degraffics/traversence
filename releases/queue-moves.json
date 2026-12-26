@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Plan r2 for the Planning Go: handoffs/2532-plan.md on claude/support-current-work-2532 (067d8ea). Choice (a) (move 22549): the 15 list tickets run at once, one off-list ticket holds #2426's turn (passed in order, skipping the list), a list ticket that ends pulls in none, the holder keeps the turn at the switch. ADR Go with conditions (22558): 1 and 2 done; 3 asked of the Project Manager (a later list edit keeps the holder?). Done when test_support_allow_list.php passes (28/28; 23 of 28 fail on live). The start record's note names the builder's session wrongly: it is session_01CXLi5iNmk3KFHaehHRe4nW.",
-    "role": "Builder"
-   },
-   "n": 22559,
-   "at": "2026-12-25T15:34:10Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2532,
    "record": {
@@ -4738,7 +4727,21 @@
    },
    "n": 22958,
    "at": "2026-12-26T03:34:42Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Re-gate, separate session, on zip 01733d33\u2026 (PR #2984, head a485d4b5); replaces my Go 22952 on d17ad0b4. Only app/lib/SupportAct.php differs from d17ad0b4. The new SupportAct::kept, applied before a key's answer is stored, keeps ok, the message, an error's code and message (each cut to 400 characters), plain number and true/false fields, and a short status name. Typed words, conflict values and action lines are dropped (the CTO's 22947). Fresh copies of 57ecf82 with the zip laid over, paused and unpaused, exit 0 each: support-action-result-test 38/0, test_support_visibility 61/0, b1_actions 35/0. The rest is unchanged from 22952. My R24 point from 22952 still stands for the rebuild on 6a's Sync: tv-act.js is unchanged, so busy still isn't TvAsk.busy.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "01733d33d8b73c3944c0974c9e1c695774644c0bf326f9df480ebd2e74b5f549"
+   },
+   "n": 22959,
+   "at": "2026-12-26T03:34:55Z"
   }
  ],
- "last_n": 22958
+ "last_n": 22959
 }
