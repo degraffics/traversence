@@ -20,6 +20,10 @@ for (const w of [1280, 390]) {
   const foot = () => p.textContent('[data-sq-foot]');
   await p.goto(base + 'all.html');
   ok(`${w}: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
+  if (w === 1280) {   // #2590: inside the admin at 1280 the list has the window less the side rail (about 240px): live's table ended at 1294 with 'Late by' rows
+    const fit = await p.evaluate(() => { const r = document.querySelector('.wrap'); r.style.maxWidth = '1010px'; r.style.marginLeft = '240px'; const t = document.querySelector('table.sq-t'); const o = [Math.round(t.getBoundingClientRect().width), r.clientWidth, document.documentElement.scrollWidth, innerWidth]; r.style.maxWidth = ''; r.style.marginLeft = ''; return o; });
+    ok('1280 beside the side rail: the table fits its 1010px, with a Late by row, and the page does not scroll sideways', fit[0] <= 1010 && fit[2] <= fit[3], fit);
+  }
   if (w === 390) { const m = await p.$eval('.sq-row', r => { const b = r.getBoundingClientRect(); return [b.left, innerWidth - b.right]; }); ok('390: cards 3px from the edges', Math.abs(m[0] - 3) <= 1 && Math.abs(m[1] - 3) <= 1, m); }
   if (shots) await p.screenshot({ path: `${shots}/list-staff-${w}.png`, fullPage: true });
   const inc = await vis('Incoming');

@@ -163,5 +163,8 @@ $broken = new class ('sqlite::memory:') extends PDO { public function prepare($q
 $h = (function () use ($broken) { $_GET = []; return tv_support_status_list($broken); })();
 $ok('a list that fails to read draws nothing wrong and says what to do', strpos($h, 'The list didn\'t load') !== false && strpos($h, '<table') === false);
 
+// #2590: a late ticket on the pages the 1280 check reads, so "Late by N days" under Due is in them (2b's line made the list scroll sideways at 1280)
+$pdo->exec("UPDATE support_tickets SET due_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 12 DAY) WHERE status IN ('Incoming', 'Diagnosing', 'Evaluating', 'Resolving', 'Escalated', 'Pending', 'Verifying') AND visibility = 'staff' ORDER BY id LIMIT 2");
+$ok('#2590: the pages for the browser check hold a "Late by" line under Due', preg_match('~<td class="c-du">.*?Late by \d+ days~s', $page()) === 1);
 foreach (['all' => [], 'folded' => [], 'search' => ['sq_q' => 'zebra'], 'incoming' => ['sq_st' => 'Incoming'], 'order' => ['sq_sort' => 'subject']] as $name => $get) file_put_contents("$out/$name.html", $shell($page($get)));
 echo ($fails ? "FAILED $fails of $n" : "ALL $n PASSED") . "\n"; exit($fails ? 1 : 0);
