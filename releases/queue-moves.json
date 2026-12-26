@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-   "id": 2528,
-   "record": {
-    "kind": "result",
-    "body": "Rebuilt on live 067d58a (Sync 2026-12-26 03:42 UTC, after 6a): PR #2984 at 7ff02f54e, zip sha256 0d2650d1138d26efd4333b6525ff508d9ad9bbb39107b1f47384936e95b06325. Preflight passes, waiting on the build and tier4 gates for this sha; zipcheck clean. Tests: support-action-result-test 31/0 and 38/0, b1 35/0, test_support_visibility 61/0, one_line 100/0 and 11/0, support-reply-drafts 90/0, r4b 49/0. Both gate sessions have been asked.",
-    "role": "builder"
-   },
-   "n": 22968,
-   "at": "2026-12-26T03:49:24Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2530,
    "stage": "confirmation",
@@ -4798,7 +4787,18 @@
    },
    "n": 23367,
    "at": "2026-12-26T17:37:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5k1rSpUSQd88wri6eF)",
+   "id": 2626,
+   "record": {
+    "kind": "result",
+    "body": "Handover on PR #3025 (dispatcher-lease-2626, zip sha256 4e55c3821f52e711693223763dff8b19d7c15804ac3682fad24d3d65b29022d9). Now: the Daily report ran on time at 10:04 AZ (17:04 UTC, job_runs 139407), so the alarm cleared by itself after 16:17; the fault returns on the next killed call. Fix: every class's lock is a 90 s lease renewed every 15 s from spawn's wait loop, capped at the class's longest hold (the ADR condition is met). crashes() gives no strike to a job whose own run finished well. FAQ 0990 updated. Tests: r2626.php 14/14 with the zip, 6/14 on live (real processes, SIGKILLed call); r1, r2, r3, r57-613 and late-grace pass. Preflight and the zip check are clean. Waiting on the build gate. What the system learned: a lock held for a run's whole life turns one killed process into 15 minutes of lateness for a whole class; locks for live work should be renewed leases. The late alarm's threshold (60 + 5 min + kill timer) is right for an hourly-checked daily job: it caught a real delay. Still open: what kills the one call after about 1-2 min while a child runs (the host's process limits are suspected; a 56-64 s wait survived). That is not fixed here; the lease bounds its harm.",
+    "role": "Builder (#2626)"
+   },
+   "n": 23368,
+   "at": "2026-12-26T17:38:33Z"
   }
  ],
- "last_n": 23367
+ "last_n": 23368
 }
