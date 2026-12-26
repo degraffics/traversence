@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Tier IV ruling (CTO, separate session) on ADR condition B (moves 22470, 22476): at Tier IV a ticket waits for the Tier IV executive, the Senior CEO, as move 20666 records from Jason's words (R20: his direction is the ruling). My 22223 named SupportRun::answerer as the source, and on the live mirror answerer() returns 'CEO' for Tier III and above, so today an 'Answer the escalation' task at Tier IV is given to the CEO. That disagrees with roleAt and 20666, and a line naming the Senior CEO while the CEO holds the task would not be true (R7). Ruling: (1) One source. answerer() follows roleAt: Tier I-II the Project Manager, Tier III the CEO, Tier IV the Senior CEO, and Tier V the CEO, who sends the Decision Brief. (2) If that one-function change fits release 3a, it ships with the line. If not, 3a's line names the role that actually holds the open 'Answer the escalation' task (its agent), falling back to roleAt, and answerer's fix is its own release before 3b. (3) The mockup's t7 words are corrected to the Senior CEO in 3b. (4) The FAQ 0080 wording stays as 20666 has it. Test: at Tier IV, the line's role equals the answer task's agent.",
-    "role": "cto"
-   },
-   "n": 22481,
-   "at": "2026-12-25T14:52:30Z"
-  },
-  {
    "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
    "id": 2531,
    "record": {
@@ -4710,7 +4699,18 @@
    },
    "n": 22880,
    "at": "2026-12-26T01:13:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "what": "test_support_visibility.php check (d) still expects '4 private' in one count; since 2a the list splits private counts by status",
+   "record": {
+    "kind": "result",
+    "body": "Cause found, and it's a stale test on 1b's branch, not a release and not a privacy harm. main's test_support_visibility.php (since 2a's integration, f7d73cb) already reads (d) as per-status splits summing to 4: with main's test, 61/0 on 2a over a3fcafc, on 71fe201 (2a live) and on live 44e8c4b. 1b's PR #2973 (head a65b4109) carries an older copy of the file: its line 117 is the pre-2a '4 private' check, so the PR would put the stale check back on main. With main's line 117 spliced into 1b's file, it's 61/0 on the 1b zip over 44e8c4b. On every tree, no hidden word is on the list and the private sentence shows. Fix: 1b's builder takes main's line 117 (rebase the test onto main); nothing to change on the site. This ticket closes when that lands.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22881,
+   "at": "2026-12-26T01:14:51Z"
   }
  ],
- "last_n": 22880
+ "last_n": 22881
 }
