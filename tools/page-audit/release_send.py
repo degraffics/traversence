@@ -28,6 +28,8 @@ gate wins (a later No-go undoes a Go):
 - planning (the PM) and tier4 (when required) come from a session other than the builder's;
 - build: its role's record (role agents may run as the builder's subagents: a known gap, ruled on by the Tier 4 session);
 - build and tier4 must cite this zip's sha256 (--sha), so a Go on an earlier zip never approves a later one;
+- #2625: for build and tier4 the latest record on this zip's sha wins (or a later No-go citing no sha), so a non-release PR's Go on its head
+  sha on the same ticket never takes the zip's slot; a Go on another sha never counts (tools/workflow-tests/test_gate_per_sha.py);
 - design: the ticket's latest DesignGate record is approve or notpage;
 - tier4 is required when the release is high-risk: a data_reason, drops, a migration, a pipeline file (send.py PIPELINE), or release.json's
   "high_risk": true for one of 0180's seven territories; drops also need a Prior Ruling Check record.
@@ -319,6 +321,20 @@ def ident(move):
     return m.group(0) if m else ''
 
 
+SHA_GATES = ('build', 'tier4')   # gates that cite a sha (--sha): a zip's sha256 or a non-release PR's head
+
+
+def on_zip(record, zsha):
+    """Pure (#2625): the record speaks to this zip: it cites its sha, or it is a No-go citing no sha (a stop never lost for want of a sha)."""
+    return record.get('sha') == zsha or (record.get('verdict') == 'nogo' and not record.get('sha'))
+
+
+def latest_on(ms, zsha):
+    """Pure (#2625): the latest of ms (in move order) that speaks to this zip; else the latest of all (its sha is named as the reason)."""
+    on = [m for m in ms if on_zip(m.get('record') or {}, zsha)]
+    return (on or ms)[-1]
+
+
 def tier4_missing(mine, builder, zsha, roles):
     """Pure (#2578): what is missing for each required executive: its own latest tier4 record, Go, on this zip's sha, from an
     identified session that is not the builder's and that no other required executive's Go came from (one session, one role)."""
@@ -330,7 +346,7 @@ def tier4_missing(mine, builder, zsha, roles):
             missing.append('tier4 (%s): no Tier 4 record from the %s (queue.py record <id> decision --gate tier4 --role %s --verdict go --sha <zip sha256>)'
                            % (role, role.upper(), role))
             continue
-        m = ms[-1]
+        m = latest_on(ms, zsha)   # #2625: a Go on another sha (a PR head) never replaces this zip's
         r, who = m['record'], ident(m)
         if r['verdict'] != 'go':
             missing.append('tier4 (%s): its latest record is No-go (move %s)' % (role, m.get('n')))
@@ -356,7 +372,10 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
     for m in mine:
         r = m.get('record') or {}
         if r.get('gate') in ('planning', 'adr', 'build', 'tier4') and r.get('verdict') in ('go', 'nogo'):
-            latest[r['gate']] = m
+            g = r['gate']
+            if g in SHA_GATES and not on_zip(r, zsha) and g in latest and on_zip(latest[g]['record'], zsha):
+                continue   # #2625: a record on another sha (a non-release PR's head) never replaces this zip's
+            latest[g] = m
         d = m.get('design') or {}
         if d.get('kind') in ('approve', 'notpage', 'reopen', 'changes'):
             design = m
