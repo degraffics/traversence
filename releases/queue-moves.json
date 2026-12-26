@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
-   "id": 2541,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Go on r2, commit 2df54b24 (PR #2965). Must-fix from move 22726 done: readSiteShare names /api/site-share.php itself, no module constant; new test test_the_read_runs_from_its_source_alone_as_the_page_runs_it evals its source with no module scope (as p.evaluate does). Must-fix: none. Tests: live-read-site-share-test.py OK (6), preflight-parity-test.py OK.",
-    "role": "release-qa",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 22731,
-   "at": "2026-12-25T20:07:22Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2540,
    "record": {
@@ -4787,7 +4774,21 @@
    },
    "n": 23130,
    "at": "2026-12-26T08:19:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2563,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. 3c build gate, separate session, zip 2680acbe\u2026199f (PR #2998, head ff85e6ab0). Laid over fresh copies of live 6867c56 (Sync 07:04 UTC, still live), paused (support-paused.json) and unpaused, a new copy per test. Every test exits 0 both ways: support_title_edit-test (the Done-when) 74/0 in PHP and Chromium at 1280 and 390, ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, b1_actions 35/0, support-visibility-test 61/0, support-visibility-details-test 39/0, support-list-status-test 47/0, support-list-wrap-test 47/0, support-founder-page-test 96/0, founder_answer_flow 47/0, founder_wait (main's copy) 157/0, site-share-display-test 33/0, support-one-line-test 130/0, no_dead_ends 40/0, support-action-result-test 69/0, action_result.mjs 38/0. The Done-when fails on live alone. Zip check: nothing is removed. support-ticket-console.php +16 -6 (tv_support_ticket_page); SupportRun.php +28 -2 (adds setTitle and titleMax; applyActions and undo extended); SupportQueue.php +5 -1 (ensure adds title VARCHAR(255) NULL through an information_schema guard, add-only and safe twice per R34, changing no rows; the list's search also matches the title, inside $open's private mask); support-ticket.php +4 -1. php -l clean, with no 8.1+ syntax. Security read (the high-risk privacy, which is the CTO's Tier 4): the tab shows the title only when access() is 'full', else just the number, and with no access() it fails closed; the title is escaped (tv_e). setTitle is a person's only (source 'page'), needs a reason, takes 4 to 90 characters and never cuts, writes with a prepared UPDATE, and its Undo refuses if the title has changed since. api/support.php's existing access() check refuses actions from staff outside a private ticket, and the test covers it. Note: the builder says the zip check holds this until #2583 (also SupportRun.php) is live, then rebuilds, giving a new sha that needs its own gate. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "2680acbe5a71c66d64e458538211a019243755340598eccb68edc83cbb74199f"
+   },
+   "n": 23131,
+   "at": "2026-12-26T08:20:21Z"
   }
  ],
- "last_n": 23130
+ "last_n": 23131
 }
