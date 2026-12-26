@@ -5,17 +5,6 @@
    "id": 2525,
    "record": {
     "kind": "decision",
-    "body": "CTO ruling on the fail-open finding (Release & QA 22841; the new security ticket of move 22845). Not a live risk today. On live a3fcafc, website/api/support.php:21 require_once's app/lib/SupportQueue.php unconditionally, and that file defines access() (line 354). So method_exists('SupportQueue','access') at line 40 is always true and the check always runs. It can only fail open if an older SupportQueue.php without access() runs with this support.php, which means a partial rollback or out-of-order sync. That is a latent fault, not an exposure. Tier: Tier 4 hardening at routine-plus priority. It does NOT jump the order and needs no expedite. Fold it into the release that next holds website/api/support.php's top (r7, #2531, which holds it now), or the one right after if r7's zip is already gated. The fix: refuse (403, PRIVATE_LINE) when access() is missing, plus a test that removes the method and expects the refusal. Fix the same pattern wherever access() is guarded the same way: SupportQueue::standing (#2527 3a draft) and tv_support_ticket_page_1b (#2543) both treat a missing access() as full. They must treat it as outside.",
-    "role": "cto"
-   },
-   "n": 22847,
-   "at": "2026-12-26T00:04:05Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
     "body": "Correction to my 22847: tv_support_ticket_page_1b (#2543) does not treat a missing access() as full. It returns the base ticket page unchanged and skips its own additions, so it doesn't fail open itself. Whatever guard the base page (support-ticket-console.php) uses should be checked to fail closed. SupportQueue::standing (#2527 draft) does fail open on a missing access(): it returns the unmasked line. The rest of 22847 stands.",
     "role": "cto"
    },
@@ -4785,7 +4774,18 @@
    },
    "n": 23246,
    "at": "2026-12-26T13:45:56Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/cart-tests/test_cart_lines.php\n\nIf only the test changed: the builder pushes it to PR #2968. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2968. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2968's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/cart-lines-r3a1-2372.zip --mirror \"<mirror folder>\" --test tools/cart-tests/test_cart_lines.php\n\nRelease: cart-lines-r3a1-2372.zip, PR #2968\nReason code: named-test (exit 1)\nrelease-send 0a4e267d9d95 70943f2a53",
+    "role": "release-send"
+   },
+   "n": 23247,
+   "at": "2026-12-26T13:49:32Z"
   }
  ],
- "last_n": 23246
+ "last_n": 23247
 }
