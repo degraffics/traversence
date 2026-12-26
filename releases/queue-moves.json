@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:machinery",
-    "what": "When a release goes live (ReleaseWatch's Live event), message the builder session of the next release in the PM's recorded order (and any release whose zip check named it), with the new Sync's time and sha, so it rebuilds at once.",
-    "why": "1b (#2543) went live at 05:15 UTC; 5b (#2537), waiting on it, heard only at 05:49 when the session manager relayed it. The same delay followed 2a, r7 and 3a today.",
-    "source": "",
-    "goal": "Launch: machinery that blocks every release's send",
-    "goal_words": "Launch: machinery that blocks every release's send",
-    "level": "urgent",
-    "done_when": "live_wakes_next-test passes",
-    "type": "issue",
-    "words": "A release going live doesn't wake the next release's builder",
-    "refs": []
-   },
-   "n": 23040,
-   "at": "2026-12-26T05:51:49Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
    "id": 2558,
    "record": {
@@ -4787,7 +4769,21 @@
    },
    "n": 23439,
    "at": "2026-12-26T19:00:33Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3c-1 change of customer (PR #3030 at adfaab16, zip edc538d7\u2026, base live ae36704). I confirmed the sha and diffed the code files against ae36704. php -l is clean. Access in /api/cart-move.php: POST, CSRF and a signed-in member. Both from and to go through $holder(), which allows only the person themself or a listing where Billing::canManage (handles its billing), so nobody can move items into or out of a business's cart they don't pay for. 'move' is refused unless CartHold::on(), and 'accounts' lists only CartMove::accounts for that login. 'undo' takes only a cart_moves row whose user_id is this login, inside the same locks as place(). Acting-as switches only through Roles::setCurrent, which accepts only a context the login holds (entity:<id> or member; never Steward, Admin or preview). except only takes keys shaped (cart_plans|domain_cart|qr_issued):N, and only keeps rows of the from-cart from moving: it can't add or move another holder's rows, and a kept plan keeps its packs with it. A server failure opens one keyed ticket, and the move is one transaction. Re-run here on ae36704 + zip: test_cart_move_page 34/0, test_cart_checkout 52/0, test_cart_lines 85/0, test_cart_hold 92/0, test_cart_emails 39/0. Note: a test run here tried api.dev.name.com (refused by this network). Tests should stay in AccountDomains mock mode so they never call out.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "edc538d7c5706bb98e2e598d7332b7560c97c704193d8ca26c6ea722d4d5962e"
+   },
+   "n": 23440,
+   "at": "2026-12-26T19:01:18Z"
   }
  ],
- "last_n": 23439
+ "last_n": 23440
 }
