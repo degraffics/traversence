@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Independent build gate, separate session. Zip 6a58cf04\u2026 matches releases/handover on claude/support-one-line-2527 (head 6fb87d365). Laid over fresh copies of live 44e8c4b, both as live is (paused) and unpaused, a new copy for each run. Every named test exits 0 in both: support-one-line-test 30/0 (the Done-when; it fails on live alone, exit 1), one_line 100/0, one_line_mask 30/0, ticket_true 15/0, page 37/0, founder_wait 157/157; one_line.mjs 11/0 in Chromium. Written confirmation, as asked (move 22888): tv_support_private_page in the zip's app/admin/support-ticket-console.php is byte-identical to live 44e8c4b (5576 bytes, sha256 b6930b0ed97e\u2026, compared as the function's whole text). The zip check's count of it as changed is checkout.blocks()' span misread (move 22889). Nothing dropped: SupportQueue.php +148 -0, support-console.php +75 -0, api +13 -0, ticket console -3 +23 (one new function, tv_support_top_line). Code read: the new read-only API act 'standing' sits after sign-in, CSRF and the Back-Office check, takes 1 to 100 digit-only ids, and masks each ticket through standing(), which fails closed to 'outside' when access() is missing or throws; new SQL is bound. New markup is escaped; ids are int. No browser dialogs; php -l clean; no post-8.0 syntax. Not run: PHP 8.0, MySQL 5.7, live. The CTO's Tier 4 is due on this sha.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607"
-   },
-   "n": 22900,
-   "at": "2026-12-26T01:22:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5kKYaL129ux2Y3qUCT)",
    "id": 2527,
    "record": {
@@ -4797,7 +4783,21 @@
    },
    "n": 23299,
    "at": "2026-12-26T15:09:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Re-gate of handover PR #3015 (head 792e576de), new zip c87a4843\u2026d91e after the CTO's /*! \u2026 */ finding (23297); replaces my 23293 on 76d13159. Laid over a fresh copy of live 65cf139 (still live): php -l clean, no function removed; add-only-2622.php passes on the zip and fails on live alone. Releases::addOnlyProblem() with my cases: MySQL's versioned comments, which MySQL runs, are now read as SQL. '/*!50000 DROP TABLE t */' is refused (drops t, not named under removes), '/*! ALTER TABLE t CHANGE COLUMN a b INT */' is refused (CHANGE COLUMN A), and '/*!50000 \u2026 ADD COLUMN */' passes. Everything from 23293 still holds: comment-only CHANGE, rename and DROP words in --, # and plain /* */ comments pass, and so does R3a-1's 87c86311 migration; a real CHANGE or MODIFY, a CHANGE inside the PREPARE string, DELIMITER, '--CHANGE' with no space and an unnamed DROP TABLE are refused. An optimizer hint '/*+ \u2026 */' is stripped (MySQL doesn't run its text as statements).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "c87a48431ed11e1b7bce72bf4d0e119ddf8fd1a64253f9528354aa55de6ed91e"
+   },
+   "n": 23300,
+   "at": "2026-12-26T15:10:00Z"
   }
  ],
- "last_n": 23299
+ "last_n": 23300
 }
