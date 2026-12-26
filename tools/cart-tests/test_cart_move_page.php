@@ -6,6 +6,7 @@
 // Nothing here reaches QuickBooks: no order is placed (R29); a move holds and charges nothing (CartMove: no order exists before Place order).
 declare(strict_types=1);
 $root = rtrim((string) ($argv[1] ?? ''), '/');
+if (str_ends_with($root, '/app')) $root = substr($root, 0, -4);   // the staging look passes <root>/app (donewhen.run_tests)
 if (!is_file($root . '/app/lib/CartMove.php') || !is_dir($root . '/website')) { fwrite(STDERR, "usage: php test_cart_move_page.php <root>\n"); exit(2); }
 $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' - ' . mb_substr(is_string($got) ? $got : json_encode($got), 0, 500) : '') . "\n"; } };
