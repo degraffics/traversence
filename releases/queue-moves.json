@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
-    "kind": "result",
-    "body": "Release & QA's No-go (22552) addressed on claude/support-visibility-r1 (ba3e86d): (3) the backfill keeps any row with a requester account restricted, whatever its channel (ADR condition 1); minor: the maker view has its Next line and Back to the list, Status and Assigned stack at 390, the Sent time uses TvTime (R27). test_support_visibility.php 59/0; pages at 390 and 1280 with no sideways scroll. (1) is condition 3 (toBuildJob), after #2523 is live; (2) the zip is rebuilt then, and the gate runs again on it.",
-    "role": "builder"
-   },
-   "n": 22554,
-   "at": "2026-12-25T15:27:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5iw2xqDQ7UNECzJGqw)",
    "id": 2522,
    "record": {
@@ -4738,7 +4727,21 @@
    },
    "n": 22953,
    "at": "2026-12-26T03:33:11Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 3b layout (zip ca61a357\u2026, branch claude/2527-r3b-plan at 37d8d24, base live 57ecf82). I confirmed the sha and diffed both code files against 57ecf82. php -l is clean. The tab shows shortTitle only when access() is 'full', else the ticket number, and with no access() or an error 'Support ticket' plus one system ticket (fails closed, #2549). In the console, tv_support_private_page still returns first, so all of 3b's new parts (heading, Details' 'Who can see it' line, task folds, the system-step toggle, the raw line details) are drawn only for a full reader. All are escaped. Note: 3b, #2530 6a, #2543 1b and #2528 r4 all change support-ticket-console.php, so the PM's order decides which rebases, and each rebase comes back to me.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "ca61a3573c3b5d3ef58bd3f800459d2411d1b5b8d3c500dd447d27b4a67f1225"
+   },
+   "n": 22954,
+   "at": "2026-12-26T03:33:17Z"
   }
  ],
- "last_n": 22953
+ "last_n": 22954
 }
