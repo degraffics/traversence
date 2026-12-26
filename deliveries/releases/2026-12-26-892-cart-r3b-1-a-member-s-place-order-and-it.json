@@ -6,42 +6,48 @@
     "zip": "cart-placing-r3b1-2372.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 18:06:49",
     "staged_at": "2026-12-26 18:06:50",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 18:06:53",
+    "live_at": "2026-12-26 18:06:53",
     "files": {
         "app/lib/CartCheckout.php": {
             "sha": "ba0fecc7d3835f1b7f42b69562388954a08182de106554039eba64ba75e67fdc",
             "size": 10123,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "website/api/go-codes.php": {
             "sha": "22da8a1971d5314fc67ecdae3d387c1a151d829066ea1dba6ccffa57fe197ad2",
             "size": 15717,
-            "live_was": "970a4de28d5f79664cd8034bcb7f26ae8194393d5ca5f0fa9f501919edbdbe09"
+            "live_was": "970a4de28d5f79664cd8034bcb7f26ae8194393d5ca5f0fa9f501919edbdbe09",
+            "existed": true,
+            "old_sha": "970a4de28d5f79664cd8034bcb7f26ae8194393d5ca5f0fa9f501919edbdbe09"
         },
         "app/ui/cart-page.php": {
             "sha": "a5fa5c4a5e49567e808e1bc8ea502f8482bbd140df464909921146ff72515b17",
             "size": 87427,
-            "live_was": "4507a11ed94f86df8c964ec29aac45fb6f38bb9ef21c4150d935b40baec43dfa"
+            "live_was": "4507a11ed94f86df8c964ec29aac45fb6f38bb9ef21c4150d935b40baec43dfa",
+            "existed": true,
+            "old_sha": "4507a11ed94f86df8c964ec29aac45fb6f38bb9ef21c4150d935b40baec43dfa"
         },
         "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md": {
             "sha": "aa194262c6eaff50c4f7b3fba282fd7f9f98dd39c92b5796293fb5fc34512039",
             "size": 1438,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T18:06:51+00:00",
+        "where": "live",
+        "at": "2026-12-26T18:06:56+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +57,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +87,21 @@
             "at": "2026-12-26T18:06:51+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T18:06:53+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T18:06:53+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T18:06:56+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
