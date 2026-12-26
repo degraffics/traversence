@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hpkA6Ve5HMyaHmBKQ)",
-   "id": 2531,
-   "record": {
-    "kind": "result",
-    "body": "#2549 on the ticket page (CTO 22848): tv_support_ticket_page shows only the private line when access() is missing (live gives a PHP fatal there: closed, but a 500); support-reply-drafts.php 51/0, the new check fails on live. Held for #2526.",
-    "role": ""
-   },
-   "n": 22858,
-   "at": "2026-12-26T00:07:12Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
    "record": {
@@ -4790,7 +4779,25 @@
    },
    "n": 23257,
    "at": "2026-12-26T14:10:46Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "Releases.php's 'Migrations only add' check matches CHANGE followed by a word anywhere in a migration, comments included. It withdrew cart R3a-1's release #885 at 13:55 UTC over a header comment ('its change line'); the SQL itself only added columns.",
+    "why": "A false refusal costs a full regate (three sessions) and delays the cart; the same check should also run in the zip check before handover (move 23257).",
+    "source": "",
+    "goal": "the money it protects",
+    "goal_words": "the money it protects",
+    "level": "urgent",
+    "done_when": "A migration whose only CHANGE is inside a comment passes both the zip check and the staging check; one with a real ALTER ... CHANGE is refused by both.",
+    "type": "issue",
+    "words": "Strip -- and /* */ comments before the add-only match in Releases.php, and run the same check in the zip check (send.py) before handover.",
+    "refs": []
+   },
+   "n": 23258,
+   "at": "2026-12-26T14:11:14Z"
   }
  ],
- "last_n": 23257
+ "last_n": 23258
 }
