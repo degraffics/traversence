@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2526,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on 2a, handoffs/2526-plan.md r2, with the ADR conditions (22473). Split approved under the 200k limit: 2a is in this session, and 2b gets its own ticket. Tier II ruling: a short title is cut at 90 characters, at a word break with an ellipsis; the whole title shows on hover and on the ticket page.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22486,
-   "at": "2026-12-25T14:53:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2526,
    "design": {
     "kind": "approve",
     "role": "Project Manager",
@@ -4704,7 +4691,25 @@
    },
    "n": 22885,
    "at": "2026-12-26T01:18:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:machinery",
+    "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
+    "why": "#2530 6a (PR #2979) is blocked on PR #2978 (one file, records only) until someone merges it by hand; the named test is 79/80 until then.",
+    "source": "",
+    "goal": "Launch: machinery that blocks every release's send",
+    "goal_words": "Launch: machinery that blocks every release's send",
+    "level": "urgent",
+    "done_when": "handover_records-test passes",
+    "type": "issue",
+    "words": "A release's map file can't reach main: the handover PR may not carry it and the builder can't merge it",
+    "refs": []
+   },
+   "n": 22886,
+   "at": "2026-12-26T01:18:36Z"
   }
  ],
- "last_n": 22885
+ "last_n": 22886
 }
