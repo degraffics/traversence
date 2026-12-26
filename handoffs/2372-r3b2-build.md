@@ -48,7 +48,8 @@ then rebuild each file from the newest live copy and fetch again before zipping 
 7. **The time carries its date** ("7:19 AM MST on Dec 24").
 8. **A footer** with support@traversence.com, and a business's emails ("Brew House's order is confirmed"), which round 33 doesn't draw.
 9. **See your order** goes to /qr/cart.php?order=<hold id> (&for=listing:<id> for a business). This needs R3b-1's page to open a settled order by
-   id (asked of R3b-1's builder); otherwise the link changes before the zip.
+   id. R3b-1's builder agreed (17:45 UTC) and wrote it into handoffs/2372-r3b-build.md for the next R3b-1 session: ?order=<id> goes into cfg
+   `hold` when CartHold::view allows this person. Before the zip, check that it's live; if it isn't, the link points to the cart until it is.
 
 ## Left (in order)
 1. R3b-1 live and byte-checked. Then rebuild CartHold.php on the newest live copy, run the five suites again, map_check with the zip, `git pull`
