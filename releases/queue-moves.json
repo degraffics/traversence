@@ -5,17 +5,6 @@
    "id": 2529,
    "record": {
     "kind": "result",
-    "body": "Handover PR https://github.com/degraffics/traversence/pull/2971 open (branch claude/2529-handover merged up with main and pushed); waiting on release-send's merge and the Live sync. Next: tell the PM the Sync time and sha, then 6a and 7 to rebuild.",
-    "role": "Builder"
-   },
-   "n": 22804,
-   "at": "2026-12-25T22:36:29Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jTVHhxPymRiEq2Wxs)",
-   "id": 2529,
-   "record": {
-    "kind": "result",
     "body": "PR #2971 (https://github.com/degraffics/traversence/pull/2971) open from claude/2529-handover, pushed and up to date with main; waiting on release-send and the Live sync. Nothing else changed.",
     "role": "Builder"
    },
@@ -4785,7 +4774,21 @@
    },
    "n": 23203,
    "at": "2026-12-26T13:17:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-lines-r3a1-2372.zip (PR #2968), sha256 87c86311\u2026f8b0, which I hashed and diffed against 5cf79e67 (reviewed and passed 2026-12-25, but not recorded then: auto mode blocked it; Jason approved recording, 2026-12-26). The only changes are AccountDomains.php (a mock for Name.com not answering, and the re-check stamped so it isn't asked again for 10 minutes), CartLines.php (when 'locked' is read) and release.json. No money path changed. The review of 5cf79e67 stands: the price at add only drives the notice, and the charge is today's price. Saved, removed and registered-elsewhere lines are kept out of checkout and pay(). The wallet list only reads (expired cards never picked or charged; a business only through canManage; labels only). No charge, hold or card save in R3a-1 (R29); the order's money stays R1's.",
+    "role": "cfo",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "87c86311359647e5fba0202d0465626ee52bd9e5190995ccee42654c63eff8b0"
+   },
+   "n": 23204,
+   "at": "2026-12-26T13:17:44Z"
   }
  ],
- "last_n": 23203
+ "last_n": 23204
 }
