@@ -211,7 +211,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
     $who = (string) $t['assigned'] !== '' ? (string) $t['assigned'] : 'Unassigned';
     $fd = tv_support_founder($pdo, $t); $fw = $fd !== null && $fd['wait'] !== null; $wait = SupportQueue::waitingOn($pdo, $t, $fd !== null && $fd['jason']);   // Jason, 2026-12-24 (#2263 move 20666): an Escalated ticket names the role it waits on at its tier; Jason only at Tier V
     $tasks = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $tasks->execute([$id]); $tasks = $tasks->fetchAll(PDO::FETCH_ASSOC);
-    $done = count(array_filter($tasks, fn ($x) => $x['status'] === 'Done'));
+    $one = SupportQueue::standing($pdo, $t, tv_support_viewer()); [$cnt, $done] = $one['tasks'];   // #2527: the count the list shows (taskCounts: a withdrawn task leaves both numbers, move 22183 (8))
     $thread = array_reverse(SupportQueue::thread($pdo, $id));
     $moves = SupportQueue::moves($t); $noMove = $fw ? tv_support_wait_status($fd['jason']) : 'No status change is open from ' . $stat;   // #2445
     $areas = array_combine(SupportQueue::areas(), array_map('tv_support_area', SupportQueue::areas()));
@@ -341,7 +341,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
     $h .= '<div class="r"><div class="st-top">' . $act('diag', 'Diagnostic', $dgWhy) . $act('esc', 'Escalate', $esWhy) . '<span class="sp"></span>'
         . '<span class="st-dd stat"><label for="st-status">Status</label><select id="st-status" data-st="status"' . ($moves ? '' : $off($noMove)) . '>' . $mopts . '</select></span>'
         . '<span class="st-dd"><label for="st-pri">Priority</label>' . str_replace('data-f="priority" class=""', 'id="st-pri" data-f="priority"', $sel('priority', SupportQueue::PRIORITIES, (string) $t['priority'])) . '</span></div>'
-        . tv_support_wait_box($wait, $fd)
+        . tv_support_top_line($pdo, $t, $one, $fw ? tv_support_wait_box($wait, $fd) : '')   // #2527: the list's own line; the box only while he is waited for
         // the move panel: what the engine wants besides the reason (only for the event chosen)
         . '<div class="st-mvp" id="st-mvp" role="group" aria-label="Change status"><span class="only-m"><label for="st-status-m">Move to</label><select id="st-status-m" data-st="status-m">' . $mopts . '</select></span>'
         . '<div data-need="owner" hidden><label for="mv-owner">Who has it</label><input id="mv-owner" data-mv="owner" autocomplete="off"></div>'
@@ -385,7 +385,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         if ($isLeft) $lrs .= $row; else $trs .= $row;
     }
     $leftFold = $nLeft ? '<details class="grp" id="st-tleft"><summary>Finished hand-offs <span class="cnt2">(' . $nLeft . ': withdrawn or answered, kept for the record)</span><span class="sp"></span>' . $chev . '</summary><table class="g"><tbody>' . $lrs . '</tbody></table></details>' : '';
-    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . count($tasks) . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
+    $h .= '<details class="blk tk-b" id="st-tasks" open><summary>Resolution tasks (' . $done . '/' . $cnt . ' complete)<span class="sp"></span><button class="st-b" type="button" data-st="tmore" aria-expanded="false" aria-controls="st-tm" title="More: Add a task" aria-label="More: Add a task" style="padding:.1rem .6rem;min-height:26px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>' . $chev . '</summary>'
         . '<div class="st-tm" id="st-tm" hidden><button class="st-b" type="button" data-st="tadd"' . ($tkWhy !== '' ? $off($tkWhy) : ' title="Add a task the playbook does not add by itself"') . '>Add a task</button></div>'
         . '<div class="st-rf" id="st-tf" hidden><label for="tf-task">The task (what is to be done)</label><input id="tf-task" autocomplete="off" data-spell>' . ($fw ? '<p class="st-ynote" id="tf-note">' . $e('The ticket works this task ' . $fd['when'] . ', then waits for Jason again.') . '</p>' : '') . '<p class="ak-note" data-st-tf hidden></p><div class="row"><button class="st-b fill" type="button" data-st="tfapply">Add task</button><button class="st-b" type="button" data-st="tfcancel">Cancel</button></div></div>'
         . ($tasks ? ($trs !== '' ? '<table class="g"><thead><tr><th class="ck"></th><th>Timestamp - task</th><th class="ag">Agent</th><th>Status</th><th></th></tr></thead><tbody>' . $trs . '</tbody></table>' : '<div class="st-req"><p>No task is open or done here besides the finished hand-offs below.</p></div>') . $leftFold
@@ -499,6 +499,7 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . 'document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||document.querySelector(".tv-ask,[role=dialog]:not(.st-mvp)"))return;["#st-dwform","#st-tierform","#st-rl"].forEach(function(id){var p=$(id);if(p&&!p.hidden)p.hidden=true;});});'
         . 'if(window.innerWidth<768){var s=$("#st-sum");if(s)s.open=false;var rl=$("#st-rel");if(rl)rl.open=false;var th=$("#st-thread");if(th)th.open=false;}'
         . '})();</script>';
+    $h .= tv_support_line_script();   // #2527: the line and the wheel kept true without a reload
     $h .= '<script src="/js/tv-time.js?v=' . (int) @filemtime(__DIR__ . '/../../website/js/tv-time.js') . '" defer></script>';
     // #2379 (content-editor, editorial-director): Due is a deadline's date, the end of that day in UTC (SupportQueue::open's 23:59:59), shown as a date and said so. (cognitive-load, advocate-staff-views): a time
     // shown in the zone it happened in, not the viewer's, is marked and the viewer's own time is written under it, in the page's one form ("12/24/26 2:20 PM GMT+1 your time"): a phone has no hover
@@ -506,4 +507,23 @@ function tv_support_ticket_page(PDO $pdo, array $t, string $csrfNote = ''): stri
         . '<script>document.addEventListener("DOMContentLoaded",function(){if(!window.TvTime)return;document.querySelectorAll("time[data-tz]").forEach(function(t){if(!t.title||t.title.indexOf("Your time:")!==0)return;'
         . 't.classList.add("tz-else");var m=document.createElement("span");m.className="tz-mine";m.textContent=TvTime.fmt(t.getAttribute("datetime"),TvTime.zone(),false,true)+" your time";t.insertAdjacentElement("afterend",m);});document.querySelectorAll(".due-mine[data-due]").forEach(function(d){var c=TvTime.fmt(d.getAttribute("data-due"),TvTime.zone(),false,true);if(c&&!/ UTC$/.test(c)){var n=document.createElement("span");n.className="due-at";n.textContent=c+" your time";d.textContent=" (";d.appendChild(n);d.appendChild(document.createTextNode(")"));}});});</script>';   // UI/UX note: the deadline's moment in the viewer's zone   // #2379, R27: every <time data-tv-time> in the viewer's zone, labelled
     return $h;
+}
+
+/**
+ * #2527 (support queue release 3a; design #2487 audit A1, A5, A8): the one line at the top of the ticket, from SupportQueue::standing(), the same as its row on
+ * the list: the sentence, since when (R27), how far over, the lateness, the task count and the progress wheel (#2333). While the ticket waits for Jason the
+ * box of tv_support_wait_box stays under it as it was (release 5 replaces that box).
+ */
+function tv_support_top_line(PDO $pdo, array $t, array $s, string $box = ''): string
+{
+    $e = 'tv_w_e'; $id = (int) $t['id'];
+    $since = (string) $s['since'] !== '' && in_array((string) $s['kind'], ['running', 'stopped', 'waiting', 'late_step', 'new', 'queued'], true)
+        ? '<span class="sq-since">' . ((string) $s['kind'] === 'late_step' ? 'Its time ran out ' : 'Since ') . '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime((string) $s['since'] . ' UTC'))) . '" data-tv-time data-tv-short>'
+            . $e(gmdate('n/j/y g:i A', (int) strtotime((string) $s['since'] . ' UTC'))) . '</time></span>' : '';
+    $facts = array_filter([$since, (string) $s['late'] !== '' ? tv_support_late($s, $id) : '', tv_support_count($s, $id)]);
+    return tv_support_line_css() . '<style>.st-one{margin:.5rem 0;padding:.7rem .9rem;border:1px solid var(--tv-line,#DBD2BA);border-left:4px solid #C85A17;border-radius:.5rem;background:var(--st-card,#F6F1E4)}.st-one .sq-ln{display:inline;font-size:1.1rem;font-weight:600;line-height:1.3;color:inherit}.st-one .sq-ov{font-weight:600;color:#92400E}'
+        . '.st-one .sq-f{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.2rem;font-size:.8rem;color:var(--tv-meta,#5E4F3C)}.st-one .sq-late{display:inline}.st-one .sq-nx{margin:.2rem 0 0;font-size:.82rem}</style>'
+        . '<div class="st-one"' . ($box === '' && in_array((string) $s['kind'], ['waiting', 'late_step'], true) ? ' id="st-wait"' : ' id="st-one"') . ' data-sq-id="' . $id . '"><p style="margin:0">' . tv_support_line($s, $id) . tv_support_wheel($s, $id) . '</p>'
+        . '<div class="sq-f">' . implode('', array_map(fn ($x) => '<span>' . $x . '</span>', $facts)) . '</div>'
+        . ((string) $s['next'] !== '' ? '<p class="sq-nx"><b>Next:</b> ' . $e((string) $s['next']) . '.</p>' : '') . '</div>' . $box;
 }

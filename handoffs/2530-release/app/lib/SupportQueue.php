@@ -1922,6 +1922,155 @@ SQL;
         return 'Waiting on: ' . $role . ($b !== '' ? ', ' . mb_strimwidth(self::one($b), 0, 200, '…') : '');
     }
 
+    // ---- #2527 (support queue release 3a; design #2487 v5, move 22429): the one true line ---------------------------------------------------------
+    // One function says where a ticket stands for the list's row and the top of the ticket, worked out on each load (audit A1, A8), so the two never differ.
+
+    /** The short name of the role a ticket at $tier waits on (roleAt's first words). */
+    private static function roleShort(int $tier): string
+    {
+        return $tier >= 5 ? 'Jason' : ($tier === 4 ? 'the Tier IV executive' : ($tier === 3 ? 'the CEO' : 'the Project Manager'));
+    }
+
+    /** Who holds the ticket's open "Answer the escalation" task ("the CEO"); with none, the role at its tier (roleAt). The CTO, #2527: the line names who will really answer. */
+    private static function answerHolder(PDO $pdo, int $id, int $tier): string
+    {
+        $q = $pdo->prepare("SELECT agent FROM support_tasks WHERE ticket_id = ? AND task LIKE 'Answer the escalation%' AND status IN ('Queued', 'Running', 'No-go') ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
+        $a = self::one((string) $q->fetchColumn());
+        return $a !== '' ? (preg_match('/^(the |Jason)/i', $a) ? $a : 'the ' . $a) : self::roleShort($tier);
+    }
+
+    /** "4 hours over", "35 minutes", "2 days": a span of seconds in words, whole units, rounded down. */
+    public static function span(int $sec): string
+    {
+        $sec = max(0, $sec);
+        [$n, $u] = $sec < 3600 ? [intdiv($sec, 60), 'minute'] : ($sec < 172800 ? [intdiv($sec, 3600), 'hour'] : [intdiv($sec, 86400), 'day']);
+        return $n . ' ' . $u . ($n === 1 ? '' : 's');
+    }
+
+    /**
+     * "Late by N days" from the ticket's own due date (due by the end of that day, UTC), "Due today", "in N days"; '' when it is Resolved, Closed or has
+     * no due date. Moves 22223 and 22354: words under Due, never a view, filter or count.
+     */
+    public static function lateness(array $t, ?string $now = null): string
+    {
+        if (in_array((string) ($t['status'] ?? ''), ['Resolved', 'Closed'], true) || ($t['merged_into'] ?? null) !== null || trim((string) ($t['due_at'] ?? '')) === '') return '';
+        $at = strtotime((string) $t['due_at'] . ' UTC'); if ($at === false || $at <= 0 || strpos((string) $t['due_at'], '0000-00-00') === 0) return '';   // an imported zero or unreadable date is no due date
+        $due = strtotime(gmdate('Y-m-d', $at) . ' 00:00:00 UTC');
+        $today = strtotime(gmdate('Y-m-d', $now === null ? time() : (int) strtotime($now . ' UTC')) . ' 00:00:00 UTC');
+        $d = (int) round(($today - $due) / 86400);
+        if ($d > 0) return 'Late by ' . $d . ' day' . ($d === 1 ? '' : 's');
+        return $d === 0 ? 'Due today' : 'in ' . -$d . ' day' . ($d === -1 ? '' : 's');
+    }
+
+    /**
+     * Where a ticket stands, for the list's row and the top of the ticket (#2527; design #2487 audit A1, A5, A8; moves 22217, 22223, 22274):
+     * ['kind' => done|running|stopped|waiting|late_step|new|queued|idle|unknown, 'line' => the sentence, 'who' => who it waits for ('' when nobody),
+     *  'since' => UTC 'Y-m-d H:i:s' the state began, 'over' => "N hours over" past its status's time allowed ('' when not), 'late' => lateness(),
+     *  'next' => what happens next ('' when nothing), 'tasks' => taskCounts(), 'running' => a task on it is running now (the progress wheel, #2333)].
+     * $viewer ('' | 'pm' | 'founder' | 'ceo'): the one it waits for reads "you". Reads only; never throws (a failed read says so, never a wrong line).
+     */
+    public static function standing(PDO $pdo, array $t, string $viewer = ''): array
+    {
+        {   // #2525 (release 1): staff outside a restricted ticket, and its maker, get its status and owner only; nothing hidden is built at all (Release & QA 5). Fails closed (the CTO, 22847/22848): no access(), or one that throws, reads as 'outside'
+            $a = 'outside';
+            if (method_exists(self::class, 'access')) { try { $a = (string) call_user_func([self::class, 'access'], $pdo, $t); } catch (Throwable $x) { $a = 'outside'; } }
+            if ($a !== 'full') return ['kind' => 'private', 'line' => (string) ($t['status'] ?? '') . ' · ' . ((string) ($t['assigned'] ?? '') !== '' ? (string) $t['assigned'] : 'Unassigned'),
+                'who' => '', 'since' => '', 'over' => '', 'late' => '', 'next' => '', 'tasks' => null, 'running' => self::liveCall($pdo, (int) ($t['id'] ?? 0))];   // the wheel stays: it carries no words (#2525); no count, never "No tasks yet" (Release & QA 1)
+        }
+        return self::standingFull($pdo, $t, $viewer);
+    }
+
+    /** A task on the ticket whose call is live: working()'s first clause (ADR C, move 22470), the wheel's one rule. Never throws. */
+    private static function liveCall(PDO $pdo, int $id): bool
+    {
+        try {
+            require_once __DIR__ . '/SupportRun.php';
+            $q = $pdo->prepare("SELECT call_id FROM support_tasks WHERE ticket_id = ? AND status IN ('Queued', 'Running') AND call_id LIKE 'st-%'"); $q->execute([$id]);
+            $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
+            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $c) if ((string) substr((string) $c, strrpos((string) $c, '-') + 1) > $old) return true;
+        } catch (Throwable $x) { }
+        return false;
+    }
+
+    private static function standingFull(PDO $pdo, array $t, string $viewer): array
+    {
+        $id = (int) ($t['id'] ?? 0); $st = (string) ($t['status'] ?? '');
+        $s = ['kind' => 'idle', 'line' => '', 'who' => '', 'since' => (string) ($t['status_at'] ?? ''), 'over' => '', 'late' => self::lateness($t), 'next' => '', 'tasks' => [0, 0], 'running' => false];
+        $me = ['pm' => 'the Project Manager', 'founder' => 'Jason', 'ceo' => 'the CEO'][$viewer] ?? '';
+        $for = fn (string $who) => 'Waiting for ' . ($who !== '' && $who === $me ? 'you' : $who);
+        try {
+            self::ensure($pdo); require_once __DIR__ . '/SupportRun.php'; require_once __DIR__ . '/FounderMail.php';
+            if (($t['merged_into'] ?? null) !== null) {
+                $k = self::ticket($pdo, (int) $t['merged_into']);
+                return ['kind' => 'done', 'line' => 'Merged into ' . ($k ? (string) $k['ticket_no'] : 'another ticket') . ': its work goes on there'] + $s;
+            }
+            $s['tasks'] = self::taskCounts($pdo, $id);
+            if ($st === 'Resolved') return ['kind' => 'done', 'line' => 'Resolved: it closes when the requester confirms, or after 3 days', 'next' => 'the requester confirms'] + $s;
+            if ($st === 'Closed') return ['kind' => 'done', 'line' => 'Closed'] + $s;
+            $tasks = self::tasksOf($pdo, $id);
+            $old = gmdate('ymdHis', time() - SupportRun::LOST_CALL_MIN * 60);
+            $sent = fn (array $k) => strpos((string) $k['call_id'], 'st-') === 0 && (string) substr((string) $k['call_id'], strrpos((string) $k['call_id'], '-') + 1) > $old;
+            $run = null; foreach ($tasks as $k) if (in_array((string) $k['status'], ['Queued', 'Running'], true) && $sent($k)) { $run = $k; break; }   // working()'s first clause only (ADR C, move 22470)
+            $s['running'] = $run !== null;   // #2333: only while a task's call is live, never as decoration, never the pause or a Verify read
+            $cut = fn (string $x, int $w = 200) => mb_strimwidth(self::one($x), 0, $w, '…');
+            if ($st === 'Pending' || $st === 'Escalated') {
+                $w = self::waitingOn($pdo, $t, $viewer === 'founder'); $body = (string) preg_replace('/^Waiting on: /', '', $w);
+                if ($st === 'Pending') {
+                    $pk = (string) ($t['pending_kind'] ?? '');
+                    $who = $pk === self::FOUNDER_KIND ? 'Jason' : (['requester' => 'the requester', 'ticket' => 'another ticket', 'service' => 'an outside service', 'date' => 'a scheduled date'][$pk] ?? '');
+                    $what = (string) preg_replace('/^' . preg_quote((string) (self::PENDING[$pk] ?? '-'), '/') . ',?\s*/', '', $body);
+                    if (FounderMail::openTask($pdo, $id) !== null) { $who = 'the CEO'; $what = $body; }
+                    $s['next'] = $pk === 'requester' ? 'a reminder after 2 days; it closes after 7 with no reply' : ($pk === 'date' ? 'it goes back when the date comes' : '');
+                    return ['kind' => 'waiting', 'who' => $who, 'line' => $for($who !== '' ? $who : 'a named action') . ($what !== '' ? ': ' . $cut($what) : '')] + $s;
+                }
+                $five = (int) $t['tier'] >= 5 && !empty((self::founderAsked($pdo, $id) ?? [])['open']);
+                $clock = !$five && !self::questionOpen($pdo, $t) && strpos($w, 'Waiting on: task') !== 0 && FounderMail::openTask($pdo, $id) === null;   // ADR A (move 22470): no open question, whatever escalated it (0184's note, move 22223)
+                if ($clock) {   // a step ran out of time and nobody asked a question (moves 22223, 22274): display only
+                    $who = 'the Project Manager'; $over = self::overBy($pdo, $t, true);
+                    $al = self::ALLOWED['Escalated'][self::windowPriority($pdo, $t)] ?? 0; $ran = (int) strtotime((string) $t['status_at'] . ' UTC') + (int) $al * 60; $dueAt = gmdate('Y-m-d H:i:s', min($ran, time()));   // never a time still to come (Release & QA 6)
+                    return ['kind' => 'late_step', 'who' => $who, 'over' => $over, 'since' => $dueAt, 'line' => 'Late step: no question is open. ' . ($me === $who ? 'You restart it.' : 'The Project Manager restarts it.'),
+                        'next' => 'Restart it, and it goes back at once to where it was'] + $s;
+                }
+                $who = FounderMail::openTask($pdo, $id) !== null ? 'the CEO' : self::answerHolder($pdo, $id, (int) $t['tier']);   // the CTO's Tier IV ruling on #2527: the holder of the answer task, else roleAt
+                $role = self::roleAt((int) $t['tier']); $role = strtoupper(substr($role, 0, 1)) . substr($role, 1);   // as waitingOn writes it
+                $what = strpos($body, $role . ', ') === 0 ? substr($body, strlen($role) + 2) : (strpos($body, $role) === 0 ? '' : $body);
+                if ($who === 'the CEO' && strpos($what, 'the CEO, ') === 0) $what = substr($what, 9);   // the reminder task's own words name the CEO first (Release & QA 9)
+                $s['over'] = self::overBy($pdo, $t);
+                $s['next'] = $who . ' answers it here; the ticket then goes back to where it was';
+                return ['kind' => 'waiting', 'who' => $who, 'line' => $for($who) . ($what !== '' ? ': ' . $cut($what) : '')] + $s;
+            }
+            if ($run !== null) return ['kind' => 'running', 'who' => '', 'since' => (string) $run['at'], 'line' => 'Running now: ' . ((string) $run['agent'] !== '' ? (string) $run['agent'] . ', ' : '') . 'task #' . (int) $run['id'] . ': ' . $cut((string) $run['task'], 160)] + $s;
+            foreach ($tasks as $k) if ((string) $k['status'] === 'No-go') {
+                $who = 'the Project Manager';
+                return ['kind' => 'stopped', 'who' => $who, 'since' => (string) $k['at'], 'over' => self::overBy($pdo, $t), 'line' => 'Stopped: task #' . (int) $k['id'] . ($k['next_step'] !== '' ? ': ' . $cut((string) $k['next_step']) : ''), 'next' => ($me === $who ? 'you' : $who) . ' answer' . ($me === $who ? '' : 's') . ' its one question'] + $s;
+            }
+            $queued = array_filter($tasks, fn ($k) => (string) $k['status'] === 'Queued');
+            $over = self::overBy($pdo, $t);
+            if ($st === 'Incoming' && !array_filter($tasks, fn ($k) => in_array((string) $k['status'], ['Running', 'Done', 'No-go'], true))) return ['kind' => 'new', 'over' => $over, 'line' => 'New: waiting to be picked up', 'next' => 'its first task starts on its turn'] + $s;
+            if ($queued) {
+                $p = SupportRun::paused($id, $pdo);
+                return ['kind' => 'queued', 'over' => $over, 'line' => $p !== '' ? 'Queued: held by the queue\'s pause' : 'Queued: its next task starts on its turn', 'next' => $p !== '' ? 'a release starts the queue again' : ''] + $s;
+            }
+            foreach ($tasks as $k) if ((string) $k['status'] === 'Running') return ['kind' => 'queued', 'over' => $over, 'line' => 'Running, not heard from: task #' . (int) $k['id'] . ' is checked again within minutes', 'next' => 'it is sent again once, then the Project Manager is asked'] + $s;   // a stale call before lostCalls takes it (Release & QA 8)
+            $why = self::phaseWhy($pdo, $t);
+            return ['kind' => 'idle', 'who' => $why !== '' ? 'the Project Manager' : '', 'over' => $over, 'line' => $why !== '' ? 'No task is open: ' . $why : 'Its work is done here; code moves it on', 'next' => ''] + $s;
+        } catch (Throwable $x) {
+            error_log('support standing ' . $id . ': ' . $x->getMessage());
+            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-standing-read', 'what' => 'The support queue\'s one line could not be read for a ticket', 'component' => 'support-queue', 'detail' => 'Ticket id ' . $id . ': ' . mb_substr($x->getMessage(), 0, 240) . '. Next: the IT manager looks at SupportQueue::standing; the page says "Its state couldn\'t be read just now" meanwhile.'], $pdo); } catch (Throwable $y) {}   // FAILURE-IS-A-TICKET: one id, one ticket
+            return ['kind' => 'unknown', 'line' => 'Its state couldn\'t be read just now. Reload in a minute.'] + $s;
+        }
+    }
+
+    /** How far a ticket is past its status's time allowed (ALLOWED, the priority a person set, from its last activity): "N hours over", or ''. */
+    private static function overBy(PDO $pdo, array $t, bool $stepOnly = false): string
+    {
+        $allowed = self::ALLOWED[(string) $t['status']][self::windowPriority($pdo, $t)] ?? null;
+        if ($allowed === null) return '';
+        $from = $stepOnly ? (string) $t['status_at'] : self::lastActivity($pdo, $t);
+        $sec = time() - (int) strtotime($from . ' UTC') - $allowed * 60;
+        return $sec >= 60 ? self::span($sec) . ' over' : '';
+    }
+
     // ---- #2445: the wait on Jason (the Founder) -----------------------------------------------------------------------------------------------
     // When all that is left on a ticket is his answer to the CEO's Decision Brief, code sets it Pending (FOUNDER_KIND), so the queue's turn passes on, and
     // brings it back as soon as that isn't so. Decisions/0184's note of 2026-12-25; Tier IV rulings, moves 21892, 21931, 21968, 21976, 22000.
