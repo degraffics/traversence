@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "result",
-    "body": "2a built beside the held functions: SupportQueue::listByStatus and the new list (tv_support_status_list). list_status.php 32/32 on MariaDB, list_status.mjs 46/46 in Chromium at 1280 and 390, the same layout as the mockup's list-staff pictures. FAQ 180/0125. Handover waits for #2525 to be live, then the switch in tv_admin_mod_support, a rebase on live, the build gate and Tier 4. handoffs/2526-build.md on claude/sq-list-2526.",
-    "role": "builder"
-   },
-   "n": 22504,
-   "at": "2026-12-25T15:00:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5gbPD46jV4SbbBuDji)",
    "id": 2530,
    "record": {
@@ -4718,7 +4707,18 @@
    },
    "n": 22903,
    "at": "2026-12-26T01:23:27Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "id": 2530,
+   "record": {
+    "kind": "result",
+    "body": "Pre-read for the next build gate (not a gate: the sha changes on 3a's Sync). On zip b4f57eaf\u2026 (PR #2979), the 22893 fix reads right: receive() sets made_subject and is_test straight after open() and before addTask's synchronous onTask; open() itself starts no task; fromStaff's later UPDATE is gone. The test's TV_TEST-unset creation is safe: SupportRun::$sender is stubbed at the top, so no call leaves the test. Read of website/api/support-create.php: sign-in, POST, CSRF, Access::staff() and Access::can('support.create') come before any act; every query in fromStaff, madeBy, closeTest, byStaffKey and members is bound (LIKE escaped, LIMIT 8); created/madeBy answer only the login that made the key; close_test only the maker, only an is_test ticket, in a transaction; the error path logs class and line, never the form's words. Two notes for the CTO's Tier 4, neither blocking: (1) members() searches every user by name or email fragment for any Back-Office login, so it confirms an email exists even though the answer masks it (a***@domain); (2) byStaffKey follows merges, so the maker's Look now can name the ticket theirs was merged into (number and status only), even a restricted one. I'll run the tests both paused and unpaused on the rebuilt sha.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22904,
+   "at": "2026-12-26T01:23:45Z"
   }
  ],
- "last_n": 22903
+ "last_n": 22904
 }
