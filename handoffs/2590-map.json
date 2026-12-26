@@ -1,0 +1,64 @@
+{
+ "ticket": 2590,
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ },
+ "release": "support-list-wrap-2590",
+ "checked_against": "degraffics/traverse-3way-sync main c29b958 (Sync: 2026-12-26 06:30 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-console.php:tv_support_status_list"
+  }
+ ],
+ "data": [],
+ "reuse": [
+  "app/admin/support-console.php:tv_support_late",
+  "app/admin/support-console.php:tv_support_status_row"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/list_status.php then list_status.mjs (a Late by row; the table beside a 240px side rail)",
+   "expected": "ALL 46 PASSED; ALL 47 PASSED",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/list_status.php"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "founder",
+   "width": 1280,
+   "element": "table.sq-t",
+   "expected": "no sideways scroll: the table ends inside the window",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support?sq_st=all",
+   "account": "executive",
+   "width": 1280,
+   "element": "table.sq-t",
+   "expected": "no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the phone rows (the Due cell is hidden there; the meta line carries Late by)",
+   "expected": "cards edge to edge, no sideways scroll, as before",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ]
+}
