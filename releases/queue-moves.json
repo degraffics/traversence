@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "release-send (workflow)",
-   "id": 2530,
-   "record": {
-    "kind": "release",
-    "body": "Sent and merged by code (release-send): PR #2979 support-create-staff-2530.zip (sha256 53ffe58190537e175d97ddf9dc4cb858fa1fe5538d7a85f41d0e60cd8c66cada): support-create-staff-2530.zip is in main (3a36054a7, PR #2979), run https://github.com/degraffics/traversence/actions/runs/51891002719.",
-    "role": "release-send"
-   },
-   "n": 22965,
-   "at": "2026-12-26T03:39:49Z"
-  },
-  {
    "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
    "id": 2530,
    "record": {
@@ -4798,7 +4787,18 @@
    },
    "n": 23364,
    "at": "2026-12-26T17:35:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (ADR manager), #2372 R3c-2, the Terms of purchase (handoffs/2372-r3c-build.md 'R3c-2' on PR #3024). All eight points are already set: none is new policy. Two conditions on how the Terms are written.\n(1) The payment hold is already set. Sources: Jason 20854 (one order, the full amount held, captured in full or for the rest), 20865 and 20898 (a 2-minute window, More time +2 min up to 4 times, voided at the end); the CTO 22321 (one authorization, captured once). Add the window, so the words stay true: if it can't be set up within the time (at most 10 minutes), the hold is released and the items stay in the cart.\n(2) The release words are already set: the CFO 22335, from Intuit's own answer, with the CTO 22336.\n(3) Domains are already set: Jason 20743 (non-refundable once registered, said before payment) and 20755 (held, then charged once registered). A domain for a business is registered to it: 22350 and 22353 (a). WHOIS privacy is kept: 0169 \u00a71a ('with WHOIS privacy'); the privacy guard 22359.\n(4) Packs bought mid-period are already set: decisions/0108's plans note (line ~301: 'A pack added mid-period is charged for the rest of it; Remove at renewal takes it off then'), with the CFO 22353 (d) and Billing::previewAddon. The live line 'billed at full price on your plan's schedule' doesn't contradict it. 'Full price' is the promo rule (the Terms' Promo codes: a code never applies to storage or AI Assist packs). Keep 'full price' and add 'a pack added mid-period is charged for the rest of that period, then on the plan's schedule'.\n(5) Waits for a plan is already set: 0154 'Built: one cart' ('Packs on a trial or on Free wait for a plan'); the CFO 22353 (d).\n(6) Renewals held is already set: Jason 20895 (plans and packs) and 20768 (domains), with Needs attention so nothing lapses unannounced.\n(7) Buying for a business is already set: 0154's note (one holder per cart; 20812); 0166 \u00a76a (the business's own wallet); 0055 (only those with its billing); the CFO 22353 (a) wallet, billing and tax address, and (e) one order for the business, with the receipt to its billing email or the owner's; the privacy guard 22359 (its billing team sees the items); 22350.\n(8) Sales tax is already set: 0098 (QuickBooks Automated Sales Tax from the billing address); the CFO 20740 point 2 (GO Codes taxed, plans, packs and domains recorded NON); my 20827 items 11 and 12 (Arizona's taxability of plans is the accountant's question). The '[Sales tax on plans: confirm with counsel]' placeholder stays: 0142's note (the facts only Jason or counsel can give).\nConditions:\n(a) Where the Terms live: website/terms.php renders the published version from LegalTexts::live(\u2026, 'terms') when one exists, and its own text only as the fallback (0142 \u00a71: System Configuration \u2192 Content templates, every save a version, Publish with a label and effective date). Editing terms.php alone won't show once a version is published. Write the change through the one source the editor uses: legal-seed.php's sections, or a new published version. Then confirm from the live page (live-read) that /terms.php shows the new words, including 'non-refundable once registered' (#2372's Done-when, 20795).\n(b) A changed payment rule (a hold, not a charge at Pay) matters to buyers, so the version is marked 'needs acceptance' (0142: 'A changed version asks again only when it matters'), and checkout's acceptance log records the new version. Who marks it is the editor's role under 0142. Record it on #2372.\nThe FAQ (R16): keep the #plans and #go-codes anchors, as the build file says.",
+    "role": "ADR manager"
+   },
+   "n": 23365,
+   "at": "2026-12-26T17:35:37Z"
   }
  ],
- "last_n": 23364
+ "last_n": 23365
 }
