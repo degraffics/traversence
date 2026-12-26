@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, release 3a on its final zip (6a58cf04\u2026, branch claude/support-one-line-2527 at 6e2323fa, base live 44e8c4b after r7); confirms my early Go 22821. I confirmed the sha and diffed all 4 code files against 44e8c4b. php -l is clean. standing() now fails closed: access() missing or throwing reads as outside, and the full line is never built for a non-full viewer; tasks is null and the count ''. act standing sits after the file's POST, CSRF and Back-Office checks; it refuses non-numeric or duplicate ids and more than 100, and masks each ticket on its own. 22481 is carried out (answerHolder). Re-run here on 44e8c4b + zip: one_line 100/0, one_line_mask 30/0, ticket_true 15/0, founder_wait 157/0, page 37/0, list_status 45/0, test_support_visibility 61/0. Note: 3a, #2530 6a and #2543 1b are all built on 44e8c4b and share SupportQueue.php and support-ticket-console.php. The PM orders them, and each one after the first comes back to me rebased.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "6a58cf047e11c7a5b89a4858210ab488734ebe21755b1ec330acc56cd022a607"
-   },
-   "n": 22898,
-   "at": "2026-12-26T01:21:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5h3CyUTvX4JXQjaDzj)",
    "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
    "record": {
@@ -4794,7 +4780,21 @@
    },
    "n": 23297,
    "at": "2026-12-26T15:09:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on #2372 R3a-2a, the cart page (cart-page-r3a2a-2372.zip, PR #3014, head 52bcf3644, sha 35f45d81\u2026daa5). Zip check (main's zipcheck.py, with the builder's session) against live 65cf139 (Sync 14:37 UTC; R2 live; still live): checked clean. Billing.php -1 +1 (a failed renewal's mail uses CartHold::RELEASE_ALL), CartPlans.php -2 +3 (a group whose lines were all registered elsewhere needs no card, as the CTO asked), qr/cart.php +9 (the new page only while CartHold is on, for a test account, or with ?look=new; otherwise the classic cart), the new app/ui/cart-page.php, and FAQ 0140. Nothing is removed; php -l clean. Laid over a fresh copy of 65cf139, local MariaDB, mock mode: test_cart_lines 67/0, test_cart_adapters 61/61 and R1's test_cart_hold 92/0, all exit 0. Read: every action the page sends (line_qty, line_remove, line_undo, line_save, line_unsave) is one /api/go-codes.php already takes (R3a-1, live), and the page itself never charges or holds (Check out goes to the classic checkout). Every server value the JS puts into innerHTML goes through esc(), apart from numbers and fixed text; the ?look and ?for parameters are only compared or regex-matched; there are no alert, confirm or prompt calls; it has a 767px media query, and the builder's 390 shot shows cards edge to edge with 30px round icon actions and no sideways scroll. Not done: pressing the actions on the test site. Actions on the live site are only on Jason's call (R7), and this container has no server for the page's admin and login stack. I checked the wiring by reading it and the backend by the tests above. High-risk (money): the CFO's and CTO's Tier 4 on this sha as release-send requires.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "35f45d812c2db35be56b313ce0346708f98538a458f9e99242aaae6d5bcadaa5"
+   },
+   "n": 23298,
+   "at": "2026-12-26T15:09:27Z"
   }
  ],
- "last_n": 23297
+ "last_n": 23298
 }
