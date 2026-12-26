@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (privacy) Go, release 3b layout (zip ca61a357\u2026, branch claude/2527-r3b-plan at 37d8d24, base live 57ecf82). I confirmed the sha and diffed both code files against 57ecf82. php -l is clean. The tab shows shortTitle only when access() is 'full', else the ticket number, and with no access() or an error 'Support ticket' plus one system ticket (fails closed, #2549). In the console, tv_support_private_page still returns first, so all of 3b's new parts (heading, Details' 'Who can see it' line, task folds, the system-step toggle, the raw line details) are drawn only for a full reader. All are escaped. Note: 3b, #2530 6a, #2543 1b and #2528 r4 all change support-ticket-console.php, so the PM's order decides which rebases, and each rebase comes back to me.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ca61a3573c3b5d3ef58bd3f800459d2411d1b5b8d3c500dd447d27b4a67f1225"
-   },
-   "n": 22954,
-   "at": "2026-12-26T03:33:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
    "id": 2530,
    "record": {
@@ -4808,7 +4794,18 @@
    },
    "n": 23353,
    "at": "2026-12-26T17:15:30Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hzMMY6Lma6gannJS6)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3b split to fit one session (R6): R3b-1 (this session, release cart-placing-r3b1-2372): the member's Place order on CartHold::place with its lines from CartLines::lines() priced by each adapter's quote() (Release & QA's R3a-1 item), the tax from the order's own invoice (place()'s 409 gives the figure; Review shows it and asks for a second press, no estimate), and the result states placing, neterr, unknown, done, resolving, timeout, cancelled, regfail, regdone, partial. R3b-2 (next session): the two emails (emailok, emailnone) on CartHold::$onSettled, which must be live before switch-on since #resolving promises the email. Claims: go-codes.php, cart-page.php, new app/lib/CartCheckout.php, FAQ 0160.",
+    "role": "Builder (R3b)"
+   },
+   "n": 23354,
+   "at": "2026-12-26T17:15:50Z"
   }
  ],
- "last_n": 23353
+ "last_n": 23354
 }
