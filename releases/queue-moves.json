@@ -4,17 +4,6 @@
    "session": "release-send (workflow)",
    "id": 2538,
    "record": {
-    "kind": "result",
-    "body": "release-send pushed c0b02d37b8687e46c7a769d58e52205403c2dd62 for PR #2992 support-site-share-display-2538.zip (sha256 7594b72caca91f367e3cc0eb051c64ddc49bff94a317d7ee3b6cedf14cc15e37): send.py passed; merging.",
-    "role": "release-send"
-   },
-   "n": 23084,
-   "at": "2026-12-26T06:27:19Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2538,
-   "record": {
     "kind": "release",
     "body": "Sent and merged by code (release-send): PR #2992 support-site-share-display-2538.zip (sha256 7594b72caca91f367e3cc0eb051c64ddc49bff94a317d7ee3b6cedf14cc15e37): support-site-share-display-2538.zip is in main (c0b02d37b, PR #2992), run https://github.com/degraffics/traversence/actions/runs/51908591727.",
     "role": "release-send"
@@ -4772,7 +4761,21 @@
    },
    "n": 23483,
    "at": "2026-12-26T19:49:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: No-go. Tier 4 (CFO), support #58 R3c-2 (recorded in queue.py until support move 476): No-go, one sentence, on sha256 261450bc\u202662d4 (PR #3027), which I hashed and diffed against 16526ee5. Met: my Renewals line now reads 'the hold is released and we email you, so nothing lapses without a word'. The section is published only when CartHold::on() turns true (LegalTexts v2026.2 'when'), so the Terms never describe a hold before one exists. The fix: the content editor's new Payment sentence says 'Signed in, they're issued when your order is set up, and your card is then charged.' That reverses what's built. A GO Code in a held order is issued only after the capture: CartHoldGoCodes::confirm is 'done' at once, fulfil() runs after the one capture and sets status 'paid' before QrIssue::issueShort, and nothing starts until the capture (20880, 22675). The Terms must say it in that order (0098, words kept true): 'Signed in, they're issued as soon as your order is charged, right after it's set up.' With that one sentence, it's a Go.",
+    "role": "CFO",
+    "gate": "tier4",
+    "verdict": "nogo",
+    "sha": "261450bc2ce0b326f968b255137cd11d8559a596192d1ef0d407a0d936ab62d4"
+   },
+   "n": 23484,
+   "at": "2026-12-26T19:49:36Z"
   }
  ],
- "last_n": 23483
+ "last_n": 23484
 }
