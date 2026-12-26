@@ -6,32 +6,35 @@
     "zip": "support-ticket-layout-2527.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-26 04:42:40",
     "staged_at": "2026-12-26 04:42:42",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-26 04:42:44",
+    "live_at": "2026-12-26 04:42:44",
     "files": {
         "app/admin/support-ticket-console.php": {
             "sha": "0beafda02f0f4b477d69be73a179d071a85e680a4c91a1dc1e76059746bfa3c8",
             "size": 113148,
-            "live_was": "bce227284833583143a50932bc4b6816ea6a160d81f77dfda062b470a8f59b89"
+            "live_was": "bce227284833583143a50932bc4b6816ea6a160d81f77dfda062b470a8f59b89",
+            "existed": true,
+            "old_sha": "bce227284833583143a50932bc4b6816ea6a160d81f77dfda062b470a8f59b89"
         },
         "app/ui/faq/180-work-queue/0160-support-ticket-page-layout.md": {
             "sha": "e6e31cc7cd729b11f46b5532f5f8213ced93bd6d3de518136b2f36058b9046d1",
             "size": 1587,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-26T04:42:43+00:00",
+        "where": "live",
+        "at": "2026-12-26T04:42:47+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,27 +44,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +74,21 @@
             "at": "2026-12-26T04:42:43+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T04:42:44+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T04:42:44+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T04:42:47+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
