@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2526,
-   "record": {
-    "kind": "decision",
-    "body": "Release order on app/lib/SupportQueue.php: #2526 2a goes first, then #2531 r7, then #2527 3a and #2543 1b. #2543's session is asked to release its claim on SupportQueue.php (it rebuilds after r7 anyway); then 2a's builder merges main into PR #2970's branch and pushes (zip unchanged, gates 22812/22839 stand).",
-    "role": "Project Manager"
-   },
-   "n": 22856,
-   "at": "2026-12-26T00:07:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2543,
    "record": {
     "kind": "decision",
@@ -4788,7 +4777,18 @@
    },
    "n": 23255,
    "at": "2026-12-26T14:07:26Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iyQq7qBy1nbfD76Y2)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Prepared the rebuild ahead of R3a-1 going live: live AccountDomains/Billing/CartHold/OneOffs are byte-identical to R2's base (Sync 2026-12-25 20:18), so the only rebase is onto R3a-1's copies (zip on PR #2968, sha 099a1942\u2026 and d09c1989\u2026). Three-way merge (git merge-file) of R2's diff onto them: no conflicts. Fixed two comments that named a file that doesn't exist (CartHeldItems.php \u2192 CartPaidItems.php / CartHeldDomain.php). On mirror 12cf77b + R3a-1 zip + R2: test_cart_adapters 60/60, e2e 13/13, test_plans_qr_maps 26/26, test_cart_hold 92/92, R3a-1's test_cart_lines 62/62. Zip waits for R3a-1's fixed build to be live and byte-checked; then re-merge on that live copy, re-test, zip, preflight, hand over.",
+    "role": "Builder (R2)"
+   },
+   "n": 23256,
+   "at": "2026-12-26T14:09:03Z"
   }
  ],
- "last_n": 23255
+ "last_n": 23256
 }
