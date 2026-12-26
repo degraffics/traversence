@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "files",
-    "body": "Zip r4 on PR #2956 (e6718a0): sha256 ee7bfa3ec3e86d32e47db6de7be2e53ebf0b65e68d306b397e64048b31ea3ec0. Sync 19:01 changed live's SupportRun.php (#2523 live), so it's rebuilt on mirror d88e6c9 with the same one hook line; every other file is the same as r3. allow_pending drops 2523. Test 31/0; door and zipcheck clean. The staging-tables.php claim stays whole-file: the zip check reads OWN as the file's top (#2372 R1's builder told; it rebuilds after mine is live). Waiting: Build and Tier 4 on the new sha.",
-    "role": "Builder"
-   },
-   "n": 22663,
-   "at": "2026-12-25T19:05:51Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2372,
    "record": {
@@ -4794,7 +4783,21 @@
    },
    "n": 23062,
    "at": "2026-12-26T06:07:59Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, site share part 2 (PR #2992 at b60b1f73, zip 45a9139f\u2026, base live c04bc1d). I confirmed the sha and diffed all 4 code files against c04bc1d. php -l is clean. (1) Access: /api/site-share.php keeps only ids that are NOT hiddenSql for ?ids=. For ?hours= it replaces a restricted ticket's entry with its id, number and status only (private=1), and counts private_held. The queue totals name no ticket. If hiddenSql were missing, the request errors rather than leaking (fails closed). On the ticket page the share shows only when access() is 'full', with method_exists guarded, and the list passes counts only for non-private rows. (2) forTickets and summary now throw instead of returning a partial count. Callers draw nothing and ticket it once (ticketEvent), which follows FAILURE-IS-A-TICKET. Re-run here on c04bc1d + zip: site_share_display 33/0, test_support_visibility 61/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
+   },
+   "n": 23063,
+   "at": "2026-12-26T06:08:03Z"
   }
  ],
- "last_n": 23062
+ "last_n": 23063
 }
