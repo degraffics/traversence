@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "R3 split approved, sized to fit under 200k (R6; proposal 22583). R3a is this session: the cart and stepped checkout, plus the guest flow. R3b, a fresh session after R3a: placing, the result states and the two emails. R3c, a fresh session after R3b: the business and change-of-customer states on R1's move API, the FAQ entries (22367) and the Terms update. Then the switch on and the CTO's production read-back, once R3c is live.",
-    "role": "Project Manager"
-   },
-   "n": 22585,
-   "at": "2026-12-25T15:55:48Z"
-  },
-  {
    "session": "Session (session_01CXLi5k9Di97XKCgHKqDY9d)",
    "id": 2372,
    "record": {
@@ -4734,7 +4723,20 @@
    },
    "n": 22984,
    "at": "2026-12-26T04:08:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2536,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), release 2b (#2536; handoffs/2536-build.md on PR #2987, zip 82d0691e, built on d0d55bd; scope is handoffs/2526-build.md's 'Open, for 2b'). Go, with three conditions.\nAlready set:\n- The ask line is one line above the statuses, never a view: Jason 22354, the PM 22358, 22388, and 0184 \u00a71's #2487 note item 1.\n- The paused line: 0184 \u00a71's #2426 note item 3 (the file is the switch); SupportRun's pause and paused.\n- Now and Next: the #2426 note items 1-4, nextInOrder.\n- Escalated's 'N to restart', the PM's only: build-notes.md (22416), 0184 \u00a72's #2487 note.\n- Private rows by number only, sorted by ticket number: 22279 and 22285; the CTO's note in 2526-build.\n- Fails closed through access(): 22847.\n- A read failure opens one system ticket by a stable id: 0184 \u00a75, 'failure is a ticket'.\n- Each row's line, wheel and Late by come from #2527's standing(): 0184 \u00a72's #2487 note.\n- The FAQ entry: R16.\n- waitingLines and tv_support_waiting_lines are new code for approved design (#2487 v5, 22429), not a new setting. Nothing in the decisions duplicates them.\nConditions:\n(a) 'Now' must match Jason's ruling of ~14:55 UTC (0184 \u00a78's note, item 2; #2532, move 22452) and the pause file as live ('together': true; the PM, 22549). The allow list runs at once, and every ticket off it keeps the one turn (the support_turn row). waitingLines sets now = allow only and computes next past allow plus list. So the off-list ticket holding the turn never shows as Now, and can show as Next while it already holds the turn. Fix: Now is the allow list's open tickets plus the turn's holder, read from support_turn (SupportRun::advance), never derived. Next is the one after the holder. Add a test with together:true and a turn holder off the list. 'Now and Next, one at a time' (my 22387) is replaced, for the list, by 22452.\n(b) The CEO's ask line is approved design, not optional. The Staff Views reviewer required it (22388), and the v5 pass confirmed it (22415). tv_support_viewer() has no 'ceo', so open its ticket now (R0), not only a hand-off note. Until then, the FAQ entry and the line say nothing false about the CEO.\n(c) Open them as tickets, not hand-off notes: queue_turn.php's check that fails on live ('read again: its status's own steps are on it at once'), and the two orders in listByStatus and listPage (ADR condition 5 of #2526). The PM places them.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 22985,
+   "at": "2026-12-26T04:08:10Z"
   }
  ],
- "last_n": 22984
+ "last_n": 22985
 }
