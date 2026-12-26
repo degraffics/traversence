@@ -1,172 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "outcome",
-    "body": "Merged by release-send at 19:14 UTC (PR #2956, zip ee7bfa3e). At Verifying: a live read of /api/site-share.php and the first day's machinery tickets by step kind.",
-    "role": ""
-   },
-   "n": 22689,
-   "at": "2026-12-25T19:50:33Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "stage": "confirmation",
-   "n": 22690,
-   "at": "2026-12-25T19:50:36Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "release_send.py preflight misses refusals release-send makes. Today: failure-no-ticket (a failure only logged, no ticket; cart R1, PR #2959), stale-base (a file changed on live since the build; #2532, PR #2960) and a test file named in the release but missing from the repo (#2523, #2534), plus the three listed in handoffs/2523-build.md. Every refusal release-send can make runs in preflight, from t",
-    "why": "Each miss costs a push, a refused run, a rebuild and new gates, which spends the usage limit the account is close to (5-hour limit hit at 16:22 UTC; 7-day warning).",
-    "source": "",
-    "goal": "live harm: releases refused after their gates, rework and usage",
-    "goal_words": "live harm: releases refused after their gates, rework and usage",
-    "level": "urgent",
-    "done_when": "preflight-parity-test passes"
-   },
-   "n": 22691,
-   "at": "2026-12-25T19:50:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "live-read.yml can't read /api/site-share.php: it has no 'site-share' option. So the session manager's check-in and #2534's own Verifying can't read the site share. Add read=site-share (hours=N), which prints the endpoint's JSON to the log like the other reads, using the test Executive login.",
-    "why": "#2534 is live (19:14 UTC) but its measure can't be read; Jason's ~15:00 ruling depends on watching that number.",
-    "source": "",
-    "goal": "launch checklist: tickets move with no session",
-    "goal_words": "launch checklist: tickets move with no session",
-    "level": "urgent",
-    "done_when": "live-read-site-share-test passes"
-   },
-   "n": 22692,
-   "at": "2026-12-25T19:50:53Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go on the rebuild. Tier 4 (CTO, separate session) on support-current-work-2532.zip (PR #2960 at 61ed825), sha256 ff26cb1c\u20263e59, which I hashed from the branch. It replaces 877597d9 (my Go, 22639), which release-send refused as stale-base after #2523 and #2534 went live. Rebuilt on Sync 19:16 UTC (1c5349b). I checked that the patch is the same: the changed lines of SupportRun.php and SupportQueue.php against live 1c5349b are line-for-line the same as r1's against a0c5019 (sorted diff, empty difference). The pause file and FAQ are unchanged, and php -l is clean. release.json's evidence now states my should-fix: at Live the 15 listed tickets' ready tasks start at once, within the existing limits, and support_turn may change. Everything else in 22639 stands.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
-   },
-   "n": 22693,
-   "at": "2026-12-25T19:53:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build Go on the rebuilt zip (replaces 877597d9, refused stale-base). sha256 matches the builder's. Diff vs live mirror 1c5349b (Sync 19:16 UTC): SupportRun.php -3/+32, only in paused, pause, offList (new), advance and docblocks; SupportQueue.php -2/+2, only nextInOrder's $skip. No line #2523 or #2534 put live is removed. support-paused.json and FAQ 0120 are #2532's versions over live copies unchanged since the sync; JSON parses, php -l clean. Copy = mirror sync-app + zip app/, byte-checked. Own MariaDB rq2532b, one at a time: test_support_allow_list 28/0, queue_turn 62/0, pause_allow 12/0; database dropped. zipcheck (--allow-pending support-visibility-2525) exit 0, no new failures; check-out warnings only, #2525 1a's claims on SupportRun/SupportQueue/SupportIntake/support.php: re-check once it goes live. Not run: PHP 8.0, MySQL 5.7, browser, live.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59"
-   },
-   "n": 22694,
-   "at": "2026-12-25T19:53:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "Rebuilt after release-send's stale-base refusal. PR #2960 (61ed825): support-current-work-2532.zip, sha256 ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59, built on Sync: 2026-12-25 19:16 UTC, after #2523 and #2534 went live. allow_pending: support-visibility-2525 (no function overlap). Zip check exit 0; preflight passes. Build Go on the new sha (Release & QA, move 22694); the CTO's Tier 4 on the new sha is asked.",
-    "role": "Builder"
-   },
-   "n": 22695,
-   "at": "2026-12-25T19:53:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iNmk3KFHaehHRe4nW)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "Every gate is Go on sha ff26cb1c2db6649ba1824dafd6a9e98f69728792b6f68a9722de786c6ed03e59: planning 22560, adr 22558, build 22694, tier4 (the CTO, on the rebuild). PR #2960 is ready for release-send. Build record: handoffs/2532-build.md.",
-    "role": "Builder"
-   },
-   "n": 22696,
-   "at": "2026-12-25T19:53:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R1 r2: release-send's FAILURE-IS-A-TICKET refusal fixed (CartHold::ticketEvent through SupportIntake::receive('system', \u2026) at 8 sites; holdAnswer's error_log replaced by the exception's previous; rules_check Go), and staging-tables.php rebuilt on #2534's live copy (Sync 19:16). New zip sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc on PR #2959 (c4294411f), test_cart_hold 92/92. Needed: build and Tier 4 (CFO, CTO) on this sha; #2534's whole-file claim on staging-tables.php released (its session is inactive).",
-    "role": "Builder R1"
-   },
-   "n": 22697,
-   "at": "2026-12-25T19:54:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. r2 Go. sha256 matches; 19 zip files byte-identical to handoffs/2525-release/build (same list). Fix 1: set_field cite rule is again (tier && source==='page') || visibility, with a reason; b1_actions 'agent tier still needs its cite' passes (35/35 with zip). Fix 2: 49 step5 tests on mirror 1c5349b vs mirror+zip, paused and unpaused: none worse. b1_actions 35/0, b2_verify 29/2 and done_when_whole 35/0 on both; api 45/5 on both (was 8 fails); lost_calls 1/3 paused and 4/0 unpaused on both (was 1 more); test_support_visibility 61/0 with zip (it can't run on the mirror). ticket.php fix 2 failed once with zip paused but fails the same on the mirror on 3 reruns: time-dependent and already there. Test edits: origin/main's versions fail with the zip only because private tickets are restricted or their tasks held (task_states 16, reply_step 28, ticket 22, related 9, no_dead_ends 6, api 3, lost_calls 1). The branch opens the sample tickets to staff or reads them as the PM and removes no check; the held task and masking are tested in test_support_visibility (line 168, (d)). Evidence: /tmp/claude-0/s/630120417731/scratchpad/qa2525r2/runs",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a"
-   },
-   "n": 22698,
-   "at": "2026-12-25T19:54:48Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (CFO): Go on cart-hold-r1-2372-2.zip (PR #2959, c4294411f), sha256 99186420\u20269dfc, which I hashed and diffed against f89635b5 (my Go, 22675). The changes are CartHold.php, QuickBooksPay.php, staging-tables.php and release.json. No money path changed. holdAnswer keeps every code (503 for no answer or PMT-6000 or an unknown 2xx; 409 PMT-4000; 402 refused). Only the error_log is gone, and Intuit's answer rides on the exception as its previous. CartHold's log-only failures now open a ticket each through ticketEvent (SupportIntake 'system', one per cause, never throws; FAILURE-IS-A-TICKET, 21585). 'QuickBooks taxed an order with no taxable line' goes to the CFO, which I accept. Each ticket's detail carries order and charge ids and Intuit's words, never card data (25xx Billing condition 1). 22675's review stands. The window ending by event and 21603's backoff for voids remain due before ON (R3).",
-    "role": "cfo",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
-   },
-   "n": 22699,
-   "at": "2026-12-25T19:54:54Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go (CTO's side; the CFO's own Tier 4 is separate). Tier 4 (CTO, separate session) on R1 r2's rebuild cart-hold-r1-2372-2.zip (PR #2959 at c4294411), sha256 99186420\u20269dfc, which I hashed from the branch. I compared it with f89635b5 (my Go, 22676): CartHold.php, QuickBooksPay.php, staging-tables.php and release.json differ, and php -l is clean. No money path changed. The 8 log-only failure sites in CartHold now each open a ticket through CartHold::ticketEvent: one per cause by a stable key, never throwing, with noGo as its own fallback (FAILURE-IS-A-TICKET). Their words name hold, order and item ids and our code's message only, no buyer's details. QuickBooksPay::holdAnswer no longer error_logs; Intuit's answer rides on the exception as its previous, and the codes 402, 409 and 503 and their conditions are unchanged. staging-tables.php is rebuilt on live's copy after #2534, adding only the four cart tables to MONEY (diffed against live). Everything else in 22660 and 22676 stands, and the void backoff is still R3's before ON.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc"
-   },
-   "n": 22700,
-   "at": "2026-12-25T19:54:57Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "A live release's file claims aren't returned when it goes live. checkout.py release-live runs only in pm-run (now disabled) and in site-audit, twice a day. #2534's claims stayed for 40 minutes after its 19:14 merge and blocked cart R1 until the session manager released them by hand. release-live should run on each Sync's Live event (ReleaseWatch, or release-send after a byte-checked delivery), so ",
-    "why": "Parallel releases block on claims of releases already live, and each needs a session to free them by hand.",
-    "source": "",
-    "goal": "live harm: releases stall on claims of live releases",
-    "goal_words": "live harm: releases stall on claims of live releases",
-    "level": "due",
-    "done_when": "claims-return-on-live-test passes"
-   },
-   "n": 22701,
-   "at": "2026-12-25T19:55:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2540,
    "record": {
@@ -4790,7 +4624,165 @@
    },
    "n": 23088,
    "at": "2026-12-26T06:44:22Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2590,
+   "design": {
+    "kind": "mockup",
+    "role": "builder",
+    "ref": "handoffs/2590-design/list-staff-1280.png handoffs/2590-design/list-staff-390.png",
+    "note": "Built page shots: the list at 1280, with 'Late by 12 days' and 'Active \u2026' wrapping under their dates, and at 390 unchanged. One CSS rule, no new element."
+   },
+   "n": 23089,
+   "at": "2026-12-26T06:47:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2590,
+   "record": {
+    "kind": "decision",
+    "body": "Build done, handed over on PR #2994: releases/handover/support-list-wrap-2590.zip sha256 7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af, on Sync 06:30 UTC (c29b958). Cause: 2b's Late by sat in a no-wrap Due cell, so the table's least width was 1060px, wider than the admin beside its rail at 1280. Fix: Date and Due wrap their second line and the date stays on one line, giving 1005px. support-list-wrap-test.php (list_status.php with late rows 46/0, then list_status.mjs 47/0 with the 240px rail check) fails on live and passes with the fix. Unchanged: list_waiting 38/0, site_share_display 33/0. Preflight passed, zipcheck clean. Waiting for: planning (ADR manager), build (Release & QA), Tier 4 (CTO), PM design. Record: handoffs/2590-build.md.",
+    "role": "builder"
+   },
+   "n": 23090,
+   "at": "2026-12-26T06:47:50Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2590,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go (PR #2994 at d53e8e8b, zip 7ee03d25\u2026, base live c29b958). I confirmed the sha. The only change against c29b958 is one CSS line in support-console.php: Date and Due cells wrap (with a min width), .sq-date stays on one line, and the late/active sub-lines wrap. No PHP logic, data or access change. php -l is clean. No security surface.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af"
+   },
+   "n": 23091,
+   "at": "2026-12-26T06:48:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2590,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2590 (PR #2994, zip 7ee03d25 on c29b958): one CSS rule in tv_support_status_list, Date and Due wrap their second line and the date stays on one line. Go. Already set: no sideways scroll at either width: #2487 design F3 (the page's half; design/mockups/2487/README.md), R17 (390), and R7 (the UI tells the truth at 1280 beside the admin's rail). No new setting, no data, no behaviour: the words and the columns stay as approved in #2487 v5 (22429). The shots at 1280 and 390 are in handoffs/2590-design. Nits for the builder (words kept true, R11): handoffs/2590-build.md names handoffs/2590-release/2590.diff, which isn't on the PR; and handoffs/2590-release/w.zip duplicates the handover zip. Add the diff or drop the line, and drop w.zip.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af"
+   },
+   "n": 23092,
+   "at": "2026-12-26T06:48:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2590,
+   "design": {
+    "kind": "approve",
+    "note": "PM approves the Late-by wrap fix (handoffs/2590-design, 1280, 7ee03d25): Date and Due wrap to a second line, 'Late by 12 days' stays in the Due cell, and the table fits 1280 with no sideways scroll. Not this release's, but ticketed: the waiting line says 'One at a time. Now: A and B' while two tickets run together."
+   },
+   "n": 23093,
+   "at": "2026-12-26T06:48:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "The support list's waiting line reads 'One at a time. Now: ticket 5 and ticket 6' when the allow list runs tickets together, which contradicts itself. In together mode, say 'Running together: A and B. Next: C' (Jason's ruling 22452, #2532); keep 'One at a time' only when one ticket runs.",
+    "why": "Seen in the PM's design review of #2590's shots (2b's line, #2536): words must say what is true (R7).",
+    "source": "",
+    "goal": "Launch: the support queue page (words kept true)",
+    "goal_words": "Launch: the support queue page (words kept true)",
+    "done_when": "support_waiting_words-test passes",
+    "type": "issue",
+    "words": "Waiting line says 'One at a time' while two tickets run together",
+    "refs": []
+   },
+   "n": 23094,
+   "at": "2026-12-26T06:48:32Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2590,
+   "record": {
+    "kind": "result",
+    "body": "Planning Go (ADR manager) and Tier 4 Go (CTO, move 23091) on 7ee03d25. Fixed the ADR manager's two nits on PR #2994: handoffs/2590-release/2590.diff added, duplicate w.zip dropped. The zip is unchanged (7ee03d25). Still waiting for: build (Release & QA) and PM design.",
+    "role": "builder"
+   },
+   "n": 23095,
+   "at": "2026-12-26T06:48:41Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2590,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2590 build gate, separate session, zip 7ee03d25\u202692af (PR #2994, head d53e8e8be; one file, app/admin/support-console.php). Laid over fresh copies of live c29b958 (Sync 06:30 UTC, still live), paused (support-paused.json) and unpaused, a new copy per test. Every test exits 0 both ways: support-list-wrap-test (the Done-when) 93/0, support-list-status-test 46/0, page.php 37/0 and page.mjs 32/0, list_waiting 38/0 with its mjs, site-share-display-test 33/0, site_share_display.mjs 18/0, no_dead_ends 40/0, test_support_visibility 61/0. The wrap test fails on live alone: beside the 240px rail the table is 1060px in 1010px and the page 1316px wide, which matches my cause read (move 23082). The change is one CSS line: c-d and c-du wrap (min-width 5.5rem), .sq-date stays nowrap, and the Late by and Active notes wrap; c-bd keeps nowrap. Nothing else changes and nothing is removed; php -l clean. No FAQ entry, which is fine for a layout fix with nothing new for a visitor.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "7ee03d257e87f50d346ccc64951801c2269962f7189b8be7194de2082f3292af"
+   },
+   "n": 23096,
+   "at": "2026-12-26T06:49:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "record": {
+    "kind": "result",
+    "body": "Site share 05:50\u201306:50 UTC: 76 of 185 (41%; run 51911497250, my own dispatch, deleted). Session moves are all on current support-queue and machinery tickets: 5b and site share part 2 went live (#876, Sync 06:30), the release-event wake fix merged (#2991), #2590's fix and its gates, and the follow-up tickets. No non-machinery gaps; most are still gate and claim records.",
+    "role": ""
+   },
+   "n": 23097,
+   "at": "2026-12-26T06:50:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iPqVK6ZuR85zfWAXU)",
+   "id": 2578,
+   "record": {
+    "kind": "start",
+    "body": "Start: release-send to require each Tier 4 role the zip's territories (TeamRunner.php) and tier4_roles name, each Go on the zip's sha from that role's own session (incident move 23036).",
+    "role": "Builder (machinery)"
+   },
+   "n": 23098,
+   "at": "2026-12-26T06:51:28Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iZxwRgaLYutrvYz27)",
+   "id": 2542,
+   "record": {
+    "kind": "start",
+    "body": "Builder session started: #2542 returns a live release's claims in release-send's wake step; #2564 lets the PM's recorded release order send the first release over later releases' claims. One PR to main (repo tooling).",
+    "role": "Builder"
+   },
+   "n": 23099,
+   "at": "2026-12-26T06:52:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iZxwRgaLYutrvYz27)",
+   "id": 2564,
+   "record": {
+    "kind": "start",
+    "body": "Builder session started: #2542 returns a live release's claims in release-send's wake step; #2564 lets the PM's recorded release order send the first release over later releases' claims. One PR to main (repo tooling).",
+    "role": "Builder"
+   },
+   "n": 23100,
+   "at": "2026-12-26T06:52:58Z"
+  },
+  {
+   "session": "release-send (workflow)",
+   "id": 2590,
+   "record": {
+    "kind": "result",
+    "body": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/support-step5-tests/support-list-wrap-test.php\n\nIf only the test changed: the builder pushes it to PR #2994. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #2994. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #2994's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/support-list-wrap-2590.zip --mirror \"<mirror folder>\" --test tools/support-step5-tests/support-list-wrap-test.php\n\nRelease: support-list-wrap-2590.zip, PR #2994\nReason code: named-test (exit 1)\nrelease-send 79ac4fd74db2 5ffac17cb9",
+    "role": "release-send"
+   },
+   "n": 23101,
+   "at": "2026-12-26T06:53:56Z"
   }
  ],
- "last_n": 23088
+ "last_n": 23101
 }
