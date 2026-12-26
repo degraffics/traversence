@@ -28,3 +28,11 @@ See the plan's "For 6b" and "r3" sections (the endpoint's acts, release 7's tv-d
 - **A "Needs" release changes your names.** #2525 named the maker `made_by_uid` and kept `sender_uid` as the requester; building against a stand-in with the agreed
   names, then patching onto the live copy, needed no rework.
 - **map_check reads a `found` entry as a path up to its first space or colon.** Write `file:function`, with the note after it in brackets with no colon.
+
+## 2026-12-26 01:30 UTC: rebuilt and handed over
+Rebuilt on the live 44e8c4b (Sync 01:06 UTC; git merge-file from 2f86cb9, no conflicts). The private page fails closed without access() (#2549, a new test check).
+support-create.php's catch opens a system ticket (support-create-failed), and a noGo if that fails. The map got live-read Done-whens at 1280 and 390. PR #2979,
+zip sha 576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30. **Waiting on:** #2978 (releases/support-intake-map.json, staff source) merged by
+the session manager (the hook stops a session merging; a handover PR can't carry releases/); then the named test is 80/80. The build gate (Release & QA) and
+Tier 4 (the CTO) were asked. If 3a (#2527) or 1b (#2543) lands first, rebuild on that Sync (console and SupportRun/SupportQueue), rezip, and get the gates again on the new sha.
+- **What the system learned:** a release that changes a repo-side reference file (releases/*.json) needs that file in its own PR, merged before the handover, because release-send allows only the pair, handoffs/ and tools/<area>-tests/.
