@@ -76,6 +76,11 @@ def mirror_in_place(mirror, zpath):
     return back
 
 
+def ahead_of(a):
+    """#2564: the later-ordered releases (stems) this one sends over, as release_send.py read the Project Manager's recorded order."""
+    return [x.strip()[:-4] if x.strip().endswith('.zip') else x.strip() for x in (getattr(a, 'ahead_of', '') or '').split(',') if x.strip()]
+
+
 def take_claims(a, name):
     """Claim the zip's files for this session and this release (decisions/0161 §8). A clash stops the send; a claim that
     can't be written (offline, a refused push) is said and the zip check still checks the clashes."""
@@ -89,7 +94,8 @@ def take_claims(a, name):
     why = ''   # a claim taken earlier keeps its own why; a new one says 'release <zip>'
     try:
         # #2061 (Jason's move 14443): a clash with a holder whose work isn't active releases that claim first, said on both tickets
-        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror, replaces=checkout.replaced_names(a.zip),
+        over = checkout.replaced_names(a.zip) | {x + '.zip' for x in ahead_of(a)}   # #2564: later-ordered releases' claims hold nothing against it
+        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror, replaces=over,
                                                     free={'by': os.environ.get('PM_AS') or session}),
                             'Check-out: %s claims the files of %s' % (session, name))
     except SystemExit as e:
@@ -370,6 +376,8 @@ def main():
     ap.add_argument('--session', default='')
     ap.add_argument('--callers-checked', default='')
     ap.add_argument('--allow-pending', default='', help="pending zips (by name) this one is built on, e.g. a release of yours whose files the sync put back")
+    ap.add_argument('--ahead-of', default='', help='#2564: later releases (by name) the Project Manager\'s recorded order puts after this one: '
+                    'it sends over their claims (release_send.py reads the order; their claims stay)')
     ap.add_argument('--team-ticket', type=int, default=0, help='P3-6, A7: the Work queue ticket whose agent brief this build is; the site reviews its effect on staging (refused only when the Team holds the ticket for the Founder)')
     ap.add_argument('--door-only', action='store_true', help='#2383: the data-only door (no named tests, no chain test, no service-defs php): '
                     'release-send.yml\'s land job, with main\'s code, after its send job ran the tests')
@@ -428,7 +436,8 @@ def main():
         fence_check(a.zip, a.mirror, a.team_ticket)
     check = [sys.executable, os.path.join(HERE, 'zipcheck.py'), a.zip, '--mirror', a.mirror, '--docs', DOCS] + (['--drops', a.drops] if a.drops else []) \
         + (['--session', a.session] if a.session else []) + (['--callers-checked', a.callers_checked] if a.callers_checked else []) \
-        + (['--allow-pending', a.allow_pending] if a.allow_pending else []) + (['--no-service-defs'] if a.door_only else [])
+        + (['--allow-pending', ','.join(x for x in [a.allow_pending] + ahead_of(a) if x)] if (a.allow_pending or ahead_of(a)) else []) \
+        + (['--no-service-defs'] if a.door_only else [])
     if subprocess.call(check) != 0:
         refuse('The zip check didn\'t pass: nothing was sent.', CODED, tool='zipcheck.py')
     if subprocess.call([sys.executable, os.path.join(HERE, 'deliveries.py'), 'record', a.zip, '--mirror', a.mirror, '--note', a.note + ' Sent through git (releases/inbox).']) != 0:
