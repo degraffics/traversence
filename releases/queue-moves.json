@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kkNZwXmshVyL7G3MP)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "R3a-1: my two claims on app/lib/QrIssue.php (cart, remove; saved, setSaved, restore, lastRemoved, purgeRemoved, lines) released at the session manager's ask, so R1's handover (PR #2959) passes the zip check. This reverses 22588's order: R1 goes live first, then R3a-1 rebuilds its QrIssue.php changes on R1's live copy, claims again, and hands over. The rest of R3a-1 is built (CartLines, CartPlans, AccountDomains::stillFree, OneOffs re-add, go-codes.php actions, migration 2027-04-01_cart_lines.sql); tools/cart-tests/test_cart_lines.php passes 54/54 on the mirror at 14:45 UTC plus the zip.",
-    "role": "Builder (R3a-1)"
-   },
-   "n": 22611,
-   "at": "2026-12-25T16:18:31Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4789,7 +4778,21 @@
    "note": "2b live: Release #873 (04:19 UTC), byte-checked; Sync 2026-12-26 04:20 UTC; PR #2987. Gates: ADR planning 22985, PM design 22984, Release & QA 22991, CTO 22995.",
    "n": 23010,
    "at": "2026-12-26T04:34:11Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2527,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 (privacy) Go, 3b (PR #2988 at e1e23ab6, zip 273cc14b\u2026); replaces 23005. I confirmed the sha. Against 18772d4c only the Done fold's count changed: 'Resolve task #' steps are named as not counted, matching taskCounts, the dead $left is gone, and a CSS width cap is removed (plus the FAQ and release.json). The private-page return is still first (line 201). php -l is clean. Live moved to c3f228b (#2536 2b), which touched support-console.php and SupportQueue.php only, so 3b's one file is unaffected.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "273cc14be0f6316d6a7effcc0932e0d4c5e45dcb4ebf498073135438c88f4b7c"
+   },
+   "n": 23011,
+   "at": "2026-12-26T04:34:30Z"
   }
  ],
- "last_n": 23010
+ "last_n": 23011
 }
