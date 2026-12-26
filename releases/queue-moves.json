@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2567,
-   "withdraw": "Duplicate of #2565, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
-   "note": "Duplicate of #2565, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
-   "n": 23018,
-   "at": "2026-12-26T04:51:31Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2566,
    "withdraw": "Duplicate of #2569, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
    "note": "Duplicate of #2569, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
@@ -4768,7 +4760,21 @@
    },
    "n": 23417,
    "at": "2026-12-26T18:32:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go, on the PM's stated check. R3b-3 part (b) (cart-taxlimit-r3b3-2372.zip, PR #3029, head 3a867a432, sha 8ade184c\u20266850). Laid over a fresh copy of live 778876a (Sync 18:09 UTC, R3b-1 live), local MariaDB, mock mode: test_cart_checkout 58/0, test_cart_hold 92/0 and test_cart_lines 85/0, all exit 0. Library only (CartCheckout.php +17) and FAQ 0160; php -l clean, nothing removed. What works: the 6th press after 5 tax refusals ('The tax changed since you looked', each a voided hold) within 10 minutes is refused before CartHold::place, so no invoice is made. The holder is counted on its own and an untaxed cart is never paused. The refusal reaches the page with its words: a RuntimeException that go-codes.php answers as 400 with the message, through the page's existing error notice. The blocker: the PM asked that it never stop a real Place order, and it does. The pause applies to every press of a taxed cart, including the second press that carries the very tax figure the site just told the person, which would hold and place the order. The builder's own test asserts this ('\u2026even with the right tax: placing waits out the 10 minutes'). So after 5 quick tax checks, a member who goes on to place correctly is told to wait 10 minutes. 23399's plan (b) caps 'tax-only presses', which this goes beyond. Suggested fix that keeps the CFO's cap against fishing: let a press through when its tax_cents equals the figure of this holder's latest tax refusal in the window (the one the site itself just gave). It makes at most one invoice, which is kept if the tax still holds. Any other taxed press past 5 stays refused, and the test's 'right tax' case flips to placing. If the PM and the CFO instead want a real order paused too, record that ruling and I'll re-gate this sha as it is.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "8ade184cd2ce722397aa9272a3154676bb107410dd875e2af703279981956850"
+   },
+   "n": 23418,
+   "at": "2026-12-26T18:33:03Z"
   }
  ],
- "last_n": 23417
+ "last_n": 23418
 }
