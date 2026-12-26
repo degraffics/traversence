@@ -5941,6 +5941,33 @@
    "run": "51954704887",
    "evidence": "Actions run 51954704887 started (call st-1076-261226133047)",
    "session": "st-1076-261226133047"
+  },
+  {
+   "n": 447,
+   "task": 1076,
+   "ticket": 7,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Open question: task #1034 (release A, gap 1) stopped after two build-job batches ended with no release (machinery ticket TRV-20261226-00062); task #999 failed the same way before it. Rulings of tasks 425/824/843/932/998/1033 stand unchanged; no new question and no new outside service. Cause is run size, not scope, so I split release A in two (R6). Machinery ticket 62 stays with the session manager.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "CEO (Tier IV, nothing to Jason): rulings of tasks 425/824/843/932/998/1033 stand. Answer to stopped task 1034: withdraw it and split gap 1 into two smaller releases, each fitting one run. A1: the inbound filing core, with the ticket number read from the subject and reply-to token (support:<ticket_no>), SupportQueue::inbound filing the message on the thread, idempotent on Message-ID, unmatched mail held for staff, and a Pending Requester reply ticket returning to where it was; tested with fixture messages. A2: the cPanel (R35) support@ mailbox reader that feeds A1, read on live via live-read support. Gap 2 (bounce address, Not delivered, escalate) stays release B after A2. Conditions unchanged: test accounts only (R29), nothing private to external models (0164), no new outside service. Build-job failures belong to machinery ticket TRV-20261226-00062.",
+     "cite": "decisions/0184 \u00a75; R6; R35; R36; rulings of tasks 425, 824, 998, 1033"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1034,
+     "reason": "Failed twice with no release; split into A1 (inbound filing core) and A2 (mailbox reader) per R6"
+    },
+    {
+     "type": "task_add",
+     "task": "Build release A1 per task 65 and the CEO rulings: inbound filing core. Read the ticket number from the subject and reply-to token, file the message on the thread through SupportQueue::inbound, idempotent on Message-ID, hold unmatched mail for staff, and return a Pending Requester reply ticket to where it was. Tests with fixture messages only.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-1076-261226133047"
   }
  ]
 }
