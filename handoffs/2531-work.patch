@@ -1,7 +1,7 @@
 From bc4f4ec1fc6e5386648624140969b442c545a456 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 15:06:23 +0000
-Subject: [PATCH 1/3] r7 work (local only)
+Subject: [PATCH 1/4] r7 work (local only)
 
 ---
  sync-app/admin/support-ticket-console.php     | 87 +++++++++++++++++++
@@ -293,7 +293,7 @@ index 0000000..aa2d2d3
 From c67eb1d66aedc7a03a0be88533a0a8ec56d843db Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 15:08:29 +0000
-Subject: [PATCH 2/3] r7: FAQ 0135; 0020 gets #2528's line
+Subject: [PATCH 2/4] r7: FAQ 0135; 0020 gets #2528's line
 
 ---
  .../ui/faq/180-work-queue/0020-support-queue-ticket-actions.md  | 2 +-
@@ -323,7 +323,7 @@ rename to sync-app/ui/faq/180-work-queue/0135-support-replies-and-drafts.md
 From 2bfb66da7a92d07986d9905927a3fc5c696a7dde Mon Sep 17 00:00:00 2001
 From: b <x@x>
 Date: Fri, 25 Dec 2026 22:00:33 +0000
-Subject: [PATCH 3/3] r7: build gate conditions
+Subject: [PATCH 3/4] r7: build gate conditions
 
 ---
  sync-app/admin/support-ticket-console.php     | 34 +++++++------------
@@ -458,6 +458,33 @@ index b71ec2e..2789ae4 100644
  
 -What you write is kept as a draft on your device, under your login, one for each ticket and box. Nobody else signed in on that device sees it, and after you sign out it shows again only when you sign back in. A reply, and a note on a member's ticket, are kept only until you close the tab. Other notes are kept for 7 days. A draft is gone once it is sent or kept, when you press Throw it away, or when the ticket closes. A box closed with Esc or Cancel keeps its words and shows them when you open it again. Drafts never go in the page's address or a log, and never hold a password, a one-time code or payment details. Staff only: this is the team's page.
 +What you write is kept as a draft on your device, under your login, one for each ticket and box. Nobody else signed in on that device sees it, and after you sign out it shows again only when you sign back in. A reply, and a note on a member's ticket, are kept only until you close the tab. Other notes are kept for 7 days. A draft is gone once it is sent or kept, when you press Throw it away, or when you next open the ticket after it has closed. A box closed with Esc or Cancel keeps its words and shows them when you open it again. Drafts never go in the page's address or a log, and password, one-time code and payment boxes are never kept: don't type those into a reply or a note. Staff only: this is the team's page.
+-- 
+2.43.0
+
+
+From 665eb316ce3cdee84a8685387a5b0c02bda2bc85 Mon Sep 17 00:00:00 2001
+From: b <x@x>
+Date: Sat, 26 Dec 2026 00:06:08 +0000
+Subject: [PATCH 4/4] r7: #2549 fail closed without access()
+
+---
+ sync-storage/api/support.php | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sync-storage/api/support.php b/sync-storage/api/support.php
+index e71006b..db844f6 100644
+--- a/sync-storage/api/support.php
++++ b/sync-storage/api/support.php
+@@ -51,6 +51,9 @@ try {
+                 if ($ot && SupportQueue::access($pdo, $ot) !== 'full') Response::error(SupportQueue::PRIVATE_LINE, 403, 'private');
+             }
+         }
++    } else {
++        // #2549 (the CTO's ruling 22847): without the check of who can see a ticket, nothing is done on any ticket: it fails closed, never open
++        Response::error(defined('SupportQueue::PRIVATE_LINE') ? SupportQueue::PRIVATE_LINE : 'This ticket is private to the people working on it. Ask the Project Manager if you need it.', 403, 'private');
+     }
+     // the one applier (SupportRun::applyActions): each action applied or refused with a thread line; a single refused action is the page's error
+     $apply = function (array $acts, bool $strict = true) use ($pdo, $id, $who, $tz): array {
 -- 
 2.43.0
 

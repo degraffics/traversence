@@ -26,6 +26,10 @@
   {
    "what": "FAQ: how replies, notes and drafts work; 0020's words kept true",
    "where": "app/ui/faq/180-work-queue/0135, 0020"
+  },
+  {
+   "what": "#2549 (the CTO's ruling 22847): with no access() in SupportQueue, the endpoint refuses every act on a ticket as private (403), failing closed, never open",
+   "where": "website/api/support.php (top)"
   }
  ],
  "tests": [
@@ -40,12 +44,16 @@
  "done_when": [
   {
    "test": "tools/support-step5-tests/support-reply-drafts.php",
-   "what": "A held reply is never sent or written and goes only once edited; Record is one line, sent to nobody, moving nothing; a login outside a restricted ticket can do neither"
+   "what": "A held reply is never sent or written and goes only once edited; Record is one line, sent to nobody, moving nothing; a login outside a restricted ticket can do neither; with access() missing, every act is refused as private (#2549)"
   },
   {
    "test": "tools/support-step5-tests/support-reply-drafts.mjs",
    "what": "A held reply is sent only after an edit; a member draft is gone when the tab closes; no words show to another login (after sign-out); drafts go when sent, thrown away, Closed or after 7 days"
   }
  ],
- "done_when_live": "On live, the test Executive's read of a ticket shows Reply and Record what someone said as two buttons (and in ⋯ at 390), and no Respond composer (live-read support)."
+ "done_when_live": "On live, the test Executive's read of a ticket shows Reply and Record what someone said as two buttons (and in ⋯ at 390), and no Respond composer (live-read support).",
+ "scope_tickets": [
+  2531,
+  2549
+ ]
 }

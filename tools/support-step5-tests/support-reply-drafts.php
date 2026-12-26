@@ -88,6 +88,16 @@ $ok('api: edited, the reply goes past the check to the send (one reply line)', (
 $ok('api: its answer is at the top of the JSON, as live writes it (message, delivered)', isset($r5['message']) && array_key_exists('delivered', $r5), $r5);
 $ok('api: the held words are nowhere on the thread', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $a AND body LIKE '%name@example.com%'")->fetchColumn() === 0);
 
+// ---- #2549 (CTO ruling 22847): with no access() in SupportQueue, the endpoint refuses every act on a ticket (fails closed) ----------------------
+$q = file_get_contents($tmp . '/app/lib/SupportQueue.php');
+file_put_contents($tmp . '/app/lib/SupportQueue.php', preg_replace('/public static function access\(/', 'public static function accessGone(', $q, 1));
+$c2 = $count($a);
+$g1 = $call(['act' => 'reply', 'id' => $a, 'body' => 'With no access check.']);
+$g2 = $call(['act' => 'note', 'id' => $a, 'said_by' => 'Jo', 'where' => 'phone', 'body' => 'With no access check.']);
+$g3 = $call(['act' => 'move', 'id' => $a, 'event' => 'cause_found', 'reason' => 'x']);
+$ok('#2549: with access() missing, Reply, Record and a move are each refused as private, and nothing is written', ($g1['error']['code'] ?? '') === 'private' && ($g2['error']['code'] ?? '') === 'private' && ($g3['error']['code'] ?? '') === 'private' && strpos((string) ($g1['error']['message'] ?? ''), 'This ticket is private') === 0 && $count($a) === $c2, [$g1, $g2, $g3]);
+file_put_contents($tmp . '/app/lib/SupportQueue.php', $q);
+
 // ---- Record: its own action, one line, sent to nobody, moves nothing ------------------------------------------------------------------------------
 $b = $mk('Hours again');
 $S::apply($pdo, $b, 'picked_up', ['owner' => 'Support', 'reason' => 'step'], 'Walker');
