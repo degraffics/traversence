@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2531,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, release 7 rebuilt (zip 26cb7621\u2026, branch claude/sq-r7-replies-drafts at e7ede6c6, base live 71fe201, Sync 00:18 UTC); replaces 22793. I confirmed the sha. I compared r7's changes against 71fe201 line by line with 3c79e8b9's against 2f86cb9. SupportQueue.php and tv-draft.js are the same; the only new lines are (a) the console's focus return and its not-delivered wait (page only), and (b) #2549 per my 22847/22848: api/support.php now refuses every act with 403 PRIVATE_LINE when access() is missing (the else of the guard), and tv_support_ticket_page shows only the private line when it is missing. Both now fail closed. php -l is clean. Re-run here on 71fe201 + zip: support-reply-drafts 51/0, test_support_visibility 61/0. 22793's privacy review stands. PRIOR RULING CHECK for the drops rpclose/rpopen, re-done on this sha: PASSES. On 71fe201 both appear only in support-ticket-console.php's old Respond script, which this release replaces in place (22429, P2/audit 6, 22482). There is no other caller and no Jason OK is needed.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "26cb76218cbdd510b1aabfc12faa942daa068a21053d9e8fef483a3cf54fe2f0"
-   },
-   "n": 22867,
-   "at": "2026-12-26T00:54:38Z"
-  },
-  {
    "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
    "id": 2531,
    "record": {
@@ -4814,7 +4800,20 @@
    },
    "n": 23266,
    "at": "2026-12-26T14:26:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Planning Go for cart R2 (the adapters), PR #3012, zip 86a2ff28\u2026: planned in handoffs/2372-r2-build.md (move 23254) within #2372's approved cart plan (cart R1\u2192R2\u2192R3a-1\u2192R3a-2\u2192R3b\u2192R3c, switch-on last; ruling 22471). Backend only, no page.",
+    "role": "Project Manager",
+    "gate": "planning",
+    "verdict": "go"
+   },
+   "n": 23267,
+   "at": "2026-12-26T14:26:42Z"
   }
  ],
- "last_n": 23266
+ "last_n": 23267
 }
