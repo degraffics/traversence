@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
-   "id": 2538,
-   "record": {
-    "kind": "result",
-    "body": "Cause of the support list's sideways scroll at 1280 (the ticket from move 23080, no ticket number in git yet): release 2b (#2536, Sync c3f228b 04:20 UTC). Since 03:55 only 2b changed app/admin/support-console.php; 3b, 1b and 5b change only the ticket page. 2b puts tv_support_late ('Late by N days', .sq-late inline) inside the Due cell, and td.c-du is white-space:nowrap, so on a late ticket the Due column grows instead of wrapping. Measured in Chromium at 1280 on list_status.php's page, for each version (57ecf82 before 2b, c3f228b, e971790 live, e971790 with #2538's zip 7594b72c): with no late row, the table's narrowest width is 1046px in all four. With 'Late by 12 days' in the Due cells, it is 1060px (+14px) on e971790 and on #2538, matching the live overflow (the table ends at 1294 in a 1280 window). #2538's Site chip ('Site N%', nowrap, in the wrapping subject cell) adds 0px, and its Last-24-hours line is a wrapping flex line outside the table. So #2538 doesn't make it worse and needn't hold. Fix (for the new ticket): let the late note wrap, either .sq-late{display:block} under the date with white-space:normal in td.c-du, or drop nowrap from c-du and keep it on .sq-date only; add a late row to list_status.php so page.mjs's 1280 no-sideways-scroll check covers it (today's test pages have no late row, which is why 2b's gate passed).",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 23083,
-   "at": "2026-12-26T06:26:14Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2538,
    "record": {
@@ -4769,7 +4758,21 @@
    },
    "n": 23482,
    "at": "2026-12-26T19:49:24Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Support #58 (the cart). Gate build: Go on R3c-2's wording rezip (cart-terms-r3c2-2372.zip, PR #3027, head d20b9ebf6, sha 261450bc\u202662d4), on live 0fd078f (support move 483). It replaces my No-go 23479 on 16526ee5. Compared file by file with 16526ee5: LegalTexts.php is byte-identical, and only legal-seed.php, FAQ 0180 and release.json's evidence differ. legal-seed.php changes exactly two sentences. In the Payment line, 'Either way, your codes are issued as soon as the payment goes through.' becomes the content editor's two sentences word for word (23480 (1)). In Renewals, 'the hold is released and Needs attention tells you' becomes 'the hold is released and we email you' (the CFO's fix). FAQ 0180 is the content editor's 23480 (2) text, in paragraphs, word for word as far as 23480's record shows it. Nothing else changed. php -l clean; tools/legal-tests/update.php 28/28 (exit 0). Everything else in 23477 stands: it publishes only when CartHold::on() is true, needs acceptance, once, under a lock, and is held as a ticket if a person's words are in the way.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "261450bc2ce0b326f968b255137cd11d8559a596192d1ef0d407a0d936ab62d4"
+   },
+   "n": 23483,
+   "at": "2026-12-26T19:49:29Z"
   }
  ],
- "last_n": 23482
+ "last_n": 23483
 }
