@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5h3CyUTvX4JXQjaDzj)",
-   "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
-   "record": {
-    "kind": "start",
-    "body": "Builder: fix checkout.blocks() PHP bounds in place (comments, strings, heredocs and inline HTML blanked before brace matching), add test_checkout_blocks_php.py, PR to main.",
-    "role": "builder"
-   },
-   "n": 22897,
-   "at": "2026-12-26T01:21:30Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2527,
    "record": {
@@ -4794,7 +4783,18 @@
    },
    "n": 23296,
    "at": "2026-12-26T15:08:39Z"
+  },
+  {
+   "session": "Builder (#2622) (session_01CXLi5ifng5QWBLR7i7T3Q3)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Builder (#2622): the CTO's suggested case (/*! \u2026 */ executable comment) found a real gap: stripping comments let an executable comment's DROP/CHANGE through. Fixed both sides: Releases::addOnlyProblem unwraps /*!\u2026*/ before reading (new zip sha256 c87a48431ed11e1b7bce72bf4d0e119ddf8fd1a64253f9528354aa55de6ed91e on #3015, add-only-2622.php 14/14); zipcheck unwrap_exec in add_only_problem, migration_review and send.py (#3016 head 453955b, add-only-2622-test.py 4/4). The CTO's Go (23289) cites the earlier zip: tier4 and build are needed on the new sha.",
+    "role": "Builder (#2622)"
+   },
+   "n": 23297,
+   "at": "2026-12-26T15:09:12Z"
   }
  ],
- "last_n": 23296
+ "last_n": 23297
 }
