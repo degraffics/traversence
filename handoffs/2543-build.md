@@ -29,3 +29,9 @@
 ## What the system learned
 - **A function-level claim can block a small change to a big page function for hours.** Building beside it (a wrapper at the page's stable ids, tested to fail if they move) kept the release moving without touching the claim; the fold-in is a named follow-up, not a silent leftover.
 - **A default that changes who reads something changes the words that describe it.** 1a's line said "the people working on it" for Billing; once Finance reads Billing by category, the line must say so, or it doesn't tell the truth (R7).
+
+## Handoff (01:20 UTC, 2026-12-26): for the next 1b session
+- State: PR #2973 holds the zip on 44e8c4b, sha256 075ad6e1… Gates on that sha: build Go 22879, CTO Tier 4 Go 22878, design approved 22822; the CFO's Tier 4 is still due. The order (move 22888) is 3a first, then 1b rebuilt on 3a's live Sync, which needs a new sha and new build, CTO and CFO gates.
+- The claims went back at this handoff. Claim again for release support-visibility-1b-2543, checking the paths in release.json's "scope": SupportQueue.php::READ_DEFAULTS,ensure,line,open,save,seeLine,viewer (change), ensureReads,logRead,maskCards,maskStored,readsOf,readsShown (add); SupportRun.php::doneWhenLines,doneWhenOf; staging-tables.php::(top),OWN; support-ticket-visibility.php (add); website/admin/support-ticket.php; FAQ 0125.
+- The 1b copy of each file is in the zip on PR #2973. Merge it three ways against 44e8c4b onto 3a's live copy (the playbook's rebuild steps), then run both tests, map_check, zipcheck and `release_send.py preflight`. The gates go to Release & QA (session_01CXLi5m6NqGBnwvLYRogYX1), the CTO (session_01CXLi5hT79qEYe9Kewj454P) and the CFO (session_01CXLi5kBbLr8WzVJkKrC5iu).
+- Tests run here on a local MariaDB (apt mariadb-server; it stops when the session idles, restart it with mysqld_safe).
