@@ -25,6 +25,10 @@ cart-page.php re-patched from the live copy (`patch_cart_page.py`, every anchor 
 - **FAQ (R16):** 0140 (acting-as: the business's cart under the band, Switch back) and 0150 (Change at Customer). The new "Can I check out
   as my business?" entry stays R3c-2's (plan), with the content editor's check.
 
+## Callers checked
+- zipcheck flags `done` (its arguments changed): it is a JS closure inside cart-page.php's own script, with two new optional parameters
+  at the end; AccountDomains.php:640 has the word "done" in a comment, not a call. The handover names it (`callers_checked: done`).
+
 ## Tests
 - `tools/cart-tests/test_cart_move_page.php`: 34/34 (fit, except, move/undo, the endpoint through PHP's own server as a signed-in member,
   acting-as switched, refused while off, each `id="tvc-…"` once). `test_cart_hold.php` 91/92 (the one fail, the sweep's Scheduler row, fails
