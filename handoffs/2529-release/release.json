@@ -1,0 +1,60 @@
+{
+ "ticket": 2529,
+ "title": "Jason's answer on a support ticket: Approve or Change something, one CEO task for his changes, change my answer, who withdraws his question (release 5a)",
+ "why": "Support queue release 5 of 7 (#2487's design, move 22429); rulings 22166, 22184, 22186 (1)(2), 21931 (1), 0184's #2445 note; the ADR gate (move 22483) and the PM's Planning Go on 5a and the split.",
+ "scope": [
+  "app/lib/SupportRun.php",
+  "app/lib/SupportQueue.php",
+  "website/api/support.php",
+  "app/lib/staging-tables.php",
+  "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md"
+ ],
+ "changes": [
+  {
+   "what": "His answer carries the button he pressed: Approve (no typing; the server writes it and quotes what it approves) or Change something (his words, as typed). An answer with no choice (before this release) counts as before; code never reads yes or no from words",
+   "where": "SupportRun::founderRuling"
+  },
+  {
+   "what": "Change something on a Tier V question makes exactly one CEO task, once per ruling line (its id kept in the ruling's undo_data); the CEO revises and asks him again, a new question that waits on him. On a CEO brief the brief's own task is re-queued with his words, as before",
+   "where": "SupportRun::founderChangeTask, founderRuling"
+  },
+  {
+   "what": "Change my answer: a newer answer first withdraws, by code through the one applier, an earlier answer's CEO change task that hasn't started, with the reason on the thread (the builder's reading of 0184). A started one stays and the 'again' line names it, as live",
+   "where": "SupportRun::founderChangeTask"
+  },
+  {
+   "what": "Only the CEO, the Project Manager and Jason withdraw a question that waits for him: checked at the page's door as the tier is, and in the one applier for an agent's result, by the agent on the task that carries it (read from its row, never the session's name); anyone else is refused with the reason. Code's own withdrawals are unchanged",
+   "where": "SupportRun::mayWithdrawBrief, applyActions ('task_withdraw'), applyResult; api/support.php 'actions'"
+  },
+  {
+   "what": "Review and Decide marks for Jason's view only: a new table apart from support_thread (login, ticket, question line, step, time; no words), taken only from his own login; no thread line, packet or count reads them",
+   "where": "SupportQueue::markBrief, briefMarks, BRIEF_MARKS_DDL; api/support.php 'brief_mark'"
+  },
+  {
+   "what": "FAQ: how Jason answers on a ticket and what his changes do; the page's steps are 'coming' (release 5b)",
+   "where": "app/ui/faq/180-work-queue/0130-support-ticket-jasons-answer.md"
+  },
+  {
+   "what": "support_brief_marks is staging's own (a view's marks): kept on staging, never carried",
+   "where": "app/lib/staging-tables.php OWN"
+  }
+ ],
+ "tests": [
+  "tools/support-step5-tests/founder_answer_flow.php",
+  "tools/support-step5-tests/founder_answer_guard.php",
+  "tools/support-step5-tests/founder_wait.php",
+  "tools/support-step5-tests/founder_remind.php"
+ ],
+ "map": "handoffs/2529-map.json",
+ "high_risk": "security: who may give and withdraw the Founder's answer (Tier 4, the CTO)",
+ "evidence": "Built on Sync 2026-12-25 21:18 UTC (traverse-3way-sync 2f86cb9), after #2523, #2525 1a and #2372 R1 went live. founder_answer_flow.php 47/0 in America/Phoenix and in UTC on MariaDB 10.11, PHP 8.3; on the live code it fails (the functions are missing). founder_answer_guard.php 29/0, founder_wait.php 157/0, founder_remind.php 135/0, the same as on the live code; lost_calls.php and no_dead_ends.php give the same counts on the live code and with this release; r5f.php stops on this container's set-up both ways. Not run: PHP 8.0, MySQL 5.7, the browser tests, the live site. The api door's withdraw check is read by the test, not called over HTTP.",
+ "done_when": [
+  {
+   "test": "tools/support-step5-tests/founder_answer_flow.php",
+   "what": "A test Founder question goes from the wait to its result; changes make exactly one CEO task; no other login's answer approves; marks make no thread line; only the CEO, the PM and Jason withdraw his question"
+  }
+ ],
+ "switch": "",
+ "needs": [],
+ "built_on": "Sync: 2026-12-25 21:18 UTC"
+}

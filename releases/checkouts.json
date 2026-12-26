@@ -254,151 +254,18 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "nextInOrder"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
-   "why": "#2530 \u00b7 #2530 r6a (PM condition 6): a test ticket never takes the queue's turn, on #2532's live copy (skip list kept)",
-   "since": "2026-12-25T20:50:19Z",
-   "expires": "2026-12-26T00:50:19Z",
-   "release": "support-create-staff-2530",
-   "callers": {
-    "nextInOrder": [
-     "app/lib/SupportRun.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_private_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5gbPD46jV4SbbBuDji",
-   "why": "#2530 \u00b7 #2530 r6a: the maker sees the subject as sent (privacy guard item 9, move 22519)",
-   "since": "2026-12-25T21:32:59Z",
-   "expires": "2026-12-26T01:32:59Z",
-   "release": "support-create-staff-2530",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "applyActions",
-    "applyResult",
-    "founderAsks",
-    "founderRuling"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a: the role of the task carrying an agent's result, for who may withdraw Jason's question",
-   "since": "2026-12-25T21:33:31Z",
-   "expires": "2026-12-26T01:34:17Z",
-   "release": "support-founder-answer-2529",
-   "callers": {
-    "founderAsks": [
-     "app/admin/support-ticket-console.php"
-    ],
-    "applyActions": [
-     "app/lib/SupportQueue.php",
-     "website/api/support.php"
-    ]
-   }
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "actions"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a rebuilt on Sync 21:18 UTC (2f86cb9): Jason's answer (choice, change task, change my answer, who withdraws)",
-   "since": "2026-12-25T21:33:31Z",
-   "expires": "2026-12-26T01:33:31Z",
-   "release": "support-founder-answer-2529",
-   "callers": {
-    "actions": [
-     "app/admin/automation-console.php",
-     "app/admin/operations-console.php",
-     "app/admin/support-console.php",
-     "app/lib/Automation.php",
-     "app/lib/ListingActions.php",
-     "app/lib/Pulse.php",
-     "app/lib/Thread.php",
-     "app/ui/profile-header.php",
-     "website/admin/api/pulse.php",
-     "website/admin/resource-guides.php",
-     "website/js/admin-inbox.js",
-     "website/js/gallery.js",
-     "website/js/tv-pulse.js"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/staging-tables.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a rebuilt on Sync 21:18 UTC (2f86cb9): Jason's answer (choice, change task, change my answer, who withdraws)",
-   "since": "2026-12-25T21:33:31Z",
-   "expires": "2026-12-26T01:33:31Z",
-   "release": "support-founder-answer-2529",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "founderChangeTask",
-    "mayWithdrawBrief"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a rebuilt on Sync 21:18 UTC (2f86cb9): new functions",
-   "since": "2026-12-25T21:33:37Z",
-   "expires": "2026-12-26T01:33:37Z",
-   "release": "support-founder-answer-2529",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/SupportQueue.php",
-   "functions": [
-    "briefMarks",
-    "markBrief"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a rebuilt on Sync 21:18 UTC (2f86cb9): new functions",
-   "since": "2026-12-25T21:33:37Z",
-   "expires": "2026-12-26T01:33:37Z",
-   "release": "support-founder-answer-2529",
-   "callers": {}
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "brief_mark"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5go9soxaWpXig1nB4B",
-   "why": "#2529 \u00b7 #2529 r5a rebuilt on Sync 21:18 UTC (2f86cb9): new functions",
-   "since": "2026-12-25T21:33:37Z",
-   "expires": "2026-12-26T01:33:37Z",
-   "release": "support-founder-answer-2529",
-   "callers": {}
-  },
-  {
    "path": "app/admin/support-console.php",
    "functions": [
+    "(top)",
+    "closeHf",
     "tv_admin_mod_support"
    ],
    "kind": "change",
    "session": "session_01CXLi5kdMP55av9FwGq3dpX",
-   "why": "#2526 \u00b7 #2526 r2a: tv_admin_mod_support becomes one call to tv_support_status_list (after #2525 is live)",
+   "why": "#2526 \u00b7 #2526 r2a: the file's header notes the list by status; the old list's script helper kept",
    "since": "2026-12-25T21:34:38Z",
-   "expires": "2026-12-26T01:34:38Z",
-   "release": "support-list-status-2526",
+   "expires": "2026-12-26T04:15:47Z",
+   "release": "support-list-status-2526.zip",
    "callers": {}
   },
   {
@@ -440,21 +307,6 @@
    "callers": {}
   },
   {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_box_script",
-    "tv_support_record_box",
-    "tv_support_reply_box"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
-   "why": "#2531 \u00b7 #2531 r7 on Sync 21:18 (2f86cb9): new functions",
-   "since": "2026-12-25T21:34:57Z",
-   "expires": "2026-12-26T01:34:57Z",
-   "release": "support-reply-drafts-2531",
-   "callers": {}
-  },
-  {
    "path": "website/js/tv-draft.js",
    "functions": [],
    "kind": "add",
@@ -477,34 +329,6 @@
    "callers": {}
   },
   {
-   "path": "website/api/support.php",
-   "functions": [
-    "inbound",
-    "note",
-    "reply"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
-   "why": "#2531 \u00b7 #2531 r7 on Sync 21:18 (2f86cb9): Reply and Record as two actions; the page's one change",
-   "since": "2026-12-25T21:35:01Z",
-   "expires": "2026-12-26T01:35:01Z",
-   "release": "support-reply-drafts-2531",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
-   "why": "#2531 \u00b7 #2531 r7 on Sync 21:18 (2f86cb9): Reply and Record as two actions; the page's one change",
-   "since": "2026-12-25T21:35:01Z",
-   "expires": "2026-12-26T01:35:01Z",
-   "release": "support-reply-drafts-2531",
-   "callers": {}
-  },
-  {
    "path": "app/ui/faq/180-work-queue/0020-support-queue-ticket-actions.md",
    "functions": [],
    "kind": "change",
@@ -513,6 +337,202 @@
    "since": "2026-12-25T21:35:01Z",
    "expires": "2026-12-26T01:35:01Z",
    "release": "support-reply-drafts-2531",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0130-support-list-by-status.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526 r2a: the list's FAQ entry (0125 is #2525's)",
+   "since": "2026-12-25T21:42:41Z",
+   "expires": "2026-12-26T01:42:41Z",
+   "release": "support-list-status-2526",
+   "callers": {}
+  },
+  {
+   "path": "tools/support-step5-tests/pause_allow.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526 r2a: their list assertions follow the new list's markup",
+   "since": "2026-12-25T21:42:44Z",
+   "expires": "2026-12-26T01:42:44Z",
+   "release": "support-list-status-2526",
+   "callers": {}
+  },
+  {
+   "path": "tools/support-step5-tests/test_support_visibility.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526 r2a: their list assertions follow the new list's markup",
+   "since": "2026-12-25T21:42:44Z",
+   "expires": "2026-12-26T01:42:44Z",
+   "release": "support-list-status-2526",
+   "callers": {}
+  },
+  {
+   "path": "tools/support-step5-tests/ticket_tz.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526 r2a: their list assertions follow the new list's markup",
+   "since": "2026-12-25T21:42:44Z",
+   "expires": "2026-12-26T01:42:44Z",
+   "release": "support-list-status-2526",
+   "callers": {}
+  },
+  {
+   "path": "tools/support-step5-tests/support-list-status-test.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526: the Done-when's named test",
+   "since": "2026-12-25T21:46:29Z",
+   "expires": "2026-12-26T01:46:29Z",
+   "release": "support-list-status-2526",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0135-support-list-by-status.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526: the list's FAQ entry (0130 is #2529's)",
+   "since": "2026-12-25T21:52:10Z",
+   "expires": "2026-12-26T01:52:10Z",
+   "release": "support-list-status-2526",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0145-support-list-by-status.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "#2526 \u00b7 #2526: the list's FAQ entry (0135 is #2531's)",
+   "since": "2026-12-25T22:45:35Z",
+   "expires": "2026-12-26T04:15:47Z",
+   "release": "support-list-status-2526.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/admin/support-ticket.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
+   "why": "#2543 \u00b7 #2543 1b: Billing -> Finance with the CFO's conditions 1 and 3; Details line and pencil and the per-item Verify form, built beside the claimed page function",
+   "since": "2026-12-25T22:54:45Z",
+   "expires": "2026-12-26T02:54:45Z",
+   "release": "support-visibility-1b-2543",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/180-work-queue/0125-support-ticket-who-can-see-it.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
+   "why": "#2543 \u00b7 #2543 1b: Billing -> Finance with the CFO's conditions 1 and 3; Details line and pencil and the per-item Verify form, built beside the claimed page function",
+   "since": "2026-12-25T22:54:45Z",
+   "expires": "2026-12-26T02:54:45Z",
+   "release": "support-visibility-1b-2543",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-visibility.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
+   "why": "#2543 \u00b7 #2543 1b: Billing -> Finance with the CFO's conditions 1 and 3; Details line and pencil and the per-item Verify form, built beside the claimed page function",
+   "since": "2026-12-25T22:54:47Z",
+   "expires": "2026-12-26T02:54:47Z",
+   "release": "support-visibility-1b-2543",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "(top)",
+    "rpclose",
+    "rpopen",
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
+   "why": "#2531 \u00b7 #2531 r7: the page's one change and the API's list of acts (PM's order: 2a, then 7, then 3a)",
+   "since": "2026-12-25T22:55:33Z",
+   "expires": "2026-12-26T02:55:58Z",
+   "release": "support-reply-drafts-2531",
+   "callers": {}
+  },
+  {
+   "path": "website/api/support.php",
+   "functions": [
+    "(top)",
+    "inbound",
+    "note",
+    "reply"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
+   "why": "#2531 \u00b7 #2531 r7: the page's one change and the API's list of acts (PM's order: 2a, then 7, then 3a)",
+   "since": "2026-12-25T22:55:33Z",
+   "expires": "2026-12-26T02:55:58Z",
+   "release": "support-reply-drafts-2531",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_box_script",
+    "tv_support_record_box",
+    "tv_support_reply_box"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5hpkA6Ve5HMyaHmBKQ",
+   "why": "#2531 \u00b7 #2531 r7: the boxes",
+   "since": "2026-12-25T22:55:35Z",
+   "expires": "2026-12-26T02:55:35Z",
+   "release": "support-reply-drafts-2531",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/staging-tables.php",
+   "functions": [
+    "(top)",
+    "OWN"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
+   "why": "#2543 \u00b7 #2543 1b: support_reads named in staging-tables' OWN list (each site's own reads)",
+   "since": "2026-12-25T23:05:52Z",
+   "expires": "2026-12-26T03:06:57Z",
+   "release": "support-visibility-1b-2543",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "doneWhenLines",
+    "doneWhenOf"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kGhuzTQ8wb6JEXG6b",
+   "why": "#2543 \u00b7 #2543 1b: the PM's finding: a request's later 'Done when:' lines are items, not prefixes",
+   "since": "2026-12-25T23:10:37Z",
+   "expires": "2026-12-26T03:11:59Z",
+   "release": "support-visibility-1b-2543",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kdMP55av9FwGq3dpX",
+   "why": "release support-list-status-2526.zip",
+   "since": "2026-12-26T00:15:47Z",
+   "expires": "2026-12-26T04:15:47Z",
+   "release": "support-list-status-2526.zip",
    "callers": {}
   }
  ],
