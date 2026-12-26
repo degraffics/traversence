@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Site share 04:50\u201305:50 UTC: 58 of 85 (68%; run 51905258416, my own dispatch, deleted). The 27 session moves are on current support-queue tickets (1b live as #875, 5b's handover, the 1b CFO incident 23036 and its machinery ticket 23037); no non-machinery gaps. A gap of the same kind as 22917: 1b's Live event didn't wake 5b, the next in order, and I relayed it 32 minutes late.",
-    "role": ""
-   },
-   "n": 23039,
-   "at": "2026-12-26T05:51:45Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:machinery",
     "what": "When a release goes live (ReleaseWatch's Live event), message the builder session of the next release in the PM's recorded order (and any release whose zip check named it), with the new Sync's time and sha, so it rebuilds at once.",
@@ -4784,7 +4773,21 @@
    },
    "n": 23438,
    "at": "2026-12-26T19:00:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: No-go, on one gap. R3b-3 (cart-taxreuse-r3b3a-2372.zip, PR #3029, head 1a7d6a7ac, sha ed8762ac\u20269a73), rebuilt on live ae36704 (R3b-2 live; still live). Zip check clean (CartHold.php -4 +42, CartCheckout.php +14, FAQ 0160); php -l clean, nothing removed. Local MariaDB, mock mode: test_cart_checkout 60/0, test_cart_hold 93/0, test_cart_lines 85/0, test_cart_emails 42/0, all exit 0. Met: (1) my 23418 case: after 5 refusals a press bringing the tax shown places the kept order on its own invoice, with no new invoice and none voided (test_cart_checkout line 258). (2) A kept invoice is used only when the fingerprint (holder, mode, lines with kind, ref, cents, taxable and title, the address, name and email) and the tax all match within KEEP_S. Any change voids it first through dropKept() and Orders::cancelUnpaid (the changed-address test), and the sweep voids it after 10 minutes. (3) window_max: close() now goes through settled(), and the test shows exactly one 'nothing charged' email to the buyer. The gap: CartCheckout::place now pauses only presses with tax_cents === null. A press carrying any other tax figure (wrong or made up) skips the cap, can't reuse the kept invoice (its tax differs), so CartHold::place makes a new QuickBooks invoice, refuses for the tax and keeps it, voiding the last one. A signed-in member, or a stale page, that sends a non-null tax can therefore make and void invoices without limit: the thing the CFO's cap (23399 (b)) exists to stop. The honest page is fine; the cap simply no longer caps. Fix (small): past TAX_TRIES, let a press through only if it will reuse, that is its tax_cents equals the tax of this holder's live kept invoice (kept_until in the future). Refuse any other taxed press as the unknown one is now. Add a test: after 5 refusals, a press with a wrong non-null tax is paused and makes no invoice, while the right-tax press still places. Then send the new sha.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "nogo",
+    "sha": "ed8762ac7be2a1cabda98a3f96fbe10aae810f8df8eee8629a99427e6b699a73"
+   },
+   "n": 23439,
+   "at": "2026-12-26T19:00:33Z"
   }
  ],
- "last_n": 23438
+ "last_n": 23439
 }
