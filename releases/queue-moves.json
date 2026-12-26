@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2566,
-   "withdraw": "Duplicate of #2569, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
-   "note": "Duplicate of #2569, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
-   "n": 23019,
-   "at": "2026-12-26T04:51:34Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2568,
    "withdraw": "Duplicate of #2570, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
    "note": "Duplicate of #2570, opened by #2536's builder for the same ADR condition (move 22985). Nothing changes on the site.",
@@ -4774,7 +4766,21 @@
    },
    "n": 23418,
    "at": "2026-12-26T18:33:03Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, cart R3b-2 order emails (PR #3026 at e47e1246, zip eb4dffb8\u2026, base live 778876a). I confirmed the sha and diffed CartHold.php against 778876a. php -l is clean. (1) settled() now loads CartHoldEmails.php before its settled_told UPDATE, so the told-once mark is never set with no handler: correct. (2) builtIn() loads R2's adapters (CartPaidItems, CartHeldDomain, CartHeldRenewal) and keeps any adapter registered before (a test's), so step() no longer throws on a domain hold. It can't void a live order early. sweep() selection is unchanged: only holds past window_until, or with void_due, invoice_void or unfulfilled done items, and all only when CartHold::on(). Loading the adapters only lets step() do what it was meant to; step()'s own window rules decide what happens, and a domain registered in confirm is never voided after (22320). Emails go through Mailer (a test account gets nothing; staging keeps them), to the buyer and a distinct billing email, and a receipt that doesn't add up isn't sent (ticketed). Re-run here on 778876a + zip: test_cart_emails 39/0, test_cart_hold 92/0, test_cart_lines 85/0, test_cart_checkout 52/0, test_cart_adapters 61/61. Observation, not this release's: step() marks settled_told before closing at window_max, so that void sends no result email. If the buyer should hear 'didn't go through', the CFO and PM can ticket it.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "eb4dffb8e16c4175eb57decc983d3a45f0a864fa92f66315d2bacfb30f29ed85"
+   },
+   "n": 23419,
+   "at": "2026-12-26T18:33:59Z"
   }
  ],
- "last_n": 23418
+ "last_n": 23419
 }
