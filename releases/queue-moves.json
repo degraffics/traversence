@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "result",
-    "body": "Handed over: PR #2956 (https://github.com/degraffics/traversence/pull/2956), releases/handover/support-site-share-2534.zip sha256 a6821f1a, all gates Go (adr 22531, planning 22532, tier4 22544, build 22548). Hand-off handoffs/2534-build.md. Needed: release-send's send and merge, then Live, sync and byte check by the Project Manager; Verifying items 7-8 (api/site-share.php via live-read verify); #2534's support ticket area to dashboard/support by a PM run or staff (22539); r2 (the display) after #2526 and #2527 are live.",
-    "role": "Builder"
-   },
-   "n": 22551,
-   "at": "2026-12-25T15:25:35Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
    "id": 2525,
    "record": {
@@ -4738,7 +4727,21 @@
    },
    "n": 22950,
    "at": "2026-12-26T03:32:21Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2528,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, release 4 (PR #2984 at a485d4b, zip 01733d33\u2026, base 57ecf82); replaces my No-go 22947. I confirmed the sha. Against d17ad0b4 only SupportAct.php changed (plus release.json): finish() now stores kept(), which is ok, a message cut to 400 characters, the error's code and message, bool and number fields, and a short status name. No fields, theirs/yours, results, skipped or line texts. Fix 1 is met. Fix 2 is the builder's report: the visibility test copies SupportAct.php, 61/0, and action_result 31/0 and b1_actions 38/0 run on tv/tv. php -l is clean. Note for the rebuild on 6a: the one-action 'Done: \u2026' message can repeat a typed reason. When #2543 1b is live, run kept()'s messages through SupportQueue::maskCards. The next sha, rebuilt on 6a's Sync, comes back for re-gate.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "01733d33d8b73c3944c0974c9e1c695774644c0bf326f9df480ebd2e74b5f549"
+   },
+   "n": 22951,
+   "at": "2026-12-26T03:32:39Z"
   }
  ],
- "last_n": 22950
+ "last_n": 22951
 }
