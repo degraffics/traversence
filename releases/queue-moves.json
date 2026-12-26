@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iUE9kFn6JmUBU5D5u)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R2 released its claims on app/lib/AccountDomains.php and app/lib/OneOffs.php so R3a-1 (cart-lines-r3a1-2372) goes first, as the session manager ruled. R2 claims them again and rebases its zip on R3a-1's live copies once it's live.",
-    "role": "builder"
-   },
-   "n": 22750,
-   "at": "2026-12-25T20:26:17Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2415,
    "record": {
@@ -4792,7 +4781,21 @@
    },
    "n": 23149,
    "at": "2026-12-26T10:38:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2563,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. 3c's final build gate, separate session, zip 71d65da7\u202602ae (PR #2998, head effff3384), rebuilt on live ef65d1b (Sync 10:08 UTC, after #2583; still live); replaces my Go 23131 on 2680acbe. Laid over fresh copies of ef65d1b, paused and unpaused, a new copy per test. Every test exits 0 both ways: support_title_edit-test (the Done-when) 76/0, ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, b1_actions 35/0, support-visibility-test 61/0, support-visibility-details-test 39/0, support-list-status-test 47/0, support-list-wrap-test 47/0, site-share-display-test 33/0, support-one-line-test 130/0, no_dead_ends 40/0, support-action-result-test 69/0, action_result.mjs 38/0. With main's copies of the founder tests (which have #2583's updates): founder_wait 157/0, founder_actor_role 29/0, founder_answer_flow 47/0, founder_remind 135/0, founder_page 36/0. The Done-when fails on live alone. Note on the builder's move 23147: founder_wait (6/157) and founder_page (3/36) fail only with this branch's own copies, which are behind main's #2583 updates. Main's copies pass on live ef65d1b alone and with 3c, so live has no fault; the branch should take main's copies of the two tests before it merges. Since 2680acbe: setTitle stores SupportQueue::maskCards() of the value, so no card number reaches the column or its Undo; maskStored's list gains 'title'; and the thread wording changed. ensure() still adds the column add-only through an information_schema guard. Nothing is removed in any of the 4 PHP files; php -l clean, with no 8.1+ syntax. The tab, search and access reads are as in 23131 (fail closed). Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "71d65da75054158b6737a3cda561f45d33ecfd0b34531e0e4615150d360f02ae"
+   },
+   "n": 23150,
+   "at": "2026-12-26T10:43:16Z"
   }
  ],
- "last_n": 23149
+ "last_n": 23150
 }
