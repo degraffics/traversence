@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5jLKg68U5DqiaqjRXU)",
-   "what": "A release that adds to releases/support-intake-map.json deadlocks: preflight wants the repo's copy in main first, a handover PR may not carry it (only its pair, handoffs/ and tools/<area>-tests/), and the builder's merge of a separate records-only PR is refused by the session hook. Let release-send carry a release's declared records files (e.g. releases/*-map.json byte-equal to the zip's app/data ",
-   "record": {
-    "kind": "result",
-    "body": "End (builder): PR #2982 merged, 7155f86 in main. handover_records-test (tools/workflow-tests/test_handover_records.py) 8/8 OK on main; release_send_test, gates_test, session-hook tests (111 passed) and release-tests' refusal/preflight-parity tests OK. refusal_reasons_test has 1 failure, which main already had before this change. A handover json may now declare \"records\": [\"releases/<name>-map.json\"], each byte-equal to the zip's app/data/<name>-map.json, carried and merged with the release. Next for #2530 6a: declare releases/support-intake-map.json in its handover json and carry it on PR #2979; #2978 can close.",
-    "role": "builder"
-   },
-   "n": 22908,
-   "at": "2026-12-26T01:30:44Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2527,
    "record": {
@@ -4801,7 +4790,21 @@
    },
    "n": 23307,
    "at": "2026-12-26T15:15:01Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. R3a-2a re-zip (PR #3014, head b5b6ae60e, sha f7e22407\u2026f5a1); replaces my 23298 on 35f45d81. Unzipped and compared file by file with 35f45d81: every site file (app/ui/cart-page.php, CartPlans.php, Billing.php, website/qr/cart.php, FAQ 0140) is byte-identical. The one change is release.json's 'map', from handoffs/2372-r3a2a-map.json to handoffs/2372-map.json, which is on the branch. Everything in 23298 stands (zip check clean on 65cf139, cart tests passing, the code read, and the actions not pressed on the live site).",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "f7e22407bc1e30a35526035f94be37298456780b2d13c6cb49218353281af5a1"
+   },
+   "n": 23308,
+   "at": "2026-12-26T15:15:08Z"
   }
  ],
- "last_n": 23307
+ "last_n": 23308
 }
