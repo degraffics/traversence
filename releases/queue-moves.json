@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2538,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, site share part 2 r2 (PR #2992 at 8626c959, zip 7594b72c\u2026, base live e971790, Sync 06:08 UTC, 5b live); replaces 23063. I confirmed the sha. Only support-ticket-console.php and release.json differ from 45a9139f. Its changes against e971790 are line for line the same as 45a9139f's against c04bc1d, so 5b is kept. The other three code files are byte-identical, and their live copies haven't moved since c04bc1d. php -l is clean. 23063's review stands.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "7594b72caca91f367e3cc0eb051c64ddc49bff94a317d7ee3b6cedf14cc15e37"
-   },
-   "n": 23077,
-   "at": "2026-12-26T06:18:09Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2537,
    "stage": "confirmation",
@@ -4767,7 +4753,21 @@
    },
    "n": 23476,
    "at": "2026-12-26T19:46:09Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Support #58 (the cart). Gate build: Go on R3c-2, the Terms of purchase v2026.2 and the cart FAQ (cart-terms-r3c2-2372.zip, PR #3027, head fd2314c2b, sha 16526ee5\u2026c580), built on live 0fd078f (still live). Zip check clean: LegalTexts.php +101 (UPDATES, updateDue, update, updateHeld, a call in the page's load), legal-seed.php -2 +9, and one new FAQ file, 0180-can-i-check-out-as-my-business-instead-of-myself.md (one entry per file under app/ui/faq/080-\u2026, beside 0140-0170). php -l clean, nothing removed, no migration or data_reason. Local MariaDB: tools/legal-tests/update.php 28/28 (exit 0); it errors on live alone. Read against the PM's checks: (1) It publishes by code only when CartHold::on() is true: update() loads CartHold.php and skips while on() is false, so nothing on live terms.php changes before the switch (the page keeps the version in effect). (2) When on, v2026.2 publishes today with needs acceptance true ('needs' => true; the test checks label, needs and today's date), once, under a GET_LOCK, marked so it never repeats. (3) It's held with one ticket (SupportIntake, the Content templates editor, 0142 \u00a71) when the draft has anyone's unpublished edits or a reworded section isn't the published words any more (sha1 match). Their words are kept, and the test covers both. A failure inside update() opens a ticket and leaves the page on the version in effect.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "16526ee5abd97f69a67edbcb3cc480a2d68e9dcedfdbc91a6f72e97cd508c580"
+   },
+   "n": 23477,
+   "at": "2026-12-26T19:46:21Z"
   }
  ],
- "last_n": 23476
+ "last_n": 23477
 }
