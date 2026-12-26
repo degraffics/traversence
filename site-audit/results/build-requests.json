@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T22:49:42.344Z",
+ "at": "2026-12-26T23:48:13.764Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2738,7 +2738,7 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
-   "session": "PM task call (138-261226110323)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5750,7 +5750,7 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "PM task call (741-261226110323)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -6220,7 +6220,7 @@
    "tier": 5,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "PM task call (759-261226110324)",
+   "session": "",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -7149,8 +7149,8 @@
    "tier": null,
    "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "PM task call (1114-261226110324)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 26, 23:05 UTC: PM task call (1114-261226110324) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8279,7 +8279,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (41 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (42 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10152,7 +10152,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -18984,8 +18984,8 @@
    "tier": 2,
    "build_brief": "",
    "done_when": "support_title_edit-test passes",
-   "session": "PM task call (2563-261226105212)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 26, 22:55 UTC: PM task call (2563-261226105212) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -22040,8 +22040,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 102,
+   "count": 103,
    "last_day": [
+    {
+     "record": 45793,
+     "ticket": 1114,
+     "kind": "incident",
+     "words": "R6: PM task call (1114-261226110324) · task #1114 · 2026-12-26 23:05 UTC · claim held with no sign of work since Dec 26…"
+    },
+    {
+     "record": 45685,
+     "ticket": 2563,
+     "kind": "incident",
+     "words": "R6: PM task call (2563-261226105212) · task #2563 · 2026-12-26 22:55 UTC · claim held with no sign of work since Dec 26…"
+    },
+    {
+     "record": 45683,
+     "ticket": 2546,
+     "kind": "incident",
+     "words": "0182: ticket #2546 · task #2546 · 2026-12-26 22:50 UTC · No activity for 12.7 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 45680,
      "ticket": 2583,
@@ -22143,24 +22161,6 @@
      "ticket": 2622,
      "kind": "incident",
      "words": "0182: ticket #2622 · task #2622 · 2026-12-26 15:27 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 45288,
-     "ticket": 2523,
-     "kind": "incident",
-     "words": "R6: PM task call (2523-261225190113) · task #2523 · 2026-12-26 15:05 UTC · claim held with no sign of work since Dec 26…"
-    },
-    {
-     "record": 45287,
-     "ticket": 2523,
-     "kind": "incident",
-     "words": "0182: ticket #2523 · task #2523 · 2026-12-26 15:05 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 45283,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-26 15:05 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -22193,13 +22193,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14476,
+   "agent": 14579,
    "escalation": 133,
    "substitution": 2032,
    "person": 4213,
    "governance": 102
   },
-  "agent_share": 0.87,
+  "agent_share": 0.871,
   "days": [
    {
     "day": "2026-12-13",
@@ -22307,7 +22307,7 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 716,
+    "agent": 819,
     "escalation": 0,
     "substitution": 360,
     "person": 111,
@@ -22413,7 +22413,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9507,
+    "agent": 9510,
     "escalation": 116,
     "substitution": 1264,
     "person": 1509,
@@ -22477,7 +22477,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1741,
+    "agent": 1837,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22493,7 +22493,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1138,
+    "agent": 1142,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23735,7 +23735,7 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 192,
+    "agent": 195,
     "escalation": 0,
     "substitution": 213,
     "person": 67,
@@ -23762,7 +23762,7 @@
    {
     "day": "2026-12-26",
     "role": "result vs time (#2067)",
-    "agent": 172,
+    "agent": 268,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23771,7 +23771,7 @@
    {
     "day": "2026-12-26",
     "role": "the deciding PM (#2035)",
-    "agent": 105,
+    "agent": 109,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
