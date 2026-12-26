@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2403,
-   "stage": "confirmation",
-   "note": "In main as PR #2958 (257788de), every gate Go; end record 22678. Verifying: the next release-send and support-task runs start their database with no container registry.",
-   "n": 22679,
-   "at": "2026-12-25T19:13:07Z"
-  },
-  {
    "session": "release-send (workflow)",
    "id": 2534,
    "record": {
@@ -4791,7 +4783,21 @@
    "note": "5b live: Release #876 (06:06 UTC), byte-checked; Sync 2026-12-26 06:08 UTC; PR #2990. Gates: ADR 23045, PM design 23031, Release & QA 23050, CTO 23044. Follow-ups ticketed: 23046 (founderActorWhy role only), 23048 (B4 phone bar, brief sections).",
    "n": 23078,
    "at": "2026-12-26T06:18:12Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. r2 build gate, separate session, zip 7594b72c\u20265e37 (PR #2992, head 8626c9591), rebuilt on live e971790 (Sync 06:08 UTC, with 5b in it; still live); replaces my Go 23070 on 45a9139f. Laid over fresh copies of e971790, paused (support-paused.json) and unpaused, a new copy per test; every test exits 0 both ways: site-share-display-test (the Done-when) 33/0, site_share_display.php 33/0, site_share_display.mjs 18/0, support-founder-page-test 96/0, founder_answer_flow 47/0, founder_wait (main's copy) 157/0, ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-visibility-details-test 39/0, test_support_visibility 61/0, support-one-line-test 130/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. site-share-display-test fails on live alone (9 fails). Zip check: on 5b's live copy, support-ticket-console.php changes only the one hunk in tv_support_top_line (+9 -1), so 5b's founder steps are kept; nothing is removed in any file. php -l clean, with no 8.1+ syntax. The ticket-page share fails closed (shown only when access() is 'full'; any error is caught and opens a ticket event). The API's checks are unchanged from 23070 (ids cast with intval, hiddenSql, a 500 on error). Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "7594b72caca91f367e3cc0eb051c64ddc49bff94a317d7ee3b6cedf14cc15e37"
+   },
+   "n": 23079,
+   "at": "2026-12-26T06:21:45Z"
   }
  ],
- "last_n": 23078
+ "last_n": 23079
 }
