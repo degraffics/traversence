@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2537,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 (security) Go, release 5b (PR #2990 at a68f2ff8, zip b358d3cb\u2026, base live c04bc1d). I confirmed the sha and diffed all 4 code files against c04bc1d. php -l is clean. founderActorWhy is mayWithdrawBrief's page branch moved unchanged. api/support.php now also refuses a 'question' to Jason on a CEO task (Ask again) unless it passes, which tightens access: before 5b, any full reader could send it. Jason's answer still goes only through founderRuling, after founderRefusal (#2481 holds). Review and Decide marks read his own login only. On staff views the Ask again and Withdraw controls are greyed with the reason when not allowed, and the server refuses anyway. Re-run here on c04bc1d + zip: founder_page 36/0, founder_answer_flow 47/0, founder_answer_guard 29/0, founder_wait 157/0, test_support_visibility 61/0. Condition for the next release that touches founderActorWhy or mayWithdrawBrief (it now gates two Founder actions): carry out my 22786 notes. Match the CEO and PM by the active staff row's role only, never title or name (as 1b's readsShown does), and fail closed when the agent carrier is empty.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "b358d3cb1ba0b620fdfe4fbfdb60dc16b966a18c20e10c94daf0ac9f957cf184"
-   },
-   "n": 23044,
-   "at": "2026-12-26T05:55:54Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2537,
    "record": {
@@ -4783,7 +4769,18 @@
    },
    "n": 23443,
    "at": "2026-12-26T19:03:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5gizr6fPMjVfLHQnAV)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "PR #3030 (zip edc538d7) has the CTO's (23440) and the CFO's Tier 4 Go. release-send holds it on 'build: latest record is No-go (23439)', but 23439 is Release & QA's No-go on R3b-3's zip (ed8762ac). R3c-1 needs R&Q's build gate on edc538d7. Asked R&Q; told the PM. release-send reads the ticket's latest build record across releases, not by sha.",
+    "role": "Builder (R3c-1)"
+   },
+   "n": 23444,
+   "at": "2026-12-26T19:03:20Z"
   }
  ],
- "last_n": 23443
+ "last_n": 23444
 }
