@@ -33,6 +33,7 @@
   }
  ],
  "tests": [
+  "tools/support-step5-tests/support-action-result-test.php",
   "tools/support-step5-tests/action_result.php",
   "tools/support-step5-tests/action_result.mjs",
   "tools/support-step5-tests/b1_actions.php",
@@ -44,6 +45,10 @@
  "high_risk": "a new stored record of every page action (support_action_keys) and the endpoint's answers replayed from it (Tier 4, the CTO); the Suggest a change to 0184 §5: every page action carries a one-time key",
  "evidence": "Built on the live mirror main 57ecf82 (Sync 2026-12-26 03:10 UTC, after releases 1a, 3a and 7). action_result.php 29/0 and action_result.mjs 38/0 (1280 and 390) on MariaDB 10.11, PHP 8.3, Chromium; b1_actions 35/0 and 70/0; r4b.mjs 49/0; one_line.php 100/0 and one_line.mjs 11/0; support-reply-drafts 90/0; r4a 33/0; page 37/0; founder_wait 157/0; founder_answer_guard 29/0; no_dead_ends 40/0. api.php 5 fail, b2_verify and done_when_whole stop, ticket_true 2 of 14 fail: the same on the live code without this release. With the stand-ins on the real Response shape, the live page fails r4b's delivered-reply checks (the bug this release fixes). Not run: PHP 8.0, MySQL 5.7, the live site.",
  "done_when": [
+  {
+   "test": "tools/support-step5-tests/support-action-result-test.php",
+   "what": "support-action-result-test passes: action_result.php, then action_result.mjs on the copy it laid out"
+  },
   {
    "test": "tools/support-step5-tests/action_result.php",
    "what": "A press sent twice with one key is done once; Look now reads done, failed, running or isn't there; a failure changes nothing; a Save meeting another login's change is a conflict with theirs and yours; Restart it only on a late step"
