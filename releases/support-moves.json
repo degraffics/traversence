@@ -6562,6 +6562,17 @@
    "links": [],
    "evidence": "ADR check (ADR manager): the move to support numbers only (support move 476, key sm-support-only-gates, a duplicate of Work #2334's rolling migration; the PM, 2026-12-26). What's already set, and one point to keep apart.\nAlready set:\n(1) The Work queue converts into the support queue, its tickets and data migrated, nothing deleted: 0184 \u00a71 (2026-12-18). The design doc's 'Concept approved' says the migration map is defined after the new page is built, and until then nothing is lost: the old data is backed up, kept readable and never deleted. Its 'Order of work': build the queue, then define the migration map and migrate, then remove the old Work queue page.\n(2) The migration map is still open: 0184's Consequences ('Open: \u2026 the migration map'). No decision defines it yet, so it's the Suggest a change to 0184 \u00a71 that #2334 brings to its tier.\n(3) How it migrates: Jason, 2026-12-23 (handoffs/senior-ceo-2026-12-23.md, 'Jason's orders'): \"Build it, no half solutions. And then move the queue to zero, before bringing old queue work over.\" The rolling migration is 10 old tickets at a time, the next 10 when those close, with no session.\n(4) How a Work ticket and its support ticket are tied: support-intake-map.json's first_batch (source work_queue, approved by the Senior CEO, move 20461; it already holds #2334); SupportIntake::linkWork (0184 \u00a75's note of 2026-12-24, the CTO, #2380); support_move.py new --work ('that Work ticket's support ticket is the one, linked, never a second').\n(5) Support numbers only: Jason, 2026-12-26 ~19:35 UTC (\"stop using old work queue numbers, support queue numbers only\"), through the PM. His direction is the ruling (R20).\nOne point to keep apart (R20: cited, with a solution, acted on unless he redirects): the 19:35 direction and the 12-23 order cover different things, and both stand.\n- Now, by 19:35: new records, gates (planning, build, tier4, design) and release-send's reads go to the support ticket under its support number. A Work ticket still o",
    "key": "sm-support-only-gates"
+  },
+  {
+   "n": 490,
+   "event": "record",
+   "kind": "start",
+   "note": "Switch-on builder: checking the six switch-on conditions on the live mirror (Sync 0fd078f, 19:41 UTC) before any build.",
+   "role": "Builder (switch-on)",
+   "session": "session_01CXLi5jvy1ohgSPRfe8jafQ",
+   "links": [],
+   "evidence": "Switch-on builder: checking the six switch-on conditions on the live mirror (Sync 0fd078f, 19:41 UTC) before any build.",
+   "ticket": 58
   }
  ]
 }
