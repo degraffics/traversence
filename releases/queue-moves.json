@@ -1,23 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:support-queue",
-    "what": "SupportQueue::listByStatus and listPage order rows two different ways (ADR condition 5 of #2526). Make one order rule, priority then tier within each status, with private rows by number last (22279/22285), used by both. Add a test that the two agree.",
-    "why": "ADR manager's condition (c) on #2536 (move 22985).",
-    "source": "",
-    "goal": "Launch: the support queue page",
-    "goal_words": "Launch: the support queue page",
-    "done_when": "support_list_order-test passes",
-    "type": "issue",
-    "words": "The support list orders rows two ways (listByStatus vs listPage)",
-    "refs": []
-   },
-   "n": 22988,
-   "at": "2026-12-26T04:08:43Z"
-  },
-  {
    "session": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
    "new": {
     "gauge": "area:support-queue",
@@ -4790,7 +4773,18 @@
    },
    "n": 23387,
    "at": "2026-12-26T17:52:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2372,
+   "record": {
+    "kind": "decision",
+    "body": "R3c-1 design check (branch claude/2372-r3c1 b66b2019e, shots in handoffs/2372-r3c1/shots): the business cart, 'Acting as Brew House \u00b7 Owner' with Switch, 'Paid from Brew House's wallet' and the business's order read right; the seven named differences are accepted. Fixes before gates: (1) at 1280, switchreview shows a second fixed 'Place order' bar under the page as well as the side card's button. The fixed bar is for under 768px only, so one Place order on desktop (the same shell #tvc-bar cause R3c-1 found; R3b-1 owns the fix). (2) 'Checkout' lost its heading style at 1280 (small text, where R3a-2b's live page has the serif title): match the live page. (3) The site logo top left renders as a broken image in the shots; confirm it's only the render harness, not the page.",
+    "role": "Project Manager"
+   },
+   "n": 23388,
+   "at": "2026-12-26T17:52:46Z"
   }
  ],
- "last_n": 23387
+ "last_n": 23388
 }
