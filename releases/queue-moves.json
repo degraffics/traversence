@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-   "id": 2530,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: No-go. Independent build gate, separate session: No-go. Zip 576ac41b\u2026 matches PR #2979 (head a074aed9). Laid over a fresh mirror at 44e8c4b (still live). With the mirror as it is (support-paused.json present): support-create-ticket-test 79/80, its only failure the map's byte-equal check (#2978's releases/support-intake-map.json is byte-equal to the zip's map, so that clears when #2978 lands); test_support_visibility 61/0; session_door 113/115, the same two failures on live alone (the map, and a component-to-area check), not this release's. The blocker: with the queue unpaused (support-paused.json removed), support-create-ticket-test is 77/80. Check 8 fails, 'on the site a test ticket starts no agent run': onTask answers 'already sent (call st-41-\u2026)'. Check (c) fails too: 'no line of the new ticket's thread repeats the request'. Cause, read in the code: SupportIntake::fromStaff sets is_test with an UPDATE after receive() returns (fromStaff line 32). Inside receive(), SupportQueue::addTask calls SupportRun::onTask synchronously (addTask line 13). At that moment is_test is 0, so the is_test guard (SupportRun line 268) can't hold, and the run is sent at creation. receive() passes only made_by_uid, about_uid and about_member from _code into open() (line 8 of its body); is_test isn't one of them. Live is paused today, so there's no harm now; the first unpause would send a test login's ticket to an agent. Fix: put is_test in open()'s INSERT (add it to that intersect_key and the INSERT), so it is set before addTask. Then the test should pass 80/80 both paused and unpaused. Run it both ways. The rest is clean: nothing dropped (SupportIntake -1 +169, all adds plus one changed line; SupportQueue -1 +2; SupportRun +5; console -3 +4); php -l clean; no post-8.0 syntax.",
-    "role": "Release & QA Engineering Lead",
-    "gate": "build",
-    "verdict": "nogo",
-    "sha": "576ac41b676e65bc98a8a817277a17d4fb24d22e616fc2db0b718ce529b78f30"
-   },
-   "n": 22893,
-   "at": "2026-12-26T01:20:46Z"
-  },
-  {
    "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
    "id": 2530,
    "record": {
@@ -4788,7 +4774,21 @@
    },
    "n": 23292,
    "at": "2026-12-26T15:07:43Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Independent build gate on handover PR #3015 (head bad9ce1b1), migration-comments-2622.zip, sha 76d13159\u2026b0db: Releases.php +23 -8 (addOnlyProblem() added; the release check calls it) and one FAQ. Laid over a fresh copy of live 65cf139 (Sync 14:37 UTC, still live): php -l clean, no function removed. add-only-2622.php passes on the zip and fails on live alone (1 failed). My own cases through Releases::addOnlyProblem(): passed are a '-- its change line' comment, a block-comment CHANGE COLUMN, a '# rename to' comment, a comment with an apostrophe before a CHANGE, and R3a-1's 87c86311 migration, the one release #885 was withdrawn for. Refused are a real ALTER \u2026 CHANGE COLUMN, a MODIFY, a CHANGE inside the R34 information_schema PREPARE string (quoted text is kept, as it runs), DELIMITER with a trigger, '--CHANGE' with no space (not a comment to MySQL), and a DROP TABLE not named under removes. A '-- CHANGE' inside a quoted string is still refused, which fails closed. Comments are stripped by DbUpdates::statements, outside quotes, as the migration runner reads them.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "76d1315969c16e0346b13bfa1d186a1b88b5bde21fb4b9a61ca2c8aa12a2b0db"
+   },
+   "n": 23293,
+   "at": "2026-12-26T15:07:47Z"
   }
  ],
- "last_n": 23292
+ "last_n": 23293
 }
