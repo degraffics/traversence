@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T11:31:16.665Z",
+ "at": "2026-12-26T11:53:07.673Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -536,6 +536,14 @@
    "tier": 2,
    "offered_utc": "",
    "at_utc": "2026-12-26T01:19:16Z"
+  },
+  {
+   "id": 2612,
+   "what": "A release's gate requests (planning to the ADR manager, build to Release & QA, Tier 4 to the executives) rely on the builder messaging those sessions, and they sit unread when a session is idle or full. Have release-send's wait comment (PR #2991) also open, or re-ask, a gate task for each missing gate on the site's queue (TaskCall, R0: sessions mirror the agents), so the gate's role picks it up fr",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-26T11:52:24Z"
   }
  ],
  "requests": [
@@ -18918,7 +18926,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -19097,7 +19105,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "done_when": "list_waiting.php: as the CEO, a ticket waiting for the CEO shows in '1 ticket waits for your answer'",
+   "done_when": "support_ceo_viewer-test passes",
    "session": "",
    "returned": "",
    "help": [],
@@ -20522,39 +20530,6 @@
    "late": false
   },
   {
-   "id": 2608,
-   "at_utc": "2026-12-26T10:37:31Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "founder_wait.php (6 of 157) and founder_page.php (3 of 36) fail on live ef65d1b after #2583",
-   "what": "founder_wait.php (6 of 157) and founder_page.php (3 of 36) fail on live ef65d1b after #2583",
-   "was": "task",
-   "why": "Found by #2563's rebuild (session_01CXLi5gvhKLzenPqmh8fCFw): on the live mirror ef65d1b (Sync 10:08 UTC, Release #879 for #2583) both tests fail the same before and after 3c. Their stand-in Access has no role the new role-only reading (founderActorWhy, mayWithdrawBrief) accepts, so 'Only the CEO, the Project Manager or Jason withdraws…' refuses the test's CEO and PM. Either the tests' stand-ins or",
-   "source": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw), in Create new ticket, 2026-12-26 10:37 UTC · Create new ticket, draft #140",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 1,
-   "build_brief": "",
-   "done_when": "founder_wait.php and founder_page.php pass on the live mirror",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2609,
    "at_utc": "2026-12-26T11:00:38Z",
    "gauge": "area:issues",
@@ -20657,7 +20632,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -20669,6 +20644,39 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2612,
+   "at_utc": "2026-12-26T11:52:24Z",
+   "gauge": "area:issues",
+   "build": "",
+   "item": "A release's gate requests (planning to the ADR manager, build to Release & QA, Tier 4 to the executives) rely on the builder messaging those sessions, and they sit unread when a session is idle or full. Have release-send's wait comment (PR #2991) also ope",
+   "what": "A release's gate requests (planning to the ADR manager, build to Release & QA, Tier 4 to the executives) rely on the builder messaging those sessions, and they sit unread when a session is idle or full. Have release-send's wait comment (PR #2991) also open, or re-ask, a gate task for each missing gate on the site's queue (TaskCall, R0: sessions mirror the agents), so the gate's role picks it up fr",
+   "was": "task",
+   "why": "Gate requests wait unread: release-send should queue a gate task per missing gate",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 11:52 UTC · Create new ticket, draft #141",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": 2,
+   "build_brief": "",
+   "done_when": "gate_task_queued-test passes",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Ready",
    "late": false
   }
  ],
@@ -21107,8 +21115,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 99,
+   "count": 101,
    "last_day": [
+    {
+     "record": 45113,
+     "ticket": 2502,
+     "kind": "incident",
+     "words": "0182: ticket #2502 · task #2502 · 2026-12-26 11:45 UTC · No activity for 21.8 hours at Planning (Priority 3: its stall …"
+    },
+    {
+     "record": 45111,
+     "ticket": 2501,
+     "kind": "incident",
+     "words": "0182: ticket #2501 · task #2501 · 2026-12-26 11:45 UTC · No activity for 21.9 hours at Planning (Priority 3: its stall …"
+    },
+    {
+     "record": 45108,
+     "ticket": 2495,
+     "kind": "incident",
+     "words": "0182: ticket #2495 · task #2495 · 2026-12-26 11:40 UTC · No activity for 24.1 hours at Planning (Priority 3: its stall …"
+    },
     {
      "record": 45082,
      "ticket": 2274,
@@ -21210,24 +21236,6 @@
      "ticket": 2266,
      "kind": "incident",
      "words": "0182: ticket #2266 · task #2266 · 2026-12-26 09:05 UTC · A fetched batch answer (Dec 26, 03:17 UTC) not applied: no fil…"
-    },
-    {
-     "record": 44707,
-     "ticket": 2266,
-     "kind": "incident",
-     "words": "0182: ticket #2266 · task #2266 · 2026-12-26 09:05 UTC · No activity for 4 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 44696,
-     "ticket": 2463,
-     "kind": "incident",
-     "words": "0182: ticket #2463 · task #2463 · 2026-12-26 08:40 UTC · No activity for 24 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 44690,
-     "ticket": 2462,
-     "kind": "incident",
-     "words": "0182: ticket #2462 · task #2462 · 2026-12-26 08:26 UTC · No activity for 24.2 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -21260,9 +21268,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 14282,
+   "agent": 14290,
    "escalation": 133,
-   "substitution": 1840,
+   "substitution": 1842,
    "person": 4152,
    "governance": 102
   },
@@ -21374,9 +21382,9 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 522,
+    "agent": 530,
     "escalation": 0,
-    "substitution": 168,
+    "substitution": 170,
     "person": 50,
     "governance": 0
    }
@@ -21384,7 +21392,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 328,
+    "agent": 329,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21450,7 +21458,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 460,
+    "substitution": 461,
     "person": 1520,
     "governance": 22
    },
@@ -21472,7 +21480,7 @@
    },
    {
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 24,
+    "agent": 25,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21480,9 +21488,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9477,
+    "agent": 9483,
     "escalation": 116,
-    "substitution": 1096,
+    "substitution": 1097,
     "person": 1454,
     "governance": 34
    },
@@ -22721,7 +22729,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 74,
+    "agent": 75,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22759,7 +22767,7 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 107,
+    "substitution": 108,
     "person": 35,
     "governance": 0
    },
@@ -22775,7 +22783,7 @@
    {
     "day": "2026-12-26",
     "role": "Privacy & Decision 0066 Guards (accepting system · Privacy & Decision 0066 Guards)",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22784,9 +22792,9 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 162,
+    "agent": 168,
     "escalation": 0,
-    "substitution": 45,
+    "substitution": 46,
     "person": 12,
     "governance": 0
    },
@@ -22828,6 +22836,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2534,
+    "at_utc": "2026-12-26T11:51:41Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2569,
+    "at_utc": "2026-12-26T11:50:39Z",
+    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2569,
     "at_utc": "2026-12-26T11:01:54Z",
@@ -22988,20 +23010,6 @@
     "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
     "step": "decision",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T08:16:18Z",
-    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 2563,
-    "at_utc": "2026-12-26T08:15:31Z",
-    "who": "Builder (session_01CXLi5gvhKLzenPqmh8fCFw)",
-    "step": "release",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  },
@@ -23013,6 +23021,6 @@
   "implementation": 0,
   "confirmation": 126,
   "stuck": 47,
-  "done": 52
+  "done": 51
  }
 }
