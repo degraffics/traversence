@@ -1,0 +1,95 @@
+{
+    "id": 891,
+    "title": "A killed scheduler call frees its class within 90 s, never starts a second copy of its orphaned job, and says what killed it",
+    "why": "#2626 (Alarm: Daily report keeps flapping): on 2026-12-26 the one scheduler call was killed three times (06:01, 07:01, 09:01 AZ) while it waited on guide_live_tick, which ran 2-3 minutes and finished well. Routine's lock had been taken for its whole 900 s life, so every call stood Routine down until :17. Every Routine job started about 15 minutes late, and the Daily report's late alarm was raised three times (live reads: job_runs 139130 and 139132, dispatch_runs 26496 and 26512, support move 463).",
+    "proposals": "",
+    "zip": "dispatcher-lease-2626.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-26 17:57:13",
+    "staged_at": "2026-12-26 17:57:15",
+    "vetted_at": "2026-12-26 17:57:26",
+    "live_at": "2026-12-26 17:57:26",
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha": "2c692e9c63570f4b54ba7d74ade451354ac34b7bd47c1814047ebef0d4cb879d",
+            "size": 52977,
+            "live_was": "6e79452af2877c74505774c6e5b8d1c471082846941e981441c68c20996440b3",
+            "existed": true,
+            "old_sha": "6e79452af2877c74505774c6e5b8d1c471082846941e981441c68c20996440b3"
+        },
+        "app/ui/faq/140-how-the-site-works/0990-why-would-a-background-job-be-reported-late.md": {
+            "sha": "922290da216ae905cea228e75cf3710f33735ca85ade2b7a515845a0a7c17cb7",
+            "size": 686,
+            "live_was": "82fdf9c341f3dbb46489d37bb1b9a655bf20f5f31eeff45fb80de2d4efd775c9",
+            "existed": true,
+            "old_sha": "82fdf9c341f3dbb46489d37bb1b9a655bf20f5f31eeff45fb80de2d4efd775c9"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-26T17:57:29+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-26T17:57:12+00:00",
+            "by": 0,
+            "msg": "Uploaded dispatcher-lease-2626.zip: 2 files."
+        },
+        {
+            "at": "2026-12-26T17:57:13+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/dispatcher-lease-2626.zip (git ef00e0f7c6)."
+        },
+        {
+            "at": "2026-12-26T17:57:13+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-26T17:57:24+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-26T17:57:26+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-26T17:57:26+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-26T17:57:29+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+{
+ "ticket": 2372,
+ "title": "Cart R3b-1, a member's Place order and its result states: round 33's #placing #neterr #unknown #done #resolving #regfail #timeout #cancelled #regdone #partial on R1's CartHold, behind the switch (CartHold::ON false)",
+ "why": "Jason's go for Build (move 22405) and his ruling 22471; the R3 plan (handoffs/2372-r3-build.md); the R3b split (move 23354); R3b-1's hand-off (handoffs/2372-r3b-build.md, move 23358, PR #3023); the PM's design check 23379 (its three fixes are in this release).",
+ "switch": "",
+ "high_risk": true,
+ "tier4_roles": [
+  "cfo",
+  "cto"
+ ],
+ "scope": [
+  "app/lib/CartCheckout.php",
+  "website/api/go-codes.php",
+  "app/ui/cart-page.php",
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md"
+ ],
+ "changes": [
+  {
+   "what": "CartCheckout (new) moves no money: quote() prices Review's lines from the cart's own lines (CartLines::lines), each by its own adapter's quote() with its note, a setup folded into its pack, a line that waits or can't be bought listed with its reason and never held; place() checks the page's prices against the quote (a change returns 'changed' with a fresh quote), then calls R1's CartHold::place; its tax refusal is read back as 'tax' (Review shows the order's real tax and asks for a second press; a cart with nothing taxed is placed on the first press), 402 as 'declined', 503 as 'unavailable', an open order on the cart is returned, never a second; view() steps an open order and gives the page each item's group and link, the kept total, slow, the window's end and R1's release words.",
+   "where": "app/lib/CartCheckout.php",
+   "source": "R1 (CartHold), R2 (the adapters), Release & QA's R3a-1 note (lines from CartLines, never the page); R29: every charge stays in CartHold, through guardReal"
+  },
+  {
+   "what": "The endpoint's hold_quote, hold_place, hold_view, hold_keep, hold_remove_failed and hold_cancel: members only, the holder (type, id) checked by Billing::canManage, refused (409 not_on) while CartHold::on() is false",
+   "where": "website/api/go-codes.php",
+   "source": "R1's interface; R14 Access"
+  },
+  {
+   "what": "Review quoted from the server; Place order with one key per press (a network failure keeps it, so Try again is the same order); the busy 'Placing your order\u2026', Try again (#neterr), 'Waiting to hear back' with Check now (#unknown); the result states #done #resolving (Keep trying and email me, Cancel order through TvAsk.gate, Ask our team) #regfail (Remove it and pay, on CartHold::removeFailed; Cancel order) #timeout #cancelled #regdone #partial, each from the order itself; ?order=<id> opens that order when CartHold::view allows this person (the order emails' link, R3b-2); greyed with its reason exactly as today while CartHold is off",
+   "where": "app/ui/cart-page.php",
+   "source": "round 33; R23, R24, R26, R27"
+  },
+  {
+   "what": "The PM's design check (23379): the bottom bar's id was 'tvc-bar', which js/consent.js also owns (it styled the cart's bar into a tall dark panel, removed it when Privacy choices opened, and hid its own banner on the cart page): renamed tvc-dock; its step line is one line and never says 'held' before Place order; a greyed press says its reason only when it has one, and the press that greys its own button is never read as a greyed press (the empty 'Success:' toast). regfail's prices are the order's own lines (the renders' fixture had a GO Code at $5.00; the price is $4.95).",
+   "where": "app/ui/cart-page.php",
+   "source": "PM move 23379; js/consent.js:97,105,107"
+  },
+  {
+   "what": "FAQ: what happens after I place an order in the new cart ('Coming with the new cart')",
+   "where": "app/ui/faq/080-\u2026/0160",
+   "source": "R16"
+  }
+ ],
+ "tests": [
+  "tools/cart-tests/test_cart_checkout.php",
+  "tools/cart-tests/test_cart_hold.php",
+  "tools/cart-tests/test_cart_lines.php"
+ ],
+ "evidence": "Built on the live mirror (Sync 2026-12-26 16:26 UTC, 03e8bdb), every file from its live copy. On live + this zip, local MariaDB and the QuickBooks stand-in on 127.0.0.1 (R29): test_cart_checkout 52/0, test_cart_hold 92/0, test_cart_lines 85/0. Every state rendered with the real /qr/cart.php and the site's own scripts at 1280 and 390 (full page and the 390 screen): handoffs/2372-r3b1/renders; no sideways scroll at 390; no console errors but #neterr's own aborted request. php -l clean; PHP 8.0 (R37).",
+ "notes": "Differences from round 33: the progress list names each item ('X is ready to start'); #resolving has no 'Finish without the domain' (CartHold has no removePending; it's proposed for the CTO and CFO, handoffs/2372-r3b-build.md); a GO Code's tax takes a second press (one QuickBooks invoice made and voided per first press with a GO Code); R1's release words (the CFO, 22335); 'Ask our team' is a mailto to support@ with the order number; regdone and partial show no renewal dates (the hold item has no renews).",
+ "done_when": [
+  {
+   "test": "tools/cart-tests/test_cart_checkout.php",
+   "what": "Place order and its result states, and the PM's design fixes"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_hold.php",
+   "what": "R1's CartHold unchanged"
+  }
+ ],
+ "done_when_live": "Switched off: /qr/cart.php is unchanged for everyone but test accounts and ?look=new; a test account's Review shows Place order greyed with its reason; the bottom bar is one line plus the button.",
+ "map": "handoffs/2372-r3b1-map.json"
+}

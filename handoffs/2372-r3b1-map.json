@@ -1,0 +1,205 @@
+{
+ "ticket": 2372,
+ "release": "cart-placing-r3b1-2372",
+ "checked_against": "degraffics/traverse-3way-sync main 03e8bdb",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/qr/cart.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/cart-page.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:quote"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:view"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:view"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:removeFailed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:keepTrying"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:cancel"
+  },
+  {
+   "kind": "table",
+   "name": "cart_holds"
+  },
+  {
+   "kind": "table",
+   "name": "cart_hold_items"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_holds",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "cart_hold_items",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "cart_plans",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-03-01_video_cart_trial.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartHold.php:place",
+  "app/lib/CartHold.php:view",
+  "app/lib/CartHold.php:step",
+  "app/lib/CartHold.php:locked",
+  "app/lib/CartHold.php:removeFailed",
+  "app/lib/CartHold.php:keepTrying",
+  "app/lib/CartHold.php:cancel",
+  "app/lib/CartHold.php:on",
+  "app/lib/CartHold.php:adapter",
+  "app/lib/CartLines.php:lines",
+  "app/lib/CartLines.php:wallet",
+  "app/lib/Orders.php:get",
+  "app/lib/Orders.php:no",
+  "app/lib/AccountDomains.php:tabUrl",
+  "app/lib/Billing.php:link",
+  "app/lib/Billing.php:canManage"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/CartCheckout.php:quote",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "hold_quote",
+     "CartCheckout",
+     "quote(",
+     "Review's lines"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartHeldDomain.php:25 (an R2 adapter's quote: one item's price; nothing quotes a whole cart for Review)",
+     "app/lib/CartLines.php:58 (the cart's lines, not priced by the adapters)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/CartCheckout.php:place",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "hold_place",
+     "CartHold::place(",
+     "placeMember"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartHold.php:190 (R1's place(): the money; nothing calls it from a page yet)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/CartCheckout.php:view",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "hold_view",
+     "CartHold::view(",
+     "memberDone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartHold.php:160 (R1's view(): the raw order; no links, kept total or slow flag for a page)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "Place order and its result states",
+   "expected": "tools/cart-tests/test_cart_checkout.php passes: Review quoted from the cart's own lines, place (changed, the tax round trip, untaxed at once, declined, unavailable, one order per press), view's states, regfail's Remove backed by CartHold::removeFailed, the endpoint refusing while CartHold is off, the bar id not consent.js's, never an empty notice",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_checkout.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 1280,
+   "element": "CartHold",
+   "expected": "tools/cart-tests/test_cart_hold.php passes (R1 unchanged under this release)",
+   "stage": "Verify",
+   "tool": "tools/cart-tests/test_cart_hold.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "member",
+   "width": 390,
+   "element": "#tvc",
+   "expected": "A test account sees the new cart; Review's Place order stays greyed with its reason while CartHold is off; the bottom bar is one line plus the button; no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "guest",
+   "width": 390,
+   "element": "#go-items",
+   "expected": "Switched off, a guest gets today's GO Codes cart, unchanged",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "public_page": {
+  "pages_entry": "/qr/cart.php",
+  "menu": "none",
+  "quote": "their tools are the help pages (Help Center, Our approach, Privacy, Terms), in the rail on wider screens"
+ }
+}

@@ -1,0 +1,11 @@
+ALTER TABLE users ADD home_cluster_id INT NULL, ADD role VARCHAR(20) DEFAULT 'member', ADD is_admin TINYINT DEFAULT 0, ADD session_version INT DEFAULT 0, ADD created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+UPDATE users SET display_name = 'Pat Rivera' WHERE id = 7;
+UPDATE qr_issued SET status = 'gone' WHERE status = 'cart';
+DELETE FROM cart_plans; DELETE FROM domain_cart; UPDATE cart_holds SET state = 'voided' WHERE state IN ('held','confirming');
+INSERT INTO qr_issued (user_id, type, title, status, price_cents) VALUES (7, 'link', 'Garage sale', 'cart', 495);
+INSERT INTO domain_cart (id, user_id, owner_type, owner_id, kind, domain, price_cents, cost_cents, renew_cents, renew_cost_cents, who, created_at) VALUES (90, 7, 'user', 7, 'purchase', 'patsgarage.com', 1599, 999, 1599, 999, '{}', NOW());
+INSERT INTO cart_plans (user_id, owner_type, owner_id, item, qty, cycle, created_at, checked_at) VALUES (7, 'oneoff', 90, 'domain_purchase', 1, 'year', NOW(), NOW());
+INSERT INTO wallet_cards (owner_type, owner_id, card_ref, label, exp, is_default, env) VALUES ('user', 7, 'CARD-1', 'Visa ending 1111', '12/29', 1, 'production');
+CREATE TABLE short_codes (id INT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(20), active TINYINT DEFAULT 1, scans INT DEFAULT 0, off_reason VARCHAR(200) NULL);
+ALTER TABLE qr_issued ADD created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+CREATE TABLE wallet_assignments (id INT AUTO_INCREMENT PRIMARY KEY, card_id INT, item_type VARCHAR(20), item_id INT, ended_at DATETIME NULL);
