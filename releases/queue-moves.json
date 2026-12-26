@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R1 is live: cart-hold-r1-2372-2 (PR #2959 merged 9f93b1d, zip sha256 99186420bfb08644d7af0a55cd8a0557c6d5e36f1f3c6d2dc2cb148480389dfc), Sync 2026-12-25 20:12 UTC, all 8 files byte-identical on the mirror. Switched off until R3 (CartHold::ON = false). R2 and R3a-1 rebase on it; the build record is handoffs/2372-r1-build.md, 'Live'.",
-    "role": "Builder R1"
-   },
-   "n": 22740,
-   "at": "2026-12-25T20:18:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2540,
    "record": {
@@ -4793,7 +4782,21 @@
    },
    "n": 23139,
    "at": "2026-12-26T09:51:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2583,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. #2583 rebuild, separate session, zip 34f25613\u2026b4b4 (PR #2997, head c2d74f0e4); replaces my No-go 23134 and follows option (2), PM 23135 and CTO 23136. Laid over fresh copies of live 6867c56 (still live), paused and unpaused, a new copy per test. Every test exits 0 both ways: founder_actor_role 29/0, support-founder-page-test 96/0, founder_answer_flow 47/0, founder_wait 157/0, founder_remind 135/0, and the shared ticket-page tests ticket_layout 18/0, ticket 27/0, ticket_true 16/0, support-visibility-details-test 39/0, test_support_visibility 61/0, b1_actions 35/0, no_dead_ends 40/0, support-one-line-test 130/0. founder_actor_role fails on live alone (19 fails, among them 'role owner is refused'): it now tests real StaffLogin::ROLES values, not stubbed CEO/PM roles. Read: founderActorWhy passes Access::isFounder() only, and every other login, no login or a failed staff read is refused. The agent path reads only self::$carrier, and an empty carrier fails closed. The words now say what is true: the reason, the greyed controls' note in support-ticket-console.php (lines 119, 155, 161) and FAQ 0130 all say only Jason acts on the page, and the CEO and the PM through their tasks. api/support.php's Ask-again check (5b) uses the same founderActorWhy. Nothing is removed; php -l clean, with no 8.1+ syntax. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "34f25613b3de5b30d03e3b156008a9132c1d624ba3abd846cd843147a42de4b4"
+   },
+   "n": 23140,
+   "at": "2026-12-26T09:52:54Z"
   }
  ],
- "last_n": 23139
+ "last_n": 23140
 }
