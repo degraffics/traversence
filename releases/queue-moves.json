@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kdMP55av9FwGq3dpX)",
-   "id": 2526,
-   "record": {
-    "kind": "start",
-    "body": "Builder for support queue release 2 of 7 (the list by status). Covers 1219-00002 (short titles) and the list part of 1218-00003.",
-    "role": "builder"
-   },
-   "n": 22445,
-   "at": "2026-12-25T14:45:56Z"
-  },
-  {
    "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
    "id": 2487,
    "record": {
@@ -4719,7 +4708,25 @@
    },
    "n": 22844,
    "at": "2026-12-26T00:02:07Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:security",
+    "what": "In website/api/support.php (live 1a, #2525 r4), the ticket access check sits inside a method_exists() test, so if the method is missing the request goes through unchecked (fails open). Make it fail closed: refuse when the check can't run, and add a test that removes the method and expects a refusal.",
+    "why": "Release & QA's after-the-fact review of the live 1a (move 22841) found it. Private tickets (R0, 0184 visibility) must never be readable because a helper went missing.",
+    "source": "",
+    "goal": "Live harm: a private ticket's privacy",
+    "goal_words": "Live harm: a private ticket's privacy",
+    "level": "urgent",
+    "done_when": "support_access_fails_closed-test passes",
+    "type": "issue",
+    "words": "Support API's access check fails open when its method is missing",
+    "refs": []
+   },
+   "n": 22845,
+   "at": "2026-12-26T00:02:10Z"
   }
  ],
- "last_n": 22844
+ "last_n": 22845
 }
