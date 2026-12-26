@@ -6,7 +6,7 @@
     "zip": "cart-lines-r3a1-2372.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -123,6 +123,11 @@
             "at": "2026-12-26T13:55:33+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks found a problem: Migrations only add: Not add-only: 2027-04-01_cart_lines.sql (CHANGE LINE). A removal comes in a later release, of what a rolled-back release left (decisions/0145 §6, 0162).."
+        },
+        {
+            "at": "2026-12-26T13:55:35+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Migrations only add: Not add-only: 2027-04-01_cart_lines.sql (CHANGE LINE). A removal comes in a later release, of what a rolled-back release left (decisions/0145 §6, 0162).). Nothing on the live site changed; the session that built it sends a fixed build (5 files back to live's copy on staging; 3 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
