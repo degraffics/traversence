@@ -73,6 +73,8 @@ try {
     $ok('Permissions shows Billing → Finance as the default', ($S::permRows()[array_search('support.read.Billing', array_column($S::permRows(), 0))][2]['depts'] ?? []) === ['fin']);
     $page = function (int $id, ?string $who) use ($pdo, $as, $S) { $as($who); return tv_support_ticket_page_1b($pdo, $S::ticket($pdo, $id)); };
     $r0 = $reads($B);
+    $as('pm'); $h = tv_support_ticket_page_1b($pdo, $S::ticket($pdo, $B), '', '');
+    $ok('fails closed (22847): with no access check, not even the PM gets the ticket: a way back, no words, no read logged', strpos($h, 'its privacy check isn') !== false && strpos($h, 'Back to the support queue') !== false && strpos($h, 'Charged twice') === false && strpos($h, 'Who can see it') === false && $reads($B) === $r0);
     $h = $page($B, 'outside'); $ok('(3) outside staff: the private view, no read logged, no Details line', $reads($B) === $r0 && strpos($h, 'Who can see it') === false && strpos($h, 'Charged twice') === false);
     $h = $page($B, 'finance'); $last = $pdo->query("SELECT who, dept, how FROM support_reads WHERE ticket_id = $B ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
     $ok('(3) Finance opens it: the read is logged with who, the department and when', $reads($B) === $r0 + 1 && $last === ['who' => 'Sample finance, Bookkeeper', 'dept' => 'fin', 'how' => 'page'], $last);
