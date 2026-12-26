@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T06:00:28.600Z",
+ "at": "2026-12-26T06:09:09.816Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -18233,11 +18233,11 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
    "done_when": "support-founder-page-test passes",
-   "session": "",
+   "session": "PM task call (2537-261226060835)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -18246,17 +18246,11 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2537 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
+   "design_due": [],
    "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -18287,9 +18281,9 @@
    "hold": "",
    "design_due": [
     {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2538 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2538 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -19811,22 +19805,22 @@
    "late": false
   },
   {
-   "id": 2583,
-   "at_utc": "2026-12-26T05:56:36Z",
+   "id": 2587,
+   "at_utc": "2026-12-26T06:08:39Z",
    "gauge": "area:issues",
    "build": "",
-   "item": "SupportRun::founderActorWhy (it gates Withdraw and Ask again on a Founder question) matches the CEO or PM by job title as well as by role. Match by role (Access) only, so a renamed title can't widen who may act, and add a test that a matching title withou",
-   "what": "SupportRun::founderActorWhy (it gates Withdraw and Ask again on a Founder question) matches the CEO or PM by job title as well as by role. Match by role (Access) only, so a renamed title can't widen who may act, and add a test that a matching title without the role is refused.",
+   "item": "Two awkward empty-state lines on the ticket page: the top line 'No task is open: it has no tasks' should read 'No tasks yet'. Tasks' empty text 'No tasks yet: the playbook adds them as the ticket moves on; ··· Add a task adds one it does not.' should read",
+   "what": "Two awkward empty-state lines on the ticket page: the top line 'No task is open: it has no tasks' should read 'No tasks yet'. Tasks' empty text 'No tasks yet: the playbook adds them as the ticket moves on; ··· Add a task adds one it does not.' should read 'No tasks yet. The playbook adds them as the ticket moves on, or add one with ···'. Both come from #2527's standing() and the Tasks fold.",
    "was": "task",
-   "why": "founderActorWhy matches CEO/PM by title as well as role",
-   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 05:56 UTC · Create new ticket, draft #129",
+   "why": "Ticket page: two empty-state lines read awkwardly",
+   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 06:08 UTC · Create new ticket, draft #133",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
-   "tier": 1,
+   "tier": 2,
    "build_brief": "",
-   "done_when": "founder_actor_role-test passes",
+   "done_when": "support_empty_words-test passes",
    "session": "",
    "returned": "",
    "help": [],
@@ -19835,45 +19829,12 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2584,
-   "at_utc": "2026-12-26T05:57:02Z",
-   "gauge": "area:issues",
-   "build": "",
-   "item": "Two undrawn parts of the Founder's steps (#2487 design): the B4 phone bar for Review / Decide / Done at 390, and the brief's structured sections (what's asked, options, what changes) in place of one block of text.",
-   "what": "Two undrawn parts of the Founder's steps (#2487 design): the B4 phone bar for Review / Decide / Done at 390, and the brief's structured sections (what's asked, options, what changes) in place of one block of text.",
-   "was": "task",
-   "why": "Founder's steps: the B4 phone bar and the brief's structured sections",
-   "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-26 05:56 UTC · Create new ticket, draft #130",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": 1,
-   "build_brief": "",
-   "done_when": "support_founder_page_b4-test passes",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
+   "hold": "Still missing: the ADR manager's check (Planning), design approval from the Project Manager (8) · Still missing in its conversation: The ADR manager's check (asked on ticket #2587): The site can't tell which of these sets it: 0184 (The support queue: a ticket is the request; development is one kind of task), decisions/0184-the-support-queue.md; 0079 (Member standing: notices of action, reviews, an",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2584 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2587 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -20317,8 +20278,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 80,
+   "count": 82,
    "last_day": [
+    {
+     "record": 44563,
+     "ticket": 2537,
+     "kind": "incident",
+     "words": "0182: ticket #2537 · task #2537 · 2026-12-26 06:08 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 44550,
+     "ticket": 2438,
+     "kind": "incident",
+     "words": "0182: ticket #2438 · task #2438 · 2026-12-26 06:05 UTC · No activity for 16.7 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 44522,
      "ticket": 2464,
@@ -20426,18 +20399,6 @@
      "ticket": 2527,
      "kind": "incident",
      "words": "0182: ticket #2527 · task #2527 · 2026-12-26 03:10 UTC · At Confirmation with no release named and no \"Landed on main\" …"
-    },
-    {
-     "record": 44333,
-     "ticket": 2523,
-     "kind": "incident",
-     "words": "0182: ticket #2523 · task #2523 · 2026-12-26 03:05 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 44331,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-26 03:05 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
     }
    ]
   },
@@ -20470,10 +20431,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 13891,
+   "agent": 13897,
    "escalation": 133,
-   "substitution": 1783,
-   "person": 4134,
+   "substitution": 1788,
+   "person": 4137,
    "governance": 102
   },
   "agent_share": 0.879,
@@ -20584,17 +20545,17 @@
    },
    {
     "day": "2026-12-26",
-    "agent": 131,
+    "agent": 137,
     "escalation": 0,
-    "substitution": 111,
-    "person": 32,
+    "substitution": 116,
+    "person": 35,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 298,
+    "agent": 300,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20660,8 +20621,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 11,
-    "substitution": 454,
-    "person": 1517,
+    "substitution": 456,
+    "person": 1520,
     "governance": 22
    },
    {
@@ -20690,9 +20651,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9384,
+    "agent": 9386,
     "escalation": 116,
-    "substitution": 1061,
+    "substitution": 1064,
     "person": 1442,
     "governance": 34
    },
@@ -20770,7 +20731,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1047,
+    "agent": 1049,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21931,7 +21892,7 @@
    {
     "day": "2026-12-26",
     "role": "ADR check",
-    "agent": 44,
+    "agent": 46,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21951,8 +21912,8 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 101,
-    "person": 32,
+    "substitution": 103,
+    "person": 35,
     "governance": 0
    },
    {
@@ -21967,16 +21928,16 @@
    {
     "day": "2026-12-26",
     "role": "Project Manager",
-    "agent": 69,
+    "agent": 71,
     "escalation": 0,
-    "substitution": 10,
+    "substitution": 13,
     "person": 0,
     "governance": 0
    },
    {
     "day": "2026-12-26",
     "role": "the deciding PM (#2035)",
-    "agent": 14,
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -21984,6 +21945,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 2538,
+    "at_utc": "2026-12-26T06:08:37Z",
+    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2538,
+    "at_utc": "2026-12-26T06:08:36Z",
+    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2537,
+    "at_utc": "2026-12-26T06:07:57Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Editorial Director"
+   },
+   {
+    "ticket": 2538,
+    "at_utc": "2026-12-26T06:07:14Z",
+    "who": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 2537,
+    "at_utc": "2026-12-26T06:06:35Z",
+    "who": "Session (session_01CXLi5jmpMbrqDPr1pdftnK)",
+    "step": "result",
+    "role": "Editorial Director"
+   },
    {
     "ticket": 2537,
     "at_utc": "2026-12-26T05:58:50Z",
@@ -22123,41 +22119,6 @@
     "who": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
     "step": "result",
     "role": "Editorial Director"
-   },
-   {
-    "ticket": 2527,
-    "at_utc": "2026-12-26T04:18:36Z",
-    "who": "Builder (session_01CXLi5kZxVvQKs8LkupDJXJ)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2534,
-    "at_utc": "2026-12-26T04:10:27Z",
-    "who": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 2536,
-    "at_utc": "2026-12-26T04:10:13Z",
-    "who": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2536,
-    "at_utc": "2026-12-26T04:10:11Z",
-    "who": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
-    "step": "decision",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 2536,
-    "at_utc": "2026-12-26T04:10:09Z",
-    "who": "Session (session_01CXLi5jwr6bS69HXyKpQJfg)",
-    "step": "result",
-    "role": "Editorial Director"
    }
   ]
  },
@@ -22167,7 +22128,7 @@
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
-  "confirmation": 121,
+  "confirmation": 122,
   "stuck": 47,
   "done": 56
  }

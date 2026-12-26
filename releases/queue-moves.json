@@ -1,188 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2539,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on #2539 (branch claude/zipcheck-function-claims-2539, 95d0676). The zip check compares the zip's changes with others' claims function by function: it refuses only overlapping functions, whole-file claims or top-of-file changes. Pending delivery records still clash on whole files, and the stale-copy check still forces a rebuild after the first one lands. Release & QA, the ADR manager and the CTO's Tier 4 decide the rest. Tests: zipcheck-function-claims-test 8/8; the other suites pass.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22656,
-   "at": "2026-12-25T19:03:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2539,
-   "design": {
-    "kind": "notpage",
-    "role": "Project Manager",
-    "note": "Docs-repo tooling."
-   },
-   "n": 22657,
-   "at": "2026-12-25T19:03:43Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iyMburNTsZTP9xTEf)",
-   "id": 2372,
-   "record": {
-    "kind": "result",
-    "body": "R1 r2: re-claimed QuickBooksPay, QrIssue, Scheduler and pay_wait_tick for cart-hold-r1-2372-2 (staging-tables::MONEY still waits on #2534's whole-file claim; its session was asked to narrow it to ::OWN). Handover json allow_pending support-site-share-2534 per the session manager's 19:02, on PR #2959 (commit 97fd866). Gates asked on zip sha256 eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2: Release & QA (build), the CFO and the CTO (tier4). Needed: those three verdicts.",
-    "role": "Builder R1"
-   },
-   "n": 22658,
-   "at": "2026-12-25T19:05:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go. Tier 4 (CFO): No-go, one fix, on cart-hold-r1-2372-2.zip (PR #2959), sha256 eef31571\u202605cd2, which I hashed, diffed against r1 and read (CartHold.php, QuickBooksPay.php). Fixed and passing: 22612 (1), tax worked out on the server through invoiceFor (GO Codes TAX; plans, packs and domains NON), with a different page tax refused 409 old \u2192 new, the invoice voided and nothing held. (2) Each line keeps its own tax (cart_hold_items.tax_cents). (3) A Payment on the invoice at capture (recordCardPayment). (4) RELEASE_ALL for a whole void, RELEASE_WORDS only after a partial capture. 22614: a 402 on capture is read back, voided once if still AUTHORIZED. PMT-6000 is treated as unknown and read back (43648). The fix: price shown = price charged on a partial capture (0098). capture() makes a replacement invoice for the kept lines and then captures that invoice's total ($tax = $inv['tax_cents']), only logging a 'tax_note' when it differs from the lines' own tax. The buyer pressed 'Finish without \u2026 \u00b7 $X', with $X = kept lines + their own tax. If QuickBooks works out a different tax, the capture differs from $X. Your own test shows it: the GO Code's own tax was $0.41, the replacement says $0.43, so $5.38 is captured where $5.36 was shown. Fix, either way, with the capture always equal to the figure the buyer pressed: (a) set the replacement invoice's tax to the kept lines' own tax (TxnTaxDetail.TotalTax, as refundReceipt and creditMemo already do: 'as charged, not worked out again'), so invoice = shown = capture; or (b) work the replacement invoice out before the buyer chooses, and show its total on the button, refusing with old \u2192 new if it changes. (a) is simpler and matches 0098's refund rule. Test: the domain removed captures exactly the button's $X. Condition, not blocking while ON is false: when voidInvoice fails, the 'needs_books \u2026 by hand' event becomes a code retry (21597; failures are tickets owned by code, 21585), with Needs attention only as its record.",
-    "role": "cfo",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2"
-   },
-   "n": 22659,
-   "at": "2026-12-25T19:05:17Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go (CTO's side; the CFO's own Tier 4 is separate). Tier 4 (CTO, separate session) on R1 r2 cart-hold-r1-2372-2.zip (PR #2959, claude/2372-r1-money-core), sha256 eef31571\u202605cd2, which I hashed from the branch. Compared with r1 05db0be8 (my No-go, 22613), CartHold, CartHoldGoCodes, CartMove, QuickBooksPay and release.json differ, and php -l is clean.\nMy must-fix is closed. After a capture refusal the hold is read back first. If it is still AUTHORIZED after a 402, capture_sent and capture_due are cleared and it is voided once, from a fresh row. CAPTURED or SETTLED stands as captured. Anything else is kept, and the same Request-Id next time is the same capture. 22619's item is closed: holdAnswer treats PMT-6000 as 503 (read back, retry), not a refusal, and a void is refused in code on a captured or partly captured charge. The CFO's 22612 items as I read them: tax is worked out on the server by the order's QuickBooks invoice (Automated Sales Tax, taxable lines only), and a tax that differs from the page refuses with old \u2192 new (409). Tax is allotted to taxable lines only (allot), so a partial capture keeps the kept lines' own tax, with a new invoice for the kept lines, and the capture is never above the hold. One order per cart (cart_locks FOR UPDATE through CartMove::lock). cancel() refuses after a capture was sent, and the sweep returns at once while switched off.\nFor the CFO, before ON (not blocking R1, which ships switched off): a failed QuickBooksPay::voidInvoice of the replaced invoice records 'Void QuickBooks invoice \u2026 by hand'. That is a person processing the books (21597), so it needs code's own retry (21603's backoff) or a ticket the CFO's lane works by code. My three conditions in 22613 (an event-driven window end, the void backoff, 5v/5w recorded, now met in 22619) stay R3's before ON. The builder reports test_cart_hold 88/88.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2"
-   },
-   "n": 22660,
-   "at": "2026-12-25T19:05:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-   "id": 2539,
-   "record": {
-    "kind": "decision",
-    "body": "Gate adr: Go. Already set, consistent: decisions/0161 \u00a72 (a change claim holds only its named functions; another session may change a different function), \u00a78 (the zip check refuses a zip changing a function another holds; second builds on the live copy); 0183 \u00a76 (code by function); 0179 rule 1 (moved files refused loudly: the stale-copy check). No conflict.",
-    "role": "ADR manager",
-    "gate": "adr",
-    "verdict": "go"
-   },
-   "n": 22661,
-   "at": "2026-12-25T19:05:41Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-   "id": 2539,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. Build Go on 95d0676: zipcheck-function-claims-test 8/8, refusal_reasons_test 15/15, test_zipcheck_inflight 10/10, release_send_test 48/48. Planted fault (claim_clash passing a whole-file claim) failed the new test; restored. No bugs.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go"
-   },
-   "n": 22662,
-   "at": "2026-12-25T19:05:44Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "files",
-    "body": "Zip r4 on PR #2956 (e6718a0): sha256 ee7bfa3ec3e86d32e47db6de7be2e53ebf0b65e68d306b397e64048b31ea3ec0. Sync 19:01 changed live's SupportRun.php (#2523 live), so it's rebuilt on mirror d88e6c9 with the same one hook line; every other file is the same as r3. allow_pending drops 2523. Test 31/0; door and zipcheck clean. The staging-tables.php claim stays whole-file: the zip check reads OWN as the file's top (#2372 R1's builder told; it rebuilds after mine is live). Waiting: Build and Tier 4 on the new sha.",
-    "role": "Builder"
-   },
-   "n": 22663,
-   "at": "2026-12-25T19:05:51Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2372,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: No-go, replacing my Go 22660 on the same sha. I concur with the CFO's 22659, which came before my Go in the queue, so the latest tier4 record is the one that stands. The finding I missed: on a partial capture, capture() takes the replacement invoice's own total, with its tax worked out again by QuickBooks, not the figure the buyer was shown on 'Finish without \u00b7 $X'. The builder's own test shows $5.38 captured against $5.36 shown. That breaks 'price shown = price charged' (CFO 20896 (3)). Fix: the replacement invoice's TxnTaxDetail.TotalTax is set to the kept lines' own allotted tax, as refundReceipt and creditMemo do, so the invoice, the figure shown and the capture are equal. If QuickBooks won't take that, nothing is captured and the buyer is shown the new figure first. Add a test that the shown figure equals the captured amount equals the invoice total. Everything else in 22660 holds, and both Tier 4s are given again on the rebuilt sha.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "nogo",
-    "sha": "eef3157187dfb3eb0acf0ecad198d8899aaea596609a3516f4ec744452305cd2"
-   },
-   "n": 22664,
-   "at": "2026-12-25T19:06:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5hR4d8v8EFRPA1by58)",
-   "id": 2539,
-   "record": {
-    "kind": "result",
-    "body": "Built, and PR #2961 is open: https://github.com/degraffics/traversence/pull/2961. The record is handoffs/2539-build.md. Planning, design (notpage), ADR and Build are Go. Waiting on the CTO's Tier 4; the builder merges once it is Go.",
-    "role": "Builder"
-   },
-   "n": 22665,
-   "at": "2026-12-25T19:06:15Z"
-  },
-  {
-   "session": "Release & QA (subagent of session_01CXLi5hzEfYAs67NkA2arqY)",
-   "id": 2534,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go on r4. sha matches; SupportRun.php against mirror d88e6c9 adds the one #2534 hook line only; GaugeTasks, SiteShare, staging-tables, site-share.php and the FAQ byte-identical to r3 (00ddae0d7's zip and files); release.json differs from r3 only in evidence; site-share.php 31/0 against live's new SupportRun and SupportQueue.",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "ee7bfa3ec3e86d32e47db6de7be2e53ebf0b65e68d306b397e64048b31ea3ec0"
-   },
-   "n": 22666,
-   "at": "2026-12-25T19:06:24Z"
-  },
-  {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2534,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go on r4. Tier 4 (CTO's own separate session) on support-site-share-2534.zip (PR #2956 at e6718a0), sha256 ee7bfa3e\u20263ec0, which I hashed from the branch. I compared it with r3 026a6c35 (my Go, 22642): only SupportRun.php and release.json differ. SupportRun.php is rebuilt on live's copy after #2523 went live (Sync 19:01 UTC, d88e6c9), and its diff against that live file is exactly the one guarded hook line (SiteShare::afterMoves after the support moves' loop). GaugeTasks.php and staging-tables.php each differ from live by their one line, as before. php -l is clean. Everything else in 22569 and 22642 stands.",
-    "role": "CTO",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "ee7bfa3ec3e86d32e47db6de7be2e53ebf0b65e68d306b397e64048b31ea3ec0"
-   },
-   "n": 22667,
-   "at": "2026-12-25T19:06:29Z"
-  },
-  {
-   "session": "release-send (workflow)",
-   "id": 2532,
-   "record": {
-    "kind": "result",
-    "body": "Not sent: a file in the zip has changed on live since it was built.\nNext, the builder: rebuild each file listed on the newest live copy.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- app/lib/SupportQueue.php\n- app/lib/SupportRun.php\n\nBefore pushing, the builder ends \"note\" in releases/handover/support-current-work-2532.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync the file was rebuilt on.\nThen the builder pushes the new zip to PR #2960. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: support-current-work-2532.zip, PR #2960\nReason code: stale-base (exit 1)\nrelease-send c59513542e5a 8f09bd7347",
-    "role": "release-send"
-   },
-   "n": 22668,
-   "at": "2026-12-25T19:06:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2523,
-   "record": {
-    "kind": "outcome",
-    "body": "Merged by release-send at 18:58 UTC (PR #2951, zip 77be7eff), carried by Sync 19:01 UTC. Verifying: the next support build job that fails, ends with no answer or never ends is re-sent once and leaves one machinery ticket, and a ticket whose build job is running isn't escalated by the clock.",
-    "role": ""
-   },
-   "n": 22669,
-   "at": "2026-12-25T19:07:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2523,
-   "stage": "confirmation",
-   "n": 22670,
-   "at": "2026-12-25T19:07:04Z"
-  },
-  {
    "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
    "id": 2539,
    "record": {
@@ -4798,7 +4616,191 @@
    },
    "n": 23055,
    "at": "2026-12-26T06:06:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Build done, handed over on PR #2992: releases/handover/support-site-share-display-2538.zip sha256 45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9, on live Sync 2026-12-26 05:17 UTC (c04bc1d). site-share-display-test passes: site_share_display.php 33/0 on MariaDB, site_share_display.mjs 18/0 at 1280 and 390. It fails 9 on live, and two planted faults each fail it. Neighbours unchanged: test_site_share 31/0, list_waiting 38/0, list_status 45/0, ticket 27/0, ticket_true 16/0, founder_wait 157/0, one_line 100/0, page 37/0, visibility_details 39/0. Two catches ticketed and fixed here: /api/site-share.php gave a private ticket's counts to any Back-Office login (move 23051), and SiteShare carried on with a partial count after a failed read (move 23052). Door check clean (package_gate, map, failures). The zip check blocks only on #2537 5b: it holds the whole support-ticket-console.php. Waiting for: PM design approval, planning gate (ADR manager), build gate (Release & QA), Tier 4 (CTO; it touches an endpoint's access), and the PM's order with 5b. Record: handoffs/2538-build.md.",
+    "role": "builder"
+   },
+   "n": 23056,
+   "at": "2026-12-26T06:06:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2538,
+   "design": {
+    "kind": "mockup",
+    "role": "builder",
+    "ref": "handoffs/2538-design/list-1280.png handoffs/2538-design/list-390.png",
+    "note": "Built page shots for the PM's design check. List: a small 'Site N%' chip under each row's line, copper while a session made a move and green at 100%, with the full words on its title. A 'Last 24 hours: Site N of M moves (P%) \u00b7 K by sessions' line above the sections. Ticket: the words as a fact in the top line beside the task count (ticket-1280/390). A private row has no chip. No sideways scroll at 390."
+   },
+   "n": 23057,
+   "at": "2026-12-26T06:07:06Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
+   "id": 2558,
+   "record": {
+    "kind": "end",
+    "body": "Merged to main as 31877e4 (PR #2991, https://github.com/degraffics/traversence/pull/2991). No path existed from Actions to a session (no credential; send_message is a session tool). Built on the one existing path: release-send posts a PR comment addressed to the handover json's session for each refusal, gate wait, merge and Live, and that comment wakes a session subscribed to the PR. 'release_send.py wake' (pick job, each run) reads a merged release as Live when its files' git blobs match the mirror's HEAD. It records that once and tells the next releases in line on their PRs: handovers that share a file or list it in allow_pending, and claims on its files (a claim with no PR gets a ticket record). Builders must subscribe_pr_activity (preflight and playbook say so). Live is seen within 15 min, not on ReleaseWatch's own event. Tests: refusal_reaches_builder 8/8, live_wakes_next 6/6. Covers move 23040's ticket as well (its id is not in build-requests.json yet). Release & QA has not reviewed it independently: the merge was not refused.",
+    "role": "Builder",
+    "context_k": 100000,
+    "cost_usd": 0.0
+   },
+   "n": 23058,
+   "at": "2026-12-26T06:07:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2537,
+   "record": {
+    "kind": "decision",
+    "body": "Release order on support-ticket-console.php: #2537 5b goes first (every gate Go on b358d3cb), then #2538 (site share display) rebuilds on 5b's live Sync and re-gates.",
+    "role": "Project Manager"
+   },
+   "n": 23059,
+   "at": "2026-12-26T06:07:36Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
+   "id": 2581,
+   "record": {
+    "kind": "start",
+    "body": "Builder start, built together with #2558 (one mechanism): release-send's wake step tells the next releases in line on Live.",
+    "role": "Builder"
+   },
+   "n": 23060,
+   "at": "2026-12-26T06:07:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kt1waJdJSLD7Uuqm9)",
+   "id": 2581,
+   "record": {
+    "kind": "end",
+    "body": "Merged to main as 31877e4 (PR #2991, https://github.com/degraffics/traversence/pull/2991). 'release_send.py wake' runs in release-send's pick job. A release that release-send merged counts as Live once its synced files' git blobs match the mirror's HEAD. It is recorded once on its ticket, and its builder is told on its PR. Every release next in line is also told on its PR, with the Sync time and sha: open handovers that share a file or list it in allow_pending, and sessions holding claims on its files (with no PR, a record on its ticket). Only sessions subscribed to their PR are woken. Live is seen within 15 min of the sync, not on ReleaseWatch's own event. live_wakes_next-test 6/6 passes. Full record: #2558 move 23058.",
+    "role": "Builder",
+    "context_k": 100000,
+    "cost_usd": 0.0
+   },
+   "n": 23061,
+   "at": "2026-12-26T06:07:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2538, site share part 2 (PR #2992, zip 45a9139f on c04bc1d; handoffs/2538-build.md; scope from handoffs/2534-build.md, 'What's next'). Go, with two conditions.\nAlready set:\n(1) The share on the ticket and the list: Jason's direction of ~15:00 UTC, 2026-12-25 (0184 \u00a78's note; move 22459: \"the share shows on the ticket and on the queue's list\").\n(2) What counts as a session's move: Rescues::bySession (#2061, reused, one definition). What machinery work is: the CTO's Tier IV, 22539 (read from SupportIntake::map(), never a hand list).\n(3) Private tickets fail closed through access(): 22279, 22285, 22847. The endpoint gets the same rule (move 23051).\n(4) A failed read throws, and one fault ticket opens: 0184 \u00a75, 'failure is a ticket' (move 23052). Never a partial count (R7, the UI tells the truth).\n(5) The 24-hour line is a line above the sections, not a view: Jason 22354, 0184 \u00a71's #2487 note item 1.\n(6) The FAQ: R16. The question is kept word for word (the zip check).\nConditions:\n(a) Design: the PM's 22533 ruled 'notpage' as \"one muted line of text in places release 2a and 3a already draw; no new drawing\". The build draws a coloured chip on every row (copper or green), a line above the sections and a fact on the ticket. The chip is more than one muted line, so the PM confirms 22533 covers it, or approves the shots in handoffs/2538-design (1280 and 390) as a design gate (R7, DesignGate), before Package.\n(b) 23051 and 23052 are fixed by this release, with the same Done-when. Link them to #2538, so they close when it's verified, and they don't run as separate work (R3: no twins).\nCarried: at Verifying I write the CTO's Tier IV ruling 22539 (what machinery work is) into 0184 \u00a78 as a note (2534-build, 'At Verifying').",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
+   },
+   "n": 23062,
+   "at": "2026-12-26T06:07:59Z"
+  },
+  {
+   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gate tier4: Go. Tier 4 Go, site share part 2 (PR #2992 at b60b1f73, zip 45a9139f\u2026, base live c04bc1d). I confirmed the sha and diffed all 4 code files against c04bc1d. php -l is clean. (1) Access: /api/site-share.php keeps only ids that are NOT hiddenSql for ?ids=. For ?hours= it replaces a restricted ticket's entry with its id, number and status only (private=1), and counts private_held. The queue totals name no ticket. If hiddenSql were missing, the request errors rather than leaking (fails closed). On the ticket page the share shows only when access() is 'full', with method_exists guarded, and the list passes counts only for non-private rows. (2) forTickets and summary now throw instead of returning a partial count. Callers draw nothing and ticket it once (ticketEvent), which follows FAILURE-IS-A-TICKET. Re-run here on c04bc1d + zip: site_share_display 33/0, test_support_visibility 61/0.",
+    "role": "cto",
+    "gate": "tier4",
+    "verdict": "go",
+    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
+   },
+   "n": 23063,
+   "at": "2026-12-26T06:08:03Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2538,
+   "design": {
+    "kind": "approve",
+    "note": "PM approves the site-share display shots (handoffs/2538-design, 1280 and 390, 45a9139f): the 'Site N%' chip under each row, the 'Last 24 hours: Site N of M moves (P%) \u00b7 K by sessions' line above the sections, and the words on the ticket's top line. Brand style, small, no sideways scroll at 390. Not this release's, but ticketed: the live top line still reads 'No task is open: it has no tasks', and Tasks' empty line reads awkwardly."
+   },
+   "n": 23064,
+   "at": "2026-12-26T06:08:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "Two awkward empty-state lines on the ticket page: the top line 'No task is open: it has no tasks' should read 'No tasks yet'. Tasks' empty text 'No tasks yet: the playbook adds them as the ticket moves on; \u00b7\u00b7\u00b7 Add a task adds one it does not.' should read 'No tasks yet. The playbook adds them as the ticket moves on, or add one with \u00b7\u00b7\u00b7'. Both come from #2527's standing() and the Tasks fold.",
+    "why": "PM's design reviews of 2b (22984) and the site-share display (#2538): the wording was asked for, but it's still live.",
+    "source": "",
+    "goal": "Launch: the support queue page (words kept true and short)",
+    "goal_words": "Launch: the support queue page (words kept true and short)",
+    "done_when": "support_empty_words-test passes",
+    "type": "issue",
+    "words": "Ticket page: two empty-state lines read awkwardly",
+    "refs": []
+   },
+   "n": 23065,
+   "at": "2026-12-26T06:08:13Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2585,
+   "record": {
+    "kind": "decision",
+    "body": "Fixed by #2538's release support-site-share-display-2538 (PR #2992, zip 45a9139f\u2026), whose test site_share_display.php covers it (section 7). Closes with #2538 when it goes live (the ADR manager's planning condition b, move 23062); nothing to build here.",
+    "role": "builder"
+   },
+   "n": 23066,
+   "at": "2026-12-26T06:08:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2586,
+   "record": {
+    "kind": "decision",
+    "body": "Fixed by #2538's release support-site-share-display-2538 (PR #2992, zip 45a9139f\u2026), whose test site_share_display.php covers it (section 5). Closes with #2538 when it goes live (the ADR manager's planning condition b, move 23062); nothing to build here.",
+    "role": "builder"
+   },
+   "n": 23067,
+   "at": "2026-12-26T06:08:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gates so far on 45a9139f: planning Go with conditions (ADR manager, move 23062), Tier 4 Go (CTO, move 23063). Condition (b) done: the catches are #2585 (endpoint access(); move 23051) and #2586 (no partial count; move 23052), each recorded as fixed by this release and closing with it. Condition (a) is the PM's: approve the shots in handoffs/2538-design, or confirm that notpage 22533 covers the chip. Still waiting for: the build gate (Release & QA), the PM's design approval, and the order with #2537 5b.",
+    "role": "builder"
+   },
+   "n": 23068,
+   "at": "2026-12-26T06:08:40Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "On ADR 23062: the per-row coloured chip is covered by the PM's design approval of handoffs/2538-design (1280 and 390, 45a9139f; the design move just before 23065), which replaces the earlier 22533 notpage for this release. Linked: the two catches found and fixed in this build, moves 23051 and 23052, belong to #2538.",
+    "role": "Project Manager"
+   },
+   "n": 23069,
+   "at": "2026-12-26T06:08:49Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Site share part 2 build gate, separate session, zip 45a9139f\u202627a9 (PR #2992, head b60b1f731). Laid over fresh copies of live c04bc1d (Sync 05:17 UTC, still live), paused (support-paused.json) and unpaused, a new copy per test. Both named tests exit 0 both ways: site_share_display.php 33/0 and site_share_display.mjs 18/0. site_share_display.php fails on live alone (9 fails). The shared ticket-page and list tests also pass both ways: ticket_layout 18/0, ticket 27/0, ticket.mjs 47/0, ticket_true 16/0, ticket_true.mjs 14/0, support-visibility-details-test 39/0, test_support_visibility 61/0, support-one-line-test 130/0, no_dead_ends 40/0, b1_actions 35/0, support-action-result-test 69/0, action_result.mjs 38/0. founder_wait: the branch's copy fails 3/157 on live alone too, because it is behind main's. Main's copy passes 157/0 both ways (the branch should take main's copy when it rebases). Zip check: no function is removed. support-ticket-console.php +9 -1 (tv_support_top_line only); support-console.php +31 -4 (adds tv_support_site_share); SiteShare.php +5 -7; api/site-share.php +10 -1. A three-way merge of this file with 5b's (b358d3cb, Go 23050), both on c04bc1d, has no conflicts and passes php -l, so whichever goes second can rebuild cleanly. php -l clean, with no 8.1+ syntax. The API's ids are cast with intval before the IN list; private tickets' counts are filtered by hiddenSql, and a failure or a missing method is caught and returns a 500 with a ticket event, failing closed; staff only (canOpen backoffice). Values on the page are escaped. No alert, confirm or prompt calls. Not run: PHP 8.0 or MySQL 5.7 binaries.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
+   },
+   "n": 23070,
+   "at": "2026-12-26T06:11:09Z"
   }
  ],
- "last_n": 23055
+ "last_n": 23070
 }
