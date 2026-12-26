@@ -40,12 +40,12 @@
   "tools/support-step5-tests/site_share_display.php",
   "tools/support-step5-tests/site_share_display.mjs"
  ],
- "evidence": "Built on the live mirror c04bc1d (Sync: 2026-12-26 05:17 UTC), each file from its live copy. site_share_display.php ALL 33 PASSED on MariaDB, PHP 8.3, against the real SupportQueue, SiteShare and both consoles, and the endpoint run as a script with its viewer set; on the live copy it fails 9 (no chip, no line, no fact, the endpoint's private leak). Planted faults caught: the top line's access() guard removed (4d); SiteShare's old catch-and-carry-on (5a, 5b, 5d, 5e). site_share_display.mjs ALL 18 PASSED at 1280 and 390 (no sideways scroll; chip under 24px tall). Unchanged: test_site_share 31/0, list_waiting 38/0, list_status 45/0, ticket 27/0, ticket_true 16/0, founder_wait 157/0, one_line 100/0, page 37/0, test_support_visibility_details 39/0. Shots: handoffs/2538-design/. No outside service; no migration; no write. Not run: PHP 8.0, MySQL 5.7, the live site.",
+ "evidence": "Built on the live mirror e971790 (Sync: 2026-12-26 06:08 UTC, after #2537 5b), each file from its live copy; support-ticket-console.php rebuilt on 5b's copy with the same 9-line change. site_share_display.php ALL 33 PASSED on MariaDB, PHP 8.3, against the real SupportQueue, SiteShare and both consoles, and the endpoint run as a script with its viewer set; on the live copy it fails 9 (no chip, no line, no fact, the endpoint's private leak). Planted faults caught: the top line's access() guard removed (4d); SiteShare's old catch-and-carry-on (5a, 5b, 5d, 5e). site_share_display.mjs ALL 18 PASSED at 1280 and 390 (no sideways scroll; chip under 24px tall). Unchanged: test_site_share 31/0, list_waiting 38/0, list_status 45/0, ticket 27/0, ticket_true 16/0, founder_wait 157/0, one_line 100/0, page 37/0, test_support_visibility_details 39/0. Shots: handoffs/2538-design/. No outside service; no migration; no write. Not run: PHP 8.0, MySQL 5.7, the live site.",
  "done_when": [
   {
    "test": "tools/support-step5-tests/site_share_display.php",
    "what": "Each readable row's chip from SiteShare::forTickets ('Site N%', its words on title and aria-label); the queue's 24-hour line above the sections; the ticket's top-line fact; a private ticket's counts never drawn or sent by the endpoint for a reader outside it (fails closed); a failed read draws nothing and opens a fault ticket; the consoles reuse SiteShare, never their own rule"
   }
  ],
- "way_back": "Withdraw the release: the five files return to live's copies (c04bc1d). Nothing is written, so nothing needs undoing."
+ "way_back": "Withdraw the release: the five files return to live's copies (e971790). Nothing is written, so nothing needs undoing."
 }

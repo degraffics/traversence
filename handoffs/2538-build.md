@@ -1,7 +1,6 @@
 # Hand-off: #2538, site share part 2 (release support-site-share-display-2538)
 
-**Handed over; waiting for gates and for #2537 5b (shared file); not live.** Zip `releases/handover/support-site-share-display-2538.zip`, built on
-the live mirror `c04bc1d` (Sync 2026-12-26 05:17 UTC). Map `handoffs/2538-map.json`; release record and the change as a diff in `handoffs/2538-release/`;
+**Handed over r2, rebuilt on 5b's live Sync 06:08 UTC (e971790); needs Build and Tier 4 on the new sha; not live.** Zip `releases/handover/support-site-share-display-2538.zip`, r1 was built on c04bc1d (05:17 UTC); r2 rebuilt support-ticket-console.php on 5b's copy (e971790). Map `handoffs/2538-map.json`; release record and the change as a diff in `handoffs/2538-release/`;
 shots at 1280 and 390 in `handoffs/2538-design/`.
 
 ## What it does

@@ -79,7 +79,7 @@
      return '<style>.sq-ln{display:block;font-size:.8rem;font-weight:400;color:var(--tv-meta,#5E4F3C);white-space:normal}.sq-ov{font-size:.8rem;color:#a62b2b}.sq-late{display:block;font-size:.75rem;color:var(--tv-meta,#5E4F3C)}.sq-late.on{color:#a62b2b;font-weight:600}.c-m .sq-late{display:inline}'
 --- a/app/admin/support-ticket-console.php
 +++ b/app/admin/support-ticket-console.php
-@@ -459,7 +459,15 @@
+@@ -578,7 +578,15 @@
      $since = (string) $s['since'] !== '' && in_array((string) $s['kind'], ['running', 'stopped', 'waiting', 'late_step', 'new', 'queued'], true)
          ? '<span class="sq-since">' . ((string) $s['kind'] === 'late_step' ? 'Its time ran out ' : 'Since ') . '<time datetime="' . $e(gmdate('Y-m-d\TH:i:s\Z', (int) strtotime((string) $s['since'] . ' UTC'))) . '" data-tv-time data-tv-short>'
              . $e(gmdate('n/j/y g:i A', (int) strtotime((string) $s['since'] . ' UTC'))) . '</time></span>' : '';
