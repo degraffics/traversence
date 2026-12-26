@@ -5846,6 +5846,27 @@
    "run": "51949043843",
    "evidence": "Actions run 51949043843 started (call st-1057-261226124003)",
    "session": "st-1057-261226124003"
+  },
+  {
+   "n": 441,
+   "task": 1057,
+   "ticket": 6,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: migrations-only passes; 'FAIL no migration still marked' because markDelivery's require_once of DocsRepo.php resolves to the test folder (eval'd source) and fails. Same cause as rulings #936/#997/#1029; no open question for Tier V.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rulings of #936, #997 and #1029 stand, Tier IV, decided here, not sent to Jason. Add require_once __DIR__ . /DocsRepo.php; as a third entry in the line-12 str_replace strip list of tools/release-gate-tests/test_markdelivery_migration.php (the test defines its own DocsRepo stub); ReleaseWatch.php stays unchanged. Nothing to escalate: the builder task applies this.",
+     "cite": "decisions/0184 s2; R20; thread tasks #936, #997, #1029"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1057,
+     "evidence": "Ruling recorded."
+    }
+   ],
+   "session": "st-1057-261226124003"
   }
  ]
 }
