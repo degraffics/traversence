@@ -95,18 +95,22 @@
   {
    "path": "app/lib/CartHold.php",
    "functions": [
-    "ON"
+    "ON",
+    "sweep"
    ],
    "kind": "change",
    "session": "session_01CXLi5jvy1ohgSPRfe8jafQ",
-   "why": "#2372 \u00b7 #58 switch-on: CartHold::ON = true; the cart FAQ from coming to now",
+   "why": "#2372 \u00b7 #58 switch-on: the sweep keeps finishing placed orders if the switch is ever turned back off (the way back)",
    "since": "2026-12-26T20:52:28Z",
-   "expires": "2026-12-27T00:52:28Z",
+   "expires": "2026-12-27T00:54:20Z",
    "release": "cart-switchon-58.zip",
    "callers": {
     "ON": [
      "app/ui/cart-page.php",
      "website/api/go-codes.php"
+    ],
+    "sweep": [
+     "app/scripts/pay_wait_tick.php"
     ]
    }
   },
