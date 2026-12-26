@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5i5KkHhurc2KRDUT4n)",
-   "id": 2528,
-   "record": {
-    "kind": "result",
-    "body": "Build done in this session. The PM's added scope (the real Response shape) is in: every handler reads it, and the api.php, b1_actions.php and r4b.mjs stubs return it. Tests on claude/2528-plan: action_result.php 29/0, action_result.mjs 40/0, b1 35/0 and 70/0, r4b.mjs 48/0 (the live page fails 4). Zip held until #2527 (3a) is live, then rebase, zip, build gate and Tier 4.",
-    "role": "builder"
-   },
-   "n": 22535,
-   "at": "2026-12-25T15:14:50Z"
-  },
-  {
    "session": "Session (session_01CXLi5hzEfYAs67NkA2arqY)",
    "id": 2534,
    "record": {
@@ -4733,7 +4722,24 @@
    },
    "n": 22934,
    "at": "2026-12-26T03:16:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:support-queue",
+    "what": "The session_door test's check 'every caller's component maps to an area' fails on live 57ecf82 by itself (no release applied). Find which caller's component has no area and map it, or fix the test if the mapping moved.",
+    "why": "Found by Release & QA at 6a's build gate (move 22934): it also fails on live alone, so it isn't 6a's; a failing check on live is a ticket (FAILURE-IS-A-TICKET).",
+    "source": "",
+    "goal": "Launch: the support queue's routing is complete",
+    "goal_words": "Launch: the support queue's routing is complete",
+    "done_when": "session_door-test passes",
+    "type": "issue",
+    "words": "session_door: a caller's component maps to no area on live",
+    "refs": []
+   },
+   "n": 22935,
+   "at": "2026-12-26T03:17:16Z"
   }
  ],
- "last_n": 22934
+ "last_n": 22935
 }
