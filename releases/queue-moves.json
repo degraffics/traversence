@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2538,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, site share part 2 (PR #2992 at b60b1f73, zip 45a9139f\u2026, base live c04bc1d). I confirmed the sha and diffed all 4 code files against c04bc1d. php -l is clean. (1) Access: /api/site-share.php keeps only ids that are NOT hiddenSql for ?ids=. For ?hours= it replaces a restricted ticket's entry with its id, number and status only (private=1), and counts private_held. The queue totals name no ticket. If hiddenSql were missing, the request errors rather than leaking (fails closed). On the ticket page the share shows only when access() is 'full', with method_exists guarded, and the list passes counts only for non-private rows. (2) forTickets and summary now throw instead of returning a partial count. Callers draw nothing and ticket it once (ticketEvent), which follows FAILURE-IS-A-TICKET. Re-run here on c04bc1d + zip: site_share_display 33/0, test_support_visibility 61/0.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9"
-   },
-   "n": 23063,
-   "at": "2026-12-26T06:08:03Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2538,
    "design": {
@@ -4765,7 +4751,18 @@
    },
    "n": 23462,
    "at": "2026-12-26T19:25:11Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2534,
+   "design": {
+    "kind": "notpage",
+    "role": "Project Manager",
+    "note": "The count and the API's JSON only; the share display already shows any numeric field."
+   },
+   "n": 23463,
+   "at": "2026-12-26T19:25:14Z"
   }
  ],
- "last_n": 23462
+ "last_n": 23463
 }
