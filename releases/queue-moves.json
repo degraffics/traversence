@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2527,
-   "record": {
-    "kind": "decision",
-    "body": "Release order among #2527 3a, #2530 6a and #2543 1b (shared support-ticket-console.php, SupportQueue.php): 3a goes first (only its gates are due; 6a waits on PR #2978, 1b on the CFO's Tier 4). 3a uses allow_pending support-create-staff-2530 once Release & QA confirms there's no real function overlap (tv_support_private_page byte-identical to live; the overlap is checkout.py's misread, ticketed). 6a and 1b rebuild on 3a's live Sync.",
-    "role": "Project Manager"
-   },
-   "n": 22888,
-   "at": "2026-12-26T01:18:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:machinery",
     "what": "checkout.py blocks() misreads PHP function bounds in live sync-app/admin/support-ticket-console.php: it gives tv_support_private_page lines 164\u2013228 and tv_support_ticket_page 195\u2013202, while private_page really ends at 193 and ticket_page runs to about 508. So edits inside tv_support_ticket_page count as changes to tv_support_private_page and (top), and the zip check blocks on claims that don't ove",
@@ -4792,7 +4781,18 @@
    },
    "n": 23287,
    "at": "2026-12-26T15:05:36Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 2622,
+   "design": {
+    "kind": "notpage",
+    "role": "Project Manager",
+    "note": "Release pipeline check only (Releases.php, zip check); no page changes."
+   },
+   "n": 23288,
+   "at": "2026-12-26T15:05:39Z"
   }
  ],
- "last_n": 23287
+ "last_n": 23288
 }
