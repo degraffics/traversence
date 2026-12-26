@@ -3,19 +3,6 @@
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2539,
-   "record": {
-    "kind": "decision",
-    "body": "Gate planning: Go. Planning Go on #2539 (branch claude/zipcheck-function-claims-2539, 95d0676). The zip check compares the zip's changes with others' claims function by function: it refuses only overlapping functions, whole-file claims or top-of-file changes. Pending delivery records still clash on whole files, and the stale-copy check still forces a rebuild after the first one lands. Release & QA, the ADR manager and the CTO's Tier 4 decide the rest. Tests: zipcheck-function-claims-test 8/8; the other suites pass.",
-    "role": "Project Manager",
-    "gate": "planning",
-    "verdict": "go"
-   },
-   "n": 22656,
-   "at": "2026-12-25T19:03:40Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 2539,
    "design": {
     "kind": "notpage",
     "role": "Project Manager",
@@ -4798,7 +4785,18 @@
    },
    "n": 23055,
    "at": "2026-12-26T06:06:29Z"
+  },
+  {
+   "session": "Session (session_01CXLi5joPN3vo62VqSd7B9Y)",
+   "id": 2538,
+   "record": {
+    "kind": "decision",
+    "body": "Build done, handed over on PR #2992: releases/handover/support-site-share-display-2538.zip sha256 45a9139f239d55759a56f709c1fe77e2e0e2fdc1b6cd3dfc4e90dc13081027a9, on live Sync 2026-12-26 05:17 UTC (c04bc1d). site-share-display-test passes: site_share_display.php 33/0 on MariaDB, site_share_display.mjs 18/0 at 1280 and 390. It fails 9 on live, and two planted faults each fail it. Neighbours unchanged: test_site_share 31/0, list_waiting 38/0, list_status 45/0, ticket 27/0, ticket_true 16/0, founder_wait 157/0, one_line 100/0, page 37/0, visibility_details 39/0. Two catches ticketed and fixed here: /api/site-share.php gave a private ticket's counts to any Back-Office login (move 23051), and SiteShare carried on with a partial count after a failed read (move 23052). Door check clean (package_gate, map, failures). The zip check blocks only on #2537 5b: it holds the whole support-ticket-console.php. Waiting for: PM design approval, planning gate (ADR manager), build gate (Release & QA), Tier 4 (CTO; it touches an endpoint's access), and the PM's order with 5b. Record: handoffs/2538-build.md.",
+    "role": "builder"
+   },
+   "n": 23056,
+   "at": "2026-12-26T06:06:59Z"
   }
  ],
- "last_n": 23055
+ "last_n": 23056
 }
