@@ -89,6 +89,32 @@ def _sql_clean(sql):
     return re.sub(r'\bON\s+(?:DUPLICATE\s+KEY\s+)?(?:UPDATE|DELETE)\b', ' ', ';\n'.join(out) + ';', flags=re.I)
 
 
+# The site's "Migrations only add" rule (Releases::addOnlyProblem, decisions/0145 §6, 0162), read on the SQL as MySQL runs it:
+# comments out (outside quotes, _sql_clean), so "its change line" in a header isn't a CHANGE (#2622, release #885). Quoted text
+# stays: the information_schema guard (R34) runs the statement in its string through PREPARE, so a CHANGE there is real.
+NOT_ADD_ONLY = re.compile(r'\b(DROP\s+(TABLE|COLUMN|INDEX|KEY|DATABASE|VIEW|TRIGGER)|RENAME\s+(TABLE|COLUMN|TO)|TRUNCATE|DELIMITER'
+                          r'|CREATE\s+(DEFINER\S*\s+)?PROCEDURE|MODIFY\s+(COLUMN\s+)?\w+|CHANGE\s+(COLUMN\s+)?\w+)\b', re.I)
+_NOT_ADD_OTHER = re.compile(r'\b(DROP\s+(?:DATABASE|VIEW|TRIGGER)|RENAME\s+(?:TABLE|COLUMN|TO)|TRUNCATE|MODIFY\s+(?:COLUMN\s+)?\w+|CHANGE\s+(?:COLUMN\s+)?\w+)\b', re.I)
+
+
+def add_only_problem(sql, removes=()):
+    """As Releases::addOnlyProblem(): '' when the migration only adds (or drops only what release.json names under "removes";
+    the site then checks each is a recorded leftover), else why the site's "Migrations only add" check fails it."""
+    s = _sql_clean(sql)
+    m = NOT_ADD_ONLY.search(s)
+    if not m:
+        return ''
+    mm = re.search(r'\b(DELIMITER|CREATE\s+(?:DEFINER\S*\s+)?PROCEDURE)\b', s, re.I)
+    if mm:
+        return mm.group(1).upper()
+    other = sorted({re.sub(r'\s+', ' ', x).upper() for x in _NOT_ADD_OTHER.findall(s)})
+    d = drops(sql)
+    if other or not d:
+        return ', '.join(other) if other else re.sub(r'\s+', ' ', m.group(1)).upper()
+    unnamed = [x for x in d if x not in {str(r).strip().lower() for r in removes}]
+    return ('drops ' + ', '.join(unnamed) + ', not named under "removes" in release.json') if unnamed else ''
+
+
 def changes_data(sql):
     """As DbCopies::changesData(): UPDATE … SET, DELETE … FROM, TRUNCATE, or a drop of a table or column."""
     s = _sql_clean(sql)
@@ -123,6 +149,9 @@ def migration_review(zpath):
             if not (n.startswith('app/migrations/') and n.endswith('.sql')):
                 continue
             sql = z.read(n).decode('utf-8', 'replace')
+            why = add_only_problem(sql, removes)
+            if why and not why.startswith('drops '):   # an unnamed drop is said below, with its fix
+                probs.append((n, 'isn\'t add-only (' + why + '): the site\'s "Migrations only add" check fails it. Add a new column or table instead (decisions/0162)'))
             if changes_data(sql) and len(reason) < 10:
                 probs.append((n, 'changes rows (UPDATE, DELETE or a drop): release.json needs a "data_reason", a sentence saying why'))
             d = drops(sql)
