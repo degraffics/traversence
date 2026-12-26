@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CTO (session_01CXLi5hT79qEYe9Kewj454P)",
-   "id": 2543,
-   "record": {
-    "kind": "decision",
-    "body": "Gate tier4: Go. Tier 4 Go, 1b rebuilt (PR #2973 at 78f76d47, zip 85cd00f9\u2026, base live dc77b80, Sync 04:44 UTC, after 6a, r4, 3b and 2b); replaces 22878. I confirmed the sha. I compared 1b's changes against dc77b80 line by line with 075ad6e1's against 44e8c4b; the only new lines are these. My 22892/22933 condition is met: receive() writes made_subject through maskCards. maskStored now also covers support_tickets.made_subject and support_tasks.evidence (the ADR manager's 22918 (b), backup tag 'task'), reading each table's columns from information_schema so a missing column is skipped. Its _done mark is still unset on live, so the first run covers them. Task evidence is masked on write in SupportQueue::taskDone and SupportRun's verify, onWork and founderRuling paths. staging-tables keeps r4's support_action_keys and adds support_mask_backup. php -l is clean. Re-run here on dc77b80 + zip: test_support_visibility_details 39/0, test_support_visibility 61/0 (the branch's 1b copy; main's pre-1b copy fails 3 by design until it merges). Follow-up, not a blocker: support_action_keys.answer (r4, live) keeps messages up to 400 characters for 7 days. The next release touching SupportAct must run kept()'s messages through maskCards (my 22951 note), or maskStored should cover them.",
-    "role": "cto",
-    "gate": "tier4",
-    "verdict": "go",
-    "sha": "85cd00f999052e7e6522980cf31648428b98f1b6cd53a8960e213dd7f5768753"
-   },
-   "n": 23027,
-   "at": "2026-12-26T05:04:47Z"
-  },
-  {
    "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
    "id": 2543,
    "record": {
@@ -4786,7 +4772,18 @@
    },
    "n": 23426,
    "at": "2026-12-26T18:40:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iYW8oAwavi8AT4P9c)",
+   "id": 2372,
+   "record": {
+    "kind": "result",
+    "body": "R3b-2: release-send refused head e47e1246 (in-flight on app/lib/CartHold.php). That was the run from before R3b-3 (a) released the file and I claimed it (18:37). The zip check now finds no other holder and is clean, and preflight passed. Main merged and pushed as head 1b108d6636, with the zip unchanged (eb4dffb8), so its Build and Tier 4 records still count.",
+    "role": "Builder (R3b-2)"
+   },
+   "n": 23427,
+   "at": "2026-12-26T18:41:14Z"
   }
  ],
- "last_n": 23426
+ "last_n": 23427
 }
