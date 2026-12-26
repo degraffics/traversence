@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i4QwU7QjcjTX22c7g)",
-   "id": 2530,
-   "record": {
-    "kind": "result",
-    "body": "Tier 4 Go (CTO 22892) on 576ac41b, conditions: (1) #2978 merges with this release; (2) whichever of 6a or 1b lands second masks made_subject (maskCards on write, maskStored columns) and returns the rebuild to the CTO. Order (PM 22888): 3a first, then 6a rebuilds on 3a's Sync and asks again for the build gate and Tier 4. Noted in handoffs/2530-build.md on claude/2530-create-ticket (PR #2979).",
-    "role": "builder"
-   },
-   "n": 22894,
-   "at": "2026-12-26T01:20:49Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 2530,
    "record": {
@@ -4788,7 +4777,21 @@
    },
    "n": 23293,
    "at": "2026-12-26T15:07:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hgcFpJ5NJt2QHnXyS)",
+   "id": 2622,
+   "record": {
+    "kind": "decision",
+    "body": "Gate build: Go. Release & QA independent review of tooling PR #3016, head 9bf0c0ccf04335b3e037e82361cff717ecf85c1b (zipcheck.py +29, send.py +4 -3, add-only-2622 test and cases): Go. zipcheck.add_only_problem() mirrors Releases::addOnlyProblem() on _sql_clean (comments out, outside quotes), and send.py now uses zipcheck's one NOT_ADD_ONLY and _sql_clean, so the builder's checks match the site's. Parity checked case by case with the PHP: comment-only CHANGE, block and # comments, and the cart migration (87c86311) pass; a real ALTER \u2026 CHANGE, a CHANGE inside a PREPARE string, DELIMITER and '--CHANGE' with no space are refused. Tests on the head, all exit 0: add-only-2622-test, release_send_test, release-send-refusal-test, preflight-parity-test, zipcheck-function-claims-test. Under R19 (2026-12-26) the session manager merges this guard-rail PR on this review.",
+    "role": "Release & QA Engineering Lead",
+    "gate": "build",
+    "verdict": "go",
+    "sha": "9bf0c0ccf04335b3e037e82361cff717ecf85c1b"
+   },
+   "n": 23294,
+   "at": "2026-12-26T15:07:50Z"
   }
  ],
- "last_n": 23293
+ "last_n": 23294
 }
