@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:releases",
-    "what": "A Done-when's test name doesn't find its file. The name 'support-allow-list-test' doesn't resolve to the file test_support_allow_list.php that --adds named, so release-send refuses ('a test this release names isn't in the repo'), and the builder has to add an alias file. Three of today's releases hit it (#2523, #2534, #2532). The cause is the session manager's ticket wording: the Done-when says '<",
-    "why": "Each miss costs a refused run and a push, and five more open support releases (#2526\u2013#2531) carry the same pattern.",
-    "source": "",
-    "goal": "live harm: releases refused after their gates",
-    "goal_words": "live harm: releases refused after their gates",
-    "level": "urgent",
-    "done_when": "test-name-resolve-test passes"
-   },
-   "n": 22724,
-   "at": "2026-12-25T20:06:06Z"
-  },
-  {
    "session": "Session (session_01CXLi5ji879ZqHpkgHpz3Qa)",
    "id": 2540,
    "record": {
@@ -4786,7 +4771,21 @@
    },
    "n": 23123,
    "at": "2026-12-26T08:15:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hGiKqAZHjw8avKjVP)",
+   "id": 2563,
+   "record": {
+    "kind": "decision",
+    "body": "Gate planning: Go. Gate planning, ADR check (ADR manager), #2563, release 3c (PR #2998, zip 2680acbe on 6867c56; handoffs/2563-build.md and 2563-map.json). Go, with one condition.\nAlready set:\n- The title's pencil keeps the old title, the new one and the reason, with Undo: B15 (design/mockups/2487/README.md:193; #2487 v5, approved 22429).\n- The title is the heading and the tab: C4.\n- 3c is its own release: proposed in 3b's plan, and my 3b gate 22938 left it to the PM.\n- shortTitle reads a stored title first (#2526).\n- The column is added with an information_schema guard, safe twice, and runs itself (R34, R11), with no row changes.\n- Page only, with a reason and Undo: R23. Merged tickets are greyed with the reason.\n- A private ticket's title shows only to full readers, in the tab, search and list, and its number otherwise: 22279, 22285, 22313. The CTO checks the privacy at Tier 4.\n- 4-90 characters, refused and never cut: R7, words kept true.\n- The FAQ: 0165 is new and 0160 is updated (R16).\nCondition:\n(a) A typed title is a ticket's words, and it's stored raw. setTitle writes support_tickets.title and undo_data's 'new' unmasked. The CFO's condition 1 (22517: no card data is stored in a ticket; a typed number is masked before it is stored) and my 1b gate condition (b) (22918: every write of a ticket's words goes through maskCards) apply. Pass the value through SupportQueue::maskCards before the length check and the UPDATE, and before it goes into undo_data. Add 'title' to maskStored's columns, and add a test with a card number in the new title. maskStored and its columns are claimed by #2543's area, so coordinate the claim with the PM.\nCarried: the rebuild after #2583 goes live needs a new sha and this gate on it, unless the diff is the rebuild only.",
+    "role": "ADR manager",
+    "gate": "planning",
+    "verdict": "go",
+    "sha": "2680acbe5a71c66d64e458538211a019243755340598eccb68edc83cbb74199f"
+   },
+   "n": 23124,
+   "at": "2026-12-26T08:16:06Z"
   }
  ],
- "last_n": 23123
+ "last_n": 23124
 }
