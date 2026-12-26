@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:issues",
-    "what": "Ticket submission, steps 3 and 4 of Jason's rule (2026-12-25): the requester is told the ticket number, what's next and by when; and the first task's agent starts at once on submission, as the event (R38), not when a runner happens to look. Today a new ticket waits for its first task's runner (capacity_wait).",
-    "why": "Jason ruled the seven submission steps as the rule ('Yes'); release 6 builds the form, and these two steps are outside it.",
-    "source": "",
-    "goal": "launch checklist: tickets move with no session",
-    "goal_words": "launch checklist: tickets move with no session",
-    "level": "due",
-    "done_when": "support-submit-flow-test passes"
-   },
-   "n": 22453,
-   "at": "2026-12-25T14:47:58Z"
-  },
-  {
    "session": "Session (session_01CXLi5iL8z4mrh3wxqbrfHN)",
    "id": 2523,
    "record": {
@@ -4716,7 +4701,18 @@
    },
    "n": 22852,
    "at": "2026-12-26T00:05:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5m6NqGBnwvLYRogYX1)",
+   "what": "queue.py record --gate build accepts any --role, but release_send.py (line 253) takes a build Go only when its role matches 'Release & QA'; the slug 'release-qa' fails. Accept the slug in release_send, and have queue.py refuse at record time a gate role that release_send won't take.",
+   "record": {
+    "kind": "result",
+    "body": "Independent review of PR #2974 (head a71d41c8), separate session: Go; review https://github.com/degraffics/traversence/pull/2974#pullrequestreview-6511121371. Diff is only gate_roles.py (one rule; build takes release-qa slugs or the name), queue.py's record-time refusal, release_send.gates() reading it plus build refused from the builder's session (R3a), tell_wait once per head and reason (running checks not posted), gates_test's fixture to a separate QA session, two comment lines. Exit 0: test_gate_role_accepted (11), gates_test, release_send_test, release-send-refusal-test, test_gate_tooling; refusal_reasons_test fails the same on main (pre-existing). Not merged: Jason's.",
+    "role": "Release & QA Engineering Lead"
+   },
+   "n": 22853,
+   "at": "2026-12-26T00:06:07Z"
   }
  ],
- "last_n": 22852
+ "last_n": 22853
 }
