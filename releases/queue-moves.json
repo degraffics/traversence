@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kBHjmKS2Yf2AUXE3Z)",
-   "id": 2525,
-   "record": {
-    "kind": "decision",
-    "body": "Gate build: Go. r2 Go. sha256 matches; 19 zip files byte-identical to handoffs/2525-release/build (same list). Fix 1: set_field cite rule is again (tier && source==='page') || visibility, with a reason; b1_actions 'agent tier still needs its cite' passes (35/35 with zip). Fix 2: 49 step5 tests on mirror 1c5349b vs mirror+zip, paused and unpaused: none worse. b1_actions 35/0, b2_verify 29/2 and done_when_whole 35/0 on both; api 45/5 on both (was 8 fails); lost_calls 1/3 paused and 4/0 unpaused on both (was 1 more); test_support_visibility 61/0 with zip (it can't run on the mirror). ticket.php fix 2 failed once with zip paused but fails the same on the mirror on 3 reruns: time-dependent and already there. Test edits: origin/main's versions fail with the zip only because private tickets are restricted or their tasks held (task_states 16, reply_step 28, ticket 22, related 9, no_dead_ends 6, api 3, lost_calls 1). The branch opens the sample tickets to staff or reads them as the PM and removes no check; the held task and masking are tested in test_support_visibility (line 168, (d)). Evidence: /tmp/claude-0/s/630120417731/scratchpad/qa2525r2/runs",
-    "role": "Release & QA",
-    "gate": "build",
-    "verdict": "go",
-    "sha": "5a7b446e8df390e253e9d513cd1b53588f859a7e137aa6e2bbf2b65c4a82b63a"
-   },
-   "n": 22698,
-   "at": "2026-12-25T19:54:48Z"
-  },
-  {
    "session": "Session (session_01CXLi5kBbLr8WzVJkKrC5iu)",
    "id": 2372,
    "record": {
@@ -4795,7 +4781,18 @@
    },
    "n": 23097,
    "at": "2026-12-26T06:50:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iPqVK6ZuR85zfWAXU)",
+   "id": 2578,
+   "record": {
+    "kind": "start",
+    "body": "Start: release-send to require each Tier 4 role the zip's territories (TeamRunner.php) and tier4_roles name, each Go on the zip's sha from that role's own session (incident move 23036).",
+    "role": "Builder (machinery)"
+   },
+   "n": 23098,
+   "at": "2026-12-26T06:51:28Z"
   }
  ],
- "last_n": 23097
+ "last_n": 23098
 }
