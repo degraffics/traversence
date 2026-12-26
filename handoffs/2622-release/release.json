@@ -19,7 +19,7 @@
  "tests": [
   "tools/release-tests/add-only-2622.php"
  ],
- "evidence": "Built on the live mirror main 65cf139 (Sync: 2026-12-26 14:37 UTC), fetched again before zipping, files unchanged. PHP 8.3 (written to 8.0: no readonly, enum or first-class callables): add-only-2622.php 12/12 (#885's header-comment shape, #, block and trailing comments pass; a real CHANGE, CHANGE COLUMN, a CHANGE inside the guard's PREPARE string, MODIFY, an unnamed drop, DELIMITER and '--' without a space refused; a named recorded leftover's drop passes). The zip check's twin (tools/page-audit/zipcheck.py add_only_problem, send.py) is on its own tooling PR with add-only-2622-test.py on the same cases. Not run: PHP 8.0, the live site.",
+ "evidence": "Built on the live mirror main 65cf139 (Sync: 2026-12-26 14:37 UTC), fetched again before zipping, files unchanged. PHP 8.3 (written to 8.0: no readonly, enum or first-class callables): add-only-2622.php 14/14 (#885's header-comment shape, #, block and trailing comments pass; a real CHANGE, CHANGE COLUMN, a CHANGE inside the guard's PREPARE string, MODIFY, an unnamed drop, DELIMITER, '--' without a space and an executable /*! … */ comment's DROP or CHANGE refused; a named recorded leftover's drop passes). The zip check's twin (tools/page-audit/zipcheck.py add_only_problem, send.py) is on its own tooling PR with add-only-2622-test.py on the same cases. Not run: PHP 8.0, the live site.",
  "done_when": [
   {
    "test": "tools/release-tests/add-only-2622.php",
