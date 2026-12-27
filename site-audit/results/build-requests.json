@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T06:48:42.083Z",
+ "at": "2026-12-27T07:20:50.976Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21609,6 +21609,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2641,
+   "at_utc": "2026-12-27T07:20:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Guide weather and roads stays down",
+   "what": "Alarm: Guide weather and roads stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 27, 06:50 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads (job) failed (Stopped: ran past its 59 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/c",
+   "source": "The system: an alarm (job:guide_live_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2641 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -22048,8 +22087,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 100,
+   "count": 95,
    "last_day": [
+    {
+     "record": 45915,
+     "ticket": 2596,
+     "kind": "incident",
+     "words": "0182: ticket #2596 · task #2596 · 2026-12-27 07:15 UTC · No activity for 24.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 45913,
+     "ticket": 2595,
+     "kind": "incident",
+     "words": "0182: ticket #2595 · task #2595 · 2026-12-27 07:15 UTC · No activity for 24.2 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 45910,
+     "ticket": 2594,
+     "kind": "incident",
+     "words": "0182: ticket #2594 · task #2594 · 2026-12-27 07:05 UTC · No activity for 19.5 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 45905,
      "ticket": 2586,
@@ -22151,24 +22208,6 @@
      "ticket": 2415,
      "kind": "incident",
      "words": "R6: PM task call (2415-261225071415) · task #2415 · 2026-12-27 02:30 UTC · claim held with no sign of work since Dec 26…"
-    },
-    {
-     "record": 45849,
-     "ticket": 2587,
-     "kind": "incident",
-     "words": "R6: PM task call (2587-261226133738) · task #2587 · 2026-12-27 01:40 UTC · claim held with no sign of work since Dec 26…"
-    },
-    {
-     "record": 45846,
-     "ticket": 2554,
-     "kind": "incident",
-     "words": "0182: ticket #2554 · task #2554 · 2026-12-27 01:30 UTC · No activity for 24.2 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 45837,
-     "ticket": 2593,
-     "kind": "incident",
-     "words": "R6: PM task call (2593-261226131513) · task #2593 · 2026-12-27 01:15 UTC · claim held with no sign of work since Dec 26…"
     }
    ]
   },
@@ -22201,7 +22240,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11985,
+   "agent": 11991,
    "escalation": 133,
    "substitution": 2032,
    "person": 4207,
@@ -22315,7 +22354,7 @@
    },
    {
     "day": "2026-12-27",
-    "agent": 61,
+    "agent": 67,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22325,7 +22364,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 358,
+    "agent": 359,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22421,7 +22460,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7166,
+    "agent": 7171,
     "escalation": 116,
     "substitution": 1264,
     "person": 1505,
@@ -23715,8 +23754,17 @@
    },
    {
     "day": "2026-12-27",
+    "role": "ADR check",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-27",
     "role": "Project Manager",
-    "agent": 61,
+    "agent": 66,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23903,7 +23951,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 397,
+  "planning": 398,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
