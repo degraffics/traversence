@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T12:48:41.836Z",
+ "at": "2026-12-27T13:41:45.812Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10675,7 +10675,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,293 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
+   "why": "It stays down: open since Dec 27, 13:41 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (1,212 ms for 10 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-a",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -17996,7 +17996,7 @@
    "build_brief": "",
    "done_when": "support-reply-drafts-test passes",
    "session": "",
-   "returned": "Returned to the queue Dec 26, 13:07 UTC: PM task call (2531-261226010654) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -22017,8 +22017,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 73,
+   "count": 69,
    "last_day": [
+    {
+     "record": 46085,
+     "ticket": 2619,
+     "kind": "incident",
+     "words": "0182: ticket #2619 · task #2619 · 2026-12-27 13:30 UTC · No activity for 24.1 hours at Building (Priority 4: its stall …"
+    },
     {
      "record": 46061,
      "ticket": 1114,
@@ -22132,12 +22138,6 @@
      "ticket": 2174,
      "kind": "incident",
      "words": "0182: ticket #2174 · task #2174 · 2026-12-27 05:06 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 45886,
-     "ticket": 2160,
-     "kind": "incident",
-     "words": "0182: ticket #2160 · task #2160 · 2026-12-27 05:06 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -22170,13 +22170,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 12120,
+   "agent": 12127,
    "escalation": 133,
    "substitution": 2032,
    "person": 4207,
    "governance": 102
   },
-  "agent_share": 0.848,
+  "agent_share": 0.849,
   "days": [
    {
     "day": "2026-12-14",
@@ -22284,7 +22284,7 @@
    },
    {
     "day": "2026-12-27",
-    "agent": 196,
+    "agent": 203,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22390,7 +22390,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7185,
+    "agent": 7192,
     "escalation": 116,
     "substitution": 1264,
     "person": 1505,
@@ -23703,7 +23703,7 @@
    {
     "day": "2026-12-27",
     "role": "Project Manager",
-    "agent": 80,
+    "agent": 87,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
