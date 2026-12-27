@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T19:48:34.089Z",
+ "at": "2026-12-27T20:02:02.366Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10683,7 +10683,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 10, accounted for 1 (received 10, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,140 ms for 10 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10896,7 +10896,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Delayed",
+   "status": "Ready",
    "late": false
   },
   {
@@ -21586,6 +21586,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2644,
+   "at_utc": "2026-12-27T20:01:10Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Bluehost stays down",
+   "what": "Alarm: Bluehost stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8795 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "source": "The system: an alarm (limit:bluehost)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2644 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Delayed",
+   "late": false
   }
  ],
  "corrections": {
@@ -22178,7 +22217,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 12299,
+   "agent": 12301,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
@@ -22292,7 +22331,7 @@
    },
    {
     "day": "2026-12-27",
-    "agent": 375,
+    "agent": 377,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -22302,7 +22341,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 361,
+    "agent": 362,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22398,7 +22437,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7227,
+    "agent": 7228,
     "escalation": 116,
     "substitution": 1264,
     "person": 1506,
@@ -23693,7 +23732,7 @@
    {
     "day": "2026-12-27",
     "role": "ADR check",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23711,7 +23750,7 @@
    {
     "day": "2026-12-27",
     "role": "Project Manager",
-    "agent": 122,
+    "agent": 123,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -23925,7 +23964,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 396,
+  "planning": 397,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
