@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T09:50:47.444Z",
+ "at": "2026-12-27T10:05:46.852Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10667,7 +10667,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,716 ms for 8 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
+   "why": "It stays down: open since Dec 27, 10:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (1,293 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -20458,45 +20458,6 @@
    "late": false
   },
   {
-   "id": 2607,
-   "at_utc": "2026-12-26T10:05:02Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Listings pipeline (job) keeps flapping",
-   "what": "Alarm: Listings pipeline (job) keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 26, 6:00 PM UTC · last started Dec 26, 5:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-6560. Opened by the syst",
-   "source": "The system: an alarm (joblate:listings_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2607 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2609,
    "at_utc": "2026-12-26T11:00:38Z",
    "gauge": "area:issues",
@@ -21648,6 +21609,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2643,
+   "at_utc": "2026-12-27T10:05:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: stage:preflight stays down",
+   "what": "Alarm: stage:preflight stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 27, 09:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6581. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
+   "source": "The system: an alarm (ops:pf:stopped)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2643 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -22087,8 +22087,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 84,
+   "count": 85,
    "last_day": [
+    {
+     "record": 45934,
+     "ticket": 2603,
+     "kind": "incident",
+     "words": "0182: ticket #2603 · task #2603 · 2026-12-27 09:50 UTC · No activity for 24.1 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 45926,
      "ticket": 2600,
@@ -22202,12 +22208,6 @@
      "ticket": 2534,
      "kind": "incident",
      "words": "0182: ticket #2534 · task #2534 · 2026-12-27 03:45 UTC · No activity for 4.7 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 45864,
-     "ticket": 2527,
-     "kind": "incident",
-     "words": "0182: ticket #2527 · task #2527 · 2026-12-27 03:35 UTC · No activity for 22.6 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -22240,7 +22240,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11995,
+   "agent": 11998,
    "escalation": 133,
    "substitution": 2032,
    "person": 4207,
@@ -22354,7 +22354,7 @@
    },
    {
     "day": "2026-12-27",
-    "agent": 71,
+    "agent": 74,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22364,7 +22364,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 360,
+    "agent": 361,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22460,7 +22460,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7174,
+    "agent": 7175,
     "escalation": 116,
     "substitution": 1264,
     "person": 1505,
@@ -22492,7 +22492,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 45,
+    "agent": 46,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23755,7 +23755,7 @@
    {
     "day": "2026-12-27",
     "role": "ADR check",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23764,7 +23764,16 @@
    {
     "day": "2026-12-27",
     "role": "Project Manager",
-    "agent": 69,
+    "agent": 70,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-27",
+    "role": "Ticket guard",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23957,6 +23966,6 @@
   "implementation": 0,
   "confirmation": 133,
   "stuck": 49,
-  "done": 42
+  "done": 43
  }
 }
