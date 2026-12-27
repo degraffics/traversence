@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T10:05:46.852Z",
+ "at": "2026-12-27T11:49:41.045Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -88,6 +88,14 @@
    "tier": null,
    "offered_utc": "",
    "at_utc": "2026-12-18T16:05:06Z"
+  },
+  {
+   "id": 2372,
+   "what": "Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "",
+   "at_utc": "2026-12-24T13:17:16Z"
   },
   {
    "id": 690,
@@ -8287,7 +8295,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (43 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (44 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10160,7 +10168,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10667,7 +10675,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 27, 10:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh is slow (1,293 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,293 ms for 5 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-65",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11040,7 +11048,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
-   "session": "",
+   "session": "PM task call (2272-261227110745)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -11059,7 +11067,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12339,7 +12347,7 @@
    "item": "Alarm: Weekly ladder report stays down",
    "what": "Alarm: Weekly ladder report stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 20, 10:13 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Weekly ladder report set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6254. Opened by the system; it closes by ",
+   "why": "It stays down: open since Dec 20, 10:13 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Weekly ladder report set aside by the scheduler (3 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6254. Opened by the system; it closes by ",
    "source": "The system: an alarm (dispatch:ladder_report)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12426,11 +12434,11 @@
    "tier": 2,
    "build_brief": "Task #2372: Cart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout\nWhy: Refresher given in the Cart/Shop session. Recommendations: (1) Delete with Undo, Save for later, Share text links, qty -/+ for plans/packs/domains; suggest a change to 0096. (2) Cart and Shop open with the rail narrowed (the existing Hide labels state); suggest a change to 0154 §6. (3) One list for all cart lines, sticky Subtotal panel with promo and one Proceed to checkout, checkout as the next s (source: Session (session_01CXLi5heu59kLvKgXXmErQ8), in Create new ticket, 2026-12-24 13:17 UTC · Create new ticket, draft #44)\nGoal: The revenue goal: the one cart's checkout (0154 §6)\nIn scope: In scope:\nCart and Shop: remove/save-for-later row, rail narrowed on cart and Shop, one list with a Subtotal panel and one Proceed to checkout\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found 0096 (GO Codes: no account needed, a cart, guest checkout, Manage GO Codes), decisions/0096-go-codes-guest-checkout-and-manage.md).\nSomeone to have it (Take it) once it is queued.\nThe launch gate it serves, a live harm, the revenue goal or the money it protects (0181 §2, R5): otherwise it is logged, not built.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nEvery page it changes checked at 1280 and 390 with no sideways scroll (R7, R17).\nIts FAQ entry, from a visitor's view (R16).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nAnything in Money, billing, refunds above the threshold, contracts beyond what this names: its own ticket, with its review (0180 §4).\nDone when: /qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.\nDecisions: 0052 One Messaging System, Open Links, and the Private Address Book; 0096 GO Codes: no account needed, a cart, guest checkout, Manage GO Codes; 0098 One order system: orders, payments, refunds, deposits, chargebacks, subscriptions; 0154 Free, Creator and Business: Who Pays for What, and How Upgrades Are Offered\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "/qr/cart.php shows 'Check out' and 'Save for later'; the checkout on /qr/cart.php shows 'Customer', 'Billing', 'Shipping', 'Review', 'Charged now' and 'Held while it registers'; test_cart_hold-test passes; /faq.php shows 'tv_go'; /terms.php shows 'non-refundable once registered'.",
-   "session": "PM task call (2372-261226142142)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 27, 10:55 UTC: PM task call (2372-261226142142) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12439,9 +12447,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "Stalled",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Ready",
    "late": false
   },
   {
@@ -16226,7 +16234,7 @@
    "build_brief": "",
    "done_when": "A Tier V answer from the test Founder login is refused with the reason, and the 'to him' match checks his account id, not the name; a test covers both",
    "session": "",
-   "returned": "Returned to the queue Dec 26, 10:15 UTC: PM task call (2481-261225141457) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17922,7 +17930,7 @@
    "build_brief": "",
    "done_when": "founder_answer_flow-test passes",
    "session": "",
-   "returned": "Returned to the queue Dec 26, 10:44 UTC: PM task call (2529-261225224410) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -18911,7 +18919,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21570,84 +21578,6 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
-  },
-  {
-   "id": 2642,
-   "at_utc": "2026-12-27T09:50:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 27, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 15 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2642 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2643,
-   "at_utc": "2026-12-27T10:05:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: stage:preflight stays down",
-   "what": "Alarm: stage:preflight stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 27, 09:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight: a run stopped at 196 of 196. What to do: Continue it from there, or cancel it Its alarm: https://traversence.com/admin/config/control#cb-alarm-6581. Opened by the system; it closes by itself when the alarm clears and stops flapping.",
-   "source": "The system: an alarm (ops:pf:stopped)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2643 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
   }
  ],
  "corrections": {
@@ -22087,8 +22017,50 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 85,
+   "count": 78,
    "last_day": [
+    {
+     "record": 46061,
+     "ticket": 1114,
+     "kind": "incident",
+     "words": "0182: ticket #1114 · task #1114 · 2026-12-27 11:10 UTC · No activity for 18.1 hours at Confirmation (Priority 4: its st…"
+    },
+    {
+     "record": 46056,
+     "ticket": 736,
+     "kind": "incident",
+     "words": "0182: ticket #736 · task #736 · 2026-12-27 11:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 46055,
+     "ticket": 2563,
+     "kind": "incident",
+     "words": "0182: ticket #2563 · task #2563 · 2026-12-27 11:05 UTC · No activity for 18 hours at Confirmation (Priority 4: its stal…"
+    },
+    {
+     "record": 46053,
+     "ticket": 704,
+     "kind": "incident",
+     "words": "0182: ticket #704 · task #704 · 2026-12-27 11:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 46052,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2026-12-27 11:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 46051,
+     "ticket": 723,
+     "kind": "incident",
+     "words": "0182: ticket #723 · task #723 · 2026-12-27 11:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 46050,
+     "ticket": 2372,
+     "kind": "incident",
+     "words": "R6: PM task call (2372-261226142142) · task #2372 · 2026-12-27 10:55 UTC · claim held with no sign of work since Dec 26…"
+    },
     {
      "record": 45934,
      "ticket": 2603,
@@ -22166,48 +22138,6 @@
      "ticket": 2160,
      "kind": "incident",
      "words": "0182: ticket #2160 · task #2160 · 2026-12-27 05:06 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 45884,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "0182: ticket #2162 · task #2162 · 2026-12-27 05:06 UTC · No activity for 18 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 45881,
-     "ticket": 738,
-     "kind": "incident",
-     "words": "0182: ticket #738 · task #738 · 2026-12-27 05:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 45880,
-     "ticket": 751,
-     "kind": "incident",
-     "words": "0182: ticket #751 · task #751 · 2026-12-27 05:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 45879,
-     "ticket": 707,
-     "kind": "incident",
-     "words": "0182: ticket #707 · task #707 · 2026-12-27 05:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 45878,
-     "ticket": 1321,
-     "kind": "incident",
-     "words": "0182: ticket #1321 · task #1321 · 2026-12-27 05:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 45874,
-     "ticket": 2573,
-     "kind": "incident",
-     "words": "0182: ticket #2573 · task #2573 · 2026-12-27 04:20 UTC · No activity for 17 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 45866,
-     "ticket": 2534,
-     "kind": "incident",
-     "words": "0182: ticket #2534 · task #2534 · 2026-12-27 03:45 UTC · No activity for 4.7 hours at Confirmation (Priority 2: its sta…"
     }
    ]
   },
@@ -22240,13 +22170,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11998,
+   "agent": 12118,
    "escalation": 133,
    "substitution": 2032,
    "person": 4207,
    "governance": 102
   },
-  "agent_share": 0.847,
+  "agent_share": 0.848,
   "days": [
    {
     "day": "2026-12-14",
@@ -22354,7 +22284,7 @@
    },
    {
     "day": "2026-12-27",
-    "agent": 74,
+    "agent": 194,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22436,7 +22366,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1203,
+    "agent": 1314,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22460,7 +22390,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7175,
+    "agent": 7183,
     "escalation": 116,
     "substitution": 1264,
     "person": 1505,
@@ -22492,7 +22422,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 46,
+    "agent": 47,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23763,8 +23693,17 @@
    },
    {
     "day": "2026-12-27",
+    "role": "Guard rails",
+    "agent": 111,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-27",
     "role": "Project Manager",
-    "agent": 70,
+    "agent": 78,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23773,7 +23712,7 @@
    {
     "day": "2026-12-27",
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23960,12 +23899,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 398,
+  "planning": 396,
   "briefs_being_completed": 10,
-  "building": 2,
+  "building": 1,
   "implementation": 0,
-  "confirmation": 133,
+  "confirmation": 134,
   "stuck": 49,
-  "done": 43
+  "done": 44
  }
 }
