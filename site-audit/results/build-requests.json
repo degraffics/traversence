@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T02:48:15.874Z",
+ "at": "2026-12-28T03:48:25.332Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6425,7 +6425,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1116 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 804.4 h (about 2 an hour, done in about 264 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1065 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 810.5 h (about 2 an hour, done in about 266 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "alarms-841.zip",
@@ -10176,7 +10176,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10683,7 +10683,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,140 ms for 10 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,140 ms for 10 records (usual 12 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21556,7 +21556,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8884 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8883 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22025,8 +22025,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 41,
+   "count": 39,
    "last_day": [
+    {
+     "record": 46413,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-28 03:10 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
     {
      "record": 46355,
      "ticket": 759,
@@ -22140,12 +22146,6 @@
      "ticket": 2372,
      "kind": "incident",
      "words": "R6: PM task call (2372-261226142142) · task #2372 · 2026-12-27 10:55 UTC · claim held with no sign of work since Dec 26…"
-    },
-    {
-     "record": 45934,
-     "ticket": 2603,
-     "kind": "incident",
-     "words": "0182: ticket #2603 · task #2603 · 2026-12-27 09:50 UTC · No activity for 24.1 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
