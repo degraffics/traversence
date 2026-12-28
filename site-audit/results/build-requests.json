@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T01:48:34.961Z",
+ "at": "2026-12-28T02:48:15.874Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -13923,7 +13923,7 @@
    "build_brief": "Task #2415: Intuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe\nWhy: Jason, 2026-12-25: 'Shouldnt the plan/design/build run the sandbox check or have an agent run a sim for this?' (playbook principle 11). The check can't run from a session: no keys, the Intuit hosts are refused, and the realm token is encrypted on the server (move 21622). #2372's design depends on item 2. No real money moves (R29): testHere() and guardReal() first; staging only; nothing on live. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-25 01:45 UTC · Create new ticket, draft #61)\nGoal: Intuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe\nIn scope: In scope:\nIntuit sandbox probe for #2372's Planning: a small staging-only probe, run by the site's own code under QuickBooksPay::testHere() (sandbox forced), records with raw response codes on #2372: (1) authorize capture:false, (2) capture less than authorized and what happens to the rest, (3) a second capture refused, (4) a quick void, (5) lookup by Request-Id, (6) the authorization's lifetime, (7) whethe\n\nNeeds:\nThe ADR manager's check, asked on the ticket once it is queued (R20): The site can't tell which of these sets it: 0121 (A business's own discount codes), decisions/0121-business-discount-codes.md; \"I'm on the Traversence team. What happens to the records Data cleanup takes off?\", faq.md#i-m-on-the-traversence-team-what-happens-to-the-records-data; \"I'm on the Traversence team. What happens to a ticket once it's approved, and what does \"ready to run\" mean?\", faq.md#i-m-on-the-traversence-team-what-happens-to-a-ticket-once-it; \"What happens to my printed codes if my plan ends?\", faq.md#what-happens-to-my-printed-codes-if-my-plan-ends.\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run\nDecisions: 0117 White Glove access: our agent's standing grant, automatic with the plan, scoped by the Terms; 0121 A business's own discount codes; 0165 Staging is the live site in safe mode; Publish merges it into live\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "On staging, the probe writes items 1-7 with Intuit's raw codes to #2372's record; a test shows the probe refuses to run outside sandbox (guardReal) and moves no real money; the probe is removed or switched off after its run",
    "session": "",
-   "returned": "Returned to the queue Dec 27, 02:30 UTC: PM task call (2415-261225071415) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": true,
@@ -21556,7 +21556,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8739 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8884 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22025,7 +22025,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 42,
+   "count": 41,
    "last_day": [
     {
      "record": 46355,
@@ -22178,7 +22178,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11727,
+   "agent": 11728,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
@@ -22292,7 +22292,7 @@
    },
    {
     "day": "2026-12-28",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22398,7 +22398,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6822,
+    "agent": 6823,
     "escalation": 116,
     "substitution": 1264,
     "person": 1506,
@@ -23720,7 +23720,7 @@
    {
     "day": "2026-12-28",
     "role": "Project Manager",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
