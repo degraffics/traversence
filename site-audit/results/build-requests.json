@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T08:48:12.273Z",
+ "at": "2026-12-28T09:16:21.218Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21556,7 +21556,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8735 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8883 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21585,6 +21585,45 @@
    "shown": "planning",
    "shown_stage": "Planning · design",
    "status": "Delayed",
+   "late": false
+  },
+  {
+   "id": 2645,
+   "at_utc": "2026-12-28T09:15:38Z",
+   "gauge": "area:preflight",
+   "build": "",
+   "item": "Pre-flight: Bluehost is not ready",
+   "what": "Pre-flight: Bluehost is not ready",
+   "was": "task",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (415 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 8883 overlapping job run(s), 0 ru… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "source": "The system: a red pre-flight line (pf:svc:bluehost)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expecte",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2645 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
    "late": false
   }
  ],
@@ -22028,6 +22067,12 @@
    "count": 25,
    "last_day": [
     {
+     "record": 46476,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2026-12-28 09:10 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
      "record": 46460,
      "ticket": 2160,
      "kind": "incident",
@@ -22140,12 +22185,6 @@
      "ticket": 2563,
      "kind": "incident",
      "words": "0182: ticket #2563 · task #2563 · 2026-12-27 11:05 UTC · No activity for 18 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 46053,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "0182: ticket #704 · task #704 · 2026-12-27 11:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
     }
    ]
   },
@@ -22178,7 +22217,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11777,
+   "agent": 11778,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
@@ -22292,7 +22331,7 @@
    },
    {
     "day": "2026-12-28",
-    "agent": 62,
+    "agent": 63,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22302,7 +22341,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 361,
+    "agent": 362,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23719,6 +23758,15 @@
    },
    {
     "day": "2026-12-28",
+    "role": "ADR check",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-28",
     "role": "Project Manager",
     "agent": 28,
     "escalation": 0,
@@ -23925,7 +23973,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 396,
+  "planning": 397,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
