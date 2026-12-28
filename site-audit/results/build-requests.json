@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T16:48:36.605Z",
+ "at": "2026-12-28T17:48:18.242Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -5524,7 +5524,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -8303,7 +8303,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (48 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (49 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9762,7 +9762,7 @@
    "tier": 2,
    "build_brief": "Blueprint Step 11 (Jason 00:12: the audit team reads like a person). (1) TaskCall::onVerifyUnread: when it opens a live-read gap (the 2nd unread of one page), it also starts the account advocate's walk (TeamRunner) for the account type the Done when names (Business owner for a listing/kit page, Staff views for /admin/, Guest otherwise). The walk's result goes on the ticket; its pass records 'Live-read gap closed (#2067 r6g)', which lifts the gap so the verify runs again with the walk as evidence. (2) live-read.mjs saves the ticket's thread (from /api/queue-read.php) beside the pages for every verify, so records on the thread (a CFO record, an Editor review) can be judged. (3) tools/pm-run-tests/audit-route-2162-test.py covers both, from #139's and #2144's histories.",
    "done_when": "audit-route-2162-test passes",
-   "session": "",
+   "session": "PM task call (2162-261228171245)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -21556,7 +21556,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8884 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
+   "why": "It stays down: open since Dec 27, 20:01 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 8886 overlapping job run(s), 0 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the ",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21595,7 +21595,7 @@
    "item": "Pre-flight: Bluehost is not ready",
    "what": "Pre-flight: Bluehost is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (363 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 8884 overlapping job run(s), 0 ru… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
+   "why": "The pre-flight line \"Bluehost\" is not ready: The site's email: Signed in to mail.traversence.com:465 and left without sending (318 ms). cPanel's API: answered (47 cron lines). Resource use: No outside call failed in the last hour; 8885 overlapping job run(s), 0 ru… Its line: https://traversence.com/admin/config/preflight#pf-svc-bluehost. Opened by the system; it closes by itself when the line pass",
    "source": "The system: a red pre-flight line (pf:svc:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22064,8 +22064,20 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 21,
+   "count": 22,
    "last_day": [
+    {
+     "record": 46693,
+     "ticket": 2253,
+     "kind": "incident",
+     "words": "0182: ticket #2253 · task #2253 · 2026-12-28 17:12 UTC · No activity for 12 hours at Confirmation (Priority 4: its stal…"
+    },
+    {
+     "record": 46654,
+     "ticket": 2373,
+     "kind": "incident",
+     "words": "0182: ticket #2373 · task #2373 · 2026-12-28 17:12 UTC · No activity for 24.1 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 46613,
      "ticket": 2033,
@@ -22173,18 +22185,6 @@
      "ticket": 2644,
      "kind": "incident",
      "words": "0182: ticket #2644 · task #2644 · 2026-12-27 22:05 UTC · No activity for 2.1 hours at Planning (Priority 1: its stall t…"
-    },
-    {
-     "record": 46298,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-27 21:10 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 46287,
-     "ticket": 2590,
-     "kind": "incident",
-     "words": "R6: PM task call (2590-261226070422) · task #2590 · 2026-12-27 19:10 UTC · claim held with no sign of work since Dec 27…"
     }
    ]
   },
@@ -22217,13 +22217,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11882,
+   "agent": 11985,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
    "governance": 102
   },
-  "agent_share": 0.846,
+  "agent_share": 0.847,
   "days": [
    {
     "day": "2026-12-15",
@@ -22331,7 +22331,7 @@
    },
    {
     "day": "2026-12-28",
-    "agent": 167,
+    "agent": 270,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22437,7 +22437,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6863,
+    "agent": 6947,
     "escalation": 116,
     "substitution": 1264,
     "person": 1506,
@@ -22501,7 +22501,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 2060,
+    "agent": 2074,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22517,7 +22517,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1190,
+    "agent": 1195,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23777,7 +23777,7 @@
    {
     "day": "2026-12-28",
     "role": "Project Manager",
-    "agent": 53,
+    "agent": 137,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23795,7 +23795,7 @@
    {
     "day": "2026-12-28",
     "role": "result vs time (#2067)",
-    "agent": 57,
+    "agent": 71,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23804,7 +23804,7 @@
    {
     "day": "2026-12-28",
     "role": "the deciding PM (#2035)",
-    "agent": 40,
+    "agent": 45,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
