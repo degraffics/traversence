@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T04:49:39.537Z",
+ "at": "2026-12-29T05:49:47.093Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -8295,7 +8295,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (50 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (51 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9754,8 +9754,8 @@
    "tier": 2,
    "build_brief": "Blueprint Step 11 (Jason 00:12: the audit team reads like a person). (1) TaskCall::onVerifyUnread: when it opens a live-read gap (the 2nd unread of one page), it also starts the account advocate's walk (TeamRunner) for the account type the Done when names (Business owner for a listing/kit page, Staff views for /admin/, Guest otherwise). The walk's result goes on the ticket; its pass records 'Live-read gap closed (#2067 r6g)', which lifts the gap so the verify runs again with the walk as evidence. (2) live-read.mjs saves the ticket's thread (from /api/queue-read.php) beside the pages for every verify, so records on the thread (a CFO record, an Editor review) can be judged. (3) tools/pm-run-tests/audit-route-2162-test.py covers both, from #139's and #2144's histories.",
    "done_when": "audit-route-2162-test passes",
-   "session": "PM task call (2162-261228171245)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 29, 05:14 UTC: PM task call (2162-261228171245) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10675,7 +10675,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 6, accounted for 2 (received 6, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,698 ms for 6 records (usual 10 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-66",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21978,8 +21978,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 23,
+   "count": 21,
    "last_day": [
+    {
+     "record": 46862,
+     "ticket": 2162,
+     "kind": "incident",
+     "words": "R6: PM task call (2162-261228171245) · task #2162 · 2026-12-29 05:14 UTC · claim held with no sign of work since Dec 28…"
+    },
     {
      "record": 46856,
      "ticket": 2033,
@@ -22093,12 +22099,6 @@
      "ticket": 736,
      "kind": "incident",
      "words": "0182: ticket #736 · task #736 · 2026-12-28 11:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 46476,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-28 09:10 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -22131,13 +22131,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11795,
+   "agent": 11867,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
    "governance": 102
   },
-  "agent_share": 0.845,
+  "agent_share": 0.846,
   "days": [
    {
     "day": "2026-12-16",
@@ -22245,7 +22245,7 @@
    },
    {
     "day": "2026-12-29",
-    "agent": 13,
+    "agent": 85,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22351,7 +22351,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6836,
+    "agent": 6851,
     "escalation": 116,
     "substitution": 1264,
     "person": 1506,
@@ -22415,7 +22415,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 2093,
+    "agent": 2115,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22431,7 +22431,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1199,
+    "agent": 1234,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23709,7 +23709,25 @@
    {
     "day": "2026-12-29",
     "role": "Project Manager",
-    "agent": 13,
+    "agent": 28,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-29",
+    "role": "result vs time (#2067)",
+    "agent": 22,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-29",
+    "role": "the deciding PM (#2035)",
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
