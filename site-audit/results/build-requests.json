@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T09:50:50.963Z",
+ "at": "2026-12-29T10:17:11.346Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21541,15 +21541,15 @@
    "late": false
   },
   {
-   "id": 2648,
-   "at_utc": "2026-12-29T09:50:04Z",
+   "id": 2649,
+   "at_utc": "2026-12-29T10:16:23Z",
    "gauge": "area:alarms",
    "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
+   "item": "Alarm: W9 Landmarks and places on demand keeps flapping",
+   "what": "Alarm: W9 Landmarks and places on demand keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 29, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 12 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/rec: received 50, accounted for 48 (received 50, counted 48). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "source": "The system: an alarm (ep:crawl/rec:count)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
@@ -21560,17 +21560,17 @@
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2648 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2649 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -22170,7 +22170,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11870,
+   "agent": 11878,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
@@ -22284,7 +22284,7 @@
    },
    {
     "day": "2026-12-29",
-    "agent": 88,
+    "agent": 96,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22294,7 +22294,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 365,
+    "agent": 366,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22366,7 +22366,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1010,
+    "agent": 1016,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22422,7 +22422,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 59,
+    "agent": 60,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23748,7 +23748,16 @@
    {
     "day": "2026-12-29",
     "role": "ADR check",
-    "agent": 1,
+    "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-29",
+    "role": "Guard rails",
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23758,6 +23767,15 @@
     "day": "2026-12-29",
     "role": "Project Manager",
     "agent": 30,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-29",
+    "role": "Ticket guard",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23968,6 +23986,6 @@
   "implementation": 0,
   "confirmation": 135,
   "stuck": 49,
-  "done": 44
+  "done": 43
  }
 }
