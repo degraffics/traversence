@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T10:17:11.346Z",
+ "at": "2026-12-29T11:47:44.927Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -408,6 +408,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:00:13Z",
    "at_utc": "2026-12-11T18:53:02Z"
+  },
+  {
+   "id": 1241,
+   "what": "Tier 4 review of task #1216: Alarm: Bluehost stays down",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-17T22:30:21Z",
+   "at_utc": "2026-12-12T20:35:11Z"
   },
   {
    "id": 1286,
@@ -7849,13 +7857,13 @@
    "tier": null,
    "build_brief": "Task #1241: Tier 4 review of task #1216: Alarm: Bluehost stays down\nWhy: Tier 4 review (decisions/0180 §4) of task #1216: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3657). (source: the CIO (Tier 4 review of task #1216))\nGoal: Protects the live site's availability (live harm if hosting stays down, R5): the CIO with the CTO review the alarm 'Bluehost stays down' (task #1216) before it is closed, per decisions/0180 §4 (Tier 4 review) and decisions/0171 §7's note of 2026-12-09 (stays-down alarms open a ticket; a page-load/database duty part down is Critical); Bluehost has no backup (decisions/0163, services table: 'no back\nDone when: The Tier 4 review's 5 checks (logbook run #3657) are recorded on this ticket with the CIO's and CTO's verdict, and the Bluehost alarm is cleared on the board (alarm closed by itself, 0171 §7 note) or its live-harm state is passed to Tier 5 as a Decision Brief.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "The Tier 4 review's 5 checks (logbook run #3657) are recorded on this ticket with the CIO's and CTO's verdict, and the Bluehost alarm is cleared on the board (alarm closed by itself, 0171 §7 note) or its live-harm state is passed to Tier 5 as a Decision Brief.",
-   "session": "PM task call (1241-261228231346)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 29, 11:15 UTC: PM task call (1241-261228231346) was silent on it.",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"No site file and no repository tooling file to scope: #1241 is a Tier 4 review of alarm #1216 (decisions/0180 §4), so queue.py plan would be refused. As answered on questions #21130, #21403 and #21628, it should be routed as a review task (no draft, no scope) by the Project Manager. Who decides: th…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -7864,9 +7872,9 @@
    "offered_utc": "2026-12-17T22:30:21Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "In progress",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -8295,7 +8303,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (51 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (52 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10675,7 +10683,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 9, accounted for 1 (received 9, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 5, accounted for 3 (received 5, counted 3). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21565,7 +21573,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -22017,8 +22025,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 21,
+   "count": 14,
    "last_day": [
+    {
+     "record": 46986,
+     "ticket": 1241,
+     "kind": "incident",
+     "words": "R6: PM task call (1241-261228231346) · task #1241 · 2026-12-29 11:15 UTC · claim held with no sign of work since Dec 28…"
+    },
     {
      "record": 46947,
      "ticket": 2033,
@@ -22096,48 +22110,6 @@
      "ticket": 2033,
      "kind": "incident",
      "words": "0182: ticket #2033 · task #2033 · 2026-12-28 15:15 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 46553,
-     "ticket": 2382,
-     "kind": "incident",
-     "words": "0182: ticket #2382 · task #2382 · 2026-12-28 11:11 UTC · No activity for 18.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 46550,
-     "ticket": 2258,
-     "kind": "incident",
-     "words": "0182: ticket #2258 · task #2258 · 2026-12-28 11:11 UTC · No activity for 18.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 46547,
-     "ticket": 2174,
-     "kind": "incident",
-     "words": "0182: ticket #2174 · task #2174 · 2026-12-28 11:11 UTC · No activity for 18 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 46514,
-     "ticket": 1014,
-     "kind": "incident",
-     "words": "0182: ticket #1014 · task #1014 · 2026-12-28 11:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 46513,
-     "ticket": 723,
-     "kind": "incident",
-     "words": "0182: ticket #723 · task #723 · 2026-12-28 11:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 46512,
-     "ticket": 731,
-     "kind": "incident",
-     "words": "0182: ticket #731 · task #731 · 2026-12-28 11:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 46511,
-     "ticket": 734,
-     "kind": "incident",
-     "words": "0182: ticket #734 · task #734 · 2026-12-28 11:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
     }
    ]
   },
@@ -22170,7 +22142,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11878,
+   "agent": 11913,
    "escalation": 133,
    "substitution": 2032,
    "person": 4208,
@@ -22284,7 +22256,7 @@
    },
    {
     "day": "2026-12-29",
-    "agent": 96,
+    "agent": 131,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22390,7 +22362,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6853,
+    "agent": 6867,
     "escalation": 116,
     "substitution": 1264,
     "person": 1506,
@@ -22422,7 +22394,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 60,
+    "agent": 61,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22454,7 +22426,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 2115,
+    "agent": 2130,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22470,7 +22442,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 1234,
+    "agent": 1239,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23766,7 +23738,7 @@
    {
     "day": "2026-12-29",
     "role": "Project Manager",
-    "agent": 30,
+    "agent": 44,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23775,7 +23747,7 @@
    {
     "day": "2026-12-29",
     "role": "Ticket guard",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23784,7 +23756,7 @@
    {
     "day": "2026-12-29",
     "role": "result vs time (#2067)",
-    "agent": 22,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23793,7 +23765,7 @@
    {
     "day": "2026-12-29",
     "role": "the deciding PM (#2035)",
-    "agent": 35,
+    "agent": 40,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23980,9 +23952,9 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 395,
+  "planning": 396,
   "briefs_being_completed": 10,
-  "building": 1,
+  "building": 0,
   "implementation": 0,
   "confirmation": 135,
   "stuck": 49,
