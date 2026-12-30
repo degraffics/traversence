@@ -12018,6 +12018,21 @@
    "evidence": "r2c: the CTO's two notes (move 892) folded in. A run's moves are bounded by MAX_S 240 s, well inside the lock's 600 s, so the lock never lapses under a live run; the rest are woken at once. A merge that waits at apply time takes no MAX_MOVES slot (only done moves count). Same planned-zone fix (move 893). PR #3057 head f5f10e61, zip sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9; tests 38/65/45/7 ok, preflight passed, map Go, rules Go, zipcheck clean. Needs build and CTO tier4 on this sha.",
    "ticket": 326,
    "at": "2026-12-30T20:07:19Z"
+  },
+  {
+   "n": 899,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2c re-gate, build Go (PR #3057 head ad1d080, mirror edf40d5). My blocker (891) is fixed: api/place.php's hub children select g.status and add soon:true for a planned zone (count and narrowing kept, R26). classic.php's chip reads '\u2026 \u00b7 Coming soon (N)' only when soon is set. suggest.php gives soon and sub 'Coming soon'. place search and journeys.php show within as '<hub> \u00b7 Coming soon' through a CASE on a constant. An active zone shows as before: soon false, the name, count, 'Region' and within are unchanged (diffs are only those lines; the Borderlands read as active in the test). Tests ec=0 paused and unpaused on the laid copy: zones-coming-soon 7/7 (live alone: 5 fail, as expected), place-cleanup-auto 38, place-cleanup 65, place-resolver 45. Zipcheck clean; php -l clean. The rest is as at 891 (migration twice on MariaDB, backlog, Undo, own_codes_tick intact).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2c re-gate, build Go (PR #3057 head ad1d080, mirror edf40d5). My blocker (891) is fixed: api/place.php's hub children select g.status and add soon:true for a planned zone (count and narrowing kept, R26). classic.php's chip reads '\u2026 \u00b7 Coming soon (N)' only when soon is set. suggest.php gives soon and sub 'Coming soon'. place search and journeys.php show within as '<hub> \u00b7 Coming soon' through a CASE on a constant. An active zone shows as before: soon false, the name, count, 'Region' and within are unchanged (diffs are only those lines; the Borderlands read as active in the test). Tests ec=0 paused and unpaused on the laid copy: zones-coming-soon 7/7 (live alone: 5 fail, as expected), place-cleanup-auto 38, place-cleanup 65, place-resolver 45. Zipcheck clean; php -l clean. The rest is as at 891 (migration twice on MariaDB, backlog, Undo, own_codes_tick intact).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "c990e98ef69256526aedc929feecf883bb06c278a8537c77161d7bfd8134542c",
+   "at": "2026-12-30T20:07:28Z"
   }
  ]
 }
