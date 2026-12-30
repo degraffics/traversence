@@ -8341,6 +8341,21 @@
    "verdict": "go",
    "sha": "070acb00f9ce141a129f6011b3c99482beb461ddfc1b9ea4936eb592f588b29d",
    "at": "2026-12-30T14:50:36Z"
+  },
+  {
+   "n": 624,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, support #322 C2, our own GO codes (PR #3042 at aa80e295, zip 070acb00\u2026, base live 4c81a18). php -l is clean. (1) The system owner as a payload flag, with owner_user_id and entity_id NULL and no schema change: accepted. OwnCodes::is() and WHERE require kind url, both owners NULL and payload {\"system\":\"traversence\"\u2026}, which only OwnCodes::create writes. Targets go through ShortCodes::sitePath: our host only, a single leading slash, NO_SHARE refusing admin and API paths, so it can't be an open redirect. They're always dynamic, capped at MAX, with repoint history and Undo, switch-off kept, and no cart or order. (2) The permission market/codes.create and .edit through the tool manifest's rule, defaults staff in ops, sal and con: accepted, as the CIO can change them in Permissions (0109). Hardening note, not a blocker: AccountDeletion nulls a deleted member's short_codes.owner_user_id. If a member's own url code payload could ever begin with {\"system\":\"traversence\", it would then read as ours. Make is() also require the payload's 'by' to be a staff login, or have AccountDeletion mark such rows, in a later release.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, support #322 C2, our own GO codes (PR #3042 at aa80e295, zip 070acb00\u2026, base live 4c81a18). php -l is clean. (1) The system owner as a payload flag, with owner_user_id and entity_id NULL and no schema change: accepted. OwnCodes::is() and WHERE require kind url, both owners NULL and payload {\"system\":\"traversence\"\u2026}, which only OwnCodes::create writes. Targets go through ShortCodes::sitePath: our host only, a single leading slash, NO_SHARE refusing admin and API paths, so it can't be an open redirect. They're always dynamic, capped at MAX, with repoint history and Undo, switch-off kept, and no cart or order. (2) The permission market/codes.create and .edit through the tool manifest's rule, defaults staff in ops, sal and con: accepted, as the CIO can change them in Permissions (0109). Hardening note, not a blocker: AccountDeletion nulls a deleted member's short_codes.owner_user_id. If a member's own url code payload could ever begin with {\"system\":\"traversence\", it would then read as ours. Make is() also require the payload's 'by' to be a staff login, or have AccountDeletion mark such rows, in a later release.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "070acb00f9ce141a129f6011b3c99482beb461ddfc1b9ea4936eb592f588b29d",
+   "at": "2026-12-30T14:50:41Z"
   }
  ]
 }
