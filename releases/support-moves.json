@@ -10738,6 +10738,18 @@
    "evidence": "Follow-up from the CTO's Go (move 800, r2 fc6d699b), not blocking: after a merge, the kept town can hold two guide towns (anchors) with the same name, though nothing is orphaned or lost. Fold same-named guide towns into one, with their guides, requests and links, a ledger and Undo, in r3 or with listing-dupes (766).",
    "ticket": 326,
    "at": "2026-12-30T17:57:46Z"
+  },
+  {
+   "n": 803,
+   "event": "record",
+   "kind": "decision",
+   "note": "r2 (fc6d699b) has every gate: PM 798/799, build 801, CTO 800. Release & QA's nit is treated as a must-fix before first use: Replace::ids() swallows any read error as [], so a failed read could let a merge remove a town without moving its references. The run's backup covers it, but don't rely on that. Rule: nobody presses Re-place on live until a small follow-up (r2b) makes ids() fail closed (any error aborts the run with its reason, writing nothing), with a test. r2 can go live; the coverage check is read-only.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "r2 (fc6d699b) has every gate: PM 798/799, build 801, CTO 800. Release & QA's nit is treated as a must-fix before first use: Replace::ids() swallows any read error as [], so a failed read could let a merge remove a town without moving its references. The run's backup covers it, but don't rely on that. Rule: nobody presses Re-place on live until a small follow-up (r2b) makes ids() fail closed (any error aborts the run with its reason, writing nothing), with a test. r2 can go live; the coverage check is read-only.",
+   "ticket": 326,
+   "at": "2026-12-30T17:58:06Z"
   }
  ]
 }
