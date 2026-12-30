@@ -11529,6 +11529,32 @@
    "verdict": "go",
    "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
    "at": "2026-12-30T19:22:57Z"
+  },
+  {
+   "n": 863,
+   "task": 1387,
+   "ticket": 174,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read request, Done-when (support-action-result-test passes), thread, rulings (none Jason's own), earlier results. Ran php tools/support-step5-tests/support-action-result-test.php \"$SITE_APP\": 38 checks, 0 failed. Thread: support-live-read Verify sv-174-261226040117 (run 51893906694) 1 Go 0 No-go, release 872 live and byte-checked. The escalation is a stuck Diagnose step 3 (#736) that only re-asks for the test file, which has now been run: no data cause exists. Decided within Tier I: withdraw #736, ticket moves to Resolving.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Done-when met on live (Verify Go, 2026-12-26) and re-run here: 38 checks, 0 failed. Diagnose step 3 has no data cause to find; the escalation is closed at Tier I.",
+     "cite": "thread sv-174-261226040117; support-action-result-test.php"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 736,
+     "reason": "Done-when already passed on live and in this run; the Batch lane cannot run code, and there is no data cause to locate."
+    },
+    {
+     "type": "move",
+     "event": "Resolving",
+     "reason": "Done-when passed on live (Verify 1 Go, 0 No-go) and the test passes again, 38 checks, 0 failed."
+    }
+   ],
+   "session": "st-1387-261230192003"
   }
  ]
 }
