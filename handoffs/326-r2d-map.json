@@ -1,0 +1,121 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r2d",
+ "checked_against": "degraffics/traverse-3way-sync main 3a45a4c (Sync: 2026-12-30 20:42 UTC; r2c live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:forgetPages"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:children"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PageCache.php:forget"
+  },
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "table",
+   "name": "page_cache"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "page_cache",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/PageCache.php:forget",
+  "app/lib/PlaceCleanup.php:forgetPages",
+  "app/lib/Guides.php:children"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "a cleanup run (and its Undo) forgets the zone, hub and town lists (page_cache 'guides:kids2:'), as well as 'hub:' and 'guides:count2:', and nothing else",
+   "expected": "6 passed, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-pages.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r2c kept: the backlog run, events, the backstop, the lock, Undo, held crawl jobs, zone waits",
+   "expected": "38 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-auto.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r2/r2b kept: plan, apply, folds, Undo",
+   "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places",
+   "account": "executive",
+   "width": 390,
+   "element": "Towns filed in the wrong area",
+   "expected": "opens signed in with no sideways scroll; the ledger shows the site's run #1 with Undo; nothing else changed by this release",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 390,
+   "element": "the Ancient Borderlands' towns",
+   "expected": "no longer lists Abilene or any Albuquerque town; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#how-does-a-new-business-or-place-get-filed-in-the-right-area",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says the area and town pages show each move as soon as it is made; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new public page: one line in an admin library (the cleanup forgets one more page-cache prefix) and one FAQ entry's words.",
+ "data_note": "No data change: the run already forgets page_cache entries ('hub:', 'guides:count2:'); it now forgets 'guides:kids2:' too (a cache, rebuilt on the next view)."
+}
