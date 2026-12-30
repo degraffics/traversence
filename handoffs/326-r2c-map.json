@@ -1,7 +1,7 @@
 {
  "ticket": 326,
  "release": "place-funnel-r2c",
- "checked_against": "degraffics/traverse-3way-sync main 4dcc52e (Sync: 2026-12-30 19:10 UTC; r2b live, Release #909)",
+ "checked_against": "degraffics/traverse-3way-sync main edf40d5 (Sync: 2026-12-30 19:41 UTC; r2b and #322 C2d2 live)",
  "path": [
   {
    "kind": "manifest",
@@ -22,6 +22,10 @@
   {
    "kind": "library",
    "name": "app/lib/PlaceCleanup.php:plan"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:undrawnZone"
   },
   {
    "kind": "library",
@@ -96,7 +100,7 @@
   {
    "kind": "table",
    "name": "geo_hubs",
-   "access": "read",
+   "access": "write",
    "where": "live-db"
   },
   {
@@ -319,6 +323,49 @@
     ]
    },
    "note": "ticket key place-cleanup-held-crawl-job (move 849): a held job is never removed; one held is kept and the other folds onto it; both held and the merge waits"
+  },
+  {
+   "ref": "app/lib/PlaceResolver.php:undrawnZone",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undrawnZone",
+     "geo_hub_id === null",
+     "missing zone",
+     "not drawn"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceResolver.php:247 zones() (keeps every regions.md zone in 'all', drawn or not; nothing reads the undrawn ones)"
+    ]
+   },
+   "note": "the live read (2026-12-30 ~19:45 UTC) found geo_hubs holds only Ancient Borderlands: a town whose regions.md zone isn't drawn waits (never parked), with one ticket for the zone gap"
+  },
+  {
+   "ref": "app/migrations/2026-12-30_ancient_america_zones.sql",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ancient_america_geohubs",
+     "INSERT INTO geo_hubs",
+     "Mesa Verde & San Juan"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "regions.md:35 \"On the site (2026-09-30)\" names api/migrations/2026-10-01_ancient_america_geohubs.sql, which is in neither the live mirror (nor its deleted/ folder) nor either repository's history"
+    ]
+   },
+   "note": "carries out regions.md: the 14 planned zones as geo_hubs rows (PM, option (a), ticket 326); add-only, safe twice"
   }
  ],
  "done_when": [
@@ -326,8 +373,8 @@
    "page": "/admin/cluster-tools.php",
    "account": "none",
    "width": 1280,
-   "element": "PlaceCleanup by itself: the backlog run, safe twice, an event (a find creating a town) waking a run, the backstop catching a county change, the lock, Undo, a held crawl job kept or the merge waiting, a failure opening one ticket",
-   "expected": "31 ok, 0 failed on the live mirror with this zip laid over",
+   "element": "PlaceCleanup by itself: the backlog run, safe twice, an event (a find creating a town) waking a run, the backstop catching a county change, the lock, Undo, a held crawl job kept or the merge waiting, a failure opening one ticket; live's case: a town whose zone isn't drawn waits (never parked) with one zone-gap ticket, and the next run after the zone is drawn makes the duplicates one town there",
+   "expected": "38 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/place-tests/place-cleanup-auto.php"
   },
@@ -339,6 +386,15 @@
    "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "PlaceResolver kept (undrawnZone added beside it)",
+   "expected": "45 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-resolver.php"
   },
   {
    "page": "/admin/cluster-tools.php?view=places",
@@ -357,6 +413,15 @@
    "expected": "says towns filed in the wrong area are moved by the site itself, by its own rules, with no one having to press anything; no sideways scroll",
    "stage": "Verify",
    "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=albuquerque-metro",
+   "account": "none",
+   "width": 390,
+   "element": "Albuquerque Metropolitan Core",
+   "expected": "the zone's page opens, marked Coming soon, with one Albuquerque town; /hub/?geo=ancient-borderlands no longer lists Albuquerque or Abilene; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
  ],
  "placement": {
@@ -370,5 +435,5 @@
   "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
  },
  "public_page_note": "No new public page: an admin library change (manifests local/taxonomy), its Scheduler job, and one FAQ entry's words.",
- "data_note": "r2c: the backlog runs once on release by itself (a live data change): before it writes, the run keeps its own copy of every micro_clusters row (place_cleanup_runs.backup) and every changed row in its ledger, with Undo per run; a second run finds nothing to do (safe twice). Folds and key re-points as r2b (KEY_COLS, found in the schema). place_cleanup_state: the lock, a change marked, the last look (each site's own, staging-tables OWN). dispatch_state: Dispatcher::wake sets woken_at. support_tickets: a failed run opens one (place-cleanup-run-failed) through SupportIntake::receive('system')."
+ "data_note": "r2c: the backlog runs once on release by itself (a live data change): before it writes, the run keeps its own copy of every micro_clusters row (place_cleanup_runs.backup) and every changed row in its ledger, with Undo per run; a second run finds nothing to do (safe twice). Folds and key re-points as r2b (KEY_COLS, found in the schema). place_cleanup_state: the lock, a change marked, the last look (each site's own, staging-tables OWN). dispatch_state: Dispatcher::wake sets woken_at. support_tickets: a failed run opens one (place-cleanup-run-failed) through SupportIntake::receive('system'). geo_hubs: the 14 planned zones regions.md sets, added by app/migrations/2026-12-30_ancient_america_zones.sql (INSERT … SELECT … WHERE NOT EXISTS, safe twice); the first cleanup run after it files the 13 Albuquerque towns as one under Albuquerque Metropolitan Core."
 }

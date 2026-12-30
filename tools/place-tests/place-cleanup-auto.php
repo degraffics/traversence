@@ -156,6 +156,66 @@ $r11 = PlaceCleanup::auto($db);
 $t('…after the hour it looks again, and once the cause is fixed it runs', $r11['ran'] && $r11['why'] === 'a look again after the last run failed' && (PlaceCleanup::look($db)['error'] ?? '') === '', $r11);
 PlaceCleanup::$now = null;
 
+// ---- live's own case (the live read of 2026-12-30 ~19:45 UTC): geo_hubs has only Ancient Borderlands; the other regions.md zones aren't drawn
+// on the site yet. 13 "Albuquerque" towns and Abilene are filed under it. Abilene (Taylor County, TX: hub 15, no zone) leaves for its hub; the
+// Albuquerque towns have a zone (Albuquerque Metropolitan Core, regions.md) that isn't drawn: never parked (that would leave their listings
+// with no town), they wait, named, with one ticket for the zone gap; once the zone is drawn, the next run makes them one town there.
+PlaceResolver::reset();
+(function () { $r = new ReflectionProperty(PlaceCleanup::class, 'ready'); $r->setAccessible(true); $r->setValue(null, false); })();
+$lv = new PDO('sqlite::memory:');
+$lv->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$lv->sqliteCreateFunction('NOW', fn () => date('Y-m-d H:i:s'));
+foreach ([
+    'CREATE TABLE hubs (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, hub_number INT)',
+    'CREATE TABLE hub_counties (id INTEGER PRIMARY KEY AUTOINCREMENT, hub_number INT, state TEXT, county TEXT, geo_hub_id INT)',
+    'CREATE TABLE geo_hubs (id INTEGER PRIMARY KEY, hub_id INT, slug TEXT, name TEXT, status TEXT, sort_order INT)',
+    'CREATE TABLE micro_clusters (id INTEGER PRIMARY KEY AUTOINCREMENT, geo_hub_id INT, slug TEXT, name TEXT, primary_zip TEXT, associated_zips TEXT, center_lat REAL, center_lon REAL, source TEXT, confidence_score REAL, created_at TEXT, updated_at TEXT)',
+    'CREATE TABLE zip_coordinates (id INTEGER PRIMARY KEY AUTOINCREMENT, zip TEXT, city TEXT, state TEXT, county TEXT, latitude REAL, longitude REAL, population INT)',
+    'CREATE TABLE entities (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, primary_zip TEXT, micro_cluster_id INT NULL)',
+    'CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, home_cluster_id INT NULL, area_zip TEXT)',
+] as $sql) $lv->exec($sql);
+$lv->exec("INSERT INTO hubs VALUES (1, 'ancient-america', 'Ancient America', 9), (15, 'texas-triangle', 'The Texas Triangle & Cultural Corridors', 15)");
+$lv->exec("INSERT INTO hub_counties (hub_number, state, county, geo_hub_id) VALUES (9, 'NM', 'Bernalillo', NULL), (15, 'TX', 'Taylor', NULL)");
+$lv->exec("INSERT INTO geo_hubs VALUES (1, 1, 'ancient-borderlands', 'Ancient Borderlands', 'active', 0)");
+$lv->exec("INSERT INTO zip_coordinates (zip, city, state, county, latitude, longitude, population) VALUES ('87106', 'Albuquerque', 'NM', 'Bernalillo', 35.08, -106.62, 30000),
+    ('87110', 'Albuquerque', 'NM', 'Bernalillo', 35.11, -106.58, 40000), ('87123', 'Albuquerque', 'NM', 'Bernalillo', 35.07, -106.51, 40000), ('79603', 'Abilene', 'TX', 'Taylor', 32.47, -99.76, 20000)");
+$lv->exec("INSERT INTO micro_clusters (id, geo_hub_id, slug, name, primary_zip, associated_zips, source, confidence_score) VALUES
+    (111, 1, 'cluster-auto-albuquerque', 'Albuquerque (auto-seeded, needs review)', '87106', '[\"87106\"]', 'automated_seed', 1),
+    (158, 1, 'cluster-auto-albuquerque-2', 'Albuquerque (auto-seeded, needs review)', '87110', '[\"87110\"]', 'automated_seed', 1),
+    (189, 1, 'cluster-auto-albuquerque-13', 'Albuquerque (auto-seeded, needs review)', '87123', '[\"87123\"]', 'automated_seed', 1),
+    (159, 1, 'cluster-auto-abilene', 'Abilene (auto-seeded, needs review)', '79603', '[\"79603\"]', 'automated_seed', 1)");
+$lv->exec("INSERT INTO entities (name, primary_zip, micro_cluster_id) VALUES ('a', '87106', 111), ('b', '87106', 111), ('c', '87110', 158), ('d', '79603', 159)");
+SupportIntake::$calls = [];
+$lp = PlaceCleanup::plan($lv);
+$t('live\'s case: Abilene leaves Ancient America\'s zone for its own hub (The Texas Triangle, no zone drawn there)', array_column($lp['moves'], 'kind', 'id') === [159 => 'park'] && str_contains($lp['moves'][0]['to_label'], 'Texas Triangle'), $lp['moves']);
+$t('…the Albuquerque towns are never parked: each waits for its zone (regions.md\'s albuquerque zone, not drawn on the site yet)', array_column($lp['waits'], 'zone', 'id') == [111 => 'albuquerque', 158 => 'albuquerque', 189 => 'albuquerque']
+    && $lp['counts']['zone_waits'] === 3 && str_contains($lp['waits'][0]['reason'], 'isn\'t drawn on the site yet'), $lp['waits']);
+$lr = PlaceCleanup::auto($lv);
+$t('…the first run parks Abilene only, says 3 towns wait for a zone, and opens one ticket for the zone gap', $lr['ran'] && $lr['counts']['park'] === 1 && $lr['counts']['merge'] === 0 && (int) $lv->query('SELECT COUNT(*) FROM micro_clusters WHERE id IN (111, 158, 189)')->fetchColumn() === 3
+    && str_contains($lr['note'], '3 towns wait for their zone to be drawn') && count(array_filter(SupportIntake::$calls, fn ($c) => $c[1]['id'] === 'place-cleanup-zone-gap')) === 1, [$lr, SupportIntake::$calls]);
+// the zones are drawn by r2c's migration (regions.md's 14 planned zones), read from the release zip (live keeps no app/migrations/, so the laid
+// tree hasn't it): run twice, as the site may (R11)
+$mig = 'app/migrations/2026-12-30_ancient_america_zones.sql'; $sql = is_file("$root/$mig") ? (string) file_get_contents("$root/$mig") : '';
+foreach (array_merge(glob(__DIR__ . '/../../releases/handover/place-funnel-r2c*.zip') ?: [], glob(__DIR__ . '/../../releases/inbox/place-funnel-r2c*.zip') ?: []) as $zf) {
+    if ($sql !== '') break;
+    $za = new ZipArchive(); if ($za->open($zf) === true) { $sql = (string) $za->getFromName($mig); $za->close(); }
+}
+$t('r2c\'s zones migration is found (the laid tree or the release zip)', $sql !== '');
+$lv->exec('ALTER TABLE geo_hubs ADD COLUMN description TEXT'); $lv->exec('ALTER TABLE geo_hubs ADD COLUMN created_at TEXT'); $lv->exec('ALTER TABLE geo_hubs ADD COLUMN updated_at TEXT');
+$runSql = function (string $sql) use ($lv) { foreach (array_filter(array_map('trim', explode(";\n", preg_replace('/^--.*$/m', '', $sql)))) as $st) $lv->exec(rtrim($st, ';')); };
+$runSql($sql); $runSql($sql);
+$gz = $lv->query('SELECT slug, name, status, hub_id FROM geo_hubs ORDER BY sort_order')->fetchAll(PDO::FETCH_ASSOC);
+$t('…it draws the 14 missing zones once (safe twice): 15 in all, under the Borderlands\' hub, each planned (Coming soon), the Borderlands left as it was', count($gz) === 15
+    && count(array_filter($gz, fn ($g) => $g['status'] === 'planned' && (int) $g['hub_id'] === 1)) === 14 && $gz[0]['slug'] === 'ancient-borderlands' && $gz[0]['status'] === 'active'
+    && in_array('Albuquerque Metropolitan Core', array_column($gz, 'name'), true) && in_array('Gila Country & Copper Corridor', array_column($gz, 'name'), true), $gz);
+PlaceResolver::reset();
+$zt = require "$app/data/zone-towns.php";
+$t('…and app/data/zone-towns.php finds each of its 15 zones, one row each', count(array_filter($zt, fn ($z) => count(array_filter($gz, fn ($g) => str_contains(mb_strtolower(preg_replace('/[^\\p{L}\\p{N}]+/u', ' ', $g['name'])) . ' ' . str_replace('-', ' ', $g['slug']), $z['match']))) === 1)) === 15);
+$lr2 = PlaceCleanup::auto($lv);
+$t('once the zones are drawn, the next run (a zone changed) makes the Albuquerque towns one town, #111 (most listings), filed under Albuquerque Metropolitan Core', $lr2['ran'] && $lr2['why'] === 'a town, zone, hub or county changed'
+    && $lr2['counts']['move'] === 1 && $lr2['counts']['merge'] === 2 && (int) $lv->query("SELECT COUNT(*) FROM micro_clusters WHERE name LIKE 'Albuquerque%'")->fetchColumn() === 1
+    && (int) $lv->query('SELECT geo_hub_id FROM micro_clusters WHERE id = 111')->fetchColumn() === (int) $lv->query("SELECT id FROM geo_hubs WHERE slug = 'albuquerque-metro'")->fetchColumn() && (int) $lv->query('SELECT COUNT(*) FROM entities WHERE micro_cluster_id = 111')->fetchColumn() === 3, $lr2);
+
 // ---- the words and the job
 $t('the words name a merge that waits', str_contains(PlaceCleanup::words(['merge' => 1, 'listings' => 1, 'waits' => 1, 'to' => ['x' => 1]]), '1 merge waits for a crawl job being crawled now'));
 $sched = (string) file_get_contents("$app/lib/Scheduler.php"); $disp = (string) file_get_contents("$app/lib/Dispatcher.php"); $job = (string) file_get_contents("$app/scripts/place_coverage_tick.php");
