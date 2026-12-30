@@ -26,7 +26,9 @@ $FORGOTTEN = ['hub:', 'guides:count2:', 'guides:kids2:', 'guides:picks:', 'guide
 // r3a (move 944): the towns' sync is run once by the run itself and kept cached for its hour, so no visitor's view runs it
 $REFRESHED = ['guides:towns-synced'];
 // caches that read nothing a run changes (no town, zone, ZIP list, listing's town or place key): weather by point, roads, incidents, counts…
-$NOT_PLACES = ['control:heartbeat', 'crm:no-test-orders', 'geocode:counts', 'az511:', 'pulsebell:', 'gr:v:', 'journeys:tried:', 'guides:line:',
+// r3b: the zone suggester's last look ('zones:look:<hub>'): its own record (when it looked, an error), never a page; a run's change makes it
+// look again by its fingerprint, so a run need not forget it
+$NOT_PLACES = ['zones:look:', 'control:heartbeat', 'crm:no-test-orders', 'geocode:counts', 'az511:', 'pulsebell:', 'gr:v:', 'journeys:tried:', 'guides:line:',
                'wx3:', 'wxs:', 'wx:pt', 'wdqs:', 'ors:', 'sitehealth:', 'gauges:', 'lm:cat:', 'auditclock:', 'timing:', 'cc:', 'tc:kinds:',
                // work markers that pace outside services by a place's point, name or key (R38): forgetting them would only call those services
                // again; a merged town's key leaves with it, and the kept town is already swept

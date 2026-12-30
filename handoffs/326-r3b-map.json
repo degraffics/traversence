@@ -1,0 +1,278 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3b",
+ "checked_against": "degraffics/traverse-3way-sync main 01fa56e (Sync: 2026-12-30 22:34 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:latest"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:members"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:diff"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/place_coverage_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:refresh"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:suggest"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TravelLegs.php:held"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TravelLegs.php:estimate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TownNearby.php:density"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Nations.php:at"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Landmarks.php:visibleSql"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:fingerprint"
+  },
+  {
+   "kind": "table",
+   "name": "zone_snapshots"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "zone_snapshots",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "travel_legs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "page_cache",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/TravelLegs.php:held",
+  "app/lib/TravelLegs.php:estimate",
+  "app/lib/TravelLegs.php:miles",
+  "app/lib/TownNearby.php:density",
+  "app/lib/TownNearby.php:band",
+  "app/lib/TownNearby.php:lines",
+  "app/lib/Nations.php:at",
+  "app/lib/Nations.php:label",
+  "app/lib/Landmarks.php:visibleSql",
+  "app/lib/PlaceCleanup.php:fingerprint",
+  "app/lib/PlaceProfile.php:load",
+  "app/lib/PageCache.php:put",
+  "app/lib/PageCache.php:get"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ZoneSuggester.php:suggest",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ZoneSuggester",
+     "zone suggester",
+     "suggester",
+     "zone_snapshots",
+     "zone_members",
+     "suggested zones"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0170-everything-placed-in-the-discovery-funnel.md:168",
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:refresh",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "place_coverage_tick",
+     "PlaceCleanup::fingerprint",
+     "snapshot"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/scripts/place_coverage_tick.php",
+     "app/lib/PlaceCleanup.php:756"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:diff",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "diff against today",
+     "geo_hub_id",
+     "PlaceCleanup::plan"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceCleanup.php:127"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "the suggester: seeds by pull and drive time by band, membership, counties whole or split, nations' land inside a zone, working names and the Guard's step, slugs and keys, held legs over the estimate, snapshots versioned only when zones differ, the diff, a failure as a ticket, nothing moved, the page's wiring",
+   "expected": "40 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-suggester.php"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "every PageCache key classed (zones:look: added)",
+   "expected": "11 passed, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-pages.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r2/r2b kept: plan, apply, folds, Undo",
+   "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/hub/?town=springerville-az",
+   "account": "none",
+   "width": 390,
+   "element": "r3a kept: Nearby",
+   "expected": "51 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/town-nearby.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r1 kept: the place resolver",
+   "expected": "45 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-resolver.php"
+  },
+  {
+   "page": "/faq.php#will-the-areas-on-traversence-change",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says areas are being worked out by code, nothing has changed yet, names curated, nations' land shown as the nation's own; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page: one section (Zones (suggested), read-only) on Taxonomy & clusters (/admin/cluster-tools.php?view=places#zones, local/taxonomy), and one FAQ entry.",
+ "data_note": "No migration and no data change to existing rows: ZoneSuggester::ensure() makes zone_snapshots and zone_members in code (live keeps no migrations) and writes only to them and page_cache ('zones:look:<hub>'); reads towns, zones, hubs, ZIPs, legs, landmarks, listings, place profiles and nations' boundaries. Nothing moves."
+}
