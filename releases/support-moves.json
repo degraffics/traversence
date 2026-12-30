@@ -7479,6 +7479,19 @@
    "verdict": "go",
    "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
    "at": "2026-12-30T13:32:36Z"
+  },
+  {
+   "n": 560,
+   "event": "new",
+   "key": "sm-send-wake",
+   "subject": "release-send doesn't wake on a support-queue gate",
+   "request": "Since PR #3034, gates are recorded in releases/support-moves.json, but release-send.yml's push trigger still watches only releases/queue-moves.json. Its 15-minute schedule hardly fires: 3 runs on Dec 30 by 13:30 UTC. So the CFO's Go at 13:32 (move 559) woke nothing and cart-sweep-58 sat waiting. Fix: add releases/support-moves.json to the push paths.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: release-send doesn't wake on a support-queue gate"
   }
  ]
 }
