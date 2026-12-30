@@ -1,0 +1,62 @@
+{
+ "zip": "trvgo-claim-c2c.zip",
+ "built_on": "2ecfff3 Sync: 2026-12-30 17:01 UTC",
+ "recorded": "2026-12-30 17:05 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): C2c (Jason 2026-12-30, moves 655/668 and ~16:20): our own short codes may have a word (Make it's optional Word, 3-40, checked as typed, reserved against shops and codes, kept on Assign; short_codes.word); trvgo.us/claim is one of ours, made through OwnCodes::create by OwnCodes::seed (idempotent), C1's WORD_PAGES/wordPage replaced by a lookup by word; a switched-off word shows 'This code isn't active' with the traversence.com link; a saved code's GO Code holds trvgo.us/<word or code>?src=qr and scans and typed visits are counted apart by device (short_scans.qr/.typed), shown in the list and drawer; query kept only for our own pages; the glossary (short code, GO Code, plain QR) above the list and in the FAQ. Migration add-only, guarded. Tests: word-codes.php 49 (MySQL + router), own-codes.php 94, claim-word.php 15. Map: handoffs/322-c2c-map.json. built on Sync: 2026-12-30 16:37 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/admin/manifests.php": {
+   "sha256": "19db08f9aaf3b21301ce081d4bd9aa875bae38d5a9a41acce3da46ca10ccfea1",
+   "live": false
+  },
+  "app/admin/tools.php": {
+   "sha256": "3240d2ade5d98c080bfc1d9eb77778bcc8fc6ee663400501c9aacdb890ff1496",
+   "live": false
+  },
+  "app/lib/OwnCodes.php": {
+   "sha256": "c88b8077cf4b27cb49db8da0105d526906907c47746fad47a2fa0330c0d54e0f",
+   "live": false
+  },
+  "app/lib/QrIssue.php": {
+   "sha256": "a15e59ea73d2e8a08aea6199c630b98f3263af09c40035b53e2ce0f8b0d858b8",
+   "live": false
+  },
+  "app/lib/ShortCodes.php": {
+   "sha256": "0c8a36ca02273b231deabc8fca3a860bfd3491245b2a99a673661d28253d7379",
+   "live": false
+  },
+  "app/lib/Storefront.php": {
+   "sha256": "f78c2121927f26679ed73f271fca0c8aa8add5ae5e653ed33909806b70aa3d2e",
+   "live": false
+  },
+  "app/migrations/2026-12-30-own-code-words.sql": {
+   "sha256": "3383b958394ad1e9d5fa6fd051c86beb7f3d1e7151d03df6d2d37f7d954c5dc5",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0110-what-s-counted-when-someone-scans-my-code.md": {
+   "sha256": "3981008d4f1b24b5dd7462f856c67e99863fb3af85bcc8e5cc86c982ef67832f",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0135-my-card-says-trvgo-us-claim-where-does-it-go.md": {
+   "sha256": "a799427ce2110945b670c51fc6819f4443d6a9c21378f0128f5b121bd486841d",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+   "sha256": "5247ea3e714e7703debf181e9fb57ea12ba1db34bc90388a920fdabcdb2c482d",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md": {
+   "sha256": "656671ccab59234d238e320d327ecd4e5e95e6b71a70b1a87f5247a3430f7233",
+   "live": false
+  },
+  "trvgo/index.php": {
+   "sha256": "e42631ff7c0f62ee0e11395aa01b86b7d02a8f649458344899a0f82a3f9359b2",
+   "live": false
+  },
+  "website/api/qr.php": {
+   "sha256": "8d14aabec60d2f9ebe4c73175a2706c67323676812b0468595f3553a3faad662",
+   "live": false
+  }
+ }
+}

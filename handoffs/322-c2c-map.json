@@ -1,0 +1,249 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c2c",
+ "checked_against": "degraffics/traverse-3way-sync main eba28f6 (Sync: 2026-12-30 16:37 UTC, C2b live)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "trvgo/index.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/qr.php"
+  },
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/manifests.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:resolve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:byWord"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:count"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:qrData"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:create"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:wordProblem"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:seed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:stats"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:splitTotals"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Storefront.php:nameProblem"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QrIssue.php:qrData"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "short_scans",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "storefronts",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "staff_accounts",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/OwnCodes.php:create",
+  "app/lib/OwnCodes.php:target",
+  "app/lib/OwnCodes.php:check",
+  "app/lib/ShortCodes.php:resolve",
+  "app/lib/ShortCodes.php:count",
+  "app/lib/Storefront.php:nameProblem",
+  "app/admin/sections.php:tv_admin_mod_quick"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/OwnCodes.php:wordProblem",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "word",
+     "vanity",
+     "slug",
+     "RESERVED",
+     "nameProblem",
+     "looksLikeCode"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Storefront.php:nameProblem: a shop name's rule (3-40, letters, digits, single hyphens); the Word takes the same shape (ShortCodes::word) so neither reads as the other",
+     "app/lib/ShortCodes.php: C1's RESERVED claim and its word-to-page map are replaced in this zip by a lookup by word (Jason ~16:15 UTC, move 655)",
+     "app/lib/ShortCodes.php:create: codes are six random letters (fresh); no word column on short_codes before, so short_codes.word is added (the code stays)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/OwnCodes.php:seed",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "seed",
+     "ensure(",
+     "claim.php",
+     "trvgo.us/claim"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Releases.php:migrations: a release's migrations are SQL files only (app/migrations/*.sql), so the release's word codes are made through create() the first time they're needed (router, admin list), idempotent by the unique word",
+     "tools/control-board-tests/r3a.php: seed( is the control board's test seeding, not a site function"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/OwnCodes.php:splitTotals",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "short_scans",
+     "src=qr",
+     "utm_source",
+     "scans"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0094-trvgo-short-links-and-qr-codes.md: short_scans per code, day and device; no src=qr anywhere in decisions/, tools/ or .github/",
+     "app/lib/ShortCodes.php:count: n per code, day and device only; qr and typed added beside n, NULL on earlier days",
+     "app/lib/Promotions.php:386 counts its kit visits through ShortCodes::count: they count as typed (no src)"
+    ]
+   }
+  },
+  {
+   "ref": "app/admin/manifests.php:tv_admin_mod_codes_words",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "glossary",
+     "What the words mean",
+     "plain QR",
+     "static QR"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/widgets.php:tv_w_section: an admin section's page has no help slot; an 'html' widget (as Dashboard's tv_admin_mod_quick) is folded above the list",
+     "decisions/0094-trvgo-short-links-and-qr-codes.md: 'static codes' (the destination itself) and 'saved codes'; no glossary of short code, GO Code and plain QR yet (0094's C2c note adds it)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "New GO code of ours: Word and its line; the list's Scans and Typed; the drawer of claim",
+   "expected": "spring-fair shows 'Its short code: trvgo.us/spring-fair'; claim and k7qm2x are refused with a sentence; claim is listed as ours, opening /claim.php; Scans and Typed show apart",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/word-codes.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "claim's drawer after a scan of trvgo.us/claim?src=qr and a typed visit",
+   "expected": "Last 30 days: scans and typed each count one; trvgo.us/claim opens https://traversence.com/claim.php",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "What the words mean, the list",
+   "expected": "no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 390,
+   "element": "the GO Codes and short links topic: What's the difference between a short code, a GO Code and a plain QR?",
+   "expected": "the entry is there signed out, plain QR says Wi-Fi only, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: trvgo.us/claim already exists (C1); the visitor-facing part is FAQ entries on /faq.php.",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ }
+}

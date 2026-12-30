@@ -12,7 +12,7 @@ $ok = function (bool $c, string $what) use (&$fail, &$n) { $n++; echo ($c ? 'ok 
 $throws = function (callable $f): string { try { $f(); return ''; } catch (RuntimeException $e) { return $e->getMessage(); } };
 
 $pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-$pdo->exec("CREATE TABLE short_codes (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE, kind TEXT, target TEXT DEFAULT '', target_key TEXT, payload TEXT, title TEXT DEFAULT '', style TEXT,
+$pdo->exec("CREATE TABLE short_codes (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE, word TEXT UNIQUE, kind TEXT, target TEXT DEFAULT '', target_key TEXT, payload TEXT, title TEXT DEFAULT '', style TEXT,
             owner_user_id INTEGER, entity_id INTEGER, dynamic INTEGER DEFAULT 0, active INTEGER DEFAULT 1, off_reason TEXT DEFAULT '', scans INTEGER DEFAULT 0, last_scan_at TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)");
 $pdo->exec("CREATE TABLE staff_accounts (user_id INTEGER, status TEXT)");
 $pdo->exec("INSERT INTO staff_accounts (user_id, status) VALUES (7, 'active'), (9, 'left')");
@@ -48,15 +48,17 @@ $ok(str_contains($throws(fn () => OwnCodes::target('https://bit.ly/x')), 'bit.ly
 $ok(OwnCodes::target('https://bücher.example/') === 'https://xn--bcher-kva.example/', 'an international name is kept as punycode');
 $ok($throws(fn () => OwnCodes::create($pdo, 7, '/claim.php', '  ')) !== '', 'a title is needed');
 
-// Opens, as typed (Jason's dialog, 2026-12-30): a trvgo.us word becomes its page, a code or storefront and a member's listing are refused with the page to type
-$ok(OwnCodes::target('trvgo.us/claim') === '/claim.php', 'trvgo.us/claim opens /claim.php (its reserved word)');
-$ok(OwnCodes::target('https://trvgo.us/CLAIM?src=card') === '/claim.php?src=card', 'https://trvgo.us/claim, any case, keeps its query');
+// Opens, as typed (Jason's dialog, 2026-12-30): a word code of ours becomes what it opens (C2c: trvgo.us/claim is one, made by
+// OwnCodes::seed), a code or storefront and a member's listing are refused with the page to type
+$ok(OwnCodes::seed($pdo) === ['claim'], 'the release makes trvgo.us/claim (C2c)');
+$ok(OwnCodes::target('trvgo.us/claim', $pdo) === '/claim.php', 'trvgo.us/claim opens /claim.php (what our word code opens)');
+$ok(OwnCodes::target('https://trvgo.us/CLAIM?src=card', $pdo) === '/claim.php?src=card', 'https://trvgo.us/claim, any case, keeps its query');
 $ok(OwnCodes::target('traversence.com/claim.php') === '/claim.php' && OwnCodes::target('https://www.traversence.com/plans.php') === '/plans.php', 'traversence.com, with or without https://, becomes the site path');
 $pdo->exec("INSERT INTO short_codes (code, kind, target, owner_user_id, dynamic) VALUES ('abc234', 'url', '/faq.php', 5, 1)");
 $e = $throws(fn () => OwnCodes::target('trvgo.us/abc234', $pdo));
-$ok(str_contains($e, 'is a GO Code') && str_contains($e, 'It opens /faq.php'), 'a trvgo.us code is refused, offering the page it opens');
+$ok(str_contains($e, 'is a short code') && str_contains($e, 'It opens /faq.php'), 'a trvgo.us code is refused, offering the page it opens');
 $e = $throws(fn () => OwnCodes::target('trvgo.us/zz2345', $pdo));
-$ok(str_contains($e, 'is a GO Code') && str_contains($e, 'Type the link'), 'an unknown code is refused, offering a page to type');
+$ok(str_contains($e, 'is a short code') && str_contains($e, 'Type the link'), 'an unknown code is refused, offering a page to type');
 $ok(str_contains($throws(fn () => OwnCodes::target('trvgo.us/joes-pizza')), 'storefront'), 'a trvgo.us storefront is refused (no chains)');
 $ok($throws(fn () => OwnCodes::target('trvgo.us')) !== '' && $throws(fn () => OwnCodes::target('trvgo.us/staging')) !== '', 'trvgo.us alone and a word with no page are refused');
 $ok(OwnCodes::target('/listing/view.php?id=3') === '/listing/view.php?id=3', 'a listing page may be opened (Jason superseded CFO move 625)');
@@ -66,7 +68,7 @@ $ok($chk['ok'] && $chk['say'] === 'Opens https://traversence.com/claim.php', 'th
 $chk = OwnCodes::check($pdo, 'trvgo.us/abc234');
 $ok(!$chk['ok'] && str_contains($chk['say'], '/faq.php'), 'the line under Opens says why not, with the page to type');
 $ok(OwnCodes::check($pdo, 'example.com/sale')['say'] === 'Opens https://example.com/sale', 'an outside link shows as it will open');
-$c2 = OwnCodes::create($pdo, 7, 'trvgo.us/claim', 'Business card, Jan 2027 (word)');
+$c2 = OwnCodes::create($pdo, 7, 'trvgo.us/claim', 'Business card, Jan 2027 (word)');   // a copy of where claim goes, not a chain
 $ok(OwnCodes::get($pdo, $c2['id'])['target'] === '/claim.php', 'made from trvgo.us/claim, it opens /claim.php');
 
 // repoint, Undo, off and on
@@ -88,7 +90,7 @@ $pdo->exec("INSERT INTO short_codes (code, kind, target, owner_user_id, dynamic)
 $mid = (int) $pdo->lastInsertId();
 $ok($throws(fn () => OwnCodes::repoint($pdo, 9, $mid, '/claim.php')) !== '', 'a member\'s code can\'t be repointed here');
 $ok(!OwnCodes::is($pdo->query("SELECT * FROM short_codes WHERE id = $mid")->fetch(PDO::FETCH_ASSOC)), 'a member\'s code isn\'t ours');
-$ok((int) $pdo->query('SELECT COUNT(*) FROM short_codes WHERE ' . OwnCodes::where())->fetchColumn() === 2, 'the Ours filter picks ours only');
+$ok((int) $pdo->query('SELECT COUNT(*) FROM short_codes WHERE ' . OwnCodes::where())->fetchColumn() === 3, 'the Ours filter picks ours only (two made here, and claim)');
 // CTO move 626: no owner and the system flag aren't enough; its maker ('by') must be a staff login (AccountDeletion nulls owners)
 $pdo->exec("INSERT INTO short_codes (code, kind, target, payload, owner_user_id, dynamic) VALUES ('nnnnnn', 'url', '/x.php', '{\"system\":\"traversence\",\"by\":42,\"history\":[]}', NULL, 1)");
 $orph = $pdo->query("SELECT * FROM short_codes WHERE code = 'nnnnnn'")->fetch(PDO::FETCH_ASSOC);
@@ -148,6 +150,14 @@ if (is_file("$root/app/admin/tools.php")) {
     $ok(str_contains($seg, "['how', 'How', 'select'"), 'Assign asks how (grant, onto their plan, offer: coming)');
     $ok(str_contains($seg, "'edit' => ['min' => 'staff'") && str_contains($seg, "'act' => function"), 'repoint, Undo and off/on sit behind market/codes.edit');
     $ok(str_contains($seg, "'key' => 'undo'") && str_contains($seg, "'key' => 'repoint'"), 'the drawer offers Repoint and Undo');
+    // C2c: the Word, scans and typed apart, the glossary's words
+    $ok(str_contains($seg, "['word_code', 'Word (optional)") && str_contains($seg, "'input', null, 'optional', 'check']"), 'C2c: Make it has an optional Word, never spell-checked (word_code), checked as typed');
+    $ok(str_contains($seg, "['scans', 'Scans', 'count'], ['typed', 'Typed', 'count']") && str_contains($seg, "OwnCodes::splitTotals("), 'C2c: the list shows Scans and Typed apart');
+    $ok(str_contains($seg, "'Last 30 days: scans'") && str_contains($seg, "'Last 30 days: typed'"), 'C2c: the drawer shows scans and typed apart, by device');
+    $ok(str_contains($seg, "['title', 'Short code', 'name']") && str_contains($seg, "OwnCodes::seed(\$pdo)"), 'C2c: the words: short code (the address); the list makes the release\'s word codes');
 }
+if (is_file("$root/app/admin/manifests.php")) $ok(str_contains(file_get_contents("$root/app/admin/manifests.php"), "[['html', 'tv_admin_mod_codes_words'], ['table', 'market/codes']]"), 'C2c: the page\'s glossary sits above the list');
+if (is_file("$root/app/admin/manifests.php")) { $sx = file_get_contents("$root/app/admin/manifests.php"); $ok(str_contains($sx, 'function tv_admin_mod_codes_words') && str_contains($sx, "'Short code'") && str_contains($sx, "'GO Code'") && str_contains($sx, "'Plain QR (not counted)', 'A Wi-Fi QR."), 'C2c: the glossary: short code, GO Code, plain QR (Wi-Fi only, 0098 4a)'); }
+$ok(str_contains(OwnCodes::files(OwnCodes::get($pdo, $c['id']))[0][0], 'GO Code for print'), 'C2c: the print files are its GO Code');
 echo ($fail ? "$fail of $n FAILED" : "$n ok, all passed") . "\n";
 exit($fail ? 1 : 0);
