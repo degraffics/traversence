@@ -18,6 +18,7 @@ header('intuit_tid: ' . $tid);
 header('Content-Type: application/json');
 $say = function (int $code, array $out) use (&$state) { file_put_contents(getenv('QBP_STATE'), json_encode($state)); http_response_code($code); echo json_encode($out); exit; };
 if ($rid !== '' && isset($state['byRid'][$rid])) $say(200, $state['byRid'][$rid]);   // the same Request-Id: the first answer again
+if (!empty($state['slow_ms']) && str_contains($path, '/payments/')) usleep(1000 * (int) $state['slow_ms']);   // a test's slow Intuit (support #58, the CTO's move 545: the sweep's time budget)
 if (!empty($state['down']) && str_contains($path, '/payments/')) { $state['down']--; $say(503, ['errors' => [['code' => 'STANDIN-503', 'message' => 'Service unavailable']]]); }   // a test's "no answer", for the next N calls
 $keep = function (array $out) use (&$state, $rid) { if ($rid !== '') $state['byRid'][$rid] = $out; return $out; };
 if (preg_match('#/quickbooks/v4/payments/tokens$#', $path)) {

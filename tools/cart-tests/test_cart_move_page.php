@@ -150,9 +150,13 @@ $t('a second undo is refused with move/undo\'s own words', $r['code'] === 409 &&
 $t('moving to an account Pat can\'t pay for is refused (Pine Ridge)', $move(['action' => 'move', 'from' => $U, 'to' => ['type' => 'listing', 'id' => 43]])['code'] === 422);
 @unlink($tmp . '/on');
 $r = $move(['action' => 'accounts', 'from' => $U]);
+if (str_contains((string) file_get_contents($root . '/app/lib/CartHold.php'), 'public const ON = true;')) {   // switched on (support #58): the test flag no longer turns it off
+    $t('switched on (#58): accounts lists them with no flag', $r['code'] === 200 && ($r['body']['on'] ?? false) === true && $r['body']['accounts'] && ($r['body']['off'] ?? '') === '', $r);
+} else {
 $t('while CartHold is off: accounts lists nothing and says why ("pay on today\'s checkout")', $r['code'] === 200 && ($r['body']['on'] ?? true) === false && !$r['body']['accounts'] && str_contains($r['body']['off'], 'today\'s checkout'), $r);
 $r = $move(['action' => 'move', 'from' => $U, 'to' => $L]);
 $t('…and move is refused, nothing moved', $r['code'] === 409 && $pdo->query("SELECT user_id FROM qr_issued LIMIT 1")->fetchColumn() == 7, $r);
+}
 
 echo "The page (app/ui/cart-page.php): the band, Change and its card, each id once\n";
 $src = (string) file_get_contents($root . '/app/ui/cart-page.php');
