@@ -9205,6 +9205,18 @@
    "evidence": "0042 check (builder): r1 keeps 0042's numbers and rules exactly (CrawlerIngest L97-99: 20 mi, 50,000, 5 towns; pickCluster, clusterAccepts, the seed name and the slug unchanged). It changes only the geo-hub they run in, which closes 0042's open item at L99-102. One added rule, sameTown (L187, first at L145): a ZIP joins the cluster in its zone that already has its own town (same city and state) before the ceiling and cap apply. Decision: KEEP it. It carries out Jason's stated direction in 0170's note of 2026-11-27 ('nothing auto-seeds duplicate areas'; R20: his direction is the ruling), and answers 0042's own open item that a metro would otherwise split into one-ZIP clusters. It's recorded as a dated note on 0042 ('one town, one cluster: the ceiling and the town cap apply only to joining different towns'), in a docs PR with r1. The CTO confirms it in Tier 4. Jason can overturn it. A hub with no zones: no cluster, the find stays at its hub (0170 \u00a72) until r3's zone suggester.",
    "ticket": 326,
    "at": "2026-12-30T16:32:08Z"
+  },
+  {
+   "n": 690,
+   "event": "record",
+   "kind": "decision",
+   "note": "CTO confirm: my Tier 4 Go 686 (ca44da34\u2026) covers CrawlerIngest::sameTown (called first at L145, before pickCluster's 50,000 ceiling and 5-town cap). A ZIP whose city and state a cluster in its own zone already lists joins that cluster, the nearest one if several do. It only appends the ZIP (JSON_ARRAY_APPEND), is limited to the zone's clusters (loadClusters by geo hub), and returns null with no city. That is a change to decisions/0042's rule carrying out Jason's 2026-11-27 direction ('nothing auto-seeds duplicate areas', 0170's note), so it stands on his ruling. 0042 needs its dated note (the ADR manager writes it, citing this move and 0170). A big town can now exceed 0042's 50,000 ceiling; that's the intended result, and cluster splitting stays a person's call.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "CTO confirm: my Tier 4 Go 686 (ca44da34\u2026) covers CrawlerIngest::sameTown (called first at L145, before pickCluster's 50,000 ceiling and 5-town cap). A ZIP whose city and state a cluster in its own zone already lists joins that cluster, the nearest one if several do. It only appends the ZIP (JSON_ARRAY_APPEND), is limited to the zone's clusters (loadClusters by geo hub), and returns null with no city. That is a change to decisions/0042's rule carrying out Jason's 2026-11-27 direction ('nothing auto-seeds duplicate areas', 0170's note), so it stands on his ruling. 0042 needs its dated note (the ADR manager writes it, citing this move and 0170). A big town can now exceed 0042's 50,000 ceiling; that's the intended result, and cluster splitting stays a person's call.",
+   "ticket": 326,
+   "at": "2026-12-30T16:32:30Z"
   }
  ]
 }
