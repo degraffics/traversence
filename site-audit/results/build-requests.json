@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T20:49:40.995Z",
+ "at": "2026-12-30T21:49:43.895Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -72,6 +72,14 @@
    "tier": null,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-12-10T18:24:36Z"
+  },
+  {
+   "id": 2261,
+   "what": "Direct upload page: the ticket number fills itself. Choosing the zip opens a new ticket for the upload (its reason as the request), shows its number in the Ticket field, and reserves the zip's files on it so no other work conflicts; the claims return when the upload is live and byte-checked, or at once on cancel.",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-18T15:49:10Z"
   },
   {
    "id": 2263,
@@ -6388,53 +6396,6 @@
    "late": false
   },
   {
-   "id": 862,
-   "at_utc": "2026-12-10T09:30:24Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: Supabase is not ready",
-   "what": "Pre-flight: Supabase is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 926 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 870.3 h (about 2 an hour, done in about 285 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
-   "source": "The system: a red pre-flight line (pf:svc:supabase)",
-   "owner": "system · Project Manager",
-   "release": "alarms-841.zip",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "/admin/config/preflight shows 'none waiting'; vectors-backlog-test passes; live: the Supabase line on /admin/config/preflight is green and its ticket closes by itself",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 862-261211024904 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
-    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Reword 'Failure: after Start' line: '1,240 wait: its task is off, so nothing fills it' to '1,240 listings are waiting for the index: its task is off, so nothing fills it.' Also in the paused card, replace 'error 540' lead with plain words first ('Supabase did not answer: the free project may be paused') and keep the code after. Pass card: shorten to 'Awake, 212 ms. The index is empty (0 of 1,240 listings): expected until Start the system switches its task on. Locked down: it refuses calls without our key.'"
-    },
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for the decision behind each behaviour the mockup shows, one line each (\"<behaviour>: <source>\"); one nothing sets is \"Suggest a change to <decision>: …\"; record it: queue.py design 862 review --role adr-manager --verdict pass|changes"
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "In progress",
-   "late": false
-  },
-  {
    "id": 864,
    "at_utc": "2026-12-10T09:30:25Z",
    "gauge": "area:alarms",
@@ -10146,7 +10107,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10812,8 +10773,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it",
-   "session": "PM task call (2260-261230051835)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 30, 21:20 UTC: PM task call (2260-261230051835) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -10831,7 +10792,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10851,11 +10812,11 @@
    "tier": null,
    "build_brief": "Task #2261: Direct upload page: the ticket number fills itself. Choosing the zip opens a new ticket for the upload (its reason as the request), shows its number in the Ticket field, and reserves the zip's files on it so no other work conflicts; the claims return when the upload is live and byte-checked, or at once on cancel.\nWhy: Jason, 2026-12-18 ~15:50 UTC, on the live page: 'the ticket number should be auto-filled so it reserves it and removes conflicts.' Builds on release #785 (decisions/0184 §4 claims, §6 direct upload).\nGoal: Support queue\nDone when: Founder at 1280 and 390: the ticket number is a link not an input, Before you send folds to one line when every prerequisite passes, a failing one is named with its way forward, the send cards sit side by side at 1280 and stacked at 390, no sideways scroll (tools/support-step3-tests/page.mjs passes); a file held by another ticket names that ticket and who and is refused on the server with no claim written, the package and manual ways apply, the ticket moves to Confirmation and one linked ticket opens citing the reason, the status line says Next and never Success (tools/support-step3-tests/gate.php passes); every state renders with the real classes (tools/support-step3-tests/page.php passes); /admin/config/directupload as the Test Executive says 'Only the Founder, signed in with their own staff login' with every control disabled",
    "done_when": "Founder at 1280 and 390: the ticket number is a link not an input, Before you send folds to one line when every prerequisite passes, a failing one is named with its way forward, the send cards sit side by side at 1280 and stacked at 390, no sideways scroll (tools/support-step3-tests/page.mjs passes); a file held by another ticket names that ticket and who and is refused on the server with no claim written, the package and manual ways apply, the ticket moves to Confirmation and one linked ticket opens citing the reason, the status line says Next and never Success (tools/support-step3-tests/gate.php passes); every state renders with the real classes (tools/support-step3-tests/page.php passes); /admin/config/directupload as the Test Executive says 'Only the Founder, signed in with their own staff login' with every control disabled",
-   "session": "PM task call (2261-261230051838)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 30, 21:20 UTC: PM task call (2261-261230051838) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10864,9 +10825,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "building",
-   "shown_stage": "Building",
-   "status": "Stalled",
+   "shown": "confirmation",
+   "shown_stage": "Confirmation",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -10934,7 +10895,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Delayed",
+   "status": "Queued",
    "late": false
   },
   {
@@ -11045,7 +11006,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Delayed",
+   "status": "Queued",
    "late": false
   },
   {
@@ -21487,7 +21448,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22073,8 +22034,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 32,
+   "count": 35,
    "last_day": [
+    {
+     "record": 47345,
+     "ticket": 2261,
+     "kind": "incident",
+     "words": "R6: PM task call (2261-261230051838) · task #2261 · 2026-12-30 21:20 UTC · claim held with no sign of work since Dec 30…"
+    },
+    {
+     "record": 47344,
+     "ticket": 2261,
+     "kind": "incident",
+     "words": "0182: ticket #2261 · task #2261 · 2026-12-30 21:20 UTC · No activity for 9.9 hours at Building (Priority 2: its stall t…"
+    },
+    {
+     "record": 47342,
+     "ticket": 2260,
+     "kind": "incident",
+     "words": "R6: PM task call (2260-261230051835) · task #2260 · 2026-12-30 21:20 UTC · claim held with no sign of work since Dec 30…"
+    },
+    {
+     "record": 47341,
+     "ticket": 2260,
+     "kind": "incident",
+     "words": "0182: ticket #2260 · task #2260 · 2026-12-30 21:20 UTC · No activity for 11.1 hours at Planning (Priority 2: its stall …"
+    },
     {
      "record": 47321,
      "ticket": 2263,
@@ -22170,30 +22155,6 @@
      "ticket": 707,
      "kind": "incident",
      "words": "0182: ticket #707 · task #707 · 2026-12-30 05:25 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 47196,
-     "ticket": 1321,
-     "kind": "incident",
-     "words": "0182: ticket #1321 · task #1321 · 2026-12-30 05:25 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 47180,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #2263 · 2026-12-30 04:34 UTC · batch msgbatch_012siJWxA6vW6s3aKpJRRYtN is past its window and…"
-    },
-    {
-     "record": 47175,
-     "ticket": 2033,
-     "kind": "incident",
-     "words": "0182: ticket #2033 · task #2033 · 2026-12-30 03:20 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 47155,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #2263 · 2026-12-30 00:28 UTC · batch msgbatch_011qNqK3TNRJphrgSYbS7zFc is past its window and…"
     }
    ]
   },
@@ -22229,7 +22190,7 @@
    "agent": 11003,
    "escalation": 132,
    "substitution": 1935,
-   "person": 3730,
+   "person": 3732,
    "governance": 91
   },
   "agent_share": 0.842,
@@ -22343,7 +22304,7 @@
     "agent": 106,
     "escalation": 0,
     "substitution": 0,
-    "person": 16,
+    "person": 18,
     "governance": 0
    }
   ],
@@ -22361,7 +22322,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 158,
+    "person": 160,
     "governance": 2
    },
    {
@@ -23718,7 +23679,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 13,
+    "person": 15,
     "governance": 0
    },
    {
@@ -23947,12 +23908,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 396,
+  "planning": 395,
   "briefs_being_completed": 10,
-  "building": 3,
+  "building": 2,
   "implementation": 0,
-  "confirmation": 136,
+  "confirmation": 137,
   "stuck": 47,
-  "done": 38
+  "done": 39
  }
 }
