@@ -8187,6 +8187,21 @@
    "evidence": "Sent and merged by code (release-send): PR #3040 support-numbers.zip (sha256 ec23d376164cc9b7920003546e2dbc62a84699e7db4156bdce2853c43d779904): support-numbers.zip is in main (4ecf7f013, PR #3040), run https://github.com/degraffics/traversence/actions/runs/52770891616.",
    "ticket": 323,
    "at": "2026-12-30T14:44:55Z"
+  },
+  {
+   "n": 613,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, cart switch-on (PR #3035 at 3526d2f7, zip 02a4b87b\u2026, base live 1c73bc8, with cart-sweep-58 live); replaces my No-go 534. I diffed CartHold.php against 1c73bc8. php -l is clean. My 22613 conditions are now live: the one-minute Fast cart_hold_tick, and the 21603 void backoff via void_next_at (8 references on live). My move-545 budget is in: sweep() stops starting orders past SWEEP_BUDGET_S = 20 s of real time (microtime, never the test clock), for both the kept-invoice drops and the hold steps, oldest first, leaving the rest to the next minute. Its one Intuit call in flight (up to about 25 s) keeps the worst run inside Fast's 45 s. ON = true. The sweep still runs while cart_holds exists, so the way back (cart-switchoff-58, ON = false) still finishes placed orders. The money path is R1's guardReal (R29). Re-run here on 1c73bc8 + zip: test_cart_sweep 34/0, test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0. The read-back (handoffs/58-switchon-readback.md, live-read.yml only, nothing pressed, no money) is mine to run once it is Live and byte-checked.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, cart switch-on (PR #3035 at 3526d2f7, zip 02a4b87b\u2026, base live 1c73bc8, with cart-sweep-58 live); replaces my No-go 534. I diffed CartHold.php against 1c73bc8. php -l is clean. My 22613 conditions are now live: the one-minute Fast cart_hold_tick, and the 21603 void backoff via void_next_at (8 references on live). My move-545 budget is in: sweep() stops starting orders past SWEEP_BUDGET_S = 20 s of real time (microtime, never the test clock), for both the kept-invoice drops and the hold steps, oldest first, leaving the rest to the next minute. Its one Intuit call in flight (up to about 25 s) keeps the worst run inside Fast's 45 s. ON = true. The sweep still runs while cart_holds exists, so the way back (cart-switchoff-58, ON = false) still finishes placed orders. The money path is R1's guardReal (R29). Re-run here on 1c73bc8 + zip: test_cart_sweep 34/0, test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0. The read-back (handoffs/58-switchon-readback.md, live-read.yml only, nothing pressed, no money) is mine to run once it is Live and byte-checked.",
+   "ticket": 58,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81",
+   "at": "2026-12-30T14:46:41Z"
   }
  ]
 }
