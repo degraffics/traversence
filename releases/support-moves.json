@@ -10750,6 +10750,18 @@
    "evidence": "r2 (fc6d699b) has every gate: PM 798/799, build 801, CTO 800. Release & QA's nit is treated as a must-fix before first use: Replace::ids() swallows any read error as [], so a failed read could let a merge remove a town without moving its references. The run's backup covers it, but don't rely on that. Rule: nobody presses Re-place on live until a small follow-up (r2b) makes ids() fail closed (any error aborts the run with its reason, writing nothing), with a test. r2 can go live; the coverage check is read-only.",
    "ticket": 326,
    "at": "2026-12-30T17:58:06Z"
+  },
+  {
+   "n": 804,
+   "event": "record",
+   "kind": "action",
+   "note": "r2b built (Release & QA's must-fix): PlaceCleanup's reads (ids, pairs, one, and the guide-town and sub-group clash checks) fail closed. Only a missing table reads as empty; any other read error stops the run before it writes (the transaction rolls back) with the reason shown. Tests 40 ok, including a forced read error on users (no town removed, no ledger row) and a missing table still read as empty. Zip place-funnel-r2b.zip holds only app/lib/PlaceCleanup.php and release.json. Its zip check needs r2 live on the mirror (r2's staging-tables names the ledger tables), so the handover PR opens once r2 is Live and synced. Nobody runs Re-place until r2b is live.",
+   "role": "Builder (r2b)",
+   "session": "session_01CXLi5kpDzbhCECK9UzQrpX",
+   "links": [],
+   "evidence": "r2b built (Release & QA's must-fix): PlaceCleanup's reads (ids, pairs, one, and the guide-town and sub-group clash checks) fail closed. Only a missing table reads as empty; any other read error stops the run before it writes (the transaction rolls back) with the reason shown. Tests 40 ok, including a forced read error on users (no town removed, no ledger row) and a missing table still read as empty. Zip place-funnel-r2b.zip holds only app/lib/PlaceCleanup.php and release.json. Its zip check needs r2 live on the mirror (r2's staging-tables names the ledger tables), so the handover PR opens once r2 is Live and synced. Nobody runs Re-place until r2b is live.",
+   "ticket": 326,
+   "at": "2026-12-30T17:59:37Z"
   }
  ]
 }
