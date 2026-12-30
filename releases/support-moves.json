@@ -7611,6 +7611,18 @@
    "gate": "adr",
    "verdict": "go",
    "at": "2026-12-30T13:55:51Z"
+  },
+  {
+   "n": 570,
+   "event": "record",
+   "kind": "decision",
+   "note": "Addendum to my ADR check (support move 569), from the session manager's facts read on the mirror.\nPart 1: unchanged. trvgo.us/claim is a 404 today. 'claim' isn't a code (6 characters from the alphabet), and RESERVED holds only 'staging' (0145 Phase 3). The router has no redirect for a reserved word, so the fix in 569 adds both: the word to RESERVED and a 302 to /claim.php.\nPart 3, sharpened:\n- issueLink already makes a dynamic url code with no cart. But canRoute and update require the staff member's own QR plan, so nobody can repoint a staff-made code without one, and there's no shared system owner.\n- issueGo makes bought or granted GO Codes static (dynamic 0).\n- 0094 (lines 43-46) and 0096 make Dynamic GO Codes a QR plan feature. No decision makes system or marketing codes dynamic.\nSo 'always dynamic' for our own codes is new. Suggest a change to 0094: codes Traversence makes for itself belong to a system owner (Traversence), are always dynamic, and can be repointed by staff with an Access::can permission. They're free, recorded as staff-issued, never sold. The CTO (Tier 3-4) decides the owner and the permission, and the CFO decides the books. Jason's direction (12-30) is the ruling for 'always dynamic'.",
+   "role": "ADR manager",
+   "session": "session_01CXLi5hGiKqAZHjw8avKjVP",
+   "links": [],
+   "evidence": "Addendum to my ADR check (support move 569), from the session manager's facts read on the mirror.\nPart 1: unchanged. trvgo.us/claim is a 404 today. 'claim' isn't a code (6 characters from the alphabet), and RESERVED holds only 'staging' (0145 Phase 3). The router has no redirect for a reserved word, so the fix in 569 adds both: the word to RESERVED and a 302 to /claim.php.\nPart 3, sharpened:\n- issueLink already makes a dynamic url code with no cart. But canRoute and update require the staff member's own QR plan, so nobody can repoint a staff-made code without one, and there's no shared system owner.\n- issueGo makes bought or granted GO Codes static (dynamic 0).\n- 0094 (lines 43-46) and 0096 make Dynamic GO Codes a QR plan feature. No decision makes system or marketing codes dynamic.\nSo 'always dynamic' for our own codes is new. Suggest a change to 0094: codes Traversence makes for itself belong to a system owner (Traversence), are always dynamic, and can be repointed by staff with an Access::can permission. They're free, recorded as staff-issued, never sold. The CTO (Tier 3-4) decides the owner and the permission, and the CFO decides the books. Jason's direction (12-30) is the ruling for 'always dynamic'.",
+   "key": "claim-onboarding",
+   "at": "2026-12-30T13:56:31Z"
   }
  ]
 }
