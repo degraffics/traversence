@@ -8039,6 +8039,19 @@
    "evidence": "Not sent: the release misses a rule that applies to it.\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/322-map.json, rule R7: End to end, verified, before anything ships\n- handoffs/322-map.json, rule D0114: Nothing is listed in both\n- handoffs/322-map.json, rule PAGES: A release that adds, moves or removes a page updates this file in the same release\n- handoffs/322-map.json, rule D0184-3-signed-in: no gate ever loaded the page signed in on live is not acceptable\n\nIf only the map changed: the builder pushes it to PR #3039. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3039. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3039's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c1.zip\n\nRelease: trvgo-claim-c1.zip, PR #3039\nReason code: rules (exit 1)\nrelease-send d113f0d86c30 bfcd8033bb",
    "ticket": 322,
    "at": "2026-12-30T14:27:04Z"
+  },
+  {
+   "n": 602,
+   "event": "record",
+   "kind": "action",
+   "note": "Release-send's rules refusal at d113f0d fixed in the map only (public_page: claim.php's pages.md row, menu none; signed-out live-read:verify Done-when on /claim.php); claims taken on #322 (ShortCodes RESERVED/top/add, Storefront nameProblem, trvgo/index.php top); handover note on Sync 14:02 UTC. Zip unchanged, sha 913c1ce4\u2026f376; zipcheck clean, preflight passed.",
+   "role": "builder",
+   "session": "session_01CXLi5k56B8UeaRDcLAkS1m",
+   "links": [],
+   "evidence": "Release-send's rules refusal at d113f0d fixed in the map only (public_page: claim.php's pages.md row, menu none; signed-out live-read:verify Done-when on /claim.php); claims taken on #322 (ShortCodes RESERVED/top/add, Storefront nameProblem, trvgo/index.php top); handover note on Sync 14:02 UTC. Zip unchanged, sha 913c1ce4\u2026f376; zipcheck clean, preflight passed.",
+   "ticket": 322,
+   "key": "claim-onboarding",
+   "at": "2026-12-30T14:30:47Z"
   }
  ]
 }
