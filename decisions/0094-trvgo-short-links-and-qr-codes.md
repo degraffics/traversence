@@ -40,6 +40,8 @@ Redirects are **302** (temporary), so a changeable code can be pointed somewhere
 
 ### Static is free for anyone; saved codes need a plan
 
+*Replaced by 0098 4a and 0095/0096: every GO Code now routes through trvgo.us and is counted, except Wi-Fi (`QrIssue::DIRECT`); see the 2026-12-30 C2c note below for the words.*
+
 - **Static codes** hold the link, text, phone, text message, email, Wi-Fi or contact card itself. Anyone makes them at
   /qr/, signed in or not; nothing typed is kept. Free.
 - **Saved codes** are trvgo.us codes: change where they go after printing, switch off, scan counts. They need the **QR
@@ -165,3 +167,37 @@ before printing so that what's printed never has to change.
   listing pages (move 625) is superseded.
 - Code: `app/lib/OwnCodes.php`, `app/admin/tools.php` `market/codes`; test `tools/trvgo-tests/own-codes.php`; FAQ
   `080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md`.
+
+## Note, 2026-12-30: word codes, scans vs typed, and the words we use (support #322, claim-onboarding C2c)
+
+Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call on scans vs typed at ~16:20).
+
+- **Word codes (~16:15).** "trvgo.us/claim … is just one code." One of our own codes may have a word as well as its random
+  code: lower-case letters, digits and single hyphens, 3-40 (a shop name's shape), never a made code's six-letter shape,
+  never `staging`, a shop's name or another code's code or word (`OwnCodes::wordProblem`; `short_codes.word`, unique).
+  Blank gives a random code. While the word is in use no shop or new code can take it (`Storefront::nameProblem`), and it
+  goes with the code on Assign. The router looks words up with codes, before shops (`ShortCodes::resolve`); a
+  switched-off word shows "This code isn't active" with a link to traversence.com, never a shop. This replaces C1's
+  kept-word map (`ShortCodes::WORD_PAGES`, `wordPage`) and the "a trvgo.us word becomes its page" line above:
+  `ShortCodes::RESERVED` is `staging` only, and Opens copies what one of our word codes opens now (no chains).
+- **trvgo.us/claim** is one of ours, made by release C2c through the same `OwnCodes::create` staff use (`OwnCodes::SEEDS`,
+  `seed`: idempotent): it opens `/claim.php`, titled "Claim a Traversence business listing", repointable with Undo.
+- **Scans vs typed (~16:20).** One code serves both. Its GO Code holds `trvgo.us/<word or code>?src=qr`; a typed or
+  followed visit has no `src`. `short_scans` counts per code, day and kind of device, scans (`qr`) and typed (`typed`)
+  apart beside the total `n` (NULL on the days before, shown as "from before"); never who. The visitor's query (src, utm)
+  goes on only to our own pages; another site never gets it (the CTO's move 652). GO Codes downloaded before this release
+  carry no `src`: their scans count as typed.
+- **The words (Jason ~16:21 UTC, recorded on #322; the ADR manager's correction from 0098 4a)**, used on the admin page
+  (folded above the list), in the FAQ and here, "dynamic" and "static" only in this sense:
+  - **Short code:** the trvgo.us address (random letters, or a word on ours). The **GO Code** (the QR image, its design
+    and print file) carries it; both lead to the same one destination.
+  - **Dynamic:** staff or the owner can change the destination. **Static:** the destination is locked.
+  - **Counts:** dynamic or static, every trvgo.us code is counted, scans vs typed, by kind of device, never who. Bought
+    GO Codes, static ones included (`issueGo`, dynamic 0), hold `?src=qr` too (`QrIssue::qrData`).
+  - **Plain QR (not counted):** a Wi-Fi QR (`QrIssue::DIRECT`). The phone joins the network from the code's own text,
+    so it can't pass through trvgo.us and isn't counted. Every other kind (link, phone, text, email, contact card)
+    carries a short code and is counted (0098 4a).
+- **Suggest a change to 0094 (Jason, 16:18 UTC), recorded here:** the scans vs typed split above.
+- Code: `app/lib/OwnCodes.php`, `app/lib/ShortCodes.php`, `trvgo/index.php`, `website/api/qr.php`,
+  `app/migrations/2026-12-30-own-code-words.sql`; tests `tools/trvgo-tests/word-codes.php`, `own-codes.php`,
+  `claim-word.php`; FAQ `0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md`.
