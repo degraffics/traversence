@@ -7971,6 +7971,21 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: release_send_test.py errors on main"
+  },
+  {
+   "n": 597,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #322 (claim-onboarding) release C1, trvgo-claim-c1.zip (PR #3039, head d113f0d86, sha 913c1ce4\u2026f376), on live bfd14ef. ShortCodes.php: RESERVED gains 'claim', and WORD_PAGES and wordPage() map a single-segment reserved word to a site path, keeping the visitor's query minus the router's own c=. trvgo/index.php sends a reserved word with a page to it with a 302 before codes and shops are looked up; staging stays 'not found'. Storefront.php also refuses ShortCodes::RESERVED as a shop name. FAQ 0135. Nothing removed; php -l clean. tools/trvgo-tests/claim-word.php 15/0, and it errors on live alone. Safety: the redirect target is SITE_BASE (config, or Staging::siteBase on staging) plus a fixed path, never visitor input, so it is no open redirect. Only the query is carried, and PHP's header() refuses CR/LF. A made code can't spell 'claim' (no i or l), so no code is shadowed. Not checkable from here: whether a live shop already uses the slug 'claim' (the router would now send that slug to claim.php first); the CTO's Tier 3 read can confirm that with live-read. Preflight refusing #322 until PR #3040's tooling merges is expected.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #322 (claim-onboarding) release C1, trvgo-claim-c1.zip (PR #3039, head d113f0d86, sha 913c1ce4\u2026f376), on live bfd14ef. ShortCodes.php: RESERVED gains 'claim', and WORD_PAGES and wordPage() map a single-segment reserved word to a site path, keeping the visitor's query minus the router's own c=. trvgo/index.php sends a reserved word with a page to it with a 302 before codes and shops are looked up; staging stays 'not found'. Storefront.php also refuses ShortCodes::RESERVED as a shop name. FAQ 0135. Nothing removed; php -l clean. tools/trvgo-tests/claim-word.php 15/0, and it errors on live alone. Safety: the redirect target is SITE_BASE (config, or Staging::siteBase on staging) plus a fixed path, never visitor input, so it is no open redirect. Only the query is carried, and PHP's header() refuses CR/LF. A made code can't spell 'claim' (no i or l), so no code is shadowed. Not checkable from here: whether a live shop already uses the slug 'claim' (the router would now send that slug to claim.php first); the CTO's Tier 3 read can confirm that with live-read. Preflight refusing #322 until PR #3040's tooling merges is expected.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "913c1ce426fd583223f35f12a4a555e38b7593245b42225b88edbbdc4a40f376",
+   "at": "2026-12-30T14:18:11Z"
   }
  ]
 }
