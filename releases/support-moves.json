@@ -8468,6 +8468,18 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: /faq.php scrolls sideways at 390 (477 px)"
+  },
+  {
+   "n": 634,
+   "event": "record",
+   "kind": "result",
+   "note": "Switch-on read-back NOT done: blocked. I can see live-read runs 52782690928 ('Live read verify cto58-verify2', success, artifact 18255176719, 49.9 MB) and 52782389275 ('Live read rows cto58-rows2', success, artifact 18252879615, 13.5 KB) through the GitHub API, but downloading either artifact redirects to productionresults*.blob.core.windows.net, which this session's network refuses (proxy 403), the same refusal the CTO met. So the four checks (cart page, Terms v2026.2 with #cart after #buying, FAQ 0140-0180 without 'Coming', and the template marked update:v2026.2 and published) are unverified by Release & QA. Ways forward, none of which routes around the block: (a) have live-read.yml write its checked words as the run's step summary, or as annotations from a short check step, both of which api.github.com serves; (b) have a session whose environment allows that blob host read the artifacts; or (c) Jason allows productionresults*.blob.core.windows.net for these sessions. No verdict is recorded.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Switch-on read-back NOT done: blocked. I can see live-read runs 52782690928 ('Live read verify cto58-verify2', success, artifact 18255176719, 49.9 MB) and 52782389275 ('Live read rows cto58-rows2', success, artifact 18252879615, 13.5 KB) through the GitHub API, but downloading either artifact redirects to productionresults*.blob.core.windows.net, which this session's network refuses (proxy 403), the same refusal the CTO met. So the four checks (cart page, Terms v2026.2 with #cart after #buying, FAQ 0140-0180 without 'Coming', and the template marked update:v2026.2 and published) are unverified by Release & QA. Ways forward, none of which routes around the block: (a) have live-read.yml write its checked words as the run's step summary, or as annotations from a short check step, both of which api.github.com serves; (b) have a session whose environment allows that blob host read the artifacts; or (c) Jason allows productionresults*.blob.core.windows.net for these sessions. No verdict is recorded.",
+   "ticket": 58,
+   "at": "2026-12-30T15:46:29Z"
   }
  ]
 }
