@@ -194,8 +194,9 @@ Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call
   - **Dynamic:** staff or the owner can change the destination. **Static:** the destination is locked.
   - **Counts:** dynamic or static, every trvgo.us code is counted, scans vs typed, by kind of device, never who. Bought
     GO Codes, static ones included (`issueGo`, dynamic 0), hold `?src=qr` too (`QrIssue::qrData`).
-  - **Plain QR (not counted):** only a Wi-Fi GO Code (`QrIssue::DIRECT`): it holds the network itself so a phone joins in
-    one tap, with no trvgo.us in between, so it can't be counted.
+  - **Plain QR (not counted):** a Wi-Fi QR (`QrIssue::DIRECT`). The phone joins the network from the code's own text,
+    so it can't pass through trvgo.us and isn't counted. Every other kind (link, phone, text, email, contact card)
+    carries a short code and is counted (0098 4a).
 - **Suggest a change to 0094 (Jason, 16:18 UTC), recorded here:** the scans vs typed split above.
 - Code: `app/lib/OwnCodes.php`, `app/lib/ShortCodes.php`, `trvgo/index.php`, `website/api/qr.php`,
   `app/migrations/2026-12-30-own-code-words.sql`; tests `tools/trvgo-tests/word-codes.php`, `own-codes.php`,
