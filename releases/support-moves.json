@@ -10136,6 +10136,21 @@
    "evidence": "On the PM's design change (merged towns stay as rows, marked merged, 301 from the old slug, skipped by lists/search/Communities/counts, Undo clears the mark). Scope found: micro_clusters is read by ~50 queries in 25+ files (PlaceScope, api/place.php, hub/index.php, UniversalSearch, SearchIndex, SearchText, Community, Guides, Leads, Market, Links, Journeys, Experiences, HubOpening, admin-dashboard, discovery, IntakeClusters, CrawlerIngest::coveringClusterId and loadClusters, ClusterAdmin, \u2026); a merged row still matches by geo_hub_id, slug, name and primary_zip, so each would need the filter. The same holds for parked towns (they also leave micro_clusters today). Two ways: (A) add status + merged_into by an add-only migration and filter every reader: a release of its own across other areas' files and claims. (B) add the columns, rename the table micro_clusters_all and put a view micro_clusters = rows not merged or parked in its place (single-table, updatable: inserts, updates and lastInsertId work through it), so every reader skips them unchanged; the cleanup and Undo write micro_clusters_all; the 301 goes in the two slug lookups (api/place.php, hub/index.php). B is a schema change to a core table, the CTO's Tier 4 (and staging-tables/backups name the base table). Builder's recommendation: B, if the CTO approves it; else A as its own release, with r2 holding until then. Waiting on the CTO's choice.",
    "ticket": 326,
    "at": "2026-12-30T17:39:46Z"
+  },
+  {
+   "n": 760,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C3 build Go (PR #3051, zip trvgo-claim-c3.zip, mirror ecf5084): zip check clean; c3-onboarding.php 70/70 ec=0 paused and unpaused on the laid copy (live alone: ec=2, ClaimFind absent, as expected); php -l clean, PHP 8.0 (int|string return ok). listing/api/claim.php byte-identical to live, claim.php's existing actions untouched (removed lines are data-spell additions and the old sign-in buttons the gate replaces). Nothing written before the code: send() keeps the form in $_SESSION only (throttle rows aside), confirm() hash_equals with TTL 15 min, tries cap and IP lock, then signs in/creates the account, AgeGate, then claim/hold/add; staff sent to Sign in (TwoStep). SQL prepared; JS innerHTML escapes names (esc), ids are server ints; no alert/confirm/prompt (TvAsk.confirm); data-spell on word fields; no password box; R26 send again/Contact Support present. claim-privacy-test.py fails alike on live (missing TwilioVerify.php, not named for this zip).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C3 build Go (PR #3051, zip trvgo-claim-c3.zip, mirror ecf5084): zip check clean; c3-onboarding.php 70/70 ec=0 paused and unpaused on the laid copy (live alone: ec=2, ClaimFind absent, as expected); php -l clean, PHP 8.0 (int|string return ok). listing/api/claim.php byte-identical to live, claim.php's existing actions untouched (removed lines are data-spell additions and the old sign-in buttons the gate replaces). Nothing written before the code: send() keeps the form in $_SESSION only (throttle rows aside), confirm() hash_equals with TTL 15 min, tries cap and IP lock, then signs in/creates the account, AgeGate, then claim/hold/add; staff sent to Sign in (TwoStep). SQL prepared; JS innerHTML escapes names (esc), ids are server ints; no alert/confirm/prompt (TvAsk.confirm); data-spell on word fields; no password box; R26 send again/Contact Support present. claim-privacy-test.py fails alike on live (missing TwilioVerify.php, not named for this zip).",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "76d799292966ca32a5516d00fed85f06d3c895bf06f1224f63fbc113a2ce358a",
+   "at": "2026-12-30T17:39:49Z"
   }
  ]
 }
