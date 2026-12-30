@@ -10996,6 +10996,21 @@
    "evidence": "Handoff point: r2b handed over for gates (move 821), hand-off handoffs/326-r2b.md on the PR. Claims on PlaceCleanup.php and FAQ 0530 stay with the release until it is live. Watching PR #3054 for gate feedback.",
    "ticket": 326,
    "at": "2026-12-30T18:34:40Z"
+  },
+  {
+   "n": 823,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on 0cf4f0e (zip 99b33317\u2026; delta since move 791 only the two catch-block tickets). Verified: both SupportIntake::receive('system',\u2026) calls sit in their own try/catch(Throwable) after error_log, so neither can throw out of or change the failure path (ready() still returns false; tick still continues to the next grant). Not in a rolled-back transaction: ready() is called by assign/takeBack/subtract before beginTransaction and by the read-only tools.php record page; in tick() takeBack's own catch rolls back before rethrowing, and the notice add is outside any transaction, so the ticket insert stands. Stable ids (own-code-ledger-table, own-codes-tick-grant-<id>) key SupportIntake::byKey under GET_LOCK: one open ticket per failure, repeats find it (no Done-when, so no extra lines). PHP 8.0: non-capturing catch is 8.0; php -l clean; same payload shape as SupportIntake's own support-intake-lock alarm.",
+   "role": "cto",
+   "session": "session_01CXLi5jc6TjgjaQtC6hUWCj",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on 0cf4f0e (zip 99b33317\u2026; delta since move 791 only the two catch-block tickets). Verified: both SupportIntake::receive('system',\u2026) calls sit in their own try/catch(Throwable) after error_log, so neither can throw out of or change the failure path (ready() still returns false; tick still continues to the next grant). Not in a rolled-back transaction: ready() is called by assign/takeBack/subtract before beginTransaction and by the read-only tools.php record page; in tick() takeBack's own catch rolls back before rethrowing, and the notice add is outside any transaction, so the ticket insert stands. Stable ids (own-code-ledger-table, own-codes-tick-grant-<id>) key SupportIntake::byKey under GET_LOCK: one open ticket per failure, repeats find it (no Done-when, so no extra lines). PHP 8.0: non-capturing catch is 8.0; php -l clean; same payload shape as SupportIntake's own support-intake-lock alarm.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
+   "at": "2026-12-30T18:34:48Z"
   }
  ]
 }
