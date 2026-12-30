@@ -1,0 +1,90 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c1",
+ "checked_against": "degraffics/traverse-3way-sync main d92272e (Sync: 2026-12-30 13:53 UTC)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "trvgo/index.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:reserved"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:wordPage"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Storefront.php:nameProblem"
+  }
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/ShortCodes.php:reserved",
+  "app/lib/Storefront.php:nameProblem"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ShortCodes.php:wordPage",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "RESERVED",
+     "reserved(",
+     "Location: ' . $site",
+     "claim.php",
+     "trvgo.us/claim"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ShortCodes.php:25 (RESERVED = ['staging']: words turned away, none with a page)",
+     "trvgo/index.php:44 (the bare trvgo.us goes to /qr/: one fixed redirect, not a map of words)",
+     "app/lib/Storefront.php:38 (its own private RESERVED list of shop names; now also reads ShortCodes::RESERVED)",
+     "decisions/: 0094 (302 for codes), 0139 \u00a72 (3-40 letter paths are shop names), 0145 Phase 3 (staging); support move 569 (the ADR check: add claim to RESERVED, refuse it as a shop name)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/claim",
+   "account": "none",
+   "width": 390,
+   "element": "ShortCodes::wordPage and the router's reserved branch",
+   "expected": "302 to https://traversence.com/claim.php?src=card; staging still 404; a shop can't be named claim",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/claim-word.php"
+  },
+  {
+   "page": "/claim",
+   "account": "none",
+   "width": 390,
+   "element": "the HTTP response on live",
+   "expected": "302, Location https://traversence.com/claim.php?src=card",
+   "stage": "Verify",
+   "tool": "smoke"
+  },
+  {
+   "page": "/claim.php",
+   "account": "none",
+   "width": 390,
+   "element": "the claim page, as trvgo.us/claim lands on it",
+   "expected": "Claim your business opens signed out at 390 with no sideways scroll (the card's link's destination)",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page": {
+  "pages_entry": "/claim.php?listing=",
+  "menu": "none",
+  "quote": "Only this part of the site's tools"
+ },
+ "public_page_note": "trvgo.us/claim is a redirect, not a page: it opens /claim.php (its pages.md row). The router's word sits in no menu."
+}
