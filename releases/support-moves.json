@@ -7230,6 +7230,21 @@
    "evidence": "Release cart-sweep-58 handed over on PR #3036, zip sha256 14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096. It adds the Fast job cart_hold_tick (CartHold::sweep every minute, so a left order ends within a minute of window_max) and voids on the CFO's 21603 backoff (void_tries, void_next_at, add-only). ON stays false. test_cart_sweep is 29/0, the map, rules, zip check and pre-flight are Go. It waits for its build, tier4 (cto) and tier4 (cfo) gates.",
    "ticket": 58,
    "at": "2026-12-30T02:20:33Z"
+  },
+  {
+   "n": 541,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, cart-sweep-58 (PR #3036): builds the CTO's 22613 conditions from the No-go in move 534. The cart_hold_tick Fast job runs CartHold::sweep every minute, and voids retry on the CFO's 21603 backoff (add-only void_tries and void_next_at). ON stays false, so nothing changes for buyers.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, cart-sweep-58 (PR #3036): builds the CTO's 22613 conditions from the No-go in move 534. The cart_hold_tick Fast job runs CartHold::sweep every minute, and voids retry on the CFO's 21603 backoff (add-only void_tries and void_next_at). ON stays false, so nothing changes for buyers.",
+   "ticket": 58,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
+   "at": "2026-12-30T02:20:54Z"
   }
  ]
 }
