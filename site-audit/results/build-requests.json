@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T09:37:17.184Z",
+ "at": "2026-12-30T09:46:54.791Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -21554,6 +21554,84 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2651,
+   "at_utc": "2026-12-30T09:45:37Z",
+   "gauge": "area:preflight",
+   "build": "",
+   "item": "Pre-flight: Library of Congress is not ready",
+   "what": "Pre-flight: Library of Congress is not ready",
+   "was": "task",
+   "why": "The pre-flight line \"Library of Congress\" is not ready: This line stopped the pre-flight run twice (its test ran past its time, or the server ended it), so the run passed over it to test the rest. Test it on its own to see what it says Its line: https://traversence.com/admin/config/preflight#pf-svc-loc. Opened by the system; it closes by itself when the line passes.",
+   "source": "The system: a red pre-flight line (pf:svc:loc)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expecte",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2651 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2652,
+   "at_utc": "2026-12-30T09:45:46Z",
+   "gauge": "area:preflight",
+   "build": "",
+   "item": "Pre-flight: a line stops the run; fix its test",
+   "what": "Pre-flight: a line stops the run; fix its test",
+   "was": "task",
+   "why": "The run passed over \"Library of Congress\" at 51 of 196 (started Dec 30, 9:00 AM UTC). Lines that stopped it: svc:loc. https://traversence.com/admin/config/preflight",
+   "source": "Pre-flight (the 15-minute tick)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2652 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -22146,7 +22224,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10941,
+   "agent": 10943,
    "escalation": 132,
    "substitution": 1935,
    "person": 3714,
@@ -22260,7 +22338,7 @@
    },
    {
     "day": "2026-12-30",
-    "agent": 44,
+    "agent": 46,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22270,7 +22348,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 367,
+    "agent": 369,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23625,6 +23703,15 @@
    },
    {
     "day": "2026-12-30",
+    "role": "ADR check",
+    "agent": 2,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-30",
     "role": "Project Manager",
     "agent": 44,
     "escalation": 0,
@@ -23813,7 +23900,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 394,
+  "planning": 396,
   "briefs_being_completed": 10,
   "building": 4,
   "implementation": 0,
