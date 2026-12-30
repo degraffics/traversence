@@ -8229,6 +8229,21 @@
    "evidence": "CTO ruling on Release & QA's margin note (an order started at 19.9 s plus Intuit's 25 s timeout comes to about 45 s, Fast's kill): a follow-up after the switch-on is live, not a hold. Set SWEEP_BUDGET_S to 15 (20 s of margin under the kill), in a one-line release with the sweep test's budget check. A kill at the edge is still safe for money: captures carry an idempotent Request-Id, a cut void becomes void_due on its backoff, and #2626's orphan rule keeps the job from running twice. It only makes the record messier, so it can follow.",
    "ticket": 58,
    "at": "2026-12-30T14:47:21Z"
+  },
+  {
+   "n": 616,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Go (R29, R36). Zip sha matches. Diff vs live CartHold.php: ON=true, SWEEP_BUDGET_S=20, sweep's off-gate now only when cart_holds absent; no money call added or changed. guardReal: holdCharge/captureHold/voidHold/readHold and invoiceFor each call QuickBooksPay::guardReal on live; place() still refuses when !on(); test cards sandbox-only via money(). Way back (wayback/ CartHold.php differs only in ON=false + comment): cart_hold_tick.php and pay_wait_tick.php call CartHold::sweep unconditionally, step() has no on() gate, so held/confirming orders are captured or voided and void_due retries keep the 21603 backoff: no hold stranded. Budget: break only before starting an order, so no half-stepped money. FAQ 0140-0180 money words true to code (one hold, one capture for what was got, RELEASE_ALL/RELEASE_WORDS 10 business days, nothing charged on cancel/timeout, tax invoice reuse 10 min = KEEP_S). Follow-ups, not blocking: Scheduler cart_hold_tick description says 'Nothing to do while the new cart is switched off', untrue after the way back; 0160's 'released within a minute' can slip a run when the 20 s budget is spent (next minute's run).",
+   "role": "cfo",
+   "session": "session_01CXLi5jQAcAHFvu6Xbqu1XQ",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Go (R29, R36). Zip sha matches. Diff vs live CartHold.php: ON=true, SWEEP_BUDGET_S=20, sweep's off-gate now only when cart_holds absent; no money call added or changed. guardReal: holdCharge/captureHold/voidHold/readHold and invoiceFor each call QuickBooksPay::guardReal on live; place() still refuses when !on(); test cards sandbox-only via money(). Way back (wayback/ CartHold.php differs only in ON=false + comment): cart_hold_tick.php and pay_wait_tick.php call CartHold::sweep unconditionally, step() has no on() gate, so held/confirming orders are captured or voided and void_due retries keep the 21603 backoff: no hold stranded. Budget: break only before starting an order, so no half-stepped money. FAQ 0140-0180 money words true to code (one hold, one capture for what was got, RELEASE_ALL/RELEASE_WORDS 10 business days, nothing charged on cancel/timeout, tax invoice reuse 10 min = KEEP_S). Follow-ups, not blocking: Scheduler cart_hold_tick description says 'Nothing to do while the new cart is switched off', untrue after the way back; 0160's 'released within a minute' can slip a run when the 20 s budget is spent (next minute's run).",
+   "ticket": 58,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81",
+   "at": "2026-12-30T14:47:45Z"
   }
  ]
 }
