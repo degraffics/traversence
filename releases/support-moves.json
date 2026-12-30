@@ -12216,6 +12216,18 @@
    "evidence": "C4 reworked on the CTO's Tier 4 No-go (move 910), rebuilt on Sync 20:18 UTC (22f39c8): per-network limit on target claim_card (AuthThrottle, 10/h and 30/day, refused with the type-it-in way forward, R26); waiting ceiling (500 files or 250 MB in cards/pending: refused, one ticket claim-card-pending-full); daily claim_cards_tick in Scheduler JOBS+AUTO (R35), failure a ticket, tested: a 25 h photo goes with no new upload. New zip sha256 4e9342ffa7645ad4cb732b9b2a6212618cf0c806fad1f38673df8595b19769d0 on PR #3058 (head 8380f23b). c4-card 73, c3-onboarding 76, c3b-zip 37, c4-render 66 ok; map Go; zip check clean; preflight passed. Build, CFO and CTO re-gate on this sha.",
    "ticket": 322,
    "at": "2026-12-30T20:20:44Z"
+  },
+  {
+   "n": 913,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason's direction (2026-12-30 ~20:23 UTC) on C4's clean-up: an unfinished card photo must expire on its own, by the visitor's session or a short timer. It must not depend on someone else uploading or wait for a daily site clean. C4 change: each pending photo gets an expiry when stored, the claim session or activation-code window (2 h if none is set). Expired photos are refused on read. claim_cards_tick runs hourly and deletes everything past its expiry. Remove photo, and the claim being made or decided, delete it at once.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason's direction (2026-12-30 ~20:23 UTC) on C4's clean-up: an unfinished card photo must expire on its own, by the visitor's session or a short timer. It must not depend on someone else uploading or wait for a daily site clean. C4 change: each pending photo gets an expiry when stored, the claim session or activation-code window (2 h if none is set). Expired photos are refused on read. claim_cards_tick runs hourly and deletes everything past its expiry. Remove photo, and the claim being made or decided, delete it at once.",
+   "ticket": 322,
+   "at": "2026-12-30T20:22:39Z"
   }
  ]
 }
