@@ -251,9 +251,10 @@ def find(name, text):
         seen.add((a, b))
         sub_code, sub_emb = [], []
         _html(text, a, b, sub_code, sub_emb)      # a <script> or an on* handler inside the string
-        for c0, c1 in sub_code:
-            for m in CALL.finditer(text, c0, c1):
-                hits[m.start(1)] = m.group(1)
+        for c0, c1 in sub_code:      # matched on the code run alone: the "<script>" before it is not code (its ">" is no ->)
+            for m in CALL.finditer(text[c0:c1]):
+                if not _is_definition(text, c0 + m.end()):
+                    hits[c0 + m.start(1)] = m.group(1)
         emb.extend(e for e in sub_emb if e != (a, b))
         for m in TIGHT.finditer(text, a, b):
             before = text[a:m.start()].rstrip()

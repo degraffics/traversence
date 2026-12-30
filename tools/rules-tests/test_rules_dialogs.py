@@ -90,6 +90,9 @@ class RealCalls(unittest.TestCase):
         self.assertEqual(hits('app/ui/x.php', "<?php $js = 'prompt(\"Name\")';"), [(1, 'prompt')])
         heredoc = '<?php\necho <<<HTML\n<p>Please confirm (soon)</p>\n<script>\nif (window.confirm("Go?")) go();\n</script>\nHTML;\n'
         self.assertEqual(hits('app/ui/x.php', heredoc), [(5, 'confirm')])
+        self.assertEqual(hits('app/ui/x.php', '<?php echo "<script>alert(1)</script>";'), [(1, 'alert')])     # Release & QA, move 982
+        self.assertEqual(hits('app/ui/x.php', '<?php echo <<<H\n<script>alert(1)</script>\nH;\n'), [(2, 'alert')])
+        self.assertEqual(hits('a.js', "el.innerHTML = '<script>confirm(1)</script>';"), [(1, 'confirm')])
 
     def test_js_string_that_builds_a_handler(self):
         self.assertEqual(hits('a.js', "el.innerHTML = '<b onclick=\"return confirm(1)\">x</b>';"), [(1, 'confirm')])
