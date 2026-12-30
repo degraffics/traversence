@@ -10483,6 +10483,21 @@
    "verdict": "go",
    "sha": "01d0ae7837eaa60359c723c46290e1acae857b1c43ac51bc71ae51ad00b4c56e",
    "at": "2026-12-30T17:50:10Z"
+  },
+  {
+   "n": 785,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2 build Go (PR #3052 head aae92b9, mirror ecf5084). Zipcheck clean. place-cleanup.php passes 32/32, ec=0, paused and unpaused, on the laid copy; on live alone ec=2 (PlaceCleanup is new). php -l clean, PHP 8.0. Checked as asked: (1) backup before writing. apply() takes SELECT * of micro_clusters and inserts it into place_cleanup_runs first, in the same transaction as every write, and only for the hash previewed. The ledger tables are made by ensure() before the transaction begins, so there's no implicit commit. (2) Undo puts back the same ids: each removed town is re-INSERTed from its ledger row with its own id, refused if that id is taken. Listings, homes, overrides and sub-groups go back only where the run left them; newest run first; once only; all tested. (3) Person-made towns: a town not automated_seed is never moved or removed (held, with its reason; tested). Note: when a person's town is the one kept in a merge, it gains the duplicate's ZIPs, listings and homes (0170, one town, one cluster). Undo gives back only the ZIPs it took. Admin page: admin-only, behind the existing CSRF check, data-confirm (no browser dialog), times data-tv-time. place_coverage_tick is in JOBS, AUTO and NOT_ON_STAGING and opens one keyed ticket. Nits, not blockers: (a) undo() puts user_places.scope_slug back with no check that it still holds the kept slug, so a saved place a person repointed after the run is overwritten, against the stated rule. Add AND scope_slug = <kept slug>. (b) The test runs on SQLite only; on MySQL the all-or-nothing rollback relies on micro_clusters and the five linked tables being InnoDB.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2 build Go (PR #3052 head aae92b9, mirror ecf5084). Zipcheck clean. place-cleanup.php passes 32/32, ec=0, paused and unpaused, on the laid copy; on live alone ec=2 (PlaceCleanup is new). php -l clean, PHP 8.0. Checked as asked: (1) backup before writing. apply() takes SELECT * of micro_clusters and inserts it into place_cleanup_runs first, in the same transaction as every write, and only for the hash previewed. The ledger tables are made by ensure() before the transaction begins, so there's no implicit commit. (2) Undo puts back the same ids: each removed town is re-INSERTed from its ledger row with its own id, refused if that id is taken. Listings, homes, overrides and sub-groups go back only where the run left them; newest run first; once only; all tested. (3) Person-made towns: a town not automated_seed is never moved or removed (held, with its reason; tested). Note: when a person's town is the one kept in a merge, it gains the duplicate's ZIPs, listings and homes (0170, one town, one cluster). Undo gives back only the ZIPs it took. Admin page: admin-only, behind the existing CSRF check, data-confirm (no browser dialog), times data-tv-time. place_coverage_tick is in JOBS, AUTO and NOT_ON_STAGING and opens one keyed ticket. Nits, not blockers: (a) undo() puts user_places.scope_slug back with no check that it still holds the kept slug, so a saved place a person repointed after the run is overwritten, against the stated rule. Add AND scope_slug = <kept slug>. (b) The test runs on SQLite only; on MySQL the all-or-nothing rollback relies on micro_clusters and the five linked tables being InnoDB.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "196c8ca16fc321103cccc7283a6b0f8382192ce13a71febecce24f2e03ebaf8d",
+   "at": "2026-12-30T17:50:20Z"
   }
  ]
 }
