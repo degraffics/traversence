@@ -10151,6 +10151,19 @@
    "verdict": "go",
    "sha": "76d799292966ca32a5516d00fed85f06d3c895bf06f1224f63fbc113a2ce358a",
    "at": "2026-12-30T17:39:49Z"
+  },
+  {
+   "n": 761,
+   "event": "new",
+   "key": "twilio-verify-missing",
+   "subject": "claim-privacy-test.py fails on live: TwilioVerify.php is missing",
+   "request": "Release & QA, 2026-12-30 (during the #322 C3 build gate): tools' claim-privacy-test.py fails the same way on live code, because app/lib/TwilioVerify.php is missing. Release 409 shipped the Twilio Verify number switched off, so either the file never reached live or it was removed. Find which (deliveries/, archive.md) and fix it at the cause: restore the file if it should be live, or update the test if TwilioVerify was deliberately removed (cite where).",
+   "category": "issue",
+   "area": "local/claims",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: claim-privacy-test.py fails on live: TwilioVerify.php is missing"
   }
  ]
 }
