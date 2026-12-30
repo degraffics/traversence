@@ -1,0 +1,42 @@
+{
+ "zip": "trvgo-claim-c2d2.zip",
+ "built_on": "4dcc52e Sync: 2026-12-30 19:10 UTC",
+ "recorded": "2026-12-30 19:38 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): C2d2, C2d's follow-up (move 831; CFO move 663 (2)): own_codes_tick in Scheduler JOBS (daily, $0) and AUTO (R35) with its script; END_DATES on (Assign's optional end date, kept by the server; comp memo runs to it); Notify's code.grant kind (the holder told 14 days ahead, on return, and if Undo gives it back; a notice row only once it reached someone); the tick ends a grant through the append-only ledger, Undo gives it back (OwnCodes::unexpire, a reversal and a new grant, under the row lock); every failure opens a SupportIntake 'system' ticket (OwnCodes::ticket). Words true: comes back to us, not 'stops opening your page'. FAQ 0136. No money moves. Rework on CTO No-go 864 and R&QA 862: tick under GET_LOCK (held: 'Already running'); takeBack locks the code's row FOR UPDATE and re-reads its grant in the transaction (an Assign meanwhile is left alone); an already-sent message counts as told; end dates by Pacific/Honolulu's date; Ends as a date picker (PM 859, admin-kit 'date'). Tests: end-dates 56, ledger 60, own-codes 97, claim-word (each passes under donewhen.py). Map: handoffs/322-c2d2-map.json. built on Sync: 2026-12-30 19:10 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/admin/tools.php": {
+   "sha256": "7138e5b3eb044330a6a55964a712f01403375dcb76f15379dd362531abc791db",
+   "live": false
+  },
+  "app/lib/Notify.php": {
+   "sha256": "578393b07c2d8350eefd736a0b3be1ff3dbf641e6de135f7987bd04157efac46",
+   "live": false
+  },
+  "app/lib/OwnCodeLedger.php": {
+   "sha256": "c9e63018d05f19aa6e397e6add1158c5f372eeaf94e8cabf13b0082765f0e689",
+   "live": false
+  },
+  "app/lib/OwnCodes.php": {
+   "sha256": "edaf5b048ea381065c0887da3dceda0557a3ce8a1b697b9dc7b676e8f7e0e975",
+   "live": false
+  },
+  "app/lib/Scheduler.php": {
+   "sha256": "a55316ea216ba8e6d337e19da674bb938006f89795d9af233b81ef227d0b91e0",
+   "live": false
+  },
+  "app/scripts/own_codes_tick.php": {
+   "sha256": "f6470d4485c3a494e3e553baa5a99172b2e0e4a6ef47f95b889eb6daa7b8e98f",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+   "sha256": "701d8f42bd89e3b54f78804b251d6f56334cb1c6854d9c16c9fcc33af773ad94",
+   "live": false
+  },
+  "website/js/admin-kit.js": {
+   "sha256": "8bcfa07afda4ba8b0a1470cd6970d2dd8db4c5e9b402d2f321dead1ecd8983f9",
+   "live": false
+  }
+ }
+}
