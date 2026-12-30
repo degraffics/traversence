@@ -11514,6 +11514,21 @@
    "run": "52822163397",
    "evidence": "Actions run 52822163397 started (call st-1387-261230192003)",
    "session": "st-1387-261230192003"
+  },
+  {
+   "n": 862,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d2 build Go (PR #3056 head 9c82e38, mirror 4dcc52e). Tests ec=0 paused and unpaused on the laid copy: end-dates 46, ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l clean. own_codes_tick is in Scheduler::JOBS (daily) and AUTO, with its script; Notify code.grant is added. Checked as asked: (1) Safe twice (R11): the job only picks grants not answered by a reversal or expiry, and a notice row is written only once the message went, so a re-run neither re-sends nor re-expires (tested). (2) Time zones: a grant ends only when ends_on < today in UTC, i.e. the day after its end date. The daily preset is 06:13 server time (Arizona, 13:13 UTC), when every US zone, Hawaii included (03:13), is already past the end date, so nothing ends early. That rests on the cron hour, though: moved before 10:00 UTC, Hawaii would lose its last hours. Suggest comparing against the date in Pacific/Honolulu (or the holder's stored zone, R27) so it doesn't depend on the schedule. (3) Undo of an expiry (unexpire) locks the code's row FOR UPDATE and re-checks lastExpired, appends a reversal plus a fresh grant row with no end date and its comp memo, then tells the holder ('restored'); if that message fails, a ticket opens (tested). (4) The tests' root change only turns <root>/app into <root>, and the is_file checks still guard. Run on the live mirror alone with either form, the new checks still fail (end-dates fatal, ledger 10 of 60), so no failure is hidden. Nit: takeBack() reads the code before its transaction with no row lock, so a staff Undo pressed while the daily job takes the same grant back could write both a reversal and an expiry for one grant. Lock and re-check, as unexpire does.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d2 build Go (PR #3056 head 9c82e38, mirror 4dcc52e). Tests ec=0 paused and unpaused on the laid copy: end-dates 46, ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l clean. own_codes_tick is in Scheduler::JOBS (daily) and AUTO, with its script; Notify code.grant is added. Checked as asked: (1) Safe twice (R11): the job only picks grants not answered by a reversal or expiry, and a notice row is written only once the message went, so a re-run neither re-sends nor re-expires (tested). (2) Time zones: a grant ends only when ends_on < today in UTC, i.e. the day after its end date. The daily preset is 06:13 server time (Arizona, 13:13 UTC), when every US zone, Hawaii included (03:13), is already past the end date, so nothing ends early. That rests on the cron hour, though: moved before 10:00 UTC, Hawaii would lose its last hours. Suggest comparing against the date in Pacific/Honolulu (or the holder's stored zone, R27) so it doesn't depend on the schedule. (3) Undo of an expiry (unexpire) locks the code's row FOR UPDATE and re-checks lastExpired, appends a reversal plus a fresh grant row with no end date and its comp memo, then tells the holder ('restored'); if that message fails, a ticket opens (tested). (4) The tests' root change only turns <root>/app into <root>, and the is_file checks still guard. Run on the live mirror alone with either form, the new checks still fail (end-dates fatal, ledger 10 of 60), so no failure is hidden. Nit: takeBack() reads the code before its transaction with no row lock, so a staff Undo pressed while the daily job takes the same grant back could write both a reversal and an expiry for one grant. Lock and re-check, as unexpire does.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:22:57Z"
   }
  ]
 }
