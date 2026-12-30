@@ -1,0 +1,272 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3a",
+ "checked_against": "degraffics/traverse-3way-sync main e51eebd (Sync: 2026-12-30 21:42 UTC)",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TownNearby.php:forPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TownNearby.php:compute"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TownNearby.php:density"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TravelLegs.php:held"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TravelLegs.php:estimate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TownNearby.php:html"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:reach"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:picks"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:essentials"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/place_coverage_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TownNearby.php:fill"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TravelLegs.php:prepare"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:forgetPages"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:auto"
+  },
+  {
+   "kind": "table",
+   "name": "page_cache"
+  },
+  {
+   "kind": "table",
+   "name": "travel_legs"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "travel_legs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "page_cache",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/TravelLegs.php:held",
+  "app/lib/TravelLegs.php:estimate",
+  "app/lib/TravelLegs.php:prepare",
+  "app/lib/TravelLegs.php:canAsk",
+  "app/lib/TravelLegs.php:today",
+  "app/lib/PageCache.php:remember",
+  "app/lib/PlaceCleanup.php:forgetPages",
+  "app/lib/Guides.php:place",
+  "app/lib/Guides.php:syncTowns"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/TownNearby.php:forPlace",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "nearby",
+     "drive time",
+     "isochrone",
+     "TravelLegs",
+     "REACH",
+     "density"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TravelLegs.php:65",
+     "app/lib/Guides.php:150",
+     "decisions/0146-suggested-journeys-from-guides.md",
+     "decisions/0131-place-guides.md:60"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/TownNearby.php:fill",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "TravelLegs::prepare",
+     "journeys_tick",
+     "ors_matrix_daily",
+     "place_coverage_tick"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/JourneyPlan.php:360",
+     "app/scripts/place_coverage_tick.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/Guides.php:reach",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "REACH",
+     "CARE_REACH",
+     "reach",
+     "20 minutes"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Guides.php:150",
+     "decisions/0131-place-guides.md:60"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/hub/?town=springerville-az",
+   "account": "none",
+   "width": 390,
+   "element": "Nearby: bands, density, held legs over the estimate, exclusions, cache, fill's pacing, picks' reach, the page's wiring",
+   "expected": "37 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/town-nearby.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "the cleanup's limits: a waiting merge takes no slot, MAX_S, waits time-bounded before the first move (move 902)",
+   "expected": "9 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-limits.php"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "a run forgets guides:near: too; the towns' sync runs once at the run's end and stays cached (move 944); every PageCache key classed",
+   "expected": "11 passed, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-pages.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r2/r2b kept: plan, apply, folds, Undo",
+   "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r1 kept: the place resolver",
+   "expected": "45 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-resolver.php"
+  },
+  {
+   "page": "/hub/?town=springerville-az",
+   "account": "none",
+   "width": 390,
+   "element": "Getting there & around: Nearby, within a 60-minute drive",
+   "expected": "the towns as cards with their minutes (\"about\" where estimated), the band's line, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-does-nearby-mean-on-a-town-s-guide",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says nearby is 15, 30 or 60 minutes by how many people live around the town; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page: one part (Nearby) on the existing town and community guides (/hub/?town=, /hub/?cluster=; website/hub/index.php), and one FAQ entry.",
+ "data_note": "No data change and no migration: reads zip_coordinates, anchors and travel_legs; writes travel_legs (openrouteservice legs, as the journeys do) and page_cache."
+}
