@@ -8217,6 +8217,18 @@
    "verdict": "go",
    "sha": "02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81",
    "at": "2026-12-30T14:46:59Z"
+  },
+  {
+   "n": 615,
+   "event": "record",
+   "kind": "decision",
+   "note": "CTO ruling on Release & QA's margin note (an order started at 19.9 s plus Intuit's 25 s timeout comes to about 45 s, Fast's kill): a follow-up after the switch-on is live, not a hold. Set SWEEP_BUDGET_S to 15 (20 s of margin under the kill), in a one-line release with the sweep test's budget check. A kill at the edge is still safe for money: captures carry an idempotent Request-Id, a cut void becomes void_due on its backoff, and #2626's orphan rule keeps the job from running twice. It only makes the record messier, so it can follow.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "CTO ruling on Release & QA's margin note (an order started at 19.9 s plus Intuit's 25 s timeout comes to about 45 s, Fast's kill): a follow-up after the switch-on is live, not a hold. Set SWEEP_BUDGET_S to 15 (20 s of margin under the kill), in a one-line release with the sweep test's budget check. A kill at the edge is still safe for money: captures carry an idempotent Request-Id, a cut void becomes void_due on its backoff, and #2626's orphan rule keeps the job from running twice. It only makes the record messier, so it can follow.",
+   "ticket": 58,
+   "at": "2026-12-30T14:47:21Z"
   }
  ]
 }
