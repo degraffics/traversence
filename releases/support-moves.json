@@ -10822,6 +10822,329 @@
    "evidence": "C3 is live as Release #906 (byte-checked, 17:55 UTC). Read signed out at 18:11 UTC: /claim.php 200, with 'Claim or Add Your Free Listing', 'Find My Business' and the help strip with 602-708-3795; trvgo.us/claim?src=test 302s to /claim.php?src=test (until C2d is live that visit counts as typed, so it's one more test visit to take off). Not yet checked: the 390 look and pressing each button (a person, or the site's Verify). C2d isn't delivered yet; #326 r2 is live as #907.",
    "ticket": 322,
    "at": "2026-12-30T18:10:57Z"
+  },
+  {
+   "n": 810,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason, ~18:12 UTC: 'if both areas have a guide town with the same name, the merge waits and says why \u2014 you need a solution otherwise this is a dead end' (R26). Added to r2b: same-named guide towns, same need_key gaps and same group_label crawl jobs are FOLDED automatically, with references moved, a ledger and Undo. Only a case that truly can't be folded is held, and it then offers 'Merge these two guide towns' (with a preview) or 'Keep both and rename one'. No stop without a next step. Covers the CTO's move 802 follow-up.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason, ~18:12 UTC: 'if both areas have a guide town with the same name, the merge waits and says why \u2014 you need a solution otherwise this is a dead end' (R26). Added to r2b: same-named guide towns, same need_key gaps and same group_label crawl jobs are FOLDED automatically, with references moved, a ledger and Undo. Only a case that truly can't be folded is held, and it then offers 'Merge these two guide towns' (with a preview) or 'Keep both and rename one'. No stop without a next step. Covers the CTO's move 802 follow-up.",
+   "ticket": 326,
+   "at": "2026-12-30T18:12:10Z"
+  },
+  {
+   "n": 811,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason, ~18:14 UTC: 'system genuinely can't fold something \u2014 would this become a Tier 5 concern?' No. Tier 5 is Founder rulings. Folding guide towns never needs to wait: both towns' guides move under the surviving guide town (one town, many guides), and person-written words are never merged or overwritten (0164). Guides that look like duplicates afterwards get an automatic support task for the Editorial Director's content-review lane (Tier 3). The merge completes either way, so nobody's held up and nothing reaches Jason. r2b's 'held' case for guide towns is removed.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason, ~18:14 UTC: 'system genuinely can't fold something \u2014 would this become a Tier 5 concern?' No. Tier 5 is Founder rulings. Folding guide towns never needs to wait: both towns' guides move under the surviving guide town (one town, many guides), and person-written words are never merged or overwritten (0164). Guides that look like duplicates afterwards get an automatic support task for the Editorial Director's content-review lane (Tier 3). The merge completes either way, so nobody's held up and nothing reaches Jason. r2b's 'held' case for guide towns is removed.",
+   "ticket": 326,
+   "at": "2026-12-30T18:13:35Z"
+  },
+  {
+   "n": 812,
+   "event": "record",
+   "kind": "result",
+   "note": "r2b handed over: PR #3054 (head 3757acc), place-funnel-r2b.zip sha256 9dd5c9c205f104a67f661a22e2e76ae4cbe8d67ac2feebc45dcd090ad0e8305a, built on Sync 18:10 UTC (r2 live, Release #907). PlaceCleanup's reads fail closed. Tests 40 ok with the zip; the test fails on live alone. Zipcheck clean, map handoffs/326-r2b-map.json Go, preflight passes. Needs: build and CTO tier4 (and design 'notpage': no page change).",
+   "role": "Builder (r2b)",
+   "session": "session_01CXLi5kpDzbhCECK9UzQrpX",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3054"
+   ],
+   "evidence": "r2b handed over: PR #3054 (head 3757acc), place-funnel-r2b.zip sha256 9dd5c9c205f104a67f661a22e2e76ae4cbe8d67ac2feebc45dcd090ad0e8305a, built on Sync 18:10 UTC (r2 live, Release #907). PlaceCleanup's reads fail closed. Tests 40 ok with the zip; the test fails on live alone. Zipcheck clean, map handoffs/326-r2b-map.json Go, preflight passes. Needs: build and CTO tier4 (and design 'notpage': no page change).",
+   "ticket": 326,
+   "at": "2026-12-30T18:13:44Z"
+  },
+  {
+   "n": 813,
+   "event": "record",
+   "kind": "end",
+   "note": "r2 handoff point: place-funnel-r2 live as Release #907 (byte-checked 18:10 UTC, sync 61ded81). Hand-off handoffs/326-r2.md. r2b (PR #3054) continues in this session.",
+   "role": "Builder (r2)",
+   "session": "session_01CXLi5kpDzbhCECK9UzQrpX",
+   "links": [],
+   "evidence": "r2 handoff point: place-funnel-r2 live as Release #907 (byte-checked 18:10 UTC, sync 61ded81). Hand-off handoffs/326-r2.md. r2b (PR #3054) continues in this session.",
+   "ticket": 326,
+   "at": "2026-12-30T18:13:47Z"
+  },
+  {
+   "n": 814,
+   "event": "record",
+   "kind": "end",
+   "note": "Handing r2b's folds to a fresh session: this session's context is near its limit (R6). PR #3054 holds the fail-closed reads (zip 9dd5c9c2, tests 40 ok). The brief for the folds (guide towns, gaps and crawl jobs fold into one, no hold, an Editorial Director task for duplicate guides, ledger and Undo, tests) is in handoffs/326-r2b.md on the branch. Claims: app/lib/PlaceCleanup.php (r2b) stays with the PR for the next builder.",
+   "role": "Builder (r2b)",
+   "session": "session_01CXLi5kpDzbhCECK9UzQrpX",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3054"
+   ],
+   "evidence": "Handing r2b's folds to a fresh session: this session's context is near its limit (R6). PR #3054 holds the fail-closed reads (zip 9dd5c9c2, tests 40 ok). The brief for the folds (guide towns, gaps and crawl jobs fold into one, no hold, an Editorial Director task for duplicate guides, ledger and Undo, tests) is in handoffs/326-r2b.md on the branch. Claims: app/lib/PlaceCleanup.php (r2b) stays with the PR for the next builder.",
+   "ticket": 326,
+   "at": "2026-12-30T18:14:29Z"
+  },
+  {
+   "n": 815,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder r2b: no-hold merges, guide-town folds, gap/crawl-job folds, duplicate-guide review task, fold ledger + Undo, tests; on claude/326-r2b / PR #3054.",
+   "role": "Builder (r2b)",
+   "session": "session_01CXLi5hY7noAM1AnFry5Lvh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3054"
+   ],
+   "evidence": "Builder r2b: no-hold merges, guide-town folds, gap/crawl-job folds, duplicate-guide review task, fold ledger + Undo, tests; on claude/326-r2b / PR #3054.",
+   "ticket": 326,
+   "at": "2026-12-30T18:15:25Z"
+  },
+  {
+   "n": 816,
+   "event": "record",
+   "kind": "release",
+   "note": "C2d fixed on release-send's refusal (18:00 UTC): the ledger's table failure and the job's per-grant failure each open a support ticket via SupportIntake::receive('system', \u2026) (FAILURE-IS-A-TICKET; log lines kept). rules_check Go, zipcheck clean, map_check Go, preflight passed; main merged in. New zip sha256  on PR #3053. Tests: ledger 60, own-codes 96, claim-word, word-codes 49. Gates need re-recording on this sha.",
+   "role": "Builder (C2d)",
+   "session": "session_01CXLi5koR7uZJNL9bo15hAX",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3053"
+   ],
+   "evidence": "C2d fixed on release-send's refusal (18:00 UTC): the ledger's table failure and the job's per-grant failure each open a support ticket via SupportIntake::receive('system', \u2026) (FAILURE-IS-A-TICKET; log lines kept). rules_check Go, zipcheck clean, map_check Go, preflight passed; main merged in. New zip sha256  on PR #3053. Tests: ledger 60, own-codes 96, claim-word, word-codes 49. Gates need re-recording on this sha.",
+   "ticket": 322,
+   "at": "2026-12-30T18:29:32Z"
+  },
+  {
+   "n": 817,
+   "event": "record",
+   "kind": "start",
+   "note": "Tier 4 re-gate of C2d zip 99b33317 (PR #3053)",
+   "role": "cto",
+   "session": "session_01CXLi5hMbH2j3dqvJ17wq8R",
+   "links": [],
+   "evidence": "Tier 4 re-gate of C2d zip 99b33317 (PR #3053)",
+   "ticket": 322,
+   "at": "2026-12-30T18:31:27Z"
+  },
+  {
+   "n": 818,
+   "event": "record",
+   "kind": "start",
+   "note": "CFO Tier 4 money review of C2d, zip 99b33317\u2026",
+   "role": "cfo",
+   "session": "session_01CXLi5ku7BG2ufAzvExeE7d",
+   "links": [],
+   "evidence": "CFO Tier 4 money review of C2d, zip 99b33317\u2026",
+   "ticket": 322,
+   "at": "2026-12-30T18:31:47Z"
+  },
+  {
+   "n": 819,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d build Go on the rebuilt zip (PR #3053 head 0cf4f0e, mirror ecf5084). Only two files changed since 37adffe6 (move 795), and only in their catch blocks. OwnCodeLedger::ready opens a system ticket keyed own-code-ledger-table when the table can't be made. OwnCodes::tick does the same per grant, keyed own-codes-tick-grant-<id>. SupportIntake::receive keys by that id, so one ticket stays open, never a stream. Each is wrapped in its own try, so the refusal and the next run still work. Nothing else changed. Tests ec=0 paused and unpaused on the laid copy: ledger 60, own-codes 97, claim-word, word-codes 49. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d build Go on the rebuilt zip (PR #3053 head 0cf4f0e, mirror ecf5084). Only two files changed since 37adffe6 (move 795), and only in their catch blocks. OwnCodeLedger::ready opens a system ticket keyed own-code-ledger-table when the table can't be made. OwnCodes::tick does the same per grant, keyed own-codes-tick-grant-<id>. SupportIntake::receive keys by that id, so one ticket stays open, never a stream. Each is wrapped in its own try, so the refusal and the next run still work. Nothing else changed. Tests ec=0 paused and unpaused on the laid copy: ledger 60, own-codes 97, claim-word, word-codes 49. Zipcheck clean; php -l clean.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
+   "at": "2026-12-30T18:32:29Z"
+  },
+  {
+   "n": 820,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 Go on 99b33317 (PR #3053 head 0cf4f0ed). Diff vs the prior Go zip 37adffe6 (move 793) is only two catch blocks: OwnCodeLedger.php:40 and OwnCodes.php:445 add SupportIntake::receive('system', ...) after the kept error_log, wrapped in their own try/catch, guarded by is_file. receive() is a DB-only intake (SupportQueue::open, deduped by id): no charge, invoice, payment, paid send or AI call (R29, R36). Grant ledger unchanged: ensure still returns false on failure; tick still skips the failed grant and retries next run; no ledger writes added.",
+   "role": "cfo",
+   "session": "session_01CXLi5i4fKESMNgP7iHh1nC",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 Go on 99b33317 (PR #3053 head 0cf4f0ed). Diff vs the prior Go zip 37adffe6 (move 793) is only two catch blocks: OwnCodeLedger.php:40 and OwnCodes.php:445 add SupportIntake::receive('system', ...) after the kept error_log, wrapped in their own try/catch, guarded by is_file. receive() is a DB-only intake (SupportQueue::open, deduped by id): no charge, invoice, payment, paid send or AI call (R29, R36). Grant ledger unchanged: ensure still returns false on failure; tick still skips the failed grant and retries next run; no ledger writes added.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
+   "at": "2026-12-30T18:34:01Z"
+  },
+  {
+   "n": 821,
+   "event": "record",
+   "kind": "result",
+   "note": "r2b rebuilt on Sync 18:10 UTC (61ded81): PR #3054 head f4b0955, place-funnel-r2b.zip sha256 56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8. Every merge completes (moves 810/811): same-named guide towns, need_key gaps, group_label crawl jobs and same-named sub-groups fold into the kept town's; every place key naming a folded guide town moves (schema-found place_key/area_key/src/ref/scope_keys, town_crawl_jobs); a person's words never merged (0164): a guide that can't share the kept one's key stays under its old key and one Tier 3 task opens per look-alike pair (explore/place_guides) after the run. One ledger row per fold; Undo restores only what is still where the run left it, naming the rest. FAQ 0530 updated. Tests 65 ok; zipcheck clean with drops refClash,subgroupClash (the removed holds); map Go. Needs: PM, build, CTO tier4 incl. a Prior Ruling Check for the drops (cite move 811), design notpage.",
+   "role": "Builder (r2b)",
+   "session": "session_01CXLi5hY7noAM1AnFry5Lvh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3054"
+   ],
+   "evidence": "r2b rebuilt on Sync 18:10 UTC (61ded81): PR #3054 head f4b0955, place-funnel-r2b.zip sha256 56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8. Every merge completes (moves 810/811): same-named guide towns, need_key gaps, group_label crawl jobs and same-named sub-groups fold into the kept town's; every place key naming a folded guide town moves (schema-found place_key/area_key/src/ref/scope_keys, town_crawl_jobs); a person's words never merged (0164): a guide that can't share the kept one's key stays under its old key and one Tier 3 task opens per look-alike pair (explore/place_guides) after the run. One ledger row per fold; Undo restores only what is still where the run left it, naming the rest. FAQ 0530 updated. Tests 65 ok; zipcheck clean with drops refClash,subgroupClash (the removed holds); map Go. Needs: PM, build, CTO tier4 incl. a Prior Ruling Check for the drops (cite move 811), design notpage.",
+   "ticket": 326,
+   "at": "2026-12-30T18:34:26Z"
+  },
+  {
+   "n": 822,
+   "event": "record",
+   "kind": "end",
+   "note": "Handoff point: r2b handed over for gates (move 821), hand-off handoffs/326-r2b.md on the PR. Claims on PlaceCleanup.php and FAQ 0530 stay with the release until it is live. Watching PR #3054 for gate feedback.",
+   "role": "Builder (r2b)",
+   "session": "session_01CXLi5hY7noAM1AnFry5Lvh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3054"
+   ],
+   "evidence": "Handoff point: r2b handed over for gates (move 821), hand-off handoffs/326-r2b.md on the PR. Claims on PlaceCleanup.php and FAQ 0530 stay with the release until it is live. Watching PR #3054 for gate feedback.",
+   "ticket": 326,
+   "at": "2026-12-30T18:34:40Z"
+  },
+  {
+   "n": 823,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on 0cf4f0e (zip 99b33317\u2026; delta since move 791 only the two catch-block tickets). Verified: both SupportIntake::receive('system',\u2026) calls sit in their own try/catch(Throwable) after error_log, so neither can throw out of or change the failure path (ready() still returns false; tick still continues to the next grant). Not in a rolled-back transaction: ready() is called by assign/takeBack/subtract before beginTransaction and by the read-only tools.php record page; in tick() takeBack's own catch rolls back before rethrowing, and the notice add is outside any transaction, so the ticket insert stands. Stable ids (own-code-ledger-table, own-codes-tick-grant-<id>) key SupportIntake::byKey under GET_LOCK: one open ticket per failure, repeats find it (no Done-when, so no extra lines). PHP 8.0: non-capturing catch is 8.0; php -l clean; same payload shape as SupportIntake's own support-intake-lock alarm.",
+   "role": "cto",
+   "session": "session_01CXLi5jc6TjgjaQtC6hUWCj",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on 0cf4f0e (zip 99b33317\u2026; delta since move 791 only the two catch-block tickets). Verified: both SupportIntake::receive('system',\u2026) calls sit in their own try/catch(Throwable) after error_log, so neither can throw out of or change the failure path (ready() still returns false; tick still continues to the next grant). Not in a rolled-back transaction: ready() is called by assign/takeBack/subtract before beginTransaction and by the read-only tools.php record page; in tick() takeBack's own catch rolls back before rethrowing, and the notice add is outside any transaction, so the ticket insert stands. Stable ids (own-code-ledger-table, own-codes-tick-grant-<id>) key SupportIntake::byKey under GET_LOCK: one open ticket per failure, repeats find it (no Done-when, so no extra lines). PHP 8.0: non-capturing catch is 8.0; php -l clean; same payload shape as SupportIntake's own support-intake-lock alarm.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
+   "at": "2026-12-30T18:34:48Z"
+  },
+  {
+   "n": 824,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, r2b place-funnel-r2b (PR #3054, zip 56f44b5d): the cleanup's reads fail closed, and a merge clash now folds automatically per Jason's moves 810/811 (guide towns with all their references, gaps, crawl jobs and sub-groups; never a hold, never Tier 5), and a look-alike guide becomes a Tier 3 task; every fold is backed up in the ledger with Undo. Merged duplicates and their broken links may be removed since we're not live (Jason, move 765). Removing the refClash/subgroupClash holds carries out move 811, so it needs the CTO's Prior Ruling Check on #326 before --drops.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, r2b place-funnel-r2b (PR #3054, zip 56f44b5d): the cleanup's reads fail closed, and a merge clash now folds automatically per Jason's moves 810/811 (guide towns with all their references, gaps, crawl jobs and sub-groups; never a hold, never Tier 5), and a look-alike guide becomes a Tier 3 task; every fold is backed up in the ledger with Undo. Merged duplicates and their broken links may be removed since we're not live (Jason, move 765). Removing the refClash/subgroupClash holds carries out move 811, so it needs the CTO's Prior Ruling Check on #326 before --drops.",
+   "ticket": 326,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
+   "at": "2026-12-30T18:34:52Z"
+  },
+  {
+   "n": 825,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. Design: notpage. r2b changes no page layout or visitor words; it's the cleanup engine (reads, folds, ledger, Undo).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: notpage. Design: notpage. r2b changes no page layout or visitor words; it's the cleanup engine (reads, folds, ledger, Undo).",
+   "ticket": 326,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
+   "at": "2026-12-30T18:34:56Z"
+  },
+  {
+   "n": 826,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2b build Go (PR #3054 head f4b0955, mirror 61ded81, where r2 is live byte for byte). Zipcheck clean; php -l clean; place-cleanup.php 65/65, ec=0 paused and unpaused; on live alone the new fold checks fail, as expected. As asked: (1) Nothing deleted without a ledger row. Each fold's DELETE (the removed row) and its fold ledger row, with the whole removed row, every changed value before and after and every key moved, are in apply's one transaction with the merge; a failure rolls all of it back. Reads now fail closed: read() returns [] only for a missing table and otherwise throws 'Stopped before changing anything', so my 801 nit is taken. (2) Undo end to end: the merge row is newer than its folds, so Undo runs it first, then unfold() re-inserts each removed row with its own id, reverts the survivor only where set_after still holds, puts keys back only where they still hold the new value, and names anything skipped. The test checks that every town, guide town, guide, key, crawl job, gap and sub-group comes back with its own id, and that changes made since stay and are named. Person's words: a guide refused by the unique key keeps its words under its old key (savepoint, -1). The look-alike pair opens one keyed Tier 3 task after commit, never blocking. Notes for the run, not blockers: (a) repointKeys scans every base table that has a place_key, area_key, ref, src or scope_keys column, found in the schema, with LIKE '%\u2026' on src/ref, inside the transaction. On big tables that's slow and holds locks for the whole run, so run it at a quiet hour; the generic names ref/src could also catch an unrelated table whose value happens to end ':town:<id>'. Undo covers it. (b) Savepoints and rollback need InnoDB on the folded tables, as noted at 785.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2b build Go (PR #3054 head f4b0955, mirror 61ded81, where r2 is live byte for byte). Zipcheck clean; php -l clean; place-cleanup.php 65/65, ec=0 paused and unpaused; on live alone the new fold checks fail, as expected. As asked: (1) Nothing deleted without a ledger row. Each fold's DELETE (the removed row) and its fold ledger row, with the whole removed row, every changed value before and after and every key moved, are in apply's one transaction with the merge; a failure rolls all of it back. Reads now fail closed: read() returns [] only for a missing table and otherwise throws 'Stopped before changing anything', so my 801 nit is taken. (2) Undo end to end: the merge row is newer than its folds, so Undo runs it first, then unfold() re-inserts each removed row with its own id, reverts the survivor only where set_after still holds, puts keys back only where they still hold the new value, and names anything skipped. The test checks that every town, guide town, guide, key, crawl job, gap and sub-group comes back with its own id, and that changes made since stay and are named. Person's words: a guide refused by the unique key keeps its words under its old key (savepoint, -1). The look-alike pair opens one keyed Tier 3 task after commit, never blocking. Notes for the run, not blockers: (a) repointKeys scans every base table that has a place_key, area_key, ref, src or scope_keys column, found in the schema, with LIKE '%\u2026' on src/ref, inside the transaction. On big tables that's slow and holds locks for the whole run, so run it at a quiet hour; the generic names ref/src could also catch an unrelated table whose value happens to end ':town:<id>'. Undo covers it. (b) Savepoints and rollback need InnoDB on the folded tables, as noted at 785.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
+   "at": "2026-12-30T18:36:49Z"
+  },
+  {
+   "n": 827,
+   "event": "record",
+   "kind": "decision",
+   "note": "Prior Ruling Check (CTO, Tier 4; R3, decisions/0180 \u00a73): refClash, subgroupClash removed, carrying out move 811 (Jason: a merge clash is never a dead end and never Tier 5; r2b's 'held' case for guide towns is removed; with move 810 and move 765, merged duplicates and their broken links may be removed before launch). The removal does not weaken an ADR or a Founder decision: the holds are replaced by FOLDS in app/lib/PlaceCleanup.php (zip 56f44b5d), each fold ledgered with Undo. Check passes; no Jason OK needed.",
+   "role": "cto",
+   "session": "session_01CXLi5hPkz8mfrkqG4HQfyb",
+   "links": [],
+   "evidence": "Prior Ruling Check (CTO, Tier 4; R3, decisions/0180 \u00a73): refClash, subgroupClash removed, carrying out move 811 (Jason: a merge clash is never a dead end and never Tier 5; r2b's 'held' case for guide towns is removed; with move 810 and move 765, merged duplicates and their broken links may be removed before launch). The removal does not weaken an ADR or a Founder decision: the holds are replaced by FOLDS in app/lib/PlaceCleanup.php (zip 56f44b5d), each fold ledgered with Undo. Check passes; no Jason OK needed.",
+   "ticket": 326,
+   "at": "2026-12-30T18:38:05Z"
+  },
+  {
+   "n": 828,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on place-funnel-r2b (PR #3054, f4b0955). r2 No-go cleared: a merge's guide towns, situation gaps and crawl jobs are all folded or repointed before the town is removed; the removed anchor's town_crawl_jobs (anchor_id, place_key) and every town:<id>/town:<slug>/sub:<id> key in every KEY_COLS column (schema-found via Database::schemaOf) move; situation_gaps.tier1_job_id follows a folded job; staging-tables' FK map on mirror 61ded81 shows no other id references to these tables. Transactions: apply and undo each one transaction, unique-key writes isolated by SAVEPOINTs; reads fail closed (InvalidArgumentException rolls back; only a missing table reads empty). Every DELETE (folded row, town crawl job, micro_clusters row) has its whole row in a ledger row (kind fold / merge, plus the run backup). Undo newest first: the merge comes back before its folds; each part only where the run left it, the rest named. Tests run here on mirror 61ded81 + zip: 65 ok, 0 failed, including Undo end to end. PHP 8.0 (str_contains/str_starts_with, catch (Throwable) without var, no readonly/enum); R34 n/a (no migration; information_schema read only); R33 n/a (no landmark reads). Non-blocking notes: if both crawl jobs are queued/leased the older is removed even if leased (a worker's report for it then finds no job); a merged town's own 'cluster:<id>' keys are not repointed (broken links allowed by move 765); the plan's folds are recomputed in apply's transaction, so a change between preview and apply that doesn't alter the hash could fold slightly differently. Prior Ruling Check: move 827.",
+   "role": "cto",
+   "session": "session_01CXLi5hPkz8mfrkqG4HQfyb",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on place-funnel-r2b (PR #3054, f4b0955). r2 No-go cleared: a merge's guide towns, situation gaps and crawl jobs are all folded or repointed before the town is removed; the removed anchor's town_crawl_jobs (anchor_id, place_key) and every town:<id>/town:<slug>/sub:<id> key in every KEY_COLS column (schema-found via Database::schemaOf) move; situation_gaps.tier1_job_id follows a folded job; staging-tables' FK map on mirror 61ded81 shows no other id references to these tables. Transactions: apply and undo each one transaction, unique-key writes isolated by SAVEPOINTs; reads fail closed (InvalidArgumentException rolls back; only a missing table reads empty). Every DELETE (folded row, town crawl job, micro_clusters row) has its whole row in a ledger row (kind fold / merge, plus the run backup). Undo newest first: the merge comes back before its folds; each part only where the run left it, the rest named. Tests run here on mirror 61ded81 + zip: 65 ok, 0 failed, including Undo end to end. PHP 8.0 (str_contains/str_starts_with, catch (Throwable) without var, no readonly/enum); R34 n/a (no migration; information_schema read only); R33 n/a (no landmark reads). Non-blocking notes: if both crawl jobs are queued/leased the older is removed even if leased (a worker's report for it then finds no job); a merged town's own 'cluster:<id>' keys are not repointed (broken links allowed by move 765); the plan's folds are recomputed in apply's transaction, so a change between preview and apply that doesn't alter the hash could fold slightly differently. Prior Ruling Check: move 827.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
+   "at": "2026-12-30T18:38:32Z"
+  },
+  {
+   "n": 829,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 18404c0fdd3bb9e4931203ac5ffdd49936f2035d for PR #3053 trvgo-claim-c2d.zip (sha256 99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 18404c0fdd3bb9e4931203ac5ffdd49936f2035d for PR #3053 trvgo-claim-c2d.zip (sha256 99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f): send.py passed; merging.",
+   "ticket": 322,
+   "at": "2026-12-30T18:42:38Z"
+  },
+  {
+   "n": 830,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3053 trvgo-claim-c2d.zip (sha256 99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f): trvgo-claim-c2d.zip is in main (18404c0fd, PR #3053), run https://github.com/degraffics/traversence/actions/runs/52814342490.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3053 trvgo-claim-c2d.zip (sha256 99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f): trvgo-claim-c2d.zip is in main (18404c0fd, PR #3053), run https://github.com/degraffics/traversence/actions/runs/52814342490.",
+   "ticket": 322,
+   "at": "2026-12-30T18:42:49Z"
+  },
+  {
+   "n": 831,
+   "event": "record",
+   "kind": "end",
+   "note": "C2d merged by release-send (PR #3053, zip 99b333178a70): in main. Live and byte-check follow on its sync. Follow-up for a fresh builder after #326 r2 is live: own_codes_tick in Scheduler JOBS/AUTO (handoffs/322-c2d/scheduler-foldin.diff), its script, Notify code.grant, FAQ 0136 words, END_DATES on, with its test. Take off known test visits on trvgo.us/claim waits for a staff press once live.",
+   "role": "Builder (C2d)",
+   "session": "session_01CXLi5koR7uZJNL9bo15hAX",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3053"
+   ],
+   "evidence": "C2d merged by release-send (PR #3053, zip 99b333178a70): in main. Live and byte-check follow on its sync. Follow-up for a fresh builder after #326 r2 is live: own_codes_tick in Scheduler JOBS/AUTO (handoffs/322-c2d/scheduler-foldin.diff), its script, Notify code.grant, FAQ 0136 words, END_DATES on, with its test. Take off known test visits on trvgo.us/claim waits for a staff press once live.",
+   "ticket": 322,
+   "at": "2026-12-30T18:43:04Z"
+  },
+  {
+   "n": 832,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/PlaceCleanup.php, line 579\n- app/lib/PlaceCleanup.php, line 618\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/326-r2b-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3054's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3054's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/326-r2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r2b.zip\n\nRelease: place-funnel-r2b.zip, PR #3054\nrelease-send f4b0955b6005 e2585e5b85",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/PlaceCleanup.php, line 579\n- app/lib/PlaceCleanup.php, line 618\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/326-r2b-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3054's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3054's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/326-r2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r2b.zip\n\nRelease: place-funnel-r2b.zip, PR #3054\nrelease-send f4b0955b6005 e2585e5b85",
+   "ticket": 326,
+   "at": "2026-12-30T18:47:47Z"
+  },
+  {
+   "n": 833,
+   "event": "record",
+   "kind": "decision",
+   "note": "C3 live findings from Jason's phone test (11:44 local, 2026-12-30), scoped as C3b: (1) Where should also take a ZIP code: resolve it through zip_coordinates to the town and state (R28), and show the town it found. (2) Bug: the 'Fill in \"Where \u00b7 Town or city, state\" first' notice from js/tv-ask.js's invalid handler stays after the field is filled and the search succeeds. Fix at the cause, site-wide: an anchored invalid notice clears when its field changes or its form submits. (3) The card photo ('Snap your business card', C4) shows only on the Add path, greyed as coming. For a claim of an existing listing, the spec puts it at the top of Phase 2 as a verification accelerator. C4 adds it to the claim step too, optional. (4) A test path, so staff can run the whole claim without claiming a real listing: a hidden test listing (never public or in search except to staff), with a test email, and an admin Release claim with Undo to reset it. Hometown Theater must not be claimed as a test.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "C3 live findings from Jason's phone test (11:44 local, 2026-12-30), scoped as C3b: (1) Where should also take a ZIP code: resolve it through zip_coordinates to the town and state (R28), and show the town it found. (2) Bug: the 'Fill in \"Where \u00b7 Town or city, state\" first' notice from js/tv-ask.js's invalid handler stays after the field is filled and the search succeeds. Fix at the cause, site-wide: an anchored invalid notice clears when its field changes or its form submits. (3) The card photo ('Snap your business card', C4) shows only on the Add path, greyed as coming. For a claim of an existing listing, the spec puts it at the top of Phase 2 as a verification accelerator. C4 adds it to the claim step too, optional. (4) A test path, so staff can run the whole claim without claiming a real listing: a hidden test listing (never public or in search except to staff), with a test email, and an admin Release claim with Undo to reset it. Hometown Theater must not be claimed as a test.",
+   "ticket": 322,
+   "at": "2026-12-30T18:47:59Z"
   }
  ]
 }

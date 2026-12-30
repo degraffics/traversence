@@ -21,6 +21,9 @@ $pdo->exec("INSERT INTO users (id, email) VALUES (7, 'a@staff.traversence.invali
 $pdo->exec("CREATE TABLE entities (id INTEGER PRIMARY KEY, name TEXT)");
 $pdo->exec("INSERT INTO entities (id, name) VALUES (1234, 'Joe''s Pizza')");
 $pdo->exec("CREATE TABLE short_scans (code_id INTEGER, day TEXT, device TEXT, n INTEGER, PRIMARY KEY (code_id, day, device))");
+// C2d: the ledger the grants are written to (app/migrations/2026-12-30-own-code-ledger.sql; ledger.php checks it on MySQL)
+$pdo->exec("CREATE TABLE own_code_log (id INTEGER PRIMARY KEY AUTOINCREMENT, code_id INTEGER, event TEXT, how TEXT DEFAULT '', user_id INTEGER, entity_id INTEGER, name TEXT DEFAULT '', why TEXT DEFAULT '',
+    ends_on TEXT, list_cents INTEGER DEFAULT 0, memo TEXT DEFAULT '', refers INTEGER, detail TEXT, by_uid INTEGER DEFAULT 0, at TEXT)");
 putenv('SITE_HOSTS=traversence.com,www.traversence.com');
 
 // made: always dynamic, no owner, the system flag, a site page only
@@ -106,18 +109,18 @@ $ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x
 $ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x', 'plan')), 'Core'), 'onto their plan: refused for a business not on Core or higher');
 $ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', 'x', 'plan')), 'QR plan'), 'onto their plan: refused for a member with no QR plan');
 $ok(OwnCodes::assign($pdo, 9, $a['id'], '1234', 'Chamber partner, Jan 2027') === "Joe's Pizza (listing #1234)", 'assigned to a business by its listing number');
-$ok(OwnCodes::assigned($pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC))['how'] === 'grant', 'the record says how (a free grant)');
+$ok(OwnCodes::assigned($pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC), $pdo)['how'] === 'grant', 'the record says how (a free grant)');
 $row = $pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC);
 $ok((int) $row['entity_id'] === 1234 && (int) $row['dynamic'] === 1 && !OwnCodes::is($row, $pdo), 'theirs now: a dynamic code, no longer ours');
-$rec = OwnCodes::assigned($row);
+$rec = OwnCodes::assigned($row, $pdo);
 $ok($rec && $rec['by'] === 9 && $rec['why'] === 'Chamber partner, Jan 2027' && $rec['at'] !== '', 'the record: who, when, why');
 $ok($throws(fn () => OwnCodes::repoint($pdo, 9, $a['id'], '/claim.php')) !== '', 'once theirs, we can\'t repoint it here');
 $ok(OwnCodes::unassign($pdo, 9, $a['id']) === "Joe's Pizza (listing #1234)" && OwnCodes::is(OwnCodes::get($pdo, $a['id']), $pdo), 'Undo takes it back: ours again');
-$ok(count((array) json_decode(OwnCodes::get($pdo, $a['id'])['payload'], true)['assign_log']) === 1, 'the assign and its Undo stay in the record');
+$ok(array_column(OwnCodeLedger::rows($pdo, $a['id']), 'event') === ['grant', 'reversal'], 'the assign and its Undo stay in the record (C2d: two ledger rows, never edited)');
 $ok($throws(fn () => OwnCodes::unassign($pdo, 9, $a['id'])) !== '', 'nothing to take back is told');
 $pdo->exec("CREATE TABLE member_plans (user_id INTEGER, product TEXT, status TEXT)"); $pdo->exec("INSERT INTO member_plans VALUES (20, 'qr', 'active')");
 OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', 'Event host', 'plan');
-$ok(OwnCodes::assigned($pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC))['how'] === 'plan', 'onto a member\'s QR plan when they have one');
+$ok(OwnCodes::assigned($pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC), $pdo)['how'] === 'plan', 'onto a member\'s QR plan when they have one');
 $pdo->exec('UPDATE short_codes SET owner_user_id = 21 WHERE id = ' . $a['id']);   // it moved on (theirs to give)
 $ok($throws(fn () => OwnCodes::unassign($pdo, 9, $a['id'])) !== '', 'after it moved on, it isn\'t ours to take back');
 
@@ -140,7 +143,7 @@ if (is_file("$root/app/admin/sections.php")) $ok(str_contains(file_get_contents(
 if (is_file("$root/app/admin/widgets.php")) $ok(str_contains(file_get_contents("$root/app/admin/widgets.php"), "'go' => (string) (\$t['create']['go'] ?? '')"), 'widgets hand create.go to the page');
 if (is_file("$root/app/admin/tools.php")) {
     $src = file_get_contents("$root/app/admin/tools.php");
-    $seg = substr($src, strpos($src, "'market/codes' => ["), 15000);
+    $seg = substr($src, strpos($src, "'market/codes' => ["), 24000);   // C2d's ledger and test-visit actions made the section longer
     $ok(str_contains($seg, "'create' => ['label' => 'New GO code of ours', 'go' => 'Make it', 'rule' =>"), 'create has its own rule (market/codes.create), and its button says Make it (R23)');
     $ok(str_contains($seg, "[['link', 'Opens") && !str_contains($seg, "[['to', 'Opens"), 'Opens is named link: no spell check on it (R25, admin-kit NOT_WORDS)');
     $ok(str_contains($seg, "'input', null, null, 'check']") && str_contains($seg, "'check' => function"), 'Opens shows what it resolves to, as typed (create.check)');

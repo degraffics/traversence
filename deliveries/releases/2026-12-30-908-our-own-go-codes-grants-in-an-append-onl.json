@@ -1,0 +1,129 @@
+{
+    "id": 908,
+    "title": "Our own GO Codes: grants in an append-only ledger with a comp memo; end dates shown as coming; our own opens never counted; claim still opens if the database is",
+    "why": "Claim onboarding C2d (support #322). (1) The CFO's move 663: grants of our own codes are rows of a new append-only ledger (own_code_log, made by OwnCodeLedger::ready the first time it's needed, CREATE TABLE IF NOT EXISTS, no migration; its _log name makes staging copy it from live; only INSERTs; Undo appends a reversal naming the grant), never the editable payload; end dates (CFO 663 (2)) are built (the grant row's ends_on, OwnCodes::tick) but shown greyed as 'End dates (coming)' in Assign and refused on the server (OwnCodes::END_DATES false), since the daily job's Scheduler lines wait for #326 r2 (Release & QA move 783: words stay true); the follow-up registers own_codes_tick, adds its Notify kind and FAQ words, and turns them on; each free grant records its comp memo at list ($14.95 a month, Billing::PLANS qr_plan), a non-cash promotional grant with no journal entry; onto their plan records no comp. C2b/C2c grants in the payload are still read, and recorded in the ledger as they were when taken back. (2) Jason's move 742: the admin's Open it (drawer) and the Safety list's links carry ?src=admin, checks use ?src=test; the router counts neither (still never who); the drawer says 'Opens from this page aren't counted'; Take off known test visits (filled in for trvgo.us/claim: 2026-12-30, 1 scan, 1 typed) lowers that day's counts and records it in the ledger, with Undo; adjusting and its Undo lock the code's row first, so two Undos at once put the visits back once (Release & QA 783). (3) CTO move 723: when the database can't be reached, trvgo.us/claim 302s to /claim.php, not 'isn't active'. (4) The CFO's move 672: Offer it for a price is greyed with its reason in the list and its pop-up (admin-kit: an option's fourth part); the server already refuses it; ShortCodes::listingDynamic is on the live mirror (checked by test). (5) Release & QA's nit (move 666): trvgo.us/staging already reads 'kept by trvgo.us itself' since C2c; now tested. No money moves: nothing is charged, invoiced or sold (R29).",
+    "proposals": "",
+    "zip": "trvgo-claim-c2d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-30 18:42:58",
+    "staged_at": "2026-12-30 18:43:00",
+    "vetted_at": "2026-12-30 18:43:03",
+    "live_at": "2026-12-30 18:43:03",
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "04adcb048b1e29b549b2453f36d3dc6eb39afbe452ac937dd9ba88ce7b75b71b",
+            "size": 306508,
+            "live_was": "3240d2ade5d98c080bfc1d9eb77778bcc8fc6ee663400501c9aacdb890ff1496",
+            "existed": true,
+            "old_sha": "3240d2ade5d98c080bfc1d9eb77778bcc8fc6ee663400501c9aacdb890ff1496"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0110-what-s-counted-when-someone-scans-my-code.md": {
+            "sha": "061386b0809f13b038b0bb788da39d17d0037b5c1decbfc56a05354e05f0f36c",
+            "size": 1051,
+            "live_was": "3981008d4f1b24b5dd7462f856c67e99863fb3af85bcc8e5cc86c982ef67832f",
+            "existed": true,
+            "old_sha": "3981008d4f1b24b5dd7462f856c67e99863fb3af85bcc8e5cc86c982ef67832f"
+        },
+        "app/lib/OwnCodes.php": {
+            "sha": "cc901028b4b6084ee2f19006f4ce0ff7610352de4d922f5ec8f5e58fdf2baac6",
+            "size": 40292,
+            "live_was": "c88b8077cf4b27cb49db8da0105d526906907c47746fad47a2fa0330c0d54e0f",
+            "existed": true,
+            "old_sha": "c88b8077cf4b27cb49db8da0105d526906907c47746fad47a2fa0330c0d54e0f"
+        },
+        "app/lib/OwnCodeLedger.php": {
+            "sha": "c8096c86f9c7cb8e06444e0be651b62468f94fcfb6b83ab36e1d914b4b0028e8",
+            "size": 15412,
+            "live_was": null,
+            "existed": false
+        },
+        "trvgo/index.php": {
+            "sha": "ac23769b38b5d7d2aecd291b4d836248d14ad19fecc0de54d03cf6855b281c5e",
+            "size": 17723,
+            "live_was": "e42631ff7c0f62ee0e11395aa01b86b7d02a8f649458344899a0f82a3f9359b2",
+            "existed": true,
+            "old_sha": "e42631ff7c0f62ee0e11395aa01b86b7d02a8f649458344899a0f82a3f9359b2"
+        },
+        "website/admin/short-codes.php": {
+            "sha": "3c78727303ab44e5e98e97f2ccefcfe53cdea4d3af65b07f10be6bceefa05b70",
+            "size": 5718,
+            "live_was": "1b81a013d87c5d9bb056e3cb31f7310e6dabcf98b17cb10bc57d571570630756",
+            "existed": true,
+            "old_sha": "1b81a013d87c5d9bb056e3cb31f7310e6dabcf98b17cb10bc57d571570630756"
+        },
+        "website/js/admin-kit.js": {
+            "sha": "adfe66605ab287114f1578b971f051033969f9472da3fa46f173053581f20614",
+            "size": 70877,
+            "live_was": "74a83ef76b4e3e43154f6dc66521d04ac230dba5b1bfaf9cb5d4e7b3d7bd8433",
+            "existed": true,
+            "old_sha": "74a83ef76b4e3e43154f6dc66521d04ac230dba5b1bfaf9cb5d4e7b3d7bd8433"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-30T18:43:07+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Pages answer",
+                null,
+                "Couldn't check 2 pages (/admin/short-codes.php (302), /admin/market/codes (302)): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them judges them: the automatic support-live-read.yml run (#2271) reads each page the release's Done-when names and records Go or No-go per item on its ticket (its run is named for this release on https://github.com/degraffics/traversence/actions/workflows/support-live-read.yml); 2 other pages answered"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-30T18:42:56+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c2d.zip: 7 files."
+        },
+        {
+            "at": "2026-12-30T18:42:58+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/trvgo-claim-c2d.zip (git be38bf3aff)."
+        },
+        {
+            "at": "2026-12-30T18:42:58+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-30T18:43:02+00:00",
+            "by": 0,
+            "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T18:43:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T18:43:03+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T18:43:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
