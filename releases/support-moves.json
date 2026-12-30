@@ -7090,6 +7090,21 @@
    "evidence": "cart-switchon-58 handed over on PR #3035, zip sha256 9551cd5f3b20252e57dc5a86ae54174883b6e3e1b9443f16d5d6fc6454297725 (Sync a3be618). CartHold::ON = true; the sweep still finishes placed orders if it's switched back off; FAQ 0140-0180 now. Way back: cart-switchoff-58 (handoffs/58-switchon/wayback/). Read-back: handoffs/58-switchon-readback.md. Tests: switchon 21/0 (way back 9/0), hold 92, checkout 63, lines 85, emails 42, move_page 33. Gates still to record: planning, design, build, Tier 4 (CTO, CFO).",
    "ticket": 58,
    "at": "2026-12-30T01:57:07Z"
+  },
+  {
+   "n": 530,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, cart-switchon-58 (PR #3035): carries out handoffs/2372-r3-build.md item 5. All six switch-on conditions are met on the live mirror (moves 490, 491; R3c-2 live as #897). The release is one constant (CartHold::ON) plus a sweep backstop gated on cart_holds existing, so the way back never strands placed holds. The FAQ 0140-0180 'coming' lines are removed. The way back is cart-switchoff-58. The read-back is live-read only, with no real money (R29).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, cart-switchon-58 (PR #3035): carries out handoffs/2372-r3-build.md item 5. All six switch-on conditions are met on the live mirror (moves 490, 491; R3c-2 live as #897). The release is one constant (CartHold::ON) plus a sweep backstop gated on cart_holds existing, so the way back never strands placed holds. The FAQ 0140-0180 'coming' lines are removed. The way back is cart-switchoff-58. The read-back is live-read only, with no real money (R29).",
+   "ticket": 58,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "9551cd5f3b20252e57dc5a86ae54174883b6e3e1b9443f16d5d6fc6454297725",
+   "at": "2026-12-30T01:57:38Z"
   }
  ]
 }
