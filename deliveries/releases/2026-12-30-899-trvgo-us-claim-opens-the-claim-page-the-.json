@@ -1,0 +1,49 @@
+{
+    "id": 899,
+    "title": "trvgo.us/claim opens the claim page (the business card's link)",
+    "why": "Claim onboarding, release C1 (support ticket claim-onboarding, move 564; ADR check move 569). Jason's business card prints 'Claim Your Listing: trvgo.us/claim', and that path showed 'This code isn't active'. 'claim' is now a word trvgo.us keeps (ShortCodes::RESERVED) with a page (ShortCodes::WORD_PAGES, a small map for later card words): the router sends it, before any code or shop lookup, to traversence.com/claim.php with a 302 (as codes, 0094), keeping the visitor's query (utm, src). 'staging' keeps its 'not found'. A shop can never be named 'claim': Storefront::nameProblem now also reads ShortCodes::RESERVED. One FAQ entry says where the card's link goes.",
+    "proposals": "",
+    "zip": "trvgo-claim-c1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/080-go-codes-and-short-links/0135-my-card-says-trvgo-us-claim-where-does-it-go.md": {
+            "sha": "5740cf9967b62a9cca51a443bbc9ff6f14d8f6cc59625503e4ac137f6091be42",
+            "size": 695,
+            "live_was": null
+        },
+        "app/lib/ShortCodes.php": {
+            "sha": "385f30a6da451db7f0fac035448066932d9b85936fa3eef7aa66d27033c1dda6",
+            "size": 23396,
+            "live_was": "1862b65c1c8eb7123f5d76ef15edbef3733c6c594ed58289c39696cb7bfa3a23"
+        },
+        "app/lib/Storefront.php": {
+            "sha": "0f03586d334503f949b1dc9c50ff48e4ba5869ecce7a0039d80075b3f6c93ce5",
+            "size": 23562,
+            "live_was": "ce630553a4c697810ed91753f9797f05e2170d94511940e9af4c4e47bf959afb"
+        },
+        "trvgo/index.php": {
+            "sha": "7f1c67808b286acc5deb5db19b8192fc6a31ba833e6e5d29a9923ec66c089a1e",
+            "size": 15232,
+            "live_was": "106778d6fe62bf1ab2b19f2dac3d6b4b9c62884c5c9397d5595e1d05c409a819"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T14:36:45+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c1.zip: 4 files."
+        }
+    ]
+}
