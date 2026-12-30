@@ -13030,6 +13030,18 @@
    "evidence": "Follow-up (the CTO's ruling (c) on r3a, move 971): r3a's density bands sit as constants in TownNearby only because rules_check's no_dialogs check false-flags existing prose in Thresholds.php (move 918). Once that tools fix is in, move them into the Thresholds register. This is the second release the false flag has blocked (C4 and r3a), so it's raised to next in the machinery queue.",
    "ticket": 326,
    "at": "2026-12-30T22:19:23Z"
+  },
+  {
+   "n": 973,
+   "event": "record",
+   "kind": "decision",
+   "note": "ADR check before ticketing: open. Not set, not ticketed.\n- R24 forbids real alert(), confirm() and prompt() calls only. CLAUDE.md R24 and js/tv-ask.js are the replacements. No rule makes prose in a string a dialog.\n- rules_check.py line 157: DIALOG = (?<![\\w$.:>])(?:window.)?(alert|confirm|prompt)\\s*\\(, matched on raw lines, so words in strings and comments match.\n- It's noted twice as a follow-up, never its own ticket: support move 918 (C4, #322) and 972 (the CTO's ruling (c) on #326 r3a). 972 also waits on it, to move the density bands into Thresholds.\n- Fair to ticket as machinery (Tier 3). It has blocked two releases. Strip string literals and comments before matching, add tests for both cases plus a real call, and link 918 and 972 to the ticket.",
+   "role": "ADR manager",
+   "session": "session_01CXLi5hGiKqAZHjw8avKjVP",
+   "links": [],
+   "evidence": "ADR check before ticketing: open. Not set, not ticketed.\n- R24 forbids real alert(), confirm() and prompt() calls only. CLAUDE.md R24 and js/tv-ask.js are the replacements. No rule makes prose in a string a dialog.\n- rules_check.py line 157: DIALOG = (?<![\\w$.:>])(?:window.)?(alert|confirm|prompt)\\s*\\(, matched on raw lines, so words in strings and comments match.\n- It's noted twice as a follow-up, never its own ticket: support move 918 (C4, #322) and 972 (the CTO's ruling (c) on #326 r3a). 972 also waits on it, to move the density bands into Thresholds.\n- Fair to ticket as machinery (Tier 3). It has blocked two releases. Strip string literals and comments before matching, add tests for both cases plus a real call, and link 918 and 972 to the ticket.",
+   "key": "rules-no-dialogs-prose",
+   "at": "2026-12-30T22:20:56Z"
   }
  ]
 }
