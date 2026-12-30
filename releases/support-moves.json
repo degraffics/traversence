@@ -7635,6 +7635,18 @@
    "evidence": "Builder, release C1: trvgo.us/claim redirect (ShortCodes::RESERVED word with a destination; router map; Storefront name check).",
    "key": "claim-onboarding",
    "at": "2026-12-30T13:58:41Z"
+  },
+  {
+   "n": 572,
+   "event": "record",
+   "kind": "decision",
+   "note": "C4, card-photo reading: already set. CardScan (decisions/0108, app/lib/CardScan.php) reads business cards with Claude (AI_CARD_MODEL, default claude-haiku-5-5) through AiClient. It's counted against AI_MONTHLY_CAP_USD, pauses at the cap with a fill-by-hand fallback, keeps photos private, and matches an existing listing by phone, website or name in town. C4 opens CardScan to the claimant on claim.php (owner-side, inside the cap) instead of adding a new provider. Textract (aws) and Document AI (google) are registered too but not needed. No Tier 5; the CFO confirms the cap covers owner scans.",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "C4, card-photo reading: already set. CardScan (decisions/0108, app/lib/CardScan.php) reads business cards with Claude (AI_CARD_MODEL, default claude-haiku-5-5) through AiClient. It's counted against AI_MONTHLY_CAP_USD, pauses at the cap with a fill-by-hand fallback, keeps photos private, and matches an existing listing by phone, website or name in town. C4 opens CardScan to the claimant on claim.php (owner-side, inside the cap) instead of adding a new provider. Textract (aws) and Document AI (google) are registered too but not needed. No Tier 5; the CFO confirms the cap covers owner scans.",
+   "key": "claim-onboarding",
+   "at": "2026-12-30T13:59:31Z"
   }
  ]
 }
