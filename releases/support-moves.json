@@ -12298,6 +12298,21 @@
    "evidence": "Follow-up, a Tier 3 tools fix (the C4 builder's finding, move 917): rules_check's R24 no_dialogs pattern flags prose inside strings (live AiClient.php's find_settle text 'couldn't confirm (waiting\u2026') in any file a release changes. That forced a workaround: the string is split, with the runtime bytes unchanged. Fix: match only real confirm()/alert()/prompt() calls in JS and PHP-emitted JS, not words in strings.",
    "ticket": 322,
    "at": "2026-12-30T20:26:36Z"
+  },
+  {
+   "n": 919,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Nothing spends while claim_card is off. It is defined off by default, and ClaimCard::read returns off before AiClient::allow or claudeRead is reached; reading() needs the switch on and a Claude route. When switched on, every call goes through AiClient::allow (cap, 50/day) and AiClient::record. Nothing else in the zip costs money: the throttle is AuthThrottle DB rows; the pending ceiling is a local glob plus one SupportIntake ticket; claim_cards_tick runs ClaimCard::sweep, a local unlink. CardScan::jpeg is local GD, and purge/stream touch only local files and the DB (R29, R36). Since 01e0c5e4 only AiClient.php (find_settle description wording, still off by default) and release.json changed. Turning claim_card on remains Jason's call (move 887).",
+   "role": "cfo",
+   "session": "session_01CXLi5mL3NJBhmDxCK8Eqra",
+   "links": [],
+   "evidence": "Gate tier4: Go. Nothing spends while claim_card is off. It is defined off by default, and ClaimCard::read returns off before AiClient::allow or claudeRead is reached; reading() needs the switch on and a Claude route. When switched on, every call goes through AiClient::allow (cap, 50/day) and AiClient::record. Nothing else in the zip costs money: the throttle is AuthThrottle DB rows; the pending ceiling is a local glob plus one SupportIntake ticket; claim_cards_tick runs ClaimCard::sweep, a local unlink. CardScan::jpeg is local GD, and purge/stream touch only local files and the DB (R29, R36). Since 01e0c5e4 only AiClient.php (find_settle description wording, still off by default) and release.json changed. Turning claim_card on remains Jason's call (move 887).",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada",
+   "at": "2026-12-30T20:26:56Z"
   }
  ]
 }
