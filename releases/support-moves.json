@@ -7275,6 +7275,21 @@
    "verdict": "go",
    "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
    "at": "2026-12-30T02:22:57Z"
+  },
+  {
+   "n": 544,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #58's cart-sweep-58 (PR #3036, head 3e50615f2, sha 14474ee0\u20264096). Zip check (main's zipcheck.py, the builder's session) against live a3be618 (still live): checked clean. CartHold.php -9 +30 (VOID_BACKOFF_MIN [1, 2, 5, 15, 60] then hourly, voidWait(), void_tries and void_next_at added in ensure() with an information_schema guard, step() and sweep() waiting for void_next_at, close() clearing it, and a ticket event once the fifth unanswered void passes the hour), Dispatcher.php (cart_hold_tick in the fast class), Scheduler.php (the job, its outside-service line, AUTO and CRITICAL), the new app/scripts/cart_hold_tick.php (CLI only, Scheduler::run, then CartHold::sweep), the migration (guarded add-column only, nothing if cart_holds doesn't exist, no rows changed, safe twice, no DELIMITER, R34) and FAQ 0160. ON stays false, so on live the job does nothing until the switch-on (sweep() returns 0 while off). php -l clean, nothing removed. Local MariaDB, mock mode: test_cart_sweep 29/0 (it errors on live alone), test_cart_hold 93/0, test_cart_emails 42/0, test_cart_lines 85/0, and cart-hold-tick-schedule-test 15/0, all exit 0. voidWait checked by reading: tries 1 to 5 give 1, 2, 5, 15 and 60 minutes, then 60. Not blocking, for the CTO's Tier 4 and a follow-up ticket: the Fast class gives a run 45 s (kill) of a 50 s budget, but each Intuit call has a 25 s cURL timeout and a run may take up to 50 orders. During an Intuit slowdown, two unanswered voids are enough to overrun the job and use up Fast's minute (founder_mail_tick, notify_release and the rest wait), and two overruns set it aside. pay_wait_tick's 15-minute sweep (Routine, 300 s) remains the fail-safe, so holds still end, only later. Suggest: sweep() stops starting new Intuit calls after about 20 s and leaves the rest for the next minute.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #58's cart-sweep-58 (PR #3036, head 3e50615f2, sha 14474ee0\u20264096). Zip check (main's zipcheck.py, the builder's session) against live a3be618 (still live): checked clean. CartHold.php -9 +30 (VOID_BACKOFF_MIN [1, 2, 5, 15, 60] then hourly, voidWait(), void_tries and void_next_at added in ensure() with an information_schema guard, step() and sweep() waiting for void_next_at, close() clearing it, and a ticket event once the fifth unanswered void passes the hour), Dispatcher.php (cart_hold_tick in the fast class), Scheduler.php (the job, its outside-service line, AUTO and CRITICAL), the new app/scripts/cart_hold_tick.php (CLI only, Scheduler::run, then CartHold::sweep), the migration (guarded add-column only, nothing if cart_holds doesn't exist, no rows changed, safe twice, no DELIMITER, R34) and FAQ 0160. ON stays false, so on live the job does nothing until the switch-on (sweep() returns 0 while off). php -l clean, nothing removed. Local MariaDB, mock mode: test_cart_sweep 29/0 (it errors on live alone), test_cart_hold 93/0, test_cart_emails 42/0, test_cart_lines 85/0, and cart-hold-tick-schedule-test 15/0, all exit 0. voidWait checked by reading: tries 1 to 5 give 1, 2, 5, 15 and 60 minutes, then 60. Not blocking, for the CTO's Tier 4 and a follow-up ticket: the Fast class gives a run 45 s (kill) of a 50 s budget, but each Intuit call has a 25 s cURL timeout and a run may take up to 50 orders. During an Intuit slowdown, two unanswered voids are enough to overrun the job and use up Fast's minute (founder_mail_tick, notify_release and the rest wait), and two overruns set it aside. pay_wait_tick's 15-minute sweep (Routine, 300 s) remains the fail-safe, so holds still end, only later. Suggest: sweep() stops starting new Intuit calls after about 20 s and leaves the rest for the next minute.",
+   "ticket": 58,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
+   "at": "2026-12-30T02:23:36Z"
   }
  ]
 }
