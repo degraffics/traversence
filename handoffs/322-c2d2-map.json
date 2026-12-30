@@ -1,0 +1,155 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c2d2",
+ "checked_against": "degraffics/traverse-3way-sync main 4dcc52e (Sync: 2026-12-30 19:10 UTC; C2d live as Release #908, #326 r2 and r2b live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/admin-kit.js"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/own_codes_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php:run"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:unexpire"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:ticket"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodeLedger.php:add"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:send"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "own_code_log",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/OwnCodes.php:tick",
+  "app/lib/OwnCodeLedger.php:add",
+  "app/lib/Notify.php:send",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/Scheduler.php:run"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/OwnCodes.php:unexpire",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "unexpire",
+     "expired",
+     "give it back",
+     "own_code_log"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php:unassign: Undo of a grant still held; nothing answered an expiry (the tick's take-back) until now",
+     "app/lib/OwnCodeLedger.php:EVENTS: reversal answers a row by refers; reused for the expiry's Undo, no new event"
+    ]
+   }
+  },
+  {
+   "ref": "app/scripts/own_codes_tick.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "own_codes_tick"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/322-c2d/scheduler-foldin.diff: the JOBS line and AUTO entry, ruled a follow-up by the session manager (C2d README)",
+     "app/lib/OwnCodes.php:416: tick() written for this job (C2d)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "the job, Assign's end date, the tick ending a grant, its Undo, a failure opening a ticket",
+   "expected": "own_codes_tick daily in JOBS and AUTO; Assign keeps an optional end date; the holder told 14 days ahead and on return (code.grant); expired row with Undo giving it back; failures as SupportIntake tickets",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/end-dates.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "Assign to an account on one of our codes",
+   "expected": "Ends is an optional year-month-day field saying they're told 14 days ahead; no End dates (coming); no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 390,
+   "element": "What are Traversence's own GO Codes?",
+   "expected": "says a code given until a date is told 14 days before and comes back the day after; still free; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: Assign and the drawer's Undo are on /admin/market/codes; the visitor-facing parts are FAQ 0136 and the holder's message (Notify code.grant).",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ }
+}

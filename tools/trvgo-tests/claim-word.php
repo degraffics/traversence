@@ -7,6 +7,7 @@
 // The router's behaviour against a database is in word-codes.php; this is the shape, with no database.
 declare(strict_types=1);
 $root = rtrim($argv[1] ?? (getenv('ROOT') ?: ''), '/');
+if (basename($root) === 'app' && is_dir($root . '/lib')) $root = dirname($root);   // the release check passes <root>/app (donewhen.py)
 if ($root === '' || !is_file("$root/app/lib/ShortCodes.php")) { fwrite(STDERR, "usage: claim-word.php <root with app/ and trvgo/>\n"); exit(2); }
 require_once "$root/app/lib/OwnCodes.php";
 require_once "$root/app/lib/Storefront.php";

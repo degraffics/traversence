@@ -11433,6 +11433,432 @@
    "evidence": "Correction (Jason, 2026-12-30 ~19:15 UTC: 'Did I ask for the cleanup to be human activated?'). No. His rulings: everything is placed by code; the only human decision is whether a hub has support; a clash folds by itself and is never a dead end (moves 765, 810, 811); R0 and R38 say the code does routine work. r2 and r2b shipped Re-place as an admin button, which was wrong. r2c: the cleanup runs by itself. It runs once now on release (the backlog), and then on the events that misfile a town: a crawl or import creating a town, a hub, zone or county change, and a merge. Each run is ledgered with Undo, ticket-on-failure, and done as one short run per event, not a timer. The admin page stays as the record: the ledger, Undo and a read-only preview. The button becomes 'Run now' for staff, not a step anyone must take.",
    "ticket": 326,
    "at": "2026-12-30T19:13:51Z"
+  },
+  {
+   "n": 856,
+   "event": "record",
+   "kind": "start",
+   "note": "r2c build started: the cleanup runs by itself (backlog on release, then on events), Run now for staff, held crawl job kept (place-cleanup-held-crawl-job). Built on mirror 4dcc52e (Sync 19:10 UTC).",
+   "role": "Builder (r2c)",
+   "session": "session_01CXLi5jTtqt5TBihMPYNDwZ",
+   "links": [],
+   "evidence": "r2c build started: the cleanup runs by itself (backlog on release, then on events), Run now for staff, held crawl job kept (place-cleanup-held-crawl-job). Built on mirror 4dcc52e (Sync 19:10 UTC).",
+   "ticket": 326,
+   "at": "2026-12-30T19:14:45Z"
+  },
+  {
+   "n": 857,
+   "event": "record",
+   "kind": "release",
+   "note": "trvgo-claim-c2d2 handed over on PR #3056 (head 9c82e387), zip sha256 4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764; preflight passed; tests end-dates 46, ledger 60, own-codes 97, claim-word pass under donewhen.py. Waits for build and Tier 4 (CTO, CFO) Gos on this sha and the PM design gate (renders in handoffs/322-c2d2/ on the PR).",
+   "role": "Builder",
+   "session": "session_01CXLi5gfDe4DiLde1NyL1iy",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3056"
+   ],
+   "evidence": "trvgo-claim-c2d2 handed over on PR #3056 (head 9c82e387), zip sha256 4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764; preflight passed; tests end-dates 46, ledger 60, own-codes 97, claim-word pass under donewhen.py. Waits for build and Tier 4 (CTO, CFO) Gos on this sha and the PM design gate (renders in handoffs/322-c2d2/ on the PR).",
+   "ticket": 322,
+   "at": "2026-12-30T19:19:46Z"
+  },
+  {
+   "n": 858,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, C2d2 trvgo-claim-c2d2 (PR #3056): turns grant end dates on, as C2d's follow-up (moves 663, 831). own_codes_tick in Scheduler JOBS and AUTO ends grants through the append-only ledger, with Undo (OwnCodes::unexpire). Notify code.grant tells the holder 14 days ahead and on return. END_DATES is on. A failure opens a ticket. FAQ 0136 is updated. C2d's untrue words ('stops opening your page') are corrected: the code comes back to us.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, C2d2 trvgo-claim-c2d2 (PR #3056): turns grant end dates on, as C2d's follow-up (moves 663, 831). own_codes_tick in Scheduler JOBS and AUTO ends grants through the append-only ledger, with Undo (OwnCodes::unexpire). Notify code.grant tells the holder 14 days ahead and on return. END_DATES is on. A failure opens a ticket. FAQ 0136 is updated. C2d's untrue words ('stops opening your page') are corrected: the code comes back to us.",
+   "ticket": 322,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:20:13Z"
+  },
+  {
+   "n": 859,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approve. I looked at handoffs/322-c2d2/assign-390.png and notice-390.png: no sideways scroll at 390. The words are true: 'They're told 14 days ahead; it comes back to us the day after. Blank: no end.' Both notices say what happens and the way forward (the QR plan or Core; reply to ask our team, R26). The drawer's Undo says what it does ('gives it back to them with no end date \u2026 and tells them'). The ledger is never edited. Follow-up, not blocking: make Ends a date picker (type=date), so a phone doesn't type year-month-day.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approve. I looked at handoffs/322-c2d2/assign-390.png and notice-390.png: no sideways scroll at 390. The words are true: 'They're told 14 days ahead; it comes back to us the day after. Blank: no end.' Both notices say what happens and the way forward (the QR plan or Core; reply to ask our team, R26). The drawer's Undo says what it does ('gives it back to them with no end date \u2026 and tells them'). The ledger is never edited. Follow-up, not blocking: make Ends a date picker (type=date), so a phone doesn't type year-month-day.",
+   "ticket": 322,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:20:17Z"
+  },
+  {
+   "n": 860,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 Go on C2d2 (zip 4c466f84\u2026, PR #3056 head 9c82e387). Matches move 663: grants, expiries, notices and Undo are only appended rows of own_code_log (takeBack/unexpire never edit the grant row; Undo of an expiry = reversal row + new grant row, under FOR UPDATE). Comp memo: free grant at QR-plan list price (Billing::PLANS qr_plan, fallback LIST_CENTS) a month, 'from <assign day> to <ends_on>', the holder keeps it through ends_on and the tick takes it back the day after (ends_on < today), the expired row says the comp memo ends there; Undo writes a fresh memo from the Undo day with no end date, so the gap while it was ours carries no comp; onto-their-plan stays 0 cents, no comp (move 672). No journal entry, no cash/receivable/revenue. R29/R36: OwnCodes, OwnCodeLedger and own_codes_tick touch no cart, order, invoice, charge, refund or QuickBooks; the job is daily, $0, no AI; Notify uses the site's own messages. Words: ending/ended/restored notices and FAQ 0136 say it's free, nothing charged, it comes back to us, and to keep a dynamic code the QR plan or Core and up has them (a true pointer, no price or discount promised); nothing money-wise is promised that the site doesn't do.",
+   "role": "cfo",
+   "session": "session_01CXLi5h7vjaEkAqBfRHPNjz",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 Go on C2d2 (zip 4c466f84\u2026, PR #3056 head 9c82e387). Matches move 663: grants, expiries, notices and Undo are only appended rows of own_code_log (takeBack/unexpire never edit the grant row; Undo of an expiry = reversal row + new grant row, under FOR UPDATE). Comp memo: free grant at QR-plan list price (Billing::PLANS qr_plan, fallback LIST_CENTS) a month, 'from <assign day> to <ends_on>', the holder keeps it through ends_on and the tick takes it back the day after (ends_on < today), the expired row says the comp memo ends there; Undo writes a fresh memo from the Undo day with no end date, so the gap while it was ours carries no comp; onto-their-plan stays 0 cents, no comp (move 672). No journal entry, no cash/receivable/revenue. R29/R36: OwnCodes, OwnCodeLedger and own_codes_tick touch no cart, order, invoice, charge, refund or QuickBooks; the job is daily, $0, no AI; Notify uses the site's own messages. Words: ending/ended/restored notices and FAQ 0136 say it's free, nothing charged, it comes back to us, and to keep a dynamic code the QR plan or Core and up has them (a true pointer, no price or discount promised); nothing money-wise is promised that the site doesn't do.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:21:31Z"
+  },
+  {
+   "n": 861,
+   "task": 1387,
+   "ticket": 174,
+   "event": "started",
+   "call": "st-1387-261230192003",
+   "run": "52822163397",
+   "evidence": "Actions run 52822163397 started (call st-1387-261230192003)",
+   "session": "st-1387-261230192003"
+  },
+  {
+   "n": 862,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d2 build Go (PR #3056 head 9c82e38, mirror 4dcc52e). Tests ec=0 paused and unpaused on the laid copy: end-dates 46, ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l clean. own_codes_tick is in Scheduler::JOBS (daily) and AUTO, with its script; Notify code.grant is added. Checked as asked: (1) Safe twice (R11): the job only picks grants not answered by a reversal or expiry, and a notice row is written only once the message went, so a re-run neither re-sends nor re-expires (tested). (2) Time zones: a grant ends only when ends_on < today in UTC, i.e. the day after its end date. The daily preset is 06:13 server time (Arizona, 13:13 UTC), when every US zone, Hawaii included (03:13), is already past the end date, so nothing ends early. That rests on the cron hour, though: moved before 10:00 UTC, Hawaii would lose its last hours. Suggest comparing against the date in Pacific/Honolulu (or the holder's stored zone, R27) so it doesn't depend on the schedule. (3) Undo of an expiry (unexpire) locks the code's row FOR UPDATE and re-checks lastExpired, appends a reversal plus a fresh grant row with no end date and its comp memo, then tells the holder ('restored'); if that message fails, a ticket opens (tested). (4) The tests' root change only turns <root>/app into <root>, and the is_file checks still guard. Run on the live mirror alone with either form, the new checks still fail (end-dates fatal, ledger 10 of 60), so no failure is hidden. Nit: takeBack() reads the code before its transaction with no row lock, so a staff Undo pressed while the daily job takes the same grant back could write both a reversal and an expiry for one grant. Lock and re-check, as unexpire does.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d2 build Go (PR #3056 head 9c82e38, mirror 4dcc52e). Tests ec=0 paused and unpaused on the laid copy: end-dates 46, ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l clean. own_codes_tick is in Scheduler::JOBS (daily) and AUTO, with its script; Notify code.grant is added. Checked as asked: (1) Safe twice (R11): the job only picks grants not answered by a reversal or expiry, and a notice row is written only once the message went, so a re-run neither re-sends nor re-expires (tested). (2) Time zones: a grant ends only when ends_on < today in UTC, i.e. the day after its end date. The daily preset is 06:13 server time (Arizona, 13:13 UTC), when every US zone, Hawaii included (03:13), is already past the end date, so nothing ends early. That rests on the cron hour, though: moved before 10:00 UTC, Hawaii would lose its last hours. Suggest comparing against the date in Pacific/Honolulu (or the holder's stored zone, R27) so it doesn't depend on the schedule. (3) Undo of an expiry (unexpire) locks the code's row FOR UPDATE and re-checks lastExpired, appends a reversal plus a fresh grant row with no end date and its comp memo, then tells the holder ('restored'); if that message fails, a ticket opens (tested). (4) The tests' root change only turns <root>/app into <root>, and the is_file checks still guard. Run on the live mirror alone with either form, the new checks still fail (end-dates fatal, ledger 10 of 60), so no failure is hidden. Nit: takeBack() reads the code before its transaction with no row lock, so a staff Undo pressed while the daily job takes the same grant back could write both a reversal and an expiry for one grant. Lock and re-check, as unexpire does.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:22:57Z"
+  },
+  {
+   "n": 863,
+   "task": 1387,
+   "ticket": 174,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read request, Done-when (support-action-result-test passes), thread, rulings (none Jason's own), earlier results. Ran php tools/support-step5-tests/support-action-result-test.php \"$SITE_APP\": 38 checks, 0 failed. Thread: support-live-read Verify sv-174-261226040117 (run 51893906694) 1 Go 0 No-go, release 872 live and byte-checked. The escalation is a stuck Diagnose step 3 (#736) that only re-asks for the test file, which has now been run: no data cause exists. Decided within Tier I: withdraw #736, ticket moves to Resolving.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Done-when met on live (Verify Go, 2026-12-26) and re-run here: 38 checks, 0 failed. Diagnose step 3 has no data cause to find; the escalation is closed at Tier I.",
+     "cite": "thread sv-174-261226040117; support-action-result-test.php"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 736,
+     "reason": "Done-when already passed on live and in this run; the Batch lane cannot run code, and there is no data cause to locate."
+    },
+    {
+     "type": "move",
+     "event": "Resolving",
+     "reason": "Done-when passed on live (Verify 1 Go, 0 No-go) and the test passes again, 38 checks, 0 failed."
+    }
+   ],
+   "session": "st-1387-261230192003"
+  },
+  {
+   "n": 864,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go, CTO Tier 4 on C2d2 (zip 4c466f84, read against the live mirror 4dcc52ee). Passes: PHP 8.0 (php -l clean; no readonly/enum; catch without variable is 8.0), Bluehost MySQL (no migration; own_code_log add-only), dates (ends_on < UTC today; the daily line is 6:13 am server time, so a US holder keeps it through its local end date; endsOn refuses today or earlier), Undo (unexpire restores owner, entity and payload under the code's FOR UPDATE with a re-check, reversal answers the expired row, new grant with comp memo, openGrant finds it), Notify dedupe on thing, JOBS+AUTO registered. Fails the required lock check: (1) tick() takes no lock (no GET_LOCK, and Scheduler::run gives none), so a cron run overlapping Run now, or two runs, can both pass the NOT EXISTS read and write two expired rows for one grant; (2) takeBack(), which tick and staff Undo share, reads short_codes and assigned() outside its transaction with no SELECT ... FOR UPDATE, so a staff Assign landing between the read and the UPDATE is wiped (owner set NULL) while the ledger records expiry of the old grant and leaves the new grant open: the ledger and short_codes disagree. Fix: in takeBack, begin, SELECT ... FOR UPDATE on short_codes, re-read assigned() and check its grant id equals the one the caller meant (tick passes g.id) inside the transaction; wrap tick() in SELECT GET_LOCK('own_codes_tick', 0) / RELEASE_LOCK (a held lock echoes 'Already running' and exits 0). (3) Smaller, same release: tell() false when Notify returns 0 because the message already went (thing already in comms_messages: a crash between send and the notice row, or a concurrent run) opens a false 'could not be told' ticket every day and the notice row is never written; treat already-sent as told (or write the notice row first inside the lock and remove... no: append-only, so check comms_messages for the thing before sending). Add tests: two ticks at once end a grant once; Assign between tick's read and takeBack is left alone; a sent-but-unrecorded notice is recorded, not ticketed.",
+   "role": "cto",
+   "session": "session_01CXLi5iJktNTFsZFeEi4eW8",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go, CTO Tier 4 on C2d2 (zip 4c466f84, read against the live mirror 4dcc52ee). Passes: PHP 8.0 (php -l clean; no readonly/enum; catch without variable is 8.0), Bluehost MySQL (no migration; own_code_log add-only), dates (ends_on < UTC today; the daily line is 6:13 am server time, so a US holder keeps it through its local end date; endsOn refuses today or earlier), Undo (unexpire restores owner, entity and payload under the code's FOR UPDATE with a re-check, reversal answers the expired row, new grant with comp memo, openGrant finds it), Notify dedupe on thing, JOBS+AUTO registered. Fails the required lock check: (1) tick() takes no lock (no GET_LOCK, and Scheduler::run gives none), so a cron run overlapping Run now, or two runs, can both pass the NOT EXISTS read and write two expired rows for one grant; (2) takeBack(), which tick and staff Undo share, reads short_codes and assigned() outside its transaction with no SELECT ... FOR UPDATE, so a staff Assign landing between the read and the UPDATE is wiped (owner set NULL) while the ledger records expiry of the old grant and leaves the new grant open: the ledger and short_codes disagree. Fix: in takeBack, begin, SELECT ... FOR UPDATE on short_codes, re-read assigned() and check its grant id equals the one the caller meant (tick passes g.id) inside the transaction; wrap tick() in SELECT GET_LOCK('own_codes_tick', 0) / RELEASE_LOCK (a held lock echoes 'Already running' and exits 0). (3) Smaller, same release: tell() false when Notify returns 0 because the message already went (thing already in comms_messages: a crash between send and the notice row, or a concurrent run) opens a false 'could not be told' ticket every day and the notice row is never written; treat already-sent as told (or write the notice row first inside the lock and remove... no: append-only, so check comms_messages for the thing before sending). Add tests: two ticks at once end a grant once; Assign between tick's read and takeBack i",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:24:37Z"
+  },
+  {
+   "n": 865,
+   "task": 1388,
+   "ticket": 174,
+   "event": "started",
+   "call": "st-1388-261230192503",
+   "run": "52823028590",
+   "evidence": "Actions run 52823028590 started (call st-1388-261230192503)",
+   "session": "st-1388-261230192503"
+  },
+  {
+   "n": 866,
+   "event": "record",
+   "kind": "files",
+   "note": "r2c built on mirror 4dcc52e: PlaceCleanup.php (auto, changed, fingerprint, lock, waitsOn; held crawl job kept), cluster-tools.php (record page: Last looked, preview, Run now, waits, ledger), CrawlerIngest.php (townInZone wakes it), place_coverage_tick.php (#326's job reused, map_check refused a new one), staging-tables.php (place_cleanup_state own), Scheduler.php (waits on #322 C2d2's claim), FAQ 0530. Tests place-cleanup-auto.php 31 ok, place-cleanup.php 65 ok. Design renders sent to the PM.",
+   "role": "Builder (r2c)",
+   "session": "session_01CXLi5jTtqt5TBihMPYNDwZ",
+   "links": [
+    "https://github.com/degraffics/traversence/tree/claude/place-funnel-r2c/handoffs/326-r2c"
+   ],
+   "evidence": "r2c built on mirror 4dcc52e: PlaceCleanup.php (auto, changed, fingerprint, lock, waitsOn; held crawl job kept), cluster-tools.php (record page: Last looked, preview, Run now, waits, ledger), CrawlerIngest.php (townInZone wakes it), place_coverage_tick.php (#326's job reused, map_check refused a new one), staging-tables.php (place_cleanup_state own), Scheduler.php (waits on #322 C2d2's claim), FAQ 0530. Tests place-cleanup-auto.php 31 ok, place-cleanup.php 65 ok. Design renders sent to the PM.",
+   "ticket": 326,
+   "at": "2026-12-30T19:28:15Z"
+  },
+  {
+   "n": 867,
+   "task": 1388,
+   "ticket": 174,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No data cause exists: the ticket is a build release, not a defect. Done-when 'support-action-result-test passes' was met on live (Verify Go, thread sv-174-261226040117, release #872) and re-run here: php tools/support-step5-tests/support-action-result-test.php $SITE_APP -> 38 checks, 0 failed. Read: packet thread, handoffs/2487-design.md. Ticket fields (area config/control, tier 1) unchanged; nothing in data to locate.",
+   "actions": [],
+   "session": "st-1388-261230192503"
+  },
+  {
+   "n": 868,
+   "event": "record",
+   "kind": "release",
+   "note": "trvgo-claim-c2d2 reworked on the CTO's Tier 4 No-go (move 864), Release & QA's notes (862) and the PM's follow-up (859): tick under GET_LOCK; takeBack locks the code's row and re-reads its grant in the transaction; an already-sent message counts as told; end dates by Pacific/Honolulu's date; Ends as a date picker. New zip sha256 4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c on PR #3056; preflight passed; end-dates 56, ledger 60, own-codes 97, claim-word pass under donewhen.py. Build, CFO and CTO re-gate on this sha.",
+   "role": "Builder",
+   "session": "session_01CXLi5gfDe4DiLde1NyL1iy",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3056"
+   ],
+   "evidence": "trvgo-claim-c2d2 reworked on the CTO's Tier 4 No-go (move 864), Release & QA's notes (862) and the PM's follow-up (859): tick under GET_LOCK; takeBack locks the code's row and re-reads its grant in the transaction; an already-sent message counts as told; end dates by Pacific/Honolulu's date; Ends as a date picker. New zip sha256 4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c on PR #3056; preflight passed; end-dates 56, ledger 60, own-codes 97, claim-word pass under donewhen.py. Build, CFO and CTO re-gate on this sha.",
+   "ticket": 322,
+   "at": "2026-12-30T19:28:26Z"
+  },
+  {
+   "n": 869,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on C2d2's rework 4cebefbe (replaces 4c466f84), after the CTO's No-go (864). Same scope as move 858, plus: tick() under GET_LOCK; takeBack locks the code row (FOR UPDATE) and re-checks the grant inside its transaction; a notice already sent counts as told; end dates go by Honolulu's date; Ends is a date picker (admin-kit's generic date field).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on C2d2's rework 4cebefbe (replaces 4c466f84), after the CTO's No-go (864). Same scope as move 858, plus: tick() under GET_LOCK; takeBack locks the code row (FOR UPDATE) and re-checks the grant inside its transaction; a notice already sent counts as told; end dates go by Honolulu's date; Ends is a date picker (admin-kit's generic date field).",
+   "ticket": 322,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:28:58Z"
+  },
+  {
+   "n": 870,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approve on 4cebefbe: as move 859, with Ends now a date picker (type=date, tomorrow to 5 years), which was my follow-up. The words are unchanged and true.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approve on 4cebefbe: as move 859, with Ends now a date picker (type=date, tomorrow to 5 years), which was my follow-up. The words are unchanged and true.",
+   "ticket": 322,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:29:02Z"
+  },
+  {
+   "n": 871,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 re-review of zip 4cebefbe (vs 4c466f84, my Go move 860): diff is OwnCodes.php (takeBack locks the code row FOR UPDATE and re-reads the grant, returns null if moved on; tick under GET_LOCK; endToday() by Pacific/Honolulu; an already-sent code.grant message counts as told), own_codes_tick.php (busy exit 0), tools.php (Ends as a date field, tomorrow to MAX_YEARS) and admin-kit.js (type=date input). Money unchanged: the comp memo's list_cents and memo still come from OwnCodeLedger::memo at QR-plan list price from the assign date to ends_on; the expired/reversal rows still say 'The comp memo ends here'; Undo/unexpire untouched (fresh grant, fresh memo); the server still validates the end date (endsOn). Honolulu's date only moves when the expired row lands (up to a day later than UTC), never the memo's amount or its end date. The locks stop a double expiry or a wiped staff Assign, which keeps the ledger true. Nothing charges, invoices, orders or records a payment; no QuickBooks/Billing call added (R29, R36); per move 663. Go.",
+   "role": "cfo",
+   "session": "session_01CXLi5iQ3ss2YCh3PqJxjBY",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 re-review of zip 4cebefbe (vs 4c466f84, my Go move 860): diff is OwnCodes.php (takeBack locks the code row FOR UPDATE and re-reads the grant, returns null if moved on; tick under GET_LOCK; endToday() by Pacific/Honolulu; an already-sent code.grant message counts as told), own_codes_tick.php (busy exit 0), tools.php (Ends as a date field, tomorrow to MAX_YEARS) and admin-kit.js (type=date input). Money unchanged: the comp memo's list_cents and memo still come from OwnCodeLedger::memo at QR-plan list price from the assign date to ends_on; the expired/reversal rows still say 'The comp memo ends here'; Undo/unexpire untouched (fresh grant, fresh memo); the server still validates the end date (endsOn). Honolulu's date only moves when the expired row lands (up to a day later than UTC), never the memo's amount or its end date. The locks stop a double expiry or a wiped staff Assign, which keeps the ledger true. Nothing charges, invoices, orders or records a payment; no QuickBooks/Billing call added (R29, R36); per move 663. Go.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:30:14Z"
+  },
+  {
+   "n": 872,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d2 rework, build Go (PR #3056 head 49b01cd, mirror 4dcc52e). Changes since 862: tick runs under GET_LOCK('own_codes_tick', 0); a second run returns busy, prints so and exits 0; RELEASE_LOCK is in finally. takeBack locks the code row FOR UPDATE and reads the grant again inside the transaction; tick passes its grant id, and a grant moved on since rolls back with nothing written (my 862 nit). End measured by Pacific/Honolulu's date (endToday), so it no longer depends on the cron hour (my 862 note). Tests ec=0 paused and unpaused on the laid copy: end-dates 56 (incl. two runs at once and an Assign between read and take-back), ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l and node --check clean. admin-kit.js, as asked: +3 lines, a new branch taken only when an ask's type (q[2]) is 'date'. It renders <input type=date> with escaped name, value, min and max, and the same required rule. I searched every admin ask in app/ and website/: the only ask of type 'date' is this Ends field; the other 'date' hits are list column types (columns[]), which this code doesn't read. So no other admin action's fields change.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d2 rework, build Go (PR #3056 head 49b01cd, mirror 4dcc52e). Changes since 862: tick runs under GET_LOCK('own_codes_tick', 0); a second run returns busy, prints so and exits 0; RELEASE_LOCK is in finally. takeBack locks the code row FOR UPDATE and reads the grant again inside the transaction; tick passes its grant id, and a grant moved on since rolls back with nothing written (my 862 nit). End measured by Pacific/Honolulu's date (endToday), so it no longer depends on the cron hour (my 862 note). Tests ec=0 paused and unpaused on the laid copy: end-dates 56 (incl. two runs at once and an Assign between read and take-back), ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l and node --check clean. admin-kit.js, as asked: +3 lines, a new branch taken only when an ask's type (q[2]) is 'date'. It renders <input type=date> with escaped name, value, min and max, and the same required rule. I searched every admin ask in app/ and website/: the only ask of type 'date' is this Ends field; the other 'date' hits are list column types (columns[]), which this code doesn't read. So no other admin action's fields change.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:30:23Z"
+  },
+  {
+   "n": 873,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on 49b01cd4 (zip sha matches), checked against the live mirror at 4dcc52ee: every file is the live copy plus this change. (1) tick() takes GET_LOCK('own_codes_tick',0) after ready(); a held lock returns busy and the script exits 0 'Already running'; RELEASE_LOCK is in finally, so it runs on return and on throw; a GET_LOCK error is thrown before any lock is held, and a dropped connection frees it. (2) takeBack: ready() (DDL) before beginTransaction; SELECT short_codes FOR UPDATE and assigned() read again inside the transaction; tick passes its grant id, and a grant that is no longer open rolls back and returns null, which tick skips; rollback on every throw. (3) tell() counts a code.grant message with the same thing already in comms_messages as told (Notify inserts kind/thing there); the notice row is written only after a send reached someone. Ends by Pacific/Honolulu (endToday). admin-kit adds type=date with min/max, nothing else changes. php -l clean; PHP 8.0 only (match, catch without a variable, typed static prop; no readonly or enum; R37). No migration and no ALTER (R34). Nit for a later release, not blocking: unexpire builds its payload from a read made before its FOR UPDATE, so a repoint landing in the same moment could be lost; re-read the payload under the lock.",
+   "role": "cto",
+   "session": "session_01CXLi5gjMRivm574rbtacVN",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on 49b01cd4 (zip sha matches), checked against the live mirror at 4dcc52ee: every file is the live copy plus this change. (1) tick() takes GET_LOCK('own_codes_tick',0) after ready(); a held lock returns busy and the script exits 0 'Already running'; RELEASE_LOCK is in finally, so it runs on return and on throw; a GET_LOCK error is thrown before any lock is held, and a dropped connection frees it. (2) takeBack: ready() (DDL) before beginTransaction; SELECT short_codes FOR UPDATE and assigned() read again inside the transaction; tick passes its grant id, and a grant that is no longer open rolls back and returns null, which tick skips; rollback on every throw. (3) tell() counts a code.grant message with the same thing already in comms_messages as told (Notify inserts kind/thing there); the notice row is written only after a send reached someone. Ends by Pacific/Honolulu (endToday). admin-kit adds type=date with min/max, nothing else changes. php -l clean; PHP 8.0 only (match, catch without a variable, typed static prop; no readonly or enum; R37). No migration and no ALTER (R34). Nit for a later release, not blocking: unexpire builds its payload from a read made before its FOR UPDATE, so a repoint landing in the same moment could be lost; re-read the payload under the lock.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:30:34Z"
+  },
+  {
+   "n": 874,
+   "event": "record",
+   "kind": "action",
+   "note": "r2c checks on the provisional zip: map_check Go, rules_check Go (log-only failures now ticket: place-cleanup-wake/look/unlock), zipcheck clean but for app/lib/Scheduler.php (held by #322 C2d2, PR #3056, in review). Tests 31 + 65 ok. Waiting for C2d2 to go live, then Scheduler.php is rebuilt on it, the PR opened and preflight run.",
+   "role": "Builder (r2c)",
+   "session": "session_01CXLi5jTtqt5TBihMPYNDwZ",
+   "links": [],
+   "evidence": "r2c checks on the provisional zip: map_check Go, rules_check Go (log-only failures now ticket: place-cleanup-wake/look/unlock), zipcheck clean but for app/lib/Scheduler.php (held by #322 C2d2, PR #3056, in review). Tests 31 + 65 ok. Waiting for C2d2 to go live, then Scheduler.php is rebuilt on it, the PR opened and preflight run.",
+   "ticket": 326,
+   "at": "2026-12-30T19:32:19Z"
+  },
+  {
+   "n": 875,
+   "task": 1389,
+   "ticket": 174,
+   "event": "started",
+   "call": "st-1389-261230193029",
+   "run": "52823953309",
+   "evidence": "Actions run 52823953309 started (call st-1389-261230193029)",
+   "session": "st-1389-261230193029"
+  },
+  {
+   "n": 876,
+   "task": 1389,
+   "ticket": 174,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: the plan is no change. Release 4's work (action results, Restart it, unsaved/conflict, greyed reasons) is already live (release #872, byte-checked) and Verify Go on 2026-12-26 (sv-174-261226040117, run 51893906694). Re-ran php tools/support-step5-tests/support-action-result-test.php \"$SITE_APP\": 38 checks, 0 failed. Plan: files none; test support-action-result-test.php (tools/support-step5-tests/). Nothing is removed or replaced, so no --drops and no Prior Ruling conflict with decisions/0184 or handoffs/2487-design.md (design approved #2487). No Jason ruling is needed (rulings contain none of Jason's own).",
+   "actions": [],
+   "session": "st-1389-261230193029"
+  },
+  {
+   "n": 877,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed efc760d238953274f0daa876c1c50acd80ff44a7 for PR #3056 trvgo-claim-c2d2.zip (sha256 4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed efc760d238953274f0daa876c1c50acd80ff44a7 for PR #3056 trvgo-claim-c2d2.zip (sha256 4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c): send.py passed; merging.",
+   "ticket": 322,
+   "at": "2026-12-30T19:39:00Z"
+  },
+  {
+   "n": 878,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3056 trvgo-claim-c2d2.zip (sha256 4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c): trvgo-claim-c2d2.zip is in main (efc760d23, PR #3056), run https://github.com/degraffics/traversence/actions/runs/52823966547.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3056 trvgo-claim-c2d2.zip (sha256 4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c): trvgo-claim-c2d2.zip is in main (efc760d23, PR #3056), run https://github.com/degraffics/traversence/actions/runs/52823966547.",
+   "ticket": 322,
+   "at": "2026-12-30T19:39:16Z"
+  },
+  {
+   "n": 879,
+   "task": 1390,
+   "ticket": 174,
+   "event": "started",
+   "call": "st-1390-261230193925",
+   "run": "52825481722",
+   "evidence": "Actions run 52825481722 started (call st-1390-261230193925)",
+   "session": "st-1390-261230193925"
+  },
+  {
+   "n": 880,
+   "task": 1390,
+   "ticket": 174,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (Plan steps 2-7). Scope: no code change. The release (#872 per thread: live, byte-checked, support-live-read Verify sv-174-261226040117 run 51893906694: 1 Go, 0 No-go) already ships what release 4 asks for: action results (sending, done, failed, not known), Restart it, unsaved changes and conflicts, greyed buttons with reasons. Done-when 'support-action-result-test passes': re-run here, php tools/support-step5-tests/support-action-result-test.php \"$SITE_APP\" -> 38 checks, 0 failed (incl. 'PASS 390 restart: done, back in Diagnosing; no Restart it is left', 'PASS 390 no script errors'). Files: tools/support-step5-tests/action_result.php/.mjs, support-action-result-test.php, handoffs/2487-design.md (design). Integration map: unchanged; builds on release 3, nothing dropped (R3). Claims: none needed, no file is written. Tests that prove it: support-action-result-test.php. Next: ticket proceeds to Resolving/Verifying on the passing Done-when; no release zip.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan for release 4: nothing to build; the Done-when (support-action-result-test passes) is met on live (Verify Go, 2026-12-26) and re-run here: 38 checks, 0 failed. No files to claim.",
+     "cite": "support-action-result-test.php; thread sv-174-261226040117"
+    }
+   ],
+   "session": "st-1390-261230193925"
+  },
+  {
+   "n": 881,
+   "event": "record",
+   "kind": "decision",
+   "note": "Follow-up for a later #322 release (the CTO's non-blocking note, move 873): OwnCodes::unexpire should re-read the code's payload under its row lock (FOR UPDATE) inside its transaction, like takeBack.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Follow-up for a later #322 release (the CTO's non-blocking note, move 873): OwnCodes::unexpire should re-read the code's payload under its row lock (FOR UPDATE) inside its transaction, like takeBack.",
+   "ticket": 322,
+   "at": "2026-12-30T19:43:40Z"
+  },
+  {
+   "n": 882,
+   "event": "record",
+   "kind": "end",
+   "note": "C2d2 live (release #911, byte-checked): own_codes_tick daily in JOBS and AUTO with its script; END_DATES on (Ends a date picker); Notify code.grant; the tick ends grants through the ledger under GET_LOCK and the code's row lock, Undo gives one back; every failure a SupportIntake ticket; end dates by Pacific/Honolulu's date; FAQ 0136. Claims returned. What the system learned: (1) donewhen.py passes <root>/app to a named test, so the trvgo tests now take either. (2) The live mirror keeps no app/migrations/; a test reading a past migration fails on the lay-over (ledger.php now makes C2c's columns itself; word-codes.php still needs the same). (3) A diff kept for a follow-up goes stale when another release changes its lines: carry the intent, not only the patch. (4) A daily job that takes things back needs a run lock and a re-read under the row lock, not a read before its transaction (CTO 864). (5) The rules check refuses a bare error_log on a failure path: carry the reason into the ticket. Hand-off: handoffs/322-c2d2/README.md.",
+   "role": "Builder",
+   "session": "session_01CXLi5gfDe4DiLde1NyL1iy",
+   "links": [],
+   "evidence": "C2d2 live (release #911, byte-checked): own_codes_tick daily in JOBS and AUTO with its script; END_DATES on (Ends a date picker); Notify code.grant; the tick ends grants through the ledger under GET_LOCK and the code's row lock, Undo gives one back; every failure a SupportIntake ticket; end dates by Pacific/Honolulu's date; FAQ 0136. Claims returned. What the system learned: (1) donewhen.py passes <root>/app to a named test, so the trvgo tests now take either. (2) The live mirror keeps no app/migrations/; a test reading a past migration fails on the lay-over (ledger.php now makes C2c's columns itself; word-codes.php still needs the same). (3) A diff kept for a follow-up goes stale when another release changes its lines: carry the intent, not only the patch. (4) A daily job that takes things back needs a run lock and a re-read under the row lock, not a read before its transaction (CTO 864). (5) The rules check refuses a bare error_log on a failure path: carry the reason into the ticket. Hand-off: handoffs/322-c2d2/README.md.",
+   "ticket": 322,
+   "at": "2026-12-30T19:44:43Z"
+  },
+  {
+   "n": 883,
+   "event": "record",
+   "kind": "result",
+   "note": "Site share, last hour to 19:51 UTC: the site made 59 of 89 moves (66%); 30 by sessions, 8 of them build records. Read from live-read run 52827186787 (mine), deleted after reading.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Site share, last hour to 19:51 UTC: the site made 59 of 89 moves (66%); 30 by sessions, 8 of them build records. Read from live-read run 52827186787 (mine), deleted after reading.",
+   "key": "sm-site-share",
+   "at": "2026-12-30T19:51:26Z"
+  },
+  {
+   "n": 884,
+   "event": "record",
+   "kind": "decision",
+   "note": "r2c scope, option (a), on the builder's live-data finding: live geo_hubs has only #1 Ancient Borderlands, though regions.md 'On the site' (2026-09-30, migration 2026-10-01_ancient_america_geohubs.sql) says all 15 zones exist as planned geo-hubs. So the 13 Albuquerque towns would park with no town, and Jason wants them in Albuquerque Metropolitan Core. r2c restores the 14 missing zones as status 'planned' geo_hubs rows under Ancient America. This carries out what's already set, not a new decision: names come from regions.md and are matched by app/data/zone-towns.php, by code, migration-safe twice (R11, R34). r2c also adds the guard: a town whose ZIP belongs to a known zone with no row waits, named on the page, with one ticket, and never parks into a dead end. r3 later turns Ancient America's 15 into themes over computed zones (move 736); these rows are what r3 converts. The builder also finds why the 14 rows are missing on live (dropped, or the migration never ran) and says so in the handover.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "r2c scope, option (a), on the builder's live-data finding: live geo_hubs has only #1 Ancient Borderlands, though regions.md 'On the site' (2026-09-30, migration 2026-10-01_ancient_america_geohubs.sql) says all 15 zones exist as planned geo-hubs. So the 13 Albuquerque towns would park with no town, and Jason wants them in Albuquerque Metropolitan Core. r2c restores the 14 missing zones as status 'planned' geo_hubs rows under Ancient America. This carries out what's already set, not a new decision: names come from regions.md and are matched by app/data/zone-towns.php, by code, migration-safe twice (R11, R34). r2c also adds the guard: a town whose ZIP belongs to a known zone with no row waits, named on the page, with one ticket, and never parks into a dead end. r3 later turns Ancient America's 15 into themes over computed zones (move 736); these rows are what r3 converts. The builder also finds why the 14 rows are missing on live (dropped, or the migration never ran) and says so in the handover.",
+   "ticket": 326,
+   "at": "2026-12-30T19:52:18Z"
+  },
+  {
+   "n": 885,
+   "event": "record",
+   "kind": "start",
+   "note": "C4 trvgo-claim-c4: business-card photo on both claim paths (moves 833 item 3, 837). Planning check first: the card reader.",
+   "role": "Builder (C4)",
+   "session": "session_01CXLi5i4XNnYb9MST73zkgz",
+   "links": [],
+   "evidence": "C4 trvgo-claim-c4: business-card photo on both claim paths (moves 833 item 3, 837). Planning check first: the card reader.",
+   "ticket": 322,
+   "at": "2026-12-30T19:54:50Z"
+  },
+  {
+   "n": 886,
+   "event": "record",
+   "kind": "question",
+   "note": "C4 stopped before building (as asked): no free-to-us reader for a visitor's card. The only card reader is CardScan (app/lib/CardScan.php), staff-only, on Claude Haiku (AiClient ROUTES card=[claude], INPUT card=private). A visitor's read would be a paid AI call on a free claim, which R36 doesn't allow (its exceptions are Moments/Snaps/Keeps from the community budget and Claude guides). Gemini's free tier is barred for private input (0164 \u00a70.8); Textract and Document AI are paid; there's no local OCR. Options: (a) a CFO/Founder ruling allowing claim card reads inside the AI cap, counted, with a daily limit (about /bin/bash.001 a card on Haiku); (b) C4 ships card capture and private storage plus staff review now, and the read stays 'coming' until (a); (c) hold C4.",
+   "role": "Builder (C4)",
+   "session": "session_01CXLi5i4XNnYb9MST73zkgz",
+   "links": [],
+   "evidence": "C4 stopped before building (as asked): no free-to-us reader for a visitor's card. The only card reader is CardScan (app/lib/CardScan.php), staff-only, on Claude Haiku (AiClient ROUTES card=[claude], INPUT card=private). A visitor's read would be a paid AI call on a free claim, which R36 doesn't allow (its exceptions are Moments/Snaps/Keeps from the community budget and Claude guides). Gemini's free tier is barred for private input (0164 \u00a70.8); Textract and Document AI are paid; there's no local OCR. Options: (a) a CFO/Founder ruling allowing claim card reads inside the AI cap, counted, with a daily limit (about /bin/bash.001 a card on Haiku); (b) C4 ships card capture and private storage plus staff review now, and the read stays 'coming' until (a); (c) hold C4.",
+   "ticket": 322,
+   "at": "2026-12-30T19:55:02Z"
+  },
+  {
+   "n": 887,
+   "event": "record",
+   "kind": "decision",
+   "note": "C4 card reading (builder's question, move 886): the only reader is CardScan, which reads with Claude Haiku at about $0.001 a card. A visitor's free claim isn't covered by R36's exceptions, and Gemini's free tier is barred for private input (0164 \u00a70.8). Building (b) now: the camera, private storage, the staff review and the claim check, with the read greyed as 'coming' behind a switch that's off. (a), allowing claim card reads inside the AI cap with a daily limit, is an exception to Jason's R36, so it's his call. Asked him directly; his spec (handoffs/claim-onboarding-spec.md) asks for server-side OCR.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "C4 card reading (builder's question, move 886): the only reader is CardScan, which reads with Claude Haiku at about $0.001 a card. A visitor's free claim isn't covered by R36's exceptions, and Gemini's free tier is barred for private input (0164 \u00a70.8). Building (b) now: the camera, private storage, the staff review and the claim check, with the read greyed as 'coming' behind a switch that's off. (a), allowing claim card reads inside the AI cap with a daily limit, is an exception to Jason's R36, so it's his call. Asked him directly; his spec (handoffs/claim-onboarding-spec.md) asks for server-side OCR.",
+   "ticket": 322,
+   "at": "2026-12-30T19:55:25Z"
   }
  ]
 }
