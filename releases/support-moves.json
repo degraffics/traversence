@@ -7559,6 +7559,20 @@
    "verdict": "go",
    "sha": "3801e8732256d9c8433edbf25371d82006a3c81e",
    "at": "2026-12-30T13:52:16Z"
+  },
+  {
+   "n": 566,
+   "event": "record",
+   "kind": "action",
+   "note": "cart-sweep-58 was refused as named-test: test_cart_sweep read its migration from handoffs/, which the release check doesn't lay over, so it failed there. Fixed in the test only: it now reads its own copy, tools/cart-tests/2026-12-30-cart-hold-void-next-at.sql, held byte for byte to the release's. Under the strict lay-over it passes 30/0, also on MariaDB 11.8 as CI runs it. The zip is unchanged (14474ee0\u2026), so its gates still count. Pushed to PR #3036.",
+   "role": "builder",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3036"
+   ],
+   "evidence": "cart-sweep-58 was refused as named-test: test_cart_sweep read its migration from handoffs/, which the release check doesn't lay over, so it failed there. Fixed in the test only: it now reads its own copy, tools/cart-tests/2026-12-30-cart-hold-void-next-at.sql, held byte for byte to the release's. Under the strict lay-over it passes 30/0, also on MariaDB 11.8 as CI runs it. The zip is unchanged (14474ee0\u2026), so its gates still count. Pushed to PR #3036.",
+   "ticket": 58,
+   "at": "2026-12-30T13:52:22Z"
   }
  ]
 }
