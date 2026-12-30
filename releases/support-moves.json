@@ -13554,6 +13554,18 @@
    "evidence": "Machinery gap found 2026-12-30 23:26 UTC: the r3c builder recorded 'start' on #326 (move 1005) with the session manager's session id by mistake. move 1006 corrects it, but gate_roles.builder_problem counts any start naming a session, so the session manager can no longer record planning, build or tier4 on #326. Fix to ticket: support_move.py refuses a 'start' whose --session differs from the recording session, and a later correction record voids a mis-named start. Until then, a fresh PM session records #326's planning gates.",
    "key": "sm-pr-no-ticket",
    "at": "2026-12-30T23:25:37Z"
+  },
+  {
+   "n": 1012,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason's ruling (Tier 5, 2026-12-30 ~23:28 UTC): 'turn on card reading'. This answers move 887's (a): business-card reads on the claim paths are allowed inside the AI cap, as R36's exception for this feature. It's AI use feature claim_card on Claude Haiku, about $0.001 a card, 50 a day, every call counted through AiClient::allow. It goes on as a small release (C4b) that switches the feature on, with the words changed from 'coming' to the live read, under the CFO's Tier 4.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason's ruling (Tier 5, 2026-12-30 ~23:28 UTC): 'turn on card reading'. This answers move 887's (a): business-card reads on the claim paths are allowed inside the AI cap, as R36's exception for this feature. It's AI use feature claim_card on Claude Haiku, about $0.001 a card, 50 a day, every call counted through AiClient::allow. It goes on as a small release (C4b) that switches the feature on, with the words changed from 'coming' to the live read, under the CFO's Tier 4.",
+   "ticket": 322,
+   "at": "2026-12-30T23:27:23Z"
   }
  ]
 }
