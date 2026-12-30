@@ -8704,6 +8704,18 @@
    "evidence": "CTO, required guards for the C2 follow-up (our own GO codes to any URL, Jason ~16:10 UTC; relaxes 0094's NO_SHARE and sitePath for OwnCodes only). Needed before Tier 4: (1) Who: create needs market/codes.create, and repoint, switch-off, Undo and assign need market/codes.edit, both through Access::can; each change keeps the staff uid, the UTC time and the old target in history, with Undo. (2) The URL: absolute http or https only, parsed and stored normalised; at most 2,000 characters; no CR, LF or control characters; no userinfo (user@host); no IP-literal host (v4 or v6), localhost or single-label host; port 80 or 443 only. An IDN host is stored and shown in punycode, so staff see what it really is. (3) No chaining or loops: a target on trvgo.us, or on our own hosts' code paths, is refused; a traversence.com target goes through sitePath as now (NO_SHARE still refuses admin and API). (4) Safety: a denylist (a config list the CIO keeps, checked on create and repoint). The server never fetches the target, so there is no outbound request and no SSRF. A safe-browsing lookup only if it costs /bin/bash within its terms (R36); otherwise the denylist alone. (5) The redirect stays a 302 with no query passthrough to outside hosts (the visitor's query goes only to our own pages), and the scan is counted as now. (6) Assigning to a member or business is a logged, Undo-able move by codes.edit. Once assigned, the row has an owner, so OwnCodes::is() no longer counts it as ours, and its later edits follow that owner's rules, including NO_SHARE, unless it is assigned back. Fold in my 22624-move hardening too: is() also requires the payload's 'by' to be a staff login. Tests for each refusal (javascript:, data:, an IP, userinfo, trvgo.us, a denylisted host, CRLF) and for assign plus Undo.",
    "ticket": 322,
    "at": "2026-12-30T16:12:06Z"
+  },
+  {
+   "n": 653,
+   "event": "record",
+   "kind": "end",
+   "note": "Handover PR #3044 (trvgo-claim-c2b.zip sha256 44eafc41\u2026c6, built on Sync 16:00 UTC): Opens no spell check, trvgo.us words resolved and shown, codes/storefronts/listing pages refused (CFO 625), Make it, staff-made is() (CTO 626); own-codes.php 49 ok; docs PR #3045 for 0094's note. Gates planning/adr/build/tier4 (CTO, CFO) to be recorded by their roles.",
+   "role": "Builder (C2 follow-up)",
+   "session": "session_01CXLi5jguBPyfnMSBteTPcC",
+   "links": [],
+   "evidence": "Handover PR #3044 (trvgo-claim-c2b.zip sha256 44eafc41\u2026c6, built on Sync 16:00 UTC): Opens no spell check, trvgo.us words resolved and shown, codes/storefronts/listing pages refused (CFO 625), Make it, staff-made is() (CTO 626); own-codes.php 49 ok; docs PR #3045 for 0094's note. Gates planning/adr/build/tier4 (CTO, CFO) to be recorded by their roles.",
+   "ticket": 322,
+   "at": "2026-12-30T16:12:22Z"
   }
  ]
 }
