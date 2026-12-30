@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 $root = rtrim($argv[1] ?? '', '/');
+if (basename($root) === 'app' && is_dir($root . '/lib')) $root = dirname($root);   // the release check passes <root>/app (donewhen.py)
 if (!is_file("$root/app/lib/OwnCodes.php")) { fwrite(STDERR, "usage: own-codes.php <root with app/lib/OwnCodes.php>\n"); exit(2); }
 require "$root/app/lib/OwnCodes.php";
 $fail = 0; $n = 0;
