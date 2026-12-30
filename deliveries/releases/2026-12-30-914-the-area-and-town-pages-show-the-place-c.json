@@ -1,0 +1,39 @@
+{
+    "id": 914,
+    "title": "The area and town pages show the place cleanup's moves at once (release 2d)",
+    "why": "Support #326 (place-funnel-0170), release 2d. r2c's backlog run (place_cleanup_runs #1, 2026-12-30 20:20:42 UTC) did its work: 29 moves, 55 merges, 62 parks; #111 Albuquerque is filed under Albuquerque Metropolitan Core and its duplicates merged; Abilene #159 parked (live read pc326-*, 21:01 UTC). Yet /hub/?geo=ancient-borderlands still listed Abilene and the Albuquerque towns: a zone's list of towns is Guides::children, cached an hour as page_cache 'guides:kids2:<place>', and PlaceCleanup::forgetPages forgot only 'hub:' and 'guides:count2:'. Every run and Undo left the lists up to an hour stale. Now it forgets 'guides:kids2:' too. On the PM's ask, every page cache that lists or reads a place's towns, ZIPs, listings or keys is forgotten with it: a place's picks and essentials (guides:picks:, guides:ess:), its journeys (journeys:place:), the guide paths (guidepaths:) and the towns' hourly sync (guides:towns-synced), besides hub: (profile, support) and guides:count2:. The directory, search suggestions, place search and journeys' picker keep no server cache (no-store). The test classes every PageCache key in the tree, so a new cache of places must be named there.",
+    "proposals": "",
+    "zip": "place-funnel-r2d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/PlaceCleanup.php": {
+            "sha": "104f507d4625670bb814a9a68ac400462337bea0575fd9fa05bc666973d16d3a",
+            "size": 86396,
+            "live_was": "5456fa6816624df6a50ce967a54c89b62f47d6a46e3dceea2f38a0368fa5fb16"
+        },
+        "app/ui/faq/020-exploring-places/0530-how-does-a-new-find-get-filed-in-the-right-area.md": {
+            "sha": "4ea98c173d1da67418354c8977ce4030c7703eeff5966d9b1eb5d074684c421a",
+            "size": 2100,
+            "live_was": "89d753f8e2fb0cfd319620dcf2a639971e39f0d722e3338ea466e997b12cc34c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T21:19:52+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r2d.zip: 2 files."
+        }
+    ]
+}
