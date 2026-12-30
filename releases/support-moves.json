@@ -8455,6 +8455,19 @@
    "evidence": "CTO production read-back of the cart switch-on (Release #901, ON = true), handoffs/58-switchon-readback.md, through live-read.yml only (the test Executive or signed out, nothing pressed, no money). Runs: verify 52782690928, meta 52782385463, rows 52782389275, support 52782395429, report 52782399585. What I could confirm from the run logs: (2) /qr/cart.php?look=classic loads, HTTP 200, no sideways scroll. (3) cart_holds exists with kept_until, kept_key, void_tries and void_next_at. (6) /api/report.php names no new fatal in the cart, CartHold, CartCheckout, CartMove or LegalTexts. The scheduler page shows 'The cart's held orders' (cart_hold_tick, Fast) last run just now. (1) /qr/cart.php, /terms.php and /faq.php load signed out, with no sideways scroll at 1280; cart and terms are fine at 390 too. /faq.php at 390 scrolls sideways (477 px), but it did the same in run 52007640322 on 2026-12-26, so it predates the switch-on: please ticket it (R17). (5) The support list shows no cart-hold-* or legal-update-* key on the page read. What I could not confirm: the page words (the new cart rather than 'Buying opens soon', Terms v2026.2 with #cart, the FAQ wording) and (4)'s update:v2026.2 mark. They are only in the run's artifact, whose storage host this session's network refuses, and the rows read truncates the template spec. Verdict: no read shows a fault, so no way back (cart-switchoff-58) is needed. Items 1's words and 4 stay open for a reader that can open the artifact (Release & QA, or the PM). Until those are read, the read-back is Go for 2, 3, 6 and the layout of 1, and pending for the words of 1 and for 4.",
    "ticket": 58,
    "at": "2026-12-30T15:45:37Z"
+  },
+  {
+   "n": 633,
+   "event": "new",
+   "key": "faq-390-scroll",
+   "subject": "/faq.php scrolls sideways at 390 (477 px)",
+   "request": "The CTO's read-back for support #58 (move 632): /faq.php at 390 px is 477 px wide, so it scrolls sideways (R17: every page at 390 with no sideways scroll). It was the same on 12-26 (live-read run 52007640322), so it isn't from the switch-on. Find the element that overflows and fix it at the cause.",
+   "category": "issue",
+   "area": "content/faq",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: /faq.php scrolls sideways at 390 (477 px)"
   }
  ]
 }
