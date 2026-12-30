@@ -8752,6 +8752,18 @@
    "evidence": "Jason, 2026-12-30 ~16:17 UTC, on Assign: 'this could also be transferring to a customer that will pay/subscribe or have a plan for codes.' So assigning one of our codes has three kinds:\n(a) Grant: free, with the reason recorded.\n(b) To a customer who has a plan: the QR plan or Core and up (0094 DYNAMIC_TIERS). The code becomes one of the plan's dynamic codes, and if the plan ends, 0094's fallback rules apply.\n(c) To a customer who will pay or subscribe: an offer they accept by paying (a one-time price or starting the QR plan), through the normal checkout and QuickBooksPay::guardReal (R29). The transfer happens only once payment succeeds; until then it stays ours.\nThe CFO sets the prices and how each kind is booked (Tier 4). (a) and (b) are in the C2 follow-up. (c) touches money, so it's its own release, C2c, after the cart, with CFO and CTO Tier 4.",
    "ticket": 322,
    "at": "2026-12-30T16:14:14Z"
+  },
+  {
+   "n": 657,
+   "event": "record",
+   "kind": "end",
+   "note": "Rebuilt on Jason's 16:10 ruling: PR #3044 (trvgo-claim-c2b.zip sha256 e736bfb5\u20267a9e): any link under CTO move 652's guards (each tested), CIO denylist file, Assign with Undo (market/codes.assign), Opens no spell + resolved line, Make it, staff-login by (626); 83 ok. Docs PR #3045 updated. Split: c2c ('claim' as an own code, router) for a fresh session.",
+   "role": "Builder (C2 follow-up)",
+   "session": "session_01CXLi5jguBPyfnMSBteTPcC",
+   "links": [],
+   "evidence": "Rebuilt on Jason's 16:10 ruling: PR #3044 (trvgo-claim-c2b.zip sha256 e736bfb5\u20267a9e): any link under CTO move 652's guards (each tested), CIO denylist file, Assign with Undo (market/codes.assign), Opens no spell + resolved line, Make it, staff-login by (626); 83 ok. Docs PR #3045 updated. Split: c2c ('claim' as an own code, router) for a fresh session.",
+   "ticket": 322,
+   "at": "2026-12-30T16:17:01Z"
   }
  ]
 }
