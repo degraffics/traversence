@@ -11977,6 +11977,21 @@
    "verdict": "approve",
    "sha": "c990e98ef69256526aedc929feecf883bb06c278a8537c77161d7bfd8134542c",
    "at": "2026-12-30T20:06:14Z"
+  },
+  {
+   "n": 896,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on r2c's new zip (PR #3057 head ad1d080c, sha256 c990e98e\u2026 verified). Every file from d2e58cea is byte-identical except release.json, so move 892's findings carry over (lock freed on every path, one transaction with backup and Undo, no deletion of a leased crawl job, migration safe twice under R34, wakes bounded, R33 not touched, PHP 8.0 clean, own_codes_tick unchanged). New against live mirror edf40d5: api/place.php adds g.status to the hub's children query (GROUP BY extended) and a CASE \u2026 'Coming soon' to place search's within; api/suggest.php reads status in its existing LIMIT 2 geo_hubs query; api/journeys.php adds the same CASE; directory/classic.php appends ' \u00b7 Coming soon' to a chip when c.soon. Each reads status from a row already fetched in the same query: no new queries, no N+1. For active zones the output is unchanged (soon false, within h.name, sub 'Region'). Planned zones' listings stay reachable (R26). php -l clean; no 8.1+ syntax. Notes from 892 still stand, not blockers.",
+   "role": "cto",
+   "session": "session_01CXLi5k6G7uWmMQTST4jnez",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on r2c's new zip (PR #3057 head ad1d080c, sha256 c990e98e\u2026 verified). Every file from d2e58cea is byte-identical except release.json, so move 892's findings carry over (lock freed on every path, one transaction with backup and Undo, no deletion of a leased crawl job, migration safe twice under R34, wakes bounded, R33 not touched, PHP 8.0 clean, own_codes_tick unchanged). New against live mirror edf40d5: api/place.php adds g.status to the hub's children query (GROUP BY extended) and a CASE \u2026 'Coming soon' to place search's within; api/suggest.php reads status in its existing LIMIT 2 geo_hubs query; api/journeys.php adds the same CASE; directory/classic.php appends ' \u00b7 Coming soon' to a chip when c.soon. Each reads status from a row already fetched in the same query: no new queries, no N+1. For active zones the output is unchanged (soon false, within h.name, sub 'Region'). Planned zones' listings stay reachable (R26). php -l clean; no 8.1+ syntax. Notes from 892 still stand, not blockers.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "c990e98ef69256526aedc929feecf883bb06c278a8537c77161d7bfd8134542c",
+   "at": "2026-12-30T20:06:59Z"
   }
  ]
 }
