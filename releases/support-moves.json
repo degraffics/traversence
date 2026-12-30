@@ -9098,6 +9098,20 @@
    "evidence": "Not sent: the release misses a rule that applies to it.\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/322-c2b-map.json, rule R7: End to end, verified, before anything ships\n- handoffs/322-c2b-map.json, rule D0184-3-signed-in: no gate ever loaded the page signed in on live is not acceptable\n\nIf only the map changed: the builder pushes it to PR #3044. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3044. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3044's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-c2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c2b.zip\n\nRelease: trvgo-claim-c2b.zip, PR #3044\nReason code: rules (exit 1)\nrelease-send 551293cc9e7e f09abb089c",
    "ticket": 322,
    "at": "2026-12-30T16:27:41Z"
+  },
+  {
+   "n": 682,
+   "event": "record",
+   "kind": "action",
+   "note": "Final r1 zip (head ee74856), sha256 ca44da342cddd56d0b7ebd197ffc99182b26a5af701db10228a1cc3168b93855. (a) outside-services.php's Default place row was already removed in the zip; the CTO read the live mirror. (b) Hubs: the resolver reads hub_counties, the existing hub geography that PlaceScope and api/place.php use. A county's row places it in its zone if the row names one, else in that hub (any continental hub); 'no hub yet' only covers what no hub does. (3) The r3 zone suggester is planned in handoffs/326-r1.md. Tests 45 ok. Live-read rows hub_counties (run 52791094090) and hubs (run 52791098035) finished, but their artifacts can't be downloaded from this session (blob host blocked).",
+   "role": "Builder (0170)",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3046"
+   ],
+   "evidence": "Final r1 zip (head ee74856), sha256 ca44da342cddd56d0b7ebd197ffc99182b26a5af701db10228a1cc3168b93855. (a) outside-services.php's Default place row was already removed in the zip; the CTO read the live mirror. (b) Hubs: the resolver reads hub_counties, the existing hub geography that PlaceScope and api/place.php use. A county's row places it in its zone if the row names one, else in that hub (any continental hub); 'no hub yet' only covers what no hub does. (3) The r3 zone suggester is planned in handoffs/326-r1.md. Tests 45 ok. Live-read rows hub_counties (run 52791094090) and hubs (run 52791098035) finished, but their artifacts can't be downloaded from this session (blob host blocked).",
+   "ticket": 326,
+   "at": "2026-12-30T16:27:46Z"
   }
  ]
 }
