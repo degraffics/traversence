@@ -11903,6 +11903,21 @@
    "verdict": "approve",
    "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
    "at": "2026-12-30T20:01:12Z"
+  },
+  {
+   "n": 891,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. r2c build No-go (PR #3057 head 78b4ca2, mirror edf40d5). What passes: tests ec=0 paused and unpaused on the laid copy: place-cleanup-auto 38, place-cleanup 65, place-resolver 45; on live alone the auto test throws, as expected. The migration on MariaDB, run twice: 15 geo_hubs after both runs, plain INSERT\u2026SELECT with NOT EXISTS through a derived table, no DELIMITER or IF NOT EXISTS (R34); add-only, so no data_reason is needed. The backlog (test data) makes the Albuquerque towns one town under Albuquerque Metropolitan Core once the zones exist, with backup, lock, ledger, Undo per run and safe twice. Scheduler.php only rewords place_coverage_tick; own_codes_tick is intact (in JOBS and AUTO, same as live). Blocker (planned zones must stay Coming soon to visitors): this release is the first to put planned geo_hubs on live, and the backlog then files towns with listings under the planned Albuquerque Metropolitan Core. website/api/place.php (scope, hub level, line ~160) lists every geo_hub under the hub with listings > 0 and never reads g.status. directory/classic.php shows that list, so visitors get 'Albuquerque Metropolitan Core (N listings)' as an open area, while /hub/ (Guides::children, which reads planned) says 'Coming soon' for the same zone (R7, words true). Fix: in place.php's hub children, return the planned zone marked soon (as suggest.php does with its soon flag), or leave it out. Add a check in the auto test. Also say what visitors see for the moved Albuquerque listings at the hub page while their zone is planned.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: No-go. r2c build No-go (PR #3057 head 78b4ca2, mirror edf40d5). What passes: tests ec=0 paused and unpaused on the laid copy: place-cleanup-auto 38, place-cleanup 65, place-resolver 45; on live alone the auto test throws, as expected. The migration on MariaDB, run twice: 15 geo_hubs after both runs, plain INSERT\u2026SELECT with NOT EXISTS through a derived table, no DELIMITER or IF NOT EXISTS (R34); add-only, so no data_reason is needed. The backlog (test data) makes the Albuquerque towns one town under Albuquerque Metropolitan Core once the zones exist, with backup, lock, ledger, Undo per run and safe twice. Scheduler.php only rewords place_coverage_tick; own_codes_tick is intact (in JOBS and AUTO, same as live). Blocker (planned zones must stay Coming soon to visitors): this release is the first to put planned geo_hubs on live, and the backlog then files towns with listings under the planned Albuquerque Metropolitan Core. website/api/place.php (scope, hub level, line ~160) lists every geo_hub under the hub with listings > 0 and never reads g.status. directory/classic.php shows that list, so visitors get 'Albuquerque Metropolitan Core (N listings)' as an open area, while /hub/ (Guides::children, which reads planned) says 'Coming soon' for the same zone (R7, words true). Fix: in place.php's hub children, return the planned zone marked soon (as suggest.php does with its soon flag), or leave it out. Add a check in the auto test. Also say what visitors see for the moved Albuquerque listings at the hub page while their zone is planned.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:03:10Z"
   }
  ]
 }
