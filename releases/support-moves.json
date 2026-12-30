@@ -9293,6 +9293,21 @@
    "evidence": "Sent: release-send merged handover PR #3044 (trvgo-claim-c2b.zip sha256 1a1a69ae\u2026c4fd) into main; Live and byte-check follow on its sync. Word codes (Jason 16:15) and Offer for a price (C2c) are the next releases; spec in handoffs/322-c2b/README.md.",
    "ticket": 322,
    "at": "2026-12-30T16:35:40Z"
+  },
+  {
+   "n": 697,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #326 r1, place-funnel-0170 (place-funnel-r1.zip, PR #3046, head ee748564a, sha ca44da34\u20263855), on live edb7f99. Zip check (main's zipcheck.py, the builder's session, --drops defaultGeoHubId --callers-checked resolveMicroClusterId,upsertEntity, as the handover json names): checked clean. The PR carries only its pair besides handoffs/ and tests. The one function removed is IntakeStager::defaultGeoHubId, a drop decisions/0170 'Replaces' carries out. The CTO's Prior Ruling Check is recorded (move 675), and after the zip is laid over live no file in app/, website/ or trvgo/ names defaultGeoHubId or DEFAULT_GEO_HUB_SLUG except two comments saying they are gone. New app/lib/PlaceResolver.php (331 lines: town, zone, hub_counties, hub, or 'no hub yet'; every query prepared, and the IN list is built from placeholders) and app/data/zone-towns.php (only regions.md's towns and states; each zone's ZIPs and counties come from zip_coordinates, never drawn by hand, per R28 and 0170 \u00a72). Changes in AddBusiness, CrawlerIngest, IntakeStager, IntakeClusters, SearchDemand, the admin intake, review, settings and search-demand pages, api/ingest.php and api/auth/setup.php; outside-services.php loses one line. php -l clean throughout. Local MariaDB: place-resolver.php 45/0 (it can't run on live alone: PlaceResolver is new). Not run: listing-tests/handled-review.php fails 5/6 the same way on live alone and with the zip, so it isn't this release's fault. High-risk (records' place): the CTO's Tier 4 on this sha.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #326 r1, place-funnel-0170 (place-funnel-r1.zip, PR #3046, head ee748564a, sha ca44da34\u20263855), on live edb7f99. Zip check (main's zipcheck.py, the builder's session, --drops defaultGeoHubId --callers-checked resolveMicroClusterId,upsertEntity, as the handover json names): checked clean. The PR carries only its pair besides handoffs/ and tests. The one function removed is IntakeStager::defaultGeoHubId, a drop decisions/0170 'Replaces' carries out. The CTO's Prior Ruling Check is recorded (move 675), and after the zip is laid over live no file in app/, website/ or trvgo/ names defaultGeoHubId or DEFAULT_GEO_HUB_SLUG except two comments saying they are gone. New app/lib/PlaceResolver.php (331 lines: town, zone, hub_counties, hub, or 'no hub yet'; every query prepared, and the IN list is built from placeholders) and app/data/zone-towns.php (only regions.md's towns and states; each zone's ZIPs and counties come from zip_coordinates, never drawn by hand, per R28 and 0170 \u00a72). Changes in AddBusiness, CrawlerIngest, IntakeStager, IntakeClusters, SearchDemand, the admin intake, review, settings and search-demand pages, api/ingest.php and api/auth/setup.php; outside-services.php loses one line. php -l clean throughout. Local MariaDB: place-resolver.php 45/0 (it can't run on live alone: PlaceResolver is new). Not run: listing-tests/handled-review.php fails 5/6 the same way on live alone and with the zip, so it isn't this release's fault. High-risk (records' place): the CTO's Tier 4 on this sha.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "ca44da342cddd56d0b7ebd197ffc99182b26a5af701db10228a1cc3168b93855",
+   "at": "2026-12-30T16:40:13Z"
   }
  ]
 }
