@@ -1,0 +1,69 @@
+{
+    "id": 903,
+    "title": "Our own GO codes: any link (with the CTO's guards), Assign to an account, no spell check on Opens, Make it",
+    "why": "C2 follow-up (support #322), rebuilt on Jason's ruling of ~16:10 UTC: our own GO codes are marketing and promotion codes. Opens takes any web link or a page of ours, named link so it isn't spell-checked (R25), and shows under it what it will open as it's typed (admin fieldcheck, read only, behind market/codes.create). trvgo.us/claim becomes /claim.php; a trvgo.us code or storefront is refused (no chains), with the page to type. The CTO's guards (move 652): web links only (no javascript:, data:), no control characters (CR LF), at most 2,000 characters, no user:password@, no IP, localhost or one-word host, ports 80/443 only, punycode for international names, the CIO's denylist (app/data/own-code-denylist.txt, link shorteners to start), never fetched; codes pass no visitor query to outside hosts (the router's as now). The CFO's listing refusal (move 625) is dropped: Jason superseded it. Assign (market/codes.assign, ops and sal by default, listed in Permissions): staff give one of ours to a member (email) or a business (listing number), with a How (Jason ~16:17 UTC): a free grant, or onto their plan (only with the QR plan or Core and up, 0094's fallback after), and Offer for a price shown as coming (C2c, the CFO's pricing; nothing touches the cart); with a reason, recorded who/when/why, with Undo while they still have it; once theirs it follows their rules. OwnCodes::is needs the payload's maker to be a staff login (CTO move 626). The button reads Make it (R23). The FAQ entry on our own codes says they may open other sites' pages and can be given to a business. Word codes (Jason ~16:15 UTC: an optional Word on Make it, 'claim' made as an ordinary own code, the router's lookup by word) are the next release, C2 part d.",
+    "proposals": "",
+    "zip": "trvgo-claim-c2b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "94995a0b3e197b505eee9517f6c8dc3388238006142e9088e52211008b57b285",
+            "size": 300327,
+            "live_was": "cab742b1d05302daa070487311231f2792d1297436cc97ac41f5a41e12eb6654"
+        },
+        "app/admin/sections.php": {
+            "sha": "57e9a1c8ca56f3efceaab2b4d142c2ebaca14e01a8fb978211966768ac344e4b",
+            "size": 286266,
+            "live_was": "b9bf55a4777f5ad5e0cc8fdca6d14de01bcc433e4bdafc1ed457457cf4811080"
+        },
+        "app/admin/widgets.php": {
+            "sha": "3f9385a694b58edf1e515a9252b672f364fed03319da4d7bb52c7ce9c182752c",
+            "size": 12747,
+            "live_was": "cde45dd3b938deedff702e510f9a411cfc394aaf3d36ad56392de07fe89535f1"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+            "sha": "89b672dc594f8c4fd73afab468c9dec44d72a5d4ce431f56984da4c70ae76c5b",
+            "size": 939,
+            "live_was": "e4a3f81c25db120c8733a2e083d9c1f3c60aafd0994fb41d64e0ea212e0cc279"
+        },
+        "app/data/own-code-denylist.txt": {
+            "sha": "cad5093a77d7da548c728156ad40ace4141db55e3b8700d2c3b23b5d1a4d9e34",
+            "size": 413,
+            "live_was": null
+        },
+        "app/lib/OwnCodes.php": {
+            "sha": "035b51e900bec38ac95f4460ce24e48b712c4ecf1f5c754611974edd1c5f1939",
+            "size": 22429,
+            "live_was": "890c12d00d22271f41ec0e878f29cbbe71dcc08644720e27b134a87ed362cacc"
+        },
+        "website/admin/api.php": {
+            "sha": "2b545a0fe5999afc611554e5aa3462f281a70017509f066c2c0e11a286684896",
+            "size": 69429,
+            "live_was": "2def0ae2910959df81a37c6fa4d9acaed8b52805ee4219eb02024fa7dfe62116"
+        },
+        "website/js/admin-kit.js": {
+            "sha": "74a83ef76b4e3e43154f6dc66521d04ac230dba5b1bfaf9cb5d4e7b3d7bd8433",
+            "size": 70548,
+            "live_was": "16a03a9013e5e27c88912b526d38a4e8174cd63dcad8df47c5390eac94f4db3d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T16:35:26+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c2b.zip: 8 files."
+        }
+    ]
+}
