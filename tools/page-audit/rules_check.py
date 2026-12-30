@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 import rules_registry as rr  # noqa: E402
 import next_step  # noqa: E402
 import refusal_reasons  # noqa: E402  (#2397)
+import rules_dialogs  # noqa: E402  (R24's scan: real dialog calls, not prose)
 
 DOCS = rr.ROOT
 PAGES = ('admin_section', 'public_page')
@@ -154,24 +155,18 @@ def check_phone_390(ctx):
     return True, 'a 390 Done-when is named'
 
 
-DIALOG = re.compile(r'(?<![\w$.:>])(?:window\s*\.\s*)?(alert|confirm|prompt)\s*\(')
 DIALOG_OK = ('app/ui/js/tv-ask.js', 'website/js/tv-ask.js')   # the one place that replaces them
 
 
 def check_no_dialogs(ctx):
+    """R24: real alert()/confirm()/prompt() calls only (rules_dialogs.find); words in strings and comments are prose (moves 918, 972)."""
     if ctx.zip is None:
         return None
     hits = []
     for n, t in sorted(ctx.zip.items()):
         if not n.endswith(('.php', '.js', '.mjs', '.html')) or n.startswith('app/migrations/') or n.endswith(DIALOG_OK) or n == 'release.json':
             continue
-        for i, line in enumerate(t.splitlines(), 1):
-            s = line.strip()
-            if s.startswith(('//', '*', '/*', '#')) or re.search(r'function\s+(alert|confirm|prompt)\b', line):
-                continue
-            m = DIALOG.search(line)
-            if m:
-                hits.append('%s:%d %s()' % (n, i, m.group(1)))
+        hits += ['%s:%d %s()' % (n, i, fn) for i, fn in rules_dialogs.find(n, t)]
     if hits:
         return False, 'browser dialogs in changed files (R24: use data-confirm / TvAsk.gate / TvAsk.say): ' + ', '.join(hits[:6]) + (' and %d more' % (len(hits) - 6) if len(hits) > 6 else '')
     return True, 'no alert(), confirm() or prompt() in %d changed file%s' % (len(ctx.zip), '' if len(ctx.zip) == 1 else 's')
