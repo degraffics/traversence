@@ -165,3 +165,32 @@ before printing so that what's printed never has to change.
   listing pages (move 625) is superseded.
 - Code: `app/lib/OwnCodes.php`, `app/admin/tools.php` `market/codes`; test `tools/trvgo-tests/own-codes.php`; FAQ
   `080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md`.
+
+## Note, 2026-12-30: word codes, scans vs typed, and the words we use (support #322, claim-onboarding C2c)
+
+Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call on scans vs typed at ~16:20).
+
+- **Word codes (~16:15).** "trvgo.us/claim … is just one code." One of our own codes may have a word as well as its random
+  code: lower-case letters, digits and single hyphens, 3-40 (a shop name's shape), never a made code's six-letter shape,
+  never `staging`, a shop's name or another code's code or word (`OwnCodes::wordProblem`; `short_codes.word`, unique).
+  Blank gives a random code. While the word is in use no shop or new code can take it (`Storefront::nameProblem`), and it
+  goes with the code on Assign. The router looks words up with codes, before shops (`ShortCodes::resolve`); a
+  switched-off word shows "This code isn't active" with a link to traversence.com, never a shop. This replaces C1's
+  kept-word map (`ShortCodes::WORD_PAGES`, `wordPage`) and the "a trvgo.us word becomes its page" line above:
+  `ShortCodes::RESERVED` is `staging` only, and Opens copies what one of our word codes opens now (no chains).
+- **trvgo.us/claim** is one of ours, made by release C2c through the same `OwnCodes::create` staff use (`OwnCodes::SEEDS`,
+  `seed`: idempotent): it opens `/claim.php`, titled "Claim a Traversence business listing", repointable with Undo.
+- **Scans vs typed (~16:20).** One code serves both. Its GO Code holds `trvgo.us/<word or code>?src=qr`; a typed or
+  followed visit has no `src`. `short_scans` counts per code, day and kind of device, scans (`qr`) and typed (`typed`)
+  apart beside the total `n` (NULL on the days before, shown as "from before"); never who. The visitor's query (src, utm)
+  goes on only to our own pages; another site never gets it (the CTO's move 652). Bought GO Codes (`?issued=`) don't
+  carry `src` yet: their visits count as typed.
+- **The words (~16:21, move 668)**, used on the admin page (folded above the list), in the FAQ and here:
+  - **Short code:** the trvgo.us address (random letters, or a word on ours). Every visit is counted. **Dynamic:** where
+    it goes can be changed after printing; **static:** locked to where it goes, still counted.
+  - **GO Code:** the QR image (its design and print file) that carries a short code.
+  - **Plain QR:** a QR that holds the destination itself (0094's free static codes for a link, Wi-Fi or a contact card).
+    It never passes through trvgo.us, so it isn't counted and can't be changed.
+- Code: `app/lib/OwnCodes.php`, `app/lib/ShortCodes.php`, `trvgo/index.php`, `website/api/qr.php`,
+  `app/migrations/2026-12-30-own-code-words.sql`; tests `tools/trvgo-tests/word-codes.php`, `own-codes.php`,
+  `claim-word.php`; FAQ `0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md`.
