@@ -46,14 +46,6 @@
   {
    "kind": "library",
    "name": "app/lib/OwnCodeLedger.php:subtract"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/Notify.php:send"
-  },
-  {
-   "kind": "file",
-   "name": "app/scripts/own_codes_tick.php"
   }
  ],
  "data": [
@@ -74,21 +66,13 @@
    "name": "short_scans",
    "access": "write",
    "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "comms_messages",
-   "access": "write",
-   "where": "live-db"
   }
  ],
  "reuse": [
   "app/lib/OwnCodes.php:assign",
   "app/lib/ShortCodes.php:count",
   "app/lib/ShortCodes.php:listingDynamic",
-  "app/lib/Notify.php:send",
-  "app/lib/Billing.php:PLANS",
-  "app/lib/Scheduler.php:run"
+  "app/lib/Billing.php:PLANS"
  ],
  "new": [
   {
@@ -133,7 +117,7 @@
     ],
     "found": [
      "app/lib/OwnCodes.php:assign: grants had no term (CFO move 663 (2)); the end date and the job are new",
-     "app/lib/Scheduler.php:JOBS: no job for our codes; own_codes_tick is added (its JOBS and AUTO lines by fold-in while #326 r2 holds them)"
+     "app/lib/Scheduler.php:JOBS: no job for our codes; own_codes_tick is the follow-up release (JOBS/AUTO held by #326 r2), so end dates ship greyed as coming (OwnCodes::END_DATES)"
     ]
    }
   },
@@ -174,7 +158,7 @@
    "account": "executive",
    "width": 390,
    "element": "Assign to an account on one of our codes",
-   "expected": "How lists Offer it for a price greyed with its reason; Ends (optional) is there; no sideways scroll",
+   "expected": "How lists Offer it for a price greyed with its reason; Ends lists End dates (coming) greyed with its reason; no sideways scroll",
    "stage": "Verify",
    "tool": "live-read:verify"
   },
@@ -191,8 +175,8 @@
    "page": "/faq.php",
    "account": "none",
    "width": 390,
-   "element": "What are Traversence's own GO Codes?",
-   "expected": "says a gift can have an end date, told 14 days before; no sideways scroll",
+   "element": "What's counted when someone scans my code?",
+   "expected": "says our team's own opens and checks (src=admin, src=test) aren't counted; no sideways scroll",
    "stage": "Verify",
    "tool": "live-read:verify"
   }
