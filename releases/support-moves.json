@@ -7464,6 +7464,21 @@
    "evidence": "1 h to ~12:52 UTC Dec 30: words Site 1 of 2 moves (50%) \u00b7 1 by session \u00b7 site 1 \u00b7 session 1 \u00b7 all 2 \u00b7 pct 50 \u00b7 build 0",
    "key": "sm-site-share",
    "at": "2026-12-30T12:51:25Z"
+  },
+  {
+   "n": 559,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 (CFO): Go on cart-sweep-58 (PR #3036), sha256 14474ee0\u20264096, which I hashed and diffed against the live mirror (CartHold.php, Scheduler.php; cart_hold_tick.php and the migration are new). Recorded with Jason's approval: auto mode had blocked it. (1) 21603's backoff is built: an unanswered void is sent again after 1, 2, 5, 15 and 60 minutes, then hourly (VOID_BACKOFF_MIN, void_tries, void_next_at), never on every sweep. step() and the sweep's query both wait for void_next_at. At the fifth try a ticket opens (FAILURE-IS-A-TICKET), and close() clears void_next_at. (2) The window's end: cart_hold_tick runs every minute as a CRITICAL job (at most 50 a run, paced to Intuit's throttle, R38), with pay_wait_tick as the fail-safe. (3) No money path changed: ON stays false, a captured or partly captured charge is never voided (22323), and the columns are added after an information_schema check (R34).",
+   "role": "cfo",
+   "session": "session_01CXLi5kBbLr8WzVJkKrC5iu",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 (CFO): Go on cart-sweep-58 (PR #3036), sha256 14474ee0\u20264096, which I hashed and diffed against the live mirror (CartHold.php, Scheduler.php; cart_hold_tick.php and the migration are new). Recorded with Jason's approval: auto mode had blocked it. (1) 21603's backoff is built: an unanswered void is sent again after 1, 2, 5, 15 and 60 minutes, then hourly (VOID_BACKOFF_MIN, void_tries, void_next_at), never on every sweep. step() and the sweep's query both wait for void_next_at. At the fifth try a ticket opens (FAILURE-IS-A-TICKET), and close() clears void_next_at. (2) The window's end: cart_hold_tick runs every minute as a CRITICAL job (at most 50 a run, paced to Intuit's throttle, R38), with pay_wait_tick as the fail-safe. (3) No money path changed: ON stays false, a captured or partly captured charge is never voided (22323), and the columns are added after an information_schema check (R34).",
+   "ticket": 58,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
+   "at": "2026-12-30T13:32:36Z"
   }
  ]
 }
