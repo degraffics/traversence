@@ -11370,6 +11370,19 @@
    "evidence": "trvgo-claim-c2d2 start (corrects move 848, which named a wrong session id: this builder is session_01CXLi5gfDe4DiLde1NyL1iy). Scope: own_codes_tick in Scheduler JOBS+AUTO, its script, Notify code.grant, END_DATES on, FAQ 0136, tests.",
    "ticket": 322,
    "at": "2026-12-30T19:04:05Z"
+  },
+  {
+   "n": 851,
+   "event": "new",
+   "key": "place-cleanup-held-crawl-job",
+   "subject": "Place cleanup can delete a crawl job a worker holds",
+   "request": "When PlaceCleanup folds two duplicate towns and both have an active crawl job, it deletes the older one even if a crawler worker holds it (crawl_jobs.lease_until in the future), so the held job's result is lost (CTO's note, #326 r2b move 828; ADR manager: open, no decision covers crawl_jobs leases). Fix (Tier 3, CTO): fold onto the held job, ledgered with Undo, and never delete a job whose lease_until is in the future. Live harm: a crawl result lost.",
+   "category": "bug",
+   "area": "content/crawler",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (pm) opens a support ticket: Place cleanup can delete a crawl job a worker holds"
   }
  ]
 }
