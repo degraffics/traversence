@@ -82,6 +82,20 @@ $p = PlaceResolver::place($pdo, '85364');
 $t('Yuma: no town, at the hub, counted', $p['cluster_id'] === 0 && $p['level'] === 'hub' && $count() === $before && (int) $pdo->query("SELECT COUNT(*) FROM search_demand WHERE town = 'Yuma'")->fetchColumn() === 1, $p);
 $t('no ZIP: nothing placed, nothing made', CrawlerIngest::resolveMicroClusterId($pdo, '') === 0 && CrawlerIngest::resolveMicroClusterId($pdo, '0') === 0 && $count() === $before);
 
+// ---- the review card's panel offers only the ZIP's own zone's clusters (the PM's design review, #326)
+require_once "$app/lib/crawler/IntakeClusters.php";
+$pn = IntakeClusters::panel($pdo, '87102');
+$t('panel: ZIP 87102 is covered by its Albuquerque-zone town now; its zone is named', ($pn['zone']['level'] ?? '') === 'zone' && ($pn['zone']['geo_hub_id'] ?? 0) === 4, $pn['zone'] ?? null);
+$pn = IntakeClusters::panel($pdo, '87015');
+$t('panel: Edgewood is offered only the Albuquerque zone\'s clusters, never the one mis-filed under the Ancient Borderlands', $pn['nearby'] !== [] && array_unique(array_column($pn['nearby'], 'geo_hub_id')) === [4], array_map(fn ($n) => [$n['name'], $n['geo_hub_id']], $pn['nearby']));
+$pn = IntakeClusters::panel($pdo, '79601');
+$t('panel: Abilene (no hub yet) is offered no cluster at all', $pn['nearby'] === [] && $pn['zone']['level'] === 'none');
+$pn = IntakeClusters::panel($pdo, '85364');
+$t('panel: Yuma (the hub, no zone) is offered no cluster at all', $pn['nearby'] === [] && $pn['zone']['level'] === 'hub');
+$li = (string) @file_get_contents("$root/website/admin/listing-intake.php");
+$t('panel page: nothing preselected (Choose a cluster), Add disabled until chosen; no zone → Leave it unplaced', str_contains($li, '<option value="" selected disabled>Choose a cluster</option>') && str_contains($li, 'disabled title="Choose a cluster first">Add') && str_contains($li, "a.disabled = !e.target.value") && str_contains($li, 'Leave it unplaced (') && str_contains($li, "if (b.dataset.cAct === 'leave') { cPanel.hidden = true; return; }"));
+$t('panel page: short option labels (no "(auto-seeded, needs review)", no zone name)', str_contains($li, "' · needs a name'") && !str_contains($li, "esc(n.name) + ' · ' + esc(n.geo_hub)"));
+
 // ---- the default hub is gone from every path (0170 "Replaces")
 $src = fn (string $f) => (string) @file_get_contents("$root/$f");
 foreach (['website/api/ingest.php', 'app/lib/crawler/IntakeStager.php', 'app/lib/crawler/IntakeClusters.php', 'app/lib/AddBusiness.php', 'app/lib/CrawlerIngest.php', 'website/api/admin/intake/review.php', 'website/admin/listing-intake.php'] as $f) {
@@ -94,7 +108,7 @@ $t('every path places through the resolver: ingest → upsertEntity($pdo, $recor
     && str_contains($src('app/lib/crawler/IntakeStager.php'), "CrawlerIngest::resolveMicroClusterId(\$pdo, \$v['zip'])") && str_contains($src('app/lib/crawler/IntakeClusters.php'), 'PlaceResolver::zoneFor(')
     && str_contains($src('website/api/auth/setup.php'), 'CrawlerIngest::coveringClusterId('));
 $t('Settings\' "Default place" row is gone (Settings and Outside services)', !str_contains($src('website/admin/settings.php'), "'Default place'") && !str_contains($src('app/ui/outside-services.php'), "'Default place'"));
-$t('the review card preselects the ZIP\'s own zone (never the nearest cluster\'s, which may be mis-filed), and says where it belongs', str_contains($src('website/admin/listing-intake.php'), 'hubOptions(d.geo_hubs, zoneHub)') && str_contains($src('website/admin/listing-intake.php'), 'Choose its zone') && !str_contains($src('website/admin/listing-intake.php'), 'nearHub') && str_contains($src('website/admin/listing-intake.php'), 'By its place, ZIP'));
+$t('the review card preselects the ZIP\'s own zone (never the nearest cluster\'s, which may be mis-filed), and says where it belongs', str_contains($src('website/admin/listing-intake.php'), 'hubOptions(d.geo_hubs, zoneHub)') && !str_contains($src('website/admin/listing-intake.php'), 'nearHub') && str_contains($src('website/admin/listing-intake.php'), 'By its place, ZIP'));
 
 // ---- the zones' towns are regions.md's (when run from the docs repo)
 $reg = @file_get_contents(__DIR__ . '/../../regions.md');
