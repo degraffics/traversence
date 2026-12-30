@@ -10385,6 +10385,21 @@
    "verdict": "go",
    "sha": "144e4c4e4db78638cec2a2aefc4d315797b650add51c431f103b1fd5f29e3782",
    "at": "2026-12-30T17:45:30Z"
+  },
+  {
+   "n": 778,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Go on C2d (zip sha matches). Append-only: OwnCodeLedger::add is the only write to own_code_log (INSERT); Undo (unassign/unsubtract) and expiry append reversal/expired rows with refers, grant row never changed; ledger.php greps the app for UPDATE/DELETE/REPLACE/TRUNCATE of the table. Comp memo: each free grant row carries list_cents 1495 from Billing::PLANS qr_plan (fallback const 1495), forgone from/to (or no end date), 'non-cash promotional grant: no cash, receivable or revenue; no journal entry'; onto-plan rows list_cents 0, no comp (672); pre-ledger C2b/C2c grants backfilled as a grant row with memo before their reversal. Fit for the books as a memo, no JE. No order, charge, invoice or revenue line in OwnCodes/OwnCodeLedger/tick/short-codes (OwnCodes header: no cart, no order, no qr_issued, no charge); order mentions in tools.php/trvgo/index.php/Notify are pre-existing. Offer: HOW['offer'] greyed with reason and assign() throws on 'offer' server-side, nothing recorded (tested). End dates: ends_on stored on the grant (validated after today, max 5 years); notice and expired rows by own_codes_tick, whose Scheduler JOBS/AUTO lines are deferred (scheduler-foldin.diff) \u2014 accepted, expiry comes later. Note for later: count_adjust edits short_scans/short_codes counts (not money) with a ledger row and exact Undo; fine.",
+   "role": "cfo",
+   "session": "session_01CXLi5hiYMKso6F8zaMXvNz",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Go on C2d (zip sha matches). Append-only: OwnCodeLedger::add is the only write to own_code_log (INSERT); Undo (unassign/unsubtract) and expiry append reversal/expired rows with refers, grant row never changed; ledger.php greps the app for UPDATE/DELETE/REPLACE/TRUNCATE of the table. Comp memo: each free grant row carries list_cents 1495 from Billing::PLANS qr_plan (fallback const 1495), forgone from/to (or no end date), 'non-cash promotional grant: no cash, receivable or revenue; no journal entry'; onto-plan rows list_cents 0, no comp (672); pre-ledger C2b/C2c grants backfilled as a grant row with memo before their reversal. Fit for the books as a memo, no JE. No order, charge, invoice or revenue line in OwnCodes/OwnCodeLedger/tick/short-codes (OwnCodes header: no cart, no order, no qr_issued, no charge); order mentions in tools.php/trvgo/index.php/Notify are pre-existing. Offer: HOW['offer'] greyed with reason and assign() throws on 'offer' server-side, nothing recorded (tested). End dates: ends_on stored on the grant (validated after today, max 5 years); notice and expired rows by own_codes_tick, whose Scheduler JOBS/AUTO lines are deferred (scheduler-foldin.diff) \u2014 accepted, expiry comes later. Note for later: count_adjust edits short_scans/short_codes counts (not money) with a ledger row and exact Undo; fine.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "01d0ae7837eaa60359c723c46290e1acae857b1c43ac51bc71ae51ad00b4c56e",
+   "at": "2026-12-30T17:45:35Z"
   }
  ]
 }
