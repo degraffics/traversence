@@ -1,7 +1,7 @@
 {
  "ticket": 322,
  "release": "trvgo-claim-c4",
- "checked_against": "degraffics/traverse-3way-sync main edf40d5 (Sync: 2026-12-30 19:41 UTC)",
+ "checked_against": "degraffics/traverse-3way-sync main 22f39c8 (Sync: 2026-12-30 20:18 UTC)",
  "path": [
   {
    "kind": "route",
@@ -62,6 +62,18 @@
   {
    "kind": "table",
    "name": "listing_claims"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/claim_cards_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AuthThrottle.php:allow"
   }
  ],
  "data": [
@@ -94,6 +106,12 @@
    "name": "ai_jobs",
    "access": "write",
    "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "auth_throttle",
+   "access": "write",
+   "where": "live-db"
   }
  ],
  "reuse": [
@@ -109,7 +127,9 @@
   "app/lib/Claims.php:purgeDocuments",
   "app/lib/ClaimFind.php:normalize",
   "app/lib/ClaimFind.php:match",
-  "app/lib/ClaimFind.php:townKey"
+  "app/lib/ClaimFind.php:townKey",
+  "app/lib/AuthThrottle.php:allow",
+  "app/lib/AuthThrottle.php:ip"
  ],
  "new": [
   {

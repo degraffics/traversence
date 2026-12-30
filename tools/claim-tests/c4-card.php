@@ -129,6 +129,42 @@ $ok(($d['card']['path'] ?? 'x') === '' && !empty($d['card']['deleted']) && Claim
 $ok(ClaimCard::purge($pdo) === 0 && is_file($claims . '/' . json_decode((string) $pdo->query('SELECT details FROM listing_claims WHERE id = 31')->fetchColumn(), true)['card']['path']), 'purge: twice is safe; a claim still open keeps its photo');
 $ok(str_contains((string) file_get_contents("$root/app/lib/Claims.php"), 'ClaimCard::purge($pdo)'), 'Claims::purgeDocuments deletes card photos too');
 
+// ---- the CTO's move 910: a per-network limit, a ceiling on waiting photos, and the daily sweep
+$pdo->exec("CREATE TABLE auth_throttle (kind TEXT, key_hash TEXT, fails INTEGER, window_start INTEGER, PRIMARY KEY (kind, key_hash))");
+$_SERVER['REMOTE_ADDR'] = '203.0.113.9';
+$got = []; for ($i = 1; $i <= 2 * ClaimCard::PER_HOUR + 1; $i++) $got[] = $threw(fn () => ClaimCard::throttle($pdo));
+$ok(count(array_filter($got, fn ($m) => $m === '')) === 2 * ClaimCard::PER_HOUR && $got[2 * ClaimCard::PER_HOUR] === ClaimCard::BUSY, 'throttle: 10 photos an hour from one network (each counted at start and finish), then refused');
+$ok(str_contains(ClaimCard::BUSY, 'Type your details in instead'), 'throttle: the refusal gives the way forward (R26)');
+$_SERVER['REMOTE_ADDR'] = '198.51.100.4';
+$ok($threw(fn () => ClaimCard::throttle($pdo)) === '', 'throttle: another network isn\'t held up');
+$pdo->exec("UPDATE auth_throttle SET window_start = window_start - 3700 WHERE kind = 'claim_card_hour'");
+$pdo->exec("UPDATE auth_throttle SET fails = " . (2 * ClaimCard::PER_DAY) . " WHERE kind = 'claim_card_day'");
+$_SERVER['REMOTE_ADDR'] = '203.0.113.9';
+$ok($threw(fn () => ClaimCard::throttle($pdo)) === ClaimCard::BUSY, 'throttle: 30 a day, past the hour');
+$_SERVER['REMOTE_ADDR'] = '192.0.2.77';
+$_SESSION['csrf_token'] = 'tok'; $_SERVER['HTTP_X_CSRF_TOKEN'] = 'tok';
+$ok($threw(fn () => ClaimCard::canSend(7, 'claim', $pdo)) === '', 'canSend with the database: under the limit and the ceiling → allowed');
+ClaimCard::forget();
+$pend = $claims . '/cards/pending';
+for ($i = 0; $i < ClaimCard::PENDING_MAX; $i++) file_put_contents(sprintf('%s/%024x.jpg', $pend, $i), 'x');
+$ok($threw(fn () => ClaimCard::room($pdo)) === ClaimCard::BUSY, 'ceiling: ' . ClaimCard::PENDING_MAX . ' photos waiting → new ones refused, with the way forward');
+$src = (string) file_get_contents("$root/app/lib/ClaimCard.php");
+$ok(str_contains($src, "'id' => 'claim-card-pending-full'") && str_contains($src, 'SupportIntake::receive(\'system\''), 'ceiling: it opens one ticket (one id, deduped by SupportIntake)');
+foreach (glob("$pend/*.jpg") as $f) @unlink($f);
+$ok($threw(fn () => ClaimCard::room($pdo)) === '', 'ceiling: room again once they go');
+// the daily job: a 25 h old photo goes with no new upload
+$old = "$pend/" . str_repeat('ef', 12) . '.jpg'; copy($jpg, $old); touch($old, time() - 25 * 3600);
+$new = "$pend/" . str_repeat('12', 12) . '.jpg'; copy($jpg, $new);
+$out = []; exec('CLAIM_STORAGE=' . escapeshellarg($claims) . ' TV_TEST=1 ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$root/app/scripts/claim_cards_tick.php") . ' 2>/dev/null', $out, $code);
+$ok($code === 0 && !is_file($old) && is_file($new) && str_contains(implode("\n", $out), 'Unfinished card photos deleted: 1'), 'claim_cards_tick: run on its own, it deletes a photo 25 hours old and keeps a new one');
+@unlink($new);
+$sch = (string) file_get_contents("$root/app/lib/Scheduler.php");
+$ok(preg_match("/'claim_cards_tick' => \\['[^']+', '.*?', 'daily', \\d+\\]/", $sch) === 1 && preg_match("/const AUTO = \\[[^\\]]*'claim_cards_tick'/", $sch) === 1, 'Scheduler: claim_cards_tick is a daily job in JOBS and AUTO (R35)');
+$tick = (string) file_get_contents("$root/app/scripts/claim_cards_tick.php");
+$ok(str_contains($tick, "Scheduler::run('claim_cards_tick')") && str_contains($tick, "'id' => 'claim-cards-tick'") && str_contains($tick, 'exit(1)'), 'claim_cards_tick: recorded by the Scheduler; a failure opens a ticket');
+$t = (string) file_get_contents("$root/app/lib/upload-targets.php");
+$ok(str_contains($t, "ClaimCard::canSend((int) (\$ctx['entity'] ?? 0), (string) (\$ctx['mode'] ?? ''), \$pdo)"), 'upload-targets: the target\'s check runs the limit and the ceiling');
+
 // ---- the uploader target, the endpoints, the staff record and the page (as wired; the live shell needs the database)
 $t = (string) file_get_contents("$root/app/lib/upload-targets.php");
 $i = strpos($t, "Uploads::target('claim_card'"); $tb = $i === false ? '' : substr($t, $i, 1400);
