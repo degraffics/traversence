@@ -7,6 +7,9 @@
 // before a photo; after a photo with reading off (live today); after a read; a failed read; a photo that didn't send;
 // Remove photo. Checks: Add fills only empty fields, each marked "Read from your card — please double-check.", and keeps
 // what was typed; a claim says match / differs / photo only, never a block; no browser dialog; no sideways scroll at 390.
+// --on (C4b, Jason's ruling, #322 move 1012: reading switched on): the box as claim.php prints it with reading on (no "coming"
+// line), and a read held by a limit (the day's runs, the AI cap, the API balance's floor) says so and to type it in, with no
+// "take it again". Shots are named <view>-on-<state>-<width>.png.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -17,6 +20,7 @@ try { ({ chromium } = require('playwright')); } catch (e) { console.log('skip: p
 
 let root = process.argv[2] || '';
 if (fs.existsSync(path.join(root, 'lib')) && !fs.existsSync(path.join(root, 'website'))) root = path.dirname(root);
+const on = process.argv.includes('--on');
 const shotsAt = process.argv.indexOf('--shots'), shots = shotsAt > 0 ? process.argv[shotsAt + 1] : '';
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -63,6 +67,7 @@ const ANSWER = {
   differs: { state: 'read', fields: { ...READ, phone: '928-555-7777' }, why: '', check: { result: 'differs', same: ['name', 'street'], differs: ['phone'] } },
   offClaim: { state: 'off', fields: NONE, why: '', check: { result: 'photo', same: [], differs: [] } },
   failed: { state: 'failed', fields: NONE, why: 'We couldn\'t read that card.', check: null },
+  held: { state: 'failed', fields: NONE, why: 'We can\'t read cards just now.', held: true, check: null },
 };
 const card = path.join(shots || '/tmp', 'c4-card-photo.jpg');
 execFileSync('php', ['-r', `$i=imagecreatetruecolor(1050,600);imagefill($i,0,0,imagecolorallocate($i,247,239,220));$k=imagecolorallocate($i,62,43,31);imagefilledrectangle($i,0,0,1050,90,$k);imagestring($i,5,40,140,"RUBY'S DINER",$k);imagestring($i,5,40,200,'Ruby Ortega, Owner',$k);imagestring($i,5,40,260,'928-555-0142  ruby@rubysdiner.com',$k);imagestring($i,5,40,320,'123 N Main St, Saint Johns, AZ',$k);imagejpeg($i,'${card}',85);`]);
@@ -79,7 +84,7 @@ for (const width of [390, 1280]) {
     let removed = 0;
     await p.route('http://claim.test/**', async (route) => {
       const u = new URL(route.request().url());
-      if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: html(view, false) });
+      if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: html(view, on) });
       if (u.pathname.startsWith('/js/')) return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(root, 'website', u.pathname)) });
       if (u.pathname === '/stub-upload') {
         const q = JSON.parse(route.request().postData() || '{}');
@@ -92,7 +97,7 @@ for (const width of [390, 1280]) {
     });
     await p.goto('http://claim.test/');
     const W = `[${width} ${view}]`;
-    const shot = async (name) => { if (shots) await p.screenshot({ path: path.join(shots, `${view}-${name}-${width}.png`), fullPage: true }); };
+    const shot = async (name) => { if (shots) await p.screenshot({ path: path.join(shots, `${view}-${on ? 'on-' : ''}${name}-${width}.png`), fullPage: true }); };
     const wide = async () => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     const msg = async () => (await p.textContent('[data-card-msg]')).trim();
     const pick = async (scen) => { await p.evaluate((s) => { window.SCEN = s; }, scen); await p.setInputFiles('[data-card-input]', card); await p.waitForFunction(() => !/Sending/.test(document.querySelector('[data-card-msg]').textContent)); };
@@ -102,7 +107,8 @@ for (const width of [390, 1280]) {
     ok(await p.isVisible('label.cl-b.w >> text=Snap a Photo of Your Business Card'), W + ' the button reads "Snap a Photo of Your Business Card"');
     ok(await inp.getAttribute('accept') === 'image/*' && await inp.getAttribute('capture') === 'environment', W + ' the camera input: accept=image/*, capture=environment');
     ok(await p.isVisible('text=For verification & quick setup only — never shown publicly.'), W + ' the privacy note is under the button');
-    ok(await p.isHidden('[data-card-out]') && await p.isVisible('[data-card-coming]'), W + ' nothing shown yet but "coming" (reading is off)');
+    if (on) ok(await p.isHidden('[data-card-out]') && await p.locator('[data-card-coming]').count() === 0, W + ' reading on: nothing shown yet, and no "coming" line');
+    else ok(await p.isHidden('[data-card-out]') && await p.isVisible('[data-card-coming]'), W + ' nothing shown yet but "coming" (reading is off)');
     ok(await wide(), W + ' no sideways scroll before a photo');
     await shot('1-before');
 
@@ -122,8 +128,11 @@ for (const width of [390, 1280]) {
       ok(await wide(), W + ' no sideways scroll after a read');
       await shot('3-read');
       await pick('failed');
-      ok(/couldn't read that card/.test(await msg()) && /Type your details below instead/.test(await msg()) && await p.inputValue('#n-phone') === '928-555-0142', W + ' a failed read: type it in instead (R26); what the earlier photo filled in stays, still marked');
+      ok(/couldn't read that card/.test(await msg()) && /Type your details below instead/.test(await msg()) && /take it again in good light/.test(await msg()) && await p.inputValue('#n-phone') === '928-555-0142', W + ' a failed read: type it in instead (R26), or take it again; what the earlier photo filled in stays, still marked');
       await shot('4-failed');
+      await pick('held');
+      ok(/We can't read cards just now\./.test(await msg()) && /Type your details below instead/.test(await msg()) && !/take it again/.test(await msg()), W + ' held by a limit: "We can\'t read cards just now." and type it in instead, no "take it again"');
+      await shot('4b-held');
     } else {
       await pick('offClaim');
       ok(/compares it with this listing/.test(await msg()) && /Nothing is held up/.test(await msg()), W + ' reading off: our team compares it, nothing held up');
@@ -138,12 +147,15 @@ for (const width of [390, 1280]) {
       await pick('failed');
       ok(/couldn't read that card/.test(await msg()) && /Type your details in instead/.test(await msg()), W + ' a failed read: type it in instead');
       await shot('4-failed');
+      await pick('held');
+      ok(/We can't read cards just now\./.test(await msg()) && /Type your details in instead/.test(await msg()) && !/take it again/.test(await msg()), W + ' held by a limit: type it in instead, no "take it again"');
+      await shot('4b-held');
     }
     await pick('error');
     ok(/didn't send/.test(await msg()), W + ' a photo that didn\'t send says so, with the way forward');
     await p.click('[data-card-remove]');
     await p.waitForFunction(() => document.querySelector('[data-card-out]').hidden);
-    ok(removed === 1 && await p.isVisible('[data-card-coming]'), W + ' Remove photo: asks the server to delete it, and the box is back as it was');
+    ok(removed === 1 && (on ? await p.locator('[data-card-coming]').count() === 0 : await p.isVisible('[data-card-coming]')), W + ' Remove photo: asks the server to delete it, and the box is back as it was');
     ok(dialogs === 0, W + ' no browser dialogs');
     ok(errors.length === 0, W + ' no script errors' + (errors.length ? ': ' + errors.join('; ') : ''));
     await ctx.close();

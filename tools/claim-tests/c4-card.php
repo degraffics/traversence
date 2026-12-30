@@ -3,7 +3,7 @@
 // 886): the business card photo on /claim.php, on Add and on claiming a listing. Through the one uploader (target
 // claim_card, a guest target that checks the page's form token), kept privately in the claims folder for this session
 // until the code makes the claim (ClaimCard::attach), then only its protected path in listing_claims.details; deleted when
-// the claim is decided (ClaimCard::purge, with Claims::purgeDocuments). Reading is AI use's claim_card: off by default,
+// the claim is decided (ClaimCard::purge, with Claims::purgeDocuments). Reading is AI use's claim_card: on by default since C4b,
 // Claude only (private input), counted (AiClient::allow, record). The card is compared with the listing: a match is a
 // signal, a difference a quick check, never a block.
 // <root> holds app/ and website/ (the live mirror with the zip laid over). The tables are an SQLite stand-in; the
@@ -19,7 +19,7 @@ session_save_path($tmp . '/sess');
 session_start();   // before any output
 // the claims folder: inside the hosting account's own folders (AccountBoundary). The test's own home (AccountBoundary::$home,
 // cli with TV_TEST), so it works wherever the tree is laid (the release check's runner can't write four folders above it)
-putenv('TV_TEST=1');
+putenv('TV_TEST=1'); putenv('ANTHROPIC_API_KEY');   // no Claude key here: reading stays off in this test (C4b's reads: c4b-read.php)
 require_once "$root/app/lib/AccountBoundary.php";
 $home = $tmp . '/home';
 AccountBoundary::$home = $home;
@@ -52,9 +52,9 @@ $ok(in_array('email', $k['same'], true) && $k['result'] === 'photo', 'check: the
 // ---- the AI feature: one switch, off, Claude only, counted
 require_once "$root/app/lib/AiClient.php";
 $f = AiClient::FEATURES['claim_card'] ?? null;
-$ok(is_array($f) && $f[5] === false && $f[2] === 'claude-haiku-5-5' && $f[3] > 0 && $f[4] === 0, 'AiClient: claim_card is an AI use feature, off by default, on Haiku, with runs a day and no web search');
+$ok(is_array($f) && $f[5] === true && $f[2] === 'claude-haiku-5-5' && $f[3] > 0 && $f[4] === 0, 'AiClient: claim_card is an AI use feature, on by default since C4b (Jason\'s ruling, move 1012), on Haiku, with runs a day and no web search');
 $ok((AiClient::INPUT['claim_card'] ?? '') === 'private' && (AiClient::ROUTES['claim_card'] ?? []) === ['claude'], 'AiClient: private input, Claude only (never Gemini, 0164 §0.8)');
-$ok(str_contains($f[1] ?? '', 'R36') && str_contains($f[1] ?? '', '#322'), 'AiClient: its note says why it is off (R36) and where it is ruled (#322)');
+$ok(str_contains($f[1] ?? '', 'move 1012') && str_contains($f[1] ?? '', '#322'), 'AiClient: its note cites the ruling that switched it on (#322 move 1012)');
 $src = (string) file_get_contents("$root/app/lib/ClaimCard.php");
 $ok(str_contains($src, 'AiClient::allow($pdo, self::FEATURE)') && substr_count($src, 'AiClient::record($pdo, self::FEATURE') === 2, 'ClaimCard::read: asks allow() first (switch, cap, runs a day), and records every call, done or failed');
 $ok(str_contains($src, "CardScan::jpeg(\$file, \$mime)"), 'ClaimCard: the photo is made a 1600 px JPEG with no metadata (CardScan::jpeg, reused)');
@@ -80,7 +80,7 @@ $_SERVER['HTTP_X_CSRF_TOKEN'] = 'tok';
 $ok($threw(fn () => ClaimCard::canSend(7, 'claim')) === '' && $threw(fn () => ClaimCard::canSend(0, 'add')) === '', 'canSend: the page\'s token, Add or a claim → allowed, signed in or not');
 $ok($threw(fn () => ClaimCard::canSend(0, 'claim')) !== '' && $threw(fn () => ClaimCard::canSend(7, 'hold')) !== '', 'canSend: a claim needs its listing; only Add and claim take a card');
 
-$ok(ClaimCard::reading($pdo) === false, 'reading: off (the switch is off by default, and no ai_features row): nothing is sent to Claude');
+$ok(ClaimCard::reading($pdo) === false, 'reading: off without a Claude key (the route; C4b: on by default, tools/claim-tests/c4b-read.php reads with one): nothing is sent to Claude');
 $r = ClaimCard::photo($pdo, $jpg, 'image/jpeg', 7, 'claim');
 $p = ClaimCard::pending();
 $ok($r['state'] === 'off' && ($r['check']['result'] ?? '') === 'photo', 'receive: reading off → state off, the check is photo only');
@@ -225,7 +225,7 @@ $js = (string) file_get_contents("$root/website/js/claim-card.js");
 $ok(str_contains($js, "target: 'claim_card'") && str_contains($js, 'TvUpload.send') && str_contains($js, 'Read from your card — please double-check.') && !preg_match('/\b(alert|confirm|prompt)\(/', $js), 'claim-card.js: through TvUpload, the read label, no browser dialogs');
 $ok(str_contains($js, "kept.push(k)") && str_contains($js, 'type your details'), 'claim-card.js: never writes over what was typed; a failed read says to type it in (R26)');
 $faq = (string) @file_get_contents("$root/app/ui/faq/030-the-directory-get-local/2725-can-i-snap-my-business-card-when-i-claim-or-add-my-business.md");
-$ok(str_starts_with($faq, '### Can I snap my business card when I claim or add my business?') && str_contains($faq, 'never shown publicly') && str_contains($faq, '**coming**'), 'FAQ 2725: the card, private, filling it in coming (R16)');
+$ok(str_starts_with($faq, '### Can I snap my business card when I claim or add my business?') && str_contains($faq, 'never shown publicly') && str_contains($faq, 'read your card and fill in the form'), 'FAQ 2725: the card, private, read into the form (R16; on since C4b)');
 $ok(str_contains((string) @file_get_contents("$root/app/ui/faq/030-the-directory-get-local/2440-what-do-i-need-to-add-or-claim-a-business.md"), '#can-i-snap-my-business-card-when-i-claim-or-add-my-business'), 'FAQ 2440: kept true, links the new entry');
 
 // clean up
