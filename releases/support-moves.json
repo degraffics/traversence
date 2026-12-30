@@ -13114,6 +13114,22 @@
    "verdict": "go",
    "sha": "1bf0ee5fbec104f2e03ce00a5a8a49bbd951313aea179d9ec75983c845b817fa",
    "at": "2026-12-30T22:24:36Z"
+  },
+  {
+   "n": 979,
+   "event": "new",
+   "key": "rules-no-dialogs-prose",
+   "subject": "rules_check R24 no_dialogs flags prose in strings as dialog calls",
+   "request": "rules_check.py's R24 no_dialogs check flags ordinary prose inside strings (AiClient.php find_settle 'couldn't confirm (waiting\u2026', Thresholds.php's 'Tier 4 to confirm (#628)') as browser dialog calls, so release_send preflight refuses such files and builders work around it (C4 split a string; r3a put settings in code instead of the Thresholds register). Fix: match only real JS confirm(/alert(/prompt( calls; tests for both kinds. Moves 918, 972 on tickets 322 and 326.",
+   "category": "bug",
+   "area": "config/automation",
+   "role": "pm-delegate",
+   "session": "session_01CXLi5ih4LBkTUGQsCZUgub",
+   "links": [],
+   "evidence": "Session session_01CXLi5ih4LBkTUGQsCZUgub (pm-delegate) opens a support ticket: rules_check R24 no_dialogs flags prose in strings as dialog calls",
+   "tier": 3,
+   "done_when": "tools/rules-tests/test_rules_dialogs.py passes: AiClient's find_settle string and Thresholds.php's line pass, real dialog calls are refused; PR merged into main",
+   "why": "ADR manager R3 check: open, not set or ticketed (Tier 3 machinery)"
   }
  ]
 }
