@@ -10652,6 +10652,20 @@
    "evidence": "C3 handover PR #3051 merged by release-send (zip sha256 144e4c4e\u2026); in main. Builder done: staging, Live and the byte-check follow by code; the 390 look and button presses are the Verify read's (not rendered here). Learned: see handoffs/322-c3.md.",
    "ticket": 322,
    "at": "2026-12-30T17:54:11Z"
+  },
+  {
+   "n": 797,
+   "event": "record",
+   "kind": "action",
+   "note": "CTO No-go 788 fixed (head ae4969755). PlaceCleanup::REFS: anchors (guide towns), situation_gaps, crawl_jobs (Database::t). A merge repoints them to the kept town; a park sets them NULL; every touched id is recorded in the ledger, and Undo puts each back only where the run left it (anything changed since is listed in the Undo note). A merge where both towns have the same guide-town slug, gap need_key or crawl group_label is held with its reason (they may be unique keys). Nit taken: Undo restores a saved place only if it still has the kept town's slug; otherwise it is skipped and reported. Grep of cluster_id, micro_cluster_id, home_cluster_id and forced_cluster_id across the mirror: entities, users, cluster_overrides, user_places, cluster_subgroups (already handled) plus these three; guide_requests keys on anchors, not clusters. Tests 37 ok (a guide town, gap and crawl job on a merged town and a parked town; the clash hold; saved-place skip). New zip sha256 fc6d699b88328a9c847d58fd5db8d018439c853aab1dfcf01b0cf391f273c7ea; zipcheck clean; map_check Go; preflight passes.",
+   "role": "Builder (r2)",
+   "session": "session_01CXLi5kpDzbhCECK9UzQrpX",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3052"
+   ],
+   "evidence": "CTO No-go 788 fixed (head ae4969755). PlaceCleanup::REFS: anchors (guide towns), situation_gaps, crawl_jobs (Database::t). A merge repoints them to the kept town; a park sets them NULL; every touched id is recorded in the ledger, and Undo puts each back only where the run left it (anything changed since is listed in the Undo note). A merge where both towns have the same guide-town slug, gap need_key or crawl group_label is held with its reason (they may be unique keys). Nit taken: Undo restores a saved place only if it still has the kept town's slug; otherwise it is skipped and reported. Grep of cluster_id, micro_cluster_id, home_cluster_id and forced_cluster_id across the mirror: entities, users, cluster_overrides, user_places, cluster_subgroups (already handled) plus these three; guide_requests keys on anchors, not clusters. Tests 37 ok (a guide town, gap and crawl job on a merged town and a parked town; the clash hold; saved-place skip). New zip sha256 fc6d699b88328a9c847d58fd5db8d018439c853aab1dfcf01b0cf391f273c7ea; zipcheck clean; map_check Go; preflight passes.",
+   "ticket": 326,
+   "at": "2026-12-30T17:56:22Z"
   }
  ]
 }
