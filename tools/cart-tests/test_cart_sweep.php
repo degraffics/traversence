@@ -170,8 +170,12 @@ $t('…voided at its step', (int) $hold($id2)['void_due'] === 0 && $voids() === 
 CartHold::$now = null;
 
 echo "The migration: add-only, safe twice, nothing where cart_holds was never made\n";
-$mf = '/app/migrations/2026-12-30-cart-hold-void-next-at.sql';   // the release check's lay-over tree keeps no app/migrations/: then the build's own copy
-$sql = (string) @file_get_contents(is_file($root . $mf) ? $root . $mf : dirname(__DIR__, 2) . '/handoffs/58-sweep/build' . $mf);
+// the release check's lay-over tree keeps no app/migrations/, and it lays over only tools/<area>-tests/ from the PR: the migration's copy here
+// (as 2027-04-01_cart_lines.sql is), held byte for byte to the tree's or the build's copy wherever one is found
+$mf = '/app/migrations/2026-12-30-cart-hold-void-next-at.sql';
+$sql = (string) @file_get_contents(__DIR__ . '/2026-12-30-cart-hold-void-next-at.sql');
+$other = is_file($root . $mf) ? $root . $mf : (is_file(dirname(__DIR__, 2) . '/handoffs/58-sweep/build' . $mf) ? dirname(__DIR__, 2) . '/handoffs/58-sweep/build' . $mf : '');
+$t('the test\'s copy of the migration is the release\'s, byte for byte' . ($other === '' ? ' (no other copy here to compare)' : ''), $sql !== '' && ($other === '' || (string) file_get_contents($other) === $sql));
 $t('no DELIMITER, procedure, IF NOT EXISTS in ALTER, UPDATE or DELETE (R34)', $sql !== '' && !preg_match('/DELIMITER|PROCEDURE|ADD COLUMN IF NOT EXISTS|\bUPDATE\b|DELETE\s+FROM|DROP\s/i', preg_replace('/^--.*$/m', '', $sql)));
 $run = function (PDO $db) use ($sql) { foreach (array_filter(array_map('trim', explode(';', preg_replace('/^--.*$/m', '', $sql)))) as $q) { $st = $db->query($q); if ($st) { $st->fetchAll(); $st->closeCursor(); } } };
 $adm->exec('DROP DATABASE IF EXISTS cart_sweep_mig'); $adm->exec('CREATE DATABASE cart_sweep_mig');
