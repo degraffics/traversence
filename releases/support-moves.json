@@ -10569,6 +10569,21 @@
    "verdict": "approve",
    "sha": "37adffe60a9ec2350671c303c54625623d953fd50f5ed0b18abcba07fb584c58",
    "at": "2026-12-30T17:52:25Z"
+  },
+  {
+   "n": 791,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on the rebuilt C2d (zip sha verified; supersedes move 784 on 01d0ae78). Delta checked file by file. End dates: OwnCodes::END_DATES false; Assign shows Ends as a greyed select, and OwnCodes::assign refuses any non-blank ends with ENDS_COMING on the server. Notice and job: Notify.php, own_codes_tick.php and FAQ 0136 are out of the zip; OwnCodes::tick and its Notify call stay but nothing reaches them (no job is registered and no end date can be set); Notify loads only if present. Undo race: subtract and unsubtract both lock the short_codes row FOR UPDATE before anything else, and unsubtract reads the open adjustment under that lock. The lock order is the same in both (short_codes, then short_scans), so no deadlock. Ran on the live mirror (ecf5084) with the new zip laid over (live Notify.php restored): ledger.php on MariaDB 60/60, including two Undos at once on two connections and the router with the database up and down; own-codes.php 96/96; claim-word.php all pass. Everything else (append-only ledger, prepared queries, router src and fallback) is unchanged from move 784.",
+   "role": "cto",
+   "session": "session_01CXLi5keutvenYKjWSdhXb4",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on the rebuilt C2d (zip sha verified; supersedes move 784 on 01d0ae78). Delta checked file by file. End dates: OwnCodes::END_DATES false; Assign shows Ends as a greyed select, and OwnCodes::assign refuses any non-blank ends with ENDS_COMING on the server. Notice and job: Notify.php, own_codes_tick.php and FAQ 0136 are out of the zip; OwnCodes::tick and its Notify call stay but nothing reaches them (no job is registered and no end date can be set); Notify loads only if present. Undo race: subtract and unsubtract both lock the short_codes row FOR UPDATE before anything else, and unsubtract reads the open adjustment under that lock. The lock order is the same in both (short_codes, then short_scans), so no deadlock. Ran on the live mirror (ecf5084) with the new zip laid over (live Notify.php restored): ledger.php on MariaDB 60/60, including two Undos at once on two connections and the router with the database up and down; own-codes.php 96/96; claim-word.php all pass. Everything else (append-only ledger, prepared queries, router src and fallback) is unchanged from move 784.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "37adffe60a9ec2350671c303c54625623d953fd50f5ed0b18abcba07fb584c58",
+   "at": "2026-12-30T17:53:06Z"
   }
  ]
 }
