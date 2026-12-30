@@ -1,0 +1,96 @@
+{
+    "id": 905,
+    "title": "Our own short codes with a word (trvgo.us/claim is one), scans and typed visits counted apart, and the words: short code, GO Code, plain QR",
+    "why": "Claim onboarding C2c (support #322), Jason's rulings of 2026-12-30. (1) Word codes (~16:15 UTC, move 655): Make it has an optional Word (word_code: lower-case letters, digits and hyphens, 3-40; not a made code's six-letter shape; not in use by a shop or another code; not 'staging'); blank gives a random code. The word is kept on the row (new short_codes.word, unique), shown and checked as typed, goes with the code on Assign, and while it's in use no shop or code can take it (Storefront::nameProblem). (2) trvgo.us/claim is just one of our codes: C1's WORD_PAGES map and wordPage are replaced by a lookup of codes by word in ShortCodes::resolve; the release makes 'claim' (opens /claim.php, 'Claim a Traversence business listing') through OwnCodes::create, idempotently (OwnCodes::seed, on the first visit or the admin list); a switched-off word shows the normal 'This code isn't active' page with its link to traversence.com, never a shop. (3) Scans vs typed (~16:20 UTC): one code serves both; every GO Code's image holds its short code with ?src=qr: saved codes and ours (api/qr.php ?code=, trvgo.us/<code or word>?src=qr) and bought ones, static or not (QrIssue::qrData; 0098 4a), Wi-Fi alone excepted (QrIssue::DIRECT); visits are counted per code, day and kind of device, scans (src=qr) and typed apart (new short_scans.qr and .typed; NULL on earlier days, shown as 'from before'), never who (0094); both shown in the list (Scans, Typed) and the drawer. The visitor's query (src, utm) goes on only to our own pages; another site never gets it (CTO move 652). (4) The words (Jason ~16:21 UTC; session manager's notes and the ADR manager's 0098 4a correction): a glossary folded above the list, the FAQ and the page's own labels: short code (the trvgo.us address), GO Code (the QR image that carries it; both lead to one destination), dynamic (destination changeable) or static (locked), counts (every trvgo.us code, scans vs typed, by device, never who), plain QR (not counted): only a Wi-Fi GO Code. Built on C2b (PR #3044). No money: nothing is charged or sold.",
+    "proposals": "",
+    "zip": "trvgo-claim-c2c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "3240d2ade5d98c080bfc1d9eb77778bcc8fc6ee663400501c9aacdb890ff1496",
+            "size": 302712,
+            "live_was": "94995a0b3e197b505eee9517f6c8dc3388238006142e9088e52211008b57b285"
+        },
+        "app/admin/manifests.php": {
+            "sha": "19db08f9aaf3b21301ce081d4bd9aa875bae38d5a9a41acce3da46ca10ccfea1",
+            "size": 27032,
+            "live_was": "8cc812d8ba6e3eb4fbd730e0f6a77361438241b149cf1062f12fbce6b96be06e"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0110-what-s-counted-when-someone-scans-my-code.md": {
+            "sha": "3981008d4f1b24b5dd7462f856c67e99863fb3af85bcc8e5cc86c982ef67832f",
+            "size": 954,
+            "live_was": "05cbd58719f226fd4ab39507106da7bfe645609ac3df3a57f80f98621234a8d1"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0135-my-card-says-trvgo-us-claim-where-does-it-go.md": {
+            "sha": "a799427ce2110945b670c51fc6819f4443d6a9c21378f0128f5b121bd486841d",
+            "size": 1144,
+            "live_was": "5740cf9967b62a9cca51a443bbc9ff6f14d8f6cc59625503e4ac137f6091be42"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md": {
+            "sha": "656671ccab59234d238e320d327ecd4e5e95e6b71a70b1a87f5247a3430f7233",
+            "size": 1038,
+            "live_was": null
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+            "sha": "5247ea3e714e7703debf181e9fb57ea12ba1db34bc90388a920fdabcdb2c482d",
+            "size": 1038,
+            "live_was": "89b672dc594f8c4fd73afab468c9dec44d72a5d4ce431f56984da4c70ae76c5b"
+        },
+        "app/migrations/2026-12-30-own-code-words.sql": {
+            "sha": "3383b958394ad1e9d5fa6fd051c86beb7f3d1e7151d03df6d2d37f7d954c5dc5",
+            "size": 1761,
+            "live_was": null
+        },
+        "app/lib/ShortCodes.php": {
+            "sha": "0c8a36ca02273b231deabc8fca3a860bfd3491245b2a99a673661d28253d7379",
+            "size": 25049,
+            "live_was": "385f30a6da451db7f0fac035448066932d9b85936fa3eef7aa66d27033c1dda6"
+        },
+        "app/lib/OwnCodes.php": {
+            "sha": "c88b8077cf4b27cb49db8da0105d526906907c47746fad47a2fa0330c0d54e0f",
+            "size": 30616,
+            "live_was": "035b51e900bec38ac95f4460ce24e48b712c4ecf1f5c754611974edd1c5f1939"
+        },
+        "app/lib/QrIssue.php": {
+            "sha": "a15e59ea73d2e8a08aea6199c630b98f3263af09c40035b53e2ce0f8b0d858b8",
+            "size": 52178,
+            "live_was": "0000ba214bac327dd78f9d3b129fac8c858a4efcce9ead62fab1c73a7fa5ec02"
+        },
+        "app/lib/Storefront.php": {
+            "sha": "f78c2121927f26679ed73f271fca0c8aa8add5ae5e653ed33909806b70aa3d2e",
+            "size": 23976,
+            "live_was": "0f03586d334503f949b1dc9c50ff48e4ba5869ecce7a0039d80075b3f6c93ce5"
+        },
+        "trvgo/index.php": {
+            "sha": "e42631ff7c0f62ee0e11395aa01b86b7d02a8f649458344899a0f82a3f9359b2",
+            "size": 16712,
+            "live_was": "7f1c67808b286acc5deb5db19b8192fc6a31ba833e6e5d29a9923ec66c089a1e"
+        },
+        "website/api/qr.php": {
+            "sha": "8d14aabec60d2f9ebe4c73175a2706c67323676812b0468595f3553a3faad662",
+            "size": 7528,
+            "live_was": "45cf8657da925a84eeb7d5d1845fd8f4f313cdfc6ab70cdad03c1fbc6be727da"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-30-own-code-words.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T17:05:57+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c2c.zip: 13 files."
+        }
+    ]
+}
