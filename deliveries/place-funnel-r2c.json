@@ -1,0 +1,62 @@
+{
+ "zip": "place-funnel-r2c.zip",
+ "built_on": "edf40d5 Sync: 2026-12-30 19:41 UTC",
+ "recorded": "2026-12-30 20:15 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): W15 Funnel release 2c (#326): the cleanup runs by itself (Jason ~19:15 UTC; PM move 855): backlog once on release, then on each event (Dispatcher::wake), the 15-minute look of #326's places job as backstop only when something changed; one run at a time; backed up, ledgered, Undo; a held crawl job is never removed (place-cleanup-held-crawl-job); failures ticket. Live read: geo_hubs held only the Borderlands, the 2026-10-01 zones migration was never delivered: r2c draws regions.md's 14 planned zones (PM option (a)) and a town whose zone isn't drawn waits, never parked. Page: Last looked, read-only preview, Run now for staff, waits, ledger. Planned zones say Coming soon in every visitor list of zones (Release & QA move 891). Tests 38 + 65 + 45 + 7 ok. built on Sync: 2026-12-30 19:41 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/lib/CrawlerIngest.php": {
+   "sha256": "379c08168cdeed5918e226fca0f7de5b8ee9a48c432337a576268c4c79d7221f",
+   "live": false
+  },
+  "app/lib/PlaceCleanup.php": {
+   "sha256": "5456fa6816624df6a50ce967a54c89b62f47d6a46e3dceea2f38a0368fa5fb16",
+   "live": false
+  },
+  "app/lib/PlaceResolver.php": {
+   "sha256": "5cbac188d60eb6e0d03fcc260557104ed63f27b3267edd375064998cdd7420a6",
+   "live": false
+  },
+  "app/lib/Scheduler.php": {
+   "sha256": "a2d6306234d933f9db692b2edaef92f9d63dbd78817d5700f78beee910a53f18",
+   "live": false
+  },
+  "app/lib/staging-tables.php": {
+   "sha256": "7d8cb60ba6924fcedee538cc9ce2701393ca9156da751711d70cfcc5c5c8a101",
+   "live": false
+  },
+  "app/migrations/2026-12-30_ancient_america_zones.sql": {
+   "sha256": "409e5acc8c95f74b8b6b32a859459ff7d2938e591ee09d6eac5391f080ab3c1f",
+   "live": false
+  },
+  "app/scripts/place_coverage_tick.php": {
+   "sha256": "456d3c2e44762d88caa0c594ae4b6b72b213fc2ba6fc7c9d695afa9c97e54a47",
+   "live": false
+  },
+  "app/ui/faq/020-exploring-places/0530-how-does-a-new-find-get-filed-in-the-right-area.md": {
+   "sha256": "89d753f8e2fb0cfd319620dcf2a639971e39f0d722e3338ea466e997b12cc34c",
+   "live": false
+  },
+  "website/admin/cluster-tools.php": {
+   "sha256": "3ed6d533121fb7c01a04b9aae7ff0fc54d00bb08100ce8cb7a5f640db38e77e2",
+   "live": false
+  },
+  "website/api/journeys.php": {
+   "sha256": "fc43c51930b30ce39514d59cfa065ffe032fe7a4efe62c8139baf7b16eba952f",
+   "live": false
+  },
+  "website/api/place.php": {
+   "sha256": "ed2bf3fef31a075adb1951498549ea5c0b5e6b4da6f99405f54d98fd7e993fe3",
+   "live": false
+  },
+  "website/api/suggest.php": {
+   "sha256": "28a319ae9797d3113e388cf380952c4a8caed29ac6521c1b81dce7f390100872",
+   "live": false
+  },
+  "website/directory/classic.php": {
+   "sha256": "f5a880ca36cfd63d957418cce5aa0d90e7ff3730b1ca18a562f52fe1751c961d",
+   "live": false
+  }
+ }
+}
