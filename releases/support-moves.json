@@ -11346,6 +11346,18 @@
    "evidence": "trvgo-claim-c2d2: own_codes_tick (Scheduler JOBS+AUTO), its script, Notify code.grant, END_DATES on, FAQ 0136, tests. Built on the newest Sync.",
    "ticket": 322,
    "at": "2026-12-30T19:03:52Z"
+  },
+  {
+   "n": 849,
+   "event": "record",
+   "kind": "decision",
+   "note": "ADR check before ticketing 'place-cleanup-held-crawl-job' (the CTO's note on r2b, move 828). Open, not set.\n- No decision covers a leased crawl job. 0164 and 0163 have no rule for crawl_jobs leases. 0044's 20-minute lease covers the listing second-look queue, not crawl_jobs.\n- In the live code, crawl_jobs carries lease_until (Helper.php, Learning.php reset it when a job is retried). Nothing says a folded or merged town's job may not be deleted while it's held.\n- No open ticket names it (I searched support and queue moves for PlaceCleanup with lease, held or claimed).\n- The nearest rules: R7 (every state transition and side effect mapped); and the dispatcher's 'none outlives its run' (decisions/0163's note of 2026-12-09, item 6) for locks, though not for crawl jobs.\nFair to ticket as a live harm: a worker's result for a deleted job is lost or errors. Suggested fix, the CTO's area (Tier 3): PlaceCleanup folds a duplicate's crawl job onto the kept town's held job (repoint, ledgered with Undo, as REFS does). It never deletes a job whose lease_until is in the future. If both jobs are held, keep both and let the later result fold.",
+   "role": "ADR manager",
+   "session": "session_01CXLi5hGiKqAZHjw8avKjVP",
+   "links": [],
+   "evidence": "ADR check before ticketing 'place-cleanup-held-crawl-job' (the CTO's note on r2b, move 828). Open, not set.\n- No decision covers a leased crawl job. 0164 and 0163 have no rule for crawl_jobs leases. 0044's 20-minute lease covers the listing second-look queue, not crawl_jobs.\n- In the live code, crawl_jobs carries lease_until (Helper.php, Learning.php reset it when a job is retried). Nothing says a folded or merged town's job may not be deleted while it's held.\n- No open ticket names it (I searched support and queue moves for PlaceCleanup with lease, held or claimed).\n- The nearest rules: R7 (every state transition and side effect mapped); and the dispatcher's 'none outlives its run' (decisions/0163's note of 2026-12-09, item 6) for locks, though not for crawl jobs.\nFair to ticket as a live harm: a worker's result for a deleted job is lost or errors. Suggested fix, the CTO's area (Tier 3): PlaceCleanup folds a duplicate's crawl job onto the kept town's held job (repoint, ledgered with Undo, as REFS does). It never deletes a job whose lease_until is in the future. If both jobs are held, keep both and let the later result fold.",
+   "ticket": 326,
+   "at": "2026-12-30T19:03:59Z"
   }
  ]
 }
