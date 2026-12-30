@@ -10762,6 +10762,18 @@
    "evidence": "r2b built (Release & QA's must-fix): PlaceCleanup's reads (ids, pairs, one, and the guide-town and sub-group clash checks) fail closed. Only a missing table reads as empty; any other read error stops the run before it writes (the transaction rolls back) with the reason shown. Tests 40 ok, including a forced read error on users (no town removed, no ledger row) and a missing table still read as empty. Zip place-funnel-r2b.zip holds only app/lib/PlaceCleanup.php and release.json. Its zip check needs r2 live on the mirror (r2's staging-tables names the ledger tables), so the handover PR opens once r2 is Live and synced. Nobody runs Re-place until r2b is live.",
    "ticket": 326,
    "at": "2026-12-30T17:59:37Z"
+  },
+  {
+   "n": 805,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/OwnCodeLedger.php, line 40\n- app/lib/OwnCodes.php, line 445\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/322-c2d-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3053's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3053's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-c2d-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c2d.zip\n\nRelease: trvgo-claim-c2d.zip, PR #3053\nrelease-send a6e6d9fa8873 ee47b46b0f",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/OwnCodeLedger.php, line 40\n- app/lib/OwnCodes.php, line 445\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/322-c2d-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3053's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3053's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-c2d-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c2d.zip\n\nRelease: trvgo-claim-c2d.zip, PR #3053\nrelease-send a6e6d9fa8873 ee47b46b0f",
+   "ticket": 322,
+   "at": "2026-12-30T18:00:11Z"
   }
  ]
 }
