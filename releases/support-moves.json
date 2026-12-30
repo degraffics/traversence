@@ -7748,6 +7748,20 @@
    "evidence": "Builder on sm-key-number: trace why a new support ticket's number never reaches main, fix at the cause.",
    "key": "sm-key-number",
    "at": "2026-12-30T14:09:49Z"
+  },
+  {
+   "n": 581,
+   "event": "record",
+   "kind": "action",
+   "note": "Cause: SupportRun::fromGit opens the ticket but its number only goes to the queue-ping log, and ticket.py knows Work ids only. Repo half, PR #3040 (head fd7428ed): read_main joins releases/support-numbers.json (seeded from the site's queue-ping answers: claim-onboarding #322, sm-send-wake #321, sm-key-number #323, sm-site-share #180), and ticket.py accepts open support tickets. Site half (SupportQueue::publishNumbers after each move) follows as a release.",
+   "role": "builder",
+   "session": "session_01CXLi5mMUSGR1pVKk2A12CN",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3040"
+   ],
+   "evidence": "Cause: SupportRun::fromGit opens the ticket but its number only goes to the queue-ping log, and ticket.py knows Work ids only. Repo half, PR #3040 (head fd7428ed): read_main joins releases/support-numbers.json (seeded from the site's queue-ping answers: claim-onboarding #322, sm-send-wake #321, sm-key-number #323, sm-site-share #180), and ticket.py accepts open support tickets. Site half (SupportQueue::publishNumbers after each move) follows as a release.",
+   "key": "sm-key-number",
+   "at": "2026-12-30T14:09:52Z"
   }
  ]
 }
