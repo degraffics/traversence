@@ -7519,6 +7519,18 @@
    "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/cart-tests/test_cart_sweep.php\n\nIf only the test changed: the builder pushes it to PR #3036. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3036. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3036's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/cart-sweep-58.zip --mirror \"<mirror folder>\" --test tools/cart-tests/test_cart_sweep.php\n\nRelease: cart-sweep-58.zip, PR #3036\nReason code: named-test (exit 1)\nrelease-send 3e50615f2b86 9c620dcffe",
    "ticket": 58,
    "at": "2026-12-30T13:42:25Z"
+  },
+  {
+   "n": 563,
+   "event": "record",
+   "kind": "result",
+   "note": "1 h to ~13:52 UTC Dec 30: words Site 2 of 12 moves (16%) \u00b7 10 by sessions \u00b7 site 2 \u00b7 session 10 \u00b7 all 12 \u00b7 pct 16 \u00b7 build 0",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "1 h to ~13:52 UTC Dec 30: words Site 2 of 12 moves (16%) \u00b7 10 by sessions \u00b7 site 2 \u00b7 session 10 \u00b7 all 12 \u00b7 pct 16 \u00b7 build 0",
+   "key": "sm-site-share",
+   "at": "2026-12-30T13:51:09Z"
   }
  ]
 }
