@@ -178,6 +178,7 @@ Each one comes from a request Jason had to send. Build to them, and the session 
   release zip, hand-off and decision notes, not `deliveries/` verification. [#891 conflicted with #890: both recorded
   #117's verification.]
 - **Short, plain messages**: what changed, what Jason will see, what's next; links as full URLs.
+- **Gate reviewers read a PR without checking it out** (sm-hook-gate-reviewer, 2026-12-30): `git fetch origin <branch>`, then `git show origin/<branch>:<path>` and `git diff origin/main...origin/<branch>`, never `git checkout` of the branch; the verdict is a `support_move.py record result` (or `record decision --gate …`) under the reviewer's own role, never `start` (start makes a session the builder: `release_send`, `gate_roles` and `support_gates` read the builder from it). The Stop hook (`tools/session-hooks/align.py`) counts only commits this session made, not a fetched PR head.
 - **Say what's outside `main`** if anything is; never call work saved when it's only on a branch.
 
 ## 5. Finishing

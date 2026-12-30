@@ -358,8 +358,14 @@ def iso_epoch(s):
         return 0
 
 
+MADE_HERE = ('commit', 'merge', 'cherry-pick', 'revert', 'rebase', 'pull --rebase', 'am')   # reflog actions that make a commit in this clone
+
+
 def changed_at(root):
-    """The newest moment something changed here (epoch), 0 when nothing did: a dirty file's mtime, or the commit time of a commit not in origin/main."""
+    """The newest moment something changed here (epoch), 0 when nothing did: a dirty file's mtime, or the commit time of a commit this session
+    made that isn't in origin/main. sm-hook-gate-reviewer: a fetched PR head (or any remote-tracking commit) checked out to review is not this
+    session's change: unpushed commits are `HEAD --not --remotes`, and a commit made here and already pushed to its claude/ branch is still caught
+    by the HEAD reflog (commit, merge, cherry-pick, rebase …, never a checkout or reset onto a fetched ref)."""
     t = 0
     rc, out = git(root, 'status', '--porcelain')
     if rc == 0:
@@ -369,9 +375,18 @@ def changed_at(root):
                 t = max(t, int(os.path.getmtime(os.path.join(root, p))))
             except OSError:
                 t = max(t, int(time.time()))   # a deleted file: changed now
-    rc, out = git(root, 'log', 'origin/main..HEAD', '--format=%ct')
+    rc, out = git(root, 'log', 'HEAD', '--not', '--remotes', '--format=%ct')
     if rc == 0 and out:
         t = max([t] + [int(x) for x in out.split() if x.isdigit()])
+    rc, out = git(root, 'reflog', 'show', '-n', '200', '--format=%H %ct %gs', 'HEAD')
+    seen = set()
+    for ln in (out.splitlines() if rc == 0 else []):
+        sha, ct, action = (ln.split(' ', 2) + ['', ''])[:3]
+        if sha in seen or not ct.isdigit() or not action.startswith(MADE_HERE) or int(ct) <= t:
+            continue
+        seen.add(sha)
+        if subprocess.run(['git', '-C', root, 'merge-base', '--is-ancestor', sha, 'origin/main'], capture_output=True, timeout=20).returncode == 1:
+            t = int(ct)
     return t
 
 
@@ -417,7 +432,8 @@ def stop(event, env, root=ROOT, fetch=True):
                'Required before it ends (%s role): %s. '
                'Record what changed and where it is, on its support ticket (support move 476): python3 tools/page-audit/support_move.py record result '
                '--ticket %s (or --key <its key>) --role "<role>" --note "<what is done, its link, what is needed>"'
-               ' (a failure: kind incident). Next: record it on the ticket, then end the turn; owner this session, now.' % (
+               ' (a failure: kind incident). A gate-only session (a reviewer that changed nothing of its own) records its verdict as result under its'
+               ' own role (never start: start makes a session the builder). Next: record it on the ticket, then end the turn; owner this session, now.' % (
                    time.strftime('%H:%M UTC', time.gmtime(t)), rp['role'], '; '.join(rp['outputs']), tk))
 
 
