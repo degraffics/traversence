@@ -11678,6 +11678,21 @@
    "verdict": "go",
    "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
    "at": "2026-12-30T19:30:23Z"
+  },
+  {
+   "n": 873,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on 49b01cd4 (zip sha matches), checked against the live mirror at 4dcc52ee: every file is the live copy plus this change. (1) tick() takes GET_LOCK('own_codes_tick',0) after ready(); a held lock returns busy and the script exits 0 'Already running'; RELEASE_LOCK is in finally, so it runs on return and on throw; a GET_LOCK error is thrown before any lock is held, and a dropped connection frees it. (2) takeBack: ready() (DDL) before beginTransaction; SELECT short_codes FOR UPDATE and assigned() read again inside the transaction; tick passes its grant id, and a grant that is no longer open rolls back and returns null, which tick skips; rollback on every throw. (3) tell() counts a code.grant message with the same thing already in comms_messages as told (Notify inserts kind/thing there); the notice row is written only after a send reached someone. Ends by Pacific/Honolulu (endToday). admin-kit adds type=date with min/max, nothing else changes. php -l clean; PHP 8.0 only (match, catch without a variable, typed static prop; no readonly or enum; R37). No migration and no ALTER (R34). Nit for a later release, not blocking: unexpire builds its payload from a read made before its FOR UPDATE, so a repoint landing in the same moment could be lost; re-read the payload under the lock.",
+   "role": "cto",
+   "session": "session_01CXLi5gjMRivm574rbtacVN",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on 49b01cd4 (zip sha matches), checked against the live mirror at 4dcc52ee: every file is the live copy plus this change. (1) tick() takes GET_LOCK('own_codes_tick',0) after ready(); a held lock returns busy and the script exits 0 'Already running'; RELEASE_LOCK is in finally, so it runs on return and on throw; a GET_LOCK error is thrown before any lock is held, and a dropped connection frees it. (2) takeBack: ready() (DDL) before beginTransaction; SELECT short_codes FOR UPDATE and assigned() read again inside the transaction; tick passes its grant id, and a grant that is no longer open rolls back and returns null, which tick skips; rollback on every throw. (3) tell() counts a code.grant message with the same thing already in comms_messages as told (Notify inserts kind/thing there); the notice row is written only after a send reached someone. Ends by Pacific/Honolulu (endToday). admin-kit adds type=date with min/max, nothing else changes. php -l clean; PHP 8.0 only (match, catch without a variable, typed static prop; no readonly or enum; R37). No migration and no ALTER (R34). Nit for a later release, not blocking: unexpire builds its payload from a read made before its FOR UPDATE, so a repoint landing in the same moment could be lost; re-read the payload under the lock.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:30:34Z"
   }
  ]
 }
