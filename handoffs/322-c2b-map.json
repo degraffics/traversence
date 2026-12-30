@@ -24,6 +24,10 @@
    "name": "website/js/admin-kit.js"
   },
   {
+   "kind": "file",
+   "name": "app/admin/sections.php"
+  },
+  {
    "kind": "library",
    "name": "app/lib/OwnCodes.php:target"
   },
@@ -42,6 +46,18 @@
   {
    "kind": "library",
    "name": "app/lib/ShortCodes.php:resolve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:assign"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:unassign"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:denied"
   }
  ],
  "data": [
@@ -54,6 +70,18 @@
   {
    "kind": "table",
    "name": "staff_accounts",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
    "access": "read",
    "where": "live-db"
   }
@@ -90,6 +118,50 @@
      "app/lib/Roles.php:151 staffLogin (active only; OwnCodes::staffMade reads staff_accounts active or not, so a code outlives its maker)"
     ]
    }
+  },
+  {
+   "ref": "app/lib/OwnCodes.php:assign",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "assign",
+     "transfer",
+     "owner_user_id =",
+     "grant"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ShortCodes.php: codes are owned by owner_user_id or entity_id; no staff transfer of a code exists (mine/update are the owner's own)",
+     "app/lib/AccountDeletion.php:96 nulls owner_user_id (why ours also needs a staff-login maker, CTO move 626)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/OwnCodes.php:denied",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "denylist",
+     "blocklist",
+     "safe browsing",
+     "safeUrl",
+     "linkOk"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Blocks.php:356 safeUrl and app/lib/Notify.php:233 linkOk check a scheme only; no host denylist or safe-browsing exists (R36: no paid check), so app/data/own-code-denylist.txt, kept by the CIO (CTO move 652 (4))"
+    ]
+   }
   }
  ],
  "done_when": [
@@ -98,7 +170,7 @@
    "account": "executive",
    "width": 1280,
    "element": "New GO code of ours: Opens and its line, the Make it button",
-   "expected": "trvgo.us/claim shows Opens https://traversence.com/claim.php with no spell suggestions; a code or listing page says why with the page to type; the button reads Make it",
+   "expected": "trvgo.us/claim shows Opens https://traversence.com/claim.php and example.com/sale shows https://example.com/sale, with no spell suggestions; javascript:, an IP, bit.ly and a trvgo.us code are refused with a sentence; the button reads Make it; Assign gives a code to a listing and Undo takes it back",
    "stage": "Build",
    "tool": "tools/trvgo-tests/own-codes.php"
   },
