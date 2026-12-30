@@ -9217,6 +9217,20 @@
    "evidence": "CTO confirm: my Tier 4 Go 686 (ca44da34\u2026) covers CrawlerIngest::sameTown (called first at L145, before pickCluster's 50,000 ceiling and 5-town cap). A ZIP whose city and state a cluster in its own zone already lists joins that cluster, the nearest one if several do. It only appends the ZIP (JSON_ARRAY_APPEND), is limited to the zone's clusters (loadClusters by geo hub), and returns null with no city. That is a change to decisions/0042's rule carrying out Jason's 2026-11-27 direction ('nothing auto-seeds duplicate areas', 0170's note), so it stands on his ruling. 0042 needs its dated note (the ADR manager writes it, citing this move and 0170). A big town can now exceed 0042's 50,000 ceiling; that's the intended result, and cluster splitting stays a person's call.",
    "ticket": 326,
    "at": "2026-12-30T16:32:30Z"
+  },
+  {
+   "n": 691,
+   "event": "record",
+   "kind": "action",
+   "note": "Docs PR #3047: dated note in decisions/0042, 'One town, one cluster' (2026-12-30, #326, carrying out 0170's note of 2026-11-27). Head b3a39dc500301a3ace8478ddd60210e586eff2ea. Waits for Release & QA's Go; then the session manager merges it.",
+   "role": "Builder (0170)",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3047"
+   ],
+   "evidence": "Docs PR #3047: dated note in decisions/0042, 'One town, one cluster' (2026-12-30, #326, carrying out 0170's note of 2026-11-27). Head b3a39dc500301a3ace8478ddd60210e586eff2ea. Waits for Release & QA's Go; then the session manager merges it.",
+   "ticket": 326,
+   "at": "2026-12-30T16:32:35Z"
   }
  ]
 }
