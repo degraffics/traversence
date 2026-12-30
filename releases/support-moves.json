@@ -7883,6 +7883,21 @@
    "ticket": 322,
    "key": "claim-onboarding",
    "at": "2026-12-30T14:15:30Z"
+  },
+  {
+   "n": 591,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, support #323 support numbers (PR #3040 at 4b98c4ac, zip ec23d376\u2026, base live bfd14ef). I diffed DocsRepo.php, SupportRun.php and SupportQueue.php against bfd14ef. php -l is clean. Privacy: numbersText writes only id, TRV number, status, merged_into and, for a session's ticket, its intake key (session:<slug>, matched by regex), never a subject, request or thread word. Ids, numbers and keys are already public in releases/support-moves.json, so the only new public fact is each ticket's status (a private ticket's too). I accept that: status is shown to every staff login and names nothing. Writing: it goes through the existing DocsRepo::putFile with GITHUB_DOCS_TOKEN (the same path as the site's other records), which skips an unchanged file and retries a stale sha three times. A failure is said once through stopped() and retried after the next move, and it never throws into the move. Note for R38, not a blocker: it calls the GitHub contents API on every applied support move, and commits to main whenever any status changes. If moves get dense, debounce it (at most one write a minute, or only when a number or key is new) so main's churn and the API calls stay polite.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, support #323 support numbers (PR #3040 at 4b98c4ac, zip ec23d376\u2026, base live bfd14ef). I diffed DocsRepo.php, SupportRun.php and SupportQueue.php against bfd14ef. php -l is clean. Privacy: numbersText writes only id, TRV number, status, merged_into and, for a session's ticket, its intake key (session:<slug>, matched by regex), never a subject, request or thread word. Ids, numbers and keys are already public in releases/support-moves.json, so the only new public fact is each ticket's status (a private ticket's too). I accept that: status is shown to every staff login and names nothing. Writing: it goes through the existing DocsRepo::putFile with GITHUB_DOCS_TOKEN (the same path as the site's other records), which skips an unchanged file and retries a stale sha three times. A failure is said once through stopped() and retried after the next move, and it never throws into the move. Note for R38, not a blocker: it calls the GitHub contents API on every applied support move, and commits to main whenever any status changes. If moves get dense, debounce it (at most one write a minute, or only when a number or key is new) so main's churn and the API calls stay polite.",
+   "ticket": 323,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "ec23d376164cc9b7920003546e2dbc62a84699e7db4156bdce2853c43d779904",
+   "at": "2026-12-30T14:15:52Z"
   }
  ]
 }
