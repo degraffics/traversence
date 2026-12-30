@@ -11489,6 +11489,21 @@
    "verdict": "approve",
    "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
    "at": "2026-12-30T19:20:17Z"
+  },
+  {
+   "n": 860,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 Go on C2d2 (zip 4c466f84\u2026, PR #3056 head 9c82e387). Matches move 663: grants, expiries, notices and Undo are only appended rows of own_code_log (takeBack/unexpire never edit the grant row; Undo of an expiry = reversal row + new grant row, under FOR UPDATE). Comp memo: free grant at QR-plan list price (Billing::PLANS qr_plan, fallback LIST_CENTS) a month, 'from <assign day> to <ends_on>', the holder keeps it through ends_on and the tick takes it back the day after (ends_on < today), the expired row says the comp memo ends there; Undo writes a fresh memo from the Undo day with no end date, so the gap while it was ours carries no comp; onto-their-plan stays 0 cents, no comp (move 672). No journal entry, no cash/receivable/revenue. R29/R36: OwnCodes, OwnCodeLedger and own_codes_tick touch no cart, order, invoice, charge, refund or QuickBooks; the job is daily, $0, no AI; Notify uses the site's own messages. Words: ending/ended/restored notices and FAQ 0136 say it's free, nothing charged, it comes back to us, and to keep a dynamic code the QR plan or Core and up has them (a true pointer, no price or discount promised); nothing money-wise is promised that the site doesn't do.",
+   "role": "cfo",
+   "session": "session_01CXLi5h7vjaEkAqBfRHPNjz",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 Go on C2d2 (zip 4c466f84\u2026, PR #3056 head 9c82e387). Matches move 663: grants, expiries, notices and Undo are only appended rows of own_code_log (takeBack/unexpire never edit the grant row; Undo of an expiry = reversal row + new grant row, under FOR UPDATE). Comp memo: free grant at QR-plan list price (Billing::PLANS qr_plan, fallback LIST_CENTS) a month, 'from <assign day> to <ends_on>', the holder keeps it through ends_on and the tick takes it back the day after (ends_on < today), the expired row says the comp memo ends there; Undo writes a fresh memo from the Undo day with no end date, so the gap while it was ours carries no comp; onto-their-plan stays 0 cents, no comp (move 672). No journal entry, no cash/receivable/revenue. R29/R36: OwnCodes, OwnCodeLedger and own_codes_tick touch no cart, order, invoice, charge, refund or QuickBooks; the job is daily, $0, no AI; Notify uses the site's own messages. Words: ending/ended/restored notices and FAQ 0136 say it's free, nothing charged, it comes back to us, and to keep a dynamic code the QR plan or Core and up has them (a true pointer, no price or discount promised); nothing money-wise is promised that the site doesn't do.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4c466f84e9927b94ec4409d79115c360a4b96a4a23587258596057946d83d764",
+   "at": "2026-12-30T19:21:31Z"
   }
  ]
 }
