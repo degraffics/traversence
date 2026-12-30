@@ -1,37 +1,43 @@
 <?php
-// claim-onboarding, release C1: trvgo.us/claim (Jason's business card: "Claim Your Listing: trvgo.us/claim").
+// claim-onboarding: trvgo.us/claim (Jason's business card: "Claim Your Listing: trvgo.us/claim").
 //   php tools/trvgo-tests/claim-word.php <root>   root: a tree holding app/ and trvgo/ (the release laid over the live mirror)
-// 'claim' is a word trvgo.us keeps (ShortCodes::RESERVED) with a page (WORD_PAGES): the router sends it to traversence.com/claim.php
-// with the visitor's query (utm, src) and never to a shop or code; 'staging' keeps its "not found"; a shop can't take either name.
+// C1 kept 'claim' as a reserved word with a page (WORD_PAGES). C2c (Jason, 2026-12-30 ~16:15 UTC): trvgo.us/claim is just one
+// of our own short codes, with a word (OwnCodes::SEEDS, made through OwnCodes::create); the map is gone and the router looks
+// our codes up by word (ShortCodes::resolve). 'staging' stays a kept word ("not found"); a shop can take neither name.
+// The router's behaviour against a database is in word-codes.php; this is the shape, with no database.
 declare(strict_types=1);
 $root = rtrim($argv[1] ?? (getenv('ROOT') ?: ''), '/');
 if ($root === '' || !is_file("$root/app/lib/ShortCodes.php")) { fwrite(STDERR, "usage: claim-word.php <root with app/ and trvgo/>\n"); exit(2); }
-require_once "$root/app/lib/ShortCodes.php";
+require_once "$root/app/lib/OwnCodes.php";
+require_once "$root/app/lib/Storefront.php";
 $fail = 0;
 function ok(bool $c, string $what): void { global $fail; echo ($c ? 'ok   ' : 'FAIL ') . $what . "\n"; if (!$c) $fail++; }
-$site = 'https://traversence.com';
 
-ok(in_array('claim', ShortCodes::RESERVED, true) && in_array('staging', ShortCodes::RESERVED, true), 'RESERVED keeps claim and staging');
-ok(ShortCodes::reserved('claim') && ShortCodes::reserved('CLAIM') && ShortCodes::reserved('/claim/'), 'claim is reserved, any case');
-ok(ShortCodes::wordPage('claim', $site) === 'https://traversence.com/claim.php', 'claim opens /claim.php');
-ok(ShortCodes::wordPage('Claim', $site . '/') === 'https://traversence.com/claim.php', 'any case, a trailing slash on the site');
-ok(ShortCodes::wordPage('claim', $site, 'utm_source=card&src=bc') === 'https://traversence.com/claim.php?utm_source=card&src=bc', 'the query (utm, src) is kept');
-ok(ShortCodes::wordPage('claim', $site, '?src=qr') === 'https://traversence.com/claim.php?src=qr', 'a leading ? is not doubled');
-ok(ShortCodes::wordPage('claim', $site, 'c=claim&src=qr') === 'https://traversence.com/claim.php?src=qr', "the router's own ?c= is dropped");
-ok(ShortCodes::wordPage('staging', $site) === '', 'staging opens nothing (its "not found" stays)');
-ok(ShortCodes::wordPage('claim/more', $site) === '', 'claim/<more> is not the card word');
-ok(ShortCodes::wordPage('abc234', $site) === '', 'a code is not a word');
-foreach (ShortCodes::WORD_PAGES as $w => $p) ok(in_array($w, ShortCodes::RESERVED, true) && str_starts_with($p, '/'), "WORD_PAGES[$w] is reserved and a site path");
+ok(ShortCodes::RESERVED === ['staging'], 'RESERVED keeps staging only: claim is one of our codes now');
+ok(!defined('ShortCodes::WORD_PAGES') && !method_exists('ShortCodes', 'wordPage'), "C1's map of words to pages is gone");
+ok(ShortCodes::reserved('staging') && ShortCodes::reserved('/STAGING/') && !ShortCodes::reserved('claim'), 'staging is reserved, any case; claim isn\'t');
+ok((OwnCodes::SEEDS['claim'] ?? null) === ['/claim.php', 'Claim a Traversence business listing'], 'the release makes claim: it opens /claim.php, "Claim a Traversence business listing"');
+ok(ShortCodes::word('Claim') === 'claim' && ShortCodes::word('spring-fair') === 'spring-fair' && ShortCodes::word('a') === '' && ShortCodes::word('-x-') === '', 'a word: lower-case letters, digits and single hyphens, 3-40');
+ok(ShortCodes::codeShape('k7qm2x') && !ShortCodes::codeShape('claim') && !ShortCodes::codeShape('claims'), 'a word never has a made code\'s shape (claims has an i, l and s: not a code)');
+ok(ShortCodes::qrData(['code' => 'abc234', 'word' => 'claim']) === 'https://trvgo.us/claim?src=qr' && ShortCodes::address(['code' => 'abc234', 'word' => null]) === 'https://trvgo.us/abc234', 'its GO Code holds trvgo.us/claim?src=qr; a code without a word, its code');
 
-// The router: the reserved check, with its page, comes before any code or shop lookup.
+// Bought GO Codes (static or not, 0098 4a) hold ?src=qr too; Wi-Fi (QrIssue::DIRECT) holds the network itself.
+$q = (string) file_get_contents("$root/app/lib/QrIssue.php");
+ok(str_contains($q, 'return self::shortUrl($code) . \'?src=qr\';') && str_contains($q, "public const DIRECT = ['wifi'];"), 'a bought GO Code holds trvgo.us/<code>?src=qr; Wi-Fi stays direct');
+
+// The router: the word comes through ShortCodes::resolve, before any shop; a switched-off word never opens a shop.
 $r = (string) file_get_contents("$root/trvgo/index.php");
-$at = strpos($r, 'ShortCodes::wordPage(');
-ok($at !== false && $at < strpos($r, 'ShortCodes::resolve(') && $at < strpos($r, 'Storefront::looksLikeShop('), 'the router sends a word before codes and shops');
-ok((bool) preg_match("/wordPage\\([^;]+;\\s*\\n\\s*if \\(\\\$to !== ''\\) \\{ header\\('Location: ' \\. \\\$to, true, 302\\); exit; \\}/", $r), 'a 302, as codes (0094)');
+ok(!str_contains($r, 'wordPage('), 'the router no longer has a map of words');
+ok(strpos($r, 'ShortCodes::resolve(') < strpos($r, 'Storefront::looksLikeShop('), 'codes and word codes are looked up before shops');
+ok(str_contains($r, "if (!\$hit && !\$wordRow && Storefront::looksLikeShop(\$raw))"), 'a switched-off word code never falls through to a shop');
+ok(str_contains($r, "OwnCodes::seed(\$pdo, \$w)"), 'claim is made the first time it\'s needed (idempotent)');
+ok(str_contains($r, "ShortCodes::count(\$pdo, (int) \$row['id'], \$ua, (\$_GET['src'] ?? '') === 'qr')"), 'a scan (?src=qr) is counted apart from a typed visit');
+ok((bool) preg_match("/if \\(\\\$to\\[0\\] === '\\/'\\) \\\$to = \\\$site \\. \\\$to \\. \\(\\\$query/", $r) && !preg_match('/Location: \' \. \$to \. .*\$query/', $r), 'the visitor\'s query goes on to our own pages only');
 
-// A shop can never take a word trvgo.us keeps (Storefront::nameProblem reads ShortCodes::RESERVED).
-require_once "$root/app/lib/Storefront.php";
-$pdo = new class extends PDO { public function __construct() {} };   // never reached for a reserved name
+// A shop can never take claim or staging (Storefront::nameProblem; claim through OwnCodes::SEEDS even before it's made).
+$pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo->exec("CREATE TABLE short_codes (id INTEGER PRIMARY KEY, code TEXT, word TEXT)");
+$pdo->exec("CREATE TABLE storefronts (entity_id INTEGER, slug TEXT)");
 foreach (['claim', 'staging'] as $w) ok(str_contains(Storefront::nameProblem($pdo, $w, 1), 'kept for Traversence'), "a shop can't be named $w");
 
 echo $fail ? "$fail failed\n" : "all passed\n";
