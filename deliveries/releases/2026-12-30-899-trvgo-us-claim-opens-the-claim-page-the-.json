@@ -6,42 +6,49 @@
     "zip": "trvgo-claim-c1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-30 14:36:47",
     "staged_at": "2026-12-30 14:36:49",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-30 14:36:53",
+    "live_at": "2026-12-30 14:36:53",
     "files": {
         "app/ui/faq/080-go-codes-and-short-links/0135-my-card-says-trvgo-us-claim-where-does-it-go.md": {
             "sha": "5740cf9967b62a9cca51a443bbc9ff6f14d8f6cc59625503e4ac137f6091be42",
             "size": 695,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/ShortCodes.php": {
             "sha": "385f30a6da451db7f0fac035448066932d9b85936fa3eef7aa66d27033c1dda6",
             "size": 23396,
-            "live_was": "1862b65c1c8eb7123f5d76ef15edbef3733c6c594ed58289c39696cb7bfa3a23"
+            "live_was": "1862b65c1c8eb7123f5d76ef15edbef3733c6c594ed58289c39696cb7bfa3a23",
+            "existed": true,
+            "old_sha": "1862b65c1c8eb7123f5d76ef15edbef3733c6c594ed58289c39696cb7bfa3a23"
         },
         "app/lib/Storefront.php": {
             "sha": "0f03586d334503f949b1dc9c50ff48e4ba5869ecce7a0039d80075b3f6c93ce5",
             "size": 23562,
-            "live_was": "ce630553a4c697810ed91753f9797f05e2170d94511940e9af4c4e47bf959afb"
+            "live_was": "ce630553a4c697810ed91753f9797f05e2170d94511940e9af4c4e47bf959afb",
+            "existed": true,
+            "old_sha": "ce630553a4c697810ed91753f9797f05e2170d94511940e9af4c4e47bf959afb"
         },
         "trvgo/index.php": {
             "sha": "7f1c67808b286acc5deb5db19b8192fc6a31ba833e6e5d29a9923ec66c089a1e",
             "size": 15232,
-            "live_was": "106778d6fe62bf1ab2b19f2dac3d6b4b9c62884c5c9397d5595e1d05c409a819"
+            "live_was": "106778d6fe62bf1ab2b19f2dac3d6b4b9c62884c5c9397d5595e1d05c409a819",
+            "existed": true,
+            "old_sha": "106778d6fe62bf1ab2b19f2dac3d6b4b9c62884c5c9397d5595e1d05c409a819"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-30T14:36:51+00:00",
+        "where": "live",
+        "at": "2026-12-30T14:36:57+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +58,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +88,21 @@
             "at": "2026-12-30T14:36:51+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T14:36:53+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T14:36:53+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T14:36:56+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
