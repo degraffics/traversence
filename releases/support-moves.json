@@ -8866,6 +8866,21 @@
    "verdict": "go",
    "sha": "e736bfb56e350f9049d37d6a40298cc074c7d1caf057fb03798045c10f527a9e",
    "at": "2026-12-30T16:18:59Z"
+  },
+  {
+   "n": 665,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #322 C2b (trvgo-claim-c2b.zip, PR #3044, head fad42dd80, sha e736bfb5\u2026a9e), on live edb7f99. Zip check clean; the PR carries only its pair besides handoffs/ and tests. OwnCodes.php -13 +162, tools.php -12 +25, api.php +8 (a read-only 'fieldcheck' behind market/codes.create), admin-kit.js -2 +12, widgets.php, sections.php, the new app/data/own-code-denylist.txt and FAQ 0136. Nothing removed; php -l and node --check clean. own-codes.php 83/0 (it errors on live alone) and claim-word 15/0. The CTO's 652 guards, checked by calling OwnCodes::target() with 28 inputs of my own. Refused: port 8080, user:pw@, 127.0.0.1, [::1], 10.0.0.1, 169.254.169.254, the decimal IP 2130706433, 0x7f000001, localhost, a single label, javascript:, data:, ftp:, trvgo.us, TRVGO.US and www.trvgo.us (no chaining), bit.ly and sub.bit.ly (the denylist covers subdomains), CRLF, over 2,000 characters, //host, and traversence.com/admin (NO_SHARE kept). Accepted and normalised: https with a query, an IDN stored as punycode (b\u00fccher.de becomes xn--bcher-kva.de), upper-case scheme and host lowered, and site paths through sitePath. The router passes the visitor's query only to the reserved-word site pages (C1), never to a code's outside target, and the server never fetches a target (no SSRF). Assign and Undo: the act passes api.php's market/codes.edit and then also Access::can('market/codes.assign') (default ops and sal; listed in 'rules'). It needs a reason, goes only to a member's email (never a staff login) or a listing number, is logged in the payload with by, at and why, and is free (no order). unassign() takes it back only while it is still with that account and was made by staff. Note: the 'to' field's spell check is now off, as my 627 nit asked.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #322 C2b (trvgo-claim-c2b.zip, PR #3044, head fad42dd80, sha e736bfb5\u2026a9e), on live edb7f99. Zip check clean; the PR carries only its pair besides handoffs/ and tests. OwnCodes.php -13 +162, tools.php -12 +25, api.php +8 (a read-only 'fieldcheck' behind market/codes.create), admin-kit.js -2 +12, widgets.php, sections.php, the new app/data/own-code-denylist.txt and FAQ 0136. Nothing removed; php -l and node --check clean. own-codes.php 83/0 (it errors on live alone) and claim-word 15/0. The CTO's 652 guards, checked by calling OwnCodes::target() with 28 inputs of my own. Refused: port 8080, user:pw@, 127.0.0.1, [::1], 10.0.0.1, 169.254.169.254, the decimal IP 2130706433, 0x7f000001, localhost, a single label, javascript:, data:, ftp:, trvgo.us, TRVGO.US and www.trvgo.us (no chaining), bit.ly and sub.bit.ly (the denylist covers subdomains), CRLF, over 2,000 characters, //host, and traversence.com/admin (NO_SHARE kept). Accepted and normalised: https with a query, an IDN stored as punycode (b\u00fccher.de becomes xn--bcher-kva.de), upper-case scheme and host lowered, and site paths through sitePath. The router passes the visitor's query only to the reserved-word site pages (C1), never to a code's outside target, and the server never fetches a target (no SSRF). Assign and Undo: the act passes api.php's market/codes.edit and then also Access::can('market/codes.assign') (default ops and sal; listed in 'rules'). It needs a reason, goes only to a member's email (never a staff login) or a listing number, is logged in the payload with by, at and why, and is free (no order). unassign() takes it back only while it is still with that account and was made by staff. Note: the 'to' field's spell check is now off, as my 627 nit asked.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e736bfb56e350f9049d37d6a40298cc074c7d1caf057fb03798045c10f527a9e",
+   "at": "2026-12-30T16:19:02Z"
   }
  ]
 }
