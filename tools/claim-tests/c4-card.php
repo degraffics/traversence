@@ -93,12 +93,27 @@ $ok(ClaimCard::pending() === null && count(glob($claims . '/cards/pending/*.jpg'
 ClaimCard::photo($pdo, $jpg, 'image/jpeg', 7, 'claim');
 $old = $claims . '/cards/pending/' . str_repeat('ab', 12) . '.jpg'; copy($jpg, $old); touch($old, time() - 2 * 86400);
 ClaimCard::sweep();
-$ok(!is_file($old) && ClaimCard::pending() !== null, 'sweep: a photo waiting over a day is deleted; this visit\'s stays');
+$ok(!is_file($old) && ClaimCard::pending() !== null, 'sweep: an expired photo is deleted; this visit\'s stays');
+$ok(ClaimCard::TTL === 4500 && ($_SESSION[ClaimCard::KEY]['expires'] ?? 0) - ($_SESSION[ClaimCard::KEY]['at'] ?? 0) === 4500, 'expiry: set when stored, 75 minutes (the claim page\'s hour plus the code\'s 15 minutes)');
+$a = "$claims/cards/pending/" . str_repeat('a1', 12) . '.jpg'; copy($jpg, $a); touch($a, time() - 80 * 60);
+$b = "$claims/cards/pending/" . str_repeat('b2', 12) . '.jpg'; copy($jpg, $b); touch($b, time() - 60 * 60);
+ClaimCard::sweep();
+$ok(!is_file($a) && is_file($b), 'sweep: 80 minutes old goes, 60 minutes old stays');
+@unlink($b);
+// expired is refused when read, and its file goes at once, before any sweep
+$keep = $_SESSION[ClaimCard::KEY];
+$_SESSION[ClaimCard::KEY]['expires'] = time() - 1;
+$exp = $claims . '/' . $keep['path'];
+$ok(ClaimCard::pending() === null && !is_file($exp) && !isset($_SESSION[ClaimCard::KEY]), 'expiry: an expired photo is refused when read (pending), and deleted then');
+ClaimCard::photo($pdo, $jpg, 'image/jpeg', 7, 'claim');
 
 // attach: only to the listing it was sent for, and only once the claim exists
 $pdo->exec("INSERT INTO listing_claims (id, entity_id, user_id, status, details) VALUES (30, 8, 5, 'managed', NULL)");
-$ok(ClaimCard::attach($pdo, ['id' => 30, 'entity_id' => 8], 'claim') === false && ClaimCard::pending() !== null, 'attach: a claim on another listing doesn\'t take it');
-$ok(ClaimCard::attach($pdo, ['id' => 30, 'entity_id' => 8], 'add') === false, 'attach: an Add doesn\'t take a claim\'s photo');
+$p0 = $claims . '/' . ClaimCard::pending()['path'];
+$ok(ClaimCard::attach($pdo, ['id' => 30, 'entity_id' => 8], 'claim') === false && ClaimCard::pending() === null && !is_file($p0) && json_decode((string) $pdo->query('SELECT details FROM listing_claims WHERE id = 30')->fetchColumn(), true) === null, 'attach: a claim made on another listing doesn\'t take it, and the waiting photo is deleted at once');
+ClaimCard::photo($pdo, $jpg, 'image/jpeg', 7, 'claim');
+$ok(ClaimCard::attach($pdo, ['id' => 30, 'entity_id' => 8], 'add') === false && ClaimCard::pending() === null, 'attach: an Add doesn\'t take a claim\'s photo (deleted too)');
+ClaimCard::photo($pdo, $jpg, 'image/jpeg', 7, 'claim');
 $pdo->exec("INSERT INTO listing_claims (id, entity_id, user_id, status, details) VALUES (31, 7, 5, 'managed', '{\"role\":\"Owner\"}')");
 $ok(ClaimCard::attach($pdo, ['id' => 31, 'entity_id' => 7], 'claim', ['phone' => '9285550142']) === true, 'attach: the claim made by the code takes it');
 $d = json_decode((string) $pdo->query('SELECT details FROM listing_claims WHERE id = 31')->fetchColumn(), true);
@@ -153,13 +168,13 @@ $ok(str_contains($src, "'id' => 'claim-card-pending-full'") && str_contains($src
 foreach (glob("$pend/*.jpg") as $f) @unlink($f);
 $ok($threw(fn () => ClaimCard::room($pdo)) === '', 'ceiling: room again once they go');
 // the daily job: a 25 h old photo goes with no new upload
-$old = "$pend/" . str_repeat('ef', 12) . '.jpg'; copy($jpg, $old); touch($old, time() - 25 * 3600);
+$old = "$pend/" . str_repeat('ef', 12) . '.jpg'; copy($jpg, $old); touch($old, time() - 80 * 60);
 $new = "$pend/" . str_repeat('12', 12) . '.jpg'; copy($jpg, $new);
 $out = []; exec('CLAIM_STORAGE=' . escapeshellarg($claims) . ' TV_TEST=1 ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$root/app/scripts/claim_cards_tick.php") . ' 2>/dev/null', $out, $code);
-$ok($code === 0 && !is_file($old) && is_file($new) && str_contains(implode("\n", $out), 'Unfinished card photos deleted: 1'), 'claim_cards_tick: run on its own, it deletes a photo 25 hours old and keeps a new one');
+$ok($code === 0 && !is_file($old) && is_file($new) && str_contains(implode("\n", $out), 'Unfinished card photos deleted: 1'), 'claim_cards_tick: run on its own (no upload), it deletes a photo 80 minutes old and keeps a new one');
 @unlink($new);
 $sch = (string) file_get_contents("$root/app/lib/Scheduler.php");
-$ok(preg_match("/'claim_cards_tick' => \\['[^']+', '.*?', 'daily', \\d+\\]/", $sch) === 1 && preg_match("/const AUTO = \\[[^\\]]*'claim_cards_tick'/", $sch) === 1, 'Scheduler: claim_cards_tick is a daily job in JOBS and AUTO (R35)');
+$ok(preg_match("/'claim_cards_tick' => \\['[^']+', '.*?', 'hourly\\d?', \\d+\\]/", $sch) === 1 && preg_match("/const AUTO = \\[[^\\]]*'claim_cards_tick'/", $sch) === 1, 'Scheduler: claim_cards_tick is an hourly job in JOBS and AUTO (R35)');
 $tick = (string) file_get_contents("$root/app/scripts/claim_cards_tick.php");
 $ok(str_contains($tick, "Scheduler::run('claim_cards_tick')") && str_contains($tick, "'id' => 'claim-cards-tick'") && str_contains($tick, 'exit(1)'), 'claim_cards_tick: recorded by the Scheduler; a failure opens a ticket');
 $t = (string) file_get_contents("$root/app/lib/upload-targets.php");
