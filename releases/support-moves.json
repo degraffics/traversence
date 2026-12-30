@@ -13185,6 +13185,21 @@
    "evidence": "Hold (session manager): PR #3065 is not merged. Auto mode refused the session manager's merge as weakening an oversight check, so it waits for Jason. Note: before the hold reached me, I pushed head f43b8e2 with Release & QA's move-982 fix (a <script> body inside a PHP string, heredoc or JS string is now flagged; tests added), so the PR head is f43b8e2, not 906f2fd. Release & QA reviewed 906f2fd as ready; f43b8e2 is not re-reviewed yet.",
    "key": "rules-no-dialogs-prose",
    "at": "2026-12-30T22:30:22Z"
+  },
+  {
+   "n": 984,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. PR #3065 re-review (head f43b8e2) ready. The gap from 982 is fixed: a one-line '<script>alert(1)</script>' in a PHP single- or double-quoted string, and in a heredoc on one line, is now flagged. My 21 cases all behave right: every real call is caught, and the prose, ->confirm(, ::prompt(, a definition and a regex literal are still ignored. tools/rules-tests: 119 passed.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. PR #3065 re-review (head f43b8e2) ready. The gap from 982 is fixed: a one-line '<script>alert(1)</script>' in a PHP single- or double-quoted string, and in a heredoc on one line, is now flagged. My 21 cases all behave right: every real call is caught, and the prose, ->confirm(, ::prompt(, a definition and a regex literal are still ignored. tools/rules-tests: 119 passed.",
+   "key": "rules-no-dialogs-prose",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "f43b8e2d7b8005944b46ce97b1b0366a78b0b0a4",
+   "at": "2026-12-30T22:30:41Z"
   }
  ]
 }
