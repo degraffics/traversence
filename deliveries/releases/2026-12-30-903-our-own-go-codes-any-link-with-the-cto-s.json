@@ -6,62 +6,77 @@
     "zip": "trvgo-claim-c2b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-30 16:35:28",
     "staged_at": "2026-12-30 16:35:30",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-30 16:35:37",
+    "live_at": "2026-12-30 16:35:37",
     "files": {
         "app/admin/tools.php": {
             "sha": "94995a0b3e197b505eee9517f6c8dc3388238006142e9088e52211008b57b285",
             "size": 300327,
-            "live_was": "cab742b1d05302daa070487311231f2792d1297436cc97ac41f5a41e12eb6654"
+            "live_was": "cab742b1d05302daa070487311231f2792d1297436cc97ac41f5a41e12eb6654",
+            "existed": true,
+            "old_sha": "cab742b1d05302daa070487311231f2792d1297436cc97ac41f5a41e12eb6654"
         },
         "app/admin/sections.php": {
             "sha": "57e9a1c8ca56f3efceaab2b4d142c2ebaca14e01a8fb978211966768ac344e4b",
             "size": 286266,
-            "live_was": "b9bf55a4777f5ad5e0cc8fdca6d14de01bcc433e4bdafc1ed457457cf4811080"
+            "live_was": "b9bf55a4777f5ad5e0cc8fdca6d14de01bcc433e4bdafc1ed457457cf4811080",
+            "existed": true,
+            "old_sha": "b9bf55a4777f5ad5e0cc8fdca6d14de01bcc433e4bdafc1ed457457cf4811080"
         },
         "app/admin/widgets.php": {
             "sha": "3f9385a694b58edf1e515a9252b672f364fed03319da4d7bb52c7ce9c182752c",
             "size": 12747,
-            "live_was": "cde45dd3b938deedff702e510f9a411cfc394aaf3d36ad56392de07fe89535f1"
+            "live_was": "cde45dd3b938deedff702e510f9a411cfc394aaf3d36ad56392de07fe89535f1",
+            "existed": true,
+            "old_sha": "cde45dd3b938deedff702e510f9a411cfc394aaf3d36ad56392de07fe89535f1"
         },
         "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
             "sha": "89b672dc594f8c4fd73afab468c9dec44d72a5d4ce431f56984da4c70ae76c5b",
             "size": 939,
-            "live_was": "e4a3f81c25db120c8733a2e083d9c1f3c60aafd0994fb41d64e0ea212e0cc279"
+            "live_was": "e4a3f81c25db120c8733a2e083d9c1f3c60aafd0994fb41d64e0ea212e0cc279",
+            "existed": true,
+            "old_sha": "e4a3f81c25db120c8733a2e083d9c1f3c60aafd0994fb41d64e0ea212e0cc279"
         },
         "app/data/own-code-denylist.txt": {
             "sha": "cad5093a77d7da548c728156ad40ace4141db55e3b8700d2c3b23b5d1a4d9e34",
             "size": 413,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/OwnCodes.php": {
             "sha": "035b51e900bec38ac95f4460ce24e48b712c4ecf1f5c754611974edd1c5f1939",
             "size": 22429,
-            "live_was": "890c12d00d22271f41ec0e878f29cbbe71dcc08644720e27b134a87ed362cacc"
+            "live_was": "890c12d00d22271f41ec0e878f29cbbe71dcc08644720e27b134a87ed362cacc",
+            "existed": true,
+            "old_sha": "890c12d00d22271f41ec0e878f29cbbe71dcc08644720e27b134a87ed362cacc"
         },
         "website/admin/api.php": {
             "sha": "2b545a0fe5999afc611554e5aa3462f281a70017509f066c2c0e11a286684896",
             "size": 69429,
-            "live_was": "2def0ae2910959df81a37c6fa4d9acaed8b52805ee4219eb02024fa7dfe62116"
+            "live_was": "2def0ae2910959df81a37c6fa4d9acaed8b52805ee4219eb02024fa7dfe62116",
+            "existed": true,
+            "old_sha": "2def0ae2910959df81a37c6fa4d9acaed8b52805ee4219eb02024fa7dfe62116"
         },
         "website/js/admin-kit.js": {
             "sha": "74a83ef76b4e3e43154f6dc66521d04ac230dba5b1bfaf9cb5d4e7b3d7bd8433",
             "size": 70548,
-            "live_was": "16a03a9013e5e27c88912b526d38a4e8174cd63dcad8df47c5390eac94f4db3d"
+            "live_was": "16a03a9013e5e27c88912b526d38a4e8174cd63dcad8df47c5390eac94f4db3d",
+            "existed": true,
+            "old_sha": "16a03a9013e5e27c88912b526d38a4e8174cd63dcad8df47c5390eac94f4db3d"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-30T16:35:33+00:00",
+        "where": "live",
+        "at": "2026-12-30T16:35:42+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -77,21 +92,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "4 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "8 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -116,6 +116,21 @@
             "at": "2026-12-30T16:35:33+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T16:35:37+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T16:35:37+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T16:35:40+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
