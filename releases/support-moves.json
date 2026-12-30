@@ -10207,6 +10207,18 @@
    "evidence": "Builder (C2d) at its handoff point: PR #3053 handed over, claims held for the release (Scheduler fold-in pending #326 r2). Hand-off handoffs/322-c2d/README.md with What the system learned.",
    "ticket": 322,
    "at": "2026-12-30T17:42:39Z"
+  },
+  {
+   "n": 765,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason, 2026-12-30 ~17:45 UTC: 'we don't want duplicates and we should not have captured them as separate listings. Need to address the root problem and also clean up duplicates. Since we have not officially gone live we can remove broken links without worry.' This supersedes my design change (move 757): merged duplicate towns MAY leave micro_clusters, with no 301 and no merged-row view needed. The ledger and backup with Undo stay (R5); the page's words must say 'merged (removed; Undo restores it)', not 'nothing is deleted'. So the CTO decision on move 759 (A or B) isn't needed. Root cause: cluster duplicates are stopped by r1's sameTown plus one PlaceResolver (live, #904). Listing duplicates (the same business captured twice) get their own root-cause check at intake (0054 / 0071 \u00a72 duplicate matching, CrawlerIngest, AddBusiness) plus a cleanup that merges duplicate listings with a preview, a ledger and Undo: ticket listing-dupes.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason, 2026-12-30 ~17:45 UTC: 'we don't want duplicates and we should not have captured them as separate listings. Need to address the root problem and also clean up duplicates. Since we have not officially gone live we can remove broken links without worry.' This supersedes my design change (move 757): merged duplicate towns MAY leave micro_clusters, with no 301 and no merged-row view needed. The ledger and backup with Undo stay (R5); the page's words must say 'merged (removed; Undo restores it)', not 'nothing is deleted'. So the CTO decision on move 759 (A or B) isn't needed. Root cause: cluster duplicates are stopped by r1's sameTown plus one PlaceResolver (live, #904). Listing duplicates (the same business captured twice) get their own root-cause check at intake (0054 / 0071 \u00a72 duplicate matching, CrawlerIngest, AddBusiness) plus a cleanup that merges duplicate listings with a preview, a ledger and Undo: ticket listing-dupes.",
+   "ticket": 326,
+   "at": "2026-12-30T17:42:51Z"
   }
  ]
 }
