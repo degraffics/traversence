@@ -10596,6 +10596,21 @@
    "evidence": "release-send pushed 95913f140d23812fb5e7a74f424f219941dede3e for PR #3051 trvgo-claim-c3.zip (sha256 144e4c4e4db78638cec2a2aefc4d315797b650add51c431f103b1fd5f29e3782): send.py passed; merging.",
    "ticket": 322,
    "at": "2026-12-30T17:53:11Z"
+  },
+  {
+   "n": 793,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO delta on c2d (sha verified): money and books view unchanged since move 778. own_code_log still INSERT-only in OwnCodeLedger (no UPDATE/DELETE on it anywhere in the zip; Undo appends a reversal). Comp memo unchanged: LIST_CENTS 1495 (qr_plan $14.95/mo), non-cash promotional grant, no journal entry; onto-plan records no comp; take-back ends the memo. No order, cart, qr_issued row, charge, invoice or revenue (OwnCodes: no sale). END_DATES=false: grant() refuses an end date server-side (ENDS_COMING), so no comp memo is written with a promised end the job can't enforce. The new UPDATEs (short_scans/short_codes counts under FOR UPDATE row locks) are scan counts, not books, each logged in the ledger. Go.",
+   "role": "cfo",
+   "session": "session_01CXLi5kSbVK47Qy8M6Ef8GA",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO delta on c2d (sha verified): money and books view unchanged since move 778. own_code_log still INSERT-only in OwnCodeLedger (no UPDATE/DELETE on it anywhere in the zip; Undo appends a reversal). Comp memo unchanged: LIST_CENTS 1495 (qr_plan $14.95/mo), non-cash promotional grant, no journal entry; onto-plan records no comp; take-back ends the memo. No order, cart, qr_issued row, charge, invoice or revenue (OwnCodes: no sale). END_DATES=false: grant() refuses an end date server-side (ENDS_COMING), so no comp memo is written with a promised end the job can't enforce. The new UPDATEs (short_scans/short_codes counts under FOR UPDATE row locks) are scan counts, not books, each logged in the ledger. Go.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "37adffe60a9ec2350671c303c54625623d953fd50f5ed0b18abcba07fb584c58",
+   "at": "2026-12-30T17:53:22Z"
   }
  ]
 }
