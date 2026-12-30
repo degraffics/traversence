@@ -34,10 +34,6 @@
   {
    "kind": "library",
    "name": "app/lib/SupportIntake.php:receive"
-  },
-  {
-   "kind": "manifest",
-   "name": "config/ai"
   }
  ],
  "data": [
@@ -90,6 +86,15 @@
    "expected": "C4's checks pass with the default on",
    "stage": "Build",
    "tool": "tools/claim-tests/c4-card.php"
+  },
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "the card box on Add, signed out: Snap a Photo of Your Business Card and the privacy note, with no \"Filling this in from your card is coming\" line (reading on)",
+   "expected": "the button and note show; the coming line is gone; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   },
   {
    "page": "/admin/config/ai",

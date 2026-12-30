@@ -7,12 +7,30 @@
  "switch": "",
  "map": "handoffs/322-c4b-map.json",
  "changes": [
-  {"what": "app/lib/AiClient.php: FEATURES['claim_card'] on by default (its last field true); still Claude Haiku, 50 runs a day, no web search, private input on Claude only; its note now cites the ruling (on, Jason 2026-12-30, ticket 322 move 1012) in place of \"stays off until it is ruled on\".", "source": "Jason, 2026-12-30, ticket 322 move 1012: \"turn on card reading\"; C4 (handoffs/322-c4.md, one switch)"},
-  {"what": "app/migrations/2026-12-30_claim_card_on_322.sql: System Configuration → AI use keeps a saved row per feature (ai_features, main database), which overrides the code default (AiClient::feature). Where a claim_card row is saved off, it is switched on, model, runs a day and budget kept. Safe twice; Undo in the file (the switch on AI use).", "source": "the ruling, move 1012; R11; decisions/0162"},
-  {"what": "app/lib/ClaimCard.php: a read held by a limit (the day's runs, the month's AI cap, the API balance's floor: AiClient::allow) comes back marked held, with no call and no ticket; a call that really fails opens one ticket (SupportIntake 'claim-card-read', the claim component, deduped), still counted as failed; a photo with no details on it opens none. Its header cites the ruling.", "source": "the ruling's scope (move 1012 task: \"a failed read opens a ticket only for real failures\"); FAILURE-IS-A-TICKET as ClaimCard's other two tickets; decisions/0183 §4.3 (the floor)"},
-  {"what": "website/js/claim-card.js: a failed or held read says its reason (\"We can't read cards just now.\" when held) and \"Type your details below instead\" (R26); \"take it again in good light\" only where a new photo can help. The read state is C4's as designed: \"Read from your card — please double-check.\" on each filled field, with the NAP tip.", "source": "R26; C4's on-state words (handoffs/322-c4.md)"},
-  {"what": "website/claim.php: comments only (reading is on since C4b); with reading on, the \"Filling this in from your card is coming\" line is no longer shown (it stays for the switch's off state).", "source": "R8, words stay true"},
-  {"what": "FAQ 2725 (app/ui/faq/030-the-directory-get-local/2725-…): on Add the card is read into the empty boxes, each marked \"Read from your card — please double-check.\", typed boxes kept; can't be read: type it in as usual. FAQ 2440 unchanged and still true.", "source": "R16"}
+  {
+   "what": "app/lib/AiClient.php: FEATURES['claim_card'] on by default (its last field true); still Claude Haiku, 50 runs a day, no web search, private input on Claude only; its note now cites the ruling (on, Jason 2026-12-30, ticket 322 move 1012) in place of \"stays off until it is ruled on\".",
+   "source": "Jason, 2026-12-30, ticket 322 move 1012: \"turn on card reading\"; C4 (handoffs/322-c4.md, one switch)"
+  },
+  {
+   "what": "app/migrations/2026-12-30_claim_card_on_322.sql: System Configuration → AI use keeps a saved row per feature (ai_features, main database), which overrides the code default (AiClient::feature). Where a claim_card row is saved off, it is switched on, model, runs a day and budget kept. Safe twice; Undo in the file (the switch on AI use).",
+   "source": "the ruling, move 1012; R11; decisions/0162"
+  },
+  {
+   "what": "app/lib/ClaimCard.php: a read held by a limit (the day's runs, the month's AI cap, the API balance's floor: AiClient::allow) comes back marked held, with no call and no ticket; a call that really fails opens one ticket (SupportIntake 'claim-card-read', the claim component, deduped), still counted as failed; a photo with no details on it opens none. Its header cites the ruling.",
+   "source": "the ruling's scope (move 1012 task: \"a failed read opens a ticket only for real failures\"); FAILURE-IS-A-TICKET as ClaimCard's other two tickets; decisions/0183 §4.3 (the floor)"
+  },
+  {
+   "what": "website/js/claim-card.js: a failed or held read says its reason (\"We can't read cards just now.\" when held) and \"Type your details below instead\" (R26); \"take it again in good light\" only where a new photo can help. The read state is C4's as designed: \"Read from your card — please double-check.\" on each filled field, with the NAP tip.",
+   "source": "R26; C4's on-state words (handoffs/322-c4.md)"
+  },
+  {
+   "what": "website/claim.php: comments only (reading is on since C4b); with reading on, the \"Filling this in from your card is coming\" line is no longer shown (it stays for the switch's off state).",
+   "source": "R8, words stay true"
+  },
+  {
+   "what": "FAQ 2725 (app/ui/faq/030-the-directory-get-local/2725-…): on Add the card is read into the empty boxes, each marked \"Read from your card — please double-check.\", typed boxes kept; can't be read: type it in as usual. FAQ 2440 unchanged and still true.",
+   "source": "R16"
+  }
  ],
  "data_reason": "Jason's Tier 5 ruling (2026-12-30, ticket 322 move 1012: \"turn on card reading\"): a claim_card row saved off on System Configuration → AI use (ai_features) would override the new code default, so that one row is switched on (enabled = 1), its model, runs a day and budget kept. One row at most; nothing deleted; safe twice (only an off claim_card row changes). The runner copies ai_features first (decisions/0162). Undo: switch \"Read a business card on the claim page\" off on AI use (or the UPDATE in the file).",
  "checks": {
@@ -20,5 +38,19 @@
   "c4-card": "tools/claim-tests/c4-card.php, updated for the default now on.",
   "render": "tools/claim-tests/c4-render.mjs at 390 and 1280, reading on."
  },
- "notes": "Admin's test: on System Configuration → AI use (https://traversence.com/admin/config/ai) \"Read a business card on the claim page\" shows on, Haiku, 50 a day, its note citing the ruling; each read counts in the month's AI cap. A visitor's card on Add fills the empty boxes, marked to double-check; on a claim, the Claims record says Matches the listing or Differs (a quick check). Past 50 a day, the cap or the floor: visitors type their details in, nothing for the team to press. A ticket 'claim-card-read' (the CTO's lane) only when Claude's call itself fails. Way back: switch it off on AI use; Roll back restores the previous files."
+ "notes": "Admin's test: on System Configuration → AI use (https://traversence.com/admin/config/ai) \"Read a business card on the claim page\" shows on, Haiku, 50 a day, its note citing the ruling; each read counts in the month's AI cap. A visitor's card on Add fills the empty boxes, marked to double-check; on a claim, the Claims record says Matches the listing or Differs (a quick check). Past 50 a day, the cap or the floor: visitors type their details in, nothing for the team to press. A ticket 'claim-card-read' (the CTO's lane) only when Claude's call itself fails. Way back: switch it off on AI use; Roll back restores the previous files.",
+ "scope": [
+  "app/lib/AiClient.php",
+  "app/lib/ClaimCard.php",
+  "website/js/claim-card.js",
+  "website/claim.php",
+  "app/ui/faq/030-the-directory-get-local/2725-can-i-snap-my-business-card-when-i-claim-or-add-my-business.md",
+  "app/migrations/2026-12-30_claim_card_on_322.sql"
+ ],
+ "tests": [
+  "tools/claim-tests/c4b-read.php",
+  "tools/claim-tests/c4-card.php",
+  "tools/claim-tests/c3-onboarding.php"
+ ],
+ "evidence": "Built on the live mirror 412a22c (Sync 2026-12-30 23:25 UTC), laid over with layover.py. tools/claim-tests/c4b-read.php: 25 ok (the real AiClient and ClaimCard on SQLite with a stand-in Claude at ANTHROPIC_BASE_URL, no AI call, no money: on by default; a saved off ai_features row holds it off and the migration switches it on, safe twice, no other feature touched; a read fills name, phone, street, town, state, email and website and is recorded with its cost; the day's runs, the month's cap and the API balance's floor each hold it with no call and no ticket; a 500 from Claude opens one ticket claim-card-read; a card with nothing on it opens none); on the live mirror as is, 10 of its checks fail. c4-card.php 78 ok (updated: default on, run with no Claude key); c3-onboarding.php 76 ok; c4-render.mjs 70 ok and --on 70 ok in Chromium at 390 and 1280 (no dialogs, no script errors, no sideways scroll). map_check Go; zipcheck clean; php -l clean, PHP 8.0 syntax."
 }
