@@ -11041,6 +11041,21 @@
    "verdict": "notpage",
    "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
    "at": "2026-12-30T18:34:56Z"
+  },
+  {
+   "n": 826,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2b build Go (PR #3054 head f4b0955, mirror 61ded81, where r2 is live byte for byte). Zipcheck clean; php -l clean; place-cleanup.php 65/65, ec=0 paused and unpaused; on live alone the new fold checks fail, as expected. As asked: (1) Nothing deleted without a ledger row. Each fold's DELETE (the removed row) and its fold ledger row, with the whole removed row, every changed value before and after and every key moved, are in apply's one transaction with the merge; a failure rolls all of it back. Reads now fail closed: read() returns [] only for a missing table and otherwise throws 'Stopped before changing anything', so my 801 nit is taken. (2) Undo end to end: the merge row is newer than its folds, so Undo runs it first, then unfold() re-inserts each removed row with its own id, reverts the survivor only where set_after still holds, puts keys back only where they still hold the new value, and names anything skipped. The test checks that every town, guide town, guide, key, crawl job, gap and sub-group comes back with its own id, and that changes made since stay and are named. Person's words: a guide refused by the unique key keeps its words under its old key (savepoint, -1). The look-alike pair opens one keyed Tier 3 task after commit, never blocking. Notes for the run, not blockers: (a) repointKeys scans every base table that has a place_key, area_key, ref, src or scope_keys column, found in the schema, with LIKE '%\u2026' on src/ref, inside the transaction. On big tables that's slow and holds locks for the whole run, so run it at a quiet hour; the generic names ref/src could also catch an unrelated table whose value happens to end ':town:<id>'. Undo covers it. (b) Savepoints and rollback need InnoDB on the folded tables, as noted at 785.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2b build Go (PR #3054 head f4b0955, mirror 61ded81, where r2 is live byte for byte). Zipcheck clean; php -l clean; place-cleanup.php 65/65, ec=0 paused and unpaused; on live alone the new fold checks fail, as expected. As asked: (1) Nothing deleted without a ledger row. Each fold's DELETE (the removed row) and its fold ledger row, with the whole removed row, every changed value before and after and every key moved, are in apply's one transaction with the merge; a failure rolls all of it back. Reads now fail closed: read() returns [] only for a missing table and otherwise throws 'Stopped before changing anything', so my 801 nit is taken. (2) Undo end to end: the merge row is newer than its folds, so Undo runs it first, then unfold() re-inserts each removed row with its own id, reverts the survivor only where set_after still holds, puts keys back only where they still hold the new value, and names anything skipped. The test checks that every town, guide town, guide, key, crawl job, gap and sub-group comes back with its own id, and that changes made since stay and are named. Person's words: a guide refused by the unique key keeps its words under its old key (savepoint, -1). The look-alike pair opens one keyed Tier 3 task after commit, never blocking. Notes for the run, not blockers: (a) repointKeys scans every base table that has a place_key, area_key, ref, src or scope_keys column, found in the schema, with LIKE '%\u2026' on src/ref, inside the transaction. On big tables that's slow and holds locks for the whole run, so run it at a quiet hour; the generic names ref/src could also catch an unrelated table whose value happens to end ':town:<id>'. Undo covers it. (b) Savepoints and rollback need InnoDB on the folded tables, as noted at 785.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
+   "at": "2026-12-30T18:36:49Z"
   }
  ]
 }
