@@ -8836,6 +8836,21 @@
    "verdict": "approve",
    "sha": "1a1a69ae7737e62a9bc1d414bb7e095cdacefd8cda50fe466c4b278392a0c4fd",
    "at": "2026-12-30T16:18:47Z"
+  },
+  {
+   "n": 663,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO go on C2b (zip e736bfb5). Money: OwnCodes create/assign/unassign/repoint touch only short_codes; no cart, order, qr_issued row, charge, invoice or revenue line anywhere in the zip (R29/R36 hold). Grant record: assign() refuses an empty reason and writes payload.assigned {who: staff uid, to: user/entity + name, at, why}; unassign keeps it in assign_log with back_at/back_by; gated by market/codes.assign (ops/sal staff). Books: no journal entry needed (no cash, no receivable, no revenue); record it as a non-cash promotional grant forgone at list ($14.95/mo, 0094/0096) in the monthly promo/comp memo only. Plan gate: the only new path to a member's dynamic code is this staff grant; staff logins are refused as recipients. Follow-ups for the money release (C2c), not blocking: (1) the grant record sits in a mutable JSON payload, assign_log capped at 20; move it to an append-only ledger before any paid or plan-linked assign; (2) grants are open-ended, no term or review date; add one before comps grow in number.",
+   "role": "cfo",
+   "session": "session_01CXLi5hsAGe3wNRGHhbjzGQ",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO go on C2b (zip e736bfb5). Money: OwnCodes create/assign/unassign/repoint touch only short_codes; no cart, order, qr_issued row, charge, invoice or revenue line anywhere in the zip (R29/R36 hold). Grant record: assign() refuses an empty reason and writes payload.assigned {who: staff uid, to: user/entity + name, at, why}; unassign keeps it in assign_log with back_at/back_by; gated by market/codes.assign (ops/sal staff). Books: no journal entry needed (no cash, no receivable, no revenue); record it as a non-cash promotional grant forgone at list ($14.95/mo, 0094/0096) in the monthly promo/comp memo only. Plan gate: the only new path to a member's dynamic code is this staff grant; staff logins are refused as recipients. Follow-ups for the money release (C2c), not blocking: (1) the grant record sits in a mutable JSON payload, assign_log capped at 20; move it to an append-only ledger before any paid or plan-linked assign; (2) grants are open-ended, no term or review date; add one before comps grow in number.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "e736bfb56e350f9049d37d6a40298cc074c7d1caf057fb03798045c10f527a9e",
+   "at": "2026-12-30T16:18:51Z"
   }
  ]
 }
