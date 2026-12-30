@@ -8964,6 +8964,21 @@
    "verdict": "go",
    "sha": "1a1a69ae7737e62a9bc1d414bb7e095cdacefd8cda50fe466c4b278392a0c4fd",
    "at": "2026-12-30T16:19:49Z"
+  },
+  {
+   "n": 672,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO go on C2b's new zip 1a1a69ae (replaces my move 663 on e736bfb5). Only OwnCodes.php, tools.php and release.json changed. Money: still no cart, order, qr_issued row, charge, invoice or revenue line. 'offer' is refused on the server (coming, C2c), so nothing can be sold yet. (b) 'onto their plan' adds no charge: it only goes through when ShortCodes::memberDynamic (QR plan) or listingDynamic (Core and up) is already true, which fits 0094 ('dynamic codes are Core and up', fallback when a plan ends). Book entry for (a): none needed, only the monthly comp memo at list ($14.95/mo). Book entry for (b): none, since it is covered by the plan's existing subscription revenue. The record now stores 'how' along with who, to whom, when and why. Plan gate: a dynamic code without the plan is still possible only through a staff grant (a). Not blocking: (1) the UI select lists 'offer' without greying it (the server refuses it; the build/PM gate should check the words); (2) listingDynamic is used here but this repo's tests show only memberDynamic, so CTO/build should confirm it exists on the live mirror; (3) the C2c follow-ups from move 663 stand: an append-only grant ledger and a term on grants.",
+   "role": "cfo",
+   "session": "session_01CXLi5hsAGe3wNRGHhbjzGQ",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO go on C2b's new zip 1a1a69ae (replaces my move 663 on e736bfb5). Only OwnCodes.php, tools.php and release.json changed. Money: still no cart, order, qr_issued row, charge, invoice or revenue line. 'offer' is refused on the server (coming, C2c), so nothing can be sold yet. (b) 'onto their plan' adds no charge: it only goes through when ShortCodes::memberDynamic (QR plan) or listingDynamic (Core and up) is already true, which fits 0094 ('dynamic codes are Core and up', fallback when a plan ends). Book entry for (a): none needed, only the monthly comp memo at list ($14.95/mo). Book entry for (b): none, since it is covered by the plan's existing subscription revenue. The record now stores 'how' along with who, to whom, when and why. Plan gate: a dynamic code without the plan is still possible only through a staff grant (a). Not blocking: (1) the UI select lists 'offer' without greying it (the server refuses it; the build/PM gate should check the words); (2) listingDynamic is used here but this repo's tests show only memberDynamic, so CTO/build should confirm it exists on the live mirror; (3) the C2c follow-ups from move 663 stand: an append-only grant ledger and a term on grants.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1a1a69ae7737e62a9bc1d414bb7e095cdacefd8cda50fe466c4b278392a0c4fd",
+   "at": "2026-12-30T16:19:53Z"
   }
  ]
 }
