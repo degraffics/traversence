@@ -1,0 +1,46 @@
+{
+ "ticket": 323,
+ "key": "sm-key-number",
+ "title": "The site writes the support tickets' numbers back to main (support #323, sm-key-number): SupportQueue::publishNumbers after each support move, releases/support-numbers.json",
+ "why": "Support move 577: a ticket opened with support_move.py new got its number only in the queue-ping log. No move carries both its number and its key, so support_move.py find --key, the gates, ticket.py and send.py couldn't name it, and no release could be built for a new support ticket (claim-onboarding C1, PR #3039, holds ticket 0). The repo half (PR #3040) reads the file. This release has the site write it, by itself (R0).",
+ "switch": "",
+ "high_risk": false,
+ "scope": [
+  "app/lib/SupportQueue.php",
+  "app/lib/SupportRun.php",
+  "app/lib/DocsRepo.php"
+ ],
+ "changes": [
+  {
+   "what": "SupportQueue::numbersText (pure) and publishNumbers write each support ticket's id, TRV number, status, its merge and, for a session's ticket, its key to releases/support-numbers.json on main. No words. A failed write is said the way publishPrivate's is (stopped), and the next move writes it again.",
+   "files": [
+    "app/lib/SupportQueue.php"
+   ]
+  },
+  {
+   "what": "DocsRepo::saveSupportNumbers writes only releases/support-numbers.json through putFile. An unchanged file isn't written again.",
+   "files": [
+    "app/lib/DocsRepo.php"
+   ]
+  },
+  {
+   "what": "SupportRun::fromGit calls SupportQueue::publishNumbers after it applies any support move. A new ticket's number reaches main within the same ping.",
+   "files": [
+    "app/lib/SupportRun.php"
+   ]
+  }
+ ],
+ "tests": [
+  "tools/support-numbers-tests/test_numbers_text.php",
+  "tools/support-numbers-tests/test_support_numbers.py"
+ ],
+ "evidence": "Built on the live mirror bfd14ef (Sync 2026-12-30 14:02 UTC); the three files were byte-identical to it before the change. test_numbers_text.php passes 6/6 with this zip over the mirror and fails on the mirror alone (numbersText missing). php -l is clean on all three files (PHP 8.0-safe: no readonly, enum or first-class callables). test_support_numbers.py passes 4/4 (repo half, PR #3040).",
+ "way_back": "Release support-numbers-back: the three files as live has them now. releases/support-numbers.json stays on main, unread by the old site code. The repo's tools keep reading it, so the numbers already written stay valid.",
+ "done_when": [
+  {
+   "test": "tools/support-numbers-tests/test_numbers_text.php",
+   "what": "numbersText's shape, no words; fromGit publishes; DocsRepo writes only that path"
+  }
+ ],
+ "done_when_live": "After the next support move, releases/support-numbers.json on main is written by the site (its commit message is 'Support queue: the tickets' numbers and keys') and names every session key with its number, design-review-tone-x and ses-ed1061b0e320 included."
+}
