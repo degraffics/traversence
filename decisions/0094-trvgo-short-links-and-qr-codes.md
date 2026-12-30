@@ -151,7 +151,7 @@ before printing so that what's printed never has to change.
   **Switch off / on** under `market/codes.edit`; both `Access::can`, defaults Staff in Operations, Sales or Content, set
   in Permissions. The drawer shows the scans (in all, the last 30 days by kind of device; never who) and the QR for print
   (PNG 2400 px; SVG through the size picker above, 1 in for the card).
-- **Open for the CTO (Tier 4):** the system owner as a payload flag with owner NULL (chosen: no schema change, no fake
-  user) over a system user; and the permission's default departments.
+- **Decided by the CTO, move 624:** the system owner as a payload flag with owner NULL (chosen: no schema change, no fake
+  user) over a system user; and the permission's default departments. Hardened in the follow-up (trvgo-claim-c2b, move 626): ours also needs the payload's `by` to be a staff login.
 - Code: `app/lib/OwnCodes.php`, `app/admin/tools.php` `market/codes`; test `tools/trvgo-tests/own-codes.php`; FAQ
   `080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md`.
