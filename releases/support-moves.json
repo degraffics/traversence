@@ -11859,6 +11859,80 @@
    "evidence": "C4 card reading (builder's question, move 886): the only reader is CardScan, which reads with Claude Haiku at about $0.001 a card. A visitor's free claim isn't covered by R36's exceptions, and Gemini's free tier is barred for private input (0164 \u00a70.8). Building (b) now: the camera, private storage, the staff review and the claim check, with the read greyed as 'coming' behind a switch that's off. (a), allowing claim card reads inside the AI cap with a daily limit, is an exception to Jason's R36, so it's his call. Asked him directly; his spec (handoffs/claim-onboarding-spec.md) asks for server-side OCR.",
    "ticket": 322,
    "at": "2026-12-30T19:55:25Z"
+  },
+  {
+   "n": 888,
+   "event": "record",
+   "kind": "release",
+   "note": "r2c handed over on PR #3057 (head 78b4ca2c), zip place-funnel-r2c.zip sha256 d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad, built on Sync 19:41 UTC (edf40d5). Preflight passed; map Go, rules Go, zipcheck clean; tests 38 + 65 + 45 ok. Live read: geo_hubs held only the Borderlands (the 2026-10-01 zones migration was never delivered); r2c draws the 14 planned zones (PM option (a)) and guards undrawn zones. Needs planning, design, build and CTO tier4 on this sha.",
+   "role": "Builder (r2c)",
+   "session": "session_01CXLi5jTtqt5TBihMPYNDwZ",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3057"
+   ],
+   "evidence": "r2c handed over on PR #3057 (head 78b4ca2c), zip place-funnel-r2c.zip sha256 d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad, built on Sync 19:41 UTC (edf40d5). Preflight passed; map Go, rules Go, zipcheck clean; tests 38 + 65 + 45 ok. Live read: geo_hubs held only the Borderlands (the 2026-10-01 zones migration was never delivered); r2c draws the 14 planned zones (PM option (a)) and guards undrawn zones. Needs planning, design, build and CTO tier4 on this sha.",
+   "ticket": 326,
+   "at": "2026-12-30T20:00:24Z"
+  },
+  {
+   "n": 889,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, r2c place-funnel-r2c (PR #3057): the cleanup runs by itself (Jason, move 855). It runs once on release for the backlog, then on events (a town created, moved or merged; a hub, zone or county change; data loads), with a backstop look only when the data it reads has changed. One run at a time under a lock; each run backed up, ledgered and undoable. A held crawl job is never deleted (place-cleanup-held-crawl-job). It restores the 14 Ancient America zones from regions.md as planned rows (move 884): the 2026-10-01 migration was never delivered, so this carries out what's already set. The new migration is add-only and safe twice. A guard: a town whose zone isn't drawn waits and opens one ticket, never parked into a dead end. Live preview: the 13 Albuquerque towns merge into one under Albuquerque Metropolitan Core, and Abilene leaves Ancient America.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, r2c place-funnel-r2c (PR #3057): the cleanup runs by itself (Jason, move 855). It runs once on release for the backlog, then on events (a town created, moved or merged; a hub, zone or county change; data loads), with a backstop look only when the data it reads has changed. One run at a time under a lock; each run backed up, ledgered and undoable. A held crawl job is never deleted (place-cleanup-held-crawl-job). It restores the 14 Ancient America zones from regions.md as planned rows (move 884): the 2026-10-01 migration was never delivered, so this carries out what's already set. The new migration is add-only and safe twice. A guard: a town whose zone isn't drawn waits and opens one ticket, never parked into a dead end. Live preview: the 13 Albuquerque towns merge into one under Albuquerque Metropolitan Core, and Abilene leaves Ancient America.",
+   "ticket": 326,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:01:07Z"
+  },
+  {
+   "n": 890,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approve. I looked at handoffs/326-r2c/replace-before-390.png and replace-after-390.png: no sideways scroll at 390. The words are true: 'The site re-places these by itself, with no one pressing anything'; the preview says 'nothing here waits on you'; Run now is 'For staff: not a step anyone must take'; 'Waiting for a crawl job' says why and when. Times go through data-tv-time (R27). The 14 restored zones show to visitors as 'Coming soon' (planned).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approve. I looked at handoffs/326-r2c/replace-before-390.png and replace-after-390.png: no sideways scroll at 390. The words are true: 'The site re-places these by itself, with no one pressing anything'; the preview says 'nothing here waits on you'; Run now is 'For staff: not a step anyone must take'; 'Waiting for a crawl job' says why and when. Times go through data-tv-time (R27). The 14 restored zones show to visitors as 'Coming soon' (planned).",
+   "ticket": 326,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:01:12Z"
+  },
+  {
+   "n": 891,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. r2c build No-go (PR #3057 head 78b4ca2, mirror edf40d5). What passes: tests ec=0 paused and unpaused on the laid copy: place-cleanup-auto 38, place-cleanup 65, place-resolver 45; on live alone the auto test throws, as expected. The migration on MariaDB, run twice: 15 geo_hubs after both runs, plain INSERT\u2026SELECT with NOT EXISTS through a derived table, no DELIMITER or IF NOT EXISTS (R34); add-only, so no data_reason is needed. The backlog (test data) makes the Albuquerque towns one town under Albuquerque Metropolitan Core once the zones exist, with backup, lock, ledger, Undo per run and safe twice. Scheduler.php only rewords place_coverage_tick; own_codes_tick is intact (in JOBS and AUTO, same as live). Blocker (planned zones must stay Coming soon to visitors): this release is the first to put planned geo_hubs on live, and the backlog then files towns with listings under the planned Albuquerque Metropolitan Core. website/api/place.php (scope, hub level, line ~160) lists every geo_hub under the hub with listings > 0 and never reads g.status. directory/classic.php shows that list, so visitors get 'Albuquerque Metropolitan Core (N listings)' as an open area, while /hub/ (Guides::children, which reads planned) says 'Coming soon' for the same zone (R7, words true). Fix: in place.php's hub children, return the planned zone marked soon (as suggest.php does with its soon flag), or leave it out. Add a check in the auto test. Also say what visitors see for the moved Albuquerque listings at the hub page while their zone is planned.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: No-go. r2c build No-go (PR #3057 head 78b4ca2, mirror edf40d5). What passes: tests ec=0 paused and unpaused on the laid copy: place-cleanup-auto 38, place-cleanup 65, place-resolver 45; on live alone the auto test throws, as expected. The migration on MariaDB, run twice: 15 geo_hubs after both runs, plain INSERT\u2026SELECT with NOT EXISTS through a derived table, no DELIMITER or IF NOT EXISTS (R34); add-only, so no data_reason is needed. The backlog (test data) makes the Albuquerque towns one town under Albuquerque Metropolitan Core once the zones exist, with backup, lock, ledger, Undo per run and safe twice. Scheduler.php only rewords place_coverage_tick; own_codes_tick is intact (in JOBS and AUTO, same as live). Blocker (planned zones must stay Coming soon to visitors): this release is the first to put planned geo_hubs on live, and the backlog then files towns with listings under the planned Albuquerque Metropolitan Core. website/api/place.php (scope, hub level, line ~160) lists every geo_hub under the hub with listings > 0 and never reads g.status. directory/classic.php shows that list, so visitors get 'Albuquerque Metropolitan Core (N listings)' as an open area, while /hub/ (Guides::children, which reads planned) says 'Coming soon' for the same zone (R7, words true). Fix: in place.php's hub children, return the planned zone marked soon (as suggest.php does with its soon flag), or leave it out. Add a check in the auto test. Also say what visitors see for the moved Albuquerque listings at the hub page while their zone is planned.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:03:10Z"
+  },
+  {
+   "n": 892,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on r2c (zip sha256 verified d2e58cea\u2026; diffed against live mirror edf40d5, 2026-12-30 19:41 UTC). Lock: an expiring row (LOCK_S 600, UPDATE \u2026 WHERE until_ts < now, rowCount 1); released in finally on every path of auto(), apply() and undo() (early returns precede the lock; nested 'held' never unlocks). Transactions: applyPlan is one transaction, backup of micro_clusters taken first, rolled back on any Throwable and when every merge waited; Undo per run unchanged and now under the lock. Leased crawl jobs: survivor() keeps the held one; fold() and foldTownJobs() refuse to delete a held row as a last guard; both held \u2192 waitsOn() defers the merge, rechecked inside the transaction; park only nulls cluster_id. Migration 2026-12-30_ancient_america_zones.sql: 14 plain INSERT \u2026 SELECT \u2026 WHERE NOT EXISTS (derived table avoids MySQL 1093), keyed on slug or name, status 'planned' fits geo_hubs.status enum('planned','active'), hub_id from ancient-borderlands; no ALTER, DELIMITER or procedures; safe twice (R34, R11). Loops: changed() marks dirty + Dispatcher::wake (routine class, next Fast run, never recursive); the run's own writes don't mark dirty and 'seen' fingerprint is taken after the run; more>0 wakes once per run and each run makes progress or no-ops; a failure clears dirty and retries after RETRY_S 3600 with one keyed ticket. No Landmarks reads touched (R33 n/a). php -l clean; no 8.1+ syntax (R37). Scheduler: only place_coverage_tick's text, cadence daily\u219215min and its note change; own_codes_tick lines byte-identical to live. No public function or file removed (apply/undo kept; c_pc_apply still handled), so no Prior Ruling Check needed. Notes, not blockers: the lock isn't renewed, so a run past 10 min could overlap (200-move cap makes it unlikely); if the first 200 moves are all waiting merges, later moves wait for those leases.",
+   "role": "cto",
+   "session": "session_01CXLi5k6G7uWmMQTST4jnez",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on r2c (zip sha256 verified d2e58cea\u2026; diffed against live mirror edf40d5, 2026-12-30 19:41 UTC). Lock: an expiring row (LOCK_S 600, UPDATE \u2026 WHERE until_ts < now, rowCount 1); released in finally on every path of auto(), apply() and undo() (early returns precede the lock; nested 'held' never unlocks). Transactions: applyPlan is one transaction, backup of micro_clusters taken first, rolled back on any Throwable and when every merge waited; Undo per run unchanged and now under the lock. Leased crawl jobs: survivor() keeps the held one; fold() and foldTownJobs() refuse to delete a held row as a last guard; both held \u2192 waitsOn() defers the merge, rechecked inside the transaction; park only nulls cluster_id. Migration 2026-12-30_ancient_america_zones.sql: 14 plain INSERT \u2026 SELECT \u2026 WHERE NOT EXISTS (derived table avoids MySQL 1093), keyed on slug or name, status 'planned' fits geo_hubs.status enum('planned','active'), hub_id from ancient-borderlands; no ALTER, DELIMITER or procedures; safe twice (R34, R11). Loops: changed() marks dirty + Dispatcher::wake (routine class, next Fast run, never recursive); the run's own writes don't mark dirty and 'seen' fingerprint is taken after the run; more>0 wakes once per run and each run makes progress or no-ops; a failure clears dirty and retries after RETRY_S 3600 with one keyed ticket. No Landmarks reads touched (R33 n/a). php -l clean; no 8.1+ syntax (R37). Scheduler: only place_coverage_tick's text, cadence daily\u219215min and its note change; own_codes_tick lines byte-identical to live. No public function or file removed (apply/undo kept; c_pc_apply still handled), so no Prior Ruling Check needed. Notes, not blockers: the lock isn't renewed, so a run past 10 min could overlap (200-move cap makes it unlikely); if the first 200 moves are all waiting merges, later moves wait for those leases.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:05:18Z"
   }
  ]
 }
