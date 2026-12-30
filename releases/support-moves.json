@@ -12812,6 +12812,21 @@
    "verdict": "go",
    "sha": "3ec4040dc2804513582c5865c6801f10ea631084c8041bdfdd949acf0de31774",
    "at": "2026-12-30T21:31:20Z"
+  },
+  {
+   "n": 957,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C5 re-gate, build Go (PR #3061 head 4a6a2fe, mirror 3a45a4c). SiteFetcher::publicIp now decides every range itself, with no FILTER_FLAG_NO_RES_RANGE. IPv4 refuses 0/8, 10/8, 100.64/10, 127/8, 169.254/16, 172.16/12, 192.0.0/24, 192.0.2/24, 192.168/16, 198.18/15, 198.51.100/24, 203.0.113/24, 224/4 and 240/4. IPv6 is global unicast 2000::/3 only, with documentation and discard refused and the IPv4 inside mapped, NAT64 and 6to4 deciding. Checked by hand: normal public sites stay reachable for every caller (8.8.8.8, 1.1.1.1, 93.184.216.34, 151.101.1.69, 2606:4700::1111, 2a00:1450:4001::200e, ::ffff:8.8.8.8 are public); 10/172.16/192.168/127/100.64, ::1, ::ffff:10.0.0.1, fc00::1, fe80::1 and 2001:db8::1 are refused. The other callers' options are unchanged (8 s/15 s/5 hops). PHP version: this container has only PHP 8.3.6, and I couldn't run another; since publicIp no longer reads the version-dependent flag, its answers are the same on 8.0 through 8.4. Tests ec=0 paused and unpaused on 8.3.6: c5-site 131, c4-card 78, c3-onboarding 76, c3b-zip 37; pause-tests/pause.php (crawler) passes. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C5 re-gate, build Go (PR #3061 head 4a6a2fe, mirror 3a45a4c). SiteFetcher::publicIp now decides every range itself, with no FILTER_FLAG_NO_RES_RANGE. IPv4 refuses 0/8, 10/8, 100.64/10, 127/8, 169.254/16, 172.16/12, 192.0.0/24, 192.0.2/24, 192.168/16, 198.18/15, 198.51.100/24, 203.0.113/24, 224/4 and 240/4. IPv6 is global unicast 2000::/3 only, with documentation and discard refused and the IPv4 inside mapped, NAT64 and 6to4 deciding. Checked by hand: normal public sites stay reachable for every caller (8.8.8.8, 1.1.1.1, 93.184.216.34, 151.101.1.69, 2606:4700::1111, 2a00:1450:4001::200e, ::ffff:8.8.8.8 are public); 10/172.16/192.168/127/100.64, ::1, ::ffff:10.0.0.1, fc00::1, fe80::1 and 2001:db8::1 are refused. The other callers' options are unchanged (8 s/15 s/5 hops). PHP version: this container has only PHP 8.3.6, and I couldn't run another; since publicIp no longer reads the version-dependent flag, its answers are the same on 8.0 through 8.4. Tests ec=0 paused and unpaused on 8.3.6: c5-site 131, c4-card 78, c3-onboarding 76, c3b-zip 37; pause-tests/pause.php (crawler) passes. Zipcheck clean; php -l clean.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "3ec4040dc2804513582c5865c6801f10ea631084c8041bdfdd949acf0de31774",
+   "at": "2026-12-30T21:31:39Z"
   }
  ]
 }
