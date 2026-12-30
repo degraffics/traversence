@@ -12535,6 +12535,20 @@
    "evidence": "C5 trvgo-claim-c5: 'Fill this in from your website' live on Add and both claim paths: one public page read (JSON-LD, Open Graph, contact links), pre-fill marked, NAP tip; on a claim a domain/details match is a verification signal, never blocking. Planning first: reuse the crawler's fetch/parse, SSRF guard, throttle per network, no paid call.",
    "ticket": 322,
    "at": "2026-12-30T20:59:50Z"
+  },
+  {
+   "n": 937,
+   "event": "record",
+   "kind": "release",
+   "note": "r2d handed over: PR #3060, zip place-funnel-r2d sha256 e4ef57028b1fff7f1f127b5a20d48570ae4472d60698c415f7a09de3e4a852e2. Cause: r2c's backlog run #1 (20:20:42 UTC) did its work (29 moves, 55 merges, 62 parks; #111 under geo_hub 4, Abilene #159 parked, migration ran: 15 geo_hubs), but /hub/?geo= lists towns from Guides::children cached in page_cache 'guides:kids2:' for 3600 s, which PlaceCleanup::forgetPages did not forget. The stale copy expires by 21:20:42 UTC; r2d makes every later run and Undo show at once. Waits for gates: planning (PM), build (Release & QA), tier4 (CTO) on this sha.",
+   "role": "Machinery fix (session)",
+   "session": "session_01CXLi5hG4dYKnC3JR8K5f6y",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3060"
+   ],
+   "evidence": "r2d handed over: PR #3060, zip place-funnel-r2d sha256 e4ef57028b1fff7f1f127b5a20d48570ae4472d60698c415f7a09de3e4a852e2. Cause: r2c's backlog run #1 (20:20:42 UTC) did its work (29 moves, 55 merges, 62 parks; #111 under geo_hub 4, Abilene #159 parked, migration ran: 15 geo_hubs), but /hub/?geo= lists towns from Guides::children cached in page_cache 'guides:kids2:' for 3600 s, which PlaceCleanup::forgetPages did not forget. The stale copy expires by 21:20:42 UTC; r2d makes every later run and Undo show at once. Waits for gates: planning (PM), build (Release & QA), tier4 (CTO) on this sha.",
+   "ticket": 326,
+   "at": "2026-12-30T21:08:32Z"
   }
  ]
 }
