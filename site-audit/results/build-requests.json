@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T05:49:41.926Z",
+ "at": "2026-12-30T06:49:50.451Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -10105,7 +10105,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10640,7 +10640,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -20286,45 +20286,6 @@
    "late": false
   },
   {
-   "id": 2603,
-   "at_utc": "2026-12-26T09:45:05Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: W2 Keeping listings current stays down",
-   "what": "Alarm: W2 Keeping listings current stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 26, 08:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/identity: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
-   "source": "The system: an alarm (ep:crawl/identity:count)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2603 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2605,
    "at_utc": "2026-12-26T09:55:44Z",
    "gauge": "area:issues",
@@ -22032,8 +21993,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 27,
+   "count": 28,
    "last_day": [
+    {
+     "record": 47202,
+     "ticket": 2532,
+     "kind": "incident",
+     "words": "0182: ticket #2532 · task #2532 · 2026-12-30 05:51 UTC · A fetched batch answer (Dec 28, 23:12 UTC) not applied: no fil…"
+    },
     {
      "record": 47199,
      "ticket": 738,
@@ -22147,12 +22114,6 @@
      "ticket": 2033,
      "kind": "incident",
      "words": "0182: ticket #2033 · task #2033 · 2026-12-29 21:20 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
-    },
-    {
-     "record": 47046,
-     "ticket": 2376,
-     "kind": "incident",
-     "words": "0182: ticket #2376 · task #2376 · 2026-12-29 17:16 UTC · No activity for 36.1 hours at Confirmation (Priority 4: its st…"
     }
    ]
   },
@@ -22185,7 +22146,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10936,
+   "agent": 10939,
    "escalation": 132,
    "substitution": 1935,
    "person": 3714,
@@ -22299,7 +22260,7 @@
    },
    {
     "day": "2026-12-30",
-    "agent": 39,
+    "agent": 42,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22405,7 +22366,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6183,
+    "agent": 6186,
     "escalation": 115,
     "substitution": 1235,
     "person": 1282,
@@ -23665,7 +23626,7 @@
    {
     "day": "2026-12-30",
     "role": "Project Manager",
-    "agent": 39,
+    "agent": 42,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23852,12 +23813,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 395,
+  "planning": 394,
   "briefs_being_completed": 10,
   "building": 4,
   "implementation": 0,
   "confirmation": 133,
   "stuck": 49,
-  "done": 37
+  "done": 38
  }
 }
