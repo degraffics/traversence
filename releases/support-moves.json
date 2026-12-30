@@ -11068,6 +11068,21 @@
    "evidence": "Prior Ruling Check (CTO, Tier 4; R3, decisions/0180 \u00a73): refClash, subgroupClash removed, carrying out move 811 (Jason: a merge clash is never a dead end and never Tier 5; r2b's 'held' case for guide towns is removed; with move 810 and move 765, merged duplicates and their broken links may be removed before launch). The removal does not weaken an ADR or a Founder decision: the holds are replaced by FOLDS in app/lib/PlaceCleanup.php (zip 56f44b5d), each fold ledgered with Undo. Check passes; no Jason OK needed.",
    "ticket": 326,
    "at": "2026-12-30T18:38:05Z"
+  },
+  {
+   "n": 828,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on place-funnel-r2b (PR #3054, f4b0955). r2 No-go cleared: a merge's guide towns, situation gaps and crawl jobs are all folded or repointed before the town is removed; the removed anchor's town_crawl_jobs (anchor_id, place_key) and every town:<id>/town:<slug>/sub:<id> key in every KEY_COLS column (schema-found via Database::schemaOf) move; situation_gaps.tier1_job_id follows a folded job; staging-tables' FK map on mirror 61ded81 shows no other id references to these tables. Transactions: apply and undo each one transaction, unique-key writes isolated by SAVEPOINTs; reads fail closed (InvalidArgumentException rolls back; only a missing table reads empty). Every DELETE (folded row, town crawl job, micro_clusters row) has its whole row in a ledger row (kind fold / merge, plus the run backup). Undo newest first: the merge comes back before its folds; each part only where the run left it, the rest named. Tests run here on mirror 61ded81 + zip: 65 ok, 0 failed, including Undo end to end. PHP 8.0 (str_contains/str_starts_with, catch (Throwable) without var, no readonly/enum); R34 n/a (no migration; information_schema read only); R33 n/a (no landmark reads). Non-blocking notes: if both crawl jobs are queued/leased the older is removed even if leased (a worker's report for it then finds no job); a merged town's own 'cluster:<id>' keys are not repointed (broken links allowed by move 765); the plan's folds are recomputed in apply's transaction, so a change between preview and apply that doesn't alter the hash could fold slightly differently. Prior Ruling Check: move 827.",
+   "role": "cto",
+   "session": "session_01CXLi5hPkz8mfrkqG4HQfyb",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on place-funnel-r2b (PR #3054, f4b0955). r2 No-go cleared: a merge's guide towns, situation gaps and crawl jobs are all folded or repointed before the town is removed; the removed anchor's town_crawl_jobs (anchor_id, place_key) and every town:<id>/town:<slug>/sub:<id> key in every KEY_COLS column (schema-found via Database::schemaOf) move; situation_gaps.tier1_job_id follows a folded job; staging-tables' FK map on mirror 61ded81 shows no other id references to these tables. Transactions: apply and undo each one transaction, unique-key writes isolated by SAVEPOINTs; reads fail closed (InvalidArgumentException rolls back; only a missing table reads empty). Every DELETE (folded row, town crawl job, micro_clusters row) has its whole row in a ledger row (kind fold / merge, plus the run backup). Undo newest first: the merge comes back before its folds; each part only where the run left it, the rest named. Tests run here on mirror 61ded81 + zip: 65 ok, 0 failed, including Undo end to end. PHP 8.0 (str_contains/str_starts_with, catch (Throwable) without var, no readonly/enum); R34 n/a (no migration; information_schema read only); R33 n/a (no landmark reads). Non-blocking notes: if both crawl jobs are queued/leased the older is removed even if leased (a worker's report for it then finds no job); a merged town's own 'cluster:<id>' keys are not repointed (broken links allowed by move 765); the plan's folds are recomputed in apply's transaction, so a change between preview and apply that doesn't alter the hash could fold slightly differently. Prior Ruling Check: move 827.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "56f44b5d4fe1d2b0d4d8365c8d9691b4471b0b51108f06e56f45725e99f1f9e8",
+   "at": "2026-12-30T18:38:32Z"
   }
  ]
 }
