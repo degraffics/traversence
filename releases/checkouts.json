@@ -2,6 +2,95 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
+   "path": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "why": "release cart-sweep-58.zip",
+   "since": "2026-12-30T14:00:00Z",
+   "expires": "2026-12-30T18:00:00Z",
+   "release": "cart-sweep-58.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/migrations/2026-12-30-cart-hold-void-next-at.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "why": "release cart-sweep-58.zip",
+   "since": "2026-12-30T14:00:00Z",
+   "expires": "2026-12-30T18:00:00Z",
+   "release": "cart-sweep-58.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/cart_hold_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "why": "release cart-sweep-58.zip",
+   "since": "2026-12-30T14:00:00Z",
+   "expires": "2026-12-30T18:00:00Z",
+   "release": "cart-sweep-58.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Scheduler.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "why": "release cart-sweep-58.zip",
+   "since": "2026-12-30T14:00:00Z",
+   "expires": "2026-12-30T18:00:00Z",
+   "release": "cart-sweep-58.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartHold.php",
+   "functions": [
+    "(top)",
+    "close",
+    "ensure",
+    "stepLocked",
+    "sweep",
+    "voidNow"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "why": "release cart-sweep-58.zip",
+   "since": "2026-12-30T14:00:00Z",
+   "expires": "2026-12-30T18:00:00Z",
+   "release": "cart-sweep-58.zip",
+   "callers": {
+    "sweep": [
+     "app/scripts/pay_wait_tick.php"
+    ],
+    "ensure": [
+     "app/lib/CartCheckout.php",
+     "app/lib/CartMove.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Dispatcher.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "why": "release cart-sweep-58.zip",
+   "since": "2026-12-30T14:00:00Z",
+   "expires": "2026-12-30T18:00:00Z",
+   "release": "cart-sweep-58.zip",
+   "callers": {}
+  }
+ ],
+ "lapsed": [
+  {
    "path": "app/lib/CartHold.php",
    "functions": [],
    "kind": "change",
@@ -10,7 +99,8 @@
    "since": "2026-12-30T02:05:43Z",
    "expires": "2026-12-30T06:05:43Z",
    "release": "cart-sweep-58",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-30T14:00:00Z"
   },
   {
    "path": "app/lib/Scheduler.php",
@@ -21,7 +111,8 @@
    "since": "2026-12-30T02:05:43Z",
    "expires": "2026-12-30T06:05:43Z",
    "release": "cart-sweep-58",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-30T14:00:00Z"
   },
   {
    "path": "app/lib/Dispatcher.php",
@@ -32,7 +123,8 @@
    "since": "2026-12-30T02:05:43Z",
    "expires": "2026-12-30T06:05:43Z",
    "release": "cart-sweep-58",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-30T14:00:00Z"
   },
   {
    "path": "app/scripts/cart_hold_tick.php",
@@ -43,7 +135,8 @@
    "since": "2026-12-30T02:05:46Z",
    "expires": "2026-12-30T06:05:46Z",
    "release": "cart-sweep-58",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-30T14:00:00Z"
   },
   {
    "path": "app/migrations/2026-12-30-cart-hold-void-next-at.sql",
@@ -54,7 +147,8 @@
    "since": "2026-12-30T02:05:46Z",
    "expires": "2026-12-30T06:05:46Z",
    "release": "cart-sweep-58",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-30T14:00:00Z"
   },
   {
    "path": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
@@ -65,10 +159,9 @@
    "since": "2026-12-30T02:12:21Z",
    "expires": "2026-12-30T06:12:21Z",
    "release": "cart-sweep-58",
-   "callers": {}
-  }
- ],
- "lapsed": [
+   "callers": {},
+   "lapsed": "2026-12-30T14:00:00Z"
+  },
   {
    "path": "app/lib/legal-seed.php",
    "functions": [],
@@ -698,84 +791,6 @@
    "release": "cart-lines-r3a1-2372",
    "callers": {},
    "lapsed": "2026-12-25T20:16:05Z"
-  },
-  {
-   "path": "tools/cart-tests/test_cart_lines.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kkNZwXmshVyL7G3MP",
-   "why": "#2372 \u00b7 #2372 R3a-1: the cart-lines backend",
-   "since": "2026-12-25T16:15:12Z",
-   "expires": "2026-12-25T20:15:12Z",
-   "release": "cart-lines-r3a1-2372",
-   "callers": {},
-   "lapsed": "2026-12-25T20:16:05Z"
-  },
-  {
-   "path": "app/lib/CartHeldDomain.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
-   "why": "#2372 \u00b7 #2372 R2: the held-item adapters (domains, plan and pack renewals, prorated packs)",
-   "since": "2026-12-25T15:55:42Z",
-   "expires": "2026-12-25T19:55:42Z",
-   "release": "2372-r2",
-   "callers": {},
-   "lapsed": "2026-12-25T20:09:11Z"
-  },
-  {
-   "path": "app/lib/CartHeldRenewal.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
-   "why": "#2372 \u00b7 #2372 R2: the held-item adapters (domains, plan and pack renewals, prorated packs)",
-   "since": "2026-12-25T15:55:42Z",
-   "expires": "2026-12-25T19:55:42Z",
-   "release": "2372-r2",
-   "callers": {},
-   "lapsed": "2026-12-25T20:09:11Z"
-  },
-  {
-   "path": "app/lib/CartPackShare.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
-   "why": "#2372 \u00b7 #2372 R2: the held-item adapters (domains, plan and pack renewals, prorated packs)",
-   "since": "2026-12-25T15:55:42Z",
-   "expires": "2026-12-25T19:55:42Z",
-   "release": "2372-r2",
-   "callers": {},
-   "lapsed": "2026-12-25T20:09:11Z"
-  },
-  {
-   "path": "app/lib/AccountDomains.php",
-   "functions": [
-    "register",
-    "renewAt"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
-   "why": "#2372 \u00b7 #2372 R2: the hold's idempotency key for a held renewal",
-   "since": "2026-12-25T15:55:45Z",
-   "expires": "2026-12-25T20:02:26Z",
-   "release": "2372-r2",
-   "callers": {},
-   "lapsed": "2026-12-25T20:09:11Z"
-  },
-  {
-   "path": "app/lib/Billing.php",
-   "functions": [
-    "charge",
-    "renew"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
-   "why": "#2372 \u00b7 #2372 R2: the scheduled renewal held, captured once (Cart/Shop's ruling on 20895/20896)",
-   "since": "2026-12-25T16:01:14Z",
-   "expires": "2026-12-25T20:05:39Z",
-   "release": "2372-r2",
-   "callers": {},
-   "lapsed": "2026-12-25T20:09:11Z"
   }
  ],
  "freed": [
