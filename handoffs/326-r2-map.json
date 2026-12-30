@@ -1,0 +1,258 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r2",
+ "checked_against": "degraffics/traverse-3way-sync main ecf5084 (Sync: 2026-12-30 17:08 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:plan"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:zoneFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCoverage.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php:run"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/place_coverage_tick.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_overrides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "user_places",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_subgroups",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_runs",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_moves",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "hub_counties",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "search_index_state",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "situation_gaps",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "crawl_jobs",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceResolver.php:zoneFor",
+  "app/lib/PlaceResolver.php:townKey",
+  "app/lib/CrawlerIngest.php:zipFacts",
+  "app/lib/CrawlerIngest.php:normalizeZip",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SearchIndex.php:setState",
+  "app/lib/PageCache.php:forget",
+  "app/lib/crawler/ClusterAdmin.php:displayName"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/PlaceCleanup.php:plan",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "PlaceCleanup",
+     "place_cleanup",
+     "re-place",
+     "ClusterAdmin::merge",
+     "ClusterRecluster"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/crawler/ClusterAdmin.php:169",
+     "app/lib/crawler/ClusterRecluster.php:191",
+     "decisions/0170-everything-placed-in-the-discovery-funnel.md"
+    ],
+    "note": "ClusterAdmin::merge and ClusterRecluster delete the folded cluster with no ledger or Undo; 0170 build order 3 asks for this"
+   }
+  },
+  {
+   "ref": "app/lib/PlaceCoverage.php:count",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "PlaceCoverage",
+     "hub_counties",
+     "no hub yet",
+     "coverage"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceScope.php:108",
+     "website/admin/cluster-tools.php",
+     "handoffs/326-r1.md"
+    ],
+    "note": "PlaceScope reads hub_counties per hub; cluster-tools' Coverage view counts directory gaps by residents; neither counts what no hub holds"
+   }
+  },
+  {
+   "ref": "app/scripts/place_coverage_tick.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "place_coverage_tick",
+     "Scheduler::JOBS"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "PlaceCleanup's plan, apply, ledger and Undo; PlaceCoverage's counts",
+   "expected": "37 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places",
+   "account": "executive",
+   "width": 390,
+   "element": "Every place under a hub; Towns filed in the wrong area",
+   "expected": "both cards open signed in with no sideways scroll; the preview lists each move with its reason and the held towns with theirs",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#how-does-a-new-business-or-place-get-filed-in-the-right-area",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says how wrongly filed towns are moved, with no Coming line, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new public page: both cards are in the admin (manifests local/taxonomy, Taxonomy & clusters). The visitor-facing part is the FAQ entry on /faq.php, updated."
+}
