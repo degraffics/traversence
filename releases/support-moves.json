@@ -10696,6 +10696,21 @@
    "verdict": "approve",
    "sha": "fc6d699b88328a9c847d58fd5db8d018439c853aab1dfcf01b0cf391f273c7ea",
    "at": "2026-12-30T17:56:48Z"
+  },
+  {
+   "n": 800,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on the fixed place-funnel r2 (zip sha verified; supersedes the No-go of move 788). The delta is only PlaceCleanup.php. REFS covers anchors (slug), situation_gaps (need_key) and crawl_jobs (group_label), through Database::t, so crawl_jobs reaches its own database inside the same transaction. A merge repoints these rows to the kept town and a park sets them NULL (OnDemand's outside-our-areas case); each row's id is in before_json; Undo sets each back only where it is still the kept id (merge) or NULL/0 (park), and names any it left. A same key under both towns holds the merge (refClash). The user_places Undo now checks the kept slug. Table and column names are constants, every value a placeholder. Ran tools/place-tests/place-cleanup.php on the live mirror (ecf5084) with the zip laid over: 37/37. On the previous zip (196c8ca1) 5 fail: the guide town clash, the merge repoint, the park clear, 'nothing points at a removed town', and the user_places Undo. php -l clean. Everything confirmed in move 788 is unchanged: backup before writing, ledger, plan hash, same-id Undo, person-made towns held, coverage check read-only. Follow-up, not blocking: anchor slugs are unique site-wide, so the slug clash rarely fires. After a merge the kept town can hold two guide towns with the same name (its own and the duplicate's, different slugs): nothing is orphaned or lost, and Undo separates them. Folding same-name guide towns, with their guide words and guide_requests, is worth a ticket (r3 or a follow-up).",
+   "role": "cto",
+   "session": "session_01CXLi5keutvenYKjWSdhXb4",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on the fixed place-funnel r2 (zip sha verified; supersedes the No-go of move 788). The delta is only PlaceCleanup.php. REFS covers anchors (slug), situation_gaps (need_key) and crawl_jobs (group_label), through Database::t, so crawl_jobs reaches its own database inside the same transaction. A merge repoints these rows to the kept town and a park sets them NULL (OnDemand's outside-our-areas case); each row's id is in before_json; Undo sets each back only where it is still the kept id (merge) or NULL/0 (park), and names any it left. A same key under both towns holds the merge (refClash). The user_places Undo now checks the kept slug. Table and column names are constants, every value a placeholder. Ran tools/place-tests/place-cleanup.php on the live mirror (ecf5084) with the zip laid over: 37/37. On the previous zip (196c8ca1) 5 fail: the guide town clash, the merge repoint, the park clear, 'nothing points at a removed town', and the user_places Undo. php -l clean. Everything confirmed in move 788 is unchanged: backup before writing, ledger, plan hash, same-id Undo, person-made towns held, coverage check read-only. Follow-up, not blocking: anchor slugs are unique site-wide, so the slug clash rarely fires. After a merge the kept town can hold two guide towns with the same name (its own and the duplicate's, different slugs): nothing is orphaned or lost, and Undo separates them. Folding same-name guide towns, with their guide words and guide_requests, is worth a ticket (r3 or a follow-up).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "fc6d699b88328a9c847d58fd5db8d018439c853aab1dfcf01b0cf391f273c7ea",
+   "at": "2026-12-30T17:57:33Z"
   }
  ]
 }
