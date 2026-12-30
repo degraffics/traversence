@@ -12119,6 +12119,21 @@
    "verdict": "approve",
    "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
    "at": "2026-12-30T20:12:45Z"
+  },
+  {
+   "n": 906,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 money review, zip sha 4c76\u20260b53 (PR #3058 head 3f7311b6). Off nothing spends: AiClient::FEATURES claim_card defaults enabled=false; ClaimCard::read returns state 'off' before any call when ClaimCard::reading() is false (feature off or no Claude route), so no API call and no ai_jobs cost. On is one switch (AI use \u2192 claim_card): every read goes through AiClient::allow (Claude on, month AI cap, API balance floor, feature enabled, per_day 50, workflow share) and AiClient::record logs each done and failed call into ai_jobs (counted in the cap); Haiku route only (ROUTES claude, INPUT private, never Gemini). Storage: a ~1600px JPEG in the existing claims folder, moved to the existing private S3 via Store::keep (decisions/0123, same as claim documents), deleted on decision (ClaimCard::purge) or after a day if unfinished: no new paid service. No charge/invoice/payment path touched (R29). Not ruling on turning it on: that R36 exception stays Jason's (move 887).",
+   "role": "cfo",
+   "session": "session_01CXLi5kRGcfZeSPtC7QcuwM",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 money review, zip sha 4c76\u20260b53 (PR #3058 head 3f7311b6). Off nothing spends: AiClient::FEATURES claim_card defaults enabled=false; ClaimCard::read returns state 'off' before any call when ClaimCard::reading() is false (feature off or no Claude route), so no API call and no ai_jobs cost. On is one switch (AI use \u2192 claim_card): every read goes through AiClient::allow (Claude on, month AI cap, API balance floor, feature enabled, per_day 50, workflow share) and AiClient::record logs each done and failed call into ai_jobs (counted in the cap); Haiku route only (ROUTES claude, INPUT private, never Gemini). Storage: a ~1600px JPEG in the existing claims folder, moved to the existing private S3 via Store::keep (decisions/0123, same as claim documents), deleted on decision (ClaimCard::purge) or after a day if unfinished: no new paid service. No charge/invoice/payment path touched (R29). Not ruling on turning it on: that R36 exception stays Jason's (move 887).",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:13:48Z"
   }
  ]
 }
