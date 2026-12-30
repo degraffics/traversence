@@ -12228,6 +12228,21 @@
    "evidence": "Jason's direction (2026-12-30 ~20:23 UTC) on C4's clean-up: an unfinished card photo must expire on its own, by the visitor's session or a short timer. It must not depend on someone else uploading or wait for a daily site clean. C4 change: each pending photo gets an expiry when stored, the claim session or activation-code window (2 h if none is set). Expired photos are refused on read. claim_cards_tick runs hourly and deletes everything past its expiry. Remove photo, and the claim being made or decided, delete it at once.",
    "ticket": 322,
    "at": "2026-12-30T20:22:39Z"
+  },
+  {
+   "n": 914,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C4 rebuilt, build Go (PR #3058 head 8380f23, mirror 22f39c8 Sync 20:18, r2c live). This answers the CTO's 910. Scheduler.php against live: the only additions are claim_cards_tick in JOBS and in AUTO (set difference = {claim_cards_tick}, nothing removed); place_coverage_tick (r2c) and own_codes_tick (C2d2) are unchanged. Double count: Uploads::plan runs the target's check at start() and again at finish() (fromGallery isn't open to guests), so one upload counts 2. AuthThrottle::check refuses when fails >= max, before counting, so max 2\u00d710 lets exactly 10 uploads an hour and the 11th's start is refused; the day limit works the same at 30. A start that's never finished uses up allowance, which only makes it stricter. c4-card checks this (21 calls: 20 pass, the 21st says BUSY, and the window resets). The pending ceiling (500 files or 250 MB) refuses with words and one keyed ticket. claim_cards_tick is CLI-only and recorded through Scheduler::run. Tests ec=0 paused and unpaused: c4-card 73, c3-onboarding 76, c3b-zip 37. Zipcheck clean; php -l clean. The rest is as at 907.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C4 rebuilt, build Go (PR #3058 head 8380f23, mirror 22f39c8 Sync 20:18, r2c live). This answers the CTO's 910. Scheduler.php against live: the only additions are claim_cards_tick in JOBS and in AUTO (set difference = {claim_cards_tick}, nothing removed); place_coverage_tick (r2c) and own_codes_tick (C2d2) are unchanged. Double count: Uploads::plan runs the target's check at start() and again at finish() (fromGallery isn't open to guests), so one upload counts 2. AuthThrottle::check refuses when fails >= max, before counting, so max 2\u00d710 lets exactly 10 uploads an hour and the 11th's start is refused; the day limit works the same at 30. A start that's never finished uses up allowance, which only makes it stricter. c4-card checks this (21 calls: 20 pass, the 21st says BUSY, and the window resets). The pending ceiling (500 files or 250 MB) refuses with words and one keyed ticket. claim_cards_tick is CLI-only and recorded through Scheduler::run. Tests ec=0 paused and unpaused: c4-card 73, c3-onboarding 76, c3b-zip 37. Zipcheck clean; php -l clean. The rest is as at 907.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4e9342ffa7645ad4cb732b9b2a6212618cf0c806fad1f38673df8595b19769d0",
+   "at": "2026-12-30T20:23:08Z"
   }
  ]
 }
