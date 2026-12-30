@@ -1,0 +1,198 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c5",
+ "checked_against": "degraffics/traverse-3way-sync main 3a45a4c (Sync: 2026-12-30 20:42 UTC)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "website/claim.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/claim-site.js"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/tv-ask.js"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/listing/api/claim-start.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/listing/api/claim.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ClaimSite.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/SiteFetcher.php:fetch"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/ListingExtractor.php:extract"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/Frontier.php:junkByAddress"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AuthThrottle.php:allow"
+  },
+  {
+   "kind": "manifest",
+   "name": "local/claims"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "table",
+   "name": "listing_claims"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "listing_claims",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entity_metadata",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "auth_throttle",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/crawler/SiteFetcher.php:fetch",
+  "app/lib/crawler/SiteFetcher.php:normalizeStartUrl",
+  "app/lib/crawler/SiteFetcher.php:siteKey",
+  "app/lib/crawler/ListingExtractor.php:extract",
+  "app/lib/crawler/Frontier.php:junkByAddress",
+  "app/lib/ClaimCard.php:check",
+  "app/lib/Claims.php:siteDomain",
+  "app/lib/Claims.php:listing",
+  "app/lib/Claims.php:detailsOf",
+  "app/lib/Claims.php:get",
+  "app/lib/ClaimFind.php:townKey",
+  "app/lib/AuthThrottle.php:allow",
+  "app/lib/AuthThrottle.php:ip",
+  "app/lib/Response.php:unwrap"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ClaimSite.php:read",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SiteFetcher",
+     "ListingExtractor",
+     "ld+json",
+     "PageRead",
+     "GeminiCompare",
+     "from your website"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/crawler/SiteFetcher.php:21 SiteFetcher (one site, polite, robots.txt, private addresses refused): reused as the reader, one page",
+     "app/lib/crawler/ListingExtractor.php:26 ListingExtractor (JSON-LD, Open Graph, tel:, mailto:): reused as the parser",
+     "app/lib/crawler/PageRead.php:43 and app/lib/GeminiCompare.php:50 (one page through SiteFetcher): the same use",
+     "decisions/0164-the-knowledge-engine-rule-book-phases-workflows-and-sources.md:465 R18 (every network hop checked against private addresses): SiteFetcher now checks every hop and pins it",
+     "handoffs/claim-onboarding-spec.md:114 (Jason's spec: Paste Your Website URL, instant pre-fill, the fallback words)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ClaimSite.php:check",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Claims::domains",
+     "siteDomain",
+     "ClaimCard::check"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ClaimCard.php:167 ClaimCard::check (card vs listing, a signal never a block, move 837): reused, with the website's domain added",
+     "app/lib/Claims.php:435 Claims::domains / siteDomain (the listing's own website's domain): reused",
+     "tools/claim-tests/c4-card.php:39 (ClaimCard::check's own tests: unchanged, still pass)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "Fill this in from your website: the address box and Fill it in; after a read the empty fields are filled, each marked 'Read from your website — please double-check.', with the NAP tip; Undo; a failed read says why and keeps the link",
+   "expected": "typed fields kept; no sideways scroll; no dialogs",
+   "stage": "Build",
+   "tool": "tools/claim-tests/c5-site.php"
+  },
+  {
+   "page": "/claim.php?listing=",
+   "account": "none",
+   "width": 390,
+   "element": "Check it against your website on Confirm details; a match, a difference or a failed read; after the code the claim's record (local/claims) shows Their website",
+   "expected": "a match is a signal, a difference a quick check, never a block",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/local/claims",
+   "account": "executive",
+   "width": 1280,
+   "element": "a claim made after a website check: the Their website line (result, address, what was read, 'a hint, not proof')",
+   "expected": "the line matches the read; nothing on the public listing",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: /claim.php exists (site-audit/pages.md). Its greyed 'Fill this in from your website · coming' line becomes the website box on Add, and the box is added on claiming a listing (signed out and in).",
+ "public_page": {
+  "pages_entry": "/claim.php?listing=",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "placement": {
+  "module": "local",
+  "aos_workspace": "3",
+  "quote": "Directory & Places (Get Local 360° Workspace)"
+ }
+}
