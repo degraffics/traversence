@@ -9,7 +9,7 @@ Jason, 2026-12-30: "our own GO code creation path bypasses the cart and always m
 - FAQ: `080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md`.
 - Test: `tools/trvgo-tests/own-codes.php <root>` (27 checks over the live mirror with the zip laid over).
 - Design gate: `handoffs/322-c2/own-go-codes-1280.png`, `-390.png` (from `own-go-codes.html`).
-- **0094 note, waiting:** `handoffs/322-c2/0094-note.md` is the amendment, word for word. A handover PR may change only its pair, handoffs/ and tests, so it goes onto `decisions/0094` in a docs PR once this one is merged (R2: one open PR at a time).
+- **0094 note:** on `decisions/0094` (its note of 2026-12-30), added by a docs PR after the handover (#3042) merged; `handoffs/322-c2/0094-note.md` is its source.
 
 ## Not checked
 No live read: the drawer's acts with empty asks (Undo, Switch off) are drawn by the admin's DetailPanel as other tools' are (`'asks' => []`, `'go'`, `'danger'`); the Verify read at 390 confirms it.
