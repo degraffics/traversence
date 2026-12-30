@@ -9658,6 +9658,19 @@
    "verdict": "go",
    "sha": "ed0960047ade84d1130e373d4a27070427a23a0af13b7395a430f36edfafed2b",
    "at": "2026-12-30T16:53:23Z"
+  },
+  {
+   "n": 724,
+   "event": "new",
+   "key": "sm-claims-on-live",
+   "subject": "Claims aren't returned when a release goes Live",
+   "request": "2026-12-30 ~16:55 UTC: C1 (trvgo-claim-c1, live 14:37), C2 (#902), support-numbers and C2b were all Live and byte-checked, but their builders' claims were still held and blocked C2c's zip check (Release & QA). Running 'checkout.py release-live' by hand released them all at once. #2542 says claims return on Live by themselves. Find why release-live didn't run on these Live events (release-live.yml, or the ReleaseWatch hook) and fix it at the cause.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: Claims aren't returned when a release goes Live"
   }
  ]
 }
