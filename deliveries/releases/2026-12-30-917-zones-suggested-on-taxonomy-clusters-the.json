@@ -1,0 +1,59 @@
+{
+    "id": 917,
+    "title": "Zones (suggested) on Taxonomy & clusters: the zones code suggests for Ancient America, read-only, with the diff against today's zones (release 3b)",
+    "why": "Support #326 (place-funnel-0170), release 3b (planning Go, move 988; handoffs/326-r3-plan.md §1, §5), carrying out decisions/0170 §5's Amendment (\"Code suggests zones (sub-hubs) for every hub now … The suggester is code, not AI\") and Jason's rulings on #326 (move 736: computed zones plus curated themes; move 741: drive time by density; move 855). ZoneSuggester works out a hub's zones from its towns: pull = people (2020 Census, log scale) plus a tourism weight (landmarks people can see through Landmarks::visibleSql, lodging share of listings, seasonal homes from place_profile); seeds in pull order, each farther than 30/45/90 drive minutes (dense/middle/rural, TownNearby's bands) from every other seed; every town to its nearest seed (ties: its county's seed, then the larger pull); a county with at most one seed stays whole unless its towns are more than 90 minutes apart. Drive minutes are the openrouteservice legs we hold (TravelLegs::held), else TravelLegs::estimate ('about'); it never calls out. Nations' land (0066; 0170 CMO (2)-(3)): a zone holding towns on a nation's land lists that land as the nation's own named land; a zone whose seed is on a nation's land has its name marked for the Privacy & 0066 Guard's step; no zone is named after a nation. Names are working names (\"<seed town> area\"), for the Editorial Director and CMO to curate; slugs keyed by the seed town (\"-area\" when a geo_hubs slug is taken), keys in regions.md's hub_aa: namespace. Saved as named, versioned snapshots (zone_snapshots, zone_members, created by the code), by #326's places job, only when what it reads changed and a new version only when the zones differ; staff can press Suggest again. The page shows the snapshot's zones, towns, reasons and the diff against today's geography, with one filter (changes, a nation's land, a state) and Adopt greyed with its reason: nothing moves until adoption (r3d, after the CTO's Tier 4). Parameters are constants until PR #3065 lets the Thresholds register take them. A town left out (no point to measure from) opens one data-gap ticket by itself (stable id), and the page says so; a failure is a ticket.",
+    "proposals": "",
+    "zip": "place-funnel-r3b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md": {
+            "sha": "03a22dbd4e603c6c37c4961273072efacf90b6b47c0ab80677941084094bfb64",
+            "size": 823,
+            "live_was": null
+        },
+        "app/scripts/place_coverage_tick.php": {
+            "sha": "2217c90dfd9091ab636b1784a58cc98c3230d722684b35edf8cba1db82677990",
+            "size": 2741,
+            "live_was": "293ab77ef7fc747fb1e61dc5d7856dad6d33480ac5aa082898817b999813711b"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "5129f20e22edcbac3dc28a18fe1beab5cb243a3ff46a053ef3c68ecfdf13109e",
+            "size": 73165,
+            "live_was": "c6e6a8c2c95f55ed63808e52f817a7a61db1e9380a7aead7e20eacde0ba1e396"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "0f0f7f4a7161910177ad37b87431f75703d8b7fc81fbd11e31c09079226feb62",
+            "size": 37401,
+            "live_was": "7d8cb60ba6924fcedee538cc9ce2701393ca9156da751711d70cfcc5c5c8a101"
+        },
+        "app/lib/ZoneSuggester.php": {
+            "sha": "59cf0f3147265d5152a34c305cfc8fcbbe6598ada6e8ed7570e0b8edf9c2477a",
+            "size": 41467,
+            "live_was": null
+        },
+        "website/admin/cluster-tools.php": {
+            "sha": "84ad269e617b8002f73a35f49dc11378c62f754bc5ce7104ce06a37359bd360b",
+            "size": 70110,
+            "live_was": "3ed6d533121fb7c01a04b9aae7ff0fc54d00bb08100ce8cb7a5f640db38e77e2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T23:04:40+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r3b.zip: 6 files."
+        }
+    ]
+}
