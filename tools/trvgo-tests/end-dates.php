@@ -27,7 +27,7 @@ $ok = function (bool $c, string $what) use (&$fail, &$n) { $n++; echo ($c ? 'ok 
 $throws = function (callable $f): string { try { $f(); return ''; } catch (RuntimeException $e) { return $e->getMessage(); } };
 
 $pdo = new PDO($dsn, getenv('TV_TEST_USER') ?: null, getenv('TV_TEST_PASS') ?: null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-foreach (['own_code_log', 'short_scans', 'short_codes', 'storefronts', 'staff_accounts', 'users', 'entities', 'member_plans'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
+foreach (['comms_messages', 'own_code_log', 'short_scans', 'short_codes', 'storefronts', 'staff_accounts', 'users', 'entities', 'member_plans'] as $t) $pdo->exec("DROP TABLE IF EXISTS $t");
 $pdo->exec("CREATE TABLE short_codes (id INT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(16) NOT NULL, word VARCHAR(40) NULL, kind VARCHAR(10) NOT NULL DEFAULT 'url', target VARCHAR(2048) NOT NULL DEFAULT '', target_key CHAR(40) NULL,
     payload TEXT NULL, title VARCHAR(120) NOT NULL DEFAULT '', style VARCHAR(255) NULL, owner_user_id INT NULL, entity_id INT NULL, dynamic TINYINT NOT NULL DEFAULT 0, active TINYINT NOT NULL DEFAULT 1,
     off_reason VARCHAR(200) NOT NULL DEFAULT '', scans INT UNSIGNED NOT NULL DEFAULT 0, last_scan_at DATETIME NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY code (code), UNIQUE KEY word (word), UNIQUE KEY target_key (target_key))");
@@ -134,6 +134,47 @@ OwnCodes::ticket($pdo, 'own-codes-test', 'a test failure', 'detail');
 $ok(count(SupportIntake::$nogo) === 1 && str_contains(SupportIntake::$nogo[0], 'its ticket could not be opened'), 'if the ticket can\'t be opened either, the control log\'s No-go records it');
 SupportIntake::$boom = false;
 
+// 6b. CTO Tier 4 (move 864) and Release & QA (move 862): one run at a time; take-back under the code's row lock; a message already sent counts as told; the end date by Honolulu's day
+$ok(OwnCodes::END_ZONE === 'Pacific/Honolulu' && OwnCodes::endToday() === (new DateTime('now', new DateTimeZone('Pacific/Honolulu')))->format('Y-m-d'), 'the job measures end dates by Pacific/Honolulu\'s date (nothing ends early, whatever hour it runs)');
+$ok(str_contains((string) file_get_contents("$root/app/lib/OwnCodes.php"), 'self::tickLocked($pdo, $today ?? self::endToday(), $out)'), 'tick() with no day given uses endToday()');
+$h = OwnCodes::create($pdo, 7, '/plans.php', 'Lock check');
+OwnCodes::assign($pdo, 7, $h['id'], 'member@example.com', 'x', 'grant', $plus($today, 2));
+$p2 = new PDO($dsn, getenv('TV_TEST_USER') ?: null, getenv('TV_TEST_PASS') ?: null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$p2->query("SELECT GET_LOCK('own_codes_tick', 0)");   // another run holds the job
+$r = OwnCodes::tick($pdo, $plus($today, 3));
+$ok(!empty($r['busy']) && $r['expired'] === 0 && OwnCodeLedger::openGrant($pdo, $h['id']) !== null, 'two runs at once: the second finds the lock held and does nothing');
+$p2->query("SELECT RELEASE_LOCK('own_codes_tick')");
+$ok(OwnCodes::tick($pdo, $plus($today, 3))['expired'] === 1 && OwnCodes::tick($pdo, $plus($today, 3))['expired'] === 0, 'once free, one run ends the grant once; a run after it finds nothing');
+$ok(count(array_filter(OwnCodeLedger::rows($pdo, $h['id']), fn ($r) => $r['event'] === 'expired')) === 1, 'one expired row for the grant');
+$ok(str_contains((string) file_get_contents("$root/app/scripts/own_codes_tick.php"), "if (!empty(\$r['busy'])) { echo \"Already running"), 'the script says "Already running" and exits 0 when the lock is held');
+// a staff Assign between the job's read and its take-back: the take-back of the old grant is refused under the lock, nothing wiped
+$k = OwnCodes::create($pdo, 7, '/plans.php', 'Race check');
+OwnCodes::assign($pdo, 7, $k['id'], 'member@example.com', 'x', 'grant', $plus($today, 2));
+$old = OwnCodeLedger::openGrant($pdo, $k['id']);
+OwnCodes::unassign($pdo, 7, $k['id']); OwnCodes::assign($pdo, 7, $k['id'], 'other@example.com', 'New partner', 'grant');   // what staff did meanwhile
+$tb = new ReflectionMethod('OwnCodes', 'takeBack'); $tb->setAccessible(true);
+$res = $tb->invoke(null, $pdo, 0, (int) $k['id'], 'expired', (int) $old['id']);
+$kc = $pdo->query('SELECT * FROM short_codes WHERE id = ' . $k['id'])->fetch(PDO::FETCH_ASSOC);
+$ok($res === null && (int) $kc['owner_user_id'] === 21 && OwnCodeLedger::openGrant($pdo, $k['id'])['name'] === 'other@example.com' && !in_array('expired', array_column(OwnCodeLedger::rows($pdo, $k['id']), 'event'), true), 'an Assign meanwhile is left alone: no wipe, no expired row; the ledger matches short_codes');
+// the take-back waits on the code's row lock (it reads under FOR UPDATE inside its transaction)
+OwnCodes::unassign($pdo, 7, $k['id']); OwnCodes::assign($pdo, 7, $k['id'], 'member@example.com', 'x', 'grant', $plus($today, 2));
+$p2->exec('SET SESSION innodb_lock_wait_timeout = 2');
+$pdo->beginTransaction(); $pdo->query('SELECT id FROM short_codes WHERE id = ' . $k['id'] . ' FOR UPDATE');
+$waited = (function () use ($p2, $k) { try { OwnCodes::unassign($p2, 7, (int) $k['id']); return 'ran'; } catch (Throwable $e) { return $e->getMessage(); } })();
+$pdo->rollBack();
+$ok(str_contains($waited, 'Lock wait'), 'take-back waits on the code\'s row lock held by another (no read outside its transaction)');
+// a notice that already went (a run stopped between sending and its ledger row): recorded as told, no ticket
+$pdo->exec("CREATE TABLE comms_messages (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40), thing VARCHAR(120), to_user INT)");
+$m2 = OwnCodes::create($pdo, 7, '/plans.php', 'Sent before');
+OwnCodes::assign($pdo, 7, $m2['id'], 'member@example.com', 'x', 'grant', $plus($today, 10));
+$mg = OwnCodeLedger::openGrant($pdo, $m2['id']);
+$pdo->prepare("INSERT INTO comms_messages (kind, thing, to_user) VALUES ('code.grant', ?, 20)")->execute(['own-code-grant-' . (int) $mg['id'] . '-ending']);
+Notify::$sent = []; SupportIntake::$got = []; Notify::$reach = 0;
+$r = OwnCodes::tick($pdo, $today);
+Notify::$reach = 1;
+$mine = fn (array $xs, string $key) => array_filter($xs, fn ($x) => str_contains((string) ($x[$key] ?? ''), 'own-code-grant-' . (int) $mg['id'] . '-') || str_contains((string) ($x[$key] ?? ''), 'own-codes-tell-' . (int) $mg['id'] . '-'));
+$ok(OwnCodeLedger::answered($pdo, (int) $mg['id'], ['notice']) && $mine(array_map(fn ($x) => $x['about'], Notify::$sent), 'thing') === [] && $mine(SupportIntake::$got, 'id') === [], 'a notice already in Notify\'s messages is recorded as told: not sent again, no false ticket');
+
 // 7. the admin: Assign asks an optional end date (no greyed "coming"); the drawer offers Undo of an expiry; act() does it
 $tools = require "$root/app/admin/tools.php";
 $t = $tools['market/codes'];
@@ -141,7 +182,9 @@ $f = OwnCodes::create($pdo, 7, '/plans.php', 'Drawer check');
 $dr = $t['get']($pdo, (int) $f['id']);
 $as = array_values(array_filter($dr['acts'], fn ($x) => $x['key'] === 'assign'))[0];
 $endsAsk = array_values(array_filter($as['asks'], fn ($x) => $x[0] === 'ends_on'))[0];
-$ok($endsAsk[2] === 'input' && ($endsAsk[5] ?? '') === 'optional' && str_contains($endsAsk[1], 'Ends (optional)') && str_contains($endsAsk[1], 'told 14 days ahead') && !str_contains(json_encode($as), 'coming: codes return'), 'Assign: Ends is an optional date field saying they\'re told 14 days ahead; no "End dates (coming)"');
+$ok($endsAsk[2] === 'date' && ($endsAsk[5] ?? '') === 'optional' && $endsAsk[4] === [$plus(gmdate('Y-m-d'), 1), gmdate('Y-m-d', strtotime('+5 years'))] && str_contains($endsAsk[1], 'Ends (optional)') && str_contains($endsAsk[1], 'told 14 days ahead') && !str_contains(json_encode($as), 'coming: codes return'), 'Assign: Ends is an optional date picker (from tomorrow to 5 years), saying they\'re told 14 days ahead; no "End dates (coming)" (PM move 859)');
+$kit = (string) @file_get_contents("$root/website/js/admin-kit.js");
+if ($kit !== '') $ok(str_contains($kit, "if (q[2] === 'date') return '<label>' + esc(q[1]) + '<input class=\"ak-in\" type=\"date\"") && str_contains($kit, "' min=\"' + esc(q[4][0])"), 'admin-kit draws an action\'s date field as the browser\'s date picker, with its earliest and latest');
 $msg = $t['act']($pdo, (int) $f['id'], 'assign', ['email_or_number' => 'member@example.com', 'how' => 'grant', 'ends_on' => $plus($today, 30), 'why' => 'Drawer test'], 7);
 $ok(str_contains($msg, 'until ' . $plus($today, 30)) && str_contains($msg, 'told 14 days ahead'), 'Assign\'s answer says until when, and that they\'re told ahead');
 $dr = $t['get']($pdo, (int) $f['id']);

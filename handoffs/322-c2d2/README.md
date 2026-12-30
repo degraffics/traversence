@@ -23,9 +23,21 @@ The follow-up C2d's builder set out (handoffs/322-c2d/README.md; move 831) and t
   to us, they can no longer change where it opens and we may point it elsewhere. The ledger's notice line says "after" its date.
   FAQ 0136 says it (R16).
 - Money: grants are free, comps at list price in the memo; nothing charges, invoices or orders (R29, R36; tested).
-- Tests: `tools/trvgo-tests/end-dates.php` (46, MariaDB, tools.php's own get()/act()), `ledger.php` (60; its "coming" checks now
+- Tests: `tools/trvgo-tests/end-dates.php` (56, MariaDB, tools.php's own get()/act()), `ledger.php` (60; its "coming" checks now
   read the switch on), `own-codes.php` (97), `claim-word.php`. Renders: `assign-390.png`, `assign-1280.png`, `notice-390.png`
   (no sideways scroll), from tools.php's own get()/act() and OwnCodes' own words, sample state.
+
+**Rework on the CTO's Tier 4 No-go (move 864), Release & QA's notes (move 862) and the PM's follow-up (move 859):**
+- `tick()` runs under `GET_LOCK('own_codes_tick', 0)`; a run that finds it held does nothing (the script says "Already running",
+  exit 0). On SQLite (the own-codes tests' one process) there's nothing to lock.
+- `takeBack()` makes the ledger table first, then in its transaction locks the code's row (`SELECT … FOR UPDATE`) and reads its
+  grant again under the lock; tick passes the grant it means, and one that isn't the open grant any more is left alone (null):
+  a staff Assign or Undo meanwhile is never wiped, and the ledger matches `short_codes`.
+- A message already in Notify's `comms_messages` (`kind` code.grant, its `thing`) counts as told: the notice row is written,
+  no false "could not be told" ticket.
+- End dates are measured by Pacific/Honolulu's date (`OwnCodes::endToday`, `END_ZONE`), whatever hour the job runs.
+- Ends is the browser's date picker: admin-kit draws an action's `'date'` field as `type=date` with `q[4]` = [earliest, latest]
+  (tomorrow to 5 years here).
 
 Admin's test: Assign with an end date → the answer says until when and that they're told; the holder's drawer says when it comes
 back by itself; after it comes back → "Undo: give it back to <account>", one press, says it's given back; a holder not reached →
