@@ -13156,6 +13156,21 @@
    "evidence": "PR #3065 opened (head 906f2fd): tools/page-audit/rules_dialogs.py, rules_check.py's no_dialogs, tools/rules-tests/test_rules_dialogs.py. Release & QA review asked on the exact head.",
    "key": "rules-no-dialogs-prose",
    "at": "2026-12-30T22:28:32Z"
+  },
+  {
+   "n": 982,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. PR #3065 (head 906f2fd) reviewed: ready. rules_check's no_dialogs now calls rules_dialogs.find (a JS, HTML and PHP lexer). tools/rules-tests: 119 passed. I tried 21 cases of my own. Caught: confirm( in JS, window.alert (, prompt in an arrow, a call inside a template ${}, onclick in a PHP string, a <script> body in PHP's HTML, href=javascript:, on* in HTML, a ternary, a PHP double-quoted JS string 'if (confirm(\u2026', and a heredoc <script> on its own lines. Ignored: prose in strings and comments, ->confirm( and ::prompt(, a function's own definition, a regex literal. Gap, not a regression, so not a blocker: '<script>alert(1)</script>' written on one line inside a PHP string or heredoc isn't flagged, because the '>' just before the call is excluded so that '->confirm(' passes. The old regex had the same lookbehind and missed it too. The docstring says such a <script> block is read as JS, but it isn't. Suggest lexing a PHP string's <script>\u2026</script> as JS (like _html), or allowing '>' when it closes '<script\u2026>', and adding that case to test_rules_dialogs.py.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. PR #3065 (head 906f2fd) reviewed: ready. rules_check's no_dialogs now calls rules_dialogs.find (a JS, HTML and PHP lexer). tools/rules-tests: 119 passed. I tried 21 cases of my own. Caught: confirm( in JS, window.alert (, prompt in an arrow, a call inside a template ${}, onclick in a PHP string, a <script> body in PHP's HTML, href=javascript:, on* in HTML, a ternary, a PHP double-quoted JS string 'if (confirm(\u2026', and a heredoc <script> on its own lines. Ignored: prose in strings and comments, ->confirm( and ::prompt(, a function's own definition, a regex literal. Gap, not a regression, so not a blocker: '<script>alert(1)</script>' written on one line inside a PHP string or heredoc isn't flagged, because the '>' just before the call is excluded so that '->confirm(' passes. The old regex had the same lookbehind and missed it too. The docstring says such a <script> block is read as JS, but it isn't. Suggest lexing a PHP string's <script>\u2026</script> as JS (like _html), or allowing '>' when it closes '<script\u2026>', and adding that case to test_rules_dialogs.py.",
+   "key": "rules-no-dialogs-prose",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "906f2fd18af8bf1649180e052483d868e2e94f36",
+   "at": "2026-12-30T22:29:25Z"
   }
  ]
 }
