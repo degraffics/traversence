@@ -9009,6 +9009,18 @@
    "verdict": "changes",
    "sha": "de9b49f47fa5c92062d863402f5c648e4c8f831a6743772e915b92d9faae4e3d",
    "at": "2026-12-30T16:20:54Z"
+  },
+  {
+   "n": 675,
+   "event": "record",
+   "kind": "decision",
+   "note": "CTO pre-review of #326 r1 (PR #3046 at 111c338b), the resolver. The gate comes on the final sha, after the cluster-panel fix. PRIOR RULING CHECK for removing IntakeStager::defaultGeoHubId, DEFAULT_GEO_HUB_SLUG and the ancient-borderlands fallbacks: PASSES. decisions/0170 line 10 says 'Replaces: DEFAULT_GEO_HUB_SLUG and every hard-coded ancient-borderlands fallback', and on live mirror bf\u2026 every caller (IntakeStager 521 and 726, AddBusiness 191, CrawlerIngest's resolveMicroClusterId and upsertEntity, api/ingest.php, IntakeClusters, settings.php, review.php) is in this zip and moved to PlaceResolver. One leftover that isn't: app/ui/outside-services.php:311 still lists 'Default place' / DEFAULT_GEO_HUB_SLUG. Add it to the zip (remove or reword the entry) so the registry tells the truth (R20). PlaceResolver: zoneFor() only reads (zip_coordinates, geo_hubs, hubs). The cascade is town \u2192 zone \u2192 continental hub \u2192 'no hub yet', and nothing defaults. Zone geography is derived from regions.md (app/data/zone-towns.php, its cited source), not invented (R28). It places at hub and cluster level only, with no coordinates or pins, so 0066's nations' land rules (R33) aren't touched. Demand is counted through SearchDemand.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "CTO pre-review of #326 r1 (PR #3046 at 111c338b), the resolver. The gate comes on the final sha, after the cluster-panel fix. PRIOR RULING CHECK for removing IntakeStager::defaultGeoHubId, DEFAULT_GEO_HUB_SLUG and the ancient-borderlands fallbacks: PASSES. decisions/0170 line 10 says 'Replaces: DEFAULT_GEO_HUB_SLUG and every hard-coded ancient-borderlands fallback', and on live mirror bf\u2026 every caller (IntakeStager 521 and 726, AddBusiness 191, CrawlerIngest's resolveMicroClusterId and upsertEntity, api/ingest.php, IntakeClusters, settings.php, review.php) is in this zip and moved to PlaceResolver. One leftover that isn't: app/ui/outside-services.php:311 still lists 'Default place' / DEFAULT_GEO_HUB_SLUG. Add it to the zip (remove or reword the entry) so the registry tells the truth (R20). PlaceResolver: zoneFor() only reads (zip_coordinates, geo_hubs, hubs). The cascade is town \u2192 zone \u2192 continental hub \u2192 'no hub yet', and nothing defaults. Zone geography is derived from regions.md (app/data/zone-towns.php, its cited source), not invented (R28). It places at hub and cluster level only, with no coordinates or pins, so 0066's nations' land rules (R33) aren't touched. Demand is counted through SearchDemand.",
+   "ticket": 326,
+   "at": "2026-12-30T16:21:26Z"
   }
  ]
 }
