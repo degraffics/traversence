@@ -40,6 +40,8 @@ Redirects are **302** (temporary), so a changeable code can be pointed somewhere
 
 ### Static is free for anyone; saved codes need a plan
 
+*Replaced by 0098 4a and 0095/0096: every GO Code now routes through trvgo.us and is counted, except Wi-Fi (`QrIssue::DIRECT`); see the 2026-12-30 C2c note below for the words.*
+
 - **Static codes** hold the link, text, phone, text message, email, Wi-Fi or contact card itself. Anyone makes them at
   /qr/, signed in or not; nothing typed is kept. Free.
 - **Saved codes** are trvgo.us codes: change where they go after printing, switch off, scan counts. They need the **QR
@@ -183,14 +185,18 @@ Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call
 - **Scans vs typed (~16:20).** One code serves both. Its GO Code holds `trvgo.us/<word or code>?src=qr`; a typed or
   followed visit has no `src`. `short_scans` counts per code, day and kind of device, scans (`qr`) and typed (`typed`)
   apart beside the total `n` (NULL on the days before, shown as "from before"); never who. The visitor's query (src, utm)
-  goes on only to our own pages; another site never gets it (the CTO's move 652). Bought GO Codes (`?issued=`) don't
-  carry `src` yet: their visits count as typed.
-- **The words (~16:21, move 668)**, used on the admin page (folded above the list), in the FAQ and here:
-  - **Short code:** the trvgo.us address (random letters, or a word on ours). Every visit is counted. **Dynamic:** where
-    it goes can be changed after printing; **static:** locked to where it goes, still counted.
-  - **GO Code:** the QR image (its design and print file) that carries a short code.
-  - **Plain QR:** a QR that holds the destination itself (0094's free static codes for a link, Wi-Fi or a contact card).
-    It never passes through trvgo.us, so it isn't counted and can't be changed.
+  goes on only to our own pages; another site never gets it (the CTO's move 652). GO Codes downloaded before this release
+  carry no `src`: their scans count as typed.
+- **The words (Jason ~16:21 UTC, recorded on #322; the ADR manager's correction from 0098 4a)**, used on the admin page
+  (folded above the list), in the FAQ and here, "dynamic" and "static" only in this sense:
+  - **Short code:** the trvgo.us address (random letters, or a word on ours). The **GO Code** (the QR image, its design
+    and print file) carries it; both lead to the same one destination.
+  - **Dynamic:** staff or the owner can change the destination. **Static:** the destination is locked.
+  - **Counts:** dynamic or static, every trvgo.us code is counted, scans vs typed, by kind of device, never who. Bought
+    GO Codes, static ones included (`issueGo`, dynamic 0), hold `?src=qr` too (`QrIssue::qrData`).
+  - **Plain QR (not counted):** only a Wi-Fi GO Code (`QrIssue::DIRECT`): it holds the network itself so a phone joins in
+    one tap, with no trvgo.us in between, so it can't be counted.
+- **Suggest a change to 0094 (Jason, 16:18 UTC), recorded here:** the scans vs typed split above.
 - Code: `app/lib/OwnCodes.php`, `app/lib/ShortCodes.php`, `trvgo/index.php`, `website/api/qr.php`,
   `app/migrations/2026-12-30-own-code-words.sql`; tests `tools/trvgo-tests/word-codes.php`, `own-codes.php`,
   `claim-word.php`; FAQ `0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md`.
