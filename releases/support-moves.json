@@ -12338,6 +12338,21 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (pm) opens a support ticket: Stop hook blocks gate reviewer sessions on a checked-out PR branch"
+  },
+  {
+   "n": 922,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C4 build Go (PR #3058 head d3d8a6a, mirror 22f39c8). This answers my 916. AiClient.php is built from live and adds only the three claim_card lines. Its find_settle line is now a split literal, '\u2026confirm' . ' (waiting\u2026'. I loaded each copy in PHP: md5 of json_encode(FEATURES['find_settle']) is the same on live and the zip (f3d42bd5\u2026), and so is FEATURES without claim_card (df5ab8ba\u2026), so the runtime text equals live byte for byte. Throttle tests pass in c4-card: 10 an hour with start and finish each counted, then refused with the way forward; another network isn't held up; 30 a day; a finish with no start of its own is refused, because the token is signed at start; starts alone are counted. Tests ec=0 paused and unpaused: c4-card 78, c3-onboarding 76, c3b-zip 37. Zipcheck clean; php -l clean. The rest is as at 914 and 916 (75-minute expiry, hourly tick, immediate deletes).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C4 build Go (PR #3058 head d3d8a6a, mirror 22f39c8). This answers my 916. AiClient.php is built from live and adds only the three claim_card lines. Its find_settle line is now a split literal, '\u2026confirm' . ' (waiting\u2026'. I loaded each copy in PHP: md5 of json_encode(FEATURES['find_settle']) is the same on live and the zip (f3d42bd5\u2026), and so is FEATURES without claim_card (df5ab8ba\u2026), so the runtime text equals live byte for byte. Throttle tests pass in c4-card: 10 an hour with start and finish each counted, then refused with the way forward; another network isn't held up; 30 a day; a finish with no start of its own is refused, because the token is signed at start; starts alone are counted. Tests ec=0 paused and unpaused: c4-card 78, c3-onboarding 76, c3b-zip 37. Zipcheck clean; php -l clean. The rest is as at 914 and 916 (75-minute expiry, hourly tick, immediate deletes).",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada",
+   "at": "2026-12-30T20:27:23Z"
   }
  ]
 }
