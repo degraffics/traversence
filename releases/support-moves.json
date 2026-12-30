@@ -8368,6 +8368,18 @@
    "evidence": "CFO watch-item on C2 (move 623): staff shouldn't use our own codes pointed at a member's listing page, which would give away a free dynamic code that belongs on the QR plan. Follow-up to consider after C2 is live: refuse /listing/<id> destinations (or a member's storefront) on this path, or flag them for review, so the rule is kept in code rather than by people (R0).",
    "ticket": 322,
    "at": "2026-12-30T14:50:52Z"
+  },
+  {
+   "n": 626,
+   "event": "record",
+   "kind": "decision",
+   "note": "CTO hardening follow-up on C2 (move 624): AccountDeletion nulls a deleted member's code owner, which could make a member's old code read as one of ours. ShortCodes' own-code check (is()) should also require the payload's 'by' to be a staff login. Fold it into the listing-page follow-up (move 625) after C2 is live.",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "CTO hardening follow-up on C2 (move 624): AccountDeletion nulls a deleted member's code owner, which could make a member's old code read as one of ours. ShortCodes' own-code check (is()) should also require the payload's 'by' to be a staff login. Fold it into the listing-page follow-up (move 625) after C2 is live.",
+   "ticket": 322,
+   "at": "2026-12-30T14:51:09Z"
   }
  ]
 }
