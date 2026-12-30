@@ -12447,6 +12447,20 @@
    "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/claim-tests/c4-card.php\n\nIf only the test changed: the builder pushes it to PR #3058. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3058. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3058's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/trvgo-claim-c4.zip --mirror \"<mirror folder>\" --test tools/claim-tests/c4-card.php\n\nRelease: trvgo-claim-c4.zip, PR #3058\nReason code: named-test (exit 1)\nrelease-send d3d8a6a4d8a6 eca427e6cf",
    "ticket": 322,
    "at": "2026-12-30T20:31:50Z"
+  },
+  {
+   "n": 930,
+   "event": "record",
+   "kind": "action",
+   "note": "C4: release-send refused head d3d8a6a4 (named test c4-card.php). The fault was in the test, not the zip: its temporary claims folder was made four levels above the laid tree (outside the runner's writable space). Fixed in head 22656491: AccountBoundary::$home (TV_TEST) points at the test's own temp home. The zip is unchanged (2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada), so its gate records still count. Passes laid shallow and under donewhen.py; preflight passed. Waits for build, CFO and CTO on 2c6db0bd.",
+   "role": "Builder (C4)",
+   "session": "session_01CXLi5i4XNnYb9MST73zkgz",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3058"
+   ],
+   "evidence": "C4: release-send refused head d3d8a6a4 (named test c4-card.php). The fault was in the test, not the zip: its temporary claims folder was made four levels above the laid tree (outside the runner's writable space). Fixed in head 22656491: AccountBoundary::$home (TV_TEST) points at the test's own temp home. The zip is unchanged (2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada), so its gate records still count. Passes laid shallow and under donewhen.py; preflight passed. Waits for build, CFO and CTO on 2c6db0bd.",
+   "ticket": 322,
+   "at": "2026-12-30T20:33:44Z"
   }
  ]
 }
