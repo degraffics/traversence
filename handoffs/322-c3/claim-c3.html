@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#322 C3 claim.php mockup</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--sec-e:#DBD2BA;--card:#F6F1E4;--card-e:#E3DBC6;--ink:#2A1D14;--umber:#3E2B1F;--meta:#5C4A36;--link:#92400E;--box:#8D7E68;--sage:#92BEA5;--amber:#8f5600;--vellum:#EFE3C8}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.bar{background:var(--umber);color:var(--vellum);display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem}
+.bar .logo{font-family:Georgia,serif;font-weight:700;font-size:1.1rem;letter-spacing:.02em}
+.bar a{color:var(--vellum);font-size:.85rem;text-decoration:none;opacity:.9}.bar .sp{flex:1}
+.wrap{max-width:42rem;margin:0 auto;padding:1rem}
+.lab{font:600 .7rem/1 ui-monospace,monospace;color:#fff;background:#7D6B8D;display:inline-block;padding:.3rem .5rem;border-radius:.3rem;margin:1.6rem 0 .4rem}
+h1{font-family:Georgia,serif;font-size:1.8rem;margin:.4rem 0 .2rem;color:var(--ink)}h2{font-family:Georgia,serif;font-size:1.15rem;margin:0 0 .4rem}
+.sub{color:var(--meta);margin:0 0 .6rem}.tag{font-family:Georgia,serif;font-style:italic;color:var(--meta);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--card-e);border-radius:1rem;padding:1rem 1.1rem;margin-top:.8rem}
+.sec{background:var(--sec);border:1px solid var(--sec-e);border-radius:1rem;padding:1rem 1.1rem;margin-top:.8rem}
+label.l{display:block;font-size:.78rem;font-weight:600;margin:.7rem 0 .25rem}
+.in{width:100%;background:#fff;border:1px solid var(--box);border-radius:.6rem;padding:.6rem .75rem;font-size:.95rem;color:var(--ink)}
+.row{display:flex;gap:.6rem}.row>*{flex:1}.row .st{flex:0 0 5.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-weight:700;font-size:.95rem;border-radius:.7rem;padding:.7rem 1.1rem;border:1px solid var(--box);background:var(--card);color:var(--ink)}
+.btn.go{background:var(--link);border-color:var(--link);color:var(--page)}.btn.w{width:100%;margin-top:.9rem}
+.q{font-size:.85rem;color:var(--link);text-decoration:underline}.m{font-size:.78rem;color:var(--meta)}
+.ac{border:1px solid var(--box);border-top:0;border-radius:0 0 .6rem .6rem;background:#fff;margin-top:-.3rem}
+.ac div{padding:.45rem .75rem;font-size:.88rem;border-top:1px solid var(--card-e)}.ac b{color:var(--link)}
+.biz{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--card-e);border-radius:.8rem;padding:.75rem .9rem;margin-top:.55rem}
+.biz .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--vellum);border:1px solid var(--card-e);display:flex;align-items:center;justify-content:center}
+.biz .nm{font-weight:700;color:var(--link);text-decoration:underline}.biz .f{flex:1;min-width:0}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:.12rem .55rem;background:var(--vellum);color:var(--ink)}.pill.s{background:var(--sage)}
+.note{border-left:4px solid var(--sage);background:var(--card);padding:.7rem .9rem;border-radius:.5rem;margin-top:.6rem;font-size:.9rem}
+.note.a{border-left-color:var(--amber)}
+.strip{display:flex;gap:.4rem;margin:.2rem 0 .2rem;list-style:none;padding:0}
+.strip li{flex:1;display:flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;background:var(--card);border:1px solid var(--card-e);border-radius:.6rem;padding:.5rem .55rem;color:var(--meta)}
+.strip li i{font-style:normal;flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--umber);color:var(--vellum);display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.strip li.on{border-color:var(--link);color:var(--ink);box-shadow:0 0 0 2px rgba(146,64,14,.18)}.strip li.done i{background:var(--sage);color:var(--ink)}
+.coming{display:flex;gap:.6rem;align-items:center;opacity:.55;font-size:.85rem;border:1px dashed var(--box);border-radius:.6rem;padding:.5rem .7rem;margin-top:.4rem}
+.tip{background:var(--vellum);border-radius:.6rem;padding:.55rem .7rem;font-size:.8rem;margin-top:.5rem}.tip b{color:var(--ink)}
+.tip ul{margin:.35rem 0 0 1.1rem;padding:0}
+.chips span{display:inline-block;background:var(--vellum);border:1px solid var(--card-e);border-radius:999px;padding:.2rem .6rem;font-size:.8rem;margin:.15rem .2rem 0 0}
+.chips span.main{background:var(--umber);color:var(--vellum)}
+details{margin-top:.8rem}summary{font-weight:600;font-size:.88rem;color:var(--link);cursor:pointer}
+.chk{display:flex;gap:.5rem;font-size:.88rem;margin-top:.7rem;align-items:flex-start}
+.code{display:flex;gap:.4rem}.code span{width:2.6rem;height:3rem;border:1px solid var(--box);border-radius:.5rem;background:#fff;display:flex;align-items:center;justify-content:center;font:700 1.3rem ui-monospace,monospace}
+.help{text-align:center;font-size:.82rem;color:var(--meta);border-top:1px solid var(--sec-e);margin-top:1.4rem;padding:1rem .5rem 2rem}
+.help a{color:var(--link)}
+.big{font-size:1.05rem}.win{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+@media(max-width:767px){.wrap{padding:.5rem 3px}.card,.sec{border-radius:.5rem}h1{font-size:1.5rem;padding:0 .5rem}.sub,.lab,.tag{margin-left:.5rem}
+ .strip li span{display:none}.strip li.on span{display:inline}}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+</style></head><body>
+<header class="bar"><span class="logo">Traversence</span><a href="#">‹ Back to Get Local</a><span class="sp"></span><a href="#">Help</a></header>
+<main class="wrap">
+
+<section id="p0">
+<span class="lab">PHASE 0 · Who &amp; Where (first screen, above the fold)</span>
+<h1>Claim or Add Your Free Listing</h1>
+<p class="sub">Let’s check if your business is already on Traversence.</p>
+<form class="card">
+ <label class="l">Who · Business name</label><input class="in" value="Ruby's Diner">
+ <div class="ac"><div><b>Ruby’s Diner</b> · Payson, AZ · Restaurant</div><div><b>Ruby’s</b> Nails &amp; Spa · Payson, AZ</div></div>
+ <label class="l">Where · Town or city, state</label>
+ <div class="row"><input class="in" value="Payson"><input class="in st" value="AZ"></div>
+ <button class="btn go w" type="button">Find My Business</button>
+ <p style="text-align:center;margin:.7rem 0 0"><a class="q" href="#">Not the owner? Suggest a business instead</a></p>
+</form>
+<p class="tag" style="text-align:center">Building connections &amp; commerce to grow local economies.</p>
+</section>
+
+<section id="p1">
+<span class="lab">PHASE 1a · Unclaimed match</span>
+<div class="sec"><h2>Is this your business?</h2>
+ <div class="biz"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/></svg></span><div class="f"><span class="nm">Ruby’s Diner</span> <span class="pill">No owner yet</span><div class="m">Payson, AZ · Restaurant · 512 S Beeline Hwy</div></div></div>
+ <button class="btn go w" type="button">Claim This Listing</button>
+ <p class="m" style="text-align:center">Not it? <a class="q" href="#">My business isn’t listed here</a></p></div>
+
+<span class="lab">PHASE 1b · Several matches</span>
+<div class="sec"><h2>We found 3 close matches. Which location is yours?</h2>
+ <div class="biz"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/></svg></span><div class="f"><span class="nm">Nexus Fitness</span><div class="m">Payson, AZ · Gym · <b>201 W Main St</b></div></div><button class="btn" type="button">Choose</button></div>
+ <div class="biz"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/></svg></span><div class="f"><span class="nm">Nexus Fitness</span><div class="m">Payson, AZ · Gym · <b>800 E Hwy 260, Unit B</b></div></div><button class="btn" type="button">Choose</button></div>
+ <div class="biz"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/></svg></span><div class="f"><span class="nm">Nexus Fitness LLC</span> <span class="pill s">Managed by owner</span><div class="m">Star Valley, AZ · Gym · 3 Moonlight Dr</div></div><button class="btn" type="button">Request access</button></div>
+ <button class="btn w" type="button">My business isn’t listed here</button></div>
+
+<span class="lab">PHASE 1c · Already claimed</span>
+<div class="sec"><h2>This listing is already managed by an owner.</h2>
+ <div class="biz"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/></svg></span><div class="f"><span class="nm">Ruby’s Diner</span> <span class="pill s">Managed by owner</span><div class="m">Payson, AZ · Restaurant · 512 S Beeline Hwy</div></div></div>
+ <p class="m">If you run it too, ask for access and our team checks with the current owner. If you think the owner is wrong, you can question it.</p>
+ <div class="row" style="margin-top:.6rem"><button class="btn go" type="button">Request Access</button><button class="btn" type="button">Contact Support</button></div>
+ <p class="m" style="margin-top:.6rem"><a class="q" href="#">Question this listing’s owner</a> · <a class="q" href="#">Search again</a></p></div>
+
+<span class="lab">PHASE 1d · No match → Add</span>
+<div class="note"><b>Ruby’s Diner in Payson, AZ isn’t listed yet</b>, let’s get you live in 2 minutes. <a class="q" href="#">Search again</a></div>
+<p class="m" style="margin-left:.5rem">The Add form (Phase 2) opens right under this line with the name, town and state filled in.</p>
+</section>
+
+<section id="p2">
+<span class="lab">PHASE 2 · 3-step strip, the essentials, the code</span>
+<ol class="strip"><li class="on"><i>1</i><span>Confirm details</span></li><li><i>2</i><span>Enter email code</span></li><li><i>3</i><span>Publish stories &amp; offers</span></li></ol>
+<form class="card">
+ <h2>Your business</h2>
+ <div class="coming"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/></svg> Snap your business card to fill this in · <i>coming</i></div>
+ <div class="coming"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg> Fill in from your website · <i>coming</i></div>
+ <label class="l">Business name</label><input class="in" value="Ruby's Diner">
+ <div class="row"><div><label class="l">Town or city</label><input class="in" value="Payson"></div><div class="st"><label class="l">State</label><input class="in" value="AZ"></div></div>
+ <label class="l">Categories · up to 4, the first is the main one</label>
+ <div class="chips"><span class="main">Restaurant</span><span>Breakfast</span><span>+ Add</span></div>
+ <label class="l">Business phone · a cell is fine</label><input class="in" value="(928) 555-0142">
+ <label class="l">Street address</label><input class="in" value="512 S Beeline Hwy">
+ <p class="m" style="margin:.35rem 0 0"><button class="btn" type="button" style="padding:.35rem .7rem;font-size:.8rem"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/></svg> Use where I am now</button> Only used to set your first map pin if you don’t have a street address.</p>
+ <div class="tip"><b>Pro tip: match your Name, Address &amp; Phone (NAP).</b> Use exactly what you show on Google, Facebook or your card. <a class="q" href="#">Why does this matter?</a>
+  <ul><li>Builds trust with Google &amp; AI search.</li><li>Helps customers actually reach you.</li><li>Keeps your reviews in one place, not split across duplicates.</li></ul></div>
+ <details><summary>Add hours, website, Facebook &amp; what you offer (optional)</summary></details>
+ <hr style="border:0;border-top:1px solid var(--card-e);margin:1rem 0">
+ <h2>Confirm it’s you</h2>
+ <label class="l">Your email · private, never shown on your listing</label><input class="in" value="ruby.payson@gmail.com">
+ <label class="l">Your mobile number · for your account, private</label><input class="in" value="(928) 555-0142">
+ <label class="chk"><input type="checkbox" checked> I’m 18 or older and I run or work for this business.</label>
+ <button class="btn go w" type="button">Email Me My Activation Code</button>
+ <p class="m" style="text-align:center;margin-top:.4rem">Nothing is saved until you enter the code. It signs you in, or makes your free account.</p>
+</form>
+
+<span class="lab">PHASE 2 · step 2, the code (same card, after the send)</span>
+<ol class="strip"><li class="done"><i>✓</i><span>Confirm details</span></li><li class="on"><i>2</i><span>Enter email code</span></li><li><i>3</i><span>Publish stories &amp; offers</span></li></ol>
+<div class="card"><h2>Enter the 6-digit code</h2><p class="m">Sent to ruby.payson@gmail.com · <a class="q" href="#">Change email</a></p>
+ <div class="code"><span>4</span><span>8</span><span>1</span><span></span><span></span><span></span></div>
+ <button class="btn go w" type="button">Confirm &amp; Claim</button>
+ <p class="m" style="text-align:center;margin-top:.5rem">No code? <a class="q" href="#">Send it again</a> · check spam · <a class="q" href="#">ask our team</a></p></div>
+</section>
+
+<section id="p3">
+<span class="lab">PHASE 3 · Confirmed, the next win (existing listing claimed)</span>
+<ol class="strip"><li class="done"><i>✓</i><span>Confirm details</span></li><li class="done"><i>✓</i><span>Enter email code</span></li><li class="on"><i>3</i><span>Publish stories &amp; offers</span></li></ol>
+<div class="card"><h2>You manage Ruby’s Diner now.</h2>
+ <p>Your listing shows <span class="pill s">Managed by owner</span>. Changes to its name, address or phone go to our team for a quick check first.</p>
+ <div class="note big"><b>Your next win:</b> add your first story, photo or offer.
+  <div class="win"><button class="btn go" type="button">Add a story</button><button class="btn" type="button">Add a photo</button><button class="btn" type="button">Add an offer</button></div></div>
+ <p class="m" style="margin-top:.7rem"><a class="q" href="#">See your listing</a> · <a class="q" href="#">Open your business dashboard</a> · <a class="q" href="#">Get the ✓ verified badge</a></p></div>
+<p class="m" style="margin-left:.5rem">A new listing (Add) shows instead: “Ruby’s Diner is on Traversence” with its review state per 0071, and the same next win.</p>
+</section>
+
+<footer class="help">Free to claim • No website needed • Prefer personal setup? Text/call Jason at <a href="#">602-708-3795</a> or email <a href="#">support@traversence.com</a></footer>
+</main></body></html>
