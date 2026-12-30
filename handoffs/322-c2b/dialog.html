@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Render: New GO code of ours, its Opens field (support #322 C2 follow-up)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:#3E2B1F;background:#FBF6EA}
+.bar{background:#3E2B1F;color:#FFFBF2;padding:.6rem 1rem;font-weight:700}
+.wrap{display:flex;gap:1rem;padding:1rem;max-width:1280px;margin:auto}
+.list{flex:1;min-width:0}.drawer{width:26rem;background:#FFFBF2;border:1px solid #EADFC4;border-radius:.8rem;padding:1rem}
+h1{font-family:Georgia,serif;font-size:1.5rem;margin:.2rem 0 .6rem}
+.b{display:inline-block;border:1px solid #CBB98D;background:#FFFBF2;border-radius:.5rem;padding:.4rem .8rem;font-weight:600}
+.b.go{background:#92400E;color:#fff;border-color:#92400E}.b.d{color:#B91C1C;border-color:#B91C1C}
+.f{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.f select,.f input{border:1px solid #CBB98D;border-radius:.5rem;padding:.35rem .5rem;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:.6rem;overflow:hidden}th,td{padding:.5rem .6rem;border-bottom:1px solid #EFE6CF;text-align:left;font-size:.9rem}
+th{background:#F7EFDC}.pill{border-radius:1rem;padding:.05rem .5rem;font-size:.8rem;background:#DCFCE7}
+.form{background:#F7EFDC;border:1px solid #EADFC4;border-radius:.8rem;padding:.8rem;margin:.6rem 0}.form label{display:block;font-size:.85rem;margin:.4rem 0 .15rem}
+.form input,.form select{width:100%;border:1px solid #CBB98D;border-radius:.5rem;padding:.4rem}
+dl{display:grid;grid-template-columns:8rem 1fr;gap:.25rem .6rem;font-size:.88rem;margin:.6rem 0}dt{color:#7A6650}dd{margin:0;overflow-wrap:anywhere}
+.qr{width:96px;height:96px;background:repeating-conic-gradient(#3E2B1F 0 25%,#fff 0 50%) 0 0/16px 16px;border:6px solid #fff;outline:1px solid #EADFC4;float:right}
+.acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}.note{background:#DCFCE7;border-radius:.5rem;padding:.45rem .6rem;font-size:.88rem}
+a{color:#92400E}
+.dlg{max-width:30rem;margin:1rem auto;background:#FFFBF2;border:1px solid #EADFC4;border-radius:.8rem;padding:1rem;box-shadow:0 8px 30px rgba(62,43,31,.18)}
+.dlg .hd{display:flex;justify-content:space-between;align-items:center}.dlg .x{font-size:1.3rem;border:0;background:none}
+.dlg label{display:block;font-size:.88rem;margin:.6rem 0 .15rem}.dlg input,.dlg select{width:100%;border:1px solid #CBB98D;border-radius:.5rem;padding:.45rem;font:inherit;background:#fff}
+.ok{display:block;font-size:.82rem;color:#3E6B2F;margin-top:.2rem}.bad{display:block;font-size:.82rem;color:#9b2c1f;margin-top:.2rem}
+.cap{max-width:30rem;margin:1.2rem auto 0;font-size:.8rem;color:#7A6650}
+@media (max-width:767px){.dlg{margin:3px;border-radius:.5rem}.cap{margin:.8rem .5rem 0}}
+</style></head><body>
+<div class="bar">Admin · Market 360° · GO Codes &amp; short links</div>
+<p class="cap">1. A trvgo.us word becomes its page (no spell check on Opens: it's a link)</p>
+<div class="dlg"><div class="hd"><b>New GO code of ours</b><button class="x" aria-label="Close">×</button></div>
+ <label>Opens (any link, or a page on traversence.com)<input value="trvgo.us/claim" spellcheck="false"></label><small class="ok">Opens https://traversence.com/claim.php</small>
+ <label>Title: what it's printed on ("Business card, Jan 2027")<input value="Business card, Jan 2027"></label>
+ <label>Look<select><option>Brown on white (our brand)</option></select></label>
+ <p style="margin:.8rem 0 0;text-align:right"><span class="b go">Make it</span></p></div>
+<p class="cap">2. Any web link (Jason, 16:10 UTC): https:// added, shown as it will open</p>
+<div class="dlg"><div class="hd"><b>New GO code of ours</b><button class="x" aria-label="Close">×</button></div>
+ <label>Opens (any link, or a page on traversence.com)<input value="example.com/spring-sale" spellcheck="false"></label><small class="ok">Opens https://example.com/spring-sale</small></div>
+<p class="cap">3. The CTO's guards: a short link, an IP, javascript: and the like are refused, saying what to do</p>
+<div class="dlg"><div class="hd"><b>New GO code of ours</b><button class="x" aria-label="Close">×</button></div>
+ <label>Opens (any link, or a page on traversence.com)<input value="https://bit.ly/x" spellcheck="false"></label><small class="bad">bit.ly is on our list of sites our codes never open. Choose another link, or ask the CIO to review the list.</small></div>
+<p class="cap">4. The code's drawer: Assign to an account (market/codes.assign)</p>
+<div class="dlg"><b>Assign to an account</b><p style="margin:.2rem 0;font-size:.85rem;color:#7A6650">It becomes theirs, a dynamic code under their own rules (a free grant, or onto their plan). Undo takes it back while they still have it.</p>
+ <label>Account (a member's email, or a business's listing number)<input value="1234" spellcheck="false"></label>
+ <label>How<select><option>A free grant</option><option>Onto their plan</option><option>Offer it for a price (coming)</option></select></label>
+ <label>Why (for the record)<textarea style="width:100%;border:1px solid #CBB98D;border-radius:.5rem;padding:.45rem;font:inherit" rows="2">Chamber partner, Jan 2027</textarea></label>
+ <p style="margin:.6rem 0 0;text-align:right"><span class="b go">Give it to them now</span> <span class="b">Never mind</span></p></div>
+</body></html>
