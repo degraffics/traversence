@@ -7140,6 +7140,21 @@
    "evidence": "Prior Ruling Check: no removal; the release extends in place (R3). Visibility is already set by decisions/0184 (item 3: code sets visibility, restricted when a member is involved, on its own only narrows) and rulings 22279, 22285, 22313 (code sets it; only the PM and Founder widen; the maker sees what they sent), recorded in handoffs/2487-design.md release 1 and handoffs/2525-plan.md. Nothing new is invented, so no Suggest-a-change is needed. Done-when ran: php tools/support-step5-tests/support-visibility-test.php: 61 checks, 0 failed; the release is live and byte-checked (release #866). Plan: files app/lib/SupportQueue.php, SupportAccess.php, app/admin/support-console.php, support-ticket-console.php, website/api/support.php, a migration; test support-visibility-test.php.",
    "actions": [],
    "session": "st-1300-261230015729"
+  },
+  {
+   "n": 534,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Tier 4 No-go, cart switch-on (PR #3035 at 9ba46162, zip 9551cd5f\u2026, base live a3be618). The diff itself is right: ON = true, and the sweep runs while cart_holds exists, so a later switch-off still finishes placed orders. The read-back plan (handoffs/58-switchon-readback.md) is sound: live-read.yml only, the test Executive or signed out, nothing pressed, no money (R29). The blocker: my two conditions set before ON (#2372 move 22613) are not built on live. (1) A held order's window (WINDOW_S 120 s, WINDOW_MAX_S 600 s) should end on a Dispatcher wake at window_until, with the sweep only as fail-safe. Today CartHold::sweep runs only from pay_wait_tick, a Routine job (~720 s cadence), so a buyer who leaves keeps an authorization on their card up to ~12 minutes past window_max before it's voided. (2) A void that got no answer should retry on the CFO's 21603 backoff (1, 2, 5, 15, 60 min, then hourly). Today void_due is retried on every sweep, with no schedule. Fix before ON: run CartHold::sweep from a Fast-class job (\u2264 50 s), or wake the Dispatcher at each hold's window_until; and add void_next_at with the 21603 steps that the sweep honours. Add tests for both. Then re-gate the switch-on with the same read-back.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: No-go. Tier 4 No-go, cart switch-on (PR #3035 at 9ba46162, zip 9551cd5f\u2026, base live a3be618). The diff itself is right: ON = true, and the sweep runs while cart_holds exists, so a later switch-off still finishes placed orders. The read-back plan (handoffs/58-switchon-readback.md) is sound: live-read.yml only, the test Executive or signed out, nothing pressed, no money (R29). The blocker: my two conditions set before ON (#2372 move 22613) are not built on live. (1) A held order's window (WINDOW_S 120 s, WINDOW_MAX_S 600 s) should end on a Dispatcher wake at window_until, with the sweep only as fail-safe. Today CartHold::sweep runs only from pay_wait_tick, a Routine job (~720 s cadence), so a buyer who leaves keeps an authorization on their card up to ~12 minutes past window_max before it's voided. (2) A void that got no answer should retry on the CFO's 21603 backoff (1, 2, 5, 15, 60 min, then hourly). Today void_due is retried on every sweep, with no schedule. Fix before ON: run CartHold::sweep from a Fast-class job (\u2264 50 s), or wake the Dispatcher at each hold's window_until; and add void_next_at with the 21603 steps that the sweep honours. Add tests for both. Then re-gate the switch-on with the same read-back.",
+   "ticket": 58,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "9551cd5f3b20252e57dc5a86ae54174883b6e3e1b9443f16d5d6fc6454297725",
+   "at": "2026-12-30T02:00:09Z"
   }
  ]
 }
