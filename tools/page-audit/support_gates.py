@@ -21,6 +21,7 @@ Test: tools/workflow-tests/test_support_only_gates.py.
 import datetime, json, os, re, subprocess
 
 SUPPORT = 'releases/support-moves.json'
+NUMBERS = 'releases/support-numbers.json'   # written by the site (SupportQueue::publishNumbers; support key sm-key-number)
 UTC = datetime.timezone.utc
 # One release cycle (a day's batch, decisions/0179 rule 1) from the switch (2026-12-26 ~20:00 UTC): Work-queue gates stop counting here.
 GRACE_UNTIL = datetime.datetime(2026, 12, 27, 20, 0, tzinfo=UTC)
@@ -119,14 +120,43 @@ def pointer(work, ticket, now=None):
             'support_move.py find --work %s)' % (ticket, GRACE_UNTIL.strftime('%Y-%m-%d %H:%M UTC'), ticket))
 
 
-def read_main(cwd, path=SUPPORT):
+def _main_json(cwd, path):
     r = subprocess.run(['git', 'show', 'origin/main:' + path], cwd=cwd, capture_output=True, text=True)
     try:
         if r.returncode == 0:
-            return json.loads(r.stdout).get('moves', [])
-        return json.load(open(os.path.join(cwd, path))).get('moves', [])
+            return json.loads(r.stdout)
+        return json.load(open(os.path.join(cwd, path)))
     except (ValueError, OSError, AttributeError, TypeError):
-        return []
+        return {}
+
+
+def numbers(cwd):
+    """Support key sm-key-number (move 577): the site's releases/support-numbers.json (SupportQueue::publishNumbers, written after each support
+    move): [{id, no, status, key?, merged_into?}]; [] when it isn't on main yet."""
+    d = _main_json(cwd, NUMBERS)
+    t = d.get('tickets') if isinstance(d, dict) else None
+    return [x for x in (t or []) if isinstance(x, dict) and str(x.get('id') or '').isdigit()]
+
+
+def number_moves(nums):
+    """Pure: each keyed ticket of the site's list as a link move {event: number, ticket, key}, the shape linked() joins a number and a key by."""
+    return [{'event': 'number', 'ticket': int(x['id']), 'key': str(x['key'])} for x in nums if str(x.get('key') or '').strip()]
+
+
+def key_number(nums, key):
+    """Pure: the support ticket's id a key names in the site's list (None when the list doesn't name it)."""
+    for x in nums:
+        if str(x.get('key') or '').strip() == str(key or '').strip() and str(key or '').strip():
+            return int(x['id'])
+    return None
+
+
+def read_main(cwd, path=SUPPORT):
+    d = _main_json(cwd, path)
+    moves = d.get('moves', []) if isinstance(d, dict) else []
+    if path == SUPPORT and isinstance(moves, list):   # the numbers the site wrote back link each key to its ticket (no n: never applied, never a record)
+        moves = list(moves) + number_moves(numbers(cwd))
+    return moves if isinstance(moves, list) else []
 
 
 def builder_problem(gate, maker, smoves, ticket, key=''):

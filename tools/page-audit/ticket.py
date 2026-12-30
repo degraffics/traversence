@@ -139,6 +139,29 @@ def site_apply(i, env=None):
     return env.get('KIND') == 'apply' and env.get('GITHUB_ACTIONS') == 'true' and t.isdigit() and int(t) == i
 
 
+SUPPORT_DONE = ('Resolved', 'Closed')
+
+
+@_docs_now
+def support_open(s, docs=DOCS):
+    """Support key sm-key-number (move 577): the id of the open support ticket s names (its number, "#n", or its support_move.py key), from the
+    site's releases/support-numbers.json on main; None when the list doesn't name it open (then the Work queue's rules apply as before)."""
+    nums = _support_file(docs)
+    if not nums:
+        return None
+    s = str(s).strip()
+    i = int(s.lstrip('#')) if re.fullmatch(r'#?[1-9][0-9]*', s) else next((int(x['id']) for x in nums if s and str(x.get('key') or '').strip() == s), None)
+    for x in nums:
+        if int(x['id']) == i and str(x.get('status') or '') not in SUPPORT_DONE and not x.get('merged_into'):
+            return i
+    return None
+
+
+def _support_file(docs):
+    d = _load(docs, os.path.join('releases', 'support-numbers.json')) or {}
+    return [x for x in (d.get('tickets') or []) if isinstance(x, dict) and str(x.get('id') or '').isdigit()]
+
+
 @_docs_now
 def resolve(v, docs=DOCS, ids_only=False):
     """(id or None, pending title or '', why refused or ''). An id must be listed and open; a title resolves to its listed id,
@@ -148,6 +171,9 @@ def resolve(v, docs=DOCS, ids_only=False):
     s = str(v).strip() if isinstance(v, (int, str)) else None
     if s is None:
         return None, '', '"ticket" must be a Work-queue id. ' + NO
+    sup = support_open(s, docs)   # support key sm-key-number: "support queue numbers only" (Jason, 2026-12-26): a support ticket's number or key
+    if sup:
+        return sup, '', ''
     lst = listed(docs)
     if re.fullmatch(r'#?[1-9][0-9]*', s):
         i = int(s.lstrip('#'))
