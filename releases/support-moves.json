@@ -10422,6 +10422,22 @@
    "run": "52805555241",
    "evidence": "Actions run 52805555241 started (call st-1377-261230174503)",
    "session": "st-1377-261230174503"
+  },
+  {
+   "n": 781,
+   "task": 1377,
+   "ticket": 169,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread (56 lines), 7 earlier results and Rulings (none from Jason). No decision is open: the fix is live (release #861) and Verify read the Done-when Go on 2026-12-25 19:02:42 (sv-169-261225190113); task #1207 was withdrawn as moot by #1251. Re-ran tools/support-step5-tests/build-job-retry-test.php in this job: 30 checks, 29 PASS, 1 FAIL: 'FAIL 9. when the task can't be told (its table unreadable), a system ticket opens naming the job and the batch's end'. That differs from Verify's pass; it may be this job's test DB, not the live code, and is not shown to be either.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I decision by the Project Manager (task #1377), not sent to Jason and not his approval. Nothing is open to decide: the fix is live and Verify read the Done-when Go. One gap is recorded, not hidden: a re-run in the test job failed check 9 (task unreadable -> system ticket naming job and batch end). Next: the CTO checks whether that is the test job environment or a real gap in the fallback path, owner the CTO, at the next clock run; if real, it is a new ticket through intake, not this one. The repeated escalation is clock lateness only.",
+     "cite": "Task #1377; Rulings: none from Jason; thread 2026-12-25 19:02:42; build-job-retry-test.php run in this job"
+    }
+   ],
+   "session": "st-1377-261230174503"
   }
  ]
 }
