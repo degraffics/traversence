@@ -12243,6 +12243,20 @@
    "verdict": "go",
    "sha": "4e9342ffa7645ad4cb732b9b2a6212618cf0c806fad1f38673df8595b19769d0",
    "at": "2026-12-30T20:23:08Z"
+  },
+  {
+   "n": 915,
+   "event": "record",
+   "kind": "release",
+   "note": "C4 reworked on Jason's direction (relayed by the session manager ~20:22 UTC): a waiting card photo expires 75 minutes after it is stored (claim.php's hour plus ClaimGuest's 15-minute code), is refused when read (ClaimCard::pending deletes it then), and the hourly claim_cards_tick (hourly3, Scheduler JOBS+AUTO) deletes expired files; Remove photo, the claim made (a photo not part of it) and the claim decided delete it at once. Throttle and ceiling kept. Words updated: claim.php, FAQ 2725 and 2440, Scheduler. New zip sha256 01e0c5e439caf6cd70340721610f71878859fbc5bdb53bdf895d2c8988ac8dc8 on PR #3058 (head 48a16d77). c4-card 76, c3-onboarding 76, c3b-zip 37, c4-render 66 ok; map Go; zip check clean; preflight passed.",
+   "role": "Builder (C4)",
+   "session": "session_01CXLi5i4XNnYb9MST73zkgz",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3058"
+   ],
+   "evidence": "C4 reworked on Jason's direction (relayed by the session manager ~20:22 UTC): a waiting card photo expires 75 minutes after it is stored (claim.php's hour plus ClaimGuest's 15-minute code), is refused when read (ClaimCard::pending deletes it then), and the hourly claim_cards_tick (hourly3, Scheduler JOBS+AUTO) deletes expired files; Remove photo, the claim made (a photo not part of it) and the claim decided delete it at once. Throttle and ceiling kept. Words updated: claim.php, FAQ 2725 and 2440, Scheduler. New zip sha256 01e0c5e439caf6cd70340721610f71878859fbc5bdb53bdf895d2c8988ac8dc8 on PR #3058 (head 48a16d77). c4-card 76, c3-onboarding 76, c3b-zip 37, c4-render 66 ok; map Go; zip check clean; preflight passed.",
+   "ticket": 322,
+   "at": "2026-12-30T20:24:37Z"
   }
  ]
 }
