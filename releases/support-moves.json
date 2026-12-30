@@ -10042,6 +10042,19 @@
    "verdict": "approve",
    "sha": "76d799292966ca32a5516d00fed85f06d3c895bf06f1224f63fbc113a2ce358a",
    "at": "2026-12-30T17:37:33Z"
+  },
+  {
+   "n": 753,
+   "event": "new",
+   "key": "share-short-link",
+   "subject": "Sharing a listing hands out the long URL, not its trvgo.us short link",
+   "request": "Jason, 2026-12-30 ~17:38 UTC, screenshot: on /listing/view.php?id=8807 (Hometown Theater), Share opened Windows' share sheet with https://traversence.com/listing/view.php?id=8807. Decision 0094 ('Sharing uses short links', js/short-link.js) says share buttons warm tvShort so the share sheet opens with the trvgo.us link straight away. engage.js uses tvShort.now(here), which falls back to the long URL when the short link isn't warmed yet. Likely causes to check: short-link.js not loaded on the listing page; the warm not firing (button not in view or not touched first); or the listing's Link/Share button not being the Engage bar's. Fix at the cause, so every Share and Copy link on every page gives the trvgo.us link, counted, with a test. The QR icon in the sheet should hold the same short link.",
+   "category": "issue",
+   "area": "local/listings",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: Sharing a listing hands out the long URL, not its trvgo.us short link"
   }
  ]
 }
