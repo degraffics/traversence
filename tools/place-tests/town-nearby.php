@@ -108,7 +108,37 @@ $t('a rural town\'s picks reach 36.5 miles (was 10)', Guides::reach($db, $sp) ==
 $t('a dense community\'s picks reach 5.4 miles (was 25)', Guides::reach($db, $c3) === 5.4, Guides::reach($db, $c3));
 $t('a zone keeps its own listings only (0), a sub-group its 6 miles', Guides::reach($db, ['level' => 'geo_hub', 'lat' => 1.0]) === 0.0 && Guides::reach($db, ['level' => 'sub', 'lat' => 1.0]) === 6.0);
 $gs = (string) file_get_contents("$app/lib/Guides.php");
-$t('both the picks and the essentials read Guides::reach (no REACH lookup left for a town or community)', substr_count($gs, 'self::reach($pdo, $p, ') === 2 && !str_contains($gs, "self::REACH[\$p['level']] ?? 25") && str_contains($gs, 'self::CARE_REACH : self::reach('));
+$t('the picks try reachSteps, care keeps CARE_REACH, and the essentials never reach less than REACH\'s old miles', str_contains($gs, "? [(float) self::CARE_REACH] : self::reachSteps(\$pdo, \$p)")
+    && str_contains($gs, 'max(array_merge([$old], self::reachSteps($pdo, $p)))'));
+
+// ---- r3a (Release & QA's No-go, move 969): a section with too few within the band widens, and the page says so
+$t('the steps, nearest first: a dense community 5.4 → 17.3 (the next band) → 25 (the old REACH)', Guides::reachSteps($db, $c3) === [5.4, 17.3, 25.0], Guides::reachSteps($db, $c3));
+$t('…a dense town 5.4 → 17.3 (its old 10 miles is inside the next band)', Guides::reachSteps($db, $place('town:6')) === [5.4, 17.3], Guides::reachSteps($db, $place('town:6')));
+$t('…a rural town one step, 36.5 (no wider band; its old 10 miles is inside)', Guides::reachSteps($db, $sp) === [36.5], Guides::reachSteps($db, $sp));
+$t('…a zone one step, its own listings only (0)', Guides::reachSteps($db, ['level' => 'geo_hub', 'lat' => 1.0]) === [0.0]);
+$db->sqliteCreateFunction('REGEXP', fn ($re, $v) => (int) preg_match('/' . $re . '/i', (string) $v), 2);
+foreach ([
+    'CREATE TABLE categories (id INTEGER PRIMARY KEY, parent_id INT, name TEXT, slug TEXT)',
+    'CREATE TABLE entities (id INTEGER PRIMARY KEY, entity_type TEXT, is_suppressed INT, status TEXT, name TEXT, category_id INT, trust_score REAL, latitude REAL, longitude REAL, primary_zip TEXT, micro_cluster_id INT)',
+    'CREATE TABLE entity_metadata (entity_id INT, meta_key TEXT, meta_value TEXT)',
+    'CREATE TABLE guide_picks (place_key TEXT, section TEXT, ref TEXT, mode TEXT, pos INT)',
+    'CREATE TABLE content_tags (src TEXT, section TEXT, ref TEXT, status TEXT, id INTEGER PRIMARY KEY)',
+] as $sql) $db->exec($sql);
+$db->exec("INSERT INTO categories VALUES (7, NULL, 'Food & Dining', 'food'), (70, 7, 'Restaurants', 'restaurants')");
+// Albuquerque's community (cluster 3, dense: 15 min, 5.4 mi): two restaurants of its own, four more 10–14 miles out (inside 17.3 mi)
+$ins = $db->prepare("INSERT INTO entities (entity_type, is_suppressed, status, name, category_id, trust_score, latitude, longitude, primary_zip, micro_cluster_id) VALUES ('merchant', 0, 'verified', ?, 70, 50, ?, ?, ?, ?)");
+foreach ([['Own Cafe', 35.08, -106.65, '87102', 3], ['Own Diner', 35.081, -106.651, '87102', 3], ['Far A', 35.22, -106.65, '87113', 0], ['Far B', 35.23, -106.66, '87113', 0], ['Far C', 34.94, -106.66, '87105', 0], ['Far D', 34.93, -106.64, '87105', 0]] as $e) $ins->execute($e);
+$c3['sql'] = 'e.micro_cluster_id = 3';
+$rows = Guides::picks($db, $c3, 'eat', 6);
+$t('a dense community with 2 places of its own widens to the next band (17.3 mi) and finds all 6', count($rows) === 6 && (float) $rows[0]['reach_mi'] === 17.3 && (float) $rows[0]['band_mi'] === 5.4, array_map(fn ($r) => [$r['name'], $r['reach_mi'] ?? null], $rows));
+$note = Guides::widerNote($rows, $c3);
+$t('…and the page says so, truthfully: "this list reaches about N miles out" (the farthest shown)', str_contains($note, 'within the nearby drive') && preg_match('/reaches about (1[0-9]) miles out/', $note) === 1, $note);
+$db->exec('DELETE FROM page_cache');
+foreach ([['Near E', 35.09, -106.64, '87102', 3], ['Near F', 35.07, -106.66, '87102', 3], ['Near G', 35.085, -106.655, '87102', 3], ['Near H', 35.075, -106.645, '87102', 3]] as $e) $ins->execute($e);
+$rows2 = Guides::picks($db, $c3, 'eat', 6);
+$t('with 6 within the band it doesn\'t widen, and says nothing', count($rows2) === 6 && (float) $rows2[0]['reach_mi'] === 5.4 && Guides::widerNote($rows2, $c3) === '', array_map(fn ($r) => [$r['name'], $r['reach_mi'] ?? null], $rows2));
+$t('a zone\'s or hub\'s list never carries the note', Guides::widerNote($rows, ['level' => 'geo_hub']) === '');
+$t('the page puts the note under Eat & drink, Places to stay and Things to do', substr_count((string) file_get_contents("$root/website/hub/index.php"), '$wider($') === 3);
 
 // ---- fill(): a few places a run, under half the day's allowance, each once a month, never on a page view
 $asks = [];
