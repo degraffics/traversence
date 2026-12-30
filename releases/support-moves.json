@@ -12691,6 +12691,21 @@
    "verdict": "approve",
    "sha": "4a434ae91e4bee4ea82a0870cecd37062b6326fd56b405f5da8ee3788083920e",
    "at": "2026-12-30T21:16:31Z"
+  },
+  {
+   "n": 948,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C5 build Go (PR #3061 head b7c8694, mirror 3a45a4c). Tests ec=0 paused and unpaused on the laid copy: c5-site 122, c4-card 78, c3-onboarding 76, c3b-zip 37 (live alone: c5-site ec=2, new). pause-tests/pause.php (crawler, AutoImport) passes on both laid and live. Zipcheck clean; php -l clean. (1) The crawler's other SiteFetcher callers (GuideLinks, Dossier, GeminiCompare, DeepLook, PageRead, Rebuild, intake/crawl) pass no new options, so their defaults stay 8 s connect, 15 s total, 5 hops, any port. What changes for them is tighter checking only: every hop's host is checked (with block_private, the default), the request is pinned to the checked IPv4 through CURLOPT_RESOLVE with NOPROXY, and publicIp now also refuses CGNAT, documentation, benchmark, multicast and IPv4-in-IPv6. Rebuild's block_private=false skips all of it, as before. (2) The extractor, run on the same pages on live and laid: a node of a type the old regex missed (Restaurant, Park, Church, Museum, TouristAttraction, ContactPoint) with an address or phone now gives its JSON-LD name and fields. Live already made a candidate from the page title, so what gets proposed doesn't change, only its fields, which now come from the page's own data. Nit: ContactPoint, PostalAddress and GeoCoordinates aren't in the exclusion list, so a top-level @graph ContactPoint named 'Customer Service' could add a strength-3 name. Add them to the exclusion regex. (3) Throttle: per network 10 an hour and 30 a day, plus per site an hour (AuthThrottle). Reader: 1 page, 3 s connect, 5 s total, 3 hops, ports 80 and 443, 1.5 MB. (4) A failed read returns state failed with words; the JS shows 'type your details in' and the form stays usable; its messages are escaped (esc); no browser dialogs.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C5 build Go (PR #3061 head b7c8694, mirror 3a45a4c). Tests ec=0 paused and unpaused on the laid copy: c5-site 122, c4-card 78, c3-onboarding 76, c3b-zip 37 (live alone: c5-site ec=2, new). pause-tests/pause.php (crawler, AutoImport) passes on both laid and live. Zipcheck clean; php -l clean. (1) The crawler's other SiteFetcher callers (GuideLinks, Dossier, GeminiCompare, DeepLook, PageRead, Rebuild, intake/crawl) pass no new options, so their defaults stay 8 s connect, 15 s total, 5 hops, any port. What changes for them is tighter checking only: every hop's host is checked (with block_private, the default), the request is pinned to the checked IPv4 through CURLOPT_RESOLVE with NOPROXY, and publicIp now also refuses CGNAT, documentation, benchmark, multicast and IPv4-in-IPv6. Rebuild's block_private=false skips all of it, as before. (2) The extractor, run on the same pages on live and laid: a node of a type the old regex missed (Restaurant, Park, Church, Museum, TouristAttraction, ContactPoint) with an address or phone now gives its JSON-LD name and fields. Live already made a candidate from the page title, so what gets proposed doesn't change, only its fields, which now come from the page's own data. Nit: ContactPoint, PostalAddress and GeoCoordinates aren't in the exclusion list, so a top-level @graph ContactPoint named 'Customer Service' could add a strength-3 name. Add them to the exclusion regex. (3) Throttle: per network 10 an hour and 30 a day, plus per site an hour (AuthThrottle). Reader: 1 page, 3 s connect, 5 s total, 3 hops, ports 80 and 443, 1.5 MB. (4) A failed read returns state failed with words; the JS shows 'type your details in' and the form stays usable; its messages are escaped (esc); no browser dialogs.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4a434ae91e4bee4ea82a0870cecd37062b6326fd56b405f5da8ee3788083920e",
+   "at": "2026-12-30T21:18:54Z"
   }
  ]
 }
