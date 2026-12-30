@@ -12797,6 +12797,21 @@
    "evidence": "C5: release-send refused head b7c86945 (named test c5-site.php; it passes here under donewhen.py). Most likely cause: SiteFetcher::publicIp relied on PHP's FILTER_FLAG_NO_RES_RANGE, whose IPv6 coverage differs by PHP version. It now decides each range itself (also refusing site-local, documentation and discard ranges; global unicast only). The test also no longer depends on proxy or staging settings, and its failures say why. New zip sha256 3ec4040dc2804513582c5865c6801f10ea631084c8041bdfdd949acf0de31774 on PR #3061 head 4a6a2fe4; built on Sync 21:21 (C5 files unchanged). All four named tests pass; zip check clean; map Go; preflight passed. Build and Tier 4 records needed on this zip.",
    "ticket": 322,
    "at": "2026-12-30T21:29:36Z"
+  },
+  {
+   "n": 956,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Re-review vs 4a434ae9: only SiteFetcher::publicIp and release.json changed. Ran publicIp on PHP 8.3 (php -l clean; arrow fn/closures are PHP 7.4+, fine for 8.0): IPv4 refuses 0/8, 10/8, 100.64/10, 127/8, 169.254/16 (metadata), 172.16/12, 192.0.0/24, 192.0.2/24, 192.168/16, 198.18/15, 198.51.100/24, 203.0.113/24, 224/4, 240/4 incl. broadcast; masks correct on 64-bit; 172.32.0.1, 100.128.0.1, 8.8.8.8, 1.1.1.1 pass. IPv6: ::, ::1 refused; mapped ::ffff:, compatible ::a.b.c.d, NAT64 64:ff9b::/96 and 6to4 2002::/16 decided by the embedded IPv4 (127/10 inside refused, 8.8.8.8 inside passes); 64:ff9b:1::/48 now refused (outside 2000::/3); fc00::/7, fe80::/10, fec0::/10, ff00::/8, 2001:db8::/32, 100::/64 refused; zone ids and short/leading-zero IPv4 refused; Cloudflare, Google, 2a00:: public v6 pass, so normal sites and the crawler are unaffected. Nit (not blocking): Teredo 2001:0::/32 still passes (and 3fff::/20 doc); Teredo is reached through a public relay over UDP, not from this server's own network, so no internal reach; suggest refusing 2001:0::/32 in a later pass. Go.",
+   "role": "cto",
+   "session": "session_01CXLi5h6jZ64f6WxU4A6gwB",
+   "links": [],
+   "evidence": "Gate tier4: Go. Re-review vs 4a434ae9: only SiteFetcher::publicIp and release.json changed. Ran publicIp on PHP 8.3 (php -l clean; arrow fn/closures are PHP 7.4+, fine for 8.0): IPv4 refuses 0/8, 10/8, 100.64/10, 127/8, 169.254/16 (metadata), 172.16/12, 192.0.0/24, 192.0.2/24, 192.168/16, 198.18/15, 198.51.100/24, 203.0.113/24, 224/4, 240/4 incl. broadcast; masks correct on 64-bit; 172.32.0.1, 100.128.0.1, 8.8.8.8, 1.1.1.1 pass. IPv6: ::, ::1 refused; mapped ::ffff:, compatible ::a.b.c.d, NAT64 64:ff9b::/96 and 6to4 2002::/16 decided by the embedded IPv4 (127/10 inside refused, 8.8.8.8 inside passes); 64:ff9b:1::/48 now refused (outside 2000::/3); fc00::/7, fe80::/10, fec0::/10, ff00::/8, 2001:db8::/32, 100::/64 refused; zone ids and short/leading-zero IPv4 refused; Cloudflare, Google, 2a00:: public v6 pass, so normal sites and the crawler are unaffected. Nit (not blocking): Teredo 2001:0::/32 still passes (and 3fff::/20 doc); Teredo is reached through a public relay over UDP, not from this server's own network, so no internal reach; suggest refusing 2001:0::/32 in a later pass. Go.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "3ec4040dc2804513582c5865c6801f10ea631084c8041bdfdd949acf0de31774",
+   "at": "2026-12-30T21:31:20Z"
   }
  ]
 }
