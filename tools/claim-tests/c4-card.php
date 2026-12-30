@@ -190,6 +190,13 @@ require_once "$root/app/lib/Uploads.php"; require_once "$root/app/lib/upload-tar
 $def = (fn () => self::$targets['claim_card'] ?? null)->bindTo(null, Uploads::class)();
 $plan = $def ? ($def['check'])($pdo, 0, ['mode' => 'claim', 'entity' => 7], ['name' => 'card.jpg', 'ext' => 'jpg', 'size' => 1000]) : [];
 $ok(Uploads::guest('claim_card') && ($plan['kind'] ?? '') === 'guests' && preg_match('/^[a-f0-9]{16}$/', (string) ($plan['ref'] ?? '')) === 1, 'target check: a signed-out visitor\'s photo is staged in a guests folder named from the session (never who they are)');
+// the limit can't be skipped (the CTO's question): a finish needs the token its own start signed, and each step counts
+$ok(str_contains($threw(fn () => Uploads::finish($pdo, 0, 'forged.token', [])), 'isn\'t one this page started'), 'throttle: a finish with no start of its own is refused (the token is signed at start)');
+$_SERVER['REMOTE_ADDR'] = '192.0.2.200';
+$st = []; for ($i = 1; $i <= 2 * ClaimCard::PER_HOUR + 1; $i++) $st[] = $threw(fn () => ($def['check'])($pdo, 0, ['mode' => 'claim', 'entity' => 7], ['name' => 'c.jpg', 'ext' => 'jpg', 'size' => 9]));
+$ok(count(array_filter($st, fn ($m) => $m === '')) === 2 * ClaimCard::PER_HOUR && end($st) === ClaimCard::BUSY, 'throttle: starts alone are counted too (the target\'s check, run at start and at finish, counts each)');
+$_SERVER['REMOTE_ADDR'] = '192.0.2.77';
+$pdo->exec("DELETE FROM auth_throttle");
 $_SERVER['HTTP_X_CSRF_TOKEN'] = 'other';
 $ok($def && str_contains($threw(fn () => ($def['check'])($pdo, 0, ['mode' => 'add'], ['name' => 'c.jpg', 'ext' => 'jpg', 'size' => 9])), 'expired'), 'target check: a request without the page\'s token is refused');
 $_SERVER['HTTP_X_CSRF_TOKEN'] = 'tok';
