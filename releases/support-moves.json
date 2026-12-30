@@ -11222,6 +11222,21 @@
    "evidence": "Prior Ruling Check (CTO, Tier 4; R3, decisions/0180 \u00a73), for zip c83482f59dddb4be36f7f3090571949227dbb0f8d4cdcb883267564f58445784: refClash, subgroupClash removed, carrying out move 811 (Jason: a merge clash is never a dead end and never Tier 5; r2b's 'held' case for guide towns is removed; with move 810 and move 765, merged duplicates and their broken links may be removed before launch). Unchanged since move 827: the zip's diff from 56f44b5d touches only PlaceCleanup.php's failure reporting (ticketEvent) and the run's words; the holds stay replaced by FOLDS, each ledgered with Undo. The removal does not weaken an ADR or a Founder decision. Check passes; no Jason OK needed.",
    "ticket": 326,
    "at": "2026-12-30T18:52:53Z"
+  },
+  {
+   "n": 840,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 re-review of place-funnel-r2b (PR #3054, 5dacca4, zip c83482f5; builder move 835). Diff from the Go'd zip 56f44b5d (move 828) checked file by file: only app/lib/PlaceCleanup.php changes (FAQ file and release.json identical). New ticketEvent(): SupportIntake::receive('system', \u2026) inside its own try/catch (Throwable), returning the refusal text instead of throwing, so the failure path can't break; called at line 579 (counts UPDATE failed) and line 632 (a content review task failed), both after apply()'s commit (line 574), outside any transaction, so nothing is written inside a rolled-back transaction; error_log lines kept. Stable ids, no flood: 'place-cleanup-counts-<run>' and 'place-cleanup-review-<pair>' (\u226460 chars); SupportIntake::receive keys them as intake_key system:<id> under GET_LOCK and returns the open ticket for a repeat (mirror sync-app/lib/SupportIntake.php:186-193); the 'system' source is in support-intake-map.json. An un-ticketed failure lands in the run's counts as 'unticketed' and words() names how many review tasks couldn't open. PHP 8.0 (R37): arrow fn, catch (Throwable $y), no readonly/enum/first-class callables; php -l clean. Non-blocking: when the counts UPDATE fails its ticketEvent's refusal text has nowhere to be kept (the counts weren't saved), so only error_log holds it; if SupportIntake itself is down, the review-task fallback ticket fails the same way and is shown as 'unticketed'. Prior Ruling Check for this sha: move 839.",
+   "role": "cto",
+   "session": "session_01CXLi5h43pechE6aXLyRkhz",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 re-review of place-funnel-r2b (PR #3054, 5dacca4, zip c83482f5; builder move 835). Diff from the Go'd zip 56f44b5d (move 828) checked file by file: only app/lib/PlaceCleanup.php changes (FAQ file and release.json identical). New ticketEvent(): SupportIntake::receive('system', \u2026) inside its own try/catch (Throwable), returning the refusal text instead of throwing, so the failure path can't break; called at line 579 (counts UPDATE failed) and line 632 (a content review task failed), both after apply()'s commit (line 574), outside any transaction, so nothing is written inside a rolled-back transaction; error_log lines kept. Stable ids, no flood: 'place-cleanup-counts-<run>' and 'place-cleanup-review-<pair>' (\u226460 chars); SupportIntake::receive keys them as intake_key system:<id> under GET_LOCK and returns the open ticket for a repeat (mirror sync-app/lib/SupportIntake.php:186-193); the 'system' source is in support-intake-map.json. An un-ticketed failure lands in the run's counts as 'unticketed' and words() names how many review tasks couldn't open. PHP 8.0 (R37): arrow fn, catch (Throwable $y), no readonly/enum/first-class callables; php -l clean. Non-blocking: when the counts UPDATE fails its ticketEvent's refusal text has nowhere to be kept (the counts weren't saved), so only error_log holds it; if SupportIntake itself is down, the review-task fallback ticket fails the same way and is shown as 'unticketed'. Prior Ruling Check for this sha: move 839.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "c83482f59dddb4be36f7f3090571949227dbb0f8d4cdcb883267564f58445784",
+   "at": "2026-12-30T18:53:12Z"
   }
  ]
 }
