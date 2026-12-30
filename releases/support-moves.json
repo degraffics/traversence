@@ -12313,6 +12313,18 @@
    "verdict": "go",
    "sha": "2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada",
    "at": "2026-12-30T20:26:56Z"
+  },
+  {
+   "n": 920,
+   "event": "record",
+   "kind": "decision",
+   "note": "ADR check before ticketing 'sm-hook-gate-reviewer'. Open: no decision or rule says how the Stop hook treats a gate-only reviewer. Two facts from the code change the fix.\n(1) The hook doesn't count a scratchpad unzip. tools/session-hooks/align.py changed_at() reads only a dirty tree inside the repo, and commits on HEAD not in origin/main. What trips it is a PR fetched and checked out: its commits are on HEAD but not in origin/main, though they're on origin already and aren't this session's change.\n(2) A non-gate record doesn't make a reviewer the builder. release_send.builder_problem, gate_roles.builder_problem and support_gates.builder_problem all take the builder from a 'start' record (and the handover's named session). tier4_missing refuses a Go from the builder's session, or from a session whose Go already counts for another required executive (one session, one role). So a 'result' record with the reviewer's own role (for example --role cfo) doesn't make it the builder. A 'start' record, or a record under another executive's role, would.\nSuggested fix, machinery (the session manager's lane; the CTO for the hook):\n(a) changed_at counts only commits not on any origin ref (git log HEAD --not --remotes), so a fetched PR branch isn't a change. Reviewers read a PR with git show pr:path, without a checkout.\n(b) The hook's refusal text tells a gate session to record kind 'result' under its own role, never 'start' or another role.\nThat keeps R0's 'every change recorded' whole, with no reviewer exemption to game. Fair to ticket. Live harm: Tier 4 reviews stall (two today, #322 C4).",
+   "role": "ADR manager",
+   "session": "session_01CXLi5hGiKqAZHjw8avKjVP",
+   "links": [],
+   "evidence": "ADR check before ticketing 'sm-hook-gate-reviewer'. Open: no decision or rule says how the Stop hook treats a gate-only reviewer. Two facts from the code change the fix.\n(1) The hook doesn't count a scratchpad unzip. tools/session-hooks/align.py changed_at() reads only a dirty tree inside the repo, and commits on HEAD not in origin/main. What trips it is a PR fetched and checked out: its commits are on HEAD but not in origin/main, though they're on origin already and aren't this session's change.\n(2) A non-gate record doesn't make a reviewer the builder. release_send.builder_problem, gate_roles.builder_problem and support_gates.builder_problem all take the builder from a 'start' record (and the handover's named session). tier4_missing refuses a Go from the builder's session, or from a session whose Go already counts for another required executive (one session, one role). So a 'result' record with the reviewer's own role (for example --role cfo) doesn't make it the builder. A 'start' record, or a record under another executive's role, would.\nSuggested fix, machinery (the session manager's lane; the CTO for the hook):\n(a) changed_at counts only commits not on any origin ref (git log HEAD --not --remotes), so a fetched PR branch isn't a change. Reviewers read a PR with git show pr:path, without a checkout.\n(b) The hook's refusal text tells a gate session to record kind 'result' under its own role, never 'start' or another role.\nThat keeps R0's 'every change recorded' whole, with no reviewer exemption to game. Fair to ticket. Live harm: Tier 4 reviews stall (two today, #322 C4).",
+   "key": "sm-hook-gate-reviewer",
+   "at": "2026-12-30T20:27:02Z"
   }
  ]
 }
