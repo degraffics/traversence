@@ -10938,6 +10938,21 @@
    "evidence": "CFO Tier 4 money review of C2d, zip 99b33317\u2026",
    "ticket": 322,
    "at": "2026-12-30T18:31:47Z"
+  },
+  {
+   "n": 819,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d build Go on the rebuilt zip (PR #3053 head 0cf4f0e, mirror ecf5084). Only two files changed since 37adffe6 (move 795), and only in their catch blocks. OwnCodeLedger::ready opens a system ticket keyed own-code-ledger-table when the table can't be made. OwnCodes::tick does the same per grant, keyed own-codes-tick-grant-<id>. SupportIntake::receive keys by that id, so one ticket stays open, never a stream. Each is wrapped in its own try, so the refusal and the next run still work. Nothing else changed. Tests ec=0 paused and unpaused on the laid copy: ledger 60, own-codes 97, claim-word, word-codes 49. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d build Go on the rebuilt zip (PR #3053 head 0cf4f0e, mirror ecf5084). Only two files changed since 37adffe6 (move 795), and only in their catch blocks. OwnCodeLedger::ready opens a system ticket keyed own-code-ledger-table when the table can't be made. OwnCodes::tick does the same per grant, keyed own-codes-tick-grant-<id>. SupportIntake::receive keys by that id, so one ticket stays open, never a stream. Each is wrapped in its own try, so the refusal and the next run still work. Nothing else changed. Tests ec=0 paused and unpaused on the laid copy: ledger 60, own-codes 97, claim-word, word-codes 49. Zipcheck clean; php -l clean.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
+   "at": "2026-12-30T18:32:29Z"
   }
  ]
 }
