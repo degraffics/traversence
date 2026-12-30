@@ -123,6 +123,9 @@ $r = ZoneSuggester::refresh($db);
 $v1 = ZoneSuggester::latest($db, 9);
 $t('refresh() saves version 1 for Ancient America, suggested, with its parameters and counts', ($r[9]['saved'] ?? 0) === 1 && $v1 && $v1['version'] === 1 && $v1['status'] === 'suggested' && $v1['params']['seed_min'] === ZoneSuggester::SEED_MIN
     && $v1['params']['county_split'] === 90 && count($v1['zones']) === 5 && $v1['counts']['towns'] === 11, [$r, $v1['counts'] ?? null]);
+$gap = array_values(array_filter(SupportIntake::$calls, fn ($c) => ($c[1]['id'] ?? '') === 'zone-suggester-data-gap-9'));
+$t('a town left out (no point) opens one data-gap ticket by itself, stable id, naming the town and its ZIP; no staff step asked (move 855)', count($gap) === 1 && str_contains($gap[0][1]['detail'], 'Nowhere (#12, ZIP 99999)')
+    && $gap[0][1]['component'] === 'local/taxonomy' && !str_contains($gap[0][1]['detail'], 'Manage clusters'), SupportIntake::$calls);
 $mem = ZoneSuggester::members($db, $v1['id']);
 $t('zone_members keeps every town with its zone, why, and the zone it is filed under today', array_sum(array_map('count', $mem)) === 11 && $mem['hub_aa:geo_albuquerque_nm'][0]['cluster_name'] === 'Albuquerque'
     && $mem['hub_aa:geo_albuquerque_nm'][0]['from_geo_hub_id'] === 4 && $mem['hub_aa:geo_albuquerque_nm'][0]['why'] === 'the zone\'s seed', $mem['hub_aa:geo_albuquerque_nm'] ?? null);
@@ -167,6 +170,8 @@ $t('the places job suggests each run (refresh never throws)', str_contains($job,
 $t('Taxonomy & clusters: "Zones (suggested)" under Places, its diff, one filter dropdown, Suggest again', str_contains($page, '>Zones (suggested)</h2>') && str_contains($page, 'ZoneSuggester::diff(') && str_contains($page, 'data-zs-filter') && str_contains($page, "case 'c_zs_run':"));
 $t('Adopt is greyed with its reason (adoption is a later release): nothing on the page moves a town', (bool) preg_match('/<button[^>]*disabled aria-disabled="true" title="Adopting comes with the zone pages[^"]*">Adopt<\/button>/', $page) && !str_contains($page, 'ZoneSuggester::adopt'));
 $t('the page names working names, the Guard\'s step and nations\' land as the nation\'s own', str_contains($page, 'working name') && str_contains($page, 'Privacy &amp; 0066 Guard') && str_contains($page, "nation's own named land"));
+$t('the left-out line says it is a data gap with a ticket open, never a staff fix (the design gate); its times go through data-tv-time (R27)', str_contains($page, "A data gap: we've opened a ticket, and the next suggestion takes") && !str_contains($page, 'Fix its ZIP')
+    && str_contains($page, 'data-tv-time><?= tv_e($zs[\'made_at\']) ?> UTC</time>'));
 $t('no browser dialog in the new section (R24)', !preg_match('/\b(alert|confirm|prompt)\(/', substr($page, (int) strpos($page, 'support #326 r3b: zones suggested by code'), 12000)));
 $lib = (string) file_get_contents("$app/lib/ZoneSuggester.php");
 $t('the suggester never asks an outside service and never writes a town (code, not AI)', !preg_match('/curl_|file_get_contents\(|TravelLegs::prepare|UPDATE micro_clusters|DELETE FROM micro_clusters|Anthropic|Claude/', $lib));
