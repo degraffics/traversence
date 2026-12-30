@@ -1,0 +1,71 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c3b",
+ "checked_against": "degraffics/traverse-3way-sync main 6da155d (Sync: 2026-12-30 18:45 UTC)",
+ "path": [
+  {"kind": "route", "name": "website/claim.php"},
+  {"kind": "file", "name": "website/js/claim-gate.js"},
+  {"kind": "file", "name": "website/js/tv-ask.js"},
+  {"kind": "endpoint", "name": "website/listing/api/claim-start.php"},
+  {"kind": "library", "name": "app/lib/ClaimFind.php:find"},
+  {"kind": "library", "name": "app/lib/ClaimFind.php:zipPlace"},
+  {"kind": "library", "name": "app/lib/PlaceResolver.php:townKey"}
+ ],
+ "data": [
+  {"kind": "table", "name": "zip_coordinates", "access": "read", "where": "live-db"},
+  {"kind": "table", "name": "entities", "access": "read", "where": "live-db"},
+  {"kind": "table", "name": "entity_metadata", "access": "read", "where": "live-db"}
+ ],
+ "reuse": [
+  "app/lib/ClaimFind.php:find",
+  "app/lib/ClaimFind.php:town",
+  "app/lib/PlaceResolver.php:townKey"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ClaimFind.php:zipPlace",
+   "kind": "other",
+   "search": {
+    "terms": ["zip_coordinates", "zipRow", "zipFor", "zipFacts", "fallbackCoordinates"],
+    "over": ["decisions/", "tools/", ".github/", "live mirror"],
+    "found": [
+     "app/lib/PlaceResolver.php:237 zipRow (private; the same query, first row wins: copied, not changed)",
+     "app/lib/AddBusiness.php:265 zipFor (town to ZIP, the other way)",
+     "app/lib/CrawlerIngest.php:319 zipFacts (crawler batches), :386 fallbackCoordinates (lat/lon only)",
+     "CLAUDE.md:66 R28 Places in search (places come from sources: zip_coordinates)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/claim.php",
+   "account": "none",
+   "width": 390,
+   "element": "Where · Town, state or ZIP: 85936 shows \"85936 · Saint Johns, AZ\" and searches Saint Johns; an unknown ZIP says so with the way forward",
+   "expected": "town + state still work; no sideways scroll",
+   "stage": "Build",
+   "tool": "tools/claim-tests/c3b-zip.php"
+  },
+  {
+   "page": "/claim.php",
+   "account": "none",
+   "width": 390,
+   "element": "Fill in \"Where · Town, state or ZIP\" first. notice",
+   "expected": "goes by itself when Where is typed in or the form is sent",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: /claim.php exists (site-audit/pages.md). Its Who & Where field takes a ZIP; tv-ask.js's notice clears itself site-wide.",
+ "public_page": {
+  "pages_entry": "/claim.php?listing=",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "placement": {
+  "module": "local",
+  "aos_workspace": "3",
+  "quote": "Directory & Places (Get Local 360\u00b0 Workspace)"
+ }
+}
