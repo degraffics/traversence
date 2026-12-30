@@ -13099,6 +13099,21 @@
    "verdict": "go",
    "sha": "1bf0ee5fbec104f2e03ce00a5a8a49bbd951313aea179d9ec75983c845b817fa",
    "at": "2026-12-30T22:24:12Z"
+  },
+  {
+   "n": 978,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3a final, build Go (PR #3064 head 156b6b0, mirror e51eebd). This answers my 969. Guides::reachSteps gives [band, next band, old REACH], ascending, each only if farther than the last (for example a dense community 5.4, 17.3, 25 mi). picks() tries each until PICKS_ENOUGH (6), and pins still show outside the reach. widerNote says how far it went whenever it widened past the band, and essentials take the widest step or the old reach. Tested: a dense community with 2 of its own widens to 17.3 and finds all 6; with 6 inside the band it doesn't widen and says nothing. Lat and lon in that SQL are floats from the place row, other values bound. The CTO's fill() fixes: batches of BATCH 200 from the cursor with no reset mid-round, at most SCAN_MAX 1,000 scanned a run; the stop place is the next run's first; the cursor is written once a run (tested past two batches, at #2000). Still: page views never call ORS; asks stop at half of ors_matrix_daily. Tests ec=0 paused and unpaused, with r2c's migration in the test root: town-nearby 51, place-cleanup-limits 9, place-cleanup-pages 11, place-cleanup 65, place-resolver 45. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3a final, build Go (PR #3064 head 156b6b0, mirror e51eebd). This answers my 969. Guides::reachSteps gives [band, next band, old REACH], ascending, each only if farther than the last (for example a dense community 5.4, 17.3, 25 mi). picks() tries each until PICKS_ENOUGH (6), and pins still show outside the reach. widerNote says how far it went whenever it widened past the band, and essentials take the widest step or the old reach. Tested: a dense community with 2 of its own widens to 17.3 and finds all 6; with 6 inside the band it doesn't widen and says nothing. Lat and lon in that SQL are floats from the place row, other values bound. The CTO's fill() fixes: batches of BATCH 200 from the cursor with no reset mid-round, at most SCAN_MAX 1,000 scanned a run; the stop place is the next run's first; the cursor is written once a run (tested past two batches, at #2000). Still: page views never call ORS; asks stop at half of ors_matrix_daily. Tests ec=0 paused and unpaused, with r2c's migration in the test root: town-nearby 51, place-cleanup-limits 9, place-cleanup-pages 11, place-cleanup 65, place-resolver 45. Zipcheck clean; php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "1bf0ee5fbec104f2e03ce00a5a8a49bbd951313aea179d9ec75983c845b817fa",
+   "at": "2026-12-30T22:24:36Z"
   }
  ]
 }
