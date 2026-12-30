@@ -19,12 +19,14 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->sqliteCreateFunction('NOW', fn () => date('Y-m-d H:i:s'));
 $pdo->sqliteCreateFunction('JSON_CONTAINS', fn ($doc, $val) => in_array(json_decode((string) $val, true), (array) json_decode((string) $doc, true), true) ? 1 : 0);
 $pdo->sqliteCreateFunction('JSON_ARRAY_APPEND', fn ($doc, $path, $val) => json_encode(array_merge((array) json_decode((string) $doc, true), [$val])));
-$pdo->exec('CREATE TABLE hubs (id INTEGER PRIMARY KEY, slug TEXT, name TEXT)');
+$pdo->exec('CREATE TABLE hubs (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, hub_number INT)');
+$pdo->exec('CREATE TABLE hub_counties (id INTEGER PRIMARY KEY AUTOINCREMENT, hub_number INT, state TEXT, county TEXT, geo_hub_id INT)');
 $pdo->exec('CREATE TABLE geo_hubs (id INTEGER PRIMARY KEY, hub_id INT, slug TEXT, name TEXT, status TEXT, sort_order INT)');
 $pdo->exec('CREATE TABLE micro_clusters (id INTEGER PRIMARY KEY AUTOINCREMENT, geo_hub_id INT, slug TEXT, name TEXT, primary_zip TEXT, associated_zips TEXT, center_lat REAL, center_lon REAL, source TEXT, confidence_score REAL, created_at TEXT, updated_at TEXT)');
 $pdo->exec('CREATE TABLE zip_coordinates (id INTEGER PRIMARY KEY AUTOINCREMENT, zip TEXT, city TEXT, state TEXT, county TEXT, latitude REAL, longitude REAL, population INT)');
 $pdo->exec('CREATE TABLE search_demand (day TEXT, state TEXT, county TEXT, town TEXT, anchor TEXT, dest TEXT, inside INT, n INT)');
-$pdo->exec("INSERT INTO hubs VALUES (9, 'ancient-america', 'Ancient America')");
+$pdo->exec("INSERT INTO hubs VALUES (9, 'ancient-america', 'Ancient America', 9), (12, 'test-plains', 'Test Plains Hub', 12)");
+$pdo->exec("INSERT INTO hub_counties (hub_number, state, county, geo_hub_id) VALUES (12, 'TX', 'Taylor', NULL), (9, 'AZ', 'Mohave', NULL), (9, 'AZ', 'Yavapai', 6)");   // the hubs' own counties (PlaceScope reads them)
 $zones = ['The Ancient Borderlands & Painted Desert' => 'ancient-borderlands', 'Mesa Verde & San Juan Basin' => 'mesa-verde-san-juan', 'Rio Grande & Taos/Santa Fe Corridor' => 'rio-grande-taos-santa-fe',
     'Albuquerque Metropolitan Core' => 'albuquerque-metro', 'Phoenix Metropolitan Core' => 'phoenix-metro', 'Bradshaw, Prescott & Verde Transition' => 'prescott-verde', 'Flagstaff, Grand Canyon & The Colorado Rim' => 'flagstaff-grand-canyon',
     'Gila Country & Copper Corridor' => 'gila-copper', 'Southern Desert & Tucson Basin' => 'tucson-basin', 'Historic Old West & Border Frontier' => 'old-west-border', 'Moab & Canyonlands Red-Rock' => 'moab-canyonlands',
@@ -41,6 +43,8 @@ foreach ([
     ['84512', 'Bluff', 'UT', 'San Juan', 37.2836, -109.5521, 300], ['84511', 'Blanding', 'UT', 'San Juan', 37.6244, -109.4787, 3500],
     ['84531', 'Mexican Hat', 'UT', 'San Juan', 37.1489, -109.8573, 30], ['84532', 'Moab', 'UT', 'Grand', 38.5733, -109.5498, 5000],
     ['85364', 'Yuma', 'AZ', 'Yuma', 32.6927, -114.6277, 90000], ['79601', 'Abilene', 'TX', 'Taylor', 32.4487, -99.7331, 30000],
+    ['86401', 'Kingman', 'AZ', 'Mohave County', 35.1894, -114.0530, 30000], ['99501', 'Anchorage', 'AK', 'Anchorage', 61.2181, -149.9003, 20000],
+    ['86333', 'Mayer', 'AZ', 'Yavapai', 34.4, -112.2, 2000],
 ] as $r) $z->execute($r);
 $pdo->exec("INSERT INTO micro_clusters (geo_hub_id, slug, name, primary_zip, associated_zips, center_lat, center_lon, source, confidence_score) VALUES (1, 'show-low', 'Greater Show Low', '85901', '[\"85901\"]', 34.2542, -110.0298, 'manual', 1)");
 // the Albuquerque mix-up as it is on live: one seeded under the Ancient Borderlands (release 2 merges it, with Undo)
@@ -62,7 +66,10 @@ $t('a county two zones share goes to the nearest of their towns in it: Stanley (
 $t('…and Cerrillos (Santa Fe County, by Santa Fe) → the Rio Grande corridor', ($r = $zf('87010'))['zone_slug'] === 'rio-grande-taos-santa-fe', $r);
 $t('a town regions.md lists in two zones (Bluff, 1C and 11B) goes to the zone with more towns in its county: Moab & Canyonlands', ($r = $zf('84512'))['zone_slug'] === 'moab-canyonlands' && str_contains($r['why'], 'also listed under'), $r);
 $t('in Ancient America\'s states but no zone\'s county (Yuma) → the hub, no zone', ($r = $zf('85364'))['level'] === 'hub' && $r['hub'] === 'Ancient America' && $r['geo_hub_id'] === null, $r);
-$t('outside every hub (Abilene, TX) → "no hub yet", never the Ancient Borderlands', ($r = $zf('79601'))['level'] === 'none' && $r['geo_hub_id'] === null && str_contains($r['why'], 'no hub yet'), $r);
+$t('a county another hub has (Abilene, Taylor County, TX) → that hub, no zone (0170 §5\'s note: the other hubs exist)', ($r = $zf('79601'))['level'] === 'hub' && $r['hub'] === 'Test Plains Hub' && $r['geo_hub_id'] === null, $r);
+$t('hub_counties matched whether it says "Mohave" or zip_coordinates says "Mohave County" (Kingman → Ancient America)', ($r = $zf('86401'))['level'] === 'hub' && $r['hub'] === 'Ancient America', $r);
+$t('a county row naming a zone (Yavapai → zone 6) places there when the towns\' geography already agrees', ($r = $zf('86333'))['zone_slug'] === 'prescott-verde', $r);
+$t('outside every hub (Anchorage, AK) → "no hub yet", never the Ancient Borderlands', ($r = $zf('99501'))['level'] === 'none' && $r['geo_hub_id'] === null && str_contains($r['why'], 'no hub yet'), $r);
 $t('a ZIP not in our locations data → no zone, said so', ($r = $zf('99999'))['level'] === 'none' && str_contains($r['why'], 'locations data'), $r);
 
 // ---- the cascade, writing
@@ -75,9 +82,11 @@ $t('Albuquerque 87102 joins that town (same town, past the population ceiling): 
 $t('the one mis-filed under the Ancient Borderlands is left for release 2\'s merge, never deleted here', $count("slug = 'cluster-auto-albuquerque' AND geo_hub_id = 1") === 1);
 $before = $count();
 $p = PlaceResolver::place($pdo, '79601');
-$t('Abilene: no town, no cluster made, "no hub yet" (a valid answer)', $p['cluster_id'] === 0 && $p['level'] === 'none' && $count() === $before, $p);
-$d = $pdo->query("SELECT state, county, town, dest, inside, n FROM search_demand")->fetchAll(PDO::FETCH_ASSOC);
-$t('…counted as demand by place (Taylor County, TX; dest find; outside)', count($d) === 1 && $d[0]['dest'] === 'find' && $d[0]['town'] === 'Abilene' && $d[0]['county'] === 'Taylor' && (int) $d[0]['inside'] === 0, $d);
+$t('Abilene: at its hub, no town, no cluster made, never the Ancient Borderlands', $p['cluster_id'] === 0 && $p['level'] === 'hub' && $count() === $before, $p);
+$p = PlaceResolver::place($pdo, '99501');
+$t('Anchorage: "no hub yet" (a valid answer), nothing made', $p['cluster_id'] === 0 && $p['level'] === 'none' && $count() === $before, $p);
+$d = $pdo->query("SELECT state, county, town, dest, inside, n FROM search_demand ORDER BY state")->fetchAll(PDO::FETCH_ASSOC);
+$t('…both counted as demand by place (dest find; outside)', count($d) === 2 && $d[1]['dest'] === 'find' && $d[1]['town'] === 'Abilene' && $d[1]['county'] === 'Taylor' && (int) $d[1]['inside'] === 0 && $d[0]['town'] === 'Anchorage', $d);
 $p = PlaceResolver::place($pdo, '85364');
 $t('Yuma: no town, at the hub, counted', $p['cluster_id'] === 0 && $p['level'] === 'hub' && $count() === $before && (int) $pdo->query("SELECT COUNT(*) FROM search_demand WHERE town = 'Yuma'")->fetchColumn() === 1, $p);
 $t('no ZIP: nothing placed, nothing made', CrawlerIngest::resolveMicroClusterId($pdo, '') === 0 && CrawlerIngest::resolveMicroClusterId($pdo, '0') === 0 && $count() === $before);
@@ -89,7 +98,9 @@ $t('panel: ZIP 87102 is covered by its Albuquerque-zone town now; its zone is na
 $pn = IntakeClusters::panel($pdo, '87015');
 $t('panel: Edgewood is offered only the Albuquerque zone\'s clusters, never the one mis-filed under the Ancient Borderlands', $pn['nearby'] !== [] && array_unique(array_column($pn['nearby'], 'geo_hub_id')) === [4], array_map(fn ($n) => [$n['name'], $n['geo_hub_id']], $pn['nearby']));
 $pn = IntakeClusters::panel($pdo, '79601');
-$t('panel: Abilene (no hub yet) is offered no cluster at all', $pn['nearby'] === [] && $pn['zone']['level'] === 'none');
+$t('panel: Abilene (its hub, no zone) is offered no cluster at all; its hub is named', $pn['nearby'] === [] && $pn['zone']['level'] === 'hub' && $pn['zone']['name'] === 'Test Plains Hub');
+$pn = IntakeClusters::panel($pdo, '99501');
+$t('panel: Anchorage (no hub yet) is offered no cluster at all', $pn['nearby'] === [] && $pn['zone']['level'] === 'none');
 $pn = IntakeClusters::panel($pdo, '85364');
 $t('panel: Yuma (the hub, no zone) is offered no cluster at all', $pn['nearby'] === [] && $pn['zone']['level'] === 'hub');
 $li = (string) @file_get_contents("$root/website/admin/listing-intake.php");
