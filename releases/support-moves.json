@@ -10438,6 +10438,21 @@
     }
    ],
    "session": "st-1377-261230174503"
+  },
+  {
+   "n": 782,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on C3 (zip sha verified). Move 762 blocker fixed: ClaimGuest::account() now selects is_admin and sends is_admin or TwoStep::isStaff accounts to /login.php, never signed in by the email code. Ran tools/claim-tests/c3-onboarding.php on the live mirror (ecf5084) with the zip laid over: 76/76 pass. Same test against the previous zip (de15020): 6 fail, including the is_admin-only Sign in case. Diff from the previous zip is only the fix and the four nits: is_admin in the SELECT; array_merge so the checked email wins; a retried add reuses $_SESSION created; SignInLinks::afterSignIn(PDO,int) matches Auth/GoogleAuth; find and suggest share a 120-per-10-min budget per session. php -l clean; PHP 8.0 safe (int|string, non-capturing catch). No other regression. Nit, not blocking: the find budget is per session, so a cookieless client gets a fresh one each time; an IP budget (AuthThrottle) would close that later.",
+   "role": "cto",
+   "session": "session_01CXLi5keutvenYKjWSdhXb4",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on C3 (zip sha verified). Move 762 blocker fixed: ClaimGuest::account() now selects is_admin and sends is_admin or TwoStep::isStaff accounts to /login.php, never signed in by the email code. Ran tools/claim-tests/c3-onboarding.php on the live mirror (ecf5084) with the zip laid over: 76/76 pass. Same test against the previous zip (de15020): 6 fail, including the is_admin-only Sign in case. Diff from the previous zip is only the fix and the four nits: is_admin in the SELECT; array_merge so the checked email wins; a retried add reuses $_SESSION created; SignInLinks::afterSignIn(PDO,int) matches Auth/GoogleAuth; find and suggest share a 120-per-10-min budget per session. php -l clean; PHP 8.0 safe (int|string, non-capturing catch). No other regression. Nit, not blocking: the find budget is per session, so a cookieless client gets a fresh one each time; an IP budget (AuthThrottle) would close that later.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "144e4c4e4db78638cec2a2aefc4d315797b650add51c431f103b1fd5f29e3782",
+   "at": "2026-12-30T17:48:02Z"
   }
  ]
 }
