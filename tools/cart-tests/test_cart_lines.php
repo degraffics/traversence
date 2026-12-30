@@ -238,7 +238,7 @@ if (is_file($root . '/app/ui/cart-page.php')) {
     require_once $root . '/app/lib/TestAccounts.php';
     (new ReflectionProperty('TestAccounts', 'ready'))->setValue(null, null);   // read again now that test_records exists
     $look = function (string $l, ?array $who) use ($pdo) { $_GET = $l === '' ? [] : ['look' => $l]; $r = tv_cart_new($pdo, $who); $_GET = []; return $r; };
-    $ok(!CartHold::ON && !$look('', null) && !$look('', ['id' => 1]), 'switched off: a guest and a member get the cart as it is today');
+    $ok(CartHold::ON ? $look('', null) && $look('', ['id' => 1]) : !$look('', null) && !$look('', ['id' => 1]), CartHold::ON ? 'switched on (#58): a guest and a member get the new cart' : 'switched off: a guest and a member get the cart as it is today');
     $ok($look('new', null) && $look('new', ['id' => 1]), '?look=new shows the new cart');
     $c->exec('UPDATE users SET is_test = 1 WHERE id = 2');
     $ok($look('', ['id' => 2]) && !$look('classic', ['id' => 2]), 'a test account gets the new cart; ?look=classic is the checkout as it is today');

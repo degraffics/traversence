@@ -169,6 +169,22 @@ CartHold::$now = $t0 + 90; CartHold::sweep($pdo);
 $t('…voided at its step', (int) $hold($id2)['void_due'] === 0 && $voids() === $n1 + 1);
 CartHold::$now = null;
 
+echo "(3) The sweep's time budget (the CTO's move 545, with the switch-on): past it no further order starts; the rest wait for the next run\n";
+$t('SWEEP_BUDGET_S is 20 seconds', defined('CartHold::SWEEP_BUDGET_S') && CartHold::SWEEP_BUDGET_S === 20);
+if (defined('CartHold::SWEEP_BUDGET_S')) {
+    $t0 = time(); CartHold::$now = $t0; $ids = [];
+    for ($i = 1; $i <= 6; $i++) { ScriptedHeld::$script = ['bud' . $i => []]; $ids[] = CartHold::place($pdo, 7, $U, [['kind' => 'test_held', 'ref' => 'bud' . $i, 'title' => 'bud' . $i . '.example', 'cents' => 300]], ['token' => 'tok-bud-' . $i], $B(0), $key()); $pdo->exec('UPDATE cart_holds SET holder_id = ' . (900 + $i) . ' WHERE id = ' . end($ids)); }   // one open order per cart: each moved to a cart of its own
+    $open = fn () => count(array_filter($ids, fn ($i) => in_array($hold($i)['state'], CartHold::OPEN, true)));
+    $t('(control) six left orders, all open and held', $open() === 6);
+    CartHold::$now = $t0 + 601; CartHold::$sweepBudgetS = 1.0; $setState(['slow_ms' => 400]);   // Intuit takes 0.4 s an answer; a 1-second budget
+    $a = microtime(true); $n1 = CartHold::sweep($pdo); $took = microtime(true) - $a;
+    $t('a slow Intuit (one order takes longer than the budget): the run starts that one order and no further one; five stay open for the next run', $n1 === 1 && $open() === 5 && $took >= CartHold::$sweepBudgetS, [$n1, $open(), $took]);
+    $left = $open(); $runs = 1;
+    while ($open() > 0 && $runs < 10) { CartHold::sweep($pdo); $runs++; }
+    $t('the rest are ended by the next runs, none lost: every hold voided at Intuit', $open() === 0 && $runs > 1 && !array_filter($ids, fn ($i) => ($state()['charges'][$hold($i)['charge_id']]['status'] ?? '') !== 'VOIDED'), [$runs, $left]);
+    $setState(['slow_ms' => 0]); CartHold::$sweepBudgetS = CartHold::SWEEP_BUDGET_S; CartHold::$now = null;
+}
+
 echo "The migration: add-only, safe twice, nothing where cart_holds was never made\n";
 // the release check's lay-over tree keeps no app/migrations/, and it lays over only tools/<area>-tests/ from the PR: the migration's copy here
 // (as 2027-04-01_cart_lines.sql is), held byte for byte to the tree's or the build's copy wherever one is found

@@ -289,7 +289,7 @@ CartHold::$now = null;
 
 echo "The endpoint and the page\n";
 $api = (string) file_get_contents($root . '/website/api/go-codes.php');
-$t('CartHold::ON is false: the cart\'s Place order stays switched off', CartHold::ON === false);
+$t('the cart\'s Place order follows CartHold::ON alone (on since support #58; its way back, ON false, is test_cart_switchon.php --off\'s)', (function () { $was = CartHold::$testOn; CartHold::$testOn = false; $r = CartHold::on() === CartHold::ON; CartHold::$testOn = $was; return $r; })());
 preg_match("/case 'hold_quote':.*?case 'hold_cancel':(.*?)Response::success\(\['hold' => CartCheckout::view/s", $api, $m);
 $gate = $m[1] ?? '';
 $t('hold_* refuse while CartHold is off, before any of them reads or places (409 not_on), and need a member', $gate !== '' && strpos($gate, "if (!\$me)") < strpos($gate, 'CartHold::on()') && strpos($gate, "'not_on'") < strpos($gate, 'CartCheckout::quote') && strpos($gate, "'not_on'") < strpos($gate, 'CartCheckout::place'));

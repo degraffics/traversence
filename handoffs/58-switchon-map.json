@@ -1,0 +1,144 @@
+{
+ "ticket": 58,
+ "release": "cart-switchon-58",
+ "checked_against": "degraffics/traverse-3way-sync main 1c73bc8 (Sync 2026-12-30 14:38 UTC; its files unchanged since bfd14ef; #898 cart-sweep-58 live and byte-checked; R3c-2 live as #897)",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/qr/cart.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/cart-page.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/cart-move.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartMove.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Billing.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/LegalTexts.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/terms.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/faq.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_holds",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "cart_hold_items",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "content_templates",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartHold.php:on",
+  "app/lib/CartHold.php:place",
+  "app/lib/CartHold.php:ensure",
+  "app/lib/CartHold.php:step",
+  "app/ui/cart-page.php:tv_cart_new",
+  "app/lib/CartMove.php:move",
+  "app/lib/LegalTexts.php:update",
+  "app/lib/CartHold.php:sweep",
+  "app/lib/CartHold.php:voidWait"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/cart-tests/test_cart_switchon.php on MariaDB",
+   "expected": "PASS: on by the constant alone (new cart for a guest and a member, renewals held, change of customer open, Terms' v2026.2 on this switch); its way back (ON false) runs too: classic cart, placing refused, the sweep still finishes an order placed before",
+   "stage": "Build",
+   "tool": "tools/cart-tests/test_cart_switchon.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/cart-tests/test_cart_sweep.php on MariaDB",
+   "expected": "PASS: the Fast sweep, the 21603 backoff, and the ~20 s budget with a slow stand-in for Intuit (move 545)",
+   "stage": "Build",
+   "tool": "tools/cart-tests/test_cart_sweep.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/cart-tests/test_cart_hold.php, test_cart_checkout.php, test_cart_lines.php, test_cart_emails.php, test_cart_move_page.php",
+   "expected": "PASS all, on the release and on its way back",
+   "stage": "Build",
+   "tool": "tools/cart-tests/test_cart_hold.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "none",
+   "width": 390,
+   "element": "the cart signed out",
+   "expected": "the new cart (round 33 #gcart / #empty), no 'Buying opens soon', no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/terms.php",
+   "account": "none",
+   "width": 1280,
+   "element": "the Terms' version line and #cart",
+   "expected": "v2026.2, in effect today, with #cart after #buying and 'non-refundable once registered' (published on the first look after the switch)",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "executive",
+   "width": 1280,
+   "element": "GO Codes and short links: entries 0140-0180",
+   "expected": "none begins 'Coming with the new cart'",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page": {
+  "pages_entry": "| `/qr/cart.php` | Buying GO Codes |",
+  "menu": "none",
+  "quote": "the icons across the top bar on wider screens"
+ }
+}

@@ -99,8 +99,10 @@ $k = 0; $key = function () use (&$k) { return 'press' . str_pad((string) ++$k, 6
 echo "Switched off until R3\n";
 CartHold::$testOn = false;
 $m = $thrown(fn () => CartHold::place($pdo, 7, $U, [['kind' => 'go_code', 'ref' => '1', 'title' => 'x', 'cents' => 500]], ['token' => 'tok-123456'], $B(0), $key()));
-$t('CartHold::ON is false, and place() refuses with nothing sent', CartHold::ON === false && str_contains($m, 'isn\'t switched on') && count($reqs()) === 0, $m);
-$t('CartMove::move refuses too', str_contains($thrown(fn () => CartMove::move($pdo, 7, $U, $L)), 'isn\'t switched on'));
+if (CartHold::ON === false) {   // the way back (cart-switchoff-58); switched on (#58), test_cart_switchon.php --off checks this state
+    $t('CartHold::ON is false, and place() refuses with nothing sent', str_contains($m, 'isn\'t switched on') && count($reqs()) === 0, $m);
+    $t('CartMove::move refuses too', str_contains($thrown(fn () => CartMove::move($pdo, 7, $U, $L)), 'isn\'t switched on'));
+} else $t('switched on (support #58): CartHold::on() is true with no test flag, and place() no longer stops at the switch', CartHold::on() && !str_contains($m, 'isn\'t switched on'), $m);
 CartHold::$testOn = true;
 
 echo "Full capture (GO Codes, one order, one authorization of the full amount, captured once)\n";
@@ -401,7 +403,9 @@ $t('fix 8: a timeout says "The hold is released by your bank…" (the whole hold
 ScriptedHeld::$script = ['s9' => []]; CartHold::$now = time();
 $id = CartHold::place($pdo, 7, $U, [['kind' => 'test_held', 'ref' => 's9', 'title' => 's9.example', 'cents' => 700]], ['token' => 'tok-r2-off'], $B(0), $key());
 CartHold::$now += 900; CartHold::$testOn = false; $n0 = CartHold::sweep($pdo); CartHold::$testOn = true;
-$t('fix 9: switched off, the sweep returns at once (0) and touches nothing', $n0 === 0 && $hold($id)['state'] === 'confirming');
+// fix 9 as changed by the switch-on (support #58): once its table is there the sweep runs whether or not the switch is on, so turning it
+// back off never leaves a placed order held; a site never switched on still makes no table (test_cart_switchon.php --off)
+$t('fix 9: the sweep still looks at an open order with the switch off, its table being there', $n0 >= 1, $n0);
 CartHold::sweep($pdo); CartHold::$now = null;
 $src = (string) file_get_contents($root . '/app/lib/CartHold.php');
 $t('fix 9: hold_unanswered for a saved card says it is sent again (same Request-Id), not the one-time card\'s words', str_contains($src, '$then = $h[\'card_id\'] ? \' It is sent again by itself with the same Request-Id'));

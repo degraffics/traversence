@@ -1,0 +1,85 @@
+{
+ "ticket": 58,
+ "title": "The cart's switch-on (support #58): CartHold::ON = true, the cart FAQ from 'coming' to now, and the sweep keeps finishing placed orders if it's ever switched back off",
+ "why": "Support #58 (Work #2372) item 5 of handoffs/2372-r3-build.md, approved at Planning (22585): the switch-on once R3c is live. Rebuilt on live #898 (cart-sweep-58: the Fast job cart_hold_tick and voids on the CFO's 21603 backoff, the CTO's two conditions from 22613 that his No-go, support move 534, named), with the CTO's ruling of move 545 folded in (the sweep's ~20 s budget). The other conditions as checked before (support moves 490, 491): the CFO's tax invoice (R3b-3, #895), the CTO's window_max email (23419/23420), Release & QA's R3a-1 item, the Terms' v2026.2 on CartHold::on() (R3c-2, #897), the top-bar cart icon with /qr/cart.php, and the guest path (R3a-2b).",
+ "switch": "",
+ "high_risk": true,
+ "tier4_roles": [
+  "cto",
+  "cfo"
+ ],
+ "scope": [
+  "app/lib/CartHold.php",
+  "app/ui/faq/080-go-codes-and-short-links/0140-can-i-save-something-for-later-or-undo-removing-it-from-my-cart.md",
+  "app/ui/faq/080-go-codes-and-short-links/0150-how-does-checkout-work-in-the-new-cart.md",
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
+  "app/ui/faq/080-go-codes-and-short-links/0170-what-emails-will-i-get-after-i-place-an-order-in-the-new-cart.md",
+  "app/ui/faq/080-go-codes-and-short-links/0180-can-i-check-out-as-my-business-instead-of-myself.md"
+ ],
+ "changes": [
+  {
+   "what": "CartHold::ON = true. What it turns on, all built and live behind it: /qr/cart.php shows the new cart to everyone (tv_cart_new; ?look=classic still the old page); a member's Place order through the hold (go-codes.php hold_*; CartCheckout → CartHold::place, every charge through guardReal, R29); scheduled renewals held (Billing::heldRenewals); the change of customer (CartMove::move, /api/cart-move.php); the sweep (cart_hold_tick every minute, #898; pay_wait_tick as the fail-safe); the Terms' v2026.2 published, needing acceptance, on the next look at /terms.php (LegalTexts::UPDATES, R3c-2).",
+   "where": "app/lib/CartHold.php (ON and its comments)",
+   "source": "handoffs/2372-r3-build.md item 5; the PM's order of 2026-12-26 20:50 UTC"
+  },
+  {
+   "what": "CartHold::sweep: returned at once whenever the switch was off. Now it returns at once only when the switch is off and cart_holds was never made (a site never switched on makes no table: Release & QA's 22620 point 5 kept). Once the table is there it runs either way, so the way back (ON false) never leaves an order placed while on held on a buyer's card: the sweep still voids or captures it and tells the buyer once.",
+   "where": "app/lib/CartHold.php (sweep, first line)",
+   "source": "the way back (R7: recovery); R26; the CTO's 23419/23420 (one email, never none)"
+  },
+  {
+   "what": "CartHold::sweep gets a time budget, SWEEP_BUDGET_S = 20 (real time, microtime): once it is spent the run starts no further order (nor a kept invoice's void); the rest wait for the next minute's run of cart_hold_tick, so a slow Intuit can never push the Fast job toward its 50 s. The order already started finishes. A test may shorten it (CartHold::$sweepBudgetS).",
+   "where": "app/lib/CartHold.php (SWEEP_BUDGET_S, sweep)",
+   "source": "the CTO's ruling, support move 545"
+  },
+  {
+   "what": "FAQ 0140, 0150, 0160, 0170, 0180: 'Coming with the new cart' removed (now); 0150's last sentence ('Until placing is switched on for signed-in members…') removed. 0160 keeps #898's sentence on a closed page.",
+   "where": "app/ui/faq/080-go-codes-and-short-links/",
+   "source": "R16"
+  }
+ ],
+ "tests": [
+  "tools/cart-tests/test_cart_switchon.php",
+  "tools/cart-tests/test_cart_sweep.php",
+  "tools/cart-tests/test_cart_hold.php",
+  "tools/cart-tests/test_cart_checkout.php",
+  "tools/cart-tests/test_cart_lines.php",
+  "tools/cart-tests/test_cart_emails.php",
+  "tools/cart-tests/test_cart_move_page.php"
+ ],
+ "evidence": "Built on the live mirror 1c73bc8 (Sync 2026-12-30 14:38 UTC; this release's files unchanged since bfd14ef, 14:02 UTC: #898 cart-sweep-58 live and byte-checked; the FAQ 0140, 0150, 0170, 0180 unchanged since a3be618; 0160 has #898's sentence). Local MariaDB, the QuickBooks stand-in on 127.0.0.1, no mail out (R29). On the release: test_cart_switchon 21/0 (its way back too, --off 9/0), test_cart_sweep 34/0 (with the budget's checks: a 1-second budget with Intuit answering in 0.4 s starts one order and no further one, five stay open, the next runs end them all, every hold voided; on live as is those fail: no SWEEP_BUDGET_S), test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0, test_cart_emails 42/0, test_cart_move_page 33/0. On the way back's tree (cart-switchoff-58): switchon --off 9/0, sweep 34/0, hold 93/0, checkout 63/0, lines 85/0, emails 42/0, move_page 34/0. php -l clean; PHP 8.0. Not run: the live site (the CTO's production read-back, handoffs/58-switchon-readback.md).",
+ "way_back": "Release cart-switchoff-58 (prepared in handoffs/58-switchon/wayback/: this CartHold.php with ON = false (the sweep's budget kept) and its comments saying so, plus the five FAQ entries as live has them now, 'Coming with the new cart'). Its effect: placing, held renewals and the change of customer go off; /qr/cart.php is the classic page for everyone but test accounts; orders already placed are still finished by the sweep (this release's change) and their buyers told once; the cart's lines are untouched. Tested: test_cart_switchon --off 9/0 and the five cart tests on its tree. The Terms: once v2026.2 is published it stays (a person republishes v2026.1's words as v2026.3 in Content templates, 0142 §1, R3c-2's way back).",
+ "done_when": [
+  {
+   "test": "tools/cart-tests/test_cart_switchon.php",
+   "what": "on by the constant alone, and its way back (ON false) leaves no placed order held"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_sweep.php",
+   "what": "the Fast sweep, the 21603 backoff and the ~20 s budget with a slow Intuit"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_hold.php",
+   "what": "the money core unchanged with the switch on"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_checkout.php",
+   "what": "Place order follows CartHold::ON"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_lines.php",
+   "what": "a guest and a member get the new cart"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_emails.php",
+   "what": "the order emails unchanged"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_move_page.php",
+   "what": "the change of customer lists accounts with the switch on"
+  }
+ ],
+ "done_when_live": "The CTO's production read-back (handoffs/58-switchon-readback.md): live-read.yml only, test accounts only, no real money (R29).",
+ "map": "handoffs/58-switchon-map.json",
+ "key": "sm-work-2372"
+}
