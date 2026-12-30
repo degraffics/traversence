@@ -10111,6 +10111,19 @@
    "verdict": "changes",
    "sha": "05399da12e8b45dc3e3159423f865ee00a7ba338d6ec15e4c864c956b188be8a",
    "at": "2026-12-30T17:38:51Z"
+  },
+  {
+   "n": 758,
+   "event": "new",
+   "key": "listing-consistency",
+   "subject": "Listing pages are always consistent: one template, checked by code",
+   "request": "Jason, 2026-12-30 ~17:40 UTC: 'we need to ensure our listing pages are always consistent.' Screenshots of /listing/view.php?id=8807 (Hometown Theater) show:\n(1) the admin's 'Edit (admin)' text link overlaps the \u22ef button in the header card;\n(2) the \u22ef menu (Call, Email, Directions, Map, Save contact, QR code) has no Share, even though Claim moved into \u22ef (release 230);\n(3) Share hands out the long URL instead of the trvgo.us short link (ticket share-short-link, move 753, folded in here);\n(4) the 'Unclaimed' chip and the header's 'Claim it' should follow one rule.\nFix at the cause: every listing renders through ONE template per decisions/0058 \u00a711 (card anatomy: the name as a link, Link top right, 30px round icon actions), \u00a720/\u00a721 and R18 (hero, header with kind/title/place/Link, engage bar, comments last), R17 (390 with no sideways scroll), R23 (one action per verb) and R26. Add a code check (the site audit's path or layout probe) that renders a sample of listings in every state (unclaimed, managed by owner, verified, hidden, no phone, no photo, admin vs visitor) at 1280 and 390 and fails on any difference in structure, overlap or sideways scroll, so it stays consistent.",
+   "category": "issue",
+   "area": "local/listings",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: Listing pages are always consistent: one template, checked by code"
   }
  ]
 }
