@@ -41,7 +41,7 @@
   },
   {
    "kind": "library",
-   "name": "app/scripts/place_cleanup_tick.php"
+   "name": "app/scripts/place_coverage_tick.php"
   }
  ],
  "data": [
@@ -188,7 +188,7 @@
    "kind": "table",
    "name": "place_cleanup_state",
    "access": "write",
-   "where": "live-code"
+   "where": "zip"
   },
   {
    "kind": "table",
@@ -206,7 +206,7 @@
    "kind": "table",
    "name": "dispatch_state",
    "access": "write",
-   "where": "live-code"
+   "where": "live-db"
   }
  ],
  "reuse": [
@@ -214,7 +214,8 @@
   "app/lib/PlaceCleanup.php:apply",
   "app/lib/PlaceCleanup.php:undo",
   "app/lib/Dispatcher.php:wake",
-  "app/lib/PlaceCleanup.php:ticketEvent"
+  "app/lib/PlaceCleanup.php:ticketEvent",
+  "app/lib/PlaceCoverage.php:state"
  ],
  "new": [
   {
@@ -233,7 +234,7 @@
      "live mirror"
     ],
     "found": [
-     "app/scripts/place_coverage_tick.php (the same shape: a Scheduler job's script calling one library sweep)"
+     "app/scripts/place_coverage_tick.php:11 PlaceCoverage::sweep (#326's places job: reused to run auto() too; map_check refused a new job beside it)"
     ]
    },
    "note": "the cleanup's own run (Jason, ~19:15 UTC: not human-activated; PM move 855): looks only when something changed, under one lock, ledgered as apply; replaces the admin-pressed Re-place"
@@ -318,23 +319,6 @@
     ]
    },
    "note": "ticket key place-cleanup-held-crawl-job (move 849): a held job is never removed; one held is kept and the other folds onto it; both held and the merge waits"
-  },
-  {
-   "ref": "app/scripts/place_cleanup_tick.php",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "place_cleanup_tick"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   },
-   "note": "its Scheduler job (R35: JOBS, AUTO, EVENTS, NOT_ON_STAGING; Dispatcher CLASS_OF routine)"
   }
  ],
  "done_when": [
