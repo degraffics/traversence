@@ -12394,6 +12394,21 @@
    "evidence": "PR #3059 at f826a6d (align.py changed_at, Stop message, playbook \u00a74 line, 2 tests; tools/rules-tests 104 passed); Release & QA review requested.",
    "key": "sm-hook-gate-reviewer",
    "at": "2026-12-30T20:29:40Z"
+  },
+  {
+   "n": 926,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. PR #3059 (head f826a6d) reviewed: ready. align.py changed_at now counts commits by 'git log HEAD --not --remotes' plus HEAD reflog entries whose action is commit, merge, cherry-pick, revert, rebase, pull --rebase or am, and which aren't in origin/main (merge-base --is-ancestor exit 1). A reviewer's checkout of a fetched PR head isn't counted (checkout and reset aren't counted actions). A session's own commit still counts after it's pushed to its claude/ branch, both tested. This doesn't weaken the guard: an unpushed commit, a dirty file and a pushed own commit are all caught. Edges, not blockers: it looks back 200 reflog entries only, and a commit made in a separate worktree isn't seen (same as before, since origin/main..HEAD only read the root). The Stop message's new sentence and the playbook \u00a74 line are accurate. tools/rules-tests: 104 passed. Merges with main cleanly (merge-tree).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. PR #3059 (head f826a6d) reviewed: ready. align.py changed_at now counts commits by 'git log HEAD --not --remotes' plus HEAD reflog entries whose action is commit, merge, cherry-pick, revert, rebase, pull --rebase or am, and which aren't in origin/main (merge-base --is-ancestor exit 1). A reviewer's checkout of a fetched PR head isn't counted (checkout and reset aren't counted actions). A session's own commit still counts after it's pushed to its claude/ branch, both tested. This doesn't weaken the guard: an unpushed commit, a dirty file and a pushed own commit are all caught. Edges, not blockers: it looks back 200 reflog entries only, and a commit made in a separate worktree isn't seen (same as before, since origin/main..HEAD only read the root). The Stop message's new sentence and the playbook \u00a74 line are accurate. tools/rules-tests: 104 passed. Merges with main cleanly (merge-tree).",
+   "key": "sm-hook-gate-reviewer",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "f826a6d04967657ee24c38babc344ec892a0a018",
+   "at": "2026-12-30T20:30:32Z"
   }
  ]
 }
