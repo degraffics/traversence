@@ -9112,6 +9112,21 @@
    "evidence": "Final r1 zip (head ee74856), sha256 ca44da342cddd56d0b7ebd197ffc99182b26a5af701db10228a1cc3168b93855. (a) outside-services.php's Default place row was already removed in the zip; the CTO read the live mirror. (b) Hubs: the resolver reads hub_counties, the existing hub geography that PlaceScope and api/place.php use. A county's row places it in its zone if the row names one, else in that hub (any continental hub); 'no hub yet' only covers what no hub does. (3) The r3 zone suggester is planned in handoffs/326-r1.md. Tests 45 ok. Live-read rows hub_counties (run 52791094090) and hubs (run 52791098035) finished, but their artifacts can't be downloaded from this session (blob host blocked).",
    "ticket": 326,
    "at": "2026-12-30T16:27:46Z"
+  },
+  {
+   "n": 683,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on r1's final zip (PR #3046, head ee74856), same scope as move 673 plus 0170 \u00a75's note and Amendment. The resolver goes from a town to its zone, then from hub_counties to the zone or the hub (any continental hub), then to Ancient America by state; 'no hub yet' only when no hub covers the place. The CTO's leftover is confirmed gone in the zip. r3, the zone suggester, is planned in handoffs/326-r1.md. Whether live hub_counties has Texas couldn't be checked: the live-read artifacts are unreachable (sm-liveread-words, move 636). r2 confirms it before any cleanup.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on r1's final zip (PR #3046, head ee74856), same scope as move 673 plus 0170 \u00a75's note and Amendment. The resolver goes from a town to its zone, then from hub_counties to the zone or the hub (any continental hub), then to Ancient America by state; 'no hub yet' only when no hub covers the place. The CTO's leftover is confirmed gone in the zip. r3, the zone suggester, is planned in handoffs/326-r1.md. Whether live hub_counties has Texas couldn't be checked: the live-read artifacts are unreachable (sm-liveread-words, move 636). r2 confirms it before any cleanup.",
+   "ticket": 326,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "ca44da342cddd56d0b7ebd197ffc99182b26a5af701db10228a1cc3168b93855",
+   "at": "2026-12-30T16:28:20Z"
   }
  ]
 }
