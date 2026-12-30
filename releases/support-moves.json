@@ -8202,6 +8202,21 @@
    "verdict": "go",
    "sha": "02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81",
    "at": "2026-12-30T14:46:41Z"
+  },
+  {
+   "n": 614,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #58's cart switch-on, rebuilt (cart-switchon-58.zip, PR #3035, head 3526d2f74, sha 02a4b87b\u2026ac81), built on live #898. Zip check (main's zipcheck.py, the builder's session) against live 1c73bc8 (Sync 2026-12-30 14:38 UTC; newest): checked clean. The PR carries only its handover pair besides handoffs/ and tools/*-tests/, with no records file (checkouts.json and support-moves.json are gone). CartHold.php: ON true; the sweep runs while cart_holds exists even when off; and SWEEP_BUDGET_S = 20 (the CTO's 545), measured in real time, after which sweep() starts no further order or kept-invoice drop and leaves the rest for the next run. FAQ 0140-0180 lose 'Coming'. php -l clean, nothing removed. The way back (handoffs/58-switchon/wayback/): its CartHold.php differs from this zip's only in the ON line and its comment, and its five FAQ files are byte-equal to live's. Local MariaDB, mock mode, all exit 0: test_cart_switchon 21/0, test_cart_sweep 34/0 (with the slow-stand-in budget test), test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0, test_cart_emails 42/0 and test_cart_move_page 33/0. One margin for the CTO, not blocking: the budget is checked before an order starts, so an order begun at 19.9 s can still spend Intuit's 25 s cURL timeout, which reaches about 45 s, Fast's kill timer. A budget of about 15 s would leave room. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #58's cart switch-on, rebuilt (cart-switchon-58.zip, PR #3035, head 3526d2f74, sha 02a4b87b\u2026ac81), built on live #898. Zip check (main's zipcheck.py, the builder's session) against live 1c73bc8 (Sync 2026-12-30 14:38 UTC; newest): checked clean. The PR carries only its handover pair besides handoffs/ and tools/*-tests/, with no records file (checkouts.json and support-moves.json are gone). CartHold.php: ON true; the sweep runs while cart_holds exists even when off; and SWEEP_BUDGET_S = 20 (the CTO's 545), measured in real time, after which sweep() starts no further order or kept-invoice drop and leaves the rest for the next run. FAQ 0140-0180 lose 'Coming'. php -l clean, nothing removed. The way back (handoffs/58-switchon/wayback/): its CartHold.php differs from this zip's only in the ON line and its comment, and its five FAQ files are byte-equal to live's. Local MariaDB, mock mode, all exit 0: test_cart_switchon 21/0, test_cart_sweep 34/0 (with the slow-stand-in budget test), test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0, test_cart_emails 42/0 and test_cart_move_page 33/0. One margin for the CTO, not blocking: the budget is checked before an order starts, so an order begun at 19.9 s can still spend Intuit's 25 s cURL timeout, which reaches about 45 s, Fast's kill timer. A budget of about 15 s would leave room. High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+   "ticket": 58,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81",
+   "at": "2026-12-30T14:46:59Z"
   }
  ]
 }
