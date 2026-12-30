@@ -31,7 +31,7 @@ ok(!str_contains($r, 'wordPage('), 'the router no longer has a map of words');
 ok(strpos($r, 'ShortCodes::resolve(') < strpos($r, 'Storefront::looksLikeShop('), 'codes and word codes are looked up before shops');
 ok(str_contains($r, "if (!\$hit && !\$wordRow && Storefront::looksLikeShop(\$raw))"), 'a switched-off word code never falls through to a shop');
 ok(str_contains($r, "OwnCodes::seed(\$pdo, \$w)"), 'claim is made the first time it\'s needed (idempotent)');
-ok(str_contains($r, "ShortCodes::count(\$pdo, (int) \$row['id'], \$ua, (\$_GET['src'] ?? '') === 'qr')"), 'a scan (?src=qr) is counted apart from a typed visit');
+ok(str_contains($r, "ShortCodes::count(\$pdo, (int) \$row['id'], \$ua, \$src === 'qr')") && str_contains($r, "!in_array(\$src, ['admin', 'test'], true)"), 'a scan (?src=qr) is counted apart from a typed visit; src=admin and src=test never (C2d, move 742)');
 ok((bool) preg_match("/if \\(\\\$to\\[0\\] === '\\/'\\) \\\$to = \\\$site \\. \\\$to \\. \\(\\\$query/", $r) && !preg_match('/Location: \' \. \$to \. .*\$query/', $r), 'the visitor\'s query goes on to our own pages only');
 
 // A shop can never take claim or staging (Storefront::nameProblem; claim through OwnCodes::SEEDS even before it's made).

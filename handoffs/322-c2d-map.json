@@ -1,0 +1,211 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c2d",
+ "checked_against": "degraffics/traverse-3way-sync main ecf5084 (Sync: 2026-12-30 17:08 UTC, C2c live, Release #905)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "trvgo/index.php"
+  },
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/admin/short-codes.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/admin-kit.js"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:assign"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:assigned"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:unassign"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodeLedger.php:add"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodeLedger.php:subtract"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Notify.php:send"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/own_codes_tick.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "own_code_log",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "short_scans",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "comms_messages",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/OwnCodes.php:assign",
+  "app/lib/ShortCodes.php:count",
+  "app/lib/ShortCodes.php:listingDynamic",
+  "app/lib/Notify.php:send",
+  "app/lib/Billing.php:PLANS",
+  "app/lib/Scheduler.php:run"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/OwnCodeLedger.php:add",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "ledger",
+     "append-only",
+     "assign_log",
+     "comp memo",
+     "promo"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php:unassign: C2b kept grants in the payload's assigned and assign_log (capped at 20, editable); the CFO's move 663 asked for an append-only ledger, so own_code_log is new",
+     "app/lib/crawler/Frontier.php: an append-only audit log for the crawler's decisions only; not a grant record",
+     "app/lib/Billing.php:PLANS: qr_plan 1495 cents, the list price the comp memo cites"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/OwnCodes.php:tick",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "ends_on",
+     "expires",
+     "end date",
+     "grant"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php:assign: grants had no term (CFO move 663 (2)); the end date and the job are new",
+     "app/lib/Scheduler.php:JOBS: no job for our codes; own_codes_tick is added (its JOBS and AUTO lines by fold-in while #326 r2 holds them)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/OwnCodeLedger.php:subtract",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "src=admin",
+     "src=test",
+     "test visits",
+     "short_scans"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ShortCodes.php:count: counts every visit not from a machine; no src=admin or src=test anywhere before (Jason's move 742)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "trvgo.us/claim's drawer",
+   "expected": "Counting says opens from this page aren't counted; Open it links trvgo.us/claim?src=admin; Take off known test visits is offered filled in for 2026-12-30 (1 scan, 1 typed)",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/ledger.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "Assign to an account on one of our codes",
+   "expected": "How lists Offer it for a price greyed with its reason; Ends (optional) is there; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "trvgo.us/claim's drawer after opening trvgo.us/claim?src=test and Open it",
+   "expected": "Visits unchanged by either (both open /claim.php); never who",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 390,
+   "element": "What are Traversence's own GO Codes?",
+   "expected": "says a gift can have an end date, told 14 days before; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: the drawer and Assign are on /admin/market/codes; the visitor-facing part is two FAQ entries and the holder's message.",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ }
+}
