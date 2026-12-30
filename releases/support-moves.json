@@ -6948,6 +6948,33 @@
    "run": "52652163426",
    "evidence": "Actions run 52652163426 started (call st-1291-261230011005)",
    "session": "st-1291-261230011005"
+  },
+  {
+   "n": 520,
+   "task": 1290,
+   "ticket": 168,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the repo. The open question is task #1221 (plan stopped: Batch lane had no code). The code it was to plan is already built and in main: handoffs/2522-build.md (PR #2955; Build Go r2 move 22556, CTO Tier 4): a refusal is posted on the handover PR once per head and reason, names its Next owner, and a pre-push hook/preflight catches it early. The builder's missing-start case is the one on PR #2934. I ran tools/release-tests/release-send-refusal-test.py: 17 ran, 14 pass, 3 FAIL (test_a_good_handover_passes_and_lists_what_it_will_wait_for, test_the_push_hook_refuses_the_push_and_lets_a_good_one_through, test_a_ready_handover_and_a_wait_post_nothing). Cause: the fixture names Work ticket #2379 and its builder has no start on a support ticket; since 2026-12-27 20:00 UTC gates are read from the support ticket only, so the fixture's 'good' handover is now refused. The feature works (the refusal text shown in the failures is the intended one); the test fixture is stale. Tier I, decided here; Rulings has no Jason's-own entry, nothing approved by typed text. Not verified: live PR #2934.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1221,
+     "reason": "Its plan is moot: #2522 is built and in main (handoffs/2522-build.md); only the test fixture needs updating."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #1221 is withdrawn: the refusal-visibility work is already built (handoffs/2522-build.md). The one remaining gap is release-send-refusal-test.py: 3 of 17 fail because its fixture uses Work ticket #2379 without a support-ticket start/gates, which release-send has refused since 2026-12-27 20:00 UTC. Fix the fixture (give it a support ticket with a recorded builder start and Go gates), then the Done-when (test passes) is met. Tier I; no Jason approval implied.",
+     "cite": "handoffs/2522-build.md; release-send-refusal-test.py run 2026-12-30; thread 2026-12-27 23:18:06"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix release-send-refusal-test.py fixture so its good handover names a support ticket with a recorded builder start and Go gates; all 17 tests pass (tools/release-tests/release-send-refusal-test.py).",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-1290-261230011003"
   }
  ]
 }
