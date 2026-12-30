@@ -9454,6 +9454,18 @@
    "evidence": "CTO PRIOR RULING CHECK for #322 C2c's drops (ShortCodes::WORD_PAGES and wordPage, C1's hard-coded claim \u2192 /claim.php map): PASSES. It carries out Jason's ruling, support move 655 (2026-12-30 ~16:15 UTC: 'trvgo.us/claim \u2026 is just one code'), under decisions/0094 (GO codes). The map becomes our first word code, created through OwnCodes::create, and the router resolves words from our own codes. On live mirror, wordPage's only callers are trvgo/index.php:48 and OwnCodes.php:83, and both change in this zip. The builder may zip with --drops. Pre-review of the code (Tier 4 waits for the final sha): words resolve before shops, and a switched-off word code is never taken by a shop. The visitor's query (without c, b, go) goes on only to our own pages, never to another site (my 652). ?src=qr is counted apart. The first visit seeds the 'claim' code if it's missing. That's a write from a public GET, but it's idempotent: byWord first, short_codes.word has a UNIQUE key from a guarded migration, and if the seed fails the router still 302s to /claim.php (no dead end). is() accepts a seed only when the payload's seed is in SEEDS and equals the row's word (members can't set a word), and otherwise keeps 626's staff-made rule.",
    "ticket": 322,
    "at": "2026-12-30T16:48:47Z"
+  },
+  {
+   "n": 709,
+   "event": "record",
+   "kind": "result",
+   "note": "C2c rebuilt on the session manager's notes (Jason ~16:21 glossary; ADR manager 0098 4a): PR #3049 zip sha256 0acf15d4\u2026d284 (replaces bef388e7). Plain QR = Wi-Fi only; bought GO Codes hold ?src=qr (QrIssue::qrData); seed failure opens a support ticket (FAILURE-IS-A-TICKET); signed-out FAQ Done-when. Preflight passes. Docs PR #3048 updated (glossary, 0098 4a marker). CFO move 663 additions (grant ledger, term, comp memo) proposed as C2d. Open: C2b claims (byte-check), CTO Prior Ruling Check for dropping WORD_PAGES/wordPage.",
+   "role": "Builder (C2c)",
+   "session": "session_01CXLi5jeL9u8q28i5S3BrmV",
+   "links": [],
+   "evidence": "C2c rebuilt on the session manager's notes (Jason ~16:21 glossary; ADR manager 0098 4a): PR #3049 zip sha256 0acf15d4\u2026d284 (replaces bef388e7). Plain QR = Wi-Fi only; bought GO Codes hold ?src=qr (QrIssue::qrData); seed failure opens a support ticket (FAILURE-IS-A-TICKET); signed-out FAQ Done-when. Preflight passes. Docs PR #3048 updated (glossary, 0098 4a marker). CFO move 663 additions (grant ledger, term, comp memo) proposed as C2d. Open: C2b claims (byte-check), CTO Prior Ruling Check for dropping WORD_PAGES/wordPage.",
+   "ticket": 322,
+   "at": "2026-12-30T16:50:36Z"
   }
  ]
 }
