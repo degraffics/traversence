@@ -1,0 +1,122 @@
+{
+    "id": 898,
+    "title": "The cart's held orders end at their window (support #58, cart-sweep-58): CartHold::sweep every minute from the Fast job cart_hold_tick, and a void with no answe",
+    "why": "The CTO's Tier 4 No-go on the switch-on (support move 534, PR #3035): two of the CTO's conditions from #2372 move 22613, set before CartHold::ON, weren't built. (1) The only sweep was pay_wait_tick (Routine, ~12-15 minutes), so a left order's card authorization could sit up to ~12 minutes past window_max. (2) A void with no answer from Intuit was sent again on every sweep, not on the CFO's 21603 backoff (1, 2, 5, 15, 60 minutes, then hourly). This release builds both with the switch still off, so nothing changes for buyers; the switch-on is rebuilt on it.",
+    "proposals": "",
+    "zip": "cart-sweep-58.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-30 14:00:49",
+    "staged_at": "2026-12-30 14:00:51",
+    "vetted_at": "2026-12-30 14:01:03",
+    "live_at": "2026-12-30 14:01:03",
+    "files": {
+        "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md": {
+            "sha": "22221a2223ab1f4cf3a6d1e0a5ef97d860a06d7f078389c4f4ce69e97b60ed24",
+            "size": 2270,
+            "live_was": "6257bb8d2ba7c0cf1ec1ce0f8fb385c21e43a73b1c31097723c1fefc37a107a3",
+            "existed": true,
+            "old_sha": "6257bb8d2ba7c0cf1ec1ce0f8fb385c21e43a73b1c31097723c1fefc37a107a3"
+        },
+        "app/migrations/2026-12-30-cart-hold-void-next-at.sql": {
+            "sha": "cf1a2f41e41634d789fef5e93b330ba346b05c0c84278247f0252af6c0bc580c",
+            "size": 1347,
+            "live_was": null
+        },
+        "app/scripts/cart_hold_tick.php": {
+            "sha": "a2801712f305c0af51d1c42c89f2ebc44c8898fbf38da9370756e2c2c61d1fcc",
+            "size": 1236,
+            "live_was": null,
+            "existed": false
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "f6e204ba545e6a13883859e0f10956c6f99c02ea4554fbc84b40a418b3131209",
+            "size": 70011,
+            "live_was": "073bfa429ef1c3c4ab3630b15b6273599d661f2a21e51cf23f6eaf60347a3e7a",
+            "existed": true,
+            "old_sha": "073bfa429ef1c3c4ab3630b15b6273599d661f2a21e51cf23f6eaf60347a3e7a"
+        },
+        "app/lib/CartHold.php": {
+            "sha": "2a81fa8651b5080b0746495a0418e6857efba92179c6d2b556a100cc085a4d25",
+            "size": 63445,
+            "live_was": "c5e5b35788971ec93372802dae0d41dc2eea5e0850871945e336c64bf8cb1dc4",
+            "existed": true,
+            "old_sha": "c5e5b35788971ec93372802dae0d41dc2eea5e0850871945e336c64bf8cb1dc4"
+        },
+        "app/lib/Dispatcher.php": {
+            "sha": "74238db9f70362d852266e7b254f82fdea212edda5eb17e7bcf02326b1d73361",
+            "size": 53005,
+            "live_was": "2c692e9c63570f4b54ba7d74ade451354ac34b7bd47c1814047ebef0d4cb879d",
+            "existed": true,
+            "old_sha": "2c692e9c63570f4b54ba7d74ade451354ac34b7bd47c1814047ebef0d4cb879d"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-30-cart-hold-void-next-at.sql"
+    ],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-30T14:01:13+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "4 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-30T14:00:47+00:00",
+            "by": 0,
+            "msg": "Uploaded cart-sweep-58.zip: 6 files."
+        },
+        {
+            "at": "2026-12-30T14:00:49+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/cart-sweep-58.zip (git abee3e16ad)."
+        },
+        {
+            "at": "2026-12-30T14:00:49+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-30T14:01:01+00:00",
+            "by": 0,
+            "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T14:01:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T14:01:03+00:00",
+            "by": 0,
+            "msg": "Published: 5 files, after its 1 migration ran first (2026-12-30-cart-hold-void-next-at.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T14:01:12+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

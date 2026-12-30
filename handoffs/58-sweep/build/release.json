@@ -1,0 +1,75 @@
+{
+ "ticket": 58,
+ "title": "The cart's held orders end at their window (support #58, cart-sweep-58): CartHold::sweep every minute from the Fast job cart_hold_tick, and a void with no answer sent again on the CFO's 21603 backoff (void_next_at); CartHold::ON stays false",
+ "why": "The CTO's Tier 4 No-go on the switch-on (support move 534, PR #3035): two of the CTO's conditions from #2372 move 22613, set before CartHold::ON, weren't built. (1) The only sweep was pay_wait_tick (Routine, ~12-15 minutes), so a left order's card authorization could sit up to ~12 minutes past window_max. (2) A void with no answer from Intuit was sent again on every sweep, not on the CFO's 21603 backoff (1, 2, 5, 15, 60 minutes, then hourly). This release builds both with the switch still off, so nothing changes for buyers; the switch-on is rebuilt on it.",
+ "switch": "",
+ "high_risk": true,
+ "tier4_roles": [
+  "cto",
+  "cfo"
+ ],
+ "scope": [
+  "app/lib/CartHold.php",
+  "app/lib/Scheduler.php",
+  "app/lib/Dispatcher.php",
+  "app/scripts/cart_hold_tick.php",
+  "app/migrations/2026-12-30-cart-hold-void-next-at.sql",
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md"
+ ],
+ "changes": [
+  {
+   "what": "A new Fast job, cart_hold_tick (every minute; Scheduler::JOBS, AUTO, CRITICAL and PACED, so its cron line is set up through the cPanel API, held at its pace and put back; Dispatcher::CLASS_OF fast, inside Fast's 50 s; R38 OUTSIDE: Intuit, its throttle and its pacing). Its script, app/scripts/cart_hold_tick.php, records its run and runs CartHold::sweep. A left order now ends at the first minute past its window (window_until extended by itself while an item is pending, never past window_max), not up to a Routine run later. pay_wait_tick still runs the same sweep every 15 minutes as the fail-safe (its description says so).",
+   "where": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/scripts/cart_hold_tick.php",
+   "source": "the CTO's 22613 condition 1 and move 534 (a Fast-class job within 50 s, or a Dispatcher wake at window_until; R38). A wake at a future time isn't in Dispatcher today (wake() means the next Fast run), so the Fast job is the one that fits without a new dispatcher feature."
+  },
+  {
+   "what": "A void with no answer is sent again on the CFO's 21603 backoff: CartHold::VOID_BACKOFF_MIN [1, 2, 5, 15, 60], then hourly (voidWait). voidNow counts each unanswered send (void_tries) and sets void_next_at; the sweep only picks a due void once void_next_at has passed, and stepLocked holds the same for every caller (the buyer's page too). The order's event says when it goes again; at the fifth try (over an hour) one ticket opens for the CFO (FAILURE-IS-A-TICKET). close() clears void_next_at. A row marked due before this release (void_next_at empty) goes on the next sweep, then follows the steps.",
+   "where": "app/lib/CartHold.php (VOID_BACKOFF_MIN, voidWait, voidNow, stepLocked, close, sweep, ensure)",
+   "source": "the CFO's 21603; the CTO's 22613 condition 2 and move 534"
+  },
+  {
+   "what": "cart_holds.void_tries (INT, default 0) and void_next_at (DATETIME NULL): add-only, guarded through information_schema with no procedure (R34), safe to run twice, and nothing at all where cart_holds isn't made yet (live, with the switch off). CartHold::ensure() makes the same columns (in its CREATE and, for an older table, a guarded ALTER per column).",
+   "where": "app/migrations/2026-12-30-cart-hold-void-next-at.sql; app/lib/CartHold.php (ensure)",
+   "source": "R11, R34; the ticket's step: an add-only migration safe to run twice"
+  },
+  {
+   "what": "FAQ 0160: a sentence that if you close the page before your order finishes, we finish it: not all set up within about 10 minutes, the hold is released within a minute after that, nothing charged, and one email either way. The entry still begins 'Coming with the new cart' (the switch-on removes that).",
+   "where": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md",
+   "source": "R16"
+  }
+ ],
+ "tests": [
+  "tools/cart-tests/test_cart_sweep.php",
+  "tools/cart-tests/test_cart_hold.php",
+  "tools/cart-tests/test_cart_emails.php",
+  "tools/cart-tests/test_cart_lines.php",
+  "tools/scheduler-tests/cart-hold-tick-schedule-test.php"
+ ],
+ "evidence": "Built on the live mirror a3be618 (Sync 2026-12-29 23:17 UTC). Local MariaDB, the QuickBooks stand-in on 127.0.0.1, no mail out (R29: no real money). Through donewhen.py tests on the lay-over (live mirror + this zip): test_cart_sweep passes (29/0: the Fast job's wiring; a left order swept each minute ends at the first run at 600 s, timed out, its hold voided, nothing captured; a void with no answer swept every minute for 3 hours goes again only at +1, +3, +8, +23, +83, +143 minutes, 7 tries, the buyer's page sends nothing early, at its time it is voided once and never again; an older due row goes on the next sweep and then waits; the migration runs on a site with no cart_holds and makes nothing, adds both columns to an older table keeping its row, and runs twice with no error); on live as is it fails (no cart_hold_tick, no voidWait). test_cart_hold 93/0, test_cart_emails 42/0, test_cart_lines 85/0 (unchanged); tools/scheduler-tests/cart-hold-tick-schedule-test.php passes (its line held at every minute and put back); tools/dispatch-tests/r1, r2, r3 pass (every automatic job has a class). Fails the same on live as is, not this release's: pay-wait-tick-schedule-test (pay_wait_tick isn't CRITICAL on live), r38_kinds_test's releases-pull line (website/ not in this session's sparse mirror; its job checks pass), test_cart_checkout 55/8 and test_cart_move_page (usage) the same on the bare mirror as with the zip. php -l clean; written to PHP 8.0. CartHold::ON stays false: the job's run says 'Cart holds looked at: 0'.",
+ "way_back": "Release cart-sweep-58-back: Scheduler.php and Dispatcher.php as live has them now (the job leaves AUTO, so Scheduler::sync takes its cron line out on its next look; pay_wait_tick's sweep goes on as before) and CartHold.php as live has it (voids again on every sweep). The two columns stay (add-only; unread by the old code). Nothing for buyers changes either way while CartHold::ON is false.",
+ "done_when": [
+  {
+   "test": "tools/cart-tests/test_cart_sweep.php",
+   "what": "the Fast job, the window's end within a minute, the 21603 backoff, the migration"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_hold.php",
+   "what": "the money core unchanged"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_emails.php",
+   "what": "the order emails unchanged"
+  },
+  {
+   "test": "tools/cart-tests/test_cart_lines.php",
+   "what": "the cart's lines unchanged"
+  },
+  {
+   "test": "tools/scheduler-tests/cart-hold-tick-schedule-test.php",
+   "what": "the job's cron line held at every minute and put back"
+  }
+ ],
+ "done_when_live": "Scheduled tasks lists 'The cart's held orders', every minute, its runs saying 'Cart holds looked at: 0' while the switch is off (live-read.yml).",
+ "map": "handoffs/58-sweep-map.json",
+ "key": "sm-work-2372"
+}
