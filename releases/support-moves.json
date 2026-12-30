@@ -12134,6 +12134,21 @@
    "verdict": "go",
    "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
    "at": "2026-12-30T20:13:48Z"
+  },
+  {
+   "n": 907,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C4 build Go (PR #3058 head 3f7311b, mirror after git pull). Tests ec=0 paused and unpaused on the laid copy: c4-card 61, c3-onboarding 76, c3b-zip 37; on live alone c4-card ec=2 (new). Zipcheck clean; php -l and node --check clean. Checked as asked. (1) Upload target claim_card: the guest check runs canSend first, which needs X-CSRF-Token to equal the session's token (hash_equals), an active session, mode add|claim and an entity on a claim. Types are jpg/png/webp only, by MIME with sniff, max 10 MB. The file is re-encoded to a 1600 px JPEG with no camera data, and the upload's own temp is removed in finally. (2) Never public: the photo is kept under Store::claimsRoot (CLAIM_STORAGE, or traversence-private/claims outside the web root, AccountBoundary-checked), with an .htaccess deny, 0700 dirs and a 0600 file. The path is 24 random hex, and okPath() refuses anything else. Only listing_claims.details.card holds the path. Staff read it at /admin/claims.php?card=<claim id>, behind tv_crawler_require_admin, with nosniff and no-store; on S3 it's a short private link. The photo is purged on decision, and a failed purge opens a ticket. (3) Reading off: claim_card's default is false, and read() returns 'off' before any AiClient call when reading() is false; on, it goes through AiClient::allow and record (cap, runs a day), Claude only. (4) Photo skipped or failed: attach() returns false when no photo is waiting, and catches every Throwable (logged plus one keyed ticket). It's called after the claim is made, in claim-start confirm and in claim.php confirm and add_confirm, so the claim never depends on it. The JS escapes read fields (esc) before innerHTML; no browser dialogs.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C4 build Go (PR #3058 head 3f7311b, mirror after git pull). Tests ec=0 paused and unpaused on the laid copy: c4-card 61, c3-onboarding 76, c3b-zip 37; on live alone c4-card ec=2 (new). Zipcheck clean; php -l and node --check clean. Checked as asked. (1) Upload target claim_card: the guest check runs canSend first, which needs X-CSRF-Token to equal the session's token (hash_equals), an active session, mode add|claim and an entity on a claim. Types are jpg/png/webp only, by MIME with sniff, max 10 MB. The file is re-encoded to a 1600 px JPEG with no camera data, and the upload's own temp is removed in finally. (2) Never public: the photo is kept under Store::claimsRoot (CLAIM_STORAGE, or traversence-private/claims outside the web root, AccountBoundary-checked), with an .htaccess deny, 0700 dirs and a 0600 file. The path is 24 random hex, and okPath() refuses anything else. Only listing_claims.details.card holds the path. Staff read it at /admin/claims.php?card=<claim id>, behind tv_crawler_require_admin, with nosniff and no-store; on S3 it's a short private link. The photo is purged on decision, and a failed purge opens a ticket. (3) Reading off: claim_card's default is false, and read() returns 'off' before any AiClient call when reading() is false; on, it goes through AiClient::allow and record (cap, runs a day), Claude only. (4) Photo skipped or failed: attach() returns false when no photo is waiting, and catches every Throwable (logged plus one keyed ticket). It's called after the claim is made, in claim-start confirm and in claim.php confirm and add_confirm, so the claim never depends on it. The JS escapes read fields (esc) before innerHTML; no browser dialogs.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:14:18Z"
   }
  ]
 }
