@@ -11787,6 +11787,18 @@
    "evidence": "Follow-up for a later #322 release (the CTO's non-blocking note, move 873): OwnCodes::unexpire should re-read the code's payload under its row lock (FOR UPDATE) inside its transaction, like takeBack.",
    "ticket": 322,
    "at": "2026-12-30T19:43:40Z"
+  },
+  {
+   "n": 882,
+   "event": "record",
+   "kind": "end",
+   "note": "C2d2 live (release #911, byte-checked): own_codes_tick daily in JOBS and AUTO with its script; END_DATES on (Ends a date picker); Notify code.grant; the tick ends grants through the ledger under GET_LOCK and the code's row lock, Undo gives one back; every failure a SupportIntake ticket; end dates by Pacific/Honolulu's date; FAQ 0136. Claims returned. What the system learned: (1) donewhen.py passes <root>/app to a named test, so the trvgo tests now take either. (2) The live mirror keeps no app/migrations/; a test reading a past migration fails on the lay-over (ledger.php now makes C2c's columns itself; word-codes.php still needs the same). (3) A diff kept for a follow-up goes stale when another release changes its lines: carry the intent, not only the patch. (4) A daily job that takes things back needs a run lock and a re-read under the row lock, not a read before its transaction (CTO 864). (5) The rules check refuses a bare error_log on a failure path: carry the reason into the ticket. Hand-off: handoffs/322-c2d2/README.md.",
+   "role": "Builder",
+   "session": "session_01CXLi5gfDe4DiLde1NyL1iy",
+   "links": [],
+   "evidence": "C2d2 live (release #911, byte-checked): own_codes_tick daily in JOBS and AUTO with its script; END_DATES on (Ends a date picker); Notify code.grant; the tick ends grants through the ledger under GET_LOCK and the code's row lock, Undo gives one back; every failure a SupportIntake ticket; end dates by Pacific/Honolulu's date; FAQ 0136. Claims returned. What the system learned: (1) donewhen.py passes <root>/app to a named test, so the trvgo tests now take either. (2) The live mirror keeps no app/migrations/; a test reading a past migration fails on the lay-over (ledger.php now makes C2c's columns itself; word-codes.php still needs the same). (3) A diff kept for a follow-up goes stale when another release changes its lines: carry the intent, not only the patch. (4) A daily job that takes things back needs a run lock and a re-read under the row lock, not a read before its transaction (CTO 864). (5) The rules check refuses a bare error_log on a failure path: carry the reason into the ticket. Hand-off: handoffs/322-c2d2/README.md.",
+   "ticket": 322,
+   "at": "2026-12-30T19:44:43Z"
   }
  ]
 }
