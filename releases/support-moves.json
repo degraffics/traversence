@@ -13485,6 +13485,27 @@
    "evidence": "Correction to move 1005: that start is this builder's (session_01CXLi5iEMUAg1qzsd57AT7z), recorded under the PM's session id by mistake. r3c started from main 8647ca7.",
    "ticket": 326,
    "at": "2026-12-30T23:22:33Z"
+  },
+  {
+   "n": 1007,
+   "task": 1276,
+   "ticket": 172,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #1242 ('Fix the cause: the crawler assigns only Open hubs') stopped after two failed build jobs (no FILE/RELEASE blocks); run again, change or withdraw. Read thread: this ticket is the support-queue list by status; its Done-when 'support-list-status-test passes' got Go (verify call sv-172-261226001821, run 51869797886, release #868 live and byte-checked). The crawler/Open hubs task is unrelated to this ticket's request (a diagnosis mis-mapped from the provisional area), so rerunning it would build the wrong thing. Withdrawn; the crawler matter, if real, is its own ticket. Machinery ticket TRV-20261229-00004 covers the failed build job.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1242,
+     "reason": "Unrelated to this ticket (support list by status); Done-when already met with Go from verify sv-172-261226001821; two build jobs failed."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #1242 (crawler assigns only Open hubs) is withdrawn: not part of this ticket's request. Done-when support-list-status-test passes is met (Go, run 51869797886). Tier I decided here.",
+     "cite": "thread 2026-12-26 00:50:09; thread 2026-12-29 23:30:04"
+    }
+   ],
+   "session": "st-1276-261230232003"
   }
  ]
 }
