@@ -11121,6 +11121,18 @@
    "evidence": "C2d merged by release-send (PR #3053, zip 99b333178a70): in main. Live and byte-check follow on its sync. Follow-up for a fresh builder after #326 r2 is live: own_codes_tick in Scheduler JOBS/AUTO (handoffs/322-c2d/scheduler-foldin.diff), its script, Notify code.grant, FAQ 0136 words, END_DATES on, with its test. Take off known test visits on trvgo.us/claim waits for a staff press once live.",
    "ticket": 322,
    "at": "2026-12-30T18:43:04Z"
+  },
+  {
+   "n": 832,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/PlaceCleanup.php, line 579\n- app/lib/PlaceCleanup.php, line 618\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/326-r2b-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3054's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3054's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/326-r2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r2b.zip\n\nRelease: place-funnel-r2b.zip, PR #3054\nrelease-send f4b0955b6005 e2585e5b85",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/PlaceCleanup.php, line 579\n- app/lib/PlaceCleanup.php, line 618\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/326-r2b-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3054's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3054's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/326-r2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r2b.zip\n\nRelease: place-funnel-r2b.zip, PR #3054\nrelease-send f4b0955b6005 e2585e5b85",
+   "ticket": 326,
+   "at": "2026-12-30T18:47:47Z"
   }
  ]
 }
