@@ -367,6 +367,181 @@
    "expires": "2026-12-30T20:06:46Z",
    "release": "",
    "callers": {}
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [
+    "resolveMicroClusterId",
+    "upsertEntity"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {
+    "resolveMicroClusterId": [
+     "app/lib/AddBusiness.php",
+     "app/lib/crawler/ClusterRecluster.php",
+     "app/lib/crawler/IntakeStager.php",
+     "website/api/ingest.php"
+    ],
+    "upsertEntity": [
+     "app/lib/TrustScore.php",
+     "app/lib/crawler/IntakeStager.php",
+     "website/api/ingest.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/crawler/IntakeStager.php",
+   "functions": [
+    "approve",
+    "approveNew",
+    "defaultGeoHubId",
+    "merge"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {
+    "approve": [
+     "app/lib/Helper.php",
+     "app/lib/crawler/AutoImport.php",
+     "website/admin/review-item.php",
+     "website/api/admin/intake/review.php"
+    ],
+    "merge": [
+     "app/lib/Helper.php",
+     "app/lib/crawler/AutoImport.php",
+     "website/api/admin/intake/review.php"
+    ],
+    "defaultGeoHubId": [
+     "app/lib/AddBusiness.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/crawler/IntakeClusters.php",
+   "functions": [
+    "panel"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {
+    "panel": [
+     "website/api/admin/intake/clusters.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/AddBusiness.php",
+   "functions": [
+    "create"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {
+    "create": [
+     "app/lib/CardScan.php",
+     "app/lib/Clients.php",
+     "app/lib/Rebuild.php",
+     "app/lib/Sales.php",
+     "app/lib/TestAccounts.php",
+     "website/admin/listing-add.php"
+    ]
+   }
+  },
+  {
+   "path": "website/api/ingest.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "website/api/admin/intake/review.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "website/admin/listing-intake.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "website/admin/settings.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "website/api/auth/setup.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/outside-services.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SearchDemand.php",
+   "functions": [
+    "DESTS"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iiJym828fzg8JnC3D",
+   "why": "#326 \u00b7 0170 r1: one place resolver, no default hub",
+   "since": "2026-12-30T16:07:24Z",
+   "expires": "2026-12-30T20:07:24Z",
+   "release": "",
+   "callers": {}
   }
  ],
  "lapsed": [
