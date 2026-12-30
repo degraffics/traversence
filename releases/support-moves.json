@@ -10219,6 +10219,19 @@
    "evidence": "Jason, 2026-12-30 ~17:45 UTC: 'we don't want duplicates and we should not have captured them as separate listings. Need to address the root problem and also clean up duplicates. Since we have not officially gone live we can remove broken links without worry.' This supersedes my design change (move 757): merged duplicate towns MAY leave micro_clusters, with no 301 and no merged-row view needed. The ledger and backup with Undo stay (R5); the page's words must say 'merged (removed; Undo restores it)', not 'nothing is deleted'. So the CTO decision on move 759 (A or B) isn't needed. Root cause: cluster duplicates are stopped by r1's sameTown plus one PlaceResolver (live, #904). Listing duplicates (the same business captured twice) get their own root-cause check at intake (0054 / 0071 \u00a72 duplicate matching, CrawlerIngest, AddBusiness) plus a cleanup that merges duplicate listings with a preview, a ledger and Undo: ticket listing-dupes.",
    "ticket": 326,
    "at": "2026-12-30T17:42:51Z"
+  },
+  {
+   "n": 766,
+   "event": "new",
+   "key": "listing-dupes",
+   "subject": "No duplicate listings: stop them at intake, merge the ones we have",
+   "request": "Jason, 2026-12-30 ~17:45 UTC: 'we don't want duplicates and we should not have captured them as separate listings. Need to address the root problem and also clean up duplicates. Since we have not officially gone live we can remove broken links without worry.' (1) Root cause: find every path that creates a listing (CrawlerIngest/api/ingest.php, IntakeStager, AddBusiness, claim Add, imports) and make them all match through ONE duplicate check before creating: normalized name (LLC/Inc/The, punctuation), phone, website domain, address and ZIP, distance. Cite what's already set (0054, 0071 \u00a72, 0042 sub-groups) and extend it, don't invent. (2) Cleanup: find existing duplicate listings, preview them, merge them into one (keep the best data, move photos, reviews, claims, codes and links; claimed listings need the owner's or a person's step), with a ledger, backup and Undo. The old IDs may go (not live yet; Jason). The CTO's Tier 4 is needed.",
+   "category": "issue",
+   "area": "local/listings",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: No duplicate listings: stop them at intake, merge the ones we have"
   }
  ]
 }
