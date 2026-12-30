@@ -10246,6 +10246,18 @@
    "evidence": "Decision on move 759: A (add-only columns and one shared reader filter), not B. Why not B: the staging machinery works by table name and only on base tables. staging-tables.php RECORDS names 'micro_clusters', and its FK map has cluster_overrides.forced_cluster_id => micro_clusters. StagingSync creates staging and outbox triggers per listed table, and MySQL refuses a trigger on a view. StagingSync, StagingPublish, VerifyReads, SchemaUpkeep and DbCopies list only TABLE_TYPE='BASE TABLE', and StagingSync copies tables with CREATE TABLE ... LIKE. So with B, staging would get micro_clusters_all but no micro_clusters view (every reader on staging breaks), live's outbox trigger for micro_clusters fails, and the publish, backup and size checks lose the table. A view also brings DEFINER and grant risk on Bluehost, a RENAME of a core table that 0162's copy and rollback don't cover, and it hides the rule from code (a reader that should see merged rows, like Undo, the ledger or the redirect, must know to use _all). micro_clusters has no FOREIGN KEYs or triggers of its own today, and DataMove::GROUPS doesn't move it (it stays in the main database, 0110: public places), so A needs no cross-database step. Conditions: (1) The migration is add-only and safe to run twice: status ENUM('active','merged','parked') NOT NULL DEFAULT 'active', merged_into INT NULL (no FK, as today), and an index on (status), each guarded by information_schema.COLUMNS and STATISTICS (R34; no IF NOT EXISTS inside ALTER, no UPDATE, so no data_reason). (2) One predicate, as with Landmarks::visibleSql (R33): MicroClusters::liveSql('alias') = status <> 'merged'. Every reader in move 759's list uses it, so there's no hand-written filter; a code check (grep-based, in r2's tests) fails a micro_clusters read without it, except for the named exceptions (cleanup, Undo, ledger, the slug lookups, ClusterAdmin's 'merged' view). (3) Parked towns stay listed (status 'parked', placed at the hub with no zone): 0170 says ever",
    "ticket": 326,
    "at": "2026-12-30T17:42:58Z"
+  },
+  {
+   "n": 768,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason's second screenshot of /listing/view.php?id=8807: the hero's \u22ef menu (Link to Hometown Theater, Claim, Add to a trip, Share, Save to Address Book, Photos and video, Plan a trip here) is a different \u22ef menu from the header card's (Call, Email, Directions, Map, Save contact, QR code). Two \u22ef menus on one page, with overlapping items ('Save to Address Book' vs 'Save contact'). One rule: one \u22ef per page, grouped, with no duplicate verbs (R23), and Share always gives the trvgo.us short link.",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason's second screenshot of /listing/view.php?id=8807: the hero's \u22ef menu (Link to Hometown Theater, Claim, Add to a trip, Share, Save to Address Book, Photos and video, Plan a trip here) is a different \u22ef menu from the header card's (Call, Email, Directions, Map, Save contact, QR code). Two \u22ef menus on one page, with overlapping items ('Save to Address Book' vs 'Save contact'). One rule: one \u22ef per page, grouped, with no duplicate verbs (R23), and Share always gives the trvgo.us short link.",
+   "key": "listing-consistency",
+   "at": "2026-12-30T17:43:04Z"
   }
  ]
 }
