@@ -7302,6 +7302,18 @@
    "evidence": "CTO ruling on Release & QA's note on cart-sweep-58 (the Fast job's 45 s against Intuit calls of up to 25 s and 50 orders a run): fold it into the switch-on rebuild, before ON, because it only matters once orders exist. The fix: sweep() gets a time budget (about 20 s from its start). Once that has passed it starts no further hold, and the rest wait for the next minute's run (oldest first, as now), with pay_wait_tick still the fail-safe. A test with a slow stand-in proves the Fast run ends inside its budget and the rest are taken on the next run. Not a separate release.",
    "ticket": 58,
    "at": "2026-12-30T02:23:57Z"
+  },
+  {
+   "n": 546,
+   "event": "record",
+   "kind": "result",
+   "note": "1 h to 02:51 UTC Dec 30: Site 71 of 81 moves (87%), 10 by sessions, 6 build records (the cart sweep and switch-on gates).",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "1 h to 02:51 UTC Dec 30: Site 71 of 81 moves (87%), 10 by sessions, 6 build records (the cart sweep and switch-on gates).",
+   "key": "sm-site-share",
+   "at": "2026-12-30T02:51:13Z"
   }
  ]
 }
