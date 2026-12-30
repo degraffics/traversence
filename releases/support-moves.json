@@ -8380,6 +8380,21 @@
    "evidence": "CTO hardening follow-up on C2 (move 624): AccountDeletion nulls a deleted member's code owner, which could make a member's old code read as one of ours. ShortCodes' own-code check (is()) should also require the payload's 'by' to be a staff login. Fold it into the listing-page follow-up (move 625) after C2 is live.",
    "ticket": 322,
    "at": "2026-12-30T14:51:09Z"
+  },
+  {
+   "n": 627,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #322 C2, our own GO codes (trvgo-claim-c2.zip, PR #3042, head aa80e295f, sha 070acb00\u202629d), on live 4c81a18 (still live). Zip check clean; the PR carries only its handover pair besides handoffs/ and tests. The new app/lib/OwnCodes.php (create, repoint, undo, setActive, stats, files: always dynamic, no owner, no order, at most MAX codes), app/admin/tools.php's market/codes (an 'ours' filter, and a detail with Repoint, Undo, Rename and Switch off or on, plus create) and FAQ 0136. Nothing removed; php -l clean; SQL prepared. tools/trvgo-tests/own-codes.php 27/0 (it needs OwnCodes.php, so it can't run on live alone); C1's claim-word passes 15/0 here too. The PM's four checks: (1) Permission: website/admin/api.php runs every act behind Access::can('market/codes.edit', the tool's edit rule) (line 642) and create behind Access::can('market/codes.create', its rule) (line 655), and OwnCodes::get() refuses any code that isn't ours. (2) NO_SHARE: OwnCodes::target() goes through ShortCodes::sitePath(), which refuses another host and '/(admin|api|user/api|listing/api|_)' (NO_SHARE), with the reason. (3) Title: admin-kit.js's words() gives a 'title' input data-spell (R25). (4) Switch off is marked danger, so admin-kit opens its inline form with a red 'Switch it off\u2026' and 'Never mind': the admin kit's own two-step confirmation, the same for every danger act in tools.php. It is not data-confirm or TvAsk.gate, but there is no browser dialog, so R24's no-dialog rule holds. If the PM reads R24 as requiring TvAsk.gate for this kit too, that is a kit-wide change, not this release's. Nit, not blocking: the 'to' field (a URL) also gets data-spell, since 'to' isn't in NOT_WORDS (R25: codes and links get no spell check).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #322 C2, our own GO codes (trvgo-claim-c2.zip, PR #3042, head aa80e295f, sha 070acb00\u202629d), on live 4c81a18 (still live). Zip check clean; the PR carries only its handover pair besides handoffs/ and tests. The new app/lib/OwnCodes.php (create, repoint, undo, setActive, stats, files: always dynamic, no owner, no order, at most MAX codes), app/admin/tools.php's market/codes (an 'ours' filter, and a detail with Repoint, Undo, Rename and Switch off or on, plus create) and FAQ 0136. Nothing removed; php -l clean; SQL prepared. tools/trvgo-tests/own-codes.php 27/0 (it needs OwnCodes.php, so it can't run on live alone); C1's claim-word passes 15/0 here too. The PM's four checks: (1) Permission: website/admin/api.php runs every act behind Access::can('market/codes.edit', the tool's edit rule) (line 642) and create behind Access::can('market/codes.create', its rule) (line 655), and OwnCodes::get() refuses any code that isn't ours. (2) NO_SHARE: OwnCodes::target() goes through ShortCodes::sitePath(), which refuses another host and '/(admin|api|user/api|listing/api|_)' (NO_SHARE), with the reason. (3) Title: admin-kit.js's words() gives a 'title' input data-spell (R25). (4) Switch off is marked danger, so admin-kit opens its inline form with a red 'Switch it off\u2026' and 'Never mind': the admin kit's own two-step confirmation, the same for every danger act in tools.php. It is not data-confirm or TvAsk.gate, but there is no browser dialog, so R24's no-dialog rule holds. If the PM reads R24 as requiring TvAsk.gate for this kit too, that is a kit-wide change, not this release's. Nit, not blocking: the 'to' field (a URL) also gets data-spell, since 'to' isn't in NOT_WORDS (R25: codes and links get no spell check).",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "070acb00f9ce141a129f6011b3c99482beb461ddfc1b9ea4936eb592f588b29d",
+   "at": "2026-12-30T14:51:14Z"
   }
  ]
 }
