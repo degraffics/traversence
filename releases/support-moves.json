@@ -7169,6 +7169,21 @@
    "evidence": "Stopped at the CTO's No-go (move 534): the switch-on waits on a CartHold sweep release (a wake at window_until or a fast sweep; voids retried on the 21603 backoff). Claims returned; PR #3035 left open; how to rebuild is in handoffs/58-switchon-build.md.",
    "ticket": 58,
    "at": "2026-12-30T02:00:45Z"
+  },
+  {
+   "n": 536,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Support #58's cart switch-on (cart-switchon-58.zip, PR #3035, head 9ba46162c, sha 9551cd5f\u20267725). Zip check (main's zipcheck.py, the builder's session) against live a3be618 (Sync 2026-12-29 23:17 UTC; newest): checked clean. CartHold.php -3 +6: ON true, and sweep() now runs when switched off as long as cart_holds exists, so held orders placed while it was on still finish after a switch-off; it still makes no table when it was never on. FAQ 0140-0180 lose 'Coming' (no other word changed). php -l clean. Laid over a fresh copy of a3be618, local MariaDB 10.11, mock mode (QB, domains and domain sales all mock): test_cart_switchon 21/0 (it fails 13 on live alone, and runs the way back in its own process), test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0, test_cart_emails 42/0 and test_cart_move_page 33/0, all exit 0. The way back (handoffs/58-switchon/wayback/): its CartHold.php is this zip's with only ON false (the sweep change kept); its five FAQ files are byte-equal to live's (with 'Coming'). Laid over live, test_cart_hold 93/0 and test_cart_lines 85/0. What ON = true starts on live: members' Place order (holds and captures on real cards, through guardReal, so test accounts never move real money, R29), held renewals, change of customer, and R3c-2's Terms v2026.2 publishing itself as needs acceptance (23477/23488). High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Support #58's cart switch-on (cart-switchon-58.zip, PR #3035, head 9ba46162c, sha 9551cd5f\u20267725). Zip check (main's zipcheck.py, the builder's session) against live a3be618 (Sync 2026-12-29 23:17 UTC; newest): checked clean. CartHold.php -3 +6: ON true, and sweep() now runs when switched off as long as cart_holds exists, so held orders placed while it was on still finish after a switch-off; it still makes no table when it was never on. FAQ 0140-0180 lose 'Coming' (no other word changed). php -l clean. Laid over a fresh copy of a3be618, local MariaDB 10.11, mock mode (QB, domains and domain sales all mock): test_cart_switchon 21/0 (it fails 13 on live alone, and runs the way back in its own process), test_cart_hold 92/0, test_cart_checkout 63/0, test_cart_lines 85/0, test_cart_emails 42/0 and test_cart_move_page 33/0, all exit 0. The way back (handoffs/58-switchon/wayback/): its CartHold.php is this zip's with only ON false (the sweep change kept); its five FAQ files are byte-equal to live's (with 'Coming'). Laid over live, test_cart_hold 93/0 and test_cart_lines 85/0. What ON = true starts on live: members' Place order (holds and captures on real cards, through guardReal, so test accounts never move real money, R29), held renewals, change of customer, and R3c-2's Terms v2026.2 publishing itself as needs acceptance (23477/23488). High-risk (money): the CFO's and CTO's Tier 4 on this sha.",
+   "ticket": 58,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9551cd5f3b20252e57dc5a86ae54174883b6e3e1b9443f16d5d6fc6454297725",
+   "at": "2026-12-30T02:00:55Z"
   }
  ]
 }
