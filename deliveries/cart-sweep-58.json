@@ -1,0 +1,34 @@
+{
+ "zip": "cart-sweep-58.zip",
+ "built_on": "d92272e Sync: 2026-12-30 13:53 UTC",
+ "recorded": "2026-12-30 14:00 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): Support #58: the cart's held orders end at their window (the Fast job cart_hold_tick runs CartHold::sweep every minute) and a void with no answer is sent again on the CFO's 21603 backoff (void_next_at, add-only). CartHold::ON stays false: nothing changes for buyers. The CTO's two conditions from 22613 (No-go, support move 534). built on Sync: 2026-12-29 23:17 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/lib/CartHold.php": {
+   "sha256": "2a81fa8651b5080b0746495a0418e6857efba92179c6d2b556a100cc085a4d25",
+   "live": false
+  },
+  "app/lib/Dispatcher.php": {
+   "sha256": "74238db9f70362d852266e7b254f82fdea212edda5eb17e7bcf02326b1d73361",
+   "live": false
+  },
+  "app/lib/Scheduler.php": {
+   "sha256": "f6e204ba545e6a13883859e0f10956c6f99c02ea4554fbc84b40a418b3131209",
+   "live": false
+  },
+  "app/migrations/2026-12-30-cart-hold-void-next-at.sql": {
+   "sha256": "cf1a2f41e41634d789fef5e93b330ba346b05c0c84278247f0252af6c0bc580c",
+   "live": false
+  },
+  "app/scripts/cart_hold_tick.php": {
+   "sha256": "a2801712f305c0af51d1c42c89f2ebc44c8898fbf38da9370756e2c2c61d1fcc",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md": {
+   "sha256": "22221a2223ab1f4cf3a6d1e0a5ef97d860a06d7f078389c4f4ce69e97b60ed24",
+   "live": false
+  }
+ }
+}
