@@ -13542,6 +13542,18 @@
    "evidence": "Holding on the PM's condition (2): the ADR manager answered 1, 3 and 4 as set, and 2 (theme kind from 'Corridor' in the name) as open, Tier 2-3. Proposed to the PM: seed the kind as an initial value stored per theme, changeable by the CMO or Editorial Director. Waiting for the PM's word.",
    "ticket": 326,
    "at": "2026-12-30T23:25:14Z"
+  },
+  {
+   "n": 1011,
+   "event": "record",
+   "kind": "question",
+   "note": "Machinery gap found 2026-12-30 23:26 UTC: the r3c builder recorded 'start' on #326 (move 1005) with the session manager's session id by mistake. move 1006 corrects it, but gate_roles.builder_problem counts any start naming a session, so the session manager can no longer record planning, build or tier4 on #326. Fix to ticket: support_move.py refuses a 'start' whose --session differs from the recording session, and a later correction record voids a mis-named start. Until then, a fresh PM session records #326's planning gates.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Machinery gap found 2026-12-30 23:26 UTC: the r3c builder recorded 'start' on #326 (move 1005) with the session manager's session id by mistake. move 1006 corrects it, but gate_roles.builder_problem counts any start naming a session, so the session manager can no longer record planning, build or tier4 on #326. Fix to ticket: support_move.py refuses a 'start' whose --session differs from the recording session, and a later correction record voids a mis-named start. Until then, a fresh PM session records #326's planning gates.",
+   "key": "sm-pr-no-ticket",
+   "at": "2026-12-30T23:25:37Z"
   }
  ]
 }
