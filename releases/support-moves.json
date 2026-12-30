@@ -10774,6 +10774,18 @@
    "evidence": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/OwnCodeLedger.php, line 40\n- app/lib/OwnCodes.php, line 445\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/322-c2d-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3053's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3053's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-c2d-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c2d.zip\n\nRelease: trvgo-claim-c2d.zip, PR #3053\nrelease-send a6e6d9fa8873 ee47b46b0f",
    "ticket": 322,
    "at": "2026-12-30T18:00:11Z"
+  },
+  {
+   "n": 806,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 451357418bc5acc92ab40b6b572cdf830eb193a3 for PR #3052 place-funnel-r2.zip (sha256 fc6d699b88328a9c847d58fd5db8d018439c853aab1dfcf01b0cf391f273c7ea): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 451357418bc5acc92ab40b6b572cdf830eb193a3 for PR #3052 place-funnel-r2.zip (sha256 fc6d699b88328a9c847d58fd5db8d018439c853aab1dfcf01b0cf391f273c7ea): send.py passed; merging.",
+   "ticket": 326,
+   "at": "2026-12-30T18:06:58Z"
   }
  ]
 }
