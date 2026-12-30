@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T21:49:43.895Z",
+ "at": "2026-12-30T22:49:50.279Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10614,7 +10614,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 30, 16:50 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21480,45 +21480,6 @@
    "late": false
   },
   {
-   "id": 2651,
-   "at_utc": "2026-12-30T09:45:37Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: Library of Congress is not ready",
-   "what": "Pre-flight: Library of Congress is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"Library of Congress\" is not ready: No answer: Operation timed out after 15004 milliseconds with 0 bytes received Its line: https://traversence.com/admin/config/preflight#pf-svc-loc. Opened by the system; it closes by itself when the line passes.",
-   "source": "The system: a red pre-flight line (pf:svc:loc)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2651 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2652,
    "at_utc": "2026-12-30T09:45:46Z",
    "gauge": "area:preflight",
@@ -22190,7 +22151,7 @@
    "agent": 11003,
    "escalation": 132,
    "substitution": 1935,
-   "person": 3732,
+   "person": 3733,
    "governance": 91
   },
   "agent_share": 0.842,
@@ -22304,7 +22265,7 @@
     "agent": 106,
     "escalation": 0,
     "substitution": 0,
-    "person": 18,
+    "person": 19,
     "governance": 0
    }
   ],
@@ -22322,7 +22283,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 5,
-    "person": 160,
+    "person": 161,
     "governance": 2
    },
    {
@@ -23679,7 +23640,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 15,
+    "person": 16,
     "governance": 0
    },
    {
@@ -23908,12 +23869,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 395,
+  "planning": 394,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
   "confirmation": 137,
   "stuck": 47,
-  "done": 39
+  "done": 40
  }
 }
