@@ -13636,6 +13636,21 @@
    "verdict": "approve",
    "sha": "0ce7e1791c969045e96e6aac2ec7964587dccc5d2b19ac7deb0aa63474982e1f",
    "at": "2026-12-30T23:39:26Z"
+  },
+  {
+   "n": 1018,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 money review of C4b (PR #3069, head 5c687003; zip sha matches). Spend bounded as ruled at move 1012. AiClient.php: the only change is claim_card's default enabled false->true; it stays claude-haiku-5-5 and 50 a day, and no other feature changes. Migration: one UPDATE on ai_features, only the claim_card row and only when it is off; nothing else. ClaimCard::read: reading() then AiClient::allow (Claude key, automation pause, the month's cap, the ApiBalance floor, enabled, per_day, month_usd, workflow share) comes before any call. A held read returns early, makes no call and opens no ticket. Successful calls are recorded (record 'done' with tokens and cost). Thrown calls are recorded as failed with no cost, and paidFailure records any billed tokens, so nothing counts twice. The failure ticket (SupportIntake) makes no AI call. R29: tests stub Claude at 127.0.0.1 (c4b-read.php) or clear the key (c4-card.php); there is no payment code. Note: a saved ai_features row's model and per_day override the defaults by design. The migration keeps them, so a staff-saved non-Haiku model would be used. That is a staff control on AI use and still bounded by the cap, floor and per_day. Not a blocker.",
+   "role": "cfo",
+   "session": "session_01CXLi5m5G87iEc82ZLoaSG8",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 money review of C4b (PR #3069, head 5c687003; zip sha matches). Spend bounded as ruled at move 1012. AiClient.php: the only change is claim_card's default enabled false->true; it stays claude-haiku-5-5 and 50 a day, and no other feature changes. Migration: one UPDATE on ai_features, only the claim_card row and only when it is off; nothing else. ClaimCard::read: reading() then AiClient::allow (Claude key, automation pause, the month's cap, the ApiBalance floor, enabled, per_day, month_usd, workflow share) comes before any call. A held read returns early, makes no call and opens no ticket. Successful calls are recorded (record 'done' with tokens and cost). Thrown calls are recorded as failed with no cost, and paidFailure records any billed tokens, so nothing counts twice. The failure ticket (SupportIntake) makes no AI call. R29: tests stub Claude at 127.0.0.1 (c4b-read.php) or clear the key (c4-card.php); there is no payment code. Note: a saved ai_features row's model and per_day override the defaults by design. The migration keeps them, so a staff-saved non-Haiku model would be used. That is a staff control on AI use and still bounded by the cap, floor and per_day. Not a blocker.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "0ce7e1791c969045e96e6aac2ec7964587dccc5d2b19ac7deb0aa63474982e1f",
+   "at": "2026-12-30T23:40:58Z"
   }
  ]
 }
