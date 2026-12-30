@@ -10124,6 +10124,18 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: Listing pages are always consistent: one template, checked by code"
+  },
+  {
+   "n": 759,
+   "event": "record",
+   "kind": "question",
+   "note": "On the PM's design change (merged towns stay as rows, marked merged, 301 from the old slug, skipped by lists/search/Communities/counts, Undo clears the mark). Scope found: micro_clusters is read by ~50 queries in 25+ files (PlaceScope, api/place.php, hub/index.php, UniversalSearch, SearchIndex, SearchText, Community, Guides, Leads, Market, Links, Journeys, Experiences, HubOpening, admin-dashboard, discovery, IntakeClusters, CrawlerIngest::coveringClusterId and loadClusters, ClusterAdmin, \u2026); a merged row still matches by geo_hub_id, slug, name and primary_zip, so each would need the filter. The same holds for parked towns (they also leave micro_clusters today). Two ways: (A) add status + merged_into by an add-only migration and filter every reader: a release of its own across other areas' files and claims. (B) add the columns, rename the table micro_clusters_all and put a view micro_clusters = rows not merged or parked in its place (single-table, updatable: inserts, updates and lastInsertId work through it), so every reader skips them unchanged; the cleanup and Undo write micro_clusters_all; the 301 goes in the two slug lookups (api/place.php, hub/index.php). B is a schema change to a core table, the CTO's Tier 4 (and staging-tables/backups name the base table). Builder's recommendation: B, if the CTO approves it; else A as its own release, with r2 holding until then. Waiting on the CTO's choice.",
+   "role": "Builder (r2)",
+   "session": "session_01CXLi5kpDzbhCECK9UzQrpX",
+   "links": [],
+   "evidence": "On the PM's design change (merged towns stay as rows, marked merged, 301 from the old slug, skipped by lists/search/Communities/counts, Undo clears the mark). Scope found: micro_clusters is read by ~50 queries in 25+ files (PlaceScope, api/place.php, hub/index.php, UniversalSearch, SearchIndex, SearchText, Community, Guides, Leads, Market, Links, Journeys, Experiences, HubOpening, admin-dashboard, discovery, IntakeClusters, CrawlerIngest::coveringClusterId and loadClusters, ClusterAdmin, \u2026); a merged row still matches by geo_hub_id, slug, name and primary_zip, so each would need the filter. The same holds for parked towns (they also leave micro_clusters today). Two ways: (A) add status + merged_into by an add-only migration and filter every reader: a release of its own across other areas' files and claims. (B) add the columns, rename the table micro_clusters_all and put a view micro_clusters = rows not merged or parked in its place (single-table, updatable: inserts, updates and lastInsertId work through it), so every reader skips them unchanged; the cleanup and Undo write micro_clusters_all; the 301 goes in the two slug lookups (api/place.php, hub/index.php). B is a schema change to a core table, the CTO's Tier 4 (and staging-tables/backups name the base table). Builder's recommendation: B, if the CTO approves it; else A as its own release, with r2 holding until then. Waiting on the CTO's choice.",
+   "ticket": 326,
+   "at": "2026-12-30T17:39:46Z"
   }
  ]
 }
