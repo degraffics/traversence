@@ -93,10 +93,11 @@ $t('the counts: 2 merged, 1 parked, 3 held, 7 listings, and where to', $p['count
     && ($p['counts']['to']['Albuquerque Metropolitan Core'] ?? 0) === 2, $p['counts']);
 $t('the words say how many and where', str_contains(PlaceCleanup::words($p['counts']), '2 merged') && str_contains(PlaceCleanup::words($p['counts']), 'Albuquerque Metropolitan Core 2'), PlaceCleanup::words($p['counts']));
 
-// ---- a merge whose two towns both have a guide town of the same name is held
-$pdo->exec("INSERT INTO anchors (cluster_id, slug, name) VALUES (4, 'old-town', 'Old Town')");
-$hc = array_column(PlaceCleanup::plan($pdo)['held'], 'reason', 'id');
-$t('a guide town both towns have ("old-town") holds the merge, with its reason', str_contains($hc[3] ?? '', 'guide town "old-town"'), $hc);
+// ---- r2b: a merge whose two towns both have a guide town of the same name is never held: the preview says it folds it
+$pdo->exec("INSERT INTO anchors (cluster_id, slug, name) VALUES (4, 'old-town-2', 'Old Town')");
+$pc = PlaceCleanup::plan($pdo); $hc = array_column($pc['held'], 'reason', 'id'); $m3 = array_values(array_filter($pc['moves'], fn ($m) => $m['id'] === 3))[0] ?? [];
+$t('a guide town both towns have ("Old Town") no longer holds the merge: it merges, and its preview says the guide town folds', !isset($hc[3]) && ($m3['kind'] ?? '') === 'merge'
+    && str_contains($m3['why'] ?? '', 'guide town "Old Town"') && $pc['counts']['folds'] === 1 && $pc['hash'] !== $p['hash'], [$hc, $m3]);
 $pdo->exec("DELETE FROM anchors WHERE id = 3");
 
 // ---- a town mis-filed alone moves (no duplicate in its zone)
@@ -157,6 +158,21 @@ $r2 = PlaceCleanup::apply($pdo, $pm['hash'], 1, 'Test Admin');
 $t('…moved', (int) $n('SELECT geo_hub_id FROM micro_clusters WHERE id = 4') === 4);
 PlaceCleanup::undo($pdo, $r2['run'], 'Test Admin');
 $t('…and Undo moves it back', (int) $n('SELECT geo_hub_id FROM micro_clusters WHERE id = 4') === 1);
+
+// ---- r2b (Release & QA): a read that fails stops the run before it writes; only a missing table reads as empty
+$pf = PlaceCleanup::plan($pdo);
+$t('…a run is waiting (a merge or park needs the users read)', array_filter($pf['moves'], fn ($m) => $m['kind'] !== 'move') !== []);
+$pdo->exec('ALTER TABLE users RENAME COLUMN home_cluster_id TO hc');   // a forced read error: SELECT … WHERE home_cluster_id fails
+$before2 = $pdo->query('SELECT * FROM micro_clusters ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$threw = '';
+try { PlaceCleanup::apply($pdo, $pf['hash'], 1, 'Test Admin'); } catch (InvalidArgumentException $x) { $threw = $x->getMessage(); }
+$t('a failed read stops the run with its reason, and nothing changes (no town removed, no ledger row)', str_contains($threw, 'Stopped before changing anything') && $pdo->query('SELECT * FROM micro_clusters ORDER BY id')->fetchAll(PDO::FETCH_ASSOC) === $before2
+    && (int) $n('SELECT COUNT(*) FROM place_cleanup_runs WHERE undone_at IS NULL') === 0, $threw);
+$pdo->exec('ALTER TABLE users RENAME COLUMN hc TO home_cluster_id');
+$pdo->exec('DROP TABLE crawl_jobs');
+$t('a table this site doesn\'t have still reads as empty (nothing to move)', PlaceCleanup::plan($pdo)['hash'] === $pf['hash']);
+
+require __DIR__ . '/place-cleanup-folds.php';   // r2b: the folds, the content review task, and Undo of each (their own tables)
 
 // ---- the hub coverage check
 $cv = PlaceCoverage::count($pdo);

@@ -1,0 +1,377 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r2b",
+ "checked_against": "degraffics/traverse-3way-sync main 61ded81 (Sync: 2026-12-30 18:10 UTC; r2 live, Release #907)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:plan"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:undo"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_overrides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "user_places",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_subgroups",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_runs",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_moves",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "situation_gaps",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "crawl_jobs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "town_crawl_jobs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_guides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "resource_guides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_stories",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "guide_requests",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "content_tags",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "journeys",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "experiences",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "search_opens",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceCleanup.php:plan",
+  "app/lib/PlaceCleanup.php:apply",
+  "app/lib/PlaceCleanup.php:undo"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/PlaceCleanup.php:foldRows",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "foldRows",
+     "foldsOf",
+     "same need_key",
+     "same group_label"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "reads each FOLDS table's rows for a town (no existing reader keys them by name; CrawlQueue::seed keys crawl_jobs by cluster|group_label, Learning::gaps reads one gap by need_key+cluster)"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:foldsOf",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "foldsOf",
+     "refClash"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceCleanup.php:refClash (the hold this replaces, Jason move 811)"
+    ]
+   },
+   "note": "replaces refClash/subgroupClash: the same match, folded instead of held"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:fold",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "function fold",
+     "fold("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ListingIdentity.php:285 fold(array $finds) (listing finds, not places: not reusable)"
+    ]
+   },
+   "note": "one fold inside apply's transaction"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:repointKeys",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "repointKeys",
+     "place_key = ? WHERE place_key",
+     "UPDATE place_key"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "no existing place-key re-key helper on live; keys found in the schema (KEY_COLS), each row ledgered"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:foldTownJobs",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "town_crawl_jobs SET anchor_id",
+     "town_crawl_jobs"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/crawler/TownCrawl.php:55 queue() (inserts by anchor_id/place_key; no repoint)"
+    ]
+   },
+   "note": "moves a guide town's town crawl jobs; same kind folds as crawl_jobs"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:lookAlike",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "look-alike",
+     "guide-dup",
+     "duplicate guide"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/crawler/AutoImport.php:21 (look-alike listings, not guides)"
+    ]
+   },
+   "note": "pairs guides one-per-place (GUIDES) after a guide-town fold"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:unfold",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "unfold",
+     "undo("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceCleanup.php:undo (extended, kind 'fold')"
+    ]
+   },
+   "note": "Undo of a fold, only where the run left it"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:reviewTasks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SupportIntake::receive('system'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceCoverage.php:105 (the same door, Tier 3, local/taxonomy)",
+     "decisions/0184-the-support-queue.md:186 FAILURE-IS-A-TICKET",
+     "app/lib/DesignGate.php:431"
+    ]
+   },
+   "note": "reuses the system door as PlaceCoverage does; component explore/place_guides (Editorial Director's content review)"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "Re-place: every merge completes (guide towns, situation gaps, crawl jobs and sub-groups both towns have are folded, each with its ledger row and Undo); look-alike guides open one Tier 3 task; reads fail closed",
+   "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places",
+   "account": "executive",
+   "width": 390,
+   "element": "Every place under a hub; Towns filed in the wrong area",
+   "expected": "the Towns filed in the wrong area card opens signed in with no sideways scroll; no town is held for a guide town or sub-group both towns have",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#how-does-a-new-business-or-place-get-filed-in-the-right-area",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says a merged town's same city or neighborhood becomes one, with all its guides under it and nothing anyone wrote changed; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new public page: an admin library change (manifests local/taxonomy) and one FAQ entry's words.",
+ "data_note": "Folds (r2b): besides the tables listed, a guide town's or sub-group's fold rewrites a place key ('town:<id>', 'town:<slug>', 'sub:<id>') in every table that has a column named place_key, area_key, ref, src or scope_keys, found in the schema at run time (information_schema in each table's own database, Database::schemaOf), one row at a time, each kept in the fold's ledger row for Undo. support_tickets: one task per look-alike guide pair through SupportIntake::receive('system')."
+}
