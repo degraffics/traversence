@@ -1,0 +1,126 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c2b",
+ "checked_against": "degraffics/traverse-3way-sync main edb7f99 (Sync: 2026-12-30 16:00 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/admin/api.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/widgets.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/admin-kit.js"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:target"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:check"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:is"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:wordPage"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:resolve"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "staff_accounts",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/ShortCodes.php:sitePath",
+  "app/lib/ShortCodes.php:wordPage",
+  "app/lib/ShortCodes.php:resolve",
+  "app/admin/Access.php:can",
+  "website/js/admin-kit.js:words"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/OwnCodes.php:check",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "fieldcheck",
+     "'check' =>",
+     "data-ak-check",
+     "create.go",
+     "c.go"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php: its new check answers the admin's new fieldcheck action (website/admin/api.php), read only, behind market/codes.create",
+     "website/admin/api.php: 'check' is the config module's own action (Preflight), so the new one is fieldcheck",
+     "website/js/admin-kit.js: newItem's button showed create.label; acts already take a 'go' (a.go), now create does too",
+     "app/lib/Roles.php:151 staffLogin (active only; OwnCodes::staffMade reads staff_accounts active or not, so a code outlives its maker)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "New GO code of ours: Opens and its line, the Make it button",
+   "expected": "trvgo.us/claim shows Opens https://traversence.com/claim.php with no spell suggestions; a code or listing page says why with the page to type; the button reads Make it",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/own-codes.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "New GO code of ours",
+   "expected": "opens with no sideways scroll; the line under Opens wraps",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new public page: the admin section exists (manifests market/codes). The visitor-facing part is one sentence added to the FAQ entry on /faq.php.",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ }
+}
