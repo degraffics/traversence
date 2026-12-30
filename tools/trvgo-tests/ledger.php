@@ -10,6 +10,7 @@
 declare(strict_types=1);
 
 $root = rtrim($argv[1] ?? '', '/');
+if (basename($root) === 'app' && is_dir($root . '/lib')) $root = dirname($root);   // the release check passes <root>/app (donewhen.py)
 if (!is_file("$root/app/lib/OwnCodeLedger.php") || !is_file("$root/trvgo/index.php")) { fwrite(STDERR, "usage: ledger.php <root with app/ and trvgo/>\n"); exit(2); }
 $dsn = getenv('TV_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set TV_TEST_DSN (a MySQL test database), TV_TEST_USER, TV_TEST_PASS\n"); exit(2); }
 
@@ -31,7 +32,9 @@ $pdo->exec("CREATE TABLE staff_accounts (user_id INT, status VARCHAR(10))"); $pd
 $pdo->exec("CREATE TABLE users (id INT PRIMARY KEY, email VARCHAR(120))"); $pdo->exec("INSERT INTO users VALUES (7, 'a@staff.traversence.invalid'), (20, 'member@example.com'), (21, 'other@example.com')");
 $pdo->exec("CREATE TABLE entities (id INT PRIMARY KEY, name VARCHAR(120), plan_tier VARCHAR(20) NULL)"); $pdo->exec("INSERT INTO entities VALUES (1234, 'Joe''s Pizza', 'free'), (1300, 'Core Cafe', 'core')");
 putenv('SITE_HOSTS=traversence.com,www.traversence.com');
-$run = function (string $file) use ($pdo, $root) { $sql = (string) file_get_contents("$root/app/migrations/$file"); foreach (array_filter(array_map('trim', explode(";\n", preg_replace('/^--.*$/m', '', $sql)))) as $q) $pdo->exec($q); return $sql; };
+// C2c's migration, from the zip when it carries it; live keeps no app/migrations/ (the lay-over), so its columns are made here then (C2d2)
+$run = function (string $file) use ($pdo, $root) { if (!is_file("$root/app/migrations/$file")) { $pdo->exec('ALTER TABLE short_codes ADD COLUMN word VARCHAR(40) NULL, ADD UNIQUE KEY word (word)'); $pdo->exec('ALTER TABLE short_scans ADD COLUMN qr INT NULL, ADD COLUMN typed INT NULL'); return ''; }
+    $sql = (string) file_get_contents("$root/app/migrations/$file"); foreach (array_filter(array_map('trim', explode(";\n", preg_replace('/^--.*$/m', '', $sql)))) as $q) $pdo->exec($q); return $sql; };
 $run('2026-12-30-own-code-words.sql');
 
 // one assigned before the ledger (C2b's payload record), for the adoption below
@@ -43,7 +46,7 @@ $pdo->prepare('UPDATE short_codes SET owner_user_id = 21, payload = ? WHERE id =
 // the ledger's table: made in code the first time it's needed (no migration), add-only, safe twice
 $tableThere = fn () => (bool) $pdo->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'own_code_log'")->fetchColumn();
 $ok(!$tableThere() && OwnCodeLedger::ready($pdo) && $tableThere() && OwnCodeLedger::ready($pdo), 'ready() makes own_code_log the first time, and again is a no-op');
-$ok(OwnCodes::tick($pdo) === ['notices' => 0, 'expired' => 0], 'an empty ledger: the job does nothing, and nothing throws');
+$ok(OwnCodes::tick($pdo) === ['notices' => 0, 'expired' => 0, 'failed' => 0], 'an empty ledger: the job does nothing, and nothing throws');
 $lsrc = (string) file_get_contents("$root/app/lib/OwnCodeLedger.php");
 $ok(preg_match('/CREATE TABLE IF NOT EXISTS own_code_log/', $lsrc) && !preg_match('/\b(DROP|ALTER|TRUNCATE)\b/i', $lsrc), 'add-only: CREATE TABLE IF NOT EXISTS, nothing dropped or altered (R11, R34)');
 $ok(str_ends_with('own_code_log', '_log'), 'its name ends in _log: staging copies it from live like the other logs (staging-tables.php FOLLOWS_LIKE)');
@@ -59,11 +62,11 @@ foreach (['2026-12-30' => 'today', '2026-12-01' => 'the past', '2026-13-01' => '
     $ok(($m = $throws(fn () => OwnCodeLedger::endsOn((string) $bad, '2026-12-30'))) !== '' && str_ends_with($m, '.'), "an end date is refused: $what (a sentence)");
 $ok(OwnCodeLedger::endsOn('', '2026-12-30') === '' && OwnCodeLedger::endsOn('2027-06-30', '2026-12-30') === '2027-06-30', 'blank is no end; a date ahead is kept');
 
-// end dates are coming (Release & QA move 783: the daily job isn't registered yet, so Assign refuses one and says so)
+// end dates: on since C2d2, which registers own_codes_tick (tools/trvgo-tests/end-dates.php tests the job, Assign's end date and Undo of an expiry)
 $a = OwnCodes::create($pdo, 7, 'https://example.com/fair', 'Chamber fair', 'brand', 'chamber-fair');
 $ends = gmdate('Y-m-d', strtotime('+20 days'));
-$ok(OwnCodes::END_DATES === false && $throws(fn () => OwnCodes::assign($pdo, 7, $a['id'], 'member@example.com', 'x', 'grant', $ends)) === OwnCodes::ENDS_COMING && !OwnCodeLedger::rows($pdo, $a['id']), 'an end date is refused while end dates are coming, saying so; nothing recorded');
-$ok(str_contains(OwnCodes::ENDS_COMING, 'coming') && !preg_match('/\b14 days\b|told/', OwnCodes::ENDS_COMING), 'its words promise nothing the site doesn\'t do yet (no "told 14 days ahead")');
+$ok(OwnCodes::END_DATES === true && str_contains($throws(fn () => OwnCodes::assign($pdo, 7, $a['id'], 'member@example.com', 'x', 'grant', gmdate('Y-m-d'))), 'after today') && !OwnCodeLedger::rows($pdo, $a['id']), 'end dates are on (C2d2); one of today is refused, nothing recorded');
+$ok(str_contains(OwnCodes::ENDS_COMING, 'coming') && !preg_match('/\b14 days\b|told/', OwnCodes::ENDS_COMING), 'the switch\'s "coming" words, for when it is off, promise nothing (no "told 14 days ahead")');
 // a free grant: one ledger row with the comp memo at list price
 $name = OwnCodes::assign($pdo, 7, $a['id'], 'member@example.com', 'Chamber partner, Jan 2027 event', 'grant');
 $rows = OwnCodeLedger::rows($pdo, $a['id']);
@@ -103,8 +106,8 @@ $ok(OwnCodes::unassign($pdo, 7, $legacy['id']) === 'other@example.com', 'a C2b a
 $lr = OwnCodeLedger::rows($pdo, $legacy['id']);
 $ok(count($lr) === 2 && $lr[0]['event'] === 'grant' && str_contains($lr[0]['memo'], 'from before the ledger') && $lr[0]['at'] === '2026-12-30 16:40:00' && $lr[1]['event'] === 'reversal' && (int) $lr[1]['refers'] === (int) $lr[0]['id'], 'its grant is recorded as it was (when, comp memo), then its reversal');
 
-// the job, built for the follow-up that registers it and turns END_DATES on: told 14 days ahead (once), back to us the day
-// after the end date (told again). A grant with an end is written as the follow-up's assign() will write it.
+// the job (own_codes_tick, registered by C2d2): told 14 days ahead (once), back to us the day after the end date (told again).
+// A grant with an end is written as assign() writes it.
 $grantEnding = function (int $id, ?int $uid, ?int $eid, string $name, string $ends) use ($pdo) {
     $pdo->prepare('UPDATE short_codes SET owner_user_id = ?, entity_id = ? WHERE id = ?')->execute([$uid, $eid, $id]);
     [$cents, $memo] = OwnCodeLedger::memo('grant', $ends, gmdate('Y-m-d'));
@@ -114,18 +117,18 @@ $grantEnding((int) $a['id'], 20, null, 'member@example.com', $ends);
 $ok(str_contains(OwnCodeLedger::openGrant($pdo, $a['id'])['memo'], 'to ' . $ends), 'a grant with an end: its comp memo runs to the end date');
 $g = OwnCodeLedger::openGrant($pdo, $a['id']);
 Notify::$sent = [];
-$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' -15 days'))) === ['notices' => 0, 'expired' => 0], '15 days before: nothing yet');
-$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' -14 days'))) === ['notices' => 1, 'expired' => 0], '14 days before: the holder is told');
-$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' -3 days'))) === ['notices' => 0, 'expired' => 0], 'told once only');
+$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' -15 days'))) === ['notices' => 0, 'expired' => 0, 'failed' => 0], '15 days before: nothing yet');
+$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' -14 days'))) === ['notices' => 1, 'expired' => 0, 'failed' => 0], '14 days before: the holder is told');
+$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' -3 days'))) === ['notices' => 0, 'expired' => 0, 'failed' => 0], 'told once only');
 $m = Notify::$sent[0] ?? [];
 $ok(count(Notify::$sent) === 1 && $m['kind'] === 'code.grant' && $m['to'] === ['users' => [20]] && str_contains($m['words']['title'], 'trvgo.us/chamber-fair') && str_contains($m['words']['body'], $ends) && $m['about']['url'] === '/qr/', 'the notice: the site\'s own message to the holder, naming the code and its end date');
-$ok(OwnCodes::tick($pdo, $ends) === ['notices' => 0, 'expired' => 0], 'on its end date it\'s still theirs');
-$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' +1 day'))) === ['notices' => 0, 'expired' => 1], 'the day after: it comes back to us');
+$ok(OwnCodes::tick($pdo, $ends) === ['notices' => 0, 'expired' => 0, 'failed' => 0], 'on its end date it\'s still theirs');
+$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' +1 day'))) === ['notices' => 0, 'expired' => 1, 'failed' => 0], 'the day after: it comes back to us');
 $c = $pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC);
 $er = array_values(array_filter(OwnCodeLedger::rows($pdo, $a['id']), fn ($r) => (int) $r['refers'] === (int) $g['id']));
 $ok($c['owner_user_id'] === null && OwnCodes::is($c, $pdo) && array_column($er, 'event') === ['notice', 'expired'] && (int) $er[1]['by_uid'] === 0, 'it\'s ours again: a notice and an expired row answer the grant, by the system');
 $ok(count(Notify::$sent) === 2 && str_contains(Notify::$sent[1]['words']['title'], 'back with Traversence') && Notify::$sent[1]['about']['thing'] !== Notify::$sent[0]['about']['thing'], 'the holder is told it\'s back with us (its own message)');
-$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' +2 days'))) === ['notices' => 0, 'expired' => 0], 'nothing more after that');
+$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime($ends . ' +2 days'))) === ['notices' => 0, 'expired' => 0, 'failed' => 0], 'nothing more after that');
 // a business's grant goes to its owners; one that moved on is left alone
 $d = OwnCodes::create($pdo, 7, '/plans.php', 'Pizza window');
 $grantEnding((int) $d['id'], null, 1234, "Joe's Pizza (listing #1234)", gmdate('Y-m-d', strtotime('+5 days')));
@@ -133,7 +136,7 @@ Notify::$sent = [];
 OwnCodes::tick($pdo);
 $ok((Notify::$sent[0]['to'] ?? null) === ['entity' => 1234] && Notify::$sent[0]['about']['url'] === '/business/1234', 'a business\'s notice goes to the business (its owners), linking its portal');
 $pdo->exec('UPDATE short_codes SET entity_id = NULL, owner_user_id = 21 WHERE id = ' . $d['id']);   // moved on (another path)
-$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime('+7 days'))) === ['notices' => 0, 'expired' => 0] && (int) $pdo->query('SELECT owner_user_id FROM short_codes WHERE id = ' . $d['id'])->fetchColumn() === 21, 'a code that moved on since is never taken back');
+$ok(OwnCodes::tick($pdo, gmdate('Y-m-d', strtotime('+7 days'))) === ['notices' => 0, 'expired' => 0, 'failed' => 0] && (int) $pdo->query('SELECT owner_user_id FROM short_codes WHERE id = ' . $d['id'])->fetchColumn() === 21, 'a code that moved on since is never taken back');
 
 // the timeline the drawer shows
 $tl = OwnCodeLedger::timeline($pdo, $a['id'], fn (int $u) => 'staff' . $u);
@@ -209,7 +212,7 @@ $ok(str_contains(OwnCodes::wordProblem($pdo, 'staging'), 'kept by trvgo.us itsel
 
 // the job is on the Scheduler, and the kind of message is registered
 $tools = (string) file_get_contents("$root/app/admin/tools.php");
-$ok(str_contains($tools, "OwnCodes::END_DATES ? ['ends_on'") && str_contains($tools, "'End dates (coming)'") && !str_contains($tools, 'days ahead'), 'Assign shows Ends greyed as coming, with its reason, and promises no notice (R7, R14)');
+$ok(str_contains($tools, "OwnCodes::END_DATES ? ['ends_on', 'Ends (optional)") && str_contains($tools, "' days ahead; it comes back to us the day after. Blank: no end'") && str_contains($tools, "'End dates (coming)'"), 'Assign reads the one switch: on, Ends is a date saying they\'re told ahead; off, greyed as coming with its reason (R7, R14)');
 
 echo $fail ? "$fail of $n failed\n" : "all $n passed\n";
 exit($fail ? 1 : 0);
