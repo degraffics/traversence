@@ -11873,6 +11873,21 @@
    "evidence": "r2c handed over on PR #3057 (head 78b4ca2c), zip place-funnel-r2c.zip sha256 d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad, built on Sync 19:41 UTC (edf40d5). Preflight passed; map Go, rules Go, zipcheck clean; tests 38 + 65 + 45 ok. Live read: geo_hubs held only the Borderlands (the 2026-10-01 zones migration was never delivered); r2c draws the 14 planned zones (PM option (a)) and guards undrawn zones. Needs planning, design, build and CTO tier4 on this sha.",
    "ticket": 326,
    "at": "2026-12-30T20:00:24Z"
+  },
+  {
+   "n": 889,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, r2c place-funnel-r2c (PR #3057): the cleanup runs by itself (Jason, move 855). It runs once on release for the backlog, then on events (a town created, moved or merged; a hub, zone or county change; data loads), with a backstop look only when the data it reads has changed. One run at a time under a lock; each run backed up, ledgered and undoable. A held crawl job is never deleted (place-cleanup-held-crawl-job). It restores the 14 Ancient America zones from regions.md as planned rows (move 884): the 2026-10-01 migration was never delivered, so this carries out what's already set. The new migration is add-only and safe twice. A guard: a town whose zone isn't drawn waits and opens one ticket, never parked into a dead end. Live preview: the 13 Albuquerque towns merge into one under Albuquerque Metropolitan Core, and Abilene leaves Ancient America.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, r2c place-funnel-r2c (PR #3057): the cleanup runs by itself (Jason, move 855). It runs once on release for the backlog, then on events (a town created, moved or merged; a hub, zone or county change; data loads), with a backstop look only when the data it reads has changed. One run at a time under a lock; each run backed up, ledgered and undoable. A held crawl job is never deleted (place-cleanup-held-crawl-job). It restores the 14 Ancient America zones from regions.md as planned rows (move 884): the 2026-10-01 migration was never delivered, so this carries out what's already set. The new migration is add-only and safe twice. A guard: a town whose zone isn't drawn waits and opens one ticket, never parked into a dead end. Live preview: the 13 Albuquerque towns merge into one under Albuquerque Metropolitan Core, and Abilene leaves Ancient America.",
+   "ticket": 326,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:01:07Z"
   }
  ]
 }
