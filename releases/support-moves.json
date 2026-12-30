@@ -10953,6 +10953,21 @@
    "verdict": "go",
    "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
    "at": "2026-12-30T18:32:29Z"
+  },
+  {
+   "n": 820,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 Go on 99b33317 (PR #3053 head 0cf4f0ed). Diff vs the prior Go zip 37adffe6 (move 793) is only two catch blocks: OwnCodeLedger.php:40 and OwnCodes.php:445 add SupportIntake::receive('system', ...) after the kept error_log, wrapped in their own try/catch, guarded by is_file. receive() is a DB-only intake (SupportQueue::open, deduped by id): no charge, invoice, payment, paid send or AI call (R29, R36). Grant ledger unchanged: ensure still returns false on failure; tick still skips the failed grant and retries next run; no ledger writes added.",
+   "role": "cfo",
+   "session": "session_01CXLi5i4fKESMNgP7iHh1nC",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 Go on 99b33317 (PR #3053 head 0cf4f0ed). Diff vs the prior Go zip 37adffe6 (move 793) is only two catch blocks: OwnCodeLedger.php:40 and OwnCodes.php:445 add SupportIntake::receive('system', ...) after the kept error_log, wrapped in their own try/catch, guarded by is_file. receive() is a DB-only intake (SupportQueue::open, deduped by id): no charge, invoice, payment, paid send or AI call (R29, R36). Grant ledger unchanged: ensure still returns false on failure; tick still skips the failed grant and retries next run; no ledger writes added.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "99b333178a700918c8126d5b1dabcb263a415c5ddbe3e51a48cbd55b050c3a6f",
+   "at": "2026-12-30T18:34:01Z"
   }
  ]
 }
