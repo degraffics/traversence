@@ -1,0 +1,130 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c2",
+ "checked_against": "degraffics/traverse-3way-sync main 4c81a18 (Sync: 2026-12-30 14:46 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/admin/api.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:create"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:repoint"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:resolve"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/qr.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "short_scans",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/ShortCodes.php:sitePath",
+  "app/lib/ShortCodes.php:style",
+  "app/lib/ShortCodes.php:resolve",
+  "app/lib/ShortCodes.php:count",
+  "app/admin/Access.php:can"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/OwnCodes.php",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "issueLink",
+     "owner_user_id IS NULL",
+     "system",
+     "dynamic",
+     "canRoute",
+     "staffOff",
+     "repoint"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ShortCodes.php:92 issueLink (dynamic url codes with no cart, owned by the staff member; only Promotions calls it)",
+     "app/lib/ShortCodes.php:196 canRoute, :281 update, :202 mine (the member's own QR plan; no staff override)",
+     "app/lib/ShortCodes.php:83 issueGo (GO Codes: static, owner NULL, payload go)",
+     "app/lib/ShortCodes.php:373 staffOff (misuse switch only)",
+     "decisions/: 0094 (codes, dynamic, scans never who), 0095 (GO Codes bought or granted); support move 569 (the ADR check: a Suggest a change to 0094)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "New GO code of ours, the drawer's Repoint / Undo / Switch off",
+   "expected": "a code made with no order; repoint then Undo returns its page; off says not active",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/own-codes.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "the list filtered to Ours and its drawer",
+   "expected": "opens with no sideways scroll; PNG and SVG print links download",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-are-traversence-s-own-go-codes",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "shows under GO Codes & short links",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new public page: the admin section exists (manifests market/codes, AOS §8 workspace 5). The release's visitor-facing part is one FAQ entry on /faq.php.",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360° Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ }
+}
