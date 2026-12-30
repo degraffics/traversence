@@ -7260,6 +7260,21 @@
    "verdict": "notpage",
    "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
    "at": "2026-12-30T02:20:58Z"
+  },
+  {
+   "n": 543,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, cart-sweep-58 (PR #3036 at 3e50615f, zip 14474ee0\u2026, base live a3be618). This meets my 22613 conditions named in move 534. (1) The window end: a Fast job, cart_hold_tick, runs CartHold::sweep every minute (Dispatcher fast, Scheduler AUTO and CRITICAL), so a left order's hold ends within about a minute of window_until. I accept the one-minute cadence as meeting the condition: the window is 120 s and window_max 600 s, so a minute past is in proportion, and it adds no new wake mechanism. pay_wait_tick stays the fail-safe. (2) Voids: an unanswered void now waits on void_tries and void_next_at, using CartHold::VOID_BACKOFF_MIN [1,2,5,15,60] then hourly (21603). The sweep selects a due void only once void_next_at has passed, and step() honours it whoever steps (the page or the sweep). At the fifth try (about an hour) one keyed ticket opens, and close() clears void_next_at. The columns are added by a guarded migration (R34, safe twice, nothing where cart_holds doesn't exist) and by ensure(). ON stays false. php -l is clean. Re-run here on a3be618 + zip: test_cart_sweep 29/0, test_cart_hold 93/0. The switch-on rebuilt on this comes back to me with the same read-back.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, cart-sweep-58 (PR #3036 at 3e50615f, zip 14474ee0\u2026, base live a3be618). This meets my 22613 conditions named in move 534. (1) The window end: a Fast job, cart_hold_tick, runs CartHold::sweep every minute (Dispatcher fast, Scheduler AUTO and CRITICAL), so a left order's hold ends within about a minute of window_until. I accept the one-minute cadence as meeting the condition: the window is 120 s and window_max 600 s, so a minute past is in proportion, and it adds no new wake mechanism. pay_wait_tick stays the fail-safe. (2) Voids: an unanswered void now waits on void_tries and void_next_at, using CartHold::VOID_BACKOFF_MIN [1,2,5,15,60] then hourly (21603). The sweep selects a due void only once void_next_at has passed, and step() honours it whoever steps (the page or the sweep). At the fifth try (about an hour) one keyed ticket opens, and close() clears void_next_at. The columns are added by a guarded migration (R34, safe twice, nothing where cart_holds doesn't exist) and by ensure(). ON stays false. php -l is clean. Re-run here on a3be618 + zip: test_cart_sweep 29/0, test_cart_hold 93/0. The switch-on rebuilt on this comes back to me with the same read-back.",
+   "ticket": 58,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
+   "at": "2026-12-30T02:22:57Z"
   }
  ]
 }
