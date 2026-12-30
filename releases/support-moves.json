@@ -12048,6 +12048,21 @@
    "verdict": "go",
    "sha": "14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9",
    "at": "2026-12-30T20:08:39Z"
+  },
+  {
+   "n": 901,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on r2c (zip sha256 14395021\u2026 verified at PR #3057 head f5f10e61). Diffed against c990e98e (move 896's Go): only app/lib/PlaceCleanup.php differs (MAX_S 240 const, applyPlan's loop, its 'more'); php -l clean. Lock: moves stop between moves once 240 s pass (checked before each move, only after one is done), inside LOCK_S 600; plan() before and commit/review/saveLook after are the same as reviewed in 892; unlock still keyed on its own v, so even a lapse can't free another run's lock. Wake loop: a break needs count(done)>=1 (both conditions), so every run that leaves more>0 made progress; waited merges count in seen, so when every remaining move waits, more=0 and no wake (the rollBack path returns more 0); waits are picked up only by waits_until/backstop, as before. No hot loop. Whole at 240 s: the break is inside the one transaction, before seen++; each done move has its ledger row, backup taken first, commit once, Undo per run unchanged; waits counted only for visited merges, the unvisited are in more. PHP 8.0: non-capturing catch and arrow fns are 8.0; no 8.1+ syntax (R37). Notes, not blockers: waited merges' waitsOn checks aren't time-bounded while done is empty (cheap reads); no test asserts MAX_S or the no-slot wait (suggest one in the next release).",
+   "role": "cto",
+   "session": "session_01CXLi5jgT6s4m3hVJ1mZkRW",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on r2c (zip sha256 14395021\u2026 verified at PR #3057 head f5f10e61). Diffed against c990e98e (move 896's Go): only app/lib/PlaceCleanup.php differs (MAX_S 240 const, applyPlan's loop, its 'more'); php -l clean. Lock: moves stop between moves once 240 s pass (checked before each move, only after one is done), inside LOCK_S 600; plan() before and commit/review/saveLook after are the same as reviewed in 892; unlock still keyed on its own v, so even a lapse can't free another run's lock. Wake loop: a break needs count(done)>=1 (both conditions), so every run that leaves more>0 made progress; waited merges count in seen, so when every remaining move waits, more=0 and no wake (the rollBack path returns more 0); waits are picked up only by waits_until/backstop, as before. No hot loop. Whole at 240 s: the break is inside the one transaction, before seen++; each done move has its ledger row, backup taken first, commit once, Undo per run unchanged; waits counted only for visited merges, the unvisited are in more. PHP 8.0: non-capturing catch and arrow fns are 8.0; no 8.1+ syntax (R37). Notes, not blockers: waited merges' waitsOn checks aren't time-bounded while done is empty (cheap reads); no test asserts MAX_S or the no-slot wait (suggest one in the next release).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9",
+   "at": "2026-12-30T20:09:02Z"
   }
  ]
 }
