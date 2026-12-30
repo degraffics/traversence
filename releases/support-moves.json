@@ -11195,6 +11195,21 @@
    "evidence": "Jason's ruling (2026-12-30 ~18:55 UTC): the business-card photo appears on both paths, Add and claiming an existing listing, because it serves as data capture and as a validity check. C4 builds it on both; on a claim it fills in or checks the essentials and is a verification signal alongside the email code, never shown publicly.",
    "ticket": 322,
    "at": "2026-12-30T18:51:59Z"
+  },
+  {
+   "n": 838,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2b re-gate, build Go (PR #3054 head 5dacca4, mirror 61ded81). The only code change since 56f44b5d (move 826) is the new ticketEvent(). It is called from two places, the counts update and reviewTasks; both run after apply's commit (line 574), never inside or after a rolled-back transaction. ticketEvent wraps SupportIntake::receive in its own try and returns why the door refused, which goes into the run's counts and words, so the failure path can't throw or break. Keys are stable (place-cleanup-counts-\u2026, place-cleanup-review-<pair>), so one ticket stays open. place-cleanup.php 65/65, ec=0 paused and unpaused; zipcheck clean; php -l clean. The rest is as at 826.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2b re-gate, build Go (PR #3054 head 5dacca4, mirror 61ded81). The only code change since 56f44b5d (move 826) is the new ticketEvent(). It is called from two places, the counts update and reviewTasks; both run after apply's commit (line 574), never inside or after a rolled-back transaction. ticketEvent wraps SupportIntake::receive in its own try and returns why the door refused, which goes into the run's counts and words, so the failure path can't throw or break. Keys are stable (place-cleanup-counts-\u2026, place-cleanup-review-<pair>), so one ticket stays open. place-cleanup.php 65/65, ec=0 paused and unpaused; zipcheck clean; php -l clean. The rest is as at 826.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "c83482f59dddb4be36f7f3090571949227dbb0f8d4cdcb883267564f58445784",
+   "at": "2026-12-30T18:52:09Z"
   }
  ]
 }
