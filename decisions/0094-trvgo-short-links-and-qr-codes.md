@@ -133,3 +133,25 @@ Tapping any SVG download link (`/api/qr.php?…format=svg&download=1` without `s
 10 ft), or any size from 0.5 to 120 in; the last pick is remembered on that device. A download without a size is 1 in.
 The file name carries the size (`trvgo-abc123-2in.svg`). Sizes follow the usual guidance: at least 2 cm for close-up
 scanning, about 1 in across per 10 in of scanning distance.
+
+## Note, 2026-12-30: Traversence's own GO Codes (support #322, claim-onboarding C2)
+
+Jason, 2026-12-30 (support #322, the ADR check at move 569 and its addendum): "our own GO code creation path bypasses
+the cart and always makes dynamic codes." It is for our printed things, first the business card's QR, which is issued
+before printing so that what's printed never has to change.
+
+- **What one is.** A `short_codes` row of kind `url`, `dynamic` 1, with no person or listing as owner (`owner_user_id`
+  and `entity_id` NULL) and the system owner in its payload (`{"system": "traversence", …}`; `OwnCodes::SYSTEM`). No
+  schema change. It is in nobody's own list (`ShortCodes::listFor`) and nobody's to change (`ShortCodes::mine`). It
+  opens a page on traversence.com only (`ShortCodes::sitePath`, so `NO_SHARE`'s admin and API pages are refused).
+- **Free, never a sale.** No cart, no order, no `qr_issued` row, nothing charged or invoiced (R29, R36). Not a GO Code
+  in 0095's sense (bought or granted, static); the CFO's Tier 4 records the books' view.
+- **Who.** Admin → Market 360° → GO Codes & short links (`market/codes`, R14): **New GO code of ours** (a site page, a
+  title, a look) under `market/codes.create`; **Repoint** (with **Undo**, the last 20 destinations kept), **Rename**,
+  **Switch off / on** under `market/codes.edit`; both `Access::can`, defaults Staff in Operations, Sales or Content, set
+  in Permissions. The drawer shows the scans (in all, the last 30 days by kind of device; never who) and the QR for print
+  (PNG 2400 px; SVG through the size picker above, 1 in for the card).
+- **Open for the CTO (Tier 4):** the system owner as a payload flag with owner NULL (chosen: no schema change, no fake
+  user) over a system user; and the permission's default departments.
+- Code: `app/lib/OwnCodes.php`, `app/admin/tools.php` `market/codes`; test `tools/trvgo-tests/own-codes.php`; FAQ
+  `080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md`.
