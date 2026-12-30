@@ -1,0 +1,64 @@
+{
+    "id": 916,
+    "title": "Nearby on a town's guide: the towns within a 15, 30 or 60-minute drive, by how densely people live there (release 3a)",
+    "why": "Support #326 (place-funnel-0170), release 3a, carrying out Jason's ruling of 2026-12-30 (move 741, Option A): the stored Cluster tier and its Community guides stay; 'nearby' around a town is computed at view time by drive time, 15 minutes in dense areas, 30 in middle-density areas, 60 in rural ones, replacing 0042's 20 miles and 0131's 'a community's 20 minutes' as nearby. Density is people per square mile within 10 miles of the town, from zip_coordinates.population (the 2020 Census, already loaded), so there is no new source and no person loads a file. The two lines (1,000 and 100 a square mile) are named constants in TownNearby, proposed by code for the CTO to adopt (move 741 (a)). Drive minutes come from the openrouteservice legs we hold (TravelLegs, decisions/0146 §7: the free plan, never asked on a page view), else TravelLegs' own straight-line estimate, shown as 'about' (move 741 (b)); the legs are filled by #326's places job, at most 3 places a run, only while today's asks are under half the allowance, each place once a month, a batch of 200 at a time from where the last run stopped (the cursor kept once a run, at the last place done; the CTO's notes, move 971). Cached an hour per place (page_cache 'guides:near:'), forgotten by every cleanup run and Undo. A guide's picks reach as far as the band; a section with fewer than 6 there widens step by step (the next band, then the old 25/10 miles) and the page says how far it reaches (Release & QA's No-go, move 969); the essentials never reach less than before. Also, the follow-ups the planning Go folded in (moves 897/902, 944): tests for MAX_S and a waiting merge taking no slot; a run's waits are time-bounded before its first move (it then keeps nothing, wakes nothing, and the backstop looks again in 15 minutes); and the towns' sync runs once at the end of a run and stays cached, so no visitor's view runs it.",
+    "proposals": "",
+    "zip": "place-funnel-r3a.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/020-exploring-places/0540-what-does-nearby-mean-on-a-town-s-guide.md": {
+            "sha": "fc7b10be46877b9f061884106a8a34558856aafcbdf921380ceb8aba8f790399",
+            "size": 845,
+            "live_was": null
+        },
+        "app/scripts/place_coverage_tick.php": {
+            "sha": "293ab77ef7fc747fb1e61dc5d7856dad6d33480ac5aa082898817b999813711b",
+            "size": 2259,
+            "live_was": "456d3c2e44762d88caa0c594ae4b6b72b213fc2ba6fc7c9d695afa9c97e54a47"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "c6e6a8c2c95f55ed63808e52f817a7a61db1e9380a7aead7e20eacde0ba1e396",
+            "size": 72724,
+            "live_was": "d102a5af5b3e90694c82831f53ba615526a59008a8ed09e0d1f04ff87f46aafc"
+        },
+        "app/lib/TownNearby.php": {
+            "sha": "e93181be0ee52d1ae01ac20a9a1115ec4bc06ed7ec9afa1dddea2c408596becf",
+            "size": 15349,
+            "live_was": null
+        },
+        "app/lib/Guides.php": {
+            "sha": "02c829a2e8bab27ac44a59311ba60130895646222f5f974d8f5d72557612b1a2",
+            "size": 144136,
+            "live_was": "5b6c8915c15f8de88f4fdb250de819640294273d6deb27626a45aab9c2603c89"
+        },
+        "app/lib/PlaceCleanup.php": {
+            "sha": "f151f8320acde59d2b5c2e0cd92e0f5e1e66662a129652adc4cea28133c03147",
+            "size": 88917,
+            "live_was": "104f507d4625670bb814a9a68ac400462337bea0575fd9fa05bc666973d16d3a"
+        },
+        "website/hub/index.php": {
+            "sha": "c23f6d7a61dffc4705307b11bcaaf4337efbf65b24e5e30b4cb1a648b3427176",
+            "size": 68182,
+            "live_was": "668abbbff597b6e564426a206bbffac452856c9f7180850f2bd34e8a0742cf19"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T22:32:05+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r3a.zip: 7 files."
+        }
+    ]
+}
