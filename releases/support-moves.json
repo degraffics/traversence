@@ -9574,6 +9574,21 @@
    "verdict": "approve",
    "sha": "ed0960047ade84d1130e373d4a27070427a23a0af13b7395a430f36edfafed2b",
    "at": "2026-12-30T16:51:43Z"
+  },
+  {
+   "n": 718,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go on the code; there are two packaging fixes before it can send. Support #322 C2c, word codes (trvgo-claim-c2c.zip, PR #3049, head 60b202602, sha 0acf15d4\u2026d284), on live eba28f6. Router (trvgo/index.php): staging stays reserved and 'not found'. A word resolves through ShortCodes::resolve and byWord before any shop, and a missing seed word (claim) is made once by OwnCodes::seed, or else opens its page with a 302, never a dead end. The visitor's query, minus c, b and go, goes only to our own pages, never to another site (the CTO's 652). ?src=qr counts a scan apart from a typed visit. Storefront names refuse word codes and SEEDS even before they're made. The migration adds short_codes.word (unique) and short_scans.qr and .typed only, guarded, safe twice, with no rows changed. php -l clean. Local MariaDB: word-codes 49/0 (it errors on live alone), own-codes 97/0 and claim-word 15/0; my 28 OwnCodes::target() inputs still refuse the same 22. Fix 1: the zip removes C1's ShortCodes::WORD_PAGES and wordPage() (zipcheck BLOCKs 'earlier work this zip would remove'), but releases/handover/trvgo-claim-c2c.json has no 'drops'. Add \"drops\": \"WORD_PAGES, wordPage\" citing the CTO's Prior Ruling Check (move 708), or release-send's door will refuse it. Fix 2: zipcheck BLOCKs on claims. C1's builder (session_01CXLi5k56B8UeaRDcLAkS1m: ShortCodes.php, Storefront.php and trvgo/index.php since 14:29) and the C2 follow-up's (session_01CXLi5jguBPyfnMSBteTPcC: OwnCodes.php, tools.php, FAQ 0136) still hold claims, though C1 and C2b are live. Those should be returned at Live (release-send's wake, or checkout.py release-live), and C2c's builder then claims its own files. High-risk (the router): the CTO's Tier 4 on this sha.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go on the code; there are two packaging fixes before it can send. Support #322 C2c, word codes (trvgo-claim-c2c.zip, PR #3049, head 60b202602, sha 0acf15d4\u2026d284), on live eba28f6. Router (trvgo/index.php): staging stays reserved and 'not found'. A word resolves through ShortCodes::resolve and byWord before any shop, and a missing seed word (claim) is made once by OwnCodes::seed, or else opens its page with a 302, never a dead end. The visitor's query, minus c, b and go, goes only to our own pages, never to another site (the CTO's 652). ?src=qr counts a scan apart from a typed visit. Storefront names refuse word codes and SEEDS even before they're made. The migration adds short_codes.word (unique) and short_scans.qr and .typed only, guarded, safe twice, with no rows changed. php -l clean. Local MariaDB: word-codes 49/0 (it errors on live alone), own-codes 97/0 and claim-word 15/0; my 28 OwnCodes::target() inputs still refuse the same 22. Fix 1: the zip removes C1's ShortCodes::WORD_PAGES and wordPage() (zipcheck BLOCKs 'earlier work this zip would remove'), but releases/handover/trvgo-claim-c2c.json has no 'drops'. Add \"drops\": \"WORD_PAGES, wordPage\" citing the CTO's Prior Ruling Check (move 708), or release-send's door will refuse it. Fix 2: zipcheck BLOCKs on claims. C1's builder (session_01CXLi5k56B8UeaRDcLAkS1m: ShortCodes.php, Storefront.php and trvgo/index.php since 14:29) and the C2 follow-up's (session_01CXLi5jguBPyfnMSBteTPcC: OwnCodes.php, tools.php, FAQ 0136) still hold claims, though C1 and C2b are live. Those should be returned at Live (release-send's wake, or checkout.py release-live), and C2c's builder then claims its own files. High-risk (the router): the CTO's Tier 4 on this sha.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "0acf15d45d3b53a9cb0dec6108239a92445890c353ea0fd2076f3c7500d3d284",
+   "at": "2026-12-30T16:52:24Z"
   }
  ]
 }
