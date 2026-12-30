@@ -7290,6 +7290,18 @@
    "verdict": "go",
    "sha": "14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096",
    "at": "2026-12-30T02:23:36Z"
+  },
+  {
+   "n": 545,
+   "event": "record",
+   "kind": "decision",
+   "note": "CTO ruling on Release & QA's note on cart-sweep-58 (the Fast job's 45 s against Intuit calls of up to 25 s and 50 orders a run): fold it into the switch-on rebuild, before ON, because it only matters once orders exist. The fix: sweep() gets a time budget (about 20 s from its start). Once that has passed it starts no further hold, and the rest wait for the next minute's run (oldest first, as now), with pay_wait_tick still the fail-safe. A test with a slow stand-in proves the Fast run ends inside its budget and the rest are taken on the next run. Not a separate release.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "CTO ruling on Release & QA's note on cart-sweep-58 (the Fast job's 45 s against Intuit calls of up to 25 s and 50 orders a run): fold it into the switch-on rebuild, before ON, because it only matters once orders exist. The fix: sweep() gets a time budget (about 20 s from its start). Once that has passed it starts no further hold, and the rest wait for the next minute's run (oldest first, as now), with pay_wait_tick still the fail-safe. A test with a slow stand-in proves the Fast run ends inside its budget and the rest are taken on the next run. Not a separate release.",
+   "ticket": 58,
+   "at": "2026-12-30T02:23:57Z"
   }
  ]
 }
