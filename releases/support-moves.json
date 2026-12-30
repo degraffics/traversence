@@ -12549,6 +12549,21 @@
    "evidence": "r2d handed over: PR #3060, zip place-funnel-r2d sha256 e4ef57028b1fff7f1f127b5a20d48570ae4472d60698c415f7a09de3e4a852e2. Cause: r2c's backlog run #1 (20:20:42 UTC) did its work (29 moves, 55 merges, 62 parks; #111 under geo_hub 4, Abilene #159 parked, migration ran: 15 geo_hubs), but /hub/?geo= lists towns from Guides::children cached in page_cache 'guides:kids2:' for 3600 s, which PlaceCleanup::forgetPages did not forget. The stale copy expires by 21:20:42 UTC; r2d makes every later run and Undo show at once. Waits for gates: planning (PM), build (Release & QA), tier4 (CTO) on this sha.",
    "ticket": 326,
    "at": "2026-12-30T21:08:32Z"
+  },
+  {
+   "n": 938,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, r2d place-funnel-r2d (PR #3060): the r2c backlog run worked (run #1 at 20:20, 29 moves, 55 merges, 62 parks), but the hub's town list (page_cache 'guides:kids2:') wasn't cleared, so /hub/ showed the old list for up to an hour. PlaceCleanup::forgetPages now clears it after every run and Undo. Jason, 2026-12-30: listing pages must always be consistent.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, r2d place-funnel-r2d (PR #3060): the r2c backlog run worked (run #1 at 20:20, 29 moves, 55 merges, 62 parks), but the hub's town list (page_cache 'guides:kids2:') wasn't cleared, so /hub/ showed the old list for up to an hour. PlaceCleanup::forgetPages now clears it after every run and Undo. Jason, 2026-12-30: listing pages must always be consistent.",
+   "ticket": 326,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "e4ef57028b1fff7f1f127b5a20d48570ae4472d60698c415f7a09de3e4a852e2",
+   "at": "2026-12-30T21:09:07Z"
   }
  ]
 }
