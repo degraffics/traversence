@@ -12353,6 +12353,21 @@
    "verdict": "go",
    "sha": "2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada",
    "at": "2026-12-30T20:27:23Z"
+  },
+  {
+   "n": 923,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 re-review, C4 zip 2c6db0bd (PR #3058 head d3d8a6a4) vs live mirror 22f39c8; move 910's two asks fixed. (1) Throttle: ClaimCard::canSend runs AuthThrottle::allow on REMOTE_ADDR (no forwarded header to spoof), 20/h and 60/day stored as 2x10 and 2x30. It can't be bypassed: Uploads::finish accepts only an HMAC token that start signs after the check counted; skipping finish keeps nothing for the target; a repeated finish returns the PageCache once-key answer, no second photo. Only the signed-in Gallery path counts once (up to 20/h, account needed): not blocking. Ceiling: room() globs cards/pending (at most ~500 files), cheap; concurrent requests can overshoot by a few files, acceptable; full means BUSY with the type-it-in way forward and one ticket deduped by id. (2) Clean-up, with Jason's 75-minute rule: the expiry is stored with the photo; pending() refuses and deletes an expired one; claim_cards_tick is in JOBS (hourly3, :07) and AUTO and calls ClaimCard::sweep, which only globs cards/pending by file age (photos that joined a claim are moved to cards/YYYY/MM, out of its reach); Remove, a claim for another listing, a finished claim and the decision (purge) all delete at once; a failure opens a ticket. Scheduler.php vs live: only claim_cards_tick added, other jobs unchanged. AiClient.php vs live: only the claim_card entries; find_settle is split into two literals and evaluates to the same string as live. claim.php, claim-start.php and Claims.php change only for C4. php -l clean on every PHP file; no 8.1+ syntax (R37).",
+   "role": "cto",
+   "session": "session_01CXLi5izZY9G76SBhwhZxwh",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 re-review, C4 zip 2c6db0bd (PR #3058 head d3d8a6a4) vs live mirror 22f39c8; move 910's two asks fixed. (1) Throttle: ClaimCard::canSend runs AuthThrottle::allow on REMOTE_ADDR (no forwarded header to spoof), 20/h and 60/day stored as 2x10 and 2x30. It can't be bypassed: Uploads::finish accepts only an HMAC token that start signs after the check counted; skipping finish keeps nothing for the target; a repeated finish returns the PageCache once-key answer, no second photo. Only the signed-in Gallery path counts once (up to 20/h, account needed): not blocking. Ceiling: room() globs cards/pending (at most ~500 files), cheap; concurrent requests can overshoot by a few files, acceptable; full means BUSY with the type-it-in way forward and one ticket deduped by id. (2) Clean-up, with Jason's 75-minute rule: the expiry is stored with the photo; pending() refuses and deletes an expired one; claim_cards_tick is in JOBS (hourly3, :07) and AUTO and calls ClaimCard::sweep, which only globs cards/pending by file age (photos that joined a claim are moved to cards/YYYY/MM, out of its reach); Remove, a claim for another listing, a finished claim and the decision (purge) all delete at once; a failure opens a ticket. Scheduler.php vs live: only claim_cards_tick added, other jobs unchanged. AiClient.php vs live: only the claim_card entries; find_settle is split into two literals and evaluates to the same string as live. claim.php, claim-start.php and Claims.php change only for C4. php -l clean on every PHP file; no 8.1+ syntax (R37).",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "2c6db0bd24bf6feca800810af90d2931b15590ad4d188169c87ec0e8a8a12ada",
+   "at": "2026-12-30T20:27:31Z"
   }
  ]
 }
