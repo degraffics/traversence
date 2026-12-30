@@ -17,9 +17,14 @@ $tmp = sys_get_temp_dir() . '/c4card-' . bin2hex(random_bytes(4));
 @mkdir($tmp . '/sess', 0700, true);
 session_save_path($tmp . '/sess');
 session_start();   // before any output
-// the claims folder: inside the hosting account's own folders (AccountBoundary), so it's under the tree's home
-$home = dirname(realpath("$root/app/lib"), 4);
-$claims = $home . '/traversence-private/claims-c4test-' . bin2hex(random_bytes(3));
+// the claims folder: inside the hosting account's own folders (AccountBoundary). The test's own home (AccountBoundary::$home,
+// cli with TV_TEST), so it works wherever the tree is laid (the release check's runner can't write four folders above it)
+putenv('TV_TEST=1');
+require_once "$root/app/lib/AccountBoundary.php";
+$home = $tmp . '/home';
+AccountBoundary::$home = $home;
+$claims = $home . '/traversence-private/claims-c4test';
+@mkdir($claims, 0700, true);
 putenv('CLAIM_STORAGE=' . $claims);
 require "$root/app/lib/ClaimCard.php";
 $fail = 0; $n = 0;
@@ -170,7 +175,8 @@ $ok($threw(fn () => ClaimCard::room($pdo)) === '', 'ceiling: room again once the
 // the daily job: a 25 h old photo goes with no new upload
 $old = "$pend/" . str_repeat('ef', 12) . '.jpg'; copy($jpg, $old); touch($old, time() - 80 * 60);
 $new = "$pend/" . str_repeat('12', 12) . '.jpg'; copy($jpg, $new);
-$out = []; exec('CLAIM_STORAGE=' . escapeshellarg($claims) . ' TV_TEST=1 ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$root/app/scripts/claim_cards_tick.php") . ' 2>/dev/null', $out, $code);
+$run = 'putenv("TV_TEST=1"); require ' . var_export("$root/app/lib/AccountBoundary.php", true) . '; AccountBoundary::$home = ' . var_export($home, true) . '; require ' . var_export("$root/app/scripts/claim_cards_tick.php", true) . ';';
+$out = []; exec('CLAIM_STORAGE=' . escapeshellarg($claims) . ' TV_TEST=1 ' . escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($run) . ' 2>/dev/null', $out, $code);
 $ok($code === 0 && !is_file($old) && is_file($new) && str_contains(implode("\n", $out), 'Unfinished card photos deleted: 1'), 'claim_cards_tick: run on its own (no upload), it deletes a photo 80 minutes old and keeps a new one');
 @unlink($new);
 $sch = (string) file_get_contents("$root/app/lib/Scheduler.php");
