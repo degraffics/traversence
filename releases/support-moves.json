@@ -11918,6 +11918,21 @@
    "verdict": "nogo",
    "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
    "at": "2026-12-30T20:03:10Z"
+  },
+  {
+   "n": 892,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on r2c (zip sha256 verified d2e58cea\u2026; diffed against live mirror edf40d5, 2026-12-30 19:41 UTC). Lock: an expiring row (LOCK_S 600, UPDATE \u2026 WHERE until_ts < now, rowCount 1); released in finally on every path of auto(), apply() and undo() (early returns precede the lock; nested 'held' never unlocks). Transactions: applyPlan is one transaction, backup of micro_clusters taken first, rolled back on any Throwable and when every merge waited; Undo per run unchanged and now under the lock. Leased crawl jobs: survivor() keeps the held one; fold() and foldTownJobs() refuse to delete a held row as a last guard; both held \u2192 waitsOn() defers the merge, rechecked inside the transaction; park only nulls cluster_id. Migration 2026-12-30_ancient_america_zones.sql: 14 plain INSERT \u2026 SELECT \u2026 WHERE NOT EXISTS (derived table avoids MySQL 1093), keyed on slug or name, status 'planned' fits geo_hubs.status enum('planned','active'), hub_id from ancient-borderlands; no ALTER, DELIMITER or procedures; safe twice (R34, R11). Loops: changed() marks dirty + Dispatcher::wake (routine class, next Fast run, never recursive); the run's own writes don't mark dirty and 'seen' fingerprint is taken after the run; more>0 wakes once per run and each run makes progress or no-ops; a failure clears dirty and retries after RETRY_S 3600 with one keyed ticket. No Landmarks reads touched (R33 n/a). php -l clean; no 8.1+ syntax (R37). Scheduler: only place_coverage_tick's text, cadence daily\u219215min and its note change; own_codes_tick lines byte-identical to live. No public function or file removed (apply/undo kept; c_pc_apply still handled), so no Prior Ruling Check needed. Notes, not blockers: the lock isn't renewed, so a run past 10 min could overlap (200-move cap makes it unlikely); if the first 200 moves are all waiting merges, later moves wait for those leases.",
+   "role": "cto",
+   "session": "session_01CXLi5k6G7uWmMQTST4jnez",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on r2c (zip sha256 verified d2e58cea\u2026; diffed against live mirror edf40d5, 2026-12-30 19:41 UTC). Lock: an expiring row (LOCK_S 600, UPDATE \u2026 WHERE until_ts < now, rowCount 1); released in finally on every path of auto(), apply() and undo() (early returns precede the lock; nested 'held' never unlocks). Transactions: applyPlan is one transaction, backup of micro_clusters taken first, rolled back on any Throwable and when every merge waited; Undo per run unchanged and now under the lock. Leased crawl jobs: survivor() keeps the held one; fold() and foldTownJobs() refuse to delete a held row as a last guard; both held \u2192 waitsOn() defers the merge, rechecked inside the transaction; park only nulls cluster_id. Migration 2026-12-30_ancient_america_zones.sql: 14 plain INSERT \u2026 SELECT \u2026 WHERE NOT EXISTS (derived table avoids MySQL 1093), keyed on slug or name, status 'planned' fits geo_hubs.status enum('planned','active'), hub_id from ancient-borderlands; no ALTER, DELIMITER or procedures; safe twice (R34, R11). Loops: changed() marks dirty + Dispatcher::wake (routine class, next Fast run, never recursive); the run's own writes don't mark dirty and 'seen' fingerprint is taken after the run; more>0 wakes once per run and each run makes progress or no-ops; a failure clears dirty and retries after RETRY_S 3600 with one keyed ticket. No Landmarks reads touched (R33 n/a). php -l clean; no 8.1+ syntax (R37). Scheduler: only place_coverage_tick's text, cadence daily\u219215min and its note change; own_codes_tick lines byte-identical to live. No public function or file removed (apply/undo kept; c_pc_apply still handled), so no Prior Ruling Check needed. Notes, not blockers: the lock isn't renewed, so a run past 10 min could overlap (200-move cap makes it unlikely); if the first 200 moves are all waiting merges, later moves wait for those leases.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "d2e58ceab89b3030604d4c5ae16bb56a7aef2f669c047bba3fbb31425be5e4ad",
+   "at": "2026-12-30T20:05:18Z"
   }
  ]
 }
