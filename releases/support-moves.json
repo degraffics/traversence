@@ -12579,6 +12579,21 @@
    "verdict": "notpage",
    "sha": "e4ef57028b1fff7f1f127b5a20d48570ae4472d60698c415f7a09de3e4a852e2",
    "at": "2026-12-30T21:09:11Z"
+  },
+  {
+   "n": 940,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2d build Go (PR #3060 head 964bf41, mirror 3a45a4c). forgetPages now also forgets 'guides:kids2:', next to 'hub:' and 'guides:count2:'; FAQ 0530 reworded. Other cached town and zone lists, checked as asked by reading every PageCache key in app/, website/ and trvgo/: api/place.php (the classic directory's children and place search) and api/suggest.php send no-store and use no PageCache; classic.php is no-store; api/journeys.php's place picker caches only 'journeys:tried:', which isn't a town list; hub counts are 'hub:' and 'guides:count2:', both forgotten. So no cached town or zone list stays stale after a run or Undo. Not lists of towns, so not blockers: per-place content caches keyed by place key, 'guides:picks:<key>' (30 min) and 'journeys:place:<key>' (30 min), can show a kept town's old picks and journeys for up to 30 minutes after a merge. Suggest forgetting 'guides:picks:' and 'journeys:place:' too. Tests ec=0 paused and unpaused: place-cleanup-pages 6, place-cleanup 65, place-resolver 45, place-cleanup-auto 38. The auto test needs r2c's live migration in <root>/app/migrations; without it 4 fail the same on live alone, which is the test setup, not this zip. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2d build Go (PR #3060 head 964bf41, mirror 3a45a4c). forgetPages now also forgets 'guides:kids2:', next to 'hub:' and 'guides:count2:'; FAQ 0530 reworded. Other cached town and zone lists, checked as asked by reading every PageCache key in app/, website/ and trvgo/: api/place.php (the classic directory's children and place search) and api/suggest.php send no-store and use no PageCache; classic.php is no-store; api/journeys.php's place picker caches only 'journeys:tried:', which isn't a town list; hub counts are 'hub:' and 'guides:count2:', both forgotten. So no cached town or zone list stays stale after a run or Undo. Not lists of towns, so not blockers: per-place content caches keyed by place key, 'guides:picks:<key>' (30 min) and 'journeys:place:<key>' (30 min), can show a kept town's old picks and journeys for up to 30 minutes after a merge. Suggest forgetting 'guides:picks:' and 'journeys:place:' too. Tests ec=0 paused and unpaused: place-cleanup-pages 6, place-cleanup 65, place-resolver 45, place-cleanup-auto 38. The auto test needs r2c's live migration in <root>/app/migrations; without it 4 fail the same on live alone, which is the test setup, not this zip. Zipcheck clean; php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e4ef57028b1fff7f1f127b5a20d48570ae4472d60698c415f7a09de3e4a852e2",
+   "at": "2026-12-30T21:10:51Z"
   }
  ]
 }
