@@ -13665,6 +13665,21 @@
    "gate": "design",
    "verdict": "approve",
    "at": "2026-12-30T23:42:53Z"
+  },
+  {
+   "n": 1020,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go (CTO Tier 4, C4b, PR #3069 head 5c687003, zip sha matches). Checked against the live mirror: migration is one plain UPDATE ai_features ... WHERE feature='claim_card' AND enabled=0 (no DELIMITER/ALTER, R34; safe twice; only claim_card; data_reason in file and release.json; ai_features is live, written by AiClient's save path). Private input routes only through AiClient::claudeRead to the Anthropic endpoint, no Gemini path (0164 \u00a70.8). Bounded: upload MAX_BYTES 10 MB, CURLOPT_TIMEOUT 45 s / connect 10 s, max_tokens 2048, each field trimmed to 200 chars, email validated, state letters only. Page: 'why' text goes through esc(), fields set via input.value (no HTML). Held read: AiClient::allow returns before any call, held=true, no ticket; only a thrown claudeRead records failed and opens one deduped claim-card-read ticket. PHP 8.0 clean (catch without variable, arrow fns; no readonly/enum). Default flip in FEATURES matches Jason's move 1012.",
+   "role": "cto",
+   "session": "session_01CXLi5jiXuAnqVpytVM1HrJ",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go (CTO Tier 4, C4b, PR #3069 head 5c687003, zip sha matches). Checked against the live mirror: migration is one plain UPDATE ai_features ... WHERE feature='claim_card' AND enabled=0 (no DELIMITER/ALTER, R34; safe twice; only claim_card; data_reason in file and release.json; ai_features is live, written by AiClient's save path). Private input routes only through AiClient::claudeRead to the Anthropic endpoint, no Gemini path (0164 \u00a70.8). Bounded: upload MAX_BYTES 10 MB, CURLOPT_TIMEOUT 45 s / connect 10 s, max_tokens 2048, each field trimmed to 200 chars, email validated, state letters only. Page: 'why' text goes through esc(), fields set via input.value (no HTML). Held read: AiClient::allow returns before any call, held=true, no ticket; only a thrown claudeRead records failed and opens one deduped claim-card-read ticket. PHP 8.0 clean (catch without variable, arrow fns; no readonly/enum). Default flip in FEATURES matches Jason's move 1012.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "0ce7e1791c969045e96e6aac2ec7964587dccc5d2b19ac7deb0aa63474982e1f",
+   "at": "2026-12-30T23:43:06Z"
   }
  ]
 }
