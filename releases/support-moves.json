@@ -7492,6 +7492,21 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: release-send doesn't wake on a support-queue gate"
+  },
+  {
+   "n": 561,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Release & QA independent review of guard-rail PR #3037, head 2b7598f9c17f480b6c4e4e654f786728bdb211af: Go. One file, .github/workflows/release-send.yml, +2 -2: the push trigger's paths add releases/support-moves.json beside queue-moves.json, and the header comment says why. No step, permission, concurrency or schedule changes. Since support move 476, gates are recorded in support-moves.json, so without this a support-queue Go (the CFO's on cart-sweep-58) woke nothing until the 15-minute schedule. No self-trigger loop: release-send's own writes to support-moves.json are pushed with the workflow's GITHUB_TOKEN, which starts no workflow (as noted in release_send.py), and the one concurrency group (never cancelled, every run scans every handover PR) absorbs the extra wakes from support moves. The session manager merges it under R19.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Release & QA independent review of guard-rail PR #3037, head 2b7598f9c17f480b6c4e4e654f786728bdb211af: Go. One file, .github/workflows/release-send.yml, +2 -2: the push trigger's paths add releases/support-moves.json beside queue-moves.json, and the header comment says why. No step, permission, concurrency or schedule changes. Since support move 476, gates are recorded in support-moves.json, so without this a support-queue Go (the CFO's on cart-sweep-58) woke nothing until the 15-minute schedule. No self-trigger loop: release-send's own writes to support-moves.json are pushed with the workflow's GITHUB_TOKEN, which starts no workflow (as noted in release_send.py), and the one concurrency group (never cancelled, every run scans every handover PR) absorbs the extra wakes from support moves. The session manager merges it under R19.",
+   "key": "sm-send-wake",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "2b7598f9c17f480b6c4e4e654f786728bdb211af",
+   "at": "2026-12-30T13:36:30Z"
   }
  ]
 }
