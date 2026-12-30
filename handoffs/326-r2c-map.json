@@ -46,6 +46,22 @@
   {
    "kind": "library",
    "name": "app/scripts/place_coverage_tick.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/place.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/directory/classic.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/suggest.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/journeys.php"
   }
  ],
  "data": [
@@ -395,6 +411,15 @@
    "expected": "45 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/place-tests/place-resolver.php"
+  },
+  {
+   "page": "/directory/classic.php",
+   "account": "none",
+   "width": 1280,
+   "element": "a planned zone with listings says Coming soon in every visitor list of zones (Release & QA, move 891)",
+   "expected": "7 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zones-coming-soon.php"
   },
   {
    "page": "/admin/cluster-tools.php?view=places",
