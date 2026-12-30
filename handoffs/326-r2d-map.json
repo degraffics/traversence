@@ -34,6 +34,26 @@
   {
    "kind": "table",
    "name": "page_cache"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:picks"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:essentials"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:syncTowns"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/JourneyPlan.php:forPlace"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/guide-paths.php"
   }
  ],
  "data": [
@@ -55,8 +75,8 @@
    "page": "/hub/?geo=ancient-borderlands",
    "account": "none",
    "width": 1280,
-   "element": "a cleanup run (and its Undo) forgets the zone, hub and town lists (page_cache 'guides:kids2:'), as well as 'hub:' and 'guides:count2:', and nothing else",
-   "expected": "6 passed, 0 failed on the live mirror with this zip laid over",
+   "element": "a cleanup run (and its Undo) forgets every page cache of places (guides:kids2:, guides:picks:, guides:ess:, guides:towns-synced, journeys:place:, guidepaths:, with hub: and guides:count2:) and nothing else; every PageCache key in the tree is classed",
+   "expected": "9 passed, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/place-tests/place-cleanup-pages.php"
   },
@@ -117,5 +137,5 @@
   "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
  },
  "public_page_note": "No new public page: one line in an admin library (the cleanup forgets one more page-cache prefix) and one FAQ entry's words.",
- "data_note": "No data change: the run already forgets page_cache entries ('hub:', 'guides:count2:'); it now forgets 'guides:kids2:' too (a cache, rebuilt on the next view)."
+ "data_note": "No data change: the run already forgets page_cache entries ('hub:', 'guides:count2:'); it now forgets the other caches of places too (each rebuilt on its next view)."
 }
