@@ -1,0 +1,39 @@
+{
+    "id": 909,
+    "title": "Re-placing towns: every merge completes, folding what both towns have; a failed read stops the run (decisions/0170, release 2b)",
+    "why": "Support #326 (place-funnel-0170), release 2b. (1) Release & QA's must-fix on r2: PlaceCleanup's reads fail closed (only a table this site doesn't have reads as empty; any other read error stops the run before it writes). (2) Jason on #326 (moves 810, 811; R26): a merge held because both towns have a guide town (or a sub-group) of the same name is a dead end. Now nothing is held for that: same-named guide towns fold into the kept town's one (every guide and every reference to the folded one moves to it, in every table that holds a place key, and town crawl jobs; the folded one is removed), the same situation gap keeps the open or newest with both notes and counts, the same crawl job keeps the active one at the higher priority, same-named sub-groups keep the kept town's with both spellings. A person's words are never merged or edited (0164): a guide that can't share the kept town's key keeps its words under its old key, and two guides that look alike open one support task (Tier 3) for the Editorial Director's content review after the run; nothing waits on it. Each fold is its own ledger row, and Undo restores only what is still where the run left it, naming what it skips.",
+    "proposals": "",
+    "zip": "place-funnel-r2b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/PlaceCleanup.php": {
+            "sha": "b36d326d42203f9faee1009ad07c0b3777f7818d10be0ad3295b30e901e97781",
+            "size": 62215,
+            "live_was": "d429980b049cf1d5bab4fe6887301a30945d402e89aa5e284690d561d16557ea"
+        },
+        "app/ui/faq/020-exploring-places/0530-how-does-a-new-find-get-filed-in-the-right-area.md": {
+            "sha": "0bce1e20ceee7f0dbb87b3dfcd81cd73ea384b05236d4a261c567eddd050e4d5",
+            "size": 1921,
+            "live_was": "7a43475aff97d6810c2bbd0af22ddc0961018b22ece557130bf0633ec48eaa19"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T19:00:36+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r2b.zip: 2 files."
+        }
+    ]
+}
