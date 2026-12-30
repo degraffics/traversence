@@ -15,7 +15,7 @@ name: Release send (a handed-over release, sent and merged by code)
 # Go on its head sha and its checks are green (release_send.py reviewed, merge_reviewed.py); a release PR is untouched by that step.
 # Stop it: gh workflow disable release-send.yml (the hook's release_send_only switch is the sessions' side only).
 # One release at a time (R10): one concurrency group, never cancelled; every run scans every open handover PR, so a dropped event is
-# picked up by the next. Events first (R38): a handover PR's push (through release-send-kick.yml), a new gate move on main; the 15-minute schedule only recovers a missed one.
+# picked up by the next. Events first (R38): a handover PR's push (through release-send-kick.yml), a new gate move on main (queue-moves.json, or support-moves.json since support move 476: sm-send-wake, move 560); the 15-minute schedule only recovers a missed one.
 # The way back: a merged release is withdrawn on staging, or reverted by a PR; releases/rules.json session_hooks.release_send_only false
 # hands sending back to sessions.
 # #2522: a handover PR's push reaches this workflow through release-send-kick.yml (a pull_request run that dispatches this one on main);
@@ -28,7 +28,7 @@ name: Release send (a handed-over release, sent and merged by code)
 on:
   push:
     branches: [main]
-    paths: ['releases/queue-moves.json']
+    paths: ['releases/queue-moves.json', 'releases/support-moves.json']
   workflow_dispatch:
   schedule:
     - cron: '7,22,37,52 * * * *'
