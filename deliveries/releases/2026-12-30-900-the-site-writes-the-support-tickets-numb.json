@@ -1,0 +1,44 @@
+{
+    "id": 900,
+    "title": "The site writes the support tickets' numbers back to main (support #323, sm-key-number): SupportQueue::publishNumbers after each support move, releases/support-",
+    "why": "Support move 577: a ticket opened with support_move.py new got its number only in the queue-ping log. No move carries both its number and its key, so support_move.py find --key, the gates, ticket.py and send.py couldn't name it, and no release could be built for a new support ticket (claim-onboarding C1, PR #3039, holds ticket 0). The repo half (PR #3040) reads the file. This release has the site write it, by itself (R0).",
+    "proposals": "",
+    "zip": "support-numbers.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DocsRepo.php": {
+            "sha": "f1713b7fefc5a1df711d745aa0fce9117abfb95bc9db2aac257a2eab34353868",
+            "size": 25892,
+            "live_was": "ffee97842913e9712869d5e1e4ecdd460dcdc5b62660a37d68f1855e6bb08da4"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "fee87995453621c5b35a3820eb33fdb2b2a62da11f02c98f9286341561a3c13f",
+            "size": 260875,
+            "live_was": "b9213ba8d6bddad4e56a0bee21ce541f57d7ac4b57cbaadfc13545c4ccd93fc7"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "b7a3ead46da04c0c51a2ddb59cda29681180c29acacc5d2739c12917519ff82a",
+            "size": 270905,
+            "live_was": "00a59f54a78ee0a02bd7e9b04882ca286d9d69bb62ffa56584ec71cbf7ebc6fd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T14:45:02+00:00",
+            "by": 0,
+            "msg": "Uploaded support-numbers.zip: 3 files."
+        }
+    ]
+}
