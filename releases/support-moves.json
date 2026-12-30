@@ -7216,6 +7216,20 @@
    "evidence": "Plan (Tier I, build, release 1 of 7). Finding: the release is already built, live and byte-checked (delivery support-visibility-2525, release #866); this plan records scope and what remains is verification only. SCOPE: who can see a ticket. Code stores/sets the setting (SupportQueue::visibilityFor, visibilityReady, parseVisibility, carryRestricted in app/lib/SupportQueue.php); only PM and Founder widen, a working role narrows with reason and Undo; outside staff on a restricted ticket see only number, status, owner and the sentence on page, list, search and API; maker sees what they sent (read only); logs carry the number only. FILES: app/lib/SupportQueue.php, SupportIntake.php, SupportRun.php (a build task on a private ticket is held, not sent to Batch), app/lib/UniversalSearch.php (search), app/admin/support-ticket-console.php (page/list/API acts), app/data/support-intake-map.json. INTEGRATION MAP: ticket page, list, search, API (403 with the sentence, nothing written), merge/unmerge/link/task_all naming a private ticket refused, Ask the PM still works for outside staff, Batch lane, thread/log lines. No file is dropped (R3), no new setting outside the design (handoffs/2487-design.md, mockup v5 move 22429). CLAIMS: no new files claimed; any follow-up fix claims the files above via checkout.py first. DONE-WHEN: support-visibility-test passes. TEST RUN NOW: php tools/support-step5-tests/support-visibility-test.php $SITE_APP: 61 checks, 0 failed (covers outside refused with only number/status/owner/sentence, maker read-only, API signed-out/outside/inside, log lines number only). Next: Verifying, no new release needed.",
    "actions": [],
    "session": "st-1301-261230020024"
+  },
+  {
+   "n": 540,
+   "event": "record",
+   "kind": "release",
+   "note": "Release cart-sweep-58 handed over on PR #3036, zip sha256 14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096. It adds the Fast job cart_hold_tick (CartHold::sweep every minute, so a left order ends within a minute of window_max) and voids on the CFO's 21603 backoff (void_tries, void_next_at, add-only). ON stays false. test_cart_sweep is 29/0, the map, rules, zip check and pre-flight are Go. It waits for its build, tier4 (cto) and tier4 (cfo) gates.",
+   "role": "builder",
+   "session": "session_01CXLi5hQzejAarYPsTXUcFZ",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3036"
+   ],
+   "evidence": "Release cart-sweep-58 handed over on PR #3036, zip sha256 14474ee0eaa9890617144d14ab5a684b83e9371d918bd358e518862ae5784096. It adds the Fast job cart_hold_tick (CartHold::sweep every minute, so a left order ends within a minute of window_max) and voids on the CFO's 21603 backoff (void_tries, void_next_at, add-only). ON stays false. test_cart_sweep is 29/0, the map, rules, zip check and pre-flight are Go. It waits for its build, tier4 (cto) and tier4 (cfo) gates.",
+   "ticket": 58,
+   "at": "2026-12-30T02:20:33Z"
   }
  ]
 }
