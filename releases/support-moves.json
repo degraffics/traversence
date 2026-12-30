@@ -7928,6 +7928,21 @@
    "verdict": "approve",
    "sha": "913c1ce426fd583223f35f12a4a555e38b7593245b42225b88edbbdc4a40f376",
    "at": "2026-12-30T14:16:07Z"
+  },
+  {
+   "n": 594,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go (Tier 3 by the ADR check; CTO), support #322 claim-onboarding C1 (PR #3039 at d113f0d8, zip 913c1ce4\u2026, base live bfd14ef). I diffed ShortCodes.php, Storefront.php and trvgo/index.php against bfd14ef. php -l is clean. 'claim' joins RESERVED, so it can't be a code or a shop slug, and Storefront now refuses ShortCodes' reserved words too (one list). The redirect is not an open redirect: wordPage builds the target from $site plus a fixed WORD_PAGES path, accepts only a one-segment path that is both in RESERVED and in WORD_PAGES, and only appends the visitor's query string, dropping the router's own c=. So no host or path comes from the request, and PHP's header() refuses CR/LF. It's a 302, as codes are (0094). 'staging' still falls to not-found. No live shop uses the slug (move 578).",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go (Tier 3 by the ADR check; CTO), support #322 claim-onboarding C1 (PR #3039 at d113f0d8, zip 913c1ce4\u2026, base live bfd14ef). I diffed ShortCodes.php, Storefront.php and trvgo/index.php against bfd14ef. php -l is clean. 'claim' joins RESERVED, so it can't be a code or a shop slug, and Storefront now refuses ShortCodes' reserved words too (one list). The redirect is not an open redirect: wordPage builds the target from $site plus a fixed WORD_PAGES path, accepts only a one-segment path that is both in RESERVED and in WORD_PAGES, and only appends the visitor's query string, dropping the router's own c=. So no host or path comes from the request, and PHP's header() refuses CR/LF. It's a 302, as codes are (0094). 'staging' still falls to not-found. No live shop uses the slug (move 578).",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "913c1ce426fd583223f35f12a4a555e38b7593245b42225b88edbbdc4a40f376",
+   "at": "2026-12-30T14:16:39Z"
   }
  ]
 }
