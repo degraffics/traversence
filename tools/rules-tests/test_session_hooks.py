@@ -120,6 +120,26 @@ class Stop(unittest.TestCase):
         add_move(o, 'session_01TESTSESSION', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 5)), 2)
         self.assertEqual(align.stop({}, CLOUD, c)[0], 0)
 
+    def test_a_fetched_pr_branch_checked_out_to_review_is_not_a_change(self):
+        """sm-hook-gate-reviewer: a gate reviewer checks out someone else's PR head (on origin, not in origin/main): it ends freely."""
+        c, o = repo('main')
+        sh('git', 'checkout', '-q', '-b', 'claude/their-pr', cwd=o)
+        open(os.path.join(o, 'b.txt'), 'w').write('theirs'); sh('git', 'add', '-A', cwd=o); sh('git', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'pr', cwd=o)
+        sh('git', 'checkout', '-q', 'main', cwd=o)
+        sh('git', 'fetch', '-q', 'origin', 'claude/their-pr', cwd=c); sh('git', 'checkout', '-q', '-B', 'claude/their-pr', 'origin/claude/their-pr', cwd=c)
+        self.assertEqual(align.changed_at(c), 0)
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 0)
+
+    def test_a_local_commit_is_a_change_before_and_after_its_push(self):
+        c, o = repo()
+        open(os.path.join(c, 'a.txt'), 'w').write('x'); sh('git', 'add', '-A', cwd=c); sh('git', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'work', cwd=c)
+        self.assertGreater(align.changed_at(c), 0)
+        code, msg = align.stop({}, CLOUD, c)
+        self.assertEqual(code, 2)
+        self.assertIn('records its verdict as result under its own role (never start', msg)
+        sh('git', 'push', '-q', 'origin', 'claude/thing-2276', cwd=c)   # pushed for its PR: still this session's change
+        self.assertEqual(align.stop({}, CLOUD, c)[0], 2)
+
     def test_a_read_only_turn_a_repeat_stop_and_a_non_cloud_run_end_freely(self):
         c, o = repo()
         self.assertEqual(align.stop({}, CLOUD, c)[0], 0)                 # nothing changed
