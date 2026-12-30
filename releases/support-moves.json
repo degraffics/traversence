@@ -10453,6 +10453,21 @@
    "verdict": "go",
    "sha": "144e4c4e4db78638cec2a2aefc4d315797b650add51c431f103b1fd5f29e3782",
    "at": "2026-12-30T17:48:02Z"
+  },
+  {
+   "n": 783,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. C2d build No-go (PR #3053 head 928a1eb, mirror ecf5084). Blocker: app/scripts/own_codes_tick.php is new, but own_codes_tick isn't in Scheduler::JOBS or AUTO (Scheduler.php isn't in the zip; grep finds 0 hits). No cron line is ever made (R35), so end dates never send their 14-day notice and never expire. Meanwhile the assign result says \"they're told 14 days ahead\", which isn't true (words kept true). Fix: add own_codes_tick to Scheduler::JOBS (daily) and AUTO, with a test that fails without it. Otherwise ready: all 4 named tests pass, ec=0 paused and unpaused, laid copy (ledger 57, own-codes 97, claim-word, word-codes 49). They need TV_TEST_DSN on a scratch DB, because ledger.php drops users/entities, and C2c's migration in <root>/app/migrations. On live alone: ledger ec=2 and own-codes fatal (new code); claim-word fails 1, as expected. zipcheck clean (advisory claim notes on short-codes.php, admin-kit.js). Reads: ledger is INSERT-only and prepared; subtract is locked FOR UPDATE in a transaction, and its Undo puts back the exact rows; assign/unassign are behind Access::can market/codes.assign; src=admin/test aren't counted; the DB-down 302 goes only to OwnCodes::SEEDS paths on $site, not an open redirect. Nit: unsubtract reads openAdjust outside its transaction, so two Undos at once could add twice. Lock the adjust row, or re-check it inside.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: No-go. C2d build No-go (PR #3053 head 928a1eb, mirror ecf5084). Blocker: app/scripts/own_codes_tick.php is new, but own_codes_tick isn't in Scheduler::JOBS or AUTO (Scheduler.php isn't in the zip; grep finds 0 hits). No cron line is ever made (R35), so end dates never send their 14-day notice and never expire. Meanwhile the assign result says \"they're told 14 days ahead\", which isn't true (words kept true). Fix: add own_codes_tick to Scheduler::JOBS (daily) and AUTO, with a test that fails without it. Otherwise ready: all 4 named tests pass, ec=0 paused and unpaused, laid copy (ledger 57, own-codes 97, claim-word, word-codes 49). They need TV_TEST_DSN on a scratch DB, because ledger.php drops users/entities, and C2c's migration in <root>/app/migrations. On live alone: ledger ec=2 and own-codes fatal (new code); claim-word fails 1, as expected. zipcheck clean (advisory claim notes on short-codes.php, admin-kit.js). Reads: ledger is INSERT-only and prepared; subtract is locked FOR UPDATE in a transaction, and its Undo puts back the exact rows; assign/unassign are behind Access::can market/codes.assign; src=admin/test aren't counted; the DB-down 302 goes only to OwnCodes::SEEDS paths on $site, not an open redirect. Nit: unsubtract reads openAdjust outside its transaction, so two Undos at once could add twice. Lock the adjust row, or re-check it inside.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "01d0ae7837eaa60359c723c46290e1acae857b1c43ac51bc71ae51ad00b4c56e",
+   "at": "2026-12-30T17:48:35Z"
   }
  ]
 }
