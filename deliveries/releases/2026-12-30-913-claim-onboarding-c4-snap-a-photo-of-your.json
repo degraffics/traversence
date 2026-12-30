@@ -1,0 +1,104 @@
+{
+    "id": 913,
+    "title": "Claim onboarding C4: Snap a Photo of Your Business Card, on Add and on claiming a listing",
+    "why": "Support #322, Jason's spec (handoffs/claim-onboarding-spec.md) and his ruling of 2026-12-30 ~18:55 UTC (move 837: the card photo on both paths, as data capture and a validity check); move 833 item 3. The greyed 'Snap your business card · coming' line becomes a camera button (capture=environment) on Add, on claiming a listing signed out and signed in. The photo goes through the one uploader (target claim_card, R31), is kept privately in the claims folder outside the web root, waits for the visit (75 minutes at most) until the email code makes the claim, then only its protected path goes on the claim (listing_claims.details.card); staff see it on the Claims record (Their business card); it is deleted when the claim is decided, like a document. Reading the card is AI use's claim_card: off (R36, the session manager's direction on move 886: build (b), one switch, Haiku, runs a day, every call counted); off, the page says filling it in is coming and to type the details in. Card vs listing: a match is a signal beside the email code, a difference a quick check, never a block. FAQ 2725 new, 2440 kept true. CTO move 910 fixed: photos limited per network (AuthThrottle, 10 an hour and 30 a day, refused with the type-it-in way forward) and a ceiling on waiting photos (500 files or 250 MB: refused, one ticket); Jason's direction (relayed 2026-12-30 ~20:22 UTC): a waiting photo expires 75 minutes after it is stored (the claim page's hour plus the code's 15 minutes), is refused by the code from then and deleted at once, and the hourly Scheduler job claim_cards_tick (JOBS and AUTO, R35) deletes expired files, its failure a ticket; Remove photo, the claim being made (any photo not part of it) and the claim being decided delete it at once.",
+    "proposals": "",
+    "zip": "trvgo-claim-c4.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ClaimCard.php": {
+            "sha": "49206889d735be6ace7733a8ddba0ce07ae0c72a7f323d3416501a895e0e3f29",
+            "size": 22230,
+            "live_was": null
+        },
+        "app/scripts/claim_cards_tick.php": {
+            "sha": "e032d5f8655f587f4dab5e9a5cfbcb724e50c0dabb4679a3c7a96344b5bb1fdc",
+            "size": 1931,
+            "live_was": null
+        },
+        "app/ui/faq/030-the-directory-get-local/2725-can-i-snap-my-business-card-when-i-claim-or-add-my-business.md": {
+            "sha": "58cee06821a7ba91d6395f921b3fe640e206673e93f342e23a1b82e07bc77cb1",
+            "size": 1562,
+            "live_was": null
+        },
+        "website/js/claim-card.js": {
+            "sha": "ebc5c1028a57aa394e8e33f7dfd35049a5871919c12d306aa13b7d628fd6eda6",
+            "size": 7932,
+            "live_was": null
+        },
+        "app/admin/tools.php": {
+            "sha": "fc8e63c1d130ffad8f2d175531618ce14530a623b19b0919006068327b8049eb",
+            "size": 307852,
+            "live_was": "7138e5b3eb044330a6a55964a712f01403375dcb76f15379dd362531abc791db"
+        },
+        "app/lib/AiClient.php": {
+            "sha": "32b2dc093e4886b20ad6b1c4f32c4e05c25031ee9b227803f888d8d955f95976",
+            "size": 50365,
+            "live_was": "b966f28c4a4918d9401917b76a2de44618e958eff26cfb3ccefd9d5add4e39bf"
+        },
+        "app/lib/CardScan.php": {
+            "sha": "86f1fc2a45e98ad4902610aaad853fc1d2e8ed5937f2dee793344d45239ec670",
+            "size": 22338,
+            "live_was": "e95881f95abac830be8094d0333d809c376329617fea092e53bc7aa9a85ad1f7"
+        },
+        "app/lib/Claims.php": {
+            "sha": "ce39f00886777ad1b07e703cfc6eb38833032e2c292b67466f87bb5740906e2b",
+            "size": 71862,
+            "live_was": "b87f13945a118c4de93d96b4486c0ef2ed97e4d697aa727a80036b4fb29889bc"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "d102a5af5b3e90694c82831f53ba615526a59008a8ed09e0d1f04ff87f46aafc",
+            "size": 72480,
+            "live_was": "a2d6306234d933f9db692b2edaef92f9d63dbd78817d5700f78beee910a53f18"
+        },
+        "app/lib/upload-targets.php": {
+            "sha": "2f40200b19f605e9a76337e0e88cabc74f8049a1aa81c052c1fecff0009b0233",
+            "size": 47829,
+            "live_was": "18e153f2ba3674ec415131f6bc6b9afae61f9ed66347569e00082b58f117f2c1"
+        },
+        "app/ui/faq/030-the-directory-get-local/2440-what-do-i-need-to-add-or-claim-a-business.md": {
+            "sha": "45c4c2d7948f66321265941982cc97afab10221261ebf8bce96844a337499dff",
+            "size": 1517,
+            "live_was": "0171ad8b4dba40db9099f4b5e7ef4efc7876c2be5ddb8e16956c3a9b39ec63a0"
+        },
+        "website/admin/claims.php": {
+            "sha": "b09f28715ac2e430f020d14892c3b61fd517984a6d1c787aa69fab91d8937b45",
+            "size": 17240,
+            "live_was": "6a80d6ffa47d472944736191e3686f72ca6688744e875a725b5bab12eb5643e0"
+        },
+        "website/claim.php": {
+            "sha": "cf1eb4104c247a6807d4ade35a3388b4c3c6512b5a3d317c5e6ee5759733d386",
+            "size": 47886,
+            "live_was": "9722b53c7ae4fb53950c13fb5a8e4f82768809a0fbd06f8f8301b2101b0848f7"
+        },
+        "website/listing/api/claim-start.php": {
+            "sha": "6d9102f5edb112ca287cc3210bde13e7ed6f4c09cca57917ad9e595918251862",
+            "size": 5928,
+            "live_was": "c19e70725bc52726f78d58eb75b3795b7dc757ace6dc13f50f73857f967d7a38"
+        },
+        "website/listing/api/claim.php": {
+            "sha": "586faa2a0d0f702bc2927cfbb1dc4921c5771b4bda7cd1f4229936015cdc4314",
+            "size": 12005,
+            "live_was": "d72c8a5e2a3e95351ee17681ae53d8cdb54661cacda10049557cc9ba20fa7307"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T20:39:55+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c4.zip: 15 files."
+        }
+    ]
+}
