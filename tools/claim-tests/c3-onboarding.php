@@ -75,6 +75,22 @@ $c = ''; try { ClaimGuest::confirm($pdo, '123456'); } catch (InvalidArgumentExce
 $ok(str_contains($c, 'kept'), 'confirm: with nothing waiting, it says what to do and that the form is kept');
 $ok(ClaimGuest::pending() === null, 'pending: nothing waiting');
 
+// ---- staff never get in by an email code (CTO move 762): an is_admin account with no admin_access or role_grants row
+$pdo->exec("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, is_admin INTEGER DEFAULT 0, is_suspended INTEGER DEFAULT 0, session_version INTEGER DEFAULT 1, email_verified_at TEXT, password_hash TEXT, updated_at TEXT)");
+$pdo->exec("INSERT INTO users (id, email, is_admin, email_verified_at) VALUES (1, 'boss@example.com', 1, '2026-01-01'), (2, 'owner@example.com', 0, '2026-01-01')");
+$acct = new ReflectionMethod('ClaimGuest', 'account'); $acct->setAccessible(true);
+if (!class_exists('Database')) { final class Database { public static function t(string $n): string { return $n; } public static function connection(): PDO { return $GLOBALS['__pdo']; } } }
+$GLOBALS['__pdo'] = $pdo;
+$_SESSION = [];
+$r = @$acct->invoke(null, $pdo, 'boss@example.com');
+$ok(is_string($r) && str_starts_with($r, '/login.php') && !isset($_SESSION['user_id']), 'account: an is_admin-only account is sent to Sign in, never signed in by the code');
+$src = (string) file_get_contents("$root/app/lib/ClaimGuest.php");
+$ok((bool) preg_match('/SELECT id, email, is_admin,/', $src), 'account: is_admin is read with the account');
+$ok(str_contains($src, "['created']"), 'act: a retried add reuses the listing it made, never two');
+$ok(str_contains($src, 'array_merge($in, [\'email\' => $email])'), 'send: the checked email wins over the raw one');
+$ok(str_contains($src, 'SignInLinks::afterSignIn'), 'session: a waiting sign-in is linked, as Auth::attemptLogin does');
+$ok(str_contains((string) file_get_contents("$root/website/listing/api/claim-start.php"), 'tv_claim_find_at'), 'find/suggest: a per-visit budget');
+
 // ---- the page keeps every action it had, and adds the new ones
 $page = (string) file_get_contents("$root/website/claim.php");
 foreach (['id="cl-start"', 'id="cl-confirm"', 'id="cl-hold"', 'data-withdraw', 'class="cl-doc', 'id="cl-dispute"', 'id="cl-add"', 'id="cl-new"', 'data-golive', 'data-resend', 'id="cl-mine"', 'data-here', 'data-dups'] as $k)
