@@ -12632,6 +12632,21 @@
    "evidence": "Move 941's follow-up is done in r2d's new zip 22f2942d: guides:picks:, journeys:place: and more are cleared, and a test classes every PageCache key. Planning and design (moves 938, 939) stand; the scope is the same, a cache clear.",
    "ticket": 326,
    "at": "2026-12-30T21:11:50Z"
+  },
+  {
+   "n": 944,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2d re-gate, build Go (PR #3060 head 13c4c09, mirror 3a45a4c). forgetPages also clears guides:picks:, journeys:place:, guides:ess:, guidepaths: and guides:towns-synced. forgetPages runs only after a run that changed something (applyPlan returns early with no run when nothing is done) and after an Undo. guides:towns-synced, as asked: clearing it doesn't add a new kind of load. PageCache::remember has no single-flight lock, so the first views of /hub/ after a run (hub/index.php:227 and Guides.php:394 call syncTowns) can each run a full syncTowns at once. That's one SELECT per micro_cluster plus an UPDATE per anchor, and it already happens every hour when the 1 h entry expires. A run only clears it when towns actually changed (the backlog once, then rare event-driven runs), so it's at most one extra full sync per run, bounded, not a storm. Suggestion, not a blocker: call Guides::syncTowns($pdo, true) once at the end of the run and leave guides:towns-synced cached, so visitors never do it; concurrent syncs could also insert the same anchor twice, as on any hourly expiry today. Tests ec=0 paused and unpaused: place-cleanup-pages 9 (classes every PageCache key), place-cleanup-auto 38 (r2c's migration in the test root), place-cleanup 65, place-resolver 45. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2d re-gate, build Go (PR #3060 head 13c4c09, mirror 3a45a4c). forgetPages also clears guides:picks:, journeys:place:, guides:ess:, guidepaths: and guides:towns-synced. forgetPages runs only after a run that changed something (applyPlan returns early with no run when nothing is done) and after an Undo. guides:towns-synced, as asked: clearing it doesn't add a new kind of load. PageCache::remember has no single-flight lock, so the first views of /hub/ after a run (hub/index.php:227 and Guides.php:394 call syncTowns) can each run a full syncTowns at once. That's one SELECT per micro_cluster plus an UPDATE per anchor, and it already happens every hour when the 1 h entry expires. A run only clears it when towns actually changed (the backlog once, then rare event-driven runs), so it's at most one extra full sync per run, bounded, not a storm. Suggestion, not a blocker: call Guides::syncTowns($pdo, true) once at the end of the run and leave guides:towns-synced cached, so visitors never do it; concurrent syncs could also insert the same anchor twice, as on any hourly expiry today. Tests ec=0 paused and unpaused: place-cleanup-pages 9 (classes every PageCache key), place-cleanup-auto 38 (r2c's migration in the test root), place-cleanup 65, place-resolver 45. Zipcheck clean; php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "22f2942d54a00ae15d08647023aa3fa1a75097aba54bbd3ff45884ba169dc482",
+   "at": "2026-12-30T21:12:46Z"
   }
  ]
 }
