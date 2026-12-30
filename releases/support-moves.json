@@ -12033,6 +12033,21 @@
    "verdict": "go",
    "sha": "c990e98ef69256526aedc929feecf883bb06c278a8537c77161d7bfd8134542c",
    "at": "2026-12-30T20:07:28Z"
+  },
+  {
+   "n": 900,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2c newest, build Go (PR #3057 head f5f10e6, mirror edf40d5). The only change since c990e98e (899) is PlaceCleanup::applyPlan's loop, which I read closely as asked. It stops before a move once MAX_MOVES are done, or MAX_S (240 s, inside the 600 s lock) has passed and at least one move is done. A merge that waits counts as seen, not done, so it takes no slot. more = moves - seen, so waited merges never count as 'more'. The cleanup wakes itself again only when more > 0. That happens only after a break, and a break needs at least one move done, so every self-wake follows real progress. If every merge waits, the transaction rolls back and returns more=0, with no run kept and no wake. The waiting merges are found again by the event or the 15-minute backstop, so there's no infinite wake loop, and the remaining moves shrink with each run. Caveat: the time is checked between moves, so one slow move (a fold's repointKeys) can run past 240 s; LOCK_S 600 gives the margin. Tests ec=0 paused and unpaused: place-cleanup-auto 38, place-cleanup 65, place-resolver 45, zones-coming-soon 7. Zipcheck clean; php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r2c newest, build Go (PR #3057 head f5f10e6, mirror edf40d5). The only change since c990e98e (899) is PlaceCleanup::applyPlan's loop, which I read closely as asked. It stops before a move once MAX_MOVES are done, or MAX_S (240 s, inside the 600 s lock) has passed and at least one move is done. A merge that waits counts as seen, not done, so it takes no slot. more = moves - seen, so waited merges never count as 'more'. The cleanup wakes itself again only when more > 0. That happens only after a break, and a break needs at least one move done, so every self-wake follows real progress. If every merge waits, the transaction rolls back and returns more=0, with no run kept and no wake. The waiting merges are found again by the event or the 15-minute backstop, so there's no infinite wake loop, and the remaining moves shrink with each run. Caveat: the time is checked between moves, so one slow move (a fold's repointKeys) can run past 240 s; LOCK_S 600 gives the margin. Tests ec=0 paused and unpaused: place-cleanup-auto 38, place-cleanup 65, place-resolver 45, zones-coming-soon 7. Zipcheck clean; php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9",
+   "at": "2026-12-30T20:08:39Z"
   }
  ]
 }
