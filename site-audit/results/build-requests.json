@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T09:50:55.454Z",
+ "at": "2026-12-30T10:26:19.684Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -5492,7 +5492,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10105,7 +10105,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10144,7 +10144,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10640,7 +10640,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10932,7 +10932,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -21478,45 +21478,6 @@
    "late": false
   },
   {
-   "id": 2649,
-   "at_utc": "2026-12-29T10:16:23Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: W9 Landmarks and places on demand keeps flapping",
-   "what": "Alarm: W9 Landmarks and places on demand keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/rec: received 50, accounted for 48 (received 50, counted 48). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
-   "source": "The system: an alarm (ep:crawl/rec:count)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2649 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2650,
    "at_utc": "2026-12-29T20:25:04Z",
    "gauge": "area:alarms",
@@ -21524,7 +21485,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It stays down: open since Dec 30, 10:25 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner (job) failed (Stopped: ran past its 44 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21580,7 +21541,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expecte",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -21634,15 +21595,15 @@
    "late": false
   },
   {
-   "id": 2653,
-   "at_utc": "2026-12-30T09:50:05Z",
+   "id": 2654,
+   "at_utc": "2026-12-30T10:25:15Z",
    "gauge": "area:alarms",
    "build": "",
-   "item": "Alarm: Pre-flight stays down",
-   "what": "Alarm: Pre-flight stays down",
+   "item": "Alarm: The crawler keeps flapping",
+   "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 30, 09:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight (job) failed (Stopped: ran past its 25 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
-   "source": "The system: an alarm (job:preflight_tick)",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (12,440 ms (usual 0.8 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6710. Opened by the syst",
+   "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
@@ -21653,17 +21614,17 @@
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2653 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2654 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -22263,7 +22224,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10944,
+   "agent": 10962,
    "escalation": 132,
    "substitution": 1935,
    "person": 3714,
@@ -22377,7 +22338,7 @@
    },
    {
     "day": "2026-12-30",
-    "agent": 47,
+    "agent": 65,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22387,7 +22348,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 370,
+    "agent": 371,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22459,7 +22420,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 735,
+    "agent": 751,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22515,7 +22476,7 @@
    },
    {
     "role": "Ticket guard",
-    "agent": 61,
+    "agent": 62,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23743,7 +23704,16 @@
    {
     "day": "2026-12-30",
     "role": "ADR check",
-    "agent": 3,
+    "agent": 4,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-30",
+    "role": "Guard rails",
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23753,6 +23723,15 @@
     "day": "2026-12-30",
     "role": "Project Manager",
     "agent": 44,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-30",
+    "role": "Ticket guard",
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23939,7 +23918,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 397,
+  "planning": 396,
   "briefs_being_completed": 10,
   "building": 4,
   "implementation": 0,
