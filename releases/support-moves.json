@@ -9154,6 +9154,21 @@
    "evidence": "release-send refused #3044 head 551293c (rules R7, D0184-3-signed-in: the FAQ change had no live-read Done-when). Fixed in the map only (zip 1a1a69ae unchanged, its Build and Tier 4 Go's stand); preflight passes.",
    "ticket": 322,
    "at": "2026-12-30T16:28:32Z"
+  },
+  {
+   "n": 686,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, support #326 r1 place funnel (PR #3046 at ee748564, zip ca44da34\u2026, base live edb7f99). PRIOR RULING CHECK for dropping IntakeStager::defaultGeoHubId, DEFAULT_GEO_HUB_SLUG and the ancient-borderlands fallbacks: PASSES (pre-passed in move 675). It carries out decisions/0170's 'Replaces' line, and every live caller is changed in this zip, which matches the handover's drops and callers_checked. The leftover I named is fixed: app/ui/outside-services.php's 'Default place' row is removed, so no DEFAULT_GEO_HUB_SLUG reference is left in the zip. Since 111c338b: PlaceResolver reads live hub_counties (as PlaceScope already does) for the county's zone, else its hub, per 0170 \u00a75's note. It still only reads, with no default and 'no hub yet' valid. IntakeClusters' panel offers only the find's own zone's clusters. php -l is clean on all files. Re-run here on edb7f99 + zip: tools/place-tests/place-resolver.php 43/0.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, support #326 r1 place funnel (PR #3046 at ee748564, zip ca44da34\u2026, base live edb7f99). PRIOR RULING CHECK for dropping IntakeStager::defaultGeoHubId, DEFAULT_GEO_HUB_SLUG and the ancient-borderlands fallbacks: PASSES (pre-passed in move 675). It carries out decisions/0170's 'Replaces' line, and every live caller is changed in this zip, which matches the handover's drops and callers_checked. The leftover I named is fixed: app/ui/outside-services.php's 'Default place' row is removed, so no DEFAULT_GEO_HUB_SLUG reference is left in the zip. Since 111c338b: PlaceResolver reads live hub_counties (as PlaceScope already does) for the county's zone, else its hub, per 0170 \u00a75's note. It still only reads, with no default and 'no hub yet' valid. IntakeClusters' panel offers only the find's own zone's clusters. php -l is clean on all files. Re-run here on edb7f99 + zip: tools/place-tests/place-resolver.php 43/0.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "ca44da342cddd56d0b7ebd197ffc99182b26a5af701db10228a1cc3168b93855",
+   "at": "2026-12-30T16:29:46Z"
   }
  ]
 }
