@@ -8000,6 +8000,21 @@
    "evidence": "Split as the session manager asked. Tooling: PR #3041, head 9788748bf4d91ca3d71772fc643fe86a9025f6fc. Handover only: PR #3040, head ad32f5e2cadee22f3f451e9e8b6be76a243d71f2. The zip is unchanged (sha256 ec23d376\u20269904). The CTO's debounce note is in the hand-off.",
    "ticket": 323,
    "at": "2026-12-30T14:18:53Z"
+  },
+  {
+   "n": 599,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Release & QA independent review of tooling PR #3041, head 9788748bf4d91ca3d71772fc643fe86a9025f6fc (#323's split): Go. Its support_gates.py, ticket.py, releases/support-numbers.json and test_support_numbers.py are byte-identical to what I read in PR #3040 at 4b98c4ac (move 595). read_main() joins the site's support-numbers.json as link moves {event: number, ticket, key}, with no n, so they are never applied as records. ticket.py's support_open() accepts an open support ticket by number, '#n' or key (not Resolved, Closed or merged), and otherwise falls back to the Work queue's rules as before. Tests on the head, all exit 0: test_support_numbers, test_support_only_gates, gates_test, preflight-parity-test. PR #3040 now holds only the handover, and its zip ec23d376 is unchanged, so my build Go 595 stands. The session manager merges this under R19.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Release & QA independent review of tooling PR #3041, head 9788748bf4d91ca3d71772fc643fe86a9025f6fc (#323's split): Go. Its support_gates.py, ticket.py, releases/support-numbers.json and test_support_numbers.py are byte-identical to what I read in PR #3040 at 4b98c4ac (move 595). read_main() joins the site's support-numbers.json as link moves {event: number, ticket, key}, with no n, so they are never applied as records. ticket.py's support_open() accepts an open support ticket by number, '#n' or key (not Resolved, Closed or merged), and otherwise falls back to the Work queue's rules as before. Tests on the head, all exit 0: test_support_numbers, test_support_only_gates, gates_test, preflight-parity-test. PR #3040 now holds only the handover, and its zip ec23d376 is unchanged, so my build Go 595 stands. The session manager merges this under R19.",
+   "ticket": 323,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9788748bf4d91ca3d71772fc643fe86a9025f6fc",
+   "at": "2026-12-30T14:19:35Z"
   }
  ]
 }
