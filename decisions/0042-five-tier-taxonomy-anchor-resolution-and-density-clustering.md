@@ -140,6 +140,12 @@ precedence isn't applied yet: there is no county-seat data. Auto-seeded clusters
 own, so a metro hub (e.g. Phoenix/Mesa/Gilbert) would be split into one-ZIP clusters. The ceiling needs to
 scale with density, or be set per hub, before a metro hub goes live.
 
+**One town, one cluster (2026-12-30, #326, carrying out 0170's note of 2026-11-27, "nothing auto-seeds duplicate
+areas"):** a ZIP whose town a cluster in its zone already has joins that cluster; the 50,000 ceiling and the 5-town
+cap apply only to joining different towns. This answers the open item above for metros (ten "Albuquerque" clusters
+were seeded this way). In code: `CrawlerIngest::sameTown`, checked before `pickCluster` in `CrawlerIngest::townInZone`
+(release place-funnel-r1; the zone itself comes from `PlaceResolver`, closing the `DEFAULT_GEO_HUB_SLUG` item above).
+
 **Applied 2026-09-28.** The one-time merge ran on the live database: 43 single-ZIP stubs in Ancient
 Borderlands became 18 clusters (plus Concho into St. Johns and Greer into Round Valley). Hand corrections
 after it:
