@@ -496,6 +496,7 @@ steps 2–7 (#130–#147).
      location, active or planned; shown as usual (0170: open or planned is about support, not visibility); feeding that level's discovery guide and counts.
      Something about a whole region (a state, a river, a trail across zones) is placed at the level that spans it.
      Existing content is re-placed by Data cleanup (preview, Undo). Today each kind places itself its own way.
+     **Progress:** release 1 (0170 order 1; support #326) handed over as `place-funnel-r1` (2026-12-30, built on Sync 16:00 UTC; handoffs/326-r1.md): one place resolver (`PlaceResolver`), zone geography from regions.md's towns through `zip_coordinates`, no default hub, "no hub yet" counted as demand. Not live until its gates pass. Release 2 (order 3, the data cleanup with preview, ledger and Undo) next.
   3a. **State licence lists: a write-up (a decision) and a build plan, then its own build** (Jason, 2026-11-17: "this
      seems like it needs a build of its own. Let's put it into the queue for a write up and build plan"). After W15,
      since it feeds the funnel and uses the one identity check.

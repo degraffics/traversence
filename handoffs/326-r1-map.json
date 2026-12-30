@@ -1,0 +1,256 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r1",
+ "checked_against": "degraffics/traverse-3way-sync main eba28f6 (Sync: 2026-12-30 16:37 UTC; this release's files unchanged since edb7f99, 16:00)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/intake"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/ingest.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:upsertEntity"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:resolveMicroClusterId"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:zoneFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/IntakeStager.php:approve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/IntakeStager.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AddBusiness.php:create"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/admin/intake/clusters.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/IntakeClusters.php:panel"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/listing-intake.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/admin/intake/review.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/auth/setup.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/settings.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/outside-services.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/search-demand.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "search_demand",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "hub_counties",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/CrawlerIngest.php:pickCluster",
+  "app/lib/CrawlerIngest.php:loadClusters",
+  "app/lib/CrawlerIngest.php:zipFacts",
+  "app/lib/CrawlerIngest.php:miles",
+  "app/lib/SearchDemand.php:add"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/PlaceResolver.php:place",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "PlaceResolver",
+     "zoneFor",
+     "LOCATED_IN",
+     "resolveMicroClusterId",
+     "DEFAULT_GEO_HUB_SLUG"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0170-everything-placed-in-the-discovery-funnel.md",
+     "app/lib/CrawlerIngest.php:118"
+    ]
+   }
+  },
+  {
+   "ref": "app/data/zone-towns.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zone-towns",
+     "Mesa Verde",
+     "ancient_america_geohubs"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "regions.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/CrawlerIngest.php:townInZone",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "sameTown",
+     "townInZone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/CrawlerIngest.php:coveringClusterId",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "coveringClusterId",
+     "IntakeClusters::covering"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/crawler/IntakeClusters.php:29"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/api/ingest.php",
+   "account": "none",
+   "width": 1280,
+   "element": "the resolver's cascade, zone geography and the default hub's removal",
+   "expected": "34 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-resolver.php"
+  },
+  {
+   "page": "/admin/settings.php",
+   "account": "executive",
+   "width": 1280,
+   "element": "Site and services",
+   "expected": "no Default place row",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#how-does-a-new-business-or-place-get-filed-in-the-right-area",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "shows under Exploring places, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/listing-intake.php",
+   "account": "executive",
+   "width": 390,
+   "element": "the intake page",
+   "expected": "opens signed in at 390 with no sideways scroll; the cluster panel (opened from a review card) names the ZIP's zone by its place",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new public page: the review card is in the admin (manifests local/intake, AOS §8 workspace 3). The visitor-facing part is one FAQ entry on /faq.php."
+}
