@@ -10272,6 +10272,18 @@
    "evidence": "C3 fix for CTO No-go (move 762): ClaimGuest::account() reads is_admin and sends an is_admin account to Sign in (test added; it fails on the previous zip). Nits folded: SignInLinks::afterSignIn on sign-in; the checked email wins (array_merge); a retried add reuses the listing it made; find/suggest per-visit budget (120 per 10 min). New zip sha256 144e4c4e4db78638cec2a2aefc4d315797b650add51c431f103b1fd5f29e3782 on PR #3051; c3-onboarding.php 76 ok, zip check clean, preflight passed. Gates to re-record on this sha: build, tier4 (and PM if it cites the sha).",
    "ticket": 322,
    "at": "2026-12-30T17:43:21Z"
+  },
+  {
+   "n": 770,
+   "event": "record",
+   "kind": "decision",
+   "note": "The CTO's decision on move 759 (move 767: option A, a merged-row status, liveSql, 301s, as its own release) crossed with Jason's ruling at move 765. Jason's direction governs (R20): merged duplicate towns are removed (not live yet), so no status column, predicate or 301 release is needed. The backup, ledger and Undo stay. The CTO's point that B would break staging is noted for the record. r2 proceeds with removal and corrected wording.",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "The CTO's decision on move 759 (move 767: option A, a merged-row status, liveSql, 301s, as its own release) crossed with Jason's ruling at move 765. Jason's direction governs (R20): merged duplicate towns are removed (not live yet), so no status column, predicate or 301 release is needed. The backup, ledger and Undo stay. The CTO's point that B would break staging is noted for the record. r2 proceeds with removal and corrected wording.",
+   "ticket": 326,
+   "at": "2026-12-30T17:43:26Z"
   }
  ]
 }
