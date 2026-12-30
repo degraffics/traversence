@@ -167,6 +167,28 @@ TravelLegs::$fetch = null;
 $src = (string) file_get_contents("$app/lib/TownNearby.php");
 $t('a page view never calls out: forPlace/compute read only what is held (no prepare, no fetch outside fill)', substr_count($src, 'TravelLegs::prepare(') === 1 && strpos($src, 'TravelLegs::prepare(') > strpos($src, 'public static function fill('));
 
+// ---- fill()'s cursor (the CTO's notes on a9962935, move 971): batches never reset the window, the stop place isn't skipped, one write a run
+$ok = function (string $url, array $body) use (&$asks) { $asks[] = count($body['locations']); $n = count($body['locations']); $d = []; $m = [];
+    for ($i = 0; $i < $n; $i++) for ($j = 0; $j < $n; $j++) { $d[$i][$j] = $i === $j ? 0 : 1500; $m[$i][$j] = $i === $j ? 0 : 20000; } return ['durations' => $d, 'distances' => $m]; };
+TravelLegs::$fetch = $ok;
+$db->exec('DELETE FROM page_cache'); $db->exec('DELETE FROM travel_legs');
+$fill = $db->prepare("INSERT INTO anchors VALUES (?, 9, ?, ?, 'AZ', NULL, NULL, '')");
+for ($i = 1000; $i < 1450; $i++) $fill->execute([$i, 'nowhere-' . $i, 'No point ' . $i]);   // 450 towns with no point: past two batches of 200
+$db->exec("INSERT INTO anchors VALUES (2000, 9, 'nutrioso-az', 'Nutrioso', 'AZ', 33.95, -109.21, '85932')");
+for ($k = 0; $k < 4; $k++) foreach ([1, 2, 3, 4, 5, 6, 7, 8, 9] as $id) PageCache::put($db, 'nearby:asked:town:' . $id, 3600, 1);   // the first towns asked already
+$asks = [];
+$r = TownNearby::fill($db, 1);
+$t('past two batches of 200 the run goes on from the last place, never back to the start: Nutrioso (#2000) is asked', $r === 1 && (bool) PageCache::get($db, 'nearby:asked:town:2000'), [$r, PageCache::get($db, 'nearby:cursor')]);
+$t('…and the cursor is the place done (#2000), written once at the end', PageCache::get($db, 'nearby:cursor') === 'town:2000', PageCache::get($db, 'nearby:cursor'));
+$db->exec('DELETE FROM page_cache'); $db->exec('DELETE FROM travel_legs'); $asks = [];
+$r1 = TownNearby::fill($db, 1); $c1 = PageCache::get($db, 'nearby:cursor');
+$t('with one ask a run, the run stops at the next place to ask and keeps it for the next run (the cursor is the place asked, town:1)', $r1 === 1 && $c1 === 'town:1' && !PageCache::get($db, 'nearby:asked:town:2'), [$r1, $c1]);
+$r2 = TownNearby::fill($db, 1);
+$t('…the next run asks that place (#2) first: none skipped', $r2 >= 0 && (bool) PageCache::get($db, 'nearby:asked:town:2') && PageCache::get($db, 'nearby:cursor') !== $c1, [$r2, PageCache::get($db, 'nearby:cursor')]);
+$src = (string) file_get_contents("$app/lib/TownNearby.php");
+$t('the cursor is written in one place, once a run', substr_count($src, "PageCache::put(\$pdo, 'nearby:cursor'") === 1);
+TravelLegs::$fetch = null;
+
 // ---- wired into the guide page and the places job
 $hub = (string) file_get_contents("$root/website/hub/index.php");
 $job = (string) file_get_contents("$app/scripts/place_coverage_tick.php");
