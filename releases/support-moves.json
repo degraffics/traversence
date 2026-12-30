@@ -8851,6 +8851,21 @@
    "verdict": "go",
    "sha": "e736bfb56e350f9049d37d6a40298cc074c7d1caf057fb03798045c10f527a9e",
    "at": "2026-12-30T16:18:51Z"
+  },
+  {
+   "n": 664,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, support #322 C2b, any-URL own codes and Assign (PR #3044 at fad42dd8, zip e736bfb5\u2026, base live edb7f99). php -l is clean. My move-652 guards are in OwnCodes::target: control characters and CR/LF refused; at most 2,000 characters; absolute http or https only (javascript: and data: fall out); a traversence.com URL becomes a site path through sitePath (NO_SHARE still refuses admin and API); no userinfo; port 80 or 443 only; an IDN host is stored as punycode (idn_to_ascii UTS46); IP literals (v4, v6, bare digits), localhost and single-label hosts refused; trvgo.us and its subdomains refused, with a trvgo.us word mapped to its own page (no chains); and the CIO's denylist (app/data/own-code-denylist.txt) checked on create and repoint. The server never fetches the target, and the router's url redirect (trvgo/index.php) passes no visitor query to an outside host. is() now also requires the payload's 'by' to be a staff login (move 626). assign() records who, when and why. Undo (unassign) restores only while the row still has that grant's owner, so a code that has moved on isn't taken back. Re-run here on edb7f99 + zip: tools/trvgo-tests/own-codes.php 83/83, claim-word.php all passed.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, support #322 C2b, any-URL own codes and Assign (PR #3044 at fad42dd8, zip e736bfb5\u2026, base live edb7f99). php -l is clean. My move-652 guards are in OwnCodes::target: control characters and CR/LF refused; at most 2,000 characters; absolute http or https only (javascript: and data: fall out); a traversence.com URL becomes a site path through sitePath (NO_SHARE still refuses admin and API); no userinfo; port 80 or 443 only; an IDN host is stored as punycode (idn_to_ascii UTS46); IP literals (v4, v6, bare digits), localhost and single-label hosts refused; trvgo.us and its subdomains refused, with a trvgo.us word mapped to its own page (no chains); and the CIO's denylist (app/data/own-code-denylist.txt) checked on create and repoint. The server never fetches the target, and the router's url redirect (trvgo/index.php) passes no visitor query to an outside host. is() now also requires the payload's 'by' to be a staff login (move 626). assign() records who, when and why. Undo (unassign) restores only while the row still has that grant's owner, so a code that has moved on isn't taken back. Re-run here on edb7f99 + zip: tools/trvgo-tests/own-codes.php 83/83, claim-word.php all passed.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "e736bfb56e350f9049d37d6a40298cc074c7d1caf057fb03798045c10f527a9e",
+   "at": "2026-12-30T16:18:59Z"
   }
  ]
 }
