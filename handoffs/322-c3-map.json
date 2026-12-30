@@ -1,0 +1,244 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c3",
+ "checked_against": "degraffics/traverse-3way-sync main ecf5084 (Sync: 2026-12-30 17:08 UTC)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "website/claim.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/header.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/claim-gate.js"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/claim.js"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/listing/api/claim-start.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ClaimFind.php:find"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ClaimGuest.php:send"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ClaimGuest.php:confirm"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Claims.php:confirm"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Claims.php:adopt"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Claims.php:hold"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AddBusiness.php:create"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/listing/api/claim.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entity_metadata",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "listing_claims",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "auth_throttle",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "age_confirmations",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/Claims.php:listing",
+  "app/lib/Claims.php:holding",
+  "app/lib/Claims.php:mine",
+  "app/lib/Claims.php:confirm",
+  "app/lib/Claims.php:adopt",
+  "app/lib/Claims.php:hold",
+  "app/lib/Claims.php:agencyNote",
+  "app/lib/Claims.php:phone10",
+  "app/lib/AddBusiness.php:clean",
+  "app/lib/AddBusiness.php:duplicates",
+  "app/lib/AddBusiness.php:create",
+  "app/lib/AddBusiness.php:accountPhone",
+  "app/lib/AddBusiness.php:setAccountPhone",
+  "app/lib/StepUpAuth.php:issue",
+  "app/lib/AuthThrottle.php:cooldown",
+  "app/lib/AuthThrottle.php:allow",
+  "app/lib/AuthThrottle.php:check",
+  "app/lib/AuthThrottle.php:fail",
+  "app/lib/AgeGate.php:confirm",
+  "app/lib/Acceptance.php:signup",
+  "app/lib/TwoStep.php:isStaff",
+  "app/lib/Mailer.php:sendCode"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ClaimFind.php:find",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "normalize",
+     "LLC",
+     "similar_text",
+     "duplicates",
+     "ListingIdentity",
+     "autocomplete"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AddBusiness.php:105 duplicates (phone, website, similar name in town: after the form, not a name-and-town lookup first)",
+     "app/lib/ListingIdentity.php:237 resolve (crawler identity: needs address, zip or phone)",
+     "decisions/: 0071 \u00a72 (Is this yours?), 0054; support #322 moves 564-569 (the ADR check)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ClaimGuest.php:confirm",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "email code",
+     "signIn",
+     "session_regenerate_id",
+     "register",
+     "GoogleAuth",
+     "passwordless",
+     "GuestInquiries"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/GoogleAuth.php:157 signIn / :211 create (the same sign-in-or-make pattern, proved by Google; copied for an email code)",
+     "app/lib/Auth.php:88 register (needs a password: a sign-in wall)",
+     "app/lib/GuestInquiries.php:225 byCode (guest code throttling reused)",
+     "decisions/: 0012, 0029 (one identity); #322 ruling: the final code creates or signs in the account"
+    ]
+   }
+  },
+  {
+   "ref": "website/listing/api/claim-start.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "listing/api/claim.php",
+     "require_auth",
+     "add_start"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/listing/api/claim.php:23 require_auth (signed in only; kept unchanged for signed-in steps)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/claim.php",
+   "account": "none",
+   "width": 390,
+   "element": "Who & Where: business name, town, state AZ, Find My Business; no directory search in the header",
+   "expected": "fits above the fold, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/claim.php",
+   "account": "none",
+   "width": 1280,
+   "element": "Find My Business results: one, several, already claimed, none \u2192 Add with name and town filled in",
+   "expected": "routes per 0071 \u00a72, never a dead end",
+   "stage": "Build",
+   "tool": "tools/claim-tests/c3-onboarding.php"
+  },
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "the 3-step strip (Confirm \u00b7 Code \u00b7 Publish), NAP tip, Email Me My Activation Code",
+   "expected": "no sign-in wall; the code signs in or makes the account",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-do-i-need-to-add-or-claim-a-business",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says no sign-in first; the code signs in or makes the account",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: /claim.php exists (site-audit/pages.md). Its no-listing view becomes Who & Where; one new endpoint beside listing/api/claim.php.",
+ "public_page": {
+  "pages_entry": "/claim.php?listing=",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "placement": {
+  "module": "local",
+  "aos_workspace": "3",
+  "quote": "Directory & Places (Get Local 360\u00b0 Workspace)"
+ }
+}

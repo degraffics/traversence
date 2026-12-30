@@ -1,0 +1,134 @@
+{
+    "id": 907,
+    "title": "Towns filed in the wrong area re-placed, with a preview, a ledger and Undo; every place under a hub, counted (decisions/0170, release 2)",
+    "why": "Support #326 (place-funnel-0170), release 2. (1) decisions/0170 build order 3 and Jason's screenshot of 2026-12-30 (/hub/?geo=ancient-borderlands listed Abilene and 10+ 'Albuquerque' towns seeded under the old default hub): PlaceCleanup checks every auto-seeded town by its anchor ZIP through r1's PlaceResolver::zoneFor and previews each move: to its real zone; merged into the same town in that zone (city and state, CrawlerIngest::sameTown's rule; the town a person made, else the one already there, else most listings, is kept), with its ZIPs, listings, user homes, overrides, saved places, sub-groups, guide towns (anchors), situation gaps and crawl jobs; or, where its place has no zone (a hub's county with none drawn, or no hub yet), its listings and user homes left at the hub with no town (its guide towns, situation gaps and crawl jobs cleared) (PlaceResolver::place's cluster_id 0, 0170 §2). Admin-run on Taxonomy & clusters: Apply takes only the plan previewed (its hash); before writing, a run keeps a copy of every micro_clusters row (place_cleanup_runs.backup, R5), and each move's ledger row keeps the town's whole row and the ids it repointed; Undo per run, newest first, puts each back with its own id and points back only what still points where the run left it. Merged and parked towns are removed from micro_clusters (Jason, ~17:45 UTC on #326: duplicates shouldn't exist; before launch their broken links are fine); Undo restores them from the run's copy (its ledger row and backup). Towns a person made, ZIPs not in our data, slug clashes, parked towns a person's override/saved place/sub-group points at, and merges with a shared sub-group name are held with their reason. Does not regroup clusters (r3). (2) The hub coverage check (the PM's move 692; Jason ~16:36 UTC 'we should have all places covered under the current hub structure, correct?'): PlaceCoverage counts the counties and ZIPs in zip_coordinates with no hub_counties row, by state (matched as PlaceResolver matches counties), shown on Taxonomy & clusters, kept a day, counted again after a data load there and daily by place_coverage_tick (Scheduler::JOBS, AUTO, Dispatcher routine; not on staging); above 0 it opens one support ticket by itself (SupportIntake::receive('system', id hub-coverage), one while open). The missing counties come from the platform spec and 0048, never typed by hand. FAQ 0530's Coming line becomes how it works.",
+    "proposals": "",
+    "zip": "place-funnel-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-30 18:07:31",
+    "staged_at": "2026-12-30 18:07:33",
+    "vetted_at": "2026-12-30 18:07:46",
+    "live_at": "2026-12-30 18:07:46",
+    "files": {
+        "app/ui/faq/020-exploring-places/0530-how-does-a-new-find-get-filed-in-the-right-area.md": {
+            "sha": "7a43475aff97d6810c2bbd0af22ddc0961018b22ece557130bf0633ec48eaa19",
+            "size": 1716,
+            "live_was": "6bc050f25c2b152f61acc384e450c1f6675c70a58bb478a21bebce498259e208",
+            "existed": true,
+            "old_sha": "6bc050f25c2b152f61acc384e450c1f6675c70a58bb478a21bebce498259e208"
+        },
+        "app/scripts/place_coverage_tick.php": {
+            "sha": "e5e1e647710c51d69fedfed9b764695676e09eea3d75f788853cf0e449fae41d",
+            "size": 1051,
+            "live_was": null,
+            "existed": false
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "c16b6fd5625290a8e75356fb3d2590a2329798a7e540d6b7b4a035e4c712d1cd",
+            "size": 70652,
+            "live_was": "f6e204ba545e6a13883859e0f10956c6f99c02ea4554fbc84b40a418b3131209",
+            "existed": true,
+            "old_sha": "f6e204ba545e6a13883859e0f10956c6f99c02ea4554fbc84b40a418b3131209"
+        },
+        "app/lib/PlaceCoverage.php": {
+            "sha": "e046b2d36703a43f18589a115e0f66ed380ba3481962840fd716e6a8cb75b16a",
+            "size": 10787,
+            "live_was": null,
+            "existed": false
+        },
+        "app/lib/Dispatcher.php": {
+            "sha": "b7fa61ad01535ac0aa1b1c5226b7f1aa99a4c8a2a3c29f9d4bc031a8d4b076b8",
+            "size": 53041,
+            "live_was": "74238db9f70362d852266e7b254f82fdea212edda5eb17e7bcf02326b1d73361",
+            "existed": true,
+            "old_sha": "74238db9f70362d852266e7b254f82fdea212edda5eb17e7bcf02326b1d73361"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "5d4df8cc49f0898c02f8bc49926f82252c7297601fd92e8180d2897d2e4736fd",
+            "size": 37111,
+            "live_was": "48270e77ed3800ca7b286089f9846fdc90f8d6cb212d3bea0048e9416fd46a3b",
+            "existed": true,
+            "old_sha": "48270e77ed3800ca7b286089f9846fdc90f8d6cb212d3bea0048e9416fd46a3b"
+        },
+        "app/lib/PlaceCleanup.php": {
+            "sha": "d429980b049cf1d5bab4fe6887301a30945d402e89aa5e284690d561d16557ea",
+            "size": 31084,
+            "live_was": null,
+            "existed": false
+        },
+        "website/admin/cluster-tools.php": {
+            "sha": "ab8c201560d5d23309bfdcaf3c034a168da45e0e149970fe3c152631f3cb070c",
+            "size": 56834,
+            "live_was": "15e01cc195cbdf8f0c7ab1891c9492c7caee4eb1b873d48427095d0af0ff9c4e",
+            "existed": true,
+            "old_sha": "15e01cc195cbdf8f0c7ab1891c9492c7caee4eb1b873d48427095d0af0ff9c4e"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-30T18:07:56+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "7 checked"
+            ],
+            [
+                "Pages answer",
+                null,
+                "Couldn't check 3 pages (/admin/cluster-tools.php (302), /admin/cluster-tools.php?view=places (302), /admin/config/scheduler (302)): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them judges them: the automatic support-live-read.yml run (#2271) reads each page the release's Done-when names and records Go or No-go per item on its ticket (its run is named for this release on https://github.com/degraffics/traversence/actions/workflows/support-live-read.yml); 2 other pages answered"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-30T18:07:29+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r2.zip: 8 files."
+        },
+        {
+            "at": "2026-12-30T18:07:31+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/place-funnel-r2.zip (git bfdeb4dff2)."
+        },
+        {
+            "at": "2026-12-30T18:07:31+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-30T18:07:45+00:00",
+            "by": 0,
+            "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T18:07:46+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T18:07:46+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T18:07:54+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
