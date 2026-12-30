@@ -9891,6 +9891,18 @@
    "evidence": "Jason's ruling, 2026-12-30 ~17:08 UTC: Option A. KEEP the stored Cluster tier and its Community guides (0013, 0042, 0043, 0131 unchanged in structure). 'Nearby' around any town is computed at view time by DRIVE TIME, scaled by population density: 15 minutes in dense areas, 30 in middle-density areas, 60 in rural areas. This replaces 0042's 20 miles and 0131's 20 minutes for 'nearby' (dated notes on both).\nOpen for the CTO (Tier 4):\n(a) The density bands: people per square mile per ZIP or county from zip_coordinates.population (2020 Census), with thresholds proposed by code and adopted.\n(b) How drive time is estimated without a paid routing API (R36): from our own OpenStreetMap copy (R28), or straight-line distance times a road factor at band speeds. Precomputed, cached, and never a live outside call per page view (R38).",
    "ticket": 326,
    "at": "2026-12-30T17:10:47Z"
+  },
+  {
+   "n": 742,
+   "event": "record",
+   "kind": "decision",
+   "note": "Jason, ~17:20 UTC: clicking 'Open it' in the admin raised trvgo.us/claim's counts. Counts never record who (0094: no account, IP or cookie), so staff and test visits are counted like the public's. Today's 1 scan is the session manager's own curl check of https://trvgo.us/claim?src=qr at 17:19 UTC; the 1 typed is very likely Jason's Open click. Fix for C2d: (a) the admin's 'Open it' and 'Open' links carry src=admin, which the router doesn't count (still never who); (b) sessions' and checks' test hits use src=test, which isn't counted; (c) the drawer says so ('Opens from this page aren't counted'). Optional: subtract today's two test visits.",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Jason, ~17:20 UTC: clicking 'Open it' in the admin raised trvgo.us/claim's counts. Counts never record who (0094: no account, IP or cookie), so staff and test visits are counted like the public's. Today's 1 scan is the session manager's own curl check of https://trvgo.us/claim?src=qr at 17:19 UTC; the 1 typed is very likely Jason's Open click. Fix for C2d: (a) the admin's 'Open it' and 'Open' links carry src=admin, which the router doesn't count (still never who); (b) sessions' and checks' test hits use src=test, which isn't counted; (c) the drawer says so ('Opens from this page aren't counted'). Optional: subtract today's two test visits.",
+   "ticket": 322,
+   "at": "2026-12-30T17:19:45Z"
   }
  ]
 }
