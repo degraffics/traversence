@@ -93,10 +93,11 @@ $t('the counts: 2 merged, 1 parked, 3 held, 7 listings, and where to', $p['count
     && ($p['counts']['to']['Albuquerque Metropolitan Core'] ?? 0) === 2, $p['counts']);
 $t('the words say how many and where', str_contains(PlaceCleanup::words($p['counts']), '2 merged') && str_contains(PlaceCleanup::words($p['counts']), 'Albuquerque Metropolitan Core 2'), PlaceCleanup::words($p['counts']));
 
-// ---- a merge whose two towns both have a guide town of the same name is held
-$pdo->exec("INSERT INTO anchors (cluster_id, slug, name) VALUES (4, 'old-town', 'Old Town')");
-$hc = array_column(PlaceCleanup::plan($pdo)['held'], 'reason', 'id');
-$t('a guide town both towns have ("old-town") holds the merge, with its reason', str_contains($hc[3] ?? '', 'guide town "old-town"'), $hc);
+// ---- r2b: a merge whose two towns both have a guide town of the same name is never held: the preview says it folds it
+$pdo->exec("INSERT INTO anchors (cluster_id, slug, name) VALUES (4, 'old-town-2', 'Old Town')");
+$pc = PlaceCleanup::plan($pdo); $hc = array_column($pc['held'], 'reason', 'id'); $m3 = array_values(array_filter($pc['moves'], fn ($m) => $m['id'] === 3))[0] ?? [];
+$t('a guide town both towns have ("Old Town") no longer holds the merge: it merges, and its preview says the guide town folds', !isset($hc[3]) && ($m3['kind'] ?? '') === 'merge'
+    && str_contains($m3['why'] ?? '', 'guide town "Old Town"') && $pc['counts']['folds'] === 1 && $pc['hash'] !== $p['hash'], [$hc, $m3]);
 $pdo->exec("DELETE FROM anchors WHERE id = 3");
 
 // ---- a town mis-filed alone moves (no duplicate in its zone)
@@ -170,6 +171,8 @@ $t('a failed read stops the run with its reason, and nothing changes (no town re
 $pdo->exec('ALTER TABLE users RENAME COLUMN hc TO home_cluster_id');
 $pdo->exec('DROP TABLE crawl_jobs');
 $t('a table this site doesn\'t have still reads as empty (nothing to move)', PlaceCleanup::plan($pdo)['hash'] === $pf['hash']);
+
+require __DIR__ . '/place-cleanup-folds.php';   // r2b: the folds, the content review task, and Undo of each (their own tables)
 
 // ---- the hub coverage check
 $cv = PlaceCoverage::count($pdo);
