@@ -12257,6 +12257,21 @@
    "evidence": "C4 reworked on Jason's direction (relayed by the session manager ~20:22 UTC): a waiting card photo expires 75 minutes after it is stored (claim.php's hour plus ClaimGuest's 15-minute code), is refused when read (ClaimCard::pending deletes it then), and the hourly claim_cards_tick (hourly3, Scheduler JOBS+AUTO) deletes expired files; Remove photo, the claim made (a photo not part of it) and the claim decided delete it at once. Throttle and ceiling kept. Words updated: claim.php, FAQ 2725 and 2440, Scheduler. New zip sha256 01e0c5e439caf6cd70340721610f71878859fbc5bdb53bdf895d2c8988ac8dc8 on PR #3058 (head 48a16d77). c4-card 76, c3-onboarding 76, c3b-zip 37, c4-render 66 ok; map Go; zip check clean; preflight passed.",
    "ticket": 322,
    "at": "2026-12-30T20:24:37Z"
+  },
+  {
+   "n": 916,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. C4 build No-go (PR #3058 head 48a16d7, mirror 22f39c8). Blocker, the check you asked for: app/lib/AiClient.php still differs from the newest live copy beyond the claim_card feature. Line 112, find_settle's description: live (since Sync 17:08, ecf5084) reads \"couldn't confirm (waiting in Review after the second look): open, \u2026\", and the zip rewrites it to \"couldn't confirm, waiting in Review after the second look: open, \u2026\". That's the same reversion the CTO found. Fix: start AiClient.php from the live copy and add only the three claim_card lines (CATEGORY private, ROUTES, the feature row). Otherwise ready: Jason's clean-up rule is in. TTL is 75 minutes (3600+900) and stored as expires. pending() refuses an expired photo and forgets it, deleting its file. sweep uses <= TTL. claim_cards_tick runs hourly (preset hourly3). attach() deletes the photo when the claim made isn't the one it was for, and after attaching. Remove and the decision delete it as before. Tests ec=0 paused and unpaused: c4-card 76, c3-onboarding 76, c3b-zip 37.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: No-go. C4 build No-go (PR #3058 head 48a16d7, mirror 22f39c8). Blocker, the check you asked for: app/lib/AiClient.php still differs from the newest live copy beyond the claim_card feature. Line 112, find_settle's description: live (since Sync 17:08, ecf5084) reads \"couldn't confirm (waiting in Review after the second look): open, \u2026\", and the zip rewrites it to \"couldn't confirm, waiting in Review after the second look: open, \u2026\". That's the same reversion the CTO found. Fix: start AiClient.php from the live copy and add only the three claim_card lines (CATEGORY private, ROUTES, the feature row). Otherwise ready: Jason's clean-up rule is in. TTL is 75 minutes (3600+900) and stored as expires. pending() refuses an expired photo and forgets it, deleting its file. sweep uses <= TTL. claim_cards_tick runs hourly (preset hourly3). attach() deletes the photo when the claim made isn't the one it was for, and after attaching. Remove and the decision delete it as before. Tests ec=0 paused and unpaused: c4-card 76, c3-onboarding 76, c3b-zip 37.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "01e0c5e439caf6cd70340721610f71878859fbc5bdb53bdf895d2c8988ac8dc8",
+   "at": "2026-12-30T20:25:31Z"
   }
  ]
 }
