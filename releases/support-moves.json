@@ -11663,6 +11663,21 @@
    "verdict": "go",
    "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
    "at": "2026-12-30T19:30:14Z"
+  },
+  {
+   "n": 872,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d2 rework, build Go (PR #3056 head 49b01cd, mirror 4dcc52e). Changes since 862: tick runs under GET_LOCK('own_codes_tick', 0); a second run returns busy, prints so and exits 0; RELEASE_LOCK is in finally. takeBack locks the code row FOR UPDATE and reads the grant again inside the transaction; tick passes its grant id, and a grant moved on since rolls back with nothing written (my 862 nit). End measured by Pacific/Honolulu's date (endToday), so it no longer depends on the cron hour (my 862 note). Tests ec=0 paused and unpaused on the laid copy: end-dates 56 (incl. two runs at once and an Assign between read and take-back), ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l and node --check clean. admin-kit.js, as asked: +3 lines, a new branch taken only when an ask's type (q[2]) is 'date'. It renders <input type=date> with escaped name, value, min and max, and the same required rule. I searched every admin ask in app/ and website/: the only ask of type 'date' is this Ends field; the other 'date' hits are list column types (columns[]), which this code doesn't read. So no other admin action's fields change.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d2 rework, build Go (PR #3056 head 49b01cd, mirror 4dcc52e). Changes since 862: tick runs under GET_LOCK('own_codes_tick', 0); a second run returns busy, prints so and exits 0; RELEASE_LOCK is in finally. takeBack locks the code row FOR UPDATE and reads the grant again inside the transaction; tick passes its grant id, and a grant moved on since rolls back with nothing written (my 862 nit). End measured by Pacific/Honolulu's date (endToday), so it no longer depends on the cron hour (my 862 note). Tests ec=0 paused and unpaused on the laid copy: end-dates 56 (incl. two runs at once and an Assign between read and take-back), ledger 60, own-codes 97, claim-word. Zipcheck clean; php -l and node --check clean. admin-kit.js, as asked: +3 lines, a new branch taken only when an ask's type (q[2]) is 'date'. It renders <input type=date> with escaped name, value, min and max, and the same required rule. I searched every admin ask in app/ and website/: the only ask of type 'date' is this Ends field; the other 'date' hits are list column types (columns[]), which this code doesn't read. So no other admin action's fields change.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:30:23Z"
   }
  ]
 }
