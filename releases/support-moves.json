@@ -9333,6 +9333,21 @@
    "evidence": "Addendum to my build Go 697 on ca44da34: I also checked decisions/0042's clustering in the zip's CrawlerIngest.php against live's. Unchanged: AUTO_SEED_RADIUS_MILES 20.0, AUTO_SEED_POPULATION_CEILING 50000 (applied when every population is known), AUTO_SEED_TOWN_CAP 5, clusterAccepts() and pickCluster() line for line, the new cluster anchored on the ZIP's own town as its primary_zip, and the name '<Town> (auto-seeded, needs review)'. resolveMicroClusterId() now delegates to PlaceResolver::place(), and townInZone() runs the same steps in the ZIP's own zone, not the default hub. The one addition is sameTown(), tried before pickCluster(): a ZIP whose city and state a cluster in its zone already holds joins that cluster, with no radius, ceiling or town-cap check (the same town). That is 0170's note of 2026-11-27, the CTO's move 690, and the 0042 note on PR #3047.",
    "ticket": 326,
    "at": "2026-12-30T16:41:21Z"
+  },
+  {
+   "n": 700,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Release & QA review of guard-rail docs PR #3047, head 230c766c9eb90ed5f56b409b9f650e713c11b781: Go. decisions/0042 gains a dated 'One town, one cluster' note (+6, nothing removed), citing 0170's note of 2026-11-27 and #326. It matches the code I gated: CrawlerIngest::sameTown is checked before pickCluster in townInZone (place-funnel-r1, ca44da34). releases/rules.json adds 0042 to the decisions with no build rule, with its reason (it states code behaviour and asks nothing of a session); valid JSON, one line, nothing else touched. Nit, not blocking: sameTown also skips the 20-mile radius, not only the ceiling and the town cap, and the note could say so. The session manager merges it under R19.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. Release & QA review of guard-rail docs PR #3047, head 230c766c9eb90ed5f56b409b9f650e713c11b781: Go. decisions/0042 gains a dated 'One town, one cluster' note (+6, nothing removed), citing 0170's note of 2026-11-27 and #326. It matches the code I gated: CrawlerIngest::sameTown is checked before pickCluster in townInZone (place-funnel-r1, ca44da34). releases/rules.json adds 0042 to the decisions with no build rule, with its reason (it states code behaviour and asks nothing of a session); valid JSON, one line, nothing else touched. Nit, not blocking: sameTown also skips the 20-mile radius, not only the ceiling and the town cap, and the note could say so. The session manager merges it under R19.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "230c766c9eb90ed5f56b409b9f650e713c11b781",
+   "at": "2026-12-30T16:41:24Z"
   }
  ]
 }
