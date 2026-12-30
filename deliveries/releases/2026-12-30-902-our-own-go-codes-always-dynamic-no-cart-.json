@@ -1,0 +1,44 @@
+{
+    "id": 902,
+    "title": "Our own GO Codes: always dynamic, no cart, made and repointed by our team (the business card's QR)",
+    "why": "Claim onboarding, release C2 (support #322; ADR check move 569 and its addendum). Jason, 2026-12-30: our own GO code creation path bypasses the cart and always makes dynamic codes, for the business card's QR, issued before printing. New app/lib/OwnCodes.php (beside ShortCodes, no schema change): a short_codes row of kind url, dynamic 1, no person or listing as owner, the system owner {\"system\": \"traversence\"} in its payload; it opens a traversence.com page only (ShortCodes::sitePath, NO_SHARE kept). Admin → Market 360° → GO Codes & short links (market/codes): New GO code of ours (a page, a title, a look) under market/codes.create; Repoint with Undo, Rename, Switch off/on under market/codes.edit (Access::can, Permissions); the drawer shows scans (all, the last 30 days by device) and the QR for print (PNG 2400 px, SVG through 0094's size picker); a filter for ours. Free and never a sale: no cart, no order, no qr_issued row, nothing charged. One FAQ entry.",
+    "proposals": "",
+    "zip": "trvgo-claim-c2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "cab742b1d05302daa070487311231f2792d1297436cc97ac41f5a41e12eb6654",
+            "size": 298096,
+            "live_was": "a985f564c4f59e5c9e22d27fd029e16eb73656eae59e6e8a68dfd6f0b66317de"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+            "sha": "e4a3f81c25db120c8733a2e083d9c1f3c60aafd0994fb41d64e0ea212e0cc279",
+            "size": 707,
+            "live_was": null
+        },
+        "app/lib/OwnCodes.php": {
+            "sha": "890c12d00d22271f41ec0e878f29cbbe71dcc08644720e27b134a87ed362cacc",
+            "size": 8900,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T15:58:36+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c2.zip: 3 files."
+        }
+    ]
+}
