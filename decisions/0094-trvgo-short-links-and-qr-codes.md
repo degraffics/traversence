@@ -153,5 +153,15 @@ before printing so that what's printed never has to change.
   (PNG 2400 px; SVG through the size picker above, 1 in for the card).
 - **Decided by the CTO, move 624:** the system owner as a payload flag with owner NULL (chosen: no schema change, no fake
   user) over a system user; and the permission's default departments. Hardened in the follow-up (trvgo-claim-c2b, move 626): ours also needs the payload's `by` to be a staff login.
+- **Jason's ruling, ~16:10 UTC the same day (replaces "a page on traversence.com only" above):** our own GO codes are
+  marketing and promotion codes. One may open **any web link** or a page of ours; a trvgo.us word becomes its page
+  (trvgo.us/claim: /claim.php); a trvgo.us code or storefront is refused (no chains). The CTO's guards (move 652): web
+  links only, no control characters, at most 2,000 characters, no user:password@, no IP, localhost or one-word host, ports
+  80 and 443, punycode for international names, the CIO's denylist (`app/data/own-code-denylist.txt`), never fetched,
+  and no visitor query passed to outside hosts. Staff may **Assign** one to a member or a business
+  (`market/codes.assign`, defaults Operations and Sales): a free grant with a reason, recorded (who, when, why) with Undo
+  while that account still has it; from then on it's theirs, a dynamic code under their rules. Whether an assignment is
+  free, a grant or a sale is the CFO's to set; until then it's free and no cart is involved. The CFO's refusal of
+  listing pages (move 625) is superseded.
 - Code: `app/lib/OwnCodes.php`, `app/admin/tools.php` `market/codes`; test `tools/trvgo-tests/own-codes.php`; FAQ
   `080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md`.
