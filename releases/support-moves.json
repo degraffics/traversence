@@ -13084,6 +13084,21 @@
    "evidence": "r3a final: the CTO's fill() notes (move 971) in: batches of 200 from the last place done (no window reset), the stop place kept for the next run, the cursor written once a run, at most 1,000 places looked at a run; with the picks widening (move 969). town-nearby 51/0. PR #3064 head 156b6b07a0b4, zip sha256 1bf0ee5fbec104f2e03ce00a5a8a49bbd951313aea179d9ec75983c845b817fa.",
    "ticket": 326,
    "at": "2026-12-30T22:23:13Z"
+  },
+  {
+   "n": 977,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 GO on #326 r3a final (PR #3064 head 156b6b07, zip sha matches), reviewed as the diff from a9962935 (move 971, whose rulings stand: (a) density bands 1,000/100 per sq mi from zip_coordinates within 10 mi adopted; (b) ORS via TravelLegs only from TownNearby::fill under half of ors_matrix_daily, else the 'about' estimate, adopted; (c) constants in TownNearby accepted for now, follow-up: fix rules_check no_dialogs false flag on Thresholds.php, then move the lines into the register). Changes: Guides::reachSteps widens picks band -> next band -> old REACH until PICKS_ENOUGH (6), each step one bounded query (LIMIT 400, at most 3), care unchanged; essentials never reach less than the old REACH; widerNote tells the truth when a list reaches past the drive (pins excluded from the distance); still no ORS on any page view. fill(): batches of 200 from the cursor with no window reset, SCAN_MAX 1,000 a run, the stop place is the next run's first, the cursor written once per run, reset to town:0 only past the last community: my three notes from move 971 are resolved. PlaceCleanup, Scheduler and place_coverage_tick are unchanged from a9962935; PHP lint clean (R37); no migration (R34); R33 untouched. Nit for a later release: reach()'s docblock now sits above PICKS_ENOUGH.",
+   "role": "cto",
+   "session": "session_01CXLi5iZ86DBGeaALz5S5Nf",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 GO on #326 r3a final (PR #3064 head 156b6b07, zip sha matches), reviewed as the diff from a9962935 (move 971, whose rulings stand: (a) density bands 1,000/100 per sq mi from zip_coordinates within 10 mi adopted; (b) ORS via TravelLegs only from TownNearby::fill under half of ors_matrix_daily, else the 'about' estimate, adopted; (c) constants in TownNearby accepted for now, follow-up: fix rules_check no_dialogs false flag on Thresholds.php, then move the lines into the register). Changes: Guides::reachSteps widens picks band -> next band -> old REACH until PICKS_ENOUGH (6), each step one bounded query (LIMIT 400, at most 3), care unchanged; essentials never reach less than the old REACH; widerNote tells the truth when a list reaches past the drive (pins excluded from the distance); still no ORS on any page view. fill(): batches of 200 from the cursor with no window reset, SCAN_MAX 1,000 a run, the stop place is the next run's first, the cursor written once per run, reset to town:0 only past the last community: my three notes from move 971 are resolved. PlaceCleanup, Scheduler and place_coverage_tick are unchanged from a9962935; PHP lint clean (R37); no migration (R34); R33 untouched. Nit for a later release: reach()'s docblock now sits above PICKS_ENOUGH.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1bf0ee5fbec104f2e03ce00a5a8a49bbd951313aea179d9ec75983c845b817fa",
+   "at": "2026-12-30T22:24:12Z"
   }
  ]
 }
