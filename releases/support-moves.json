@@ -12706,6 +12706,21 @@
    "verdict": "go",
    "sha": "4a434ae91e4bee4ea82a0870cecd37062b6326fd56b405f5da8ee3788083920e",
    "at": "2026-12-30T21:18:54Z"
+  },
+  {
+   "n": 949,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 security (SSRF) go on C5, zip 4a434ae9 diffed against the live mirror. Checked by running: publicIp blocks loopback/private/link-local/CGNAT/0/8/::1/::/::ffff:/::a.b.c.d/64:ff9b::/2002::/fe80/fc00/ff00; the CURLOPT_RESOLVE pin holds (curl verbose: connects only to the pinned address, trailing dot and case included); PHP parse_url and curl 8.5 agree on the host for userinfo, backslash, ;, ?, # and :@ tricks, or curl refuses the URL (%00, %40, tab), so no unpinned host; normalizeStartUrl rebuilds the URL without userinfo or fragment; ClaimSite::url refuses literal IPs (decimal and octal fail the TLD rule), localhost and internal TLDs, ports other than 80/443, user@; every hop is checked, redirects stay on the site, ports 80/443, at most 3; CURLOPT_PROTOCOLS http/https only; 1.5 MB cap on the decoded body; non-HTML skipped; failures map to the fixed WHY words, so nothing internal reaches the visitor; throttle keyed on REMOTE_ADDR (IPv6 /64), counted before the fetch, 10/h, 30/d plus 20/h per site, nothing client-supplied; other callers keep 8 s, 15 s, 5 hops and any port (stricter only by the pin and per-hop check); PHP 8.0-safe; url wrapped with tvSafe and unwrapped by Response::jsonBody (R32); read fields are escaped in claim-site.js. Nits, not blocking: publicIp passes 64:ff9b:1::/48, 2001::/32 (Teredo), fec0::/10 and 100::/64, which this reader can't reach (gethostbynamel is IPv4-only and literal IPs are refused); worst-case wall time is about 40 s per read (robots.txt and the page, 4 hops each at 5 s), bounded by the throttle.",
+   "role": "cto",
+   "session": "session_01CXLi5kxyMLcEYoMiXPcyPt",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 security (SSRF) go on C5, zip 4a434ae9 diffed against the live mirror. Checked by running: publicIp blocks loopback/private/link-local/CGNAT/0/8/::1/::/::ffff:/::a.b.c.d/64:ff9b::/2002::/fe80/fc00/ff00; the CURLOPT_RESOLVE pin holds (curl verbose: connects only to the pinned address, trailing dot and case included); PHP parse_url and curl 8.5 agree on the host for userinfo, backslash, ;, ?, # and :@ tricks, or curl refuses the URL (%00, %40, tab), so no unpinned host; normalizeStartUrl rebuilds the URL without userinfo or fragment; ClaimSite::url refuses literal IPs (decimal and octal fail the TLD rule), localhost and internal TLDs, ports other than 80/443, user@; every hop is checked, redirects stay on the site, ports 80/443, at most 3; CURLOPT_PROTOCOLS http/https only; 1.5 MB cap on the decoded body; non-HTML skipped; failures map to the fixed WHY words, so nothing internal reaches the visitor; throttle keyed on REMOTE_ADDR (IPv6 /64), counted before the fetch, 10/h, 30/d plus 20/h per site, nothing client-supplied; other callers keep 8 s, 15 s, 5 hops and any port (stricter only by the pin and per-hop check); PHP 8.0-safe; url wrapped with tvSafe and unwrapped by Response::jsonBody (R32); read fields are escaped in claim-site.js. Nits, not blocking: publicIp passes 64:ff9b:1::/48, 2001::/32 (Teredo), fec0::/10 and 100::/64, which this reader can't reach (gethostbynamel is IPv4-only and literal IPs are refused); worst-case wall time is about 40 s per read (robots.txt and the page, 4 hops each at 5 s), bounded by the throttle.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4a434ae91e4bee4ea82a0870cecd37062b6326fd56b405f5da8ee3788083920e",
+   "at": "2026-12-30T21:19:02Z"
   }
  ]
 }
