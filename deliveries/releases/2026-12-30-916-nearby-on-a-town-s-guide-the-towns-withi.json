@@ -6,57 +6,69 @@
     "zip": "place-funnel-r3a.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-30 22:32:07",
     "staged_at": "2026-12-30 22:32:09",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-30 22:32:20",
+    "live_at": "2026-12-30 22:32:20",
     "files": {
         "app/ui/faq/020-exploring-places/0540-what-does-nearby-mean-on-a-town-s-guide.md": {
             "sha": "fc7b10be46877b9f061884106a8a34558856aafcbdf921380ceb8aba8f790399",
             "size": 845,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/scripts/place_coverage_tick.php": {
             "sha": "293ab77ef7fc747fb1e61dc5d7856dad6d33480ac5aa082898817b999813711b",
             "size": 2259,
-            "live_was": "456d3c2e44762d88caa0c594ae4b6b72b213fc2ba6fc7c9d695afa9c97e54a47"
+            "live_was": "456d3c2e44762d88caa0c594ae4b6b72b213fc2ba6fc7c9d695afa9c97e54a47",
+            "existed": true,
+            "old_sha": "456d3c2e44762d88caa0c594ae4b6b72b213fc2ba6fc7c9d695afa9c97e54a47"
         },
         "app/lib/Scheduler.php": {
             "sha": "c6e6a8c2c95f55ed63808e52f817a7a61db1e9380a7aead7e20eacde0ba1e396",
             "size": 72724,
-            "live_was": "d102a5af5b3e90694c82831f53ba615526a59008a8ed09e0d1f04ff87f46aafc"
+            "live_was": "d102a5af5b3e90694c82831f53ba615526a59008a8ed09e0d1f04ff87f46aafc",
+            "existed": true,
+            "old_sha": "d102a5af5b3e90694c82831f53ba615526a59008a8ed09e0d1f04ff87f46aafc"
         },
         "app/lib/TownNearby.php": {
             "sha": "e93181be0ee52d1ae01ac20a9a1115ec4bc06ed7ec9afa1dddea2c408596becf",
             "size": 15349,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Guides.php": {
             "sha": "02c829a2e8bab27ac44a59311ba60130895646222f5f974d8f5d72557612b1a2",
             "size": 144136,
-            "live_was": "5b6c8915c15f8de88f4fdb250de819640294273d6deb27626a45aab9c2603c89"
+            "live_was": "5b6c8915c15f8de88f4fdb250de819640294273d6deb27626a45aab9c2603c89",
+            "existed": true,
+            "old_sha": "5b6c8915c15f8de88f4fdb250de819640294273d6deb27626a45aab9c2603c89"
         },
         "app/lib/PlaceCleanup.php": {
             "sha": "f151f8320acde59d2b5c2e0cd92e0f5e1e66662a129652adc4cea28133c03147",
             "size": 88917,
-            "live_was": "104f507d4625670bb814a9a68ac400462337bea0575fd9fa05bc666973d16d3a"
+            "live_was": "104f507d4625670bb814a9a68ac400462337bea0575fd9fa05bc666973d16d3a",
+            "existed": true,
+            "old_sha": "104f507d4625670bb814a9a68ac400462337bea0575fd9fa05bc666973d16d3a"
         },
         "website/hub/index.php": {
             "sha": "c23f6d7a61dffc4705307b11bcaaf4337efbf65b24e5e30b4cb1a648b3427176",
             "size": 68182,
-            "live_was": "668abbbff597b6e564426a206bbffac452856c9f7180850f2bd34e8a0742cf19"
+            "live_was": "668abbbff597b6e564426a206bbffac452856c9f7180850f2bd34e8a0742cf19",
+            "existed": true,
+            "old_sha": "668abbbff597b6e564426a206bbffac452856c9f7180850f2bd34e8a0742cf19"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-30T22:32:19+00:00",
+        "where": "live",
+        "at": "2026-12-30T22:32:29+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,27 +78,12 @@
             [
                 "Pages answer",
                 true,
-                "5 pages answered on staging.trvgo.us"
+                "5 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "7 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -111,6 +108,21 @@
             "at": "2026-12-30T22:32:19+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T22:32:20+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T22:32:20+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T22:32:28+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
