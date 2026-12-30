@@ -7697,6 +7697,19 @@
    "evidence": "Handoff point: PR #3039 open, handoff handoffs/claim-onboarding-c1.md; waiting on a ticket number and the gates (planning, design notpage, build, tier4 CTO).",
    "key": "claim-onboarding",
    "at": "2026-12-30T14:01:34Z"
+  },
+  {
+   "n": 577,
+   "event": "new",
+   "key": "sm-key-number",
+   "subject": "A new support ticket never gets its number back on main",
+   "request": "support-moves.json has 13 'new' moves (sm-site-share 484 through claim-onboarding 564) and not one move carries both a ticket number and its key, so support_move.py find returns 'number not yet on main' for every key. ticket.py, checkout.py, zipcheck.py and send.py need a numeric ticket, so no release can be built for any ticket opened since 'support numbers only' (PR #3034): claim-onboarding C1, PR #3039, is blocked. Fix: when the site takes a 'new' move into the support queue, it writes back {ticket, key} (a 'numbered' move) to releases/support-moves.json, or the tools resolve a key to its live number. Expedited machinery (0184 \u00a78).",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session-manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session-manager) opens a support ticket: A new support ticket never gets its number back on main"
   }
  ]
 }
