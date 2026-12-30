@@ -6,52 +6,64 @@
     "zip": "trvgo-claim-c3b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-30 19:08:04",
     "staged_at": "2026-12-30 19:08:06",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-30 19:08:09",
+    "live_at": "2026-12-30 19:08:09",
     "files": {
         "app/lib/ClaimFind.php": {
             "sha": "d84fe6df777abbe3cd501b5e4c30f40734626a959aaee6e294ffd7e5f58a24e1",
             "size": 8382,
-            "live_was": "3f6769238dcc24d672eafd219d5dbf6382aad48e8fc2cbfe8a2200560f8ccae8"
+            "live_was": "3f6769238dcc24d672eafd219d5dbf6382aad48e8fc2cbfe8a2200560f8ccae8",
+            "existed": true,
+            "old_sha": "3f6769238dcc24d672eafd219d5dbf6382aad48e8fc2cbfe8a2200560f8ccae8"
         },
         "website/claim.php": {
             "sha": "9722b53c7ae4fb53950c13fb5a8e4f82768809a0fbd06f8f8301b2101b0848f7",
             "size": 44539,
-            "live_was": "f88f4219f885c3a1a0fb8b61f174ec819f3e1b8c24ebf98596f4ac54075d48e8"
+            "live_was": "f88f4219f885c3a1a0fb8b61f174ec819f3e1b8c24ebf98596f4ac54075d48e8",
+            "existed": true,
+            "old_sha": "f88f4219f885c3a1a0fb8b61f174ec819f3e1b8c24ebf98596f4ac54075d48e8"
         },
         "website/js/claim-gate.js": {
             "sha": "6b36c4fa630b381145f2fed3ba7bfbb929278c6b1a303b82cd534732b118212e",
             "size": 13452,
-            "live_was": "df20856af14c3022328ee0cd737f36c1b380cdfe6c75092945e5cbcd12e3b11d"
+            "live_was": "df20856af14c3022328ee0cd737f36c1b380cdfe6c75092945e5cbcd12e3b11d",
+            "existed": true,
+            "old_sha": "df20856af14c3022328ee0cd737f36c1b380cdfe6c75092945e5cbcd12e3b11d"
         },
         "website/js/tv-ask.js": {
             "sha": "a8613c5a056fde587919dc50e42d8d0dbd8cd0387a372c34f53a242d10fa36cd",
             "size": 56667,
-            "live_was": "7674c71b4deea49056e3608135fb7c983d3bafa572d0b6ff92066cb6c71c84e6"
+            "live_was": "7674c71b4deea49056e3608135fb7c983d3bafa572d0b6ff92066cb6c71c84e6",
+            "existed": true,
+            "old_sha": "7674c71b4deea49056e3608135fb7c983d3bafa572d0b6ff92066cb6c71c84e6"
         },
         "website/listing/api/claim-start.php": {
             "sha": "c19e70725bc52726f78d58eb75b3795b7dc757ace6dc13f50f73857f967d7a38",
             "size": 5185,
-            "live_was": "5c2317e818bc82bffd4764083100423a932e60e7c7c83d7ffcc71e0632c4b51c"
+            "live_was": "5c2317e818bc82bffd4764083100423a932e60e7c7c83d7ffcc71e0632c4b51c",
+            "existed": true,
+            "old_sha": "5c2317e818bc82bffd4764083100423a932e60e7c7c83d7ffcc71e0632c4b51c"
         },
         "app/ui/faq/030-the-directory-get-local/2720-how-do-i-claim-my-business.md": {
             "sha": "a3d5f0a9a394e2671e276ddd0534a7560a2bdfca3e6fc84c417eb1c3dfcd6a88",
             "size": 1830,
-            "live_was": "3fb253a95d805ee969daab6ffaa298c57d0fb2468c578006f24de63c220b96f6"
+            "live_was": "3fb253a95d805ee969daab6ffaa298c57d0fb2468c578006f24de63c220b96f6",
+            "existed": true,
+            "old_sha": "3fb253a95d805ee969daab6ffaa298c57d0fb2468c578006f24de63c220b96f6"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-30T19:08:08+00:00",
+        "where": "live",
+        "at": "2026-12-30T19:08:13+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,27 +73,12 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "5 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "2 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "6 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -106,6 +103,21 @@
             "at": "2026-12-30T19:08:08+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-30T19:08:09+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-30T19:08:09+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-30T19:08:12+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
