@@ -11648,6 +11648,21 @@
    "verdict": "approve",
    "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
    "at": "2026-12-30T19:29:02Z"
+  },
+  {
+   "n": 871,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 re-review of zip 4cebefbe (vs 4c466f84, my Go move 860): diff is OwnCodes.php (takeBack locks the code row FOR UPDATE and re-reads the grant, returns null if moved on; tick under GET_LOCK; endToday() by Pacific/Honolulu; an already-sent code.grant message counts as told), own_codes_tick.php (busy exit 0), tools.php (Ends as a date field, tomorrow to MAX_YEARS) and admin-kit.js (type=date input). Money unchanged: the comp memo's list_cents and memo still come from OwnCodeLedger::memo at QR-plan list price from the assign date to ends_on; the expired/reversal rows still say 'The comp memo ends here'; Undo/unexpire untouched (fresh grant, fresh memo); the server still validates the end date (endsOn). Honolulu's date only moves when the expired row lands (up to a day later than UTC), never the memo's amount or its end date. The locks stop a double expiry or a wiped staff Assign, which keeps the ledger true. Nothing charges, invoices, orders or records a payment; no QuickBooks/Billing call added (R29, R36); per move 663. Go.",
+   "role": "cfo",
+   "session": "session_01CXLi5iQ3ss2YCh3PqJxjBY",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 re-review of zip 4cebefbe (vs 4c466f84, my Go move 860): diff is OwnCodes.php (takeBack locks the code row FOR UPDATE and re-reads the grant, returns null if moved on; tick under GET_LOCK; endToday() by Pacific/Honolulu; an already-sent code.grant message counts as told), own_codes_tick.php (busy exit 0), tools.php (Ends as a date field, tomorrow to MAX_YEARS) and admin-kit.js (type=date input). Money unchanged: the comp memo's list_cents and memo still come from OwnCodeLedger::memo at QR-plan list price from the assign date to ends_on; the expired/reversal rows still say 'The comp memo ends here'; Undo/unexpire untouched (fresh grant, fresh memo); the server still validates the end date (endsOn). Honolulu's date only moves when the expired row lands (up to a day later than UTC), never the memo's amount or its end date. The locks stop a double expiry or a wiped staff Assign, which keeps the ledger true. Nothing charges, invoices, orders or records a payment; no QuickBooks/Billing call added (R29, R36); per move 663. Go.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4cebefbe0fc7ce809928488a9027c2a8c7add30fb3f48a276d455e45d384789c",
+   "at": "2026-12-30T19:30:14Z"
   }
  ]
 }
