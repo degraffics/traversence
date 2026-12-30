@@ -142,6 +142,17 @@ routes, territory 3). Filterable by zone or state on the hub page (736 (1)).
 - **0048:** none expected (its review order, hub then zones then towns, applies to computed zones unchanged); pending
   the ADR manager's answer.
 
+## ADR manager's check (session_01CXLi5hGiKqAZHjw8avKjVP, 2026-12-30 21:53 UTC): Go, recorded on #326
+
+Set: computed zones (736, 0170's Amendment, R28); themes (736, 0170's topic tree, regions.md's Thematic Messaging
+Overlay 2026-09-24); 741 and 712; R36, R28, R38; 855. Conflicts needing dated notes: 0170 ("never changed by the team"),
+0043's Geo-Hub "narrative corridor" row, 0042 (50k, 5 towns, 20 mi), 0131 (20 min): all in §6. **Must keep:** zone 8's
+name "Gila Country & Copper Corridor", never "Apache Stronghold"; 0131's `/hub/?geo=<slug>` with every old slug
+resolving (§2: kept in place, they land on the theme, as the ADR manager suggests); regions.md's `hub_aa:` namespace
+(internal keys of computed zones use it: `hub_aa:geo_<seed>`). 712's 20-mile grouping stays apart from 741's drive-time
+"nearby" (§6's 0042 note). 0048 sets no names, slugs or URLs. Open for the CTO: the snapshot design and zone/state
+filter, where an old geo= lands, the density thresholds, the drive-time method (741 (b)).
+
 ## 7. Open for the ADR manager / CTO (not decided here)
 
 1. Themes as topics (`Topics`, kind subject/route) rather than a third tree: proposed, to keep 0170's "two trees".
