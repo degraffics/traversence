@@ -12004,6 +12004,20 @@
    "evidence": "Follow-ups for r3 (the CTO's non-blocking notes on r2c, moves 892 and 896): (1) renew the cleanup lock while a run goes past 600 s, or keep a run below it; (2) moves after the first 200 shouldn't wait when those 200 are all merges waiting on held crawl jobs.",
    "ticket": 326,
    "at": "2026-12-30T20:07:15Z"
+  },
+  {
+   "n": 898,
+   "event": "record",
+   "kind": "result",
+   "note": "r2c: the CTO's two notes (move 892) folded in. A run's moves are bounded by MAX_S 240 s, well inside the lock's 600 s, so the lock never lapses under a live run; the rest are woken at once. A merge that waits at apply time takes no MAX_MOVES slot (only done moves count). Same planned-zone fix (move 893). PR #3057 head f5f10e61, zip sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9; tests 38/65/45/7 ok, preflight passed, map Go, rules Go, zipcheck clean. Needs build and CTO tier4 on this sha.",
+   "role": "Builder (r2c)",
+   "session": "session_01CXLi5jTtqt5TBihMPYNDwZ",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3057"
+   ],
+   "evidence": "r2c: the CTO's two notes (move 892) folded in. A run's moves are bounded by MAX_S 240 s, well inside the lock's 600 s, so the lock never lapses under a live run; the rest are woken at once. A merge that waits at apply time takes no MAX_MOVES slot (only done moves count). Same planned-zone fix (move 893). PR #3057 head f5f10e61, zip sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9; tests 38/65/45/7 ok, preflight passed, map Go, rules Go, zipcheck clean. Needs build and CTO tier4 on this sha.",
+   "ticket": 326,
+   "at": "2026-12-30T20:07:19Z"
   }
  ]
 }
