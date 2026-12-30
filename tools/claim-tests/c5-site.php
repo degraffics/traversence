@@ -19,13 +19,18 @@ $tmp = sys_get_temp_dir() . '/c5site-' . bin2hex(random_bytes(4));
 session_save_path($tmp . '/sess');
 session_start();   // before any output
 putenv('TV_TEST=1');
+// the reader's own checks run against 127.0.0.1 here: never through a proxy, and never held as staging (Staging::here reads STAGING
+// first; a runner's .env or proxy settings must not change what is being tested)
+putenv('STAGING=0');
+foreach (['http_proxy', 'https_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'all_proxy', 'ALL_PROXY'] as $pv) putenv($pv);
+putenv('no_proxy=127.0.0.1,localhost'); putenv('NO_PROXY=127.0.0.1,localhost');
 require_once "$root/app/lib/AccountBoundary.php";
 AccountBoundary::$home = $tmp . '/home';
 require "$root/app/lib/ClaimSite.php";
 require_once "$root/app/lib/crawler/SiteFetcher.php";
 require_once "$root/app/lib/crawler/ListingExtractor.php";
 $fail = 0; $n = 0;
-$ok = function (bool $c, string $what) use (&$fail, &$n) { $n++; echo ($c ? 'ok   ' : 'FAIL ') . $what . "\n"; if (!$c) $fail++; };
+$ok = function (bool $c, string $what, $why = null) use (&$fail, &$n) { $n++; echo ($c ? 'ok   ' : 'FAIL ') . $what . (!$c && $why !== null ? '  [' . mb_substr(json_encode($why, JSON_UNESCAPED_SLASHES), 0, 300) . ']' : '') . "\n"; if (!$c) $fail++; };
 $threw = function (callable $f): string { try { $f(); return ''; } catch (Throwable $x) { return $x->getMessage(); } };
 
 // ---- the address: http(s), a public name, ports 80 and 443, no sign-in pages, never social media
@@ -43,8 +48,8 @@ foreach (['ftp://rubysdiner.com/' => 'http or https', 'file:///etc/passwd' => 'h
 
 // ---- the reader's address check (SiteFetcher::publicIp): every private, loopback, link-local, CGNAT, mapped or reserved address
 foreach (['10.1.2.3', '172.16.0.1', '192.168.1.1', '127.0.0.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '192.0.0.8', '198.18.0.1', '224.0.0.1', '255.255.255.255',
-          '::1', '::', '::ffff:127.0.0.1', '::ffff:10.0.0.1', '64:ff9b::7f00:1', '2002:7f00:1::1', 'fc00::1', 'fd12::1', 'fe80::1', 'ff02::1'] as $ip) $ok(!SiteFetcher::publicIp($ip), "publicIp: $ip is refused");
-foreach (['8.8.8.8', '151.101.1.69', '2606:4700::1111', '::ffff:8.8.8.8'] as $ip) $ok(SiteFetcher::publicIp($ip), "publicIp: $ip is public");
+          '::1', '::', '::ffff:127.0.0.1', '::127.0.0.1', 'fec0::1', '2001:db8::1', '100::1', '::ffff:192.168.0.1', '::ffff:10.0.0.1', '64:ff9b::7f00:1', 'not-an-ip', '999.1.1.1', '2002:7f00:1::1', 'fc00::1', 'fd12::1', 'fe80::1', 'ff02::1'] as $ip) $ok(!SiteFetcher::publicIp($ip), "publicIp: $ip is refused");
+foreach (['8.8.8.8', '151.101.1.69', '2606:4700::1111', '::ffff:8.8.8.8', '64:ff9b::808:808', '2002:808:808::1'] as $ip) $ok(SiteFetcher::publicIp($ip), "publicIp: $ip is public");
 $sf = (string) file_get_contents("$root/app/lib/crawler/SiteFetcher.php");
 $ok((bool) preg_match('/for \(\$hop = 0; \$hop <= \$this->maxHops; \$hop\+\+\) \{\s*try \{ \$this->assertPublicHost\(\(string\) parse_url\(\$url, PHP_URL_HOST\)\); \$this->assertPort\(\$url\); \}/', $sf), 'SiteFetcher: every hop (redirects too) is checked for a public address and an allowed port before it is requested (R18)');
 $ok(str_contains($sf, 'CURLOPT_RESOLVE, [$h . \':\' . $port . \':\' . $this->pinned[$h]]') && str_contains($sf, "CURLOPT_NOPROXY, '*'"), 'SiteFetcher: the request is pinned to the address that was checked (no second lookup to rebind)');
@@ -81,32 +86,32 @@ else {
     // SiteFetcher::fetch needs a name with a dot-suffix, so the local server is read through fetchPages and get() (the same requests)
     $get = function (array $opts, string $url): array { $F = new SiteFetcher($opts); $m = new ReflectionMethod($F, 'get'); $m->setAccessible(true); return $m->invoke($F, $url); };
     $r = (new SiteFetcher($R))->fetchPages(["$base/home"]);
-    $ok(count($r['pages']) === 1 && str_contains($r['pages'][0]['html'], 'ld+json'), 'reader: the page is read (its JSON-LD with it)');
+    $ok(count($r['pages']) === 1 && str_contains($r['pages'][0]['html'], 'ld+json'), 'reader: the page is read (its JSON-LD with it)', $r['log'] ?? null);
     $cand = ListingExtractor::extract($r['pages'], "$base/home");
     $f = ClaimSite::fields(ClaimSite::pick($cand, 'Saint Johns'), $r['pages'][0]['url']);
-    $ok($f['name'] === "Ruby's Diner" && $f['phone'] === '928-555-0142' && $f['email'] === 'hello@rubysdiner.com' && $f['street'] !== '' && $f['town'] === 'St. Johns' && $f['state'] === 'AZ', 'parse: JSON-LD gives the name, phone, email, street, town and state (the crawler\'s own ListingExtractor)');
-    $ok($f['hours'] !== '' && $f['website'] === "$base/home", 'parse: the hours, and the page it was read from');
+    $ok($f['name'] === "Ruby's Diner" && $f['phone'] === '928-555-0142' && $f['email'] === 'hello@rubysdiner.com' && $f['street'] !== '' && $f['town'] === 'St. Johns' && $f['state'] === 'AZ', 'parse: JSON-LD gives the name, phone, email, street, town and state (the crawler\'s own ListingExtractor)', $f);
+    $ok($f['hours'] !== '' && $f['website'] === "$base/home", 'parse: the hours, and the page it was read from', $f);
     $r = (new SiteFetcher($R))->fetchPages(["$base/private/x"]);
-    $ok(!$r['pages'] && str_contains(implode("\n", $r['log']), 'Skipped (robots.txt)'), 'reader: a page robots.txt disallows is never read');
+    $ok(!$r['pages'] && str_contains(implode("\n", $r['log']), 'Skipped (robots.txt)'), 'reader: a page robots.txt disallows is never read', $r['log'] ?? null);
     $t0 = microtime(true); $g = $get($R, "$base/slow"); $dt = microtime(true) - $t0;
-    $ok($g['body'] === '' && $dt < 7.0 && preg_match('/timed? ?out/i', (string) $g['error']), 'reader: a slow site is given up on at 5 s (' . round($dt, 1) . ' s)');
+    $ok($g['body'] === '' && $dt < 7.0 && preg_match('/timed? ?out/i', (string) $g['error']), 'reader: a slow site is given up on at 5 s (' . round($dt, 1) . ' s)', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get($R, "$base/big");
-    $ok(str_contains((string) $g['error'], 'larger than 1.5 MB'), 'reader: a page over 1.5 MB is cut off, not read');
+    $ok(str_contains((string) $g['error'], 'larger than 1.5 MB'), 'reader: a page over 1.5 MB is cut off, not read', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get($R, "$base/away");
-    $ok($g['body'] === '' && $g['error'] === 'redirects off-site', 'reader: a redirect off the site (to the cloud metadata address) is never followed');
+    $ok($g['body'] === '' && $g['error'] === 'redirects off-site', 'reader: a redirect off the site (to the cloud metadata address) is never followed', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get($R, "$base/hop");
-    $ok($g['error'] === null && $g['final_url'] === "$base/home" && str_contains($g['body'], 'ld+json'), 'reader: a redirect on the same site is followed');
+    $ok($g['error'] === null && $g['final_url'] === "$base/home" && str_contains($g['body'], 'ld+json'), 'reader: a redirect on the same site is followed', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get(['block_private' => false, 'max_hops' => 0] + $R, "$base/hop");
-    $ok($g['error'] === 'too many redirects', 'reader: past its redirects (max_hops), it stops');
+    $ok($g['error'] === 'too many redirects', 'reader: past its redirects (max_hops), it stops', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get(['block_private' => false] + ClaimSite::READER, "$base/home");
-    $ok($g['body'] === '' && str_contains((string) $g['error'], 'Refusing to read port ' . $port), 'reader: a port other than 80 and 443 is refused (ClaimSite\'s ports)');
+    $ok($g['body'] === '' && str_contains((string) $g['error'], 'Refusing to read port ' . $port), 'reader: a port other than 80 and 443 is refused (ClaimSite\'s ports)', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get($R, "$base/no");
-    $ok($g['status'] === 403, 'reader: a site that turns us away answers 403 (SiteFetcher::fetch then holds it for a person, 0164 §1.2; never tried another way)');
+    $ok($g['status'] === 403, 'reader: a site that turns us away answers 403 (SiteFetcher::fetch then holds it for a person, 0164 §1.2; never tried another way)', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $g = $get($R, "$base/doc");
-    $ok(stripos($g['type'], 'html') === false && !(new SiteFetcher($R))->fetchPages(["$base/doc"])['pages'], 'reader: a document that isn\'t a page isn\'t read');
+    $ok(stripos($g['type'], 'html') === false && !(new SiteFetcher($R))->fetchPages(["$base/doc"])['pages'], 'reader: a document that isn\'t a page isn\'t read', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     $m = $threw(fn () => (new SiteFetcher(ClaimSite::READER))->fetchPages(["$base/home"]));
     $g = $get(ClaimSite::READER, "$base/home");
-    $ok(str_contains($m, 'private or reserved') && str_contains((string) $g['error'], 'private or reserved') && $g['status'] === 0, 'reader: with private addresses refused (as ClaimSite reads), 127.0.0.1 is never requested, on the first hop or any');
+    $ok(str_contains($m, 'private or reserved') && str_contains((string) $g['error'], 'private or reserved') && $g['status'] === 0, 'reader: with private addresses refused (as ClaimSite reads), 127.0.0.1 is never requested, on the first hop or any', ['error' => $g['error'] ?? null, 'status' => $g['status'] ?? null, 'type' => $g['type'] ?? null]);
     proc_terminate($srv);
 }
 
