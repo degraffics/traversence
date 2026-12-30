@@ -1,0 +1,69 @@
+{
+    "id": 911,
+    "title": "Our own GO Codes: end dates on (the daily own_codes_tick), the holder told 14 days ahead and on return, Undo of a return",
+    "why": "Claim onboarding C2d2 (support #322), the follow-up C2d's builder set out (move 831) and the CFO's move 663 (2): (1) own_codes_tick in Scheduler::JOBS (daily, $0, no AI) and AUTO (R35; C2d's scheduler-foldin.diff, re-applied by hand on #326 r2's live lines), with its script app/scripts/own_codes_tick.php (CLI only; Scheduler::run; OwnCodes::tick). (2) OwnCodes::END_DATES on: Assign's Ends is an optional year-month-day field saying they're told 14 days ahead and it comes back the day after; the server keeps the end date (OwnCodeLedger::endsOn's rules); the free grant's comp memo runs to it. (3) Notify's code.grant kind (notice level, members and businesses, email on, to who takes the business's messages): the holder told 14 days ahead, when it comes back, and if Undo gives it back; a notice row is written only once the message reached someone, so the words stay true and the next day tries again. (4) The tick ends a grant through the append-only ledger (expired row, by the system); Undo on the code's page (OwnCodes::unexpire, behind market/codes.assign) appends a reversal naming the expired row and a new grant with no end date, under the code's row lock. (5) FAILURE-IS-A-TICKET: a grant that fails, a holder not reached, or a run that stops opens a support ticket through SupportIntake::receive('system', ...) (OwnCodes::ticket; the control log's No-go if even that fails); with the database unreachable the run stops and Scheduler's missed-run record holds it. (6) Words true: the messages say it comes back to us and we may point it elsewhere (the old text said it stops opening their page, which takeBack never did); the ledger's notice line says 'after' its date. (7) FAQ 0136 (R16). Grants are free: nothing is charged, invoiced or ordered (R29, R36). Rework on the CTO's Tier 4 No-go (move 864) and Release & QA's notes (move 862): tick() runs under GET_LOCK('own_codes_tick', 0) (a held lock: 'Already running', exit 0); takeBack() locks the code's row (SELECT ... FOR UPDATE) and reads its grant again inside the transaction, refusing a grant that isn't the open one any more, so a staff Assign or Undo meanwhile is never wiped and the ledger matches short_codes; a message already in Notify's comms_messages counts as told (recorded, no false ticket); end dates are measured by Pacific/Honolulu's date (OwnCodes::endToday), whatever hour the job runs. The PM's follow-up (move 859): Ends is the browser's date picker (admin-kit draws an action's 'date' field as type=date, from tomorrow to 5 years).",
+    "proposals": "",
+    "zip": "trvgo-claim-c2d2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "7138e5b3eb044330a6a55964a712f01403375dcb76f15379dd362531abc791db",
+            "size": 307561,
+            "live_was": "04adcb048b1e29b549b2453f36d3dc6eb39afbe452ac937dd9ba88ce7b75b71b"
+        },
+        "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+            "sha": "701d8f42bd89e3b54f78804b251d6f56334cb1c6854d9c16c9fcc33af773ad94",
+            "size": 1331,
+            "live_was": "5247ea3e714e7703debf181e9fb57ea12ba1db34bc90388a920fdabcdb2c482d"
+        },
+        "app/scripts/own_codes_tick.php": {
+            "sha": "f6470d4485c3a494e3e553baa5a99172b2e0e4a6ef47f95b889eb6daa7b8e98f",
+            "size": 2336,
+            "live_was": null
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "a55316ea216ba8e6d337e19da674bb938006f89795d9af233b81ef227d0b91e0",
+            "size": 71036,
+            "live_was": "c16b6fd5625290a8e75356fb3d2590a2329798a7e540d6b7b4a035e4c712d1cd"
+        },
+        "app/lib/Notify.php": {
+            "sha": "578393b07c2d8350eefd736a0b3be1ff3dbf641e6de135f7987bd04157efac46",
+            "size": 70781,
+            "live_was": "03d42ebfb5eddbd6915147f6a7d0d4495d6e33163708846821b4ee947b2d34d1"
+        },
+        "app/lib/OwnCodes.php": {
+            "sha": "edaf5b048ea381065c0887da3dceda0557a3ce8a1b697b9dc7b676e8f7e0e975",
+            "size": 51713,
+            "live_was": "cc901028b4b6084ee2f19006f4ce0ff7610352de4d922f5ec8f5e58fdf2baac6"
+        },
+        "app/lib/OwnCodeLedger.php": {
+            "sha": "c9e63018d05f19aa6e397e6add1158c5f372eeaf94e8cabf13b0082765f0e689",
+            "size": 15548,
+            "live_was": "c8096c86f9c7cb8e06444e0be651b62468f94fcfb6b83ab36e1d914b4b0028e8"
+        },
+        "website/js/admin-kit.js": {
+            "sha": "8bcfa07afda4ba8b0a1470cd6970d2dd8db4c5e9b402d2f321dead1ecd8983f9",
+            "size": 71395,
+            "live_was": "adfe66605ab287114f1578b971f051033969f9472da3fa46f173053581f20614"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-30T19:39:23+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c2d2.zip: 8 files."
+        }
+    ]
+}
