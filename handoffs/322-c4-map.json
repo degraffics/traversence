@@ -1,0 +1,197 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c4",
+ "checked_against": "degraffics/traverse-3way-sync main edf40d5 (Sync: 2026-12-30 19:41 UTC)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "website/claim.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/claim-card.js"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/tv-upload.js"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/upload.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Uploads.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/upload-targets.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ClaimCard.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CardScan.php:jpeg"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AiClient.php:allow"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/listing/api/claim-start.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/listing/api/claim.php"
+  },
+  {
+   "kind": "manifest",
+   "name": "local/claims"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "route",
+   "name": "website/admin/claims.php"
+  },
+  {
+   "kind": "table",
+   "name": "listing_claims"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "listing_claims",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entity_metadata",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "ai_jobs",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/CardScan.php:jpeg",
+  "app/lib/AiClient.php:allow",
+  "app/lib/AiClient.php:claudeRead",
+  "app/lib/AiClient.php:record",
+  "app/lib/Store.php:claimsRoot",
+  "app/lib/Store.php:keep",
+  "app/lib/Store.php:redirect",
+  "app/lib/Claims.php:detailsOf",
+  "app/lib/Claims.php:listing",
+  "app/lib/Claims.php:purgeDocuments",
+  "app/lib/ClaimFind.php:normalize",
+  "app/lib/ClaimFind.php:match",
+  "app/lib/ClaimFind.php:townKey"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ClaimCard.php:photo",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "CardScan",
+     "card_scan",
+     "claim_doc",
+     "business card",
+     "capture=\"environment\"",
+     "claimsRoot"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CardScan.php:13 CardScan (staff only, mayScan; sales_cards table; reads on Claude Haiku): reused for jpeg() and its Haiku route, not for its table (a rep's lead, not a claim)",
+     "app/lib/upload-targets.php:377 claim_doc (signed-in claimants' documents, Claims::document): the storage rule followed (claims folder, 0600, deleted when decided)",
+     "app/lib/Claims.php:959 purgeDocuments (Jason 2026-10-09: documents deleted when the claim is decided): extended to card photos",
+     "decisions/0108-sales-and-growth.md:205 (the staff card scanner: the card joins a listing or makes an unclaimed one)",
+     "handoffs/claim-onboarding-spec.md:102 (Jason's spec: Snap a Photo of Your Business Card; secure storage)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ClaimCard.php:read",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "FEATURES",
+     "SWITCHES",
+     "card' =>",
+     "R36"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/AiClient.php:93 FEATURES (each with its switch, model, runs a day, budget; AI use lists it)",
+     "app/lib/AiClient.php:123 SWITCHES (spend nothing themselves: not this)",
+     "app/lib/CardScan.php:139 read (a rep's queued card, sales_cards): its prompt and Haiku route followed for a visitor's card, behind AI use's claim_card switch"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "Snap a Photo of Your Business Card, the privacy note, the photo kept, Take it again, Remove photo; reading off says it's coming and to type the details in",
+   "expected": "the photo waits privately for the visit; no sideways scroll; nothing filled in while reading is off",
+   "stage": "Build",
+   "tool": "tools/claim-tests/c4-card.php"
+  },
+  {
+   "page": "/claim.php?listing=",
+   "account": "none",
+   "width": 390,
+   "element": "the card box on Confirm details; after the code the photo is on the claim's record (local/claims) with Their business card",
+   "expected": "a match is a signal, a difference a quick check, never a block",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: /claim.php exists (site-audit/pages.md). Its greyed 'Snap your business card · coming' line becomes the camera button on Add and on claiming a listing.",
+ "public_page": {
+  "pages_entry": "/claim.php?listing=",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "placement": {
+  "module": "local",
+  "aos_workspace": "3",
+  "quote": "Directory & Places (Get Local 360° Workspace)"
+ }
+}
