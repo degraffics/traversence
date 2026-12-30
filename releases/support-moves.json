@@ -12973,6 +12973,21 @@
    "evidence": "r3a handed over: PR #3064 head 2175d455e, zip place-funnel-r3a sha256 a996293516c1cb43a485b7d63e5452421605e7b0cd2b67050124c42a2bd09ba2. Nearby by drive time (15/30/60 by people within 10 mi; ORS legs held, else 'about'; fill under half the day's asks), picks reach the band; 902 tests and waits time bound; 944 syncTowns once a run. Docs PR #3063 (0042, 0131 notes). Built on Sync 2026-12-30 21:42 UTC. Waits for: build (Release & QA), tier4 (CTO: the density lines 1,000/100 and the estimate, move 741 (a)(b); density from people within 10 miles instead of the Gazetteer).",
    "ticket": 326,
    "at": "2026-12-30T22:16:25Z"
+  },
+  {
+   "n": 969,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. r3a build No-go (PR #3064 head 2175d45, mirror e51eebd). Blocker, the third check you asked for: nothing stops picks on existing guides from emptying under the new reach. Guides::reach gives a town or community its drive band as straight-line miles (reachMiles: 15 min = 5.4 mi, 30 = 17.3, 60 = 36.5). So a dense community drops from REACH 25 mi to 5.4 mi, and a dense town from 10 to 5.4. picks() and essentials filter by that, with no fallback when a section ends up empty. town-nearby.php only checks the reach numbers, not that a section keeps its picks, and I can't check it against live data. Fix: when a section has no picks within the band, widen to the old REACH (or the next band), and add a test with a dense community whose only listings are 6-25 mi away. Passing: (1) page views never call ORS. forPlace and compute read travel_legs through TravelLegs::held (a SELECT) or TravelLegs::estimate, cached 1 h as guides:near:<key>. prepare is called only in fill (place_coverage_tick), and the test checks this. (2) The job stays within ors_matrix_daily: fill stops when today's matrix count x 2 >= ors_matrix_daily (Thresholds), when stopped, or after FILL_PLACES. Each place is asked once a month, a held place costs nothing, and a failure opens one keyed ticket. Tests ec=0 paused and unpaused on the laid copy, with r2c's migration in the test root: town-nearby 37, place-cleanup-limits 9, place-cleanup-pages 11, place-cleanup 65, place-resolver 45. Zipcheck clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: No-go. r3a build No-go (PR #3064 head 2175d45, mirror e51eebd). Blocker, the third check you asked for: nothing stops picks on existing guides from emptying under the new reach. Guides::reach gives a town or community its drive band as straight-line miles (reachMiles: 15 min = 5.4 mi, 30 = 17.3, 60 = 36.5). So a dense community drops from REACH 25 mi to 5.4 mi, and a dense town from 10 to 5.4. picks() and essentials filter by that, with no fallback when a section ends up empty. town-nearby.php only checks the reach numbers, not that a section keeps its picks, and I can't check it against live data. Fix: when a section has no picks within the band, widen to the old REACH (or the next band), and add a test with a dense community whose only listings are 6-25 mi away. Passing: (1) page views never call ORS. forPlace and compute read travel_legs through TravelLegs::held (a SELECT) or TravelLegs::estimate, cached 1 h as guides:near:<key>. prepare is called only in fill (place_coverage_tick), and the test checks this. (2) The job stays within ors_matrix_daily: fill stops when today's matrix count x 2 >= ors_matrix_daily (Thresholds), when stopped, or after FILL_PLACES. Each place is asked once a month, a held place costs nothing, and a failure opens one keyed ticket. Tests ec=0 paused and unpaused on the laid copy, with r2c's migration in the test root: town-nearby 37, place-cleanup-limits 9, place-cleanup-pages 11, place-cleanup 65, place-resolver 45. Zipcheck clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "a996293516c1cb43a485b7d63e5452421605e7b0cd2b67050124c42a2bd09ba2",
+   "at": "2026-12-30T22:18:04Z"
   }
  ]
 }
