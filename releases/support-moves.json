@@ -8119,6 +8119,21 @@
    "evidence": "cart-switchon-58 is rebuilt on live #898 (Sync 1c73bc8) and pushed to PR #3035. New zip sha256 02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81. It sets ON = true, the sweep runs while cart_holds exists, the CTO's move 545 budget is in (SWEEP_BUDGET_S 20 s, real time, the rest wait for the next minute), and FAQ 0140-0180 are now. Under the strict lay-over all seven named tests pass, including test_cart_sweep 34/0 with a slow stand-in for Intuit. The way back cart-switchoff-58 passes all seven too. Zip check and pre-flight are clean. It waits for build, tier4 (cto) and tier4 (cfo) on the new sha.",
    "ticket": 58,
    "at": "2026-12-30T14:43:40Z"
+  },
+  {
+   "n": 608,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, cart-switchon-58 rebuilt on live #898 (cart-sweep-58 live), PR #3035 head 3526d2f. It replaces 9551cd5f (CTO No-go, move 534). Changes: ON = true; the sweep keeps finishing placed orders after a switch-off; the CTO's 20 s sweep budget (move 545), tested with a slow stand-in; FAQ 0140-0180 now say live. Way back: cart-switchoff-58 (ON = false only). Read-back: handoffs/58-switchon-readback.md, live-read only, no real money.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, cart-switchon-58 rebuilt on live #898 (cart-sweep-58 live), PR #3035 head 3526d2f. It replaces 9551cd5f (CTO No-go, move 534). Changes: ON = true; the sweep keeps finishing placed orders after a switch-off; the CTO's 20 s sweep budget (move 545), tested with a slow stand-in; FAQ 0140-0180 now say live. Way back: cart-switchoff-58 (ON = false only). Read-back: handoffs/58-switchon-readback.md, live-read only, no real money.",
+   "ticket": 58,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "02a4b87b6801f6fb9ad2ddd2fa890951cde37336ac987350986e8f1701d7ac81",
+   "at": "2026-12-30T14:44:13Z"
   }
  ]
 }
