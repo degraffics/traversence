@@ -11133,6 +11133,18 @@
    "evidence": "Not sent, 2 reasons. The first: a failure would only be logged, and no ticket would open.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/PlaceCleanup.php, line 579\n- app/lib/PlaceCleanup.php, line 618\nThe log line may stay.\n\n2. The release misses a rule that applies to it (rules)\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nMap: handoffs/326-r2b-map.json\nRule FAILURE-IS-A-TICKET: So a failure is never a log line alone\n\nWhen all are done: the builder merges main into PR #3054's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3054's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/326-r2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r2b.zip\n\nRelease: place-funnel-r2b.zip, PR #3054\nrelease-send f4b0955b6005 e2585e5b85",
    "ticket": 326,
    "at": "2026-12-30T18:47:47Z"
+  },
+  {
+   "n": 833,
+   "event": "record",
+   "kind": "decision",
+   "note": "C3 live findings from Jason's phone test (11:44 local, 2026-12-30), scoped as C3b: (1) Where should also take a ZIP code: resolve it through zip_coordinates to the town and state (R28), and show the town it found. (2) Bug: the 'Fill in \"Where \u00b7 Town or city, state\" first' notice from js/tv-ask.js's invalid handler stays after the field is filled and the search succeeds. Fix at the cause, site-wide: an anchored invalid notice clears when its field changes or its form submits. (3) The card photo ('Snap your business card', C4) shows only on the Add path, greyed as coming. For a claim of an existing listing, the spec puts it at the top of Phase 2 as a verification accelerator. C4 adds it to the claim step too, optional. (4) A test path, so staff can run the whole claim without claiming a real listing: a hidden test listing (never public or in search except to staff), with a test email, and an admin Release claim with Undo to reset it. Hometown Theater must not be claimed as a test.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "C3 live findings from Jason's phone test (11:44 local, 2026-12-30), scoped as C3b: (1) Where should also take a ZIP code: resolve it through zip_coordinates to the town and state (R28), and show the town it found. (2) Bug: the 'Fill in \"Where \u00b7 Town or city, state\" first' notice from js/tv-ask.js's invalid handler stays after the field is filled and the search succeeds. Fix at the cause, site-wide: an anchored invalid notice clears when its field changes or its form submits. (3) The card photo ('Snap your business card', C4) shows only on the Add path, greyed as coming. For a claim of an existing listing, the spec puts it at the top of Phase 2 as a verification accelerator. C4 adds it to the claim step too, optional. (4) A test path, so staff can run the whole claim without claiming a real listing: a hidden test listing (never public or in search except to staff), with a test email, and an admin Release claim with Undo to reset it. Hometown Theater must not be claimed as a test.",
+   "ticket": 322,
+   "at": "2026-12-30T18:47:59Z"
   }
  ]
 }
