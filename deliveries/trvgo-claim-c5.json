@@ -1,0 +1,50 @@
+{
+ "zip": "trvgo-claim-c5.zip",
+ "built_on": "12d64cd Sync: 2026-12-30 21:21 UTC",
+ "recorded": "2026-12-30 21:39 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): #322 C5 (spec 'Paste Your Website URL'; move 837): Fill this in from your website on Add and on claiming a listing (signed out and in). ClaimSite reads one public page with the crawler's SiteFetcher (robots.txt, held sites, 3 s/5 s, 1.5 MB, 3 redirects, ports 80/443) and parses it with ListingExtractor (JSON-LD first): Add fills empty fields marked 'Read from your website \u2014 please double-check.' with the NAP tip and Undo; a claim compares website domain, name, phone, street, town (ClaimCard::check reused), a signal never a block, joined to the claim (details.site) and shown to staff (Their website, 'a hint, not proof'). SiteFetcher: every hop checked for a public address and pinned (CURLOPT_RESOLVE), more reserved ranges refused (R18). ListingExtractor reads JSON-LD of every local-business kind. Throttled per network (10/h, 30/day) and per site (20/h). $0, no AI or paid call. FAQ 2726 new, 2440 links it. Tests c5-site.php 131 ok, c4-card.php 78 ok, c3-onboarding.php 76 ok, c3b-zip.php 37 ok, c5-render.mjs 88 ok; map Go; zip check clean. C5 files unchanged since Sync 20:42; built on Sync: 2026-12-30 21:21 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/admin/tools.php": {
+   "sha256": "d3c8a52f86d4a8e4629ba208a4c6831b758bbfb31f31ff9672b5175418677d9e",
+   "live": false
+  },
+  "app/lib/ClaimSite.php": {
+   "sha256": "90ae68bd44b422b2ff11333b88ed9dd047325b291f04b540e40c85628d11d64b",
+   "live": false
+  },
+  "app/lib/crawler/ListingExtractor.php": {
+   "sha256": "e1d58010c7fe6ae53a8bdb808abd01e9c3fe89d99dfd9a059f00b4af7790aae8",
+   "live": false
+  },
+  "app/lib/crawler/SiteFetcher.php": {
+   "sha256": "242a814e60eaa4e47ca7ee1d255069762bf58224cad6084988bfea81c74b8bcd",
+   "live": false
+  },
+  "app/ui/faq/030-the-directory-get-local/2440-what-do-i-need-to-add-or-claim-a-business.md": {
+   "sha256": "e07a966b202cd7aec80082c321bc339c472982fc6cf8e40dd836d89b60a25694",
+   "live": false
+  },
+  "app/ui/faq/030-the-directory-get-local/2726-can-i-fill-in-my-listing-from-my-website.md": {
+   "sha256": "8923287cd8529415adc5be5a38be684854a0fb3e53396472aec62b824c8fed48",
+   "live": false
+  },
+  "website/claim.php": {
+   "sha256": "342d718e6c370a47f6e9367e1bcbc9e3faa801bdc19556aebe66792d2e11c0ef",
+   "live": false
+  },
+  "website/js/claim-site.js": {
+   "sha256": "5e2d89edd8e46724ffa9b40e2f12cc0347d10d18721b3df7d63a49c6849b5d6a",
+   "live": false
+  },
+  "website/listing/api/claim-start.php": {
+   "sha256": "21fa6c515acb89bf8b370588446a883140867301457ae8a727db5432c0ff47e9",
+   "live": false
+  },
+  "website/listing/api/claim.php": {
+   "sha256": "90d98bb8686e7102bc8875d29d29b07608a1f1fac5a2dfed064dc64e08ff3847",
+   "live": false
+  }
+ }
+}
