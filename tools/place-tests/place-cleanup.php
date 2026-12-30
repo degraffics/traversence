@@ -158,6 +158,19 @@ $t('…moved', (int) $n('SELECT geo_hub_id FROM micro_clusters WHERE id = 4') ==
 PlaceCleanup::undo($pdo, $r2['run'], 'Test Admin');
 $t('…and Undo moves it back', (int) $n('SELECT geo_hub_id FROM micro_clusters WHERE id = 4') === 1);
 
+// ---- r2b (Release & QA): a read that fails stops the run before it writes; only a missing table reads as empty
+$pf = PlaceCleanup::plan($pdo);
+$t('…a run is waiting (a merge or park needs the users read)', array_filter($pf['moves'], fn ($m) => $m['kind'] !== 'move') !== []);
+$pdo->exec('ALTER TABLE users RENAME COLUMN home_cluster_id TO hc');   // a forced read error: SELECT … WHERE home_cluster_id fails
+$before2 = $pdo->query('SELECT * FROM micro_clusters ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$threw = '';
+try { PlaceCleanup::apply($pdo, $pf['hash'], 1, 'Test Admin'); } catch (InvalidArgumentException $x) { $threw = $x->getMessage(); }
+$t('a failed read stops the run with its reason, and nothing changes (no town removed, no ledger row)', str_contains($threw, 'Stopped before changing anything') && $pdo->query('SELECT * FROM micro_clusters ORDER BY id')->fetchAll(PDO::FETCH_ASSOC) === $before2
+    && (int) $n('SELECT COUNT(*) FROM place_cleanup_runs WHERE undone_at IS NULL') === 0, $threw);
+$pdo->exec('ALTER TABLE users RENAME COLUMN hc TO home_cluster_id');
+$pdo->exec('DROP TABLE crawl_jobs');
+$t('a table this site doesn\'t have still reads as empty (nothing to move)', PlaceCleanup::plan($pdo)['hash'] === $pf['hash']);
+
 // ---- the hub coverage check
 $cv = PlaceCoverage::count($pdo);
 $t('coverage: counts every ZIP and county in our data', $cv['zips'] === 10 && $cv['counties'] === 6, $cv);

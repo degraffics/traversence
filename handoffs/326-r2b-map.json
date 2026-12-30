@@ -1,0 +1,154 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r2b",
+ "checked_against": "degraffics/traverse-3way-sync main 61ded81 (Sync: 2026-12-30 18:10 UTC; r2 live, Release #907)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:plan"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:undo"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_overrides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "user_places",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_subgroups",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_runs",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_moves",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "situation_gaps",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "crawl_jobs",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceCleanup.php:plan",
+  "app/lib/PlaceCleanup.php:apply",
+  "app/lib/PlaceCleanup.php:undo"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "PlaceCleanup's reads fail closed (a forced read error stops the run; a missing table reads as empty)",
+   "expected": "40 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places",
+   "account": "executive",
+   "width": 390,
+   "element": "Every place under a hub; Towns filed in the wrong area",
+   "expected": "the Towns filed in the wrong area card opens signed in with no sideways scroll; nothing on it changed",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#how-does-a-new-business-or-place-get-filed-in-the-right-area",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "still says how wrongly filed towns are moved (unchanged by r2b), no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No public page: an admin library fix (manifests local/taxonomy)."
+}
