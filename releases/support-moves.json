@@ -9348,6 +9348,18 @@
    "verdict": "go",
    "sha": "230c766c9eb90ed5f56b409b9f650e713c11b781",
    "at": "2026-12-30T16:41:24Z"
+  },
+  {
+   "n": 701,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: the zip removes something that is live.\nNext, the builder: put back what is listed.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/lib/crawler/IntakeStager.php\nRemoved: defaultGeoHubId\n\nThen the builder pushes the new zip to PR #3046. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in \"drops\" in releases/handover/place-funnel-r1.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.\n\nTime allowed for the Tier 4 executive, if a removal is meant, counted from the builder's ticket record: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).\nTime allowed for the builder, counted from the record of that check: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3046's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/place-funnel-r1.zip --mirror \"<mirror folder>\" --session session_01CXLi5iiJym828fzg8JnC3D --drops '<\"drops\" in the handover json>' --callers-checked '<\"callers_checked\" in the handover json>'\n\nRelease: place-funnel-r1.zip, PR #3046\nReason code: drop/name (exit 1)\nrelease-send e107b7c66933 6111ac362b",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: the zip removes something that is live.\nNext, the builder: put back what is listed.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/lib/crawler/IntakeStager.php\nRemoved: defaultGeoHubId\n\nThen the builder pushes the new zip to PR #3046. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in \"drops\" in releases/handover/place-funnel-r1.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.\n\nTime allowed for the Tier 4 executive, if a removal is meant, counted from the builder's ticket record: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).\nTime allowed for the builder, counted from the record of that check: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3046's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/place-funnel-r1.zip --mirror \"<mirror folder>\" --session session_01CXLi5iiJym828fzg8JnC3D --drops '<\"drops\" in the handover json>' --callers-checked '<\"callers_checked\" in the handover json>'\n\nRelease: place-funnel-r1.zip, PR #3046\nReason code: drop/name (exit 1)\nrelease-send e107b7c66933 6111ac362b",
+   "ticket": 326,
+   "at": "2026-12-30T16:45:27Z"
   }
  ]
 }
