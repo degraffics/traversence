@@ -1,0 +1,136 @@
+{
+ "ticket": 58,
+ "release": "cart-sweep-58",
+ "checked_against": "degraffics/traverse-3way-sync main a3be618 (Sync 2026-12-29 23:17 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/Scheduler.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/faq/080-go-codes-and-short-links/0160-what-happens-after-i-place-an-order-in-the-new-cart.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "cart_holds",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "cart_hold_items",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "job_runs",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartHold.php:sweep",
+  "app/lib/CartHold.php:step",
+  "app/lib/CartHold.php:ensure",
+  "app/lib/Scheduler.php:run",
+  "app/lib/Scheduler.php:keepPace",
+  "app/lib/QuickBooksPay.php:voidHold"
+ ],
+ "new": [
+  {
+   "ref": "app/scripts/cart_hold_tick.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "cart_hold_tick",
+     "CartHold::sweep",
+     "minute job cart"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/CartHold.php:voidWait",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "voidWait",
+     "void_next_at",
+     "1, 2, 5, 15, 60",
+     "backoff void"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/migrations/2026-12-30-cart-hold-void-next-at.sql",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "void_next_at",
+     "void_tries"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/cart.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/cart-tests/test_cart_sweep.php on MariaDB",
+   "expected": "PASS: cart_hold_tick is a Fast every-minute job (AUTO, CRITICAL, PACED, outside: Intuit) that runs CartHold::sweep; a left order ends at the first minute past window_max; a void with no answer is sent again only at 1, 2, 5, 15, 60 minutes then hourly, by the sweep or the page; the migration is add-only and safe twice",
+   "stage": "Build",
+   "tool": "tools/cart-tests/test_cart_sweep.php"
+  },
+  {
+   "page": "/qr/cart.php",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/cart-tests/test_cart_hold.php",
+   "expected": "PASS: the money core unchanged",
+   "stage": "Build",
+   "tool": "tools/cart-tests/test_cart_hold.php"
+  },
+  {
+   "page": "/admin/config",
+   "account": "executive",
+   "width": 1280,
+   "element": "tools/scheduler-tests/cart-hold-tick-schedule-test.php",
+   "expected": "PASS: its cron line held at every minute and put back",
+   "stage": "Build",
+   "tool": "tools/scheduler-tests/cart-hold-tick-schedule-test.php"
+  }
+ ]
+}
