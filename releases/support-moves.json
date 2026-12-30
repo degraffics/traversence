@@ -9086,6 +9086,18 @@
    "evidence": "Design changes done (PM's review): the cluster panel lists only the ZIP's own zone's clusters, nearest first, short labels, nothing preselected, Add disabled until chosen; 'No cluster in <zone> yet: create one below'; with no zone or no hub only 'Leave it unplaced'; never another zone's cluster. New zip sha256 67d499d78e9db5f50b7b3d1bf44e8ec8a1c950f8e60ec9582d90e0015572d6e4 (head b7e3919). Tests 40 ok; renders handoffs/326-r1/panel-1280.png, panel-390.png.",
    "ticket": 326,
    "at": "2026-12-30T16:23:41Z"
+  },
+  {
+   "n": 681,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: the release misses a rule that applies to it.\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/322-c2b-map.json, rule R7: End to end, verified, before anything ships\n- handoffs/322-c2b-map.json, rule D0184-3-signed-in: no gate ever loaded the page signed in on live is not acceptable\n\nIf only the map changed: the builder pushes it to PR #3044. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3044. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3044's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-c2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c2b.zip\n\nRelease: trvgo-claim-c2b.zip, PR #3044\nReason code: rules (exit 1)\nrelease-send 551293cc9e7e f09abb089c",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: the release misses a rule that applies to it.\nNext, the builder: run the command below and correct what it names, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/322-c2b-map.json, rule R7: End to end, verified, before anything ships\n- handoffs/322-c2b-map.json, rule D0184-3-signed-in: no gate ever loaded the page signed in on live is not acceptable\n\nIf only the map changed: the builder pushes it to PR #3044. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3044. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3044's branch, with main merged in:\npython3 tools/page-audit/rules_check.py handoffs/322-c2b-map.json --mirror \"<mirror folder>\" --zip releases/handover/trvgo-claim-c2b.zip\n\nRelease: trvgo-claim-c2b.zip, PR #3044\nReason code: rules (exit 1)\nrelease-send 551293cc9e7e f09abb089c",
+   "ticket": 322,
+   "at": "2026-12-30T16:27:41Z"
   }
  ]
 }
