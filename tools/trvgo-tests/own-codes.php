@@ -100,7 +100,11 @@ $a = OwnCodes::create($pdo, 7, 'https://example.com/promo', 'Chamber promo');
 $ok($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', ' ')) !== '', 'assigning needs a reason');
 $ok($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'nobody@example.com', 'x')) !== '' && $throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '999', 'x')) !== '', 'an unknown member or listing is told');
 $ok($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'a@staff.traversence.invalid', 'x')) !== '', 'a staff login can\'t be given one');
+$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x', 'offer')), 'Coming'), 'offering one for a price is coming (C2c), and says so');
+$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x', 'plan')), 'Core'), 'onto their plan: refused for a business not on Core or higher');
+$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', 'x', 'plan')), 'QR plan'), 'onto their plan: refused for a member with no QR plan');
 $ok(OwnCodes::assign($pdo, 9, $a['id'], '1234', 'Chamber partner, Jan 2027') === "Joe's Pizza (listing #1234)", 'assigned to a business by its listing number');
+$ok(OwnCodes::assigned($pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC))['how'] === 'grant', 'the record says how (a free grant)');
 $row = $pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC);
 $ok((int) $row['entity_id'] === 1234 && (int) $row['dynamic'] === 1 && !OwnCodes::is($row, $pdo), 'theirs now: a dynamic code, no longer ours');
 $rec = OwnCodes::assigned($row);
@@ -109,7 +113,9 @@ $ok($throws(fn () => OwnCodes::repoint($pdo, 9, $a['id'], '/claim.php')) !== '',
 $ok(OwnCodes::unassign($pdo, 9, $a['id']) === "Joe's Pizza (listing #1234)" && OwnCodes::is(OwnCodes::get($pdo, $a['id']), $pdo), 'Undo takes it back: ours again');
 $ok(count((array) json_decode(OwnCodes::get($pdo, $a['id'])['payload'], true)['assign_log']) === 1, 'the assign and its Undo stay in the record');
 $ok($throws(fn () => OwnCodes::unassign($pdo, 9, $a['id'])) !== '', 'nothing to take back is told');
-OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', 'Event host');
+$pdo->exec("CREATE TABLE member_plans (user_id INTEGER, product TEXT, status TEXT)"); $pdo->exec("INSERT INTO member_plans VALUES (20, 'qr', 'active')");
+OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', 'Event host', 'plan');
+$ok(OwnCodes::assigned($pdo->query('SELECT * FROM short_codes WHERE id = ' . $a['id'])->fetch(PDO::FETCH_ASSOC))['how'] === 'plan', 'onto a member\'s QR plan when they have one');
 $pdo->exec('UPDATE short_codes SET owner_user_id = 21 WHERE id = ' . $a['id']);   // it moved on (theirs to give)
 $ok($throws(fn () => OwnCodes::unassign($pdo, 9, $a['id'])) !== '', 'after it moved on, it isn\'t ours to take back');
 
@@ -139,6 +145,7 @@ if (is_file("$root/app/admin/tools.php")) {
     $ok(substr_count($seg, "['link', 'Opens (any link, or a page on traversence.com)'") === 2, 'create\'s and Repoint\'s Opens: any link, named link');
     $ok(str_contains($seg, "'key' => 'assign'") && str_contains($seg, "Access::can('market/codes.assign'") && str_contains($seg, "'rules' => [['assign',"), 'Assign sits behind market/codes.assign, listed in Permissions');
     $ok(str_contains($seg, "'key' => 'unassign'"), 'an assigned code\'s drawer offers Undo');
+    $ok(str_contains($seg, "['how', 'How', 'select'"), 'Assign asks how (grant, onto their plan, offer: coming)');
     $ok(str_contains($seg, "'edit' => ['min' => 'staff'") && str_contains($seg, "'act' => function"), 'repoint, Undo and off/on sit behind market/codes.edit');
     $ok(str_contains($seg, "'key' => 'undo'") && str_contains($seg, "'key' => 'repoint'"), 'the drawer offers Repoint and Undo');
 }
