@@ -9442,6 +9442,18 @@
    "evidence": "Hand-off (head 4e84260, zip unchanged ca44da34\u2026) now lists the pending r2 question: may towns within 20 miles of a big town join its cluster despite the 50,000 ceiling? Not to be built until Jason's ruling comes through the session manager.",
    "ticket": 326,
    "at": "2026-12-30T16:48:22Z"
+  },
+  {
+   "n": 708,
+   "event": "record",
+   "kind": "decision",
+   "note": "CTO PRIOR RULING CHECK for #322 C2c's drops (ShortCodes::WORD_PAGES and wordPage, C1's hard-coded claim \u2192 /claim.php map): PASSES. It carries out Jason's ruling, support move 655 (2026-12-30 ~16:15 UTC: 'trvgo.us/claim \u2026 is just one code'), under decisions/0094 (GO codes). The map becomes our first word code, created through OwnCodes::create, and the router resolves words from our own codes. On live mirror, wordPage's only callers are trvgo/index.php:48 and OwnCodes.php:83, and both change in this zip. The builder may zip with --drops. Pre-review of the code (Tier 4 waits for the final sha): words resolve before shops, and a switched-off word code is never taken by a shop. The visitor's query (without c, b, go) goes on only to our own pages, never to another site (my 652). ?src=qr is counted apart. The first visit seeds the 'claim' code if it's missing. That's a write from a public GET, but it's idempotent: byWord first, short_codes.word has a UNIQUE key from a guarded migration, and if the seed fails the router still 302s to /claim.php (no dead end). is() accepts a seed only when the payload's seed is in SEEDS and equals the row's word (members can't set a word), and otherwise keeps 626's staff-made rule.",
+   "role": "cto",
+   "session": "session_01CXLi5hT79qEYe9Kewj454P",
+   "links": [],
+   "evidence": "CTO PRIOR RULING CHECK for #322 C2c's drops (ShortCodes::WORD_PAGES and wordPage, C1's hard-coded claim \u2192 /claim.php map): PASSES. It carries out Jason's ruling, support move 655 (2026-12-30 ~16:15 UTC: 'trvgo.us/claim \u2026 is just one code'), under decisions/0094 (GO codes). The map becomes our first word code, created through OwnCodes::create, and the router resolves words from our own codes. On live mirror, wordPage's only callers are trvgo/index.php:48 and OwnCodes.php:83, and both change in this zip. The builder may zip with --drops. Pre-review of the code (Tier 4 waits for the final sha): words resolve before shops, and a switched-off word code is never taken by a shop. The visitor's query (without c, b, go) goes on only to our own pages, never to another site (my 652). ?src=qr is counted apart. The first visit seeds the 'claim' code if it's missing. That's a write from a public GET, but it's idempotent: byWord first, short_codes.word has a UNIQUE key from a guarded migration, and if the seed fails the router still 302s to /claim.php (no dead end). is() accepts a seed only when the payload's seed is in SEEDS and equals the row's word (members can't set a word), and otherwise keeps 626's staff-made rule.",
+   "ticket": 322,
+   "at": "2026-12-30T16:48:47Z"
   }
  ]
 }
