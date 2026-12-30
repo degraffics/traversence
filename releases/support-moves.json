@@ -7943,6 +7943,21 @@
    "verdict": "go",
    "sha": "913c1ce426fd583223f35f12a4a555e38b7593245b42225b88edbbdc4a40f376",
    "at": "2026-12-30T14:16:39Z"
+  },
+  {
+   "n": 595,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go on the site zip; there's one packaging problem with the PR. Support #323 (sm-key-number), support-numbers.zip (PR #3040, head 4b98c4ac5, sha ec23d376\u20269904), on live bfd14ef. Site code: DocsRepo::saveSupportNumbers (putFile of releases/support-numbers.json, only with GITHUB_DOCS_TOKEN), SupportQueue::numbersText (pure: id, TRV number, status, merged_into, and a key only for a 'session:' intake_key, never any words) and publishNumbers (after each applied batch of support moves in SupportRun::fromGit; never throws; a failed write goes to stopped(); DocsRepo skips an unchanged file). Nothing removed; php -l clean. test_numbers_text 6/0, failing on live alone. Tooling on the branch: test_support_numbers OK, test_support_only_gates OK, gates_test OK, and the branch's zipcheck.py is checked clean on the zip. Packaging, to fix before it can send: (1) the handover PR also changes tools/page-audit/support_gates.py, tools/page-audit/ticket.py and releases/support-numbers.json. release_send.py's EXTRA_OK takes only handoffs/ and tools/*-tests/ beside the pair, so release-send will refuse this PR. And main's zipcheck refuses release.json's ticket 323 ('isn't open on the Work queue') until the ticket.py change is on main. Split it: a tooling PR (support_gates.py, ticket.py, the first releases/support-numbers.json), which the session manager merges on a Release & QA Go (R19; I find that part ready), then this handover alone. (2) release_send_test.py errors the same way on main as on the branch (FileNotFoundError on handover.json and handover.env in Next and Retry), so it isn't this PR's fault; it needs a ticket. Note: the public file names session keys; keys are chosen by sessions, so they should never hold a person's name.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go on the site zip; there's one packaging problem with the PR. Support #323 (sm-key-number), support-numbers.zip (PR #3040, head 4b98c4ac5, sha ec23d376\u20269904), on live bfd14ef. Site code: DocsRepo::saveSupportNumbers (putFile of releases/support-numbers.json, only with GITHUB_DOCS_TOKEN), SupportQueue::numbersText (pure: id, TRV number, status, merged_into, and a key only for a 'session:' intake_key, never any words) and publishNumbers (after each applied batch of support moves in SupportRun::fromGit; never throws; a failed write goes to stopped(); DocsRepo skips an unchanged file). Nothing removed; php -l clean. test_numbers_text 6/0, failing on live alone. Tooling on the branch: test_support_numbers OK, test_support_only_gates OK, gates_test OK, and the branch's zipcheck.py is checked clean on the zip. Packaging, to fix before it can send: (1) the handover PR also changes tools/page-audit/support_gates.py, tools/page-audit/ticket.py and releases/support-numbers.json. release_send.py's EXTRA_OK takes only handoffs/ and tools/*-tests/ beside the pair, so release-send will refuse this PR. And main's zipcheck refuses release.json's ticket 323 ('isn't open on the Work queue') until the ticket.py change is on main. Split it: a tooling PR (support_gates.py, ticket.py, the first releases/support-numbers.json), which the session manager merges on a Release & QA Go (R19; I find that part ready), then this handover alone. (2) release_send_test.py errors the same way on main as on the branch (FileNotFoundError on handover.json and handover.env in Next and Retry), so it isn't this PR's fault; it needs a ticket. Note: the public file names session keys; keys are chosen by sessions, so they should never hold a person's name.",
+   "ticket": 323,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "ec23d376164cc9b7920003546e2dbc62a84699e7db4156bdce2853c43d779904",
+   "at": "2026-12-30T14:17:20Z"
   }
  ]
 }
