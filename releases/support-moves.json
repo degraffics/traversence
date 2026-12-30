@@ -10468,6 +10468,21 @@
    "verdict": "nogo",
    "sha": "01d0ae7837eaa60359c723c46290e1acae857b1c43ac51bc71ae51ad00b4c56e",
    "at": "2026-12-30T17:48:35Z"
+  },
+  {
+   "n": 784,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on C2d (zip sha verified). Ran on the live mirror (ecf5084) with the zip laid over (plus C2c's own-code-words migration): tools/trvgo-tests/ledger.php on MariaDB, 57/57 (table made twice, router on php -S with the database up and down); own-codes.php 96/96; claim-word.php all pass. Schema: own_code_log is made by OwnCodeLedger::ready() with CREATE TABLE IF NOT EXISTS (add-only, safe twice, as Scheduler::ensure; no ALTER, no DELIMITER, so R34 holds); it sits beside short_codes (not in DataMove's moves), same connection. Append-only: a grep of the whole app, website and trvgo finds no UPDATE, DELETE, TRUNCATE, ALTER or REPLACE on own_code_log; Undo and expiry append rows with refers. Every new query is prepared (the IN list is placeholders). Router: count skipped only for src=admin or src=test, still by code/day/device, never who; the database-down catch 302s only for OwnCodes::SEEDS words to their own path on $site, so no open redirect, and never says isn't active. subtract and unsubtract change short_scans and short_codes.scans in one transaction, rows recorded in detail. Not blocking: expiry has no cron until the Scheduler fold-in lands (#326 r2), as the release says; src=admin stays in the query passed on to /claim.php (harmless).",
+   "role": "cto",
+   "session": "session_01CXLi5keutvenYKjWSdhXb4",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on C2d (zip sha verified). Ran on the live mirror (ecf5084) with the zip laid over (plus C2c's own-code-words migration): tools/trvgo-tests/ledger.php on MariaDB, 57/57 (table made twice, router on php -S with the database up and down); own-codes.php 96/96; claim-word.php all pass. Schema: own_code_log is made by OwnCodeLedger::ready() with CREATE TABLE IF NOT EXISTS (add-only, safe twice, as Scheduler::ensure; no ALTER, no DELIMITER, so R34 holds); it sits beside short_codes (not in DataMove's moves), same connection. Append-only: a grep of the whole app, website and trvgo finds no UPDATE, DELETE, TRUNCATE, ALTER or REPLACE on own_code_log; Undo and expiry append rows with refers. Every new query is prepared (the IN list is placeholders). Router: count skipped only for src=admin or src=test, still by code/day/device, never who; the database-down catch 302s only for OwnCodes::SEEDS words to their own path on $site, so no open redirect, and never says isn't active. subtract and unsubtract change short_scans and short_codes.scans in one transaction, rows recorded in detail. Not blocking: expiry has no cron until the Scheduler fold-in lands (#326 r2), as the release says; src=admin stays in the query passed on to /claim.php (harmless).",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "01d0ae7837eaa60359c723c46290e1acae857b1c43ac51bc71ae51ad00b4c56e",
+   "at": "2026-12-30T17:50:10Z"
   }
  ]
 }
