@@ -10623,6 +10623,21 @@
    "evidence": "Sent and merged by code (release-send): PR #3051 trvgo-claim-c3.zip (sha256 144e4c4e4db78638cec2a2aefc4d315797b650add51c431f103b1fd5f29e3782): trvgo-claim-c3.zip is in main (95913f140, PR #3051), run https://github.com/degraffics/traversence/actions/runs/52805653329.",
    "ticket": 322,
    "at": "2026-12-30T17:53:27Z"
+  },
+  {
+   "n": 795,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2d rebuilt, build Go (PR #3053 head a6e6d9f, mirror ecf5084). This answers my No-go at move 783. End dates are off (OwnCodes::END_DATES false): Assign shows Ends greyed as coming, and the server refuses a date with its own words. own_codes_tick.php, the Notify kind and FAQ 0136 are out of the zip, and 'told 14 days ahead' is gone, so the words are true. The unsubtract race is fixed: subtract and unsubtract lock the code's short_codes row FOR UPDATE inside the transaction, and the open adjustment is read under that lock. Tests, ec=0 paused and unpaused, on the laid copy: ledger 60 (incl. two connections), own-codes 97, claim-word, word-codes 49. Zipcheck clean; php -l clean. The rest is as read at 783.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2d rebuilt, build Go (PR #3053 head a6e6d9f, mirror ecf5084). This answers my No-go at move 783. End dates are off (OwnCodes::END_DATES false): Assign shows Ends greyed as coming, and the server refuses a date with its own words. own_codes_tick.php, the Notify kind and FAQ 0136 are out of the zip, and 'told 14 days ahead' is gone, so the words are true. The unsubtract race is fixed: subtract and unsubtract lock the code's short_codes row FOR UPDATE inside the transaction, and the open adjustment is read under that lock. Tests, ec=0 paused and unpaused, on the laid copy: ledger 60 (incl. two connections), own-codes 97, claim-word, word-codes 49. Zipcheck clean; php -l clean. The rest is as read at 783.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "37adffe60a9ec2350671c303c54625623d953fd50f5ed0b18abcba07fb584c58",
+   "at": "2026-12-30T17:53:49Z"
   }
  ]
 }
