@@ -7348,6 +7348,26 @@
    "run": "52685211345",
    "evidence": "Actions run 52685211345 started (call st-1252-261230051502)",
    "session": "st-1252-261230051502"
+  },
+  {
+   "n": 550,
+   "task": 1252,
+   "ticket": 178,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ticket's request (allow list in app/data/support-paused.json, together:true, tickets 5,6 and the linked support tickets) is already live: release #864 went live and byte-checked; verify run 51842478821 gave Go; re-ran php tools/support-step5-tests/support-allow-list-test.php $SITE_APP: 'all 28 passed'. Task #1211 ('crawler assigns only Open hubs') is a mis-located cause from Diagnose step 3, unrelated to this ticket's request or Done-when; its build job failed twice with no release (machinery ticket TRV-20261228-00004 covers the failure). Rerunning would build off-request work, so it is withdrawn (Tier I, decided here).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1211,
+     "reason": "Not this ticket's work: the request and Done-when (support-allow-list-test passes) are already met by release #864 and the test passes 28/28; the crawler Open-hubs cause was mis-located and its build job failed twice."
+    },
+    {
+     "type": "reply",
+     "body": "Answer to the escalation: task #1211 is withdrawn, not rerun. The ticket's Done-when (support-allow-list-test passes) is met: release #864 is live and the test passes (all 28). The crawler Open-hubs fix is unrelated to this request. The build-job failure is tracked on machinery ticket TRV-20261228-00004. Ready to verify and close."
+    }
+   ],
+   "session": "st-1252-261230051502"
   }
  ]
 }
