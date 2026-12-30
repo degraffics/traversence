@@ -247,3 +247,10 @@ written again (`DRAFT_V` 3).
 - **The team gets guides to 70; no person publishes at 70+** (Jason, 2026-11-27: "Guides should be able to reach 70 or
   better, especially now that we have a team in place"; decisions/0181). The 2026-10-30 auto-publish at 70 stands. The
   Editorial Director's lane works drafts under 70 and meets the St. Johns fact-check (line 102) itself.
+
+**Note (2026-12-30, support #326, move 741; release place-funnel-r3a), carrying out Jason's ruling on §3's picks:** "a community's
+20 minutes" becomes each town's and community's drive band: 15, 30 or 60 minutes by density (`TownNearby`; `Guides::reach` turns
+the band into the straight line TravelLegs' estimate puts at that drive: about 5.4, 17.3 or 36.5 miles). A city's own town was
+10 miles and is now its band too; a region's whole zone and a sub-group's 6 miles are unchanged; Care stays the nearest, however
+far. The same towns show on the guide as "Nearby, within a N-minute drive", with openrouteservice's times where we hold them and
+"about" estimates otherwise.

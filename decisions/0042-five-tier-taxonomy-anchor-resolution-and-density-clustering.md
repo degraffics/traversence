@@ -186,3 +186,12 @@ Lakeside, Bourdon Ranch, Rio Vista Estates, Jones Ranch, Cheney Ranch, Pia Mesa,
 Park, …) and no organisations. The scan runs on demand from the page for now; running it as the crawler
 ingests new listings, and making accepted names searchable (a search for a sub-group resolving to its
 cluster), are the next steps. The Single Home Rule is unchanged: a listing's home stays its cluster.
+
+**Note (2026-12-30, support #326, moves 712 and 741; release place-funnel-r3a):** clusters are uncapped (Jason, move 712:
+"clustering for top down filtering, so why limit it by size or town count"). The 50,000 ceiling, the 5-town cap and the platform
+spec §2's "3–5 towns" are replaced. A town joins the cluster whose anchor (its largest town) is within 20 miles of it, measured from
+the anchor and not from a moving centre; a town within 20 miles of two anchors joins the nearer; one town, one cluster. That
+20 miles is only the join radius. "Nearby" is no longer a distance (Jason, move 741, Option A, which keeps the stored Cluster tier
+and its Community guides): it is computed at view time by drive time, 15, 30 or 60 minutes by how densely people live within 10
+miles of the town (`TownNearby`, the 2020 population in `zip_coordinates`; the lines in Thresholds, adopted by the CTO). The
+Concentric Taxonomy Fallback's adjacent cluster is a town within its band's minutes.
