@@ -12075,6 +12075,133 @@
    "evidence": "Record correction: move 901 (the CTO's Tier 4 Go on r2c zip 14395021) names session_01CXLi5jgT6s4m3hVJ1mZkRW, but the reviewing session was session_01CXLi5i3FjBifNbC4k9TuEz (the CTO's own report). The tool can't amend a record. Non-blocking notes for r3: no test for MAX_S or for a waiting merge taking no slot; the waitsOn reads aren't time-bounded before the first move is done.",
    "ticket": 326,
    "at": "2026-12-30T20:09:30Z"
+  },
+  {
+   "n": 903,
+   "event": "record",
+   "kind": "release",
+   "note": "C4 handed over: PR #3058 (head 3f7311b6), trvgo-claim-c4.zip sha256 4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53, built on Sync 19:41 UTC (edf40d5). Card photo on Add and claim (signed out/in) via upload target claim_card; private claims folder, path only in listing_claims.details.card; staff Claims record; purged when decided; reading = AI use claim_card, off (R36, move 886 option b). Tests c4-card 61, c3-onboarding 76, c3b-zip 37, c4-render 66 ok; map Go; preflight passed. Renders handoffs/322-c4/. Gates needed: PM planning+design, Release & QA build, Tier 4 CTO and CFO.",
+   "role": "Builder (C4)",
+   "session": "session_01CXLi5i4XNnYb9MST73zkgz",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3058"
+   ],
+   "evidence": "C4 handed over: PR #3058 (head 3f7311b6), trvgo-claim-c4.zip sha256 4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53, built on Sync 19:41 UTC (edf40d5). Card photo on Add and claim (signed out/in) via upload target claim_card; private claims folder, path only in listing_claims.details.card; staff Claims record; purged when decided; reading = AI use claim_card, off (R36, move 886 option b). Tests c4-card 61, c3-onboarding 76, c3b-zip 37, c4-render 66 ok; map Go; preflight passed. Renders handoffs/322-c4/. Gates needed: PM planning+design, Release & QA build, Tier 4 CTO and CFO.",
+   "ticket": 322,
+   "at": "2026-12-30T20:11:54Z"
+  },
+  {
+   "n": 904,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, C4 trvgo-claim-c4 (PR #3058), option (b) per move 887. The business-card photo is on both paths, per Jason (move 837): Add, the guest claim and the signed-in claim. It goes through the one uploader (R31), is kept private outside the web root (0600), and only its path is stored on the claim. Staff see it on the claims record, and it's deleted when the claim is decided. Reading the card is AI feature claim_card (Haiku, 50 a day, every call counted), off until Jason rules on (a). FAQ 2725 is new and 2440 is updated.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, C4 trvgo-claim-c4 (PR #3058), option (b) per move 887. The business-card photo is on both paths, per Jason (move 837): Add, the guest claim and the signed-in claim. It goes through the one uploader (R31), is kept private outside the web root (0600), and only its path is stored on the claim. Staff see it on the claims record, and it's deleted when the claim is decided. Reading the card is AI feature claim_card (Haiku, 50 a day, every call counted), off until Jason rules on (a). FAQ 2725 is new and 2440 is updated.",
+   "ticket": 322,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:12:41Z"
+  },
+  {
+   "n": 905,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approve. I looked at handoffs/322-c4/ add-2-off and claim-3b-differs at 390: no sideways scroll. The words are true with reading off ('Got your card. It's kept private for our team's quick check. Filling this in from it is coming: please type your details below.'). The privacy line reads 'For verification & quick setup only, never shown publicly' (Jason's spec). Take it again and Remove photo are there. A difference never blocks ('our team takes a quick look, and nothing is held up'). A failed read offers typing (R26).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approve. I looked at handoffs/322-c4/ add-2-off and claim-3b-differs at 390: no sideways scroll. The words are true with reading off ('Got your card. It's kept private for our team's quick check. Filling this in from it is coming: please type your details below.'). The privacy line reads 'For verification & quick setup only, never shown publicly' (Jason's spec). Take it again and Remove photo are there. A difference never blocks ('our team takes a quick look, and nothing is held up'). A failed read offers typing (R26).",
+   "ticket": 322,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:12:45Z"
+  },
+  {
+   "n": 906,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CFO Tier 4 money review, zip sha 4c76\u20260b53 (PR #3058 head 3f7311b6). Off nothing spends: AiClient::FEATURES claim_card defaults enabled=false; ClaimCard::read returns state 'off' before any call when ClaimCard::reading() is false (feature off or no Claude route), so no API call and no ai_jobs cost. On is one switch (AI use \u2192 claim_card): every read goes through AiClient::allow (Claude on, month AI cap, API balance floor, feature enabled, per_day 50, workflow share) and AiClient::record logs each done and failed call into ai_jobs (counted in the cap); Haiku route only (ROUTES claude, INPUT private, never Gemini). Storage: a ~1600px JPEG in the existing claims folder, moved to the existing private S3 via Store::keep (decisions/0123, same as claim documents), deleted on decision (ClaimCard::purge) or after a day if unfinished: no new paid service. No charge/invoice/payment path touched (R29). Not ruling on turning it on: that R36 exception stays Jason's (move 887).",
+   "role": "cfo",
+   "session": "session_01CXLi5kRGcfZeSPtC7QcuwM",
+   "links": [],
+   "evidence": "Gate tier4: Go. CFO Tier 4 money review, zip sha 4c76\u20260b53 (PR #3058 head 3f7311b6). Off nothing spends: AiClient::FEATURES claim_card defaults enabled=false; ClaimCard::read returns state 'off' before any call when ClaimCard::reading() is false (feature off or no Claude route), so no API call and no ai_jobs cost. On is one switch (AI use \u2192 claim_card): every read goes through AiClient::allow (Claude on, month AI cap, API balance floor, feature enabled, per_day 50, workflow share) and AiClient::record logs each done and failed call into ai_jobs (counted in the cap); Haiku route only (ROUTES claude, INPUT private, never Gemini). Storage: a ~1600px JPEG in the existing claims folder, moved to the existing private S3 via Store::keep (decisions/0123, same as claim documents), deleted on decision (ClaimCard::purge) or after a day if unfinished: no new paid service. No charge/invoice/payment path touched (R29). Not ruling on turning it on: that R36 exception stays Jason's (move 887).",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:13:48Z"
+  },
+  {
+   "n": 907,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C4 build Go (PR #3058 head 3f7311b, mirror after git pull). Tests ec=0 paused and unpaused on the laid copy: c4-card 61, c3-onboarding 76, c3b-zip 37; on live alone c4-card ec=2 (new). Zipcheck clean; php -l and node --check clean. Checked as asked. (1) Upload target claim_card: the guest check runs canSend first, which needs X-CSRF-Token to equal the session's token (hash_equals), an active session, mode add|claim and an entity on a claim. Types are jpg/png/webp only, by MIME with sniff, max 10 MB. The file is re-encoded to a 1600 px JPEG with no camera data, and the upload's own temp is removed in finally. (2) Never public: the photo is kept under Store::claimsRoot (CLAIM_STORAGE, or traversence-private/claims outside the web root, AccountBoundary-checked), with an .htaccess deny, 0700 dirs and a 0600 file. The path is 24 random hex, and okPath() refuses anything else. Only listing_claims.details.card holds the path. Staff read it at /admin/claims.php?card=<claim id>, behind tv_crawler_require_admin, with nosniff and no-store; on S3 it's a short private link. The photo is purged on decision, and a failed purge opens a ticket. (3) Reading off: claim_card's default is false, and read() returns 'off' before any AiClient call when reading() is false; on, it goes through AiClient::allow and record (cap, runs a day), Claude only. (4) Photo skipped or failed: attach() returns false when no photo is waiting, and catches every Throwable (logged plus one keyed ticket). It's called after the claim is made, in claim-start confirm and in claim.php confirm and add_confirm, so the claim never depends on it. The JS escapes read fields (esc) before innerHTML; no browser dialogs.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C4 build Go (PR #3058 head 3f7311b, mirror after git pull). Tests ec=0 paused and unpaused on the laid copy: c4-card 61, c3-onboarding 76, c3b-zip 37; on live alone c4-card ec=2 (new). Zipcheck clean; php -l and node --check clean. Checked as asked. (1) Upload target claim_card: the guest check runs canSend first, which needs X-CSRF-Token to equal the session's token (hash_equals), an active session, mode add|claim and an entity on a claim. Types are jpg/png/webp only, by MIME with sniff, max 10 MB. The file is re-encoded to a 1600 px JPEG with no camera data, and the upload's own temp is removed in finally. (2) Never public: the photo is kept under Store::claimsRoot (CLAIM_STORAGE, or traversence-private/claims outside the web root, AccountBoundary-checked), with an .htaccess deny, 0700 dirs and a 0600 file. The path is 24 random hex, and okPath() refuses anything else. Only listing_claims.details.card holds the path. Staff read it at /admin/claims.php?card=<claim id>, behind tv_crawler_require_admin, with nosniff and no-store; on S3 it's a short private link. The photo is purged on decision, and a failed purge opens a ticket. (3) Reading off: claim_card's default is false, and read() returns 'off' before any AiClient call when reading() is false; on, it goes through AiClient::allow and record (cap, runs a day), Claude only. (4) Photo skipped or failed: attach() returns false when no photo is waiting, and catches every Throwable (logged plus one keyed ticket). It's called after the claim is made, in claim-start confirm and in claim.php confirm and add_confirm, so the claim never depends on it. The JS escapes read fields (esc) before innerHTML; no browser dialogs.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:14:18Z"
+  },
+  {
+   "n": 908,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed d87c0cb546ed84b2496d576d997f01d6e0479102 for PR #3057 place-funnel-r2c.zip (sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed d87c0cb546ed84b2496d576d997f01d6e0479102 for PR #3057 place-funnel-r2c.zip (sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9): send.py passed; merging.",
+   "ticket": 326,
+   "at": "2026-12-30T20:15:47Z"
+  },
+  {
+   "n": 909,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3057 place-funnel-r2c.zip (sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9): place-funnel-r2c.zip is in main (d87c0cb54, PR #3057), run https://github.com/degraffics/traversence/actions/runs/52830397405.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3057 place-funnel-r2c.zip (sha256 14395021e8a638331ee52a8e07bc0875f116a6089c781db300407e63368ff3e9): place-funnel-r2c.zip is in main (d87c0cb54, PR #3057), run https://github.com/degraffics/traversence/actions/runs/52830397405.",
+   "ticket": 326,
+   "at": "2026-12-30T20:15:59Z"
+  },
+  {
+   "n": 910,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. CTO Tier 4 security, C4 zip 4c76\u20260b53 vs live mirror. Sound: target claim_card checks the page's CSRF token (bootstrap always sets one) and session; types jpg/png/webp with finfo sniff on finish, no SVG/HTML; stored name server-made (random 24 hex, okPath regex on every read/unlink/stream), the upload's filename never used; staging is app/storage/guests (private), the card re-encoded by GD to 1600px JPEG, 0600 under Store::claimsRoot outside the web root (.htaccess deny), S3 private via Store::keep; session holds only the server path so attach can't be pointed at another file or claim (mode and entity must match); /admin/claims.php?card= sits behind tv_crawler_require_admin like ?doc= and streams only that claim's okPath (nosniff, no-store); purge with purgeDocuments on decision; claim-card.js escapes all text (fields set as .value); off by default, reading() returns before AiClient::allow/claudeRead, so no AI path runs; PHP 8.0 clean; no link fields, so R32 n/a. No-go on two, both small, fix and resend: (1) No rate limit on an anonymous endpoint that writes a file: one photo per session, but sessions are free, so a script can write ~300 KB per request without bound for a day (Bluehost quota) and, once reading is on, use up claim_card's 50 a day for everyone. Add a per-IP throttle on target claim_card's check (e.g. 10 an hour, 30 a day; refuse with the type-it-in way forward, R26) and a ceiling on cards/pending (count or bytes) that refuses new photos and opens a ticket. (2) Orphan cleanup runs only when someone uploads another photo (ClaimCard::sweep in photo()), so an unfinished visitor's private card stays past the day the page promises, indefinitely if no one else uploads. Run sweep from a Scheduler::JOBS job (daily, or with the existing claims/purge job) and test that a 25 h-old pending file goes with no new upload. Note, not blocking: without GD, CardScan::jpeg keeps the original bytes (EXIF kept); acceptable on the live host if GD is present, say so in the evidence.",
+   "role": "cto",
+   "session": "session_01CXLi5j3Kydvc8wnuaLTbZP",
+   "links": [],
+   "evidence": "Gate tier4: No-go. CTO Tier 4 security, C4 zip 4c76\u20260b53 vs live mirror. Sound: target claim_card checks the page's CSRF token (bootstrap always sets one) and session; types jpg/png/webp with finfo sniff on finish, no SVG/HTML; stored name server-made (random 24 hex, okPath regex on every read/unlink/stream), the upload's filename never used; staging is app/storage/guests (private), the card re-encoded by GD to 1600px JPEG, 0600 under Store::claimsRoot outside the web root (.htaccess deny), S3 private via Store::keep; session holds only the server path so attach can't be pointed at another file or claim (mode and entity must match); /admin/claims.php?card= sits behind tv_crawler_require_admin like ?doc= and streams only that claim's okPath (nosniff, no-store); purge with purgeDocuments on decision; claim-card.js escapes all text (fields set as .value); off by default, reading() returns before AiClient::allow/claudeRead, so no AI path runs; PHP 8.0 clean; no link fields, so R32 n/a. No-go on two, both small, fix and resend: (1) No rate limit on an anonymous endpoint that writes a file: one photo per session, but sessions are free, so a script can write ~300 KB per request without bound for a day (Bluehost quota) and, once reading is on, use up claim_card's 50 a day for everyone. Add a per-IP throttle on target claim_card's check (e.g. 10 an hour, 30 a day; refuse with the type-it-in way forward, R26) and a ceiling on cards/pending (count or bytes) that refuses new photos and opens a ticket. (2) Orphan cleanup runs only when someone uploads another photo (ClaimCard::sweep in photo()), so an unfinished visitor's private card stays past the day the page promises, indefinitely if no one else uploads. Run sweep from a Scheduler::JOBS job (daily, or with the existing claims/purge job) and test that a 25 h-old pending file goes with no new upload. Note, not blocking: without GD, CardScan::jpeg keeps the original bytes (EXIF kept); acceptable on the live host if GD is presen",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "4c763558c38c53a5f8b185674f0b940b3c9283ddb43b075928f27ed7f5370b53",
+   "at": "2026-12-30T20:16:05Z"
+  },
+  {
+   "n": 911,
+   "event": "record",
+   "kind": "end",
+   "note": "r2c merged by release-send (PR #3057, head f5f10e61 is in main); place-funnel-r2c.zip sha256 14395021\u2026 goes to staging and live by code. On Live: the zones migration draws regions.md's 14 planned zones, and the cleanup's first run takes the backlog (the 13 Albuquerque towns as one under Albuquerque Metropolitan Core; Abilene out of Ancient America). Claims return on Live. Verify reads Taxonomy & clusters, /hub/?geo=albuquerque-metro and Scheduled tasks (the wake assumption). Builder done.",
+   "role": "Builder (r2c)",
+   "session": "session_01CXLi5jTtqt5TBihMPYNDwZ",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3057"
+   ],
+   "evidence": "r2c merged by release-send (PR #3057, head f5f10e61 is in main); place-funnel-r2c.zip sha256 14395021\u2026 goes to staging and live by code. On Live: the zones migration draws regions.md's 14 planned zones, and the cleanup's first run takes the backlog (the 13 Albuquerque towns as one under Albuquerque Metropolitan Core; Abilene out of Ancient America). Claims return on Live. Verify reads Taxonomy & clusters, /hub/?geo=albuquerque-metro and Scheduled tasks (the wake assumption). Builder done.",
+   "ticket": 326,
+   "at": "2026-12-30T20:16:39Z"
   }
  ]
 }

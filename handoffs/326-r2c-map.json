@@ -1,0 +1,464 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r2c",
+ "checked_against": "degraffics/traverse-3way-sync main edf40d5 (Sync: 2026-12-30 19:41 UTC; r2b and #322 C2d2 live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:auto"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:changed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:plan"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:undrawnZone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:townInZone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Dispatcher.php:wake"
+  },
+  {
+   "kind": "library",
+   "name": "app/scripts/place_coverage_tick.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/place.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/directory/classic.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/suggest.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/journeys.php"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "users",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_overrides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "user_places",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cluster_subgroups",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_runs",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_moves",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "write",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "situation_gaps",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "crawl_jobs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "town_crawl_jobs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_guides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "resource_guides",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_stories",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "guide_requests",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "content_tags",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "journeys",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "experiences",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "search_opens",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_state",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "hub_counties",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "dispatch_state",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceCleanup.php:plan",
+  "app/lib/PlaceCleanup.php:apply",
+  "app/lib/PlaceCleanup.php:undo",
+  "app/lib/Dispatcher.php:wake",
+  "app/lib/PlaceCleanup.php:ticketEvent",
+  "app/lib/PlaceCoverage.php:state"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/PlaceCleanup.php:auto",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "PlaceCleanup::auto",
+     "place_cleanup_tick",
+     "re-place by itself"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/scripts/place_coverage_tick.php:11 PlaceCoverage::sweep (#326's places job: reused to run auto() too; map_check refused a new job beside it)"
+    ]
+   },
+   "note": "the cleanup's own run (Jason, ~19:15 UTC: not human-activated; PM move 855): looks only when something changed, under one lock, ledgered as apply; replaces the admin-pressed Re-place"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:changed",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Dispatcher::wake(",
+     "woken_at"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Dispatcher.php:210 wake() (reused: the event that starts an internal job at once, Scheduler::EVENTS)"
+    ]
+   },
+   "note": "marks a change and calls Dispatcher::wake (R38: events, not a timer); deferred to the request's end inside a caller's transaction"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:fingerprint",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "fingerprint",
+     "sha1(json_encode"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   },
+   "note": "what a plan reads, hashed, so the backstop look runs only when something changed (hub, zone or county changes by migration call nothing)"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:lock",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "dispatch_locks",
+     "expires_at",
+     "until_ts"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Dispatcher.php:349 lock() (a class's lease, not a job's; the same rule: a row that expires, never a connection's lock)"
+    ]
+   },
+   "note": "one run at a time across the job, Run now and Undo"
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:waitsOn",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "lease_until",
+     "held crawl job",
+     "place-cleanup-held-crawl-job"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/crawler/CrawlQueue.php:135 lease() (writes lease_until as date('Y-m-d H:i:s'))",
+     "app/lib/crawler/TownCrawl.php:130 lease()"
+    ]
+   },
+   "note": "ticket key place-cleanup-held-crawl-job (move 849): a held job is never removed; one held is kept and the other folds onto it; both held and the merge waits"
+  },
+  {
+   "ref": "app/lib/PlaceResolver.php:undrawnZone",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undrawnZone",
+     "geo_hub_id === null",
+     "missing zone",
+     "not drawn"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceResolver.php:247 zones() (keeps every regions.md zone in 'all', drawn or not; nothing reads the undrawn ones)"
+    ]
+   },
+   "note": "the live read (2026-12-30 ~19:45 UTC) found geo_hubs holds only Ancient Borderlands: a town whose regions.md zone isn't drawn waits (never parked), with one ticket for the zone gap"
+  },
+  {
+   "ref": "app/migrations/2026-12-30_ancient_america_zones.sql",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "ancient_america_geohubs",
+     "INSERT INTO geo_hubs",
+     "Mesa Verde & San Juan"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "regions.md:35 \"On the site (2026-09-30)\" names api/migrations/2026-10-01_ancient_america_geohubs.sql, which is in neither the live mirror (nor its deleted/ folder) nor either repository's history"
+    ]
+   },
+   "note": "carries out regions.md: the 14 planned zones as geo_hubs rows (PM, option (a), ticket 326); add-only, safe twice"
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "PlaceCleanup by itself: the backlog run, safe twice, an event (a find creating a town) waking a run, the backstop catching a county change, the lock, Undo, a held crawl job kept or the merge waiting, a failure opening one ticket; live's case: a town whose zone isn't drawn waits (never parked) with one zone-gap ticket, and the next run after the zone is drawn makes the duplicates one town there",
+   "expected": "38 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-auto.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r2/r2b kept: plan, apply, folds, Undo",
+   "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "PlaceResolver kept (undrawnZone added beside it)",
+   "expected": "45 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-resolver.php"
+  },
+  {
+   "page": "/directory/classic.php",
+   "account": "none",
+   "width": 1280,
+   "element": "a planned zone with listings says Coming soon in every visitor list of zones (Release & QA, move 891)",
+   "expected": "7 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zones-coming-soon.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places",
+   "account": "executive",
+   "width": 390,
+   "element": "Towns filed in the wrong area",
+   "expected": "opens signed in with no sideways scroll; says the site re-places them by itself; a Last looked line with the first run's result (Ancient Borderlands no longer lists Abilene or the duplicate Albuquerque towns); Run now; the ledger's run by the site with Undo",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#how-does-a-new-business-or-place-get-filed-in-the-right-area",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says towns filed in the wrong area are moved by the site itself, by its own rules, with no one having to press anything; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=albuquerque-metro",
+   "account": "none",
+   "width": 390,
+   "element": "Albuquerque Metropolitan Core",
+   "expected": "the zone's page opens, marked Coming soon, with one Albuquerque town; /hub/?geo=ancient-borderlands no longer lists Albuquerque or Abilene; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new public page: an admin library change (manifests local/taxonomy), its Scheduler job, and one FAQ entry's words.",
+ "data_note": "r2c: the backlog runs once on release by itself (a live data change): before it writes, the run keeps its own copy of every micro_clusters row (place_cleanup_runs.backup) and every changed row in its ledger, with Undo per run; a second run finds nothing to do (safe twice). Folds and key re-points as r2b (KEY_COLS, found in the schema). place_cleanup_state: the lock, a change marked, the last look (each site's own, staging-tables OWN). dispatch_state: Dispatcher::wake sets woken_at. support_tickets: a failed run opens one (place-cleanup-run-failed) through SupportIntake::receive('system'). geo_hubs: the 14 planned zones regions.md sets, added by app/migrations/2026-12-30_ancient_america_zones.sql (INSERT … SELECT … WHERE NOT EXISTS, safe twice); the first cleanup run after it files the 13 Albuquerque towns as one under Albuquerque Metropolitan Core."
+}
