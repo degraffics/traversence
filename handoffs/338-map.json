@@ -75,7 +75,16 @@
    "account": "guest",
    "width": 1280,
    "element": "TwilioVerify::safe() and every error_log in TwilioVerify and the webhook",
-   "expected": "claim-privacy-test passes on the laid-over site: numbers masked in logs and tickets",
+   "expected": "claim-privacy-test passes on the laid-over site: numbers masked in the logs, and safe() masks formatted, plain and +1 numbers",
+   "stage": "Verify",
+   "tool": "tools/claim-tests/claim-privacy-test.py"
+  },
+  {
+   "page": "/api/twilio-webhook.php",
+   "account": "guest",
+   "width": 1280,
+   "element": "the three logging catches (TwilioVerify inbound's twilio_texts write, forget, the webhook's inbound)",
+   "expected": "claim-privacy-test passes: each catch calls SupportIntake::receive('system', \u2026) with its detail through safe() and no raw $t->getMessage()",
    "stage": "Verify",
    "tool": "tools/claim-tests/claim-privacy-test.py"
   }
