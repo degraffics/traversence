@@ -1,0 +1,222 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3e",
+ "checked_against": "degraffics/traverse-3way-sync main b163f90 (Sync: 2026-12-31 23:18 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:openGuard"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:adopt"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:refreshHub"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:openNaming"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:onTaskDone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:checkNames"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:undoNames"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:adoption"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:askAgain"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "table",
+   "name": "zone_guard"
+  },
+  {
+   "kind": "table",
+   "name": "zone_naming"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "zone_snapshots",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_adoptions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_holds",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_guard",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_naming",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "landmarks",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/ZoneSuggester.php:candidate",
+  "app/lib/ZoneSuggester.php:adoptHub",
+  "app/lib/ZoneSuggester.php:guardDone",
+  "app/lib/ZoneSuggester.php:hold",
+  "app/lib/ZoneSuggester.php:keysOf",
+  "app/lib/ZoneSuggester.php:zoneKeys",
+  "app/lib/ZoneSuggester.php:forget",
+  "app/lib/ZoneSuggester.php:ticket",
+  "app/lib/ZoneSuggester.php:can",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportRun.php:afterDone",
+  "app/lib/PlaceCleanup.php:changed",
+  "app/lib/Landmarks.php:visibleSql",
+  "app/lib/ZoneSuggester.php:heldPattern",
+  "app/lib/ZoneSuggester.php:heldMatch",
+  "app/lib/ZoneSuggester.php:taskOnTicket",
+  "app/lib/ZoneSuggester.php:doneAlready",
+  "app/lib/ZoneSuggester.php:naming"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ZoneSuggester.php:askAgain",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "askAgain",
+     "Ask the Project Manager again",
+     "zone-names-stuck"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:nearPattern",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "nearPattern",
+     "leet",
+     "near spellings"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "r3e: Ask the Project Manager again (a tracked task, can(), no loop), a person's further task on the stuck ticket read for the names; nation refusals blanked; the nothing-written words from the counts; leet and near spellings of held and nation's names refused, plain names taken",
+   "expected": "225 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-guard.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "adoption unchanged",
+   "expected": "49 ok, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-adopt.php"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page. Admin Zones: when the Project Manager's naming step is done with no name, a 'Ask the Project Manager again' button opens a new tracked task; the 'No name was written' line says why from the counts. Names that only look like a held or nation's name are refused.",
+ "data_note": "No row changes on release and no new table. Code writes zone_naming.task_id to the newest naming task (askAgain or a further task done on its ticket) and opens support tasks; geo_hubs.name is written only after the Guard task on the names, as before."
+}
