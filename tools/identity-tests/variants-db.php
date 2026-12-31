@@ -16,6 +16,8 @@
 // #339 r3 part 2b: the recheck on events (an edit's or a batch's write, a pair sent), the day's town share across events,
 // a person's edit never merged by code; CTO 1405 (a) a step that can't be written is kept and raised next, (b) a person's
 // merge in the window stands, (c) the job's run ledger is its own line.
+// CTO move 1460: an event (a person's request) never runs the daily job's offers or unique key, and stops at its seconds
+// (recheckNow's budget): what's past it goes first in the next run's line.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -438,6 +440,40 @@ $t('CTO 1405 (a): undone, but its step could not be written: counted failed, kep
 $a7 = ListingIdentity::audit927($pdo);
 $s7 = EngineCase::find($pdo, 'identity', 'pair:' . min($ga, $gb) . ':' . max($ga, $gb));
 $t('the next job raises the kept step first (plain words, the hidden one named), then is done', $a7 && $a7['done'] && $a7['raise'] === [] && $s7 && $s7['status'] === 'open' && (int) ($s7['data']['hidden'] ?? 0) === $gb && !str_contains((string) $s7['title'], '#') && !$shown($gb), [$a7, $s7['title'] ?? null]);
+// CTO move 1460 (b): a flush leaves uq_ident and Review's offers untouched (the daily job keeps them). The table is set so
+// that uniqueKey() would add the key now (no live twins, every listing keyed) and an offer is settled (its pair 'different').
+$hide = array_map('intval', $pdo->query("SELECT id FROM entities WHERE is_suppressed = 0")->fetchAll(PDO::FETCH_COLUMN));
+$unk = array_map('intval', $pdo->query("SELECT id FROM entities WHERE ident_at IS NULL")->fetchAll(PDO::FETCH_COLUMN));
+if ($hide) $pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id IN (' . implode(',', $hide) . ')');
+if ($unk) $pdo->exec('UPDATE entities SET ident_at = UTC_TIMESTAMP() WHERE id IN (' . implode(',', $unk) . ')');
+$hasKey = fn (): bool => (int) $pdo->query("SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'entities' AND INDEX_NAME = 'uq_ident'")->fetchColumn() > 0;
+$live0 = $pdo->query('SELECT id, ident_live FROM entities')->fetchAll(PDO::FETCH_KEY_PAIR);
+$had = $hasKey(); if ($had) $pdo->exec('ALTER TABLE entities DROP INDEX uq_ident');   // an earlier daily run here added it: set aside, put back after
+$ka = $mk('Clay Springs Cafe', 903, '928-739-1001', '2 Hwy 260', 34.36, -110.32); $kb = $mk('Heber Glass', 903, '928-535-1002', '8 Hwy 260', 34.43, -110.59);
+$pdo->exec("UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN ($ka, $kb)");
+ListingIdentity::pair($pdo, $ka, $kb, 'different', 'A person: two businesses');
+$pdo->prepare("INSERT INTO suggestions (kind, entity_id, same_as_id, status, device_hash, note) VALUES ('same', ?, ?, 'new', 'crawler-dupes', '')")->execute([$ka, $kb]);
+$sg = (int) $pdo->lastInsertId();
+$sgs = fn (): string => (string) $pdo->query('SELECT status FROM suggestions WHERE id = ' . $sg)->fetchColumn();
+$meta($ka, 'phone', '928-739-1009'); Identity::listingWrote($pdo, $ka, 'phone', '928-739-1009', 'ai_crawler');
+$f = ListingIdentity::flush($pdo, true);
+$t('CTO 1460 (b): a flush (an event) leaves uq_ident and Review\'s offers untouched', $f !== null && $f['checked'] >= 1 && !$hasKey() && $sgs() === 'new', [$f, $hasKey(), $sgs()]);
+$t('… which the daily job would have done (its offers settled, its unique key added): the case is real', ListingIdentity::settleOffers($pdo) >= 1 && $sgs() === 'dismissed' && ListingIdentity::uniqueKey($pdo) && $hasKey());
+if ($hasKey()) $pdo->exec('ALTER TABLE entities DROP INDEX uq_ident');
+if ($hide) $pdo->exec('UPDATE entities SET is_suppressed = 0 WHERE id IN (' . implode(',', $hide) . ')');
+$rl = $pdo->prepare('UPDATE entities SET ident_live = ? WHERE id = ?'); foreach ($live0 as $lid => $lv) $rl->execute([$lv, $lid]);   // uniqueKey() rewrote ident_live table-wide: each row's as it was
+if ($unk) $pdo->exec('UPDATE entities SET ident_at = NULL WHERE id IN (' . implode(',', $unk) . ')');
+if ($had && !$hasKey()) try { $pdo->exec('ALTER TABLE entities ADD UNIQUE KEY uq_ident (ident_live)'); } catch (Throwable $x) { $t('uq_ident put back as it was before this case', false, $x->getMessage()); }
+// CTO move 1460 (c): an event's seconds spent: it stops after the listing it's on, and the rest go first in the next run's line
+$bt = []; foreach (['Overgaard Tire', 'Forest Lakes Lodge', 'Aripine Feed'] as $i => $n) { $bt[] = $mk($n, 903, '928-535-200' . $i, ($i + 10) . ' Hwy 260', 34.39, -110.55); }
+$pdo->exec('UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN (' . implode(',', $bt) . ')');
+$o = ListingIdentity::recheckNow($pdo, $bt, 'batch', true, 0.0);
+$nul = array_map('intval', $pdo->query('SELECT id FROM entities WHERE ident_checked_at IS NULL AND id IN (' . implode(',', $bt) . ') ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));
+$t('CTO 1460 (c): a budget spent: one listing checked, the other two not checked now, none dropped (ident_checked_at cleared)', $o['checked'] === 1 && count($nul) === 2 && !in_array($bt[0], $nul, true) && $o['why'] !== '', [$o, $nul]);
+$line = array_map('intval', $pdo->query("SELECT id FROM entities WHERE entity_type = 'merchant' AND is_suppressed = 0 AND id IN (" . implode(',', $bt) . ") ORDER BY ident_checked_at IS NOT NULL, ident_checked_at, id")->fetchAll(PDO::FETCH_COLUMN));
+$t('… and the budget\'s overflow goes first in the daily run\'s line (its order: never checked first)', array_slice($line, 0, 2) === $nul && end($line) === $bt[0], $line);
+$o = ListingIdentity::recheckNow($pdo, $bt, 'batch', true);
+$t('with its seconds (EVENT_SECONDS) the same three are checked in one event', $o['checked'] === 3 && (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE ident_checked_at IS NULL AND id IN (' . implode(',', $bt) . ')')->fetchColumn() === 0, $o);
 }
 
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact

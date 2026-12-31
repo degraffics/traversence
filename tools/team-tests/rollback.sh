@@ -8,6 +8,9 @@
 #   on the rolled-back code with the release's tables left in the database (a rollback's leftovers, unused).
 # Usage: bash rollback.sh <zip> <traverse-3way-sync checkout> <bench dir (its .env two above <bench>/root)>
 set -e
+. "$(dirname "$0")/../args_guard.sh"   # ticket 405: refuse an empty or unsafe path before any copy or rm
+[ -n "${1:-}" ] && [ -f "$1" ] || { echo "usage: bash rollback.sh <zip> <traverse-3way-sync checkout> <bench dir>   (refused before any copy: the zip is missing)" >&2; exit 2; }
+tv_guard_src "bash rollback.sh <zip> <traverse-3way-sync checkout> <bench dir>" "${2:-}" sync-app; tv_guard_dst "bash rollback.sh <zip> <traverse-3way-sync checkout> <bench dir>" "${3:-}"
 Z=$(realpath "$1"); M=$(realpath "$2"); B=$(realpath "$3"); T=$(cd "$(dirname "$0")" && pwd)
 rm -rf "$B/before" "$B/root" "$B/unz"; mkdir -p "$B/before/app" "$B/before/website" "$B/unz"
 cp -r "$M/sync-app/." "$B/before/app/"; cp -r "$M/sync-storage/." "$B/before/website/"

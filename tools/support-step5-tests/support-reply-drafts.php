@@ -8,6 +8,7 @@
 // Workspaces and Database are small stand-ins. Real SupportQueue on MariaDB.
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/'); $out = rtrim($argv[3] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php support-reply-drafts.php <site root>/app <site root>/website <out dir>', ['app' => [$app, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if ($web === '' && $app !== '') $web = dirname($app) . '/website';   // the release check names only <site root>/app (donewhen.run_tests)
 if (!is_file($web . '/api/support.php') || !is_file($app . '/lib/SupportQueue.php')) { fwrite(STDERR, "usage: php support-reply-drafts.php <site root>/app <site root>/website [out dir]\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';

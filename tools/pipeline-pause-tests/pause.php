@@ -10,6 +10,7 @@
 // each release carries on from where it was, a live release's step clock moved on by the pause. Who, when, why, in git.
 declare(strict_types=1);
 [$lib, $build] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php pause.php <live app/lib> <build folder>', ['live app/lib' => [$lib, 'Releases.php'], 'build' => [$build, 'app']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$lib/Releases.php") || !is_file("$build/app/lib/Releases.php")) { fwrite(STDERR, "usage: php pause.php <live app/lib> <build folder>\n"); exit(2); }
 // a bench app: the live lib, this build's files over it
 $S = sys_get_temp_dir() . '/pp-' . getmypid(); @mkdir("$S/app/storage", 0775, true);

@@ -10,6 +10,7 @@
 // over it; about 50 s). On the code before #2626 the lease and take-over checks fail (its lock lasts 900 s).
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php r2626.php <mirror>/sync-app', ['sync-app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($src . '/lib/Dispatcher.php')) { fwrite(STDERR, "usage: php r2626.php <root>/sync-app\n"); exit(2); }
 $app = sys_get_temp_dir() . '/disp2626-' . getmypid() . '/app';
 @mkdir($app, 0777, true); exec('cp -r ' . escapeshellarg($src . '/lib') . ' ' . escapeshellarg($src . '/scripts') . ' ' . escapeshellarg($app));

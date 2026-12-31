@@ -13,125 +13,181 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "startTask",
-    "sweep"
-   ],
+   "path": "app/admin/cleanup-console.php",
+   "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5kMCXnnTmjFzRDVhLu",
-   "why": "#399 \u00b7 support #399: code-settled tasks run while the queue is paused, so Incoming moves to Diagnosing",
-   "since": "2026-12-31T18:43:45Z",
-   "expires": "2026-12-31T23:44:03Z",
-   "release": "sq-drain-399.zip",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/business/portal.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:18:14Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
    "callers": {
-    "sweep": [
-     "app/lib/SupportQueue.php"
+    "raise": [
+     "app/lib/CrawlerIngest.php",
+     "app/lib/ListingConfidence.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/ServiceHealth.php",
+     "app/lib/crawler/OpenLoads.php",
+     "app/lib/crawler/SourceIndex.php",
+     "app/lib/crawler/Sources.php"
+    ],
+    "open": [
+     "app/lib/Operations.php"
     ]
    }
   },
   {
-   "path": "app/data/support-paused.json",
+   "path": "app/lib/crawler/OpenLoads.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5m8N92wVKfgvKcfqAc",
-   "why": "#399 \u00b7 #399 sq-drain-399b: the pause turned off (move 1398)",
-   "since": "2026-12-31T19:04:25Z",
-   "expires": "2026-12-31T23:04:25Z",
-   "release": "sq-drain-399b",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {
+    "recheck": [
+     "website/api/crawl/loads.php"
+    ]
+   }
+  },
+  {
+   "path": "app/scripts/identity_recheck_tick.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:18:14Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "website/business/api.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:18:14Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "website/business/router.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:18:14Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:14Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/IdentityOwner.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:17Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/IdentityLedger.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
+   "since": "2026-12-31T20:18:17Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
    "callers": {}
   },
   {
    "path": "app/lib/ListingIdentity.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Identity.php",
    "functions": [
-    "listingWrote"
+    "candidateIds",
+    "recheckBacklog",
+    "recheckRun",
+    "resolve"
    ],
    "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "#339 \u00b7 #339 r3d round 2: CTO No-go 1524 (Run now's time bound inside the run)",
+   "since": "2026-12-31T20:25:39Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
    "callers": {
-    "listingWrote": [
-     "app/lib/Aliases.php",
-     "app/lib/Claims.php",
+    "recheckBacklog": [
+     "app/scripts/identity_recheck_tick.php"
+    ],
+    "resolve": [
+     "app/lib/AddBusiness.php",
      "app/lib/CrawlerIngest.php",
-     "app/lib/Geocoder.php",
-     "app/lib/crawler/Refresh.php",
-     "website/listing/api/update-metadata.php"
+     "app/lib/crawler/IntakeStager.php",
+     "app/lib/crawler/NpiBulk.php",
+     "app/lib/crawler/OpenLoads.php"
+    ],
+    "candidateIds": [
+     "app/lib/crawler/IntakeStager.php"
     ]
    }
-  },
-  {
-   "path": "app/lib/crawler/LiveDupes.php",
-   "functions": [
-    "tick"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {
-    "tick": [
-     "app/scripts/listings_tick.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/DataCleanup.php",
-   "functions": [
-    "act",
-    "run"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {
-    "run": [
-     "app/admin/cleanup-console.php",
-     "app/lib/SystemStart.php",
-     "app/scripts/data_cleanup_tick.php"
-    ]
-   }
-  },
-  {
-   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {}
   },
   {
    "path": "app/lib/ZoneSuggester.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
-   "why": "#326 \u00b7 r3d2b2 fail-closed fold (Guard 1438, CTO 1439)",
-   "since": "2026-12-31T19:32:20Z",
-   "expires": "2026-12-31T23:32:20Z",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "why": "#326 \u00b7 #326 r3d2b2 ASCII-only typed side (plan 1546)",
+   "since": "2026-12-31T20:25:51Z",
+   "expires": "2027-01-01T00:25:51Z",
+   "release": "place-funnel-r3d2b2",
+   "callers": {}
+  },
+  {
+   "path": "tools/place-tests/zone-guard.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "why": "#326 \u00b7 #326 r3d2b2 ASCII-only typed side (plan 1546)",
+   "since": "2026-12-31T20:25:51Z",
+   "expires": "2027-01-01T00:25:51Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
   },
@@ -139,10 +195,10 @@
    "path": "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
-   "why": "#326 \u00b7 r3d2b2 rebuilt zip (fail closed, Guard 1438); file unchanged from 3b7f13c7",
-   "since": "2026-12-31T19:37:10Z",
-   "expires": "2026-12-31T23:37:10Z",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "why": "#326 \u00b7 #326 r3d2b2 handover zip (plan 1546), files carried unchanged",
+   "since": "2026-12-31T20:32:33Z",
+   "expires": "2027-01-01T00:32:33Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
   },
@@ -150,10 +206,10 @@
    "path": "app/ui/faq/020-exploring-places/0553-what-s-on-an-area-s-page.md",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
-   "why": "#326 \u00b7 r3d2b2 rebuilt zip (fail closed, Guard 1438); file unchanged from 3b7f13c7",
-   "since": "2026-12-31T19:37:13Z",
-   "expires": "2026-12-31T23:37:13Z",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "why": "#326 \u00b7 #326 r3d2b2 handover zip (plan 1546), files carried unchanged",
+   "since": "2026-12-31T20:32:33Z",
+   "expires": "2027-01-01T00:32:33Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
   },
@@ -161,10 +217,10 @@
    "path": "app/lib/staging-tables.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
-   "why": "#326 \u00b7 r3d2b2 rebuilt zip (fail closed, Guard 1438); file unchanged from 3b7f13c7",
-   "since": "2026-12-31T19:37:15Z",
-   "expires": "2026-12-31T23:37:15Z",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "why": "#326 \u00b7 #326 r3d2b2 handover zip (plan 1546), files carried unchanged",
+   "since": "2026-12-31T20:32:33Z",
+   "expires": "2027-01-01T00:32:33Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
   },
@@ -172,11 +228,55 @@
    "path": "website/admin/cluster-tools.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
-   "why": "#326 \u00b7 r3d2b2 rebuilt zip (fail closed, Guard 1438); file unchanged from 3b7f13c7",
-   "since": "2026-12-31T19:37:18Z",
-   "expires": "2026-12-31T23:37:18Z",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "why": "#326 \u00b7 #326 r3d2b2 handover zip (plan 1546), files carried unchanged",
+   "since": "2026-12-31T20:32:33Z",
+   "expires": "2027-01-01T00:32:33Z",
    "release": "place-funnel-r3d2b2",
+   "callers": {}
+  },
+  {
+   "path": "app/business/portal.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "release listing-dupes-r3d.zip",
+   "since": "2026-12-31T20:58:58Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/identity_recheck_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "release listing-dupes-r3d.zip",
+   "since": "2026-12-31T20:58:58Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/business/router.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "release listing-dupes-r3d.zip",
+   "since": "2026-12-31T20:58:58Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/business/api.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "why": "release listing-dupes-r3d.zip",
+   "since": "2026-12-31T20:58:58Z",
+   "expires": "2027-01-01T00:58:58Z",
+   "release": "listing-dupes-r3d.zip",
    "callers": {}
   }
  ],

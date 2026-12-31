@@ -10,6 +10,7 @@
 //   php table.php <bench root /tmp/qd-<pid>> <R2 build folder> [out folder for the rendered page]
 declare(strict_types=1);
 [$S, $build, $out] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/'), $argv[3] ?? ''];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php table.php <bench root> <R2 build>', ['bench root' => [$S, 'app'], 'build' => [$build, 'app']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$S/app/lib/GaugeTasks.php") || !is_file("$build/app/admin/control-console.php")) { fwrite(STDERR, "usage: php table.php <bench root> <R2 build>\n"); exit(2); }
 exec('cp -r ' . escapeshellarg("$build/app") . '/. ' . escapeshellarg("$S/app"));
 putenv('TV_TEST=1'); putenv('DB_DATABASE=qd_test'); foreach (['DB_HOST' => 'localhost', 'DB_USERNAME' => 't', 'DB_PASSWORD' => 't'] as $k => $v) if (!getenv($k)) putenv("$k=$v");

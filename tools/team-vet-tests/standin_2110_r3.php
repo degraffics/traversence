@@ -12,6 +12,7 @@
 declare(strict_types=1);
 
 $app = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php standin_2110_r3.php <app folder>', ['app' => [$app, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/TeamVet.php")) { fwrite(STDERR, "usage: php standin_2110_r3.php <app folder>\n"); exit(2); }
 $opt = getopt('', ['dsn::', 'user::', 'pass::']);
 // the release check's test database is a MariaDB service at DB_HOST (127.0.0.1, user tv, password tv; beforeafter.yml's tests step):

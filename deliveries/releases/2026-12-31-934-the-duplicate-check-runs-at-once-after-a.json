@@ -1,0 +1,116 @@
+{
+    "id": 934,
+    "title": "The duplicate check runs at once after a listing's name, phone or address changes and after a batch, not only once a day (listing-dupes r3, part 2b)",
+    "why": "Support #339 (listing-dupes), r3 part 2b (start move 1437), split: the event side ships here; the owner's 'Is this also yours?' and the identity ledger's page (Undo this run, preview, Run now; design gate) are part 2c (handoffs/339-r3.md). (1) R38, events not cadences: LiveDupes and Data cleanup's duplicate rule already write 'recheck' (live), but the pair waited for the next day's job. Now the live-pairs pass rechecks the pairs it sent at its end (ListingIdentity::recheckNow) and Data cleanup's pass flushes the pairs its rule sent; a listing whose name, phone, address or ZIP is written (Identity::listingWrote, the one place every editor writes them: the staff editor, the owner's portal, an accepted fix, the crawler's and imports' batches) is rechecked once when the request ends (touched/flush, a shutdown hook; at most 300 at once). Same rules as the daily run: a held pair (a nation's land, a public place, no point) never merges by code; claimed listings and a person's entries go to the identity queue; the recheck's own merge writes don't ask for another. Listings past 300, or all of them while the recheck is switched off or fails, get ident_checked_at cleared so the next run takes them first: none dropped. The town share holds for the day across events (today's merges by code per town count). An event writes its own line ('identity:last_event'), never the daily job's run ledger. (2) A listing a person last changed (updated_by_type owner, admin, user or staff) now counts as a person's, so a staff or owner rename is never merged by code (FAQ 2600's 'nothing a person wrote or changed'). (3) CTO 1405: (a) audit927 raises each step after its undo on its own, treats EngineCase::raise's 0 as a failure, keeps a failed one (ids only) and raises it first next job, not done till then; (b) a person's merge in the window is tested to stand; (c) recheckBacklog writes the job's own run ledger (its totals, runs and this job's audit) instead of adding to an earlier run's. (4) Staff words carry no record numbers: the claimed and vetted identity steps and LiveDupes' fallback Review note name the two listings only. (5) Release & QA 1415's FAQ 2600 nit: both stay shown for a held pair, while one the site joined by mistake is undone with its hidden listing kept hidden until our team answers; the FAQ also says the check now runs at once on changes and batches. (6) CTO No-go 1460 (the end-of-request hook bounded in time): (a) off the command line, the shutdown hook sends the person's answer first (fastcgi_finish_request, else litespeed_finish_request, as Weather::renewLater) and only then flushes; (b) an event (recheckNow, event !== '') never runs settleOffers or uniqueKey (the daily job keeps them) and never raises the time limit (set_time_limit(600) is the daily job's only); (c) recheckNow has a seconds budget (EVENT_SECONDS, 4): once spent, after at least one listing, the run stops and the listings it didn't read get ident_checked_at NULL, first in the next run's line, as EVENT_MAX's overflow.",
+    "proposals": "",
+    "zip": "listing-dupes-r3c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-31 20:17:03",
+    "staged_at": "2026-12-31 20:17:05",
+    "vetted_at": "2026-12-31 20:17:08",
+    "live_at": "2026-12-31 20:17:08",
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
+            "sha": "3b3146b97e74344d27fae00aeeed49e81c082ff1962cc16e3c0a213636b9bb62",
+            "size": 2841,
+            "live_was": "438f7f392160fcaea0411c8e21d4d5382fccecfa2f0f5e472ced92289a5c069e",
+            "existed": true,
+            "old_sha": "438f7f392160fcaea0411c8e21d4d5382fccecfa2f0f5e472ced92289a5c069e"
+        },
+        "app/lib/ListingIdentity.php": {
+            "sha": "c78e47a9f83909670c900a4b9a0fc9d7de60f1b1d181681e12393e4388e69fe2",
+            "size": 94337,
+            "live_was": "0bd538a467dbe19bbcc69ad279de9e3ed251db622846f68a510daa3218adb187",
+            "existed": true,
+            "old_sha": "0bd538a467dbe19bbcc69ad279de9e3ed251db622846f68a510daa3218adb187"
+        },
+        "app/lib/DataCleanup.php": {
+            "sha": "918513c09961b272541a33530246ce8c78f86eb92c1755675d5722d978ba475e",
+            "size": 115034,
+            "live_was": "983c656044e17d9a9973af01db6e8cee861427c5946efc4eabc6a3eeb7c4ef83",
+            "existed": true,
+            "old_sha": "983c656044e17d9a9973af01db6e8cee861427c5946efc4eabc6a3eeb7c4ef83"
+        },
+        "app/lib/crawler/LiveDupes.php": {
+            "sha": "13bab0d22d6c37467a413367379cee338056df85a3ab382d653deebe234b529b",
+            "size": 8133,
+            "live_was": "ce60490aa01fb755f4b58bede6950acd9d39446cdbbb46050f0652d88e2a9444",
+            "existed": true,
+            "old_sha": "ce60490aa01fb755f4b58bede6950acd9d39446cdbbb46050f0652d88e2a9444"
+        },
+        "app/lib/Identity.php": {
+            "sha": "5611a6865c9751f3a99650bf59365fd64d896b6ff5f914704c2040e85d900401",
+            "size": 102999,
+            "live_was": "8ed99760aa5409a8329b6f2134f6c787cd9789d4a32484a819c449f6bfd8755b",
+            "existed": true,
+            "old_sha": "8ed99760aa5409a8329b6f2134f6c787cd9789d4a32484a819c449f6bfd8755b"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-31T20:17:11+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "4 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-31T20:17:01+00:00",
+            "by": 0,
+            "msg": "Uploaded listing-dupes-r3c.zip: 5 files."
+        },
+        {
+            "at": "2026-12-31T20:17:03+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/listing-dupes-r3c.zip (git 802a873654)."
+        },
+        {
+            "at": "2026-12-31T20:17:03+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-31T20:17:06+00:00",
+            "by": 0,
+            "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T20:17:08+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T20:17:08+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T20:17:10+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
