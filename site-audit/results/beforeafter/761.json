@@ -2,7 +2,7 @@
  "release": "761",
  "at": "2026-12-18T05:41:24.873Z",
  "verdict": "block",
- "first": "Done when: what the ticket asked for: a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212) ((test), tools/dispatcher-tests/late-grace.php, -)",
+ "first": "Done when: what the ticket asked for: a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x \u2026 #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212) ((test), tools/dispatcher-tests/late-grace.php, -)",
  "blocks": [
   {
    "rule": "done",
@@ -11,9 +11,9 @@
    "who": "(test)",
    "page": "tools/dispatcher-tests/late-grace.php",
    "size": "-",
-   "what": "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212)",
+   "what": "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x \u2026 #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212)",
    "before": "",
-   "after": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   throw",
+   "after": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x \u2026 #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   throw",
    "cause": "access, 0066 and Done when are read on every page"
   }
  ],
@@ -24,7 +24,7 @@
    "test": "tools/dispatcher-tests/late-grace.php",
    "where": "staging",
    "ok": false,
-   "why": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212"
+   "why": "exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x \u2026 #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212"
   },
   {
    "what": "Its alarm clears and is not raised again for a day",
@@ -38,7 +38,7 @@
   }
  ],
  "done_misses": [
-  "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x … #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212) (tools/dispatcher-tests/late-grace.php)"
+  "a scheduler-run job is late only after the call's grace; set-aside jobs aren't also late; it closes by itself on start: late-grace.php fails (exit 255: PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lv_main.search_index_state' doesn't exist in /tmp/dw-zfh9y7x \u2026 #3 /home/runner/work/traversence/traversence/tools/dispatcher-tests/late-grace.php(17): ControlAlarms::tick() #4 {main}   thrown in /tmp/dw-zfh9y7xa/app/lib/SearchIndex.php on line 212) (tools/dispatcher-tests/late-grace.php)"
  ],
  "notes": [],
  "named": [],
@@ -50,20 +50,5 @@
  "seconds": 284,
  "run": "https://github.com/degraffics/traversence/actions/runs/50233777394",
  "phase": "after-done",
- "screens": [
-  {
-   "page": "/faq.php",
-   "size": 1280,
-   "who": "guest",
-   "before": "site-audit/results/beforeafter/screens/761/faq-php-1280-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/761/faq-php-1280-after.jpg"
-  },
-  {
-   "page": "/faq.php",
-   "size": 390,
-   "who": "guest",
-   "before": "site-audit/results/beforeafter/screens/761/faq-php-390-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/761/faq-php-390-after.jpg"
-  }
- ]
+ "screens_sealed": 2
 }
