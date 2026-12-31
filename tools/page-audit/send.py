@@ -37,14 +37,30 @@ CODED = 'coded where it was made'      # the door's, the claims' and the zip che
 SESSION_ONLY = 'never on a handover'   # a refusal release-send.yml can't meet, so it has no public reason
 
 
-def refuse(msg, code, tool='send.py', **facts):
+# sm-send-check (support move 1169): `send.py --check` collects every refusal here instead of exiting at the first, so one run names them all
+# (release #326 r3d2b2 took five person-approved sends on 2026-12-31, each refused for one new reason). None: the real send, which exits.
+CHECK = None
+CHECK_NESTED = 'TV_SEND_CHECK_NESTED'   # set while --check runs named tests: a --check inside one leaves them to the outer run
+
+
+class Stop(Exception):
+    """--check: a refusal after which nothing further can be read (no release.json, or not JSON)."""
+
+
+def refuse(msg, code, tool='send.py', fatal=False, **facts):
     """Exit with the refusal and its Next step (no dead ends, decisions/0184 §5's note): every refusal says what resolves it. code: its public
-    reason (#2397; refusal_reasons.CODES), with the facts it names. CODED with nothing added says so: a reason that isn't classified."""
+    reason (#2397; refusal_reasons.CODES), with the facts it names. CODED with nothing added says so: a reason that isn't classified.
+    Under --check (CHECK a list) the refusal is kept and the checks go on; fatal: none after it can run."""
     if code == CODED:
         if not refusal_reasons.count():
             refusal_reasons.uncoded(tool, sys._getframe(1).f_code.co_name if tool == 'send.py' else '')
     elif code != SESSION_ONLY:
         refusal_reasons.add(code, **facts)
+    if CHECK is not None:
+        CHECK.append(next_step.add(msg, 'send'))
+        if fatal:
+            raise Stop()
+        return
     sys.exit(next_step.add(msg, 'send'))
 
 
@@ -82,6 +98,19 @@ def ahead_of(a):
     return [x.strip()[:-4] if x.strip().endswith('.zip') else x.strip() for x in (getattr(a, 'ahead_of', '') or '').split(',') if x.strip()]
 
 
+def claim_items(a):
+    """The zip's (path, names, kind) to claim, as take_claims and --check's dry run read them."""
+    return [(p, names, kind) for p, kind, names in checkout.zip_changes(a.zip, a.mirror)]
+
+
+def apply_claims(d, a, name, session, items):
+    """checkout.take on claims d, as the send takes them: take_claims saves the result to main, --check keeps it in memory only."""
+    # #2061 (Jason's move 14443): a clash with a holder whose work isn't active releases that claim first, said on both tickets
+    over = checkout.replaced_names(a.zip) | {x + '.zip' for x in ahead_of(a)}   # #2564: later-ordered releases' claims hold nothing against it
+    return checkout.take(d, session, items, '', name, a.mirror, replaces=over,   # '': a claim taken earlier keeps its own why; a new one says 'release <zip>'
+                         free={'by': os.environ.get('PM_AS') or session})
+
+
 def take_claims(a, name):
     """Claim the zip's files for this session and this release (decisions/0161 §8). A clash stops the send; a claim that
     can't be written (offline, a refused push) is said and the zip check still checks the clashes."""
@@ -89,15 +118,11 @@ def take_claims(a, name):
     if not session:
         print('Check-out: no session id (--session), so the zip\'s files weren\'t claimed.')
         return
-    items = [(p, names, kind) for p, kind, names in checkout.zip_changes(a.zip, a.mirror)]
+    items = claim_items(a)
     if not items:
         return
-    why = ''   # a claim taken earlier keeps its own why; a new one says 'release <zip>'
     try:
-        # #2061 (Jason's move 14443): a clash with a holder whose work isn't active releases that claim first, said on both tickets
-        over = checkout.replaced_names(a.zip) | {x + '.zip' for x in ahead_of(a)}   # #2564: later-ordered releases' claims hold nothing against it
-        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror, replaces=over,
-                                                    free={'by': os.environ.get('PM_AS') or session}),
+        res = checkout.save(lambda d: apply_claims(d, a, name, session, items),
                             'Check-out: %s claims the files of %s' % (session, name))
     except SystemExit as e:
         print('Check-out: the claims weren\'t written (%s). Sending anyway; the zip check still checks for clashes.' % e)
@@ -258,7 +283,12 @@ def guard(a, name, plan, z):
         print('Named tests not run here: the mirror has no sync-app/lib (the staging look runs them).')
     elif named and getattr(a, 'door_only', False):
         print('Named tests not run in the door-only check (#2383: release-send.yml ran them in its send job; the staging look runs them).')
+    elif named and CHECK is not None and os.environ.get(CHECK_NESTED):
+        print('Named tests not run: this --check runs inside a named test of another --check (a test that runs send.py --check on itself, '
+              'as preflight-parity-test.py does, would run without end). The outer --check runs them.')
     elif named:
+        if CHECK is not None:   # --check runs the named tests past earlier refusals, so a test that calls --check on itself would recurse
+            os.environ[CHECK_NESTED] = '1'
         ran = donewhen.run_tests(named, a.mirror, z.filename, docs=DOCS, strict_lay=bool(plan.get('map')))
         for r in ran:
             print('Named test %s: %s' % (r['test'], 'passes' if r['ok'] else ('could not run here (%s): the staging look runs it' % r['why'] if r['ok'] is None else 'FAILS: ' + r['why'])))
@@ -371,7 +401,95 @@ def more_refused(more):
             'out for the last part (#2067: "more": true was dropped, and its Live closed #2061).' % json.dumps(more))
 
 
-def main():
+def zipcheck_args(a):
+    """zipcheck.py's flags, as the send runs it (the same list for the real send and --check)."""
+    return [a.zip, '--mirror', a.mirror, '--docs', DOCS] + (['--drops', a.drops] if a.drops else []) \
+        + (['--session', a.session] if a.session else []) + (['--callers-checked', a.callers_checked] if a.callers_checked else []) \
+        + (['--allow-pending', ','.join(x for x in [a.allow_pending] + ahead_of(a) if x)] if (a.allow_pending or ahead_of(a)) else []) \
+        + (['--no-service-defs'] if a.door_only else [])
+
+
+def zipcheck_blocks(out):
+    """The BLOCK findings in zipcheck's output, each with the lines under it: [text]."""
+    found, head = [], False
+    for line in out.splitlines():
+        st = line.strip()
+        if st.startswith('BLOCK'):
+            found.append(st)
+            head = not line.startswith(' ')   # a section's heading gathers the indented lines under it; an indented BLOCK is one finding
+        elif head and line.startswith('  ') and st:
+            found[-1] += '\n     ' + st
+        else:
+            head = False
+    return found
+
+
+def check_after_door(a, name):
+    """--check past the door: the claims the send would take (checkout.take on main's claims, in memory: nothing saved), the agent fence,
+    the zip check (zipcheck.main itself, reading those in-memory claims, as the real send's zipcheck reads them on main once taken), and
+    the inbox name. Every problem goes into CHECK; nothing is claimed, recorded or copied."""
+    import contextlib, io
+    session = checkout.my_session(a.session)
+    claims = None
+    if not session:
+        CHECK.append('Check-out: no session id (--session), so the send would claim nothing and the zip check counts every change as '
+                     'unclaimed. Next: give --session <your session id> (get_session, no id).')
+    else:
+        items = claim_items(a)
+        try:
+            claims = checkout.load(DOCS)
+        except SystemExit as e:
+            print('Check-out: main\'s claims not read (%s); the zip check reads them itself.' % e)
+        if claims is not None and items:
+            res = apply_claims(claims, a, name, session, items)
+            for r in res.get('refused') or []:
+                CHECK.append('Check-out would refuse (nothing claimed): ' + next_step.add(r, 'checkout'))
+            if res.get('refused'):
+                claims = checkout.load(DOCS, fetch=False)   # a refused take leaves its copy part-changed: the zip check reads main's
+            for c in res.get('freed') or []:
+                print('Check-out would release (its holder\'s work isn\'t active: %s): %s' % (c['freed_why'], checkout.describe(c)))
+    if a.team_ticket:
+        fence_check(a.zip, a.mirror, a.team_ticket)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        try:
+            zipcheck.main(zipcheck_args(a), claims=claims)
+            rc = 0
+        except SystemExit as e:
+            rc = e.code if isinstance(e.code, int) else 1
+            if isinstance(e.code, str):
+                print(e.code)
+    out = buf.getvalue()
+    print(out.rstrip())
+    if rc:
+        blocks = zipcheck_blocks(out)
+        CHECK.extend(('The zip check: ' + b + ('' if 'Next:' in b else '\n     Next: fix it in the zip (or pull the mirror and rebuild on the newest live copy, R10), then run --check again.'))
+                     for b in blocks)
+        if not blocks:
+            CHECK.append('The zip check didn\'t pass (exit %s; its output above). Next: fix what it names, then run --check again.' % rc)
+    if os.path.exists(os.path.join(DOCS, 'releases', 'inbox', name)):
+        CHECK.append('releases/inbox/%s is in the inbox already. Next: give the rebuilt zip a new name (e.g. %s-2.zip).' % (name, name[:-4]))
+
+
+def check_report(found):
+    """--check's summary: every problem with its fix, then the exit code (0 only when clean)."""
+    print('')
+    if not found:
+        print('send.py --check: clean. Every check of the send passed (nothing was sent, written or claimed). Now ask for the send.')
+        return 0
+    items = []
+    for f in found:   # the door's one refusal lists its reasons: each is its own problem here, with its own fix
+        head, _, rest = f.partition('\n - ')
+        items += ['At the door: ' + x for x in rest.split('\n - ')] if rest and head.startswith('Refused at the door') else [f]
+    items = [x.replace('run send.py again', 'run send.py --check again') for x in items]
+    print('send.py --check: %d problem%s (nothing was sent, written or claimed). Fix each, then run --check again until it is clean:'
+          % (len(items), '' if len(items) == 1 else 's'))
+    for i, f in enumerate(items, 1):
+        print('%2d. %s' % (i, f))
+    return 1
+
+
+def cli():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip')
     ap.add_argument('--mirror', required=True)
@@ -387,7 +505,26 @@ def main():
                     'release-send.yml\'s land job, with main\'s code, after its send job ran the tests')
     ap.add_argument('--check-only', action='store_true', help='#2540: release_send.py preflight: every check release-send\'s send job runs '
                     '(the door, the guard, the named tests, the chain test), then stop: no claims, zip check, delivery record or inbox copy')
+    ap.add_argument('--check', action='store_true', help='sm-send-check: every check the send makes, its claims and zip check included '
+                    '(the claims taken in memory only), each problem with its fix, all in one run; sends nothing, writes nothing to main, '
+                    'claims nothing. Run it until it is clean, then send')
     a = ap.parse_args()
+    if a.check:
+        if a.door_only:
+            refuse('Refused: --check runs every check of the send; it never goes with --door-only.', SESSION_ONLY)
+        global CHECK
+        CHECK = []
+        a.check_only = True   # every step below that claims, writes or changes the mirror is skipped as for --check-only
+        try:
+            main(a)
+        except Stop:
+            pass
+        sys.exit(check_report(CHECK))
+    main(a)
+
+
+def main(a):
+    """The send itself, on cli()'s arguments (preflight-parity-test.py reads this function's order: the check-only stop before the claims)."""
     if a.door_only and os.environ.get('GITHUB_ACTIONS') != 'true':   # #2383: only release-send.yml's land job, after its send job ran the tests
         refuse('Refused: --door-only skips the named tests and the chain test, so it runs only in release-send.yml\'s land job.', SESSION_ONLY)
     if a.check_only and a.door_only:   # #2540 (ADR condition 2): a check-only run is the send job's whole check, never the land job's door
@@ -399,11 +536,11 @@ def main():
         refuse('The zip\'s name may hold letters, digits, ".", "_" and "-" only (the site refuses others).', 'name-used')
     with zipfile.ZipFile(a.zip) as z:
         if 'release.json' not in z.namelist():
-            refuse('No release.json at the zip\'s top: give it a title, why, proposals and switch.', 'release-json')
+            refuse('No release.json at the zip\'s top: give it a title, why, proposals and switch.', 'release-json', fatal=True)
         try:
             plan = json.loads(z.read('release.json'))
         except ValueError:
-            refuse('release.json isn\'t valid JSON.', 'release-json')
+            refuse('release.json isn\'t valid JSON.', 'release-json', fatal=True)
         why = ticket_rule.check(plan.get('ticket'))   # no release without its Work-queue ticket (Jason, 2026-11-28); before anything is claimed or recorded
         if why:
             refuse('Refused (nothing was claimed, nothing sent): release.json has ' + why, 'ticket')
@@ -432,16 +569,15 @@ def main():
     if why:
         refuse('Refused (nothing was claimed, nothing sent): ' + why + '.', CODED)
     if a.check_only:   # #2540: every refusal above is release-send's send job's; what follows holds claims or writes (preflight-parity-test.py)
+        if CHECK is not None:   # sm-send-check: --check goes on through the claims (in memory) and the zip check, writing nothing
+            return check_after_door(a, name)
         print('Check-only: send.py refuses nothing before the claims. Its zip check (claims, drops, callers) runs next: '
               'python3 tools/page-audit/zipcheck.py <zip> --mirror <mirror> --session <your session>.')
         return
     take_claims(a, name)
     if a.team_ticket:
         fence_check(a.zip, a.mirror, a.team_ticket)
-    check = [sys.executable, os.path.join(HERE, 'zipcheck.py'), a.zip, '--mirror', a.mirror, '--docs', DOCS] + (['--drops', a.drops] if a.drops else []) \
-        + (['--session', a.session] if a.session else []) + (['--callers-checked', a.callers_checked] if a.callers_checked else []) \
-        + (['--allow-pending', ','.join(x for x in [a.allow_pending] + ahead_of(a) if x)] if (a.allow_pending or ahead_of(a)) else []) \
-        + (['--no-service-defs'] if a.door_only else [])
+    check = [sys.executable, os.path.join(HERE, 'zipcheck.py')] + zipcheck_args(a)
     if subprocess.call(check) != 0:
         refuse('The zip check didn\'t pass: nothing was sent.', CODED, tool='zipcheck.py')
     if subprocess.call([sys.executable, os.path.join(HERE, 'deliveries.py'), 'record', a.zip, '--mirror', a.mirror, '--note', a.note + ' Sent through git (releases/inbox).']) != 0:
@@ -454,4 +590,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    cli()

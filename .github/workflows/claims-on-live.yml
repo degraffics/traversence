@@ -1,0 +1,32 @@
+# Claims returned on Live (support key sm-claims-on-live, moves 724, 1159). When the site marks a delivery live and byte-checked it commits
+# deliveries/<zip>.json to main ("Delivery <name>: live (release #N, byte-checked)"; support-live-read.yml listens to the same push). That
+# commit is this release's Live event: its builder's claims in releases/checkouts.json are returned at once (checkout.py release-live --push),
+# a claim's release matched with or without '.zip'. On 2026-12-31 #923 and #924 held their claims for hours after both were live.
+# Its one write is the claims file on main (checkout.py's own commit, retried when another push wins). Test: tools/workflow-tests/test_claims_on_live.py.
+name: Claims on Live
+run-name: ${{ format('Claims on Live {0}', github.event.head_commit.message) }}
+
+on:
+  push:
+    branches: [main]
+    paths: ['deliveries/*.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claims-on-live
+  cancel-in-progress: false
+
+jobs:
+  return:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: Return the claims of the releases this push marks Live
+        run: |
+          git config user.name "claims-on-live"; git config user.email "claims-on-live@users.noreply.github.com"
+          python3 tools/page-audit/checkout.py release-live --push "${{ github.event.before }}" "${{ github.sha }}"

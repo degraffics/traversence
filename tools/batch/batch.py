@@ -129,7 +129,9 @@ def _who(batch_id):
 
 
 def _hand_cmd(moves_file):
-    return f"python3 tools/page-audit/queue.py batch {moves_file}"
+    # move 1210: by hand through run_record.py batch, which writes each record as a support move (support move 494) and sends
+    # a spend (the money line) and any move that is not a record on to queue.py batch
+    return f"python3 tools/page-audit/run_record.py batch {moves_file}"
 
 
 def write_records(moves, batch_id, moves_file, what):

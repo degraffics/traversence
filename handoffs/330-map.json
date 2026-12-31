@@ -1,0 +1,95 @@
+{
+ "ticket": 330,
+ "release": "clean-claim-url",
+ "checked_against": "degraffics/traverse-3way-sync main b20fd21 (Sync: 2026-12-31 17:22 UTC)",
+ "path": [
+  {
+   "kind": "endpoint",
+   "name": "website/claim/index.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/claim.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/030-the-directory-get-local/2720-how-do-i-claim-my-business.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "file",
+   "name": "website/claim.php",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No table, no migration, no data change: a 301 to the existing page.",
+ "reuse": [],
+ "new": [
+  {
+   "ref": "website/claim/index.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "extensionless",
+     "clean url",
+     "clean address",
+     "pretty url",
+     ".htaccess",
+     "/claim",
+     "header('Location:",
+     "*/index.php redirect"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0069-frontend-and-backend-folders.md:15 the root .htaccess serves traversence.com from website/ (unmirrored)",
+     "decisions/0112-taxes-shipping-pricelists-pages.md:97 root .htaccess rule 7 (404 page), changed by hand on Jason's live file",
+     "decisions/0139-storefronts-and-domains.md:18 .htaccess stays unmirrored",
+     "decisions/0058-public-profiles-journey-management-and-adult-accounts.md:24 clean addresses for profiles (/u/handle), no general rule",
+     "website/experiences/index.php:5 the folder-index 301 with the query kept (the pattern reused)",
+     "website/journeys/index.php:5 the same pattern"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/claim/",
+   "account": "none",
+   "width": 390,
+   "element": "the response to /claim/ and /claim/?listing=123",
+   "expected": "301 to /claim.php with the query kept",
+   "stage": "Build",
+   "tool": "tools/listing-tests/test_claim_clean_url.py"
+  },
+  {
+   "page": "/claim/",
+   "account": "none",
+   "width": 390,
+   "element": "https://traversence.com/claim and /claim/",
+   "expected": "end on /claim.php, Claim or Add Your Free Listing (200)",
+   "stage": "Verify",
+   "tool": "smoke"
+  },
+  {
+   "page": "/claim/",
+   "account": "none",
+   "width": 390,
+   "element": "/claim/ read signed out",
+   "expected": "lands on the claim page (Claim or Add Your Free Listing), no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page": {
+  "pages_entry": "`/claim.php?listing=`",
+  "menu": "none",
+  "quote": "Pages outside a section"
+ }
+}
