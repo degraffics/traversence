@@ -17898,6 +17898,19 @@
    "verdict": "go",
    "sha": "b0596dcf08b3d210768498aac71190c4a8e363eb07764ff2859626134c1343ba",
    "at": "2026-12-31T18:01:21Z"
+  },
+  {
+   "n": 1337,
+   "event": "new",
+   "key": "sm-dirslash-hop",
+   "subject": "/claim without a slash goes through /website/claim/ first",
+   "request": "On live, a folder address without its slash (e.g. /claim) is sent by the server's DirectorySlash to /website/claim/ before reaching the page, which shows the internal /website/ path. Found on #330 (CTO move 1336); it was already so. Suggested fix: a root .htaccess rule (R10 staged promotion), if a decision allows it.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: /claim without a slash goes through /website/claim/ first"
   }
  ]
 }
