@@ -107,8 +107,9 @@ jobs:
           python3 -c "import json,os;b=json.load(open('ba-before-1.json'));b2=json.load(open('ba-before-2.json'));s1=b.get('signins') or {};s2=b2.get('signins') or {};f={w:str(s1[w])[:160] for w in s1 if s1[w]!='ok' and s2.get(w,'')!='ok'};json.dump({'release':os.environ['RELEASE'],'phase':'before-done','verdict':'waiting','views':len(b['results']),'seconds':b['seconds'],'run':os.environ['RUN'],'signins_failed':f},open('site-audit/results/beforeafter/'+os.environ['RELEASE']+'.json','w'),indent=1)"
       - name: Keep the before looks with this run (one day, never committed)
         if: env.PHASE == 'before'
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: signed-in pages, sealed (a public repository)
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: ba-before-${{ env.RELEASE }}
           path: |
             ba-before-1.json
@@ -128,9 +129,10 @@ jobs:
           id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=ba-before-$of&per_page=1" --jq '.artifacts[0].workflow_run.id // empty')
           [ -n "$id" ] || { echo "::error::No before look for release #$of (its before run didn't finish, or its day passed)"; exit 1; }
           echo "BEFORE_RUN=$id" >> "$GITHUB_ENV"; echo "BEFORE_OF=$of" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         if: env.PHASE == 'after'
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: ba-before-${{ env.BEFORE_OF }}
           run-id: ${{ env.BEFORE_RUN }}
           github-token: ${{ github.token }}
@@ -188,8 +190,9 @@ jobs:
           python3 -c "import json,os;d='site-audit/results/beforeafter/';v=json.load(open(d+os.environ['RELEASE']+'.json'));a=json.load(open(d+'audit.json')) if os.path.exists(d+'audit.json') else [];k=lambda x:(x.get('page'),x.get('size'),x.get('who'),x.get('what'));seen={k(x) for x in a};new=[x for x in v.get('audit') or [] if k(x) not in seen];json.dump((new+a)[:200],open(d+'audit.json','w'),indent=1)"
       - name: Keep the after looks with this run (one day, never committed)
         if: env.PHASE == 'after'
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # signed-in pages, sealed
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: ba-after-${{ env.RELEASE }}
           path: |
             ba-after.json
