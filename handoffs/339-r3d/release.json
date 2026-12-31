@@ -1,0 +1,46 @@
+{
+ "ticket": 339,
+ "title": "\"Is this also yours?\" on a business's page, and the duplicate check's ledger on Data cleanup with Undo, a preview and Run now (listing-dupes r3, part 2c)",
+ "why": "Support #339 (listing-dupes), r3 part 2c, as handoffs/339-r3.md plans it; built on the live mirror with part 2b (listing-dupes-r3c) live; it changes part 2b's ListingIdentity.php in three places only (round 2). Round 2 (Release & QA No-go 1515): Run the check now passes only the check's own daily switch (crawl_capture_tasks); a master switch, W2 or System Control Board pause holds, and the button is greyed with the pause's reason in plain words (IdentityLedger::runWhyNot, runNow); the owner's Undo closes on the server after 30 days, with a way forward (ask our team from Help); and the Guard's notes of 1519: an answered No or Not sure card leaves the owner's page once the pair is held (a nation's land, a public place, no point), and the preview counts an owner's question by the run's own test (IdentityOwner::wouldAsk). (1) The owner's \"Is this also yours?\": when the identity check sends a pair with exactly one claimed listing to our team, the claimed listing's owner is asked too, on their business's Overview, with the other listing's public name, street address and town. Yes folds the other into theirs (ListingIdentity::merge as a person, logged with Undo; the old link opens theirs; nothing they entered changes); No keeps them apart for good; Not sure leaves it to our team. Each can be undone there for 30 days unless our team answered since. Never asked: a pair on a nation's land, at a public place or with no map point (ListingIdentity::publicPlace), a twin held hidden, or a listing another owner manages; a question that no longer stands is withdrawn. Every path that raises an identity step asks (EngineCase::raise calls IdentityOwner::fromStep); open steps raised before this release are asked by the identity job (backfill). The owner, or a role that may change the listing, answers; others see it greyed with why. Built beside ListingIdentity (part 2b's claim holds it). (2) The identity ledger on Data cleanup: the last daily check and the last check on a change in plain words, the earlier-joins check's line, every join grouped by the run that made it with Undo and Undo this run, Preview the next check (read only) and Run the check now. Words carry no record numbers. (3) OpenLoads::recheck goes the event's way (recheckNow, 'load'), so a load no longer writes the daily line (part 2b's note). (4) Data cleanup's run message names 'rechecked' (DataCleanup.php's own missing key stays for when part 2b's claim ends: noted in the hand-off). FAQ 2650 says how the question works. Round 2, CTO No-go 1524: the preview reads only (ListingIdentity::resolve's 'read_only' option skips candidateIds' ensureKeys, so no keys are written and no guard step or owner's question is raised; every other caller unchanged), and Run now's seconds hold inside a run as well as between runs (recheckBacklog passes its deadline to recheckTick; the rest go first in the next run). Run now refuses on the master switch too, as the CTO preferred.",
+ "changes": [
+  {
+   "what": "A business owner is asked \"Is this also yours?\" about a listing nobody manages that may be their business listed twice: Yes, No or Not sure, each undoable for 30 days",
+   "where": "https://traversence.com/faq.php#will-you-merge-my-claimed-listing-with-another-one"
+  },
+  {
+   "what": "Data cleanup shows the duplicate check: its last runs, every join with Undo and Undo this run, a preview of the next check and Run now (greyed with the reason while automation is paused)",
+   "where": "https://traversence.com/admin/insights/cleanup#twins"
+  }
+ ],
+ "scope": [
+  "app/lib/IdentityOwner.php",
+  "app/lib/IdentityLedger.php",
+  "app/lib/ListingIdentity.php",
+  "app/lib/EngineCase.php",
+  "app/lib/crawler/OpenLoads.php",
+  "app/admin/cleanup-console.php",
+  "app/business/portal.php",
+  "website/business/router.php",
+  "website/business/api.php",
+  "app/scripts/identity_recheck_tick.php",
+  "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md"
+ ],
+ "map": "handoffs/339-map.json",
+ "tests": [
+  "tools/identity-tests/variants.php",
+  "tools/identity-tests/variants-db.php",
+  "tools/identity-tests/owner-ledger-db.php",
+  "tools/release-b-tests/identity.php"
+ ],
+ "renders": "handoffs/339-r3/2c/ (cleanup, cleanup-preview, portal-owner, portal-viewer at 390 and 1280; round 2: cleanup-paused at 390 and 1280, Run now greyed with the pause's reason; no sideways scroll at 390)",
+ "data_reason": "No migration. New engine_steps rows of kind 'identity_owner' (one per pair, the owner's question); an owner's Yes is a merge into identity_merges with its Undo (the other listing hidden with same_as, never deleted); No writes identity_pairs 'different'; every Undo puts back what was there and reopens the questions. The ledger's Undo and Undo this run undo identity_merges rows exactly (ListingIdentity::undo). The preview writes nothing (no keys, no steps). Run now runs the daily job's own writes, and only while nothing is paused. Nothing is deleted.",
+ "evidence": [
+  "Round 2, on MariaDB 10.11 (schema.sql + handoffs/339-r2/bench.sql, fresh each run), the live mirror 4561126 (Sync 20:18 UTC, part 2b live) with this zip over it:",
+  "php tools/identity-tests/owner-ledger-db.php: 58 ok, 0 failed (39 before, 19 new: Run now under the master switch, a W2 pause, a Control Board pause on the task and on everything merges nothing and says why, the button greyed with the same reason, and with nothing paused it runs past its own daily switch and joins; Run now's seconds hold inside a run; the preview over unkeyed rows that clash on the guard writes no keys, no step and no pair (fails on the live ListingIdentity.php, passes here); Undo offered at 29 days, refused at 31 with the way forward and nothing changed; an answered card leaves once the pair is on a nation's land; wouldAsk follows parties()'s same_as test)",
+  "php tools/identity-tests/variants-db.php: 92 ok, 0 failed (owner-ledger-db.php's 58 as one case)",
+  "php tools/identity-tests/variants.php: 90 ok, 0 failed (as live)",
+  "php tools/release-b-tests/identity.php with handoffs/339-r3.md's engine_steps prep: 35 ok, 1 failed, as the live mirror ('gaps filled only (hours copied, phone kept)', Release & QA move 1351)",
+  "php tools/pause-tests/identity.php <the zip's root, with the three live lib files it reads> <mirror sync-app/lib>: all passed"
+ ],
+ "switch": ""
+}

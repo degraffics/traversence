@@ -1,67 +1,87 @@
 {
  "ticket": 339,
- "release": "listing-dupes-r3c",
- "checked_against": "degraffics/traverse-3way-sync main 806ff98 (Sync: 2026-12-31 19:27 UTC; r3 part 2a live as Release #931)",
+ "release": "listing-dupes-r3d",
+ "checked_against": "degraffics/traverse-3way-sync main 21dfeec (Sync: 2026-12-31 19:46 UTC), with part 2b (listing-dupes-r3c, PR #3103, not yet live) laid over: its ListingIdentity, Identity, LiveDupes, DataCleanup and FAQ 2600 are the base",
  "path": [
   {
-   "kind": "library",
-   "name": "app/lib/ListingIdentity.php:touched"
+   "kind": "manifest",
+   "name": "insights/cleanup"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/cleanup-console.php"
+  },
+  {
+   "kind": "route",
+   "name": "website/business/router.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/business/api.php"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:flush"
+   "name": "app/lib/IdentityOwner.php:fromStep"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:recheckNow"
+   "name": "app/lib/IdentityOwner.php:asks"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:recheckTick"
+   "name": "app/lib/IdentityOwner.php:answer"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:recheckBacklog"
+   "name": "app/lib/IdentityOwner.php:backfill"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:audit927"
+   "name": "app/lib/IdentityOwner.php:teamLine"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:load"
+   "name": "app/lib/IdentityLedger.php:groups"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:publicPlace"
+   "name": "app/lib/IdentityLedger.php:undoRun"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:merge"
+   "name": "app/lib/IdentityLedger.php:preview"
   },
   {
    "kind": "library",
-   "name": "app/lib/Identity.php:listingWrote"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/crawler/LiveDupes.php:tick"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/DataCleanup.php:act"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/DataCleanup.php:run"
+   "name": "app/lib/IdentityLedger.php:lines"
   },
   {
    "kind": "library",
    "name": "app/lib/EngineCase.php:raise"
   },
   {
+   "kind": "library",
+   "name": "app/lib/EngineCase.php:open"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/EngineCase.php:pulseSteps"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/OpenLoads.php:recheck"
+  },
+  {
+   "kind": "library",
+   "name": "app/business/portal.php:tv_biz_twins"
+  },
+  {
    "kind": "file",
-   "name": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
+   "name": "app/scripts/identity_recheck_tick.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md"
   }
  ],
  "data": [
@@ -108,7 +128,7 @@
    "where": "live-code"
   }
  ],
- "data_note": "No migration. The identity recheck now also runs on events (R38): when a request writes a listing's name, phone, address or ZIP (Identity::listingWrote: the staff editor, the owner's portal, an accepted fix, a crawler or import batch) it runs once at the request's end on those listings (ListingIdentity::touched/flush, after the answer is sent (CTO 1460), at most 300 and 4 seconds, without the daily job's offers, unique key or time limit; the rest, and all of them while the recheck is switched off or fails, get ident_checked_at NULL so the next run takes them first); the live-pairs pass and Data cleanup's duplicate rule recheck the pairs they send at once. Same writes as the daily run (identity_merges with Undo, identity_pairs, engine_steps, entities.is_suppressed via merge, ident_checked_at), the day's town share counted from today's merges by code; the event's line goes to search_index_state 'identity:last_event', and the job's run ledger 'identity:last_run' is now the job's own totals (CTO 1405 (c)). A listing a person last changed (entities.updated_by_type owner/admin/user/staff) is a person's and never merged by code. audit927: a step that can't be written after its undo is kept in 'identity:audit_927' (ids only) and raised first next job (CTO 1405 (a)). Never deletes a listing.",
+ "data_note": "No migration. Owners' questions are engine_steps rows of a new kind 'identity_owner' (ref pair:low:high, data owner/other/a/b, and the merge id after a Yes), raised beside our team's 'identity' step by EngineCase::raise, never in our team's case (EngineCase::open skips them). An owner's Yes is ListingIdentity::merge(keep = their listing, person) with its ledger row and Undo; No is identity_pairs 'different' (by person, why 'Its owner said they are different businesses'); Undo puts the pair back to 'queue' and reopens both steps. The ledger's Undo and Undo this run are ListingIdentity::undo per identity_merges row (run_id groups a run). The preview reads only (no merge, step, vet or ident_checked_at write; publicPlace's failing read is its usual ticket). Run now is recheckBacklog(50 s, 5 runs, forced). Nothing is deleted.",
  "reuse": [
   "app/lib/ListingIdentity.php:recheckTick",
   "app/lib/ListingIdentity.php:pair",
@@ -122,16 +142,14 @@
  ],
  "new": [
   {
-   "ref": "app/lib/ListingIdentity.php:recheckNow",
+   "ref": "app/lib/IdentityOwner.php",
    "kind": "other",
    "search": {
     "terms": [
-     "recheckTick(",
-     "register_shutdown_function",
-     "afterDone",
-     "OpenLoads::recheck",
-     "listingWrote",
-     "ident_checked_at = NULL"
+     "Is this also yours",
+     "identity_owner",
+     "owner is asked",
+     "claimed pair"
     ],
     "over": [
      "decisions/",
@@ -141,40 +159,92 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/crawler/OpenLoads.php:154 recheck (the load's recheck at once: the pattern followed, on recheckTick)",
-     "app/lib/Identity.php:636 listingWrote (the one place a listing's fields are written: the hook)",
-     "handoffs/339-r3.md:16 Part 2 (planned: the recheck after a name, phone or address edit and after batches)"
+     "handoffs/339-r3.md:161 Still to build (part 2c): the owner's \"Is this also yours?\" (planned, nothing live asks an owner)",
+     "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md:2 Never without asking you (the promise this keeps)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/IdentityLedger.php",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "identity ledger",
+     "ListingIdentity::merges",
+     "run_id",
+     "Undo this run"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "handoffs/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ListingIdentity.php:1062 merges and app/lib/ListingIdentity.php:1056 lastRun (live, no page draws them)",
+     "handoffs/339-r3.md:161 Still to build (part 2c): the ledger, Undo this run, a preview, Run now"
     ]
    }
   }
  ],
  "done_when": [
   {
-   "page": "/listing/view.php?id=7968",
-   "account": "none",
+   "page": "/admin/insights/cleanup#twins",
+   "account": "executive",
    "width": 390,
-   "element": "#339 r3c (part 2b): the recheck on events: a batch's write making an exact twin merges at once with Undo; a person's edit making one is queued, never merged; equal-name twins on a nation's land are held; a write the check doesn't read asks for none; the live-pairs and Data cleanup pairs are rechecked as sent, their 'recheck' cleared; past 300 and while switched off the listings go first in line; the day's town share holds across events; the event line never replaces the job's run ledger; CTO 1405 (a) (b) (c)",
-   "expected": "91 ok, 0 failed on MariaDB with this zip laid over the live mirror (the live mirror: 74 ok, 1 failed: the new block's presence check)",
+   "element": "#339 r3d (part 2c): the duplicate check's card: its lines in plain words, joins by run with Undo and Undo this run, Preview the next check (nothing changed), Run the check now; and the owner's \"Is this also yours?\": asked only for a claimed pair off a nation's land, not a public place, with a point, never held hidden or another owner's; Yes, No, Not sure and each Undo",
+   "expected": "92 ok, 0 failed on MariaDB with part 2b's zip and this zip laid over the live mirror (owner-ledger-db.php 39 ok inside it)",
    "stage": "Build",
    "tool": "tools/identity-tests/variants-db.php"
   },
   {
-   "page": "/listing/view.php?id=5919",
-   "account": "none",
+   "page": "/business/<test business>#twins",
+   "account": "owner",
    "width": 390,
-   "element": "#339 r2's variants unchanged",
-   "expected": "90 ok, 0 failed",
+   "element": "the owner's card and its answers, each with Undo, no record numbers",
+   "expected": "39 ok, 0 failed on MariaDB (37 ok and one skip without part 2b)",
    "stage": "Build",
-   "tool": "tools/identity-tests/variants.php"
+   "tool": "tools/identity-tests/owner-ledger-db.php"
+  },
+  {
+   "page": "/admin/insights/cleanup",
+   "account": "executive",
+   "width": 1280,
+   "element": "#twins",
+   "expected": "Listed twice: the duplicate check",
+   "stage": "Verify",
+   "tool": "live-read:expected"
+  },
+  {
+   "page": "/business/<test business>",
+   "account": "owner",
+   "width": 390,
+   "element": "#twins",
+   "expected": "Is this also yours?",
+   "stage": "Verify",
+   "tool": "live-read:expected"
   }
  ],
  "kinds": [
-  "content"
+  "content",
+  "admin",
+  "portal"
  ],
  "callers": [
-  "Identity::listingWrote: Claims::writeField (owner), syncFromListing (IntakeStager::adminSave, SuggestionActions, ListingBulk, Rebuild, ListingLocation, AddBusiness, Sales), CrawlerIngest, Aliases, Geocoder, Refresh: only name/phone/address/zip touch the recheck",
-  "LiveDupes::tick (app/scripts/listings_tick.php): rechecks the pairs it sends at its end",
-  "DataCleanup::run (cleanup-console, SystemStart, data_cleanup_tick): flushes the pairs its duplicate rule sent",
-  "recheckTick: OpenLoads::recheck, recheckBacklog, beforeShow paths unchanged (the new $event parameter defaults to '', the daily ledger)"
- ]
+  "EngineCase::raise ('identity'): ListingIdentity recheckRun, beforeShow, writeKeys' database guard, audit927, EngineCase::pulseDo's lead reopen: each now also asks the owner through IdentityOwner::fromStep (never throws; held pairs never asked)",
+  "EngineCase::open: pulseItems, pulseSteps, Operations' board line: an owner's question no longer counts as our team's step",
+  "OpenLoads::recheck: OpenLoads::run (batches) and loads.php after its reply: same arguments, now recheckNow(..., 'load')",
+  "ListingIdentity::undo (live signature, part 2a's $then): IdentityLedger::undoRun, cleanup id_undo, IdentityOwner Undo"
+ ],
+ "placement": {
+  "module": "insights",
+  "aos_workspace": 10,
+  "quote": "On-demand search engine workbench, 5 W's lexicon parser"
+ },
+ "public_page": {
+  "pages_entry": "/business/",
+  "menu": "tools",
+  "quote": "Only this part of the site's tools · Dashboard first and Switch account and Sign out at the foot, when signed in."
+ }
 }
