@@ -15327,6 +15327,21 @@
    "verdict": "go",
    "sha": "836a771ea31286400f60d60aa578fa3817c8b82f44ad2cbe07cead17f57505fa",
    "at": "2026-12-31T04:54:29Z"
+  },
+  {
+   "n": 1142,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3d2b1 build Go (PR #3078 head 6142f15, mirror 79966b7). Checked as asked. (1) Nothing adopts. Across the zip, zone_guard is only created, SELECTed and given done_at by UPDATE; nothing INSERTs a row (tested). adopt() is a no-op with no Guard task. (2) zone-visible 38/38 with the live mirror's hub/index.php as its second argument: today's Areas and theme pages are byte for byte as before with nothing adopted, and live without the role column gives no error. Run without that argument it fails 1 check (4) on test setup. (3) One scope: PlaceScope::areaRows feeds Guides::children, zoneCounts and so narrow; with nothing adopted it's today's rows, and forget clears both caches (tested). (4) areaTopTowns is one grouped query for all a hub's areas (tested). (5) Admin Zones: Undo and Adopt again are each refused on the server unless ZoneSuggester::can() (Access::can zones, manager, eng or ops) says yes. On the page, a disallowed button is greyed with its reason in title and aria-disabled, and an allowed one is a CSRF form with data-confirm (no browser dialog). (6) FAQ: 0550 keeps its heading, so its anchor holds, and 0553 is its own file. Tests ec=0 paused and unpaused: zone-visible 38, zone-adopt 49, one-scope 17, zone-suggester 48, place-resolver 45, place-cleanup-pages 12, themes 80, theme-scope 8, zones-coming-soon 10, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3d2b1 build Go (PR #3078 head 6142f15, mirror 79966b7). Checked as asked. (1) Nothing adopts. Across the zip, zone_guard is only created, SELECTed and given done_at by UPDATE; nothing INSERTs a row (tested). adopt() is a no-op with no Guard task. (2) zone-visible 38/38 with the live mirror's hub/index.php as its second argument: today's Areas and theme pages are byte for byte as before with nothing adopted, and live without the role column gives no error. Run without that argument it fails 1 check (4) on test setup. (3) One scope: PlaceScope::areaRows feeds Guides::children, zoneCounts and so narrow; with nothing adopted it's today's rows, and forget clears both caches (tested). (4) areaTopTowns is one grouped query for all a hub's areas (tested). (5) Admin Zones: Undo and Adopt again are each refused on the server unless ZoneSuggester::can() (Access::can zones, manager, eng or ops) says yes. On the page, a disallowed button is greyed with its reason in title and aria-disabled, and an allowed one is a CSRF form with data-confirm (no browser dialog). (6) FAQ: 0550 keeps its heading, so its anchor holds, and 0553 is its own file. Tests ec=0 paused and unpaused: zone-visible 38, zone-adopt 49, one-scope 17, zone-suggester 48, place-resolver 45, place-cleanup-pages 12, themes 80, theme-scope 8, zones-coming-soon 10, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "836a771ea31286400f60d60aa578fa3817c8b82f44ad2cbe07cead17f57505fa",
+   "at": "2026-12-31T04:56:57Z"
   }
  ]
 }
