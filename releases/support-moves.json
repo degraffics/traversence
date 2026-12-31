@@ -18020,6 +18020,16 @@
    "verdict": "nogo",
    "sha": "c5ad18ec9173e81cd4957e1e7d882725eb392305f09fb107c5328b0625a81775",
    "at": "2026-12-31T18:12:01Z"
+  },
+  {
+   "n": 1346,
+   "task": 1555,
+   "ticket": 173,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: release 3 is already built and live (deliveries support-one-line-2527 #870, support-ticket-layout-2527 #874). Scope: one function SupportQueue::standing() (app/lib/SupportQueue.php:2131; uses waitingOn :2059, lateness :2113, taskCounts :945) is called by the list row (app/admin/support-console.php:47) and the ticket page's one line (app/admin/support-ticket-console.php:341, :567), so both give the same waiting-on, next and Late-by. Files: SupportQueue.php, support-console.php, support-ticket-console.php, FAQ entry. Proof: php tools/support-step5-tests/support-one-line-test.php $SITE_APP -> '30 checks, 0 failed'; two earlier Verify runs Go (51888576118, 51898446017). Claims: none needed, no new code; nothing left to change. Remaining tests that cover the layout: tools/support-step5-tests/ticket_layout.php, one_line.mjs, ticket_true.php. Recommend moving ticket to Verifying/Resolved.",
+   "actions": [],
+   "session": "st-1555-261231180909"
   }
  ]
 }
