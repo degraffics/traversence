@@ -22000,6 +22000,18 @@
    "ticket": 326,
    "context_k": 75,
    "at": "2026-12-31T22:42:38Z"
+  },
+  {
+   "n": 1641,
+   "event": "record",
+   "kind": "result",
+   "note": "What the system learned: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) has a PCRE2 start-of-match optimization bug that misses real matches, e.g. preg_match('/(?:yx|xz)[a-z0-9]{0,2}z/','azaxzza') returns 0. zone-guard's fuzz reference regex hit it (3 FAIL a mode). The zip's heldMatch() uses no regex and was right. The fix is test only: (*NO_START_OPT) on the reference regex. Live PHP 8.0 on the server isn't affected. A shallow mirror clone also makes preflight give a false 'base not provable'; use depth 300. PR #3097 head 8e70841c, zip 72cc86cf unchanged.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "What the system learned: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) has a PCRE2 start-of-match optimization bug that misses real matches, e.g. preg_match('/(?:yx|xz)[a-z0-9]{0,2}z/','azaxzza') returns 0. zone-guard's fuzz reference regex hit it (3 FAIL a mode). The zip's heldMatch() uses no regex and was right. The fix is test only: (*NO_START_OPT) on the reference regex. Live PHP 8.0 on the server isn't affected. A shallow mirror clone also makes preflight give a false 'base not provable'; use depth 300. PR #3097 head 8e70841c, zip 72cc86cf unchanged.",
+   "ticket": 326,
+   "at": "2026-12-31T22:43:05Z"
   }
  ]
 }
