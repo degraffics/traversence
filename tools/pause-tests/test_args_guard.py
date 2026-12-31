@@ -6,6 +6,8 @@ calls tools/args_guard.php (or .sh) before any copy. This test:
   2. runs each guarded script with no arguments, in an empty working folder with TMPDIR an empty folder, and asserts it
      exits non-zero with a usage line and that both folders stay empty (nothing copied);
   3. runs identity.php with one argument, with '/', and with $HOME, each refused the same way;
+  5. checks the shell guard (args_guard.sh) the same way, for src and dst, with '//', '///root', '//usr' and a symlink to /
+     (Release & QA's No-go, move 1589: pwd -P keeps a leading '//');
   4. checks the guard itself: '/', $HOME, a folder above $HOME, /usr, a missing marker refused; a real tree passes.
 Run: python3 tools/pause-tests/test_args_guard.py"""
 import os, re, shutil, subprocess, sys, tempfile, unittest
@@ -101,6 +103,40 @@ class ArgsGuard(unittest.TestCase):
             self.assertEqual(self.guard(tree, mark='Database.php', home=h), 'OK')
             self.assertEqual(self.guard(os.path.join(t, 'u', 'out'), source=False, home=h), 'OK')
             self.assertIn('resolves to /', self.guard('/', source=False, home=h))
+
+    SHELLS = ('sh', 'bash')   # merge.sh runs under sh, rollback.sh under bash; bash's pwd -P keeps '//', dash's does not
+
+    def sh_guard(self, path, source, home):
+        return '|'.join(self.sh_guard_in(sh, path, source, home) for sh in self.SHELLS).strip('|')
+
+    def sh_guard_in(self, sh, path, source, home):
+        code = '. "$1"; tv_guard_why "$2" "$3" ""'
+        out = subprocess.run([sh, '-c', code, '_', os.path.join(TOOLS, 'args_guard.sh'), path, '1' if source else '0'],
+                             capture_output=True, text=True, env=dict(os.environ, HOME=home)).stdout.strip()
+        return out
+
+    def test_5_the_shell_guard(self):
+        with tempfile.TemporaryDirectory() as t:
+            h = os.path.join(t, 'u', 'home'); tree = os.path.join(t, 'u', 'mirror'); os.makedirs(h); os.makedirs(tree)
+            link = os.path.join(t, 'rootlink'); os.symlink('/', link)
+            home = os.path.realpath(h)
+            bad = ['', '/', '//', '///', '//usr', '///usr', '///root', '//root', link, link + '/', link + '/usr', link + '/root',
+                   '/' + home, '//' + os.path.dirname(home).lstrip('/'), home]
+            for src in (True, False):
+                for p in bad:
+                    with self.subTest(src=src, path=p):
+                        for sh in self.SHELLS:
+                            self.assertNotEqual(self.sh_guard_in(sh, p, src, home), '', sh + ': passed the guard')
+                for p in ('//' + os.path.realpath(tree).lstrip('/'), os.path.realpath(tree)):
+                    with self.subTest(src=src, ok=p):
+                        self.assertEqual(self.sh_guard(p, src, home), '')
+            for p in ('//' + os.path.realpath(t).lstrip('/') + '/u/out', link + os.path.realpath(t) + '/u/out'):
+                with self.subTest(dst_ok=p):
+                    self.assertEqual(self.sh_guard(p, False, home), '')
+            for p in ('//root', '///root', link + '/root'):   # $HOME itself as /root, the case R&QA found
+                with self.subTest(home_root=p):
+                    for sh in self.SHELLS:
+                        self.assertIn('$HOME', self.sh_guard_in(sh, p, False, '/root'), sh)
 
 
 if __name__ == '__main__':
