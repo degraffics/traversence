@@ -14557,6 +14557,18 @@
    "evidence": "r3d1, CTO No-go move 1083 fixed at the cause: api/place.php narrow's zone counts and communities now go through PlaceScope::zoneCounts (each zone by its own scope) and ::zoneCommunities (own plus Themes::clusterIds, each once, counted by cluster scope), as /hub/ counts them; discovery dv_points takes the same communities. The string check in themes.php is replaced by the behavioural test tools/place-tests/theme-scope.php (8/0; 3 fail on the previous zip): the endpoint, Guides::children and PlaceScope agree at the hub and zone levels for a theme with an out-of-zone town, and after Undo. zones-coming-soon now runs zoneCounts (10/0). Head 9508fdaef93f49663cf60972f18fa92e73293fc8, zip sha256 c1b7cafe1bb5b6131662f25b72a59d263e61f3c3941acd8a4d7196b8fa48777f. themes 80/0, zone-suggester 48/0, place-resolver 45/0, place-cleanup 65/0, town-nearby 51/0; zipcheck clean, map_check Go, preflight passed.",
    "ticket": 326,
    "at": "2026-12-31T03:20:19Z"
+  },
+  {
+   "n": 1085,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send: PR #3074 (place-funnel-r3d1.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send: PR #3074 (place-funnel-r3d1.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+   "ticket": 326,
+   "at": "2026-12-31T03:20:37Z"
   }
  ]
 }
