@@ -16972,6 +16972,21 @@
    "verdict": "nogo",
    "sha": "324417012b54145c7611d10d245519b40617208a25e69031b54781f97031c505",
    "at": "2026-12-31T16:16:37Z"
+  },
+  {
+   "n": 1270,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go under 0066/R33, one finding. sameSquash's containment rule (shorter name inside the longer, 5+ letters or words in order) makes a nation's government and its departments the same name: run on the zip's ListingIdentity, 'Navajo Nation'/'Navajo Nation Museum', 'White Mountain Apache Tribe'/'...Tribe Game and Fish Department', 'Hopi Tribe'/'Hopi Tribe Health Department', \"Tohono O'odham Nation\"/'...Nation Police Department' all return SAME. Departments in one tribal complex share a switchboard (<=4 listings, under main_line) within branch_m 150 m, so relate() sets squash, exact() is true, and beforeShow (and the recheck once on) merges them by itself: listings for public places on a nation's land (Claims::kind 'nation', status unclaimed, so not protected by the claimed/person guard) are status-unclaimed, so a nation's department is hidden and its name folded into another place as an aka (merge's Aliases::add). That is two different places on a nation's land merged without the nation or the Editor. variants.php has no nation or public-agency case. Fix (small, in place): a containment match (not squashed-equal) is never exact when either listing is Claims::kind public/nation or its point is inside Nations::at; route it to the identity queue (EngineCase) instead; add those pairs to variants.php as 'not exact'. Rest passes: merged drop stays hidden (is_suppressed=1, same_as locked) with the 301 at listing/view.php:131 via SuggestionActions::sameAs and Undo, nothing deleted; held/sensitive names live in Landmarks, which ListingIdentity never reads, so no held name enters a listing; no personal data added (the why text only gains 'the same name written another way'; merge still copies only unclaimed non-person facts). FAQ 2600 is true except 'Another location ... is never treated as a duplicate', which the department case breaks until the fix.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5kofFPMkn97pLmKbgq",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go under 0066/R33, one finding. sameSquash's containment rule (shorter name inside the longer, 5+ letters or words in order) makes a nation's government and its departments the same name: run on the zip's ListingIdentity, 'Navajo Nation'/'Navajo Nation Museum', 'White Mountain Apache Tribe'/'...Tribe Game and Fish Department', 'Hopi Tribe'/'Hopi Tribe Health Department', \"Tohono O'odham Nation\"/'...Nation Police Department' all return SAME. Departments in one tribal complex share a switchboard (<=4 listings, under main_line) within branch_m 150 m, so relate() sets squash, exact() is true, and beforeShow (and the recheck once on) merges them by itself: listings for public places on a nation's land (Claims::kind 'nation', status unclaimed, so not protected by the claimed/person guard) are status-unclaimed, so a nation's department is hidden and its name folded into another place as an aka (merge's Aliases::add). That is two different places on a nation's land merged without the nation or the Editor. variants.php has no nation or public-agency case. Fix (small, in place): a containment match (not squashed-equal) is never exact when either listing is Claims::kind public/nation or its point is inside Nations::at; route it to the identity queue (EngineCase) instead; add those pairs to variants.php as 'not exact'. Rest passes: merged drop stays hidden (is_suppressed=1, same_as locked) with the 301 at listing/view.php:131 via SuggestionActions::sameAs and Undo, nothing deleted; held/sensitive names live in Landmarks, which ListingIdentity never reads, so no held name enters a listing; no personal data added (the why text only gains 'the same name written another way'; merge still copies only unclaimed non-person facts). FAQ 2600 is true except 'Another location ... is never treated as a duplicate', which the department case breaks until the fix.",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "324417012b54145c7611d10d245519b40617208a25e69031b54781f97031c505",
+   "at": "2026-12-31T16:16:58Z"
   }
  ]
 }
