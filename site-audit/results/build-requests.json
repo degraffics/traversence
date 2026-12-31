@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T22:50:01.882Z",
+ "at": "2026-12-31T23:51:44.833Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -488,22 +488,6 @@
    "tier": 1,
    "offered_utc": "",
    "at_utc": "2026-12-18T21:12:26Z"
-  },
-  {
-   "id": 2377,
-   "what": "One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-24T15:00:13Z"
-  },
-  {
-   "id": 2379,
-   "what": "Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-24T15:36:47Z"
   },
   {
    "id": 2399,
@@ -1277,7 +1261,7 @@
    "build_brief": "",
    "done_when": "",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (32-261230111945) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "",
    "ready": false,
@@ -4447,7 +4431,7 @@
    "build_brief": "ClusterAdmin::merge,undoMerge,ensureLog,merges: lazy cluster_merges log (id, from_id, into_id, from_row JSON, into_zips_before JSON, refs JSON of repointed ids per table incl. cluster_subgroups rows, merged_at, undone_at); merge snapshots before DELETE and returns the log id; undoMerge re-inserts the row with its id and restores refs and ZIPs. Subgroups::moveCluster is as live (DELETE same-name rows, UPDATE cluster_id): merge logs the from-cluster's cluster_subgroups ids and rows before calling it, so no Subgroups.php change. ClusterRecluster::apply: stub deletes go through ClusterAdmin::merge (Undo-able); plan keys duplicates by same geo-hub and same ZIP-city name (the ten Albuquerque clusters, 1A), lowest-id curated one kept, no ids hand-listed. CrawlerIngest::resolveMicroClusterId: look up an existing cluster by geo-hub and town name before inserting; uq_micro_clusters_geo_hub_slug is the only unique key (slug via the -2,-3 helper). cluster-tools.php: c_merge keeps the log id and adds an Undo button (c_undo) plus a list of recent merges; never deletes. Test (apply session adds tools/ test): merge then undoMerge restores rows, refs, ZIPs; Albuquerque duplicates merge to one; re-ingest of a ZIP makes no duplicate. Follow-up: none.",
    "done_when": "No duplicate areas remain, 1A sits under its real area, the ten \"Albuquerque\" clusters are resolved, and every merge has an Undo (decisions/0170 hold-release note: merged, never deleted)",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (690-261230111938) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
     "Help request: task call 690-261213013023 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -5151,7 +5135,7 @@
    "build_brief": "market/index.php: read ?section= (shops|regional|aftermarket|trade); a section strip above the search; shops = from=business (all kinds), aftermarket = from=people, regional = business items of kinds ticket, booking, harvest, madetoorder with geo_hub_id set, labelled 'made in <geo hub name>' (0135 'How it's built for Jan 1'); trade = a 'coming' panel (data-tv-status), no grid; chips and paging keep section. MarketBiz.php::browseWhere,count: new f['section']='regional' filter (i.kind IN those four + legacy aliases from ItemKinds::LEGACY, i.geo_hub_id IS NOT NULL); guided services excluded and physical goods left to Shops until Q1 (0135 points 1,5). section-rails.php market case: rail entries Shops, Experiences & Regional Goods, Aftermarket, Trade (coming) linking /market/?section=. market-ui.php: strip CSS in tv_market_css, 390px no sideways scroll (R17). faq.md: entries for the four sections, Native-made statements as the seller's own (0135 point 4; R16). Jan 1 uses geo_hub_id until the Single Home Rule is in code. Tests: the apply session adds tools/ test for the regional filter (kinds, geo_hub_id, trade empty) and a 390 check. Follow-up, not in scope: Tier 4 review recorded on the ticket before release; Trade's build and the guided flag in Q1.",
    "done_when": "On live: Shops and the Aftermarket are open, Regional (Experiences & Regional Goods) shows what qualifies (event tickets, bookings, harvest/perishables, made to order, by geo_hub_id), Trade says 'coming'; the Tier 4 review is recorded on the ticket before release (decisions/0135 note 2026-11-27, 'How it's built for Jan 1').",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (716-261230111942) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 716-261213013027 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -5344,7 +5328,7 @@
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "done_when": "A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (722-261230111935) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 722-261217024753 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -8250,7 +8234,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (61 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (62 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9962,8 +9946,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (2176-261231112301)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 31, 23:25 UTC: PM task call (2176-261231112301) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9981,7 +9965,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -10466,7 +10450,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2210-261231232502)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -10479,7 +10463,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10499,7 +10483,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2224-261231232513)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10512,7 +10496,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10565,7 +10549,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2230-261231232516)",
    "returned": "",
    "help": [],
    "lane": "customer-service-manager",
@@ -10584,7 +10568,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10630,7 +10614,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 31, 21:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 1 (received 3, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10678,7 +10662,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "/admin/config/thresholds shows 'Thresholds & gates'; contrast-thresholds-test passes\n\nStill to do (a partial delivery, pm-run 50311348138): the #a62b2b on #3e2b1f pair was not found in sections.php; if the design check still flags it after this release, its source is in another file) · not landed on main: the branch claude/b2253 it names contrast-thresholds-test (contrast-thresholds-test passes), which is not in the commit being landed: the staging look would withdraw it (\"no such test in the repo\", #677, #678). Write the test under tools/<area>-tests/ and commit it beside the zip (#2067 r2i",
-   "session": "",
+   "session": "PM task call (2253-261231232522)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -10711,7 +10695,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2255-261231232525)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10730,7 +10714,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10971,7 +10955,7 @@
    "build_brief": "",
    "done_when": "send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests); live-read support run shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); a live smoke check of an admin page with no sign-in reports couldn't check (test)",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (2271-261230111902) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -11076,7 +11060,7 @@
    "build_brief": "",
    "done_when": "rules_check.py refuses a map for an admin section with no AOS §8 citation (test) and one whose module doesn't match the citation; send.py runs it; a decision file change without rules.json entries is refused (test); the inventory is merged with every CLAUDE.md rule classified",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (2276-261230111909) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -11232,7 +11216,7 @@
    "build_brief": "",
    "done_when": "A message merged to releases/batch.json reaches the Founder's email and push within 5 minutes; tools/notify-founder-tests/founder.php passes",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (2283-261230111915) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11712,7 +11696,7 @@
    "build_brief": "",
    "done_when": "No ticket's tier changes because time passed (a test); a late ticket is shown late and handled within its tier; TRV-20261218-00002..00008 show their right tier on /admin/dashboard/support at 1280 and 390; every tier change on a thread names who set it and why",
    "session": "",
-   "returned": "Returned to the queue Dec 30, 23:20 UTC: PM task call (2328-261230111918) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12424,7 +12408,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. handoffs/builder-playbook.md §R7 names the design gate's panel (UI/UX designer makes the mockup; the named specialists pass it; the PM's system approval; Tier 4 for a high-risk territory) and no longer says 'standing Design reviewer session'.\n2. CLAUDE.md R7's 'anything people see goes to the Design reviewer first' reads 'goes through the design gate first (DesignGate)'.\n3. git grep 'standing Design reviewer' finds no rule text outside history.",
-   "session": "",
+   "session": "PM task call (2373-261231232528)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -12437,7 +12421,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12490,7 +12474,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. DesignGate::missing() names 'the ADR manager's check (Planning)' until an adr record exists on the ticket; a mockup record before it is refused with that reason.\n2. The design gate's review asks one role (the ADR manager) whether each behaviour the mockup shows is set by a decision; one that isn't makes the review 'changes' with 'Suggest a change to <decision>'.\n3. Tests for both; #2372's history shows the gate holding it until its ADR check.",
-   "session": "",
+   "session": "PM task call (2376-261231232531)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -12523,11 +12507,11 @@
    "tier": null,
    "build_brief": "Task #2377: One shared test setup for every workflow that runs the site's tests (the mirror laid out as a site root, MariaDB, Chromium), a guard that fails a workflow running tests without it, and no session task for checks code can read\nWhy: Jason, 2026-12-24: 'why does it keep coming up as a problem?' Each runner builds its own setup and was fixed one at a time (support-live-read B2/B4); support-task.yml has none of it, so task #191 on ticket TRV-20261218-00002 could not run page.php, page.mjs or gate.php (support move 249), and it duplicated Verify by code. (source: support move 249; .github/workflows/support-task.yml, support-live-read.yml, live-read.yml; tools/page-audit/donewhen.py run_tests; CLAUDE.md R0)\nGoal: Verify by code reads every ticket's checks (decisions/0184 §3 Verifying)\nDone when: 1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "1. One setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it (tools/workflow-tests/site_setup_test.py: one setup lays out the mirror as the site root's app and website, starts MariaDB and installs Chromium, and support-live-read, support-task, live-read and send.py's CI use it)\n2. A check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it (tools/workflow-tests/site_setup_test.py: a check fails any workflow job that runs a tools tests file or folder without that setup, unless the job says repo-only and runs nothing else that needs it)\n3. A ticket whose Done-when items code can read gets no session verify task (tools/support-step5-tests/no_session_verify.php: a ticket whose Done-when items code can read gets no session verify task)\n4. Ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup (tools/workflow-tests/site_setup_test.py: ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup)",
-   "session": "",
+   "session": "PM task call (2377-261231232534)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12536,9 +12520,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12597,11 +12581,11 @@
    "tier": null,
    "build_brief": "Task #2379: Support tasks for a role with no runner never sit silently Queued; a task whose question is already answered closes itself; the ticket page shows times in the viewer's zone\nWhy: Jason, 2026-12-24 ('yes do both, follow the process'): ticket TRV-20261218-00002 sat Escalated with 'Answer the escalation — CEO — Queued' (added 13:15 UTC) and 'Scope, Done-when, integration map — Project Manager — Queued' (12/23) that no runner picks up; the CEO task's question (task #165 stopped) was already answered by task #181 (support move 247). The page showed 1:15 PM for 13:15 UTC, so tim (source: Jason's screenshot 2026-12-24; support moves 233-249; app/lib/SupportRun.php (runner routing, onCannot, stop rule); CLAUDE.md R0, R27, R38)\nGoal: Verify by code reads every ticket's checks (decisions/0184 §3 Verifying)\nDone when: dispatch_ref-test passes: a task whose role has no runner is raised at once as 'No-go: no runner for <role>' with its owner (the session manager for the machinery), never left Queued; dispatch_ref-test passes: a task whose open question is already answered on the thread closes itself as Done citing the answer (negative tests: Tier V not closed, an older ruling not counted, the escalating task not counted); ticket_tz-test passes: the support ticket page shows every time in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled, at 1280 and 390 with no sideways scroll; ticket_tz-test passes: the queue list's Date and Due read as dates labelled UTC and it has no sideways scroll at 1280 or 390; /admin/dashboard/support shows 'Support queue' at 1280 and 390 with no sideways scroll; next_step-test and task_contract-test pass on the zip\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "dispatch_ref-test passes: a task whose role has no runner is raised at once as 'No-go: no runner for <role>' with its owner (the session manager for the machinery), never left Queued; dispatch_ref-test passes: a task whose open question is already answered on the thread closes itself as Done citing the answer (negative tests: Tier V not closed, an older ruling not counted, the escalating task not counted); ticket_tz-test passes: the support ticket page shows every time in the stored zone (data-tz) where support_thread.tz is stored, else the viewer's zone, labelled, at 1280 and 390 with no sideways scroll; ticket_tz-test passes: the queue list's Date and Due read as dates labelled UTC and it has no sideways scroll at 1280 or 390; /admin/dashboard/support shows 'Support queue' at 1280 and 390 with no sideways scroll; next_step-test and task_contract-test pass on the zip",
-   "session": "",
+   "session": "PM task call (2379-261231232537)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12610,9 +12594,9 @@
    "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Ready",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12704,7 +12688,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. checkout.py refuses a claim (whole-file or function) whose zip would change a function another open ticket holds, naming the holder.\n2. The zip check and checkout.py judge the same unit (function or file), so a claim checkout.py accepts never blocks another ticket's zip.\n3. Tests for both.",
-   "session": "",
+   "session": "PM task call (2382-261231232540)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -12717,7 +12701,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12737,7 +12721,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. A builder reads the live mirror without attaching a second repository (a read-only fetch path), so its session reads .claude/settings.json; checked by a builder session's /status or a refused-rule test.\n2. send.py and the tests take the test database from a repo config file, not an env prefix, so the plain command matches its allow rule.\n3. The merge of a release PR whose gates are all Go on its ticket is done by code (a workflow that reads the ticket's gate moves), never by the builder's session.\n4. One full release goes from send to live with no person approving a step.",
-   "session": "",
+   "session": "PM task call (2383-261231232543)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12756,7 +12740,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -22011,8 +21995,50 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 41,
+   "count": 34,
    "last_day": [
+    {
+     "record": 47676,
+     "ticket": 2162,
+     "kind": "incident",
+     "words": "0182: ticket #2162 · task #2162 · 2026-12-31 23:50 UTC · A fetched batch answer (Dec 31, 23:37 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47669,
+     "ticket": 2174,
+     "kind": "incident",
+     "words": "0182: ticket #2174 · task #2174 · 2026-12-31 23:47 UTC · A fetched batch answer (Dec 31, 23:39 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47665,
+     "ticket": 2258,
+     "kind": "incident",
+     "words": "0182: ticket #2258 · task #2258 · 2026-12-31 23:45 UTC · A fetched batch answer (Dec 31, 23:33 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47663,
+     "ticket": 2526,
+     "kind": "incident",
+     "words": "0182: ticket #2526 · task #2526 · 2026-12-31 23:45 UTC · A fetched batch answer (Dec 30, 23:30 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47624,
+     "ticket": 2176,
+     "kind": "incident",
+     "words": "R6: PM task call (2176-261231112301) · task #2176 · 2026-12-31 23:25 UTC · claim held with no sign of work since Dec 31…"
+    },
+    {
+     "record": 47623,
+     "ticket": 2176,
+     "kind": "incident",
+     "words": "0182: ticket #2176 · task #2176 · 2026-12-31 23:25 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 47617,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2026-12-31 22:50 UTC · A fetched batch answer (Dec 31, 22:36 UTC) not applied: no fil…"
+    },
     {
      "record": 47599,
      "ticket": 2528,
@@ -22090,48 +22116,6 @@
      "ticket": 2333,
      "kind": "incident",
      "words": "0182: ticket #2333 · task #2333 · 2026-12-31 03:20 UTC · No activity for 15.9 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 47448,
-     "ticket": 2330,
-     "kind": "incident",
-     "words": "R6: PM task call (2330-261230111922) · task #2330 · 2026-12-31 03:20 UTC · claim held with no sign of work since Dec 30…"
-    },
-    {
-     "record": 47447,
-     "ticket": 2330,
-     "kind": "incident",
-     "words": "0182: ticket #2330 · task #2330 · 2026-12-31 03:20 UTC · No activity for 15.9 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 47445,
-     "ticket": 2274,
-     "kind": "incident",
-     "words": "R6: PM task call (2274-261230111905) · task #2274 · 2026-12-31 03:20 UTC · claim held with no sign of work since Dec 30…"
-    },
-    {
-     "record": 47444,
-     "ticket": 2274,
-     "kind": "incident",
-     "words": "0182: ticket #2274 · task #2274 · 2026-12-31 03:20 UTC · No activity for 15.9 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 47443,
-     "ticket": 2278,
-     "kind": "incident",
-     "words": "R6: PM task call (2278-261230111912) · task #2278 · 2026-12-31 03:20 UTC · claim held with no sign of work since Dec 30…"
-    },
-    {
-     "record": 47442,
-     "ticket": 2278,
-     "kind": "incident",
-     "words": "0182: ticket #2278 · task #2278 · 2026-12-31 03:20 UTC · No activity for 15.9 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 47437,
-     "ticket": 2525,
-     "kind": "incident",
-     "words": "0182: ticket #2525 · task #2525 · 2026-12-31 02:55 UTC · A fetched batch answer (Dec 30, 02:54 UTC) not applied: no fil…"
     }
    ]
   },
@@ -22164,13 +22148,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7185,
+   "agent": 7218,
    "escalation": 7,
    "substitution": 1845,
-   "person": 1672,
+   "person": 1673,
    "governance": 44
   },
-  "agent_share": 0.795,
+  "agent_share": 0.796,
   "days": [
    {
     "day": "2026-12-18",
@@ -22278,10 +22262,10 @@
    },
    {
     "day": "2026-12-31",
-    "agent": 86,
+    "agent": 119,
     "escalation": 0,
     "substitution": 0,
-    "person": 19,
+    "person": 20,
     "governance": 0
    }
   ],
@@ -22299,7 +22283,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 43,
+    "person": 44,
     "governance": 0
    },
    {
@@ -22384,7 +22368,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3651,
+    "agent": 3684,
     "escalation": 7,
     "substitution": 1171,
     "person": 587,
@@ -23522,7 +23506,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 8,
+    "person": 9,
     "governance": 0
    },
    {
@@ -23546,7 +23530,7 @@
    {
     "day": "2026-12-31",
     "role": "Project Manager",
-    "agent": 46,
+    "agent": 79,
     "escalation": 0,
     "substitution": 0,
     "person": 10,
@@ -23744,9 +23728,9 @@
   "needs": 0,
   "planning": 395,
   "briefs_being_completed": 10,
-  "building": 0,
+  "building": 2,
   "implementation": 0,
-  "confirmation": 136,
+  "confirmation": 134,
   "stuck": 49,
   "done": 43
  }
