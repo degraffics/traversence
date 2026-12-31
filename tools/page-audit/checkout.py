@@ -9,6 +9,7 @@
     python3 tools/page-audit/checkout.py expire
     python3 tools/page-audit/checkout.py callers <path>::<fn> --mirror <checkout>
     python3 tools/page-audit/checkout.py release-live          (claims whose release the delivery log shows live)
+    python3 tools/page-audit/checkout.py release-live --push <before> <after>   (claims-on-live.yml: only when the push has a Live delivery commit)
     python3 tools/page-audit/checkout.py release-run <run id>  (a PM run's claims, at its end: #2061, Jason's move 14443)
     python3 tools/page-audit/checkout.py holder <path>         (who holds it, and whether their work is active)
 
@@ -247,7 +248,13 @@ def delivery_state(zipname, docs=DOCS):
     try:
         d = json.load(open(os.path.join(docs, 'deliveries', name + '.json')))
     except (OSError, ValueError):
-        return ('withdrawn', []) if withdrawn_release(name, docs) else ('', [])
+        rc, out, _ = git('show', 'origin/main:deliveries/%s.json' % name, docs=docs)   # a sparse checkout: main's copy
+        try:
+            d = json.loads(out) if rc == 0 else None
+        except ValueError:
+            d = None
+        if not isinstance(d, dict):
+            return ('withdrawn', []) if withdrawn_release(name, docs) else ('', [])
     files = d.get('files') if isinstance(d.get('files'), dict) else {}
     st = str(d.get('status') or '')
     if st == 'live':
@@ -942,27 +949,70 @@ def cmd_expire(a):
     for c in gone or []:
         print('  lapsed: ' + describe(c))
 
+def stem(name):
+    """Pure (support key sm-claims-on-live, moves 724, 1159): a release's name without '.zip': claims carry it either way."""
+    n = os.path.basename(str(name or '').strip())
+    return n[:-4] if n.endswith('.zip') else n
+
+
+def delivery_records(docs=DOCS):
+    """{stem: delivery record} from main's deliveries/*.json (origin/main, read through git, so a sparse checkout without deliveries/ still
+    sees them: why release-live said "Nothing to release" while #923 and #924 were live), with the working copy's files over them."""
+    out = {}
+    r = subprocess.run(['git', '-C', docs, 'ls-tree', 'origin/main', 'deliveries/'], capture_output=True, text=True)
+    blobs = [(ln.split('\t', 1)[1], ln.split()[2]) for ln in r.stdout.splitlines()
+             if r.returncode == 0 and '\t' in ln and ln.split()[1] == 'blob' and ln.endswith('.json')]
+    if blobs:
+        b = subprocess.run(['git', '-C', docs, 'cat-file', '--batch'], input='\n'.join(sha for _, sha in blobs) + '\n',
+                           capture_output=True, text=True)
+        body, i = b.stdout if b.returncode == 0 else '', 0
+        for path, _ in blobs:
+            j = body.find('\n', i)
+            if j < 0:
+                break
+            head = body[i:j].split()
+            size = int(head[2]) if len(head) == 3 and head[1] == 'blob' else 0
+            text, i = body[j + 1:j + 1 + size], j + 1 + size + 1
+            try:
+                out[stem(path[:-5])] = json.loads(text)
+            except ValueError:
+                pass
+    for p in glob.glob(os.path.join(docs, 'deliveries', '*.json')):
+        try:
+            out[stem(os.path.basename(p)[:-5])] = json.load(open(p))
+        except Exception:
+            continue
+    return out
+
+
 def live_releases(docs=DOCS):
     """Zip names (with and without .zip) the delivery log shows live."""
     out = set()
-    for p in glob.glob(os.path.join(docs, 'deliveries', '*.json')):
-        try:
-            d = json.load(open(p))
-        except Exception:
-            continue
-        if d.get('status') in ('live', 'replaced'):
-            z = d.get('zip') or os.path.basename(p)[:-5] + '.zip'
-            out |= {z, os.path.splitext(z)[0]}
+    for name, d in delivery_records(docs).items():
+        if isinstance(d, dict) and d.get('status') in ('live', 'replaced'):
+            z = d.get('zip') or name + '.zip'
+            out |= {z, stem(z), name, name + '.zip'}
     return out
 
-def release_live(d, docs=DOCS):
+def release_live(d, docs=DOCS, only=None):
     """Release every claim whose release is live, and report lapsed ones. Returns (released, lapsed). #2061 (move 14443): a claim
-    taken with no --release goes too once a zip its session sent, carrying that file, is Live and byte-checked (#722's TeamRunner.php)."""
-    live = live_releases(docs)
-    gone = [c for c in d['claims'] if (c.get('release') and c['release'] in live) or
+    taken with no --release goes too once a zip its session sent, carrying that file, is Live and byte-checked (#722's TeamRunner.php).
+    sm-claims-on-live: a claim's release matches with or without '.zip'. only: the stems of the Live delivery commits just pushed (the
+    claims-on-live workflow); their claims go even before the full scan agrees, and the full scan runs as well."""
+    live = {stem(z) for z in live_releases(docs)} | {stem(z) for z in (only or ())}
+    gone = [c for c in d['claims'] if (c.get('release') and stem(c['release']) in live) or
             (not c.get('release') and holder(c, docs, run_state=lambda _r: None)[1].endswith('is Live and byte-checked'))]
     d['claims'] = [c for c in d['claims'] if c not in gone]
     return gone, lapse(d)
+
+
+# The site's commit when a delivery goes Live and every file byte-matches (SupportQueue's sync; support-live-read.yml listens to the same push).
+LIVE_COMMIT = re.compile(r'^Delivery (\S+?)(?:\.zip)?: live \(release #\d+, byte-checked\)', re.M)
+
+
+def live_commit_names(messages):
+    """Pure: the release stems named by "Delivery <name>: live (release #N, byte-checked)" lines in commit messages."""
+    return sorted({stem(m) for text in messages for m in LIVE_COMMIT.findall(str(text or ''))})
 
 
 def release_run(d, run_id):
@@ -988,8 +1038,20 @@ def cmd_holder(a):
         live, why = holder(c)
         print(json.dumps({'path': c['path'], 'session': c['session'], 'ticket': claim_ticket(c), 'active': live, 'why': why}))
 
-def cmd_release_live(a):
-    res = save(lambda d: release_live(d), 'Check-in: claims of releases now live', a)
+def cmd_release_live(a, docs=DOCS):
+    only = []
+    if getattr(a, 'push', None):   # the claims-on-live workflow: the Live delivery commits in this push (before..after)
+        before, after = a.push
+        rng = after if not before.strip('0') else '%s..%s' % (before, after)
+        rc, out, _ = git('log', '--format=%B%x00', rng, docs=docs)
+        if rc != 0:   # the push's first commit isn't in this clone: read its head commit
+            _, out, _ = git('log', '-n', '1', '--format=%B%x00', after, docs=docs)
+        only = live_commit_names(out.split('\x00'))
+        if not only:
+            print('No Live delivery commit in this push.')
+            return
+        print('Live in this push: ' + ', '.join(only))
+    res = save(lambda d: release_live(d, docs, only=only), 'Check-in: claims of releases now live' + (' (%s)' % ', '.join(only) if only else ''), a, docs)
     gone, late = res
     for c in gone:
         print('Released (live): ' + describe(c))
@@ -1014,7 +1076,9 @@ def main(argv=None):
     c.add_argument('--ticket', default='', help='the Work-queue ticket this claim is for: its id (or, while its id is pending, its exact title); no ticket, no work (Jason, 2026-12-03)')
     r = sp.add_parser('release'); r.add_argument('paths', nargs='*'); r.add_argument('--release')
     sp.add_parser('renew'); l = sp.add_parser('list'); l.add_argument('--json', action='store_true')
-    sp.add_parser('expire'); sp.add_parser('release-live')
+    sp.add_parser('expire')
+    rl = sp.add_parser('release-live')
+    rl.add_argument('--push', nargs=2, metavar=('BEFORE', 'AFTER'), help='the claims-on-live workflow: only when this push holds a Live delivery commit')
     rr = sp.add_parser('release-run'); rr.add_argument('run')
     h = sp.add_parser('holder'); h.add_argument('spec')
     k = sp.add_parser('callers'); k.add_argument('spec'); k.add_argument('--mirror', required=True)
