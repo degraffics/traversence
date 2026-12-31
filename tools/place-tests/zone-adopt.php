@@ -166,7 +166,11 @@ $t('…and Rio Rancho moves with it', $zoneOf()[4] === (int) $z[$A]['id'] && $sn
 $s3 = $snap(3, [$zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$B => [1, 2, 3, 4], $C => [5]]);
 $r = ZoneSuggester::adopt($db);
 $t('a version that adds or drops a zone waits for its own Guard task (move 1095 (5))', $r[9]['adopted'] === 0 && str_contains($r[9]['note'], 'Guard') && $snapStatus(3) === 'suggested', $r);
-$db->exec("INSERT INTO geo_redirects (old_path, new_path, snapshot_id, made_at) VALUES ('/hub/?geo=old-x', '/hub/?geo=show-low-az', 0, '2026-12-01')");
+// a redirect the adopted version (2) holds, into a zone version 3 drops: version 3 collapses it (the CTO's move 1105 reproduced this)
+$db->exec("INSERT INTO geo_redirects (old_path, new_path, snapshot_id, made_at) VALUES ('/hub/?geo=old-x', '/hub/?geo=show-low-az', $s2, '2026-12-01'), ('/hub/?geo=show-low-az', '/hub/?geo=gone', $s2, '2026-12-01')");
+$db->exec("UPDATE geo_redirects SET retired_at = '2026-12-02' WHERE old_path = '/hub/?geo=show-low-az'");   // a retired row for a path version 3 redirects again: reused, then put back
+$redir = fn () => $db->query('SELECT * FROM geo_redirects ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$redirBefore = $redir();
 $db->exec("INSERT INTO support_tasks VALUES (78, 326, 'Guard v3', 'Done')");
 $db->exec("INSERT INTO zone_guard (snapshot_id, task_id, opened_at, done_at) VALUES ($s3, 78, '2026-12-31', '2026-12-31')");
 $r = ZoneSuggester::adopt($db);
@@ -202,7 +206,11 @@ $u = ZoneSuggester::undo($db, 9, 'test', [true, '']);
 PlaceResolver::reset();
 $t('Undo: the cleanup\'s runs since the adoption are undone (the towns back where version 2 put them)', $zoneOf()[1] === (int) $z[$A]['id'] && $zoneOf()[2] === (int) $z[$A]['id'] && $zoneOf() !== $before3, [$u, $zoneOf()]);
 $t('…the zone it made is retired, never deleted; the one it retired is back', $db->query("SELECT status FROM geo_hubs WHERE zone_key = '$C'")->fetchColumn() === 'retired' && $db->query("SELECT status FROM geo_hubs WHERE zone_key = '$A'")->fetchColumn() === 'active');
-$t('…its redirects are retired (move 1095 (4)); the one made before it stays', ZoneSuggester::redirectFor($db, '/hub/?geo=show-low-az') === null && ZoneSuggester::redirectFor($db, '/hub/?geo=old-x') === '/hub/?geo=albuquerque-nm');
+$t('…its redirects are retired (move 1095 (4)); the one version 2 made leads where it led again', ZoneSuggester::redirectFor($db, '/hub/?geo=show-low-az') === null && ZoneSuggester::redirectFor($db, '/hub/?geo=old-x') === '/hub/?geo=show-low-az');
+$after = $redir(); $kept = array_values(array_filter($after, fn ($r) => in_array($r['id'], array_column($redirBefore, 'id'), true)));
+$t('…every redirect that was there before version 3 is exactly as it was (a collapsed chain and a reused row put back; the CTO\'s move 1105)', $kept === $redirBefore
+    && !array_filter($after, fn ($r) => !in_array($r['id'], array_column($redirBefore, 'id'), true) && $r['retired_at'] === null), [$redirBefore, $after]);
+$t('…and no redirect leads to a retired zone', !array_filter($after, fn ($r) => $r['retired_at'] === null && preg_match('#geo=([a-z0-9-]+)$#', $r['new_path'], $m) && $db->query("SELECT status FROM geo_hubs WHERE slug = '" . $m[1] . "'")->fetchColumn() === 'retired'), $after);
 $t('…version 3 undone, version 2 the geography again, the hub held', $snapStatus(3) === 'undone' && $snapStatus(2) === 'adopted' && ZoneSuggester::hold($db, 9) !== null);
 $s4 = $snap(4, [$zone($A, 'show-low-az', 'Show Low area'), $zone($B, 'albuquerque-nm', 'Albuquerque area')], [$A => [1, 2], $B => [3, 4, 5]]);
 $r = ZoneSuggester::adopt($db);
