@@ -22455,6 +22455,16 @@
    "run": "53053011885",
    "evidence": "Actions run 53053011885 started (call st-1444-261231230640)",
    "session": "st-1444-261231230640"
+  },
+  {
+   "n": 1682,
+   "task": 1447,
+   "ticket": 361,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read at source: app/lib/PlaceCleanup.php (~l.942-950) raises this finding (id guide-dup-place_guides-town:228-town:223, System/Alert, explore/place_guides, P3, tier 3) when Re-place run 1 merges town #226 into Tucson (#231) and folds the guide town Tucson into the kept town's own. The kept guide place_guides town:228 and the folded one town:223 (kept under its old key, words untouched) now look alike. Not a fault: the merge is done, nothing waits, and Undo of run 1 restores both towns. The fix is a by-hand content compare of the two guides (0164: code never merges or edits a person's words; decisions/0164 file read). The same code path also raised sibling tickets TRV-20261230-00029..33, which explains the duplicate-check No-go from task #1446. Category Alert and area explore/place_guides were confirmed by task #1448. I could not query the test DB (SSL required), so I did not compare guide text.",
+   "actions": [],
+   "session": "st-1447-261231230641"
   }
  ]
 }
