@@ -22111,6 +22111,16 @@
    "evidence": "Cause read: PlaceCleanup.php (~l.942-950) raises this finding (id guide-dup-place_guides-town:93-town:164, component explore/place_guides, tier 3, priority 3) when Re-place run 1 merges town #174 into Albuquerque #111 and folds guide town 164 into kept town 93; both guides are kept, the folded one under its old key with its words untouched, per 0164 (code never merges or edits a person's words). Nothing is broken and nothing waits on code; the next step is a human content comparison of the two guides at /admin/explore/place_guides, or Undo of run 1 at /admin/cluster-tools.php?view=places#replace. Ticket fields (category Alert, area, tier 3, priority 3) match the finding's own. Duplicate-check hits (TRV-20261230-00029..33) are sibling findings from the same merge run for other pairs, not this pair; they should be related, not closed as duplicates.",
    "actions": [],
    "session": "st-1414-261231224250"
+  },
+  {
+   "n": 1651,
+   "task": 1417,
+   "ticket": 351,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read at its source: site/app/lib/PlaceCleanup.php:942-950 raises this alert (id guide-dup-place_guides-town:93-town:165) when Re-place run 1 merges town #175 into Albuquerque (#111) and both towns had a place_guides row. Code keeps town:93's guide and leaves town:165's under its old key with its words untouched, as decisions/0164 (never edit a person's words) requires. It is a content-review task for a person to compare the two and keep what is worth keeping. The merge is done, nothing waits on it, and Undo of run 1 restores both towns. The id carries the specific pair (table-kept-folded), so the 00029-00033 'possible duplicate' hits are other pairs or tables from the same run, not this pair; the duplicate check was a fuzzy title match. Category Alert, area explore/place_guides, tier 3 and priority 3 match the intake's mapping; no field needs changing.",
+   "actions": [],
+   "session": "st-1417-261231224251"
   }
  ]
 }
