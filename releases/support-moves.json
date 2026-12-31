@@ -20862,6 +20862,21 @@
    "evidence": "Read the request, thread (18 lines), the 2 earlier results and decisions/0164 (R: curators not controllers; never overwrite a person's words). Cause: the alert was raised by the site's own code (finding guide-dup-place_guides-town:198-town:80). Re-place run 1 merged town #102 into Phoenix (#201) and folded guide town:80 into the kept town, so place_guides town:198 (kept) and town:80 (kept under its old key, words as they were) now both exist for Phoenix. This is the intended 'one town, many guides' result, not a fault. Code must not merge or edit a person's words (0164), so the comparison and what to keep is a by-hand editorial task in https://traversence.com/admin/explore/place_guides; nothing waits on it and Undo of run 1 restores both towns. Category Alert, area explore/place_guides, tier 3 and priority 3 confirmed by task 1400 and match the finding's own fields. Not checked: the guides' text itself (live data, not in the packet). Note: the PM's duplicate check flagged TRV-20261230-00029/30/32/33/34 as possible duplicates; they are likely sibling alerts of the same town merge, each a different guide pair, so merge or close them only after comparing their guide keys.",
    "actions": [],
    "session": "st-1399-261231202438"
+  },
+  {
+   "n": 1554,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on sq-drain-399c (PR #3105 head 4c669c1b; zip sha matches). Against the live mirror 45611261: only SupportRun::sweep/startReady change. Cap: every paid start still passes inPlace under the GET_LOCK with inFlight>=cap() -> PLACE, unchanged; the new 'rest' pass reaches only onTask, so no path starts a 7th (sweep_starve: 6 sent, inFlight 6 after the sweep; run_cap 22/22). Held tasks: PLACE rows are only left out of the sweep's second pass; freed() (R38) still takes them in queue order, and the sweep's first pass still fills free places first in line (sweep_starve: finish event sends line 1; two missed frees go to lines 2 and 3). Code-ready work behind 60 capped tasks now runs at $0. No spend (R36): no new send path, aiHeld unchanged. is_test skipped only outside TV_TEST. PHP 8.0 clean (lint, no 8.1+ features). Tests on mirror copies with MariaDB: sweep_starve live 7/10 -> 10/10; pause_code_runs 12/12; run_cap 22/22; r5f and the rest of support-step5-tests: no new failures (same failing checks on live and candidate, from the copy's missing website/ and .github; build_job_retry flaky on both). capSeam=1000 in r5f is test-only.",
+   "role": "CTO",
+   "session": "session_01CXLi5hGfbhLnh5R9Tz9mZB",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go on sq-drain-399c (PR #3105 head 4c669c1b; zip sha matches). Against the live mirror 45611261: only SupportRun::sweep/startReady change. Cap: every paid start still passes inPlace under the GET_LOCK with inFlight>=cap() -> PLACE, unchanged; the new 'rest' pass reaches only onTask, so no path starts a 7th (sweep_starve: 6 sent, inFlight 6 after the sweep; run_cap 22/22). Held tasks: PLACE rows are only left out of the sweep's second pass; freed() (R38) still takes them in queue order, and the sweep's first pass still fills free places first in line (sweep_starve: finish event sends line 1; two missed frees go to lines 2 and 3). Code-ready work behind 60 capped tasks now runs at $0. No spend (R36): no new send path, aiHeld unchanged. is_test skipped only outside TV_TEST. PHP 8.0 clean (lint, no 8.1+ features). Tests on mirror copies with MariaDB: sweep_starve live 7/10 -> 10/10; pause_code_runs 12/12; run_cap 22/22; r5f and the rest of support-step5-tests: no new failures (same failing checks on live and candidate, from the copy's missing website/ and .github; build_job_retry flaky on both). capSeam=1000 in r5f is test-only.",
+   "ticket": 399,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1a3f5430a3e10e5ddda13e431d52c8588d4e4c732719b9e0beb1be1acb4428ed",
+   "at": "2026-12-31T20:28:55Z"
   }
  ]
 }
