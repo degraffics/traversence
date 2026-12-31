@@ -17081,6 +17081,21 @@
    "verdict": "go",
    "sha": "9e1d63eebea9d1fbfec692fdfea80f7c4e0a427e6eb28af9b1312e802b94db1d",
    "at": "2026-12-31T16:29:20Z"
+  },
+  {
+   "n": 1277,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on zip 9e1d63ee (PR #3094 @35caf56). 1274's fail-open advisory is closed: publicPlace reads the kind itself (entities+categories, the same join as Claims::kind, no swallowed error); a throw from it, from Nations::ready false or from Nations::at is caught as unknown, held (not exact) and opens one SupportIntake ticket (id identity-public-place); Nations::ready's static cache keeps a failed read held for the process, which fails safe. Correct: both listings' points and the find's point are checked, so a no-point find or own listing is caught by its twin's; an entity row that is gone reads as business with no point (fine). Cost: only for a squash 'inside' hit (short-circuit &&): up to 2 PK selects, Nations::ready once a process (3 queries), up to 3 bbox selects on nation_shapes; not memoised across hits, bounded by the candidates, fine. PHP 8.0 (R37): php -l clean; str_contains/Throwable/catch are 8.0; nothing 8.1+. Checked here: variants.php 77/0 on the mirror plus this zip; variants-db not rerun (no MariaDB here), read against the code. Advisories (not blocking): (1) a containment pair where neither listing nor the find has a point and the kind is business is still exact: the land is unknown there too; suggest a change to r3: fall back to the ZIP's centroid (zip_coordinates) through Nations::at, or hold when no point is known in a ZIP that touches a nation's shape. (2) handoffs/339-map.json's data_note still says the read goes through Claims::kind; correct it at the next touch.",
+   "role": "CTO",
+   "session": "session_01CXLi5hvvyNuaVLBfepY73P",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on zip 9e1d63ee (PR #3094 @35caf56). 1274's fail-open advisory is closed: publicPlace reads the kind itself (entities+categories, the same join as Claims::kind, no swallowed error); a throw from it, from Nations::ready false or from Nations::at is caught as unknown, held (not exact) and opens one SupportIntake ticket (id identity-public-place); Nations::ready's static cache keeps a failed read held for the process, which fails safe. Correct: both listings' points and the find's point are checked, so a no-point find or own listing is caught by its twin's; an entity row that is gone reads as business with no point (fine). Cost: only for a squash 'inside' hit (short-circuit &&): up to 2 PK selects, Nations::ready once a process (3 queries), up to 3 bbox selects on nation_shapes; not memoised across hits, bounded by the candidates, fine. PHP 8.0 (R37): php -l clean; str_contains/Throwable/catch are 8.0; nothing 8.1+. Checked here: variants.php 77/0 on the mirror plus this zip; variants-db not rerun (no MariaDB here), read against the code. Advisories (not blocking): (1) a containment pair where neither listing nor the find has a point and the kind is business is still exact: the land is unknown there too; suggest a change to r3: fall back to the ZIP's centroid (zip_coordinates) through Nations::at, or hold when no point is known in a ZIP that touches a nation's shape. (2) handoffs/339-map.json's data_note still says the read goes through Claims::kind; correct it at the next touch.",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "9e1d63eebea9d1fbfec692fdfea80f7c4e0a427e6eb28af9b1312e802b94db1d",
+   "at": "2026-12-31T16:29:41Z"
   }
  ]
 }
