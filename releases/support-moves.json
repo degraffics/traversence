@@ -22814,6 +22814,33 @@
    "run": "53055609751",
    "evidence": "Actions run 53055609751 started (call st-431-261231232929)",
    "session": "st-431-261231232929"
+  },
+  {
+   "n": 1710,
+   "task": 430,
+   "ticket": 9,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results. Task #82 ('crawler assigns only Open hubs') does not match ticket 9; its release answer was a CANNOT (given only UsageMeter, BatchFeeder, BatchRun, but handoffs/2067-r6i-plan-ticket9.md puts the change in pm-run.yml, triage.py, DecidingPm.php, TaskCall.php). Tasks #118 (PM) and #134 (CEO) both ruled REPLACE, but no replacement was ever added, so the question stayed open. Ruling at Tier II: withdraw #82, add one build task scoped from the plan. The 'system' intake-door gap is a separate machinery ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #82 is replaced, not rerun: withdrawn, and one build task scoped from handoffs/2067-r6i-plan-ticket9.md is added with all its files (pm-run.yml, triage.py, UsageMeter, BatchFeeder, BatchRun, DecidingPm, and TaskCall.php only after ticket 11 release is live), the r6i_ticket9_db.php test and the six Done-when clauses.",
+     "cite": "handoffs/2067-r6i-plan-ticket9.md; tasks #118 and #134; decisions/0184 \u00a72"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 82,
+     "reason": "Mis-titled (crawler Open hubs) and given too few files; replaced by a build task scoped from the ticket 9 plan."
+    },
+    {
+     "type": "task_add",
+     "task": "Build ticket 9 per handoffs/2067-r6i-plan-ticket9.md: pm-run triage and plan run on the site Batch lane (files: .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/UsageMeter.php, BatchFeeder.php, BatchRun.php, DecidingPm.php; TaskCall.php only after ticket 11 release is live); add tools/deciding-pm-tests/r6i_ticket9_db.php, FAQ entry, one release with ticket 9",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    }
+   ],
+   "session": "st-430-261231232920"
   }
  ]
 }
