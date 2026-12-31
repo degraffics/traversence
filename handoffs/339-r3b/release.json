@@ -1,0 +1,29 @@
+{
+ "ticket": 339,
+ "title": "Listings joined by mistake on a nation's land, at a public place or with no map point are undone and go to our team; a merge by code answers its pair's open question (listing-dupes r3, part 2a)",
+ "why": "Support #339 (listing-dupes), r3 part 2, built as its own release first (the parent's brief: (1) and (2) before the rest when all of it won't fit one release; start move 1383). (1) sm-927-merge-audit (move 1361): Release #927's beforeShow machine merge (a 'Help us find' answer, a Data cleanup settle) could merge exact twins with equal names on a nation's land, at a public place or with no point (live 17:21 to about 18:45 UTC, 2026-12-31; Guard 1345, fixed in #930). ListingIdentity::audit927 runs once, first in the identity job (recheckBacklog, before its runs and whatever the recheck task's switch, since it only undoes the code's own merges against the held rule; the job itself still runs only while the master and W2 are on): each identity_merges row since 17:00 UTC by the system with beforeShow's why, not undone, is read with publicPlace (the held rule's own read); a held one is undone with the ledger's existing Undo (undo(), new optional $then 'queue': the pair is 'queue', not 'different', since nobody has said they are two businesses, and showHeldDrop isn't called, so the listing the merge hid stays hidden as beforeShow's correct path would have left it) and an identity step for the pair is raised (again) naming the hidden one, so Keep apart shows it and Merge folds it as the queue always does. A business off the land with a point stands. Safe twice: only rows not undone are read, the step is one per pair, and its state ('identity:audit_927') says done; while the nations' boundaries aren't loaded it reads nothing (publicPlace would hold every pair) and waits for the next job; a failed undo is a ticket (identity-audit-927) and the check isn't done. What it did is in its state and in the run ledger ('identity:last_run', key audit_927) and the job's printed line. (2) sm-merge-closes-step (move 1357): merge() by code (recheckTick, beforeShow's machine merge) answers an open identity step for the same pair (EngineCase::done, 'Merged by the identity check: the same business listed twice. Undo is in Data cleanup's identity ledger.'), so a step (for example the database guard's) never stays open for a pair already merged; a person's Merge from the queue closes its own step as before. Rules kept: a held pair never merges by code; nothing deleted; every merge keeps its Undo; staff words carry no record numbers. Left for part 2b (handoffs/339-r3.md): LiveDupes and Data cleanup writing 'recheck', the recheck after edits and batches, the owner's 'Is this also yours?', the ledger UI (design gate).",
+ "changes": [
+  {
+   "what": "Two listings joined by mistake on a nation's land, at a public place or without a map point are separated again and go to our team, and once two are joined any question our team had about them is answered",
+   "where": "https://traversence.com/faq.php#how-do-you-keep-a-business-from-being-listed-twice"
+  }
+ ],
+ "scope": [
+  "app/lib/ListingIdentity.php",
+  "app/scripts/identity_recheck_tick.php",
+  "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
+ ],
+ "map": "handoffs/339-map.json",
+ "tests": [
+  "tools/identity-tests/variants.php",
+  "tools/identity-tests/variants-db.php",
+  "tools/release-b-tests/identity.php"
+ ],
+ "data_reason": "No migration. The identity job's one-time check (audit927) undoes, with the ledger's existing exact Undo, machine merges made since Release #927 (2026-12-31 17:00 UTC on) whose pair is held (a nation's land, a public place, no map point): identity_merges.undone_at set, the moved rows put back, same_as removed, the hidden listing left hidden, identity_pairs 'queue', an engine_steps identity step for a person; and merges by code set an open identity step for the same pair done. Nothing deleted; the undone pair can be merged again from the identity queue (Merge), and a closed step's merge has its Undo in Data cleanup's identity ledger.",
+ "evidence": [
+  "php tools/identity-tests/variants-db.php on MariaDB 10.11 (tools/release-b-tests/schema.sql + handoffs/339-r2/bench.sql, fresh each run), the live mirror 392e95f (Sync 18:46 UTC) with this zip over it: 74 ok, 0 failed (60 as live, 14 new: the merge answers its pair's step, the machine un-hide's merge too, another pair's step left open; #927's held merges on a nation's land, at a public kind and with no point undone, kept one shown, hidden one hidden, pair 'queue', one open step naming it with no record numbers; a business with a point and a merge before #927 stand; done stops it; safe twice with its state gone; the job's run ledger carries it and the recheck after it merges none again; a failed undo is a ticket and not done; the boundaries not loaded: waits); the live mirror alone: 59 ok, 5 failed (the new cases)",
+  "php tools/identity-tests/variants.php: 90 ok, 0 failed (as live)",
+  "php tools/release-b-tests/identity.php with handoffs/339-r3.md's engine_steps prep: 35 ok, 1 failed, the same as the live mirror (35 and 1): 'gaps filled only (hours copied, phone kept)' fails on live too (Release & QA move 1351)"
+ ],
+ "switch": ""
+}

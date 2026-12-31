@@ -10,6 +10,9 @@
 // Guard move 1345, Release & QA 1351: twins with exactly the same name are never merged by code (the recheck or a machine's
 // un-hide) on a nation's land, at a public place or with no point: queued once; off the land with a point they still merge.
 // Release & QA 1349: a pair sent to the recheck that the run read and didn't find again has its 'recheck' cleared.
+// #339 r3b, sm-merge-closes-step (move 1357): a merge by code answers the pair's open identity step. sm-927-merge-audit (move
+// 1361): Release #927's machine merges (beforeShow) of a held pair are undone once, the pair queued for a person, the drop left
+// hidden, a business off the land with a point left merged; safe twice; it waits while the boundaries aren't loaded.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -56,6 +59,15 @@ if ($mode === 'noshapes') {   // the boundaries not loaded: a containment match 
     $o = ListingIdentity::recheckTick($pdo, $p, true);
     $nt = 0; try { $nt = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_key LIKE '%identity-public-place%'")->fetchColumn(); } catch (Throwable) {}
     $t('the boundaries unreadable: equal-name twins not merged, both pairs queued, one ticket for the run', $o['merged'] === 0 && $o['queued'] === 2 && count(array_filter($p, $shown)) === 4 && $nt === 1, [$o, $nt]);
+    // sm-927-merge-audit: with the boundaries not loaded the check reads nothing (publicPlace would hold every pair) and waits
+    if (method_exists('ListingIdentity', 'audit927')) {
+    $x = $mk('Kykotsmovi Coffee', 903, '928-734-0970', '30 Main St', 35.84, -110.5); $y = $mk('Kykotsmovi Coffee', 903, '928-734-0970', '30 Main St', 35.84, -110.5);
+    $pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $y);
+    $m = ListingIdentity::merge($pdo, $x, $y, 'Shown again as a twin of #' . $x . ' (test)', 0); $pdo->exec("UPDATE identity_merges SET at = '2026-12-31 17:40:00' WHERE id = $m");
+    $pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+    $a = ListingIdentity::audit927($pdo);
+    $t('the #927 check with the boundaries not loaded: nothing undone, not done, it waits for the next job', $a !== null && !$a['done'] && $a['undone'] === 0 && $a['read'] === 0 && str_starts_with($a['why'], 'Waiting') && (int) $pdo->query("SELECT COUNT(*) FROM identity_merges WHERE id = $m AND undone_at IS NULL")->fetchColumn() === 1, $a);
+    } else $t('the #927 check (ListingIdentity::audit927) is there', false);
     echo "  (noshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
 if ($mode === 'nosteps' || $mode === 'raisefail') {   // no step can be raised: the held pair's new listing is shown, as live, and a ticket opens
@@ -271,6 +283,66 @@ ListingIdentity::pair($pdo, $ra, $rb, 'recheck', 'test'); ListingIdentity::pair(
 $o4 = ListingIdentity::recheckTick($pdo, null, true);
 $t('a sent pair the run read and didn\'t find again: its recheck is cleared (not read every run)', ListingIdentity::verdict($pdo, $ra, $rb) === null, [$o4, ListingIdentity::verdict($pdo, $ra, $rb)]);
 $t('a sent pair the run found: decided as usual, no longer recheck', ListingIdentity::verdict($pdo, $rc1, $rc2) !== 'recheck', ListingIdentity::verdict($pdo, $rc1, $rc2));
+// sm-merge-closes-step (move 1357): the recheck merging a pair answers the pair's open identity step, in plain words
+$ca = $mk('Concho Hardware', 903, '928-337-0600', '40 Main St', 34.25, -110.03); $cb = $mk('Concho Hardware', 903, '928-337-0600', '40 Main St', 34.25, -110.03);
+$ck = 'pair:' . min($ca, $cb) . ':' . max($ca, $cb);
+require_once "$app/lib/EngineCase.php"; EngineCase::raise($pdo, 'identity', $ck, 'The database guard found "Concho Hardware" listed twice', ['a' => $ca, 'b' => $cb]);
+$o = $on($ca, $cb); $sc = EngineCase::find($pdo, 'identity', $ck);
+$t('a merge by code answers the pair\'s open step (done, with a plain answer: no record numbers)', $o['merged'] === 1 && $sc && $sc['status'] === 'done' && str_starts_with((string) $sc['answer'], 'Merged by the identity check') && !str_contains((string) $sc['answer'], '#'), [$o, $sc]);
+// a machine's un-hide (beforeShow) merging a pair answers its open step too
+$cc = $mk('Concho Laundry', 903, '928-337-0601', '42 Main St', 34.25, -110.03); $cd = $mk('Concho Laundry', 903, '928-337-0601', '42 Main St', 34.25, -110.03);
+$ck2 = 'pair:' . min($cc, $cd) . ':' . max($cc, $cd);
+EngineCase::raise($pdo, 'identity', $ck2, 'The database guard found "Concho Laundry" listed twice', ['a' => $cc, 'b' => $cd]);
+$pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $cd);
+EngineCase::raise($pdo, 'identity', 'pair:' . min($ca, $cc) . ':' . max($ca, $cc), 'Another pair', ['a' => $ca, 'b' => $cc]);   // another pair's step, left alone
+$q = ListingIdentity::beforeShow($pdo, $cd, false); $sc = EngineCase::find($pdo, 'identity', $ck2);
+$t('a machine\'s un-hide that merges answers the pair\'s open step', ($q['merged'] ?? 0) === $cc && $sc && $sc['status'] === 'done', [$q, $sc]);
+// a step for another pair stays open; a pair with no step gets none
+$t('a merge closes only its own pair\'s step', $stepsOf($ca, $cc) === 1 && (int) $pdo->query("SELECT COUNT(*) FROM engine_steps WHERE kind = 'identity' AND ref IN ('$ck', '$ck2') AND status = 'open'")->fetchColumn() === 0);
+
+// sm-927-merge-audit (move 1361): #927's beforeShow merged equal-name exact twins on a nation's land, at a public place and
+// with no point (17:21 to about 18:45 UTC). Those merges, made as #927 made them (merge() with beforeShow's why, a hidden drop):
+if (!method_exists('ListingIdentity', 'audit927')) $t('the #927 check (ListingIdentity::audit927) is there', false);
+else {
+$bad = [];
+foreach ([['Hopi Arts Cooperative', 903, '928-734-0700', '60 Hwy 264', 35.84, -110.5, 'on a nation\'s land'], ['Concho Magistrate Court', 902, '928-337-0701', '61 Main St', 34.25, -110.03, 'a public kind of place'], ['Concho Pottery', 903, '928-337-0702', '62 Main St', null, null, 'no point anywhere'], ['Concho Barber', 903, '928-337-0703', '63 Main St', 34.25, -110.03, 'business'], ['Hopi Bead Shop', 903, '928-734-0704', '64 Hwy 264', 35.84, -110.5, 'before #927']] as [$n, $cat, $ph, $ad, $la, $lo, $why]) {
+    $ka = $mk($n, $cat, $ph, $ad, $la, $lo); $kb = $mk($n, $cat, $ph, $ad, $la, $lo);
+    $pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $kb);
+    $m = ListingIdentity::merge($pdo, $ka, $kb, 'Shown again as a twin of #' . $ka . ' (the same name)', 0);
+    $pdo->prepare('UPDATE identity_merges SET at = ? WHERE id = ?')->execute([$why === 'before #927' ? '2026-12-30 12:00:00' : '2026-12-31 17:40:00', $m]);
+    $bad[$why] = [$ka, $kb, $m];
+}
+require_once "$app/lib/SearchIndex.php";
+$undone = fn (int $m): bool => $pdo->query("SELECT undone_at IS NOT NULL FROM identity_merges WHERE id = $m")->fetchColumn() == 1;
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+$a = ListingIdentity::audit927($pdo);
+$t('the #927 check reads the window\'s machine merges and undoes the three held ones, done', $a !== null && $a['done'] && $a['read'] >= 4 && $a['undone'] === 3 && $a['failed'] === 0, $a);
+foreach (['on a nation\'s land', 'a public kind of place', 'no point anywhere'] as $why) {
+    [$ka, $kb, $m] = $bad[$why]; $s3 = EngineCase::find($pdo, 'identity', 'pair:' . min($ka, $kb) . ':' . max($ka, $kb));
+    $t("#927's held merge ($why): undone with the ledger's Undo, the kept one shown, the hidden one still hidden (no same_as), the pair queued for a person (not 'different'), one open step naming the hidden one in plain words",
+        $undone($m) && $shown($ka) && !$shown($kb) && !$mergedInto($kb) && ListingIdentity::verdict($pdo, $ka, $kb) === 'queue' && $s3 && $s3['status'] === 'open' && (int) ($s3['data']['hidden'] ?? 0) === $kb && !str_contains((string) $s3['title'], '#') && $stepsOf($ka, $kb) === 1, [$s3, ListingIdentity::verdict($pdo, $ka, $kb)]);
+}
+$t('#927\'s merge of a business off the land with a point stands (merged, with its Undo)', !$undone($bad['business'][2]) && $mergedInto($bad['business'][1]) === $bad['business'][0]);
+$t('a machine merge from before #927 is outside the check', !$undone($bad['before #927'][2]) && $mergedInto($bad['before #927'][1]) === $bad['before #927'][0]);
+$t('once done, the check doesn\'t run again (and records what it did in its state)', ListingIdentity::audit927($pdo) === null && (json_decode(SearchIndex::state($pdo, 'identity:audit_927'), true)['undone_all'] ?? 0) === 3);
+// safe twice: even with its state gone, a second run undoes nothing again and asks nobody twice
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+$a2 = ListingIdentity::audit927($pdo);
+$t('safe twice: run again, it reads only the merges that stand, undoes nothing, one step a pair', $a2 && $a2['done'] && $a2['read'] === $a['read'] - 3 && $a2['undone'] === 0 && $stepsOf($bad['no point anywhere'][0], $bad['no point anywhere'][1]) === 1, $a2);
+// the job: the run ledger carries what it did; the recheck after it never merges an undone pair again
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+$job = ListingIdentity::recheckBacklog($pdo, 60, 50, true); $lr = ListingIdentity::lastRun($pdo);
+$t('the identity job runs the check first and its run ledger (last run) carries it', isset($job['audit']['done'], $lr['audit_927']['done']) && $lr['audit_927']['undone'] === 0, [$job['audit'] ?? null, $lr]);
+$t('the recheck after it leaves the undone pairs to our team (none merged again)', !$mergedInto($bad['on a nation\'s land'][1]) && !$mergedInto($bad['a public kind of place'][1]) && !$mergedInto($bad['no point anywhere'][1]));
+// a failed undo is a ticket and the check isn't done (it runs again with the next job)
+$fa = $mk('Hopi Weaving', 903, '928-734-0705', '65 Hwy 264', 35.84, -110.5); $fb = $mk('Hopi Weaving', 903, '928-734-0705', '65 Hwy 264', 35.84, -110.5);
+$pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $fb);
+$fm = ListingIdentity::merge($pdo, $fa, $fb, 'Shown again as a twin of #' . $fa . ' (the same name)', 0); $pdo->exec("UPDATE identity_merges SET at = '2026-12-31 17:45:00', moved = '{\"rows\":[[\"no_such_db\",\"t\",\"c\",\"id\",[1]]]}' WHERE id = $fm");
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+$a3 = ListingIdentity::audit927($pdo);
+$t('an undo that fails: counted, a ticket, not done (the next job tries again), the merge left as it was', $a3 && !$a3['done'] && $a3['failed'] === 1 && $ticket('identity-audit-927') && !$undone($fm) && ListingIdentity::audit927($pdo) !== null, $a3);
+}
+
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact
 $pdo->exec('RENAME TABLE categories TO categories_away');
 $tw = $mk('Concho Tire Shop', 903, '928-337-0990', '3 Main St');

@@ -1,0 +1,102 @@
+{
+    "id": 931,
+    "title": "Listings joined by mistake on a nation's land, at a public place or with no map point are undone and go to our team; a merge by code answers its pair's open que",
+    "why": "Support #339 (listing-dupes), r3 part 2, built as its own release first (the parent's brief: (1) and (2) before the rest when all of it won't fit one release; start move 1383). (1) sm-927-merge-audit (move 1361): Release #927's beforeShow machine merge (a 'Help us find' answer, a Data cleanup settle) could merge exact twins with equal names on a nation's land, at a public place or with no point (live 17:21 to about 18:45 UTC, 2026-12-31; Guard 1345, fixed in #930). ListingIdentity::audit927 runs once, first in the identity job (recheckBacklog, before its runs and whatever the recheck task's switch, since it only undoes the code's own merges against the held rule; the job itself still runs only while the master and W2 are on): each identity_merges row since 17:00 UTC by the system with beforeShow's why, not undone, is read with publicPlace (the held rule's own read); a held one is undone with the ledger's existing Undo (undo(), new optional $then 'queue': the pair is 'queue', not 'different', since nobody has said they are two businesses, and showHeldDrop isn't called, so the listing the merge hid stays hidden as beforeShow's correct path would have left it) and an identity step for the pair is raised (again) naming the hidden one, so Keep apart shows it and Merge folds it as the queue always does. A business off the land with a point stands. Safe twice: only rows not undone are read, the step is one per pair, and its state ('identity:audit_927') says done; while the nations' boundaries aren't loaded it reads nothing (publicPlace would hold every pair) and waits for the next job; a failed undo is a ticket (identity-audit-927) and the check isn't done. What it did is in its state and in the run ledger ('identity:last_run', key audit_927) and the job's printed line. (2) sm-merge-closes-step (move 1357): merge() by code (recheckTick, beforeShow's machine merge) answers an open identity step for the same pair (EngineCase::done, 'Merged by the identity check: the same business listed twice. Undo is in Data cleanup's identity ledger.'), so a step (for example the database guard's) never stays open for a pair already merged; a person's Merge from the queue closes its own step as before. Rules kept: a held pair never merges by code; nothing deleted; every merge keeps its Undo; staff words carry no record numbers. Left for part 2b (handoffs/339-r3.md): LiveDupes and Data cleanup writing 'recheck', the recheck after edits and batches, the owner's 'Is this also yours?', the ledger UI (design gate).",
+    "proposals": "",
+    "zip": "listing-dupes-r3b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-31 19:25:11",
+    "staged_at": "2026-12-31 19:25:13",
+    "vetted_at": "2026-12-31 19:25:16",
+    "live_at": "2026-12-31 19:25:16",
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
+            "sha": "438f7f392160fcaea0411c8e21d4d5382fccecfa2f0f5e472ced92289a5c069e",
+            "size": 2600,
+            "live_was": "7765f3f7dc9f82db78d97e90ad717e9fff9a931c11ef4f36c4246758e66c96e5",
+            "existed": true,
+            "old_sha": "7765f3f7dc9f82db78d97e90ad717e9fff9a931c11ef4f36c4246758e66c96e5"
+        },
+        "app/scripts/identity_recheck_tick.php": {
+            "sha": "80da96121837c5ef68c01ddd6bf651b3ae93848d6d6691f788f9d0cb16a5b949",
+            "size": 2378,
+            "live_was": "835beae0180a683daf17fc7c86ce9951bbe500cfd6927135c807d6d79ad8a76e",
+            "existed": true,
+            "old_sha": "835beae0180a683daf17fc7c86ce9951bbe500cfd6927135c807d6d79ad8a76e"
+        },
+        "app/lib/ListingIdentity.php": {
+            "sha": "0bd538a467dbe19bbcc69ad279de9e3ed251db622846f68a510daa3218adb187",
+            "size": 85227,
+            "live_was": "679c4daecec6cdca24d4ca384a27a3dc293e177499005a4bed3a7205d8eeb721",
+            "existed": true,
+            "old_sha": "679c4daecec6cdca24d4ca384a27a3dc293e177499005a4bed3a7205d8eeb721"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-31T19:25:24+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-31T19:25:09+00:00",
+            "by": 0,
+            "msg": "Uploaded listing-dupes-r3b.zip: 3 files."
+        },
+        {
+            "at": "2026-12-31T19:25:11+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/listing-dupes-r3b.zip (git 4ef2ae3ab9)."
+        },
+        {
+            "at": "2026-12-31T19:25:11+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-31T19:25:14+00:00",
+            "by": 0,
+            "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T19:25:16+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T19:25:16+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T19:25:24+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
