@@ -1,0 +1,169 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3c2",
+ "checked_against": "degraffics/traverse-3way-sync main 50555e3 (Sync: 2026-12-31 00:53 UTC)",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:forTown"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:forArea"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:all"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:towns"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:areaStates"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:townKey"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:place"
+  },
+  {
+   "kind": "table",
+   "name": "theme_links"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "theme_links",
+   "access": "read",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "topics",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/Themes.php:all",
+  "app/lib/Themes.php:towns",
+  "app/lib/Themes.php:areaStates",
+  "app/lib/PlaceResolver.php:townKey",
+  "app/lib/Guides.php:place",
+  "app/lib/Guides.php:children"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/Themes.php:forTown",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "forTown",
+     "Part of",
+     "theme_links",
+     "themes of a town"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Themes.php",
+     "handoffs/326-r3-plan.md",
+     "decisions/0170-everything-placed-in-the-discovery-funnel.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/Themes.php:forArea",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "forArea",
+     "Part of",
+     "theme_links",
+     "themes of an area"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Themes.php",
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "no By place | By theme switch; one Areas list with the state filter; ?by=theme lands on that list; Part of tags on an area and a town (stored kind, links to /hub/?geo=<slug>); a town on a nation's land: the nation's own name only; none after Undo; Seed again; r3c's checks",
+   "expected": "58 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/themes.php"
+  },
+  {
+   "page": "/directory/classic.php",
+   "account": "none",
+   "width": 1280,
+   "element": "Coming soon is the hub's in every visitor list (r3c, kept)",
+   "expected": "10 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zones-coming-soon.php"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page: the hub page (/hub/?hub=, website/hub/index.php) loses its By place | By theme switch and shows one Areas list with the state filter; area pages (/hub/?geo=<slug>) and town pages (/hub/?town=<slug>) gain a \"Part of\" line of theme tags; FAQ entries 0550 and 0551 reworded.",
+ "data_note": "Read only: no table, column or row changes. The tags read theme_links (r3c), anchors and micro_clusters; nothing is written."
+}
