@@ -1,0 +1,136 @@
+{
+ "ticket": 399,
+ "release": "sq-drain-399c",
+ "checked_against": "degraffics/traverse-3way-sync main fbc5dcb (Sync: 2026-12-31 19:58 UTC, with sq-drain-399b live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toBuildJob"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:freed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startReady"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pause"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "search_index_state",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "ai_batches",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "data_note": "No migration and no new table. The sweep's choice of Queued support_tasks changes (read only: next_step not PLACE, and outside the tests support_tickets.is_test = 0 when the column exists); what each chosen task does is unchanged (onTask, inPlace's cap and AI hold). Nothing is deleted.",
+ "reuse": [
+  "app/lib/SupportRun.php:inFlight",
+  "app/lib/SupportRun.php:cap",
+  "app/lib/SupportRun.php:PLACE",
+  "app/lib/SupportRun.php:testCol",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:freed"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:startReady",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "notInLine",
+     "PLACE",
+     "in line for a free place",
+     "sweep"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:635 PLACE (399b's line for a task in line, reused, not redefined)",
+     "app/lib/SupportRun.php:597 codeReady (skips is_test tickets; the same rule reused)",
+     "app/lib/SupportRun.php:709 freed (the finish event that starts tasks in line; unchanged)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the list's Diagnosing tasks and the count of tasks running",
+   "expected": "within an hour of Live, no Diagnostic or Confirm category task sits Queued behind tasks in line for a free place; still at most 6 running",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the list's tasks and their Agent lines",
+   "expected": "the Diagnosing tasks read Done and the tasks in line keep their plain line (in line for a free place), wrapping inside the card; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
