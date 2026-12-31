@@ -42,6 +42,8 @@ foreach ([
     "CREATE TABLE zone_snapshots (id INTEGER PRIMARY KEY AUTOINCREMENT, hub_id INT, version INT, status TEXT, method TEXT DEFAULT '', params TEXT DEFAULT '{}', zones TEXT DEFAULT '{}', counts TEXT DEFAULT '{}', seen TEXT DEFAULT '', made_at TEXT DEFAULT '', made_by TEXT DEFAULT '', checked_at TEXT, adopted_at TEXT, adopted_by TEXT DEFAULT '', undone_at TEXT)",
     "CREATE TABLE zone_members (id INTEGER PRIMARY KEY AUTOINCREMENT, snapshot_id INT, zone_key TEXT, cluster_id INT, cluster_name TEXT, state TEXT DEFAULT '', county TEXT DEFAULT '', from_geo_hub_id INT, minutes REAL, about INT DEFAULT 1, nation TEXT DEFAULT '', why TEXT DEFAULT '')",
     'CREATE TABLE support_tasks (id INTEGER PRIMARY KEY, ticket_id INT, task TEXT, status TEXT)',
+    "CREATE TABLE entities (id INTEGER PRIMARY KEY AUTOINCREMENT, entity_type TEXT DEFAULT 'merchant', is_suppressed INT DEFAULT 0, status TEXT DEFAULT 'verified', category_id INT, micro_cluster_id INT, primary_zip TEXT)",
+    'CREATE TABLE categories (id INTEGER PRIMARY KEY, slug TEXT)',
 ] as $sql) $db->exec($sql);
 $db->exec("INSERT INTO hubs VALUES (9, 'ancient-america', 'Ancient America', '', 9, 'active')");
 $db->exec("INSERT INTO topics (id, slug, name, kind) VALUES (1, 'borderlands', 'Borderlands', 'subject'), (2, 'canyonlands', 'Canyonlands', 'subject')");
@@ -133,6 +135,17 @@ $t('…null for a retired zone and for a theme', PlaceScope::zoneTowns($db, 32) 
 $fresh(); [$h] = $block($nextOf($hubSrc), $hubP, $hubKids());
 $t('(2) the hub\'s adopted Areas: §11 cards (name as link, its Link), its two zones and neither theme', substr_count($h, '<div class="gd-card tv-bleed" data-link-host') === 2 && str_contains($h, 'data-link="place:geo_hub:30"')
     && str_contains($h, '<a class="gd-n" href="/hub/?geo=farmington-area">Farmington area</a>') && !str_contains($h, 'Ancient Borderlands') && !str_contains($h, 'gallup'), $h);
+$db->exec("INSERT INTO categories VALUES (1, 'mail-package-drop-off')");
+foreach ([[1, 3], [2, 1], [4, 2], [3, 5]] as [$cid, $k]) for ($i = 0; $i < $k; $i++) $db->exec("INSERT INTO entities (micro_cluster_id) VALUES ($cid)");
+$db->exec("INSERT INTO entities (micro_cluster_id, category_id) VALUES (2, 1), (2, 1), (2, 1)");   // drop-offs aren't places: never counted
+$qn = 0; $tt = PlaceScope::areaTopTowns($db, 9);
+$t('(design, move 1134) areaTopTowns: each Area\'s towns by listings, the most first, drop-offs left out, from one query', $tt === [30 => ['Show Low', 'Window Rock'], 31 => ['Bluff', 'Farmington']]
+    && substr_count((string) preg_replace('/.*function areaTopTowns\b(.*?)\n    }\n.*/s', '$1', $src('app/lib/PlaceScope.php')), '->query(') === 1, $tt);
+$t('…at most three', count(PlaceScope::areaTopTowns($db, 9, 1)[31] ?? []) === 1);
+$fresh(); [$h] = $block($nextOf($hubSrc), $hubP, $hubKids());
+$t('…an adopted Area card\'s second line names them (no placeholder), computed once for the hub, not per card', str_contains($h, '<small>Bluff, Farmington</small>') && str_contains($h, '<small>Show Low, Window Rock</small>') && !str_contains($h, 'About ')
+    && substr_count($hubSrc, 'PlaceScope::areaTopTowns(') === 1 && !preg_match('/foreach \(\$kids[^\n]*\n[^\n]*areaTopTowns/', $hubSrc), $h);
+$db->exec('DELETE FROM entities');
 $t('…12 listings each, under one state filter', str_contains($h, '<small>12 listings</small>') && substr_count($h, '<select data-by-state') === 1 && str_contains($h, 'data-states="NM UT"'), $h);
 
 // a zone's page
