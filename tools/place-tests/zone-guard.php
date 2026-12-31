@@ -209,7 +209,6 @@ $t('…the old names kept for Undo, the hub pages forgotten', ($naming()['writte
 $t('…the UPDATE carries its data_reason, and sets only name', (bool) preg_match('/data_reason: the zone names[^\n]*\n\s*\$pdo->prepare\("UPDATE geo_hubs SET name = \? WHERE id = \? AND role = \'zone\'"\)/', $lib));
 
 $shot('5. Names in use');
-if ($R !== '') file_put_contents($R, json_encode(['admin' => $shots]));
 
 // ---- a later version with the same zones: no Guard task; its naming asks only for the zones still on working names
 $s2 = $snap(2, [$navajo, $zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$A => [1, 2, 4], $B => [3], $C => [5]]);
@@ -248,9 +247,52 @@ ZoneSuggester::adopt($db);
 $g3 = $guardRow($s3);
 $t('…the next look opens it (one ticket "zone-guard-9-v3"); its agent done at once is caught (done_at set, R38)', count(array_filter(SupportQueue::$calls, fn ($c) => str_starts_with($c['task'], 'Check zones version 3'))) === 1 && (int) $g3['task_id'] > 0
     && SupportQueue::$calls[(int) array_search((int) $g3['task_id'], array_column(SupportQueue::$calls, 'id'), true)]['ticket'] === SupportIntake::$ids['zone-guard-9-v3'] && $g3['done_at'] !== null, $g3);
-$t('…its naming task, done at once with no names, is asked again twice, then one ticket for the Project Manager (no loop)', count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === (SupportIntake::$ids['zone-names-9-v3'] ?? -1) && str_starts_with($c['task'], 'Name again'))) === 2
+$t('…its naming task, done at once with no names, is asked again twice, then one ticket for the Project Manager', count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === (SupportIntake::$ids['zone-names-9-v3'] ?? -1) && str_starts_with($c['task'], 'Name again'))) === 2
     && count($guardCalls('zone-names-stuck-9')) === 1 && str_contains($guardCalls('zone-names-stuck-9')[0][1]['detail'], 'the Project Manager asks the Editorial Director'), array_column(SupportQueue::$calls, 'task'));
 SupportQueue::$autoDone = false;
+
+// ---- the stuck step (Release & QA move 1374 (2)): a Project Manager task on the stuck ticket, its names picked up, its state shown truthfully
+$stk = SupportIntake::$ids['zone-names-stuck-9'] ?? -1;
+$pm = array_values(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk));
+$n3 = ZoneSuggester::naming($db, $s3);
+$t('stuck: one Project Manager task on the stuck ticket, and the naming row now follows it', count($pm) === 1 && $pm[0]['agent'] === 'Project Manager' && str_starts_with($pm[0]['task'], ZoneSuggester::STUCK_WORDS)
+    && mb_strlen($pm[0]['task']) <= 400 && $n3['task_id'] === $pm[0]['id'] && $n3['ticket_id'] === $stk, [$pm, $n3]);
+$t('…its step done at once with no names: no loop (no more tasks), shown as stuck and done', $n3['stuck'] === true && $n3['stuck_done'] === true && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 1, $n3);
+$html = $shot('6. Stuck: the Project Manager\'s step brought no name either', true);
+$t('…Admin Zones says so with the stuck ticket\'s link, never "open"', str_contains($html, 'no name could be taken from the Editorial Director\'s 3 tries') && str_contains($html, '/admin/dashboard/support/' . $stk . '"')
+    && str_contains($html, 'brought no name the site could take either') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
+$db->prepare("UPDATE support_tasks SET evidence = ? WHERE id = ?")->execute(["From the Editorial Director:\nalbuquerque-nm = Sandia Country\ngallup-nm = Red Rock Country", $pm[0]['id']]);
+ZoneSuggester::onTaskDone($db, $pm[0]['id']);
+$n3 = ZoneSuggester::naming($db, $s3);
+$g3n = SupportQueue::$calls[count(SupportQueue::$calls) - 1];
+$t('…the names the Project Manager\'s step brings are picked up: checked, kept, and the Guard task on them opened', $n3['names'] === ['albuquerque-nm' => 'Sandia Country', 'gallup-nm' => 'Red Rock Country'] && $n3['stuck'] === false
+    && $g3n['agent'] === 'Privacy & 0066 Guards' && $n3['guard_task_id'] === $g3n['id'] && str_contains($g3n['task'], 'refuse <address>: <reason>') && mb_strlen($g3n['task']) <= 400, [$n3, $g3n]);
+
+// ---- the name Guard's own refusal (CTO move 1372 (b)): "refuse <address>: <reason>" holds that name back, never written or kept
+$db->prepare("UPDATE support_tasks SET status = 'Done', evidence = ? WHERE id = ?")->execute(["Checked.\n- refuse gallup-nm: Red Rock is a held place's name", $g3n['id']]);
+ZoneSuggester::onTaskDone($db, $g3n['id']);
+$n3 = ZoneSuggester::naming($db, $s3);
+$b3 = $byKey($geo());
+$hr = array_values(array_filter($n3['refused'], fn ($r) => $r['slug'] === 'gallup-nm' && !empty($r['held'])));
+$t('…Sandia Country written; gallup-nm keeps its working name, its refusal stored without the name', $b3[$B]['name'] === 'Sandia Country' && $b3[$C]['name'] === 'Gallup area' && $n3['names'] === ['albuquerque-nm' => 'Sandia Country']
+    && count($hr) === 1 && $hr[0]['name'] === '' && stripos(json_encode($n3, JSON_UNESCAPED_UNICODE), 'red rock') === false, [$n3, $b3]);
+ZoneSuggester::undoNames($db, 9, 'test', [true, '']);
+
+// ---- the sweep (CTO move 1372 (a)): a placeholder left at task_id 0 is taken back after PLACEHOLDER_MINUTES, and its task opens again
+$old = gmdate('Y-m-d H:i:s', time() - (ZoneSuggester::PLACEHOLDER_MINUTES + 5) * 60);
+$db->prepare('UPDATE zone_naming SET task_id = 0, opened_at = ? WHERE snapshot_id = ?')->execute([$old, $s3]);
+$before = count($guardCalls('zone-names-9-v3'));
+ZoneSuggester::adopt($db);
+$n3 = ZoneSuggester::naming($db, $s3);
+$t('a naming row left at task_id 0: swept on the look, the naming task opened again with its id', count($guardCalls('zone-names-9-v3')) === $before + 1 && $n3['task_id'] > 0 && $n3['task_id'] === SupportQueue::$calls[count(SupportQueue::$calls) - 1]['id'], $n3);
+$D = 'hub_aa:geo_concho_az';
+$s4 = $snap(4, [$zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($D, 'concho-az', 'Concho area')], [$B => [1, 2, 3, 4], $D => [5]]);
+$db->prepare('INSERT INTO zone_guard (snapshot_id, task_id, opened_at) VALUES (?, 0, ?)')->execute([$s4, gmdate('Y-m-d H:i:s')]);
+ZoneSuggester::adopt($db);
+$t('…a fresh placeholder (another look is opening it) is left alone', $guardCalls('zone-guard-9-v4') === [] && (int) $guardRow($s4)['task_id'] === 0);
+$db->prepare('UPDATE zone_guard SET opened_at = ? WHERE snapshot_id = ?')->execute([$old, $s4]);
+$r = ZoneSuggester::adopt($db);
+$t('…an old one is taken back and the Guard task opens on that look (version 4 waits for it)', count($guardCalls('zone-guard-9-v4')) === 1 && (int) $guardRow($s4)['task_id'] > 0 && $r[9]['adopted'] === 0, [$guardRow($s4), $r]);
 
 // ---- Admin Zones (move 1152 (6))
 $page = is_file("$root/website/admin/cluster-tools.php") ? (string) file_get_contents("$root/website/admin/cluster-tools.php") : '';
@@ -263,5 +305,6 @@ $faq = (string) @file_get_contents("$app/ui/faq/020-exploring-places/0550-will-t
 $t('FAQ: no "Coming" left on the two answers, headings kept, working names and the 301 told', $faq !== '' && !str_contains($faq, 'Coming') && str_contains($faq, '### Will the areas on Traversence change?') && str_contains($faq, "### What's on an area's page?")
     && str_contains($faq, '"Show Low area"') && str_contains($faq, '(a 301)'));
 
+if ($R !== '') file_put_contents($R, json_encode(['admin' => $shots]));
 echo "\n$pass ok, $fail failed\n";
 exit($fail ? 1 : 0);
