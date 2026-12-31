@@ -14060,6 +14060,21 @@
    "verdict": "go",
    "sha": "1ab1d1ad0971fe2df2636ef82a1becbe71c33e076bd3f5aaa7a28ad1c49ac2a0",
    "at": "2026-12-31T01:26:58Z"
+  },
+  {
+   "n": 1049,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3c2 build Go (branch claude/326-r3c2 at 8c4a424, mirror 50555e3, where r3c is live). Checked as asked. (1) No switch: hub/index.php renders one Areas list with the state filter (data-by-state). No By place or By theme switch, no second list, nothing reads ?by=, so ?by=theme lands on the same list (tested). (2) Chips: 'Part of:' on an area page (Themes::forArea) and a town page (Themes::forTown). Each links to its theme's page url with the stored kind label, escaped with tv_e, and an area's own theme is left out. (3) forTown makes one prepared query (theme_links by PlaceResolver::townKey), and tags() reads Themes::all, which is memoized per request, so no extra queries per chip. forArea is one query too. (4) No chips before the seed or after Undo (tested). (5) r3c's checks still hold: themes 58, zones-coming-soon 10, zone-suggester 44, town-nearby 51, place-resolver 45, place-cleanup-pages 11, place-cleanup 65, all ec=0 paused and unpaused. Zipcheck clean (only the builder's own claims); php -l clean. Gated from the branch: the handover PR wasn't open yet.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3c2 build Go (branch claude/326-r3c2 at 8c4a424, mirror 50555e3, where r3c is live). Checked as asked. (1) No switch: hub/index.php renders one Areas list with the state filter (data-by-state). No By place or By theme switch, no second list, nothing reads ?by=, so ?by=theme lands on the same list (tested). (2) Chips: 'Part of:' on an area page (Themes::forArea) and a town page (Themes::forTown). Each links to its theme's page url with the stored kind label, escaped with tv_e, and an area's own theme is left out. (3) forTown makes one prepared query (theme_links by PlaceResolver::townKey), and tags() reads Themes::all, which is memoized per request, so no extra queries per chip. forArea is one query too. (4) No chips before the seed or after Undo (tested). (5) r3c's checks still hold: themes 58, zones-coming-soon 10, zone-suggester 44, town-nearby 51, place-resolver 45, place-cleanup-pages 11, place-cleanup 65, all ec=0 paused and unpaused. Zipcheck clean (only the builder's own claims); php -l clean. Gated from the branch: the handover PR wasn't open yet.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "1ab1d1ad0971fe2df2636ef82a1becbe71c33e076bd3f5aaa7a28ad1c49ac2a0",
+   "at": "2026-12-31T01:27:12Z"
   }
  ]
 }
