@@ -16696,6 +16696,18 @@
    "evidence": "PR #3091 (head 5d017ee7cbed98b14796cc0ea6f751fc0a813ef0) re-reviewed: Go; it fixes No-go 1239. Uploads: git grep at this head finds actions/upload-artifact only inside .github/actions/sealed-upload and in release-send.yml's handover and sent. pm-run (batches, groups, plans, verdicts-*, review, pm-deliver), beforeafter (before and after), site-checks and search-probe now go through sealed-upload, all with key: secrets.LIVE_READ_KEY. test_every_upload_sealed.py: 10 OK. Chained jobs get their data once the key is set. I parsed every job that uses a sealed action: each checks out the repository in full (no sparse) before the local action; the sparse checkouts in triage, review, plan and site-checks are second checkouts of the mirror into their own path. Each of the 9 pm-run downloads and beforeafter's download has the same name/pattern, path, run-id and if as before. The two verdicts-* downloads lose merge-multiple, but sealed-download always opens every match into path, which gives the same merged tree. The upload's tar is relative to the files' common folder, as upload-artifact lays it out, so paths match. Before an upload can run, the upload's if conditions are unchanged. Allowlist reasons: handover is true; I read pick, and ho/ holds the PR's committed zip and the facts about the PR. sent is mostly true, but one phrase is wrong: the send job does hold a secret. MIRROR_READ_TOKEN goes to site-test-setup, though with persist-credentials: false, so no step after it has it; the reason should say 'no secret reaches the step that runs the PR's tests'. Its stronger point is right: LIVE_READ_KEY must never be in a job that runs unreviewed tests. Follow-ups, not blocking (the first is a must before merge): (1) This repository's Actions secrets can't be listed from here (proxy 403), so confirm LIVE_READ_KEY is set before merge. Without it, live-read and pm-task keep nothing; pm-run's triage, review, apply, deliver and plan, and beforeafter's after phase, fail at sealed-downlo",
    "key": "sm-liveread-artifact",
    "at": "2026-12-31T15:59:42Z"
+  },
+  {
+   "n": 1250,
+   "event": "record",
+   "kind": "result",
+   "note": "r1 verified live (release #926, byte-checked). https://traversence.com/listing/view.php?id=8807 at 390: one \u22ef beside the card's Link, 'Claim it' only in the hero's top-right corner (the other two claim links are the site footer's 'Find & claim yours' and 'Add or claim a business'), scrollWidth 390, no PHP errors. Next: r2 (name and address keys), then r3 (merges by code, with CTO and Guard).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "r1 verified live (release #926, byte-checked). https://traversence.com/listing/view.php?id=8807 at 390: one \u22ef beside the card's Link, 'Claim it' only in the hero's top-right corner (the other two claim links are the site footer's 'Find & claim yours' and 'Add or claim a business'), scrollWidth 390, no PHP errors. Next: r2 (name and address keys), then r3 (merges by code, with CTO and Guard).",
+   "ticket": 337,
+   "at": "2026-12-31T16:00:31Z"
   }
  ]
 }
