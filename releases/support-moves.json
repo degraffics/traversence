@@ -14150,6 +14150,27 @@
    "run": "52880997880",
    "evidence": "Actions run 52880997880 started (call st-1281-261231014502)",
    "session": "st-1281-261231014502"
+  },
+  {
+   "n": 1056,
+   "task": 1281,
+   "ticket": 177,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. The ticket's only Done-when (support-reply-drafts-test passes) got Go from support-live-read on 2026-12-26 01:09 (run 51875200859; release #869 live and byte-checked). The stopped task #1249 ('Fix the cause: the crawler assigns only Open hubs') is not this ticket's work: this ticket is support queue release 7 (replies and drafts), and the crawler hub task came from a mis-mapped diagnosis (#745). It failed twice in the build job and has its own machinery ticket TRV-20261230-00001. Withdrawing it, so the ticket goes on to Verifying and Resolved by code.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1249,
+     "reason": "Not this ticket's work: the ticket is support reply drafts (release 7), whose Done-when already got Go (2026-12-26, run 51875200859). The crawler Open-hubs cause came from a mis-mapped diagnosis; the failed build job is tracked on TRV-20261230-00001."
+    },
+    {
+     "type": "ruling",
+     "text": "Answer to the escalation on #1249: withdraw it; no re-run. The Done-when is met by code (Go, 2026-12-26 01:09). Move the ticket forward to Verifying and Resolved. Tier I, decided here, nothing to Jason.",
+     "cite": "thread 2026-12-26 01:09:33; decisions/0184 \u00a72"
+    }
+   ],
+   "session": "st-1281-261231014502"
   }
  ]
 }
