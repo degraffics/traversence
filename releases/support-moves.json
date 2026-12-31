@@ -15119,6 +15119,18 @@
    "evidence": "r3d2b1 design mockups at 390 and 1280 (hub Areas, zone page, town THEME tag, Admin Zones) on claude/326-r3d2b1 @31e8a86, handoffs/326-r3d2b1/; sent for the design record (move 1123 condition 8). No page scrolls sideways at 390.",
    "key": "326",
    "at": "2026-12-31T04:30:11Z"
+  },
+  {
+   "n": 1127,
+   "event": "record",
+   "kind": "release",
+   "note": "C2e reworked on the CTO's Tier 4 No-go (move 1124): undecline() takes make()'s code-row lock (OwnCodeOffers::lockCode) and rechecks under it that the code is ours and no other offer is open (open() now finds any open offer, not only the newest); assign() locks the code row too and rechecks is() and no open offer under it; the bought email ('You're all set') says it keeps opening the same page and changing it needs the QR plan (a business: Core or higher). Tests on two connections: Undo after a re-offer refused, Undo/Assign/make wait on another request's row lock, Assign after offer and offer after Assign refused; the email's words. PR #3077 head 6a578cac, zip sha256 a57abc0b9680862ebc2544df74d53609146bf3002b71f4cea791264a44d4de53 (replaces b9a97c89), built on Sync 2026-12-31 04:21 UTC. offers.php 82; own-codes 97, ledger 60, end-dates 56, claim-word, test_cart_emails 42 pass. Preflight passed. Gates on this sha: build (Release & QA), tier4 CFO and a fresh CTO.",
+   "role": "Builder (C2e)",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "links": [],
+   "evidence": "C2e reworked on the CTO's Tier 4 No-go (move 1124): undecline() takes make()'s code-row lock (OwnCodeOffers::lockCode) and rechecks under it that the code is ours and no other offer is open (open() now finds any open offer, not only the newest); assign() locks the code row too and rechecks is() and no open offer under it; the bought email ('You're all set') says it keeps opening the same page and changing it needs the QR plan (a business: Core or higher). Tests on two connections: Undo after a re-offer refused, Undo/Assign/make wait on another request's row lock, Assign after offer and offer after Assign refused; the email's words. PR #3077 head 6a578cac, zip sha256 a57abc0b9680862ebc2544df74d53609146bf3002b71f4cea791264a44d4de53 (replaces b9a97c89), built on Sync 2026-12-31 04:21 UTC. offers.php 82; own-codes 97, ledger 60, end-dates 56, claim-word, test_cart_emails 42 pass. Preflight passed. Gates on this sha: build (Release & QA), tier4 CFO and a fresh CTO.",
+   "ticket": 322,
+   "at": "2026-12-31T04:31:29Z"
   }
  ]
 }
