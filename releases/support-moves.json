@@ -16074,6 +16074,18 @@
    "evidence": "PR #3084 (head e3fed4e3dbf487795f1e729c0436a6a58cd71a29) reviewed: Go, ready for its R19 merge. It covers sm-pr-no-ticket, sm-fallback-wording and sm-rs-test. (1) No spam: merge_reviewed.run tells a no-ticket PR through session_tell.tell with key 'reviewed noticket <head12>'. tell reads the PR's comments and posts only when its MARK for that key isn't there, so it's once per head across runs, and a new head is told once again (tested: two runs give one post, a new head gives a second). Only PRs from this repo are told, never forks, and nothing is merged. (2) Wording: no_record_on() names only this zip's sha and the command to record on it. It's used in gates() for SHA_GATES and in tier4_missing when the latest record isn't on this zip; it never quotes another sha's move or verdict. (3) Merges with #3080 cleanly in either order (merge-tree: 0 conflicts both ways). Merged together: release_send_test 48, gates_test 21, test_merge_reviewed_pr 20, refusal_reasons_test 61, test_send_check OK. It also has no text conflicts with #3079, #3081, #3082 or #3083. Alone: release_send_test 48 (the fixture writes gates to support-moves.json), gates_test 21, test_merge_reviewed_pr 20, test_support_only_gates 14.",
    "key": "sm-pr-no-ticket",
    "at": "2026-12-31T15:16:03Z"
+  },
+  {
+   "n": 1201,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 (head f461e38): live-read with to_log=true prints each page's words between WORDS BEGIN/END markers (base64); tools/page-audit/live_read_words.py <run id> [<name>] reads them from the job log via gh api and deletes the log; test tools/liveread-words-tests/test_live_read_words.py (5 OK). For Release & QA review.",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "PR #3086 (head f461e38): live-read with to_log=true prints each page's words between WORDS BEGIN/END markers (base64); tools/page-audit/live_read_words.py <run id> [<name>] reads them from the job log via gh api and deletes the log; test tools/liveread-words-tests/test_live_read_words.py (5 OK). For Release & QA review.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:16:08Z"
   }
  ]
 }
