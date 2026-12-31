@@ -26,6 +26,7 @@ SupportQueue::reset(); $S::ensure($pdo);
 
 // GitHub stood in, with its measured limit: a client_payload over 65,450 serialized bytes is refused 422, as GitHub refused task #200's call
 $sent = []; $answer = ''; $state = 'active'; $seenCall = [];
+if (property_exists('SupportRun', 'capSeam')) SupportRun::$capSeam = 1000;   // #399: this test is about something else that sends more than six at once; the cap's own test is run_cap.php
 $R::$sender = function (string $ev, array $p) use (&$sent, &$answer, &$seenCall, $pdo): string {
     if ($ev === 'support-task') $seenCall[] = (string) $pdo->query('SELECT call_id FROM support_tasks WHERE id = ' . (int) $p['task'])->fetchColumn();
     if (strlen((string) json_encode($p)) > 65450) return 'GitHub said 422: client_payload is too large.';
