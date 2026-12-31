@@ -200,3 +200,11 @@ ledger and Undo. Areas seeded under the Ancient Borderlands that lie outside it 
 - **Hold released: build it now** (Jason, 2026-11-27: "Yes"; decisions/0181). Every find and listing goes to its real
   area, and nothing auto-seeds duplicate areas. The existing duplicates are merged into their real areas, with Undo,
   never deleted. It changes existing records, so its Tier 4 review is recorded before live.
+
+- **Note (2026-12-30, #326 moves 736, 741, 855; r3c, support move 1013):** §2's "each zone the ZIPs of its towns (regions.md)" and the
+  §5 Amendment's "a zone a person drew (Ancient America's 15…) is never changed by the team" are carried out this way, on Jason's ruling:
+  the 15 become curated themes and corridors, kept exactly as drawn (names, stories, town lists; a change to one still goes to him); the
+  geography of every hub, Ancient America included, comes from the zone suggester's adopted snapshot (r3d), versioned, with redirects and
+  Undo. A hub's support is the only human decision (move 855): a zone has no opening step of its own, so no area says "Coming soon" under
+  an open hub. The topic tree (§2) holds the themes (each its own topic, kind route or subject, a first value the CMO or the Editorial
+  Director change); content attaches to a theme and/or a town anchor (theme_links).

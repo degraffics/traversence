@@ -146,3 +146,9 @@ highlighted, the rest "Coming soon"); **The region** replaces the town-style "Li
 spans, geo-hubs and how many are live, towns and ZIP areas covered, people in those towns from the ACS, listings
 so far); and **Support & wellness** shows counts by kind only, pointing people to a geo-hub or town for the
 places themselves. Geo-hub and town pages are unchanged.
+
+- **Note (2026-12-30, #326 move 736; r3c, support move 1013):** Ancient America's 15 drawn zones are themes (Jason, move 736): each keeps
+  its Area guide at the same address as the theme's guide (its story, the towns it touches, what's attached; no listing pool of its own
+  beyond its towns'). Computed zones get Area guides by this ADR's Geo-Hub row (r3d). A Theme/Corridor row joins the level table: a
+  theme's page is its Area guide with its kind, the states it spans and "Towns on this theme". "Coming soon" on a geo-hub is replaced by
+  0170 §2: support is the hub's.

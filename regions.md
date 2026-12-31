@@ -39,6 +39,11 @@ named **Gila Country & Copper Corridor** on the site (Jason, 2026-09-30): "Apach
 real organization protecting Oak Flat, so the platform doesn't use it as a place name. A zone goes
 live when its first town cluster is built in Admin → Cluster tools and its status is set to active.
 
+**Note (2026-12-30, #326 r3c; decisions/0170 §2, Jason 2026-11-17; the ADR manager's move 1009 (4)):** the line above is replaced.
+No area says "Coming soon" under an open hub: whether we support a region is the hub's, never the zone's own. The 15 zones' table is
+now also the themes' curated record (their town lists seed each theme's towns, `app/data/zone-towns.php`); the geography comes from
+the adopted zone snapshot from r3d.
+
 ## Thematic Messaging Overlay: Pre-Colonial Heavy vs. Frontier & Industrial Transition Zones
 
 Per direction, 2026-09-24 — a thematic overlay for `commercial.md` §2's Sales & Partner Onboarding Framework and `brand.md` §2's editorial voice, not a replacement for the operational Geo-Hub Zone geography above. It answers a different question than the table above does: not "where is this zone," but "which layer of history should the Authority Engine lean on when writing about it."
