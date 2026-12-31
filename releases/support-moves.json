@@ -23318,6 +23318,23 @@
    "verdict": "go",
    "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
    "at": "2026-12-31T23:53:40Z"
+  },
+  {
+   "n": 1744,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip f86ca5f2 verified = PR #3107 head 40ff81c5), on live mirror b163f90 (Sync 23:18, still the newest and the zip's base). The only change since my Go 1736 (6d90a3c6) is in ZoneSuggester::checkNames() (the Guard's 1732): the nation test became one closure, $nationOf, the same five tests in the same order, raw and unmarked, now returning at the first match where the old loop broke out; it now runs on the address (dashes as spaces), and on address plus name when the name alone isn't a nation's. Either hit blanks slug and name and keeps only the reason naming the nation. A nation's name in the name slot alone still keeps the slug and blanks the name. The held checks still run first, and the other refusals after. cluster-tools.php is byte-identical. Tests, mirror with the zip laid over: zone-guard 246 ok, 0 failed (also php -n without intl or iconv; iconv only; LC_ALL=C); on 6d90a3c6 7 of the 8 new checks fail (239 ok, 7 failed; the eighth, a plain line still taken, passes on both, as it should); zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, also under php -n. Zip check as the handover's session (session_01CXLi5jmKL9xH47e3aPxqWC, which holds the claims) clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Advisory for the Guard, not blocking: the address test fails closed, so a zone in use whose address holds a nation's word or a near spelling (after the stripped words, e.g. a 'pueblo of X' nation's bare X) can't be named at all. The line then says so with the nation named, so it isn't silent. Evidence slip again: release.json says place-resolver 45 ok; it runs 43 ok here. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip f86ca5f2 verified = PR #3107 head 40ff81c5), on live mirror b163f90 (Sync 23:18, still the newest and the zip's base). The only change since my Go 1736 (6d90a3c6) is in ZoneSuggester::checkNames() (the Guard's 1732): the nation test became one closure, $nationOf, the same five tests in the same order, raw and unmarked, now returning at the first match where the old loop broke out; it now runs on the address (dashes as spaces), and on address plus name when the name alone isn't a nation's. Either hit blanks slug and name and keeps only the reason naming the nation. A nation's name in the name slot alone still keeps the slug and blanks the name. The held checks still run first, and the other refusals after. cluster-tools.php is byte-identical. Tests, mirror with the zip laid over: zone-guard 246 ok, 0 failed (also php -n without intl or iconv; iconv only; LC_ALL=C); on 6d90a3c6 7 of the 8 new checks fail (239 ok, 7 failed; the eighth, a plain line still taken, passes on both, as it should); zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, also under php -n. Zip check as the handover's session (session_01CXLi5jmKL9xH47e3aPxqWC, which holds the claims) clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Advisory for the Guard, not blocking: the address test fails closed, so a zone in use whose address holds a nation's word or a near spelling (after the stripped words, e.g. a 'pueblo of X' nation's bare X) can't be named at all. The line then says so with the nation named, so it isn't silent. Evidence slip again: release.json says place-resolver 45 ok; it runs 43 ok here. Not run: send.py --check (refused by the session hook).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
+   "at": "2026-12-31T23:54:05Z"
   }
  ]
 }
