@@ -21627,6 +21627,16 @@
    "evidence": "Prior Ruling Check: Rulings on this ticket are empty, so no Jason ruling conflicts. Governing ADR is 0184 \u00a71 (Work queue converts to the support queue; nothing deleted) plus the ADR manager's check of 2026-12-26 (support move 489). The ticket was closed as a duplicate of Work #2334's support ticket (sm-work-2334, move 495), and the work landed in main as PR #3034. Re-verified on main: tools/workflow-tests/test_support_only_gates.py gives Ran 14 tests, OK, and it covers a release gated only on support. release_send.py reads gates through support_gates.py from the support ticket's thread and checks release.json's ticket. queue.py support_only() (line 744) refuses gate and session records with a pointer to support_move.py. The grace period (support_gates.GRACE_UNTIL, 2026-12-27 20:00 UTC) has passed. PLAN: no new change under this ticket. Files: tools/page-audit/support_gates.py, release_send.py, queue.py, support_move.py. Test: tools/workflow-tests/test_support_only_gates.py. The only gap is pm-run/pm-task/run-failures still recording on the Work queue. It is a follow-up under #2334, outside this Done-when. No drop or removal is planned, so no --drops ruling is needed.",
    "actions": [],
    "session": "st-1596-261231215515"
+  },
+  {
+   "n": 1612,
+   "task": 1598,
+   "ticket": 3,
+   "event": "started",
+   "call": "st-1598-261231220011",
+   "run": "53045064013",
+   "evidence": "Actions run 53045064013 started (call st-1598-261231220011)",
+   "session": "st-1598-261231220011"
   }
  ]
 }
