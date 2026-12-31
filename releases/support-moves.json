@@ -19023,6 +19023,24 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Confirm the live server has PHP intl or iconv (held-name matching)"
+  },
+  {
+   "n": 1419,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go. Probed on the live mirror 392e95f with the zip laid over (zone-guard.php 107 ok) plus my own probe of checkNames(). Blocker: heldNames() returns norm() of the landmark name (non-ASCII stripped, apostrophe made a space) and the squeezed form is built from that, so the held side is never folded. A held landmark stored as 'K\u00edva Spring' (norm 'k va spring') lets 'Kiva Spring', 'KivaSpring', 'Kiva-Spring' through in the name slot: accepted into names, so stored in zone_naming.names, put in the name Guard task's words and written to geo_hubs.name. Same for a held 'Kiva's Spring' (norm 'kiva s spring', squeezed 'kivasspring'): 'Kiva Spring' and 'KivaSpring' pass. zone-guard.php's fixture is only the ASCII 'Kiva Spring', so the 19 variants never test an accented or possessive held name (real 0066 names often are). Also passing, with an ASCII held name: look-alikes shown as the held name, Cyrillic 'Kiv\u0430 Spring' (U+0430), fullwidth '\uff2b\uff49\uff56\uff41 Spring', dotless 'K\u0131va Spring'. Fix: build the held squeezed form from squeeze() of the raw landmark name (and fold 's on the held side too), squeeze with NFKD/NFKC so fullwidth folds, map common confusables (Cyrillic/Greek Latin look-alikes, dotless i) before stripping; add held fixtures 'K\u00edva Spring' and 'Kiva's Spring' with the plain spellings as variants, and the look-alikes. Address-slot misses are ignored lines (nothing stored or shown), not leaks. Re-checked and fine: adoption waits for guardDone(); a nation's name refused from zone_members; heldNames() reads through Landmarks::visibleSql(); the only DELETEs remove task_id 0 placeholders and zone_holds rows (no data dropped); error_log lines carry exception text only. Advisories (safe side): leetspeak 'Spr1ng' passes (low risk); a substring match can over-refuse names that merely contain a held name's letters. Hand-off for the session manager: builder session_01CXLi5jTAgavaJreqrY4H2Q is at 185k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jJASg9758LmNxsNPV",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go. Probed on the live mirror 392e95f with the zip laid over (zone-guard.php 107 ok) plus my own probe of checkNames(). Blocker: heldNames() returns norm() of the landmark name (non-ASCII stripped, apostrophe made a space) and the squeezed form is built from that, so the held side is never folded. A held landmark stored as 'K\u00edva Spring' (norm 'k va spring') lets 'Kiva Spring', 'KivaSpring', 'Kiva-Spring' through in the name slot: accepted into names, so stored in zone_naming.names, put in the name Guard task's words and written to geo_hubs.name. Same for a held 'Kiva's Spring' (norm 'kiva s spring', squeezed 'kivasspring'): 'Kiva Spring' and 'KivaSpring' pass. zone-guard.php's fixture is only the ASCII 'Kiva Spring', so the 19 variants never test an accented or possessive held name (real 0066 names often are). Also passing, with an ASCII held name: look-alikes shown as the held name, Cyrillic 'Kiv\u0430 Spring' (U+0430), fullwidth '\uff2b\uff49\uff56\uff41 Spring', dotless 'K\u0131va Spring'. Fix: build the held squeezed form from squeeze() of the raw landmark name (and fold 's on the held side too), squeeze with NFKD/NFKC so fullwidth folds, map common confusables (Cyrillic/Greek Latin look-alikes, dotless i) before stripping; add held fixtures 'K\u00edva Spring' and 'Kiva's Spring' with the plain spellings as variants, and the look-alikes. Address-slot misses are ignored lines (nothing stored or shown), not leaks. Re-checked and fine: adoption waits for guardDone(); a nation's name refused from zone_members; heldNames() reads through Landmarks::visibleSql(); the only DELETEs remove task_id 0 placeholders and zone_holds rows (no data dropped); error_log lines carry exception text only. Advisories (safe side): leetspeak 'Spr1ng' passes (low risk); a substring match can over-refuse names that merely contain a held name's letters. Hand-off for the session manager: builder session_01CXLi5jTAgavaJreqrY4H2Q is at 185k context, past 150k, so no further round from that session: it writ",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "7e93a3919aabd0bd7d5ccf4b312e4645e7d24c78faa8e1ace93ff30444a5b687",
+   "handoff_for": [
+    "session_01CXLi5jTAgavaJreqrY4H2Q"
+   ],
+   "at": "2026-12-31T19:15:28Z"
   }
  ]
 }
