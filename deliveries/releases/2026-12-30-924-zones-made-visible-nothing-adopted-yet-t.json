@@ -6,57 +6,70 @@
     "zip": "place-funnel-r3d2b1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-31 05:04:56",
     "staged_at": "2026-12-31 05:04:58",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-31 05:05:11",
+    "live_at": "2026-12-31 05:05:11",
     "files": {
         "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md": {
             "sha": "8f122464a5c3d6f256d530abbf713399bc39d42bd74c0a1053a59e607447c8fc",
             "size": 1388,
-            "live_was": "4a6897e08d971c3a85ead057349049a9c590e8f102241e14a3ba0bae53f5fd2e"
+            "live_was": "4a6897e08d971c3a85ead057349049a9c590e8f102241e14a3ba0bae53f5fd2e",
+            "existed": true,
+            "old_sha": "4a6897e08d971c3a85ead057349049a9c590e8f102241e14a3ba0bae53f5fd2e"
         },
         "app/ui/faq/020-exploring-places/0553-what-s-on-an-area-s-page.md": {
             "sha": "3f01972da3aae591c18c881e09fee1957d310df80c2c7a7c0dab19aff06f8aed",
             "size": 758,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/PlaceScope.php": {
             "sha": "6bf84c8675b92b69d3064481c8946c3e051c2bda910a5670166226969aaf9e98",
             "size": 17427,
-            "live_was": "1bb65c0cd4ecaa4d69d39b6ebfca4c769428a9df661e5b3c8bdd63e5ff7d32c4"
+            "live_was": "1bb65c0cd4ecaa4d69d39b6ebfca4c769428a9df661e5b3c8bdd63e5ff7d32c4",
+            "existed": true,
+            "old_sha": "1bb65c0cd4ecaa4d69d39b6ebfca4c769428a9df661e5b3c8bdd63e5ff7d32c4"
         },
         "app/lib/Guides.php": {
             "sha": "be6fd3bc5bf6706b55672e2b22246a7a5dc0daed695f7a17e7a149be438fdef9",
             "size": 145234,
-            "live_was": "1c313744c4f1cc6e711ff772d1d69df13cb79825b9d619d1f1ceafc5b4c8fb45"
+            "live_was": "1c313744c4f1cc6e711ff772d1d69df13cb79825b9d619d1f1ceafc5b4c8fb45",
+            "existed": true,
+            "old_sha": "1c313744c4f1cc6e711ff772d1d69df13cb79825b9d619d1f1ceafc5b4c8fb45"
         },
         "app/lib/ZoneSuggester.php": {
             "sha": "8e448957b66e1c2d69b45c7ba1a6b917166675b301f97fb1cd6820ad4e931f33",
             "size": 81062,
-            "live_was": "6962fb6e5432364fd5e1daf23536e2aa2be79e6d11206d6790d13d467fcf241d"
+            "live_was": "6962fb6e5432364fd5e1daf23536e2aa2be79e6d11206d6790d13d467fcf241d",
+            "existed": true,
+            "old_sha": "6962fb6e5432364fd5e1daf23536e2aa2be79e6d11206d6790d13d467fcf241d"
         },
         "website/admin/cluster-tools.php": {
             "sha": "1a35b8669c00fc4746b10f0d7b06185c79fd7d5dc238d83d1c59312199ae18b9",
             "size": 79063,
-            "live_was": "1fe5575f8496c29c4ccd73a0dcf6513d8037a5a507718a62eb2b900fb6c1ccbe"
+            "live_was": "1fe5575f8496c29c4ccd73a0dcf6513d8037a5a507718a62eb2b900fb6c1ccbe",
+            "existed": true,
+            "old_sha": "1fe5575f8496c29c4ccd73a0dcf6513d8037a5a507718a62eb2b900fb6c1ccbe"
         },
         "website/hub/index.php": {
             "sha": "4cc30456777bebc98de7c65ff9e048c2ed3973a6cb0ee37b881d1ffa49d95d30",
             "size": 79738,
-            "live_was": "e38a93ebc98ba422d1cac96674f151c86863ed62b7f1335d41563615c3672a56"
+            "live_was": "e38a93ebc98ba422d1cac96674f151c86863ed62b7f1335d41563615c3672a56",
+            "existed": true,
+            "old_sha": "e38a93ebc98ba422d1cac96674f151c86863ed62b7f1335d41563615c3672a56"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-31T05:05:10+00:00",
+        "where": "live",
+        "at": "2026-12-31T05:05:18+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -72,21 +85,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "2 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "7 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -111,6 +109,21 @@
             "at": "2026-12-31T05:05:10+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T05:05:11+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T05:05:11+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T05:05:15+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
