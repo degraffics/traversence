@@ -1,0 +1,200 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3d2b1",
+ "checked_against": "degraffics/traverse-3way-sync main 79966b7 (Sync: 2026-12-31 04:21 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceScope.php:areaRows"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceScope.php:zoneTowns"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceScope.php:zoneCounts"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:children"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:adoption"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:adopted"
+  },
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zone_snapshots",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_adoptions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_holds",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_guard",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceResolver.php:adopted",
+  "app/lib/ZoneSuggester.php:undo",
+  "app/lib/ZoneSuggester.php:adoptAgain",
+  "app/lib/ZoneSuggester.php:can",
+  "app/lib/ZoneSuggester.php:hold",
+  "app/lib/ZoneSuggester.php:guardDone",
+  "app/lib/ZoneSuggester.php:latest",
+  "app/lib/ZoneSuggester.php:forget",
+  "app/lib/Themes.php:forArea",
+  "app/lib/Themes.php:forTown",
+  "app/lib/Themes.php:areaStates"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/PlaceScope.php:areaRows",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "areaRows",
+     "role = 'zone'",
+     "hub's Areas"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceResolver.php",
+     "handoffs/326-r3d2a.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/PlaceScope.php:zoneTowns",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zoneTowns",
+     "Towns here",
+     "zone_members"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:adoption",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "adoption(",
+     "zone_adoptions",
+     "state line"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php",
+     "handoffs/326-r3d2a.md"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "r3d2b1: the hub's Areas are its adopted zones (role 'zone', not retired) as \u00a711 cards with their Link once adopted, today's rows until then, byte for byte; one scope with zoneCounts and narrow",
+   "expected": "35 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-visible.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "r3d2b1: Admin Zones' state line, Guard task linked, Undo and Adopt again under can() greyed with the reason, no Adopt button",
+   "expected": "zone-suggester.php 48 ok, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-suggester.php"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of \u00a74: Continental Hub \u2192 Regional / State \u2192 Geo-Hub Zone \u2192 Micro-Cluster \u2192 Single-Home-Rule Anchor \u2192 Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/hub/",
+  "menu": "none",
+  "quote": "A content page: the hub's Areas and an area's page (existing pages)"
+ },
+ "public_page_note": "No new page. Nothing changes on live until a version is adopted, which waits for the Guard task r3d2b2 opens (move 1123 (6)): /hub/'s Areas, the theme pages and the town pages render byte for byte as before (zone-visible.php (4)). Admin Zones' heading loses '(suggested)' and its greyed Adopt button; its state line reads 'Suggested: \u2026 waiting on its Guard task (not opened yet)'. FAQ 0550 updated, 0553 added.",
+ "data_note": "No row changes on release. Admin Zones reads zone_adoptions, zone_holds, zone_guard and support_tasks; Undo and Adopt again (ZoneSuggester::undo/adoptAgain, r3d2a's, under Access::can) are the only writes and are greyed while nothing is adopted or held."
+}
