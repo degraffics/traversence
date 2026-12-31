@@ -64,7 +64,16 @@ class Gates(unittest.TestCase):
 
     def test_a_build_go_on_an_earlier_zip_does_not_approve_this_one(self):
         ok, missing = rs.gates(r2379(), 2379, B, Z_OLD, risky=False)
-        self.assertFalse(ok); self.assertTrue(any(x.startswith('build: its Go (move 21101) cites aaaaaaaaaaaa, not this zip') for x in missing))
+        self.assertFalse(ok); self.assertTrue(any(x.startswith("build: no build record on this zip's sha (%s) yet" % Z_OLD[:12]) for x in missing), missing)
+
+    def test_no_record_on_this_zip_names_no_other_zips_move(self):   # support move 487
+        moves = r2379() + [g(21200, PM, 'build', 'nogo', Z)]   # a No-go on another zip's sha, the latest of all
+        ok, missing = rs.gates(moves, 2379, B, Z_OLD, risky=False)
+        line = [x for x in missing if x.startswith('build:')]
+        self.assertFalse(ok); self.assertEqual(len(line), 1, missing)
+        self.assertIn("no build record on this zip's sha (%s) yet" % Z_OLD[:12], line[0])
+        self.assertNotIn('move 21200', line[0]); self.assertNotIn('No-go', line[0]); self.assertNotIn('move 21101', line[0])
+        self.assertIn('--sha %s' % Z_OLD, line[0])
 
     def test_planning_and_tier4_come_from_a_session_other_than_the_builders(self):
         moves = r2379() + [g(21300, B, 'planning', 'go')]

@@ -103,6 +103,62 @@ for (const typed of ['jalapen', 'coffee near me']) {
   await p.close();
 }
 md += '\n';
+// Listing consistency (#337, Jason 2026-12-30: "we need to ensure our listing pages are always consistent"): a sample of
+// listings in each state, found through the site's own search, at 390 and 1280, signed out. Fails (exit 1) on more than one
+// ⋯, a verb shown twice in it, anything drawn over ⋯ or the Link, Claim anywhere but the hero's corner, sideways scroll, or
+// the template's order (hero, card, About, Comments last). The admin's view is live-read's (the test Executive).
+const pick = async () => {
+  const want = { unclaimed: (l) => !l.is_claimed && !l.managed, 'managed or verified': (l) => l.is_claimed || l.managed || l.is_verified, 'no phone': (l) => !l.phone, 'no website': (l) => !l.website };
+  const got = {};
+  for (const zip of ['85936', '85901', '86001', '85001']) {
+    try {
+      const d = await (await fetch(`${SITE}/api/search_listings.php?zip=${zip}&radius=30&per_page=50`, { headers: { 'User-Agent': 'traversence-layout-probe', Accept: 'application/json' } })).json();
+      for (const l of d.listings || []) for (const [k, f] of Object.entries(want)) if (!got[k] && f(l) && !Object.values(got).includes(l.id)) { got[k] = l.id; break; }   // a different listing for each state
+    } catch {}
+    if (Object.keys(got).length === Object.keys(want).length) break;
+  }
+  return got;
+};
+const sample = await pick();
+let listFail = 0;
+md += `## Listing consistency\n\n`;
+for (const w of [390, 1280]) {
+  const lctx = await browser.newContext({ viewport: { width: w, height: 900 }, userAgent: w === 390 ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1 traversence-layout-probe' : 'traversence-layout-probe' });
+  for (const [state, id] of Object.entries(sample)) {
+    const p = await lctx.newPage();
+    try {
+      await p.goto(`${SITE}/listing/view.php?id=${id}`, { waitUntil: 'networkidle', timeout: 45000 });
+      const m = await p.evaluate(() => {
+        const vis = (e) => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
+        const mores = [...document.querySelectorAll('.eg-more, .lv-tk-b, [aria-haspopup="menu"]')].filter(vis);
+        const covered = [];
+        for (const el of [...mores, document.querySelector('.lv-card .tv-link')].filter(vis)) {
+          const b = el.getBoundingClientRect(); const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+          if (top && !el.contains(top) && !top.contains(el)) covered.push((top.textContent || top.className || top.tagName).toString().trim().slice(0, 30));
+        }
+        const claims = [...document.querySelectorAll('a[href*="/claim.php?listing"]:not([href*="mode=contribute"])')].filter(vis).filter((a) => !a.closest('.xh-corner') && !/Ask to claim/.test(a.textContent));
+        const card = document.querySelector('.lv-card'), hero = document.querySelector('.xh'), cm = document.getElementById('comments');
+        const order = !!(hero && card && cm && (hero.compareDocumentPosition(card) & 4) && (card.compareDocumentPosition(cm) & 4)) && ![...document.querySelectorAll('.la, .lv-card')].some((x) => cm.compareDocumentPosition(x) & 4);
+        return { sw: document.documentElement.scrollWidth, mores: mores.length, covered, claims: claims.map((a) => a.textContent.trim()), order };
+      });
+      let items = [];
+      const more = p.locator('.eg-more:visible').first();
+      if (await more.count()) { await more.click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(300);
+        items = await p.evaluate(() => [...document.querySelectorAll('.eg-ml:not([hidden]) [role=menuitem], .eg-ml:not([hidden]) .tv-save')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('small').forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean)); }
+      const twice = items.filter((x, i) => items.indexOf(x) !== i);
+      const bad = [m.mores !== 1 ? `${m.mores} ⋯ menus` : '', twice.length ? `twice in ⋯: ${twice.join(', ')}` : '', m.covered.length ? `drawn over ⋯ or Link: ${m.covered.join('; ')}` : '',
+                   m.claims.length ? `Claim outside the corner: ${m.claims.join(', ')}` : '', items.some((x) => /^Claim\b/.test(x)) ? 'Claim in ⋯' : '', m.sw > w ? `sideways scroll (${m.sw}px)` : '', !m.order ? 'not hero, card, About, Comments last' : ''].filter(Boolean);
+      if (bad.length) listFail++;
+      md += `- **${state} #${id} at ${w}:** ${bad.length ? 'FAIL: ' + bad.join('; ') : 'ok'} (⋯: ${items.join(', ') || '—'})\n`;
+      await p.screenshot({ path: `shots/listing-${state.replace(/[^a-z0-9]+/gi, '-')}-${w}.png` }).catch(() => {});
+    } catch (e) { listFail++; md += `- **${state} #${id} at ${w}:** error ${String(e).slice(0, 120)}\n`; }
+    await p.close();
+  }
+  await lctx.close();
+}
+if (!Object.keys(sample).length) { listFail++; md += '- No listings found to check.\n'; }
+md += '\n';
+if (listFail) process.exitCode = 1;
 await browser.close();
 writeFileSync('site-audit/layout-probe.md', md);
 console.log(`${pages.length} pages measured`);

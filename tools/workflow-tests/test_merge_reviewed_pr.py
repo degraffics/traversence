@@ -188,6 +188,18 @@ class Run(unittest.TestCase):
         merged, _ = self.go(gh, [qa(2, QA)])
         self.assertEqual((merged, gh.merges, gh.posted), ([], [], []))
 
+    def test_no_ticket_is_told_once_per_head_and_names_what_to_add(self):   # support move 486
+        gh = FakeGH([pr(9, ref='claude/x', body='Docs only.')], {9: DOCS_FILES}, GREEN)
+        self.go(gh, [qa(2, QA)])
+        self.go(gh, [qa(2, QA)])
+        self.assertEqual(len(gh.posted), 1)
+        self.assertIn('names no ticket', gh.posted[0][1])
+        self.assertIn('Ticket: #<id>', gh.posted[0][1])
+        self.assertEqual(gh.merges, [])
+        gh.prs = [pr(9, head=H2, ref='claude/x', body='Docs only.')]
+        self.go(gh, [])
+        self.assertEqual(len(gh.posted), 2)
+
     def test_cli_has_the_step(self):
         wf = open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')).read()
         self.assertIn('release_send.py reviewed', wf)

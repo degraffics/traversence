@@ -109,6 +109,83 @@
    "expires": "2026-12-31T19:19:44Z",
    "release": "twilio-verify-missing.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
+   "since": "2026-12-31T18:19:35Z",
+   "expires": "2026-12-31T22:19:35Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Scheduler.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
+   "since": "2026-12-31T18:19:35Z",
+   "expires": "2026-12-31T22:19:35Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
+   "since": "2026-12-31T18:19:35Z",
+   "expires": "2026-12-31T22:19:35Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
+   "since": "2026-12-31T18:19:35Z",
+   "expires": "2026-12-31T22:19:35Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
+   "since": "2026-12-31T18:19:35Z",
+   "expires": "2026-12-31T22:19:35Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/identity_recheck_tick.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1 new files",
+   "since": "2026-12-31T18:19:39Z",
+   "expires": "2026-12-31T22:19:39Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/migrations/2026-12-31_identity_recheck_on_339.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "#339 \u00b7 #339 r3 part 1 new files",
+   "since": "2026-12-31T18:19:39Z",
+   "expires": "2026-12-31T22:19:39Z",
+   "release": "",
+   "callers": {}
   }
  ],
  "lapsed": [
@@ -832,6 +909,118 @@
   }
  ],
  "freed": [
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {},
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [
+    "(top)",
+    "upsertEntity"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (top-of-file lines: KINDS, a helper, a docblock)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "upsertEntity": [
+     "app/lib/TrustScore.php",
+     "app/lib/crawler/IntakeStager.php",
+     "website/api/ingest.php"
+    ]
+   },
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [
+    "(top)",
+    "KINDS",
+    "pulseDo",
+    "pulseSteps",
+    "raise",
+    "settleLeads"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (top-of-file lines: KINDS, a helper, a docblock)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "pulseDo": [
+     "app/lib/Pulse.php"
+    ],
+    "pulseSteps": [
+     "app/lib/Pulse.php"
+    ],
+    "raise": [
+     "app/lib/ListingConfidence.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/ServiceHealth.php",
+     "app/lib/crawler/OpenLoads.php",
+     "app/lib/crawler/SourceIndex.php",
+     "app/lib/crawler/Sources.php"
+    ]
+   },
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [
+    "(top)",
+    "addrKey",
+    "beforeShow",
+    "publicPlace",
+    "relate",
+    "resolve",
+    "shapesLoaded"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (top-of-file lines: KINDS, a helper, a docblock)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "beforeShow": [
+     "app/lib/DataCleanup.php",
+     "app/lib/HelpFind.php",
+     "app/lib/crawler/AutoImport.php",
+     "app/lib/crawler/IntakeStager.php"
+    ],
+    "resolve": [
+     "app/lib/AddBusiness.php",
+     "app/lib/CrawlerIngest.php",
+     "app/lib/crawler/IntakeStager.php",
+     "app/lib/crawler/NpiBulk.php",
+     "app/lib/crawler/OpenLoads.php"
+    ],
+    "relate": [
+     "app/lib/crawler/IntakeStager.php"
+    ]
+   },
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
   {
    "path": "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md",
    "functions": [],
@@ -1713,80 +1902,6 @@
    "freed_why": "its release support-step5-r4b.zip is Live and byte-checked",
    "freed_by": "session_01CXLi5ka6BBwQ9G99UjerSZ",
    "freed_at": "2026-12-18T18:02:22Z"
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "why": "release support-step5-r4a.zip",
-   "since": "2026-12-18T17:23:12Z",
-   "expires": "2026-12-18T21:23:12Z",
-   "release": "support-step5-r4a.zip",
-   "callers": {},
-   "freed_why": "its release support-step5-r4a.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
-   "freed_at": "2026-12-18T17:45:28Z"
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "(top)",
-    "tv_support_ticket_page",
-    "undoIds"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "why": "release support-step5-r4a.zip",
-   "since": "2026-12-18T17:23:12Z",
-   "expires": "2026-12-18T21:23:12Z",
-   "release": "support-step5-r4a.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   },
-   "freed_why": "its release support-step5-r4a.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
-   "freed_at": "2026-12-18T17:45:28Z"
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
-   "why": "release support-step5-r3b.zip",
-   "since": "2026-12-18T16:57:48Z",
-   "expires": "2026-12-18T20:57:48Z",
-   "release": "support-step5-r3b.zip",
-   "callers": {},
-   "freed_why": "its release support-step5-r3b.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "freed_at": "2026-12-18T17:23:12Z"
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
-   "why": "release support-step5-r3b.zip",
-   "since": "2026-12-18T16:57:48Z",
-   "expires": "2026-12-18T20:57:48Z",
-   "release": "support-step5-r3b.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   },
-   "freed_why": "its release support-step5-r3b.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "freed_at": "2026-12-18T17:23:12Z"
   }
  ]
 }

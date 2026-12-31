@@ -45,7 +45,7 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
             line=$(grep '^line=' gate.out | cut -d= -f2-)
             git config user.name "pm-task"; git config user.email "pm-task@users.noreply.github.com"
-            python3 tools/page-audit/queue.py record "$TICKET" outcome --as "$AS" --note "Task call $CALL: asked · $line" || true
+            python3 tools/page-audit/run_record.py record "$TICKET" outcome --as "$AS" --note "Task call $CALL: asked · $line" || true
             echo "::notice::call $CALL isn't run: $line"
           fi
   task:

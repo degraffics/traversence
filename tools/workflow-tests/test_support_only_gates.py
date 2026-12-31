@@ -33,7 +33,8 @@ AT = DURING.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
 def rec(d, kind, sess, role, ticket=T, key='', **gate):
-    return sm.add_record(d, kind, 'note for %s' % kind, role, sess, ticket, key, now=DURING, **gate)
+    ctx = {'context': 40} if 'uilder' in role and not gate.get('gate') else {}   # support move 1158: a builder passes its context
+    return sm.add_record(d, kind, 'note for %s' % kind, role, sess, ticket, key, now=DURING, **ctx, **gate)
 
 
 def gated(ticket=T, key=''):
@@ -164,7 +165,7 @@ class SupportOnly(Base):
     def test_merge_reviewed_reads_the_support_thread_by_key(self):
         self.assertEqual(mr.ticket_of('claude/support-only-gates', 'x\nSupport ticket: sm-support-only-gates\n'), 'sm-support-only-gates')
         d = {'moves': []}
-        sm.add_record(d, 'start', 'go', 'Builder', B, 0, 'sm-pr', now=DURING)
+        sm.add_record(d, 'start', 'go', 'Builder', B, 0, 'sm-pr', context=30, now=DURING)
         sm.add_record(d, 'decision', 'ok', QAR, QA, 0, 'sm-pr', gate='build', verdict='go', sha=HEAD, now=DURING)
         self.support = d['moves']
         moves = rs.moves_history('sm-pr', '.', now=AFTER)

@@ -53,7 +53,7 @@ jobs:
           t=$(python3 tools/pm-run/run_failure.py where "$NAME" "$TITLE" "$BRANCH" | sed -n 's/^ticket=//p')
           note=$(python3 tools/pm-run/run_failure.py note "$NAME" "$TITLE" "$CONCLUSION" "$RUN" "$URL" "$ATTEMPT")
           # once per run attempt: a re-delivered event adds nothing
-          grep -q "run $RUN (attempt $ATTEMPT) ended" releases/queue-moves.json && exit 0
-          python3 tools/page-audit/queue.py record "$t" result --as "$QUEUE_AS" --note "$note" \
-            || python3 tools/page-audit/queue.py record 2061 result --as "$QUEUE_AS" --note "$note (its ticket #$t refused the record)"
+          grep -q "run $RUN (attempt $ATTEMPT) ended" releases/support-moves.json releases/queue-moves.json && exit 0
+          python3 tools/page-audit/run_record.py record "$t" result --as "$QUEUE_AS" --note "$note" \
+            || python3 tools/page-audit/run_record.py record 2061 result --as "$QUEUE_AS" --note "$note (its ticket #$t refused the record)"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
