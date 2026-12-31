@@ -18865,6 +18865,21 @@
    "ticket": 326,
    "context_k": 120,
    "at": "2026-12-31T19:07:37Z"
+  },
+  {
+   "n": 1408,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Privacy & 0066 Guard tier4 Go, r3b (listing-dupes-r3b, PR #3100 head 3e493fee, zip 89e1c660 sha-checked; diffed against the live mirror 392e95f, the build's base). Undo: audit927 calls the live undo() with $then 'queue'; undo restores the moved rows, deletes only the merge's own copied unlocked meta and same_as (its exact reversal), and sets the drop's is_suppressed back to was_hidden; merge() never writes entities' latitude/longitude, so no pin, coordinates, directions or access appear that live did not show before the merge, and with 'queue' showHeldDrop is skipped, so a listing the merge hid stays hidden. Words: the queued step names only the two listings' own names (the same form as the live held-pair step, line 839), no nation, place, point or record number; the run ledger (identity:audit_927, identity:last_run audit_927), the job's printed line and the FAQ carry counts and general words only; tickets carry the exception text only. Nothing deleted (no listing, no ledger row; merges keep undone_at). Nations: a 'nation' or public kind, a no-point pair or a point inside Nations::at is held by the live publicPlace (unchanged); only those are undone, to 'queue' for a person, never 'different'; it reads nothing while nation_shapes is empty; closeStep only answers the merged pair's own open step after a merge by code, which publicPlace already bars for held pairs, so a nation's parts are never merged or unmerged by code wrongly. Landmarks: no landmark read is added (entities, identity_merges, engine_steps, nation_shapes only), so Landmarks::visibleSql()/visible() stays the one landmark path. 0066/R33 hold.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jCxAZXxm3hbERCFd5",
+   "links": [],
+   "evidence": "Gate tier4: Go. Privacy & 0066 Guard tier4 Go, r3b (listing-dupes-r3b, PR #3100 head 3e493fee, zip 89e1c660 sha-checked; diffed against the live mirror 392e95f, the build's base). Undo: audit927 calls the live undo() with $then 'queue'; undo restores the moved rows, deletes only the merge's own copied unlocked meta and same_as (its exact reversal), and sets the drop's is_suppressed back to was_hidden; merge() never writes entities' latitude/longitude, so no pin, coordinates, directions or access appear that live did not show before the merge, and with 'queue' showHeldDrop is skipped, so a listing the merge hid stays hidden. Words: the queued step names only the two listings' own names (the same form as the live held-pair step, line 839), no nation, place, point or record number; the run ledger (identity:audit_927, identity:last_run audit_927), the job's printed line and the FAQ carry counts and general words only; tickets carry the exception text only. Nothing deleted (no listing, no ledger row; merges keep undone_at). Nations: a 'nation' or public kind, a no-point pair or a point inside Nations::at is held by the live publicPlace (unchanged); only those are undone, to 'queue' for a person, never 'different'; it reads nothing while nation_shapes is empty; closeStep only answers the merged pair's own open step after a merge by code, which publicPlace already bars for held pairs, so a nation's parts are never merged or unmerged by code wrongly. Landmarks: no landmark read is added (entities, identity_merges, engine_steps, nation_shapes only), so Landmarks::visibleSql()/visible() stays the one landmark path. 0066/R33 hold.",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "89e1c660ec60975f16486b8d96b6e636ee32fde567b2b764b3022c513ee694c1",
+   "at": "2026-12-31T19:07:44Z"
   }
  ]
 }
