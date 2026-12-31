@@ -21490,6 +21490,18 @@
    "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 214c75556b2c aa54be40e5",
    "ticket": 326,
    "at": "2026-12-31T21:38:44Z"
+  },
+  {
+   "n": 1600,
+   "event": "record",
+   "kind": "result",
+   "note": "21:50 UTC: Site 1657 of 1667 moves in the last hour (99%); the run was made and deleted.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "21:50 UTC: Site 1657 of 1667 moves in the last hour (99%); the run was made and deleted.",
+   "key": "sm-site-share",
+   "at": "2026-12-31T21:52:44Z"
   }
  ]
 }
