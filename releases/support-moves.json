@@ -14805,6 +14805,21 @@
    "verdict": "go",
    "sha": "a419fe47e10b926ae8f693cc015b8c2e2e210da5b659cabb92163678b0054b36",
    "at": "2026-12-31T04:02:34Z"
+  },
+  {
+   "n": 1104,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Privacy & 0066 Guard, r3d2a (PR #3075 head e599342; zip sha matches). Go. (1) Adoption waits for the Guard: ZoneSuggester::candidate adopts only when guardDone() (a zone_guard row whose done_at is set or whose support_tasks row is Done); nothing in the zip inserts into zone_guard, so adopt() is a no-op on live until r3d2b opens the task. The one other route (b) needs an already adopted version with identical zone keys; keys are built from the slug, so slugs (and seed-derived names) are the ones the Guard already cleared, and reused rows keep their curated name (UPDATE sets only role, status, sort_order). r3d2b must open the task over every zone name and slug and the nations each zone lists. (2) Names and slugs: geo_hubs zone rows and geo_redirects are written only inside adoptHub, after that gate; a seed on a nation's land keeps name_step 'guard'; ensureAdoption is DDL only (information_schema-guarded); /hub/?geo= checks geo_redirects first, and that table is empty, so nothing is published. (3) Landmark reads: the moved reads in Links, Market, Community and Themes (areaClusterIds) touch only micro_clusters/theme_links; Links' lm: read stays Landmarks::get (visibleSql, live mirror 60b6f22); ZoneSuggester reads landmarks only through Landmarks::visibleSql(). Diffed against the mirror: no landmark read was added or changed. (4) No pins, coordinates or directions: PlaceResolver's new zip_coordinates points are used only inside the code to place towns in zones and are never shown; Market's centers are still town to town; Themes still keeps only the nation's own name for its land.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jiMEmzqXW72Xa4WPh",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Privacy & 0066 Guard, r3d2a (PR #3075 head e599342; zip sha matches). Go. (1) Adoption waits for the Guard: ZoneSuggester::candidate adopts only when guardDone() (a zone_guard row whose done_at is set or whose support_tasks row is Done); nothing in the zip inserts into zone_guard, so adopt() is a no-op on live until r3d2b opens the task. The one other route (b) needs an already adopted version with identical zone keys; keys are built from the slug, so slugs (and seed-derived names) are the ones the Guard already cleared, and reused rows keep their curated name (UPDATE sets only role, status, sort_order). r3d2b must open the task over every zone name and slug and the nations each zone lists. (2) Names and slugs: geo_hubs zone rows and geo_redirects are written only inside adoptHub, after that gate; a seed on a nation's land keeps name_step 'guard'; ensureAdoption is DDL only (information_schema-guarded); /hub/?geo= checks geo_redirects first, and that table is empty, so nothing is published. (3) Landmark reads: the moved reads in Links, Market, Community and Themes (areaClusterIds) touch only micro_clusters/theme_links; Links' lm: read stays Landmarks::get (visibleSql, live mirror 60b6f22); ZoneSuggester reads landmarks only through Landmarks::visibleSql(). Diffed against the mirror: no landmark read was added or changed. (4) No pins, coordinates or directions: PlaceResolver's new zip_coordinates points are used only inside the code to place towns in zones and are never shown; Market's centers are still town to town; Themes still keeps only the nation's own name for its land.",
+   "key": "326",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "a419fe47e10b926ae8f693cc015b8c2e2e210da5b659cabb92163678b0054b36",
+   "at": "2026-12-31T04:02:43Z"
   }
  ]
 }
