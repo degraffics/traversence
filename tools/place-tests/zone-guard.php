@@ -183,6 +183,20 @@ foreach (['not an address' => "old-x = Navajo Country", 'named twice' => "gallup
         && ($case !== 'named twice' || $c['names'] === ['gallup-nm' => 'Red Mesa']), $c);
 }
 
+// r3e (the Guard's No-go 1732): a nation's name typed in the address slot, alone or split across both slots, near spellings too: the address
+// blanked as well, only the reason (naming the nation, a public fact) kept; never stored, shown or written in a task's words
+foreach (['navajo-country = Pine', 'navajo = Country', 'nav4jo-country = Pine', 'nabajo = Pine Flats', 'nava = jo Country', "show-low-az = Pine\nnavajo-land = Mesa"] as $ev) {
+    $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+    $nr = array_values(array_filter($c['refused'], fn ($r) => str_contains($r['why'], 'the address holds a nation\'s name (Navajo Nation)')));
+    $t("r3e (Guard 1732): \"" . str_replace("\n", ' / ', $ev) . "\": refused with the address and the name blanked, the reason naming the nation", count($nr) === 1 && $nr[0]['slug'] === '' && $nr[0]['name'] === ''
+        && !preg_match('/nav[a4@]?[jb]o|nabajo|jo country/i', json_encode(array_map(fn ($r) => [$r['slug'], $r['name']], $c['refused']))) && !isset($c['names']['navajo-country']), $c);
+}
+$c = ZoneSuggester::checkNames($db, "show-low-az = White Mountains\ngallup-nm = Red Mesa", $live(), $s1);
+$t('…plain addresses and names still taken (no false nation match across the slots)', $c['names'] === ['show-low-az' => 'White Mountains', 'gallup-nm' => 'Red Mesa'] && $c['refused'] === [], $c);
+$c = ZoneSuggester::checkNames($db, "navajo-country = Pine\nold-x = Somewhere", $live(), $s1);
+$g = ZoneSuggester::refusalGroups($c['refused']);
+$t('…the grouped counts and Show each: the nation\'s address counted as "an address", never shown', $g[0]['slug'] === '' && !preg_match('/navajo-country/i', json_encode($g)) && $g[1]['slug'] === 'old-x', $g);
+
 // ---- a held name (the Guard's No-go, move 1368): refused with only its slug and the reason, never stored or shown
 $db->exec('CREATE TABLE landmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)');
 $db->exec('CREATE TABLE ' . Database::t('landmark_loads') . ' (id INTEGER PRIMARY KEY AUTOINCREMENT, file TEXT, started_at TEXT, finished_at TEXT)');
