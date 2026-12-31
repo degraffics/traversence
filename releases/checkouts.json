@@ -109,6 +109,44 @@
    "expires": "2026-12-31T19:19:44Z",
    "release": "twilio-verify-missing.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [
+    "addrKey",
+    "publicPlace",
+    "relate",
+    "resolve"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hPqhhE2aAXhc6GCDj",
+   "why": "#339 \u00b7 #339 r2: Guard 1278 holds (empty nation_shapes, no point)",
+   "since": "2026-12-31T16:32:32Z",
+   "expires": "2026-12-31T20:32:32Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "resolve": [
+     "app/lib/AddBusiness.php",
+     "app/lib/CrawlerIngest.php",
+     "app/lib/crawler/IntakeStager.php",
+     "app/lib/crawler/NpiBulk.php",
+     "app/lib/crawler/OpenLoads.php"
+    ],
+    "relate": [
+     "app/lib/crawler/IntakeStager.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPqhhE2aAXhc6GCDj",
+   "why": "#339 \u00b7 #339 r2: Guard 1278 holds (empty nation_shapes, no point)",
+   "since": "2026-12-31T16:32:32Z",
+   "expires": "2026-12-31T20:32:32Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
