@@ -19795,6 +19795,21 @@
    "ticket": 326,
    "context_k": 175,
    "at": "2026-12-31T19:56:45Z"
+  },
+  {
+   "n": 1475,
+   "event": "record",
+   "kind": "result",
+   "note": "r3c rebuilt for CTO No-go 1460 (zip sha256 b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805, PR #3103 head b7fd2cf3, mirror 21dfeec; only ListingIdentity.php changed). (a) touched's shutdown hook sends the answer first off the CLI (fastcgi_finish_request, else litespeed_finish_request, Weather.php:87), then flushes. (b) recheckRun runs set_time_limit(600), settleOffers and uniqueKey only when event === '' (the daily job, OpenLoads); events never. (c) recheckNow budget EVENT_SECONDS 4.0 (optional seconds arg): past it, after one listing, the unread listings come back via recheckTick's until/left and get ident_checked_at NULL with EVENT_MAX's overflow. (d) variants-db 96/0 (5 new: a flush leaves uq_ident absent and the offer 'new' in a table set so the daily job would act, proved by settleOffers/uniqueKey acting after; a spent budget checks one and clears two, first in the daily line's order; with its seconds all three). The zip before: 92/4 (the new cases). variants 90/0; identity.php 35/1 as live (prep from handoffs/339-r3.md). Zip check clean; preflight passed (waits for build and tier4 gates). Hand-off section in handoffs/339-r3.md.",
+   "role": "builder",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3103"
+   ],
+   "evidence": "r3c rebuilt for CTO No-go 1460 (zip sha256 b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805, PR #3103 head b7fd2cf3, mirror 21dfeec; only ListingIdentity.php changed). (a) touched's shutdown hook sends the answer first off the CLI (fastcgi_finish_request, else litespeed_finish_request, Weather.php:87), then flushes. (b) recheckRun runs set_time_limit(600), settleOffers and uniqueKey only when event === '' (the daily job, OpenLoads); events never. (c) recheckNow budget EVENT_SECONDS 4.0 (optional seconds arg): past it, after one listing, the unread listings come back via recheckTick's until/left and get ident_checked_at NULL with EVENT_MAX's overflow. (d) variants-db 96/0 (5 new: a flush leaves uq_ident absent and the offer 'new' in a table set so the daily job would act, proved by settleOffers/uniqueKey acting after; a spent budget checks one and clears two, first in the daily line's order; with its seconds all three). The zip before: 92/4 (the new cases). variants 90/0; identity.php 35/1 as live (prep from handoffs/339-r3.md). Zip check clean; preflight passed (waits for build and tier4 gates). Hand-off section in handoffs/339-r3.md.",
+   "ticket": 339,
+   "context_k": 96,
+   "at": "2026-12-31T19:56:56Z"
   }
  ]
 }
