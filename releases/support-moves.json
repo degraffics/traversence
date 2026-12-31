@@ -22324,6 +22324,16 @@
    "evidence": "Read the packet: request, 18-line thread, tasks #1428 and #1430, and decisions/0164. Cause: Re-place run 1 merged town #186 into Albuquerque (#111) and folded its guide town into the kept town's guide (one town, many guides). That left two place_guides rows, town:93 (kept) and town:176 (kept under its old key, words unchanged). The site's own check raised this as System/Alert, explore/place_guides, priority 3, tier 3, id guide-dup-place_guides-town:93-town:176. This is the expected result of the merge: 0164 says code never merges or edits a person's words, so a person compares the two guides and keeps what is worth keeping. Nothing is broken or waiting, and Undo of run 1 restores both towns. Diagnostic run 2's duplicate check flagged TRV-20261230-00029 to 00033 as possible duplicates, so they are probably the same merge raising one alert per folded guide. #1428 stopped on that, so the merge or close-as-duplicate decision belongs to the Project Manager. Category, area, tier and priority were confirmed by #1430. No field changes.",
    "actions": [],
    "session": "st-1429-261231225936"
+  },
+  {
+   "n": 1670,
+   "task": 1435,
+   "ticket": 357,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (system finding guide-dup-place_guides-town:85-town:184, tier 3, priority 3, area explore/place_guides). Cause: Re-place run 1 merged town #192 into Sedona (#104) and folded its guide town into the kept town's guide, so place_guides now holds two Sedona guides: town:85 (kept) and town:184 (the folded town's guide, kept under its old key, words unchanged). It is a deliberate by-hand follow-up, not a fault: decisions/0164 R4 says code never overwrites or merges a person's words, so a person compares the two guides and keeps what is worth keeping. Nothing waits on it, and Undo of run 1 restores both towns. Category Alert and area explore/place_guides were confirmed in task #1436. The thread also records a duplicate check (task #1434) that flagged TRV-20261230-00029 to -00033 as possible duplicates. That is for the Project Manager to settle, not part of this read. I changed no data.",
+   "actions": [],
+   "session": "st-1435-261231225939"
   }
  ]
 }
