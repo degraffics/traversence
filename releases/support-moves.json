@@ -18086,6 +18086,23 @@
    "evidence": "Live as release #928 (clean-claim-url, byte-checked). Checked on live with a phone browser: /claim ends on /claim.php (200, 2 hops), /claim/ ends on /claim.php (200), and /claim/?x=1 ends on /claim.php?x=1 (the query is kept). Follow-ups: a pages.md row for /claim/, and sm-dirslash-hop (move 1337).",
    "ticket": 330,
    "at": "2026-12-31T18:14:02Z"
+  },
+  {
+   "n": 1351,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build re-gate, #339 r3 part 1: No-go on zip sha256 c5ad18ec\u20261775, replacing my Go 1349. I agree with the Guard's 1345, and it is a miss in my 1349: I checked that held (containment) pairs never merge, and called FAQ 2600 true to the code. But FAQ 2600's new sentence promises 'never a pair on a nation's land, at a public place or without a map point'. exact()'s first branch (equal names: score, ZIP, phone+name_key or addr_key) never reads publicPlace, which resolve() calls only for held pairs. So recheckTick (now on by code) and beforeShow's machine merge fold equal-name twins there. The lesson for this gate: check a FAQ promise against every merge path, not only the path the change touches. For the rebuild, add to the Guard's fix: (a) gate both by-code merge paths (recheckTick's merge branch, and beforeShow's machine merge) on publicPlace(pdo, [id, twin]) being false; otherwise send the pair to the identity queue as a held pair, with no hidden key. (b) publicPlace's read failure already holds, so a recheck run over the whole backlog must not open one SupportIntake ticket per pair: check it stays one id. (c) My 1349 advisory: clear the 'recheck' verdict on a pair the run has read, so they don't pile up in 'first' (LIMIT 500). (d) Fixtures: equal-name exact twins inside a nation's shape, at a public kind and with no point: not merged by recheckTick, and not by beforeShow(person=false); each queued once; one off nation land with a point, non-public, still merges with Undo.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jb9A9pnJqAqeJLCU2",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3096"
+   ],
+   "evidence": "Gate build: No-go. Build re-gate, #339 r3 part 1: No-go on zip sha256 c5ad18ec\u20261775, replacing my Go 1349. I agree with the Guard's 1345, and it is a miss in my 1349: I checked that held (containment) pairs never merge, and called FAQ 2600 true to the code. But FAQ 2600's new sentence promises 'never a pair on a nation's land, at a public place or without a map point'. exact()'s first branch (equal names: score, ZIP, phone+name_key or addr_key) never reads publicPlace, which resolve() calls only for held pairs. So recheckTick (now on by code) and beforeShow's machine merge fold equal-name twins there. The lesson for this gate: check a FAQ promise against every merge path, not only the path the change touches. For the rebuild, add to the Guard's fix: (a) gate both by-code merge paths (recheckTick's merge branch, and beforeShow's machine merge) on publicPlace(pdo, [id, twin]) being false; otherwise send the pair to the identity queue as a held pair, with no hidden key. (b) publicPlace's read failure already holds, so a recheck run over the whole backlog must not open one SupportIntake ticket per pair: check it stays one id. (c) My 1349 advisory: clear the 'recheck' verdict on a pair the run has read, so they don't pile up in 'first' (LIMIT 500). (d) Fixtures: equal-name exact twins inside a nation's shape, at a public kind and with no point: not merged by recheckTick, and not by beforeShow(person=false); each queued once; one off nation land with a point, non-public, still merges with Undo.",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "c5ad18ec9173e81cd4957e1e7d882725eb392305f09fb107c5328b0625a81775",
+   "at": "2026-12-31T18:14:44Z"
   }
  ]
 }
