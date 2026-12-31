@@ -14790,6 +14790,21 @@
    "evidence": "r3d2a built: PR #3075 head e5993428, zip place-funnel-r3d2a sha256 a419fe47e10b926ae8f693cc015b8c2e2e210da5b659cabb92163678b0054b36, on mirror 60b6f22. Nothing adopts on live (no Guard task opened). Tests: zone-adopt 47/0, one-scope 17/0, the place suite as before; zipcheck clean, map_check Go, preflight passed. Waits for the build gate and the CTO's Tier 4 (move 1095 (11)). Hand-off handoffs/326-r3d2a.md.",
    "ticket": 326,
    "at": "2026-12-31T04:00:15Z"
+  },
+  {
+   "n": 1103,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3d2a build Go (PR #3075 head e599342, mirror 60b6f22). Checked as asked. (1) Nothing adopts on live. ZoneSuggester::candidate needs guardDone, which needs a zone_guard row, and no code in the zip inserts one (r3d2b opens the Guard task). With nothing adopted yet, the 'same zones' path (b) can't apply. The tick's adopt() therefore returns 'waits for its Privacy & 0066 Guard task' for every hub, and no Guard task or support task is opened. (2) one-scope 17/17: today's counts are unchanged through the single scope. (3) R34, run twice on MariaDB from r3b and r3d1's live schema: ensureAdoption makes zone_adoptions, zone_holds, zone_guard and geo_redirects with CREATE IF NOT EXISTS, and adds zone_snapshots' adopted_at, adopted_by and undone_at, geo_hubs' role and zone_key, and the indexes, each only after an information_schema check. Both runs ok. (4) The builder's three live-mirror failures, none from this release. place-cleanup-auto passes 38/38 on both laid and live once r2c's migration is in <root>/app/migrations; its 34/4 is that missing file. place-cleanup-folds isn't a standalone test: it's required by place-cleanup.php ($t, $app), so run alone it dies on an unloaded PlaceCleanup the same on both trees; inside place-cleanup.php it passes (65/65). live_rederive (support-step5-tests) passes 55/55 on both. So none of the three needs a ticket; at most a note that place-cleanup-auto needs r2c's migration in its root. Tests ec=0 paused and unpaused: zone-adopt 47, one-scope 17, zone-suggester 48, place-resolver 45, place-cleanup 65, place-cleanup-pages 12, themes 80, theme-scope 8, zones-coming-soon 10, town-nearby 51.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3d2a build Go (PR #3075 head e599342, mirror 60b6f22). Checked as asked. (1) Nothing adopts on live. ZoneSuggester::candidate needs guardDone, which needs a zone_guard row, and no code in the zip inserts one (r3d2b opens the Guard task). With nothing adopted yet, the 'same zones' path (b) can't apply. The tick's adopt() therefore returns 'waits for its Privacy & 0066 Guard task' for every hub, and no Guard task or support task is opened. (2) one-scope 17/17: today's counts are unchanged through the single scope. (3) R34, run twice on MariaDB from r3b and r3d1's live schema: ensureAdoption makes zone_adoptions, zone_holds, zone_guard and geo_redirects with CREATE IF NOT EXISTS, and adds zone_snapshots' adopted_at, adopted_by and undone_at, geo_hubs' role and zone_key, and the indexes, each only after an information_schema check. Both runs ok. (4) The builder's three live-mirror failures, none from this release. place-cleanup-auto passes 38/38 on both laid and live once r2c's migration is in <root>/app/migrations; its 34/4 is that missing file. place-cleanup-folds isn't a standalone test: it's required by place-cleanup.php ($t, $app), so run alone it dies on an unloaded PlaceCleanup the same on both trees; inside place-cleanup.php it passes (65/65). live_rederive (support-step5-tests) passes 55/55 on both. So none of the three needs a ticket; at most a note that place-cleanup-auto needs r2c's migration in its root. Tests ec=0 paused and unpaused: zone-adopt 47, one-scope 17, zone-suggester 48, place-resolver 45, place-cleanup 65, place-cleanup-pages 12, themes 80, theme-scope 8, zones-coming-soon 10, town-nearby 51.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "a419fe47e10b926ae8f693cc015b8c2e2e210da5b659cabb92163678b0054b36",
+   "at": "2026-12-31T04:02:34Z"
   }
  ]
 }
