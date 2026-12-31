@@ -94,13 +94,15 @@ $t('…CREATE TABLE IF NOT EXISTS only, no IF NOT EXISTS inside ALTER, no DELIMI
 // the design renders (ZG_RENDER=<file>): Admin Zones' own section code at each step, for r3d2b2-render.php to wrap in the page's CSS
 $R = (string) (getenv('ZG_RENDER') ?: ''); $shots = [];
 if (!function_exists('tv_e')) { function tv_e($s): string { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); } }
-$shot = function (string $label) use (&$shots, $R, $db, $root) {
-    if ($R === '') return;
+$shot = function (string $label, bool $always = false) use (&$shots, $R, $db, $root): string {
+    if ($R === '' && !$always) return '';
     $src = (string) file_get_contents("$root/website/admin/cluster-tools.php");
     $a = strpos($src, '<?php   // support #326 r3b: zones suggested by code'); $b = strpos($src, '<?php   // support #326 r3c: the 15 drawn zones');
     $code = str_replace('[$zCan, $zWhy] = ZoneSuggester::can() + [false, \'\'];', '[$zCan, $zWhy] = [true, \'\'];', substr($src, $a, $b - $a));
     $pdo = $db; $csrf = 'x'; $hubId = 9; PlaceResolver::reset();
-    ob_start(); try { eval('?>' . $code); } catch (Throwable $x) { echo 'RENDER ERROR ' . $x->getMessage(); } $shots[] = [$label, (string) ob_get_clean()];
+    ob_start(); try { eval('?>' . $code); } catch (Throwable $x) { echo 'RENDER ERROR ' . $x->getMessage(); } $html = (string) ob_get_clean();
+    if ($R !== '') $shots[] = [$label, $html];
+    return $html;
 };
 $navajo = ['nations' => ['Navajo Nation' => 1], 'name_step' => 'guard'] + $zone($A, 'show-low-az', 'Show Low area');
 $s1 = $snap(1, [$navajo, $zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$A => [1, 2], $B => [3, 4], $C => [5]]);
@@ -158,6 +160,21 @@ $t('refused: a tourism region\'s name (a theme row\'s name)', count(array_filter
 $t('refused: a slug not among the zones in use', $has('not an address of the zones in use'));
 $t('refused: a zone named twice, empty, over 120 characters, another zone\'s name', $has('named twice') && $has('the name is empty') && $has('longer than 120') && $has('another zone has that name (gallup-nm)'), $why);
 $t('…eight refusals, each with its slug, name and reason', count($c['refused']) === 8 && count(array_filter($c['refused'], fn ($r) => $r['slug'] !== '' && $r['why'] !== '')) === 8, $c['refused']);
+
+// ---- a held name (the Guard's No-go, move 1368): refused with only its slug and the reason, never stored or shown
+$db->exec('CREATE TABLE landmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)');
+$db->exec('CREATE TABLE ' . Database::t('landmark_loads') . ' (id INTEGER PRIMARY KEY AUTOINCREMENT, file TEXT, started_at TEXT, finished_at TEXT)');
+$db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
+$c = ZoneSuggester::checkNames($db, "gallup-nm = Kiva Spring Area\nalbuquerque-nm = Painted Rock Country", $live(), $s1);
+$hr = $c['refused'][0] ?? [];
+$t('a held name: refused "is a name the site holds back"; a shown landmark\'s name is taken', count($c['refused']) === 1 && $hr['slug'] === 'gallup-nm' && str_contains((string) $hr['why'], 'holds back') && $c['names'] === ['albuquerque-nm' => 'Painted Rock Country'], $c);
+$t('…the refusal keeps only its slug and the reason: name \'\', held true, the name nowhere in it', $hr['name'] === '' && ($hr['held'] ?? false) === true && stripos(json_encode($c['refused'], JSON_UNESCAPED_UNICODE), 'kiva') === false, $hr);
+$was = $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn();
+$db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([json_encode($c['refused'], JSON_UNESCAPED_UNICODE), $s1]);
+$html = $shot('3b. A held name refused: only its address and the reason', true);
+$t('…Admin Zones shows "gallup-nm: is a name the site holds back", never the held name', str_contains($html, '<b>gallup-nm</b>: is a name the site holds back') && stripos($html, 'kiva') === false && !str_contains($html, 'RENDER ERROR'), mb_substr($html, 0, 300));
+$db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([$was, $s1]);
+$db->exec('DROP TABLE landmarks');
 
 // ---- (3) the naming task done: nothing taken asks again; names given go to a second Guard task
 $db->exec("UPDATE support_tasks SET status = 'Done', evidence = 'albuquerque-nm = Navajo Country' WHERE id = " . $nt['id']);
