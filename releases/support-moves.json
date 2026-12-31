@@ -19629,6 +19629,21 @@
    "verdict": "approve",
    "sha": "de67a927072d6b1e72b7b469b19bc464620e12df21592427384dc3a06b265451",
    "at": "2026-12-31T19:49:06Z"
+  },
+  {
+   "n": 1463,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #339 r3 part 2b (listing-dupes-r3c.zip 7c2e9ae0, PR #3103 head 751b2b7b) on mirror 806ff98 (Sync 19:27 UTC). Zip check clean as the builder's session (5 files, nothing dropped); map check Go. Tests on the live mirror with the zip laid over it, MariaDB 10.11, fresh schema.sql and bench.sql each run: variants 90/0 (live 90/0); variants-db 91/0 (live 74/1, the one being the new recheck's presence check); identity 35/1 with engine_steps added per handoffs/339-r3.md, the same as live (the shared failure is the known 'gaps filled only'). No loop: touched() returns while a recheck runs ($busy, set in recheckTick with finally); merge() and mergeInto() never call listingWrote; the shutdown hook is registered once; flush empties pending before it rechecks; recheckNow has no retry and only clears ident_checked_at for listings it carries. Probe: a name write during a recheck queues nothing; outside one it queues once, hours queue nothing; a second flush returns null; busy is reset after. Safe twice: the suite's own 'flush again: nothing' and 927 'safe twice' cases pass; audit steps re-raise under the unique (kind, ref) key. Rerunning variants-db on a database it already used fails 14 cases the same way on live (its fixtures need a fresh database), so this isn't a code fault. No migrations; data writes covered by data_reason (R11, R34). Non-capturing catch and array_key_first are PHP 8.0 (R37); lint clean. Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #339 r3 part 2b (listing-dupes-r3c.zip 7c2e9ae0, PR #3103 head 751b2b7b) on mirror 806ff98 (Sync 19:27 UTC). Zip check clean as the builder's session (5 files, nothing dropped); map check Go. Tests on the live mirror with the zip laid over it, MariaDB 10.11, fresh schema.sql and bench.sql each run: variants 90/0 (live 90/0); variants-db 91/0 (live 74/1, the one being the new recheck's presence check); identity 35/1 with engine_steps added per handoffs/339-r3.md, the same as live (the shared failure is the known 'gaps filled only'). No loop: touched() returns while a recheck runs ($busy, set in recheckTick with finally); merge() and mergeInto() never call listingWrote; the shutdown hook is registered once; flush empties pending before it rechecks; recheckNow has no retry and only clears ident_checked_at for listings it carries. Probe: a name write during a recheck queues nothing; outside one it queues once, hours queue nothing; a second flush returns null; busy is reset after. Safe twice: the suite's own 'flush again: nothing' and 927 'safe twice' cases pass; audit steps re-raise under the unique (kind, ref) key. Rerunning variants-db on a database it already used fails 14 cases the same way on live (its fixtures need a fresh database), so this isn't a code fault. No migrations; data writes covered by data_reason (R11, R34). Non-capturing catch and array_key_first are PHP 8.0 (R37); lint clean. Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "7c2e9ae0a8ca1d580a9a64582933e058433b74c13bbee4ad0d992261634098be",
+   "at": "2026-12-31T19:49:16Z"
   }
  ]
 }
