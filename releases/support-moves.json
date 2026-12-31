@@ -16007,6 +16007,18 @@
    "evidence": "Built in PR #3084 (head e3fed4e3dbf4): with no build/tier4 record on the zip's sha, gates() and tier4_missing() say 'no <gate> record on this zip's sha (...) yet' with the command and --sha, naming no other zip's move (no_record_on); gates_test.test_no_record_on_this_zip_names_no_other_zips_move. Awaits Release & QA.",
    "key": "sm-fallback-wording",
    "at": "2026-12-31T15:12:07Z"
+  },
+  {
+   "n": 1196,
+   "event": "record",
+   "kind": "result",
+   "note": "Built in PR #3084 (head e3fed4e3dbf4). Cause: release_send_test's Next/Retry fixture held its gates on the Work queue only; since support_gates.GRACE_UNTIL (2026-12-27 20:00 UTC) gates and the start are read from the support ticket only, so the handover was refused and handover.json/env never written. Fix: the fixture also writes releases/support-moves.json (as_support); 48/48 pass. CI: no workflow runs tools/workflow-tests/ (send.py runs only a release's named tests); Suggest a change: a PR check running tools/workflow-tests/ would have caught this time-bomb (new .github workflow, person-only).",
+   "role": "builder",
+   "session": "session_01CXLi5iZty5gk3Vj1w1dZqd",
+   "links": [],
+   "evidence": "Built in PR #3084 (head e3fed4e3dbf4). Cause: release_send_test's Next/Retry fixture held its gates on the Work queue only; since support_gates.GRACE_UNTIL (2026-12-27 20:00 UTC) gates and the start are read from the support ticket only, so the handover was refused and handover.json/env never written. Fix: the fixture also writes releases/support-moves.json (as_support); 48/48 pass. CI: no workflow runs tools/workflow-tests/ (send.py runs only a release's named tests); Suggest a change: a PR check running tools/workflow-tests/ would have caught this time-bomb (new .github workflow, person-only).",
+   "key": "sm-rs-test",
+   "at": "2026-12-31T15:12:11Z"
   }
  ]
 }
