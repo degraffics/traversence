@@ -6,42 +6,50 @@
     "zip": "place-funnel-r3c2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-31 01:33:45",
     "staged_at": "2026-12-31 01:33:47",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-31 01:33:50",
+    "live_at": "2026-12-31 01:33:50",
     "files": {
         "app/lib/Themes.php": {
             "sha": "5258d3acf9acbad45e38fd9aaa26e8e950261194ca5d18883eb9f75d76d31af6",
             "size": 29260,
-            "live_was": "61948398a39bbf1d767c9c90257091da064b8921889fd46809b0b4188624397b"
+            "live_was": "61948398a39bbf1d767c9c90257091da064b8921889fd46809b0b4188624397b",
+            "existed": true,
+            "old_sha": "61948398a39bbf1d767c9c90257091da064b8921889fd46809b0b4188624397b"
         },
         "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md": {
             "sha": "f81d2cca78e245b75e83fd650d976d7d3aa9480bc2557d4c8ca6fbd21dac9019",
             "size": 962,
-            "live_was": "4b10a804c1f5a37e8e70fb431fbc2b48c0bc5dc7aee73a0470d464bf1450fcd7"
+            "live_was": "4b10a804c1f5a37e8e70fb431fbc2b48c0bc5dc7aee73a0470d464bf1450fcd7",
+            "existed": true,
+            "old_sha": "4b10a804c1f5a37e8e70fb431fbc2b48c0bc5dc7aee73a0470d464bf1450fcd7"
         },
         "app/ui/faq/020-exploring-places/0551-what-is-a-theme-on-traversence.md": {
             "sha": "01195952fdc0b96dd29702245756431942b99f4e4a6148318028b8d4248f481b",
             "size": 814,
-            "live_was": "97bd89a965c85a4daac1d4710e51d3da7802c2ec128a00018942e2c084722380"
+            "live_was": "97bd89a965c85a4daac1d4710e51d3da7802c2ec128a00018942e2c084722380",
+            "existed": true,
+            "old_sha": "97bd89a965c85a4daac1d4710e51d3da7802c2ec128a00018942e2c084722380"
         },
         "website/hub/index.php": {
             "sha": "b5a897763e9320ae2d7dd917db5908e28009b29a03b92f75f862e7eaba2ff129",
             "size": 74321,
-            "live_was": "c299dd36b78cc32676233ee8b7da5c5633fac057b60af00a1d2f8876d164cf35"
+            "live_was": "c299dd36b78cc32676233ee8b7da5c5633fac057b60af00a1d2f8876d164cf35",
+            "existed": true,
+            "old_sha": "c299dd36b78cc32676233ee8b7da5c5633fac057b60af00a1d2f8876d164cf35"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-31T01:33:49+00:00",
+        "where": "live",
+        "at": "2026-12-31T01:33:54+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +59,12 @@
             [
                 "Pages answer",
                 true,
-                "6 pages answered on staging.trvgo.us"
+                "6 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +89,21 @@
             "at": "2026-12-31T01:33:49+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T01:33:50+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T01:33:50+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T01:33:53+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
