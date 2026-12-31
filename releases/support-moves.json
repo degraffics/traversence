@@ -21637,6 +21637,16 @@
    "run": "53045064013",
    "evidence": "Actions run 53045064013 started (call st-1598-261231220011)",
    "session": "st-1598-261231220011"
+  },
+  {
+   "n": 1613,
+   "task": 1598,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not a Go for the whole item. Read in this job against the mirror at $SITE_APP: ticket.php PASS (27 checks, 0 failed); ticket_layout.php PASS (18 checks, 0 failed); ticket.mjs PASS at 1280 and 390 with no sideways scroll (47 checks, 0 failed). NOT verified: (a) 'live and byte-checked': this job cannot read the live site or its byte check, and so cannot confirm /admin/backoffice/support and /admin/backoffice/support/<id> open live for the Founder. (b) engine.php (moves one ticket through every status) FAILS here: the mirror at $SITE_ROOT has no app/migrations/ (2026-12-18_support_queue.sql missing), so the support_tickets table is never created and it dies with 'Unknown table lv_main.support_tickets'. Likely a test-environment gap, not proven a code defect; page.mjs also could not run (it loads file:///.../short.html, not a served page). Needed: a live-read of both pages at 1280 and 390 as the Founder plus the byte check, and engine.php run where app/migrations is laid out.",
+   "actions": [],
+   "session": "st-1598-261231220011"
   }
  ]
 }
