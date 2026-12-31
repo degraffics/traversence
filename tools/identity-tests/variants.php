@@ -20,8 +20,11 @@ $rel = fn (array $a, array $b, bool $main = false) => ListingIdentity::relate($c
 
 echo "address key\n";
 $k = fn (string $a) => ListingIdentity::addrKey($a);
-$t('a directional folded: 225 White Mountain Rd = 225 N White Mountain Rd', $k('225 White Mountain Rd') === $k('225 N White Mountain Rd'), [$k('225 White Mountain Rd'), $k('225 N White Mountain Rd')]);
-$t('North and N alike: 100 North Main St = 100 Main Street', $k('100 North Main St') === $k('100 Main Street'));
+$lo = fn (string $a, string $b) => ListingIdentity::addrLoose($a, $b);
+$t('a directional missing on one side: 225 White Mountain Rd ~ 225 N White Mountain Rd', $lo('225 White Mountain Rd', '225 N White Mountain Rd') && $lo('225 N White Mountain Rd', '225 White Mountain Rd'));
+$t('North and N alike: 100 North Main St = 100 N Main Street', $k('100 North Main St') === $k('100 N Main Street'));
+$t('the key keeps its directional: 100 E Main St and 100 W Main St differ', $k('100 E Main St') !== $k('100 W Main St'));
+$t('E is never W, N never S (loose too)', !$lo('100 E Main St', '100 W Main St') && !$lo('100 N Main St', '100 S Main St') && !$lo('100 E Main St', '100 West Main Street'));
 $t('Arizona 61 = Highway 61 = Hwy 61 = AZ-61 = State Route 61 = US Hwy 61', count(array_unique(array_map($k, ['Arizona 61', 'Highway 61', 'Hwy 61', 'AZ-61', 'State Route 61', 'US Hwy 61', 'SR 61']))) === 1, array_map($k, ['Arizona 61', 'Highway 61', 'Hwy 61', 'AZ-61', 'State Route 61', 'US Hwy 61', 'SR 61']));
 $t('a ZIP is never a highway (5 digits): "Show Low, AZ 85901" keeps 85901', str_contains($k('1 Deuce of Clubs, Show Low, AZ 85901'), '85901') && !str_contains($k('1 Deuce of Clubs, Show Low, AZ 85901'), 'hwy'), $k('1 Deuce of Clubs, Show Low, AZ 85901'));
 $t('Wht Mtn Rd # Suiteb = White Mountain Rd # B', $k('2450 S Wht Mtn Rd # Suiteb') === $k('2450 S White Mountain Rd # B'), [$k('2450 S Wht Mtn Rd # Suiteb'), $k('2450 S White Mountain Rd # B')]);
@@ -82,6 +85,16 @@ $r = $rel($l("McDonald's", '225 White Mountain Rd', '85901', '928-537-0001', 34.
 $t('the squashed rule needs the same address or points within branch_m', empty($r['squash']) && !ListingIdentity::exact($r), $r);
 $r = $rel($l("McDonald's", '1 Unknown Way', '85901', '928-537-0001', 34.2531, -110.0297), $l("Mc Donald's", '99 Other Rd', '85901', '928-537-0001', 34.2535, -110.0299));
 $t('points within branch_m count as the same place', !empty($r['squash']) && ListingIdentity::exact($r), $r);
+
+echo "chains: E/W and N/S at the same number and street stay apart\n";
+foreach ([['100 E Main St', '100 W Main St'], ['100 N White Mountain Blvd', '100 S White Mountain Blvd'], ['1200 East Deuce of Clubs', '1200 W Deuce of Clubs']] as [$x, $y]) {
+    $r = $rel($l('Circle K', $x, '85901', '928-537-1111'), $l('Circle K', $y, '85901', '928-537-2222'));
+    $t("Circle K at $x and $y (two phones): not exact", !ListingIdentity::exact($r), $r);
+    $r = $rel($l('Circle K Store', $x, '85901', '928-537-1111'), $l('Circle K', $y, '85901', '928-537-2222'));
+    $t("Circle K Store / Circle K at $x and $y: not exact", !ListingIdentity::exact($r), $r);
+    $r = $rel($l("Circle K's", $x, '85901', '928-537-1111', 34.25, -110.03), $l('Circle K', $y, '85901', '928-537-1111', 34.26, -110.05));
+    $t("the squashed path, one phone, at $x and $y, points apart: no squash match", empty($r['squash']), $r);
+}
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
