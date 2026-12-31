@@ -15918,6 +15918,18 @@
    "evidence": "build",
    "key": "sm-rs-test",
    "at": "2026-12-31T15:04:34Z"
+  },
+  {
+   "n": 1189,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3082 (head 7a33fd748921f4beb3b2d9296b7f7403baaba047) reviewed: Go, ready for its R19 merge. (1) Voiding another session's start: add_void refuses unless the voider is the session the start names, or the session manager (SESSION_MANAGER, one id). support_gates.voided and gate_roles.voided apply the same rule when reading, so a hand-written void from anyone else is ignored. The voider is checked against CLAUDE_CODE_REMOTE_SESSION_ID in cloud sessions. Limit, not a blocker: where that variable is absent, or unset on purpose, --self is self-declared. That's still stricter than before, when --session was never checked. (2) Only starts: add_void refuses any target that isn't a record of kind start, and both readers only count a void whose target is a start. A gate's decision can't be dropped, and the void is a new record; the start is never edited. Voiding your own start also can't open a path to self-approval: release_send refuses a handover whose session has no live start, and it refuses planning, build or tier4 gates from the handover's own session whatever the starts say. (3) On main alone: gates_test passes, 20/20 on main and on the PR, so it doesn't fail. test_gate_role_accepted fails the same 2 (WaitIsToldOnThePR) on main and on the PR, which is pre-existing (as I noted at 1176). Tests on the PR: test_start_names_self 12, gates_test 20, test_gate_per_sha 6, test_support_only_gates 14, rules-tests 119.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3082 (head 7a33fd748921f4beb3b2d9296b7f7403baaba047) reviewed: Go, ready for its R19 merge. (1) Voiding another session's start: add_void refuses unless the voider is the session the start names, or the session manager (SESSION_MANAGER, one id). support_gates.voided and gate_roles.voided apply the same rule when reading, so a hand-written void from anyone else is ignored. The voider is checked against CLAUDE_CODE_REMOTE_SESSION_ID in cloud sessions. Limit, not a blocker: where that variable is absent, or unset on purpose, --self is self-declared. That's still stricter than before, when --session was never checked. (2) Only starts: add_void refuses any target that isn't a record of kind start, and both readers only count a void whose target is a start. A gate's decision can't be dropped, and the void is a new record; the start is never edited. Voiding your own start also can't open a path to self-approval: release_send refuses a handover whose session has no live start, and it refuses planning, build or tier4 gates from the handover's own session whatever the starts say. (3) On main alone: gates_test passes, 20/20 on main and on the PR, so it doesn't fail. test_gate_role_accepted fails the same 2 (WaitIsToldOnThePR) on main and on the PR, which is pre-existing (as I noted at 1176). Tests on the PR: test_start_names_self 12, gates_test 20, test_gate_per_sha 6, test_support_only_gates 14, rules-tests 119.",
+   "key": "sm-start-session",
+   "at": "2026-12-31T15:04:49Z"
   }
  ]
 }
