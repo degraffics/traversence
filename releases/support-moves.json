@@ -22314,6 +22314,16 @@
    "run": "53052156939",
    "evidence": "Actions run 53052156939 started (call st-1435-261231225939)",
    "session": "st-1435-261231225939"
+  },
+  {
+   "n": 1669,
+   "task": 1429,
+   "ticket": 355,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 18-line thread, tasks #1428 and #1430, and decisions/0164. Cause: Re-place run 1 merged town #186 into Albuquerque (#111) and folded its guide town into the kept town's guide (one town, many guides). That left two place_guides rows, town:93 (kept) and town:176 (kept under its old key, words unchanged). The site's own check raised this as System/Alert, explore/place_guides, priority 3, tier 3, id guide-dup-place_guides-town:93-town:176. This is the expected result of the merge: 0164 says code never merges or edits a person's words, so a person compares the two guides and keeps what is worth keeping. Nothing is broken or waiting, and Undo of run 1 restores both towns. Diagnostic run 2's duplicate check flagged TRV-20261230-00029 to 00033 as possible duplicates, so they are probably the same merge raising one alert per folded guide. #1428 stopped on that, so the merge or close-as-duplicate decision belongs to the Project Manager. Category, area, tier and priority were confirmed by #1430. No field changes.",
+   "actions": [],
+   "session": "st-1429-261231225936"
   }
  ]
 }
