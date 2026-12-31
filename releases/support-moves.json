@@ -23200,6 +23200,23 @@
    "ticket": 407,
    "context_k": 155,
    "at": "2026-12-31T23:48:54Z"
+  },
+  {
+   "n": 1736,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip 6d90a3c6 verified = PR #3107 head 35def448), on live mirror b163f90 (Sync 23:18, the zip's base). The only code change since my predecessor's Go 1720 (d534c19a) is in app/lib/ZoneSuggester.php checkNames(): the four refusals that keep the typed name (not an address, named twice, empty, over 120) moved unchanged to after the $nat block, which now runs right after the three held checks (the Guard's 1727); cluster-tools.php is byte-identical to d534c19a. Nothing else moved: the nation test is the same code and still fails closed; held checks still first. Tests, mirror with the zip laid over: zone-guard 238 ok, 0 failed (also php -n with pdo, pdo_sqlite, mbstring, ctype and neither intl nor iconv; iconv only; LC_ALL=C); the 5 new Guard-1727 checks fail on d534c19a (233 ok, 5 failed) and pass now; zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, the same under php -n and unchanged against live. Claims: ZoneSuggester.php (checkNames among the change functions, plus the add claim) and cluster-tools.php are held by session_01CXLi5jmKL9xH47e3aPxqWC, the handover json's session, so 1720's before-the-send issue is fixed. Zip check as that session clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Evidence slip, not blocking: the handover's release.json and move 1728 say place-resolver 45 ok; it runs 43 ok, 0 failed here on the zip, on live and on d534c19a alike. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip 6d90a3c6 verified = PR #3107 head 35def448), on live mirror b163f90 (Sync 23:18, the zip's base). The only code change since my predecessor's Go 1720 (d534c19a) is in app/lib/ZoneSuggester.php checkNames(): the four refusals that keep the typed name (not an address, named twice, empty, over 120) moved unchanged to after the $nat block, which now runs right after the three held checks (the Guard's 1727); cluster-tools.php is byte-identical to d534c19a. Nothing else moved: the nation test is the same code and still fails closed; held checks still first. Tests, mirror with the zip laid over: zone-guard 238 ok, 0 failed (also php -n with pdo, pdo_sqlite, mbstring, ctype and neither intl nor iconv; iconv only; LC_ALL=C); the 5 new Guard-1727 checks fail on d534c19a (233 ok, 5 failed) and pass now; zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, the same under php -n and unchanged against live. Claims: ZoneSuggester.php (checkNames among the change functions, plus the add claim) and cluster-tools.php are held by session_01CXLi5jmKL9xH47e3aPxqWC, the handover json's session, so 1720's before-the-send issue is fixed. Zip check as that session clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Evidence slip, not blocking: the handover's release.json and move 1728 say place-resolver 45 ok; it runs 43 ok, 0 failed here on the zip, on live and on d534c19a alike. Not run: send.py --check (refused by the session hook).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:49:56Z"
   }
  ]
 }
