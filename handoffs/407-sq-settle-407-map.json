@@ -1,0 +1,167 @@
+{
+ "ticket": 407,
+ "release": "sq-settle-407",
+ "checked_against": "degraffics/traverse-3way-sync main b163f90 (Sync: 2026-12-31 23:18 UTC; the three support libraries are byte-equal to dae4f3a's)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:one"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:unmerge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:settled"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/180-work-queue/0170-support-settled-by-code.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration and no new table or column. Code moves tickets only through the status engine (SupportQueue::apply: closed_cleared, closed_set, settle_undone) and the existing merge/unmerge. Each move writes its thread line, and support_thread.undo_data (an existing column) holds its Undo. A settled ticket's Diagnostic task is marked Done with what was settled. Nothing is deleted.",
+ "reuse": [
+  "app/lib/SupportQueue.php:merge",
+  "app/lib/SupportQueue.php:unmerge",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:diagnose",
+  "app/lib/SupportRun.php:undoOf",
+  "app/lib/SupportRun.php:applyActions",
+  "app/lib/SupportRun.php:sweep"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportSettle.php:one",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "SupportSettle",
+     "settled by code",
+     "closed_cleared",
+     "settle_undone",
+     "duplicate machine alert"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1233 duplicates (the Diagnostic's own check: same area, most words alike; it moves nothing)",
+     "app/lib/SupportRun.php:290 the Diagnostic's No-go blocks for the Project Manager",
+     "decisions/0184-the-support-queue.md:92 Diagnosing leaves for Closed as a duplicate or already set, with reason"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:CODE_ONLY",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "closed_cleared",
+     "settle_undone",
+     "condition has cleared"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Diagnosing count on the list's top row",
+   "expected": "within an hour of Live, Diagnosing is lower by the alerts the settle closed or merged; each settled ticket's thread says Settled by code with an Undo",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the Diagnosing count on the list's top row",
+   "expected": "within an hour of Live, Diagnosing is lower by the alerts the settle closed or merged; each settled ticket's thread says Settled by code with an Undo",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

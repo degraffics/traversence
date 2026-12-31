@@ -1,0 +1,137 @@
+<?php
+// #407 sm-diagnosing-backlog (move 1655; the CTO): what code settles in Diagnosing with no session (app/lib/SupportSettle.php). A word-for-word duplicate
+// machine alert merges into the oldest; a stuck-task alert whose task is no longer stuck closes with the record read; a machine's or a session's question
+// that the Diagnostic's ADR check by code found already set closes citing its sources. Each has its reason on the thread and an Undo on its line; a
+// person can't make code's own moves; a ticket with a Running task, a restricted one, a Founder's question and a different number are left alone; the
+// event path (the Diagnostic task) settles before anything is sent; the clock's tick counts what it settled.
+// Real SupportQueue/SupportRun on MariaDB. Run it on a copy of the site, never the live folder.
+//   MYSQL_TEST_DSN=… php settle_by_code.php <site root copy>/app
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/');
+if (!is_file($app . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php settle_by_code.php <site root copy>/app\n"); exit(2); }
+require_once __DIR__ . '/../test-db.php';
+$dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
+putenv('TV_TEST=1');
+require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php';
+$pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+SupportQueue::reset();
+$fails = 0; $n = 0;
+$ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 500) : '') . "\n"; if (!$c) $fails++; };
+$S = 'SupportQueue'; $R = 'SupportRun';
+if (!is_file($app . '/lib/SupportSettle.php')) { $ok('app/lib/SupportSettle.php is there', false); echo "$fails of $n failed\n"; exit(1); }
+require_once $app . '/lib/SupportSettle.php';
+$pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_get_contents($pf) : null;
+@mkdir(dirname($pf), 0777, true); file_put_contents($pf, json_encode(['off' => true, 'off_why' => 'test', 'why' => 'test', 'since' => '2026-12-23T15:40:00Z', 'allow' => [], 'together' => true]));
+$sent = []; $R::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = (int) ($p['task'] ?? 0); return ''; };
+$R::$runnerState = fn (string $f) => 'active';
+$S::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+$S::$follow = false;
+$area = $S::areas()[0];
+$tk = fn (int $id) => $S::ticket($pdo, $id);
+// a ticket in Diagnosing with no task of its own (the playbook's are set aside: each case adds what it needs)
+$mk = function (string $channel, string $category, string $subject, string $request, string $key = '', string $vis = 'staff') use ($pdo, $S, $area, &$sent) {
+    $was = $sent;
+    $id = $S::open($pdo, ['channel' => $channel, 'category' => $category, 'area' => $area, 'subject' => $subject, 'request' => $request, 'sent_by' => 'Test', 'priority' => 3, 'tier' => 1], 'Code');
+    $pdo->exec("DELETE FROM support_tasks WHERE ticket_id = " . (int) $id);
+    $pdo->prepare("UPDATE support_tickets SET visibility = ?, intake_key = ?, status = 'Diagnosing', capacity_wait = 0 WHERE id = ?")->execute([$vis, $key, $id]);
+    $sent = $was; return $id;
+};
+$task = fn (int $id) => $pdo->query("SELECT * FROM support_tasks WHERE id = $id")->fetch(PDO::FETCH_ASSOC);
+$add = function (int $t, string $what, string $status = 'Queued', string $action = 'diagnose') use ($pdo, $S, &$sent) { $was = $sent; $id = $S::addTask($pdo, $t, $what, $action, 'Project Manager', 'Code'); $sent = $was; $pdo->prepare("UPDATE support_tasks SET status = ?, call_id = '', next_step = '', done_at = NULL, evidence = NULL WHERE id = ?")->execute([$status, $id]); return $id; };
+$undoLine = function (int $t, string $type) use ($pdo) { $q = $pdo->prepare("SELECT * FROM support_thread WHERE ticket_id = ? AND undo_data LIKE ? ORDER BY id DESC LIMIT 1"); $q->execute([$t, '%"' . $type . '"%']); return $q->fetch(PDO::FETCH_ASSOC) ?: null; };
+$undo = fn (int $t, int $line) => $R::applyActions($pdo, $t, [['type' => 'undo', 'line_id' => $line, 'reason' => 'test: a person undoes it']], 'Project Manager', 'page');
+
+try {
+    $S::ensure($pdo);
+    $ok('dates and times aside, the words compare equal', SupportSettle::norm('Domain recheck 2026-12-30 failed at 04:10 UTC') === SupportSettle::norm('domain  recheck 2026-12-31 failed at 05:22 UTC'));
+    $ok('...a ticket number keeps its date', SupportSettle::norm('see TRV-20261230-00004') !== SupportSettle::norm('see TRV-20261231-00004'));
+
+    // 1. duplicate machine alerts: the newer merges into the oldest, with its Undo on the kept ticket
+    $a1 = $mk('System', 'Alert', 'The domain recheck failed', 'The domain recheck failed Detail: run of 2026-12-29', 'system:domain-recheck-2026-12-29');
+    $a2 = $mk('System', 'Alert', 'The domain recheck failed', 'The domain recheck failed Detail: run of 2026-12-30', 'system:domain-recheck-2026-12-30');
+    $a3 = $mk('System', 'Alert', 'The domain recheck failed', 'The domain recheck failed Detail: run of 2026-12-31', 'system:domain-recheck-2026-12-31');
+    $b1 = $mk('System', 'Alert', 'A support task is stuck', 'A support task is stuck Detail: Task #5 stopped', 'system:stuck-later-1');
+    $b2 = $mk('System', 'Alert', 'A support task is stuck', 'A support task is stuck Detail: Task #6 stopped', 'system:stuck-later-2');
+    $c1 = $mk('System', 'Alert', 'The site share count failed', 'The site share count failed Detail: x', 'system:site-share-fault-1');
+    $c2 = $mk('System', 'Alert', 'The site share count failed', 'The site share count failed Detail: x', 'system:site-share-fault-2', 'restricted');
+    $d1 = $mk('Agent', 'Issue', 'Same words from a session', 'Please fix it', 'session:a');
+    $d2 = $mk('Agent', 'Issue', 'Same words from a session', 'Please fix it', 'session:b');
+    $run = $mk('System', 'Alert', 'The site share count failed', 'The site share count failed Detail: x', 'system:site-share-fault-3');
+    $add($run, 'Read what raised the alert', 'Running');
+    [$cnt, $words] = SupportSettle::sweep($pdo);
+    $ok('the sweep merges the two newer domain alerts into the oldest', (int) $tk($a2)['merged_into'] === $a1 && (int) $tk($a3)['merged_into'] === $a1, [$tk($a2)['merged_into'], $tk($a3)['merged_into']]);
+    $ok('...the oldest keeps them, open in Diagnosing', $tk($a1)['merged_into'] === null && $tk($a1)['status'] === 'Diagnosing');
+    $ok('...two stuck-task alerts about different tasks are not merged', $tk($b1)['merged_into'] === null && $tk($b2)['merged_into'] === null);
+    $ok('...a restricted ticket never merges with a staff one', $tk($c2)['merged_into'] === null && $tk($c1)['merged_into'] === null);
+    $ok('...a session\'s tickets are not machine alerts: left alone', $tk($d2)['merged_into'] === null && $tk($d2)['status'] === 'Diagnosing');
+    $ok('...a ticket with a Running task is left alone', $tk($run)['merged_into'] === null && $tk($run)['status'] === 'Diagnosing');
+    $ok('...it counts what it settled', $cnt === 2 && isset($words[$a2], $words[$a3]), [$cnt, $words]);
+    $l = $undoLine($a1, 'settle_merge');
+    $ok('the kept ticket\'s line says why and offers Undo', $l !== null && strpos((string) $l['body'], 'Settled by code: ') === 0 && strpos((string) $l['body'], 'word for word') !== false, $l['body'] ?? null);
+    $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND body LIKE 'Merged into %' ORDER BY id DESC LIMIT 1"); $q->execute([$a3]);
+    $ok('...the merged ticket\'s line names where it went and why', strpos((string) $q->fetchColumn(), 'a duplicate machine alert') !== false);
+    $u = SupportRun::undoOf($l);
+    $r = $undo($a1, (int) $l['id']);
+    $ok('Undo on that line brings the merged ticket back on its own', $r[0]['ok'] && $tk((int) $u['old'])['merged_into'] === null && $tk((int) $u['old'])['status'] === 'Diagnosing', $r);
+    $r = $undo($a1, (int) $l['id']);
+    $ok('...and can\'t be undone twice', !$r[0]['ok'], $r);
+
+    // 2. a stale alert: the stuck task is no longer stuck
+    $host = $mk('Agent', 'Request', 'A ticket with a stuck task', 'work');
+    $st = $add($host, 'Some step', 'No-go');
+    $pdo->prepare('UPDATE support_tickets SET intake_key = ? WHERE id = ?')->execute(['system:stuck-task-' . $st, $b1]);
+    SupportSettle::sweep($pdo);
+    $ok('a stuck-task alert stays while its task is still No-go', $tk($b1)['status'] === 'Diagnosing');
+    $pdo->prepare("UPDATE support_tasks SET status = 'Done' WHERE id = ?")->execute([$st]);
+    SupportSettle::sweep($pdo);
+    $b = $tk($b1);
+    $ok('once the task is Done, the alert closes: its condition has cleared', $b['status'] === 'Closed', $b['status']);
+    $ok('...its closed reason names the record read', strpos((string) $b['closed_reason'], 'support_tasks #' . $st) === 0 && strpos((string) $b['closed_reason'], 'no longer stuck') !== false, $b['closed_reason']);
+    $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND kind = 'status' ORDER BY id DESC LIMIT 1"); $q->execute([$b1]);
+    $ok('...the status line is code\'s own words', strpos((string) $q->fetchColumn(), 'Closed: the alert\'s condition has cleared') === 0);
+    $l = $undoLine($b1, 'settle_close');
+    $r = $undo($b1, (int) $l['id']);
+    $ok('Undo reopens it in Diagnosing, its closed reason cleared', $r[0]['ok'] && $tk($b1)['status'] === 'Diagnosing' && (string) $tk($b1)['closed_reason'] === '', [$r, $tk($b1)['status']]);
+    $ok('...and can\'t be undone twice', !$undo($b1, (int) $l['id'])[0]['ok']);
+    $r = $R::applyActions($pdo, $b2, [['type' => 'move', 'event' => 'closed_cleared', 'reason' => 'I say so', 'cite' => 'x']], 'Project Manager', 'page');
+    $ok('a person can\'t make code\'s own move', !$r[0]['ok'] && $tk($b2)['status'] === 'Diagnosing', $r);
+    $pdo->prepare('UPDATE support_tickets SET intake_key = ? WHERE id = ?')->execute(['system:stuck-task-987654', $b2]);
+    SupportSettle::sweep($pdo);
+    $ok('a stuck-task alert whose task is gone closes too', $tk($b2)['status'] === 'Closed' && strpos((string) $tk($b2)['closed_reason'], 'no longer exists') !== false, $tk($b2)['closed_reason']);
+
+    // 3. already set: a session's or machine's question the ADR check by code found set
+    $line = function (int $t, string $ans, string $by, array $src) use ($pdo, $S) { $S::line($pdo, $t, 'action', 'the system', 'Diagnostic run 1: ADR check (Go): already set: 0184 §2', '', '', '', null, '', (string) json_encode(['answer' => $ans, 'by' => $by, 'sources' => $src])); };
+    $q1 = $mk('Agent', 'Question', 'How long may a ticket sit in Diagnosing?', 'asking', 'session:q1'); $line($q1, 'set', 'code', ['decisions/0184-the-support-queue.md §2']);
+    $q2 = $mk('Founder', 'Question', 'How long may a ticket sit in Diagnosing?', 'asking', 'session:q2'); $line($q2, 'set', 'code', ['decisions/0184-the-support-queue.md §2']);
+    $q3 = $mk('Agent', 'Question', 'Another question', 'asking', 'session:q3'); $line($q3, 'set', 'ai', ['decisions/0184-the-support-queue.md §2']);
+    $q4 = $mk('Agent', 'Question', 'A third question', 'asking', 'session:q4'); $line($q4, 'open', 'code', []);
+    SupportSettle::sweep($pdo);
+    $ok('a session\'s question already set (by code, with sources) closes as already set', $tk($q1)['status'] === 'Closed' && strpos((string) $tk($q1)['closed_reason'], 'decisions/0184') === 0, $tk($q1)['closed_reason']);
+    $ok('...the Founder\'s question is left for its reply', $tk($q2)['status'] === 'Diagnosing');
+    $ok('...an "already set" by AI is left for a person', $tk($q3)['status'] === 'Diagnosing');
+    $ok('...an open one is left alone', $tk($q4)['status'] === 'Diagnosing');
+    $l = $undoLine($q1, 'settle_close');
+    $ok('...its Undo reopens it', $l !== null && $undo($q1, (int) $l['id'])[0]['ok'] && $tk($q1)['status'] === 'Diagnosing');
+
+    // 4. the event path: the Diagnostic task of a new duplicate alert settles it before anything is sent
+    $e1 = $mk('System', 'Alert', 'The scheduler could not renew its jobs lock', 'The scheduler could not renew its jobs lock Detail: 2026-12-30 01:00', 'system:dispatcher-beat-jobs');
+    $e2 = $mk('System', 'Alert', 'The scheduler could not renew its jobs lock', 'The scheduler could not renew its jobs lock Detail: 2026-12-31 02:00', 'system:dispatcher-beat-jobs-2');
+    $rd = $add($e2, 'Read what raised the alert');
+    $sent = []; $dt = $S::addTask($pdo, $e2, 'ADR and duplicate check (Diagnose steps 1-2)', 'diagnose', 'Project Manager', 'Code');   // addTask runs it at once (onTask)
+    $ok('the Diagnostic task of a duplicate alert merges it', (int) $tk($e2)['merged_into'] === $e1, $tk($e2)['merged_into']);
+    $ok('...its task is Done with what was settled', $task($dt)['status'] === 'Done' && strpos((string) $task($dt)['evidence'], 'Settled by code: merged into') === 0, $task($dt));
+    $R::sweep($pdo);
+    $ok('...nothing is sent for it', !in_array($dt, $sent, true), $sent);
+    $sent = []; $R::sweep($pdo);
+    $ok('...and the sweep sends nothing for its other task', !in_array($rd, $sent, true) && $task($rd)['status'] === 'Queued', [$sent, $task($rd)['status']]);
+
+    // 5. the clock's tick runs the settle and says how many
+    $f1 = $mk('System', 'Alert', 'support-packet: no file', 'support-packet: no file', 'system:support-packet-20261230');
+    $f2 = $mk('System', 'Alert', 'support-packet: no file', 'support-packet: no file', 'system:support-packet-20261231');
+    $out = $S::tick($pdo);
+    $ok('the tick settles the rest and counts it', (int) $tk($f2)['merged_into'] === $f1 && (int) ($out['settled'] ?? -1) >= 1, $out['settled'] ?? null);
+} catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
+finally { if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
+echo ($fails ? "$fails of $n failed" : "all $n passed") . "\n";
+exit($fails ? 1 : 0);
