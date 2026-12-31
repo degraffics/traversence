@@ -17034,6 +17034,21 @@
    "verdict": "nogo",
    "sha": "aad7d2c9b0ecad0e5f80c5e023c1db2c1a3ba47a5d2e56c8c06008b62a98f8cb",
    "at": "2026-12-31T16:24:03Z"
+  },
+  {
+   "n": 1274,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 (CTO) re-review, listing-dupes-r2, zip aad7d2c9 (PR #3094 head b1ba3d3; hash checked; ListingIdentity.php diffed against mirror ec514a7, which is still live). GO. (1) Move 1269 met: addrKey keeps directionals; addrLoose (one side lacking a directional, never N/S or E/W) is read only in relate()'s squash term, which needs the same phone, not a main line. Probe on mirror+zip vs live: Circle K 100 E/100 W Main St with different phones and with none, Dollar General 1200 N/S (and South) Deuce of Clubs, 100 E Main/100 Main with different phones, NE/NW, E/W Hwy 60, US 60/US 160: none exact, the same as live. The old branch's only new matches come from the highway, Wht/Mtn and joined-suite folds ('Suitea'/'Suiteb' now equal, as live already treats 'Suite A'/'Suite B'): no new class of false twin. variants.php 77/0 rerun here. (2) publicPlace's failure path cannot merge: the catch returns true, so exact() refuses an 'inside' match and beforeShow raises the EngineCase instead; the SupportIntake::receive('system', id identity-public-place) call matches the existing FAILURE-IS-A-TICKET pattern (SupportAct:85) and is in its own try, so a failed ticket still returns true. The old exact branch is unchanged and runs first, as live. (3) PHP 8.0 (R37): php -l clean; str_contains, arrow fns, typed catch variables only; no readonly/enum/match/never. Advisory for r3, not blocking: Claims::kind swallows its own query errors as 'business' and Nations::at returns null when Nations::ready is false, so those failures read as 'not public' without reaching publicPlace's catch (nationName still blocks a nation's government and its named parts); have publicPlace treat !Nations::ready as unknown, and give exact()'s $public a fail-safe default (only resolve() calls it today).",
+   "role": "CTO",
+   "session": "session_01CXLi5j4jZmEtA5vwyXcohJ",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 (CTO) re-review, listing-dupes-r2, zip aad7d2c9 (PR #3094 head b1ba3d3; hash checked; ListingIdentity.php diffed against mirror ec514a7, which is still live). GO. (1) Move 1269 met: addrKey keeps directionals; addrLoose (one side lacking a directional, never N/S or E/W) is read only in relate()'s squash term, which needs the same phone, not a main line. Probe on mirror+zip vs live: Circle K 100 E/100 W Main St with different phones and with none, Dollar General 1200 N/S (and South) Deuce of Clubs, 100 E Main/100 Main with different phones, NE/NW, E/W Hwy 60, US 60/US 160: none exact, the same as live. The old branch's only new matches come from the highway, Wht/Mtn and joined-suite folds ('Suitea'/'Suiteb' now equal, as live already treats 'Suite A'/'Suite B'): no new class of false twin. variants.php 77/0 rerun here. (2) publicPlace's failure path cannot merge: the catch returns true, so exact() refuses an 'inside' match and beforeShow raises the EngineCase instead; the SupportIntake::receive('system', id identity-public-place) call matches the existing FAILURE-IS-A-TICKET pattern (SupportAct:85) and is in its own try, so a failed ticket still returns true. The old exact branch is unchanged and runs first, as live. (3) PHP 8.0 (R37): php -l clean; str_contains, arrow fns, typed catch variables only; no readonly/enum/match/never. Advisory for r3, not blocking: Claims::kind swallows its own query errors as 'business' and Nations::at returns null when Nations::ready is false, so those failures read as 'not public' without reaching publicPlace's catch (nationName still blocks a nation's government and its named parts); have publicPlace treat !Nations::ready as unknown, and give exact()'s $public a fail-safe default (only resolve() calls it today).",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "aad7d2c9b0ecad0e5f80c5e023c1db2c1a3ba47a5d2e56c8c06008b62a98f8cb",
+   "at": "2026-12-31T16:24:46Z"
   }
  ]
 }
