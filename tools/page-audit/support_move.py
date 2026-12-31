@@ -21,6 +21,9 @@ flagged "needs mapping"), and the session's records land on that ticket's thread
                   --role "<the role it acts as>" --session <session id> [--key <its own key>] [--link <url>]... [--work <Work id>] [--local]
   support_move.py record (--ticket <id> | --key <key>) <start|decision|question|answer|action|files|release|result|end> --note "..."
                   --role "<role>" --session <session id> [--link <PR, commit or queue move>]... [--context <k>] [--cost <usd>] [--local]
+  (support move 1158, context_guard.py: a builder passes --context <k>, its context in thousands of tokens; past 170k a session's start and a
+  builder's start, decision, action, files and release records are refused with the hand-off line; a gate's No-go on a builder past 150k
+  carries the hand-off line for the session manager in its own thread line: the site opens no task from a record, move 1192.)  support_move.py context-check [--since <n>]: builder records with no context
   support_move.py record decision (--ticket <id> | --key <key>) --gate planning|adr|build|tier4|design --verdict go|nogo (design: approve|notpage|
                   changes|reopen) [--sha <zip sha256 | PR head>] --role "<role>" --note "…"   # support move 476: a release's gates live here
   support_move.py record void --move <the start's n> --reason "…" [--role …] [--session <id>] [--self <id>]   # support move 1011
@@ -390,10 +393,17 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
     if not int(ticket or 0) and not str(key or '').strip():
         raise SystemExit('refused: a record names its ticket (--ticket <id>) or its key (--key)')
     g = gate_fields(d, kind, note, role, session, ticket, key, gate, verdict, sha)
+    import context_guard   # support move 1158: past 170k a session starts nothing new and a builder builds no further (R6, 0183 §5)
+    bad = context_guard.refusal(d['moves'], kind, role, session, ticket, key, context, g.get('gate'))
+    if bad:
+        raise SystemExit('refused: ' + bad)
     if g.get('gate'):
         word = 'Go' if g['verdict'] == 'go' else 'No-go' if g['verdict'] == 'nogo' else g['verdict']
         if not re.match(r'\s*Gate %s: %s\b' % (g['gate'], re.escape(word)), str(note)):
             note = 'Gate %s: %s. %s' % (g['gate'], word, str(note).strip())
+    hand = context_guard.handoff_task(d['moves'], ticket, key, g['verdict']) if g.get('gate') else []
+    if hand:   # support move 1158 (fixed per move 1192): a No-go on a builder past 150k carries its hand-off in its own thread line
+        note = str(note).strip() + ' ' + ' '.join(h for _, h in hand)
     n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
     m = {'n': n, 'event': 'record', 'kind': kind, 'note': str(note).strip()[:8000], 'role': str(role).strip()[:40], 'session': str(session).strip()[:80],
          'links': [str(x).strip()[:300] for x in (links or []) if str(x).strip()], 'evidence': str(note).strip()[:2000]}
@@ -406,6 +416,8 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
     if cost is not None:
         m['cost_usd'] = round(max(0.0, min(float(cost), 100000.0)), 2)
     m.update(g)
+    if hand:
+        m['handoff_for'] = [b for b, _ in hand]
     m['at'] = (now or datetime.datetime.now(datetime.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')   # the stop hook and release-send's retry read it
     d['moves'].append(m)
     return n
@@ -548,6 +560,17 @@ if __name__ == '__main__':
         for t, k in got:
             print('support ticket %s key %s' % ('#%s' % t if t else '(number not yet on main)', k))
         sys.exit(0 if got else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == 'context-check':   # support move 1158: the stated assumption's measure
+        a = argparse.ArgumentParser(prog='support_move.py context-check')
+        a.add_argument('--since', type=int, default=1181, help='moves after this n (1181: the guard\'s own build start)')
+        x = a.parse_args(sys.argv[2:])
+        import context_guard
+        d = json.load(open(FILE)) if os.path.exists(FILE) else {'moves': []}
+        bad = context_guard.unmeasured(d.get('moves') or [], x.since)
+        for m in bad:
+            print('no --context: move %s %s %s on %s' % (m.get('n'), m.get('kind'), m.get('session'), m.get('ticket') or m.get('key')))
+        print('%d builder record(s) after move %d carry no context' % (len(bad), x.since))
+        sys.exit(1 if bad else 0)
     if len(sys.argv) > 1 and sys.argv[1] == 'result':
         a = argparse.ArgumentParser(prog='support_move.py result')
         a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--outcome', required=True, choices=OUTCOMES)

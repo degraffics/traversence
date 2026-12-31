@@ -25,7 +25,7 @@ NOW = datetime.datetime(2026, 12, 31, 15, 0, tzinfo=datetime.timezone.utc)
 def thread_with_misnamed_start():
     """#326's shape: a builder's start that names the session manager."""
     d = {'moves': [{'n': 1, 'event': 'new', 'key': 'k326', 'ticket': T}]}
-    n = sm.add_record(d, 'start', 'r3c started', 'Builder (r3c)', SM, T, now=NOW)
+    n = sm.add_record(d, 'start', 'r3c started', 'Builder (r3c)', SM, T, context=20, now=NOW)   # support move 1158: a builder passes its context
     return d, n
 
 
