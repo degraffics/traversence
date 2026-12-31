@@ -16424,6 +16424,18 @@
    "evidence": "PR #3086 (head 65bc51a004ed556158fc371583bc276a7dc0cd49) re-reviewed: No-go, on two points. What it fixes is right: page text, QUEUEB64/SITESHAREB64, the Done-when quoted words and saw text, and the layout and landing URL are all out of the log; live-read-checks.mjs logs only CHECK PASS/FAIL/UNREAD/BAD, and VALUE prints only numeric groups (a probe: a pattern capturing a name and a number logs '(withheld) 42'). test_live_read_words.py 5 OK, live-read-site-share-test.py 6 OK, node --check OK. (1) Blocking, R7: read=report still prints the whole Report text between REPORT markers in this public repo's log. /api/report.php is behind HEALTH_TOKEN, the same Report as the Control Board's admin view, and Report.php filters no private ticket. Its lines carry ticket titles (Done, Building now, Late and Stalled, failed verifies, open questions), Founder directions with their measures, Tier 5 brief titles and withdrawn zip titles. That is admin-only text, and it bypasses support_move.py's private-ticket guard (#2525). Fix it like the rest: keep report.txt in the artifact only; in the log, print counts per section (or CHECK lines through EXPECT); and change queue.py report to fetch the artifact, or to read only those counts. Or, if a session must have the text, encrypt it to a key the session holds (1214's option a). (2) Blocking, a bug: live-read.mjs line 113 calls summary.push() for each CHECK BAD before line 115 declares 'const summary = []'. Any malformed expect (not JSON, a bad pattern, a check without words) throws 'ReferenceError: Cannot access summary before initialization', so the run dies before reading anything and never prints its CHECK BAD; confirmed with node. Fix: move the two EXPECT lines below the declaration, and add a test with a bad expect. Not blocking: read=expected's summary is counts plus late_ids (ids only), which is fine. The verify's 'sandbox <check>: \u2026 \u00b7 <line>' prints each sandbox_check row's line text; R29 sandbox data isn't a person's, but the row",
    "key": "sm-liveread-words",
    "at": "2026-12-31T15:41:49Z"
+  },
+  {
+   "n": 1229,
+   "event": "record",
+   "kind": "files",
+   "note": "r1 built: listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196 on claude/337-r1 (78cfb7e2), mirror 866ab69. Tests one-menu.php 18/0, short-warm.cjs 6/0; map_check Go; preflight passed. Renders at 1280 and 390 (unclaimed, claimed, admin) in handoffs/337-r1/. Zip check holds one drop, view.php 'show' (the removed card toolkit's script): it needs the CTO's Prior Ruling Check before --drops. Waiting on design, Prior Ruling Check and build gates.",
+   "role": "builder",
+   "session": "session_01CXLi5iZAKezg5SuMEHi9Sz",
+   "links": [],
+   "evidence": "r1 built: listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196 on claude/337-r1 (78cfb7e2), mirror 866ab69. Tests one-menu.php 18/0, short-warm.cjs 6/0; map_check Go; preflight passed. Renders at 1280 and 390 (unclaimed, claimed, admin) in handoffs/337-r1/. Zip check holds one drop, view.php 'show' (the removed card toolkit's script): it needs the CTO's Prior Ruling Check before --drops. Waiting on design, Prior Ruling Check and build gates.",
+   "ticket": 337,
+   "at": "2026-12-31T15:42:01Z"
   }
  ]
 }
