@@ -17410,6 +17410,21 @@
    "evidence": "CTO 1293 fixed: CrawlerIngest::upsertEntity (check) on a held r2-only pair creates the listing hidden + EngineCase identity pair, action 'held'; live same/covered still attach (matched). variants-db 21 ok (926993b5 fails the ingest case), variants 90 ok, identity.php 32 = live. Zip 24d716e299bf91ff526d5c854b0db5e3d9987e89f768f28469220afe6f003e0e (adds app/lib/CrawlerIngest.php), head 1395a1d. Found, pre-existing: upsertEntity stores the ZIP centre (fallbackCoordinates) as a listing's point; publicPlace reads stored points, so a ZIP centre can clear containment.",
    "ticket": 339,
    "at": "2026-12-31T16:54:02Z"
+  },
+  {
+   "n": 1301,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go at zip 926993b5 (PR #3094 head 474282a; diff vs 19640c59 is ListingIdentity::relate/exact, release.json only). Under 0066/R33 no new path for two places on a nation's land, or a nation's parts, to merge by code: (1) exact() now refuses any held pair, so beforeShow's and recheckTick's merges (exact only) never take a held containment pair; (2) relate() clears squash on every held pair before the 'same' promotion, so r2's squash never makes containment 'same': fold() (NpiBulk, OpenLoads) and the import paths (IntakeStager approve fillGaps/covered, OpenLoads closureSignal/listed, NpiBulk drop, AddBusiness) see live's AutoImport::relationTo kind exactly, or 'maybe' (IntakeStager throws for vetting; nothing attaches or merges); (3) a nation's own parts () stay held whatever resolve() clears; only resolve() passes cleared=true after publicPlace false. Checked independently against live mirror ec514a7: variants.php 90 ok; a property sweep of 55,080 relate() cases (nation names, nations' parts, Kayenta/Twin Arrows/Hopi Cultural Center/Smith containment, McDonald's, addresses with N/Highway/Arizona, phones, with and without points): every held pair keeps live's kind (same 660, covered 1100, maybe 36) and none is exact; the only non-held changes are McDonald's/Mc Donald's (squash equal, place->same exact, intended). Live's own containment 'same'/'covered' on a nation's land (fold of two finds, attach) is unchanged by r2 and stays ticket 1289's Suggest a change; on live that pair could even be exact, which r2 now blocks.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5mCDa3XCBSpYvRESDr",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go at zip 926993b5 (PR #3094 head 474282a; diff vs 19640c59 is ListingIdentity::relate/exact, release.json only). Under 0066/R33 no new path for two places on a nation's land, or a nation's parts, to merge by code: (1) exact() now refuses any held pair, so beforeShow's and recheckTick's merges (exact only) never take a held containment pair; (2) relate() clears squash on every held pair before the 'same' promotion, so r2's squash never makes containment 'same': fold() (NpiBulk, OpenLoads) and the import paths (IntakeStager approve fillGaps/covered, OpenLoads closureSignal/listed, NpiBulk drop, AddBusiness) see live's AutoImport::relationTo kind exactly, or 'maybe' (IntakeStager throws for vetting; nothing attaches or merges); (3) a nation's own parts () stay held whatever resolve() clears; only resolve() passes cleared=true after publicPlace false. Checked independently against live mirror ec514a7: variants.php 90 ok; a property sweep of 55,080 relate() cases (nation names, nations' parts, Kayenta/Twin Arrows/Hopi Cultural Center/Smith containment, McDonald's, addresses with N/Highway/Arizona, phones, with and without points): every held pair keeps live's kind (same 660, covered 1100, maybe 36) and none is exact; the only non-held changes are McDonald's/Mc Donald's (squash equal, place->same exact, intended). Live's own containment 'same'/'covered' on a nation's land (fold of two finds, attach) is unchanged by r2 and stays ticket 1289's Suggest a change; on live that pair could even be exact, which r2 now blocks.",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "926993b5d55384ca6b23038edf5f5f7c0af1dfc3d89d1cab8b89f65416aaa516",
+   "at": "2026-12-31T16:54:10Z"
   }
  ]
 }
