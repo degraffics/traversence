@@ -491,6 +491,33 @@
    "expected": "12 passed, 0 failed",
    "stage": "Build",
    "tool": "tools/place-tests/place-cleanup-pages.php"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "the theme page (nothing adopted yet)",
+   "expected": "answers 200 as before (no 301: no redirect exists), its areas, communities and counts as before",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 390,
+   "element": "the theme page (nothing adopted yet)",
+   "expected": "as before; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#will-the-areas-on-traversence-change",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "still says nothing has changed yet; the guard checks names and addresses first, the site then switches by itself, the team can undo it, and an old area's address forwards; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
  ],
  "placement": {
