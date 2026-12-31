@@ -14861,6 +14861,21 @@
    "evidence": "release-send: PR #3075 (place-funnel-r3d2a.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
    "ticket": 326,
    "at": "2026-12-31T04:10:03Z"
+  },
+  {
+   "n": 1108,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Re-gate on head 8eb90c6f (zip sha verified): only ZoneSuggester putRedirect/undoAdoption and release.json changed since move 1104. 0066/R33: (1) the ledger restores each changed row to its exact prior state (a state an earlier Guard-cleared adoption made) and retires rows it made; a reused retired row is put back retired, so Undo revives no address; (2) every new or collapsed target still passes redirectsCheck/isPage (an active zone of this snapshot, whose names and slugs are Guard-cleared or the same keys as the adopted version, rows and slugs kept), so no held, sacred or nation-specific slug can be written or restored as a live redirect; redirectFor only answers unretired rows. (3) putRedirect runs only inside adoptHub after candidate() (guardDone or same keys); r3d2a opens no Guard task, so nothing is adopted or published on live before the code-opened Guard task (r3d2b) is Done. Go.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5kE2ghX3aQYmbUHECe",
+   "links": [],
+   "evidence": "Gate tier4: Go. Re-gate on head 8eb90c6f (zip sha verified): only ZoneSuggester putRedirect/undoAdoption and release.json changed since move 1104. 0066/R33: (1) the ledger restores each changed row to its exact prior state (a state an earlier Guard-cleared adoption made) and retires rows it made; a reused retired row is put back retired, so Undo revives no address; (2) every new or collapsed target still passes redirectsCheck/isPage (an active zone of this snapshot, whose names and slugs are Guard-cleared or the same keys as the adopted version, rows and slugs kept), so no held, sacred or nation-specific slug can be written or restored as a live redirect; redirectFor only answers unretired rows. (3) putRedirect runs only inside adoptHub after candidate() (guardDone or same keys); r3d2a opens no Guard task, so nothing is adopted or published on live before the code-opened Guard task (r3d2b) is Done. Go.",
+   "key": "326",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "00a1dd0c3c35bab7e926c6d1b7ec92be9b2b6bd42a975cc6b377938cff097c57",
+   "at": "2026-12-31T04:10:18Z"
   }
  ]
 }
