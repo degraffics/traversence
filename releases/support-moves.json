@@ -20082,6 +20082,23 @@
    "ticket": 326,
    "context_k": 40,
    "at": "2026-12-31T20:03:18Z"
+  },
+  {
+   "n": 1496,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go, listing-dupes-r3c rebuilt (PR #3103 head b7fd2cf3, zip sha256 b4988827 verified; mirror 21dfeec, the five scoped files unchanged through fbc5dcb). Scope: against 7c2e9ae0 only ListingIdentity.php and release.json changed (DataCleanup, Identity, LiveDupes, FAQ 2600 byte-identical); the fix commit 11581e54 touches only the zip, its json, handoffs/339-r3.md, 339-map.json and variants-db.php (the rest of the PR diff is main merged in). 1460 done as asked: (a) touched's shutdown closure, off CLI and with listings pending, calls fastcgi_finish_request else litespeed_finish_request before flush (as Weather.php:87); (b) recheckRun raises set_time_limit(600) and runs settleOffers and uniqueKey only when event === ''; recheckNow always passes a non-empty event (empty by becomes 'edit'), so flush and LiveDupes never do table-wide work; (c) EVENT_SECONDS 4.0 (recheckNow's optional seconds): the loop stops once spent after at least one listing checked, unread listings come back by ref and join EVENT_MAX's overflow in the ident_checked_at NULL update, so first in line, none dropped; a pair the run stopped before keeps its 'recheck' (the clear skips unread listings); (d) tests present and real (the flush case sets a table where the daily job acts and proves it). No loop: busy guards touched during a recheck, an event calls recheckTick once and nothing re-runs on 'more'. Safe twice: a second flush finds pending empty; read pairs cleared, 'same'/'queue'/'different' skipped. Held pairs never merge: the break sits before any merge, the publicPlace hold and force false unchanged. PHP 8.0: ?float, non-capturing catch, no 8.1+ syntax; php -l clean. No migration. Tests re-run here on MariaDB 10.11, fresh DB each: variants-db 96/0 (the zip before 92/4, the four 1460 cases; live 74/1, the new block's presence check), variants 90/0 (as live), identity.php 35/1 on both zip and live (the shared 'gaps filled only'). Advisory, not blocking, already in 2c's list: OpenLoads::recheck (api/crawl/loads.php, the worker's call) still calls recheckTick with no event, so a load runs the daily job's offers and unique key; pass 'load' in 2c.",
+   "role": "CTO",
+   "session": "session_01CXLi5hKG7gSxhKRNF19ggi",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3103"
+   ],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go, listing-dupes-r3c rebuilt (PR #3103 head b7fd2cf3, zip sha256 b4988827 verified; mirror 21dfeec, the five scoped files unchanged through fbc5dcb). Scope: against 7c2e9ae0 only ListingIdentity.php and release.json changed (DataCleanup, Identity, LiveDupes, FAQ 2600 byte-identical); the fix commit 11581e54 touches only the zip, its json, handoffs/339-r3.md, 339-map.json and variants-db.php (the rest of the PR diff is main merged in). 1460 done as asked: (a) touched's shutdown closure, off CLI and with listings pending, calls fastcgi_finish_request else litespeed_finish_request before flush (as Weather.php:87); (b) recheckRun raises set_time_limit(600) and runs settleOffers and uniqueKey only when event === ''; recheckNow always passes a non-empty event (empty by becomes 'edit'), so flush and LiveDupes never do table-wide work; (c) EVENT_SECONDS 4.0 (recheckNow's optional seconds): the loop stops once spent after at least one listing checked, unread listings come back by ref and join EVENT_MAX's overflow in the ident_checked_at NULL update, so first in line, none dropped; a pair the run stopped before keeps its 'recheck' (the clear skips unread listings); (d) tests present and real (the flush case sets a table where the daily job acts and proves it). No loop: busy guards touched during a recheck, an event calls recheckTick once and nothing re-runs on 'more'. Safe twice: a second flush finds pending empty; read pairs cleared, 'same'/'queue'/'different' skipped. Held pairs never merge: the break sits before any merge, the publicPlace hold and force false unchanged. PHP 8.0: ?float, non-capturing catch, no 8.1+ syntax; php -l clean. No migration. Tests re-run here on MariaDB 10.11, fresh DB each: variants-db 96/0 (the zip before 92/4, the four 1460 cases; live 74/1, the new block's presence check), variants 90/0 (as live), identity.php 35/1 on both zip and live (the shared 'gaps filled only'). Advisory, not blocking, already in 2c's list: Op",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805",
+   "at": "2026-12-31T20:03:31Z"
   }
  ]
 }
