@@ -18405,6 +18405,21 @@
    "verdict": "go",
    "sha": "add3d54bb7f12170ec3c43511b8b5575948e6db631a6ee2000f724e9aa4a9170",
    "at": "2026-12-31T18:38:28Z"
+  },
+  {
+   "n": 1374,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build No-go: place-funnel-r3d2b2 (PR #3097 head 64f065d). The code passes; two defects block it. (1) Blocking: the PR's deliveries/README.md drops 1115 rows of the delivery log (main has 1117 zip rows; the PR has 1), because send.py rewrote it from a sparse checkout. Restore main's file plus this one row, as #338 did. (2) R26/R7: after ASK_AGAIN, the zone-names-stuck ticket tells the PM to have the Editorial Director add names on the naming ticket, but onNamingDone only matches zone_naming.task_id, so a task the PM adds there is never read and the names are never written. Admin Zones then shows that done task as 'open \u2026 Until it is done'. Fix: let a PM-added naming task on that ticket be taken (e.g. match open naming rows by ticket, or have the stuck path open a tracked task), and give the stuck state its own true line. Passed: zip sha matches; laid over live 1478ef7, the 5 files differ only by the planned changes (no reversions). zone-guard 44, zone-adopt 49, zone-visible 38, zone-suggester 48, place-resolver 45: all ok. php -l clean. PHP 8.0: no 8.1+ features. zone_naming is CREATE TABLE IF NOT EXISTS in ensureAdoption (safe twice, no ALTER, R34) and named in FOLLOWS. Both geo_hubs.name UPDATEs carry a data_reason, write only name (role='zone'), run in one transaction, and back up the old names in zone_naming.backup. undoNames re-checks can(). ASK_AGAIN is bounded (2 re-asks, then one ticket). The Guard and naming openers run once (placeholder PK, taken back on failure).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kV54De6ERGVEZ2xvA",
+   "links": [],
+   "evidence": "Gate build: No-go. Build No-go: place-funnel-r3d2b2 (PR #3097 head 64f065d). The code passes; two defects block it. (1) Blocking: the PR's deliveries/README.md drops 1115 rows of the delivery log (main has 1117 zip rows; the PR has 1), because send.py rewrote it from a sparse checkout. Restore main's file plus this one row, as #338 did. (2) R26/R7: after ASK_AGAIN, the zone-names-stuck ticket tells the PM to have the Editorial Director add names on the naming ticket, but onNamingDone only matches zone_naming.task_id, so a task the PM adds there is never read and the names are never written. Admin Zones then shows that done task as 'open \u2026 Until it is done'. Fix: let a PM-added naming task on that ticket be taken (e.g. match open naming rows by ticket, or have the stuck path open a tracked task), and give the stuck state its own true line. Passed: zip sha matches; laid over live 1478ef7, the 5 files differ only by the planned changes (no reversions). zone-guard 44, zone-adopt 49, zone-visible 38, zone-suggester 48, place-resolver 45: all ok. php -l clean. PHP 8.0: no 8.1+ features. zone_naming is CREATE TABLE IF NOT EXISTS in ensureAdoption (safe twice, no ALTER, R34) and named in FOLLOWS. Both geo_hubs.name UPDATEs carry a data_reason, write only name (role='zone'), run in one transaction, and back up the old names in zone_naming.backup. undoNames re-checks can(). ASK_AGAIN is bounded (2 re-asks, then one ticket). The Guard and naming openers run once (placeholder PK, taken back on failure).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "73fb6bf5163ff96c639d48dfa02c160432494bdccfa40c9547dc99cfff95b2a0",
+   "at": "2026-12-31T18:38:41Z"
   }
  ]
 }
