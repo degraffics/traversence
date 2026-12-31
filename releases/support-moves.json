@@ -21377,6 +21377,21 @@
    "ticket": 405,
    "context_k": 120,
    "at": "2026-12-31T21:12:10Z"
+  },
+  {
+   "n": 1591,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #405 (sm-test-copies-root), PR #3106 head f4b34c9f, tools only; clears my No-go 1589. Change since 9028f230: args_guard.sh collapses every run of slashes after pwd -P, for the path and for $HOME (tv_guard_squash), and test_args_guard.py adds a shell case run under dash and bash; the 5 tests pass. Re-probed under bash and dash, as source and destination: '//', '//root', '//usr', '///root/', '//tmp', a symlink to / plus /root, /usr, /home and /tmp, a symlink to / itself, $HOME, /tmp/.., a symlink to $HOME and one to /tmp are all refused; only ordinary deep folders and a new folder under an existing one pass. args_guard.php is unchanged and refused every form at 1589; the guarded suites ran unchanged then, and nothing outside the guard and its test changed since.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #405 (sm-test-copies-root), PR #3106 head f4b34c9f, tools only; clears my No-go 1589. Change since 9028f230: args_guard.sh collapses every run of slashes after pwd -P, for the path and for $HOME (tv_guard_squash), and test_args_guard.py adds a shell case run under dash and bash; the 5 tests pass. Re-probed under bash and dash, as source and destination: '//', '//root', '//usr', '///root/', '//tmp', a symlink to / plus /root, /usr, /home and /tmp, a symlink to / itself, $HOME, /tmp/.., a symlink to $HOME and one to /tmp are all refused; only ordinary deep folders and a new folder under an existing one pass. args_guard.php is unchanged and refused every form at 1589; the guarded suites ran unchanged then, and nothing outside the guard and its test changed since.",
+   "ticket": 405,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "f4b34c9f0adf5c16372905ad4432e73383b7305d",
+   "at": "2026-12-31T21:12:46Z"
   }
  ]
 }
