@@ -16,6 +16,7 @@ ini_set('log_errors', '1'); ini_set('display_errors', 'stderr'); ini_set('error_
 foreach (['http_proxy', 'https_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'all_proxy'] as $pv) putenv($pv . '=http://127.0.0.1:9');
 putenv('no_proxy='); putenv('NO_PROXY=');
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__, 2) . '/args_guard.php'; tv_args_guard('php run.php <root>/app [suite ...]', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_dir($src . '/lib')) { fwrite(STDERR, "usage: php run.php <root>/app [suite ...]\n"); exit(2); }
 $only = array_slice($argv, 2);
 // a copy of app/ beside its root (its .env found the same four folders up), with email and push stood in (dispatcher-tests/r1)

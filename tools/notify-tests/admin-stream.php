@@ -10,6 +10,7 @@
 //   Pulse, Workspaces, StaffLogin and IntakeStager there.
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php admin-stream.php <site dir with app/ and website/>', ['site' => [$src, 'app/lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_dir($src . '/app/lib') || !is_dir($src . '/website')) { fwrite(STDERR, "usage: php admin-stream.php <site dir with app/ and website/>\n"); exit(2); }
 $root = sys_get_temp_dir() . '/tv-adm-' . getmypid();
 exec('mkdir -p ' . escapeshellarg($root) . ' && cp -r ' . escapeshellarg($src . '/app') . ' ' . escapeshellarg($src . '/website') . ' ' . escapeshellarg($root), $o, $rc);

@@ -2,6 +2,22 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
+   "path": "app/lib/PlaceCoverage.php",
+   "functions": [
+    "count",
+    "detail"
+   ],
+   "kind": "change",
+   "session": "st-1616-261231224252",
+   "why": "release place-coverage-oos.zip",
+   "since": "2026-12-31T22:47:04Z",
+   "expires": "2027-01-01T02:47:04Z",
+   "release": "place-coverage-oos.zip",
+   "callers": {}
+  }
+ ],
+ "lapsed": [
+  {
    "path": "app/lib/CrawlerIngest.php",
    "functions": [],
    "kind": "change",
@@ -10,152 +26,9 @@
    "since": "2026-12-31T18:19:35Z",
    "expires": "2026-12-31T22:19:35Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-31T22:47:04Z"
   },
-  {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "startReady",
-    "sweep"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kPZRbNsKs18sGGb7N",
-   "why": "#399 \u00b7 sm-sweep-starve: the sweep skips tasks held only by the cap (support #399, move 1443)",
-   "since": "2026-12-31T20:04:14Z",
-   "expires": "2027-01-01T00:04:14Z",
-   "release": "sq-drain-399c",
-   "callers": {
-    "startReady": [
-     "app/lib/SupportQueue.php"
-    ],
-    "sweep": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
-   "path": "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5kPZRbNsKs18sGGb7N",
-   "why": "#399 \u00b7 sm-sweep-starve: the FAQ says code checks never wait behind tasks in line (support #399, move 1443)",
-   "since": "2026-12-31T20:13:47Z",
-   "expires": "2027-01-01T00:13:47Z",
-   "release": "sq-drain-399c",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/cleanup-console.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/business/portal.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/EngineCase.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/crawler/OpenLoads.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/scripts/identity_recheck_tick.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "website/business/api.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "website/business/router.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:14Z",
-   "expires": "2027-01-01T00:18:14Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/IdentityOwner.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:17Z",
-   "expires": "2027-01-01T00:18:17Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/IdentityLedger.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5khi565hq916PH7397",
-   "why": "#339 \u00b7 #339 r3d fix for R&QA No-go 1515",
-   "since": "2026-12-31T20:18:17Z",
-   "expires": "2027-01-01T00:18:17Z",
-   "release": "listing-dupes-r3d",
-   "callers": {}
-  }
- ],
- "lapsed": [
   {
    "path": "app/lib/staging-tables.php",
    "functions": [],
@@ -853,18 +726,6 @@
   },
   {
    "path": "app/lib/CartHeldDomain.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",
-   "why": "#2372 \u00b7 #2372 R2: the item adapters",
-   "since": "2026-12-25T20:20:05Z",
-   "expires": "2026-12-26T00:20:05Z",
-   "release": "2372-r2",
-   "callers": {},
-   "lapsed": "2026-12-26T01:03:51Z"
-  },
-  {
-   "path": "app/lib/CartHeldRenewal.php",
    "functions": [],
    "kind": "add",
    "session": "session_01CXLi5iUE9kFn6JmUBU5D5u",

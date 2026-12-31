@@ -491,5 +491,9 @@ foreach (['nosteps' => 'engine_steps not there', 'raisefail' => 'the step\'s wri
     passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' ' . $md, $rc);
     $t("no step can be raised ($why): shown with a ticket (its own process)", $rc === 0);
 }
+// #339 r3 part 2c: "Is this also yours?" (IdentityOwner) and the identity ledger (IdentityLedger), its own process and fixtures
+$pdo->exec('DROP TABLE IF EXISTS engine_steps');   // the raisefail case's broken table: owner-ledger-db makes its own
+passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/owner-ledger-db.php') . ' ' . escapeshellarg($app), $rc);
+$t('the owner\'s question and the identity ledger (owner-ledger-db.php, its own process)', $rc === 0);
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

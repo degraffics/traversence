@@ -7,6 +7,7 @@
 //   AgeGate and Tags there), and if Notify::KINDS doesn't have step 7's kinds yet they're added to that copy only.
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php step7.php <app dir>', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_dir($src . '/lib')) { fwrite(STDERR, "usage: php step7.php <app dir>\n"); exit(2); }
 $app = sys_get_temp_dir() . '/tv-step7-' . getmypid();
 exec('cp -r ' . escapeshellarg($src) . ' ' . escapeshellarg($app), $o, $rc);
