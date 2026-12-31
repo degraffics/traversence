@@ -23286,6 +23286,21 @@
    "verdict": "approve",
    "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
    "at": "2026-12-31T23:52:41Z"
+  },
+  {
+   "n": 1742,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on place-funnel-r3e at zip f86ca5f2 (PR #3107 head 40ff81c; sha256 matches). This replaces my Go 1730 on 6d90a3c6. Diff against 6d90a3c6: checkNames() only, plus release.json; cluster-tools.php is byte-identical. The nation check is now one closure, $nationOf, with the same five tests as before: raw and unmarked text, NEAR patterns, word runs. It runs on the address with its dashes read as spaces, and on address plus name when the name alone is clean. Either hit stores slug '' and name '', with only a reason naming the nation, a public fact under 0066 and R33. The name-slot case still blanks only the name. Order kept: held checks, then nation, then the rest (Guard No-gos 1727 and 1732, move 1737). It refuses more only on the safe side, and a match error fails closed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 244 ok, 2 failed. Both are the same environment failures as before, from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq). On 6d90a3c6 the same file fails 9, so the new 1732 checks fail before the fix and pass after. My 1722 advisory still stands for the next naming release. Send order unchanged: after r3d2b2 (live).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on place-funnel-r3e at zip f86ca5f2 (PR #3107 head 40ff81c; sha256 matches). This replaces my Go 1730 on 6d90a3c6. Diff against 6d90a3c6: checkNames() only, plus release.json; cluster-tools.php is byte-identical. The nation check is now one closure, $nationOf, with the same five tests as before: raw and unmarked text, NEAR patterns, word runs. It runs on the address with its dashes read as spaces, and on address plus name when the name alone is clean. Either hit stores slug '' and name '', with only a reason naming the nation, a public fact under 0066 and R33. The name-slot case still blanks only the name. Order kept: held checks, then nation, then the rest (Guard No-gos 1727 and 1732, move 1737). It refuses more only on the safe side, and a match error fails closed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 244 ok, 2 failed. Both are the same environment failures as before, from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq). On 6d90a3c6 the same file fails 9, so the new 1732 checks fail before the fix and pass after. My 1722 advisory still stands for the next naming release. Send order unchanged: after r3d2b2 (live).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
+   "at": "2026-12-31T23:53:26Z"
   }
  ]
 }
