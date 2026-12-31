@@ -16210,6 +16210,18 @@
    "evidence": "fix No-go 1210",
    "key": "sm-runs-to-support",
    "at": "2026-12-31T15:23:17Z"
+  },
+  {
+   "n": 1212,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3088 (head 8449a46c7ce439f528173f138045dac6cd87ec84) reviewed: Go. It's test-only: tools/listing-tests/handled-review.php and the README. The endpoint call now captures stderr, takes the last line's JSON when a notice comes first, and otherwise returns endpoint_error with the endpoint's own words. A probe stops with exit 2 and shows that error, never a bare []. Checked: on a full live root (mirror app/ and website/) 6 passed, ec=0. With app/lib/CrawlerIngest.php removed, as in a sparse checkout, it stops with the STOP line and ec=2 instead of failing on []. The shell argument quoting is unchanged (escapeshellarg). No site release is involved.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3088 (head 8449a46c7ce439f528173f138045dac6cd87ec84) reviewed: Go. It's test-only: tools/listing-tests/handled-review.php and the README. The endpoint call now captures stderr, takes the last line's JSON when a notice comes first, and otherwise returns endpoint_error with the endpoint's own words. A probe stops with exit 2 and shows that error, never a bare []. Checked: on a full live root (mirror app/ and website/) 6 passed, ec=0. With app/lib/CrawlerIngest.php removed, as in a sparse checkout, it stops with the STOP line and ec=2 instead of failing on []. The shell argument quoting is unchanged (escapeshellarg). No site release is involved.",
+   "key": "handled-review-fails",
+   "at": "2026-12-31T15:24:03Z"
   }
  ]
 }
