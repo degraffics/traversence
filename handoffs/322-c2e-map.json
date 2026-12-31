@@ -1,0 +1,229 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c2e",
+ "checked_against": "degraffics/traverse-3way-sync main 60b6f22 (Sync: 2026-12-31 03:31 UTC; CartHold::ON true, C2d2 live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/qr/offer.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodeOffers.php:make"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodeOffers.php:addToCart"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartCheckout.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHold.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CartHoldOwnCode.php:fulfil"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodes.php:sell"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/OwnCodeLedger.php:add"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Orders.php:chargebackResolved"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "own_code_log",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cart_plans",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "cart_hold_items",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/CartHold.php:place",
+  "app/lib/CartCheckout.php:place",
+  "app/lib/OwnCodeLedger.php:add",
+  "app/lib/OwnCodes.php:tick",
+  "app/lib/CartPlans.php:add",
+  "app/lib/Billing.php:canManage",
+  "app/lib/Mailer.php:send",
+  "app/lib/ShortCodes.php:memberDynamic",
+  "app/lib/ShortCodes.php:listingDynamic",
+  "app/lib/Orders.php:chargeback"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/OwnCodeOffers.php",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "offer",
+     "own_code_offer",
+     "OwnCodeOffers",
+     "for a price"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php:357: HOW['offer'] greyed as coming (C2b-C2d), the only offer path before this release",
+     "decisions/0094-trvgo-short-links-and-qr-codes.md: the QR plan and Core and up carry dynamic codes (the plan kind)",
+     "app/lib/CartHeldDomain.php: a oneoff cart line by its own row (the pattern the offer line follows)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/CartHoldOwnCode.php",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "CartHoldAdapter",
+     "CartHold::adapt"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/CartPaidItems.php:154: CartItem adapters register by kind (reused: CartHoldOwnCode extends CartItem)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/OwnCodes.php:sell",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "sell",
+     "how' => 'offer"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php:assign: the same owner change and ledger grant row, for free grants (sell is its paid twin, called only from fulfil)"
+    ]
+   }
+  },
+  {
+   "ref": "website/qr/offer.php",
+   "kind": "page",
+   "search": {
+    "terms": [
+     "offer.php",
+     "/qr/offer"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "exits": [
+  {
+   "state": "offered",
+   "opens": "OwnCodeOffers::make (staff, market/codes.assign)",
+   "closes": [
+    "paid: OwnCodes::sell in fulfil after the capture",
+    "withdrawn: staff Withdraw (refused while its order is going through)",
+    "declined: the account's No thanks (Undo reopens while its last day hasn't passed)",
+    "expired: past its last day (read at once; own_codes_tick records the row)"
+   ]
+  },
+  {
+   "state": "sold",
+   "opens": "OwnCodes::sell in fulfil",
+   "closes": [
+    "refunded or charged back: OwnCodes::saleBack (back to us, a reversal row)",
+    "disputed: paused (OwnCodes::salePause) until won (on again) or lost (back to us)"
+   ]
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "Offer it for a price on one of our codes; the drawer's Offer line and Withdraw; a sold code's drawer",
+   "expected": "the offer recorded and emailed; the code ours until paid; place and capture move it with a ledger sale row; a sale has no Undo; withdrawn, declined and expired lines refused before any hold",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/offers.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 390,
+   "element": "Offer it for a price on one of our codes",
+   "expected": "asks the account, the kind, the price ($5 to $500), the last day and why; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 390,
+   "element": "What are Traversence's own GO Codes?",
+   "expected": "says one may be offered for a price or for starting the QR plan, paid through the normal checkout, ours until paid; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "New page /qr/offer.php: only the account it's for sees the offer (others: sign in with that account or ask our team); reached from the offer's email, never a menu.",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/qr/offer.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ }
+}
