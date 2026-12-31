@@ -997,9 +997,9 @@ def live_releases(docs=DOCS):
 def release_live(d, docs=DOCS, only=None):
     """Release every claim whose release is live, and report lapsed ones. Returns (released, lapsed). #2061 (move 14443): a claim
     taken with no --release goes too once a zip its session sent, carrying that file, is Live and byte-checked (#722's TeamRunner.php).
-    sm-claims-on-live: a claim's release matches with or without '.zip'. only: the stems of the Live delivery commits just pushed (the
-    claims-on-live workflow); their claims go even before the full scan agrees, and the full scan runs as well."""
-    live = {stem(z) for z in live_releases(docs)} | {stem(z) for z in (only or ())}
+    sm-claims-on-live: a claim's release matches with or without '.zip'. only (the stems the claims-on-live push's commit text names) never
+    releases anything by itself: a claim goes only when main's delivery record for its release is live (Release & QA, move 1180)."""
+    live = {stem(z) for z in live_releases(docs)}
     gone = [c for c in d['claims'] if (c.get('release') and stem(c['release']) in live) or
             (not c.get('release') and holder(c, docs, run_state=lambda _r: None)[1].endswith('is Live and byte-checked'))]
     d['claims'] = [c for c in d['claims'] if c not in gone]

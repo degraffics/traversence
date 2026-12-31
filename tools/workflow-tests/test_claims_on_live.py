@@ -93,6 +93,19 @@ class ClaimsOnLive(unittest.TestCase):
         self.release_live(self.before, self.before)
         self.assertEqual(len(self.main_claims()), len(CLAIMS))
 
+    def test_commit_text_alone_never_releases(self):   # Release & QA, move 1180
+        seed = tempfile.mkdtemp()
+        subprocess.run(['git', 'clone', '-q', self.origin, seed], check=True, capture_output=True)
+        with open(os.path.join(seed, 'deliveries', 'place-funnel-r3d2b2.json'), 'w') as f:
+            json.dump(dict(live('place-funnel-r3d2b2.zip', 925), status='sent'), f)
+        git(seed, 'add', '-A'); git(seed, 'commit', '-qm', 'Delivery place-funnel-r3d2b2: live (release #925, byte-checked)')
+        git(seed, 'push', '-q', 'origin', 'main')
+        after = git(seed, 'rev-parse', 'HEAD')
+        git(self.docs, 'fetch', '-q', 'origin', 'main')
+        self.assertEqual(C.release_live({'claims': [dict(CLAIMS[3])], 'lapsed': []}, self.docs, only=['place-funnel-r3d2b2'])[0], [])
+        self.release_live(self.after, after)
+        self.assertIn('place-funnel-r3d2b2.zip', [c['release'] for c in self.main_claims()])
+
     def test_workflow_runs_it_on_the_deliveries_push(self):
         wf = open(os.path.join(DOCS, '.github', 'workflows', 'claims-on-live.yml')).read()
         self.assertIn("paths: ['deliveries/*.json']", wf)
