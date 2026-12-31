@@ -1,0 +1,34 @@
+{
+ "zip": "trvgo-claim-c4b.zip",
+ "built_on": "412a22c Sync: 2026-12-30 23:25 UTC",
+ "recorded": "2026-12-31 00:42 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): C4b (#322, Jason's Tier 5 ruling move 1012: \"turn on card reading\"): AiClient FEATURES claim_card on by default (Haiku, 50 a day, AiClient::allow: the cap, the floor, every call recorded), its note citing the ruling; a migration (data_reason, safe twice) switches a saved off ai_features row on; ClaimCard::read marks a read held by a limit (no call, no ticket) and opens one ticket (claim-card-read) only when the call fails; claim-card.js says the held reason and type it in instead (R26); FAQ 2725 says reading is on. Tests c4b-read 25 ok, c4-card 78 ok, c3-onboarding 76 ok, c4-render --on 70 ok. built on Sync: 2026-12-30 23:25 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/lib/AiClient.php": {
+   "sha256": "742cdde9aab4210f3c7b92b9497b5fecd58ed299c22e95662995320f0e00d9e9",
+   "live": false
+  },
+  "app/lib/ClaimCard.php": {
+   "sha256": "83204b592c1623d70bfee49719eef83cffb010d60950e0f72afee73671bfd5bc",
+   "live": false
+  },
+  "app/migrations/2026-12-30_claim_card_on_322.sql": {
+   "sha256": "433ce9abb89574a89cd6e55815ce92dd2c58855e21202777cfb107a98a63f665",
+   "live": false
+  },
+  "app/ui/faq/030-the-directory-get-local/2725-can-i-snap-my-business-card-when-i-claim-or-add-my-business.md": {
+   "sha256": "584af2ae3007b37b5ef3d13f93c8d9d0f4fbc8121adc15ad9388d3f23c99f8e7",
+   "live": false
+  },
+  "website/claim.php": {
+   "sha256": "d4ce271aa9d1259b53966c5622258e5c75dee8a8db51a8b9d2c6d42b0603fd78",
+   "live": false
+  },
+  "website/js/claim-card.js": {
+   "sha256": "bdb59c60f67762540dbb84c7bbd636565bb1876ad46d75999619baed8e276417",
+   "live": false
+  }
+ }
+}

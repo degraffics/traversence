@@ -1,0 +1,120 @@
+{
+ "ticket": 322,
+ "release": "trvgo-claim-c4b",
+ "checked_against": "degraffics/traverse-3way-sync main 412a22c (Sync: 2026-12-30 23:25 UTC)",
+ "path": [
+  {
+   "kind": "route",
+   "name": "website/claim.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/claim-card.js"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/upload.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/upload-targets.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ClaimCard.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AiClient.php:allow"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/AiClient.php:feature"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "ai_features",
+   "access": "write",
+   "where": "live-db",
+   "migration": "app/migrations/2026-11-16_ai_provider.sql",
+   "note": "ai_features is AI use's table on the main database (AiClient::feature, setFeature); release-b1 delivered its provider column. This release's app/migrations/2026-12-30_claim_card_on_322.sql only updates one row."
+  },
+  {
+   "kind": "table",
+   "name": "ai_jobs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "listing_claims",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/AiClient.php:allow",
+  "app/lib/AiClient.php:feature",
+  "app/lib/AiClient.php:claudeRead",
+  "app/lib/AiClient.php:record",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/ClaimCard.php:read",
+  "app/lib/ClaimCard.php:reading"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "with claim_card on: a card photo fills the empty fields, each marked Read from your card — please double-check., with the NAP tip; held or failed says type it in instead",
+   "expected": "a read fills; the day's runs, the cap or the floor hold it with no call and no ticket; a real failure opens one ticket",
+   "stage": "Build",
+   "tool": "tools/claim-tests/c4b-read.php"
+  },
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "the card box with reading on, the C4 card checks unchanged",
+   "expected": "C4's checks pass with the default on",
+   "stage": "Build",
+   "tool": "tools/claim-tests/c4-card.php"
+  },
+  {
+   "page": "/claim.php?new=1",
+   "account": "none",
+   "width": 390,
+   "element": "the card box on Add, signed out: Snap a Photo of Your Business Card and the privacy note, with no \"Filling this in from your card is coming\" line (reading on)",
+   "expected": "the button and note show; the coming line is gone; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/config/ai",
+   "account": "executive",
+   "width": 1280,
+   "element": "Read a business card on the claim page",
+   "expected": "on, Haiku, 50 a day, its note citing Jason's ruling (ticket 322 move 1012)",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: /claim.php exists (site-audit/pages.md). Its card box's 'coming' line gives way to the live read once claim_card is on.",
+ "public_page": {
+  "pages_entry": "/claim.php?listing=",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "placement": {
+  "module": "local",
+  "aos_workspace": "3",
+  "quote": "Directory & Places (Get Local 360° Workspace)"
+ }
+}
