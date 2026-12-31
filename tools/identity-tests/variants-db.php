@@ -1,6 +1,7 @@
 <?php
 // tools/identity-tests/variants-db.php: #339 r2, resolve() reads a public place for the containment rule (Guard moves 1270, 1273):
 // either listing's kind, the find's point and the twin's stored point inside a nation's shape; a read that can't answer holds.
+// Guard move 1278: nation_shapes with no rows is not loaded (held), and with no point anywhere containment is held.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -31,12 +32,27 @@ if ($mode === 'noshapes') {   // the boundaries not loaded: a containment match 
     $t('the nations\' boundaries unreadable: one name inside the other is held, not exact', $r['id'] === $h && !$r['exact'], $r);
     echo "  (noshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
+if ($mode === 'emptyshapes') {   // Guard 1278 (1): the tables there but nation_shapes empty answers "off every land": not loaded, held
+    $pdo->exec('DELETE FROM nation_shapes');
+    $h = $mk('Second Mesa Trading Post Annex', 903, '928-734-0952', '2 Main St', 35.80, -110.40);
+    $r = ListingIdentity::resolve($pdo, ['name' => 'Second Mesa Trading Post', 'zip' => '85936', 'phone' => '928-734-0952', 'address' => '2 Main St', 'lat' => 35.80, 'lng' => -110.40]);
+    $t('nation_shapes present but empty: one name inside the other (points inside the real shape) is held, not exact', $r['id'] === $h && $r['kind'] === 'same' && !$r['exact'], $r);
+    $h = $mk('Show Low Hardware Supply', 903, '928-537-0953', '4 Main St', 34.25, -110.03);
+    $r = ListingIdentity::resolve($pdo, ['name' => 'Show Low Hardware', 'zip' => '85936', 'phone' => '928-537-0953', 'address' => '4 Main St']);
+    $t('nation_shapes empty: even a point off every land can\'t be cleared, held', $r['id'] === $h && !$r['exact'], $r);
+    echo "  (emptyshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
+}
 $a = $mk('Apache County Justice of the Peace', 902, '928-337-0906', '70 W 3rd S');
 $r = ListingIdentity::resolve($pdo, ['name' => 'Apache Justice of the Peace', 'zip' => '85936', 'phone' => '928-337-0906', 'address' => '70 W 3rd S']);
 $t('a public place (Claims::kind public), one name inside the other: the same, not exact (to the identity queue)', $r['kind'] === 'same' && $r['id'] === $a && !$r['exact'], $r);
 $b = $mk('Acdc Design & Fabrication', 903, '928-537-0905', '1500 W Mcneil St');
 $r = ListingIdentity::resolve($pdo, ['name' => 'Acdc Design', 'zip' => '85936', 'phone' => '928-537-0905', 'address' => '1500 W Mcneil St']);
-$t('a business, one name inside the other, same phone and address: exact', $r['kind'] === 'same' && $r['id'] === $b && $r['exact'], $r);
+$t('Guard 1278 (2): businesses, one name inside the other, same phone and address, no point on either or the find: the same, held (not exact)', $r['kind'] === 'same' && $r['id'] === $b && !$r['exact'], $r);
+$b2 = $mk('Kayenta Auto Parts & Service', 903, '928-697-0906', '12 Hwy 163');   // on a nation's land in life, no point anywhere: no address check can clear it
+$r = ListingIdentity::resolve($pdo, ['name' => 'Kayenta Auto Parts', 'zip' => '85936', 'phone' => '928-697-0906', 'address' => '12 Hwy 163']);
+$t('Guard 1278 (2): no point anywhere, a business on a nation\'s land by its address only: held, not exact', $r['id'] === $b2 && $r['kind'] === 'same' && !$r['exact'], $r);
+$r = ListingIdentity::resolve($pdo, ['name' => 'Acdc Design', 'zip' => '85936', 'phone' => '928-537-0905', 'address' => '1500 W Mcneil St', 'lat' => 34.25, 'lng' => -110.03]);
+$t('the same business pair, the find with a point off every nation\'s land: exact', $r['id'] === $b && $r['exact'], $r);
 // Guard 1273 (1): a business-kind twin inside a nation's shape, the find with no point of its own
 foreach ([['Hopi Cultural Center', 'Hopi Cultural Center Restaurant'], ['Navajo Arts and Crafts Enterprise', 'Navajo Arts and Crafts Enterprise Gallery'], ['Hopi Health Care Center', 'Hopi Health Care Center Pharmacy']] as $i => [$x, $y]) {
     $tw = $mk($y, 903, '928-734-09' . (60 + $i), '5 Hwy 264', 35.80, -110.40);
@@ -58,5 +74,7 @@ $t('a kind that can\'t be read: held, not exact', $r['id'] === $tw && !$r['exact
 $pdo->exec('RENAME TABLE categories_away TO categories');
 passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' noshapes', $rc);
 $t('the boundaries-not-loaded case (its own process: Nations::ready is read once a run)', $rc === 0);
+passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' emptyshapes', $rc);
+$t('the boundaries-empty case (its own process)', $rc === 0);
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

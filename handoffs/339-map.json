@@ -52,7 +52,7 @@
    "where": "live-db"
   }
  ],
- "data_note": "Read only, through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3).",
+ "data_note": "Read only (shapesLoaded reads one row of nation_shapes; Guard move 1278), through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3).",
  "reuse": [
   "app/lib/ListingIdentity.php:metres",
   "app/lib/ListingIdentity.php:setting",
@@ -207,6 +207,28 @@
      "live mirror"
     ],
     "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:shapesLoaded",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "nation_shapes",
+     "Nations::ready",
+     "shapes loaded",
+     "SELECT 1 FROM nation_shapes"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Nations.php:30 ready (the tables answer; true on an empty table, kept: Nations::all and other callers need the nations without shapes)",
+     "app/lib/Themes.php:273 and app/lib/ZoneSuggester.php:416 COUNT(*) of nation_shapes as a cache hash (not a loaded check)"
+    ]
    }
   }
  ],
