@@ -22,7 +22,7 @@
    "session": "session_01CXLi5kMCXnnTmjFzRDVhLu",
    "why": "#399 \u00b7 support #399: code-settled tasks run while the queue is paused, so Incoming moves to Diagnosing",
    "since": "2026-12-31T18:43:45Z",
-   "expires": "2026-12-31T22:43:45Z",
+   "expires": "2026-12-31T22:58:12Z",
    "release": "",
    "callers": {
     "sweep": [
@@ -64,69 +64,109 @@
    "callers": {}
   },
   {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "applyActions",
+    "lostBuilds",
+    "lostCalls",
+    "onBatchAnswer",
+    "onBuildAnswer",
+    "onCannot",
+    "pause",
+    "startReady",
+    "toBuildJob",
+    "toSession"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m8N92wVKfgvKcfqAc",
+   "why": "#399 \u00b7 #399 sq-drain-399b: RUN_CAP and its helpers",
+   "since": "2026-12-31T19:04:13Z",
+   "expires": "2026-12-31T23:19:43Z",
+   "release": "sq-drain-399b",
+   "callers": {
+    "onBatchAnswer": [
+     "app/lib/BatchRun.php"
+    ],
+    "onBuildAnswer": [
+     "app/lib/BatchRun.php",
+     "app/lib/ReleaseJob.php"
+    ],
+    "applyActions": [
+     "app/lib/SupportQueue.php"
+    ],
+    "pause": [
+     "app/lib/SupportQueue.php"
+    ],
+    "startReady": [
+     "app/lib/SupportQueue.php"
+    ]
+   }
+  },
+  {
+   "path": "app/data/support-paused.json",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5m8N92wVKfgvKcfqAc",
+   "why": "#399 \u00b7 #399 sq-drain-399b: the pause turned off (move 1398)",
+   "since": "2026-12-31T19:04:25Z",
+   "expires": "2026-12-31T23:04:25Z",
+   "release": "sq-drain-399b",
+   "callers": {}
+  },
+  {
    "path": "app/lib/ZoneSuggester.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5jTAgavaJreqrY4H2Q",
-   "why": "#326 \u00b7 #326 r3d2b2: Guard 1387 held check first, CTO 1389 Undo hidden",
-   "since": "2026-12-31T18:54:32Z",
-   "expires": "2026-12-31T22:54:32Z",
-   "release": "place-funnel-r3d2b2",
-   "callers": {}
-  },
-  {
-   "path": "website/admin/cluster-tools.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jTAgavaJreqrY4H2Q",
-   "why": "#326 \u00b7 #326 r3d2b2: Guard 1387 held check first, CTO 1389 Undo hidden",
-   "since": "2026-12-31T18:54:32Z",
-   "expires": "2026-12-31T22:54:32Z",
-   "release": "place-funnel-r3d2b2",
-   "callers": {}
-  },
-  {
-   "path": "release.json",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jTAgavaJreqrY4H2Q",
-   "why": "#326 \u00b7 #326 r3d2b2: Guard 1387 held check first, CTO 1389 Undo hidden",
-   "since": "2026-12-31T18:54:32Z",
-   "expires": "2026-12-31T22:54:32Z",
-   "release": "place-funnel-r3d2b2",
+   "session": "session_01CXLi5hTs3bU8BqdZhRSxBQ",
+   "why": "#326 \u00b7 r3d2b2: Guard No-go 1419, held-name folding",
+   "since": "2026-12-31T19:16:52Z",
+   "expires": "2026-12-31T23:16:52Z",
+   "release": "place-funnel-r3d2b2.zip",
    "callers": {}
   },
   {
    "path": "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5jTAgavaJreqrY4H2Q",
-   "why": "#326 \u00b7 #326 r3d2b2: carried unchanged in the rebuilt zip (Guard 1387, CTO 1389)",
-   "since": "2026-12-31T18:56:41Z",
-   "expires": "2026-12-31T22:56:41Z",
-   "release": "place-funnel-r3d2b2",
+   "session": "session_01CXLi5hTs3bU8BqdZhRSxBQ",
+   "why": "#326 \u00b7 r3d2b2: the release's files (Guard No-go 1419 rebuild)",
+   "since": "2026-12-31T19:22:15Z",
+   "expires": "2026-12-31T23:22:15Z",
+   "release": "place-funnel-r3d2b2.zip",
    "callers": {}
   },
   {
    "path": "app/ui/faq/020-exploring-places/0553-what-s-on-an-area-s-page.md",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5jTAgavaJreqrY4H2Q",
-   "why": "#326 \u00b7 #326 r3d2b2: carried unchanged in the rebuilt zip (Guard 1387, CTO 1389)",
-   "since": "2026-12-31T18:56:41Z",
-   "expires": "2026-12-31T22:56:41Z",
-   "release": "place-funnel-r3d2b2",
+   "session": "session_01CXLi5hTs3bU8BqdZhRSxBQ",
+   "why": "#326 \u00b7 r3d2b2: the release's files (Guard No-go 1419 rebuild)",
+   "since": "2026-12-31T19:22:15Z",
+   "expires": "2026-12-31T23:22:15Z",
+   "release": "place-funnel-r3d2b2.zip",
    "callers": {}
   },
   {
    "path": "app/lib/staging-tables.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5jTAgavaJreqrY4H2Q",
-   "why": "#326 \u00b7 #326 r3d2b2: carried unchanged in the rebuilt zip (Guard 1387, CTO 1389)",
-   "since": "2026-12-31T18:56:41Z",
-   "expires": "2026-12-31T22:56:41Z",
-   "release": "place-funnel-r3d2b2",
+   "session": "session_01CXLi5hTs3bU8BqdZhRSxBQ",
+   "why": "#326 \u00b7 r3d2b2: the release's files (Guard No-go 1419 rebuild)",
+   "since": "2026-12-31T19:22:15Z",
+   "expires": "2026-12-31T23:22:15Z",
+   "release": "place-funnel-r3d2b2.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/admin/cluster-tools.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hTs3bU8BqdZhRSxBQ",
+   "why": "#326 \u00b7 r3d2b2: the release's files (Guard No-go 1419 rebuild)",
+   "since": "2026-12-31T19:22:15Z",
+   "expires": "2026-12-31T23:22:15Z",
+   "release": "place-funnel-r3d2b2.zip",
    "callers": {}
   }
  ],
