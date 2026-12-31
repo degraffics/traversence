@@ -20295,6 +20295,22 @@
    "run": "53031279586",
    "evidence": "Actions run 53031279586 started (call st-420-261231201219)",
    "session": "st-420-261231201219"
+  },
+  {
+   "n": 1512,
+   "task": 418,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (decisions/0180 \u00a73), run by the CTO as Tier IV. PASS: the change implements and enforces what is already set, so it stays in Tiers 2-4 and nothing goes to Jason. Sources: (1) Jason's stated direction on this ticket's request (2026-12-19 ~13:15 UTC: move 10 old-queue tickets at a time, the next only when those are done, no session support); R20 makes that the ruling. (2) decisions/0184 \u00a71 (the Work queue converts into the support queue, entering at Incoming) and its 2026-12-24 note, which already names '#2334's rolling migration' as behaviour to keep. (3) app/data/support-intake-map.json already has work_queue.first_batch (source work_queue, ids, approved): the rolling batch extends it in place; the id list stays valid. Not a trigger for Tier 5 under 0180 \u00a73: it amends, weakens or overrides no ADR; creates no new policy; is not destructive (intake is additive, one ticket per legacy_task_id, a second run adds nothing, Undo exists); is not an executive deadlock; and moves no money (R29). Drops: none planned, so the 2026-12-10 note's --drops check is not triggered; if the build removes a live function or FAQ question, it needs its own check citing 0184 \u00a71. Who may authorise: this check is the CTO's (Tier IV, config/control machinery, 0180 \u00a73 and \u00a74), recorded on this ticket and listed in the daily summary as 'Kept in Tier 4 by the Prior Ruling Check: 0184 \u00a71 and Jason 2026-12-19'. The ticket's tier stays I (set by the system 2026-12-25). Plan for the build: files app/lib/SupportIntake.php (runApproved: add a rolling mode, read from map first_batch.rolling {on, size 10}: if any ticket with a legacy_task_id from a work_queue intake is not Closed, take none; else take the next 10 open Work tickets, in queue order, via receive()), app/data/support-intake-map.json and its byte-equal copy, tools/support-step5-tests/rolling.php (takes 10 at Incoming; takes none while any is open; takes the next 10 once all are Closed; second run adds nothing) and r5a.php kept passing. Not checked: SupportIntake.php and the live thread are not in this repo, so function names are from the ticket's request and the tests' references, and no test was run here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CTO): PASS. The rolling migration implements and enforces decisions/0184 \u00a71 (the Work queue converts into the support queue) and Jason 2026-12-19 ~13:15 UTC (10 at a time, the next when those are done, no session support). It amends no ADR, adds no policy, is additive and idempotent, moves no money; no drops. Kept in Tier 4 by the Prior Ruling Check: 0184 \u00a71; stays Tier I on the ticket. Not Jason's ruling and not his approval.",
+     "cite": "decisions/0180 \u00a73; decisions/0184 \u00a71 and its 2026-12-24 note"
+    }
+   ],
+   "session": "st-418-261231201222"
   }
  ]
 }
