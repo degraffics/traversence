@@ -22623,6 +22623,33 @@
    "ticket": 407,
    "context_k": 165,
    "at": "2026-12-31T23:26:13Z"
+  },
+  {
+   "n": 1697,
+   "task": 429,
+   "ticket": 1,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #83 (crawler assigns only Open hubs, Build & QA Sessions) stopped; run again, change, or withdraw. Decision (Tier II, mine, not sent to Jason): WITHDRAW #83 and REPLACE it, do not rerun. Proof: its release-job answer research/ai-results/site-build-rel-st83-261223041010/rel-st83-261223041010.md has no FILE/RELEASE blocks; its title is the generic playbook text (releases/support-queue-playbooks.json:590), not this ticket's scope (release-path fixes per handoffs/support-step3-ticket1-plan.md); same as tasks #119 and #135, whose replacement was never added. Current state checked: php tools/support-step3-tests/gate.php => 'all 102 passed' (Done-when needs 73); test_package_gate.py => 'Ran 15 tests ... OK'. Remaining Done-when: release live and byte-checked. The 'system' intake-map gap (SupportIntake::map) is a separate ticket.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 83,
+     "reason": "superseded: wrong title (crawler Open hubs) for a release-path ticket; its build answer had no FILE/RELEASE blocks; replaced by a task named for this ticket scope (rulings of tasks 119 and 135)"
+    },
+    {
+     "type": "task_add",
+     "task": "Release-path fixes for ticket 1: carry app/lib/Releases.php, ReleaseEnv.php, the Permissions seed migration and the release tick entry point, per handoffs/support-step3-ticket1-plan.md, with the failing test output first (tools/support-step3-tests/gate.php and test_package_gate.py); release live and byte-checked. No crawler or Open-hubs wording.",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    },
+    {
+     "type": "ruling",
+     "text": "Task #83 withdrawn and replaced by a build task titled from the ticket release-path scope; not rerun. The missing system source in the intake map is a separate ticket.",
+     "cite": "tasks #119 and #135 results; research/ai-results/site-build-rel-st83-261223041010/rel-st83-261223041010.md"
+    }
+   ],
+   "session": "st-429-261231232338"
   }
  ]
 }
