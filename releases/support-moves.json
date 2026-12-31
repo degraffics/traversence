@@ -16310,6 +16310,20 @@
    "evidence": "Release twilio-verify-missing.zip (sha256 add3d54b\u2026) passes send.py --check-only (named test passes) and zipcheck (clean: TwilioVerify.php -2 +12, twilio-webhook.php -1 +2, FAQ 2727 new) on Sync 866ab69. The door made it ticket each log-only failure (SupportIntake::receive, masked). Map handoffs/338-map.json is on branch claude/twilio-verify-missing-map. The send itself was blocked by this session's auto-mode permission check, so it isn't sent: it needs the session manager's way forward.",
    "key": "twilio-verify-missing",
    "at": "2026-12-31T15:29:50Z"
+  },
+  {
+   "n": 1220,
+   "event": "record",
+   "kind": "result",
+   "note": "No-go 1210 fixed on PR #3085, head bfa432fae48d42996a07a56ae597a0f9da7e10da. Readers read support moves after the Work queue's history (R3): triage.py taken/plan-take/do-groups/ticket-result via load_moves + run_record.work_moves (run records by work; a session's start/end on a Work ticket's support ticket = take/free); pm-run.yml :224/:608/:752 pass releases/support-moves.json, :674 fetches main's support-now.json; land.py main_moves merges both for call_zip; batch.py hand command is run_record.py batch. #3083 gap documented in run_record.py (workflow builders have no context to pass). test_runs_to_support 15/15; pm-run, pm-task tests identical before/after (test_r2e_2061 1 fail on both).",
+   "role": "builder",
+   "session": "session_01CXLi5iBBEbkUrFdS3iGkY4",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3085"
+   ],
+   "evidence": "No-go 1210 fixed on PR #3085, head bfa432fae48d42996a07a56ae597a0f9da7e10da. Readers read support moves after the Work queue's history (R3): triage.py taken/plan-take/do-groups/ticket-result via load_moves + run_record.work_moves (run records by work; a session's start/end on a Work ticket's support ticket = take/free); pm-run.yml :224/:608/:752 pass releases/support-moves.json, :674 fetches main's support-now.json; land.py main_moves merges both for call_zip; batch.py hand command is run_record.py batch. #3083 gap documented in run_record.py (workflow builders have no context to pass). test_runs_to_support 15/15; pm-run, pm-task tests identical before/after (test_r2e_2061 1 fail on both).",
+   "key": "sm-runs-to-support",
+   "at": "2026-12-31T15:30:02Z"
   }
  ]
 }
