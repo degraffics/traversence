@@ -20935,6 +20935,21 @@
    "verdict": "go",
    "sha": "874e79de1151b43e15b7f588a3d1edfdc3fa5e169d5d0af0b6bf3a96d143a9c7",
    "at": "2026-12-31T20:31:01Z"
+  },
+  {
+   "n": 1559,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-drain-399c (#399, sm-sweep-starve; zip 1a3f5430, PR #3105 head 4c669c1b). Built on Sync 19:58; checked against the newest mirror 4561126 (Sync 20:18; its changes are #339 2b's, none in SupportRun.php or this FAQ). Zip check clean as the handover's session (2 files, nothing dropped); map check Go; lint clean, nothing past PHP 8.0; no migrations. All 83 tools/support-step5-tests run on live and on live plus the zip, each with both arguments (app and website) and a fresh MariaDB database: the only difference is sweep_starve, 10/10 (live 3 of 10 failed); build-job-retry-test is 4 or 5 failed on both sides across 3 runs each (flaky, the same cases); api, b2_verify and done_when_whole need a DB setup this container lacks and stop the same way on both. Read: the sweep first starts the next in line while places are free (startReady untilFull, as before), then spends the rest of its limit on tasks not held by the cap (PLACE) and, outside tests, not test tickets, so cap-held tasks still start in the first pass whenever a place is free (no starvation if a finish event is missed). Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for sq-drain-399c (#399, sm-sweep-starve; zip 1a3f5430, PR #3105 head 4c669c1b). Built on Sync 19:58; checked against the newest mirror 4561126 (Sync 20:18; its changes are #339 2b's, none in SupportRun.php or this FAQ). Zip check clean as the handover's session (2 files, nothing dropped); map check Go; lint clean, nothing past PHP 8.0; no migrations. All 83 tools/support-step5-tests run on live and on live plus the zip, each with both arguments (app and website) and a fresh MariaDB database: the only difference is sweep_starve, 10/10 (live 3 of 10 failed); build-job-retry-test is 4 or 5 failed on both sides across 3 runs each (flaky, the same cases); api, b2_verify and done_when_whole need a DB setup this container lacks and stop the same way on both. Read: the sweep first starts the next in line while places are free (startReady untilFull, as before), then spends the rest of its limit on tasks not held by the cap (PLACE) and, outside tests, not test tickets, so cap-held tasks still start in the first pass whenever a place is free (no starvation if a finish event is missed). Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 399,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "1a3f5430a3e10e5ddda13e431d52c8588d4e4c732719b9e0beb1be1acb4428ed",
+   "at": "2026-12-31T20:32:19Z"
   }
  ]
 }
