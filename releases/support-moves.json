@@ -20905,6 +20905,21 @@
    "verdict": "approve",
    "sha": "874e79de1151b43e15b7f588a3d1edfdc3fa5e169d5d0af0b6bf3a96d143a9c7",
    "at": "2026-12-31T20:30:02Z"
+  },
+  {
+   "n": 1557,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go, reviewed fresh (zip 874e79de, PR #3104 head 0979f243; diffed against 05ad94dd and part 2b's ListingIdentity from PR #3103, live mirror fbc5dcb). Everything in move 1519 still holds: the owner is asked only about an unclaimed, shown, not-same_as listing off a nation's land, not a public place and with a point (ListingIdentity::publicPlace, fail-closed); the card shows only its public name, street address (PO boxes blanked) and town; both-claimed pairs are never asked; answer() re-checks parties() right before ListingIdentity::merge, which refuses a claimed drop or a 'different' pair, so a held pair is never merged; the drop is hidden with same_as, nothing deleted; access is owner or listing edit+ on the server, step bound to its listing; no landmark reads (entities only). Changes since 1519: (1) asks() now drops a no/unsure card whose pair publicPlace now holds (1519 note 1 closed; a yes card is the owner's own merged listing). (2) The preview uses IdentityOwner::wouldAsk (parties(), same_as included; note 2 closed) and resolve(read_only) so candidateIds writes no keys or guard steps: read-only. (3) Undo is refused on the server after 30 days with a way forward (Help); FAQ 2650 says so. (4) Run now goes through IdentityLedger::runWhyNot (master switch, W2's workflow, System Control Board pauses), greyed with the reason and refused when paused; ListingIdentity changes are the read_only flag, a time limit inside a run and a wording fix. None changes what is shown, to whom, or what can be merged. Viewer: a view-role member still sees the card greyed with the reason (public data only; the server refuses their answer).",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5havCxCiGfM8PHE8Gm",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go, reviewed fresh (zip 874e79de, PR #3104 head 0979f243; diffed against 05ad94dd and part 2b's ListingIdentity from PR #3103, live mirror fbc5dcb). Everything in move 1519 still holds: the owner is asked only about an unclaimed, shown, not-same_as listing off a nation's land, not a public place and with a point (ListingIdentity::publicPlace, fail-closed); the card shows only its public name, street address (PO boxes blanked) and town; both-claimed pairs are never asked; answer() re-checks parties() right before ListingIdentity::merge, which refuses a claimed drop or a 'different' pair, so a held pair is never merged; the drop is hidden with same_as, nothing deleted; access is owner or listing edit+ on the server, step bound to its listing; no landmark reads (entities only). Changes since 1519: (1) asks() now drops a no/unsure card whose pair publicPlace now holds (1519 note 1 closed; a yes card is the owner's own merged listing). (2) The preview uses IdentityOwner::wouldAsk (parties(), same_as included; note 2 closed) and resolve(read_only) so candidateIds writes no keys or guard steps: read-only. (3) Undo is refused on the server after 30 days with a way forward (Help); FAQ 2650 says so. (4) Run now goes through IdentityLedger::runWhyNot (master switch, W2's workflow, System Control Board pauses), greyed with the reason and refused when paused; ListingIdentity changes are the read_only flag, a time limit inside a run and a wording fix. None changes what is shown, to whom, or what can be merged. Viewer: a view-role member still sees the card greyed with the reason (public data only; the server refuses their answer).",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "874e79de1151b43e15b7f588a3d1edfdc3fa5e169d5d0af0b6bf3a96d143a9c7",
+   "at": "2026-12-31T20:30:35Z"
   }
  ]
 }
