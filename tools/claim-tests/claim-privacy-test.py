@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """#732: claim verification's privacy check: no number in logs (TwilioVerify::safe), none in replies, page and privacy text present."""
 import subprocess, sys, os, re
-R = os.environ.get('MIRROR', 'traverse-3way-sync')
-B = os.environ.get('BUILD', '/tmp/b732')
+# Where to read (support ticket twilio-verify-missing): the release check passes the laid-over site's app folder as argv[1]
+# (donewhen.run_tests, also TV_APP), so its root holds app/ and website/; by hand, BUILD (a release's unzipped folder) over
+# MIRROR (a traverse-3way-sync clone). It used to read only BUILD=/tmp/b732 and a relative mirror, so the check ran it
+# against neither and said "missing app/lib/TwilioVerify.php" though the file is live.
+APP = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('TV_APP', '')
+ROOTS = [os.path.dirname(os.path.abspath(APP))] if APP else []
+ROOTS += [x for x in (os.environ.get('BUILD', ''), os.environ.get('MIRROR', 'traverse-3way-sync')) if x]
 def src(*c):
-    for base in (B, R):
+    for base in ROOTS:
         for p in c:
             f = os.path.join(base, p)
             if os.path.exists(f): return open(f).read()
-    sys.exit('missing ' + c[0])
+    sys.exit('missing %s (looked in %s)' % (c[0], ', '.join(ROOTS)))
 ok = True
 def chk(n, c):
     global ok; print(('PASS ' if c else 'FAIL ') + n); ok = ok and c
@@ -24,7 +29,11 @@ for l in tv.splitlines():
     if 'TwiML' in l or 'reply' in l.lower() and "'Traversence" in l:
         chk('reply has no number: ' + l.strip()[:50], not re.search(r'fmtPhone|listed\b|\$from', l.split("'Traversence")[-1]))
 # run safe()
-code = "<?php class Database{} class Claims{} " + re.sub(r'^<\?php', '', tv).split('final class TwilioVerify', 1)[0].replace("require_once __DIR__ . '/Database.php';", '').replace("require_once __DIR__ . '/Claims.php';", '').replace('declare(strict_types=1);', '') + "final class TwilioVerify {" + re.search(r'public static function safe.*?\n    }\n', tv, re.S).group(0) + "} " + \
+m = re.search(r'public static function safe.*?\n    }\n', tv, re.S)
+chk('TwilioVerify::safe() exists', bool(m))
+if not m:
+    sys.exit(1)
+code = "<?php class Database{} class Claims{} " + re.sub(r'^<\?php', '', tv).split('final class TwilioVerify', 1)[0].replace("require_once __DIR__ . '/Database.php';", '').replace("require_once __DIR__ . '/Claims.php';", '').replace('declare(strict_types=1);', '') + "final class TwilioVerify {" + m.group(0) + "} " + \
   "foreach (['SQLSTATE bad (480) 555-1234 x','from +1 480-555-1234 and 4805551234','code TV-1234 id 12','a 123456 b'] as $m) echo TwilioVerify::safe($m), \"\\n\";"
 out = subprocess.run(['php', '-r', code.replace('<?php', '', 1)], capture_output=True, text=True)
 lines = out.stdout.splitlines()
