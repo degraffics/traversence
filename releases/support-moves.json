@@ -16019,6 +16019,21 @@
    "evidence": "Built in PR #3084 (head e3fed4e3dbf4). Cause: release_send_test's Next/Retry fixture held its gates on the Work queue only; since support_gates.GRACE_UNTIL (2026-12-27 20:00 UTC) gates and the start are read from the support ticket only, so the handover was refused and handover.json/env never written. Fix: the fixture also writes releases/support-moves.json (as_support); 48/48 pass. CI: no workflow runs tools/workflow-tests/ (send.py runs only a release's named tests); Suggest a change: a PR check running tools/workflow-tests/ would have caught this time-bomb (new .github workflow, person-only).",
    "key": "sm-rs-test",
    "at": "2026-12-31T15:12:11Z"
+  },
+  {
+   "n": 1197,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3085 (head 0c0677c8d4a8): run_record.py moves pm-run, pm-task and run-failures run records (and record-acts, briefs, batch records) to support moves; Work queue history kept; test tools/workflow-tests/test_runs_to_support.py 6 pass. For Release & QA review.",
+   "role": "builder",
+   "session": "session_01CXLi5i31c7ZnRi8t8E2DTh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3085"
+   ],
+   "evidence": "PR #3085 (head 0c0677c8d4a8): run_record.py moves pm-run, pm-task and run-failures run records (and record-acts, briefs, batch records) to support moves; Work queue history kept; test tools/workflow-tests/test_runs_to_support.py 6 pass. For Release & QA review.",
+   "key": "sm-runs-to-support",
+   "context_k": 75,
+   "at": "2026-12-31T15:12:27Z"
   }
  ]
 }
