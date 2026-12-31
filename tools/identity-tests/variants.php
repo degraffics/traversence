@@ -1,0 +1,87 @@
+<?php
+// tools/identity-tests/variants.php: #339 r2, the identity check sees a name or address written another way.
+//   php variants.php <app dir>   (the live sync-app with this build's app/ over it; no database: relate() and exact() only)
+// The 'same' fixtures are the 7 live pairs of move 1216 (#7968/#9024, #4378/#8455, #6108/#5464, #6205/#6149,
+// #6637/#8718, #5919/#5928, #4794/#4795): their names and address forms as the plan read them live; a street number
+// the plan didn't quote and the phones are stand-ins, the same on both sides as they are live. The 'not exact'
+// fixtures: practitioners on one hospital line, Libertyx's ATMs (one phone, 4 addresses), Tim's Landscape Creations at
+// two addresses, Hatch Auto / Hatch Toyota. Before r2 none of the 7 was exact (sameName 0.33-0.75, addrKey apart).
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/');
+if (!is_file("$app/lib/ListingIdentity.php")) { fwrite(STDERR, "usage: php variants.php <app dir>\n"); exit(2); }
+foreach (['Database', 'Identity', 'Sources', 'WebIdentity', 'ListingIdentity'] as $f) if (is_file("$app/lib/$f.php")) require_once "$app/lib/$f.php";
+require_once "$app/lib/crawler/AutoImport.php";
+$pass = 0; $fail = 0;
+$t = function (string $name, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $name\n"; } else { $fail++; echo "FAIL  $name" . ($got !== null ? ' — got ' . json_encode($got) : '') . "\n"; } };
+$l = fn (string $name, string $addr, string $zip, string $phone, ?float $lat = null, ?float $lng = null, array $aka = []) =>
+    ['name' => $name, 'address' => $addr, 'zip' => $zip, 'phone' => $phone, 'website' => '', 'aka' => $aka, 'lat' => $lat, 'lng' => $lng];
+$c = fn (array $x) => ListingIdentity::cand(['name' => $x['name'], 'address' => $x['address'], 'zip' => $x['zip'], 'phone' => $x['phone'], 'lat' => $x['lat'], 'lng' => $x['lng']]);
+$rel = fn (array $a, array $b, bool $main = false) => ListingIdentity::relate($c($a), $b, $main);
+
+echo "address key\n";
+$k = fn (string $a) => ListingIdentity::addrKey($a);
+$t('a directional folded: 225 White Mountain Rd = 225 N White Mountain Rd', $k('225 White Mountain Rd') === $k('225 N White Mountain Rd'), [$k('225 White Mountain Rd'), $k('225 N White Mountain Rd')]);
+$t('North and N alike: 100 North Main St = 100 Main Street', $k('100 North Main St') === $k('100 Main Street'));
+$t('Arizona 61 = Highway 61 = Hwy 61 = AZ-61 = State Route 61 = US Hwy 61', count(array_unique(array_map($k, ['Arizona 61', 'Highway 61', 'Hwy 61', 'AZ-61', 'State Route 61', 'US Hwy 61', 'SR 61']))) === 1, array_map($k, ['Arizona 61', 'Highway 61', 'Hwy 61', 'AZ-61', 'State Route 61', 'US Hwy 61', 'SR 61']));
+$t('a ZIP is never a highway (5 digits): "Show Low, AZ 85901" keeps 85901', str_contains($k('1 Deuce of Clubs, Show Low, AZ 85901'), '85901') && !str_contains($k('1 Deuce of Clubs, Show Low, AZ 85901'), 'hwy'), $k('1 Deuce of Clubs, Show Low, AZ 85901'));
+$t('Wht Mtn Rd # Suiteb = White Mountain Rd # B', $k('2450 S Wht Mtn Rd # Suiteb') === $k('2450 S White Mountain Rd # B'), [$k('2450 S Wht Mtn Rd # Suiteb'), $k('2450 S White Mountain Rd # B')]);
+$t('Mntn and a suite run into its letter: 10 Mntn Blvd Suiteb = 10 Mountain Boulevard', $k('10 Mntn Blvd Suiteb') === $k('10 Mountain Boulevard'));
+$t('a street named like a suite word stays: 10 Unity Ln, 5 Steel St, 9 Spaceport Rd', $k('10 Unity Ln') === '10 unity ln' && $k('5 Steel St') === '5 steel st' && $k('9 Spaceport Rd') === '9 spaceport rd', [$k('10 Unity Ln'), $k('5 Steel St'), $k('9 Spaceport Rd')]);
+$t('the street number still counts: 225 and 226 White Mountain Rd differ', $k('225 White Mountain Rd') !== $k('226 White Mountain Rd'));
+$t('existing: street types both ways, Suite 5 dropped', $k('1234 Airport Road, Suite 5') === $k('1234 Airport Rd'));
+$t('existing: a PO Box is never a street', $k('PO Box 190') === '');
+
+echo "squashed name\n";
+$sq = fn (string $a, string $b) => ListingIdentity::sameSquash($a, $b);
+foreach ([["Mc Donald's", "McDonald's"], ["Baldwin & Jones Cpa's", 'Baldwin & Jones Cpas'], ['Continuous Rain Gutter Systs', 'Continuous Raingutter Systs'],
+          ['Continuous Rain Gutter Systs', 'Continuous Raingutters'], ['Accentcare Personal Care', 'Accent Care'], ['Acdc Design', 'Acdc Design & Fabrication'],
+          ['Apache Justice of the Peace', 'Apache County Justice of the Peace'], ['Pepsi', 'Pepsi-Cola'], ['The Pepsi Bottling Co', 'Pepsi Bottling Company, Inc.']] as [$a, $b])
+    $t("'$a' and '$b' are one name", $sq($a, $b), [ListingIdentity::squash($a), ListingIdentity::squash($b)]);
+foreach ([['Hatch Auto', 'Hatch Toyota'], ['Smith, John MD', 'Jones, Mary NP'], ['Ace', 'Ace Hardware']] as [$a, $b])
+    $t("'$a' and '$b' are not one name", !$sq($a, $b), [ListingIdentity::squash($a), ListingIdentity::squash($b)]);
+$t("apostrophe-s: Cpa's squashes to cpas", ListingIdentity::squash("Cpa's") === 'cpas');
+$t('the name key the database guard holds is unchanged (r2 changes no stored name)', ListingIdentity::nameKey('Guardian Flights') === ListingIdentity::nameKey('Guardian Flight LLC'));
+
+echo "the 7 live pairs: same and exact\n";
+$pairs = [
+    '#7968/#9024' => [$l("Mc Donald's", '225 White Mountain Rd', '85901', '928-537-0001', 34.2531, -110.0297), $l("McDonald's", '225 N White Mountain Rd', '85901', '(928) 537-0001', 34.2533, -110.0298)],
+    '#4378/#8455' => [$l("Baldwin & Jones Cpa's", '1191 E Hall St', '85901', '928-537-0002'), $l('Baldwin & Jones Cpas', '1191 E Hall St', '85901', '928-537-0002')],
+    '#6108/#5464' => [$l('Continuous Rain Gutter Systs', 'Arizona 61', '85924', '928-337-0003'), $l('Continuous Raingutters', 'Highway 61', '85924', '928-337-0003')],
+    '#6205/#6149' => [$l('Accentcare Personal Care', '2450 S Wht Mtn Rd # Suiteb', '85901', '928-537-0004'), $l('Accent Care', '2450 S White Mountain Rd # B', '85901', '928-537-0004')],
+    '#6637/#8718' => [$l('Acdc Design', '1500 W Mcneil St', '85901', '928-537-0005'), $l('Acdc Design & Fabrication', '1500 W Mcneil St', '85901', '928-537-0005')],
+    '#5919/#5928' => [$l('Apache Justice of the Peace', '70 W 3rd S', '85936', '928-337-0006'), $l('Apache County Justice of the Peace', '70 W 3rd S', '85936', '928-337-0006')],
+    '#4794/#4795' => [$l('Pepsi', '2121 W Deuce of Clubs', '85901', '928-537-0007'), $l('Pepsi-Cola', '2121 Deuce of Clubs', '85901', '928-537-0007')],
+];
+foreach ($pairs as $ids => [$a, $b]) {
+    $r = $rel($a, $b);
+    $t("$ids '{$a['name']}' / '{$b['name']}': same and exact", $r['kind'] === 'same' && ListingIdentity::exact($r), $r);
+    $r = $rel($b, $a);
+    $t("$ids the other way round too", $r['kind'] === 'same' && ListingIdentity::exact($r), $r);
+}
+$r = $rel($l("Mc Donald's", '225 White Mountain Rd', '85901', '928-537-0001'), $l('Golden Arches', '225 N White Mountain Rd', '85901', '928-537-0001', null, null, ["McDonald's"]));
+$t('another name it goes by (aka) counts as its name', !empty($r['squash']), $r);
+
+echo "not exact\n";
+$hosp = '2200 E Show Low Lake Rd';
+$r = $rel($l('Smith, John MD', $hosp, '85901', '928-537-6300'), $l('Jones, Mary NP', $hosp, '85901', '928-537-6300'), true);
+$t('practitioners on one hospital line are not twins', !ListingIdentity::exact($r) && $r['kind'] !== 'same', $r);
+$r = $rel($l('Smith, John MD', $hosp, '85901', '928-537-6300'), $l('Smith John Md Pc', $hosp, '85901', '928-537-6300'), true);
+$t('a main line is never proof for the squashed rule', empty($r['squash']), $r);
+$atm = [['1001 E Deuce of Clubs', 34.2540, -110.0200], ['451 W White Mountain Blvd', 34.1290, -109.9600], ['1351 E Hwy 260', 34.1100, -109.9200], ['100 W Cleveland St', 34.5050, -109.3600]];
+foreach ([[0, 1], [0, 2], [1, 3]] as [$i, $j]) {
+    $r = $rel($l('Libertyx Bitcoin ATM', $atm[$i][0], '85901', '800-555-0199', $atm[$i][1], $atm[$i][2]), $l('Libertyx Bitcoin ATM', $atm[$j][0], '85935', '800-555-0199', $atm[$j][1], $atm[$j][2]));
+    $t("Libertyx at {$atm[$i][0]} and {$atm[$j][0]}: not exact", !ListingIdentity::exact($r), $r);
+}
+$r = $rel($l("Tim's Landscape Creations", '3300 S White Mountain Rd', '85901', '928-537-0008', 34.2150, -110.0050), $l('Tims Landscape Creations', '5 N 9th St', '85936', '928-537-0008', 34.5040, -109.3610));
+$t("Tim's Landscape Creations at two addresses (a branch): not exact", !ListingIdentity::exact($r) && $r['kind'] === 'branch', $r);
+$r = $rel($l('Hatch Auto', '1501 E Deuce of Clubs', '85901', '928-537-0009'), $l('Hatch Toyota', '1501 E Deuce of Clubs', '85901', '928-537-0009'));
+$t('Hatch Auto / Hatch Toyota: not exact', !ListingIdentity::exact($r) && empty($r['squash']), $r);
+$r = $rel($l("McDonald's", '225 White Mountain Rd', '85901', '928-537-0001'), $l("Mc Donald's", '225 White Mountain Rd', '85901', '928-537-9999'));
+$t('the squashed rule needs the same phone', empty($r['squash']), $r);
+$r = $rel($l("McDonald's", '225 White Mountain Rd', '85901', '928-537-0001', 34.2531, -110.0297), $l("Mc Donald's", '4500 S White Mountain Rd', '85901', '928-537-0001', 34.2000, -110.0000));
+$t('the squashed rule needs the same address or points within branch_m', empty($r['squash']) && !ListingIdentity::exact($r), $r);
+$r = $rel($l("McDonald's", '1 Unknown Way', '85901', '928-537-0001', 34.2531, -110.0297), $l("Mc Donald's", '99 Other Rd', '85901', '928-537-0001', 34.2535, -110.0299));
+$t('points within branch_m count as the same place', !empty($r['squash']) && ListingIdentity::exact($r), $r);
+
+echo "\n$pass passed, $fail failed\n";
+exit($fail ? 1 : 0);

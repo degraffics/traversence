@@ -1,0 +1,119 @@
+{
+ "ticket": 339,
+ "release": "listing-dupes-r2",
+ "checked_against": "degraffics/traverse-3way-sync main ec514a7 (Sync: 2026-12-31 15:59 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:addrKey"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:relate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:resolve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:exact"
+  }
+ ],
+ "data": [],
+ "data_note": "No table read or written differently: addrKey's value is stored in entities.ident_addr by the existing writeKeys (read by no query); resolve() reads what it read before. No migration, no data job (the backlog's merge is r3).",
+ "reuse": [
+  "app/lib/ListingIdentity.php:metres",
+  "app/lib/ListingIdentity.php:setting",
+  "app/lib/ListingIdentity.php:phoneKey",
+  "app/lib/Identity.php:addr",
+  "app/lib/crawler/AutoImport.php:relationTo"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ListingIdentity.php:sameSquash",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "squash",
+     "sameSquash",
+     "joined words",
+     "str_contains(",
+     "nameEndsWith"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "sync-app/lib/crawler/AutoImport.php:nameEndsWith (a parent name in front, words in order at the end; kept, a different rule)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:squashWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "squashWords",
+     "letters and digits only"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:squash",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "function squash"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:exact",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "function exact",
+     "twin_name"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "sync-app/lib/ListingIdentity.php:resolve (the inline rule, moved into exact() unchanged)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/listing/view.php?id=7968",
+   "account": "none",
+   "width": 390,
+   "element": "#339 r2: the 7 live 'same' pairs are same and exact both ways; practitioners on one line, Libertyx's ATMs, Tim's Landscape at two addresses and Hatch Auto/Toyota are not exact; address keys fold N, Highway/Arizona NN, Wht Mtn, Suiteb",
+   "expected": "49 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/identity-tests/variants.php"
+  }
+ ]
+}
