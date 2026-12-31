@@ -13807,6 +13807,21 @@
    "evidence": "Docs PR #3071: 0043 and 0170 added to releases/rules.json decisions_no_rule (as PR #3068 did for 0131); rules check green on head 2350cdda; left for Jason to merge.",
    "ticket": 326,
    "at": "2026-12-31T00:17:08Z"
+  },
+  {
+   "n": 1030,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C4b build Go (PR #3069 head 5c68700, mirror 412a22c). Checked as asked. (1) Migration: one statement, UPDATE ai_features SET enabled = 1 \u2026 WHERE feature = 'claim_card' AND enabled = 0, with data_reason and Undo written (and in release.json). It touches only claim_card's row and only when off, so it's safe twice (tested: one row, still on, another feature left as it was; no delete, drop, alter or insert). (2) Limits: AiClient::allow refuses at the daily runs, the month's cap or the API balance floor, so read() returns 'held' before any call; the visitor gets 'type it in', and no ticket (tested for each). (3) Only a call that really fails opens a ticket (claim-card-read, deduped; tested 'Claude down'); an empty card is the visitor's photo, not a failure. (4) Never Gemini: the feature stays CATEGORY private, ROUTES claude only. AiClient.php differs from live only on claim_card's line (on by default, its wording). Tests ec=0 paused and unpaused: c4b-read 25 (with NO_PROXY for 127.0.0.1: its stub server hangs through the agent proxy otherwise, a test setup issue), c4-card 78, c3-onboarding 76. php -l clean. Zipcheck: no new failures; its only BLOCKs are the builder's own claims (session_01CXLi5m1m2\u2026), as expected when run without --session.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C4b build Go (PR #3069 head 5c68700, mirror 412a22c). Checked as asked. (1) Migration: one statement, UPDATE ai_features SET enabled = 1 \u2026 WHERE feature = 'claim_card' AND enabled = 0, with data_reason and Undo written (and in release.json). It touches only claim_card's row and only when off, so it's safe twice (tested: one row, still on, another feature left as it was; no delete, drop, alter or insert). (2) Limits: AiClient::allow refuses at the daily runs, the month's cap or the API balance floor, so read() returns 'held' before any call; the visitor gets 'type it in', and no ticket (tested for each). (3) Only a call that really fails opens a ticket (claim-card-read, deduped; tested 'Claude down'); an empty card is the visitor's photo, not a failure. (4) Never Gemini: the feature stays CATEGORY private, ROUTES claude only. AiClient.php differs from live only on claim_card's line (on by default, its wording). Tests ec=0 paused and unpaused: c4b-read 25 (with NO_PROXY for 127.0.0.1: its stub server hangs through the agent proxy otherwise, a test setup issue), c4-card 78, c3-onboarding 76. php -l clean. Zipcheck: no new failures; its only BLOCKs are the builder's own claims (session_01CXLi5m1m2\u2026), as expected when run without --session.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "0ce7e1791c969045e96e6aac2ec7964587dccc5d2b19ac7deb0aa63474982e1f",
+   "at": "2026-12-31T00:36:01Z"
   }
  ]
 }
