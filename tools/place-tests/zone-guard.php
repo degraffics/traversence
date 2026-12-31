@@ -17,10 +17,10 @@ $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok)
 final class SupportIntake { public static array $calls = []; public static array $ids = [];
     public static function receive(string $source, array $payload, ?PDO $pdo = null): array { self::$calls[] = [$source, $payload]; $k = (string) ($payload['id'] ?? ''); self::$ids[$k] ??= 100 + count(self::$ids); return ['id' => self::$ids[$k]]; } }
 // the support queue: addTask records each call and makes the task (Queued, or Done at once when $autoDone: its agent ran on the event)
-final class SupportQueue { public static array $calls = []; public static bool $fail = false; public static bool $autoDone = false;
+final class SupportQueue { public static array $calls = []; public static bool $fail = false; public static bool $autoDone = false; public static string $autoEvidence = '';
     public static function addTask(PDO $pdo, int $id, string $task, string $action, string $agent, string $who, string $tz = ''): int {
         if (self::$fail) throw new RuntimeException('the queue is down');
-        $pdo->prepare('INSERT INTO support_tasks (ticket_id, task, status) VALUES (?, ?, ?)')->execute([$id, $task, self::$autoDone ? 'Done' : 'Queued']);
+        $pdo->prepare('INSERT INTO support_tasks (ticket_id, task, status, evidence) VALUES (?, ?, ?, ?)')->execute([$id, $task, self::$autoDone ? 'Done' : 'Queued', self::$autoDone ? self::$autoEvidence : null]);
         $tid = (int) $pdo->lastInsertId(); self::$calls[] = ['ticket' => $id, 'task' => $task, 'agent' => $agent, 'who' => $who, 'id' => $tid]; return $tid; } }
 final class Dispatcher { public static array $woke = []; public static function wake(PDO $pdo, string $job): void { self::$woke[] = $job; } }
 require_once "$app/lib/ZoneSuggester.php";
@@ -202,6 +202,15 @@ $t('a held name in the address slot: refused "the address holds a name the site 
 $t('…kiva nowhere in the stored refusal or the next task\'s words ("an address: …" there)', stripos((string) $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn(), 'kiva') === false
     && stripos($again['task'], 'kiva') === false && str_contains($again['task'], 'an address: the address holds a name'), $again['task']);
 $html = $shot('3d. A held name typed as the address: never shown', true);
+$kivas = ["Kiva's Spring", 'Kiva’s Spring', 'KivaSpring', 'kivaspring', 'Kíva Spring', 'KÍVA SPRÏNG', 'kIvA sPrInG', 'Kiva-Spring', 'Kiva.Spring', 'Kiva_Spring', 'Kiva - Spring',
+    'Old Kiva Spring Road', 'The Kiva Springs Country', "Kiva\u{00A0}Spring", "Ki\u{200B}va Spring", "Kiva\u{200B}\u{00A0}Spring", 'kiva-spring-area', 'kiva--spring', 'Kiva  Spring'];
+$KIV = '/k\W*[i\x{00ED}\x{00CD}]\W*v\W*a/iu';   // any trace of the held word, whatever its spelling, in what is stored or shown
+foreach ($kivas as $v) foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
+    $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+    $j = json_encode($c, JSON_UNESCAPED_UNICODE);
+    $t('held variant in ' . $slot . ' (' . json_encode($v) . '): refused as held, nothing typed kept', count($c['refused']) === 1 && ($c['refused'][0]['held'] ?? false) === true && $c['refused'][0]['name'] === '' && $c['names'] === []
+        && !preg_match($KIV, $j) && ($slot === 'the name' || $c['refused'][0]['slug'] === ''), $c);
+}
 $t('…nor in the Admin render ("an address: …")', stripos($html, 'kiva') === false && str_contains($html, '<b>an address</b>: the address holds a name the site holds back') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 $db->exec('DROP TABLE landmarks');
 $db->prepare("UPDATE support_tasks SET status = 'Done', evidence = ? WHERE id = ?")->execute(["Names, with the CMO:\n- show-low-az = White Mountains\n- albuquerque-nm = Sandia Country\n- gallup-nm = Navajo Gateway", $again['id']]);
@@ -265,13 +274,20 @@ $tk = $guardCalls('zone-task-failed-9');
 $t('the queue down: the placeholder taken back, one ticket, the suggestion\'s look not marked failed', $guardRow($s3) === false && count($tk) === 1 && str_contains($note, 'Not opened') && ZoneSuggester::lastLook($db, 9)['error'] === '', [$note, $tk]);
 SupportQueue::$fail = false;
 SupportQueue::$autoDone = true;
+$db->exec('CREATE TABLE landmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)');
+$db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
+SupportQueue::$autoEvidence = implode("\n", array_merge(array_map(fn ($v) => "gallup-nm = $v", $kivas), array_map(fn ($v) => "$v = Pine Country", $kivas)));
 ZoneSuggester::adopt($db);
 $g3 = $guardRow($s3);
 $t('…the next look opens it (one ticket "zone-guard-9-v3"); its agent done at once is caught (done_at set, R38)', count(array_filter(SupportQueue::$calls, fn ($c) => str_starts_with($c['task'], 'Check zones version 3'))) === 1 && (int) $g3['task_id'] > 0
     && SupportQueue::$calls[(int) array_search((int) $g3['task_id'], array_column(SupportQueue::$calls, 'id'), true)]['ticket'] === SupportIntake::$ids['zone-guard-9-v3'] && $g3['done_at'] !== null, $g3);
 $t('…its naming task, done at once with no names, is asked again twice, then one ticket for the Project Manager', count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === (SupportIntake::$ids['zone-names-9-v3'] ?? -1) && str_starts_with($c['task'], 'Name again'))) === 2
     && count($guardCalls('zone-names-stuck-9')) === 1 && str_contains($guardCalls('zone-names-stuck-9')[0][1]['detail'], 'the Project Manager asks the Editorial Director'), array_column(SupportQueue::$calls, 'task'));
-SupportQueue::$autoDone = false;
+SupportQueue::$autoDone = false; SupportQueue::$autoEvidence = '';
+$db->exec('DROP TABLE landmarks');
+$st3 = ZoneSuggester::naming($db, $s3);
+$t('every held variant, both slots, three rounds: in no stored refusal, no task\'s words, not the stuck ticket', count($st3['refused']) === 2 * count($kivas) && !preg_match($KIV, (string) $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s3")->fetchColumn())
+    && !preg_match($KIV, json_encode(array_column(SupportQueue::$calls, 'task'), JSON_UNESCAPED_UNICODE)) && !preg_match($KIV, json_encode($guardCalls('zone-names-stuck-9'), JSON_UNESCAPED_UNICODE)), [$st3['refused'], $guardCalls('zone-names-stuck-9')]);
 
 // ---- the stuck step (Release & QA move 1374 (2)): a Project Manager task on the stuck ticket, its names picked up, its state shown truthfully
 $stk = SupportIntake::$ids['zone-names-stuck-9'] ?? -1;
@@ -281,6 +297,7 @@ $t('stuck: one Project Manager task on the stuck ticket, and the naming row now 
     && mb_strlen($pm[0]['task']) <= 400 && $n3['task_id'] === $pm[0]['id'] && $n3['ticket_id'] === $stk, [$pm, $n3]);
 $t('…its step done at once with no names: no loop (no more tasks), shown as stuck and done', $n3['stuck'] === true && $n3['stuck_done'] === true && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 1, $n3);
 $html = $shot('6. Stuck: the Project Manager\'s step brought no name either', true);
+$t('…the held variants nowhere in that Admin render', !preg_match($KIV, $html) && !str_contains($html, 'RENDER ERROR'));
 $t('…Admin Zones says so with the stuck ticket\'s link, never "open"', str_contains($html, 'no name could be taken from the Editorial Director\'s 3 tries') && str_contains($html, '/admin/dashboard/support/' . $stk . '"')
     && str_contains($html, 'brought no name the site could take either') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 $db->prepare("UPDATE support_tasks SET evidence = ? WHERE id = ?")->execute(["From the Editorial Director:\nalbuquerque-nm = Sandia Country\ngallup-nm = Red Rock Country", $pm[0]['id']]);
