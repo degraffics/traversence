@@ -12,8 +12,11 @@ require "$app/lib/Database.php"; require "$app/lib/ListingIdentity.php"; require
 $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pass = 0; $fail = 0;
 $t = function (string $name, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $name\n"; } else { $fail++; echo "FAIL  $name" . ($got !== null ? ' — got ' . json_encode($got) : '') . "\n"; } };
-// held (Guard 1287): the pair is found ('maybe', its hit marked held), never 'same' or 'covered', so no import path fills or drops by it
-$held = fn (array $r, int $id) => $r['id'] === $id && $r['kind'] === 'maybe' && !empty($r['hits'][0]['held']) && !$r['exact'];
+// held (Guard 1287, Release & QA 1291): the pair is found, its hit marked held, never exact (never merged by itself); its kind
+// is live's, so an import still attaches to the listing ($attach: same or covered, as CrawlerIngest, IntakeStager::approve,
+// NpiBulk and OpenLoads read it) and no duplicate is made
+$held = fn (array $r, int $id) => $r['id'] === $id && !empty($r['hits'][0]['held']) && !$r['exact'];
+$attach = fn (array $r) => in_array($r['kind'], ['same', 'covered'], true);
 $pdo->exec('CREATE TABLE IF NOT EXISTS categories (id INT PRIMARY KEY, name VARCHAR(80), parent_id INT NULL)');
 $pdo->exec("INSERT IGNORE INTO categories VALUES (901, 'Government & Public Services', NULL), (902, 'Courts', 901), (903, 'Food', NULL)");
 $mk = function (string $n, int $cat, string $ph, string $ad, ?float $lat = null, ?float $lng = null) use ($pdo): int {
@@ -69,16 +72,26 @@ $own = $mk('Hopi Silver Arts', 903, '928-734-0980', '9 Hwy 264');   // the listi
 $tw = $mk('Hopi Silver Arts Gallery', 903, '928-734-0980', '9 Hwy 264', 35.85, -110.45);
 $r = ListingIdentity::resolve($pdo, ['name' => 'Hopi Silver Arts', 'zip' => '85936', 'phone' => '928-734-0980', 'address' => '9 Hwy 264'], ['self' => $own]);
 $t('beforeShow\'s shape: a listing with no point beside a twin on a nation\'s land: held, not exact', $held($r, $tw), $r);
-// Guard 1287: Kayenta Health Center / its Dental Clinic and Twin Arrows Navajo Casino / its Resort, on a nation's land with
-// points, through the import paths' check (resolve(): CrawlerIngest, IntakeStager::approve's fillGaps, NpiBulk's and
-// OpenLoads' drop all act only on 'same' or 'covered'): held, and the find is kept, never filled into the other
+// Guard 1287 / Release & QA 1291: Kayenta Health Center / its Dental Clinic and Twin Arrows Navajo Casino / its Resort, on a
+// nation's land with points, through the import paths' check (resolve()): held, never exact (never merged by itself); live
+// already attaches them (covered, same), kept so (no duplicate): that live matching on a nation's land is move 1289's
 foreach ([['Kayenta Health Center', 'Kayenta Health Center Dental Clinic', '928-697-4000', '1 Hwy 163'], ['Twin Arrows Navajo Casino', 'Twin Arrows Navajo Casino Resort', '928-856-7200', '22181 Resort Blvd']] as [$x, $y, $ph, $ad]) {
     $tw = $mk($y, 903, $ph, $ad, 35.80, -110.40);
     $find = ['name' => $x, 'zip' => '85936', 'phone' => $ph, 'address' => $ad, 'lat' => 35.80, 'lng' => -110.40];
     $r = ListingIdentity::resolve($pdo, $find);
-    $t("'$x' / '$y' through resolve() (the import paths): held, not same or covered", $held($r, $tw) && !in_array($r['kind'], ['same', 'covered'], true), $r);
-    $kept = array_values(array_filter(ListingIdentity::fold([$find]), fn ($c) => !in_array(ListingIdentity::resolve($pdo, $c)['kind'], ['same', 'covered'], true)));
-    $t("'$x' through NpiBulk's fold() and drop: the find is kept (staged for a person), not dropped as listed", count($kept) === 1, $kept);
+    $t("'$x' / '$y' through resolve() (the import paths): held, not exact, attached as live (" . $r['kind'] . ')', $held($r, $tw) && $attach($r), $r);
+}
+// Release & QA 1291: containment live already matches stays matched (no import inserts a duplicate), never exact unless cleared
+$sm = $mk('Smith Dental', 903, '928-537-0200', '4 Main St');
+$r = ListingIdentity::resolve($pdo, ['name' => 'Smith', 'zip' => '85936', 'phone' => '928-537-0200', 'address' => '4 Main St']);
+$t("'Smith' / 'Smith Dental', no point: covered as live (an import attaches, no duplicate), held, not exact", $r['kind'] === 'covered' && $held($r, $sm), $r);
+$hc = $mk('Hopi Cultural Center Restaurant', 903, '928-734-0999', '50 Hwy 264', 35.80, -110.40);
+$r = ListingIdentity::resolve($pdo, ['name' => 'Hopi Cultural Center', 'zip' => '85936', 'phone' => '928-734-0999', 'address' => '50 Hwy 264', 'lat' => 35.80, 'lng' => -110.40]);
+$t("'Hopi Cultural Center' / '…Restaurant' on a nation's land: same as live (attached, no duplicate), not exact", $r['kind'] === 'same' && $held($r, $hc), $r);
+foreach ([['Smith', '928-537-0200', '4 Main St', null], ['Hopi Cultural Center', '928-734-0999', '50 Hwy 264', 35.80]] as [$x, $ph, $ad, $la]) {
+    $f = ['name' => $x, 'zip' => '85936', 'phone' => $ph, 'address' => $ad, 'lat' => $la, 'lng' => $la ? -110.40 : null];
+    $kept = array_values(array_filter(ListingIdentity::fold([$f]), fn ($c) => !$attach(ListingIdentity::resolve($pdo, $c))));
+    $t("'$x' through NpiBulk's fold() and drop: listed already, not staged as new (no duplicate)", count($kept) === 0, $kept);
 }
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact
 $pdo->exec('RENAME TABLE categories TO categories_away');

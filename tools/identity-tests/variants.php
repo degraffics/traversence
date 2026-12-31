@@ -19,7 +19,8 @@ $l = fn (string $name, string $addr, string $zip, string $phone, ?float $lat = n
     ['name' => $name, 'address' => $addr, 'zip' => $zip, 'phone' => $phone, 'website' => '', 'aka' => $aka, 'lat' => $lat, 'lng' => $lng];
 $c = fn (array $x) => ListingIdentity::cand(['name' => $x['name'], 'address' => $x['address'], 'zip' => $x['zip'], 'phone' => $x['phone'], 'lat' => $x['lat'], 'lng' => $x['lng']]);
 $rel = fn (array $a, array $b, bool $main = false, ?bool $cleared = null) => ListingIdentity::relate($c($a), $b, $main, $cleared);
-// Guard 1287: one name inside the other is 'same' only with $cleared (resolve() read publicPlace false); without it, 'maybe' and held
+// Guard 1287, Release & QA 1291: one name inside the other, without $cleared (resolve() read publicPlace false), is held:
+// live's same/covered kept, what only r2's squashed rule would match is 'maybe', never exact
 
 echo "address key\n";
 $k = fn (string $a) => ListingIdentity::addrKey($a);
@@ -65,7 +66,7 @@ foreach ($pairs as $ids => [$a, $b]) {
     $t("$ids the other way round too", $r['kind'] === 'same' && ListingIdentity::exact($r), $r);
     if (ListingIdentity::squashHow($a['name'], $b['name']) === 'inside') {
         $r = $rel($a, $b);
-        $t("$ids not cleared (fold(), the import paths): one inside the other is 'maybe', held, never same", $r['kind'] === 'maybe' && $r['held'] && !ListingIdentity::exact($r), $r);
+        $t("$ids not cleared (fold(), the import paths): held, never exact, kind " . $r['kind'] . " (live's kept; what only r2 would match, maybe)", $r['held'] && empty($r['squash']) && !ListingIdentity::exact($r), $r);
     }
 }
 $r = $rel($l("Mc Donald's", '225 White Mountain Rd', '85901', '928-537-0001'), $l('Golden Arches', '225 N White Mountain Rd', '85901', '928-537-0001', null, null, ["McDonald's"]));
@@ -105,18 +106,24 @@ $r = $rel($l('Navajo Nation', $tc, '86515', '928-871-0010'), $l('Navajo Nation I
 $t('a nation named alike (squashed equal) still matches its own listing', !empty($r['squash']) && ($r['squash_how'] ?? '') === 'equal', $r);
 $jp = $pairs['#5919/#5928'];
 $r = $rel($jp[0], $jp[1]);
-$t('#5919/#5928 at a public place (not cleared): maybe and held, not exact, so beforeShow sends it to the identity queue', $r['kind'] === 'maybe' && $r['held'] && !ListingIdentity::exact($r, null, true), $r);
+$t('#5919/#5928 at a public place (not cleared): same as live, held, not exact, so beforeShow sends it to the identity queue', $r['kind'] === 'same' && $r['held'] && !ListingIdentity::exact($r, null, true), $r);
 $aca = [$l('Apache County Attorney', '245 W 1st S', '85936', '928-337-7560'), $l('Apache County Attorney Victim Services', '245 W 1st S', '85936', '928-337-7560')];
 $r = $rel($aca[0], $aca[1]);
-$t('CTO 1269 (3) chosen: Apache County Attorney / its Victim Services, same phone and address: a public place, so not exact, and held (live: covered)', !ListingIdentity::exact($r, null, true) && !in_array($r['kind'], ['same', 'covered'], true), $r);
+$t('CTO 1269 (3) chosen: Apache County Attorney / its Victim Services, same phone and address: a public place: covered as live, held, not exact', $r['kind'] === 'covered' && $r['held'] && !ListingIdentity::exact($r, null, true), $r);
 $t('the same shape for a business (one inside the other, same phone and address), cleared: exact', ListingIdentity::exact($rel($l('Acme Plumbing', '9 Main St', '85901', '928-537-0101'), $l('Acme Plumbing & Heating', '9 Main St', '85901', '928-537-0101'), false, true)));
-// Guard 1287's examples on a nation's land, through relate() with no clearing (fold's and IntakeStager's call): never same
+// Guard 1287's examples on a nation's land, through relate() with no clearing (fold's and IntakeStager's call): held, never
+// exact, live's kind kept (Release & QA 1291: live's containment matching on a nation's land is move 1289's Suggest a change)
 foreach ([['Kayenta Health Center', 'Kayenta Health Center Dental Clinic', 'Hwy 163', '86033', '928-697-4000'], ['Twin Arrows Navajo Casino', 'Twin Arrows Navajo Casino Resort', '22181 Resort Blvd', '86004', '928-856-7200']] as [$x, $y, $ad, $z, $ph]) {
     $r = $rel($l($x, $ad, $z, $ph), $l($y, $ad, $z, $ph));
-    $t("'$x' / '$y', not cleared: not same, not covered, held", !in_array($r['kind'], ['same', 'covered'], true) && $r['held'] && !ListingIdentity::exact($r), $r);
+    $t("'$x' / '$y', not cleared: held, never exact, not promoted (" . $r['kind'] . ', as live)', $r['held'] && empty($r['squash']) && !ListingIdentity::exact($r), $r);
     $f = ListingIdentity::fold([['name' => $x, 'where' => ['address' => $ad, 'zip' => $z], 'actions' => ['phone' => $ph], 'geo' => ['latitude' => 36.72, 'longitude' => -110.25]], ['name' => $y, 'where' => ['address' => $ad, 'zip' => $z], 'actions' => ['phone' => $ph], 'geo' => ['latitude' => 36.72, 'longitude' => -110.25]]]);
-    $t("'$x' / '$y' through fold() (NpiBulk, OpenLoads): two finds, not one", count($f) === 2, $f);
+    $t("'$x' / '$y' through fold() (NpiBulk, OpenLoads): as live (" . count($f) . ' find(s): fold joins only live\'s same)', count($f) === ($r['kind'] === 'same' ? 1 : 2), $f);
 }
+// Release & QA 1291: containment live already matched keeps live's kind (no import makes a duplicate)
+$r = $rel($l('Smith', '4 Main St', '85901', '928-537-0200'), $l('Smith Dental', '4 Main St', '85901', '928-537-0200'));
+$t("'Smith' / 'Smith Dental' (one phone and address): covered as live, held, not exact", $r['kind'] === 'covered' && $r['held'] && !ListingIdentity::exact($r), $r);
+$r = $rel($l('Hopi Cultural Center', '5 Hwy 264', '86043', '928-734-0960'), $l('Hopi Cultural Center Restaurant', '5 Hwy 264', '86043', '928-734-0960'));
+$t("'Hopi Cultural Center' / '…Restaurant': same as live, held, not exact", $r['kind'] === 'same' && $r['held'] && !ListingIdentity::exact($r), $r);
 // the literal names of the Guard's note (neither inside the other, no squashed match): not this release's rule; relate()
 // passes AutoImport::relationTo's verdict through unchanged, as live ('covered' at one phone and address: open, see the PR)
 foreach ([['Kayenta Health Center', 'Kayenta Dental Clinic'], ['Twin Arrows Casino', 'Twin Arrows Resort']] as [$x, $y]) {
