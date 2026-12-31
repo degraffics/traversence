@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T15:49:54.766Z",
+ "at": "2026-12-31T16:51:18.501Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21464,7 +21464,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21526,84 +21526,6 @@
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2652 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2655,
-   "at_utc": "2026-12-31T09:30:51Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: IRS (exempt organizations) is not ready",
-   "what": "Pre-flight: IRS (exempt organizations) is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"IRS (exempt organizations)\" is not ready: This line stopped the pre-flight run twice (its test ran past its time, or the server ended it), so the run passed over it to test the rest. Test it on its own to see what it says Its line: https://traversence.com/admin/config/preflight#pf-svc-irs. Opened by the system; it closes by itself when the line passes.",
-   "source": "The system: a red pre-flight line (pf:svc:irs)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2655 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
-   "id": 2656,
-   "at_utc": "2026-12-31T09:50:05Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: Nonprofits (W1) is not ready",
-   "what": "Pre-flight: Nonprofits (W1) is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"Nonprofits (W1)\" is not ready: No source works, so the last load is kept. 1. Ours (our IRS copy): about 42,041 rows, newest 62 days old (stale: over 45 days); 2. IRS (exempt organizations): not ready Its line: https://traversence.com/admin/config/preflight#pf-nd-nonprofits. A person's step stays in Pulse: The IRS (exempt organizations) line: #pf-svc-irs. Opened by the system; ",
-   "source": "The system: a red pre-flight line (pf:nd:nonprofits)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "editorial-director",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2656 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -22245,7 +22167,7 @@
    "agent": 7178,
    "escalation": 7,
    "substitution": 1845,
-   "person": 1661,
+   "person": 1662,
    "governance": 44
   },
   "agent_share": 0.795,
@@ -22359,7 +22281,7 @@
     "agent": 79,
     "escalation": 0,
     "substitution": 0,
-    "person": 8,
+    "person": 9,
     "governance": 0
    }
   ],
@@ -22433,7 +22355,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 446,
-    "person": 656,
+    "person": 657,
     "governance": 7
    },
    {
@@ -23605,6 +23527,15 @@
    },
    {
     "day": "2026-12-31",
+    "role": "Editorial Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-31",
     "role": "Guard rails",
     "agent": 27,
     "escalation": 0,
@@ -23811,12 +23742,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 397,
+  "planning": 395,
   "briefs_being_completed": 10,
   "building": 0,
   "implementation": 0,
   "confirmation": 136,
   "stuck": 49,
-  "done": 42
+  "done": 44
  }
 }
