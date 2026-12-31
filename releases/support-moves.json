@@ -14357,6 +14357,27 @@
    "run": "52887385688",
    "evidence": "Actions run 52887385688 started (call st-1280-261231023502)",
    "session": "st-1280-261231023502"
+  },
+  {
+   "n": 1071,
+   "task": 1280,
+   "ticket": 176,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #1247 ('Fix the cause: the crawler assigns only Open hubs') stopped after two failed builds. That task has nothing to do with this ticket (Create ticket for staff); it is leftover template text from the Diagnose step. Done-when 'support-create-ticket-test passes' already has a Go (support-live-read sv-176-261226034218, release #871), and I re-ran tools/support-create-tests/support-create-ticket-test.php: 80 of 80 pass. Answer: withdraw #1247, no run or change. Tier I, decided here. Not checked: the machinery ticket TRV-20261230-00002 (the build job's own failure).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: task #1247 is withdrawn, not re-run. It is a crawler/Open-hubs task that does not belong to this ticket (Create ticket for staff), and the Done-when already has a Go with the test at 80 of 80. Nothing goes to Jason.",
+     "cite": "decisions/0184-the-support-queue.md; thread 2026-12-26 03:46:32 (Go, release #871); thread 2026-12-30 02:45:02 (question)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1247,
+     "reason": "Not this ticket's work: crawler/Open-hubs text carried over by mistake; Done-when already met (support-create-ticket-test 80/80, release #871)."
+    }
+   ],
+   "session": "st-1280-261231023502"
   }
  ]
 }
