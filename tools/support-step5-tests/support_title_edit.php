@@ -8,6 +8,7 @@
 //   MYSQL_TEST_DSN=… php support_title_edit.php <site root>/app [<site root>/website] [<out dir>]
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/') ?: dirname($app) . '/website'; $out = rtrim($argv[3] ?? '', '/') ?: sys_get_temp_dir() . '/ttl-' . bin2hex(random_bytes(3));
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php support_title_edit.php <site root>/app [<site root>/website] [<out dir>]', ['app' => [$app, 'lib'], 'website' => [$web, '']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($app . '/admin/support-ticket-console.php') || !is_file($web . '/api/support.php')) { fwrite(STDERR, "usage: php support_title_edit.php <site root>/app [<site root>/website] [<out dir>]\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }

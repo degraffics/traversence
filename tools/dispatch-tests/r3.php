@@ -8,6 +8,7 @@
 //   (the mirror's sync-app with the release's app/ laid over it; tables are made in the named, throwaway database)
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php r3.php <mirror>/sync-app', ['sync-app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($src . '/lib/Dispatcher.php')) { fwrite(STDERR, "usage: php r3.php <root>/sync-app\n"); exit(2); }
 $app = sys_get_temp_dir() . '/disp3-' . getmypid() . '/app';
 @mkdir($app, 0777, true); exec('cp -r ' . escapeshellarg($src . '/lib') . ' ' . escapeshellarg($src . '/scripts') . ' ' . escapeshellarg($app));

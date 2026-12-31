@@ -6,6 +6,7 @@
 // Run: php held.php <root>   (<root>/app and <root>/website; its .env four folders above app/lib; resets lv_main)
 declare(strict_types=1);
 $src = rtrim((string) realpath($argv[1] ?? ''), '/'); if (!is_dir($src . '/app/lib')) { fwrite(STDERR, "usage: php held.php <root>\n"); exit(2); }
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php held.php <root>', ['root' => [$src, 'app/lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 // a copy, so staging's viewing password (.htpasswd, beside the .env) is the test's own
 $tmp = sys_get_temp_dir() . '/held-' . getmypid(); @mkdir($tmp . '/w', 0777, true); exec('cp -r ' . escapeshellarg($src) . ' ' . escapeshellarg($tmp . '/w/root'));
 copy(dirname($src, 2) . '/.env', $tmp . '/.env'); file_put_contents($tmp . '/.htpasswd', "viewer:" . password_hash('view-pass', PASSWORD_BCRYPT) . "\n");

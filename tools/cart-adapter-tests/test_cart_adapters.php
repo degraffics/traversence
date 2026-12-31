@@ -7,6 +7,7 @@
 // pending item), then the one capture and fulfil, or cancel; every money step stays R1's (nothing here calls a card).
 declare(strict_types=1);
 $app = rtrim((string) ($argv[1] ?? ''), '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php test_cart_adapters.php <app folder>', ['app' => [$app, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($app . '/lib/Billing.php')) { fwrite(STDERR, "usage: php test_cart_adapters.php <app folder>\n"); exit(2); }
 if (!is_file($app . '/lib/CartHold.php')) {
     $tmp = sys_get_temp_dir() . '/cartadapt-' . getmypid();

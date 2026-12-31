@@ -7,6 +7,7 @@
 //   MYSQL_TEST_DSN=… MYSQL_TEST_USER=… php b2_verify.php <site root>/app [<site root>/website] [<out dir>]
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/') ?: dirname($app) . '/website'; $out = rtrim($argv[3] ?? '', '/') ?: sys_get_temp_dir() . '/b2-' . bin2hex(random_bytes(3));   // the release check passes only <root>/app
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php b2_verify.php <site root>/app [<site root>/website] [<out dir>]', ['app' => [$app, 'lib'], 'website' => [$web, '']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($app . '/admin/support-ticket-console.php') || !is_file($web . '/api/support.php')) { fwrite(STDERR, "usage: php b2_verify.php <site root>/app [<site root>/website] [<out dir>]\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }

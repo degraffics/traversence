@@ -8,6 +8,7 @@
 //   and 'pulse.forward' is added to that copy's Notify::KINDS if it isn't there yet.
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php pulse-act.php <app dir>', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_dir($src . '/lib')) { fwrite(STDERR, "usage: php pulse-act.php <app dir>\n"); exit(2); }
 $app = sys_get_temp_dir() . '/tv-pact-' . getmypid();
 exec('cp -r ' . escapeshellarg($src) . ' ' . escapeshellarg($app), $o, $rc);

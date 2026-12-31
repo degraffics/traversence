@@ -6,6 +6,7 @@
 //   php one_line_mask.php <site root copy>/app <site root copy>/website
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $web = rtrim($argv[2] ?? '', '/') ?: dirname(rtrim($argv[1] ?? '', '/')) . '/website';   // the release check passes the app only: the website sits beside it
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php one_line_mask.php <site root>/app [<site root>/website]', ['app' => [$app, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($app . '/lib/SupportQueue.php') || !is_file($web . '/api/support.php')) { fwrite(STDERR, "usage: php one_line_mask.php <site root copy>/app <site root copy>/website\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; $user = getenv('MYSQL_TEST_USER') ?: 'root'; $pass = getenv('MYSQL_TEST_PASS') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }

@@ -11,6 +11,7 @@
 // Dec 17; the page shows no number, greys what a role can't do with the reason, and answers a press where it was pressed.
 declare(strict_types=1);
 [$app, $build, $outDir] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/'), rtrim($argv[3] ?? '', '/')];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php identity.php <live sync-app> <build root> [out]', ['app' => [$app, 'lib'], 'build' => [$build, 'app']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/MarketPay.php") || !is_file("$build/app/lib/CompanyIdentity.php")) { fwrite(STDERR, "usage: php identity.php <live sync-app> <build folder> [out]\n"); exit(2); }
 $S = sys_get_temp_dir() . '/ci-' . getmypid(); @mkdir("$S/app/storage", 0775, true);
 foreach (['lib', 'admin', 'ui', 'data'] as $d) if (is_dir("$app/$d")) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));

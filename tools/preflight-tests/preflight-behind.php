@@ -6,6 +6,7 @@
 // On a real MariaDB: TV_TEST=1 php preflight-behind.php <live app/lib> <the build's app/lib>
 declare(strict_types=1);
 [$lib, $bld] = [$argv[1] ?? '', $argv[2] ?? ''];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('TV_TEST=1 php preflight-behind.php <live app/lib> <build app/lib>', ['live app/lib' => [$lib, 'ControlAlarms.php'], 'build app/lib' => [$bld, '']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($lib . '/ControlAlarms.php') || !is_dir($bld)) { fwrite(STDERR, "usage: TV_TEST=1 php preflight-behind.php <live app/lib> <build app/lib>\n"); exit(2); }
 putenv('TV_TEST=1');
 $tmp = sys_get_temp_dir() . '/pfb-' . getmypid(); @mkdir($tmp);

@@ -5,6 +5,7 @@
 //   php groups.php <live sync-app>     (DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD: a bench login)
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php groups.php <live sync-app>', ['app' => [$app, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/GaugeTasks.php")) { fwrite(STDERR, "usage: php groups.php <live sync-app>\n"); exit(2); }
 $S = sys_get_temp_dir() . '/qg-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website", 0775, true);
 foreach (['lib', 'admin', 'ui', 'data', 'scripts'] as $d) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));

@@ -6,6 +6,7 @@
 //   MYSQL_TEST_DSN=… php build_job_finish.php <site root>/app
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/'); $fails = 0;
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php build_job_finish.php <site root>/app', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 $ok = function (string $name, bool $c, $i = null) use (&$fails) { echo ($c ? 'PASS ' : 'FAIL ') . $name . ($c || $i === null ? '' : ' — ' . mb_substr((string) json_encode($i, JSON_UNESCAPED_UNICODE), 0, 600)) . "\n"; if (!$c) $fails++; };
 require_once __DIR__ . '/../test-db.php';
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }

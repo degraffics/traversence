@@ -4,6 +4,7 @@
 // it is never cleared as "already there" because its tables exist. Usage: php bench_284.php <app folder> (needs a local
 // MySQL/MariaDB through the app's .env, as tools/batch-tests do). It works in a scratch copy of lib/ with its own migrations/.
 $app = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php bench_284.php <app folder>', ['app' => [$app, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/DbUpdates.php")) { fwrite(STDERR, "Usage: php bench_284.php <app folder>\n"); exit(2); }
 // Database reads the .env four folders above lib/, so the scratch copy sits at <base>/a/b/c/lib with a .env at <base>,
 // from the local test database's settings (BENCH_DB_*; defaults are the local test MariaDB's, never a live one)
