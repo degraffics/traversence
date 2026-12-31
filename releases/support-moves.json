@@ -14738,6 +14738,20 @@
    "evidence": "C2e plan sent to the session manager for the planning Go and the CFO's Tier 4 view: (b) 'onto their plan' is already live (C2b); C2e builds (c), an offer as a cart line (adapter own_code_offer) through CartHold and QuickBooksPay guardReal; states offered/in cart/paid/expired/withdrawn/declined; a sale has no Undo (refunds via 0178). CFO to set: one-time bounds (proposed $5-$500), tax/QuickBooks item, terms (14 days default, 60 max). Plan text: handoffs/322-c2e/plan.md. Not built until the planning Go.",
    "key": "322",
    "at": "2026-12-31T03:53:42Z"
+  },
+  {
+   "n": 1099,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. C2e planning: Go (builder session_01CXLi5iYze49sBDDU2DapLB, start 1097). It carries out Jason's move 656 (c): Assign as an offer the customer accepts by paying. (b) is already live from C2b (CFO 672), so only (c) is built here. Checked against R23 (a sale has no Undo; Withdraw or decline while the offer is open), R29 (guardReal/testHere, payments stubbed in tests), R36 (site mail, $0), 0178 (refunds through \u2197 to the order; a person authorizes each, Jason's notes of 2026-12-02 and 2026-12-03), 0094 (the plan kind) and live CartHold::ON. Conditions: (1) The CFO's Tier 4 sets the price bounds, the QuickBooks item and tax, revenue on capture, and the 14/60-day terms. Build them as constants the CFO's ruling names. (2) One open offer per code; the owner changes only in fulfil(), in one transaction with the code row locked and the ledger row written. Void or time-out leaves the code ours. (3) An expired, withdrawn or declined line is refused at place(), before any hold. (4) The offer page sends a wrong account to 'ask our team' (R26) and shows nothing about the code beyond the offer. (5) Design gate at 390 and 1280 for the offer page, Assign and the drawer. FAQ 0136 (R16). (6) No real money in any test.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. C2e planning: Go (builder session_01CXLi5iYze49sBDDU2DapLB, start 1097). It carries out Jason's move 656 (c): Assign as an offer the customer accepts by paying. (b) is already live from C2b (CFO 672), so only (c) is built here. Checked against R23 (a sale has no Undo; Withdraw or decline while the offer is open), R29 (guardReal/testHere, payments stubbed in tests), R36 (site mail, $0), 0178 (refunds through \u2197 to the order; a person authorizes each, Jason's notes of 2026-12-02 and 2026-12-03), 0094 (the plan kind) and live CartHold::ON. Conditions: (1) The CFO's Tier 4 sets the price bounds, the QuickBooks item and tax, revenue on capture, and the 14/60-day terms. Build them as constants the CFO's ruling names. (2) One open offer per code; the owner changes only in fulfil(), in one transaction with the code row locked and the ledger row written. Void or time-out leaves the code ours. (3) An expired, withdrawn or declined line is refused at place(), before any hold. (4) The offer page sends a wrong account to 'ask our team' (R26) and shows nothing about the code beyond the offer. (5) Design gate at 390 and 1280 for the offer page, Assign and the drawer. FAQ 0136 (R16). (6) No real money in any test.",
+   "key": "322",
+   "gate": "planning",
+   "verdict": "go",
+   "at": "2026-12-31T03:53:52Z"
   }
  ]
 }
