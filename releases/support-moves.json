@@ -20465,6 +20465,21 @@
    "ticket": 339,
    "context_k": 30,
    "at": "2026-12-31T20:17:33Z"
+  },
+  {
+   "n": 1523,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 rebuilt for the CTO's No-go 1481 and the Guard's 1488: handover zip sha256 31237977bec7ae9f56d2f53b5c989d5421afe82bea3a0c8a6eab19b15dbb636e on PR #3097 head 2fbc2a4c (built on mirror fbc5dcb, Sync 19:58 UTC; only ZoneSuggester.php and release.json differ from a458c389). [A] unmark() strips only well-formed tags and comments (no strip_tags()); held check, nation check and the unplain check read the raw and the unmarked text, held if either matches: '<Kiva Spring', 'Pine <3 Kiva Spring', 'x<y Kiva Spring' in both slots and '<Kiva Spring = Pine Country' refused as held, nothing kept. [B] heldMatch() compiled to nodes in 63-bit bitsets, one closure pass per character with a shared done set: 400 optional/4-spelling/wild letters vs 1000 chars about 4 ms; fail closed kept; checked against a regex reference on 30,000 random patterns, 0 differences. [C] nation names and aliases under 6 plain letters match whole words of foldNorm() only; 6+ also squeezed with folded letters required: Dinosaur Country, Gardiner, Dining Rock, Bodine Flats taken; Dine/Din\u00e9/Navaho Country, NavahoCountry refused. Guard 1488: a held name's plain digraphs (sh ch zh kh ng hl lh thl oe ue ae dh) also take the single letter: 12 pairs each way in both slots refused as held. [D] kept as ruled. Tests from the repo root on the full mirror tree: zone-guard 188 ok (12 new, 9 fail on a458c389; a displaced nation assertion moved back to its own loop) in all three foldModes and under php -n at LC_ALL=C with and without iconv; zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, the same under php -n. zipcheck clean; preflight passed (waits only on the gates for this sha).",
+   "role": "builder",
+   "session": "session_01CXLi5h1BvpDRdPcW6pLCok",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3097"
+   ],
+   "evidence": "r3d2b2 rebuilt for the CTO's No-go 1481 and the Guard's 1488: handover zip sha256 31237977bec7ae9f56d2f53b5c989d5421afe82bea3a0c8a6eab19b15dbb636e on PR #3097 head 2fbc2a4c (built on mirror fbc5dcb, Sync 19:58 UTC; only ZoneSuggester.php and release.json differ from a458c389). [A] unmark() strips only well-formed tags and comments (no strip_tags()); held check, nation check and the unplain check read the raw and the unmarked text, held if either matches: '<Kiva Spring', 'Pine <3 Kiva Spring', 'x<y Kiva Spring' in both slots and '<Kiva Spring = Pine Country' refused as held, nothing kept. [B] heldMatch() compiled to nodes in 63-bit bitsets, one closure pass per character with a shared done set: 400 optional/4-spelling/wild letters vs 1000 chars about 4 ms; fail closed kept; checked against a regex reference on 30,000 random patterns, 0 differences. [C] nation names and aliases under 6 plain letters match whole words of foldNorm() only; 6+ also squeezed with folded letters required: Dinosaur Country, Gardiner, Dining Rock, Bodine Flats taken; Dine/Din\u00e9/Navaho Country, NavahoCountry refused. Guard 1488: a held name's plain digraphs (sh ch zh kh ng hl lh thl oe ue ae dh) also take the single letter: 12 pairs each way in both slots refused as held. [D] kept as ruled. Tests from the repo root on the full mirror tree: zone-guard 188 ok (12 new, 9 fail on a458c389; a displaced nation assertion moved back to its own loop) in all three foldModes and under php -n at LC_ALL=C with and without iconv; zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, the same under php -n. zipcheck clean; preflight passed (waits only on the gates for this sha).",
+   "ticket": 326,
+   "context_k": 120,
+   "at": "2026-12-31T20:18:21Z"
   }
  ]
 }
