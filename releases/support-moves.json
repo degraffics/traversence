@@ -19430,6 +19430,19 @@
    "evidence": "Not sent: another session has claimed this part.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\n- app/lib/SupportRun.php, part startTask, claimed by session_01CXLi5kMCXnnTmjFzRDVhLu, since 2026-12-31 18:43 UTC\n- app/lib/SupportRun.php, part sweep, claimed by session_01CXLi5kMCXnnTmjFzRDVhLu, since 2026-12-31 18:43 UTC\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release its claim. Once it is released, the builder merges main into PR #3102's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/sq-drain-399b.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #3102. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the claim is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3102's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/sq-drain-399b.zip --mirror \"<mirror folder>\" --session session_01CXLi5m8N92wVKfgvKcfqAc\n\nRelease: sq-drain-399b.zip, PR #3102\nReason code: claimed (exit 1)\nrelease-send 78bb1f123a98 6d5e77e076",
    "ticket": 399,
    "at": "2026-12-31T19:38:23Z"
+  },
+  {
+   "n": 1449,
+   "event": "record",
+   "kind": "question",
+   "note": "Dry run done (nothing pushed): 336 of 376 branches rewritten, 958 touching commits, about 20 MiB removed, 12 open PRs among the rewritten branches. Waiting for the session manager's go. Blocker: the ruleset 'protect main' (non_fast_forward, no bypass) refuses the force-push to main; only the admin can lift it. PR refs need GitHub Support.",
+   "role": "builder",
+   "session": "session_01CXLi5hTiNSQe9qs3BDvwqK",
+   "links": [],
+   "evidence": "Dry run done (nothing pushed): 336 of 376 branches rewritten, 958 touching commits, about 20 MiB removed, 12 open PRs among the rewritten branches. Waiting for the session manager's go. Blocker: the ruleset 'protect main' (non_fast_forward, no bypass) refuses the force-push to main; only the admin can lift it. PR refs need GitHub Support.",
+   "key": "sm-scrub-ba-history",
+   "context_k": 75,
+   "at": "2026-12-31T19:39:08Z"
   }
  ]
 }
