@@ -22160,6 +22160,19 @@
    "evidence": "22:50 UTC: All open 404; Incoming 36, Diagnosing 337, Evaluating 5, Resolving 15, Escalated 10, Resolved 0; 5 running. Incoming is nearly empty, but Diagnosing is now the bottleneck: each ticket needs session work at 6 at a time. Opening sm-diagnosing-backlog to find what code can settle (duplicates, already-set, machine alerts) without a session.",
    "ticket": 399,
    "at": "2026-12-31T22:53:27Z"
+  },
+  {
+   "n": 1655,
+   "event": "new",
+   "key": "sm-diagnosing-backlog",
+   "subject": "Diagnosing backlog: 337 tickets wait on session work, 6 at a time",
+   "request": "After the drain fixes (#932, #933, #935), Incoming went from 370 to 36 but Diagnosing holds 337 (22:50 UTC), with 5 running at the cap of 6 and 0 Resolved. At this rate it's many hours and a lot of AI spend. Find out what the 337 are (by category, area and source: machine alerts, intake duplicates, already-set). Add code that settles what code can, with no session (0184: Diagnosing to Closed for a duplicate or already-set, with a reason; merge duplicate alerts into one ticket), so only real work takes a slot. R0: the code does the routine work.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Diagnosing backlog: 337 tickets wait on session work, 6 at a time"
   }
  ]
 }
