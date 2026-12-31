@@ -15393,6 +15393,19 @@
    "evidence": "Why release-send hasn't sent PR #3077 (zip cc8a677a): release_send.py next reports tier4 cfo/cto waits citing moves 1018/1020; the CTO's 1130 and the CFO's 1131 Gos were recorded with --key 322 (stored {key: '322'}, no ticket), which support_gates.thread/linked can't link to ticket 322, so they're not counted (1132 used --ticket and counts). Next: the CTO and CFO re-record with --ticket 322 --gate tier4 --verdict go --sha cc8a677a\u2026; machinery: support_move.py should treat a numeric --key as --ticket or refuse it (moves 1097, 1121, 1130, 1131 carry key '322').",
    "ticket": 322,
    "at": "2026-12-31T05:07:38Z"
+  },
+  {
+   "n": 1147,
+   "event": "new",
+   "key": "sm-numeric-key",
+   "subject": "support_move.py: a numeric --key is stored as a key the gate reader can't link",
+   "request": "Machinery (found on #322 C2e, 2026-12-31). 'record \u2026 --key 322' writes {\"key\": \"322\"} with no ticket. support_gates.thread() links a record to a ticket only by its ticket number, or by a real key carried with that number, so the record is dropped. C2e's CTO and CFO Gos (moves 1130, 1131), its design (1121) and a builder start (1097) were all lost this way; release-send waited on PR #3077 for 25 minutes. The cause on my side: the session manager's own briefs told reviewers to use --key <number>. Fix: support_move.py treats an all-digit --key as --ticket, or refuses it with 'use --ticket N'. Add a test.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session manager) opens a support ticket: support_move.py: a numeric --key is stored as a key the gate reader can't link"
   }
  ]
 }
