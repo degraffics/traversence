@@ -16598,6 +16598,18 @@
    "evidence": "Not sent: the zip removes something that is live.\nNext, the builder: put back what is listed.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: website/listing/view.php\nRemoved: show\n\nThen the builder pushes the new zip to PR #3090. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in \"drops\" in releases/handover/listing-consistency-r1.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.\n\nTime allowed for the Tier 4 executive, if a removal is meant, counted from the builder's ticket record: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).\nTime allowed for the builder, counted from the record of that check: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3090's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/listing-consistency-r1.zip --mirror \"<mirror folder>\" --session session_01CXLi5iZAKezg5SuMEHi9Sz --drops '<\"drops\" in the handover json>'\n\nRelease: listing-consistency-r1.zip, PR #3090\nReason code: drop/name (exit 1)\nrelease-send 42383f20f162 f6db0ab299",
    "ticket": 337,
    "at": "2026-12-31T15:50:08Z"
+  },
+  {
+   "n": 1242,
+   "event": "record",
+   "kind": "result",
+   "note": "Site share, last hour to about 15:51 UTC: words Site 30 of 66 moves (45%) \u00b7 36 by sessions \u00b7 32 build records . Read from live-read run 52993847857 (mine), deleted after reading.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Site share, last hour to about 15:51 UTC: words Site 30 of 66 moves (45%) \u00b7 36 by sessions \u00b7 32 build records . Read from live-read run 52993847857 (mine), deleted after reading.",
+   "key": "sm-site-share",
+   "at": "2026-12-31T15:51:20Z"
   }
  ]
 }
