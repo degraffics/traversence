@@ -4,6 +4,7 @@
 // its own PHP process with STAGING=1 and an empty report (so nothing is written: no database needed). Never live.
 //   php tools/staging-tests/csp-gate.php <folder holding app/ and website/>   (e.g. a copy of the mirror with the build over it)
 $root = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php csp-gate.php <folder with app/ and website/>', ['root' => [$root, '']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if ($root !== '' && is_file("$root/lib/Staging.php")) $root = dirname($root);   // the release check passes the app folder (donewhen.py run_tests)
 if ($root === '' || !is_file("$root/website/api/stg-csp.php") || !is_file("$root/app/lib/Staging.php")) { fwrite(STDERR, "usage: csp-gate.php <folder with app/ and website/>\n"); exit(2); }
 // Staging::home() is four levels above app/lib: build a throwaway tree so its .htpasswd is ours

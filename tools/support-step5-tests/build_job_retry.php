@@ -9,6 +9,7 @@
 //   MYSQL_TEST_DSN=… php build_job_retry.php <site root>/app
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php build_job_retry.php <site root>/app', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($src . '/lib/SupportRun.php')) { fwrite(STDERR, "usage: php build_job_retry.php <site root>/app\n"); exit(2); }
 $ok = function (string $name, bool $c, $i = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . ($c || $i === null ? '' : ' — ' . mb_substr((string) json_encode($i, JSON_UNESCAPED_UNICODE), 0, 600)) . "\n"; if (!$c) $fails++; };
 require_once __DIR__ . '/../test-db.php';

@@ -10,6 +10,7 @@
 declare(strict_types=1);
 $args = array_slice($argv, 1); $off = in_array('--off', $args, true); $args = array_values(array_diff($args, ['--off']));
 $root = rtrim((string) ($args[0] ?? ''), '/'); if (str_ends_with($root, '/app')) $root = substr($root, 0, -4);
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php test_cart_switchon.php <root> [--off]', ['root' => [$root, 'app']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($root . '/app/lib/CartHold.php')) { fwrite(STDERR, "usage: php test_cart_switchon.php <root> [--off]\n"); exit(2); }
 $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' - ' . mb_substr(is_string($got) ? $got : json_encode($got), 0, 300) : '') . "\n"; } };

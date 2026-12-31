@@ -6,6 +6,7 @@
 //   php site_share_display.php <site root>/app <out dir>        (MYSQL_TEST_DSN from the environment or tools/test-db.json)
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $out = rtrim($argv[2] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php site_share_display.php <site root>/app <out dir>', ['app' => [$app, 'lib']], ['out' => $out]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($app . '/admin/support-console.php') || !is_file($app . '/lib/SiteShare.php') || $out === '') { fwrite(STDERR, "usage: php site_share_display.php <site root>/app <out dir>\n"); exit(2); }
 require_once __DIR__ . '/../test-db.php';
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }

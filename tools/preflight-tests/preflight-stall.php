@@ -4,6 +4,7 @@
 // three lines is cancelled. On a real MariaDB: php preflight-stall.php <live app/lib> <the build's app/lib/Preflight.php>
 declare(strict_types=1);
 [$lib, $pf] = [$argv[1] ?? '', $argv[2] ?? ''];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php preflight-stall.php <live app/lib> <build Preflight.php>', ['live app/lib' => [$lib, 'ControlLog.php']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($lib . '/ControlLog.php') || !is_file($pf)) { fwrite(STDERR, "usage: php preflight-stall.php <live app/lib> <build Preflight.php>\n"); exit(2); }
 $tmp = sys_get_temp_dir() . '/pfs-' . getmypid(); @mkdir($tmp);
 exec('cp -r ' . escapeshellarg($lib) . '/. ' . escapeshellarg($tmp));   // a copy of the live lib (a symlink's __DIR__ would be the live folder)

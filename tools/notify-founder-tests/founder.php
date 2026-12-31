@@ -9,6 +9,7 @@
 // Run: php founder.php <root>/app   (it copies app/ to a temp folder and resets lv_main; MariaDB, user tv/tv, a .env four folders above app/lib)
 declare(strict_types=1);
 $src = rtrim((string) realpath($argv[1] ?? ''), '/'); if (!is_dir($src . '/lib')) { fwrite(STDERR, "usage: php founder.php <root>/app\n"); exit(2); }
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php founder.php <root>/app', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 $real = (string) file_get_contents($src . '/lib/Notify.php');
 $tmp = sys_get_temp_dir() . '/nf-' . getmypid(); @mkdir($tmp . '/w/root', 0777, true); exec('cp -r ' . escapeshellarg($src) . ' ' . escapeshellarg($tmp . '/w/root/app'));
 copy(dirname($src, 3) . '/.env', $tmp . '/.env');   // Database reads the .env four folders above app/lib, as on the server

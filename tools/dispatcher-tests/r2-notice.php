@@ -10,6 +10,7 @@
 // Email and push are stood in for (a copy of app/ with Mailer.php and WebPush.php replaced), so nothing leaves.
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/');
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php r2-notice.php <root>/app', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_dir($src . '/lib')) { fwrite(STDERR, "usage: php r1.php <root>/app\n"); exit(2); }
 $app = dirname($src, 2) . '/r2ntest-' . getmypid() . '/app';   // beside its root, so its .env is found the same four folders up
 @mkdir(dirname($app), 0777, true); exec('cp -r ' . escapeshellarg($src) . ' ' . escapeshellarg($app));

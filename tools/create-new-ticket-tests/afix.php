@@ -9,6 +9,7 @@
 // the page has Title, Type and the thread, and no gauge list.
 declare(strict_types=1);
 [$app, $build] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php afix.php <live sync-app> <build root>', ['app' => [$app, 'lib'], 'build' => [$build, 'app']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/GaugeTasks.php") || !is_file("$build/app/lib/TicketIntake.php")) { fwrite(STDERR, "usage: php intake.php <live sync-app> <build folder>\n"); exit(2); }
 $S = sys_get_temp_dir() . '/cnt-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website/js", 0775, true);
 foreach (['lib', 'admin', 'ui', 'data'] as $d) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));

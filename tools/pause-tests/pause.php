@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 [$root, $live] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php tools/pause-tests/pause.php <build root> <mirror sync-app/lib>', ['build root' => [$root, 'app/lib/crawler/AutoImport.php'], 'sync-app/lib' => [$live, 'Database.php']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$root/app/lib/crawler/AutoImport.php") || !is_dir($live)) { fwrite(STDERR, "usage: php pause.php <build root> <sync-app/lib>\n"); exit(2); }
 $fails = 0;
 function check(string $n, bool $ok): void { global $fails; echo ($ok ? '  ok  ' : 'FAIL  ') . $n . "\n"; if (!$ok) $fails++; }
