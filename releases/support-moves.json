@@ -15844,6 +15844,18 @@
    "evidence": "No-go 1180 fixed on PR #3081, head 8066def7: release_live no longer adds 'only' (commit text) to the live set; a claim goes only when main's delivery record is live. Test test_commit_text_alone_never_releases.",
    "key": "sm-claims-on-live",
    "at": "2026-12-31T14:59:09Z"
+  },
+  {
+   "n": 1183,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3081 re-review (head 8066def7464d98bbf5cedcc2c43a759370b4ec7d): Go, ready for its R19 merge. This answers my 1180. release_live no longer adds the commit-text stems to 'live': a claim goes only when main's delivery record (read through git) shows its release live or replaced, as the full scan always did. The commit text now only decides whether the workflow does anything. New test_commit_text_alone_never_releases; test_claims_on_live 7/7. Trigger, permissions and no-loop are as in 1180. Nit, pre-existing and not a blocker: live_releases counts a record's status ('live' or 'replaced') without delivery_state's every-file-live check. The site writes status live only with its byte-check, so it holds today; using delivery_state there would make it explicit.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3081 re-review (head 8066def7464d98bbf5cedcc2c43a759370b4ec7d): Go, ready for its R19 merge. This answers my 1180. release_live no longer adds the commit-text stems to 'live': a claim goes only when main's delivery record (read through git) shows its release live or replaced, as the full scan always did. The commit text now only decides whether the workflow does anything. New test_commit_text_alone_never_releases; test_claims_on_live 7/7. Trigger, permissions and no-loop are as in 1180. Nit, pre-existing and not a blocker: live_releases counts a record's status ('live' or 'replaced') without delivery_state's every-file-live check. The site writes status live only with its byte-check, so it holds today; using delivery_state there would make it explicit.",
+   "key": "sm-claims-on-live",
+   "at": "2026-12-31T14:59:47Z"
   }
  ]
 }
