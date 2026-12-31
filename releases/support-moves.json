@@ -17570,6 +17570,23 @@
    "verdict": "approve",
    "sha": "e2502f9b9a73a00d3dfe35abed299dbd463e720cb3e92d40c27d7fb43c439d9d",
    "at": "2026-12-31T17:11:08Z"
+  },
+  {
+   "n": 1312,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build re-gate, #339 r2: Go on zip sha256 e2502f9b\u2026439d9d (PR #3094 head 810e2b59; the sha matches; mirror ec514a7 still main's HEAD). Fixes No-go 1306. Read against the live mirror: CrawlerIngest records 'hidden' in the step only when it hid the find itself (not a legacy-suppressed record); EngineCase not ready, or raise() returning 0, shows the listing as live does and opens one SupportIntake ticket (identity-held-no-step). EngineCase: Keep apart writes different, un-hides the hidden id, writeKeys, then beforeShow with person=true, so any other twin is queued and never auto-merged. Merge keeping the hidden one shows it. A lead goes on the visible listing; settleLeads adds the call to the step and keeps it open while the listing is hidden. raise() keeps 'hidden' when another caller refreshes the same pair:low:high key. The step's line and the KINDS description now say the newer one stays hidden. ListingIdentity's only change since Go 1304 is beforeShow's merge also requiring empty(held) (exact() already refused held pairs), so 1304's relate()/resolve() findings stand: live same/covered unchanged, only r2's promotions held, no CrawlerIngest duplicates. Tests on a full live sync-app lay-over, fresh MariaDB bench per run: variants.php 90/0; variants-db.php 29/0 (noshapes 1/0, emptyshapes 2/0, nosteps 2/0, raisefail 2/0; the ticket fixtures need the whole sync-app, since SupportQueue requires admin/manifests.php); release-b identity.php output md5-identical, live vs build. php -l clean on all 3 files; no PHP 8.1+ syntax in the diffs. Advisory, not blocking (follow-up): an Undo of a merge whose drop was the crawler-hidden listing restores was_hidden=1 (ListingIdentity.php:649) after the step is done, so a pair a person un-merges as two businesses leaves that listing hidden with no step. Suggest the undo shows it, or reopens the step, when its identity step had 'hidden' = drop.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jb9A9pnJqAqeJLCU2",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3094"
+   ],
+   "evidence": "Gate build: Go. Build re-gate, #339 r2: Go on zip sha256 e2502f9b\u2026439d9d (PR #3094 head 810e2b59; the sha matches; mirror ec514a7 still main's HEAD). Fixes No-go 1306. Read against the live mirror: CrawlerIngest records 'hidden' in the step only when it hid the find itself (not a legacy-suppressed record); EngineCase not ready, or raise() returning 0, shows the listing as live does and opens one SupportIntake ticket (identity-held-no-step). EngineCase: Keep apart writes different, un-hides the hidden id, writeKeys, then beforeShow with person=true, so any other twin is queued and never auto-merged. Merge keeping the hidden one shows it. A lead goes on the visible listing; settleLeads adds the call to the step and keeps it open while the listing is hidden. raise() keeps 'hidden' when another caller refreshes the same pair:low:high key. The step's line and the KINDS description now say the newer one stays hidden. ListingIdentity's only change since Go 1304 is beforeShow's merge also requiring empty(held) (exact() already refused held pairs), so 1304's relate()/resolve() findings stand: live same/covered unchanged, only r2's promotions held, no CrawlerIngest duplicates. Tests on a full live sync-app lay-over, fresh MariaDB bench per run: variants.php 90/0; variants-db.php 29/0 (noshapes 1/0, emptyshapes 2/0, nosteps 2/0, raisefail 2/0; the ticket fixtures need the whole sync-app, since SupportQueue requires admin/manifests.php); release-b identity.php output md5-identical, live vs build. php -l clean on all 3 files; no PHP 8.1+ syntax in the diffs. Advisory, not blocking (follow-up): an Undo of a merge whose drop was the crawler-hidden listing restores was_hidden=1 (ListingIdentity.php:649) after the step is done, so a pair a person un-merges as two businesses leaves that listing hidden with no step. Suggest the undo shows it, or reopens the step, when its identity step had 'hidden' = drop.",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e2502f9b9a73a00d3dfe35abed299dbd463e720cb3e92d40c27d7fb43c439d9d",
+   "at": "2026-12-31T17:12:59Z"
   }
  ]
 }
