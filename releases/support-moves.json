@@ -18809,6 +18809,21 @@
    "verdict": "nogo",
    "sha": "b678620d4fa7d6f033912ba2945f668634b62089636d302a8dece94908f0e12c",
    "at": "2026-12-31T19:03:03Z"
+  },
+  {
+   "n": 1404,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 CTO Go on zip b678620d (PR #3097 head 7e64ebbb, fetched, not checked out). Against 41b5fc52 (my 1389 Go) only 3 files differ: ZoneSuggester.php, cluster-tools.php, release.json (staging-tables.php with zone_naming in FOLLOWS and both FAQ files byte-identical). Changes are exactly the four named: (a) checkNames runs the held check first, before unknown address / twice / empty / >120 / nation / area / duplicate, and $no forces held (name '') if $hk is set, reset per line (Guard 1387); (b) Admin Zones shows 'No name was written\u2026' and no Undo when names written = 0 (1389 follow-up); (c) taskFailed opens its ticket via SupportIntake::receive (stable id zone-task-failed-<hub>, local/taxonomy, p3), a shut door falls to failed(); receive's signature matches the mirror; (d) laid over mirror 392e95f (Sync 18:46). Plan (1)-(9)/move 1152's [1]-[9] unchanged from 1389. zone_naming: CREATE TABLE IF NOT EXISTS in ensureAdoption, columns via information_schema, no DELIMITER/procedures (R11, R34); UPDATEs carry data_reason. PHP 8.0 (R37): php -l clean on all three PHP files, no readonly/enum/never/first-class callables in the changes. Tests on mirror+zip: zone-guard 62 ok (56/6 failed on 5d7b2ee6, so the new checks bite), zone-adopt 49, zone-suggester 48, place-resolver 45 (from the docs repo; 43 outside it, regions.md checks), zone-visible 38, 0 failed. Non-blocking follow-up: $zNc counts names, not backup rows, so if every named zone was retired before the write, Undo still shows and puts back 0; count backup instead in a later release.",
+   "role": "CTO",
+   "session": "session_01CXLi5ifjCcXc61vewVafeY",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 CTO Go on zip b678620d (PR #3097 head 7e64ebbb, fetched, not checked out). Against 41b5fc52 (my 1389 Go) only 3 files differ: ZoneSuggester.php, cluster-tools.php, release.json (staging-tables.php with zone_naming in FOLLOWS and both FAQ files byte-identical). Changes are exactly the four named: (a) checkNames runs the held check first, before unknown address / twice / empty / >120 / nation / area / duplicate, and $no forces held (name '') if $hk is set, reset per line (Guard 1387); (b) Admin Zones shows 'No name was written\u2026' and no Undo when names written = 0 (1389 follow-up); (c) taskFailed opens its ticket via SupportIntake::receive (stable id zone-task-failed-<hub>, local/taxonomy, p3), a shut door falls to failed(); receive's signature matches the mirror; (d) laid over mirror 392e95f (Sync 18:46). Plan (1)-(9)/move 1152's [1]-[9] unchanged from 1389. zone_naming: CREATE TABLE IF NOT EXISTS in ensureAdoption, columns via information_schema, no DELIMITER/procedures (R11, R34); UPDATEs carry data_reason. PHP 8.0 (R37): php -l clean on all three PHP files, no readonly/enum/never/first-class callables in the changes. Tests on mirror+zip: zone-guard 62 ok (56/6 failed on 5d7b2ee6, so the new checks bite), zone-adopt 49, zone-suggester 48, place-resolver 45 (from the docs repo; 43 outside it, regions.md checks), zone-visible 38, 0 failed. Non-blocking follow-up: $zNc counts names, not backup rows, so if every named zone was retired before the write, Undo still shows and puts back 0; count backup instead in a later release.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b678620d4fa7d6f033912ba2945f668634b62089636d302a8dece94908f0e12c",
+   "at": "2026-12-31T19:03:14Z"
   }
  ]
 }
