@@ -1,0 +1,59 @@
+{
+    "id": 926,
+    "title": "Listing pages: one ⋯ beside the card's Link, Claim only in the hero's corner, Edit (admin) inside ⋯, and Share gives the trvgo.us link (listing-consistency r1)",
+    "why": "Support #337 (listing-consistency), release r1: planning Go move 1217 (start 1208, plan 1215; move 768). Jason, 2026-12-30: 'we need to ensure our listing pages are always consistent.' Live, every listing showed two ⋯ menus (the hero's and the card's), with Save to Address Book and Save contact both there, and Claim in three places. 'Edit (admin)' sat over the card's ⋯, and Share handed out the long URL. (1) One ⋯ a listing: the engage menu now sits beside the card's Link (Jason, 2026-11-22: 'Use link icon in right top corner and ... tool kit just to the left of it'), as a 30px round button (link-button.js's [data-link-extra]). It holds Add to a trip; the card's Call, Email, Directions, Map, Website, Contact, Message or Leave a message; Save to phone contacts (the .vcf, renamed so it isn't confused with the private Address Book, 0052 §2) and Save to Address Book; Share, QR code, Share a photo or video and Plan a trip here; and, for staff only, Edit listing (admin). It has no 'Link to': the Link sits beside it. The card's own toolkit and its script are removed. (2) Claim only in the hero's top-right corner (0058 §34; the PM's ruling, move 1217): release 230's Claim item in ⋯ is retired on every page, and the side panel's 'Claim it' link becomes words pointing to the corner. The 'Unclaimed' chip stays as a status word. (3) The trvgo.us link: short-link.js also warms when ⋯ or the menu's Share shows (they weren't warmed before, so tvShort.now() returned the long URL). Share in engage.js waits for the short link through tvShort.when() (at most 1.5 s, then the long link) on both the bar's Share and ⋯'s, and falls back to the copy box if the share sheet refuses. (4) engage-ui.php gains 'menu_out' (the page places its one ⋯: tv_engage_menu()), 'lead' and 'last', and a ⋯ title the page can name. Pages that don't pass them render as before, minus the greyed Claim line. FAQ 2670 and 1550 updated.",
+    "proposals": "",
+    "zip": "listing-consistency-r1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/1550-what-s-under-at-the-foot-of-a-page-s-photo.md": {
+            "sha": "90deba2ebb74ceb534700cef25b7ff316d3c4db6f70d779273c30ee93d3dcfea",
+            "size": 907,
+            "live_was": "b196c9d75ff40adce22677d78d5eb1f5d8cc38395cfc07bbae2bf5a2bfae7c10"
+        },
+        "app/ui/faq/030-the-directory-get-local/2670-what-s-on-a-listing-s-page.md": {
+            "sha": "e3013d44fadd9f607510d2748d38130392d62827cbe7d2cb0a02a943a20a3ab1",
+            "size": 1127,
+            "live_was": "58d2e64f790f786c31446801034b97134e7d264629f57b84a380cbfb13124c69"
+        },
+        "app/ui/engage-ui.php": {
+            "sha": "a418cd5f86f3eb8d4c3b1e993b69da7a70d1bdf84188e95cd1ba544b4f82a551",
+            "size": 23006,
+            "live_was": "44905ad01f6ae45df9b187f8f00010d215087352878ef5c25fdd7777367406ea"
+        },
+        "website/listing/view.php": {
+            "sha": "4ee3555cc04cd6a9e943b7dfb441458be38e5910aefe407d84839b7fe752c205",
+            "size": 66441,
+            "live_was": "b5a22d5e1629506c18ded3802143f6be192a7f3117159db659f36c17efb59db5"
+        },
+        "website/js/short-link.js": {
+            "sha": "bf902f3ff9555ece4d87e9b6236b8fbcb26b091fe8a3e6a32db912fd8b17682b",
+            "size": 7321,
+            "live_was": "0fe644de50d5c7e2035230b7605b62de056b48868ba730939930b2bbe82b79fc"
+        },
+        "website/js/engage.js": {
+            "sha": "ac741f200dafa06d99928f64d59426bbc65fa28078689de90327dea675ead359",
+            "size": 22606,
+            "live_was": "ae3b45119935fb96512884665af005870c315fe426c10db59c8b27069bbe8459"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T15:57:27+00:00",
+            "by": 0,
+            "msg": "Uploaded listing-consistency-r1.zip: 6 files."
+        }
+    ]
+}
