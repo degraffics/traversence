@@ -8,7 +8,8 @@ tools/page-audit/ba_public.py (no page's words). This FAILS when:
   - a workflow's screenshot step (--shots, ba-screens.mjs --out) writes into a folder the repository tracks (it'd be one git add away);
   - an image is tracked under site-audit/results/ (what the workflows commit), screens/ included;
   - beforeafter.yml stops running ba_public.py on the verdict and audit.json before it commits them, or uploads the screens unsealed;
-  - ba_public.py keeps a page's words, or loses the counts and pass/fail the site decides from.
+  - ba_public.py keeps a page's words (a design finding's samples and markup included: move 1261), or loses the counts and pass/fail
+    the site decides from; or a committed verdict holds a design sample or HTML.
   python3 tools/beforeafter-screens-tests/test_no_committed_screens.py   (no network)
 """
 import glob, json, os, re, shlex, subprocess, sys, tempfile, unittest
@@ -164,6 +165,55 @@ class PublicVerdict(unittest.TestCase):
         self.assertEqual(v['screens_sealed'], 1)
         self.assertNotIn('screens', v)
         self.assertTrue(v['first'].startswith('Out-of-scope drift: This page changed'))
+
+    def test_design_samples_sealed(self):
+        # Release & QA's No-go (move 1261): a design finding's examples are the page's (contrast samples' text, a table's markup)
+        std = 'Text contrast 4.5:1, large text 3:1 (css-theme-brand.md)'
+        tab = 'Admin lists through the one table component (table-standard.md)'
+        v = {'blocks': [
+            {'rule': 'design', 'who': 'executive', 'page': '/admin/settings.php', 'size': 'phone', 'before': 93, 'after': 94,
+             'what': std + ': 1 more: 4.26:1 #ffffff on #c85a17: DB_PASSWORD=hunter2 in .env'},
+            {'rule': 'design', 'who': 'executive', 'page': '/admin/q', 'size': 'desktop', 'before': 2, 'after': 3,
+             'what': tab + ': 1 more: <table class="wq-t"><tr><td>Ana Ortiz</td></tr>'},
+            {'rule': 'design', 'who': 'guest', 'page': '/', 'size': 'phone', 'before': 7, 'after': 10,
+             'what': 'Colours from the brand palette (css-theme-brand.md): new colours #7a5a00, #fff4cc'},
+            {'rule': 'design', 'who': 'guest', 'page': '/', 'size': 'phone', 'before': 8.1, 'after': 11.2,
+             'what': 'Plain words (reading level): grade 11.2 (was 8.1)'}],
+            'first': 'x',
+            'notes': ['Resend fast path: release #9\'s before look reused; rechecked what withdrew it (Design rules (brand, table '
+                      'standard, folds, contrast, type, reading level): ' + tab + ': 1 more: <table clas) on /admin/q and the pages'],
+            'fast': {'line': 'rechecked what withdrew it (Access or privacy (0066 included): Doesn\'t open now: Timeout\n  - "https://x/ad) on /admin/y'}}
+        c = ba_public.clean(json.loads(json.dumps(v)))
+        b = c['blocks']
+        self.assertEqual(b[0]['what'], std + ': 1 more: (sealed)')
+        self.assertEqual(b[1]['what'], tab + ': 1 more: (sealed)')
+        self.assertEqual(b[2]['what'], v['blocks'][2]['what'])   # the new hex colours are the check's own reading
+        self.assertEqual(b[3]['what'], v['blocks'][3]['what'])
+        self.assertEqual([(x['before'], x['after']) for x in b], [(x['before'], x['after']) for x in v['blocks']])
+        s = json.dumps(c)
+        for word in ('hunter2', '.env', '<table', 'Ana', 'c85a17', 'https://x'):
+            self.assertNotIn(word, s)
+        self.assertIn('1 more: (sealed)) on /admin/q', c['notes'][0])
+        self.assertIn('Doesn\'t open now: (sealed)) on /admin/y', c['fast']['line'])
+
+    def test_committed_design_findings_hold_no_sample(self):
+        tail_ok = re.compile(r'^(\d+ more(: \(sealed\))?|\(sealed\))$')
+        bad = []
+        for f in glob.glob(os.path.join(DOCS, 'site-audit', 'results', 'beforeafter', '*.json')):
+            d = json.loads(read(f))
+            rows = d if isinstance(d, list) else (d.get('blocks') or []) + (d.get('audit') or []) + ((d.get('fast') or {}).get('withdrew') or [])
+            for x in rows:
+                if not isinstance(x, dict) or x.get('rule') != 'design':
+                    continue
+                t = str(x.get('what', '')).split(': ', 1)
+                if len(t) == 2 and not (ba_public.DESIGN_KEEP.match(t[1]) or tail_ok.match(t[1])):
+                    bad.append(f'{os.path.basename(f)}: {t[0][:40]}')
+            if isinstance(d, dict):
+                texts = [d.get('first') or '', (d.get('fast') or {}).get('line') or ''] + [str(n) for n in d.get('notes') or []]
+                texts += [str(x.get(k, '')) for x in rows if isinstance(x, dict) and x.get('rule') != 'done' for k in ('what', 'before', 'after')]
+                if any(re.search(r'<[a-z][a-z0-9]*[\s>/]|\d(\.\d+)?:1 #[0-9a-f]{3,8} on #[0-9a-f]{3,8}', t, re.I) for t in texts):
+                    bad.append(f'{os.path.basename(f)}: a design sample or HTML')
+        self.assertEqual(bad, [])
 
     def test_idempotent_and_untouched_when_clean(self):
         once = ba_public.clean(json.loads(json.dumps(self.V)))

@@ -13,6 +13,10 @@ controls; an error quotes the console or a request).
 - `tools/page-audit/ba_public.py`: the committed verdict keeps the verdict, counts, each finding's rule, account, page, size and
   pass/fail, and our own words (the rule's sentence, Done-when, named changes, design colours); a page's words become "(sealed)";
   `screens` becomes `screens_sealed` (a count). Idempotent; a file with nothing to remove is left byte for byte.
+- Round 2 (Release & QA's No-go, move 1261): design findings are sealed too. Their examples were the page's (a contrast sample's
+  text, `.env` setup lines among them; a table finding's raw admin HTML). Only the standard, the count (`N more`), the palette's new
+  hex colours and the reading grade stay, and the resend fast path's quote of a withdrawn release's first finding is sealed the same
+  way. Two more checks: the design reduction itself, and no committed verdict holding a design sample or HTML.
 - The 253 screens are `git rm`ed and the 411 committed verdicts (and `audit.json`) cleaned with it. **The old commits still hold
   them**: scrubbing history rewrites a public repository's history and is Jason's decision (forks and caches keep them anyway).
 - `tools/beforeafter-screens-tests/test_no_committed_screens.py`: fails on any workflow that commits a screen or an image.
