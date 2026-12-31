@@ -20674,6 +20674,16 @@
    "evidence": "Rendered design/support-queue-mockup.html in Chromium: scrollWidth==viewport at 1280 (1280/1280) and 390 (390/390), so no sideways scroll. Every field the design doc names appears (Ticket #, Channel, Category, Area, Badge, Status, Assigned, Due; Request, Tasks, Thread, Details sections). Screenshots at handoffs/support-step4/v3-{queue,ticket}-{1280,390}.png. Approval: handoffs/support-step4-mockup.md records Jason's 'Approve both' for v3 (commit e64ad3830, PR #2683). The thread's rulings repeat it only as agent text, not a [Jason's own entry; I'm relying on the repo record.",
    "actions": [],
    "session": "st-1594-261231201759"
+  },
+  {
+   "n": 1540,
+   "task": 1379,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, 0170 \u00a75 and 0013, and PlaceCoverage.php (traverse-3way-sync/sync-app/lib/PlaceCoverage.php). Cause: the only gap is state MH (Marshall Islands): 1 county and 2 ZIPs in zip_coordinates with no hub_counties row (3,148 counties vs 3,147 rows). No decision, platform spec or regions.md names MH or any territory/freely-associated state; git grep for Marshall in decisions, regions.md and the spec found nothing. 0170 \u00a75 says each hub's states are Jason's list and 'no hub yet' is only for what no hub covers, so MH is either a real place with no hub assigned (a decision for Jason's hub-state list, Tier 5) or non-continental data that should be out of scope for the coverage count. Nothing in code is wrong; the count is correct. Not a data fix to type by hand. Ticket fields (category Alert, area local/taxonomy, tier 3) confirmed by #1380.",
+   "actions": [],
+   "session": "st-1379-261231201807"
   }
  ]
 }
