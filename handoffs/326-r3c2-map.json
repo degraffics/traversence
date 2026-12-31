@@ -152,6 +152,105 @@
    "expected": "10 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/place-tests/zones-coming-soon.php"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "Areas: one list and the state filter",
+   "expected": "one Areas list of the 15 areas, no By place / By theme switch, no 'Coming soon'; All states filter narrows it",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america&by=theme",
+   "account": "none",
+   "width": 1280,
+   "element": "Areas with r3c's old link",
+   "expected": "the same single Areas list, no switch, no error",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=moab-canyonlands",
+   "account": "none",
+   "width": 1280,
+   "element": "the Part of line and Towns on this theme",
+   "expected": "Theme; the towns regions.md lists; a Part of tag for each other theme listing a town filed here (each to /hub/?geo=<slug>), or no Part of line where none does",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?town=springerville-az",
+   "account": "none",
+   "width": 1280,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "Towns on this theme",
+   "expected": "the towns on Navajo Nation and Pueblo of Zuni land named as the nation's own land only, no pin or directions",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 390,
+   "element": "Areas: one list and the state filter",
+   "expected": "one Areas list of the 15 areas, no By place / By theme switch, no 'Coming soon'; All states filter narrows it; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america&by=theme",
+   "account": "none",
+   "width": 390,
+   "element": "Areas with r3c's old link",
+   "expected": "the same single Areas list, no switch, no error; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=moab-canyonlands",
+   "account": "none",
+   "width": 390,
+   "element": "the Part of line and Towns on this theme",
+   "expected": "Theme; the towns regions.md lists; a Part of tag for each other theme listing a town filed here (each to /hub/?geo=<slug>), or no Part of line where none does; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?town=springerville-az",
+   "account": "none",
+   "width": 390,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 390,
+   "element": "Towns on this theme",
+   "expected": "the towns on Navajo Nation and Pueblo of Zuni land named as the nation's own land only, no pin or directions; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-is-a-theme-on-traversence",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says themes show as Part of tags on areas and towns, the region's page lists its areas with a state filter, same addresses; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
  ],
  "placement": {
