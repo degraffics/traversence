@@ -14876,6 +14876,21 @@
    "verdict": "go",
    "sha": "00a1dd0c3c35bab7e926c6d1b7ec92be9b2b6bd42a975cc6b377938cff097c57",
    "at": "2026-12-31T04:10:18Z"
+  },
+  {
+   "n": 1109,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3d2a re-gate, build Go (PR #3075 head 8eb90c6, mirror 60b6f22). This answers the CTO's No-go at 1105. putRedirect now writes every geo_redirects row it changes to the adoption's redirect_log before changing it: chains it collapses (A\u2192old becomes A\u2192new), and a same-path row it reuses, retired or not, with whole rows, plus the rows it made with before null. It no longer DELETEs a retired row: it reuses it (UNIQUE old_path). Undo walks the log newest first: a made row is retired, and a changed row gets all its columns back exactly. Loops and self-redirects are still refused first by redirectsCheck, which collapses against the live map. zone-adopt is 49/49, with the new v2, then v3, then Undo v3 case. Only ZoneSuggester.php and release.json changed since a419fe47 (1103). Tests ec=0 paused and unpaused: zone-adopt 49, one-scope 17, zone-suggester, place-resolver 45, place-cleanup 65, place-cleanup-pages 12, themes 80, theme-scope 8, zones-coming-soon 10, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean. Still nothing adopts on live: no zone_guard row is ever written.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3d2a re-gate, build Go (PR #3075 head 8eb90c6, mirror 60b6f22). This answers the CTO's No-go at 1105. putRedirect now writes every geo_redirects row it changes to the adoption's redirect_log before changing it: chains it collapses (A\u2192old becomes A\u2192new), and a same-path row it reuses, retired or not, with whole rows, plus the rows it made with before null. It no longer DELETEs a retired row: it reuses it (UNIQUE old_path). Undo walks the log newest first: a made row is retired, and a changed row gets all its columns back exactly. Loops and self-redirects are still refused first by redirectsCheck, which collapses against the live map. zone-adopt is 49/49, with the new v2, then v3, then Undo v3 case. Only ZoneSuggester.php and release.json changed since a419fe47 (1103). Tests ec=0 paused and unpaused: zone-adopt 49, one-scope 17, zone-suggester, place-resolver 45, place-cleanup 65, place-cleanup-pages 12, themes 80, theme-scope 8, zones-coming-soon 10, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean. Still nothing adopts on live: no zone_guard row is ever written.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "00a1dd0c3c35bab7e926c6d1b7ec92be9b2b6bd42a975cc6b377938cff097c57",
+   "at": "2026-12-31T04:10:25Z"
   }
  ]
 }
