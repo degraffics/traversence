@@ -277,23 +277,22 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
     foreach (array_merge($unmapped, $rand) as $v) foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Painted Rock Country"] as $slot => $ev) {
         $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
         $unp = $c['refused'] === [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]] && $c['names'] === [];
-        // with intl, NFKC and NFD make some of these letters plain ('ạ' → 'a'): then the line is a plain name (taken, or an address line ignored)
-        // the bonus letters FOLD_MAP holds now (ɨ ⱥ ǥ), and iconv's own, are plain too; Cherokee Ꮶ, IPA ʮ and the random letters never are
-        $strict = in_array($v, $rand, true) || preg_match('/[\x{13E6}\x{02AE}]/u', $v);
-        $ok = $strict ? $unp : ($unp || ($c['refused'] === [] && ($slot === 'the address' || isset($c['names']['gallup-nm']))));
-        if (!$ok) $bad[] = [$slot, $v, $c];
+        // plan 1546: the typed side is never folded, so every one of these is refused as not plain, in every mode ('ạ' too, which NFD would make 'a')
+        if (!$unp) $bad[] = [$slot, $v, $c];
     }
     $t("…($mode) no held name: random letters " . json_encode(array_map(fn ($r) => mb_substr($r, 5, 1), $rand), JSON_UNESCAPED_UNICODE) . ' and the unmapped ones refused, nothing typed kept, in both slots', $bad === [], $bad);
     $c = ZoneSuggester::checkNames($db, "gallup-nm = Painted Rock Country\nalbuquerque-nm = St. John's Wash\nshow-low-az = Espa\u{00F1}ola Pine\u{2013}Top", $live(), $s1);
-    $t("…($mode) names in plain letters (and mapped ones) still taken", $c['refused'] === [] && count($c['names']) === 3 && $c['names']['albuquerque-nm'] === "St. John's Wash", $c);
+    $t("…($mode) names in plain letters still taken; 'Española Pine–Top' (ñ, an en dash) refused as not plain, nothing of it kept (plan 1546)", count($c['names']) === 2 && $c['names']['albuquerque-nm'] === "St. John's Wash"
+        && $c['refused'] === [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]] && stripos(json_encode($c['refused']), 'espa') === false, $c);
     $bad = [];
     foreach ($natTyped as $v) {
         $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
-        if (!($c['names'] === [] && count($c['refused']) === 1 && str_contains($c['refused'][0]['why'], "is a nation's name (Navajo Nation)"))) $bad[] = ['the name', $v, $c];
+        $want = preg_match('/[^\x20-\x7E]/', $v) ? [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]] : null;   // plan 1546: not plain, refused as such
+        if (!($c['names'] === [] && count($c['refused']) === 1 && ($want !== null ? $c['refused'] === $want : str_contains($c['refused'][0]['why'], "is a nation's name (Navajo Nation)")))) $bad[] = ['the name', $v, $c];
         $c = ZoneSuggester::checkNames($db, "$v = Pine Country", $live(), $s1);
         if (!($c['names'] === [] && !preg_match($TRACE, json_encode($c['refused'], JSON_UNESCAPED_UNICODE)))) $bad[] = ['the address', $v, $c];
     }
-    $t("…($mode) a nation's name folded: " . implode(', ', $natTyped) . ' refused as a nation\'s name; in the address slot nothing kept', $bad === [], $bad);
+    $t("…($mode) a nation's name: " . implode(', ', $natTyped) . ' refused, as not plain where a letter isn\'t plain ASCII, else as a nation\'s name; in the address slot nothing kept', $bad === [], $bad);
     // the CTO's No-go 1453: (a) a letter folded from another character is optional on the held side (a lone held 'Tǫ́ Ntsaa Wash', ǫ now in
     // FOLD_MAP); (b) the held match is a plain loop, not a regex: a 300-character held name and line finish fast, and an error counts as held
     $db->exec('DELETE FROM landmarks');
@@ -364,11 +363,13 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
     $t("…($mode) markup and entities never hide a held name ('Ki<b></b>va', 'K&#105;va', 'K&amp;#105;va', 'Kiv&aacute;'), nor a split across the slots ('kiva = Spring Wash')", $bad === [], $bad);
     $db->exec('DELETE FROM landmarks');
     $bad = [];
-    foreach (["Din\u{00E9} Country", 'Navaho Country'] as $v) {
+    foreach (['Dine Country', 'Navaho Country'] as $v) {
         $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
         if (!($c['names'] === [] && str_contains((string) ($c['refused'][0]['why'] ?? ''), "is a nation's name (Navajo Nation)"))) $bad[] = [$v, $c];
     }
-    $t("…($mode) the nation's other names ('Diné Country', 'Navaho Country') refused as Navajo Nation's name", $bad === [], $bad);
+    $c = ZoneSuggester::checkNames($db, "gallup-nm = Din\u{00E9} Country", $live(), $s1);
+    if ($c['refused'] !== [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]] || $c['names'] !== []) $bad[] = ['Diné Country', $c];
+    $t("…($mode) the nation's other names ('Dine Country', 'Navaho Country') refused as Navajo Nation's name; 'Diné Country' refused as not plain (plan 1546)", $bad === [], $bad);
     // the CTO's No-go 1481 [A]: a bare '<' never hides a held name (strip_tags() ate from it to the end); the raw text and the unmarked one are both checked
     $db->exec('DELETE FROM landmarks');
     $db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
@@ -406,11 +407,59 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
         if ($c['names'] !== ['gallup-nm' => $v]) $bad[] = ['taken', $v, $c];
     }
-    foreach (['Dine Country', "Din\u{00E9} Country", 'Navaho Country', 'NavahoCountry', "Din\u{00E9}Bik\u{00E9}yah Country"] as $v) {
+    // plan 1546 (3): where the alias starts a word, spaced or in the squeezed run of the words from there, never mid-word
+    $natStartCases = ['Dine Country', 'DineCountry', 'DINECOUNTRY', 'Dinecountry', 'D-i-n-e Country', 'D i n e Country', 'Di-ne Country', 'Di.ne Country', 'Di_ne Country',
+        'Navaho Country', 'NavahoCountry', 'N-a-v-a-h-o Country', 'Old DineCountry Road', 'Pine D-i-n-e', 'DineBikeyah Country', 'Navajo', 'NavajoCountry', 'Navajoland', 'N-a-v-a-j-o', 'Dine&#769; Country'];
+    foreach ($natStartCases as $v) {
         $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
-        if (!($c['names'] === [] && str_contains((string) ($c['refused'][0]['why'] ?? ''), "is a nation's name (Navajo Nation)"))) $bad[] = ['refused', $v, $c];
+        $nonAscii = $v === 'Dine&#769; Country';   // the entity decodes to a combining accent: not plain
+        if (!($c['names'] === [] && ($nonAscii ? $c['refused'] === [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]] : str_contains((string) ($c['refused'][0]['why'] ?? ''), "is a nation's name (Navajo Nation)")))) $bad[] = ['refused', $v, $c];
     }
-    $t("…($mode) a nation's aliases as whole words: 'Dinosaur Country', 'Gardiner', 'Dining Rock', 'Bodine Flats' taken; 'Dine Country', 'Diné Country', 'Navaho Country', 'NavahoCountry' refused as Navajo Nation's", $bad === [], $bad);
+    foreach (["Din\u{00E9} Country", "Din\u{00E9}Bik\u{00E9}yah Country", "Din\u{00E9}Country", "Di-n\u{00E9} Country"] as $v) {
+        $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
+        if ($c['names'] !== [] || $c['refused'] !== [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]]) $bad[] = ['not plain', $v, $c];
+    }
+    $t("…($mode) a nation's aliases where they start a word: 'Dinosaur Country', 'Gardiner', 'Dining Rock', 'Bodine Flats' taken; " . count($natStartCases) . " spaced, squeezed and split ('DineCountry', 'D-i-n-e Country', 'NavahoCountry'…) refused as Navajo Nation's; 'Diné…' refused as not plain", $bad === [], $bad);
+}
+ZoneSuggester::$foldMode = ''; setlocale(LC_CTYPE, $ctype);
+// ---- plan 1546 (the Guard's No-go 1544): the typed side is plain ASCII only, in every mode and locale; held names and nations keep their checks
+foreach (['' => 'with intl', 'iconv' => 'without intl, LC_CTYPE C', 'plain' => 'without intl or iconv'] as $fm => $mode) {
+    ZoneSuggester::$foldMode = $fm;
+    setlocale(LC_CTYPE, $fm === 'iconv' ? 'C' : $ctype);
+    $db->exec('DELETE FROM landmarks');
+    $db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Paha Shapa', 'held'), ('Painted Rock', 'shown')");
+    $UNP = [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]];
+    $TR4 = '/kiv|iva|spr|navaj|avaj|din|paha|apa\b|country|pine|wash/iu';
+    // the Guard's 1544 cases (izhitsa U+0475, rho symbol U+03F1) and every way a non-ASCII character can arrive: typed, as an entity, inside a tag's
+    // text, as a space or a mark, a line break inside the line (U+2028, NEL), and invalid UTF-8
+    $g1544 = ["Din\u{00E9}Country", 'D-i-n-e Country', "Ki\u{0475}a Spring", "Na\u{0475}ajo Country", "Kiva S\u{03F1}ring", "Paha \u{0160}a\u{03F1}a", "Na\u{0475}aho Country"];
+    $nonAscii = ["Pine\u{00A0}Country", "Pine\u{200B}Country", "Pine \u{2014} Country", "\u{201C}Pine Country\u{201D}", "Pine Country\u{00AE}", "Pine &nbsp;Country", 'Pine &#x200B;Country', 'Pine &eacute; Country',
+        "Pine\u{2028}Country", "Pine\u{0085}Country", "Pine \xC3 Country", "Pine \xFF\xFE Country", "Pine\x01Country", "Pine\x7FCountry", "\u{FF30}ine Country", "Pi\u{0301}ne Country", "Pine \u{1F332} Country",
+        "Kiva Spring\u{FE0F}", "Pine <b>\u{00E9}</b> Country"];
+    $bad = []; $all = [];
+    foreach (array_merge($g1544, $nonAscii) as $v) {
+        $isAscii = $v === 'D-i-n-e Country';   // the one plain line: a nation's name in the name slot; elsewhere nothing of it kept
+        foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country", 'a bulleted line' => "\u{2022} gallup-nm = $v", 'a line without an address' => "Names: $v"] as $slot => $ev) {
+            $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+            $all = array_merge($all, $c['refused']);
+            $j = json_encode($c, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+            if ($isAscii) { if ($c['names'] !== [] || (($slot === 'the name' || $slot === 'a bulleted line') ? count($c['refused']) !== 1 || !str_contains($c['refused'][0]['why'], "is a nation's name (Navajo Nation)") : preg_match('/d.i.n.e/i', json_encode($c['refused'])))) $bad[] = [$slot, $v, $c]; continue; }
+            if ($c['names'] !== [] || $c['refused'] !== $UNP || preg_match($TR4, (string) $j)) $bad[] = [$slot, $v, $c];
+        }
+    }
+    $t("plan 1546 ($mode): the Guard's 1544 lines ('DinéCountry', 'Kiѵa Spring', 'Naѵajo Country', 'Kiva Sϱring', 'Paha Šaϱa', 'Naѵaho Country') and " . count($nonAscii) . ' other non-ASCII lines (NBSP, ZWSP, dashes, curly quotes, entities, U+2028, NEL, bad UTF-8, controls, fullwidth, marks, emoji) × 4 slots: refused "' . ZoneSuggester::UNPLAIN_WHY . '", slug and name \'\', nothing kept; \'D-i-n-e Country\' as a nation\'s', $bad === [], $bad);
+    $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([json_encode($all, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), $s1]);
+    $h4 = $shot('3g', true); if ($R !== '') array_pop($shots);
+    $t("…($mode) stored and shown by Admin Zones: only the reason, no trace of what was typed", !preg_match('/kiv|paha|spr|na\x{0475}|\x{03F1}/iu', (string) $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn()) && !preg_match('/kiv|paha|spr|na\x{0475}|\x{03F1}/iu', strip_tags($h4)) && !str_contains($h4, 'RENDER ERROR'));
+    // plain names still taken; held names in plain letters still refused as held; a tab is a space
+    $c = ZoneSuggester::checkNames($db, "gallup-nm = Painted Rock Country\nalbuquerque-nm =\tSt. John's Wash\n\u{2022} show-low-az = Pine-Top (Old) & Co., #2\nNames with the CMO, done.", $live(), $s1);
+    $t("…($mode) plain names taken ('Painted Rock Country', \"St. John's Wash\" after a tab, a bulleted 'Pine-Top (Old) & Co., #2'); prose ignored", $c['refused'] === [] && $c['names'] === ['gallup-nm' => 'Painted Rock Country', 'albuquerque-nm' => "St. John's Wash", 'show-low-az' => 'Pine-Top (Old) & Co., #2'], $c);
+    $bad = [];
+    foreach (['Kiva Spring Area', 'KivaSpring', 'K-i-v-a Spring', 'Kiva&#39;s Spring', 'Ki<b></b>va Spring', 'Paha Sapa', 'PahaShapa'] as $v) {
+        $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
+        if ($c['names'] !== [] || ($c['refused'][0]['held'] ?? false) !== true || $c['refused'][0]['name'] !== '' || !str_contains($c['refused'][0]['why'], 'holds back')) $bad[] = [$v, $c];
+    }
+    $t("…($mode) held names in plain letters still refused as held ('KivaSpring', 'K-i-v-a Spring', 'Kiva&#39;s Spring', 'Ki<b></b>va', 'Paha Sapa', 'PahaShapa')", $bad === [], $bad);
 }
 ZoneSuggester::$foldMode = ''; setlocale(LC_CTYPE, $ctype);
 $db->exec('DELETE FROM landmarks');
