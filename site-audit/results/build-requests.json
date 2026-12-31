@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T04:49:41.895Z",
+ "at": "2026-12-31T05:49:43.472Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -1955,8 +1955,8 @@
    "tier": 2,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "done_when": "directory-filter-10k-test passes (a test under tools/listing-tests seeds 10,000 listings and times /api/search_listings.php with a category, a place and an open-now filter, each under the time recorded on the ticket); /directory shows 'Get Local' and filtering by a category lists results with no sideways scroll at 390; live: the measured filter time at 10,000 rows is recorded on the ticket",
-   "session": "PM task call (86-261230172002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 31, 05:20 UTC: PM task call (86-261230172002) was silent on it.",
    "help": [
     "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 86-261218101514 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -1971,9 +1971,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "confirmation",
+   "shown": "stuck",
    "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
+   "status": "Stale",
    "late": false
   },
   {
@@ -8210,7 +8210,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (58 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (59 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8437,7 +8437,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2040-261231052205)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -8450,7 +8450,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8542,7 +8542,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2059-261231052208)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -8561,7 +8561,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8620,7 +8620,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2070-261231052211)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -8639,7 +8639,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8694,7 +8694,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2077-261231052215)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -8713,7 +8713,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8772,7 +8772,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2081-261231052218)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -8791,7 +8791,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8920,7 +8920,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2086-261231052221)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -8939,7 +8939,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8959,7 +8959,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2095-261231052224)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -8972,7 +8972,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9027,7 +9027,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2101-261231052227)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -9046,7 +9046,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9099,7 +9099,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2106-261231052230)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9112,7 +9112,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9173,7 +9173,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2112-261231052234)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -9192,7 +9192,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9212,7 +9212,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2113-261231052237)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -9231,7 +9231,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9391,7 +9391,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2129-261231052240)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9404,7 +9404,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9527,7 +9527,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2158-261231052243)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9540,7 +9540,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -9778,7 +9778,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (2169-261231052247)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9791,7 +9791,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10590,7 +10590,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 30, 23:50 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 3, accounted for 2 (received 3, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
+   "why": "It stays down: open since Dec 30, 23:50 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21971,8 +21971,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 55,
+   "count": 52,
    "last_day": [
+    {
+     "record": 47466,
+     "ticket": 86,
+     "kind": "incident",
+     "words": "R6: PM task call (86-261230172002) · task #86 · 2026-12-31 05:20 UTC · claim held with no sign of work since Dec 30, 17…"
+    },
     {
      "record": 47458,
      "ticket": 2529,
@@ -22086,12 +22092,6 @@
      "ticket": 735,
      "kind": "incident",
      "words": "0182: ticket #735 · task #735 · 2026-12-31 00:00 UTC · No activity for 24.7 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 47398,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "0182: ticket #81 · task #81 · 2026-12-31 00:00 UTC · No activity for 24.7 hours at Confirmation (Priority 2: its stall …"
     }
    ]
   },
@@ -22124,10 +22124,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7120,
+   "agent": 7134,
    "escalation": 7,
    "substitution": 1845,
-   "person": 1659,
+   "person": 1661,
    "governance": 44
   },
   "agent_share": 0.794,
@@ -22238,10 +22238,10 @@
    },
    {
     "day": "2026-12-31",
-    "agent": 21,
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 8,
     "governance": 0
    }
   ],
@@ -22259,7 +22259,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 41,
+    "person": 43,
     "governance": 0
    },
    {
@@ -22344,7 +22344,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3626,
+    "agent": 3640,
     "escalation": 7,
     "substitution": 1171,
     "person": 577,
@@ -23473,13 +23473,13 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 8,
     "governance": 0
    },
    {
     "day": "2026-12-31",
     "role": "Project Manager",
-    "agent": 21,
+    "agent": 35,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23670,8 +23670,8 @@
   "briefs_being_completed": 10,
   "building": 5,
   "implementation": 0,
-  "confirmation": 137,
-  "stuck": 48,
+  "confirmation": 136,
+  "stuck": 49,
   "done": 39
  }
 }
