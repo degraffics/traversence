@@ -1,38 +1,38 @@
 {
- "zip": "listing-dupes-r3.zip",
- "built_on": "1478ef7 Sync: 2026-12-31 18:12 UTC",
- "recorded": "2026-12-31 18:41 UTC",
- "note": "Door-only in release-send.yml (its named tests ran in the send job): #339 listing-dupes r3 part 1: merges by code. The identity recheck is on by code (task added on; a migration switches on the one added off, a person's off switch stands; identity_recheck_tick in Scheduler::AUTO), still only while the master and W2 are on. recheckBacklog runs the backlog run after run with no timer; the town share is a cap that carries the rest to the next day (no OK step; open ones closed). Exact twins only (unclaimed, nothing a person's); a held pair (nation's land, public place, no point) never merges by code. Release & QA 1304: the cleared covered pair (Walgreens/Pharmacy) is same+exact and merged by the recheck, tested with its Undo. sm-undo-hidden (1314): Undo shows a crawler-hidden drop. CTO 1313: raise() drops 'hidden' once the listing is shown. CTO 1307: the ingest's public 'maybe' goes to the recheck. Never deletes; every merge has Undo. Part 2 (LiveDupes/Data cleanup to recheck, edit events, owner's step, run ledger) is its own release. Planning Go moves 1216/1218; start move 1328. Tier 4: CTO and the Privacy & 0066 Guard. Guard No-go 1345 fixed (CTO 1347): both merges by code (recheckTick, beforeShow's machine merge) read publicPlace before merge(): twins on a nation's land, at a public place or with no point, whatever their names, are held for a person, queued once, never merged. Release & QA 1349/1351: a read 'recheck' pair not found again is cleared; publicPlace's failure stays one ticket id. CTO: recheckBacklog counts listings carried. The job description has no record number; the FAQ says what a load from our open-data sources touches. Built on mirror 1478ef7, built on Sync: 2026-12-31 18:12 UTC Sent through git (releases/inbox).",
- "status": "pending",
- "live_in": "",
- "files": {
-  "app/lib/CrawlerIngest.php": {
-   "sha256": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603",
-   "live": false
-  },
-  "app/lib/EngineCase.php": {
-   "sha256": "36d0f96dcf80e9d46831adbb2bbaca3765676dcd622b035931eeaca8dc74edc1",
-   "live": false
-  },
-  "app/lib/ListingIdentity.php": {
-   "sha256": "679c4daecec6cdca24d4ca384a27a3dc293e177499005a4bed3a7205d8eeb721",
-   "live": false
-  },
-  "app/lib/Scheduler.php": {
-   "sha256": "810c71ac6ca590ae2c00d768af0bfcf36efc04630f6b4eae037b5105d4420034",
-   "live": false
-  },
-  "app/migrations/2026-12-31_identity_recheck_on_339.sql": {
-   "sha256": "841d180ac6c7b22678c9b936bf33f9204ebe137fcde693ff81ee5d3d9d427114",
-   "live": false
-  },
-  "app/scripts/identity_recheck_tick.php": {
-   "sha256": "835beae0180a683daf17fc7c86ce9951bbe500cfd6927135c807d6d79ad8a76e",
-   "live": false
-  },
-  "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
-   "sha256": "7765f3f7dc9f82db78d97e90ad717e9fff9a931c11ef4f36c4246758e66c96e5",
-   "live": false
-  }
- }
+    "zip": "listing-dupes-r3.zip",
+    "built_on": "1478ef7 Sync: 2026-12-31 18:12 UTC",
+    "recorded": "2026-12-31 18:41 UTC",
+    "note": "Door-only in release-send.yml (its named tests ran in the send job): #339 listing-dupes r3 part 1: merges by code. The identity recheck is on by code (task added on; a migration switches on the one added off, a person's off switch stands; identity_recheck_tick in Scheduler::AUTO), still only while the master and W2 are on. recheckBacklog runs the backlog run after run with no timer; the town share is a cap that carries the rest to the next day (no OK step; open ones closed). Exact twins only (unclaimed, nothing a person's); a held pair (nation's land, public place, no point) never merges by code. Release & QA 1304: the cleared covered pair (Walgreens/Pharmacy) is same+exact and merged by the recheck, tested with its Undo. sm-undo-hidden (1314): Undo shows a crawler-hidden drop. CTO 1313: raise() drops 'hidden' once the listing is shown. CTO 1307: the ingest's public 'maybe' goes to the recheck. Never deletes; every merge has Undo. Part 2 (LiveDupes/Data cleanup to recheck, edit events, owner's step, run ledger) is its own release. Planning Go moves 1216/1218; start move 1328. Tier 4: CTO and the Privacy & 0066 Guard. Guard No-go 1345 fixed (CTO 1347): both merges by code (recheckTick, beforeShow's machine merge) read publicPlace before merge(): twins on a nation's land, at a public place or with no point, whatever their names, are held for a person, queued once, never merged. Release & QA 1349/1351: a read 'recheck' pair not found again is cleared; publicPlace's failure stays one ticket id. CTO: recheckBacklog counts listings carried. The job description has no record number; the FAQ says what a load from our open-data sources touches. Built on mirror 1478ef7, built on Sync: 2026-12-31 18:12 UTC Sent through git (releases/inbox).",
+    "status": "live",
+    "live_in": "Release #930 (byte-checked by the site, sync 392e95f)",
+    "files": {
+        "app/lib/CrawlerIngest.php": {
+            "sha256": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603",
+            "live": true
+        },
+        "app/lib/EngineCase.php": {
+            "sha256": "36d0f96dcf80e9d46831adbb2bbaca3765676dcd622b035931eeaca8dc74edc1",
+            "live": true
+        },
+        "app/lib/ListingIdentity.php": {
+            "sha256": "679c4daecec6cdca24d4ca384a27a3dc293e177499005a4bed3a7205d8eeb721",
+            "live": true
+        },
+        "app/lib/Scheduler.php": {
+            "sha256": "810c71ac6ca590ae2c00d768af0bfcf36efc04630f6b4eae037b5105d4420034",
+            "live": true
+        },
+        "app/migrations/2026-12-31_identity_recheck_on_339.sql": {
+            "sha256": "841d180ac6c7b22678c9b936bf33f9204ebe137fcde693ff81ee5d3d9d427114",
+            "live": true
+        },
+        "app/scripts/identity_recheck_tick.php": {
+            "sha256": "835beae0180a683daf17fc7c86ce9951bbe500cfd6927135c807d6d79ad8a76e",
+            "live": true
+        },
+        "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
+            "sha256": "7765f3f7dc9f82db78d97e90ad717e9fff9a931c11ef4f36c4246758e66c96e5",
+            "live": true
+        }
+    }
 }
