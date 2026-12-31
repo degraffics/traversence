@@ -22940,6 +22940,21 @@
     }
    ],
    "session": "st-432-261231232929"
+  },
+  {
+   "n": 1717,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for sq-settle-407 (zip ca14578e, PR #3108 head cb76ea0e), on mirror b163f90 (Sync 23:18, the zip's base). Passed: map check Go; lint clean, nothing past PHP 8.0; no migrations. All support-step5 tests on live and on live plus the zip, each with a fresh MariaDB database and both arguments: the only difference is settle_by_code, 31/31 (absent on live); queue_turn 62/62, run_cap 22/22, sweep_starve 10/10; build_job_retry flips 4 and 5 on both sides (flaky); api, b2_verify and done_when_whole stop on this container's DB setup on both. Undo exists for each move and is tested once each: merge (settle_merge on the kept ticket, unmerge), cleared close and already-set close (settle_close, settle_undone back to Diagnosing), each refusing a second Undo; a person can't make code's own events (CODE_ONLY). A ticket with a Running task is skipped, tested once. BLOCK (1): the zip check as the handover's session refuses: app/lib/SupportQueue.php changes (top) and apply with no change claim; checkout.py list shows no claim on it. Fix: checkout.py claim app/lib/SupportQueue.php::apply --change (no rebuild needed if the zip is unchanged). BLOCK (2), the two checks asked for, under concurrency: SupportSettle::one reads running() and then merges or applies in separate statements, with no lock or re-check inside merge's and apply's transactions, so a task that turns Running between them (a finish event starting it in another request) still has its ticket settled; and the Undo line is written after the move's commit, so if that insert fails, the merge or close stands with no Undo (one() only logs it). Fix: re-check 'no Running task' inside the move's transaction (SELECT ... FOR UPDATE on the ticket's support_tasks, or a guard in merge/apply for by-code moves), and write the Undo line in the same transaction or undo the move when it can't be written; add a test for each.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: No-go. Build gate No-go for sq-settle-407 (zip ca14578e, PR #3108 head cb76ea0e), on mirror b163f90 (Sync 23:18, the zip's base). Passed: map check Go; lint clean, nothing past PHP 8.0; no migrations. All support-step5 tests on live and on live plus the zip, each with a fresh MariaDB database and both arguments: the only difference is settle_by_code, 31/31 (absent on live); queue_turn 62/62, run_cap 22/22, sweep_starve 10/10; build_job_retry flips 4 and 5 on both sides (flaky); api, b2_verify and done_when_whole stop on this container's DB setup on both. Undo exists for each move and is tested once each: merge (settle_merge on the kept ticket, unmerge), cleared close and already-set close (settle_close, settle_undone back to Diagnosing), each refusing a second Undo; a person can't make code's own events (CODE_ONLY). A ticket with a Running task is skipped, tested once. BLOCK (1): the zip check as the handover's session refuses: app/lib/SupportQueue.php changes (top) and apply with no change claim; checkout.py list shows no claim on it. Fix: checkout.py claim app/lib/SupportQueue.php::apply --change (no rebuild needed if the zip is unchanged). BLOCK (2), the two checks asked for, under concurrency: SupportSettle::one reads running() and then merges or applies in separate statements, with no lock or re-check inside merge's and apply's transactions, so a task that turns Running between them (a finish event starting it in another request) still has its ticket settled; and the Undo line is written after the move's commit, so if that insert fails, the merge or close stands with no Undo (one() only logs it). Fix: re-check 'no Running task' inside the move's transaction (SELECT ... FOR UPDATE on the ticket's support_tasks, or a guard in merge/apply for by-code moves), and write the Undo line in the same transaction or undo the move when it can't be written; add a test for each.",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "ca14578ee577105c1dc8eacd414503837d7366e034512d8eaf95557bc2cf1f13",
+   "at": "2026-12-31T23:34:46Z"
   }
  ]
 }
