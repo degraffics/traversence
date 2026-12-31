@@ -18533,6 +18533,21 @@
    "ticket": 339,
    "context_k": 35,
    "at": "2026-12-31T18:48:56Z"
+  },
+  {
+   "n": 1384,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build Go: place-funnel-r3d2b2 rebuild (PR #3097 head e568aba), on zip 41b5fc52 only. Zip sha matches (its copy at handoffs/326-r3d2b2/fix-1368/). Laid over live mirror 392e95f (newer than 145ada7), the 5 files differ only by the planned changes (no reversions). zone-guard 55, zone-adopt 49, zone-visible 38, zone-suggester 48, place-resolver 45: all ok; the new zone-guard fails on the old zip 73fb6bf5. php -l clean; PHP 8.0 clean. My 1374: (1) README.md is +1 row, 0 removed; (2) the stuck path now opens a tracked Project Manager task (zone_naming.task_id) whose names are read, with no loop (its own empty result ends it) and a true Admin line. CTO (a): the sweep takes back only task_id 0 rows older than 10 min, per hub. CTO (b): 'refuse <address>:' holds a name back and keeps it unwritten. Guard 1368: held refusals store and show no name. zone_naming is still CREATE IF NOT EXISTS (R34); both name UPDATEs carry a data_reason and a backup. Conditions before send: the PR must drop releases/inbox/place-funnel-r3d2b2.zip (still the old 73fb6bf5) and carry 41b5fc52 as releases/handover/<stem>.zip/.json; the README row still reads 'built on 1478ef7' and should name this build's Sync. Follow-up, no ticket, not blocking: once the PM's step is done with no name, Admin says 'Ask the Project Manager on that ticket', but a further task there is not tracked.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kV54De6ERGVEZ2xvA",
+   "links": [],
+   "evidence": "Gate build: Go. Build Go: place-funnel-r3d2b2 rebuild (PR #3097 head e568aba), on zip 41b5fc52 only. Zip sha matches (its copy at handoffs/326-r3d2b2/fix-1368/). Laid over live mirror 392e95f (newer than 145ada7), the 5 files differ only by the planned changes (no reversions). zone-guard 55, zone-adopt 49, zone-visible 38, zone-suggester 48, place-resolver 45: all ok; the new zone-guard fails on the old zip 73fb6bf5. php -l clean; PHP 8.0 clean. My 1374: (1) README.md is +1 row, 0 removed; (2) the stuck path now opens a tracked Project Manager task (zone_naming.task_id) whose names are read, with no loop (its own empty result ends it) and a true Admin line. CTO (a): the sweep takes back only task_id 0 rows older than 10 min, per hub. CTO (b): 'refuse <address>:' holds a name back and keeps it unwritten. Guard 1368: held refusals store and show no name. zone_naming is still CREATE IF NOT EXISTS (R34); both name UPDATEs carry a data_reason and a backup. Conditions before send: the PR must drop releases/inbox/place-funnel-r3d2b2.zip (still the old 73fb6bf5) and carry 41b5fc52 as releases/handover/<stem>.zip/.json; the README row still reads 'built on 1478ef7' and should name this build's Sync. Follow-up, no ticket, not blocking: once the PM's step is done with no name, Admin says 'Ask the Project Manager on that ticket', but a further task there is not tracked.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "41b5fc52efb0406b1eb0abf3d4fd0cc4f4b29064d27c36776032a517d7832b37",
+   "at": "2026-12-31T18:49:01Z"
   }
  ]
 }
