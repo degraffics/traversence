@@ -1,7 +1,8 @@
 // tools/page-audit/live-read-site-share.mjs — #2541: live-read's read=site-share. /api/site-share.php (#2534; Back-Office staff, read-only)
-// read in the test Executive's signed-in page, GET only, ?hours=N (1 to 720, default 1). Kept as site-share.json; its counts go in a
-// ::notice; the JSON itself goes to the log only with to_log (base64, as queue.json: GitHub masks the JSON secret's '{' runs, #151), and
-// the session deletes the run's log once read (ADR condition 2, move 22716). Test: tools/release-tests/live-read-site-share-test.py.
+// read in the test Executive's signed-in page, GET only, ?hours=N (1 to 720, default 1). Kept as site-share.json (the artifact); the log gets
+// numbers only, 'CHECK VALUE site-share share <site> <total>' (sm-liveread-words: the repository is public, so the JSON never goes in a log;
+// tools/page-audit/live_read_words.py reads the line and deletes the run's log). Test: tools/release-tests/live-read-site-share-test.py.
+import { shareLines } from './live-read-checks.mjs';
 export const ENDPOINT = '/api/site-share.php';
 
 export function hoursOf(v) {   // -> 1..720, or null for anything else ('' is the default, 1)
@@ -21,18 +22,11 @@ export async function readSiteShare(hours, f = fetch) {
 }
 
 // what the run's log says: -> { lines, ok }
-export function logLines(res, hours, toLog) {
+export function logLines(res, hours) {   // sm-liveread-words: numbers only, the repository is public (the JSON stays in the artifact)
   if (res.status !== 200 || !res.json || typeof res.json !== 'object' || res.json.ok === false) {
-    const why = res.error || (res.json && res.json.error && (res.json.error.message || res.json.error)) || 'no answer';
-    return { ok: false, lines: [`::error::${ENDPOINT}?hours=${hours} answered HTTP ${res.status}: ${String(why).slice(0, 200)}`] };
+    const why = res.error || (res.json && res.json.error && (res.json.error.message || res.json.error)) || 'no answer';   // the endpoint's own refusal, never its data
+    return { ok: false, lines: [`::error::${ENDPOINT}?hours=${hours} answered HTTP ${res.status}: ${String(why).slice(0, 200)}`, 'CHECK FAIL site-share share'] };
   }
-  const counts = Object.entries(res.json).filter(([, v]) => typeof v === 'number' || (typeof v === 'string' && v.length <= 120 && /\d/.test(v)));
-  const lines = [`::notice title=Site share (${hours} h)::${counts.map(([k, v]) => `${k} ${v}`).join(' · ') || 'no counts in the answer'}`];
-  if (toLog) {
-    const b = Buffer.from(JSON.stringify(res.json)).toString('base64'); const n = Math.max(1, Math.ceil(b.length / 60000));
-    lines.push('=== SITE-SHARE BEGIN ===');
-    for (let i = 0; i < n; i++) lines.push(`SITESHAREB64 ${i + 1}/${n} ` + b.slice(i * 60000, (i + 1) * 60000));
-    lines.push('=== SITE-SHARE END ===');
-  }
-  return { ok: true, lines };
+  const lines = shareLines(res.json);
+  return { ok: lines[0].startsWith('CHECK PASS'), lines };
 }

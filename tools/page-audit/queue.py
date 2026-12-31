@@ -44,7 +44,7 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py report                            # #2090: the standard Report (objectives, done, in progress, needs attention,
                                                                         # numbers) from the live records, read only: the same text as the Control Board's
                                                                         # Report view (/admin/config/control?tab=report). With HEALTH_TOKEN set it reads
-                                                                        # /api/report.php itself; otherwise it runs live-read.yml READ=report and reads its log
+                                                                        # /api/report.php itself; otherwise it runs live-read.yml READ=report and reads its log's counts (the text stays in the artifact)
     python3 tools/page-audit/queue.py design  <id> <kind> [--role <slug>] [--verdict pass|changes] [--note "…"] [--link "…"]
                                                                         # a step of its design review (queue move 25; DesignGate): mockup
                                                                         # (--link: the files or links at 1280 and 390), review (--role, --verdict),
@@ -661,29 +661,42 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 
 SITE = 'https://traversence.com'
-REPORT_BEGIN, REPORT_END = '=== REPORT BEGIN ===', '=== REPORT END ==='
+REPORT_VIEW = SITE + '/admin/config/control?tab=report'
 
 
-def report_from_log(log):
-    """#2090: the Report's text between live-read.yml's markers in a run's log (each line's timestamp taken off), or ''."""
-    out, on = [], False
+def counts_from_log(log):
+    """sm-liveread-words (move 1228): the Report's counts from live-read.yml READ=report's log (report_counts.py's CHECK lines; the
+    repository is public, so the Report's text is never in the log) -> {'read', 'lines', 'chars', 'sections': {name: bool}} or {}."""
+    out = {}
     for ln in (log or '').splitlines():
-        ln = ln.lstrip('\ufeff')
-        body = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', ln)
-        if body.strip() == REPORT_BEGIN:
-            out, on = [], True
+        body = re.sub(r'^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', ln.lstrip('\ufeff')).strip()
+        m = re.match(r'^CHECK (PASS|FAIL) report (read|section-[a-z-]+)$', body)
+        if m:
+            if m.group(2) == 'read':
+                out['read'] = m.group(1) == 'PASS'
+            else:
+                out.setdefault('sections', {})[m.group(2)[8:]] = m.group(1) == 'PASS'
             continue
-        if body.strip() == REPORT_END and on:
-            return '\n'.join(out) + '\n'
-        if on:
-            out.append(body)
-    return ''
+        m = re.match(r'^CHECK VALUE report size (\d+) (\d+)$', body)
+        if m:
+            out['lines'], out['chars'] = int(m.group(1)), int(m.group(2))
+    return out
+
+
+def report_counts_text(c, run_url):
+    """What `queue.py report` says without HEALTH_TOKEN: the counts, and where the text is (never a public log)."""
+    secs = ', '.join('%s %s' % (k.replace('-', ' '), 'shown' if v else 'MISSING') for k, v in (c.get('sections') or {}).items()) or 'none read'
+    return ('The Report was read (%s): %d lines, %d characters; sections: %s.\n'
+            'Its text is never put in the run\'s log (the repository is public). Read it on the Control Board\'s Report view (%s), '
+            'in the run\'s one-day artifact (live-read/report.txt), or here with HEALTH_TOKEN set.\n'
+            % (run_url, c.get('lines', 0), c.get('chars', 0), secs, REPORT_VIEW))
 
 
 def report(wait=600):
     """#2090: the standard Report's text, read only. HEALTH_TOKEN (or CHECK_ACCOUNTS' health_token) set: /api/report.php?format=text
     directly. Otherwise live-read.yml READ=report reads it with the repository's token and prints it in its log, which is read here
-    and then deleted (live-read.mjs's TO_LOG rule: a run's log with live text is deleted once read)."""
+    and then deleted. The repository is public, so that log has the Report's counts only (sm-liveread-words, move 1228): without the
+    token this says the counts and where the text is (the Report view, the run's artifact)."""
     import subprocess, urllib.request
     tok = os.environ.get('HEALTH_TOKEN', '')
     if not tok and os.environ.get('CHECK_ACCOUNTS'):
@@ -716,12 +729,12 @@ def report(wait=600):
         raise SystemExit('The Report read is still running after %d s: its run is on GitHub Actions (live-read.yml).' % wait)
     jobs = json.loads(gh(repo + '/runs/%d/jobs' % run['id']).stdout or '{}').get('jobs', [])
     log = gh(repo + '/jobs/%d/logs' % jobs[0]['id']).stdout if jobs else ''
-    text = report_from_log(log)
+    c = counts_from_log(log)
     gh('-X', 'DELETE', repo + '/runs/%d/logs' % run['id'])
-    if not text:
-        raise SystemExit('The Report read ended %s with no Report in its log: https://github.com/degraffics/traversence/actions/runs/%d'
-                         % (run.get('conclusion'), run['id']))
-    return text
+    url = 'https://github.com/degraffics/traversence/actions/runs/%d' % run['id']
+    if not c.get('read'):
+        raise SystemExit('The Report read ended %s with no Report counts in its log: %s' % (run.get('conclusion'), url))
+    return report_counts_text(c, url)
 
 
 SUPPORT_POINTER = ('python3 tools/page-audit/support_move.py record <start|decision|question|answer|action|files|release|result|end> '
