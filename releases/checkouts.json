@@ -225,6 +225,160 @@
    "expires": "2026-12-31T08:09:32Z",
    "release": "place-funnel-r3d2a.zip",
    "callers": {}
+  },
+  {
+   "path": "app/admin/tools.php",
+   "functions": [
+    "'market/codes'"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartCheckout.php",
+   "functions": [
+    "kindOf",
+    "place",
+    "quote",
+    "where"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {
+    "place": [
+     "website/api/go-codes.php"
+    ],
+    "quote": [
+     "app/lib/CartHold.php",
+     "website/api/go-codes.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/CartHold.php",
+   "functions": [
+    "builtIn"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartLines.php",
+   "functions": [
+    "mine",
+    "nameOf",
+    "rowMine"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/CartPlans.php",
+   "functions": [
+    "groups",
+    "pay"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {
+    "groups": [
+     "app/lib/CartLines.php",
+     "app/ui/section-rails.php",
+     "website/api/go-codes.php"
+    ],
+    "pay": [
+     "website/api/go-codes.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/CartHoldEmails.php",
+   "functions": [
+    "where"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/OwnCodeLedger.php",
+   "functions": [
+    "timeline"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {
+    "timeline": [
+     "app/admin/tools.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/OwnCodes.php",
+   "functions": [
+    "account",
+    "assign",
+    "sell",
+    "takeBack",
+    "tick",
+    "tickLocked"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {
+    "assign": [
+     "app/admin/tools.php"
+    ],
+    "tick": [
+     "app/scripts/own_codes_tick.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "since": "2026-12-31T04:11:46Z",
+   "expires": "2026-12-31T08:11:46Z",
+   "release": "trvgo-claim-c2e",
+   "callers": {}
   }
  ],
  "lapsed": [
