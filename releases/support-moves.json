@@ -15970,6 +15970,19 @@
    "evidence": "PR #3083 (head e2ff7780c0e8f1a51437c711f3447dd531677ce4) reviewed: No-go, two things to fix. (1) The stated assumption doesn't hold. On the live mirror (3a45a4c), SupportRun's fromGit applies a record move through onSessionRecord, which calls SupportIntake::record (a thread line) and never reads the move's 'actions'. Only applyResult, the 'result' event of a task, passes actions to applyActions. So handoff_task's task_add on a record move adds a thread line, not a session-manager task. Fix: a site change that applies a record's actions, or carry the hand-off where the site already opens tasks, or state that the session manager acts on the line. Then measure it. (2) It breaks the other PRs' tests when merged together, though git reports no text conflict. pr3083 plus #3079: test_numeric_key fails 4 (its builder starts carry no --context, so context_guard refuses them). pr3083 plus #3082: test_start_names_self fails 6 and test_context_guard fails 1. Whichever merges second must give its fixtures --context, or the guard must exempt the tests' sessions, and the merge order should be agreed (#3079 and #3082 also conflict with each other in support_gates.py). Passing: a missing --context can't block gate reviewers. refusal() returns '' for any --gate record, and it needs a context only from a 'builder' role on a build kind (start, decision, action, files, release), so non-builder roles and question, answer, result and end are never refused. A non-builder start is refused only past 170k when its context is known. Alone on the PR: test_context_guard, test_support_move_private, test_support_move_session and test_support_only_gates all pass.",
    "key": "sm-builder-context",
    "at": "2026-12-31T15:10:40Z"
+  },
+  {
+   "n": 1193,
+   "event": "record",
+   "kind": "start",
+   "note": "stack + fix",
+   "role": "builder",
+   "session": "session_01CXLi5k4bA5PBuRQ6FKverZ",
+   "links": [],
+   "evidence": "stack + fix",
+   "key": "sm-builder-context",
+   "context_k": 20,
+   "at": "2026-12-31T15:11:30Z"
   }
  ]
 }
