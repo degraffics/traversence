@@ -173,6 +173,19 @@ $was = $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fe
 $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([json_encode($c['refused'], JSON_UNESCAPED_UNICODE), $s1]);
 $html = $shot('3b. A held name refused: only its address and the reason', true);
 $t('…Admin Zones shows "gallup-nm: is a name the site holds back", never the held name', str_contains($html, '<b>gallup-nm</b>: is a name the site holds back') && stripos($html, 'kiva') === false && !str_contains($html, 'RENDER ERROR'), mb_substr($html, 0, 300));
+// the held check runs before every other refusal (the Guard's No-go 1387): a held name refused for an earlier reason is still never stored or shown
+$held4 = [];
+foreach (['an unknown address' => "old-x = Kiva Spring Area", 'a zone named twice' => "show-low-az = White Mountains\nshow-low-az = Kiva Spring Area",
+          'over 120 characters' => 'gallup-nm = Kiva Spring ' . str_repeat('x', 110), 'a nation\'s name with it' => 'gallup-nm = Navajo Kiva Spring'] as $case => $ev) {
+    $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+    $hr = array_values(array_filter($c['refused'], fn ($r) => str_contains((string) $r['why'], 'holds back')));
+    $t("a held name with $case: refused \"holds back\" first, name '', held true, the name nowhere in the refusal", count($hr) === 1 && $hr[0]['name'] === '' && ($hr[0]['held'] ?? false) === true
+        && stripos(json_encode($c, JSON_UNESCAPED_UNICODE), 'kiva') === false, $c);
+    $held4 = array_merge($held4, $c['refused']);
+}
+$db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([json_encode($held4, JSON_UNESCAPED_UNICODE), $s1]);
+$html = $shot('3c. Held names refused for other reasons too: never shown', true);
+$t('…Admin Zones with all four stored: the held name nowhere in it', stripos($html, 'kiva') === false && substr_count($html, 'is a name the site holds back') >= 4 && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([$was, $s1]);
 $db->exec('DROP TABLE landmarks');
 
@@ -277,6 +290,16 @@ $hr = array_values(array_filter($n3['refused'], fn ($r) => $r['slug'] === 'gallu
 $t('…Sandia Country written; gallup-nm keeps its working name, its refusal stored without the name', $b3[$B]['name'] === 'Sandia Country' && $b3[$C]['name'] === 'Gallup area' && $n3['names'] === ['albuquerque-nm' => 'Sandia Country']
     && count($hr) === 1 && $hr[0]['name'] === '' && stripos(json_encode($n3, JSON_UNESCAPED_UNICODE), 'red rock') === false, [$n3, $b3]);
 ZoneSuggester::undoNames($db, 9, 'test', [true, '']);
+
+// ---- the name Guard refused every name (CTO move 1389): nothing written, so no "Undo the names"
+$db->prepare("UPDATE zone_naming SET names = ?, refused = '[]', written_at = NULL, backup = NULL, undone_at = NULL WHERE snapshot_id = ?")->execute([json_encode(['albuquerque-nm' => 'Sandia Country', 'gallup-nm' => 'Red Rock Country']), $s3]);
+$db->prepare("UPDATE support_tasks SET evidence = ? WHERE id = ?")->execute(["Checked.\n- refuse albuquerque-nm: not cleared\n- refuse gallup-nm: Red Rock is a held place's name", $g3n['id']]);
+$geo3 = $geo();
+ZoneSuggester::onTaskDone($db, $g3n['id']);
+$n3 = ZoneSuggester::naming($db, $s3);
+$t('the Guard refused every name: written_at set, backup [], no zone renamed', $n3['written_at'] !== null && $n3['names'] === [] && $db->query("SELECT backup FROM zone_naming WHERE snapshot_id = $s3")->fetchColumn() === '[]' && $geo() === $geo3, $n3);
+$html = $shot('7. The Guard held every name back: nothing to undo', true);
+$t('…Admin Zones: no "Undo the names", says the zones keep their working names', !str_contains($html, 'c_zs_names_undo') && str_contains($html, 'No name was written: the Guard held every one back; the zones keep their working names.') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 
 // ---- the sweep (CTO move 1372 (a)): a placeholder left at task_id 0 is taken back after PLACEHOLDER_MINUTES, and its task opens again
 $old = gmdate('Y-m-d H:i:s', time() - (ZoneSuggester::PLACEHOLDER_MINUTES + 5) * 60);
