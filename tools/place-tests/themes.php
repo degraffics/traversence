@@ -5,6 +5,8 @@
 // place topic of the same name; the towns from regions.md's list, with a nation's own name for its land (0066); safe twice; Undo puts back
 // exactly what was there and the places job then leaves it alone; Seed again; the pages' reads; "Coming soon" is the hub's, in every
 // visitor list is zones-coming-soon.php's (the PM's condition (1)); the Thresholds register's values (moves 972, 997).
+// r3c2 (Jason's direction on #326): no By place | By theme switch; one Areas list with the state filter; ?by=theme lands on that list;
+// themes as "Part of" tags on an area's and a town's page (forArea, forTown), the stored kind, each linking to its theme's page; none after Undo.
 // SQLite stand-ins. php tools/place-tests/themes.php <live mirror with the zip laid over: the tree, or its app/>
 declare(strict_types=1);
 
@@ -159,6 +161,34 @@ require_once "$app/lib/PlaceScope.php";
 $miss = []; foreach ($zones as $slug) { $sc = PlaceScope::resolve($pdo, ['geo' => $slug]); if (!$sc || !$sc['found'] || $sc['level'] !== 'geo_hub') $miss[] = $slug; }
 $t('every one of the 15 old ?geo= slugs resolves to its own row', !$miss, $miss);
 
+// ---- r3c2: "Part of" tags on an area's and a town's page (theme_links; no new data)
+Themes::reset(); Themes::sync($pdo, 'Seed again by the test', true); Themes::reset();
+$pdo->exec("INSERT INTO micro_clusters (id, geo_hub_id, slug, name, primary_zip) VALUES (50, 11, 'bluff', 'Bluff', '84512')");
+$pdo->exec("INSERT INTO anchors VALUES (2, 50, 'bluff-ut', 'Bluff', 'UT'), (3, 2, 'window-rock-az', 'Window Rock', 'AZ')");
+$pdo->exec("UPDATE anchors SET cluster_id = 2 WHERE id = 3");
+$names = fn (array $tags) => array_column($tags, 'name');
+$bt = Themes::forTown($pdo, 'Bluff', 'UT');
+$t('a town is tagged with every theme that lists it (Bluff: two), in the hub\'s order', $names($bt) === ['The Ancient Borderlands & Painted Desert', 'Moab & Canyonlands Red-Rock'], $bt);
+$t('…each tag links to its theme\'s page (/hub/?geo=<slug>) and carries the stored kind\'s label', ($bt[0]['url'] ?? '') === '/hub/?geo=ancient-borderlands' && ($bt[1]['url'] ?? '') === '/hub/?geo=moab-canyonlands' && ($bt[0]['kind_label'] ?? '') === 'Theme', $bt);
+$pdo->exec("UPDATE topics SET kind = 'route' WHERE id = (SELECT topic_id FROM geo_hubs WHERE id = 11)"); Themes::reset();
+$t('…the kind is the stored one (a CMO change to Corridor shows as Corridor)', (Themes::forTown($pdo, 'Bluff', 'UT')[1]['kind_label'] ?? '') === 'Corridor');
+$pdo->exec("UPDATE topics SET kind = 'subject' WHERE id = (SELECT topic_id FROM geo_hubs WHERE id = 11)"); Themes::reset();
+$t('a town in one theme gets one tag; a town in none gets none', $names(Themes::forTown($pdo, 'Show Low', 'AZ')) === ['The Ancient Borderlands & Painted Desert'] && Themes::forTown($pdo, 'Nowhere', 'AZ') === [] && Themes::forTown($pdo, '', '') === []);
+$ma = Themes::forArea($pdo, 11);
+$t('an area is tagged with the other themes touching the towns filed in it (Moab, holding Bluff: the Borderlands), never its own', $names($ma) === ['The Ancient Borderlands & Painted Desert'] && ($ma[0]['url'] ?? '') === '/hub/?geo=ancient-borderlands', $ma);
+$t('…an area whose towns no other theme lists gets no tag (the Borderlands: its own theme only)', Themes::forArea($pdo, 1) === [] && Themes::forArea($pdo, 0) === []);
+$wr = Themes::forTown($pdo, 'Window Rock', 'AZ');
+$wt = array_values(array_filter(Themes::towns($pdo, 1), fn ($x) => $x['name'] === 'Window Rock'));
+$t('a town on a nation\'s land: its tags are theme names only, and its theme card the nation\'s own name only (0066)', $names($wr) === ['The Ancient Borderlands & Painted Desert'] && count($wt) === 1 && $wt[0]['nation'] === 'Navajo Nation'
+    && array_keys($wr[0]) === ['id', 'name', 'kind', 'kind_label', 'url'], [$wr, $wt]);
+Themes::undo($pdo, 'the test'); Themes::reset();
+$t('after Undo: no tags anywhere (the pages render as before r3c)', Themes::forTown($pdo, 'Bluff', 'UT') === [] && Themes::forArea($pdo, 11) === []);
+Themes::sync($pdo, 'Seed again by the test', true); Themes::reset();
+$t('Seed again: the tags come back', count(Themes::forTown($pdo, 'Bluff', 'UT')) === 2);
+$bad2 = new PDO('sqlite::memory:'); $bad2->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); Themes::reset();
+$t('the tag reads never throw (no tables: none)', Themes::forTown($bad2, 'Bluff', 'UT') === [] && Themes::forArea($bad2, 11) === []);
+Themes::reset();
+
 // ---- a failure is a ticket
 $bad = new PDO('sqlite::memory:'); $bad->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 Themes::reset();
@@ -167,10 +197,14 @@ $t('a failed seed opens one ticket (stable id) and says so; it never throws', !$
 
 // ---- "Coming soon" is the hub's, in every visitor list: tools/place-tests/zones-coming-soon.php (r3c)
 
-// ---- the hub page: By place | By theme, and the theme page
+// ---- the hub page (r3c2): one Areas list, no switch; the theme page as r3c built it; the tags on area and town pages
 $hub = (string) file_get_contents("$root/website/hub/index.php");
-$t('the hub page: By place | By theme, a two-option switch above one list, links that work without script', str_contains($hub, '>By place</a>') && str_contains($hub, '>By theme</a>') && str_contains($hub, "['by' => 'theme']") && str_contains($hub, 'data-by-list="place"'));
-$t('…one filter (state) over the list shown, and a way back when none match', substr_count($hub, '<select data-by-state') === 1 && str_contains($hub, 'data-by-all>Show all states'));
+$t('no By place | By theme switch is rendered: no switch, no second list, nothing reads ?by=', !str_contains($hub, '>By place</a>') && !str_contains($hub, '>By theme</a>') && !str_contains($hub, 'data-by-list="theme"')
+    && !str_contains($hub, "\$_GET['by']") && !str_contains($hub, 'data-by="'));
+$t('?by=theme lands on the same single Areas list: one list, rendered whatever the query says', substr_count($hub, '<div class="gd-next" data-by-list>') === 1 && !preg_match('/\$_(GET|REQUEST)\[.by.\]/', $hub));
+$t('…one filter (state) over the areas, and a way back when none match', substr_count($hub, '<select data-by-state') === 1 && str_contains($hub, 'data-by-all>Show all states'));
+$t('the tags: "Part of:" on an area\'s page (forArea) and a town\'s (forTown), each to its theme\'s page with the stored kind', str_contains($hub, 'Themes::forArea($pdo, (int) $p[\'id\'])') && str_contains($hub, 'Themes::forTown($pdo, (string) $p[\'name\'], (string) $p[\'state\'])')
+    && str_contains($hub, '<span>Part of:</span>') && str_contains($hub, "tv_e(\$po['url'])") && str_contains($hub, "tv_e(\$po['kind_label'])"));
 $t('the theme page: "Towns on this theme" (or corridor), the stored kind and its states in the header', str_contains($hub, "'Towns on this ' . strtolower(\$theme['kind_label'])") && str_contains($hub, "\$theme ? \$theme['kind_label'] : \$p['kind']") && str_contains($hub, 'Spans '));
 $t('no pin, coordinates or directions for a town on a nation\'s land: its card is its name, state and the nation\'s land', str_contains($hub, "tv_e(\$tw['nation']) . ' land</small>'") && !preg_match('/\$tw\[.(lat|lon)/', $hub));
 $t('no browser dialogs (R24)', !preg_match('/\b(alert|confirm|prompt)\(/', $hub . $src));
