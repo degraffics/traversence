@@ -22,16 +22,39 @@
   {
    "kind": "file",
    "name": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Claims.php:kind"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Nations.php:at"
   }
  ],
- "data": [],
- "data_note": "No table read or written differently: addrKey's value is stored in entities.ident_addr by the existing writeKeys (read by no query); resolve() reads what it read before. No migration, no data job (the backlog's merge is r3).",
+ "data": [
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "nation_shapes",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "data_note": "Read only, through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3).",
  "reuse": [
   "app/lib/ListingIdentity.php:metres",
   "app/lib/ListingIdentity.php:setting",
   "app/lib/ListingIdentity.php:phoneKey",
   "app/lib/Identity.php:addr",
-  "app/lib/crawler/AutoImport.php:relationTo"
+  "app/lib/crawler/AutoImport.php:relationTo",
+  "app/lib/Claims.php:kind",
+  "app/lib/Nations.php:at"
  ],
  "new": [
   {
@@ -124,6 +147,61 @@
     ],
     "found": []
    }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:publicPlace",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "publicPlace",
+     "Claims::kind",
+     "Nations::at"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Claims.php:399 kind (reused)",
+     "app/lib/Nations.php:86 at (reused)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:nationName",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "nationName",
+     "tribe",
+     "nation"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ListingIdentity.php:squashHow",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "squashHow"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
   }
  ],
  "done_when": [
@@ -131,8 +209,8 @@
    "page": "/listing/view.php?id=7968",
    "account": "none",
    "width": 390,
-   "element": "#339 r2: the 7 live 'same' pairs are same and exact both ways; practitioners on one line, Libertyx's ATMs, Tim's Landscape at two addresses and Hatch Auto/Toyota are not exact; E/W and N/S at one number and street stay apart (Circle K); a directional missing on one side matches on the phone-backed path; address keys fold Highway/Arizona NN, Wht Mtn, Suiteb",
-   "expected": "60 ok, 0 failed on the live mirror with this zip laid over",
+   "element": "#339 r2: the 7 live 'same' pairs are same and exact both ways; practitioners on one line, Libertyx's ATMs, Tim's Landscape at two addresses and Hatch Auto/Toyota are not exact; E/W and N/S at one number and street stay apart (Circle K); a directional missing on one side matches on the phone-backed path; address keys fold Highway/Arizona NN, Wht Mtn, Suiteb; a name inside another is never exact at a public place or for a nation and its departments",
+   "expected": "77 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/identity-tests/variants.php"
   }

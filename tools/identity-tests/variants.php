@@ -5,7 +5,9 @@
 // #6637/#8718, #5919/#5928, #4794/#4795): their names and address forms as the plan read them live; a street number
 // the plan didn't quote and the phones are stand-ins, the same on both sides as they are live. The 'not exact'
 // fixtures: practitioners on one hospital line, Libertyx's ATMs (one phone, 4 addresses), Tim's Landscape Creations at
-// two addresses, Hatch Auto / Hatch Toyota. Before r2 none of the 7 was exact (sameName 0.33-0.75, addrKey apart).
+// two addresses, Hatch Auto / Hatch Toyota; chains at E/W and N/S (Release & QA 1267, CTO 1269); a nation's government and
+// its departments, and a public agency's own parts (Guard 1270): exact() takes $public as resolve() reads it
+// (Claims::kind public or nation, Nations::at), so these run without a database. Before r2 none of the 7 was exact (sameName 0.33-0.75, addrKey apart).
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/ListingIdentity.php")) { fwrite(STDERR, "usage: php variants.php <app dir>\n"); exit(2); }
@@ -86,8 +88,32 @@ $t('the squashed rule needs the same address or points within branch_m', empty($
 $r = $rel($l("McDonald's", '1 Unknown Way', '85901', '928-537-0001', 34.2531, -110.0297), $l("Mc Donald's", '99 Other Rd', '85901', '928-537-0001', 34.2535, -110.0299));
 $t('points within branch_m count as the same place', !empty($r['squash']) && ListingIdentity::exact($r), $r);
 
+echo "public places and nations' land (Guard move 1270, CTO move 1269)\n";
+$tc = '1 Main St, Window Rock';
+foreach ([['Navajo Nation', 'Navajo Nation Museum'], ['Hopi Tribe', 'Hopi Tribe Health Department'], ['White Mountain Apache Tribe', 'White Mountain Apache Tribe Game and Fish Department'], ["Tohono O'odham Nation", "Tohono O'odham Nation Police Department"]] as [$x, $y]) {
+    $r = $rel($l($x, $tc, '86515', '928-871-0010', 35.6800, -109.0500), $l($y, $tc, '86515', '928-871-0010', 35.6801, -109.0501));
+    $t("'$x' / '$y' (one switchboard, one complex): not exact, no squashed match", !ListingIdentity::exact($r) && empty($r['squash']), $r);
+    $r = $rel($l($x, $tc, '86515', '928-871-0010', 35.6800, -109.0500), $l($y, $tc, '86515', '928-871-0010', 35.6801, -109.0501));
+    $t("'$x' / '$y' as a public place too: not exact", !ListingIdentity::exact($r, null, true), $r);
+}
+$r = $rel($l('Navajo Nation', $tc, '86515', '928-871-0010'), $l('Navajo Nation Inc', $tc, '86515', '928-871-0010'));
+$t('a nation named alike (squashed equal) still matches its own listing', !empty($r['squash']) && ($r['squash_how'] ?? '') === 'equal', $r);
+$jp = $pairs['#5919/#5928'];
+$r = $rel($jp[0], $jp[1]);
+$t('#5919/#5928 at a public place (Claims::kind public): same, not exact, so beforeShow sends it to the identity queue', $r['kind'] === 'same' && !ListingIdentity::exact($r, null, true), $r);
+$aca = [$l('Apache County Attorney', '245 W 1st S', '85936', '928-337-7560'), $l('Apache County Attorney Victim Services', '245 W 1st S', '85936', '928-337-7560')];
+$r = $rel($aca[0], $aca[1]);
+$t('CTO 1269 (3) chosen: Apache County Attorney / its Victim Services, same phone and address: a public place, so not exact (live: covered)', !ListingIdentity::exact($r, null, true), $r);
+$t('the same shape for a business (one inside the other, same phone and address) is exact', ListingIdentity::exact($rel($l('Acme Plumbing', '9 Main St', '85901', '928-537-0101'), $l('Acme Plumbing & Heating', '9 Main St', '85901', '928-537-0101'))));
+$r = $rel($l('Show Low Public Library', '180 N 9th St', '85901', '928-532-4070'), $l('ShowLow Public Library', '180 N 9th St', '85901', '928-532-4070'));
+$t('a public place written another way (squashed equal) is still exact', ListingIdentity::exact($r, null, true), $r);
+
 echo "chains: E/W and N/S at the same number and street stay apart\n";
-foreach ([['100 E Main St', '100 W Main St'], ['100 N White Mountain Blvd', '100 S White Mountain Blvd'], ['1200 East Deuce of Clubs', '1200 W Deuce of Clubs']] as [$x, $y]) {
+foreach ([['100 N Main St', '100 S Main St']] as [$x, $y]) {
+    $r = $rel($l('Dollar General', $x, '85901', '928-537-3333'), $l('Dollar General', $y, '85901', '928-537-4444'));
+    $t("CTO 1269: Dollar General at $x and $y (two phones): not exact", !ListingIdentity::exact($r), $r);
+}
+foreach ([['100 E Main St', '100 W Main St'], ['50 E 1st St', '50 W 1st St'], ['100 N White Mountain Blvd', '100 S White Mountain Blvd'], ['1200 East Deuce of Clubs', '1200 W Deuce of Clubs']] as [$x, $y]) {
     $r = $rel($l('Circle K', $x, '85901', '928-537-1111'), $l('Circle K', $y, '85901', '928-537-2222'));
     $t("Circle K at $x and $y (two phones): not exact", !ListingIdentity::exact($r), $r);
     $r = $rel($l('Circle K Store', $x, '85901', '928-537-1111'), $l('Circle K', $y, '85901', '928-537-2222'));
