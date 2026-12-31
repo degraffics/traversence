@@ -1,0 +1,84 @@
+{
+    "id": 936,
+    "title": "\"Is this also yours?\" on a business's page, and the duplicate check's ledger on Data cleanup with Undo, a preview and Run now (listing-dupes r3, part 2c)",
+    "why": "Support #339 (listing-dupes), r3 part 2c, as handoffs/339-r3.md plans it; built on the live mirror with part 2b (listing-dupes-r3c) live; it changes part 2b's ListingIdentity.php in three places only (round 2). Round 2 (Release & QA No-go 1515): Run the check now passes only the check's own daily switch (crawl_capture_tasks); a master switch, W2 or System Control Board pause holds, and the button is greyed with the pause's reason in plain words (IdentityLedger::runWhyNot, runNow); the owner's Undo closes on the server after 30 days, with a way forward (ask our team from Help); and the Guard's notes of 1519: an answered No or Not sure card leaves the owner's page once the pair is held (a nation's land, a public place, no point), and the preview counts an owner's question by the run's own test (IdentityOwner::wouldAsk). (1) The owner's \"Is this also yours?\": when the identity check sends a pair with exactly one claimed listing to our team, the claimed listing's owner is asked too, on their business's Overview, with the other listing's public name, street address and town. Yes folds the other into theirs (ListingIdentity::merge as a person, logged with Undo; the old link opens theirs; nothing they entered changes); No keeps them apart for good; Not sure leaves it to our team. Each can be undone there for 30 days unless our team answered since. Never asked: a pair on a nation's land, at a public place or with no map point (ListingIdentity::publicPlace), a twin held hidden, or a listing another owner manages; a question that no longer stands is withdrawn. Every path that raises an identity step asks (EngineCase::raise calls IdentityOwner::fromStep); open steps raised before this release are asked by the identity job (backfill). The owner, or a role that may change the listing, answers; others see it greyed with why. Built beside ListingIdentity (part 2b's claim holds it). (2) The identity ledger on Data cleanup: the last daily check and the last check on a change in plain words, the earlier-joins check's line, every join grouped by the run that made it with Undo and Undo this run, Preview the next check (read only) and Run the check now. Words carry no record numbers. (3) OpenLoads::recheck goes the event's way (recheckNow, 'load'), so a load no longer writes the daily line (part 2b's note). (4) Data cleanup's run message names 'rechecked' (DataCleanup.php's own missing key stays for when part 2b's claim ends: noted in the hand-off). FAQ 2650 says how the question works. Round 2, CTO No-go 1524: the preview reads only (ListingIdentity::resolve's 'read_only' option skips candidateIds' ensureKeys, so no keys are written and no guard step or owner's question is raised; every other caller unchanged), and Run now's seconds hold inside a run as well as between runs (recheckBacklog passes its deadline to recheckTick; the rest go first in the next run). Run now refuses on the master switch too, as the CTO preferred.",
+    "proposals": "",
+    "zip": "listing-dupes-r3d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/cleanup-console.php": {
+            "sha": "8f830ebfd49910448cbc263a4dfb468cbe2616bc25b2e0b33763f5b8da4d743b",
+            "size": 38863,
+            "live_was": "832b355f7c9a888e113535b533e95a868221aeb517845e9ec25dc469c26dd8ab"
+        },
+        "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md": {
+            "sha": "052bee2c9c0738e8a4f3bc7438f54c7cc4ba7dc21db2effd030306ff6501ec35",
+            "size": 974,
+            "live_was": "80fdccec3b78dc8aad0db73e2f2e4161554ca31305962960f84ee22766980c4c"
+        },
+        "app/business/portal.php": {
+            "sha": "0d664574bcfcf3bc3466c830c3254cb7f57e03fa4fa46ad473e7e0c490040080",
+            "size": 24994,
+            "live_was": "11854e0f5feae2414249e096c86791ea11616aa97557ffd5714a9cf302556fca"
+        },
+        "app/scripts/identity_recheck_tick.php": {
+            "sha": "72f716c10d0fb34970e50f54ca39d708eee2f1f166f7659c48343bf939524e57",
+            "size": 2722,
+            "live_was": "80da96121837c5ef68c01ddd6bf651b3ae93848d6d6691f788f9d0cb16a5b949"
+        },
+        "app/lib/IdentityLedger.php": {
+            "sha": "2f694f5725a9d90faa3110771617bc9a2b8c9c1db2379facd62f19de7cd42c0c",
+            "size": 12601,
+            "live_was": null
+        },
+        "app/lib/ListingIdentity.php": {
+            "sha": "7360deba541fda0d41028aa117216091b541fe83a80bb7947d96d9b904f529a3",
+            "size": 94753,
+            "live_was": "c78e47a9f83909670c900a4b9a0fc9d7de60f1b1d181681e12393e4388e69fe2"
+        },
+        "app/lib/IdentityOwner.php": {
+            "sha": "542044d11fd761074bedaaaca25532c1f028848c58efa5ca34121ef9b81011b0",
+            "size": 16876,
+            "live_was": null
+        },
+        "app/lib/crawler/OpenLoads.php": {
+            "sha": "06e5a89942a48bac8dceb9e90136a50d2e1e60e0554e29fc28b0556eb9a39322",
+            "size": 20175,
+            "live_was": "4cb7298479375ccefdf05a3225cacf699cd6c2252a8445a47ac1ad6adf13357d"
+        },
+        "app/lib/EngineCase.php": {
+            "sha": "701a75a3053a67aa02d5ffb6fd6724da70e5448fdabedbb3d7a7b9ceef4b5da7",
+            "size": 35290,
+            "live_was": "36d0f96dcf80e9d46831adbb2bbaca3765676dcd622b035931eeaca8dc74edc1"
+        },
+        "website/business/router.php": {
+            "sha": "750309af431c92b5f5aae3d99fd9aaedb27b3685ebe99a977bdce2658e56e3c2",
+            "size": 49391,
+            "live_was": "b9598b271568d025eeedfa54254624a5e4dff859996ec9f0652cd0fc9e51ed0e"
+        },
+        "website/business/api.php": {
+            "sha": "e59cba6bde7b45b2e3d4a65e95e6a5e5982947906f73cf126a90225a3922e0a5",
+            "size": 11700,
+            "live_was": "21f9ec1997bccce70ee76936807b3e5a79a138cd146f3a615bd23dc25e89e577"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T21:27:37+00:00",
+            "by": 0,
+            "msg": "Uploaded listing-dupes-r3d.zip: 11 files."
+        }
+    ]
+}
