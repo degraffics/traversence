@@ -1,0 +1,259 @@
+{
+ "ticket": 399,
+ "release": "sq-drain-399b",
+ "checked_against": "degraffics/traverse-3way-sync main 392e95f (Sync: 2026-12-31 18:46 UTC), with sq-drain-399's app/lib/SupportRun.php (PR #3099, releases/handover/sq-drain-399.zip) as its start",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toBuildJob"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:freed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startReady"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pause"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "file",
+   "name": "app/data/support-paused.json"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/180-work-queue/0120-support-queue-turn.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "search_index_state",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "ai_batches",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "data_note": "No migration and no new table. A held task's support_tasks.next_step is written (PLACE or AI_HELD), its status stays Queued and its call_id ''; a next_step that starts 'after ' (a resolving task's answer, read by the brief) is kept as it is. inFlight reads support_tasks with support_tickets; aiHeld reads the plan pool and the Batch hold (search_index_state through UsageMeter::planOut and BatchRun::held) and the Batch month (ai_batches through BatchRun::monthMicros and limitUsd). Nothing is deleted: the pause file is turned off with its list kept.",
+ "reuse": [
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:SENT",
+  "app/lib/UsageMeter.php:planOut",
+  "app/lib/BatchRun.php:held",
+  "app/lib/BatchRun.php:monthMicros",
+  "app/lib/BatchRun.php:limitUsd",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:RUN_CAP",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "RUN_CAP",
+     "runs at once",
+     "at most 6",
+     "concurrency",
+     "parallel",
+     "IN_FLIGHT"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/BatchFeeder.php:78 inFlight (the Batch lane's own batches out, IN_FLIGHT; another lane, unchanged)",
+     "app/lib/DecidingPm.php:242 parallel (the Work queue's deciding PM runs, N=3; another lane, unchanged)",
+     "tools/deciding-pm-tests/parallel_752_db.php:4 (that lane's test)",
+     "decisions/0184-the-support-queue.md:274 (the first task runs at once on submission, R38; kept)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:inFlight",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "inFlight",
+     "Running",
+     "SENT",
+     "sent to its session"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/BatchFeeder.php:78 inFlight (the Batch lane's own batches out, IN_FLIGHT; another lane, unchanged)",
+     "app/lib/DecidingPm.php:242 parallel (the Work queue's deciding PM runs, N=3; another lane, unchanged)",
+     "app/lib/SupportRun.php:400 SENT (reused: a sent, unconfirmed call is counted)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:inPlace",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "GET_LOCK",
+     "tv-st-",
+     "toSession(",
+     "toBuildJob("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:249 onTask's per-task lock (kept; the cap's lock is one more, for the count)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:aiHeld",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "planOut",
+     "BatchRun::held",
+     "limitUsd",
+     "monthMicros",
+     "AiClient::allow"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:341 planOut → toBatch (kept)",
+     "app/lib/BatchRun.php:275 limitUsd (reused)",
+     "app/lib/BatchRun.php:303 held (reused)",
+     "app/lib/AiClient.php:171 allow (the site's own $40 pool; support tasks never draw on it: kept)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:freed",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "startReady(",
+     "finish event",
+     "passTurn",
+     "afterDone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:639 passTurn (the pause's turn; a no-op with the pause off: kept)",
+     "app/lib/SupportRun.php:598 startReady (reused, now in the queue's order)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:holdAs",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "next_step = ",
+     "Queued: "
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:569 held (sq-drain-399's pause hold; kept)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the list's count of tasks running and the Agent lines of Queued tasks",
+   "expected": "at most 6 tasks running at once, on any tickets; the rest Queued saying they are in line for a free place",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the list's tasks and their Agent lines",
+   "expected": "a held task's line in plain words (in line for a free place) wraps inside the card; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

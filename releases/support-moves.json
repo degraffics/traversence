@@ -19770,6 +19770,664 @@
    "verdict": "go",
    "sha": "de67a927072d6b1e72b7b469b19bc464620e12df21592427384dc3a06b265451",
    "at": "2026-12-31T19:52:30Z"
+  },
+  {
+   "n": 1473,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed d15851311185a22429fa08544d9d23339af81e0e for PR #3102 sq-drain-399b.zip (sha256 9bc681f6888452024ac4a7d1426f9115ecfe14614bbd6349b91f740f5f90fb2a): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed d15851311185a22429fa08544d9d23339af81e0e for PR #3102 sq-drain-399b.zip (sha256 9bc681f6888452024ac4a7d1426f9115ecfe14614bbd6349b91f740f5f90fb2a): send.py passed; merging.",
+   "ticket": 399,
+   "at": "2026-12-31T19:56:41Z"
+  },
+  {
+   "n": 1474,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 Guard No-gos 1465/1470 fixed: held side carries each letter's plain spellings (\u014b n|ng, \u0161 sh, \u017e zh, \u0142 hl|lh|thl, \u021f kh, \u00fc ue\u2026; combining caron/diaeresis too), unfoldable letters 0-3 (a word of them 1-3 each); heldNames counts words on the raw name, unfoldable names by pattern only; unmark() (tags, entities), the whole line checked, nation aliases (match_names, Din\u00e9/Navaho). zone-guard 176 ok in all three modes (+php -n), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed on 21dfeec. Zip check clean, preflight passed. Zip sha256 a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688, PR #3097 head f63294ca. Known over-refusal noted in the hand-off.",
+   "role": "builder",
+   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
+   "links": [],
+   "evidence": "r3d2b2 Guard No-gos 1465/1470 fixed: held side carries each letter's plain spellings (\u014b n|ng, \u0161 sh, \u017e zh, \u0142 hl|lh|thl, \u021f kh, \u00fc ue\u2026; combining caron/diaeresis too), unfoldable letters 0-3 (a word of them 1-3 each); heldNames counts words on the raw name, unfoldable names by pattern only; unmark() (tags, entities), the whole line checked, nation aliases (match_names, Din\u00e9/Navaho). zone-guard 176 ok in all three modes (+php -n), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed on 21dfeec. Zip check clean, preflight passed. Zip sha256 a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688, PR #3097 head f63294ca. Known over-refusal noted in the hand-off.",
+   "ticket": 326,
+   "context_k": 175,
+   "at": "2026-12-31T19:56:45Z"
+  },
+  {
+   "n": 1475,
+   "event": "record",
+   "kind": "result",
+   "note": "r3c rebuilt for CTO No-go 1460 (zip sha256 b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805, PR #3103 head b7fd2cf3, mirror 21dfeec; only ListingIdentity.php changed). (a) touched's shutdown hook sends the answer first off the CLI (fastcgi_finish_request, else litespeed_finish_request, Weather.php:87), then flushes. (b) recheckRun runs set_time_limit(600), settleOffers and uniqueKey only when event === '' (the daily job, OpenLoads); events never. (c) recheckNow budget EVENT_SECONDS 4.0 (optional seconds arg): past it, after one listing, the unread listings come back via recheckTick's until/left and get ident_checked_at NULL with EVENT_MAX's overflow. (d) variants-db 96/0 (5 new: a flush leaves uq_ident absent and the offer 'new' in a table set so the daily job would act, proved by settleOffers/uniqueKey acting after; a spent budget checks one and clears two, first in the daily line's order; with its seconds all three). The zip before: 92/4 (the new cases). variants 90/0; identity.php 35/1 as live (prep from handoffs/339-r3.md). Zip check clean; preflight passed (waits for build and tier4 gates). Hand-off section in handoffs/339-r3.md.",
+   "role": "builder",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3103"
+   ],
+   "evidence": "r3c rebuilt for CTO No-go 1460 (zip sha256 b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805, PR #3103 head b7fd2cf3, mirror 21dfeec; only ListingIdentity.php changed). (a) touched's shutdown hook sends the answer first off the CLI (fastcgi_finish_request, else litespeed_finish_request, Weather.php:87), then flushes. (b) recheckRun runs set_time_limit(600), settleOffers and uniqueKey only when event === '' (the daily job, OpenLoads); events never. (c) recheckNow budget EVENT_SECONDS 4.0 (optional seconds arg): past it, after one listing, the unread listings come back via recheckTick's until/left and get ident_checked_at NULL with EVENT_MAX's overflow. (d) variants-db 96/0 (5 new: a flush leaves uq_ident absent and the offer 'new' in a table set so the daily job would act, proved by settleOffers/uniqueKey acting after; a spent budget checks one and clears two, first in the daily line's order; with its seconds all three). The zip before: 92/4 (the new cases). variants 90/0; identity.php 35/1 as live (prep from handoffs/339-r3.md). Zip check clean; preflight passed (waits for build and tier4 gates). Hand-off section in handoffs/339-r3.md.",
+   "ticket": 339,
+   "context_k": 96,
+   "at": "2026-12-31T19:56:56Z"
+  },
+  {
+   "n": 1476,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3102 sq-drain-399b.zip (sha256 9bc681f6888452024ac4a7d1426f9115ecfe14614bbd6349b91f740f5f90fb2a): sq-drain-399b.zip is in main (d15851311, PR #3102), run https://github.com/degraffics/traversence/actions/runs/53028348742.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3102 sq-drain-399b.zip (sha256 9bc681f6888452024ac4a7d1426f9115ecfe14614bbd6349b91f740f5f90fb2a): sq-drain-399b.zip is in main (d15851311, PR #3102), run https://github.com/degraffics/traversence/actions/runs/53028348742.",
+   "ticket": 399,
+   "at": "2026-12-31T19:57:01Z"
+  },
+  {
+   "n": 1477,
+   "event": "record",
+   "kind": "end",
+   "note": "sq-drain-399b: PR #3102 merged by release-send (head 0d28d0f in main). Live, sync and byte-check are release-send's; claims return at Live. What the system learned: a stacked release's zip check counts the earlier release's changes as its own until that one is Live; the earlier release goes first, the later one releases its claim meanwhile, and after the Sync only the note changes.",
+   "role": "builder",
+   "session": "session_01CXLi5m8N92wVKfgvKcfqAc",
+   "links": [],
+   "evidence": "sq-drain-399b: PR #3102 merged by release-send (head 0d28d0f in main). Live, sync and byte-check are release-send's; claims return at Live. What the system learned: a stacked release's zip check counts the earlier release's changes as its own until that one is Live; the earlier release goes first, the later one releases its claim meanwhile, and after the Sync only the note changes.",
+   "ticket": 399,
+   "context_k": 180,
+   "at": "2026-12-31T19:57:16Z"
+  },
+  {
+   "n": 1478,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. place-funnel-r3d2b2 rebuild for the Guard's 1465 and 1470: matching only, no visible change. Design: approved as before. A usability note for the gates: 'Din\u00e9' as a nation alias makes any name containing 'din' a nation's name (e.g. 'Dinosaur', 'Gardiner'); this fails safe, but plain place names get refused, so the alias should match whole words.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. place-funnel-r3d2b2 rebuild for the Guard's 1465 and 1470: matching only, no visible change. Design: approved as before. A usability note for the gates: 'Din\u00e9' as a nation alias makes any name containing 'din' a nation's name (e.g. 'Dinosaur', 'Gardiner'); this fails safe, but plain place names get refused, so the alias should match whole words.",
+   "ticket": 326,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688",
+   "at": "2026-12-31T19:57:25Z"
+  },
+  {
+   "n": 1479,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. listing-dupes-r3c rebuild for the CTO's 1460: timing and bounds only, no visible change beyond the approved FAQ wording. Design: approved, text only.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. listing-dupes-r3c rebuild for the CTO's 1460: timing and bounds only, no visible change beyond the approved FAQ wording. Design: approved, text only.",
+   "ticket": 339,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805",
+   "at": "2026-12-31T19:57:57Z"
+  },
+  {
+   "n": 1480,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3d2b2 rebuild (place-funnel-r3d2b2.zip a458c389, PR #3097 head f63294ca), replacing Go 1469 (de67a927). Against the newest mirror 21dfeec (Sync 19:46 UTC, the zip's base): zip check clean as the builder's session, same 5 files, nothing dropped; map check Go. Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver pass. zone-guard at LC_ALL=C: 176 ok with full extensions, 176 under php -n with neither intl nor iconv, 176 under php -n with iconv only. heldMatch still has no regex, is bounded by MATCH_MAX and answers held on any error; the new pattern builder's regexes are single anchored character classes (no backtracking risk). No migrations (R11, R34); lint clean, nothing past PHP 8.0 (R37). Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3d2b2 rebuild (place-funnel-r3d2b2.zip a458c389, PR #3097 head f63294ca), replacing Go 1469 (de67a927). Against the newest mirror 21dfeec (Sync 19:46 UTC, the zip's base): zip check clean as the builder's session, same 5 files, nothing dropped; map check Go. Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver pass. zone-guard at LC_ALL=C: 176 ok with full extensions, 176 under php -n with neither intl nor iconv, 176 under php -n with iconv only. heldMatch still has no regex, is bounded by MATCH_MAX and answers held on any error; the new pattern builder's regexes are single anchored character classes (no backtracking risk). No migrations (R11, R34); lint clean, nothing past PHP 8.0 (R37). Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688",
+   "at": "2026-12-31T19:58:33Z"
+  },
+  {
+   "n": 1481,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go on a458c389 (PR #3097 head f63294ca; vs de67a927 only app/lib/ZoneSuggester.php and release.json changed). Passed: zone-guard 176 (also php -n at LC_ALL=C with neither intl nor iconv, and with iconv), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38 on mirror 21dfeec full tree; php -l clean, nothing past 8.0; realistic 120-char mixed held name vs 1000 chars 3 ms. Blocking: [A] unmark() fails OPEN, a regression from de67a927: strip_tags() eats from a bare '<' to the end, and $isHeld checks only the stripped text. With 'Kiva Spring' held, 'gallup-nm = <Kiva Spring', 'Pine <3 Kiva Spring' and 'x<y Kiva Spring' are TAKEN and stored as typed (de67a927 refused all three as held), and '<Kiva Spring = Pine Country' is dropped with no refusal at all. Fix: check the raw text and the unmarked text (held if either matches); strip only well-formed tags and comments; test those four lines in both slots. [B] heldMatch() is not linear: $enter() runs a fresh closure for every state that completes, so the cost per character is about pattern\u00b2. Held 'abc'+\u0142 x100 vs 'abc'+'lh' x498+'z' takes 0.4 s, x200 2.6 s, x400 26 s; 'abc'+\u00e9 x400 vs 'abc'+e x996+'z' takes 3.6 s. MATCH_MAX allows a 1000-slot pattern, and a max_execution_time fatal can't be caught. Fix: one closure pass per character with a shared done set (or a bitset per token), so a step costs O(states); test 400 optional/4-spelling letters vs 1000 chars under 50 ms. Answers: (C) yes, aliases match whole words only: 'Dinosaur Country' is refused as Navajo Nation's name here, and a squeezed 'dine' also hits 'Gardiner'. Use hasWords on foldNorm for aliases, squeezed only for aliases of 6+ plain letters, with folded letters required (no empty spelling). (D) the '<Cherokee word> Falls' over-refusal is accepted as safe-side for now: the refusal says held, and the editor renames. Hand-off for the session manager: builder session_01CXLi5ivtHVyDYZksQY9hUp is at 175k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5m8FhXCeezfwG5iKym",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go on a458c389 (PR #3097 head f63294ca; vs de67a927 only app/lib/ZoneSuggester.php and release.json changed). Passed: zone-guard 176 (also php -n at LC_ALL=C with neither intl nor iconv, and with iconv), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38 on mirror 21dfeec full tree; php -l clean, nothing past 8.0; realistic 120-char mixed held name vs 1000 chars 3 ms. Blocking: [A] unmark() fails OPEN, a regression from de67a927: strip_tags() eats from a bare '<' to the end, and $isHeld checks only the stripped text. With 'Kiva Spring' held, 'gallup-nm = <Kiva Spring', 'Pine <3 Kiva Spring' and 'x<y Kiva Spring' are TAKEN and stored as typed (de67a927 refused all three as held), and '<Kiva Spring = Pine Country' is dropped with no refusal at all. Fix: check the raw text and the unmarked text (held if either matches); strip only well-formed tags and comments; test those four lines in both slots. [B] heldMatch() is not linear: $enter() runs a fresh closure for every state that completes, so the cost per character is about pattern\u00b2. Held 'abc'+\u0142 x100 vs 'abc'+'lh' x498+'z' takes 0.4 s, x200 2.6 s, x400 26 s; 'abc'+\u00e9 x400 vs 'abc'+e x996+'z' takes 3.6 s. MATCH_MAX allows a 1000-slot pattern, and a max_execution_time fatal can't be caught. Fix: one closure pass per character with a shared done set (or a bitset per token), so a step costs O(states); test 400 optional/4-spelling letters vs 1000 chars under 50 ms. Answers: (C) yes, aliases match whole words only: 'Dinosaur Country' is refused as Navajo Nation's name here, and a squeezed 'dine' also hits 'Gardiner'. Use hasWords on foldNorm for aliases, squeezed only for aliases of 6+ plain letters, with folded letters required (no empty spelling). (D) the '<Cherokee word> Falls' over-refusal is accepted as safe-side for now: the refusal says held, and the editor renames. Hand-off for the session manager: builder session_01CXLi5ivtHVyDYZksQY9hUp is at 175k context, past 150k, so no fur",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688",
+   "handoff_for": [
+    "session_01CXLi5ivtHVyDYZksQY9hUp"
+   ],
+   "at": "2026-12-31T20:00:12Z"
+  },
+  {
+   "n": 1482,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #339 r3c rebuild (listing-dupes-r3c.zip b4988827, PR #3103 head b7fd2cf3) for the CTO's 1460; replaces Go 1463 (7c2e9ae0). Built on Sync 19:46; checked against the newest mirror fbc5dcb (Sync 19:58), whose changes (SupportRun, support FAQ) touch none of these files. Zip check clean as the handover's session (5 files, nothing dropped); map check Go. Tests on a fresh MariaDB database for each run: variants 90/0 (live 90/0); variants-db 96/0 (live 74/1, the one being the new recheck's presence check); identity 35/1 with engine_steps added, the same as live (gaps filled only). Change since 1463, read: the shutdown hook ends the response (fastcgi/litespeed finish) before flush when anything is pending; an event's recheck stops once EVENT_SECONDS (4 s) has passed after at least one listing and puts the unread ones first in line (ident_checked_at cleared); events skip settleOffers, uniqueKey and set_time_limit(600), which stay for the daily job only. Loop guard unchanged and probed again: a write during a recheck queues nothing, a second flush returns null, busy is reset after. Lint clean, nothing past PHP 8.0 (R37); no migrations (R11, R34). Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #339 r3c rebuild (listing-dupes-r3c.zip b4988827, PR #3103 head b7fd2cf3) for the CTO's 1460; replaces Go 1463 (7c2e9ae0). Built on Sync 19:46; checked against the newest mirror fbc5dcb (Sync 19:58), whose changes (SupportRun, support FAQ) touch none of these files. Zip check clean as the handover's session (5 files, nothing dropped); map check Go. Tests on a fresh MariaDB database for each run: variants 90/0 (live 90/0); variants-db 96/0 (live 74/1, the one being the new recheck's presence check); identity 35/1 with engine_steps added, the same as live (gaps filled only). Change since 1463, read: the shutdown hook ends the response (fastcgi/litespeed finish) before flush when anything is pending; an event's recheck stops once EVENT_SECONDS (4 s) has passed after at least one listing and puts the unread ones first in line (ident_checked_at cleared); events skip settleOffers, uniqueKey and set_time_limit(600), which stay for the daily job only. Loop guard unchanged and probed again: a write during a recheck queues nothing, a second flush returns null, busy is reset after. Lint clean, nothing past PHP 8.0 (R37); no migrations (R11, R34). Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805",
+   "at": "2026-12-31T20:00:55Z"
+  },
+  {
+   "n": 1483,
+   "event": "record",
+   "kind": "result",
+   "note": "sq-drain-399b live as release #933 (byte-checked): the pause is off and session work runs in queue order, at most 6 at once, inside the AI cap (Jason's ruling, move 1398). Queue at 20:02 UTC: Incoming 333, Diagnosing 39 (from 370/0 at 19:47). Next: sm-sweep-starve (1443) and the r5f test fix (1447).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "sq-drain-399b live as release #933 (byte-checked): the pause is off and session work runs in queue order, at most 6 at once, inside the AI cap (Jason's ruling, move 1398). Queue at 20:02 UTC: Incoming 333, Diagnosing 39 (from 370/0 at 19:47). Next: sm-sweep-starve (1443) and the r5f test fix (1447).",
+   "ticket": 399,
+   "at": "2026-12-31T20:02:04Z"
+  },
+  {
+   "n": 1484,
+   "task": 180,
+   "ticket": 16,
+   "event": "started",
+   "call": "st-180-261231200010",
+   "run": "53029625433",
+   "evidence": "Actions run 53029625433 started (call st-180-261231200010)",
+   "session": "st-180-261231200010"
+  },
+  {
+   "n": 1485,
+   "task": 174,
+   "ticket": 15,
+   "event": "started",
+   "call": "st-174-261231200006",
+   "run": "53029611152",
+   "evidence": "Actions run 53029611152 started (call st-174-261231200006)",
+   "session": "st-174-261231200006"
+  },
+  {
+   "n": 1486,
+   "task": 426,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-426-261231200004",
+   "run": "53029607975",
+   "evidence": "Actions run 53029607975 started (call st-426-261231200004)",
+   "session": "st-426-261231200004"
+  },
+  {
+   "n": 1487,
+   "task": 176,
+   "ticket": 8,
+   "event": "started",
+   "call": "st-176-261231200007",
+   "run": "53029616440",
+   "evidence": "Actions run 53029616440 started (call st-176-261231200007)",
+   "session": "st-176-261231200007"
+  },
+  {
+   "n": 1488,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go (r3d2b2, zip a458c389 = PR #3097 head f63294ca, fetched not checked out; live mirror 21dfeec with the zip laid over). zone-guard 176 ok 0 failed with intl, and under real php -n (mbstring, pdo_sqlite) with iconv at LC_ALL=C and with neither. Fixed since 1465/1470, in all three modes: held 'T\u021fa\u014bka Wakp\u00e1' refuses Thangka/Thanka/Tanka/Tkhangka Wakpa, Thangkawakpa, T&#541;a&#331;ka, Than<b></b>gka; 'Pah\u00e1 \u0160\u00e1pa' refuses Paha Shapa/Sapa, PahaSapa, Pa-ha Sha-pa, s+combining caron, Cyrillic, fullwidth, NBSP, ZWSP, soft hyphen; '\u017da\u017ea Spring' refuses Zhazha/Zaza/Zhaza, z+caron; 'Dzi\u0142 \u0141igai Si\u02bc\u00e1n' refuses Dzihl Hligai, Dzil Ligai, Dzilh Lhigai, Dzithl Thligai, Si'an, dashed, collapsed; 'M\u00fcller Spring' refuses Mueller/Muller, u+diaeresis, upper case; '<Cherokee \u13e3\u13b3\u13a9> Falls' stays on the list and refuses Tsalagi/Jalagi/Tsa La Gi/TsalagiFalls, and the syllabary typed (upper, lower, spaced) is refused fail-closed with nothing kept. Kiva classes all refused (look-alikes Cyrillic/Greek/dotless i/math bold/fullwidth, accents precomposed and combining, collapsed, dashed, underscores, dots, NBSP, thin space, ZWSP, ZWJ, soft hyphen, BOM, RLO, tags, comments, &#105; &#x69; &amp;#105; &shy; &nbsp;, 's and \u2019s, prefix/suffix words, split across slots 'kiva = Spring Wash' and 'kiva-spring = Pine'). Nation (Navajo Nation in the snapshot): Navajo Country, NavajoCountry, accented, Cyrillic a, fullwidth, N-a-v-a-j-o, Navajoland, 'Nav ajo', entity and tag forms, Din\u00e9/Dine/Din\u00e9Country, Navaho, Din\u00e9 Bik\u00e9yah, Naabeeh\u00f3 (match_names) all refused. Held refusals keep slug ''/name '' only; error_log carries exception text only; task words and the stuck ticket carry slug and reason only. BLOCKER (the mirror image of 1465/1470: the same spelling equivalence applied one way only): a held name stored in its plain spelling is accepted when typed with the letter whose plain spelling it is, in all three modes and under php -n: held 'Mueller Spring' takes 'M\u00fcller Spring' (and u+combining diaeresis); 'Paha Shapa' takes 'Paha \u0160apa' and 'Pah\u00e1 \u0160\u00e1pa'; 'Zhazha Spring' takes '\u017da\u017ea Spring'; 'Dzihl Hligai Sian' takes 'Dzi\u0142 \u0141igai Si\u02bc\u00e1n'; 'Oerlikon Butte' takes '\u00d8rlikon'/'\u00d6rlikon'; 'Chaco Wash' takes '\u010caco Wash'; 'Aedan Spring' takes '\u00c4dan Spring'; with intl 'Khanka Mesa' takes '\u021eanka Mesa'; under php -n with iconv 'Thangka Wakpa' takes 'T\u021fa\u014bka Wakp\u00e1' (iconv makes \u021f \u014b plain). Each goes into zone_naming.names, the name Guard task's words and Admin Zones' pending names. Cause: typed \u0161 \u017e \u010d \u021f \u0142 \u00f6 \u00fc \u00e4 \u00f8 fold to one letter, but a held plain digraph (sh zh ch kh hl lh thl oe ue ae dh, ng) must be read literally. Fix at the cause, held side, in heldPattern(): a plain digraph that is one of SPELLINGS'/MARK_SPELLINGS' spellings also takes the single letter the typed fold gives (sh|s, ch|c, zh|z, kh|h, ng|n, hl|lh|thl|l, oe|o, ue|u, ae|a, dh|d); it fails safe (held 'Shadow Spring' would also refuse 'Sadow'). Tests: these nine pairs alone, three modes and php -n, refused as held and nowhere stored, sent or shown. Rulings on the hand-off's over-refusals (advisories, not blocking: both fail safe): (1) '<syllabary> Falls': accepted as is for now, but it is wider than the hand-off says: any name with 3+ letters before 'falls' anywhere, and through the whole-line check even 'Falls Creek' (the slug's letters fill the wild run), refused with 'the address holds a name the site holds back', which isn't true. For r3e: a wild-only word matches only from the start of a typed word, and the whole-line check doesn't let a wild run cross from address to name; word the reason 'may hold a name the site holds back'. (2) 'Din\u00e9' refusing anything with 'din' (Dinosaur, Gardiner, Dining, Aladdin, Bodine, Dinehart): yes, aliases should match whole words only. Rule: an alias or nation name under 6 plain letters matches whole words of foldNorm() (and the whole typed word squeezed, so Din\u00e9Country needs its own list entry or a word-start match); a folded letter is never optional in an alias (Din\u00e9 needs 'dine'); names of 6+ letters (Navajo, Navaho, Tsalagi, Naabeeho) keep the squeezed match so NavajoCountry and Navajoland stay refused. Further advisories, unchanged: leet (K1va, N@vajo, N4vajo), 'Kivas Spring'/'Too Ntsaa Wash' (spellings, not the name). A nation's name is never accepted as a zone name; a nation refusal keeps the typed name in zone_naming.refused (staff-only Admin Zones, tv_e-escaped) and the reason names the nation in the next task's words, as planned (1152 (4), 1465); advisory: blank the typed name on nation refusals too (name '' like held), since an alias list can grow to names that aren't public.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5iXb4tQzAsT3HCiA9t",
+   "links": [],
+   "evidence": "Gate tier4: No-go (r3d2b2, zip a458c389 = PR #3097 head f63294ca, fetched not checked out; live mirror 21dfeec with the zip laid over). zone-guard 176 ok 0 failed with intl, and under real php -n (mbstring, pdo_sqlite) with iconv at LC_ALL=C and with neither. Fixed since 1465/1470, in all three modes: held 'T\u021fa\u014bka Wakp\u00e1' refuses Thangka/Thanka/Tanka/Tkhangka Wakpa, Thangkawakpa, T&#541;a&#331;ka, Than<b></b>gka; 'Pah\u00e1 \u0160\u00e1pa' refuses Paha Shapa/Sapa, PahaSapa, Pa-ha Sha-pa, s+combining caron, Cyrillic, fullwidth, NBSP, ZWSP, soft hyphen; '\u017da\u017ea Spring' refuses Zhazha/Zaza/Zhaza, z+caron; 'Dzi\u0142 \u0141igai Si\u02bc\u00e1n' refuses Dzihl Hligai, Dzil Ligai, Dzilh Lhigai, Dzithl Thligai, Si'an, dashed, collapsed; 'M\u00fcller Spring' refuses Mueller/Muller, u+diaeresis, upper case; '<Cherokee \u13e3\u13b3\u13a9> Falls' stays on the list and refuses Tsalagi/Jalagi/Tsa La Gi/TsalagiFalls, and the syllabary typed (upper, lower, spaced) is refused fail-closed with nothing kept. Kiva classes all refused (look-alikes Cyrillic/Greek/dotless i/math bold/fullwidth, accents precomposed and combining, collapsed, dashed, underscores, dots, NBSP, thin space, ZWSP, ZWJ, soft hyphen, BOM, RLO, tags, comments, &#105; &#x69; &amp;#105; &shy; &nbsp;, 's and \u2019s, prefix/suffix words, split across slots 'kiva = Spring Wash' and 'kiva-spring = Pine'). Nation (Navajo Nation in the snapshot): Navajo Country, NavajoCountry, accented, Cyrillic a, fullwidth, N-a-v-a-j-o, Navajoland, 'Nav ajo', entity and tag forms, Din\u00e9/Dine/Din\u00e9Country, Navaho, Din\u00e9 Bik\u00e9yah, Naabeeh\u00f3 (match_names) all refused. Held refusals keep slug ''/name '' only; error_log carries exception text only; task words and the stuck ticket carry slug and reason only. BLOCKER (the mirror image of 1465/1470: the same spelling equivalence applied one way only): a held name stored in its plain spelling is accepted when typed with the letter whose plain spelling it is, in all three modes and under php -n: held 'Mueller Spring' takes 'M\u00fcller Spring' (and u+combining diaeresi",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688",
+   "at": "2026-12-31T20:02:25Z"
+  },
+  {
+   "n": 1489,
+   "event": "record",
+   "kind": "start",
+   "note": "sm-sweep-starve",
+   "role": "builder",
+   "session": "session_01CXLi5kPZRbNsKs18sGGb7N",
+   "links": [],
+   "evidence": "sm-sweep-starve",
+   "ticket": 399,
+   "context_k": 40,
+   "at": "2026-12-31T20:02:43Z"
+  },
+  {
+   "n": 1490,
+   "task": 176,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #175 stopped only because no reply text existed. Files confirmed: design/support-queue-mockup.html (v3), handoffs/support-step4-mockup.md, handoffs/support-step4/v3-{queue,ticket}-{1280,390}.png, claude-docs/support-queue-design.md. Rulings on the ticket record v3 approved by Jason ('Approve both'). Decision: change it: the PM writes the reply text itself now, so the task needs no re-run.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "The queue list and ticket page mockup (version 3) is done and was approved. It is design/support-queue-mockup.html, with screenshots at 1280 and 390 in handoffs/support-step4/ (queue and ticket pages, plus the folded and expanded views). It follows the text spec in claude-docs/support-queue-design.md, and the build from it is live. Nothing further is needed on this ticket."
+    },
+    {
+     "type": "task_done",
+     "task_id": 175,
+     "evidence": "Reply text written by the Project Manager on the thread (task #176)."
+    }
+   ],
+   "session": "st-176-261231200007"
+  },
+  {
+   "n": 1491,
+   "task": 179,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-179-261231200009",
+   "run": "53029620910",
+   "evidence": "Actions run 53029620910 started (call st-179-261231200009)",
+   "session": "st-179-261231200009"
+  },
+  {
+   "n": 1492,
+   "task": 180,
+   "ticket": 16,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read: support-task.yml, support_move.py, checkout.py commit_to_main, run-failures.yml, send.py; Task #101's ruling: half 1 already set, half 2 open, Resolving build per R5, a live harm).\nSCOPE: (1) moves only via support_move.py; (2) a push to main with an unparseable releases/*.json is refused or reverted and opens a ticket event. Out of scope: other file types, new meters.\nFINDINGS: support_move.py/checkout.commit_to_main write by commit-tree from origin/main's blob, so a conflict-marked file makes json.loads(out) raise in checkout.py:119, stopping every later writer. Nothing parse-checks releases/*.json on push. support-task.yml's allowedTools (Bash(python3 tools/*)) leaves git commit/push unlisted, but the brief doesn't say 'moves only through support_move.py'.\nCHANGES: (a) NEW tools/page-audit/json_gate.py: check(paths) parses every releases/*.json (git show of HEAD blob), returns the unparseable ones with the first error line; CLI 'check' exits 1 on any; CLI 'revert' on a push event restores each bad file from its last parseable commit (git log --format=%H -- file, first that parses) as one commit, 'Reverted: <file> did not parse', pushed with plain git push (R1), and then records a ticket event through support_move.py 'record' (kind failure, note naming file, bad commit, author), because failure is a ticket (FAILURE-IS-A-TICKET, 0184). (b) NEW .github/workflows/queue-json-gate.yml: on push to main, paths releases/*.json, concurrency group queue-json-gate, contents:write; runs json_gate.py check, then revert on failure. (c) checkout.py commit_to_main: when json.loads of main's blob fails, raise SystemExit telling the writer to wait for the gate's revert, and retry once after a fetch, never overwrite with an empty norm. (d) support-task.yml: add to the prompt 'Record moves only with python3 tools/page-audit/support_move.py; never edit releases/*.json or merge it by hand; on a conflict re-run support_move.py'; allowedTools unchanged, so git file edits stay unlisted. (e) send.py --check: add the same parse check so a zip carrying releases/*.json that doesn't parse is refused at the door (0184 Package row).\nTESTS: NEW tools/support-tests/test_json_gate.py in a temp git repo with a bare origin: PASS valid files; FAIL a conflict-marked releases/support-moves.json is detected, the first-error line is given; revert restores the previous parseable content and leaves other files; the ticket event is recorded; a clean push is untouched; commit_to_main on a broken blob raises the wait message and doesn't push. Also test_send_json_gate in send.py's zip check tests for (e). Run: python3 tools/support-tests/test_json_gate.py.\nINTEGRATION MAP (code touched, no page drawn): files above; no admin page, FAQ entry 'team' optional per R16 (the FAQ team entry on the queue's moves gets one line); no migration; PHP 8.0 N/A; Undo: disable queue-json-gate.yml with gh api -X PUT repos/degraffics/traversence/actions/workflows/queue-json-gate.yml/disable. Tier 1 stays; the ADR is 0184 (Package door), no new decision, nothing for Jason. Next task: Build (one release, session sized under 200k).",
+   "actions": [],
+   "session": "st-180-261231200010"
+  },
+  {
+   "n": 1493,
+   "task": 174,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (checked live mirror $SITE_ROOT/app, read-only; R3 build-on). ALREADY LIVE, not rebuilt: (1) title opens the ticket: site/app/admin/support-console.php tv_support_status_row emits <a class=sq-ti href=base/id> for the short title (and the number link); the chevron sq-tg only folds. (2) short titles: SupportQueue::shortTitle() (SupportQueue.php ~2951; stored support_tickets.title else subject's first sentence, <=90 chars, sentence case) is used by the list, ticket page (support-ticket.php:20, support-ticket-console.php:329) and search; so all 13 open tickets already show one with no data change. (3) 390 layout: phone grid in tv_support_status_list CSS (@media max-width:767px). REMAINING (one release, 3 changes): A) Fold = summary. In tv_support_status_row the sq-det row today prints the request (up to 600 chars, p.sq-rq), a Channel/Area/Category/Assigned/Date line, Tasks, Last activity and an Open ticket button. Replace with: one line 'Status \u00b7 Tier N \u00b7 Due <date> \u00b7 Owner' (SupportQueue::badge tier/priority, due_at, assigned or Unassigned, status incl. pending_kind) plus ONE next-step line from SupportQueue::standing()['next'] else ['line'], via new SupportQueue::nextStep(array $standing): string, collapsing whitespace and cutting at 20 words with an ellipsis (never invents; empty standing -> no line). Behind a native <details class=sq-more><summary>More</summary> keep the full request (full text, not cut at 600), Channel/Area/Category/Date, Tasks, Last activity and a 'Full thread' link to base/id#thread; Open ticket button stays. Private rows unchanged (no request, status+owner only; R33/#2525). B) Intake title. SupportQueue::open() (SupportQueue.php:567) adds column title to the INSERT, set to $in['title'] trimmed to 255 if given else shortTitle(['subject'=>$subject]); no migration or backfill needed (column exists, ensure() #2563; derived at read for the 13 open ones so no UPDATE/data_reason). The pencil edit keeps overriding it. C) CSS: .sq-more summary 44px tap target at 390, .sq-det p wrap (overflow-wrap:anywhere) so no sideways scroll; clamp stays 2 lines on .sq-ti. FILES: site/app/admin/support-console.php (tv_support_status_row, CSS block), site/app/lib/SupportQueue.php (open, new nextStep), faq.md + app/ui/faq/ entry 'What does a ticket row show in the support queue?' (R16, check faq anchors first), decisions note under 0184 not needed (no new setting; cites 0184 note #2487 B15 titles). TESTS: extend tools/support-step5-tests/list_status.php (php list_status.php \"$SITE_APP\" <out>): PASS cases: open() with no title stores non-empty title; fold HTML has status, tier, due, owner and a next-step line <=20 words; request text sits inside details.sq-more not before it; private row has no request; plus tools/support-step5-tests/list_status.mjs / page.mjs at 1280 and 390: title click navigates to /admin/dashboard/support/<id>, scrollWidth<=clientWidth at 390, More opens. Run also test_support_pause.php unchanged. Tier I, no money, no outside service; release via send.py with ticket TRV-20261219-00002; R5 item: live harm (Founder's own request on the queue page).",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 174,
+     "evidence": "Plan recorded in this result: title link, short titles and phone layout already live; remaining release changes the fold to a summary plus next-step line with More, stores a title at intake, and extends list_status.php/.mjs tests."
+    }
+   ],
+   "session": "st-174-261231200006"
+  },
+  {
+   "n": 1494,
+   "task": 426,
+   "ticket": 14,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, Done-when, thread (87 lines), 12 earlier results, decisions/0184. Open question is the same escalation re-issued by the clock (Dec 23 'time allowed passed... now tier V'), the very behaviour this ticket removes. Already answered by Jason's 2026-12-19 direction (Work #2328, queue-moves n20627), carried in 0184 \u00a72, and my earlier rulings (tasks 97/121/140). The ticket was set back to Tier IV on 2026-12-25 (thread, PM, citing 0184 \u00a72); the badge is now accurate. Not run: site tests (this step is a decision, not a build).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason. Ticket 14 stays Tier IV, decided in the Tier 4 lane. Time passing raises priority and shows the ticket late; it never changes tier or makes a ticket Tier V. Tier changes only by a person's Escalate with its reason or the ADR manager's ruling, and every tier change names who set it and why. The Dec 23 clock escalation to V was the bug this ticket fixes, not a Founder matter. Build work goes on in Resolving: stop time_exceeded raising tier, re-tier TRV-20261218-00002..00008 by their real condition, test, and verify at 1280 and 390.",
+     "cite": "Jason 2026-12-19 direction (Work #2328, queue-moves n20627); decisions/0184 \u00a72; R20; thread entry 2026-12-25 03:56 (tier V to IV)"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: answered within existing rulings, no Decision Brief. Tier stays IV; time makes a ticket late, never Tier V. The build continues. If the escalation flag keeps re-issuing this task, code should clear it, since the tier it asked about is no longer V."
+    }
+   ],
+   "session": "st-426-261231200004"
+  },
+  {
+   "n": 1495,
+   "event": "record",
+   "kind": "start",
+   "note": "r3d2b2 for the CTO's No-go 1481 (and the Guard's 1488)",
+   "role": "builder",
+   "session": "session_01CXLi5h1BvpDRdPcW6pLCok",
+   "links": [],
+   "evidence": "r3d2b2 for the CTO's No-go 1481 (and the Guard's 1488)",
+   "ticket": 326,
+   "context_k": 40,
+   "at": "2026-12-31T20:03:18Z"
+  },
+  {
+   "n": 1496,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go, listing-dupes-r3c rebuilt (PR #3103 head b7fd2cf3, zip sha256 b4988827 verified; mirror 21dfeec, the five scoped files unchanged through fbc5dcb). Scope: against 7c2e9ae0 only ListingIdentity.php and release.json changed (DataCleanup, Identity, LiveDupes, FAQ 2600 byte-identical); the fix commit 11581e54 touches only the zip, its json, handoffs/339-r3.md, 339-map.json and variants-db.php (the rest of the PR diff is main merged in). 1460 done as asked: (a) touched's shutdown closure, off CLI and with listings pending, calls fastcgi_finish_request else litespeed_finish_request before flush (as Weather.php:87); (b) recheckRun raises set_time_limit(600) and runs settleOffers and uniqueKey only when event === ''; recheckNow always passes a non-empty event (empty by becomes 'edit'), so flush and LiveDupes never do table-wide work; (c) EVENT_SECONDS 4.0 (recheckNow's optional seconds): the loop stops once spent after at least one listing checked, unread listings come back by ref and join EVENT_MAX's overflow in the ident_checked_at NULL update, so first in line, none dropped; a pair the run stopped before keeps its 'recheck' (the clear skips unread listings); (d) tests present and real (the flush case sets a table where the daily job acts and proves it). No loop: busy guards touched during a recheck, an event calls recheckTick once and nothing re-runs on 'more'. Safe twice: a second flush finds pending empty; read pairs cleared, 'same'/'queue'/'different' skipped. Held pairs never merge: the break sits before any merge, the publicPlace hold and force false unchanged. PHP 8.0: ?float, non-capturing catch, no 8.1+ syntax; php -l clean. No migration. Tests re-run here on MariaDB 10.11, fresh DB each: variants-db 96/0 (the zip before 92/4, the four 1460 cases; live 74/1, the new block's presence check), variants 90/0 (as live), identity.php 35/1 on both zip and live (the shared 'gaps filled only'). Advisory, not blocking, already in 2c's list: OpenLoads::recheck (api/crawl/loads.php, the worker's call) still calls recheckTick with no event, so a load runs the daily job's offers and unique key; pass 'load' in 2c.",
+   "role": "CTO",
+   "session": "session_01CXLi5hKG7gSxhKRNF19ggi",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3103"
+   ],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go, listing-dupes-r3c rebuilt (PR #3103 head b7fd2cf3, zip sha256 b4988827 verified; mirror 21dfeec, the five scoped files unchanged through fbc5dcb). Scope: against 7c2e9ae0 only ListingIdentity.php and release.json changed (DataCleanup, Identity, LiveDupes, FAQ 2600 byte-identical); the fix commit 11581e54 touches only the zip, its json, handoffs/339-r3.md, 339-map.json and variants-db.php (the rest of the PR diff is main merged in). 1460 done as asked: (a) touched's shutdown closure, off CLI and with listings pending, calls fastcgi_finish_request else litespeed_finish_request before flush (as Weather.php:87); (b) recheckRun raises set_time_limit(600) and runs settleOffers and uniqueKey only when event === ''; recheckNow always passes a non-empty event (empty by becomes 'edit'), so flush and LiveDupes never do table-wide work; (c) EVENT_SECONDS 4.0 (recheckNow's optional seconds): the loop stops once spent after at least one listing checked, unread listings come back by ref and join EVENT_MAX's overflow in the ident_checked_at NULL update, so first in line, none dropped; a pair the run stopped before keeps its 'recheck' (the clear skips unread listings); (d) tests present and real (the flush case sets a table where the daily job acts and proves it). No loop: busy guards touched during a recheck, an event calls recheckTick once and nothing re-runs on 'more'. Safe twice: a second flush finds pending empty; read pairs cleared, 'same'/'queue'/'different' skipped. Held pairs never merge: the break sits before any merge, the publicPlace hold and force false unchanged. PHP 8.0: ?float, non-capturing catch, no 8.1+ syntax; php -l clean. No migration. Tests re-run here on MariaDB 10.11, fresh DB each: variants-db 96/0 (the zip before 92/4, the four 1460 cases; live 74/1, the new block's presence check), variants 90/0 (as live), identity.php 35/1 on both zip and live (the shared 'gaps filled only'). Advisory, not blocking, already in 2c's list: Op",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805",
+   "at": "2026-12-31T20:03:31Z"
+  },
+  {
+   "n": 1497,
+   "event": "record",
+   "kind": "end",
+   "note": "Handed off for the CTO's No-go 1481 (not built: context); r3d2b2 claims released; hand-off in handoffs/326-r3d2b2.md on PR #3097 (head f63294ca).",
+   "role": "builder",
+   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
+   "links": [],
+   "evidence": "Handed off for the CTO's No-go 1481 (not built: context); r3d2b2 claims released; hand-off in handoffs/326-r3d2b2.md on PR #3097 (head f63294ca).",
+   "ticket": 326,
+   "context_k": 178,
+   "at": "2026-12-31T20:03:42Z"
+  },
+  {
+   "n": 1498,
+   "task": 179,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no build needed; the progress wheel is already live (releases #874 support-ticket-layout-2527 and the #2536 list). Code: SupportQueue::standing() sets 'running' only while a Queued/Running task's call is live (liveCall; never the pause or a Verify read, never decoration), app/lib/SupportQueue.php ~2173; app/admin/support-console.php tv_support_wheel() draws span.sq-wh (TvAsk.busy's look: border spinner, tvSpin-like, reduced-motion safe) beside the status in td.c-st of the list (line 74) and beside the one line on the ticket page (app/admin/support-ticket-console.php:600); tv_support_line_script() redraws it without reload via /api/support.php act standing (15 s while any wheel runs, else 60 s, paused when tab hidden, backoff). Tests run here: php tools/support-step5-tests/one_line.php and list_waiting.php: 0 FAIL, wheel cases PASS (shown with live call, gone when done, stale call none, pause none, not a busy control); node tools/support-step5-tests/one_line.mjs: 11 checks, 0 failed (redraw without reload, hidden tab, backoff). Remaining for Done-when: a 1280/390 look on live (live-read.yml, test Executive) at /admin/dashboard/support and a ticket page, one ticket with a Running task and one without; Verify by code does that. Prior Ruling Check by CTO (task 168) stays Tier 2-4. Next: move to Verifying, then Resolved on a passing check; no zip, no new task.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the progress wheel asked for here is already live (support #2527 release 3 and #2536 release 2b, task #2333). Nothing to build; Verifying checks the Done-when at 1280 and 390.",
+     "cite": "app/admin/support-console.php tv_support_wheel; tools/support-step5-tests/one_line.php PASS"
+    },
+    {
+     "type": "reply",
+     "body": "The wheel beside a ticket status is already live: it shows only while a task on the ticket has a live call, and updates without a reload. Tests pass; the 1280/390 look on live is the remaining check."
+    }
+   ],
+   "session": "st-179-261231200009"
+  },
+  {
+   "n": 1499,
+   "task": 422,
+   "ticket": 4,
+   "event": "started",
+   "call": "st-422-261231200505",
+   "run": "53030300417",
+   "evidence": "Actions run 53030300417 started (call st-422-261231200505)",
+   "session": "st-422-261231200505"
+  },
+  {
+   "n": 1500,
+   "task": 422,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Decided at Tier II, nothing to Jason. Open item: a server-side signed-in smoke check needs a stored staff test login. Not built. Already set: TestAccounts shows logins once and never keeps them (release 794 record); R7 live data only via test accounts and live-read.yml; same as CEO rulings on tasks 93, 124 and 142. The signed-in read stays live-read.yml's support option; the server smoke check reports couldn't check on a sign-in redirect (release smoke-signin-2271). Storing a login would be a new Tier 4 security decision needing its own ticket and map; none opened (R5). Checked now: tools/gate-tooling-tests/test_gate_tooling.py Ran 23 OK (1 skipped), no FAIL; tools/release-tests/smoke-signin-2271.php no fail lines. map_check.py and handoffs/2271-map.json exist. The work goes on to Verifying.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Server-side signed-in smoke check not built: it would need a stored staff test login (new Tier 4 security decision, needs its own ticket and map; none opened, R5). The server smoke check reports couldn't check on a sign-in redirect; the signed-in read is live-read.yml support. All other items delivered under #2271.",
+     "cite": "TestAccounts (release 794 record); R7; handoffs/gate-tooling-2271-handoff.md; rulings on tasks 93, 124, 142"
+    },
+    {
+     "type": "task_done",
+     "task_id": 422,
+     "evidence": "Ruling recorded; gate tests pass (23 OK)."
+    }
+   ],
+   "session": "st-422-261231200505"
+  },
+  {
+   "n": 1501,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: the integration map doesn't match the release.\nNext, the builder: run the command below and correct each item listed, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/326-r3d2b2-map.json, item: new app/lib/ZoneSuggester.php:openNaming\n- handoffs/326-r3d2b2-map.json, item: new app/lib/ZoneSuggester.php:undoNames\n\nIf only the map changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in:\npython3 tools/page-audit/map_check.py handoffs/326-r3d2b2-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r3d2b2.zip\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: map/item (exit 1)\nrelease-send f63294ca0812 1ec8f634fa",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: the integration map doesn't match the release.\nNext, the builder: run the command below and correct each item listed, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/326-r3d2b2-map.json, item: new app/lib/ZoneSuggester.php:openNaming\n- handoffs/326-r3d2b2-map.json, item: new app/lib/ZoneSuggester.php:undoNames\n\nIf only the map changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in:\npython3 tools/page-audit/map_check.py handoffs/326-r3d2b2-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r3d2b2.zip\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: map/item (exit 1)\nrelease-send f63294ca0812 1ec8f634fa",
+   "ticket": 326,
+   "at": "2026-12-31T20:10:34Z"
+  },
+  {
+   "n": 1502,
+   "event": "record",
+   "kind": "result",
+   "note": "r3 part 2c built: PR #3104 (head 3a79abc), zip listing-dupes-r3d.zip sha256 05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d. Is this also yours? (IdentityOwner, business Overview) and the identity ledger on Data cleanup (IdentityLedger: Undo, Undo this run, preview, Run now); built beside part 2b's claimed files (PR #3103 laid over for tests). Tests: owner-ledger-db 39/0, variants-db 92/0, variants 90/0, identity.php 35/1 as live. Zip check clean, preflight passed (waits for the build gate). Renders: handoffs/339-r3/2c/ (cleanup, cleanup-preview, portal-owner, portal-viewer at 390 and 1280).",
+   "role": "builder",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "links": [],
+   "evidence": "r3 part 2c built: PR #3104 (head 3a79abc), zip listing-dupes-r3d.zip sha256 05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d. Is this also yours? (IdentityOwner, business Overview) and the identity ledger on Data cleanup (IdentityLedger: Undo, Undo this run, preview, Run now); built beside part 2b's claimed files (PR #3103 laid over for tests). Tests: owner-ledger-db 39/0, variants-db 92/0, variants 90/0, identity.php 35/1 as live. Zip check clean, preflight passed (waits for the build gate). Renders: handoffs/339-r3/2c/ (cleanup, cleanup-preview, portal-owner, portal-viewer at 390 and 1280).",
+   "ticket": 339,
+   "context_k": 160,
+   "at": "2026-12-31T20:11:44Z"
+  },
+  {
+   "n": 1503,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. listing-dupes-r3d (part 2c), checked from the renders in handoffs/339-r3/2c/ (owner and viewer at 390, cleanup and preview at 390 and 1280). The owner's 'Is this also yours?' card says plainly what each answer does and that it can be undone for 30 days; it names only the unmanaged listing's name and address, and the answered state is shown with Undo. The duplicate-check ledger on Data cleanup gives plain last-run lines, joins with Undo, Undo this run, a preview and Run now. No sideways scroll at 390. Nits for a follow-up, not blocking: a stray 'x' under 'What a pass does, by rule:' in the help box (check whether live shows it too), and the intro's '(decisions/0164)' is a record number in staff text. Design: approved.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. listing-dupes-r3d (part 2c), checked from the renders in handoffs/339-r3/2c/ (owner and viewer at 390, cleanup and preview at 390 and 1280). The owner's 'Is this also yours?' card says plainly what each answer does and that it can be undone for 30 days; it names only the unmanaged listing's name and address, and the answered state is shown with Undo. The duplicate-check ledger on Data cleanup gives plain last-run lines, joins with Undo, Undo this run, a preview and Run now. No sideways scroll at 390. Nits for a follow-up, not blocking: a stray 'x' under 'What a pass does, by rule:' in the help box (check whether live shows it too), and the intro's '(decisions/0164)' is a record number in staff text. Design: approved.",
+   "ticket": 339,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d",
+   "at": "2026-12-31T20:12:30Z"
+  },
+  {
+   "n": 1504,
+   "event": "new",
+   "key": "sm-test-copies-root",
+   "subject": "tools/pause-tests/identity.php copies / when its second argument is missing",
+   "request": "Found by #339 r3 part 2c's builder (move 1502): running tools/pause-tests/identity.php without its second argument copied / into /tmp/pid-* and filled the disk. The script must refuse an empty or missing argument (and refuse '/' or any path outside the test tree) before copying anything. Check the other pause-tests scripts for the same pattern.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: tools/pause-tests/identity.php copies / when its second argument is missing"
+  },
+  {
+   "n": 1505,
+   "event": "verify_ticket",
+   "ticket": 8,
+   "task": 0,
+   "call": "sv-8-261231201213",
+   "run": "https://github.com/degraffics/traversence/actions/runs/53031265243",
+   "items": [
+    {
+     "n": 1,
+     "item": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it",
+     "verdict": "Unread",
+     "evidence": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 53031265243)",
+   "by": "the system"
+  },
+  {
+   "n": 1506,
+   "task": 1587,
+   "ticket": 3,
+   "event": "started",
+   "call": "st-1587-261231201215",
+   "run": "53031272701",
+   "evidence": "Actions run 53031272701 started (call st-1587-261231201215)",
+   "session": "st-1587-261231201215"
+  },
+  {
+   "n": 1507,
+   "task": 418,
+   "ticket": 18,
+   "event": "started",
+   "call": "st-418-261231201222",
+   "run": "53031289740",
+   "evidence": "Actions run 53031289740 started (call st-418-261231201222)",
+   "session": "st-418-261231201222"
+  },
+  {
+   "n": 1508,
+   "task": 190,
+   "ticket": 3,
+   "event": "started",
+   "call": "st-190-261231201213",
+   "run": "53031267928",
+   "evidence": "Actions run 53031267928 started (call st-190-261231201213)",
+   "session": "st-190-261231201213"
+  },
+  {
+   "n": 1509,
+   "task": 421,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-421-261231201220",
+   "run": "53031285035",
+   "evidence": "Actions run 53031285035 started (call st-421-261231201220)",
+   "session": "st-421-261231201220"
+  },
+  {
+   "n": 1510,
+   "task": 419,
+   "ticket": 8,
+   "event": "started",
+   "call": "st-419-261231201217",
+   "run": "53031276642",
+   "evidence": "Actions run 53031276642 started (call st-419-261231201217)",
+   "session": "st-419-261231201217"
+  },
+  {
+   "n": 1511,
+   "task": 420,
+   "ticket": 15,
+   "event": "started",
+   "call": "st-420-261231201219",
+   "run": "53031279586",
+   "evidence": "Actions run 53031279586 started (call st-420-261231201219)",
+   "session": "st-420-261231201219"
+  },
+  {
+   "n": 1512,
+   "task": 418,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (decisions/0180 \u00a73), run by the CTO as Tier IV. PASS: the change implements and enforces what is already set, so it stays in Tiers 2-4 and nothing goes to Jason. Sources: (1) Jason's stated direction on this ticket's request (2026-12-19 ~13:15 UTC: move 10 old-queue tickets at a time, the next only when those are done, no session support); R20 makes that the ruling. (2) decisions/0184 \u00a71 (the Work queue converts into the support queue, entering at Incoming) and its 2026-12-24 note, which already names '#2334's rolling migration' as behaviour to keep. (3) app/data/support-intake-map.json already has work_queue.first_batch (source work_queue, ids, approved): the rolling batch extends it in place; the id list stays valid. Not a trigger for Tier 5 under 0180 \u00a73: it amends, weakens or overrides no ADR; creates no new policy; is not destructive (intake is additive, one ticket per legacy_task_id, a second run adds nothing, Undo exists); is not an executive deadlock; and moves no money (R29). Drops: none planned, so the 2026-12-10 note's --drops check is not triggered; if the build removes a live function or FAQ question, it needs its own check citing 0184 \u00a71. Who may authorise: this check is the CTO's (Tier IV, config/control machinery, 0180 \u00a73 and \u00a74), recorded on this ticket and listed in the daily summary as 'Kept in Tier 4 by the Prior Ruling Check: 0184 \u00a71 and Jason 2026-12-19'. The ticket's tier stays I (set by the system 2026-12-25). Plan for the build: files app/lib/SupportIntake.php (runApproved: add a rolling mode, read from map first_batch.rolling {on, size 10}: if any ticket with a legacy_task_id from a work_queue intake is not Closed, take none; else take the next 10 open Work tickets, in queue order, via receive()), app/data/support-intake-map.json and its byte-equal copy, tools/support-step5-tests/rolling.php (takes 10 at Incoming; takes none while any is open; takes the next 10 once all are Closed; second run adds nothing) and r5a.php kept passing. Not checked: SupportIntake.php and the live thread are not in this repo, so function names are from the ticket's request and the tests' references, and no test was run here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CTO): PASS. The rolling migration implements and enforces decisions/0184 \u00a71 (the Work queue converts into the support queue) and Jason 2026-12-19 ~13:15 UTC (10 at a time, the next when those are done, no session support). It amends no ADR, adds no policy, is additive and idempotent, moves no money; no drops. Kept in Tier 4 by the Prior Ruling Check: 0184 \u00a71; stays Tier I on the ticket. Not Jason's ruling and not his approval.",
+     "cite": "decisions/0180 \u00a73; decisions/0184 \u00a71 and its 2026-12-24 note"
+    }
+   ],
+   "session": "st-418-261231201222"
+  },
+  {
+   "n": 1513,
+   "task": 421,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and rulings: no open question is left. Task #179 already ruled the wheel is live (support #2527 r3, #2536 r2b). Ran php tools/support-step5-tests/one_line.php $SITE_APP: 100 checks, 0 failed. It covers the standing API (wheel per ticket, none when no Working task), 15 s polling while running, and no browser dialogs. Tier I, decided here; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the escalation is answered within Tier I. Nothing is built: the wheel is live and tested, so the ticket goes to Verifying to check the Done-when at 1280 and 390.",
+     "cite": "tools/support-step5-tests/one_line.php PASS (100 checks, 0 failed); decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-421-261231201220"
+  },
+  {
+   "n": 1514,
+   "task": 190,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not verified as a Go. (1) I can't read the live site from this job, and the 4 earlier Verify runs (sv-3-261223224333 .. sv-3-261224142717) read nothing of item 1: the Done-when has no selector, quoted words or test for the code to read. (2) Its path is stale: router.php:52 (TV_ADMIN_MOVED) moved backoffice/support to dashboard/support (Jason, 2026-12-18 'Move to Dashboard'). Earlier live reads of /admin/dashboard/support and /admin/dashboard/support/2 at 1280 and 390 were Go (runs 50387372983, 50393010032), layout only. (3) Test MariaDB run on the mirror: tools/support-step5-tests/page.php 37 checks 0 failed; list_status.php ALL 47 PASSED; founder_page.php all 36 passed. These cover the list and ticket page logic, not the byte-checked live render and not the 'one ticket moved through every status' claim, which nothing has shown. Next: the Project Manager sets Done-when to the dashboard path with a named live-read selector and a test that moves one ticket through the nine statuses, then Verify again.",
+   "actions": [],
+   "session": "st-190-261231201213"
+  },
+  {
+   "n": 1515,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for #339 r3 part 2c (listing-dupes-r3d.zip 05ad94dd, PR #3104 head 3a79abc0), on mirror fbc5dcb (Sync 19:58, the zip's base). Passed: zip check clean as the handover's session (8 changed + 2 new files, nothing dropped); map check Go; lint clean, nothing past PHP 8.0; no migrations. Tests on a fresh MariaDB database for each run: alone on live, owner-ledger-db 37/0, variants-db 75/1 (the one is 2b's recheckNow, absent without 2b), variants 90/0, identity 35/1 (as live); with 2b (b4988827) laid under it, owner-ledger-db 39/0, variants-db 92/0, variants 90/0, identity 35/1, as the builder said. Owner scope holds: api.php's twin action needs the owner or a role with edit on the listing (403 otherwise),  comes from tv_biz_context, and IdentityOwner::answer refuses a step whose data.owner isn't that listing; Yes re-checks stands() (the team step open, both parties still eligible) before merging. BLOCK (1), Run now and the switches: cleanup-console's id_run calls ListingIdentity::recheckBacklog($pdo, 50, 5, true), and force=true skips recheckTick's whole off() check, which covers Automation::masterOff (the master switch), wfOff (the workflow) and sysAny (the System Control Board's master:all, wf and task pauses), not only the daily task switch. So a person's Run now merges by code while all automation is paused or a guard rail has tripped. The button's text says only 'It runs even while its daily switch is off'. Fix: force should skip only the task's own enabled flag (crawl_capture_tasks); a master, workflow or Control Board pause refuses with off()'s reason, and the button is greyed with it (R14/R23). Add a test: Run now under the master pause and under a sysAny pause merges nothing and says why. Nit (2), Undo's 30 days: asks() shows answered questions for DAYS=30, but answer('undo') has no age check, so a direct POST can undo after 30 days (the team-answer checks still hold). Add the DAYS check in undoWhyNot and a test at 31 days. Not run: send.py --check (the hook refuses it from a session). Hand-off for the session manager: builder session_01CXLi5hPba3hPtG1znXhCaG is at 160k context, past 150k, so no further round from that session: it writes handoffs/339-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: No-go. Build gate No-go for #339 r3 part 2c (listing-dupes-r3d.zip 05ad94dd, PR #3104 head 3a79abc0), on mirror fbc5dcb (Sync 19:58, the zip's base). Passed: zip check clean as the handover's session (8 changed + 2 new files, nothing dropped); map check Go; lint clean, nothing past PHP 8.0; no migrations. Tests on a fresh MariaDB database for each run: alone on live, owner-ledger-db 37/0, variants-db 75/1 (the one is 2b's recheckNow, absent without 2b), variants 90/0, identity 35/1 (as live); with 2b (b4988827) laid under it, owner-ledger-db 39/0, variants-db 92/0, variants 90/0, identity 35/1, as the builder said. Owner scope holds: api.php's twin action needs the owner or a role with edit on the listing (403 otherwise),  comes from tv_biz_context, and IdentityOwner::answer refuses a step whose data.owner isn't that listing; Yes re-checks stands() (the team step open, both parties still eligible) before merging. BLOCK (1), Run now and the switches: cleanup-console's id_run calls ListingIdentity::recheckBacklog($pdo, 50, 5, true), and force=true skips recheckTick's whole off() check, which covers Automation::masterOff (the master switch), wfOff (the workflow) and sysAny (the System Control Board's master:all, wf and task pauses), not only the daily task switch. So a person's Run now merges by code while all automation is paused or a guard rail has tripped. The button's text says only 'It runs even while its daily switch is off'. Fix: force should skip only the task's own enabled flag (crawl_capture_tasks); a master, workflow or Control Board pause refuses with off()'s reason, and the button is greyed with it (R14/R23). Add a test: Run now under the master pause and under a sysAny pause merges nothing and says why. Nit (2), Undo's 30 days: asks() shows answered questions for DAYS=30, but answer('undo') has no age check, so a direct POST can undo after 30 days (the team-answer checks still hold). Add the DAYS check in undoWhyNot and a test at 31 days. Not ",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d",
+   "handoff_for": [
+    "session_01CXLi5hPba3hPtG1znXhCaG"
+   ],
+   "at": "2026-12-31T20:15:30Z"
+  },
+  {
+   "n": 1516,
+   "task": 419,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked repo: design/support-queue-mockup.html, handoffs/support-step4-mockup.md (v3, Jason approved 'Approve both'), screenshots handoffs/support-step4/v3-{queue,ticket}-{1280,390}.png and claude-docs/support-queue-design.md all exist. Ask already met; same diagnosis as tasks 96 and 112. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Ask is already met: the mockup (v3, queue list and ticket page at 1280 and 390, from the text spec) was approved by Jason (\"Approve both\"). No new mockup; the work goes on to Verify.",
+     "cite": "handoffs/support-step4-mockup.md; handoffs/support-step4/v3-*.png; claude-docs/support-queue-design.md; decisions/0184"
+    }
+   ],
+   "session": "st-419-261231201217"
+  },
+  {
+   "n": 1517,
+   "task": 1587,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet thread: the only open question is why Verify returns Unread on every run (sv-3-261223224333 to sv-3-261224142717, task #190): the Done-when names no selector, quoted words or test, so support_verify.py can only record the page opening at 1280 and 390 (layout only). Pages open at both widths with no sideways scroll (live reads 2026-12-19 and 2026-12-24). Locally: tools/support-step5-tests/ticket.php 27 PASS, ticket_layout.php 18 PASS, no FAIL; engine.php could not run here (no support_tickets table in the test DB, and a migration-twice FAIL), so the status walk stays to be proven by the live verify, not claimed. Decided at Tier I: keep the same meaning, name the tests the code can run (support_verify reads a bare test file name).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "/admin/backoffice/support and /admin/backoffice/support/<id> open for the Founder at 1280 and 390 with no sideways scroll, live and byte-checked; the tests ticket.php and ticket_layout.php pass on the live mirror; and engine.php passes, which moves one ticket through every status by code",
+     "cite": "decisions/0184 \u00a71-\u00a72 (nine statuses, code moves status); tools/page-audit/support_verify.py (an item with no named check is Unread: the machinery reads only a selector, quoted words, a layout or a named test)"
+    },
+    {
+     "type": "ruling",
+     "text": "Escalation answered at Tier I: the Done-when was never wrong in meaning, only unreadable by code, so every Verify ended Unread. It now names the pages, the layout check and three tests under tools/support-step5-tests/. No Founder ruling is needed; the work goes on with the next release and Verify reads it again.",
+     "cite": "decisions/0184; R20"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 190,
+     "reason": "superseded: the Done-when now names checks the code can read, so Verify runs again by code and a person reading it is not needed"
+    }
+   ],
+   "session": "st-1587-261231201215"
+  },
+  {
+   "n": 1518,
+   "task": 420,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and the rulings. No question is open. The escalation (#98 CEO, #103 PM) was decided as Jason's stated direction of 2026-12-19 12:40 UTC (Work #2330) and so is already ruled under R20. Those rulings: title opens /admin/dashboard/support/<id>, short_title per ticket, fold = status, tier, due, owner and one ~20-word next-step line with the full request and thread behind More, no sideways scroll at 390 and 1280. #166 (CTO) passed the Prior Ruling Check. #174 (PM) planned the remaining release: fold summary with next-step line and More, a title stored at intake, and extended list_status tests. decisions/0184 sets nothing on list layout, so there is no conflict. The ticket is Tier I and needs no Jason decision. The work goes on to Design and Build per #174's plan. Not run: no tests, because this step is a decision.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Answer: nothing open. The layout is already ruled by Jason's direction of 2026-12-19 12:40 UTC (rulings #98/#103; Prior Ruling Check #166 passed). Continue with the release in #174: fold summary plus next-step line with More, title stored at intake, tests extended. Tier I, not sent to Jason."
+    }
+   ],
+   "session": "st-420-261231201219"
+  },
+  {
+   "n": 1519,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go (zip 05ad94dd, PR #3104 head 3a79abc0, read against live mirror fbc5dcb and part 2b's zip from PR #3103 b7fd2cf3). Owner's card: IdentityOwner::parties asks only when exactly one side is claimed, the other is shown, not same_as and unmanaged, and ListingIdentity::publicPlace is false (a nation's land via Nations::at, a public place, no point, or an unreadable/unloaded boundary all hold, fail-closed); publicOf shows only the other's name, street address (PO boxes blanked) and town, no coordinates, directions or access, no owner data; both-claimed pairs are never asked, so another owner's listing never appears. Yes: answer() re-runs stands()->parties() (hidden, publicPlace, claimed) immediately before ListingIdentity::merge, which itself refuses a claimed drop and a 'different' verdict, so a held pair is never merged; the drop is hidden with same_as, never deleted; every answer has Undo. Access: api.php requires tv_biz_context (403 + SECURITY log otherwise), owner or listing level edit+ to answer (403 else), and answer() refuses a step whose owner isn't this listing; asks() filters on data.owner. Visitors and other businesses see nothing. A view-role team member sees the card greyed with the reason (render portal-viewer): it shows only the other listing's public name and address, which its public page already shows, and the server refuses their answer; not a privacy leak, and consistent with R14/R23 (greyed with why). Ledger and preview: listing names, counts and plain whys only (record numbers stripped by IdentityLedger::plain), no coordinates or nation names beyond listing names staff already see; preview writes nothing but failure tickets. No landmark reads anywhere in the zip (entities only; Landmarks::visibleSql not needed). No new DELETE (EngineCase's two are pre-existing, unchanged). Notes, not blocking: (1) an answered question (yes/no/unsure) is not re-run through publicPlace while it shows for 30 days, so if a nation's boundary later covers the other listing its public name and address stay on that owner's card until the 30 days end; suggest asks() re-check publicPlace for 'no'/'unsure' cards in a later release. (2) The preview's owner-count omits parties()'s same_as test (read-only count, no exposure).",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5havCxCiGfM8PHE8Gm",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go (zip 05ad94dd, PR #3104 head 3a79abc0, read against live mirror fbc5dcb and part 2b's zip from PR #3103 b7fd2cf3). Owner's card: IdentityOwner::parties asks only when exactly one side is claimed, the other is shown, not same_as and unmanaged, and ListingIdentity::publicPlace is false (a nation's land via Nations::at, a public place, no point, or an unreadable/unloaded boundary all hold, fail-closed); publicOf shows only the other's name, street address (PO boxes blanked) and town, no coordinates, directions or access, no owner data; both-claimed pairs are never asked, so another owner's listing never appears. Yes: answer() re-runs stands()->parties() (hidden, publicPlace, claimed) immediately before ListingIdentity::merge, which itself refuses a claimed drop and a 'different' verdict, so a held pair is never merged; the drop is hidden with same_as, never deleted; every answer has Undo. Access: api.php requires tv_biz_context (403 + SECURITY log otherwise), owner or listing level edit+ to answer (403 else), and answer() refuses a step whose owner isn't this listing; asks() filters on data.owner. Visitors and other businesses see nothing. A view-role team member sees the card greyed with the reason (render portal-viewer): it shows only the other listing's public name and address, which its public page already shows, and the server refuses their answer; not a privacy leak, and consistent with R14/R23 (greyed with why). Ledger and preview: listing names, counts and plain whys only (record numbers stripped by IdentityLedger::plain), no coordinates or nation names beyond listing names staff already see; preview writes nothing but failure tickets. No landmark reads anywhere in the zip (entities only; Landmarks::visibleSql not needed). No new DELETE (EngineCase's two are pre-existing, unchanged). Notes, not blocking: (1) an answered question (yes/no/unsure) is not re-run through publicPlace while it shows for 30 days, so if a nation's boundary later cover",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d",
+   "at": "2026-12-31T20:15:50Z"
   }
  ]
 }
