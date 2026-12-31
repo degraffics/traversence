@@ -6,32 +6,35 @@
     "zip": "clean-claim-url.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-31 18:10:35",
     "staged_at": "2026-12-31 18:10:37",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-31 18:10:40",
+    "live_at": "2026-12-31 18:10:40",
     "files": {
         "website/claim/index.php": {
             "sha": "fbcea0ac28d8235c4bf3c7b48b971720db8744b9e292d8ce2ce0d3fe4ad6312a",
             "size": 491,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq/030-the-directory-get-local/2720-how-do-i-claim-my-business.md": {
             "sha": "2cfaa4846a303bacccc2e3c1ee2c076a5d1680f000963287bf2fe260f7ae7328",
             "size": 1871,
-            "live_was": "a3d5f0a9a394e2671e276ddd0534a7560a2bdfca3e6fc84c417eb1c3dfcd6a88"
+            "live_was": "a3d5f0a9a394e2671e276ddd0534a7560a2bdfca3e6fc84c417eb1c3dfcd6a88",
+            "existed": true,
+            "old_sha": "a3d5f0a9a394e2671e276ddd0534a7560a2bdfca3e6fc84c417eb1c3dfcd6a88"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-31T18:10:39+00:00",
+        "where": "live",
+        "at": "2026-12-31T18:10:44+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,27 +44,12 @@
             [
                 "Pages answer",
                 true,
-                "4 pages answered on staging.trvgo.us"
+                "4 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +74,21 @@
             "at": "2026-12-31T18:10:39+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T18:10:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T18:10:40+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T18:10:44+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
