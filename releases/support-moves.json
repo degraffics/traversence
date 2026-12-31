@@ -17203,6 +17203,21 @@
    "verdict": "go",
    "sha": "216f242064c590754758cdbc0a697a1d71dc6dd66e04ec401f65ac9a09961013",
    "at": "2026-12-31T16:37:32Z"
+  },
+  {
+   "n": 1286,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on zip 216f2420 (PR #3094 head 61166c45), replacing Go 1277 on 9e1d63ee, for Guard No-go 1278. Diff vs 9e1d63ee: ListingIdentity::publicPlace only, plus FAQ 2600 and release.json. Correct: (1) shapesLoaded = Nations::ready and a nation_shapes row, asked each call (Nations::ready's static cache kept for its other callers); an empty table now holds with a ticket instead of reading as off every nation's land. (2) no point on the find or either listing returns true (held, no ticket) after the kind check, so a public kind still wins and points are never guessed from a ZIP. Safety: shapesLoaded and Nations::at run inside publicPlace's try/catch(Throwable); a missing table or PDO error (or query() returning false) lands in $why, held, error_log plus SupportIntake::receive in its own try; nothing throws past beforeShow (seen in identity.php: categories missing is caught and held). Cost per show: publicPlace runs only when squash_how is 'inside' (short-circuit at relate's exact call), adding one SELECT 1 ... LIMIT 1; with no point it returns before any nations query; negligible. PHP 8.0 (R37): non-capturing catch, array destructuring in foreach, private static, no readonly/enum/first-class callables; php -l clean. Tests rerun here on MariaDB 10.11, fresh DB per run, app = live mirror sync-app with the zip over it: variants-db 12 ok (old zip 9e1d63ee: 9 ok, 3 failed, the cases 1278 named), variants 77 ok, identity 32 ok both live and this zip, same output (both stop at the bench's missing engine_steps). Trade-off accepted: inside-name business pairs with no point now always wait in the identity queue; FAQ 2600 says so.",
+   "role": "CTO",
+   "session": "session_01CXLi5kbM5ejqc7xCA7vHsY",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on zip 216f2420 (PR #3094 head 61166c45), replacing Go 1277 on 9e1d63ee, for Guard No-go 1278. Diff vs 9e1d63ee: ListingIdentity::publicPlace only, plus FAQ 2600 and release.json. Correct: (1) shapesLoaded = Nations::ready and a nation_shapes row, asked each call (Nations::ready's static cache kept for its other callers); an empty table now holds with a ticket instead of reading as off every nation's land. (2) no point on the find or either listing returns true (held, no ticket) after the kind check, so a public kind still wins and points are never guessed from a ZIP. Safety: shapesLoaded and Nations::at run inside publicPlace's try/catch(Throwable); a missing table or PDO error (or query() returning false) lands in $why, held, error_log plus SupportIntake::receive in its own try; nothing throws past beforeShow (seen in identity.php: categories missing is caught and held). Cost per show: publicPlace runs only when squash_how is 'inside' (short-circuit at relate's exact call), adding one SELECT 1 ... LIMIT 1; with no point it returns before any nations query; negligible. PHP 8.0 (R37): non-capturing catch, array destructuring in foreach, private static, no readonly/enum/first-class callables; php -l clean. Tests rerun here on MariaDB 10.11, fresh DB per run, app = live mirror sync-app with the zip over it: variants-db 12 ok (old zip 9e1d63ee: 9 ok, 3 failed, the cases 1278 named), variants 77 ok, identity 32 ok both live and this zip, same output (both stop at the bench's missing engine_steps). Trade-off accepted: inside-name business pairs with no point now always wait in the identity queue; FAQ 2600 says so.",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "216f242064c590754758cdbc0a697a1d71dc6dd66e04ec401f65ac9a09961013",
+   "at": "2026-12-31T16:39:09Z"
   }
  ]
 }
