@@ -22685,6 +22685,16 @@
    "evidence": "Read the request, thread (18 lines) and both earlier results, plus decisions/0164 (lines 149-153: AI/code never edits or overwrites a person's words; fact tips only compare). Cause: Re-place run 1 merged town #230 into Tucson #231 and folded guide town 227 into the kept town 228 (one town, many guides). The site kept both place_guides rows (town:228 and town:227, under its old key, words unchanged), so the finding guide-dup-place_guides-town:228-town:227 fired by design, not as a fault. Nothing waits on it: the merge is done and Undo of run 1 restores both towns. Remaining work is a hand compare-and-keep of the two guides (0164: code never merges or edits a person's words), at https://traversence.com/admin/explore/place_guides. Task #1458's No-go lists possible duplicate tickets TRV-20261230-00029 to 00033; likely siblings from the same merge run, so the Project Manager should confirm and merge them from Related tickets. Category Alert, area explore/place_guides, tier 3, priority 3 confirmed by task #1460. I did not run site tests: this task names none.",
    "actions": [],
    "session": "st-1459-261231232335"
+  },
+  {
+   "n": 1701,
+   "task": 1462,
+   "ticket": 366,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Raised by PlaceCleanup::reviewTasks (site/app/lib/PlaceCleanup.php ~l.936-950): after Re-place run 1 merged town #232 into Tucson #231 and folded guide town 229 into 228, two place_guides rows (town:228 kept, town:229 kept under its old key, words untouched) look alike, so the site opened this Tier 3 content-review alert, one per pair (id guide-dup-place_guides-town:228-town:229). By design: the merge is done, nothing waits, code never merges or edits a person's words (0164 R-rules); a person compares the two guides at /admin/explore/place_guides and keeps what is worth keeping. Category Alert, area explore/place_guides, tier 3 confirmed (task 1463). The duplicate check's possible duplicates TRV-20261230-00029..33 are sibling pair alerts from the same kind of run, not this pair; I did not verify them. Not run: tools/place-tests/place-cleanup-folds.php fails to load PlaceCleanup with the given arg (setup issue, not a finding).",
+   "actions": [],
+   "session": "st-1462-261231232336"
   }
  ]
 }
