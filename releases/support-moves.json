@@ -22281,6 +22281,19 @@
    "ticket": 326,
    "context_k": 120,
    "at": "2026-12-31T22:59:22Z"
+  },
+  {
+   "n": 1666,
+   "event": "new",
+   "key": "sm-zone-open-cursors",
+   "subject": "Zone code leaves database cursors open after a read",
+   "request": "Found while fixing #326 r3d2b2's test (move 1665): ZoneSuggester::onTaskDone and other zone code call fetch/fetchColumn without closeCursor. That's harmless on live (PHP 8.0, MySQL), but under Xdebug it holds SQLite tables locked. Close each cursor after its read, in the next zone release.",
+   "category": "change",
+   "area": "app/lib",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Zone code leaves database cursors open after a read"
   }
  ]
 }
