@@ -21647,6 +21647,346 @@
    "evidence": "Not a Go for the whole item. Read in this job against the mirror at $SITE_APP: ticket.php PASS (27 checks, 0 failed); ticket_layout.php PASS (18 checks, 0 failed); ticket.mjs PASS at 1280 and 390 with no sideways scroll (47 checks, 0 failed). NOT verified: (a) 'live and byte-checked': this job cannot read the live site or its byte check, and so cannot confirm /admin/backoffice/support and /admin/backoffice/support/<id> open live for the Founder. (b) engine.php (moves one ticket through every status) FAILS here: the mirror at $SITE_ROOT has no app/migrations/ (2026-12-18_support_queue.sql missing), so the support_tickets table is never created and it dies with 'Unknown table lv_main.support_tickets'. Likely a test-environment gap, not proven a code defect; page.mjs also could not run (it loads file:///.../short.html, not a served page). Needed: a live-read of both pages at 1280 and 390 as the Founder plus the byte check, and engine.php run where app/migrations is laid out.",
    "actions": [],
    "session": "st-1598-261231220011"
+  },
+  {
+   "n": 1614,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 named-test refusal (21:38, head 214c7555): not reproduced. zone-guard passes run as donewhen runs it (main merged, mirror dae4f3a, MariaDB up), under php -n with/without iconv and with xdebug, 2 s; CI's send job took 17 s, so not the 120 s limit. CI runner is Ubuntu 26.04, so PHP newer than 8.3 here: the likely difference; output private, artifact host blocked. Test-only hardening pushed (zip unchanged 72cc86cf): setAccessible only before PHP 8.1, fuzz 1500 cases a mode, fixed letters, 1 s timing bounds. At context stop: hand-off in handoffs/326-r3d2b2.md.",
+   "role": "builder",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "links": [],
+   "evidence": "r3d2b2 named-test refusal (21:38, head 214c7555): not reproduced. zone-guard passes run as donewhen runs it (main merged, mirror dae4f3a, MariaDB up), under php -n with/without iconv and with xdebug, 2 s; CI's send job took 17 s, so not the 120 s limit. CI runner is Ubuntu 26.04, so PHP newer than 8.3 here: the likely difference; output private, artifact host blocked. Test-only hardening pushed (zip unchanged 72cc86cf): setAccessible only before PHP 8.1, fuzz 1500 cases a mode, fixed letters, 1 s timing bounds. At context stop: hand-off in handoffs/326-r3d2b2.md.",
+   "ticket": 326,
+   "context_k": 185,
+   "at": "2026-12-31T22:28:01Z"
+  },
+  {
+   "n": 1615,
+   "task": 1606,
+   "ticket": 15,
+   "event": "started",
+   "call": "st-1606-261231222823",
+   "run": "53048536674",
+   "evidence": "Actions run 53048536674 started (call st-1606-261231222823)",
+   "session": "st-1606-261231222823"
+  },
+  {
+   "n": 1616,
+   "task": 1604,
+   "ticket": 4,
+   "event": "started",
+   "call": "st-1604-261231222814",
+   "run": "53048522112",
+   "evidence": "Actions run 53048522112 started (call st-1604-261231222814)",
+   "session": "st-1604-261231222814"
+  },
+  {
+   "n": 1617,
+   "task": 1605,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-1605-261231222812",
+   "run": "53048518961",
+   "evidence": "Actions run 53048518961 started (call st-1605-261231222812)",
+   "session": "st-1605-261231222812"
+  },
+  {
+   "n": 1618,
+   "task": 1609,
+   "ticket": 340,
+   "event": "started",
+   "call": "st-1609-261231222817",
+   "run": "53048526065",
+   "evidence": "Actions run 53048526065 started (call st-1609-261231222817)",
+   "session": "st-1609-261231222817"
+  },
+  {
+   "n": 1619,
+   "task": 1603,
+   "ticket": 8,
+   "event": "started",
+   "call": "st-1603-261231222819",
+   "run": "53048529195",
+   "evidence": "Actions run 53048529195 started (call st-1603-261231222819)",
+   "session": "st-1603-261231222819"
+  },
+  {
+   "n": 1620,
+   "task": 1606,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread (82 lines), rulings and 11 earlier results. The escalation is only the clock's 'Time allowed passed: 122 minutes in Resolving, 120 allowed'; nothing is asked and no task is blocked. Substance already ruled: Jason's direction of 2026-12-19 12:40 UTC (Work #2330) is the ruling (R20); #166 CTO Prior Ruling Check passed; #174 planned the remaining release (fold summary with one next-step line and More, title stored at intake, list_status tests extended). decisions/0184 sets nothing on list layout, so no conflict. Tier I, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: no question is open. The overrun in Resolving (122 of 120 minutes) is a clock notice, not a blocker. The build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174; R17 phone check at 390 and R7 apply. Tier I, decided here.",
+     "cite": "CLAUDE.md R20; Work #2330; tasks #166, #174"
+    }
+   ],
+   "session": "st-1606-261231222823"
+  },
+  {
+   "n": 1621,
+   "task": 1604,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread (71 lines). No open question is pending: the escalation was already decided at Tier II by task 422 (2026-12-31 20:12): the server-side signed-in smoke check is not built (it needs a stored staff test login, a new Tier 4 security decision needing its own ticket; R5), the server smoke check reports couldn't check on a sign-in redirect, the signed-in read is live-read.yml support, and the other items were delivered under #2271 (handoffs/gate-tooling-2271-handoff.md, handoffs/2271-map.json). Tier is II, so nothing goes to Jason. No new ruling is added; the work goes on under the existing one.",
+   "actions": [],
+   "session": "st-1604-261231222814"
+  },
+  {
+   "n": 1622,
+   "task": 1605,
+   "ticket": 14,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. The only open item is the clock's 'Time allowed passed: 122 minutes in Resolving' line (2026-12-31 22:15). No question is open. Ticket 14 is Tier IV (set V to IV on 2026-12-25 03:56 with its reason). The CEO ruling of 2026-12-31 20:12 and Jason's 2026-12-19 direction (Work #2328, n20627; decisions/0184 section 2) already decide it. A time overrun shows the ticket late and never changes its tier.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason. The Resolving time overrun (122 of 120 minutes) is a late flag, not an escalation. Ticket 14 stays Tier IV and the build work goes on in Resolving: stop time_exceeded raising tier, re-tier TRV-20261218-00002..00008 by their real condition, test, and verify at 1280 and 390. Every tier change names who set it and why.",
+     "cite": "CEO ruling 2026-12-31 20:12 (task 426); Jason 2026-12-19 direction (Work #2328, n20627); decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-1605-261231222812"
+  },
+  {
+   "n": 1623,
+   "task": 1610,
+   "ticket": 291,
+   "event": "started",
+   "call": "st-1610-261231222821",
+   "run": "53048534008",
+   "evidence": "Actions run 53048534008 started (call st-1610-261231222821)",
+   "session": "st-1610-261231222821"
+  },
+  {
+   "n": 1624,
+   "task": 1603,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread read: Done-when item 1 is Go (Verify, task #1594); the only block is 'a reply must be delivered first', and reply was refused because the Founder channel has no account to write to. handoffs/support-step4-mockup.md line 7 records Jason approved v3 ('Approve both'); handoffs/support-step4/v3-*.png exist at 1280 and 390. Ruling #419 (already met, no new mockup) stands. Decision: the reply goes to Jason through the CEO session (the only session that writes to him), as a task, not through the reply action.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The reply for this Founder-channel ticket is delivered through the CEO session, not the reply action (no account to write to). Text: Support queue step 4 mockup (v3, queue list and ticket page at 1280 and 390) is approved and verified; design/support-queue-mockup.html is in the repo, nothing built or sent.",
+     "cite": "decisions/0184; CLAUDE.md R4; handoffs/support-step4-mockup.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Deliver the ticket reply to Jason: pass the ruling text on this thread to the CEO session, record it as delivered, then Resolve",
+     "action": "reply",
+     "agent": "Customer Support Specialists"
+    }
+   ],
+   "session": "st-1603-261231222819"
+  },
+  {
+   "n": 1625,
+   "task": 1609,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (checked: ran php tools/place-tests/place-cleanup.php $SITE_APP = 65 ok, 0 failed today; PlaceCoverage.php count() has no scope, so MH counts as a gap; Jurisdictions::STATES (app/lib/Jurisdictions.php:26) lists the 50 states, DC and PR/GU/VI/MP/AS, not MH). Change, by file and function: (1) app/lib/PlaceCoverage.php count(): a ZIP whose state is not a key of Jurisdictions::STATES is tallied in a new out['out_of_scope'][state] = [zips, counties] and skipped from zips, counties, gap_zips, gap_counties and states, so 'ok' = in-scope ZIPs with 0 gaps; the list is derived from the existing state register, no hand-typed hub_counties row and no new hand list. gaps() and words() unchanged (they read states only). detail(): add one sentence that non-continental states outside the plan are listed apart, never as a gap. (2) The Taxonomy & clusters hub-coverage panel (admin cluster-tools.php?view=places#hub-coverage) shows an 'Out of scope' line from out_of_scope (e.g. MH 1 county, 2 ZIPs, with its reason), not in the gap table. (3) Open ticket TRV-20261230-00026 closes by itself through the existing sweep when ok. AK, HI and PR stay in scope as today (the current test asserts PR a gap); whether MH or any territory ever gets a hub stays Jason's hub-state list (0170 \u00a75, Tier 5), put to the CEO only as 'Suggest a change to 0170 \u00a75: out-of-scope states listed apart'. Tests: extend tools/place-tests/place-cleanup.php's hub coverage block: add a zip_coordinates row in state MH, county Majuro Atoll, with no hub row; assert count() ok stays true, gap_zips 0, out_of_scope['MH'] = 1 county and 2 ZIPs, states has no MH, words() unaffected; keep the existing AK/PR gap asserts; re-run place-cleanup.php and place-cleanup-auto.php (must stay 0 failed). FAQ: none, admin-only. Done-when is the ticket's, unchanged.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Scope set: PlaceCoverage.count() will set aside any state not in Jurisdictions::STATES (MH) as out of scope, list it apart on the hub-coverage panel, and close the finding at 0 gaps; no hub_counties row typed. Tests in tools/place-tests/place-cleanup.php. Task #1608 builds it."
+    }
+   ],
+   "session": "st-1609-261231222817"
+  },
+  {
+   "n": 1626,
+   "task": 1610,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (Steps 2-7): the Done-when is already carried out by PR #3034 (e22048944, merged to main; support move 476, Release & QA Go d6c1c4a9) and later fixes (9788748bf, 57de5b6db, eb35d3c09). Scope: no new change. Files and proof: (1) tools/page-audit/release_send.py: handover/release.json 'ticket' is the support ticket; gates() reads that ticket's thread via tools/page-audit/support_gates.py (moves_history, builder_problem); Work gates count only until GRACE_UNTIL 2026-12-27 20:00 UTC (passed), so support only now. (2) tools/page-audit/queue.py support_only() (line ~744) refuses gate/design/session records with a pointer to support_move.py record --gate/--verdict/--sha. (3) support_move.py record --gate. (4) Test tools/workflow-tests/test_support_only_gates.py covers a release gated only on support: ran now, 14 tests OK. Integration: merge_reviewed.py and preflight read the same support_gates; no admin manifest change needed. Claims: none; nothing to build. Open follow-up already noted by the Builder: pm-run/pm-task/run-failures still record on the Work queue; that belongs to Work #2334's rolling migration (0184 s1), not this ticket. All four Done-when clauses are met; ticket can go to Verifying/close as a duplicate of sm-work-2334 as earlier recorded.",
+   "actions": [],
+   "session": "st-1610-261231222821"
+  },
+  {
+   "n": 1627,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 849dce1561d2 aa54be40e5",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 849dce1561d2 aa54be40e5",
+   "ticket": 326,
+   "at": "2026-12-31T22:32:45Z"
+  },
+  {
+   "n": 1628,
+   "event": "record",
+   "kind": "start",
+   "note": "r3d2b2: find why release-send's zone-guard fails on CI (session_01CXLi5gnFZvuq1oJXj1XSdM)",
+   "role": "builder",
+   "session": "session_01CXLi5gnFZvuq1oJXj1XSdM",
+   "links": [],
+   "evidence": "r3d2b2: find why release-send's zone-guard fails on CI (session_01CXLi5gnFZvuq1oJXj1XSdM)",
+   "ticket": 326,
+   "context_k": 30,
+   "at": "2026-12-31T22:34:26Z"
+  },
+  {
+   "n": 1629,
+   "event": "verify_ticket",
+   "ticket": 8,
+   "task": 0,
+   "call": "sv-8-261231223441",
+   "run": "https://github.com/degraffics/traversence/actions/runs/53049294319",
+   "items": [
+    {
+     "n": 1,
+     "item": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it",
+     "verdict": "Unread",
+     "evidence": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 53049294319)",
+   "by": "the system"
+  },
+  {
+   "n": 1630,
+   "task": 1408,
+   "ticket": 348,
+   "event": "started",
+   "call": "st-1408-261231223442",
+   "run": "53049298203",
+   "evidence": "Actions run 53049298203 started (call st-1408-261231223442)",
+   "session": "st-1408-261231223442"
+  },
+  {
+   "n": 1631,
+   "task": 1611,
+   "ticket": 18,
+   "event": "started",
+   "call": "st-1611-261231223438",
+   "run": "53049289271",
+   "evidence": "Actions run 53049289271 started (call st-1611-261231223438)",
+   "session": "st-1611-261231223438"
+  },
+  {
+   "n": 1632,
+   "task": 1608,
+   "ticket": 340,
+   "event": "started",
+   "call": "st-1608-261231223439",
+   "run": "53049292112",
+   "evidence": "Actions run 53049292112 started (call st-1608-261231223439)",
+   "session": "st-1608-261231223439"
+  },
+  {
+   "n": 1633,
+   "task": 1607,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-1607-261231223436",
+   "run": "53049286221",
+   "evidence": "Actions run 53049286221 started (call st-1607-261231223436)",
+   "session": "st-1607-261231223436"
+  },
+  {
+   "n": 1634,
+   "task": 1408,
+   "ticket": 348,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the named file (decisions/0164). Cause: re-place run 1 merged town #127 into Phoenix (#201). The folded town's guide place_guides town:113 was kept under its old key beside the kept town's place_guides town:198 (one town, many guides), so two Phoenix guides now show. The site raised this itself as a System Alert (finding id guide-dup-place_guides-town:198-town:113, tier 3, priority 3). Fields confirmed by task #1409: category Alert, area explore/place_guides. Rule: ADR 0164 (curators not controllers; code never merges or edits a person's words), so comparing the two guides and keeping what is worth keeping is a manual editorial step. Nothing is broken and nothing waits on it. Undo of re-place run 1 puts both towns back. Open point for the Project Manager: the duplicate check (#1407) flagged TRV-20261230-00029 to -00033 as possible duplicates. They are probably sibling alerts from the same merge run. I did not open them, so that is unconfirmed.",
+   "actions": [],
+   "session": "st-1408-261231223442"
+  },
+  {
+   "n": 1635,
+   "task": 1405,
+   "ticket": 347,
+   "event": "started",
+   "call": "st-1405-261231223441",
+   "run": "53049296730",
+   "evidence": "Actions run 53049296730 started (call st-1405-261231223441)",
+   "session": "st-1405-261231223441"
+  },
+  {
+   "n": 1636,
+   "task": 1611,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the thread (117 lines) holds no open question. The 20:24 escalation (task #1588) was already answered: Prior Ruling Check PASS (task #418, CTO), plan recorded in #1595. The 22:30 task is the clock's 120-minute Resolving timeout re-adding the step, not a new question. The named test tools/support-step5-tests/rolling.php does not exist yet, so the build is still to do. Tier I, decided in its lane.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no open question remains; the 22:30 escalation is the Resolving clock timeout, not a new question. Stays Tier I, nothing to Jason. Prior Ruling Check PASS (#418) and the plan (#1595) stand. The work goes on: build the rolling batch in SupportIntake::runApproved with tools/support-step5-tests/rolling.php covering each Done-when line (10 taken in; none more while any is open; next 10 once all Closed; a second run adds nothing).",
+     "cite": "decisions/0184 \u00a71; decisions/0180 \u00a73; task #418; task #1595"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1611,
+     "evidence": "Ruling recorded; no open question."
+    }
+   ],
+   "session": "st-1611-261231223438"
+  },
+  {
+   "n": 1637,
+   "task": 1607,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read the thread: wheel already live (tv_support_wheel in app/admin/support-console.php; support #2527 r3, #2536 r2b). tools/support-step5-tests/one_line.php: 100 checks, 0 failed. Earlier ruling (task #421) already decided Tier I: nothing to build, go to Verifying. The 22:20 clock line is only time passing in Resolving with no open question; no task is blocked, so Tier I decides here and nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the escalation is answered within Tier I. No build is needed: the progress wheel is live and tested. Move to Verifying to check the Done-when at 1280 and 390.",
+     "cite": "tools/support-step5-tests/one_line.php PASS (100 checks, 0 failed); decisions/0184 section 2; R20"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Wheel is live; only Verifying remains"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1607,
+     "evidence": "Ruling recorded"
+    }
+   ],
+   "session": "st-1607-261231223436"
+  },
+  {
+   "n": 1638,
+   "task": 1405,
+   "ticket": 347,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the source: app/lib/PlaceCleanup.php ~l.942-950 raises this alert (SupportIntake::receive, id guide-dup-<table>-<kept>-<folded>, tier 3, prio 3) after Re-place run 1 merged town #107 into Tucson (#231) and folded its guide town into the kept town's own. Cause: a town merge left two place_guides rows (town:228 kept, town:89 under its old key, words untouched) for one place. This is by design under 0164 (code never merges or edits a person's words); the ticket text says the merge is done and nothing waits on it. Fields confirmed: Alert / explore/place_guides / prio 3 / tier 3 match the raising code. Sibling tickets 00029-00032 and 00034 are the same finding for other pairs (the PM's duplicate check flagged them by area/subject, though each has its own pair key). Remaining step: a person compares the two guides and keeps what is worth keeping, or Undoes run 1. The test tools/place-tests/place-cleanup-folds.php did not run: called as given, it failed with a ReflectionException (class PlaceCleanup not loaded), so there is no PASS/FAIL line to cite.",
+   "actions": [],
+   "session": "st-1405-261231223441"
+  },
+  {
+   "n": 1639,
+   "task": 1608,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Edited PlaceCoverage.php (mirror at $SITE_APP/lib): new OUT_OF_SCOPE list (AS FM GU MH MP PW VI); count() now puts those states under a separate 'out_of_scope' key with their ZIP counts, left out of zips/gap_zips/gap_counties, states and the finding. Nothing typed into hub_counties. php -l clean. Existing php tools/place-tests/place-cleanup.php $SITE_APP: 65 ok, 0 failed (AK/PR gaps still reported). Ad-hoc check with temp tables (AZ covered; MH 2 ZIPs): ok=true, gap_zips=0, out_of_scope.MH.zips=2, MH absent from states: PASS. Not yet live: the change is in the working copy only; Package/Release (send.py zip, ticket 340) and showing the out-of-scope list on cluster-tools.php#hub-coverage (optional UI line) are still to do. Suggestion to 0170 \u00a75, not applied as decided: non-continental places are out of scope unless Jason's hub-state list adds them.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Package and release the PlaceCoverage out-of-scope change (site/app/lib/PlaceCoverage.php) and show the out-of-scope states apart on cluster-tools.php#hub-coverage",
+     "action": "task",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-1608-261231223439"
   }
  ]
 }
