@@ -20664,6 +20664,16 @@
    "evidence": "Cause located in code, not data: this ticket's work already landed in main as PR #3034 (Work #2334's first release; the ticket was closed as its duplicate, move 495). Checked on current main: tools/page-audit/support_gates.py exists; release_send.py imports it and reads gates from the support ticket's thread (release_send.py:63,151) and checks release.json's ticket (:149); queue.py support_only() (queue.py:744,789) refuses gate and session records with a pointer to support_move.py; support_move.py record accepts --gate/--verdict/--sha (:326). Test: python3 tools/workflow-tests/test_support_only_gates.py: Ran 14 tests, OK (covers a release gated only on support). Remaining known gap, per the Builder: pm-run/pm-task/run-failures still record on the Work queue, a follow-up under #2334, not this Done-when. Work-queue gates still count until support_gates.GRACE_UNTIL (2026-12-27 20:00 UTC), now past, so a Work-only ticket is refused with the pointer.",
    "actions": [],
    "session": "st-1139-261231201803"
+  },
+  {
+   "n": 1539,
+   "task": 1594,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Rendered design/support-queue-mockup.html in Chromium: scrollWidth==viewport at 1280 (1280/1280) and 390 (390/390), so no sideways scroll. Every field the design doc names appears (Ticket #, Channel, Category, Area, Badge, Status, Assigned, Due; Request, Tasks, Thread, Details sections). Screenshots at handoffs/support-step4/v3-{queue,ticket}-{1280,390}.png. Approval: handoffs/support-step4-mockup.md records Jason's 'Approve both' for v3 (commit e64ad3830, PR #2683). The thread's rulings repeat it only as agent text, not a [Jason's own entry; I'm relying on the repo record.",
+   "actions": [],
+   "session": "st-1594-261231201759"
   }
  ]
 }
