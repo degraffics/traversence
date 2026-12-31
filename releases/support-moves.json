@@ -16298,6 +16298,306 @@
    "gate": "planning",
    "verdict": "go",
    "at": "2026-12-31T15:26:15Z"
+  },
+  {
+   "n": 1219,
+   "event": "record",
+   "kind": "question",
+   "note": "Release twilio-verify-missing.zip (sha256 add3d54b\u2026) passes send.py --check-only (named test passes) and zipcheck (clean: TwilioVerify.php -2 +12, twilio-webhook.php -1 +2, FAQ 2727 new) on Sync 866ab69. The door made it ticket each log-only failure (SupportIntake::receive, masked). Map handoffs/338-map.json is on branch claude/twilio-verify-missing-map. The send itself was blocked by this session's auto-mode permission check, so it isn't sent: it needs the session manager's way forward.",
+   "role": "builder",
+   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
+   "links": [],
+   "evidence": "Release twilio-verify-missing.zip (sha256 add3d54b\u2026) passes send.py --check-only (named test passes) and zipcheck (clean: TwilioVerify.php -2 +12, twilio-webhook.php -1 +2, FAQ 2727 new) on Sync 866ab69. The door made it ticket each log-only failure (SupportIntake::receive, masked). Map handoffs/338-map.json is on branch claude/twilio-verify-missing-map. The send itself was blocked by this session's auto-mode permission check, so it isn't sent: it needs the session manager's way forward.",
+   "key": "twilio-verify-missing",
+   "at": "2026-12-31T15:29:50Z"
+  },
+  {
+   "n": 1220,
+   "event": "record",
+   "kind": "result",
+   "note": "No-go 1210 fixed on PR #3085, head bfa432fae48d42996a07a56ae597a0f9da7e10da. Readers read support moves after the Work queue's history (R3): triage.py taken/plan-take/do-groups/ticket-result via load_moves + run_record.work_moves (run records by work; a session's start/end on a Work ticket's support ticket = take/free); pm-run.yml :224/:608/:752 pass releases/support-moves.json, :674 fetches main's support-now.json; land.py main_moves merges both for call_zip; batch.py hand command is run_record.py batch. #3083 gap documented in run_record.py (workflow builders have no context to pass). test_runs_to_support 15/15; pm-run, pm-task tests identical before/after (test_r2e_2061 1 fail on both).",
+   "role": "builder",
+   "session": "session_01CXLi5iBBEbkUrFdS3iGkY4",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3085"
+   ],
+   "evidence": "No-go 1210 fixed on PR #3085, head bfa432fae48d42996a07a56ae597a0f9da7e10da. Readers read support moves after the Work queue's history (R3): triage.py taken/plan-take/do-groups/ticket-result via load_moves + run_record.work_moves (run records by work; a session's start/end on a Work ticket's support ticket = take/free); pm-run.yml :224/:608/:752 pass releases/support-moves.json, :674 fetches main's support-now.json; land.py main_moves merges both for call_zip; batch.py hand command is run_record.py batch. #3083 gap documented in run_record.py (workflow builders have no context to pass). test_runs_to_support 15/15; pm-run, pm-task tests identical before/after (test_r2e_2061 1 fail on both).",
+   "key": "sm-runs-to-support",
+   "at": "2026-12-31T15:30:02Z"
+  },
+  {
+   "n": 1221,
+   "event": "record",
+   "kind": "start",
+   "note": "rework after No-go move 1214: checked results only, no words",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "rework after No-go move 1214: checked results only, no words",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:32:23Z"
+  },
+  {
+   "n": 1222,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3085 re-review (head bfa432fae48d42996a07a56ae597a0f9da7e10da): Go, ready for its R19 merge. This answers my 1210: triage's taken, plan-take, do-groups and ticket-result, pm-run.yml (224, 608, 674, 752), land.py call_zip and batch.py's hint all read the support moves after the Work queue's history, so a ticket taken by a run that recorded through run_record is still seen as taken. test_runs_to_support is 15/15 with those cases. pm-run and pm-task tests: test_r2e_2061, test_triage, test_plan_slot_2067 and test_land pass, and test_workflow_env_2067 fails 1 as on main. The known gap can't block a workflow today. Every run_record call in pm-run, pm-task and run-failures, and triage's record-acts, uses a PM or system role (decision always with --role project-manager) or the result or outcome kinds. None records a Builder role with start, decision, action, files or release, which are the only records #3083 refuses without --context, and no brief tells an agent to record a release through run_record. If a later caller does, #3083's refusal names the fix, and run_record.py's docstring says so. R3 history and the money line are as at 1210.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3085 re-review (head bfa432fae48d42996a07a56ae597a0f9da7e10da): Go, ready for its R19 merge. This answers my 1210: triage's taken, plan-take, do-groups and ticket-result, pm-run.yml (224, 608, 674, 752), land.py call_zip and batch.py's hint all read the support moves after the Work queue's history, so a ticket taken by a run that recorded through run_record is still seen as taken. test_runs_to_support is 15/15 with those cases. pm-run and pm-task tests: test_r2e_2061, test_triage, test_plan_slot_2067 and test_land pass, and test_workflow_env_2067 fails 1 as on main. The known gap can't block a workflow today. Every run_record call in pm-run, pm-task and run-failures, and triage's record-acts, uses a PM or system role (decision always with --role project-manager) or the result or outcome kinds. None records a Builder role with start, decision, action, files or release, which are the only records #3083 refuses without --context, and no brief tells an agent to record a release through run_record. If a later caller does, #3083's refusal names the fix, and run_record.py's docstring says so. R3 history and the money line are as at 1210.",
+   "key": "sm-runs-to-support",
+   "at": "2026-12-31T15:32:34Z"
+  },
+  {
+   "n": 1223,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3089 (head f60e48735f3e601db68fe86681cbd1d3c5ab023f, handoffs/338-map.json only) reviewed: No-go, the Verify rows don't cover the release. The map has one done_when row (stage Verify, tool claim-privacy-test.py), expecting 'numbers masked in logs and tickets'. But that test checks only the masking: every error_log in the webhook and TwilioVerify is masked, plus TwilioVerify::safe() exists and its cases; it never checks a ticket. Nothing in the map verifies the three error catches opening a ticket (SupportIntake::receive, FAILURE-IS-A-TICKET) with masked text. Fix: add a Verify row per catch, or one row naming all three (which catch, its keyed ticket id, and the masked number in the ticket's words), each with a tool that checks it: extend claim-privacy-test.py to assert each catch calls SupportIntake::receive with safe()-masked text, or name another test. Keep the masking row. The rest of the map reads right against the mirror (866ab69): path (the webhook endpoint, TwilioVerify, SupportIntake, twilio_texts, FAQ 2727), data (twilio_texts live-db write, support_tickets live-code write), reuse (SupportIntake::receive, TwilioVerify::inbound and forget) and the one new function (TwilioVerify::safe, with its search showing no existing phone mask). I couldn't compare it with the zip (add3d54b\u2026), because no handover PR carries it yet. The release's own gate will check the catches in the code.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3089 (head f60e48735f3e601db68fe86681cbd1d3c5ab023f, handoffs/338-map.json only) reviewed: No-go, the Verify rows don't cover the release. The map has one done_when row (stage Verify, tool claim-privacy-test.py), expecting 'numbers masked in logs and tickets'. But that test checks only the masking: every error_log in the webhook and TwilioVerify is masked, plus TwilioVerify::safe() exists and its cases; it never checks a ticket. Nothing in the map verifies the three error catches opening a ticket (SupportIntake::receive, FAILURE-IS-A-TICKET) with masked text. Fix: add a Verify row per catch, or one row naming all three (which catch, its keyed ticket id, and the masked number in the ticket's words), each with a tool that checks it: extend claim-privacy-test.py to assert each catch calls SupportIntake::receive with safe()-masked text, or name another test. Keep the masking row. The rest of the map reads right against the mirror (866ab69): path (the webhook endpoint, TwilioVerify, SupportIntake, twilio_texts, FAQ 2727), data (twilio_texts live-db write, support_tickets live-code write), reuse (SupportIntake::receive, TwilioVerify::inbound and forget) and the one new function (TwilioVerify::safe, with its search showing no existing phone mask). I couldn't compare it with the zip (add3d54b\u2026), because no handover PR carries it yet. The release's own gate will check the catches in the code.",
+   "key": "twilio-verify-missing",
+   "at": "2026-12-31T15:33:35Z"
+  },
+  {
+   "n": 1224,
+   "event": "record",
+   "kind": "result",
+   "note": "HAND-OFF (R6): this Release & QA session (session_01CXLi5hgcFpJ5NJt2QHnXyS) is at about 725k context, far past 200k, and hands off now at a handoff point: no gate is in flight. Open items for the next Release & QA session: (1) #3089 (338-map): No-go at 1223, waiting on a Verify row and test for the three catches' tickets. (2) #3086 sm-liveread-words: No-go at 1214 (public repo, words in the job log), waiting on a fix or a Tier 4 Privacy ruling. (3) C2e, r3d2b2 and the 338 zip: new shas to gate when sent. (4) Suggested tickets, not yet opened: test_gate_role_accepted fails 2 (WaitIsToldOnThePR) on main; test_workflow_env_2067 fails 1 on main. Recent Gos, ready to merge: #3079 at 57de5b6d (1176), then #3082 at eb35d3c0 (1203), then #3083 at c4e91c79 (1204), in that order; #3080 (1178), #3081 at 8066def7 (1183), #3084 (1200), #3085 at bfa432fa (1222), #3087 (1213), #3088 (1212). What the system learned (for the playbook): place-tests need r2c's migration (2026-12-30_ancient_america_zones.sql) in <root>/app/migrations; zone-visible.php needs the live hub/index.php as its second argument; tests with a local stub server need NO_PROXY=127.0.0.1 or they hang behind the agent proxy; cart tests need QB_ENV=mock and DB_* for tv; trvgo ledger tests drop users and entities, so point TV_TEST_DSN at a scratch DB; worktrees per review fill the disk (about 850 MB each), so remove them after each gate. The next session needs the same scratch scripts (prep.sh: PR \u2192 unzipped zip laid over a fresh mirror copy).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "HAND-OFF (R6): this Release & QA session (session_01CXLi5hgcFpJ5NJt2QHnXyS) is at about 725k context, far past 200k, and hands off now at a handoff point: no gate is in flight. Open items for the next Release & QA session: (1) #3089 (338-map): No-go at 1223, waiting on a Verify row and test for the three catches' tickets. (2) #3086 sm-liveread-words: No-go at 1214 (public repo, words in the job log), waiting on a fix or a Tier 4 Privacy ruling. (3) C2e, r3d2b2 and the 338 zip: new shas to gate when sent. (4) Suggested tickets, not yet opened: test_gate_role_accepted fails 2 (WaitIsToldOnThePR) on main; test_workflow_env_2067 fails 1 on main. Recent Gos, ready to merge: #3079 at 57de5b6d (1176), then #3082 at eb35d3c0 (1203), then #3083 at c4e91c79 (1204), in that order; #3080 (1178), #3081 at 8066def7 (1183), #3084 (1200), #3085 at bfa432fa (1222), #3087 (1213), #3088 (1212). What the system learned (for the playbook): place-tests need r2c's migration (2026-12-30_ancient_america_zones.sql) in <root>/app/migrations; zone-visible.php needs the live hub/index.php as its second argument; tests with a local stub server need NO_PROXY=127.0.0.1 or they hang behind the agent proxy; cart tests need QB_ENV=mock and DB_* for tv; trvgo ledger tests drop users and entities, so point TV_TEST_DSN at a scratch DB; worktrees per review fill the disk (about 850 MB each), so remove them after each gate. The next session needs the same scratch scripts (prep.sh: PR \u2192 unzipped zip laid over a fresh mirror copy).",
+   "key": "sm-start-session",
+   "at": "2026-12-31T15:33:57Z"
+  },
+  {
+   "n": 1225,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 head 1c6a5ee (after No-go 1214): no words in the log; live-read.yml expect input -> CHECK PASS/FAIL <page> <key> and a pattern's numbers only (live-read-checks.mjs); live_read_words.py reads them by run id and deletes the log; test 4 OK.",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "PR #3086 head 1c6a5ee (after No-go 1214): no words in the log; live-read.yml expect input -> CHECK PASS/FAIL <page> <key> and a pattern's numbers only (live-read-checks.mjs); live_read_words.py reads them by run id and deletes the log; test 4 OK.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:34:12Z"
+  },
+  {
+   "n": 1226,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 head 65bc51a: remaining leaks closed. QUEUEB64/SITESHAREB64 removed (CHECK VALUE queue tickets <open> <releases>; CHECK VALUE site-share share <site> <total>); Done-when log line counts only plus CHECK PASS/FAIL/UNREAD, no quoted words or saw/why; page line without layout/URL. Tests: test_live_read_words.py 5 OK, live-read-site-share-test.py OK. Still in the log, not changed: read=report's Report text and read=expected's summary (queue.py report reads them), and the verify ticket's sandbox test-data lines.",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "PR #3086 head 65bc51a: remaining leaks closed. QUEUEB64/SITESHAREB64 removed (CHECK VALUE queue tickets <open> <releases>; CHECK VALUE site-share share <site> <total>); Done-when log line counts only plus CHECK PASS/FAIL/UNREAD, no quoted words or saw/why; page line without layout/URL. Tests: test_live_read_words.py 5 OK, live-read-site-share-test.py OK. Still in the log, not changed: read=report's Report text and read=expected's summary (queue.py report reads them), and the verify ticket's sandbox test-data lines.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:36:59Z"
+  },
+  {
+   "n": 1227,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3089 (head e831869faa3344e66335872dd645c733279166da: handoffs/338-map.json + tools/claim-tests/claim-privacy-test.py) re-reviewed: Go; it fixes No-go 1223. The map gains a Verify row for the three logging catches (inbound's twilio_texts write, forget, the webhook), checked by claim-privacy-test.py, and keeps the masking row; the map parses. Run on a lay-over: (1) live mirror alone (traverse-3way-sync 866ab69): exit 1; it finds 3 catches and fails all 3 'opens a ticket', plus masking and safe(), as the builder reported. (2) A copy of live with each catch calling SupportIntake::receive('system', ['detail' => safe($t->getMessage())], $pdo) and a safe(): all pass, exit 0. (3) Mutants: raw $t->getMessage() as detail fails 'ticket text masked' and 'no raw message'; the webhook call removed fails 'opens a ticket'. Not checked: the zip add3d54b itself (no handover carries it); its own build gate runs this test on it. Nits, not blocking: the catch window runs up to 3 lines past a one-line catch (an indented '}' doesn't stop it), so a receive call just after the catch would count; the raw-message check knows only $t (all three live catches use $t); 'if True:' is dead.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3089"
+   ],
+   "evidence": "PR #3089 (head e831869faa3344e66335872dd645c733279166da: handoffs/338-map.json + tools/claim-tests/claim-privacy-test.py) re-reviewed: Go; it fixes No-go 1223. The map gains a Verify row for the three logging catches (inbound's twilio_texts write, forget, the webhook), checked by claim-privacy-test.py, and keeps the masking row; the map parses. Run on a lay-over: (1) live mirror alone (traverse-3way-sync 866ab69): exit 1; it finds 3 catches and fails all 3 'opens a ticket', plus masking and safe(), as the builder reported. (2) A copy of live with each catch calling SupportIntake::receive('system', ['detail' => safe($t->getMessage())], $pdo) and a safe(): all pass, exit 0. (3) Mutants: raw $t->getMessage() as detail fails 'ticket text masked' and 'no raw message'; the webhook call removed fails 'opens a ticket'. Not checked: the zip add3d54b itself (no handover carries it); its own build gate runs this test on it. Nits, not blocking: the catch window runs up to 3 lines past a one-line catch (an indented '}' doesn't stop it), so a receive call just after the catch would count; the raw-message check knows only $t (all three live catches use $t); 'if True:' is dead.",
+   "ticket": 338,
+   "at": "2026-12-31T15:38:21Z"
+  },
+  {
+   "n": 1228,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 (head 65bc51a004ed556158fc371583bc276a7dc0cd49) re-reviewed: No-go, on two points. What it fixes is right: page text, QUEUEB64/SITESHAREB64, the Done-when quoted words and saw text, and the layout and landing URL are all out of the log; live-read-checks.mjs logs only CHECK PASS/FAIL/UNREAD/BAD, and VALUE prints only numeric groups (a probe: a pattern capturing a name and a number logs '(withheld) 42'). test_live_read_words.py 5 OK, live-read-site-share-test.py 6 OK, node --check OK. (1) Blocking, R7: read=report still prints the whole Report text between REPORT markers in this public repo's log. /api/report.php is behind HEALTH_TOKEN, the same Report as the Control Board's admin view, and Report.php filters no private ticket. Its lines carry ticket titles (Done, Building now, Late and Stalled, failed verifies, open questions), Founder directions with their measures, Tier 5 brief titles and withdrawn zip titles. That is admin-only text, and it bypasses support_move.py's private-ticket guard (#2525). Fix it like the rest: keep report.txt in the artifact only; in the log, print counts per section (or CHECK lines through EXPECT); and change queue.py report to fetch the artifact, or to read only those counts. Or, if a session must have the text, encrypt it to a key the session holds (1214's option a). (2) Blocking, a bug: live-read.mjs line 113 calls summary.push() for each CHECK BAD before line 115 declares 'const summary = []'. Any malformed expect (not JSON, a bad pattern, a check without words) throws 'ReferenceError: Cannot access summary before initialization', so the run dies before reading anything and never prints its CHECK BAD; confirmed with node. Fix: move the two EXPECT lines below the declaration, and add a test with a bad expect. Not blocking: read=expected's summary is counts plus late_ids (ids only), which is fine. The verify's 'sandbox <check>: \u2026 \u00b7 <line>' prints each sandbox_check row's line text; R29 sandbox data isn't a person's, but the row text comes from the admin API, so log counts there too, or state on the ticket that rows hold test data only. Also, the expect input itself is visible in the run's public inputs, so a session must never put private words in it; say so in the input's description.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3086"
+   ],
+   "evidence": "PR #3086 (head 65bc51a004ed556158fc371583bc276a7dc0cd49) re-reviewed: No-go, on two points. What it fixes is right: page text, QUEUEB64/SITESHAREB64, the Done-when quoted words and saw text, and the layout and landing URL are all out of the log; live-read-checks.mjs logs only CHECK PASS/FAIL/UNREAD/BAD, and VALUE prints only numeric groups (a probe: a pattern capturing a name and a number logs '(withheld) 42'). test_live_read_words.py 5 OK, live-read-site-share-test.py 6 OK, node --check OK. (1) Blocking, R7: read=report still prints the whole Report text between REPORT markers in this public repo's log. /api/report.php is behind HEALTH_TOKEN, the same Report as the Control Board's admin view, and Report.php filters no private ticket. Its lines carry ticket titles (Done, Building now, Late and Stalled, failed verifies, open questions), Founder directions with their measures, Tier 5 brief titles and withdrawn zip titles. That is admin-only text, and it bypasses support_move.py's private-ticket guard (#2525). Fix it like the rest: keep report.txt in the artifact only; in the log, print counts per section (or CHECK lines through EXPECT); and change queue.py report to fetch the artifact, or to read only those counts. Or, if a session must have the text, encrypt it to a key the session holds (1214's option a). (2) Blocking, a bug: live-read.mjs line 113 calls summary.push() for each CHECK BAD before line 115 declares 'const summary = []'. Any malformed expect (not JSON, a bad pattern, a check without words) throws 'ReferenceError: Cannot access summary before initialization', so the run dies before reading anything and never prints its CHECK BAD; confirmed with node. Fix: move the two EXPECT lines below the declaration, and add a test with a bad expect. Not blocking: read=expected's summary is counts plus late_ids (ids only), which is fine. The verify's 'sandbox <check>: \u2026 \u00b7 <line>' prints each sandbox_check row's line text; R29 sandbox data isn't a person's, but the row",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:41:49Z"
+  },
+  {
+   "n": 1229,
+   "event": "record",
+   "kind": "files",
+   "note": "r1 built: listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196 on claude/337-r1 (78cfb7e2), mirror 866ab69. Tests one-menu.php 18/0, short-warm.cjs 6/0; map_check Go; preflight passed. Renders at 1280 and 390 (unclaimed, claimed, admin) in handoffs/337-r1/. Zip check holds one drop, view.php 'show' (the removed card toolkit's script): it needs the CTO's Prior Ruling Check before --drops. Waiting on design, Prior Ruling Check and build gates.",
+   "role": "builder",
+   "session": "session_01CXLi5iZAKezg5SuMEHi9Sz",
+   "links": [],
+   "evidence": "r1 built: listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196 on claude/337-r1 (78cfb7e2), mirror 866ab69. Tests one-menu.php 18/0, short-warm.cjs 6/0; map_check Go; preflight passed. Renders at 1280 and 390 (unclaimed, claimed, admin) in handoffs/337-r1/. Zip check holds one drop, view.php 'show' (the removed card toolkit's script): it needs the CTO's Prior Ruling Check before --drops. Waiting on design, Prior Ruling Check and build gates.",
+   "ticket": 337,
+   "at": "2026-12-31T15:42:01Z"
+  },
+  {
+   "n": 1230,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. listing-consistency r1 design approved on zip 0758c9ba (branch claude/337-r1 at 78cfb7e2). The renders at 1280 and 390 cover an unclaimed listing (#8807), a claimed one (#8916) and the admin view, each closed and with \u22ef open. They show one \u22ef beside the card's Link (Jason, 2026-11-22), Claim only in the hero corner (0058 \u00a734), Edit listing as an admin-only item inside \u22ef, and distinct Save labels. Nothing scrolls sideways; Esc closes the menu.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. listing-consistency r1 design approved on zip 0758c9ba (branch claude/337-r1 at 78cfb7e2). The renders at 1280 and 390 cover an unclaimed listing (#8807), a claimed one (#8916) and the admin view, each closed and with \u22ef open. They show one \u22ef beside the card's Link (Jason, 2026-11-22), Claim only in the hero corner (0058 \u00a734), Edit listing as an admin-only item inside \u22ef, and distinct Save labels. Nothing scrolls sideways; Esc closes the menu.",
+   "ticket": 337,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196",
+   "at": "2026-12-31T15:42:09Z"
+  },
+  {
+   "n": 1231,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 head 766af9b (No-go 1228 fixed): read=report logs counts only (report_counts.py: size, sections), text in the artifact; queue.py report reads the counts and points to the Report view; summary declared before the bad-expect lines, with a runtime test (stubbed Playwright) that fails on the old order. Tests: test_live_read_words 6 OK, test_queue_report 4 OK, site-share OK, verifier_read 6 passed.",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "PR #3086 head 766af9b (No-go 1228 fixed): read=report logs counts only (report_counts.py: size, sections), text in the artifact; queue.py report reads the counts and points to the Report view; summary declared before the bad-expect lines, with a runtime test (stubbed Playwright) that fails on the old order. Tests: test_live_read_words 6 OK, test_queue_report 4 OK, site-share OK, verifier_read 6 passed.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:43:55Z"
+  },
+  {
+   "n": 1232,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate, #337 r1 (listing-consistency-r1): Go on zip sha256 0758c9ba\u2026e196 (releases/handover/ on claude/337-r1 78cfb7e2; the sha matches). Laid over mirror 866ab69: one-menu.php 18 ok, 0 failed; short-warm.cjs 6 ok, 0 failed; php -l is clean on view.php and engage-ui.php; node --check is clean on engage.js and short-link.js. The 6 files match release.json's scope; FAQ 2670 and 1550 are in the zip. Other pages' bars: 11 other pages call tv_engage_bar (group, trip, landmark, recreation, suggested, hub, experiences, guide resources and how, market view and item, Blocks). Only listing/view.php passes 'claim', so retiring Claim in \u22ef takes away no working claim link. I rendered 6 option sets (folded with tools and report, unfolded, no tools, 'first' with contact and suggest, qr off, market) with the live and the new engage-ui.php and diffed them: the only change is the greyed 'Claim' line gone. lead, last, menu_out and more are opt-in and default as before. engage.js: the owner fallback only adds a [data-eg-title] home when there's no .eg-bar, so existing bars are unchanged. Report-in-\u22ef still reads its bar, and the listing passed no report before or now. Share never hangs: tvShort.when calls back exactly once, with the short link, with the long link on a fetch error (tvShort's catch returns the url) or after 1.5 s; a share sheet that refuses (NotAllowedError) falls back to the copy box, and a cancel (AbortError) does nothing. Not blocking, for the Verify stage: (a) on iOS Safari, a share sheet opened after a wait near 1.5 s can be refused for lost user activation, and then the copy box shows; warming \u22ef when it scrolls into view makes this rare, but check it on a phone at Verify. (b) .eg-more in short-link.js's SEL means every page whose \u22ef comes into view now makes one /api/short.php POST (once a page); that's our own endpoint, but watch its load. The drop (view.php's show()) waits on the CTO's tier4 and Prior Ruling Check; this Go covers the build only.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/tree/claude/337-r1"
+   ],
+   "evidence": "Gate build: Go. Build gate, #337 r1 (listing-consistency-r1): Go on zip sha256 0758c9ba\u2026e196 (releases/handover/ on claude/337-r1 78cfb7e2; the sha matches). Laid over mirror 866ab69: one-menu.php 18 ok, 0 failed; short-warm.cjs 6 ok, 0 failed; php -l is clean on view.php and engage-ui.php; node --check is clean on engage.js and short-link.js. The 6 files match release.json's scope; FAQ 2670 and 1550 are in the zip. Other pages' bars: 11 other pages call tv_engage_bar (group, trip, landmark, recreation, suggested, hub, experiences, guide resources and how, market view and item, Blocks). Only listing/view.php passes 'claim', so retiring Claim in \u22ef takes away no working claim link. I rendered 6 option sets (folded with tools and report, unfolded, no tools, 'first' with contact and suggest, qr off, market) with the live and the new engage-ui.php and diffed them: the only change is the greyed 'Claim' line gone. lead, last, menu_out and more are opt-in and default as before. engage.js: the owner fallback only adds a [data-eg-title] home when there's no .eg-bar, so existing bars are unchanged. Report-in-\u22ef still reads its bar, and the listing passed no report before or now. Share never hangs: tvShort.when calls back exactly once, with the short link, with the long link on a fetch error (tvShort's catch returns the url) or after 1.5 s; a share sheet that refuses (NotAllowedError) falls back to the copy box, and a cancel (AbortError) does nothing. Not blocking, for the Verify stage: (a) on iOS Safari, a share sheet opened after a wait near 1.5 s can be refused for lost user activation, and then the copy box shows; warming \u22ef when it scrolls into view makes this rare, but check it on a phone at Verify. (b) .eg-more in short-link.js's SEL means every page whose \u22ef comes into view now makes one /api/short.php POST (once a page); that's our own endpoint, but watch its load. The drop (view.php's show()) waits on the CTO's tier4 and Prior Ruling Check; this Go covers the build only.",
+   "ticket": 337,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196",
+   "at": "2026-12-31T15:44:03Z"
+  },
+  {
+   "n": 1233,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go (CTO) on listing-consistency-r1, zip 0758c9ba (claude/337-r1 at 78cfb7e2; sha256 matched), read against the live mirror 866ab69. Prior Ruling Check: PASSES. The drop of website/listing/view.php's card-toolkit script (function show and its listeners) carries out move 768 ('one \u22ef per page, grouped, with no duplicate verbs (R23), and Share always gives the trvgo.us short link'), decisions/0058's note of 2026-11-22 (Jason: 'Use link icon in right top corner and ... tool kit just to the left of it': the one \u22ef beside the card's Link), and the PM's planning Go move 1217 (r1: one \u22ef, Claim in the corner per 0058 \u00a734 and its 2026-11-19 note, Edit inside \u22ef). Nothing else calls it once the card's .lv-tk is gone; its job (open, \u00d7, Esc, outside click) is done by engage.js's menu, so no behaviour is lost; the release-230 Claim item in \u22ef is retired per 1217(i). No Jason OK needed. tier4: (1) engage-ui.php across all pages: 'menu_out', 'lead', 'last' and tools.more are opt-in with defaults (tv_engage_tools' new $last = ''); only listing/view.php passes them (git grep on the mirror: no other page passes tools.claim), so other pages render as before minus the greyed Claim line; tv_engage_menu() holds once and hands back once. (2) Share wait: tvShort.when always answers exactly once, at once when known, else on the fetch's resolve/reject, else at 1.5 s with the long URL, so a slow or failing trvgo.us never hangs Share; the warm list adds .eg-more and [data-eg-share-m] (IntersectionObserver, once per URL). After the wait a share sheet may refuse for lost user activation: NotAllowedError now falls back to the copy box (R24/R26), and clipboard failure too. (3) Access: Edit listing (admin) uses the same $isAdminViewer gate as the old .lv-admin link (is_admin or an admin_access row), only moved inside \u22ef; nothing widened; /admin/listing-edit.php keeps its own check. (4) PHP 8.0 (R37): php -l clean; no readonly/enum/first-class callables; ?string, static and arrow fns only. JS: node --check clean on engage.js and short-link.js. (5) Tests re-run here on mirror 866ab69 + this zip: one-menu.php 18 ok / 0 failed; short-warm.cjs 6 ok / 0 failed. Hidden #lv-map kept for \u22ef's See on map, and its handler still binds by id.",
+   "role": "CTO",
+   "session": "session_01CXLi5keqvpHdA48Yg9ndjy",
+   "links": [],
+   "evidence": "Gate tier4: Go (CTO) on listing-consistency-r1, zip 0758c9ba (claude/337-r1 at 78cfb7e2; sha256 matched), read against the live mirror 866ab69. Prior Ruling Check: PASSES. The drop of website/listing/view.php's card-toolkit script (function show and its listeners) carries out move 768 ('one \u22ef per page, grouped, with no duplicate verbs (R23), and Share always gives the trvgo.us short link'), decisions/0058's note of 2026-11-22 (Jason: 'Use link icon in right top corner and ... tool kit just to the left of it': the one \u22ef beside the card's Link), and the PM's planning Go move 1217 (r1: one \u22ef, Claim in the corner per 0058 \u00a734 and its 2026-11-19 note, Edit inside \u22ef). Nothing else calls it once the card's .lv-tk is gone; its job (open, \u00d7, Esc, outside click) is done by engage.js's menu, so no behaviour is lost; the release-230 Claim item in \u22ef is retired per 1217(i). No Jason OK needed. tier4: (1) engage-ui.php across all pages: 'menu_out', 'lead', 'last' and tools.more are opt-in with defaults (tv_engage_tools' new $last = ''); only listing/view.php passes them (git grep on the mirror: no other page passes tools.claim), so other pages render as before minus the greyed Claim line; tv_engage_menu() holds once and hands back once. (2) Share wait: tvShort.when always answers exactly once, at once when known, else on the fetch's resolve/reject, else at 1.5 s with the long URL, so a slow or failing trvgo.us never hangs Share; the warm list adds .eg-more and [data-eg-share-m] (IntersectionObserver, once per URL). After the wait a share sheet may refuse for lost user activation: NotAllowedError now falls back to the copy box (R24/R26), and clipboard failure too. (3) Access: Edit listing (admin) uses the same $isAdminViewer gate as the old .lv-admin link (is_admin or an admin_access row), only moved inside \u22ef; nothing widened; /admin/listing-edit.php keeps its own check. (4) PHP 8.0 (R37): php -l clean; no readonly/enum/first-class callables; ?string, static and arrow fns only. JS:",
+   "ticket": 337,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196",
+   "at": "2026-12-31T15:44:25Z"
+  },
+  {
+   "n": 1234,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 (head 766af9bd998d4cda817a42ebfa17681d336f0e4a) re-reviewed: Go; it fixes No-go 1228. (1) read=report: the Report text now goes only to live-read/report.txt. The log gets report_counts.py's lines only: CHECK PASS/FAIL report read, CHECK VALUE report size, and one PASS/FAIL per section. The five section names match Report::SECTIONS in the mirror (866ab69). An HTTP error prints only its code and CHECK FAIL. The job's sparse checkout includes tools/page-audit, so the script is there. queue.py report: counts_from_log parses only those CHECK lines, the log is still deleted after reading, and nothing calls the old REPORT markers or report_from_log any more (git grep: only the test asserting they're gone). (2) const summary is now declared before the EXPECT lines that use it. Tests, run from a git archive of the head: test_live_read_words OK, test_queue_report OK, live-read-site-share-test OK, node --check live-read.mjs OK. Separate finding, already on main and not caused by this PR, so it needs its own ticket (R7, urgent): this repository is public (gh api: visibility public), and an Actions artifact of a public repository can be downloaded by any signed-in GitHub user. The one-day live-read artifact holds what the log now leaves out: the pages' text, queue.json, ticket-thread.json, site-share.json, and now report.txt. queue.py report's message also points readers to that artifact. Fix options: encrypt OUT in the job to a key held in the session's environment before upload-artifact (1214's option a); or upload no artifact and post only checked results; or run the job in a private repository. Until then, read the Report through HEALTH_TOKEN or the Board's view, not the artifact.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3086"
+   ],
+   "evidence": "PR #3086 (head 766af9bd998d4cda817a42ebfa17681d336f0e4a) re-reviewed: Go; it fixes No-go 1228. (1) read=report: the Report text now goes only to live-read/report.txt. The log gets report_counts.py's lines only: CHECK PASS/FAIL report read, CHECK VALUE report size, and one PASS/FAIL per section. The five section names match Report::SECTIONS in the mirror (866ab69). An HTTP error prints only its code and CHECK FAIL. The job's sparse checkout includes tools/page-audit, so the script is there. queue.py report: counts_from_log parses only those CHECK lines, the log is still deleted after reading, and nothing calls the old REPORT markers or report_from_log any more (git grep: only the test asserting they're gone). (2) const summary is now declared before the EXPECT lines that use it. Tests, run from a git archive of the head: test_live_read_words OK, test_queue_report OK, live-read-site-share-test OK, node --check live-read.mjs OK. Separate finding, already on main and not caused by this PR, so it needs its own ticket (R7, urgent): this repository is public (gh api: visibility public), and an Actions artifact of a public repository can be downloaded by any signed-in GitHub user. The one-day live-read artifact holds what the log now leaves out: the pages' text, queue.json, ticket-thread.json, site-share.json, and now report.txt. queue.py report's message also points readers to that artifact. Fix options: encrypt OUT in the job to a key held in the session's environment before upload-artifact (1214's option a); or upload no artifact and post only checked results; or run the job in a private repository. Until then, read the Report through HEALTH_TOKEN or the Board's view, not the artifact.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:45:08Z"
+  },
+  {
+   "n": 1235,
+   "event": "record",
+   "kind": "result",
+   "note": "r1 handed over: PR #3090 (head 42383f20f162352ac77500a03c2b7c4d90821151), listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196, drops cite move 1233; preflight passed. Gates 1217/1230/1232/1233. Subscribed to the PR; next: Live and byte-check, then the layout-probe tools PR, then #339 r2.",
+   "role": "builder",
+   "session": "session_01CXLi5iZAKezg5SuMEHi9Sz",
+   "links": [],
+   "evidence": "r1 handed over: PR #3090 (head 42383f20f162352ac77500a03c2b7c4d90821151), listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196, drops cite move 1233; preflight passed. Gates 1217/1230/1232/1233. Subscribed to the PR; next: Live and byte-check, then the layout-probe tools PR, then #339 r2.",
+   "ticket": 337,
+   "at": "2026-12-31T15:45:18Z"
+  },
+  {
+   "n": 1236,
+   "event": "new",
+   "key": "sm-liveread-artifact",
+   "subject": "live-read artifacts are downloadable by anyone (public repo)",
+   "request": "Found by Release & QA, move 1234 (2026-12-31). The repo degraffics/traversence is public, so any signed-in GitHub user can download a live-read run's one-day artifact, which holds admin page text, queue.json, ticket threads and the Report text (report.txt). Fix by code: stop uploading readable artifacts. Either encrypt the artifact to a key only the session tooling holds (a repo secret), or keep nothing beyond the logged CHECK lines, and delete each run's artifact at the end of its job. Reading tools (live_read_words.py, verifier_read, queue.py report) follow. Privacy & 0066 Guard tier4 before merge. Existing artifacts expire within a day.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session manager) opens a support ticket: live-read artifacts are downloadable by anyone (public repo)"
+  },
+  {
+   "n": 1237,
+   "event": "record",
+   "kind": "start",
+   "note": "build, stacked on #3086",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "build, stacked on #3086",
+   "key": "sm-liveread-artifact",
+   "at": "2026-12-31T15:45:48Z"
+  },
+  {
+   "n": 1238,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3091 (head 54bb250, stacked on #3086): live-read and pm-task artifacts sealed to LIVE_READ_KEY (.github/actions/sealed-upload; nothing uploaded without the key); sealed.py opens; verifier_read opens and deletes the artifact once read; live_read_words.py --open. Needs the LIVE_READ_KEY repo secret before merge, else verifier reads come back unread (fail closed). Tests: test_sealed_artifact 3 OK, test_verifier_read_2067 8 passed. For Release & QA and Guard tier4.",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "PR #3091 (head 54bb250, stacked on #3086): live-read and pm-task artifacts sealed to LIVE_READ_KEY (.github/actions/sealed-upload; nothing uploaded without the key); sealed.py opens; verifier_read opens and deletes the artifact once read; live_read_words.py --open. Needs the LIVE_READ_KEY repo secret before merge, else verifier reads come back unread (fail closed). Tests: test_sealed_artifact 3 OK, test_verifier_read_2067 8 passed. For Release & QA and Guard tier4.",
+   "key": "sm-liveread-artifact",
+   "at": "2026-12-31T15:48:07Z"
+  },
+  {
+   "n": 1239,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3091 (head 54bb250a254f0eda20b87ea37ed376615d7d94a6, stacked on #3086) reviewed: No-go, because readable live-data artifacts remain. What it does is right. Cipher: openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt, so each file gets a random 8-byte salt and its key and IV are derived through PBKDF2 (SHA-256); the same parameters are used in sealed.py. The key never reaches a log: it is passed only through the environment (-pass env:), never in argv, and GitHub masks the secret input. It fails closed: with no key there is only a warning and no upload; bash's -eo pipefail fails the step if tar or openssl fails, so a partial file is never uploaded; unseal refuses an artifact with no .tgz.enc, so an old readable one is never opened. verifier_read deletes the artifact after reading it. test_sealed_artifact: 3 OK; test_verifier_read_2067: 8 passed (pytest). Blocking: git grep upload-artifact over .github at this head still finds readable uploads of live data, which the public repository exposes to any signed-in user: (1) pm-run.yml:697 'Keep the call's steps with the run for one day' uploads the deliver call's execution_file unsealed, the same kind of file that pm-task.yml now seals. (2) pm-run.yml:233/239/245/331/379/451 (batches, groups, plans, verdicts-*, review; kept 3 days) are built from the live queue export (queue-read.php into live-read/queue.json, line 155), so they carry tickets' words, private tickets' included. (3) beforeafter.yml:110/191 (ba-before-*.json, ba-after.json, ba-shots/) and site-checks.yml:162 (shots/, kept 14 days) are looks and screenshots taken signed in with CHECK_ACCOUNTS, so admin pages. (4) search-probe.yml:72 (layout-shots) needs checking: public pages only, or not. release-send.yml (ho/: the zip handover, code) is fine. Fix: route (1)-(3) through ./.github/actions/sealed-upload with LIVE_READ_KEY, or state per artifact, with evidence, that it holds no live data, and add a test that fails on any upload-artifact outside the sealed action unless it is on an allowlist naming why. Nits: CBC has no integrity check, so a tampered file would decrypt to garbage and the tar error is then caught; fine for confidentiality, but an HMAC or -aes-256-gcm via another tool would add it. unseal flattens names to their basenames, so pm-task's execution files and live-read/ files with the same basename would overwrite one another.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3091"
+   ],
+   "evidence": "PR #3091 (head 54bb250a254f0eda20b87ea37ed376615d7d94a6, stacked on #3086) reviewed: No-go, because readable live-data artifacts remain. What it does is right. Cipher: openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt, so each file gets a random 8-byte salt and its key and IV are derived through PBKDF2 (SHA-256); the same parameters are used in sealed.py. The key never reaches a log: it is passed only through the environment (-pass env:), never in argv, and GitHub masks the secret input. It fails closed: with no key there is only a warning and no upload; bash's -eo pipefail fails the step if tar or openssl fails, so a partial file is never uploaded; unseal refuses an artifact with no .tgz.enc, so an old readable one is never opened. verifier_read deletes the artifact after reading it. test_sealed_artifact: 3 OK; test_verifier_read_2067: 8 passed (pytest). Blocking: git grep upload-artifact over .github at this head still finds readable uploads of live data, which the public repository exposes to any signed-in user: (1) pm-run.yml:697 'Keep the call's steps with the run for one day' uploads the deliver call's execution_file unsealed, the same kind of file that pm-task.yml now seals. (2) pm-run.yml:233/239/245/331/379/451 (batches, groups, plans, verdicts-*, review; kept 3 days) are built from the live queue export (queue-read.php into live-read/queue.json, line 155), so they carry tickets' words, private tickets' included. (3) beforeafter.yml:110/191 (ba-before-*.json, ba-after.json, ba-shots/) and site-checks.yml:162 (shots/, kept 14 days) are looks and screenshots taken signed in with CHECK_ACCOUNTS, so admin pages. (4) search-probe.yml:72 (layout-shots) needs checking: public pages only, or not. release-send.yml (ho/: the zip handover, code) is fine. Fix: route (1)-(3) through ./.github/actions/sealed-upload with LIVE_READ_KEY, or state per artifact, with evidence, that it holds no live data, and add a test that fails on any upload-artifact outside the sealed ac",
+   "key": "sm-liveread-artifact",
+   "at": "2026-12-31T15:49:40Z"
+  },
+  {
+   "n": 1240,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. PR #3091 @54bb250a: what it changes is sound (R7, 0050/0110). sealed-upload: key only via env and openssl -pass env: (never argv/log), AES-256-CBC PBKDF2 200k salted, only the .tgz.enc uploaded, no key = warning and nothing uploaded (fails closed); sealed.unseal refuses a plain zip or wrong/empty key; verifier_read deletes the artifact after reading. live-read.yml and pm-task.yml covered. No-go on 'every live-data upload goes through sealed-upload': pm-run.yml still uploads, readable in a public repo, batches/, groups/, plans/ (3 days; triage.py KEEP_FIELDS from live-read/queue.json: ticket title, what, why, history), verdicts-*/ and review/ (3 days), and pm-deliver-<g> = the Claude execution_file (1 day; the same call steps pm-task now seals); beforeafter.yml uploads ba-before/after JSON and ba-shots/ (signed-in staging pages, 1 day). Second look needed: release-send.yml handover/sent ho/, site-checks.yml and search-probe.yml shots/ (public pages, likely fine). Fix: route those through sealed-upload and widen test_no_workflow_uploads_live_data_readable to every .github/workflows file (any upload-artifact of queue-derived, execution_file or signed-in output fails). Minor: unseal keys files by basename, so pm-task's two execution files/live-read/ names could collide; keep relative paths.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jxcyxRh4TzDNBCaWe",
+   "links": [],
+   "evidence": "Gate tier4: No-go. PR #3091 @54bb250a: what it changes is sound (R7, 0050/0110). sealed-upload: key only via env and openssl -pass env: (never argv/log), AES-256-CBC PBKDF2 200k salted, only the .tgz.enc uploaded, no key = warning and nothing uploaded (fails closed); sealed.unseal refuses a plain zip or wrong/empty key; verifier_read deletes the artifact after reading. live-read.yml and pm-task.yml covered. No-go on 'every live-data upload goes through sealed-upload': pm-run.yml still uploads, readable in a public repo, batches/, groups/, plans/ (3 days; triage.py KEEP_FIELDS from live-read/queue.json: ticket title, what, why, history), verdicts-*/ and review/ (3 days), and pm-deliver-<g> = the Claude execution_file (1 day; the same call steps pm-task now seals); beforeafter.yml uploads ba-before/after JSON and ba-shots/ (signed-in staging pages, 1 day). Second look needed: release-send.yml handover/sent ho/, site-checks.yml and search-probe.yml shots/ (public pages, likely fine). Fix: route those through sealed-upload and widen test_no_workflow_uploads_live_data_readable to every .github/workflows file (any upload-artifact of queue-derived, execution_file or signed-in output fails). Minor: unseal keys files by basename, so pm-task's two execution files/live-read/ names could collide; keep relative paths.",
+   "key": "sm-liveread-artifact",
+   "gate": "tier4",
+   "verdict": "nogo",
+   "at": "2026-12-31T15:49:49Z"
+  },
+  {
+   "n": 1241,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: the zip removes something that is live.\nNext, the builder: put back what is listed.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: website/listing/view.php\nRemoved: show\n\nThen the builder pushes the new zip to PR #3090. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in \"drops\" in releases/handover/listing-consistency-r1.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.\n\nTime allowed for the Tier 4 executive, if a removal is meant, counted from the builder's ticket record: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).\nTime allowed for the builder, counted from the record of that check: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3090's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/listing-consistency-r1.zip --mirror \"<mirror folder>\" --session session_01CXLi5iZAKezg5SuMEHi9Sz --drops '<\"drops\" in the handover json>'\n\nRelease: listing-consistency-r1.zip, PR #3090\nReason code: drop/name (exit 1)\nrelease-send 42383f20f162 f6db0ab299",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: the zip removes something that is live.\nNext, the builder: put back what is listed.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: website/listing/view.php\nRemoved: show\n\nThen the builder pushes the new zip to PR #3090. The new zip needs new Build records, and a new Tier 4 record where one is required.\nIf the removal is meant: the builder says so on this ticket, and the Tier 4 executive records a Prior Ruling Check there. Then the builder names what is removed in \"drops\" in releases/handover/listing-consistency-r1.json and pushes. The zip is unchanged, but the removal needs a Tier 4 record.\n\nTime allowed for the Tier 4 executive, if a removal is meant, counted from the builder's ticket record: 30 minutes (Critical), 2 hours (Urgent), 1 day (Due or Routine).\nTime allowed for the builder, counted from the record of that check: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3090's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/listing-consistency-r1.zip --mirror \"<mirror folder>\" --session session_01CXLi5iZAKezg5SuMEHi9Sz --drops '<\"drops\" in the handover json>'\n\nRelease: listing-consistency-r1.zip, PR #3090\nReason code: drop/name (exit 1)\nrelease-send 42383f20f162 f6db0ab299",
+   "ticket": 337,
+   "at": "2026-12-31T15:50:08Z"
   }
  ]
 }
