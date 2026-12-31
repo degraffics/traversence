@@ -18794,6 +18794,21 @@
    "ticket": 399,
    "context_k": 60,
    "at": "2026-12-31T19:01:59Z"
+  },
+  {
+   "n": 1403,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go (third). The four name paths now pass: held check first, name '' held true; probed unknown address, named twice, over 120, nation's name, plus case/punctuation/spacing variants, and the full flow (three naming rounds, the PM's stuck step, the name Guard's refusal with a reason naming the held place): no held name in zone_naming, task words, ticket details, error_log, geo_hubs or Admin Zones. Slugs and zone_keys unchanged; adoption waits for guardDone (same keys excepted, 1095 (5)); heldNames reads through Landmarks::visibleSql() as HeldNames does; deletes are task_id-0 placeholders only; zone-guard 62, zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, all 0 failed on mirror 392e95f with the zip laid over. BLOCKING: a held name typed in the address slot leaks. Evidence 'kiva-spring-area = Pine Country' (held landmark 'Kiva Spring') is refused as an unknown address with slug 'kiva-spring-area' kept verbatim: stored in zone_naming.refused, sent in the next task's words ('Name again (refused: kiva-spring-area: not an address...')'), shown by Admin Zones' $zRef, and it would also reach the stuck ticket's detail. Fix: in checkNames() run the held check on self::norm($slug) too, before the unknown-address refusal, and when it matches, store slug '' (or 'an address') with held true and 'the address holds a name the site holds back'; $zRef and $why print nothing typed for a held entry. Test: zone-guard.php, 'kiva-spring-area = Pine Country' through onTaskDone: kiva absent from the refusal, the next task's words and the Admin render.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5hCVpfos9idMqLWxR6",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go (third). The four name paths now pass: held check first, name '' held true; probed unknown address, named twice, over 120, nation's name, plus case/punctuation/spacing variants, and the full flow (three naming rounds, the PM's stuck step, the name Guard's refusal with a reason naming the held place): no held name in zone_naming, task words, ticket details, error_log, geo_hubs or Admin Zones. Slugs and zone_keys unchanged; adoption waits for guardDone (same keys excepted, 1095 (5)); heldNames reads through Landmarks::visibleSql() as HeldNames does; deletes are task_id-0 placeholders only; zone-guard 62, zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, all 0 failed on mirror 392e95f with the zip laid over. BLOCKING: a held name typed in the address slot leaks. Evidence 'kiva-spring-area = Pine Country' (held landmark 'Kiva Spring') is refused as an unknown address with slug 'kiva-spring-area' kept verbatim: stored in zone_naming.refused, sent in the next task's words ('Name again (refused: kiva-spring-area: not an address...')'), shown by Admin Zones' $zRef, and it would also reach the stuck ticket's detail. Fix: in checkNames() run the held check on self::norm($slug) too, before the unknown-address refusal, and when it matches, store slug '' (or 'an address') with held true and 'the address holds a name the site holds back'; $zRef and $why print nothing typed for a held entry. Test: zone-guard.php, 'kiva-spring-area = Pine Country' through onTaskDone: kiva absent from the refusal, the next task's words and the Admin render.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "b678620d4fa7d6f033912ba2945f668634b62089636d302a8dece94908f0e12c",
+   "at": "2026-12-31T19:03:03Z"
   }
  ]
 }
