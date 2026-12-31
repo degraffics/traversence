@@ -29,6 +29,32 @@ OFFSET = 10 ** 7   # a support move's n, read after every Work-queue move (n < 1
 GATES = ('planning', 'adr', 'build', 'tier4')
 DESIGN = ('approve', 'notpage', 'changes', 'reopen')
 SESSION = re.compile(r'session_[A-Za-z0-9]{8,64}')
+# Support move 1011: the session manager may void a start that names the wrong session (support_move.py record void); a handover adds the next one.
+SESSION_MANAGER = ('session_01CXLi5i9BvotZMgLbweXvpN',)
+
+
+def sess_id(s):
+    """Pure: the session_… id in a session field ('Session (session_…)', 'cse_…'), else ''."""
+    m = SESSION.search(str(s or '').replace('cse_', 'session_'))
+    return m.group(0) if m else ''
+
+
+def voided(smoves):
+    """Pure (support move 1011): the n of every start a later void record takes back. A void counts only from the session the start
+    names or the session manager, the same rule support_move.py add_void writes by, so a hand-edited void is ignored."""
+    starts = {int(m.get('n') or 0): sess_id(m.get('session')) for m in smoves if m.get('event') == 'record' and m.get('kind') == 'start'}
+    out = set()
+    for m in smoves:
+        if m.get('event') != 'record' or not m.get('voids'):
+            continue
+        try:
+            t = int(m['voids'])
+        except (TypeError, ValueError):
+            continue
+        who = sess_id(m.get('session'))
+        if t in starts and who and (who == starts[t] or who in SESSION_MANAGER):
+            out.add(t)
+    return out
 
 
 def now_utc():
@@ -78,7 +104,7 @@ def linked(smoves, ticket, key='', work=True):
 def as_gate_move(m, tid):
     """Pure: a support record move in gates()' shape, on ticket tid."""
     rec = {'kind': m.get('kind'), 'body': str(m.get('note') or m.get('evidence') or ''), 'role': m.get('role') or ''}
-    for f in ('gate', 'verdict', 'sha', 'tier4_roles'):
+    for f in ('gate', 'verdict', 'sha', 'tier4_roles', 'voids'):
         if m.get(f):
             rec[f] = m[f]
     out = {'n': OFFSET + int(m.get('n') or 0), 'id': tid, 'session': str(m.get('session') or ''), 'support_n': m.get('n'), 'record': rec}
@@ -95,7 +121,8 @@ def as_gate_move(m, tid):
 def thread(smoves, ticket, key='', now=None):
     """Pure: the support ticket's record moves (by its number or key) in gates()' shape, id = ticket, in move order."""
     ids, keys = linked(smoves, ticket, key, work=in_grace(now))
-    out = [as_gate_move(m, ticket) for m in smoves if m.get('event') == 'record'
+    gone = voided(smoves)   # support move 1011: a voided start is no one's start
+    out = [as_gate_move(m, ticket) for m in smoves if m.get('event') == 'record' and int(m.get('n') or 0) not in gone
            and (ticket_of(m) in ids or str(m.get('key') or '').strip() in keys)]
     return sorted(out, key=lambda m: m['n'])
 
@@ -106,8 +133,9 @@ def all_records(smoves):
     for m in smoves:
         if m.get('ticket') and m.get('key'):
             k2t[str(m['key']).strip()] = m['ticket']
+    gone = voided(smoves)
     return [as_gate_move(m, m.get('ticket') or (int(digit_key(m.get('key'))) if digit_key(m.get('key')) else None) or k2t.get(str(m.get('key') or '').strip()) or m.get('key'))
-            for m in smoves if m.get('event') == 'record']
+            for m in smoves if m.get('event') == 'record' and int(m.get('n') or 0) not in gone]
 
 
 def work_gate(m):
