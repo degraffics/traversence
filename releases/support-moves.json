@@ -19755,6 +19755,21 @@
    "evidence": "Draining confirmed on live, 19:55 UTC: Incoming 370 to 341, Diagnosing 0 to 31, about 8 minutes after sq-drain-399 went live. The site did 464 of 536 moves in the last hour (87%). Jason pushed.",
    "ticket": 399,
    "at": "2026-12-31T19:52:11Z"
+  },
+  {
+   "n": 1472,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go on de67a927 (PR #3097 head 6d3b7c24; vs 89fcf7e7 only app/lib/ZoneSuggester.php (heldPattern/heldMatch and their three call sites, nation bare from mb_strtolower) and release.json changed; the other 4 files byte-identical, so plan (1)-(9) hold as verified at 1453). (1) heldPattern() per raw character: ASCII req, folded letters opt (multi-letter folds each opt), unfoldable letters wild (one a-z0-9 or none), marks/spaces/punctuation skipped; heldMatch() a correct NFA simulation (epsilon closure over opt/wild, a start state every step, substring match on the squeezed form). Own probe: wild 'Ab<Cherokee>c Spring' refuses 'Abc Spring','Abxc Spring', lets 'Abxyc Spring' through; opt 'Kiva' with i-acute refuses 'Kva Spring', not 'Kxva Spring'; plain 'Kiva Spring' refuses 'Kiva-Spring','K.i.v.a Spring','Upper KivaSpring Loop', ZWSP form; lets 'Kiva Sprint' through. (2) Bounded: 302-slot held vs 1000-char line 4.7 ms, 480-slot vs 1000 9 ms; squeezed >1000 = held; $matchFail and a malformed pattern both return held (try/catch Throwable). (3) Lone held 'To-ogonek-acute Ntsaa Wash': 'Tntsaawash','Tontsaawash','To Ntsaa Wash','TO-NTSAA-WASH','The Tontsaawash Trail' refused; 'Tantsaawash','Ntsaa Wash','Tontsaawas' not, in all foldings. (4) php -l clean, nothing past 8.0; zone-guard 167 under php -n at LC_ALL=C with neither intl nor iconv, with iconv, with intl+iconv; probe same. (6) Mirror 21dfeec full tree, zip laid over, from the repo root: zone-guard 167, zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed. Non-blocking: a wild letter covers one typed letter, not a two-letter transliteration (as accepted at 1439); cost is per held name x line, fine at 120-char names.",
+   "role": "CTO",
+   "session": "session_01CXLi5m8FhXCeezfwG5iKym",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go on de67a927 (PR #3097 head 6d3b7c24; vs 89fcf7e7 only app/lib/ZoneSuggester.php (heldPattern/heldMatch and their three call sites, nation bare from mb_strtolower) and release.json changed; the other 4 files byte-identical, so plan (1)-(9) hold as verified at 1453). (1) heldPattern() per raw character: ASCII req, folded letters opt (multi-letter folds each opt), unfoldable letters wild (one a-z0-9 or none), marks/spaces/punctuation skipped; heldMatch() a correct NFA simulation (epsilon closure over opt/wild, a start state every step, substring match on the squeezed form). Own probe: wild 'Ab<Cherokee>c Spring' refuses 'Abc Spring','Abxc Spring', lets 'Abxyc Spring' through; opt 'Kiva' with i-acute refuses 'Kva Spring', not 'Kxva Spring'; plain 'Kiva Spring' refuses 'Kiva-Spring','K.i.v.a Spring','Upper KivaSpring Loop', ZWSP form; lets 'Kiva Sprint' through. (2) Bounded: 302-slot held vs 1000-char line 4.7 ms, 480-slot vs 1000 9 ms; squeezed >1000 = held; $matchFail and a malformed pattern both return held (try/catch Throwable). (3) Lone held 'To-ogonek-acute Ntsaa Wash': 'Tntsaawash','Tontsaawash','To Ntsaa Wash','TO-NTSAA-WASH','The Tontsaawash Trail' refused; 'Tantsaawash','Ntsaa Wash','Tontsaawas' not, in all foldings. (4) php -l clean, nothing past 8.0; zone-guard 167 under php -n at LC_ALL=C with neither intl nor iconv, with iconv, with intl+iconv; probe same. (6) Mirror 21dfeec full tree, zip laid over, from the repo root: zone-guard 167, zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed. Non-blocking: a wild letter covers one typed letter, not a two-letter transliteration (as accepted at 1439); cost is per held name x line, fine at 120-char names.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "de67a927072d6b1e72b7b469b19bc464620e12df21592427384dc3a06b265451",
+   "at": "2026-12-31T19:52:30Z"
   }
  ]
 }
