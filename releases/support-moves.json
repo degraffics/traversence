@@ -16372,6 +16372,18 @@
    "evidence": "HAND-OFF (R6): this Release & QA session (session_01CXLi5hgcFpJ5NJt2QHnXyS) is at about 725k context, far past 200k, and hands off now at a handoff point: no gate is in flight. Open items for the next Release & QA session: (1) #3089 (338-map): No-go at 1223, waiting on a Verify row and test for the three catches' tickets. (2) #3086 sm-liveread-words: No-go at 1214 (public repo, words in the job log), waiting on a fix or a Tier 4 Privacy ruling. (3) C2e, r3d2b2 and the 338 zip: new shas to gate when sent. (4) Suggested tickets, not yet opened: test_gate_role_accepted fails 2 (WaitIsToldOnThePR) on main; test_workflow_env_2067 fails 1 on main. Recent Gos, ready to merge: #3079 at 57de5b6d (1176), then #3082 at eb35d3c0 (1203), then #3083 at c4e91c79 (1204), in that order; #3080 (1178), #3081 at 8066def7 (1183), #3084 (1200), #3085 at bfa432fa (1222), #3087 (1213), #3088 (1212). What the system learned (for the playbook): place-tests need r2c's migration (2026-12-30_ancient_america_zones.sql) in <root>/app/migrations; zone-visible.php needs the live hub/index.php as its second argument; tests with a local stub server need NO_PROXY=127.0.0.1 or they hang behind the agent proxy; cart tests need QB_ENV=mock and DB_* for tv; trvgo ledger tests drop users and entities, so point TV_TEST_DSN at a scratch DB; worktrees per review fill the disk (about 850 MB each), so remove them after each gate. The next session needs the same scratch scripts (prep.sh: PR \u2192 unzipped zip laid over a fresh mirror copy).",
    "key": "sm-start-session",
    "at": "2026-12-31T15:33:57Z"
+  },
+  {
+   "n": 1225,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 head 1c6a5ee (after No-go 1214): no words in the log; live-read.yml expect input -> CHECK PASS/FAIL <page> <key> and a pattern's numbers only (live-read-checks.mjs); live_read_words.py reads them by run id and deletes the log; test 4 OK.",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "PR #3086 head 1c6a5ee (after No-go 1214): no words in the log; live-read.yml expect input -> CHECK PASS/FAIL <page> <key> and a pattern's numbers only (live-read-checks.mjs); live_read_words.py reads them by run id and deletes the log; test 4 OK.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:34:12Z"
   }
  ]
 }
