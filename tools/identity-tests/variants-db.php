@@ -93,6 +93,24 @@ foreach ([['Smith', '928-537-0200', '4 Main St', null], ['Hopi Cultural Center',
     $kept = array_values(array_filter(ListingIdentity::fold([$f]), fn ($c) => !$attach(ListingIdentity::resolve($pdo, $c))));
     $t("'$x' through NpiBulk's fold() and drop: listed already, not staged as new (no duplicate)", count($kept) === 0, $kept);
 }
+// CTO move 1293: the ingest API (CrawlerIngest::upsertEntity with the check) never makes a visible duplicate of a held pair:
+// the new listing is hidden and the pair is a step of the identity queue
+$pdo->exec("CREATE TABLE IF NOT EXISTS engine_steps (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40), ref VARCHAR(120), title VARCHAR(500), data LONGTEXT, value INT, status VARCHAR(20), opened_at DATETIME, updated_at DATETIME, done_at DATETIME NULL, UNIQUE KEY (kind, ref))");
+$pdo->exec('CREATE TABLE IF NOT EXISTS zip_coordinates (id INT AUTO_INCREMENT PRIMARY KEY, zip VARCHAR(5), latitude DOUBLE, longitude DOUBLE, city VARCHAR(80), state VARCHAR(2), county VARCHAR(80), population INT NULL)');   // empty: no ZIP point
+$pdo->exec("CREATE TABLE IF NOT EXISTS micro_clusters (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120), slug VARCHAR(120), primary_zip VARCHAR(5), associated_zips JSON NULL, geo_hub_id INT NULL, state VARCHAR(2), county VARCHAR(80), latitude DOUBLE NULL, longitude DOUBLE NULL)");   // empty: no town
+require_once "$app/lib/CrawlerIngest.php";
+$kw = $mk('Kayenta Welding & Fabrication', 903, '928-697-0950', '30 Hwy 160');
+$pre = ListingIdentity::resolve($pdo, ['name' => 'Kayenta Welding', 'zip' => '85936', 'phone' => '928-697-0950', 'address' => '30 Hwy 160']);
+$t('the ingest case: held and only r2 matches it (maybe)', $pre['kind'] === 'maybe' && $held($pre, $kw), $pre);
+$before = (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE is_suppressed = 0')->fetchColumn();
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Kayenta Welding', 'address' => '30 Hwy 160', 'city' => 'Kayenta', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-697-0950'], true);
+$new = (int) $res['entity_id'];
+$hidden = (int) $pdo->query('SELECT is_suppressed FROM entities WHERE id = ' . $new)->fetchColumn();
+$step = (int) $pdo->query("SELECT COUNT(*) FROM engine_steps WHERE kind = 'identity' AND status = 'open' AND ref = 'pair:" . min($kw, $new) . ':' . max($kw, $new) . "'")->fetchColumn();
+$t('CrawlerIngest on a held pair: made hidden (no visible duplicate), its pair in the identity queue, action held', $res['action'] === 'held' && $new !== $kw && $hidden === 1 && $step === 1 && (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE is_suppressed = 0')->fetchColumn() === $before, [$res, $hidden, $step]);
+$sm2 = $mk('Smith Dental Lab', 903, '928-537-0201', '6 Main St');
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Smith', 'address' => '6 Main St', 'city' => 'Concho', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-537-0201'], true);
+$t('CrawlerIngest on a pair live already matches (covered): attached to the listing, as live (no duplicate)', $res['action'] === 'matched' && (int) $res['entity_id'] === $sm2, $res);
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact
 $pdo->exec('RENAME TABLE categories TO categories_away');
 $tw = $mk('Concho Tire Shop', 903, '928-337-0990', '3 Main St');

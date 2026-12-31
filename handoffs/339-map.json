@@ -21,6 +21,10 @@
   },
   {
    "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:upsertEntity"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/ListingIdentity.php:beforeShow"
   },
   {
@@ -54,9 +58,15 @@
    "name": "categories",
    "access": "read",
    "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "engine_steps",
+   "access": "write",
+   "where": "live-db"
   }
  ],
- "data_note": "Read only (shapesLoaded reads one row of nation_shapes; Guard move 1278), through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3).",
+ "data_note": "Read only (shapesLoaded reads one row of nation_shapes; Guard move 1278), through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3). CTO 1293: CrawlerIngest::upsertEntity (with the check) writes a held pair's new listing hidden (entities.is_suppressed, its existing insert) and raises an identity step (engine_steps, EngineCase::raise).",
  "reuse": [
   "app/lib/ListingIdentity.php:metres",
   "app/lib/ListingIdentity.php:setting",
