@@ -76,6 +76,174 @@
    "expires": "2026-12-31T18:25:54Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
+  },
+  {
+   "path": "app/lib/TwilioVerify.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
+   "why": "#338 \u00b7 resend #751's log masking (twilio-verify-missing)",
+   "since": "2026-12-31T15:18:58Z",
+   "expires": "2026-12-31T19:18:58Z",
+   "release": "twilio-verify-missing.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/api/twilio-webhook.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
+   "why": "#338 \u00b7 resend #751's log masking (twilio-verify-missing)",
+   "since": "2026-12-31T15:18:58Z",
+   "expires": "2026-12-31T19:18:58Z",
+   "release": "twilio-verify-missing.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2727-is-my-phone-number-kept-private-when-i-confirm-a-claim-by-text.md",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
+   "why": "#338 \u00b7 FAQ 2727 for the log masking (twilio-verify-missing)",
+   "since": "2026-12-31T15:19:44Z",
+   "expires": "2026-12-31T19:19:44Z",
+   "release": "twilio-verify-missing.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2720-how-do-i-claim-my-business.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hwmaEoiTpEi1tKFn3",
+   "why": "#330 \u00b7 clean-claim-url (#330): FAQ names traversence.com/claim",
+   "since": "2026-12-31T17:54:27Z",
+   "expires": "2026-12-31T21:54:27Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "website/claim/index.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hwmaEoiTpEi1tKFn3",
+   "why": "#330 \u00b7 clean-claim-url (#330): /claim and /claim/ 301 to /claim.php, query kept",
+   "since": "2026-12-31T17:54:33Z",
+   "expires": "2026-12-31T21:54:33Z",
+   "release": "",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [
+    "(top)",
+    "ensureTask",
+    "recheckBacklog",
+    "recheckTick",
+    "undo"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: recheck by code, undo of a hidden merge, step's hidden key",
+   "since": "2026-12-31T17:57:54Z",
+   "expires": "2026-12-31T21:57:54Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {
+    "recheckTick": [
+     "app/lib/crawler/OpenLoads.php",
+     "app/scripts/identity_recheck_tick.php"
+    ],
+    "ensureTask": [
+     "app/lib/SystemStart.php",
+     "app/lib/crawler/OpenLoads.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [
+    "raise"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: recheck by code, undo of a hidden merge, step's hidden key",
+   "since": "2026-12-31T17:57:54Z",
+   "expires": "2026-12-31T21:57:54Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {
+    "raise": [
+     "app/lib/CrawlerIngest.php",
+     "app/lib/ListingConfidence.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/ServiceHealth.php",
+     "app/lib/crawler/OpenLoads.php",
+     "app/lib/crawler/SourceIndex.php",
+     "app/lib/crawler/Sources.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [
+    "upsertEntity"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: recheck by code, undo of a hidden merge, step's hidden key",
+   "since": "2026-12-31T17:57:54Z",
+   "expires": "2026-12-31T21:57:54Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {
+    "upsertEntity": [
+     "app/lib/TrustScore.php",
+     "app/lib/crawler/IntakeStager.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Scheduler.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: recheck by code, undo of a hidden merge, step's hidden key",
+   "since": "2026-12-31T17:57:54Z",
+   "expires": "2026-12-31T21:57:54Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/identity_recheck_tick.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: recheck by code, undo of a hidden merge, step's hidden key",
+   "since": "2026-12-31T17:57:54Z",
+   "expires": "2026-12-31T21:57:54Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: recheck by code, undo of a hidden merge, step's hidden key",
+   "since": "2026-12-31T17:57:54Z",
+   "expires": "2026-12-31T21:57:54Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/migrations/2026-12-31_identity_recheck_on_339.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "why": "#339 \u00b7 #339 r3: the recheck's task on by code",
+   "since": "2026-12-31T17:58:10Z",
+   "expires": "2026-12-31T21:58:10Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
@@ -799,6 +967,118 @@
   }
  ],
  "freed": [
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {},
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [
+    "(top)",
+    "upsertEntity"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (top-of-file lines: KINDS, a helper, a docblock)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "upsertEntity": [
+     "app/lib/TrustScore.php",
+     "app/lib/crawler/IntakeStager.php",
+     "website/api/ingest.php"
+    ]
+   },
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [
+    "(top)",
+    "KINDS",
+    "pulseDo",
+    "pulseSteps",
+    "raise",
+    "settleLeads"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (top-of-file lines: KINDS, a helper, a docblock)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "pulseDo": [
+     "app/lib/Pulse.php"
+    ],
+    "pulseSteps": [
+     "app/lib/Pulse.php"
+    ],
+    "raise": [
+     "app/lib/ListingConfidence.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/ServiceHealth.php",
+     "app/lib/crawler/OpenLoads.php",
+     "app/lib/crawler/SourceIndex.php",
+     "app/lib/crawler/Sources.php"
+    ]
+   },
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [
+    "(top)",
+    "addrKey",
+    "beforeShow",
+    "publicPlace",
+    "relate",
+    "resolve",
+    "shapesLoaded"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (top-of-file lines: KINDS, a helper, a docblock)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:19:48Z",
+   "release": "listing-dupes-r2.zip",
+   "callers": {
+    "beforeShow": [
+     "app/lib/DataCleanup.php",
+     "app/lib/HelpFind.php",
+     "app/lib/crawler/AutoImport.php",
+     "app/lib/crawler/IntakeStager.php"
+    ],
+    "resolve": [
+     "app/lib/AddBusiness.php",
+     "app/lib/CrawlerIngest.php",
+     "app/lib/crawler/IntakeStager.php",
+     "app/lib/crawler/NpiBulk.php",
+     "app/lib/crawler/OpenLoads.php"
+    ],
+    "relate": [
+     "app/lib/crawler/IntakeStager.php"
+    ]
+   },
+   "freed_why": "its release listing-dupes-r2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5jyzb1K1Bgu3jbf6GT",
+   "freed_at": "2026-12-31T17:57:54Z"
+  },
   {
    "path": "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md",
    "functions": [],
@@ -1680,80 +1960,6 @@
    "freed_why": "its release support-step5-r4b.zip is Live and byte-checked",
    "freed_by": "session_01CXLi5ka6BBwQ9G99UjerSZ",
    "freed_at": "2026-12-18T18:02:22Z"
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "why": "release support-step5-r4a.zip",
-   "since": "2026-12-18T17:23:12Z",
-   "expires": "2026-12-18T21:23:12Z",
-   "release": "support-step5-r4a.zip",
-   "callers": {},
-   "freed_why": "its release support-step5-r4a.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
-   "freed_at": "2026-12-18T17:45:28Z"
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "(top)",
-    "tv_support_ticket_page",
-    "undoIds"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "why": "release support-step5-r4a.zip",
-   "since": "2026-12-18T17:23:12Z",
-   "expires": "2026-12-18T21:23:12Z",
-   "release": "support-step5-r4a.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   },
-   "freed_why": "its release support-step5-r4a.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5gzUWzYLEwJUYkL8HQ",
-   "freed_at": "2026-12-18T17:45:28Z"
-  },
-  {
-   "path": "website/api/support.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
-   "why": "release support-step5-r3b.zip",
-   "since": "2026-12-18T16:57:48Z",
-   "expires": "2026-12-18T20:57:48Z",
-   "release": "support-step5-r3b.zip",
-   "callers": {},
-   "freed_why": "its release support-step5-r3b.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "freed_at": "2026-12-18T17:23:12Z"
-  },
-  {
-   "path": "app/admin/support-ticket-console.php",
-   "functions": [
-    "tv_support_ticket_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hdw2JTouo2yZ8ozzw",
-   "why": "release support-step5-r3b.zip",
-   "since": "2026-12-18T16:57:48Z",
-   "expires": "2026-12-18T20:57:48Z",
-   "release": "support-step5-r3b.zip",
-   "callers": {
-    "tv_support_ticket_page": [
-     "website/admin/support-ticket.php"
-    ]
-   },
-   "freed_why": "its release support-step5-r3b.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5jSAuDK7zhhUgEiC85",
-   "freed_at": "2026-12-18T17:23:12Z"
   }
  ]
 }

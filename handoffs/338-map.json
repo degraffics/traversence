@@ -1,0 +1,92 @@
+{
+ "ticket": 338,
+ "release": "twilio-verify-missing",
+ "checked_against": "degraffics/traverse-3way-sync main 866ab69 (Sync 2026-12-31 14:06 UTC; TwilioVerify.php and twilio-webhook.php unchanged since ff3bfac, release #409)",
+ "path": [
+  {
+   "kind": "endpoint",
+   "name": "website/api/twilio-webhook.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TwilioVerify.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php"
+  },
+  {
+   "kind": "table",
+   "name": "twilio_texts"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/030-the-directory-get-local/2727-is-my-phone-number-kept-private-when-i-confirm-a-claim-by-text.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "twilio_texts",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/TwilioVerify.php:inbound",
+  "app/lib/TwilioVerify.php:forget"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/TwilioVerify.php:safe",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "function safe(",
+     "function mask",
+     "mask phone",
+     "fmtPhone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Gemini.php:63 (safe(): a text-safety check, not a mask)",
+     "app/lib/ListingMessages.php:858 (mask(): emails only)",
+     "app/lib/TwoStep.php:80 (masked(): emails only)",
+     "tools/claim-tests/claim-privacy-test.py:32 (the test of this function)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/api/twilio-webhook.php",
+   "account": "guest",
+   "width": 1280,
+   "element": "TwilioVerify::safe() and every error_log in TwilioVerify and the webhook",
+   "expected": "claim-privacy-test passes on the laid-over site: numbers masked in the logs, and safe() masks formatted, plain and +1 numbers",
+   "stage": "Verify",
+   "tool": "tools/claim-tests/claim-privacy-test.py"
+  },
+  {
+   "page": "/api/twilio-webhook.php",
+   "account": "guest",
+   "width": 1280,
+   "element": "the three logging catches (TwilioVerify inbound's twilio_texts write, forget, the webhook's inbound)",
+   "expected": "claim-privacy-test passes: each catch calls SupportIntake::receive('system', \u2026) with its detail through safe() and no raw $t->getMessage()",
+   "stage": "Verify",
+   "tool": "tools/claim-tests/claim-privacy-test.py"
+  }
+ ]
+}
