@@ -1,0 +1,74 @@
+{
+    "id": 922,
+    "title": "Themes read their own towns; no trail on guide heroes, an \"In <area>\" chip instead (release 3d1)",
+    "why": "Support #326 (place-funnel-0170), release 3d1: r3d's prep, with geography unchanged (planning Go, move 1075; plan sent at move 1074). (1) A theme reads its towns through theme_links (Themes::clusterIds: its town links' anchors' communities, as forArea matches). Its listings (PlaceScope), centre and communities (Guides::place, ::children) and its Census ZIPs (the hub page) then take in those communities as well as the ones filed under it, so it keeps them when r3d2 files towns under computed zones. (2) The CTO's notes. Undo puts a removed link back with its old id, so two seeds and one Undo leave no orphan (move 1028). Themes::towns reads anchors in one query (1028). theme_links gets an index on (target_type, target_key) (1051). zone_snapshots gets UNIQUE(hub_id, version) (997 (2)), and only when no duplicates exist: otherwise no row is changed and one ticket opens (the PM's condition (1)). Each index is added only when information_schema says it is missing (R34), so this is safe twice. (3) Move 1069: the community and town hero's trail line ('Ancient America › …') goes, because R17 and 0058 §11 say no breadcrumbs. The way back is tv-trail.js's Back line (0058's note of 2026-11-12). The page says where it is with one \"In <area>\" chip naming today's area only (conditions (2)-(3)), and that area's own theme isn't repeated as a Part of tag. FAQ 0552 is new and 0551 has one sentence added (R16). Design gate (move 1078): \"Part of:\" and its tags wrap as one group, with the label beside its first tag. Until r3d2 the 15 rows are both an area and a theme, so a community's own theme shows as its In chip; the THEME tag comes back once r3d2's computed zone is the area (tested; FAQ 0552). CTO Tier 4 (move 1083): the directory funnel (api/place.php action=narrow) now reads a hub's zones and a zone's communities the same way (PlaceScope::zoneCounts, ::zoneCommunities): each zone counted by its own scope, and a theme's communities with its towns', each once and counted by its cluster scope, as /hub/ counts them. Discovery's points for a theme (dv_points) take in the same communities. A behavioural test (theme-scope.php) runs the endpoint and checks that it, /hub/ (Guides::children) and PlaceScope agree for a theme with an out-of-zone town.",
+    "proposals": "",
+    "zip": "place-funnel-r3d1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/020-exploring-places/0551-what-is-a-theme-on-traversence.md": {
+            "sha": "13b898f82a29cac590711074dc4c7c67ce64e932b8822725abe89919854ad484",
+            "size": 903,
+            "live_was": "75315a5f903bc6db52d7200ea9bacb70e1a2df92ebbdde2dc8d024c202e5580e"
+        },
+        "app/ui/faq/020-exploring-places/0552-how-do-i-see-which-area-a-town-or-community-is-in.md": {
+            "sha": "902e9e53b4facbb660493cb9d62c9ee3f435b1e5d83ecc25ec7b6a79da20f0f2",
+            "size": 777,
+            "live_was": null
+        },
+        "app/lib/PlaceScope.php": {
+            "sha": "90149da06f71dc0476bf4296cbd62075930c6bd31e0ed7925c4a33620616171f",
+            "size": 12419,
+            "live_was": "ef06828d28ec08ca05b2e4548d823ea66fe10b895942bdb18224a3e215f45419"
+        },
+        "app/lib/Guides.php": {
+            "sha": "1c313744c4f1cc6e711ff772d1d69df13cb79825b9d619d1f1ceafc5b4c8fb45",
+            "size": 145247,
+            "live_was": "0e27fbf773d5c8b916e5ea2531de10b5c732446fcff384964d9fe0d73ca85cd7"
+        },
+        "app/lib/Themes.php": {
+            "sha": "c090ad4b52003c8f90b52c4c1268f8015110409561235b507b9fc5857cfaf2c8",
+            "size": 33143,
+            "live_was": "d49fc560b35e9f20f04cfc812ec4ee01439bc41cde4cd7d323a41a6d58b2aa43"
+        },
+        "app/lib/ZoneSuggester.php": {
+            "sha": "cfe07467e1e9f21ad21d899fe923f3597bb8dc82cede32a0716446528c757c16",
+            "size": 46030,
+            "live_was": "e7b2558cd3193727666b4577a44243c27544e0619a0284cd99bcd5b7c03b814c"
+        },
+        "website/discovery/index.php": {
+            "sha": "037bcc98dbdcd123efec56178879a887509acd358ab1255283581afc1b3721fc",
+            "size": 98393,
+            "live_was": "34aa437329c3ec08e0285d68d7ae9a6d8449be6c58aad1adaaf3aa3cd4a8cb6d"
+        },
+        "website/hub/index.php": {
+            "sha": "83dc7381ed75b6f56a36a089051524495707c5f72d9dfbf3535563d173235539",
+            "size": 76003,
+            "live_was": "87c0866d6fb109052c2f3e2aed2af535c561675d373f2cd4b7e7e9de18d7ad43"
+        },
+        "website/api/place.php": {
+            "sha": "5e5956092cfe3be340cf6503f06337d24b29822f92e298663fb71948192e7bfe",
+            "size": 29050,
+            "live_was": "87e51ecf9249ee05ddd5c188d884ade662b83f3c5232a4913b7072b890ed282b"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T03:28:54+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r3d1.zip: 9 files."
+        }
+    ]
+}
