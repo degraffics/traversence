@@ -17470,6 +17470,21 @@
    "verdict": "go",
    "sha": "926993b5d55384ca6b23038edf5f5f7c0af1dfc3d89d1cab8b89f65416aaa516",
    "at": "2026-12-31T16:55:25Z"
+  },
+  {
+   "n": 1305,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go at zip 24d716e2 (PR #3094 head 1395a1d, builder move 1300); replaces move 1301's Go on 926993b5 for this release. ListingIdentity.php is byte-identical to 926993b5 (move 1301's findings stand: held pairs never exact, keep live's kind or 'maybe'; 55,080-case sweep vs mirror ec514a7, no new merge path for a nation's land or a nation's parts). New: app/lib/CrawlerIngest.php upsertEntity, diffed against the live mirror ec514a7 (only these hunks): a find whose top hit is a held 'maybe' is inserted with is_suppressed=1 and an EngineCase 'identity' pair raised (action 'held'); same/covered attach exactly as live; nothing merges (no ListingIdentity::merge, no exact path). Under 0066/R33 the hidden listing shows nothing public: is_suppressed=1 is the site's established hidden flag (legacy 'rejected') and is excluded by listing/view.php (public read and noindex), sitemap.php, SearchIndex (so search), api/place.php; its re-crawls hit the composite_hash update path, which never clears is_suppressed; the identity-queue case text is staff-only. On live the same find was created visible, so r2 is strictly less public; on a nation's land it is held for a person, never shown or merged by code. ZIP-centre point (move 1303, sm-zip-centre-point): r2 doesn't change how coordinates are set and makes held rows hidden, so no worse. variants.php 90 ok on mirror + this zip; php -l clean. variants-db not re-run here (no MariaDB in this session).",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5mCDa3XCBSpYvRESDr",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go at zip 24d716e2 (PR #3094 head 1395a1d, builder move 1300); replaces move 1301's Go on 926993b5 for this release. ListingIdentity.php is byte-identical to 926993b5 (move 1301's findings stand: held pairs never exact, keep live's kind or 'maybe'; 55,080-case sweep vs mirror ec514a7, no new merge path for a nation's land or a nation's parts). New: app/lib/CrawlerIngest.php upsertEntity, diffed against the live mirror ec514a7 (only these hunks): a find whose top hit is a held 'maybe' is inserted with is_suppressed=1 and an EngineCase 'identity' pair raised (action 'held'); same/covered attach exactly as live; nothing merges (no ListingIdentity::merge, no exact path). Under 0066/R33 the hidden listing shows nothing public: is_suppressed=1 is the site's established hidden flag (legacy 'rejected') and is excluded by listing/view.php (public read and noindex), sitemap.php, SearchIndex (so search), api/place.php; its re-crawls hit the composite_hash update path, which never clears is_suppressed; the identity-queue case text is staff-only. On live the same find was created visible, so r2 is strictly less public; on a nation's land it is held for a person, never shown or merged by code. ZIP-centre point (move 1303, sm-zip-centre-point): r2 doesn't change how coordinates are set and makes held rows hidden, so no worse. variants.php 90 ok on mirror + this zip; php -l clean. variants-db not re-run here (no MariaDB in this session).",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "24d716e299bf91ff526d5c854b0db5e3d9987e89f768f28469220afe6f003e0e",
+   "at": "2026-12-31T16:55:40Z"
   }
  ]
 }
