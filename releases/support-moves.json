@@ -14266,6 +14266,21 @@
    "evidence": "r3c3 meets planning move 1059: renders of a community on a nation's land (Window Rock) added, handoffs/326-r3c3/community-nation-{390,1280}.png; own-area rule stated in handoffs/326-r3c3.md (forCluster keeps the community's own area theme). PR #3073 head 63b2046, zip sha256 c37c6db7b977156a18ac1fe20bfee5c9b1187b332007bc60f8238b2bea4127fd (unchanged). Needed: design, build (Release & QA), tier4 (CTO), Guard.",
    "ticket": 326,
    "at": "2026-12-31T01:56:36Z"
+  },
+  {
+   "n": 1064,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3c3 build Go (PR #3073; zip c37c6db7\u2026 is byte-identical at f09ea52 and at the PR's current head 63b2046, which only adds handoff renders and a render test). Checked against 1059's conditions. One query per page: Themes::forCluster is one prepared query (theme_links joined to anchors by cluster_id, never the display name), then tags() over the memoized Themes::all; hub/index.php calls it only for level cluster. No tags before the seed or after Undo: with no theme_links rows, or on any failure, it returns [] (tested with r3c's before-seed and after-Undo checks). Tests ec=0 paused and unpaused: themes 64 (the new community checks: tagged by its anchors, two themes both, none without an anchor), zones-coming-soon 10, place-cleanup-pages 11. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3c3 build Go (PR #3073; zip c37c6db7\u2026 is byte-identical at f09ea52 and at the PR's current head 63b2046, which only adds handoff renders and a render test). Checked against 1059's conditions. One query per page: Themes::forCluster is one prepared query (theme_links joined to anchors by cluster_id, never the display name), then tags() over the memoized Themes::all; hub/index.php calls it only for level cluster. No tags before the seed or after Undo: with no theme_links rows, or on any failure, it returns [] (tested with r3c's before-seed and after-Undo checks). Tests ec=0 paused and unpaused: themes 64 (the new community checks: tagged by its anchors, two themes both, none without an anchor), zones-coming-soon 10, place-cleanup-pages 11. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "c37c6db7b977156a18ac1fe20bfee5c9b1187b332007bc60f8238b2bea4127fd",
+   "at": "2026-12-31T01:57:46Z"
   }
  ]
 }
