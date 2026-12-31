@@ -19,8 +19,8 @@ Otherwise it waits, and the reason is told on the PR once per head and reason (s
 Release PRs are left to release_send.py next/send/land, unchanged. A PR touching the workflows, .claude/, CLAUDE.md, README.md, decisions/ or the
 code the workflow runs, all of tools/page-audit/ and tools/pm-task/ but their test folders, and releases/rules.json (PERSON_ONLY, GATE_CODE;
 Release & QA, moves 23228, 23232) is never merged here, Go or not: it stays for a person, and
-the PR is told so once per head. Draft PRs and PRs with no ticket are skipped (a session's own
-handoff and docs PRs keep their standing OK). Test: tools/workflow-tests/test_merge_reviewed_pr.py.
+the PR is told so once per head. Draft PRs are skipped; a PR with no ticket is skipped too (a session's own
+handoff and docs PRs keep their standing OK), but told once per head what to add (no_ticket_note; support move 486). Test: tools/workflow-tests/test_merge_reviewed_pr.py.
 """
 import hashlib, re
 
@@ -101,6 +101,13 @@ def review_problem(moves, ticket, head, authors):
     return ''
 
 
+def no_ticket_note(n, head):
+    """Pure: what PR #n is told when its branch and body name no ticket (support move 486: PRs #3021, #3024 waited without a word)."""
+    return ('PR #%d (head %s) names no ticket, so release-send cannot read a Release & QA Go for it and does not merge it. To be merged on a '
+            'recorded Go, add one of: a "Ticket: #<id>" line in the PR body, a "Support ticket: <key>" line, or a branch name ending in -<id>; '
+            'release-send reads it on its next run.' % (n, head[:12]))
+
+
 def verdict(pr, files, moves, commit_messages, runs):
     """Pure: ('skip'|'wait'|'merge', ticket, [why], authors) for one open PR."""
     head, branch = str(pr['head']['sha']), str(pr['head']['ref'])
@@ -138,6 +145,10 @@ def run(gh, cwd=rs.DOCS):
         except RuntimeError:
             msgs = ''
         t = ticket_of(pr['head']['ref'], pr.get('body'))
+        if t is None and (pr['head'].get('repo') or {}).get('full_name') == rs.REPO:   # support move 486: say why, once per head
+            session_tell.tell(gh, n, '', 'wait', 'reviewed noticket %s' % head[:12], no_ticket_note(n, head))
+            print('PR #%d skipped: names no ticket' % n)
+            continue
         moves = rs.moves_history(t, cwd) if t is not None else []
         state, ticket, why, _ = verdict(pr, files, moves, msgs, gh.check_runs(head) if t is not None else [])
         if state == 'skip':
