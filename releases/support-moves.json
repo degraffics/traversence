@@ -21647,6 +21647,19 @@
    "evidence": "Not a Go for the whole item. Read in this job against the mirror at $SITE_APP: ticket.php PASS (27 checks, 0 failed); ticket_layout.php PASS (18 checks, 0 failed); ticket.mjs PASS at 1280 and 390 with no sideways scroll (47 checks, 0 failed). NOT verified: (a) 'live and byte-checked': this job cannot read the live site or its byte check, and so cannot confirm /admin/backoffice/support and /admin/backoffice/support/<id> open live for the Founder. (b) engine.php (moves one ticket through every status) FAILS here: the mirror at $SITE_ROOT has no app/migrations/ (2026-12-18_support_queue.sql missing), so the support_tickets table is never created and it dies with 'Unknown table lv_main.support_tickets'. Likely a test-environment gap, not proven a code defect; page.mjs also could not run (it loads file:///.../short.html, not a served page). Needed: a live-read of both pages at 1280 and 390 as the Founder plus the byte check, and engine.php run where app/migrations is laid out.",
    "actions": [],
    "session": "st-1598-261231220011"
+  },
+  {
+   "n": 1614,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 named-test refusal (21:38, head 214c7555): not reproduced. zone-guard passes run as donewhen runs it (main merged, mirror dae4f3a, MariaDB up), under php -n with/without iconv and with xdebug, 2 s; CI's send job took 17 s, so not the 120 s limit. CI runner is Ubuntu 26.04, so PHP newer than 8.3 here: the likely difference; output private, artifact host blocked. Test-only hardening pushed (zip unchanged 72cc86cf): setAccessible only before PHP 8.1, fuzz 1500 cases a mode, fixed letters, 1 s timing bounds. At context stop: hand-off in handoffs/326-r3d2b2.md.",
+   "role": "builder",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "links": [],
+   "evidence": "r3d2b2 named-test refusal (21:38, head 214c7555): not reproduced. zone-guard passes run as donewhen runs it (main merged, mirror dae4f3a, MariaDB up), under php -n with/without iconv and with xdebug, 2 s; CI's send job took 17 s, so not the 120 s limit. CI runner is Ubuntu 26.04, so PHP newer than 8.3 here: the likely difference; output private, artifact host blocked. Test-only hardening pushed (zip unchanged 72cc86cf): setAccessible only before PHP 8.1, fuzz 1500 cases a mode, fixed letters, 1 s timing bounds. At context stop: hand-off in handoffs/326-r3d2b2.md.",
+   "ticket": 326,
+   "context_k": 185,
+   "at": "2026-12-31T22:28:01Z"
   }
  ]
 }
