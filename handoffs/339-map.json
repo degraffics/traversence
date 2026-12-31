@@ -159,9 +159,8 @@
      "live mirror"
     ],
     "found": [
-     "handoffs/339-r3.md part 2c (planned here)",
-     "FAQ 2650 (promises our team asks the owner first: now on their page)",
-     "nothing live asks an owner"
+     "handoffs/339-r3.md:161 Still to build (part 2c): the owner's \"Is this also yours?\" (planned, nothing live asks an owner)",
+     "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md:2 Never without asking you (the promise this keeps)"
     ]
    }
   },
@@ -183,8 +182,8 @@
      "live mirror"
     ],
     "found": [
-     "ListingIdentity::merges and lastRun (live, no page draws them; closeStep's words point at the ledger)",
-     "DataCleanup's 'Undo this pass' (the pattern followed)"
+     "app/lib/ListingIdentity.php:1062 merges and app/lib/ListingIdentity.php:1056 lastRun (live, no page draws them)",
+     "handoffs/339-r3.md:161 Still to build (part 2c): the ledger, Undo this run, a preview, Run now"
     ]
    }
   }
@@ -192,15 +191,21 @@
  "done_when": [
   {
    "page": "/admin/insights/cleanup#twins",
-   "account": "test Executive",
+   "account": "executive",
    "width": 390,
-   "element": "#339 r3d (part 2c): the duplicate check's card: last daily check, last check on a change, the earlier-joins check, Preview the next check (nothing changed), Run the check now, joins by run with Undo and Undo this run, no record numbers"
+   "element": "#339 r3d (part 2c): the duplicate check's card: its lines in plain words, joins by run with Undo and Undo this run, Preview the next check (nothing changed), Run the check now; and the owner's \"Is this also yours?\": asked only for a claimed pair off a nation's land, not a public place, with a point, never held hidden or another owner's; Yes, No, Not sure and each Undo",
+   "expected": "92 ok, 0 failed on MariaDB with part 2b's zip and this zip laid over the live mirror (owner-ledger-db.php 39 ok inside it)",
+   "stage": "Build",
+   "tool": "tools/identity-tests/variants-db.php"
   },
   {
    "page": "/business/<test business>#twins",
-   "account": "test business owner",
+   "account": "owner",
    "width": 390,
-   "element": "Is this also yours?: Yes, No, Not sure each with Undo; never a pair on a nation's land, at a public place, without a map point, held hidden or another owner's"
+   "element": "the owner's card and its answers, each with Undo, no record numbers",
+   "expected": "39 ok, 0 failed on MariaDB (37 ok and one skip without part 2b)",
+   "stage": "Build",
+   "tool": "tools/identity-tests/owner-ledger-db.php"
   }
  ],
  "kinds": [
