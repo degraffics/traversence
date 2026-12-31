@@ -19880,6 +19880,24 @@
    "verdict": "go",
    "sha": "a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688",
    "at": "2026-12-31T19:58:33Z"
+  },
+  {
+   "n": 1481,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go on a458c389 (PR #3097 head f63294ca; vs de67a927 only app/lib/ZoneSuggester.php and release.json changed). Passed: zone-guard 176 (also php -n at LC_ALL=C with neither intl nor iconv, and with iconv), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38 on mirror 21dfeec full tree; php -l clean, nothing past 8.0; realistic 120-char mixed held name vs 1000 chars 3 ms. Blocking: [A] unmark() fails OPEN, a regression from de67a927: strip_tags() eats from a bare '<' to the end, and $isHeld checks only the stripped text. With 'Kiva Spring' held, 'gallup-nm = <Kiva Spring', 'Pine <3 Kiva Spring' and 'x<y Kiva Spring' are TAKEN and stored as typed (de67a927 refused all three as held), and '<Kiva Spring = Pine Country' is dropped with no refusal at all. Fix: check the raw text and the unmarked text (held if either matches); strip only well-formed tags and comments; test those four lines in both slots. [B] heldMatch() is not linear: $enter() runs a fresh closure for every state that completes, so the cost per character is about pattern\u00b2. Held 'abc'+\u0142 x100 vs 'abc'+'lh' x498+'z' takes 0.4 s, x200 2.6 s, x400 26 s; 'abc'+\u00e9 x400 vs 'abc'+e x996+'z' takes 3.6 s. MATCH_MAX allows a 1000-slot pattern, and a max_execution_time fatal can't be caught. Fix: one closure pass per character with a shared done set (or a bitset per token), so a step costs O(states); test 400 optional/4-spelling letters vs 1000 chars under 50 ms. Answers: (C) yes, aliases match whole words only: 'Dinosaur Country' is refused as Navajo Nation's name here, and a squeezed 'dine' also hits 'Gardiner'. Use hasWords on foldNorm for aliases, squeezed only for aliases of 6+ plain letters, with folded letters required (no empty spelling). (D) the '<Cherokee word> Falls' over-refusal is accepted as safe-side for now: the refusal says held, and the editor renames. Hand-off for the session manager: builder session_01CXLi5ivtHVyDYZksQY9hUp is at 175k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5m8FhXCeezfwG5iKym",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go on a458c389 (PR #3097 head f63294ca; vs de67a927 only app/lib/ZoneSuggester.php and release.json changed). Passed: zone-guard 176 (also php -n at LC_ALL=C with neither intl nor iconv, and with iconv), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38 on mirror 21dfeec full tree; php -l clean, nothing past 8.0; realistic 120-char mixed held name vs 1000 chars 3 ms. Blocking: [A] unmark() fails OPEN, a regression from de67a927: strip_tags() eats from a bare '<' to the end, and $isHeld checks only the stripped text. With 'Kiva Spring' held, 'gallup-nm = <Kiva Spring', 'Pine <3 Kiva Spring' and 'x<y Kiva Spring' are TAKEN and stored as typed (de67a927 refused all three as held), and '<Kiva Spring = Pine Country' is dropped with no refusal at all. Fix: check the raw text and the unmarked text (held if either matches); strip only well-formed tags and comments; test those four lines in both slots. [B] heldMatch() is not linear: $enter() runs a fresh closure for every state that completes, so the cost per character is about pattern\u00b2. Held 'abc'+\u0142 x100 vs 'abc'+'lh' x498+'z' takes 0.4 s, x200 2.6 s, x400 26 s; 'abc'+\u00e9 x400 vs 'abc'+e x996+'z' takes 3.6 s. MATCH_MAX allows a 1000-slot pattern, and a max_execution_time fatal can't be caught. Fix: one closure pass per character with a shared done set (or a bitset per token), so a step costs O(states); test 400 optional/4-spelling letters vs 1000 chars under 50 ms. Answers: (C) yes, aliases match whole words only: 'Dinosaur Country' is refused as Navajo Nation's name here, and a squeezed 'dine' also hits 'Gardiner'. Use hasWords on foldNorm for aliases, squeezed only for aliases of 6+ plain letters, with folded letters required (no empty spelling). (D) the '<Cherokee word> Falls' over-refusal is accepted as safe-side for now: the refusal says held, and the editor renames. Hand-off for the session manager: builder session_01CXLi5ivtHVyDYZksQY9hUp is at 175k context, past 150k, so no fur",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "a458c3895c9ddfaca768d97a71439433e37a4afc7bd2eae4f1b51a5e1271b688",
+   "handoff_for": [
+    "session_01CXLi5ivtHVyDYZksQY9hUp"
+   ],
+   "at": "2026-12-31T20:00:12Z"
   }
  ]
 }
