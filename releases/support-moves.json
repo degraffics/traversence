@@ -21155,6 +21155,21 @@
    "verdict": "go",
    "sha": "72cc86cf684bca6770838ad2687e59d14667519df7390f3e355288ecc0adbc56",
    "at": "2026-12-31T20:39:51Z"
+  },
+  {
+   "n": 1574,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3d2b2 final (place-funnel-r3d2b2.zip 72cc86cf, PR #3097 head cd23cad0), replacing Go 1569 (80f503ad, held for the CTO's 1568 [F]). Against the newest mirror 4561126 (Sync 20:18, the zip's base): zip check clean as the handover's session, same 5 files, nothing dropped; map check Go. The only code change from 80f503ad is one line in heldMatch: with atStart, no tokens are re-entered, so upTo and from start at 0 and every completion counts (the [w(0,3), x, y] on 'axy' case); the other files are byte-identical. Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver pass. zone-guard at LC_ALL=C: 209 ok with full extensions, 209 under php -n with neither intl nor iconv, 209 with iconv only (with the new seeded reference test). Lint clean, nothing past PHP 8.0; no migrations. Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3d2b2 final (place-funnel-r3d2b2.zip 72cc86cf, PR #3097 head cd23cad0), replacing Go 1569 (80f503ad, held for the CTO's 1568 [F]). Against the newest mirror 4561126 (Sync 20:18, the zip's base): zip check clean as the handover's session, same 5 files, nothing dropped; map check Go. The only code change from 80f503ad is one line in heldMatch: with atStart, no tokens are re-entered, so upTo and from start at 0 and every completion counts (the [w(0,3), x, y] on 'axy' case); the other files are byte-identical. Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver pass. zone-guard at LC_ALL=C: 209 ok with full extensions, 209 under php -n with neither intl nor iconv, 209 with iconv only (with the new seeded reference test). Lint clean, nothing past PHP 8.0; no migrations. Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "72cc86cf684bca6770838ad2687e59d14667519df7390f3e355288ecc0adbc56",
+   "at": "2026-12-31T20:40:04Z"
   }
  ]
 }
