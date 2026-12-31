@@ -131,11 +131,11 @@ jobs:
           echo "ok=$ok" >> "$GITHUB_OUTPUT"; grep '^route_' cap.txt >> "$GITHUB_OUTPUT" || true
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$ok" != "1" ]; then
-            python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode $MODE, run ${{ github.run_id }}: $why. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM run waits for capacity (#2035): mode $MODE, run ${{ github.run_id }}: $why. The site starts it again on the event that frees capacity (DecidingPm::resume)."
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
             echo "::notice::this run waits: $why"
           else
-            python3 tools/page-audit/queue.py record 2035 decision --note "PM run ${{ github.run_id }} routes (#2035), mode $MODE: $line" || true
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM run ${{ github.run_id }} routes (#2035), mode $MODE: $line" || true
           fi
       # #2061 r2a (the CEO's brief, item 6): the queue is read once, directly: /api/queue-read.php answers the same export as the browser
       # read (app/lib/QueueRead.php, live-read-queue.mjs's fields) with the health token, in seconds and with no browser to install
@@ -198,7 +198,7 @@ jobs:
           fi
           echo "lane=$lane" >> "$GITHUB_OUTPUT"
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/page-audit/queue.py record 2035 decision --note "PM triage run ${{ github.run_id }}: $N_TICKETS tickets ($N_STALE stale, taken again); route: $lane, because $because." || true
+          python3 tools/page-audit/run_record.py record 2035 decision --note "PM triage run ${{ github.run_id }}: $N_TICKETS tickets ($N_STALE stale, taken again); route: $lane, because $because." || true
       - name: The burn-down on #2035 (open, closed or merged, verified Done, Jason's own requests)
         if: env.BURNDOWN == '1' || env.MODE == 'burndown'
         env:
@@ -209,7 +209,7 @@ jobs:
           python3 tools/pm-run/triage.py burndown live-read/queue.json --done research/ai-results/2035-triage --history "$BD" --stale-hours "$STALE_HOURS" --out /tmp/bd.json | tee bd.txt
           line=$(sed -n 's/^line=//p' bd.txt)
           for i in 1 2 3 4 5; do git pull -q --rebase origin main; cp /tmp/bd.json "$BD"; git add "$BD"; git commit -q -m "PM burn-down (#2035), run ${{ github.run_id }}" || true; git push -q origin HEAD:main && break; sleep $((i * 3)); done
-          python3 tools/page-audit/queue.py record 2035 result --note "$line ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python3 tools/page-audit/run_record.py record 2035 result --note "$line ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - id: g
         name: The Do groups ready to deliver
         if: steps.cap.outputs.ok == '1' && env.MODE == 'deliver'
@@ -260,7 +260,7 @@ jobs:
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           word=$([ "$MODE" = deliver ] && echo delivery || echo triage)
           if [ "${{ job.status }}" = "failure" ]; then what="its read failed before any ticket was taken (see the run's log)"; else what="nothing ready to take ($( [ "$MODE" = deliver ] && echo "no Do group is ready to deliver or plan: $SKIPPED$( [ -n "$LOCK_SKIPPED" ] && [ "${LOCK_SKIPPED%%:*}" != 0 ] && echo "; held by the other runs' locks (#752): $LOCK_SKIPPED")" || echo "every open ticket has its verdict"))"; fi
-          python3 tools/page-audit/queue.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          python3 tools/page-audit/run_record.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
   triage:
     # site-tests: none (it sorts tickets into lanes; a test runs in deliver, through the one setup; #2377)
     needs: read
@@ -317,7 +317,7 @@ jobs:
           out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
           echo "out=$out" >> "$GITHUB_OUTPUT"
           if [ "$out" = 1 ]; then
-            python3 tools/page-audit/queue.py record 2035 decision --note "PM triage run ${{ github.run_id }} batch ${{ matrix.b }}: route: batch, because $because. The run is asked again on the Batch lane (pm-run, mode triage, lane batch)." || true
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM triage run ${{ github.run_id }} batch ${{ matrix.b }}: route: batch, because $because. The run is asked again on the Batch lane (pm-run, mode triage, lane batch)." || true
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/pm-run.yml/dispatches" -f ref=main -f 'inputs[mode]=triage' -f 'inputs[lane]=batch' || echo "::warning::the Batch-lane run wasn't asked; the next run takes the Batch lane from the pool's state"
             echo "::notice::route: batch, because $because"
           fi
@@ -375,7 +375,7 @@ jobs:
           else
             echo "::warning::batch $id not ended after the wait: its answers are fetched by a later run (batch.py fetch $id)"
           fi
-          [ -s moves.json ] && python3 tools/page-audit/queue.py batch moves.json || true
+          [ -s moves.json ] && python3 tools/page-audit/run_record.py batch moves.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -438,7 +438,7 @@ jobs:
           python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step review --commit | tee pool.txt
           out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
           echo "out=$out" >> "$GITHUB_OUTPUT"
-          [ "$out" != 1 ] || python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode triage, run ${{ github.run_id }} review: route: wait, because $because. Its verdicts are triaged again by the next run." || true
+          [ "$out" != 1 ] || python3 tools/page-audit/run_record.py record 2035 decision --note "PM run waits for capacity (#2035): mode triage, run ${{ github.run_id }} review: route: wait, because $because. Its verdicts are triaged again by the next run." || true
       - name: The review's check
         if: steps.pool.outputs.out != '1'
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
@@ -492,10 +492,10 @@ jobs:
           python3 tools/pm-run/triage.py plan batches verdicts --review review/review.json --key "$KEY" --move 1 --out /tmp/probe.json --summary /tmp/probe-summary.json > /tmp/probe.txt
           n=$(sed -n 's/^n=//p' /tmp/probe.txt); line=$(sed -n 's/^line=//p' /tmp/probe.txt)
           if [ "${n:-0}" = "0" ]; then
-            python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }}: no batch's verdicts passed their check, so nothing applied; the next run takes them (cost \$$cost). https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            python3 tools/page-audit/run_record.py record 2035 result --note "PM triage run ${{ github.run_id }}: no batch's verdicts passed their check, so nothing applied; the next run takes them (cost \$$cost). https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             exit 0
           fi
-          mv_out=$(python3 tools/page-audit/queue.py record 2035 decision --note "PM triage run ${{ github.run_id }} (the deciding PM, Part 1): $line. Verdicts, the executives' spot-check and the plan: $RUN/ on main; applied as $KEY. Undo: queue.py undo-review 2035 $KEY")
+          mv_out=$(python3 tools/page-audit/run_record.py record 2035 decision --note "PM triage run ${{ github.run_id }} (the deciding PM, Part 1): $line. Verdicts, the executives' spot-check and the plan: $RUN/ on main; applied as $KEY. Undo: queue.py undo-review 2035 $KEY")
           echo "$mv_out"; move=$(echo "$mv_out" | sed -n 's/^Move \([0-9]*\) .*/\1/p')
           mkdir -p "$RUN"
           python3 tools/pm-run/triage.py plan batches verdicts --review review/review.json --key "$KEY" --move "$move" --out "research/ai-results/2035-triage/apply-${{ github.run_id }}.json" --summary "$RUN/summary.json"
@@ -513,7 +513,7 @@ jobs:
           git commit -q -m "PM triage run ${{ github.run_id }} (#2035): $line"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 3)); done
           python3 tools/page-audit/queue.py apply-review 2035 "research/ai-results/2035-triage/apply-${{ github.run_id }}.json"
-          python3 tools/page-audit/queue.py record 2035 result --note "PM triage run ${{ github.run_id }} sent to the site as $KEY: $line; cost \$$cost (the PM's and the executives' calls). Tier 5 for the CEO: $(python3 -c "import json; print(', '.join('#%d' % t['id'] for t in json.load(open('$RUN/summary.json'))['tier5']) or 'none')"). Critical closed: $(python3 -c "import json; print('; '.join('#%d %s%s: %s' % (t['id'], t['verdict'], (' into #%s' % t['into']) if t.get('into') else '', t['why']) for t in json.load(open('$RUN/summary.json')).get('critical_closed', [])) or 'none')"). Undo: queue.py undo-review 2035 $KEY"
+          python3 tools/page-audit/run_record.py record 2035 result --note "PM triage run ${{ github.run_id }} sent to the site as $KEY: $line; cost \$$cost (the PM's and the executives' calls). Tier 5 for the CEO: $(python3 -c "import json; print(', '.join('#%d' % t['id'] for t in json.load(open('$RUN/summary.json'))['tier5']) or 'none')"). Critical closed: $(python3 -c "import json; print('; '.join('#%d %s%s: %s' % (t['id'], t['verdict'], (' into #%s' % t['into']) if t.get('into') else '', t['why']) for t in json.load(open('$RUN/summary.json')).get('critical_closed', [])) or 'none')"). Undo: queue.py undo-review 2035 $KEY"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || echo "::warning::queue-ping not asked; its 10-minute run applies the moves"
   deliver:
     # Part 2: one group a job, one after another (one release at a time, R10; max-parallel 1)
@@ -607,7 +607,7 @@ jobs:
           for i in $(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))"); do
             if ! w=$(python3 tools/pm-run/triage.py taken "$i" --run "${{ github.run_id }}" --moves releases/queue-moves.json); then
               python3 -c "import json,sys; g=json.load(open('$G')); g['tickets']=[t for t in g['tickets'] if int(t['id']) != $i]; json.dump(g, open('$G','w'), ensure_ascii=False)"
-              python3 tools/page-audit/queue.py record 2035 decision --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e: a taken ticket is never planned or delivered by another)." || true
+              python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e: a taken ticket is never planned or delivered by another)." || true
             fi
           done
           ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))")
@@ -617,9 +617,9 @@ jobs:
             again=$(python3 -c "import json; print(next((t.get('retake') or '' for t in json.load(open('$G'))['tickets'] if int(t['id']) == $i), ''))")
             # the earlier delivery's claims go with it: its zip lived only on its runner (#199 stopped on run 49863476884's FounderMail.php claim)
             [ -z "$again" ] || python3 -c "import json; [print(b) for t in json.load(open('$G'))['tickets'] if int(t['id']) == $i for b in (t.get('retake_by') or [])]" | while read -r by; do python3 tools/page-audit/checkout.py release --session "$by" || true; done
-            [ -z "$again" ] || python3 tools/page-audit/queue.py record "$i" answer --role project-manager --as "$PM_AS" --note "PM delivery (#2035) answer: $again, so pm-run ${{ github.run_id }} takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks)." || true
+            [ -z "$again" ] || python3 tools/page-audit/run_record.py record "$i" answer --role project-manager --as "$PM_AS" --note "PM delivery (#2035) answer: $again, so pm-run ${{ github.run_id }} takes it again now; send.py checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks)." || true
             python3 tools/page-audit/queue.py stage "$i" building --as "$PM_AS" || true
-            python3 tools/page-audit/queue.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. Build: $BUILD_ROUTE. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins)."
+            python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. Build: $BUILD_ROUTE. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins)."
           done
           echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "lead=${ids%% *}" >> "$GITHUB_OUTPUT"
           { echo 'text<<EOF_DELIVER_2035'; python3 tools/pm-run/triage.py deliver-brief "$G" --key "${{ github.run_id }}"; echo 'EOF_DELIVER_2035'; } >> "$GITHUB_OUTPUT"
@@ -656,7 +656,7 @@ jobs:
           ids="$IDS"
           if [ "$CAP_OK" = "1" ] && [ -z "$ids" ]; then exit 0; fi   # every ticket was taken since the read: said on #2035 above
           if [ "$CAP_OK" != "1" ]; then
-            python3 tools/page-audit/queue.py record 2035 decision --as "$PM_AS" --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} group ${{ matrix.g }}: $CAP_WHY. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} group ${{ matrix.g }}: $CAP_WHY. The site starts it again on the event that frees capacity (DecidingPm::resume)."
             exit 0
           fi
           python3 tools/pm-run/triage.py result "$EXEC_FILE" > res.txt || echo "status=failed" > res.txt
@@ -684,13 +684,13 @@ jobs:
               dw=$(python3 -c "import json,sys; print(next((t.get('done_when') or '' for t in json.load(open('groups/g${{ matrix.g }}.json'))['tickets'] if int(t['id']) == $i), ''))")
               python3 tools/page-audit/queue.py done-when "$i" "$(printf '%s\n\nStill to do (a partial delivery, pm-run %s): %s' "$dw" "${{ github.run_id }}" "$rest")" --as "$PM_AS" --live-only "a partial delivery's rest added to its Done when as planned (#2067 r2g)" || true
             fi
-            python3 tools/page-audit/queue.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $ts · $([ "$ts" != "$st" ] && [ -n "$tw" ] && printf '%s · ' "$tw")$line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            python3 tools/page-audit/run_record.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $ts · $([ "$ts" != "$st" ] && [ -n "$tw" ] && printf '%s · ' "$tw")$line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             # #2061 r2e: an event or umbrella ticket becomes its watched condition (#118), a review record goes to its reviewer lane (#637)
-            [ -z "$ak" ] || python3 tools/page-audit/queue.py record "$i" "$ak" $([ "$ak" = decision ] && echo --role project-manager) --as "$PM_AS" --note "$an" || true
+            [ -z "$ak" ] || python3 tools/page-audit/run_record.py record "$i" "$ak" $([ "$ak" = decision ] && echo --role project-manager) --as "$PM_AS" --note "$an" || true
           done
           # #2061 r2e: the group's summary is its tickets' own verdicts ("done" said for #160 and #81, both partial)
           gst=$(python3 tools/pm-run/triage.py group-status $sts)
-          python3 tools/page-audit/queue.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${{ matrix.g }} (#${ids// /, #}): ${gst:-$st} (${per%; }) · $line; cost \$$cost"
+          python3 tools/page-audit/run_record.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${{ matrix.g }} (#${ids// /, #}): ${gst:-$st} (${per%; }) · $line; cost \$$cost"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
       - name: Keep the call's steps with the run for one day
         if: always() && steps.claude.outputs.execution_file != ''
@@ -750,11 +750,11 @@ jobs:
           python3 tools/pm-run/triage.py plan-take "$P" --run "${{ github.run_id }}" --moves releases/queue-moves.json --locks releases/pm-locks.json > take.txt || echo "ids=" > take.txt
           while IFS=$'\t' read -r i w; do
             [ -n "$i" ] || continue
-            python3 tools/page-audit/queue.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e)." || true
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e)." || true
           done < <(sed -n 's/^left=//p' take.txt)
           took=$(sed -n 's/^took_next=//p' take.txt)
           if [ -n "$took" ]; then
-            python3 tools/page-audit/queue.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} takes its next candidate, \"$took\" (#$(sed -n 's/^ids=//p' take.txt | sed 's/ /, #/g')): its own were taken since the read (#2067 r6)." || true
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} takes its next candidate, \"$took\" (#$(sed -n 's/^ids=//p' take.txt | sed 's/ /, #/g')): its own were taken since the read (#2067 r6)." || true
           fi
           [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
@@ -769,10 +769,10 @@ jobs:
           [ -n "$ids" ] || r=none   # every ticket was taken since the read: no plan call
           echo "route=$r" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
           if [ "$r" = wait ]; then
-            python3 tools/page-audit/queue.py record 2035 decision --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): route: wait, because $because. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): route: wait, because $because. The site starts it again on the event that frees capacity (DecidingPm::resume)."
           else
             for i in $ids; do
-              python3 tools/page-audit/queue.py record "$i" decision --role project-manager --note "PM plan (#2035): route: $r, because $because. pm-run ${{ github.run_id }} plans its scope and Done when (with #${ids// /, #})$([ "$r" = batch ] && echo '; the site'"'"'s scope call does it by the Batch API (DecidingPm::plans)')."
+              python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --note "PM plan (#2035): route: $r, because $because. pm-run ${{ github.run_id }} plans its scope and Done when (with #${ids// /, #})$([ "$r" = batch ] && echo '; the site'"'"'s scope call does it by the Batch API (DecidingPm::plans)')."
             done
           fi
           { echo 'text<<EOF_PLAN_2035'; python3 tools/pm-run/triage.py plan-brief "$P" --key "${{ github.run_id }}"; echo 'EOF_PLAN_2035'; } >> "$GITHUB_OUTPUT"
@@ -783,7 +783,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: ${{ steps.r.outputs.text }}
-          claude_args: --max-turns 60 --allowedTools "Read,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/page-audit/queue.py:*)"
+          claude_args: --max-turns 60 --allowedTools "Read,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/page-audit/queue.py:*),Bash(python3 tools/page-audit/run_record.py:*)"
         continue-on-error: true   # #2067 r5b: the next step reads why it ended
       - name: The plan call's result and cost on #2035
         if: always() && steps.claude.outcome != 'skipped' && (steps.r.outputs.route == 'agent' || steps.r.outputs.route == 'session')
@@ -796,8 +796,8 @@ jobs:
           python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step plan --commit | tee pool.txt
           if [ "$(sed -n 's/^out=//p' pool.txt)" = 1 ]; then
             because=$(sed -n 's/^because=//p' pool.txt)
-            for i in $IDS; do python3 tools/page-audit/queue.py record "$i" decision --role project-manager --note "PM plan (#2035): route: batch, because $because. pm-run ${{ github.run_id }}'s plan call found the plan pool out; the site's scope call does it by the Batch API (DecidingPm::plans)." || true; done
-            python3 tools/page-audit/queue.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${IDS// /, #}): route: batch, because $because" || true
+            for i in $IDS; do python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --note "PM plan (#2035): route: batch, because $because. pm-run ${{ github.run_id }}'s plan call found the plan pool out; the site's scope call does it by the Batch API (DecidingPm::plans)." || true; done
+            python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${IDS// /, #}): route: batch, because $because" || true
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
             exit 0
           fi
@@ -805,7 +805,7 @@ jobs:
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
           cost=$(python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//')
           ids="$IDS"
-          python3 tools/page-audit/queue.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): $st · $line · cost \$$cost"
+          python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): $st · $line · cost \$$cost"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
   end:
     # #2035 r3g (item 0): the run's one end record. A plan or group result is posted while other jobs still run (plan 000 of 49940076198
@@ -835,5 +835,5 @@ jobs:
           python3 tools/page-audit/checkout.py release-live || true
           # #752: the run's lock on its tickets and files ends with it (an ended run's lock also frees by itself at the next take)
           python3 tools/pm-run/lock.py free --run "${{ github.run_id }}" || true
-          python3 tools/page-audit/queue.py record 2035 result --note "PM run ${{ github.run_id }} ended (#2035): mode $MODE; jobs: $jobs. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python3 tools/page-audit/run_record.py record 2035 result --note "PM run ${{ github.run_id }} ended (#2035): mode $MODE; jobs: $jobs. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
