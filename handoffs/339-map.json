@@ -206,6 +206,15 @@
    "expected": "39 ok, 0 failed on MariaDB (37 ok and one skip without part 2b)",
    "stage": "Build",
    "tool": "tools/identity-tests/owner-ledger-db.php"
+  },
+  {
+   "page": "/admin/insights/cleanup",
+   "account": "executive",
+   "width": 1280,
+   "element": "#twins",
+   "expected": "Listed twice: the duplicate check",
+   "stage": "Verify",
+   "tool": "live-read:expected"
   }
  ],
  "kinds": [
@@ -218,5 +227,10 @@
   "EngineCase::open: pulseItems, pulseSteps, Operations' board line: an owner's question no longer counts as our team's step",
   "OpenLoads::recheck: OpenLoads::run (batches) and loads.php after its reply: same arguments, now recheckNow(..., 'load')",
   "ListingIdentity::undo (live signature, part 2a's $then): IdentityLedger::undoRun, cleanup id_undo, IdentityOwner Undo"
- ]
+ ],
+ "placement": {
+  "module": "insights",
+  "aos_workspace": 10,
+  "quote": "On-demand search engine workbench, 5 W's lexicon parser"
+ }
 }
