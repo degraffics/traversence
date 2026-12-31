@@ -20776,6 +20776,19 @@
    "evidence": "Planning change for r3d2b2 after ten rounds of held-name No-gos (1368 to 1544), each a new way to disguise a held or nation's name on the typed side. The fix closes the whole class rather than chasing variants. (1) The typed side is plain ASCII only: after stripping well-formed tags and decoding entities, any character outside printable ASCII refuses the line, with 'uses letters the site can't check; use plain letters' and nothing kept. There is no folding of the typed side, so no look-alike, accent, iconv or locale path. (2) The held side keeps building plain alternatives from the raw name (digraphs both ways, optional and wildcard letters) and matches them against the ASCII text with the bounded bitset matcher, failing closed. (3) A nation's name or alias is refused where it starts a word, in both the spaced form and the squeezed run of the remaining words ('Dine Country', 'DineCountry', 'D-i-n-e Country'), and never mid-word ('Gardiner'). Zone names are working names chosen by staff, so plain letters cost nothing real.",
    "ticket": 326,
    "at": "2026-12-31T20:24:45Z"
+  },
+  {
+   "n": 1547,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d round 2 for Release & QA No-go 1515: (1) Run now passes only the check's own daily switch: IdentityLedger::runWhyNot/runNow refuse under the master switch, W2 or a Control Board pause (master:all, wf:W2, task:recheck), the button greyed with the reason (renders handoffs/339-r3/2c/cleanup-paused-390/1280.png); (2) the owner's Undo refused past 30 days on the server, way forward via Help (FAQ 2650 says so); Guard 1519's notes folded in (answered cards leave once publicPlace holds; preview owner count via parties()). Tests on mirror 4561126: owner-ledger-db 54/0 (15 new), variants-db 92/0, variants 90/0, identity.php 35/1 as live, pause-tests all passed. Zip check clean, map check Go, preflight passed. Zip sha256 8602d2de50b3eba1afb79eec27fcc510babdaabadfc6a8d73d553f767741af79, PR #3104 head ad2ff2ef.",
+   "role": "builder",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "links": [],
+   "evidence": "r3d round 2 for Release & QA No-go 1515: (1) Run now passes only the check's own daily switch: IdentityLedger::runWhyNot/runNow refuse under the master switch, W2 or a Control Board pause (master:all, wf:W2, task:recheck), the button greyed with the reason (renders handoffs/339-r3/2c/cleanup-paused-390/1280.png); (2) the owner's Undo refused past 30 days on the server, way forward via Help (FAQ 2650 says so); Guard 1519's notes folded in (answered cards leave once publicPlace holds; preview owner count via parties()). Tests on mirror 4561126: owner-ledger-db 54/0 (15 new), variants-db 92/0, variants 90/0, identity.php 35/1 as live, pause-tests all passed. Zip check clean, map check Go, preflight passed. Zip sha256 8602d2de50b3eba1afb79eec27fcc510babdaabadfc6a8d73d553f767741af79, PR #3104 head ad2ff2ef.",
+   "ticket": 339,
+   "context_k": 112,
+   "at": "2026-12-31T20:25:06Z"
   }
  ]
 }
