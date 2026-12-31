@@ -65,6 +65,7 @@ and the portal's routers and endpoints, the sitemap) are live like any other.*
 | `/qr/` | GO Codes and QR codes | — | Live (P6, 2026-11-13) |
 | `/qr/cart.php` | Buying GO Codes | — | Live (P6, 2026-11-13) |
 | `/qr/manage.php` | Managing your GO Codes | — | Live (P6, 2026-11-13) |
+| `/qr/offer.php` | A GO Code of ours offered to your account (only that account sees it; support #322 C2e) | — | Coming (C2e, 2026-12-31) |
 | `/takedown.php` | Ask us to take something down (0133) | — | Live (P6, 2026-11-13) |
 | `/two-step.php` | Two-step sign-in | — | Live (P6, 2026-11-13) |
 | `/verify-listing.php` | Verify a listing (from its link) | — | Live (P6, 2026-11-13) |
