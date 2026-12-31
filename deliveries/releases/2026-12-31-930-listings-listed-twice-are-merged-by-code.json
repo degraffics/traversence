@@ -1,0 +1,66 @@
+{
+    "id": 930,
+    "title": "Listings listed twice are merged by code: the identity recheck switched on, its backlog run once, Undo that shows a hidden find (listing-dupes r3, part 1)",
+    "why": "Support #339 (listing-dupes), r3 part 1: planning Go moves 1216/1218 (r3 in move 1216's plan: 'the recheck switched on by code, backlog once, events, ledger/Undo; CTO and Guard tier4'); start move 1328. r2 (Release #927) made the identity check see names and addresses written another way, but nothing merges the backlog: the recheck's task was added off ('a person switches it on') and its job was not in Scheduler::AUTO, against Jason 2026-11-15 'a recheck not a pass to human for review' (handoffs/duplicates.md). Fix, extended in place (R3): (1) ListingIdentity::ensureTask adds the recheck's own task on, the migration switches on the one added off (only while its off_why is still 'Added switched off…', so a person's off switch stands), and identity_recheck_tick is in Scheduler::AUTO (cron set up by code). It still runs only while the master switch and W2 are on (ListingIdentity::off, unchanged). (2) recheckBacklog: one job runs recheckTick run after run, each starting when the one before ends (no timer), while a run stopped at run_merges or never-checked listings are left past the slice, until done, a run makes no progress, 50 runs or 8 minutes. (3) The town guard is a cap: at most town_pct of a ZIP's listings merge in one job; the rest is carried to the next day's run (left first in line), and no 'Many merges in one town: OK it' step is raised; open ones are closed by the migration (their answer was never read). (4) Merges by code are exactly the existing exact-twin rule: both unclaimed, nothing a person wrote, exact; a held pair (one name inside the other on a nation's land, at a public place, or with no point) is never exact, so never merged by code (decisions/0066, R33). Guard move 1345 (CTO move 1347): exact() refused only a held pair, and only the containment rule sets held, so twins with exactly the same name keyed on ZIP plus phone or address merged with no point, nation's-shape or public-place check. Now both merges by code, recheckTick's and beforeShow's machine merge, read resolve()'s own publicPlace (the listings' kinds, their points against the nations' shapes, no point anywhere, a read that can't answer) before merge(): any of those and the pair is held for a person (recheckTick: an identity step, the pair 'queue', queued once; beforeShow: the step it already raises), never merged, both shown. publicPlace's failure stays one ticket id (identity-public-place), so a backlog run opens one ticket, not one per pair (Release & QA move 1351 (b)). Release & QA move 1349: a pair sent to the recheck ('recheck') that the run read and didn't find again has its 'recheck' cleared, so it isn't re-read every run; one a run stopped before, or carried, keeps it. CTO: recheckBacklog's progress test counts the listings carried ('carried'), not the pairs held, since one listing can carry two pairs. Release & QA move 1304's advisory confirmed as the intended path and tested: a pair live calls covered (Walgreens / Walgreens Pharmacy) that resolve() clears (a business, a point off every nation's land) is same and exact, and the recheck merges it; its Undo shows both and keeps them apart. (5) sm-undo-hidden (move 1314): undo() of a merge whose drop is the listing the crawler hid for that pair shows it (Undo means two businesses, Keep apart's answer: un-hidden, keys written, beforeShow with a person queues any other twin, never merges); a listing hidden for another reason, or one still asked on another pair's open step, stays as it was; a failure opens a ticket (identity-undo-hidden). (6) CTO move 1313: EngineCase::raise keeps 'hidden' on a refresh only while that listing is still hidden, so one shown by hand no longer reads 'stays hidden'. (7) CTO move 1307: CrawlerIngest::upsertEntity with the check, on a 'maybe' it keeps public (as live), sends the pair to the recheck first (identity_pairs verdict 'recheck'), which vets it (W2's Vet this place) or asks a person; a failure opens a ticket (identity-maybe-no-recheck). Never deletes: a merge",
+    "proposals": "",
+    "zip": "listing-dupes-r3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
+            "sha": "7765f3f7dc9f82db78d97e90ad717e9fff9a931c11ef4f36c4246758e66c96e5",
+            "size": 2466,
+            "live_was": "053d8f73fb573c5c44e1f160999d9afd5ae40134ff13c1a70669de569ac51169"
+        },
+        "app/migrations/2026-12-31_identity_recheck_on_339.sql": {
+            "sha": "841d180ac6c7b22678c9b936bf33f9204ebe137fcde693ff81ee5d3d9d427114",
+            "size": 1500,
+            "live_was": null
+        },
+        "app/scripts/identity_recheck_tick.php": {
+            "sha": "835beae0180a683daf17fc7c86ce9951bbe500cfd6927135c807d6d79ad8a76e",
+            "size": 1722,
+            "live_was": "0e72c54fd0a3d311d6ea46ad61460380c1feb3a13656416387b46df00a791d0e"
+        },
+        "app/lib/ListingIdentity.php": {
+            "sha": "679c4daecec6cdca24d4ca384a27a3dc293e177499005a4bed3a7205d8eeb721",
+            "size": 76960,
+            "live_was": "04bc20e384588e40da07836c0d7de29a1792ad3150d827b405f91c960e3c1700"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "810c71ac6ca590ae2c00d768af0bfcf36efc04630f6b4eae037b5105d4420034",
+            "size": 73221,
+            "live_was": "5129f20e22edcbac3dc28a18fe1beab5cb243a3ff46a053ef3c68ecfdf13109e"
+        },
+        "app/lib/EngineCase.php": {
+            "sha": "36d0f96dcf80e9d46831adbb2bbaca3765676dcd622b035931eeaca8dc74edc1",
+            "size": 34155,
+            "live_was": "17f11909d7bb78966b878655dba26df29877b52ce8ffad01ee0f744e82bafbf4"
+        },
+        "app/lib/CrawlerIngest.php": {
+            "sha": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603",
+            "size": 36144,
+            "live_was": "201bdcf7bc1e7d06c221ba269cfaf42331a93116641f90b1e165ac6bddeb582f"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-31_identity_recheck_on_339.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T18:42:11+00:00",
+            "by": 0,
+            "msg": "Uploaded listing-dupes-r3.zip: 7 files."
+        }
+    ]
+}
