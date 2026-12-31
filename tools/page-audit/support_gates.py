@@ -46,11 +46,25 @@ def at_of(m):
         return None
 
 
+def digit_key(key):
+    """Pure (support key sm-numeric-key, move 1147): an all-digit key is that ticket's number ('322' -> '322'), else ''. Records written as
+    --key 322 before support_move.py turned it into --ticket (moves 1097, 1121, 1130, 1131) link to ticket 322 by it."""
+    k = str(key or '').strip()
+    return str(int(k)) if k.isdigit() and int(k) > 0 else ''
+
+
+def ticket_of(m):
+    """Pure: a move's ticket number as text: its ticket, else an all-digit key; '' when neither."""
+    return str(m.get('ticket') or '') or digit_key(m.get('key'))
+
+
 def linked(smoves, ticket, key='', work=True):
     """Pure: (ticket ids, keys) that name the same support ticket: the ticket's number, its key (given, or carried with the number on any move),
     and, during the switch (work=True), the keys of `support_move.py new --work <ticket>` (a Work ticket's support ticket)."""
     ids = {str(ticket)} if str(ticket or '').strip() not in ('', '0', 'None') else set()
     keys = {str(key).strip()} if str(key or '').strip() else set()
+    if digit_key(key):
+        ids.add(digit_key(key))
     for _ in range(2):   # a number and a key carried together link each other
         for m in smoves:
             t, k = str(m.get('ticket') or ''), str(m.get('key') or '').strip()
@@ -82,7 +96,7 @@ def thread(smoves, ticket, key='', now=None):
     """Pure: the support ticket's record moves (by its number or key) in gates()' shape, id = ticket, in move order."""
     ids, keys = linked(smoves, ticket, key, work=in_grace(now))
     out = [as_gate_move(m, ticket) for m in smoves if m.get('event') == 'record'
-           and (str(m.get('ticket') or '') in ids or str(m.get('key') or '').strip() in keys)]
+           and (ticket_of(m) in ids or str(m.get('key') or '').strip() in keys)]
     return sorted(out, key=lambda m: m['n'])
 
 
@@ -92,7 +106,7 @@ def all_records(smoves):
     for m in smoves:
         if m.get('ticket') and m.get('key'):
             k2t[str(m['key']).strip()] = m['ticket']
-    return [as_gate_move(m, m.get('ticket') or k2t.get(str(m.get('key') or '').strip()) or m.get('key'))
+    return [as_gate_move(m, m.get('ticket') or (int(digit_key(m.get('key'))) if digit_key(m.get('key')) else None) or k2t.get(str(m.get('key') or '').strip()) or m.get('key'))
             for m in smoves if m.get('event') == 'record']
 
 
