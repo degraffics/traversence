@@ -5,6 +5,7 @@
 //   CHECK FAIL <page> <key>
 //   CHECK VALUE <page> <key> <n> [<n>…]  a pattern's numbers (its capture groups that are numbers; anything else is withheld)
 //   CHECK BAD <key> <why>                a check that couldn't be read (nothing was matched)
+//   CHECK UNREAD <page> <key>            a Done-when selector check that couldn't run on the page (never a pass)
 // EXPECT is JSON: [{ "key": "share", "page": "site-share", "words": "…" | "pattern": "…", "absent": false, "numbers": false }]
 // page: the start of the page's file name (site-share-1280) or a part of its path (/admin/config/register); empty = every page read.
 // words: plain text, case and spacing ignored. pattern: a regular expression (case ignored, at most 200 characters).
@@ -50,3 +51,23 @@ export function checkLines(checks, name, path, text) {   // -> the log's lines f
 }
 
 export const badLines = (bad) => bad.map(([k, why]) => `CHECK BAD ${k} ${why}`);
+
+// A Done-when page's words and selector checks (live-read-dw.mjs's shows and checks), as results only: the quoted words and what a check
+// saw stay in the artifact (donewhen.json), never in the log. CHECK UNREAD: a check that couldn't run on the page (not a pass).
+export function dwLines(name, r) {
+  const safe = String(name).replace(/[^A-Za-z0-9._-]+/g, '_'), out = [];
+  (r.shows || []).forEach((x, i) => out.push(`CHECK ${x.found ? 'PASS' : 'FAIL'} ${safe} words${i + 1}`));
+  (r.checks || []).forEach((c, i) => out.push(`CHECK ${c.ok === true ? 'PASS' : c.ok === false ? 'FAIL' : 'UNREAD'} ${safe} ${KEY.test(String(c.key || '')) ? c.key : 'check' + (i + 1)}`));
+  return out;
+}
+
+// The site share's answer (/api/site-share.php) as numbers only: CHECK VALUE site-share share <site> <total>
+export function shareLines(json) {
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? String(v) : null);
+  const site = n(json?.site), total = n(json?.all ?? json?.total);
+  if (site === null || total === null) return ['CHECK FAIL site-share share'];
+  return ['CHECK PASS site-share share', `CHECK VALUE site-share share ${site} ${total}`];
+}
+
+// The queue export's size, numbers only: CHECK VALUE queue tickets <open tickets> <release records>
+export const queueLines = (q) => [`CHECK ${q && q.n ? 'PASS' : 'FAIL'} queue tickets`, `CHECK VALUE queue tickets ${Number(q?.n) || 0} ${(q?.releases || []).length}`];

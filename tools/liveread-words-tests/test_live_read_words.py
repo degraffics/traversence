@@ -75,12 +75,49 @@ class Checks(unittest.TestCase):
         finally:
             os.unlink(f.name)
 
+    def test_done_when_queue_and_site_share_are_results_only(self):
+        js = ("import { dwLines, queueLines, shareLines } from './live-read-checks.mjs';"
+              "const r = { shows: [{ words: 'Jane Private owns it', found: true }, { words: 'Secret plan', found: false }],"
+              " checks: [{ key: 'st-num', ok: true, saw: 'TRV-20261231-7 Jane', why: 'one reads Jane' }, { key: 'bad key!', ok: null, why: 'not evaluated' }, { key: 'cut', ok: false, saw: 'Private' }] };"
+              "const q = { n: 37, releases: [{ zip: 'a.zip' }, { zip: 'b.zip' }], tickets: [{ subject: 'Private subject' }] };"
+              "console.log(JSON.stringify({ dw: dwLines('dw-admin-x-390', r), q: queueLines(q), q0: queueLines({ n: 0, releases: [] }),"
+              " s: shareLines({ site: 9, all: 11, words: 'Site 9 of 11 Private' }), s0: shareLines({ words: 'x' }) }));")
+        p = subprocess.run(['node', '--input-type=module', '-e', js], cwd=PA, capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stderr[-400:])
+        got = json.loads(p.stdout)
+        self.assertEqual(got['dw'], ['CHECK PASS dw-admin-x-390 words1', 'CHECK FAIL dw-admin-x-390 words2', 'CHECK PASS dw-admin-x-390 st-num',
+                                     'CHECK UNREAD dw-admin-x-390 check2', 'CHECK FAIL dw-admin-x-390 cut'])
+        self.assertEqual(got['q'], ['CHECK PASS queue tickets', 'CHECK VALUE queue tickets 37 2'])
+        self.assertEqual(got['q0'][0], 'CHECK FAIL queue tickets')
+        self.assertEqual(got['s'], ['CHECK PASS site-share share', 'CHECK VALUE site-share share 9 11'])
+        self.assertEqual(got['s0'], ['CHECK FAIL site-share share'])
+        joined = json.dumps(got)
+        for w in ('Jane', 'Private', 'Secret', 'TRV-', 'a.zip', 'evaluated'):
+            self.assertNotIn(w, joined)
+        found, _ = lrw.results(stamped(got['dw'] + got['q']))
+        self.assertEqual(found['check2'], [{'page': 'dw-admin-x-390', 'ok': False, 'unread': True, 'values': []}])
+        self.assertEqual(found['tickets'][0]['values'], ['37', '2'])
+
     def test_live_read_prints_no_words(self):
-        mjs = open(os.path.join(PA, 'live-read.mjs'), encoding='utf-8').read()
-        self.assertNotIn('WORDSB64', mjs)
+        with open(os.path.join(PA, 'live-read.mjs'), encoding='utf-8') as f:
+            mjs = f.read()
+        for gone in ('WORDSB64', 'QUEUEB64', 'SITESHAREB64', 'TO_LOG', 'console.log(read.text)'):
+            self.assertNotIn(gone, mjs)   # no page words, no queue or site-share JSON
+        with open(os.path.join(PA, 'live-read-site-share.mjs'), encoding='utf-8') as f:
+            share = f.read()
+        self.assertNotIn('SITESHAREB64', share)
+        pglog = [l for l in mjs.splitlines() if "console.log(`${w}px ${path}: HTTP" in l]
+        self.assertEqual(len(pglog), 1)
+        for gone in ('read.layout', 'sticksOut', 'read.url', 'read.text}'):
+            self.assertNotIn(gone, pglog[0])   # a page's layout carries its cut-off text: artifact only
+        dwlog = [l for l in mjs.splitlines() if 'console.log(`Done when' in l]
+        self.assertEqual(len(dwlog), 1)
+        for gone in ('x.words', 'c.why', 'c.saw', 'r.why', 'sticksOut'):
+            self.assertNotIn(gone, dwlog[0])
         self.assertNotIn('console.log(read.text)', mjs)
         self.assertFalse(os.path.exists(os.path.join(PA, 'live-read-words.mjs')))
-        yml = open(os.path.join(DOCS, '.github', 'workflows', 'live-read.yml'), encoding='utf-8').read()
+        with open(os.path.join(DOCS, '.github', 'workflows', 'live-read.yml'), encoding='utf-8') as f:
+            yml = f.read()
         self.assertIn('EXPECT: ${{ inputs.expect }}', yml)
         self.assertNotIn('${{ inputs.expect }}', yml.split('run: node tools/page-audit/live-read.mjs')[1])   # never pasted into a script
 

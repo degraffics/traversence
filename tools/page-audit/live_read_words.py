@@ -2,7 +2,9 @@
 """tools/page-audit/live_read_words.py — sm-liveread-words (support move 636; No-go move 1214): the checked results a live-read.yml run
 put in its log. The repository is public, so no page's words are ever in the log: a session runs live-read.yml with `expect` (what each
 page must show, tools/page-audit/live-read-checks.mjs) and the log says only:
-  CHECK PASS|FAIL <page> <key>      CHECK VALUE <page> <key> <n>…      CHECK BAD <key> <why>
+  CHECK PASS|FAIL|UNREAD <page> <key>      CHECK VALUE <page> <key> <n>…      CHECK BAD <key> <why>
+The same lines carry a verify's Done-when results (words1…, its selector checks' keys), the site share
+(CHECK VALUE site-share share <site> <total>) and the queue export's size (CHECK VALUE queue tickets <open> <releases>).
 This reads the run's job logs through gh api (api.github.com; the artifact's blob host is refused here), prints the results, then deletes
 the run's log (the TO_LOG rule; --keep to read it again first).
 
@@ -16,7 +18,7 @@ import argparse, json, re, subprocess, sys
 
 REPO = 'repos/degraffics/traversence/actions'
 STAMP = re.compile(r'^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ?')
-LINE = re.compile(r'^CHECK (PASS|FAIL|VALUE|BAD) (\S+)(?: (.*))?$')
+LINE = re.compile(r'^CHECK (PASS|FAIL|UNREAD|VALUE|BAD) (\S+)(?: (.*))?$')
 
 
 def results(log):
@@ -40,7 +42,7 @@ def results(log):
                     r['values'] = tail.split()
                     break
         else:
-            rows.append({'page': a, 'ok': kind == 'PASS', 'values': []})
+            rows.append({'page': a, 'ok': kind == 'PASS', 'values': []} if kind != 'UNREAD' else {'page': a, 'ok': False, 'unread': True, 'values': []})
     return out, bad
 
 
@@ -76,7 +78,11 @@ def main(argv=None):
             ap.error('a run id (digits) or --log')
         a.run = int(a.run)
     try:
-        log = open(a.log, encoding='utf-8').read() if a.log else run_log(a.run)
+        if a.log:
+            with open(a.log, encoding='utf-8') as f:
+                log = f.read()
+        else:
+            log = run_log(a.run)
     except OSError as e:
         print("the log couldn't be read: %s" % e, file=sys.stderr)
         return 2
@@ -100,7 +106,7 @@ def main(argv=None):
     else:
         for k, rows in found.items():
             for r in rows:
-                print(' '.join(['PASS' if r['ok'] else 'FAIL', r['page'], k] + r['values']))
+                print(' '.join(['PASS' if r['ok'] else 'UNREAD' if r.get('unread') else 'FAIL', r['page'], k] + r['values']))
     return 0 if all(r['ok'] for rows in found.values() for r in rows) and not bad else 1
 
 

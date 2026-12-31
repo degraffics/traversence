@@ -37,7 +37,7 @@ on:
         type: string
         default: '1'
       to_log:
-        description: "Also print the queue's or the site share's JSON in this run's log (deleted by the session once read). A page's words are never printed: use expect"
+        description: "Prints nothing any more (sm-liveread-words: the repository is public, so no page's words, queue or site-share JSON go in a log; use expect). Kept so a dispatch that sends it still runs"
         type: boolean
         default: false
       expect:
@@ -134,7 +134,6 @@ jobs:
           DW_PAGES: ${{ inputs.read == 'verify' && inputs.dw != '' && 'dw-pages.json' || '' }}
           SCHEMA: ${{ inputs.read == 'verify' && '1' || '' }}
           OUT: live-read
-          TO_LOG: ${{ inputs.to_log && '1' || '0' }}
           EXPECT: ${{ inputs.expect }}   # through the environment, never pasted into the script
         run: node tools/page-audit/live-read.mjs
       - name: Keep it with the run for one day (never committed)

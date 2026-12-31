@@ -40,22 +40,19 @@ class Read(unittest.TestCase):
         got = node("import { hoursOf } from './live-read-site-share.mjs'; console.log(JSON.stringify(['', '1', '24', '720', '0', '721', '1.5', 'x', '-3', '9999'].map(hoursOf)));")
         self.assertEqual(got, [1, 1, 24, 720, None, None, None, None, None, None])
 
-    def test_it_gets_the_endpoint_and_prints_its_json_between_markers(self):
+    def test_it_gets_the_endpoint_and_logs_its_numbers_only(self):   # sm-liveread-words: the repository is public, no JSON in the log
         got = node("""import { readSiteShare, logLines } from './live-read-site-share.mjs';
-            const seen = []; const body = { ok: true, hours: 6, site: 9, sessions: 2, words: 'Site 9 of 11 moves (81%)', tickets: [{ id: 5 }] };
+            const seen = []; const body = { ok: true, hours: 6, site: 9, session: 2, all: 11, pct: 81, words: 'Site 9 of 11 moves (81%)', tickets: [{ id: 5, subject: 'Private subject' }] };
             const f = async (u, o) => { seen.push([u, o.method, o.credentials]); return { status: 200, text: async () => JSON.stringify(body) }; };
             const res = await readSiteShare(6, f);
-            const quiet = logLines(res, 6, false), loud = logLines(res, 6, true);
-            console.log(JSON.stringify({ seen, res, quiet, loud }));""")
+            console.log(JSON.stringify({ seen, res, out: logLines(res, 6) }));""")
         self.assertEqual(got['seen'], [['/api/site-share.php?hours=6', 'GET', 'same-origin']])
-        self.assertTrue(got['quiet']['ok']); self.assertEqual(len(got['quiet']['lines']), 1)   # counts only, without to_log
-        self.assertIn('::notice title=Site share (6 h)::', got['quiet']['lines'][0]); self.assertIn('site 9', got['quiet']['lines'][0])
-        self.assertNotIn('tickets', got['quiet']['lines'][0])
-        loud = got['loud']['lines']
-        self.assertEqual(loud[1], '=== SITE-SHARE BEGIN ==='); self.assertEqual(loud[-1], '=== SITE-SHARE END ===')
-        import base64
-        b = ''.join(l.split(' ', 2)[2] for l in loud if l.startswith('SITESHAREB64 '))
-        self.assertEqual(json.loads(base64.b64decode(b))['tickets'], [{'id': 5}], 'the whole JSON, readable from the log')
+        self.assertTrue(got['out']['ok'])
+        self.assertEqual(got['out']['lines'], ['CHECK PASS site-share share', 'CHECK VALUE site-share share 9 11'])
+        self.assertEqual(got['res']['json']['tickets'], [{'id': 5, 'subject': 'Private subject'}], 'the whole JSON is read (kept in the artifact)')
+        joined = '\n'.join(got['out']['lines'])
+        for w in ('Private', 'tickets', 'moves', 'SITESHAREB64', 'BEGIN'):
+            self.assertNotIn(w, joined)
 
     def test_the_read_runs_from_its_source_alone_as_the_page_runs_it(self):
         got = node("""import { readSiteShare } from './live-read-site-share.mjs';
@@ -73,7 +70,7 @@ class Read(unittest.TestCase):
             console.log(JSON.stringify(out));""")
         self.assertEqual([o['ok'] for o in got], [False, False, False])
         self.assertIn('not JSON', got[0]['lines'][0]); self.assertIn('HTTP 403: staff only', got[1]['lines'][0]); self.assertIn('HTTP 0', got[2]['lines'][0])
-        self.assertTrue(all(o['lines'][0].startswith('::error::') and len(o['lines']) == 1 for o in got))
+        self.assertTrue(all(o['lines'][0].startswith('::error::') and o['lines'][1:] == ['CHECK FAIL site-share share'] for o in got))
 
 
 if __name__ == '__main__':
