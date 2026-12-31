@@ -13,9 +13,10 @@
 declare(strict_types=1);
 
 $root = rtrim($argv[1] ?? '', '/');
+if ($root !== '' && is_file("$root/lib/PlaceScope.php")) $root = dirname($root);   // the release check passes <tree>/app
 if ($root === '' || !is_file("$root/app/lib/PlaceScope.php")) { fwrite(STDERR, "usage: php zone-visible.php <tree with app/ and website/> [<old hub/index.php>]\n"); exit(2); }
 $app = "$root/app";
-$oldHub = $argv[2] ?? '';
+$oldHub = $argv[2] ?? (is_file("$root/website/hub/index.php") ? "$root/website/hub/index.php" : '');   // the release check names none: the tree's own (this release doesn't change it)
 $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
 
