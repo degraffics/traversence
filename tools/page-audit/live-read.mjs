@@ -4,9 +4,9 @@
 // the named admin pages, presses nothing, and saves what each page shows (its text, its links' addresses, a picture at
 // 1280 and 390) to OUT. The workflow keeps OUT with the run for one day; it is never committed.
 // Read-only by construction: after the sign-in, every request that isn't a GET or HEAD is refused in the browser.
-// TO_LOG=1 also prints each page's text into the run's log, for a session whose network can't fetch the artifact: one block per page
-// between '=== WORDS BEGIN <name> ===' and '=== WORDS END <name> ===' (live-read-words.mjs, sm-liveread-words); the session reads them with
-// tools/page-audit/live_read_words.py <run id>, which deletes the run's log once read.
+// No page's words go in the run's log (the repository is public: sm-liveread-words, No-go move 1214). A session whose network can't fetch
+// the artifact passes EXPECT (live-read.yml's expect: the words or pattern each page must show) and the log says only CHECK PASS/FAIL per
+// page and check, and a pattern's numbers (live-read-checks.mjs); tools/page-audit/live_read_words.py <run id> reads them and deletes the log.
 // READ (one per run): board (the board, W1's page, the alarms); preflight (Pre-flight's lines); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
 // types from the admin's data API, TABLE its name only (letters, digits and _; the session manager, 2026-11-24, for M2's
 // order_ledger.kind).
@@ -28,7 +28,7 @@ import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
 import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 import { look, readDw } from './live-read-dw.mjs';   // #2067 r2j: a Done-when page's read
 import { hoursOf, readSiteShare, logLines } from './live-read-site-share.mjs';   // #2541: read=site-share
-import { wordsBlock } from './live-read-words.mjs';   // sm-liveread-words: each page's words in the log, between markers
+import { parseChecks, checkLines, badLines } from './live-read-checks.mjs';   // sm-liveread-words: a checked result in the log, never the words
 
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
@@ -108,6 +108,9 @@ const dwPages = [...(dwSpec?.pages || [])];
 for (const x of String(process.env.EXTRA_PAGES || '').split(/[\s,]+/).filter(Boolean)) {
   if (/^\/[\w./?=&%-]{0,200}$/.test(x) && !dwPages.some((d) => d.page === x)) dwPages.push({ page: x, who: x.startsWith('/admin') ? 'executive' : 'public', sizes: [1280, 390], shows: [], what: 'named by the first look as not read' });
 }
+// sm-liveread-words: what the session asked to check (EXPECT); the log gets the result, never the words
+const EXPECT = parseChecks(process.env.EXPECT);
+for (const l of badLines(EXPECT.bad)) { summary.push(l); console.log(l); }
 const browser = await chromium.launch();
 const summary = [];
 try {
@@ -152,7 +155,7 @@ try {
       try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch (e) { console.log(`${w}px ${path}: no screenshot (${String(e.message || e).slice(0, 80)}); its text is kept`); }   // a long JSON page can't be shot whole (#153's check, 2026-12-02)
       const line = `${w}px ${path}: HTTP ${res.status()}, landed on ${read.url}, ${read.text.length} characters, ${read.links.length} admin links, no sideways scroll: ${read.wide} (page ${read.scrollW} wide in ${read.viewW}${read.wide ? '' : '; past the edge: ' + (read.sticksOut || []).join('; ')}), font size: body ${read.fonts?.body || '?'}, ticket number ${read.fonts?.ticketNumber || 'none on page'}, writes refused: ${refused}, layout: ${JSON.stringify(read.layout)}`;
       summary.push(line); console.log(line);
-      if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's words, base64 between markers: live_read_words.py reads them and deletes this run's log)`); for (const l of wordsBlock(name, read.text)) console.log(l); console.log('::endgroup::'); }
+      for (const l of checkLines(EXPECT.checks, name, path, read.text)) { summary.push(l); console.log(l); }   // sm-liveread-words: PASS/FAIL only
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent ${NAME[AS]} back to sign in.`);
     }
   }
@@ -177,7 +180,7 @@ try {
       out.push({ page: d.page, who: d.who, width: w, what: d.what, ...r });
       const line = `Done when ${w}px ${d.page} (${NAME[who] || 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}${r.read ? `; page ${r.scrollW} wide in a ${r.viewW} window (${r.wide ? 'no sideways scroll' : 'SIDEWAYS SCROLL' + ((r.sticksOut || []).length ? ', past the edge: ' + r.sticksOut.join('; ') : '')}); font size: body ${r.fonts?.body || '?'}, ticket number ${r.fonts?.ticketNumber || 'not on the page'}` : ''}${(r.checks || []).length ? '; checks: ' + r.checks.map((c) => `${c.key} ${c.ok === true ? 'passed' : c.ok === false ? 'FAILED' : 'not read'} (${c.why || c.saw || ''})`).join(', ') : ''}`;   // #2263 B3: the item's selector checks
       summary.push(line); console.log(line);
-      if (process.env.TO_LOG === '1' && r.file && existsSync(`${OUT}/${r.file}`)) { console.log(`::group::${r.file} (the page's words)`); for (const l of wordsBlock(r.file.replace(/\.txt$/, ''), readFileSync(`${OUT}/${r.file}`, 'utf8'))) console.log(l); console.log('::endgroup::'); }   // sm-liveread-words
+      if (r.file && existsSync(`${OUT}/${r.file}`)) for (const l of checkLines(EXPECT.checks, r.file.replace(/\.txt$/, ''), d.page, readFileSync(`${OUT}/${r.file}`, 'utf8'))) { summary.push(l); console.log(l); }   // sm-liveread-words
     }
     const unread = [...new Set(out.filter((x) => !x.read).map((x) => `${x.page} at ${x.width} (${x.why})`))];
     writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: out, unread }, null, 1));
@@ -244,6 +247,7 @@ try {
     const res = await p.evaluate(async ([src, h]) => (0, eval)('(' + src + ')')(h), [readSiteShare.toString(), hours]);
     if (res.json) writeFileSync(`${OUT}/site-share.json`, JSON.stringify(res.json, null, 1));
     const out = logLines(res, hours, process.env.TO_LOG === '1');
+    if (res.json) for (const l of checkLines(EXPECT.checks, 'site-share', '/api/site-share.php', JSON.stringify(res.json))) { summary.push(l); console.log(l); }
     for (const l of out.lines) console.log(l);
     if (!out.ok) process.exit(1);
   }

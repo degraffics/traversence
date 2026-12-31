@@ -37,9 +37,13 @@ on:
         type: string
         default: '1'
       to_log:
-        description: "Also print each page's words in this run's log, between WORDS BEGIN/END markers, for tools/page-audit/live_read_words.py <run id> (it deletes the log once read)"
+        description: "Also print the queue's or the site share's JSON in this run's log (deleted by the session once read). A page's words are never printed: use expect"
         type: boolean
         default: false
+      expect:
+        description: "sm-liveread-words: what to check on the pages read (JSON: [{key, page, words or pattern, absent, numbers}]); the log says only CHECK PASS/FAIL and a pattern's numbers, never the words (tools/page-audit/live_read_words.py <run id>)"
+        type: string
+        default: ''
       call:
         description: "#2067 r5: the verify call that dispatched this read (its run is named for it); empty when started by hand"
         type: string
@@ -131,6 +135,7 @@ jobs:
           SCHEMA: ${{ inputs.read == 'verify' && '1' || '' }}
           OUT: live-read
           TO_LOG: ${{ inputs.to_log && '1' || '0' }}
+          EXPECT: ${{ inputs.expect }}   # through the environment, never pasted into the script
         run: node tools/page-audit/live-read.mjs
       - name: Keep it with the run for one day (never committed)
         if: always()
