@@ -1,43 +1,39 @@
 {
  "ticket": 339,
- "release": "listing-dupes-r2",
- "checked_against": "degraffics/traverse-3way-sync main ec514a7 (Sync: 2026-12-31 15:59 UTC)",
+ "release": "listing-dupes-r3",
+ "checked_against": "degraffics/traverse-3way-sync main 1478ef7 (Sync: 2026-12-31 18:12 UTC; the release's files unchanged since b20fd21)",
  "path": [
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:addrKey"
+   "name": "app/lib/ListingIdentity.php:ensureTask"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:relate"
+   "name": "app/lib/ListingIdentity.php:recheckTick"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:resolve"
+   "name": "app/lib/ListingIdentity.php:recheckBacklog"
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:exact"
+   "name": "app/lib/ListingIdentity.php:undo"
   },
   {
    "kind": "library",
-   "name": "app/lib/CrawlerIngest.php:upsertEntity"
+   "name": "app/lib/ListingIdentity.php:showHeldDrop"
   },
   {
    "kind": "library",
    "name": "app/lib/ListingIdentity.php:beforeShow"
   },
   {
-   "kind": "file",
-   "name": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:publicPlace"
   },
   {
    "kind": "library",
-   "name": "app/lib/Nations.php:at"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/Nations.php:ready"
+   "name": "app/lib/ListingIdentity.php:merge"
   },
   {
    "kind": "library",
@@ -45,34 +41,30 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/EngineCase.php:pulseSteps"
+   "name": "app/lib/CrawlerIngest.php:upsertEntity"
   },
   {
    "kind": "library",
-   "name": "app/lib/EngineCase.php:pulseDo"
+   "name": "app/lib/Scheduler.php:AUTO"
   },
   {
-   "kind": "library",
-   "name": "app/lib/EngineCase.php:settleLeads"
+   "kind": "file",
+   "name": "app/scripts/identity_recheck_tick.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/migrations/2026-12-31_identity_recheck_on_339.sql"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
   }
  ],
  "data": [
   {
    "kind": "table",
-   "name": "entities",
+   "name": "crawl_capture_tasks",
    "access": "write",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "nation_shapes",
-   "access": "read",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "categories",
-   "access": "read",
    "where": "live-db"
   },
   {
@@ -83,32 +75,57 @@
   },
   {
    "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "identity_merges",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "identity_pairs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entity_metadata",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
    "name": "support_tickets",
    "access": "write",
    "where": "live-code"
   }
  ],
- "data_note": "Read only (shapesLoaded reads one row of nation_shapes; Guard move 1278), through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3). CTO 1293: CrawlerIngest::upsertEntity (with the check) writes a held pair's new listing hidden (entities.is_suppressed, its existing insert) and raises an identity step (engine_steps, EngineCase::raise). Release & QA 1306: the step's data carries 'hidden' (engine_steps.data); EngineCase's Keep apart or a Merge keeping it sets that listing's entities.is_suppressed 0 (and its keys, writeKeys) through the existing identity_pairs/merge writes; a raise that fails sets it back to 0 and opens a support_tickets row (SupportIntake::receive).",
+ "data_note": "The migration (data_reason in release.json) sets crawl_capture_tasks.enabled 1 for task 'recheck' only while its off_why is still 'Added switched off…' (a person's off switch stands), and closes open engine_steps of kind identity_mass (their answer was never read by the recheck). From then on the existing recheck writes as it always has once the master and W2 are on: merge() (identity_merges with the drop's moved rows for an exact Undo, entities.is_suppressed, entity_metadata same_as), identity_pairs, engine_steps. New writes: undo() shows a drop the crawler hid for that pair (entities.is_suppressed 0, its keys) when its step is answered; CrawlerIngest writes identity_pairs verdict 'recheck' for a 'maybe' it keeps public; raise() drops data.hidden when that listing is shown. Never deletes: a merged listing stays hidden with same_as (301 to the kept one, view.php:131).",
  "reuse": [
-  "app/lib/ListingIdentity.php:metres",
-  "app/lib/ListingIdentity.php:setting",
-  "app/lib/ListingIdentity.php:phoneKey",
-  "app/lib/Identity.php:addr",
-  "app/lib/crawler/AutoImport.php:relationTo",
-  "app/lib/Nations.php:at",
-  "app/lib/Nations.php:ready"
+  "app/lib/ListingIdentity.php:merge",
+  "app/lib/ListingIdentity.php:undo",
+  "app/lib/ListingIdentity.php:pair",
+  "app/lib/ListingIdentity.php:beforeShow",
+  "app/lib/ListingIdentity.php:writeKeys",
+  "app/lib/EngineCase.php:find",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/Scheduler.php:sync"
  ],
  "new": [
   {
-   "ref": "app/lib/ListingIdentity.php:sameSquash",
+   "ref": "app/lib/ListingIdentity.php:recheckBacklog",
    "kind": "other",
    "search": {
     "terms": [
-     "squash",
-     "sameSquash",
-     "joined words",
-     "str_contains(",
-     "nameEndsWith"
+     "recheckBacklog",
+     "backlog",
+     "chain",
+     "run after run",
+     "recheckTick("
     ],
     "over": [
      "decisions/",
@@ -117,50 +134,20 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/crawler/AutoImport.php:512 nameEndsWith (a parent name in front, words in order at the end; kept, a different rule)"
+     "app/lib/ListingIdentity.php:729 recheckTick (one pass; reused, a run after run loop around it)",
+     "app/lib/crawler/OpenLoads.php:158 recheck (a load's ids; unchanged)"
     ]
    }
   },
   {
-   "ref": "app/lib/ListingIdentity.php:squashWords",
+   "ref": "app/lib/ListingIdentity.php:showHeldDrop",
    "kind": "other",
    "search": {
     "terms": [
-     "squashWords",
-     "letters and digits only"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:squash",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "function squash"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:exact",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "function exact",
-     "twin_name"
+     "showHeldDrop",
+     "was_hidden",
+     "is_suppressed = 0",
+     "'hidden'"
     ],
     "over": [
      "decisions/",
@@ -169,101 +156,8 @@
      "live mirror"
     ],
     "found": [
-     "app/lib/ListingIdentity.php:252 resolve (the inline rule, moved into exact() unchanged)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:addrLoose",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "addrLoose",
-     "directional"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:publicPlace",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "publicPlace",
-     "Claims::kind",
-     "Nations::at"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/Claims.php:399 kind (reused)",
-     "app/lib/Nations.php:86 at (reused)"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:nationName",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "nationName",
-     "tribe",
-     "nation"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:squashHow",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "squashHow"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   }
-  },
-  {
-   "ref": "app/lib/ListingIdentity.php:shapesLoaded",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "nation_shapes",
-     "Nations::ready",
-     "shapes loaded",
-     "SELECT 1 FROM nation_shapes"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/Nations.php:30 ready (the tables answer; true on an empty table, kept: Nations::all and other callers need the nations without shapes)",
-     "app/lib/Themes.php:273 and app/lib/ZoneSuggester.php:416 COUNT(*) of nation_shapes as a cache hash (not a loaded check)"
+     "app/lib/EngineCase.php:288 pulseDo 'apart' (the same un-hide for Keep apart; its steps reused)",
+     "app/lib/ListingIdentity.php:649 undo restores was_hidden (kept for any other hidden listing)"
     ]
    }
   }
@@ -273,32 +167,30 @@
    "page": "/listing/view.php?id=7968",
    "account": "none",
    "width": 390,
-   "element": "#339 r2: the 7 live 'same' pairs are same and exact both ways; practitioners on one line, Libertyx's ATMs, Tim's Landscape at two addresses and Hatch Auto/Toyota are not exact; E/W and N/S at one number and street stay apart (Circle K); a directional missing on one side matches on the phone-backed path; address keys fold Highway/Arizona NN, Wht Mtn, Suiteb; a name inside another is never exact at a public place or for a nation and its departments",
-   "expected": "77 ok, 0 failed on the live mirror with this zip laid over",
+   "element": "#339 r3: the recheck merges exact twins by code (a cleared Walgreens/Walgreens Pharmacy), never a held pair (a nation's land, a public place, no point); its Undo shows both; Undo of a merge whose drop the crawler hid shows it; a listing shown by hand drops 'hidden' from its step; the ingest's public 'maybe' goes to the recheck; the town share caps a day's merges with no OK step, and the next day's job merges the rest; Guard 1345: twins with exactly the same name on a nation's land, at a public kind of place or with no point are not merged by the recheck or a machine's un-hide (publicPlace read before merge), queued once, both shown; off the land with a point they still merge, with Undo; the boundaries unreadable: one ticket for the run; a sent 'recheck' pair the run read and didn't find again is cleared; a run reports listings carried",
+   "expected": "60 ok, 0 failed on MariaDB with this zip laid over the live mirror (the live mirror fails the new cases)",
    "stage": "Build",
-   "tool": "tools/identity-tests/variants.php"
+   "tool": "tools/identity-tests/variants-db.php"
   },
   {
    "page": "/listing/view.php?id=5919",
    "account": "none",
    "width": 390,
-   "element": "#339 r2 (Guard 1270, 1273): resolve() never makes one name inside another exact at a public place or on a nation's land: either listing's kind, the find's and the twin's points; a read that can't answer holds",
-   "expected": "9 ok, 0 failed on MariaDB with this zip laid over the live mirror",
+   "element": "#339 r2's variants unchanged",
+   "expected": "90 ok, 0 failed",
    "stage": "Build",
-   "tool": "tools/identity-tests/variants-db.php"
+   "tool": "tools/identity-tests/variants.php"
   }
  ],
  "kinds": [
   "content"
  ],
  "callers": [
-  "app/lib/crawler/IntakeStager.php:361 ListingIdentity::relate (findLookalikes: a held pair listed as possible)",
-  "app/lib/crawler/NpiBulk.php:190 ListingIdentity::fold, then resolve() drop on same/covered",
-  "app/lib/crawler/OpenLoads.php:128 ListingIdentity::fold, then resolve() listed on same/covered",
-  "app/lib/crawler/IntakeStager.php approve: resolve() 'same' -> AutoImport::fillGaps",
-  "app/lib/CrawlerIngest.php:449 resolve() same/covered -> matched",
-  "app/lib/AddBusiness.php:144,200 resolve()",
-  "app/lib/ListingIdentity.php beforeShow, recheckTick: resolve()",
-  "squash/squashHow/sameSquash: only inside ListingIdentity (SourceIndex, UniversalSearch, SearchReading, Concepts each have their own private squash)"
+  "app/scripts/identity_recheck_tick.php recheckBacklog (cron, now in Scheduler::AUTO)",
+  "app/lib/crawler/OpenLoads.php:158 recheckTick($ids) (unchanged signature, extra by-ref param optional)",
+  "app/lib/SystemStart.php:496 and app/lib/crawler/OpenLoads.php:38-39 ensureTask (only the 'recheck' task is added on; OpenLoads' tasks still added off)",
+  "undo(): Data cleanup's identity ledger (Undo); returns an added 'shown' key",
+  "EngineCase::raise: CrawlerIngest, ListingConfidence, ListingIdentity, ServiceHealth, OpenLoads, SourceIndex, Sources (only identity steps carry 'hidden')",
+  "upsertEntity: api/ingest.php, IntakeStager, TrustScore (only the check path writes the 'recheck' pair)"
  ]
 }
