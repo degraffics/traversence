@@ -341,7 +341,14 @@ def latest_on(ms, zsha):
     return (on or ms)[-1]
 
 
-def tier4_missing(mine, builder, zsha, roles):
+def no_record_on(label, gate, ticket, zsha, role='…'):
+    """Pure (support move 487): the wait when no record of this gate speaks to this zip's sha. It names no other zip's move or verdict:
+    a record on another sha (an earlier zip, a PR head) is not this zip's block, and two builders read it as one (R3b-2, R3c-1)."""
+    return ("%s: no %s record on this zip's sha (%s) yet; records on other shas are not this zip's and do not count "
+            "(support_move.py record decision --ticket %s --gate %s --role %s --verdict go --sha %s)" % (label, gate, zsha[:12], ticket, gate, role, zsha))
+
+
+def tier4_missing(mine, builder, zsha, roles, ticket='<support id>'):
     """Pure (#2578): what is missing for each required executive: its own latest tier4 record, Go, on this zip's sha, from an
     identified session that is not the builder's and that no other required executive's Go came from (one session, one role)."""
     missing, by = [], {}
@@ -354,7 +361,9 @@ def tier4_missing(mine, builder, zsha, roles):
             continue
         m = latest_on(ms, zsha)   # #2625: a Go on another sha (a PR head) never replaces this zip's
         r, who = m['record'], ident(m)
-        if r['verdict'] != 'go':
+        if not on_zip(r, zsha):   # support move 487: nothing on this zip's sha; never name another zip's record
+            missing.append(no_record_on('tier4 (%s)' % role, 'tier4', ticket, zsha, role))
+        elif r['verdict'] != 'go':
             missing.append('tier4 (%s): its latest record is No-go (move %s)' % (role, m.get('n')))
         elif not who:
             missing.append('tier4 (%s): its Go (move %s) names no session_ or pm-run id' % (role, m.get('n')))
@@ -391,7 +400,7 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
     missing = []
     if risky and roles:
         need.remove('tier4')
-        missing.extend(tier4_missing(mine, builder, zsha, roles))
+        missing.extend(tier4_missing(mine, builder, zsha, roles, ticket))
     for g in need:
         if g == 'design':
             if not design or (design.get('design') or {}).get('kind') not in ('approve', 'notpage'):
@@ -402,7 +411,9 @@ def gates(moves, ticket, builder, zsha, risky, drops=False, roles=()):
             missing.append('%s: no gate record (support_move.py record decision --ticket %s --gate %s --verdict go --role … --note …)' % (g, ticket, g))
             continue
         r = m['record']
-        if r['verdict'] != 'go':
+        if g in SHA_GATES and not on_zip(r, zsha):   # support move 487: nothing on this zip's sha; never name another zip's record
+            missing.append(no_record_on(g, g, ticket, zsha, '"Release & QA"' if g == 'build' else '…'))
+        elif r['verdict'] != 'go':
             missing.append('%s: its latest record is No-go (move %s)' % (g, m.get('n')))
         elif g in ('planning', 'build', 'tier4') and not ident(m):
             missing.append('%s: its Go (move %s) names no session_ or pm-run id (%r); a gate comes from an identified maker' % (g, m.get('n'), str(m.get('session'))[:60]))
