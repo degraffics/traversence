@@ -1,0 +1,32 @@
+{
+ "ticket": 339,
+ "title": "The duplicate check runs at once after a listing's name, phone or address changes and after a batch, not only once a day (listing-dupes r3, part 2b)",
+ "why": "Support #339 (listing-dupes), r3 part 2b (start move 1437), split: the event side ships here; the owner's 'Is this also yours?' and the identity ledger's page (Undo this run, preview, Run now; design gate) are part 2c (handoffs/339-r3.md). (1) R38, events not cadences: LiveDupes and Data cleanup's duplicate rule already write 'recheck' (live), but the pair waited for the next day's job. Now the live-pairs pass rechecks the pairs it sent at its end (ListingIdentity::recheckNow) and Data cleanup's pass flushes the pairs its rule sent; a listing whose name, phone, address or ZIP is written (Identity::listingWrote, the one place every editor writes them: the staff editor, the owner's portal, an accepted fix, the crawler's and imports' batches) is rechecked once when the request ends (touched/flush, a shutdown hook; at most 300 at once). Same rules as the daily run: a held pair (a nation's land, a public place, no point) never merges by code; claimed listings and a person's entries go to the identity queue; the recheck's own merge writes don't ask for another. Listings past 300, or all of them while the recheck is switched off or fails, get ident_checked_at cleared so the next run takes them first: none dropped. The town share holds for the day across events (today's merges by code per town count). An event writes its own line ('identity:last_event'), never the daily job's run ledger. (2) A listing a person last changed (updated_by_type owner, admin, user or staff) now counts as a person's, so a staff or owner rename is never merged by code (FAQ 2600's 'nothing a person wrote or changed'). (3) CTO 1405: (a) audit927 raises each step after its undo on its own, treats EngineCase::raise's 0 as a failure, keeps a failed one (ids only) and raises it first next job, not done till then; (b) a person's merge in the window is tested to stand; (c) recheckBacklog writes the job's own run ledger (its totals, runs and this job's audit) instead of adding to an earlier run's. (4) Staff words carry no record numbers: the claimed and vetted identity steps and LiveDupes' fallback Review note name the two listings only. (5) Release & QA 1415's FAQ 2600 nit: both stay shown for a held pair, while one the site joined by mistake is undone with its hidden listing kept hidden until our team answers; the FAQ also says the check now runs at once on changes and batches.",
+ "changes": [
+  {
+   "what": "When a listing's name, phone or address changes, or a load or our crawler touches it, the check for a business listed twice runs at once, with the same rules (never on a nation's land, at a public place or without a map point, never what a person wrote or changed)",
+   "where": "https://traversence.com/faq.php#how-do-you-keep-a-business-from-being-listed-twice"
+  }
+ ],
+ "scope": [
+  "app/lib/ListingIdentity.php",
+  "app/lib/Identity.php",
+  "app/lib/crawler/LiveDupes.php",
+  "app/lib/DataCleanup.php",
+  "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
+ ],
+ "map": "handoffs/339-map.json",
+ "tests": [
+  "tools/identity-tests/variants.php",
+  "tools/identity-tests/variants-db.php",
+  "tools/release-b-tests/identity.php"
+ ],
+ "data_reason": "No migration. The recheck's existing writes, now also on events: merges by code into identity_merges with their Undo (same_as, the drop hidden), identity_pairs verdicts, engine_steps identity steps, entities.ident_checked_at (cleared for listings it couldn't check now, so they go first), search_index_state 'identity:last_event' and the job's own 'identity:last_run'; audit927 keeps a failed step's ids in 'identity:audit_927'. Nothing is deleted except a pair's own 'recheck' row once both listings were read (as the daily run, Release & QA 1349); every merge can be undone; a held pair is never merged by code.",
+ "evidence": [
+  "php tools/identity-tests/variants-db.php on MariaDB 10.11 (tools/release-b-tests/schema.sql + handoffs/339-r2/bench.sql, fresh each run), the live mirror 806ff98 (Sync 19:27 UTC) with this zip over it: 91 ok, 0 failed (74 as live, 17 new: a batch's write making an exact twin merged at once with Undo; the event's own line, the job's ledger untouched; nothing waits after a flush; a person's edit queued, never merged, its step in plain words; equal-name twins on a nation's land after an edit held and queued once; hours ask for no recheck; a live-pairs pair rechecked and its 'recheck' cleared; a held Data cleanup pair queued; past 300 first in line; switched off first in line; the town share across events; CTO 1405 (a) (b) (c)); the live mirror alone: 74 ok, 1 failed (the new block's presence check)",
+  "php tools/identity-tests/variants.php: 90 ok, 0 failed (as live)",
+  "php tools/release-b-tests/identity.php with handoffs/339-r3.md's engine_steps prep: 35 ok, 1 failed, the same as the live mirror: 'gaps filled only (hours copied, phone kept)' fails on live too (Release & QA move 1351)",
+  "php tools/pause-tests/identity.php (Claims::writeField, IntakeStager::adminSave, merge through listingWrote): 10 ok and the same one unrelated failure as the live mirror ('…and neither file is in the release')"
+ ],
+ "switch": ""
+}

@@ -13,6 +13,11 @@
 // #339 r3b, sm-merge-closes-step (move 1357): a merge by code answers the pair's open identity step. sm-927-merge-audit (move
 // 1361): Release #927's machine merges (beforeShow) of a held pair are undone once, the pair queued for a person, the drop left
 // hidden, a business off the land with a point left merged; safe twice; it waits while the boundaries aren't loaded.
+// #339 r3 part 2b: the recheck on events (an edit's or a batch's write, a pair sent), the day's town share across events,
+// a person's edit never merged by code; CTO 1405 (a) a step that can't be written is kept and raised next, (b) a person's
+// merge in the window stands, (c) the job's run ledger is its own line.
+// CTO move 1460: an event (a person's request) never runs the daily job's offers or unique key, and stops at its seconds
+// (recheckNow's budget): what's past it goes first in the next run's line.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -341,6 +346,134 @@ $fm = ListingIdentity::merge($pdo, $fa, $fb, 'Shown again as a twin of #' . $fa 
 $pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
 $a3 = ListingIdentity::audit927($pdo);
 $t('an undo that fails: counted, a ticket, not done (the next job tries again), the merge left as it was', $a3 && !$a3['done'] && $a3['failed'] === 1 && $ticket('identity-audit-927') && !$undone($fm) && ListingIdentity::audit927($pdo) !== null, $a3);
+}
+
+// #339 r3 part 2b (R38): the recheck runs on events, at once, not only in the daily job. An edit or a batch that writes a
+// listing's name, phone, address or ZIP (Identity::listingWrote, the one place they're written) rechecks it when the request
+// ends (ListingIdentity::flush); a pair the live-pairs pass or Data cleanup sends is rechecked as it's sent. The same rules:
+// a held pair never merges by code, a person's edit is never merged by code, and the event never writes the job's ledger.
+if (!method_exists('ListingIdentity', 'recheckNow')) $t('the recheck on events (ListingIdentity::recheckNow, touched, flush) is there', false);
+else {
+require_once "$app/lib/Identity.php"; require_once "$app/lib/SearchIndex.php";
+$meta = fn (int $id, string $k, string $v) => $pdo->prepare("INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, ?, ?, NOW(), NOW()) ON DUPLICATE KEY UPDATE meta_value = VALUES(meta_value)")->execute([$id, $k, json_encode($v)]);
+// a crawler batch writes a listing's phone and address so it becomes the exact twin of one already live: merged at once
+$ea = $mk('Show Low Feed and Supply', 903, '928-537-1111', '400 W Cooley St', 34.25, -110.03);
+$eb = $mk('Show Low Feed and Supply', 903, '928-537-2222', '9 Other Rd', 34.25, -110.03);
+$t('before the batch they are two (another phone and address)', ListingIdentity::recheckTick($pdo, [$ea, $eb], true)['merged'] === 0 && $shown($ea) && $shown($eb));
+ListingIdentity::flush($pdo, true);   // what the cases above wrote, rechecked: this case starts with nothing waiting
+$jobLine = SearchIndex::state($pdo, 'identity:last_run');
+$meta($eb, 'phone', '928-537-1111'); $meta($eb, 'address', '400 W Cooley St');
+Identity::listingWrote($pdo, $eb, 'phone', '928-537-1111', 'ai_crawler'); Identity::listingWrote($pdo, $eb, 'address', '400 W Cooley St', 'ai_crawler');
+$f = ListingIdentity::flush($pdo, true);
+$ed = $shown($ea) ? $eb : $ea;
+$t('the batch\'s write rechecks the listing when it ends: the exact twin merged at once, with its Undo in the ledger', $f !== null && $f['merged'] === 1 && $shown($ea) !== $shown($eb) && $mergedInto($ed) > 0, $f);
+$le = json_decode(SearchIndex::state($pdo, 'identity:last_event'), true);
+$t('an event writes its own line (identity:last_event, by a batch), never the daily job\'s run ledger', ($le['by'] ?? '') === 'batch' && (int) ($le['merged'] ?? -1) === 1 && SearchIndex::state($pdo, 'identity:last_run') === $jobLine, $le);
+$t('nothing waits after the flush, and a recheck\'s own merge writes ask for no other (flush again: nothing)', ListingIdentity::flush($pdo, true) === null);
+// a person's edit (staff's or the owner's word) is never merged by code: the identity queue, both shown
+$pa = $mk('Pinedale Bakery', 903, '928-537-3333', '12 Main St', 34.25, -110.03);
+$pb = $mk('Pinedale Bakery Shop', 903, '928-537-4444', '80 Elm St', 34.25, -110.03);
+$pdo->exec("UPDATE entities SET name = 'Pinedale Bakery', updated_by_type = 'admin' WHERE id = $pb"); $meta($pb, 'phone', '928-537-3333'); $meta($pb, 'address', '12 Main St');
+Identity::listingWrote($pdo, $pb, 'name', 'Pinedale Bakery', 'admin', 1);
+$f = ListingIdentity::flush($pdo, true);
+$t('a person\'s edit making an exact twin: rechecked at once, never merged by code, to the identity queue (both shown)', $f && $f['merged'] === 0 && $f['queued'] >= 1 && $shown($pa) && $shown($pb) && ListingIdentity::verdict($pdo, $pa, $pb) === 'queue' && $stepsOf($pa, $pb) === 1, $f);
+$s4 = EngineCase::find($pdo, 'identity', 'pair:' . min($pa, $pb) . ':' . max($pa, $pb));
+$t('its step for our team is in plain words (the names, no record numbers)', $s4 && !str_contains((string) $s4['title'], '#'), $s4['title'] ?? null);
+// an edit making equal-name twins on a nation's land: held, never merged, one step
+$na = $mk('Polacca Trading Post', 903, '928-737-5555', '3 Hwy 264', 35.84, -110.5);
+$nb = $mk('Polacca Trading Post', 903, '928-737-6666', '77 Hwy 264', 35.84, -110.5);
+$meta($nb, 'phone', '928-737-5555'); $meta($nb, 'address', '3 Hwy 264'); Identity::listingWrote($pdo, $nb, 'phone', '928-737-5555', 'ai_crawler');
+$f = ListingIdentity::flush($pdo, true);
+$t('an edit making equal-name twins on a nation\'s land: never merged by code, both shown, queued once', $f && $f['merged'] === 0 && $shown($na) && $shown($nb) && ListingIdentity::verdict($pdo, $na, $nb) === 'queue' && $stepsOf($na, $nb) === 1, $f);
+// a field the identity check doesn't read (hours) asks for no recheck
+Identity::listingWrote($pdo, $na, 'hours', 'Mo-Fr 9-5', 'ai_crawler');
+$t('a write the identity check doesn\'t read (hours) asks for no recheck', ListingIdentity::flush($pdo, true) === null);
+// a pair sent to the recheck (the live-pairs pass, Data cleanup) is rechecked as it's sent and its 'recheck' cleared
+$ra = $mk('Lakeside Hardware', 903, '928-368-7777', '5 Lake Dr', 34.15, -109.97); $rb = $mk('Lakeside Hardware', 903, '928-368-7777', '5 Lake Dr', 34.15, -109.97);
+$pdo->exec("UPDATE entities SET primary_zip = '85941', ident_checked_at = UTC_TIMESTAMP() WHERE id IN ($ra, $rb)");   // its own town: the day's share in 85936 is used
+ListingIdentity::pair($pdo, $ra, $rb, 'recheck', 'The live-pairs pass: the same phone, the same ZIP and the same name');
+$o = ListingIdentity::recheckNow($pdo, [$ra, $rb], 'live-pairs', true);
+$t('a pair the live-pairs pass sends: rechecked at once and merged (exact, a business off the land with a point), its \'recheck\' cleared', $o['merged'] === 1 && $shown($ra) !== $shown($rb) && (int) $pdo->query("SELECT COUNT(*) FROM identity_pairs WHERE verdict = 'recheck' AND a_id IN ($ra, $rb) AND b_id IN ($ra, $rb)")->fetchColumn() === 0, $o);
+$ha = $mk('Second Mesa Day School', 903, '928-737-8888', '9 Hwy 264', 35.84, -110.5); $hb = $mk('Second Mesa Day School', 903, '928-737-8888', '9 Hwy 264', 35.84, -110.5);
+ListingIdentity::pair($pdo, $ha, $hb, 'recheck', 'Data cleanup: the same phone and name');
+ListingIdentity::touched($pdo, $ha, 'cleanup'); ListingIdentity::touched($pdo, $hb, 'cleanup');
+$o = ListingIdentity::flush($pdo, true);
+$t('a held pair Data cleanup sends: rechecked at its pass\'s end, never merged, queued (its \'recheck\' answered)', $o && $o['merged'] === 0 && $shown($ha) && $shown($hb) && ListingIdentity::verdict($pdo, $ha, $hb) === 'queue', $o);
+// past EVENT_MAX, the rest go first in the next run's line; none is dropped
+$xa = $mk('Taylor Tack Shop', 903, '928-536-9999', '1 Center St', 34.46, -110.09); $xb = $mk('Taylor Tack Shop', 903, '928-536-9999', '1 Center St', 34.46, -110.09);
+$pdo->exec("UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN ($xa, $xb)");
+$o = ListingIdentity::recheckNow($pdo, array_merge(range(9000001, 9000000 + ListingIdentity::EVENT_MAX), [$xa, $xb]), 'batch', true);
+$t('a batch past ' . ListingIdentity::EVENT_MAX . ' listings: the rest are not checked now but first in the next run\'s line (none dropped)', $o['merged'] === 0 && $shown($xa) && $shown($xb) && (int) $pdo->query("SELECT COUNT(*) FROM entities WHERE id IN ($xa, $xb) AND ident_checked_at IS NULL")->fetchColumn() === 2, $o);
+// the recheck switched off (a person's off switch stands): not run, the listings first in line for when it's on
+$pdo->exec("UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN ($xa, $xb)");
+$o = ListingIdentity::recheckNow($pdo, [$xa, $xb], 'edit');   // the switches here are off (automation paused): an event never forces
+$t('switched off: an event runs nothing (both shown) and the listings go first in line', $o['checked'] === 0 && $o['why'] !== '' && $shown($xa) && $shown($xb) && (int) $pdo->query("SELECT COUNT(*) FROM entities WHERE id IN ($xa, $xb) AND ident_checked_at IS NULL")->fetchColumn() === 2, $o);
+// the town share holds for the day across events: today's merges by code in a town count against it
+$pdo->exec("DELETE FROM identity_merges WHERE by_kind = 'recheck' AND at >= UTC_DATE()");
+$tz = [];
+foreach (['Vernon Feed', 'Vernon Gas', 'Vernon Diner'] as $i => $n) { $a = $mk($n, 903, '928-532-000' . $i, ($i + 1) . ' Main St', 34.26, -109.71); $b = $mk($n, 903, '928-532-000' . $i, ($i + 1) . ' Main St', 34.26, -109.71); $pdo->exec("UPDATE entities SET primary_zip = '85940' WHERE id IN ($a, $b)"); $tz[] = [$a, $b]; }
+$m3 = 0; $h3 = 0; foreach ($tz as [$a, $b]) { $o = ListingIdentity::recheckNow($pdo, [$a, $b], 'edit', true); $m3 += $o['merged']; $h3 += $o['held']; }
+$t('the town share holds across a day\'s events: two of a small town\'s three twin pairs merged, the third carried to the next day', $m3 === 2 && $h3 >= 1 && $shown($tz[2][0]) && $shown($tz[2][1]), [$m3, $h3]);
+// CTO 1405 (c): the job's run ledger is its own line (its totals, its runs, this job's audit), never added to an earlier run's
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+SearchIndex::setState($pdo, 'identity:last_run', json_encode(['checked' => 1, 'merged' => 0, 'queued' => 0, 'audit_927' => ['old' => 1], 'at' => '2026-01-01']));
+$job = ListingIdentity::recheckBacklog($pdo, 60, 50, true); $lr = ListingIdentity::lastRun($pdo);
+$t('CTO 1405 (c): the job writes its own run ledger (its runs and totals, this job\'s audit, nothing of an earlier line)', isset($lr['runs'], $lr['audit_927']['done']) && !isset($lr['audit_927']['old']) && (int) $lr['runs'] === (int) $job['runs'] && (int) $lr['checked'] === (int) $job['checked'] && ($lr['at'] ?? '') !== '2026-01-01', $lr);
+// CTO 1405 (b): a person's merge in the window (the identity queue's Merge, by a person) is never read by the #927 check
+$qa = $mk('Hotevilla Crafts', 903, '928-734-0710', '70 Hwy 264', 35.84, -110.5); $qb = $mk('Hotevilla Crafts', 903, '928-734-0710', '70 Hwy 264', 35.84, -110.5);
+$pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $qb);
+$qm = ListingIdentity::merge($pdo, $qa, $qb, 'Shown again as a twin of #' . $qa . ' (the same name)', 1, 'person', true);
+$pdo->exec("UPDATE identity_merges SET at = '2026-12-31 17:50:00' WHERE id = $qm");
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+$a5 = ListingIdentity::audit927($pdo);
+$t('CTO 1405 (b): a person\'s merge in the window on a nation\'s land stands (the check reads only the site\'s own merges)', $a5 !== null && !$undone($qm) && $mergedInto($qb) === $qa, $a5);
+// CTO 1405 (a): an undo whose step can't be written: counted, kept (ids only), a ticket, not done; the next job raises it first
+$ga = $mk('Shungopavi Silver', 903, '928-734-0720', '72 Hwy 264', 35.84, -110.5); $gb = $mk('Shungopavi Silver', 903, '928-734-0720', '72 Hwy 264', 35.84, -110.5);
+$pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $gb);
+$gm = ListingIdentity::merge($pdo, $ga, $gb, 'Shown again as a twin of #' . $ga . ' (the same name)', 0); $pdo->exec("UPDATE identity_merges SET at = '2026-12-31 17:55:00' WHERE id = $gm");
+$pdo->exec("DELETE FROM search_index_state WHERE k = 'identity:audit_927'");
+if (isset($fm)) $pdo->exec("UPDATE identity_merges SET undone_at = UTC_TIMESTAMP() WHERE id = $fm");   // the earlier failing undo's row, set aside: this case's own counts
+$pdo->exec('RENAME TABLE engine_steps TO engine_steps_away');
+$a6 = ListingIdentity::audit927($pdo);
+$pdo->exec('RENAME TABLE engine_steps_away TO engine_steps');
+$t('CTO 1405 (a): undone, but its step could not be written: counted failed, kept for the next job (ids only), a ticket, not done', $a6 && !$a6['done'] && $undone($gm) && $a6['failed'] === 1 && in_array([$gb, $ga, $gb], $a6['raise'], true) && $ticket('identity-audit-927') && $stepsOf($ga, $gb) === 0, $a6);
+$a7 = ListingIdentity::audit927($pdo);
+$s7 = EngineCase::find($pdo, 'identity', 'pair:' . min($ga, $gb) . ':' . max($ga, $gb));
+$t('the next job raises the kept step first (plain words, the hidden one named), then is done', $a7 && $a7['done'] && $a7['raise'] === [] && $s7 && $s7['status'] === 'open' && (int) ($s7['data']['hidden'] ?? 0) === $gb && !str_contains((string) $s7['title'], '#') && !$shown($gb), [$a7, $s7['title'] ?? null]);
+// CTO move 1460 (b): a flush leaves uq_ident and Review's offers untouched (the daily job keeps them). The table is set so
+// that uniqueKey() would add the key now (no live twins, every listing keyed) and an offer is settled (its pair 'different').
+$hide = array_map('intval', $pdo->query("SELECT id FROM entities WHERE is_suppressed = 0")->fetchAll(PDO::FETCH_COLUMN));
+$unk = array_map('intval', $pdo->query("SELECT id FROM entities WHERE ident_at IS NULL")->fetchAll(PDO::FETCH_COLUMN));
+if ($hide) $pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id IN (' . implode(',', $hide) . ')');
+if ($unk) $pdo->exec('UPDATE entities SET ident_at = UTC_TIMESTAMP() WHERE id IN (' . implode(',', $unk) . ')');
+$hasKey = fn (): bool => (int) $pdo->query("SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'entities' AND INDEX_NAME = 'uq_ident'")->fetchColumn() > 0;
+$live0 = $pdo->query('SELECT id, ident_live FROM entities')->fetchAll(PDO::FETCH_KEY_PAIR);
+$had = $hasKey(); if ($had) $pdo->exec('ALTER TABLE entities DROP INDEX uq_ident');   // an earlier daily run here added it: set aside, put back after
+$ka = $mk('Clay Springs Cafe', 903, '928-739-1001', '2 Hwy 260', 34.36, -110.32); $kb = $mk('Heber Glass', 903, '928-535-1002', '8 Hwy 260', 34.43, -110.59);
+$pdo->exec("UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN ($ka, $kb)");
+ListingIdentity::pair($pdo, $ka, $kb, 'different', 'A person: two businesses');
+$pdo->prepare("INSERT INTO suggestions (kind, entity_id, same_as_id, status, device_hash, note) VALUES ('same', ?, ?, 'new', 'crawler-dupes', '')")->execute([$ka, $kb]);
+$sg = (int) $pdo->lastInsertId();
+$sgs = fn (): string => (string) $pdo->query('SELECT status FROM suggestions WHERE id = ' . $sg)->fetchColumn();
+$meta($ka, 'phone', '928-739-1009'); Identity::listingWrote($pdo, $ka, 'phone', '928-739-1009', 'ai_crawler');
+$f = ListingIdentity::flush($pdo, true);
+$t('CTO 1460 (b): a flush (an event) leaves uq_ident and Review\'s offers untouched', $f !== null && $f['checked'] >= 1 && !$hasKey() && $sgs() === 'new', [$f, $hasKey(), $sgs()]);
+$t('… which the daily job would have done (its offers settled, its unique key added): the case is real', ListingIdentity::settleOffers($pdo) >= 1 && $sgs() === 'dismissed' && ListingIdentity::uniqueKey($pdo) && $hasKey());
+if ($hasKey()) $pdo->exec('ALTER TABLE entities DROP INDEX uq_ident');
+if ($hide) $pdo->exec('UPDATE entities SET is_suppressed = 0 WHERE id IN (' . implode(',', $hide) . ')');
+$rl = $pdo->prepare('UPDATE entities SET ident_live = ? WHERE id = ?'); foreach ($live0 as $lid => $lv) $rl->execute([$lv, $lid]);   // uniqueKey() rewrote ident_live table-wide: each row's as it was
+if ($unk) $pdo->exec('UPDATE entities SET ident_at = NULL WHERE id IN (' . implode(',', $unk) . ')');
+if ($had && !$hasKey()) try { $pdo->exec('ALTER TABLE entities ADD UNIQUE KEY uq_ident (ident_live)'); } catch (Throwable $x) { $t('uq_ident put back as it was before this case', false, $x->getMessage()); }
+// CTO move 1460 (c): an event's seconds spent: it stops after the listing it's on, and the rest go first in the next run's line
+$bt = []; foreach (['Overgaard Tire', 'Forest Lakes Lodge', 'Aripine Feed'] as $i => $n) { $bt[] = $mk($n, 903, '928-535-200' . $i, ($i + 10) . ' Hwy 260', 34.39, -110.55); }
+$pdo->exec('UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN (' . implode(',', $bt) . ')');
+$o = ListingIdentity::recheckNow($pdo, $bt, 'batch', true, 0.0);
+$nul = array_map('intval', $pdo->query('SELECT id FROM entities WHERE ident_checked_at IS NULL AND id IN (' . implode(',', $bt) . ') ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));
+$t('CTO 1460 (c): a budget spent: one listing checked, the other two not checked now, none dropped (ident_checked_at cleared)', $o['checked'] === 1 && count($nul) === 2 && !in_array($bt[0], $nul, true) && $o['why'] !== '', [$o, $nul]);
+$line = array_map('intval', $pdo->query("SELECT id FROM entities WHERE entity_type = 'merchant' AND is_suppressed = 0 AND id IN (" . implode(',', $bt) . ") ORDER BY ident_checked_at IS NOT NULL, ident_checked_at, id")->fetchAll(PDO::FETCH_COLUMN));
+$t('… and the budget\'s overflow goes first in the daily run\'s line (its order: never checked first)', array_slice($line, 0, 2) === $nul && end($line) === $bt[0], $line);
+$o = ListingIdentity::recheckNow($pdo, $bt, 'batch', true);
+$t('with its seconds (EVENT_SECONDS) the same three are checked in one event', $o['checked'] === 3 && (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE ident_checked_at IS NULL AND id IN (' . implode(',', $bt) . ')')->fetchColumn() === 0, $o);
 }
 
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact
