@@ -1,0 +1,62 @@
+{
+ "zip": "trvgo-claim-c2e.zip",
+ "built_on": "5b7e63c Sync: 2026-12-31 05:07 UTC",
+ "recorded": "2026-12-31 05:17 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): C2e (support #322; Jason's move 656 (c); planning Go 1099; built to the CFO's move 1100): Offer it for a price on one of our GO Codes, a one-time price ($4.95-$500, taxed on GO Code, no comp, 1-60 days, 14 by default), paid through the normal cart (CartHold, guardReal); the plan kind greyed as coming; the code moves only in fulfil after the capture, the offer rechecked there (late: no move, a billing ticket for a person-authorized refund), grant and sale ledger rows; changing where it opens still needs the QR plan or Core (0094); a refund or chargeback brings it back (reversal row), a dispute pauses it; a sale has no Undo; /qr/offer.php for the account only. Tests: offers.php 83 (staff words plain, PM design 1119; CTO 1124: undecline and assign under the code-row lock, bought email words; CFO 1125: CartHold carries the adapter's QB item, the offer invoiced as 'GO Code'; the late-capture ticket to billing), own-codes 97, ledger 60, end-dates 56, cart tests pass. Map: handoffs/322-c2e-map.json. files unchanged since 03:31, built on Sync: 2026-12-31 04:21 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/admin/tools.php": {
+   "sha256": "04fefa6dc0f6efc881589baf13dfafe1b43101091c0b7a54b83eddb65c1e4167",
+   "live": false
+  },
+  "app/lib/CartCheckout.php": {
+   "sha256": "070502c86a9080f61b610a39cf12690ed57be770626880dec1e1e1c7e160ae6c",
+   "live": false
+  },
+  "app/lib/CartHold.php": {
+   "sha256": "3ac93f5a00936b25117fe8773ef30a1eb26eb216a1d6a554e57db0d37c3cc741",
+   "live": false
+  },
+  "app/lib/CartHoldEmails.php": {
+   "sha256": "d29cb027768a813c33e1ab3e472a4313ec697d23c4f3008223ac511841dbd7bb",
+   "live": false
+  },
+  "app/lib/CartHoldOwnCode.php": {
+   "sha256": "0c3dff62634385774be0255ecc21ab0d4f4da4bb7ffb11dfff0bb8608aec16ff",
+   "live": false
+  },
+  "app/lib/CartLines.php": {
+   "sha256": "5e7dc072e5ae7cab88ff4bed4247f29117e385ad41ca348d157b4571e7b22a01",
+   "live": false
+  },
+  "app/lib/CartPlans.php": {
+   "sha256": "9688ce9b66446a006f99e225db1bda1f44e4e3a70795d3aa9e769fdcac74c59e",
+   "live": false
+  },
+  "app/lib/Orders.php": {
+   "sha256": "16745552b110866d3a41a76018d6d2f204036b6334a5aa9829b66c68640aec2c",
+   "live": false
+  },
+  "app/lib/OwnCodeLedger.php": {
+   "sha256": "090205a24dc36bce86c8f3ad571e637c6b0c9ff31d2b9d749f030c023218262b",
+   "live": false
+  },
+  "app/lib/OwnCodeOffers.php": {
+   "sha256": "6bb7a2729609d26c63d7d50b51cf11444b830e6d0d6c2f3d2108851609bfdea1",
+   "live": false
+  },
+  "app/lib/OwnCodes.php": {
+   "sha256": "26adf299a93fc2332d4710048ac39b0cc295c1feb1b7d0e680486a2c286bc101",
+   "live": false
+  },
+  "app/ui/faq/080-go-codes-and-short-links/0136-what-are-traversence-s-own-go-codes.md": {
+   "sha256": "0397271ec321a9e4d2cae4063fc7372bed6aa006394a0a629848ee65adc45fa0",
+   "live": false
+  },
+  "website/qr/offer.php": {
+   "sha256": "607bf82e47b783260282c8fd34fc0f57805480a13a2d062a1ec20adb3da5fdc2",
+   "live": false
+  }
+ }
+}
