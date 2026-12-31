@@ -22084,6 +22084,23 @@
    "run": "53050258242",
    "evidence": "Actions run 53050258242 started (call st-1417-261231224251)",
    "session": "st-1417-261231224251"
+  },
+  {
+   "n": 1649,
+   "task": 1411,
+   "ticket": 349,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket request and thread. Cause: the alert (system finding guide-dup-place_guides-town:93-town:146, Tier 3, priority 3, area explore/place_guides) was raised by the site itself after Re-place run 1 merged town #158 into Albuquerque (#111). The folded town's guide (town:146) was kept under its old key with its words as they were, beside the kept town's guide (town:93). That is the intended 'one town, many guides' result. ADR 0164 R4 says a person's words are never overwritten, so code does not merge the two guides. Someone has to compare them and keep what is worth keeping by hand. The merge is done, nothing waits on it, and Undo of run 1 restores both towns. Category Alert and area explore/place_guides were already confirmed (task 1412). Task 1410's duplicate check found possible duplicates TRV-20261230-00029 to -00033. Those look like sibling guide-duplicate alerts from the same merge run, so this ticket should be merged into them or closed as a duplicate. Their contents are not in my packet, so I have not verified that.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The two Albuquerque guides (town:93 and town:146) have been compared by hand, with what is worth keeping from each kept in one guide. Nothing was overwritten by code.",
+     "cite": "decisions/0164 R4 (never overwrite a person's words)"
+    }
+   ],
+   "session": "st-1411-261231224249"
   }
  ]
 }
