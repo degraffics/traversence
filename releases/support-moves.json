@@ -19339,6 +19339,21 @@
    "ticket": 326,
    "context_k": 60,
    "at": "2026-12-31T19:32:13Z"
+  },
+  {
+   "n": 1442,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build Go: sq-drain-399b (PR #3102 head 78bb1f1), to be sent only after sq-drain-399 (#3099) is Live: its SupportRun.php is 399's plus these lines, and the mirror 392e95f doesn't have codeReady yet. Zip sha matches. On MariaDB 10.11 over live 392e95f: run_cap 22/22, pause_code_runs 12, pause_allow 12, queue_turn 62, test_support_allow_list 26, no_dead_ends 40, dispatch_ref 44, all ok. php -l clean; PHP 8.0 clean (?int static, str_starts_with). The pause file is valid JSON, its list kept, with 'off': true; pause() returns null only on off === true, and a full stop is still the file without 'off' and with an empty allow. capSeam can't take effect on live: it is a public static, null by default (RUN_CAP), set only in the three tests, and nothing in sync-app or sync-storage sets it (a static resets on every request). R36: every paid start (toSession, which covers toBatch, and toBuildJob) goes through inPlace's one GET_LOCK (a timeout holds, never overshoots). SENT-unconfirmed counts toward the cap. aiHeld holds Batch and builds against BatchRun::held and the month limit; verifyNow is code (GitHub live-read). codeReady skips is_test where the column exists. Suites compared with sq-drain-399 (pause off in both): one new FAIL, r5f 'the sweep runs a task still Open'. Its task is Done, but sweep() returns 9, not 1, because the 8 tasks held in line by the cap are looked at again: expected under RUN_CAP, so the test's count is stale (update it to check the status only). build_job_retry differed once, then passed twice (flaky). Follow-up, not blocking: with the pause off, codeReady returns 0, and startReady's LIMIT 50 in queue order can fill with tasks waiting for a place, so a /bin/bash code task further down the backlog waits for the sweep. A new task's own event still runs its code at once. Consider running codeReady with no pause too, or leaving PLACE-held tasks out of the sweep's first 50.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kV54De6ERGVEZ2xvA",
+   "links": [],
+   "evidence": "Gate build: Go. Build Go: sq-drain-399b (PR #3102 head 78bb1f1), to be sent only after sq-drain-399 (#3099) is Live: its SupportRun.php is 399's plus these lines, and the mirror 392e95f doesn't have codeReady yet. Zip sha matches. On MariaDB 10.11 over live 392e95f: run_cap 22/22, pause_code_runs 12, pause_allow 12, queue_turn 62, test_support_allow_list 26, no_dead_ends 40, dispatch_ref 44, all ok. php -l clean; PHP 8.0 clean (?int static, str_starts_with). The pause file is valid JSON, its list kept, with 'off': true; pause() returns null only on off === true, and a full stop is still the file without 'off' and with an empty allow. capSeam can't take effect on live: it is a public static, null by default (RUN_CAP), set only in the three tests, and nothing in sync-app or sync-storage sets it (a static resets on every request). R36: every paid start (toSession, which covers toBatch, and toBuildJob) goes through inPlace's one GET_LOCK (a timeout holds, never overshoots). SENT-unconfirmed counts toward the cap. aiHeld holds Batch and builds against BatchRun::held and the month limit; verifyNow is code (GitHub live-read). codeReady skips is_test where the column exists. Suites compared with sq-drain-399 (pause off in both): one new FAIL, r5f 'the sweep runs a task still Open'. Its task is Done, but sweep() returns 9, not 1, because the 8 tasks held in line by the cap are looked at again: expected under RUN_CAP, so the test's count is stale (update it to check the status only). build_job_retry differed once, then passed twice (flaky). Follow-up, not blocking: with the pause off, codeReady returns 0, and startReady's LIMIT 50 in queue order can fill with tasks waiting for a place, so a /bin/bash code task further down the backlog waits for the sweep. A new task's own event still runs its code at once. Consider running codeReady with no pause too, or leaving PLACE-held tasks out of the sweep's first 50.",
+   "ticket": 399,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9bc681f6888452024ac4a7d1426f9115ecfe14614bbd6349b91f740f5f90fb2a",
+   "at": "2026-12-31T19:33:42Z"
   }
  ]
 }
