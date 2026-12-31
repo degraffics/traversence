@@ -16222,6 +16222,18 @@
    "evidence": "PR #3088 (head 8449a46c7ce439f528173f138045dac6cd87ec84) reviewed: Go. It's test-only: tools/listing-tests/handled-review.php and the README. The endpoint call now captures stderr, takes the last line's JSON when a notice comes first, and otherwise returns endpoint_error with the endpoint's own words. A probe stops with exit 2 and shows that error, never a bare []. Checked: on a full live root (mirror app/ and website/) 6 passed, ec=0. With app/lib/CrawlerIngest.php removed, as in a sparse checkout, it stops with the STOP line and ec=2 instead of failing on []. The shell argument quoting is unchanged (escapeshellarg). No site release is involved.",
    "key": "handled-review-fails",
    "at": "2026-12-31T15:24:03Z"
+  },
+  {
+   "n": 1213,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3087 (head e575e6c22d9d6f96550328252440d3549253747a) reviewed: Go, tools only. claim-privacy-test.py reads argv[1] (or TV_APP) as the app folder, the release check's form, and its parent as the root, then BUILD and MIRROR. A missing file says where it looked, and safe() is now checked before it's used. Checked on the live mirror laid out as <root>/app and website, passing <root>/app: ec=1 with exactly 2 FAIL, 'every error_log in the webhook and TwilioVerify is masked' and 'TwilioVerify::safe() exists'. That's the gap from the withdrawn #751, as the PR says, so part 2, which resends #751's files, is the fix. Nit: argv[1] is read as the app folder, so a hand run that passes the root itself would look one folder too high. The docstring says app; fine as it is.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3087 (head e575e6c22d9d6f96550328252440d3549253747a) reviewed: Go, tools only. claim-privacy-test.py reads argv[1] (or TV_APP) as the app folder, the release check's form, and its parent as the root, then BUILD and MIRROR. A missing file says where it looked, and safe() is now checked before it's used. Checked on the live mirror laid out as <root>/app and website, passing <root>/app: ec=1 with exactly 2 FAIL, 'every error_log in the webhook and TwilioVerify is masked' and 'TwilioVerify::safe() exists'. That's the gap from the withdrawn #751, as the PR says, so part 2, which resends #751's files, is the fix. Nit: argv[1] is read as the app folder, so a hand run that passes the root itself would look one folder too high. The docstring says app; fine as it is.",
+   "key": "twilio-verify-missing",
+   "at": "2026-12-31T15:24:06Z"
   }
  ]
 }
