@@ -23091,6 +23091,115 @@
    "verdict": "nogo",
    "sha": "d534c19a2a6de8fc0e28129a46a1b3635a93b12422c54357c280898837165dbc",
    "at": "2026-12-31T23:43:02Z"
+  },
+  {
+   "n": 1728,
+   "event": "record",
+   "kind": "result",
+   "note": "Guard No-go 1727 fixed on PR #3107 (head 35def448a): checkNames() runs the nation check right after the held checks, before not-an-address, named twice, empty and over 120 characters, so a nation's typed name is always stored as '' with slug and reason only. 5 new zone-guard checks (each fails on d534c19a); zone-guard 238, zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed, also php -n. New zip sha256 6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0; zipcheck clean, map_check Go, preflight passed (waits on gates for the new sha). No page change.",
+   "role": "builder",
+   "session": "session_01CXLi5jmKL9xH47e3aPxqWC",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Guard No-go 1727 fixed on PR #3107 (head 35def448a): checkNames() runs the nation check right after the held checks, before not-an-address, named twice, empty and over 120 characters, so a nation's typed name is always stored as '' with slug and reason only. 5 new zone-guard checks (each fails on d534c19a); zone-guard 238, zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed, also php -n. New zip sha256 6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0; zipcheck clean, map_check Go, preflight passed (waits on gates for the new sha). No page change.",
+   "ticket": 326,
+   "context_k": 125,
+   "at": "2026-12-31T23:45:16Z"
+  },
+  {
+   "n": 1729,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approved on r3e 6d90a3c6. The only change since d534c19a (move 1719) is the order of the checks: a nation's name is now refused before the others. What staff see is the same, except that a nation's typed name is never shown.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approved on r3e 6d90a3c6. The only change since d534c19a (move 1719) is the order of the checks: a nation's name is now refused before the others. What staff see is the same, except that a nation's typed name is never shown.",
+   "ticket": 326,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:45:29Z"
+  },
+  {
+   "n": 1730,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on place-funnel-r3e at zip 6d90a3c6 (PR #3107 head 35def44; sha256 matches). This replaces my Go 1722 on d534c19a. Diff against d534c19a: ZoneSuggester::checkNames() only, plus release.json. The nation check (raw and unmarked, NEAR patterns) moved up to just after the three held checks, ahead of not-an-address, named twice, empty and over NAME_MAX. So a nation's name in a line that also fails a later check is stored as '' with only its address and the reason (Guard No-go 1727, move 1728). The held checks still run first, and nothing else changed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 236 ok, 2 failed. Both are environment failures from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq), the same two as on d534c19a. On d534c19a the same test file fails 7, so the 5 new Guard 1727 checks fail before the fix and pass after. The safe side holds: a name over NAME_MAX now reaches the nation matcher first, and a match error there fails closed (refused, with no name kept). My 1722 advisory is still open for the next naming release (a later Done task with no names overwrites the earlier refusals). Send order unchanged: after r3d2b2 (live, release #937).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on place-funnel-r3e at zip 6d90a3c6 (PR #3107 head 35def44; sha256 matches). This replaces my Go 1722 on d534c19a. Diff against d534c19a: ZoneSuggester::checkNames() only, plus release.json. The nation check (raw and unmarked, NEAR patterns) moved up to just after the three held checks, ahead of not-an-address, named twice, empty and over NAME_MAX. So a nation's name in a line that also fails a later check is stored as '' with only its address and the reason (Guard No-go 1727, move 1728). The held checks still run first, and nothing else changed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 236 ok, 2 failed. Both are environment failures from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq), the same two as on d534c19a. On d534c19a the same test file fails 7, so the 5 new Guard 1727 checks fail before the fix and pass after. The safe side holds: a name over NAME_MAX now reaches the nation matcher first, and a match error there fails closed (refused, with no name kept). My 1722 advisory is still open for the next naming release (a later Done task with no names overwrites the earlier refusals). Send order unchanged: after r3d2b2 (live, release #937).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:46:27Z"
+  },
+  {
+   "n": 1731,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send: PR #3107 (place-funnel-r3e.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send: PR #3107 (place-funnel-r3e.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+   "ticket": 326,
+   "at": "2026-12-31T23:47:21Z"
+  },
+  {
+   "n": 1732,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go (r3e, zip 6d90a3c6 verified = PR #3107 head 35def448, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over; zone-guard 238 ok 0 failed). 1727's name-slot fix holds: the nation check now runs right after the three held checks, so in the name slot every refusal path blanks it (probed: not an address, retired 'old-retired = Navajo Country', named twice both orders, over 120, colon form, bullet, with another zone's name, with area words; empty can't hold one; not-an-address-shaped lines are ignored, nothing stored; non-ASCII refused with nothing kept). BLOCKER (no nation's name stored, shown or logged): the nation check reads the name slot only, so a nation's name typed in the address slot is kept as the slug of a 'not an address' refusal: 'navajo-country = Pine Flats' -> {slug 'navajo-country', name 'Pine Flats'}; also 'navajocountry =', 'navajo =', 'dine-country =', 'n4vajo =', 'navajo-nation: Mesa', and split across the slots 'navajo = Country'. The slug is stored in zone_naming.refused (ZoneSuggester lines 1278, 1299), shown on Admin Zones (cluster-tools $zRef 609, $zRefG 611 group by slug) and written into the next Project Manager task's words (lines 1228, 1275). The held check already covers both slots (1166, 1168: slug ''). Fix: run the nation test on $slug and on $slug.' '.$name as well, refusing with slug '' and name '' (as the held address cases), before not-an-address; tests: those lines refused as a nation's name, 'navajo'/'dine'/'n4vajo' nowhere in refused, the task words or the render. error_log carries exception text only; counts (guard_held, retired) carry no names.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5kLRtwfWL1u8fcYaao",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate tier4: No-go. No-go (r3e, zip 6d90a3c6 verified = PR #3107 head 35def448, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over; zone-guard 238 ok 0 failed). 1727's name-slot fix holds: the nation check now runs right after the three held checks, so in the name slot every refusal path blanks it (probed: not an address, retired 'old-retired = Navajo Country', named twice both orders, over 120, colon form, bullet, with another zone's name, with area words; empty can't hold one; not-an-address-shaped lines are ignored, nothing stored; non-ASCII refused with nothing kept). BLOCKER (no nation's name stored, shown or logged): the nation check reads the name slot only, so a nation's name typed in the address slot is kept as the slug of a 'not an address' refusal: 'navajo-country = Pine Flats' -> {slug 'navajo-country', name 'Pine Flats'}; also 'navajocountry =', 'navajo =', 'dine-country =', 'n4vajo =', 'navajo-nation: Mesa', and split across the slots 'navajo = Country'. The slug is stored in zone_naming.refused (ZoneSuggester lines 1278, 1299), shown on Admin Zones (cluster-tools $zRef 609, $zRefG 611 group by slug) and written into the next Project Manager task's words (lines 1228, 1275). The held check already covers both slots (1166, 1168: slug ''). Fix: run the nation test on $slug and on $slug.' '.$name as well, refusing with slug '' and name '' (as the held address cases), before not-an-address; tests: those lines refused as a nation's name, 'navajo'/'dine'/'n4vajo' nowhere in refused, the task words or the render. error_log carries exception text only; counts (guard_held, retired) carry no names.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:47:41Z"
+  },
+  {
+   "n": 1733,
+   "task": 1632,
+   "ticket": 8,
+   "event": "started",
+   "call": "st-1632-261231234609",
+   "run": "53057480657",
+   "evidence": "Actions run 53057480657 started (call st-1632-261231234609)",
+   "session": "st-1632-261231234609"
+  },
+  {
+   "n": 1734,
+   "task": 1632,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Layout: Playwright on design/support-queue-mockup.html measured now: scrollWidth 1280 at 1280, 390 at 390 (no sideways scroll). Approval: the packet holds no Rulings entry starting with \"[Jason's own\"; the thread has none either, so Jason's approval of the mockup is not on record (typed text elsewhere approves nothing). Item 1 cannot be Go until Jason's own approval is recorded. Field/button coverage not graded, as the approval half fails regardless.",
+   "actions": [],
+   "session": "st-1632-261231234609"
+  },
+  {
+   "n": 1735,
+   "event": "record",
+   "kind": "action",
+   "note": "sq-settle-407b built and tested (settle_work.php 45/45; release 1's settle_by_code, queue_turn, run_cap, sweep_starve, no_dead_ends, task_contract all pass on the build). Not handed over: release 1 is in rework (moves 1706, 1717), and no zip goes to releases/handover/ until main shows Delivery sq-settle-407: live. Kept on branch claude/sm-diagnosing-backlog-407b: the test, the patch over release 1's files and handoffs/407-sq-settle-407b.md (how to rebuild on the newest live copy). Rule 4 already does what 1706/1717 asked of release 1: re-checks for a Running task and writes its Undo line inside the move's transaction, and its catch-up uses a cursor.",
+   "role": "CTO",
+   "session": "cse_01CXLi5hEuwLTAunvEnsTgQa",
+   "links": [
+    "https://github.com/degraffics/traversence/tree/claude/sm-diagnosing-backlog-407b"
+   ],
+   "evidence": "sq-settle-407b built and tested (settle_work.php 45/45; release 1's settle_by_code, queue_turn, run_cap, sweep_starve, no_dead_ends, task_contract all pass on the build). Not handed over: release 1 is in rework (moves 1706, 1717), and no zip goes to releases/handover/ until main shows Delivery sq-settle-407: live. Kept on branch claude/sm-diagnosing-backlog-407b: the test, the patch over release 1's files and handoffs/407-sq-settle-407b.md (how to rebuild on the newest live copy). Rule 4 already does what 1706/1717 asked of release 1: re-checks for a Running task and writes its Undo line inside the move's transaction, and its catch-up uses a cursor.",
+   "ticket": 407,
+   "context_k": 155,
+   "at": "2026-12-31T23:48:54Z"
   }
  ]
 }
