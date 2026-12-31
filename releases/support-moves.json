@@ -16723,6 +16723,19 @@
    "verdict": "go",
    "sha": "5d017ee7cbed98b14796cc0ea6f751fc0a813ef0",
    "at": "2026-12-31T16:00:49Z"
+  },
+  {
+   "n": 1252,
+   "event": "new",
+   "key": "sm-beforeafter-screens",
+   "subject": "Before-and-after commits signed-in admin screenshots to the public repo",
+   "request": "Found by the Privacy & 0066 Guard, move 1251 (2026-12-31). .github/workflows/beforeafter.yml (around line 214) does git add of site-audit/results/beforeafter/screens/<release>/, and those are JPEGs taken while signed in. main holds 253 screenshots there, 85 of them admin pages (admin-config-control, \u2026). The repo is PUBLIC. Fix by code: (1) stop committing screens; keep them only in the sealed artifact (#3091's sealed-upload), and commit only the release's pass/fail JSON with no page text; (2) remove the existing screens from the tree in a PR, and check the committed JSONs for page text too; (3) a test that fails if any workflow commits a screens/ or *.jpg path. Scrubbing git history needs Jason's decision: it rewrites a public repo's history, and the old commits stay in forks and caches. Privacy & 0066 Guard tier4 before merge.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session manager) opens a support ticket: Before-and-after commits signed-in admin screenshots to the public repo"
   }
  ]
 }
