@@ -20327,6 +20327,16 @@
     }
    ],
    "session": "st-421-261231201220"
+  },
+  {
+   "n": 1514,
+   "task": 190,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not verified as a Go. (1) I can't read the live site from this job, and the 4 earlier Verify runs (sv-3-261223224333 .. sv-3-261224142717) read nothing of item 1: the Done-when has no selector, quoted words or test for the code to read. (2) Its path is stale: router.php:52 (TV_ADMIN_MOVED) moved backoffice/support to dashboard/support (Jason, 2026-12-18 'Move to Dashboard'). Earlier live reads of /admin/dashboard/support and /admin/dashboard/support/2 at 1280 and 390 were Go (runs 50387372983, 50393010032), layout only. (3) Test MariaDB run on the mirror: tools/support-step5-tests/page.php 37 checks 0 failed; list_status.php ALL 47 PASSED; founder_page.php all 36 passed. These cover the list and ticket page logic, not the byte-checked live render and not the 'one ticket moved through every status' claim, which nothing has shown. Next: the Project Manager sets Done-when to the dashboard path with a named live-read selector and a test that moves one ticket through the nine statuses, then Verify again.",
+   "actions": [],
+   "session": "st-190-261231201213"
   }
  ]
 }
