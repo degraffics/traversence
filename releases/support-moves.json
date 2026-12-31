@@ -23358,6 +23358,23 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: A zone whose address holds a nation's word can't be named"
+  },
+  {
+   "n": 1747,
+   "task": 501,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found in live code (site/app/lib): GaugeTasks::supportClosed() (line ~1796-1801) require_once's only SupportRun.php, then calls SupportRun::onWork('closed') -> SupportRun::wakeFollowers() (line 1219), whose first statement is SupportQueue::ensure($pdo). SupportRun.php has no top-level require of SupportQueue.php (only fromGit() at line 2740 and one guarded load at 460 do; the fix there for the same error was move 20598). So when a Work ticket closes in a process that has not loaded SupportQueue (a clock/cron or other non-admin path: undo line 554, clear line 594, close line 1788), wakeFollowers throws 'Class SupportQueue not found'; supportClosed catches it, logs 'support closed #N' and opens this alert (#2454 was the Work ticket). The watchdog (SupportRun::watchdog, line 839, calls wakeFollowers) wakes the followers on the next clock run only where SupportQueue is loaded (scripts/support_tick.php requires it), so no task waits for good. Fix: in supportClosed add 'require_once __DIR__ . \"/SupportQueue.php\"' beside the SupportRun require (or guard with class_exists in wakeFollowers/onWork). Read-only diagnosis; no site test run. Tier 1 and priority confirmed as stored.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix: GaugeTasks::supportClosed loads SupportQueue.php before SupportRun::onWork (Class SupportQueue not found); add a test that closes a Work ticket with only GaugeTasks loaded",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-501-261231235149"
   }
  ]
 }
