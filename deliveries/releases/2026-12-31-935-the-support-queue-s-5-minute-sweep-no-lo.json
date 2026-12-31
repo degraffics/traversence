@@ -1,0 +1,39 @@
+{
+    "id": 935,
+    "title": "The support queue's 5-minute sweep no longer starves $0 code work behind tasks in line for the cap (support #399, sm-sweep-starve)",
+    "why": "Support #399, Release & QA's follow-up on sq-drain-399b (move 1442, ticket move 1443; the CTO's Tier 4 Go, move 1445; the PM's note, move 1447). With the pause off, SupportRun::sweep took the first 50 Queued tasks in the queue's order, so tasks held only by RUN_CAP (6 at once, Jason's ruling move 1398) could fill all 50 and a $0 code task further down the backlog waited. Now: while places are free, the first in line still take them first (startReady until full, in the queue's order); then the rest of the 50 goes to tasks not held by the cap: startReady's new $notInLine leaves out PLACE-held tasks (they start on the next finish event, freed, R38) and, outside the tests, test tickets' tasks (is_test, as codeReady; they start nothing on the site). No new spend (R36): the change only chooses which Queued tasks the sweep looks at; every paid start still goes through inPlace's cap and the AI-budget hold. FAQ: the six-at-once entry says the site's own checks never wait behind the tasks in line. Tests: sweep_starve.php (new); r5f.php sets SupportRun::$capSeam = 1000 (move 1445) so its sweep count is about the sweep, not the cap; pause_code_runs.php's source check reads sweep's own sum.",
+    "proposals": "",
+    "zip": "sq-drain-399c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md": {
+            "sha": "3998486a5d17ecc6dd875fda9c163d59ef8acb64c8914c8430c3716caacab4d9",
+            "size": 1386,
+            "live_was": "612fb919babbdc0503510fb246f2182803422ae416ba09063443e8b06f785a27"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "4775d3f068f6ed08ac2e21f96c42ccbe254da1c807cfb1b7a78304cb9740adf7",
+            "size": 276287,
+            "live_was": "38f4a0101967705b921147d62893f954b224be28082cadf745c67fdcc170a366"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T20:52:57+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-drain-399c.zip: 2 files."
+        }
+    ]
+}
