@@ -14543,6 +14543,20 @@
    "verdict": "nogo",
    "sha": "060a34fdff92d6b892c82beea5e5111cf139479f25064c6a8e52bafb3f1ed9f6",
    "at": "2026-12-31T03:15:16Z"
+  },
+  {
+   "n": 1084,
+   "event": "record",
+   "kind": "action",
+   "note": "r3d1, CTO No-go move 1083 fixed at the cause: api/place.php narrow's zone counts and communities now go through PlaceScope::zoneCounts (each zone by its own scope) and ::zoneCommunities (own plus Themes::clusterIds, each once, counted by cluster scope), as /hub/ counts them; discovery dv_points takes the same communities. The string check in themes.php is replaced by the behavioural test tools/place-tests/theme-scope.php (8/0; 3 fail on the previous zip): the endpoint, Guides::children and PlaceScope agree at the hub and zone levels for a theme with an out-of-zone town, and after Undo. zones-coming-soon now runs zoneCounts (10/0). Head 9508fdaef93f49663cf60972f18fa92e73293fc8, zip sha256 c1b7cafe1bb5b6131662f25b72a59d263e61f3c3941acd8a4d7196b8fa48777f. themes 80/0, zone-suggester 48/0, place-resolver 45/0, place-cleanup 65/0, town-nearby 51/0; zipcheck clean, map_check Go, preflight passed.",
+   "role": "Builder (r3d1)",
+   "session": "session_01CXLi5hbVSDjTL9RN9JeLRm",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3074"
+   ],
+   "evidence": "r3d1, CTO No-go move 1083 fixed at the cause: api/place.php narrow's zone counts and communities now go through PlaceScope::zoneCounts (each zone by its own scope) and ::zoneCommunities (own plus Themes::clusterIds, each once, counted by cluster scope), as /hub/ counts them; discovery dv_points takes the same communities. The string check in themes.php is replaced by the behavioural test tools/place-tests/theme-scope.php (8/0; 3 fail on the previous zip): the endpoint, Guides::children and PlaceScope agree at the hub and zone levels for a theme with an out-of-zone town, and after Undo. zones-coming-soon now runs zoneCounts (10/0). Head 9508fdaef93f49663cf60972f18fa92e73293fc8, zip sha256 c1b7cafe1bb5b6131662f25b72a59d263e61f3c3941acd8a4d7196b8fa48777f. themes 80/0, zone-suggester 48/0, place-resolver 45/0, place-cleanup 65/0, town-nearby 51/0; zipcheck clean, map_check Go, preflight passed.",
+   "ticket": 326,
+   "at": "2026-12-31T03:20:19Z"
   }
  ]
 }
