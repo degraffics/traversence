@@ -114,15 +114,16 @@
    "path": "app/lib/ListingIdentity.php",
    "functions": [
     "addrKey",
+    "beforeShow",
     "publicPlace",
     "relate",
     "resolve"
    ],
    "kind": "change",
    "session": "session_01CXLi5hPqhhE2aAXhc6GCDj",
-   "why": "#339 \u00b7 #339 r2: Guard 1278 holds (empty nation_shapes, no point)",
+   "why": "#339 \u00b7 #339 r2: Guard 1287, a held containment pair to the identity queue",
    "since": "2026-12-31T16:32:32Z",
-   "expires": "2026-12-31T20:32:32Z",
+   "expires": "2026-12-31T20:43:18Z",
    "release": "listing-dupes-r2.zip",
    "callers": {
     "resolve": [
@@ -133,6 +134,12 @@
      "app/lib/crawler/OpenLoads.php"
     ],
     "relate": [
+     "app/lib/crawler/IntakeStager.php"
+    ],
+    "beforeShow": [
+     "app/lib/DataCleanup.php",
+     "app/lib/HelpFind.php",
+     "app/lib/crawler/AutoImport.php",
      "app/lib/crawler/IntakeStager.php"
     ]
    }
