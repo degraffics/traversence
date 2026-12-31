@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as t:
     sm.FILE = f
     try:
         sm.send(lambda dd: sm.add_new(dd, 'S', 'R', 'machinery', 'dashboard/support', 'Builder', 'session_B'), 'x', local=True)
-        sm.send(lambda dd: sm.add_record(dd, 'start', 'begun', 'Builder', 'session_B', key=sm.session_key('session_B', 'S')), 'x', local=True)
+        sm.send(lambda dd: sm.add_record(dd, 'start', 'begun', 'Builder', 'session_B', key=sm.session_key('session_B', 'S'), context=12), 'x', local=True)
     finally:
         sm.FILE = old
     got = json.load(open(f))['moves']

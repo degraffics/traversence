@@ -268,6 +268,14 @@ the report, once the session manager has checked the live build against its deci
 session waiting on him is never archived. After each release the session manager also checks the release and its hand-off for
 scope creep and drift against the decision, and that the decision has its note (`handoffs/session-manager.md`).
 
+**The 170k guard, by code** (support move 1158, sm-builder-context, 2026-12-31: four of five builders ran to 300–510k because each
+gate No-go sent the same builder back): a builder passes its context on every record (`support_move.py record … --context <k>`,
+read from `get_session`'s `context_usage` or the app's meter; the session API isn't reachable from the shell). Past 170k a
+session's `start` and a builder's start, decision, action, files and release records are refused with "hand off: write
+handoffs/<ticket>-<release>.md and ask the session manager for a fresh builder"; question, answer, result and end still go, and a
+gate's record never is refused. A gate's No-go on a builder past 150k puts a "fresh builder from the hand-off" task for the session
+manager on the ticket (`tools/page-audit/context_guard.py`; `support_move.py context-check` lists builder records with no context).
+
 **Goals and records live with the roles, not the session manager** (Jason, 2026-11-27: "Yes, approve the plan… up
 and running by Monday morning 6 am"; recorded as Operations & Policy (16)). No goal, ruling or order lives only in a
 session: a session starts from the decisions, the Work queue and git. Each long-term goal is a parent task in the Work
