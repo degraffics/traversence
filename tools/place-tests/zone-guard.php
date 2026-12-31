@@ -382,7 +382,7 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         }
     }
     $c = ZoneSuggester::checkNames($db, 'gallup-nm = Pine <3 Country', $live(), $s1);
-    $t("…($mode) a bare '<' never hides a held name: '<Kiva Spring', 'Pine <3 Kiva Spring', 'x<y Kiva Spring', '<Kiva Spring = Pine Country' refused as held in both slots, never taken or dropped; 'Pine <3 Country' still taken", $bad === [] && $c['names'] === ['gallup-nm' => 'Pine <3 Country'], [$bad, $c]);
+    $t("…($mode) a bare '<' never hides a held name: '<Kiva Spring', 'Pine <3 Kiva Spring', 'x<y Kiva Spring', '<Kiva Spring = Pine Country' refused in both slots, never taken or dropped; 'Pine <3 Country' refused as not plain too ('<', '>', '&': the CTO, move 1551's follow-up)", $bad === [] && $c['names'] === [] && $c['refused'] === [['slug' => '', 'name' => '', 'why' => ZoneSuggester::UNPLAIN_WHY, 'held' => true]], [$bad, $c]);
     // the Guard's No-go 1488: a held name stored in plain digraphs catches the letter they spell, and the other way round (each pair both ways, all slots)
     $pairs = [['Mueller Spring', "M\u{00FC}ller Spring"], ['Mueller Spring', "Mu\u{0308}ller Spring"], ['Paha Shapa', "Paha \u{0160}apa"], ['Paha Shapa', "Pah\u{00E1} \u{0160}\u{00E1}pa"],
         ['Zhazha Spring', "\u{017D}a\u{017E}a Spring"], ['Dzihl Hligai Sian', "Dzi\u{0142} \u{0141}igai Si\u{02BC}\u{00E1}n"], ['Oerlikon Butte', "\u{00D8}rlikon Butte"], ['Oerlikon Butte', "\u{00D6}rlikon Butte"],
@@ -452,14 +452,33 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, LC_CTYPE C', 'plain' => '
     $h4 = $shot('3g', true); if ($R !== '') array_pop($shots);
     $t("…($mode) stored and shown by Admin Zones: only the reason, no trace of what was typed", !preg_match('/kiv|paha|spr|na\x{0475}|\x{03F1}/iu', (string) $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn()) && !preg_match('/kiv|paha|spr|na\x{0475}|\x{03F1}/iu', strip_tags($h4)) && !str_contains($h4, 'RENDER ERROR'));
     // plain names still taken; held names in plain letters still refused as held; a tab is a space
-    $c = ZoneSuggester::checkNames($db, "gallup-nm = Painted Rock Country\nalbuquerque-nm =\tSt. John's Wash\n\u{2022} show-low-az = Pine-Top (Old) & Co., #2\nNames with the CMO, done.", $live(), $s1);
-    $t("…($mode) plain names taken ('Painted Rock Country', \"St. John's Wash\" after a tab, a bulleted 'Pine-Top (Old) & Co., #2'); prose ignored", $c['refused'] === [] && $c['names'] === ['gallup-nm' => 'Painted Rock Country', 'albuquerque-nm' => "St. John's Wash", 'show-low-az' => 'Pine-Top (Old) & Co., #2'], $c);
+    $c = ZoneSuggester::checkNames($db, "gallup-nm = Painted Rock Country\nalbuquerque-nm =\tSt. John's Wash\n\u{2022} show-low-az = Pine-Top (Old), #2\nNames with the CMO, done.", $live(), $s1);
+    $t("…($mode) plain names taken ('Painted Rock Country', \"St. John's Wash\" after a tab, a bulleted 'Pine-Top (Old), #2'); prose ignored", $c['refused'] === [] && $c['names'] === ['gallup-nm' => 'Painted Rock Country', 'albuquerque-nm' => "St. John's Wash", 'show-low-az' => 'Pine-Top (Old), #2'], $c);
     $bad = [];
-    foreach (['Kiva Spring Area', 'KivaSpring', 'K-i-v-a Spring', 'Kiva&#39;s Spring', 'Ki<b></b>va Spring', 'Paha Sapa', 'PahaShapa'] as $v) {
+    $db->exec("INSERT INTO landmarks (name, status) VALUES ('Ashlee Spring', 'held')");   // the CTO's (2): a greedy digraph scan on the held side
+    foreach (['Kiva Spring Area', 'KivaSpring', 'K-i-v-a Spring', "Kiva's Spring", 'Paha Sapa', 'PahaShapa', 'Ashlee Spring', 'AshleeSpring'] as $v) {
         $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
         if ($c['names'] !== [] || ($c['refused'][0]['held'] ?? false) !== true || $c['refused'][0]['name'] !== '' || !str_contains($c['refused'][0]['why'], 'holds back')) $bad[] = [$v, $c];
     }
-    $t("…($mode) held names in plain letters still refused as held ('KivaSpring', 'K-i-v-a Spring', 'Kiva&#39;s Spring', 'Ki<b></b>va', 'Paha Sapa', 'PahaShapa')", $bad === [], $bad);
+    $t("…($mode) held names in plain letters still refused as held ('KivaSpring', 'K-i-v-a Spring', \"Kiva's Spring\", 'Paha Sapa', 'PahaShapa', 'Ashlee Spring')", $bad === [], $bad);
+    // the CTO (move 1551's follow-up): (1) markup and entities refuse the line outright, so no form of them can hide a held name; (2) held
+    // 'Ashlee Spring' typed 'Ałee Spring' (the greedy digraph scan's gap) is refused as not plain; nothing kept in any of them
+    $bad = [];
+    foreach (['K&amp;#105;va <b Spring>', 'K&#105;va Spring', 'Kiva&#39;s Spring', 'Ki<b></b>va Spring', 'Kiva <b Spring>', '<i>Kiva</i> Spring', 'Kiva &amp; Spring', 'Kiva &lt;b&gt;Spring', 'Pine & Co', 'A > B Wash',
+              "A\u{0142}ee Spring", "Ash\u{0142}ee Spring"] as $v) foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
+        $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+        if ($c['names'] !== [] || $c['refused'] !== $UNP || preg_match('/kiv|spr|ash|ee|105|pine|wash/iu', json_encode($c['refused']))) $bad[] = [$slot, $v, $c];
+    }
+    $t("…($mode) the CTO's 'K&amp;#105;va <b Spring>' and every line with '<', '>' or '&', and 'Ałee Spring' against held 'Ashlee Spring': refused as not plain in both slots, nothing kept", $bad === [], $bad);
+    // (3) 'Dinétah' typed plain: the word-start alias rule refuses it
+    $bad = [];
+    foreach (['Dinetah Country', 'DinetahCountry', 'Old Dinetah Road', 'D-i-n-e-t-a-h Country'] as $v) {
+        $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
+        if ($c['names'] !== [] || !str_contains((string) ($c['refused'][0]['why'] ?? ''), "is a nation's name (Navajo Nation)")) $bad[] = [$v, $c];
+    }
+    $c = ZoneSuggester::checkNames($db, "gallup-nm = Din\u{00E9}tah Country", $live(), $s1);
+    if ($c['names'] !== [] || $c['refused'] !== $UNP) $bad[] = ['Dinétah Country', $c];
+    $t("…($mode) 'Dinetah Country', 'DinetahCountry', 'Old Dinetah Road', 'D-i-n-e-t-a-h Country' refused as Navajo Nation's (the alias starts a word); 'Dinétah Country' as not plain", $bad === [], $bad);
 }
 ZoneSuggester::$foldMode = ''; setlocale(LC_CTYPE, $ctype);
 $db->exec('DELETE FROM landmarks');
