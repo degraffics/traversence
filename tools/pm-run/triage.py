@@ -958,12 +958,17 @@ def taken(moves, tid, run=''):
     return ''
 
 
-def load_moves(path):
+def load_moves(path, support=''):
+    """The Work queue's moves at path (its history, R3), then the support moves (support move 494: the run records and a session's
+    start/end on a Work ticket's support ticket land there now; Release & QA's No-go, move 1210) in the Work queue's shape
+    (run_record.work_moves). support: support-moves.json's path, else the one beside a releases/queue-moves.json path."""
     try:
         d = json.load(open(path))
-        return d.get('moves', []) if isinstance(d, dict) else d
+        q = d.get('moves', []) if isinstance(d, dict) else d
     except Exception:
-        return []
+        q = []
+    import run_record
+    return run_record.merged_moves(q, run_record.load_json(support or run_record.support_beside(path)))
 
 
 def delivery(t, held=None):
@@ -1420,16 +1425,16 @@ def replan_brief(g, key):
     L += ['', '2. The choice (each is one or two commands; --as is set by $QUEUE_AS)',
           '- split: the ticket holds more than one release\'s work, or one part keeps failing. Open each part as its own Work ticket with its goal,',
           '  Done when and scope (python3 tools/page-audit/queue.py new --gauge area:<area> --what "<the part>" --why "split from #<id> after two',
-          '  withdrawals (#2067 r2i)" --goal "<outcome>"), then record: python3 tools/page-audit/queue.py record <id> decision --role project-manager',
+          '  withdrawals (#2067 r2i)" --goal "<outcome>"), then record: python3 tools/page-audit/run_record.py record <id> decision --role project-manager',
           '  --note "%ssplit — <the child tickets and why>"' % REPLAN,
           '- rescope: the work is right but its Done when or scope set it up to fail (a check staging can\'t pass, a file outside its scope, a',
           '  test it names that nobody writes). Rewrite them (queue.py done-when <id> "…"; queue.py plan <id> --scope "…"), then record:',
-          '  python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "%srescope — <what changed and why>"' % REPLAN,
+          '  python3 tools/page-audit/run_record.py record <id> decision --role project-manager --note "%srescope — <what changed and why>"' % REPLAN,
           '  (its deliveries start afresh after this record).',
           '- close: no longer wanted, already done (with evidence: a commit, file:line on the live mirror, a passing test, a live read), or',
           '  replaced by another ticket. python3 tools/page-audit/queue.py withdraw <id> --note "<why>" (or consolidate <id> <into>), then record:',
-          '  python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "%sclose — <why, with the evidence>"' % REPLAN,
-          '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<what is missing and who decides it>"',
+          '  python3 tools/page-audit/run_record.py record <id> decision --role project-manager --note "%sclose — <why, with the evidence>"' % REPLAN,
+          '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/run_record.py record <id> question --note "<what is missing and who decides it>"',
           '', 'End with exactly one last line: RESULT: done — <n> split, <m> rescoped, <k> closed, <q> asked | RESULT: refused — <why>.']
     return '\n'.join(L)
 
@@ -1465,10 +1470,10 @@ def plan_brief(g, key):
           '- An AUDIT ticket (Found, Diagnosing, Confirmed) has no Planning: goal and done-when on it are refused. Instead, one command opens its',
           '  Work ticket at Planning with all three and its plan record, and replaces the Audit ticket (#2067 r2g; #684): python3 tools/page-audit/queue.py',
           '  open-work <id> --goal "<the outcome>" --done-when "<clause>; <clause>" --scope "<paths>" [--what "<the fix, one line>"]. Nothing else on it.',
-          '- Then: python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): planned — <one line: what you wrote, the decision cited>"',
-          '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/queue.py record <id> question --note "<exactly what is missing and who decides it>"',
+          '- Then: python3 tools/page-audit/run_record.py record <id> decision --role project-manager --note "PM plan (#2035): planned — <one line: what you wrote, the decision cited>"',
+          '- A real gap (a decision not set, a Founder ruling): instead record ONE question: python3 tools/page-audit/run_record.py record <id> question --note "<exactly what is missing and who decides it>"',
           '- FIRST, before writing anything: is it already done on live? Check the live mirror and main. If it is, record (instead of planning it):',
-          '  python3 tools/page-audit/queue.py record <id> decision --role project-manager --note "PM plan (#2035): already done — <the evidence>"',
+          '  python3 tools/page-audit/run_record.py record <id> decision --role project-manager --note "PM plan (#2035): already done — <the evidence>"',
           '  The evidence is a commit, a file:line on the live mirror (traverse-3way-sync/…:N), a passing test you ran (its name and N of N), or a',
           '  live-read row. "Likely", "should", "appears" or anything you did not check is no claim and is not counted (#2061). The site sends a',
           '  counted claim to the verifier, who proves it on live before the ticket closes. No longer wanted: say so in its plan record.',
@@ -1504,8 +1509,8 @@ def deliver_brief(g, key):
           '- A tools-only change (this repository only, no site file): no zip and no send.py; commit it on the branch pm-task-$CALL (git checkout -b pm-task-$CALL && git add <paths> && git commit) and stop; never push to main or merge: the job lands it (land.py).',
           '- Never: a live-site action, a real payment, a file outside its claims, a drop (the zip check blocks drops).',
           '', '4. When you cannot',
-          '- A real gap (a decision not set, a key, money): record one question on the ticket (python3 tools/page-audit/queue.py record %d question --as "$QUEUE_AS" --note "<exactly what is missing and who decides it>") and end with RESULT: question — <it>.' % lead,
-          '- A step no agent run can do (it needs a person-attended session: a login, a device, a judgment no decision covers): record it once (python3 tools/page-audit/queue.py record %d decision --role project-manager --as "$QUEUE_AS" --note "PM delivery (#2035) step: route: session, because <why>.") and end with RESULT: question — <it>. The site opens one help request on the ticket (Waiting on a session, the CEO\'s lane), never a new ticket (#2035 r3f).' % lead,
+          '- A real gap (a decision not set, a key, money): record one question on the ticket (python3 tools/page-audit/run_record.py record %d question --as "$QUEUE_AS" --note "<exactly what is missing and who decides it>") and end with RESULT: question — <it>.' % lead,
+          '- A step no agent run can do (it needs a person-attended session: a login, a device, a judgment no decision covers): record it once (python3 tools/page-audit/run_record.py record %d decision --role project-manager --as "$QUEUE_AS" --note "PM delivery (#2035) step: route: session, because <why>.") and end with RESULT: question — <it>. The site opens one help request on the ticket (Waiting on a session, the CEO\'s lane), never a new ticket (#2035 r3f).' % lead,
           '- Already true on live: end with RESULT: refused — already done: <evidence>, where the evidence is a commit, a file:line on the live mirror, a passing test you ran (its name and N of N) or a live-read row. "Likely", "should", "appears" or anything you did not run is no claim and is not counted (#2061): the ticket is delivered again. A counted claim goes to the verifier, who proves it on live before the ticket closes. In a group, say each ticket\'s own claim as "#N already done: <evidence>".',
           '- Part of it only: say "partial: <what is left>" in the RESULT line; the ticket stays open with the rest added to its Done when.',
           '- No build at all (#2061 r2e): a Done when that is a dated event or a measure over runs, or an umbrella over child tickets, record one question saying "not a buildable release: <the event>"; a ticket that is a review\'s record, say "a review record, not a build: route to the reviewers". The PM makes it a watched condition or sends it to its reviewer lane.',
@@ -1777,6 +1782,7 @@ def main(argv=None):
     ap.add_argument('--key'); ap.add_argument('--move', type=int, default=0); ap.add_argument('--summary'); ap.add_argument('--index')
     ap.add_argument('--tickets', default=''); ap.add_argument('--urgent', action='store_true'); ap.add_argument('--mode', default='triage')
     ap.add_argument('--plans')
+    ap.add_argument('--support-moves', default='')   # move 1210: main's releases/support-moves.json (default: beside --moves)
     ap.add_argument('--locks', default='')   # plan-take: main's releases/pm-locks.json (#2067 r6)
     ap.add_argument('--moves', default=''); ap.add_argument('--run', default=''); ap.add_argument('--as', dest='as_', default='')
     ap.add_argument('--ids', default=''); ap.add_argument('--acts', default='')
@@ -1874,7 +1880,7 @@ def main(argv=None):
         only = {int(x) for x in re.findall(r'\d+', a.tickets)} or None
         ps = [] if a.plans else None
         acts = []
-        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves) if a.moves else None, a.run, held=scope_held)
+        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves, a.support_moves) if a.moves else None, a.run, held=scope_held)
         if a.acts:   # #2061 r2e: the PM's one-time moves (watched conditions, review routes, one escalation), recorded by the read job
             json.dump(acts, open(a.acts, 'w'), ensure_ascii=False, indent=1)
             print('acts=%d' % len(acts))
@@ -1924,7 +1930,7 @@ def main(argv=None):
             locks = json.load(open(a.locks)) if a.locks else None
         except Exception:
             locks = None
-        g2, left, took = plan_take(g, load_moves(a.moves) if a.moves else [], a.run, locks)
+        g2, left, took = plan_take(g, load_moves(a.moves, a.support_moves) if a.moves else [], a.run, locks)
         json.dump(g2, open(a.args[0], 'w'), ensure_ascii=False, indent=1)
         for i, w in left:
             print('left=%d\t%s' % (i, ' '.join(str(w).split())[:300]))
@@ -1937,11 +1943,11 @@ def main(argv=None):
             print('lost=%d\t%s' % (i, w))
         print('ids=' + ' '.join(str(i) for i, _ in L)); return 0
     if a.cmd == 'taken':   # #2061 r2e: exit 1 with who holds it when a session or another run took the ticket since the read
-        w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json')), int(a.args[0]), a.run)
+        w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json'), a.support_moves), int(a.args[0]), a.run)
         print(w); return 1 if w else 0
-    if a.cmd == 'record-acts':   # #2061 r2e: each act once, through queue.py (the moves on main the site applies)
+    if a.cmd == 'record-acts':   # #2061 r2e: each act once; support move 494: as a run record on the support queue (run_record.py)
         import subprocess
-        q = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit', 'queue.py')
+        q = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit', 'run_record.py')
         for x in json.load(open(a.args[0])):
             cmd = ['python3', q, 'record', str(int(x['id'])), x['kind'], '--note', x['note']] + (['--role', 'project-manager'] if x['kind'] == 'decision' else []) + (['--as', a.as_] if a.as_ else [])
             r = subprocess.run(cmd, capture_output=True, text=True)
@@ -1949,7 +1955,7 @@ def main(argv=None):
         return 0
     if a.cmd == 'ticket-result':
         ids = [int(x) for x in re.findall(r'\d+', a.ids)]
-        asked = asked_in(load_moves(a.moves), a.as_, int(a.args[2])) if a.moves and a.as_ else ''
+        asked = asked_in(load_moves(a.moves, a.support_moves), a.as_, int(a.args[2])) if a.moves and a.as_ else ''
         st, why = ticket_result(a.args[0], a.args[1], int(a.args[2]), ids, asked)
         print('status=' + st); print('why=' + why.replace('\n', ' '))
         if st == 'partial':

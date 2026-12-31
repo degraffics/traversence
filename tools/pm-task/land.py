@@ -605,7 +605,8 @@ def merge_direct(tip, branch, cwd, remote='origin'):
 
 
 def call_zip(moves, who):
-    """Pure: the zip the call named on its ticket (its last 'release' move in releases/queue-moves.json), or ''."""
+    """Pure: the zip the call named on its ticket (its last 'release' move in releases/queue-moves.json, or its release record on
+    support moves as main_moves gives them), or ''."""
     z = ''
     for m in (moves or {}).get('moves', []):
         if m.get('session') == who:
@@ -617,11 +618,20 @@ def call_zip(moves, who):
 
 
 def main_moves(cwd, remote='origin'):
+    """main's moves for call_zip: the Work queue's (its history, R3), then the support moves in its shape (Release & QA's No-go, move 1210:
+    a call's release record lands on support moves now, through run_record.py, with its --as as session)."""
     git('fetch', '-q', remote, 'main', cwd=cwd)
-    try:
-        return json.loads(git('show', remote + '/main:releases/queue-moves.json', cwd=cwd))
-    except (RuntimeError, ValueError):
+    out = {}
+    for f in ('queue-moves.json', 'support-moves.json'):
+        try:
+            out[f] = json.loads(git('show', remote + '/main:releases/' + f, cwd=cwd))
+        except (RuntimeError, ValueError):
+            out[f] = None
+    if out['queue-moves.json'] is None and out['support-moves.json'] is None:
         return {}
+    sys.path.insert(0, os.path.join(HERE, '..', 'page-audit'))
+    import run_record
+    return {'moves': run_record.merged_moves(out['queue-moves.json'] or [], out['support-moves.json'] or [])}
 
 
 def out(**kv):
