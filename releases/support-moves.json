@@ -13951,6 +13951,20 @@
    "evidence": "r3c on live (release #919), read ~01:10 UTC: /hub/?hub=ancient-america&by=theme shows 15 theme cards (13 Theme, 2 Corridor), By place hidden, no Coming soon; /hub/?geo=ancient-borderlands shows Theme, Spans AZ, NM, UT, Towns on this theme, 5 Navajo Nation land and 1 Pueblo of Zuni land. theme_seed_log holds one seed row (live-read meta and rows). The PM's 00:58 read came before the first places-job run after the sync; the pages read themes fresh, so no cache to clear.",
    "ticket": 326,
    "at": "2026-12-31T01:13:30Z"
+  },
+  {
+   "n": 1041,
+   "event": "record",
+   "kind": "end",
+   "note": "r3c done: live as release #919 (byte-checked, seen on live 01:10 UTC); claims returned (release-live); hand-off handoffs/326-r3c.md; docs PR #3071 waits for Jason. What the system learned: (1) hidden loses to a class's display:grid/flex, so a list toggled by hidden needs its own [hidden]{display:none} rule; (2) a topic tied to a record is found by place_key and kind, never by name (Topics::ensure would have taken a guide's place topic); (3) claims from live releases stay held until checkout.py release-live runs; (4) a test that pins a rule (zones-coming-soon.php) is rewritten in the release that changes the rule; (5) a changed decision needs a releases/rules.json entry (decisions_no_rule) in its docs PR, or the rules check fails; (6) a job-seeded change shows only after the places job's next routine run (up to 15 min after the sync), so a live read right after Live can miss it.",
+   "role": "Builder (r3c)",
+   "session": "session_01CXLi5iEMUAg1qzsd57AT7z",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3070"
+   ],
+   "evidence": "r3c done: live as release #919 (byte-checked, seen on live 01:10 UTC); claims returned (release-live); hand-off handoffs/326-r3c.md; docs PR #3071 waits for Jason. What the system learned: (1) hidden loses to a class's display:grid/flex, so a list toggled by hidden needs its own [hidden]{display:none} rule; (2) a topic tied to a record is found by place_key and kind, never by name (Topics::ensure would have taken a guide's place topic); (3) claims from live releases stay held until checkout.py release-live runs; (4) a test that pins a rule (zones-coming-soon.php) is rewritten in the release that changes the rule; (5) a changed decision needs a releases/rules.json entry (decisions_no_rule) in its docs PR, or the rules check fails; (6) a job-seeded change shows only after the places job's next routine run (up to 15 min after the sync), so a live read right after Live can miss it.",
+   "ticket": 326,
+   "at": "2026-12-31T01:14:18Z"
   }
  ]
 }
