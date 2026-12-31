@@ -18348,6 +18348,21 @@
    "key": "sm-queue-not-draining",
    "context_k": 40,
    "at": "2026-12-31T18:35:20Z"
+  },
+  {
+   "n": 1370,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 privacy review of twilio-verify-missing (PR #3098 head 47fbd8da, zip sha verified; zip holds TwilioVerify.php, twilio-webhook.php, FAQ 2727 only). Against live mirror 1478ef7 (both live files = the base): every error_log in TwilioVerify and the webhook now passes through safe() (7+ digit runs keep only the last two); the three new system tickets (twilio-texts-write, twilio-texts-forget, twilio-webhook-inbound) carry only safe()'d text, each in its own try so a failed ticket never breaks the reply; 'system' is in support-intake-map.json. Replies (TwiML) carry no number; codes and texts' bodies are not logged; full numbers stay only in twilio_texts and the claim record, staff-only and needed for the 0070 \u00a73 contact (senders on unmatched texts blanked after 30 days), unchanged. Missing keys: the webhook answers 503 before reading anything and the claim page keeps the pilot number (no SDK is used, so no missing-library path); the help email gives a way forward (R26). Nothing private in the PR: zip, delivery record and FAQ hold no number, SID or token. claim-privacy-test.py (main) on the zip laid over live: all PASS, ec=0; php -l clean. Go.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5mFXksxtRF63mtskuy",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 privacy review of twilio-verify-missing (PR #3098 head 47fbd8da, zip sha verified; zip holds TwilioVerify.php, twilio-webhook.php, FAQ 2727 only). Against live mirror 1478ef7 (both live files = the base): every error_log in TwilioVerify and the webhook now passes through safe() (7+ digit runs keep only the last two); the three new system tickets (twilio-texts-write, twilio-texts-forget, twilio-webhook-inbound) carry only safe()'d text, each in its own try so a failed ticket never breaks the reply; 'system' is in support-intake-map.json. Replies (TwiML) carry no number; codes and texts' bodies are not logged; full numbers stay only in twilio_texts and the claim record, staff-only and needed for the 0070 \u00a73 contact (senders on unmatched texts blanked after 30 days), unchanged. Missing keys: the webhook answers 503 before reading anything and the claim page keeps the pilot number (no SDK is used, so no missing-library path); the help email gives a way forward (R26). Nothing private in the PR: zip, delivery record and FAQ hold no number, SID or token. claim-privacy-test.py (main) on the zip laid over live: all PASS, ec=0; php -l clean. Go.",
+   "ticket": 338,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "add3d54bb7f12170ec3c43511b8b5575948e6db631a6ee2000f724e9aa4a9170",
+   "at": "2026-12-31T18:35:31Z"
   }
  ]
 }
