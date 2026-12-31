@@ -16122,6 +16122,18 @@
    "evidence": "PR #3083 re-review (head c4e91c79e377b74e8e22f05bd778db3ed52267f5, base claude/void-misnamed-start, #3082 at eb35d3c0): Go. This answers my 1192. (a) The hand-off no longer pretends to open a task. handoff_task returns (builder, sentence) pairs, which go at the end of the No-go's own note (its thread line) with the builders in handoff_for, once per builder and ticket. The docstring states why (onSessionRecord is a thread line; actions are read only from a task's result). The session manager acts on the line. (b) The fixtures pass --context, and with the stack merged in order (#3079, #3082, #3083) everything passes on this head: test_numeric_key 9, test_start_names_self 12, test_context_guard, test_support_move_private, test_support_move_session, gates_test 20, test_support_only_gates 14, test_gate_per_sha 6, rules-tests 119. A missing --context still never blocks gate records or non-builder roles. Merge in order: #3079, then #3082, then #3083.",
    "key": "sm-builder-context",
    "at": "2026-12-31T15:17:26Z"
+  },
+  {
+   "n": 1205,
+   "event": "record",
+   "kind": "start",
+   "note": "build",
+   "role": "builder",
+   "session": "session_01CXLi5jSMpWJwzHgo4kc5YE",
+   "links": [],
+   "evidence": "build",
+   "key": "handled-review-fails",
+   "at": "2026-12-31T15:17:36Z"
   }
  ]
 }
