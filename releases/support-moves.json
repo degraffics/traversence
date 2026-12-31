@@ -17615,6 +17615,21 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Undoing a merge can leave a crawler-hidden listing hidden with no one asked"
+  },
+  {
+   "n": 1315,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go at zip e2502f9b (PR #3094 head 810e2b59, builder move 1310); replaces the Guard's Go 1305 on 24d716e2. Diffed against live mirror ec514a7 and the old zip. ListingIdentity.php vs 24d716e2: only beforeShow's machine merge now also needs empty(held); 1305's findings stand. EngineCase.php vs live: (1) Keep apart un-hides only the id the step recorded as hidden (UPDATE ... AND is_suppressed = 1), then beforeShow(person=true), which never merges (the merge branch needs !person) and only raises a step; the shown listing is then exactly what live shows for the same find (live inserts it visible), through the unchanged view.php/SearchIndex/Claims paths, so no pin, coordinates, directions or access beyond live; no entity-level 0066 hold uses is_suppressed for this to override (store_guard and nation_sensitive act on place-store facts and landmarks). (2) Merge stays a person's answer; keeping the hidden one shows it as the single listing. (3) A lead puts the call on the visible listing; the hidden one stays hidden; settleLeads records the outcome and leaves the step open, never closing or showing it alone. (4) raise() keeps 'hidden' on refresh. Nothing merges by code in any new path. CrawlerIngest: no step (not ready, or raise 0) -> shown as live plus SupportIntake ticket 'identity-held-no-step'; no new reveal. Staff text: KINDS line and step line say 'a nation's land' generically and name only the two listings' own names (self::name) and the why's generic reasons; the ticket detail carries the business name only; no sensitive, sacred or nation-specific place name is added. FAQ 2600 adds one sentence, no place named beyond the existing public 'Hopi Tribe' example. php -l clean on all three; variants.php 90 ok on mirror + this zip. variants-db not re-run here (no MariaDB); builder's 29 ok relied on.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jGsp8Gg6kwCAgQke8",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go at zip e2502f9b (PR #3094 head 810e2b59, builder move 1310); replaces the Guard's Go 1305 on 24d716e2. Diffed against live mirror ec514a7 and the old zip. ListingIdentity.php vs 24d716e2: only beforeShow's machine merge now also needs empty(held); 1305's findings stand. EngineCase.php vs live: (1) Keep apart un-hides only the id the step recorded as hidden (UPDATE ... AND is_suppressed = 1), then beforeShow(person=true), which never merges (the merge branch needs !person) and only raises a step; the shown listing is then exactly what live shows for the same find (live inserts it visible), through the unchanged view.php/SearchIndex/Claims paths, so no pin, coordinates, directions or access beyond live; no entity-level 0066 hold uses is_suppressed for this to override (store_guard and nation_sensitive act on place-store facts and landmarks). (2) Merge stays a person's answer; keeping the hidden one shows it as the single listing. (3) A lead puts the call on the visible listing; the hidden one stays hidden; settleLeads records the outcome and leaves the step open, never closing or showing it alone. (4) raise() keeps 'hidden' on refresh. Nothing merges by code in any new path. CrawlerIngest: no step (not ready, or raise 0) -> shown as live plus SupportIntake ticket 'identity-held-no-step'; no new reveal. Staff text: KINDS line and step line say 'a nation's land' generically and name only the two listings' own names (self::name) and the why's generic reasons; the ticket detail carries the business name only; no sensitive, sacred or nation-specific place name is added. FAQ 2600 adds one sentence, no place named beyond the existing public 'Hopi Tribe' example. php -l clean on all three; variants.php 90 ok on mirror + this zip. variants-db not re-run here (no MariaDB); builder's 29 ok relied on.",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "e2502f9b9a73a00d3dfe35abed299dbd463e720cb3e92d40c27d7fb43c439d9d",
+   "at": "2026-12-31T17:13:39Z"
   }
  ]
 }
