@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T08:49:41.889Z",
+ "at": "2026-12-31T09:48:03.240Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21463,7 +21463,7 @@
    "item": "Pre-flight: a line stops the run; fix its test",
    "what": "Pre-flight: a line stops the run; fix its test",
    "was": "task",
-   "why": "The run passed over \"Library of Congress\" at 51 of 196 (started Dec 30, 9:00 AM UTC). Lines that stopped it: svc:loc. https://traversence.com/admin/config/preflight",
+   "why": "The run passed over \"IRS (exempt organizations)\" at 49 of 196 (started Dec 31, 9:00 AM UTC). Lines that stopped it: svc:irs. https://traversence.com/admin/config/preflight",
    "source": "Pre-flight (the 15-minute tick)",
    "owner": "a staff member",
    "release": "",
@@ -21525,6 +21525,45 @@
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2654 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2655,
+   "at_utc": "2026-12-31T09:30:51Z",
+   "gauge": "area:preflight",
+   "build": "",
+   "item": "Pre-flight: IRS (exempt organizations) is not ready",
+   "what": "Pre-flight: IRS (exempt organizations) is not ready",
+   "was": "task",
+   "why": "The pre-flight line \"IRS (exempt organizations)\" is not ready: No answer: Failed to connect to www.irs.gov port 443: Connection timed out Its line: https://traversence.com/admin/config/preflight#pf-svc-irs. Opened by the system; it closes by itself when the line passes.",
+   "source": "The system: a red pre-flight line (pf:svc:irs)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its pre-flight line passes; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 2655 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -21971,7 +22010,7 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 52,
+   "count": 50,
    "last_day": [
     {
      "record": 47483,
@@ -22124,7 +22163,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7136,
+   "agent": 7137,
    "escalation": 7,
    "substitution": 1845,
    "person": 1661,
@@ -22238,7 +22277,7 @@
    },
    {
     "day": "2026-12-31",
-    "agent": 37,
+    "agent": 38,
     "escalation": 0,
     "substitution": 0,
     "person": 8,
@@ -22248,7 +22287,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 369,
+    "agent": 370,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23469,6 +23508,15 @@
    },
    {
     "day": "2026-12-31",
+    "role": "ADR check",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-31",
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 0,
@@ -23666,7 +23714,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 390,
+  "planning": 391,
   "briefs_being_completed": 10,
   "building": 5,
   "implementation": 0,
