@@ -21465,6 +21465,188 @@
    "evidence": "r3 part 2c is now actually live as release #936 (listing-dupes-r3d, byte-checked): the owner's 'Is this also yours?' and the duplicate-check ledger on Data cleanup. A live listing page loads on a phone (200). #339 r3 is complete: parts 1, 2a, 2b and 2c are live (#930, #931, #934, #936).",
    "ticket": 339,
    "at": "2026-12-31T21:30:36Z"
+  },
+  {
+   "n": 1598,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 map only: release-send's map/item refusal at 21:04 (cd23cad0) came from openNaming's and undoNames' search.found citing handoffs/326-r3d2b2.md, which isn't on main; the found lists now cite the paths the grep returns on main and the live mirror (undoNames: none). map_check Go; zip unchanged (72cc86cf), so its Gos 1572-1575 stand. Preflight passed.",
+   "role": "builder",
+   "session": "session_01CXLi5gq4jUmQWrXrZYji2i",
+   "links": [],
+   "evidence": "r3d2b2 map only: release-send's map/item refusal at 21:04 (cd23cad0) came from openNaming's and undoNames' search.found citing handoffs/326-r3d2b2.md, which isn't on main; the found lists now cite the paths the grep returns on main and the live mirror (undoNames: none). map_check Go; zip unchanged (72cc86cf), so its Gos 1572-1575 stand. Preflight passed.",
+   "ticket": 326,
+   "context_k": 165,
+   "at": "2026-12-31T21:32:59Z"
+  },
+  {
+   "n": 1599,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 214c75556b2c aa54be40e5",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 214c75556b2c aa54be40e5",
+   "ticket": 326,
+   "at": "2026-12-31T21:38:44Z"
+  },
+  {
+   "n": 1600,
+   "event": "record",
+   "kind": "result",
+   "note": "21:50 UTC: Site 1657 of 1667 moves in the last hour (99%); the run was made and deleted.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "21:50 UTC: Site 1657 of 1667 moves in the last hour (99%); the run was made and deleted.",
+   "key": "sm-site-share",
+   "at": "2026-12-31T21:52:44Z"
+  },
+  {
+   "n": 1601,
+   "event": "record",
+   "kind": "result",
+   "note": "21:50 UTC: Incoming 167, Diagnosing 206 (from 370/0 at 19:47, and 314/59 at 21:05). The backlog is moving into Diagnosing at about 150 an hour since sq-drain-399c.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "21:50 UTC: Incoming 167, Diagnosing 206 (from 370/0 at 19:47, and 314/59 at 21:05). The backlog is moving into Diagnosing at about 150 an hour since sq-drain-399c.",
+   "ticket": 399,
+   "at": "2026-12-31T21:52:48Z"
+  },
+  {
+   "n": 1602,
+   "task": 1393,
+   "ticket": 343,
+   "event": "started",
+   "call": "st-1393-261231215510",
+   "run": "53044479414",
+   "evidence": "Actions run 53044479414 started (call st-1393-261231215510)",
+   "session": "st-1393-261231215510"
+  },
+  {
+   "n": 1603,
+   "task": 1396,
+   "ticket": 344,
+   "event": "started",
+   "call": "st-1396-261231215512",
+   "run": "53044481462",
+   "evidence": "Actions run 53044481462 started (call st-1396-261231215512)",
+   "session": "st-1396-261231215512"
+  },
+  {
+   "n": 1604,
+   "task": 1393,
+   "ticket": 343,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read at source: traverse-3way-sync/sync-app/lib/PlaceCleanup.php:950 raises SupportIntake::receive('system', id 'guide-dup-place_guides-town:198-town:77', component explore/place_guides, priority 3, tier 3) after Re-place run 1 merged town #100 into Phoenix (#201) and folded the guide town (town:77) into the kept town's guide (town:198). It is an Alert by design, not a fault: the merge is done, nothing waits on it, and Undo of run 1 restores both towns. Rule: decisions/0164 (curators not controllers; code never merges or edits a person's words), so keeping the better guide text is a by-hand content review in /admin/explore/place_guides. Category Alert, area explore/place_guides, tier 3, priority 3 confirmed (task #1394). Note: task #1392 duplicate check named TRV-20261230-00030..34, which are likely sibling look-alike-guide tickets from the same run (same code path, different guide pairs); I did not verify them.",
+   "actions": [],
+   "session": "st-1393-261231215510"
+  },
+  {
+   "n": 1605,
+   "task": 1597,
+   "ticket": 340,
+   "event": "started",
+   "call": "st-1597-261231215517",
+   "run": "53044492517",
+   "evidence": "Actions run 53044492517 started (call st-1597-261231215517)",
+   "session": "st-1597-261231215517"
+  },
+  {
+   "n": 1606,
+   "task": 1402,
+   "ticket": 346,
+   "event": "started",
+   "call": "st-1402-261231215513",
+   "run": "53044484698",
+   "evidence": "Actions run 53044484698 started (call st-1402-261231215513)",
+   "session": "st-1402-261231215513"
+  },
+  {
+   "n": 1607,
+   "task": 1396,
+   "ticket": 344,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket request, thread and ADR 0164. Cause: re-place run 1 merged town #101 into Phoenix (#201) and folded the guide for town 79 under the kept town's own guide (town:198). The site's duplicate-guide finding (guide-dup-place_guides-town:198-town:79) raised the alert. Per 0164 (curators not controllers; never overwrite a person's words) code does not merge or edit guide text. Both guides were kept as they were, so a person has to compare them and keep what is worth keeping. Nothing is broken or waiting: Undo of run 1 restores both towns. Category Alert, area explore/place_guides and tier 3 match the intake mapping. The Project Manager's duplicate check flagged TRV-20261230-00029 and 00031 to 00034, which look like the same run's other folded guides. Those are separate guide pairs, so merge them only after comparing each pair.",
+   "actions": [],
+   "session": "st-1396-261231215512"
+  },
+  {
+   "n": 1608,
+   "task": 1597,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1379's result, 0170 \u00a75 and the packet. Only gap is state MH (Marshall Islands): 1 county, 2 ZIPs in zip_coordinates, no hub_counties row (3,148 vs 3,147). The count is correct; no decision/spec/regions.md names MH or assigns it a hub, and the plan is 20 continental hubs, so MH (a sovereign freely-associated state) is outside it. Fix kind: code fix, no data typed by hand. PlaceCoverage should count only places in states a hub covers and list non-continental states (MH) apart as out of scope; stated as a suggestion to 0170 \u00a75, not applied as decided. If Jason's hub-state list later includes MH, the hub_counties row comes from that list (Tier 5).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "PlaceCoverage no longer reports MH (1 county, 2 ZIPs) as under no hub: non-continental states outside the 20 hubs are listed apart as out of scope, the hub-coverage finding closes with 0 gaps for continental states, and no hub_counties row is typed by hand.",
+     "cite": "decisions/0170 \u00a75; task #1379 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Scope PlaceCoverage: exclude non-continental states (MH) from the no-hub count and show them as out of scope",
+     "action": "code fix in app/lib/PlaceCoverage.php, with a test; suggest-a-change note to 0170 \u00a75",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-1597-261231215517"
+  },
+  {
+   "n": 1609,
+   "task": 1596,
+   "ticket": 291,
+   "event": "started",
+   "call": "st-1596-261231215515",
+   "run": "53044489946",
+   "evidence": "Actions run 53044489946 started (call st-1596-261231215515)",
+   "session": "st-1596-261231215515"
+  },
+  {
+   "n": 1610,
+   "task": 1402,
+   "ticket": 346,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, thread, results, rulings none) and decisions/0164. Cause: system finding guide-dup-place_guides-town:78-town:108, raised by Re-place run 1, which merged town #102 into Phoenix (#201) and folded guide town Glendale (town:108) into the kept town (town:78); the folded guide kept its old key with its words unchanged. Two Glendale guides now exist: place_guides town:78 (kept) and town:108 (folded). 0164 sets that code never merges or edits a person's words, so a person compares the two and keeps what is worth keeping. The merge is done and nothing waits on this. Undo of run 1 restores both towns. Confirmed fields: category Alert, area explore/place_guides, tier 3, priority 3 (task #1403 already done). Note: the duplicate check listed TRV-20261230-00029/30/31/33/34 as possible duplicates. I did not open them. They are probably the same run's other folded guides, so the PM should check them before any merge. Done-when is empty; suggest: one Glendale guide is kept by a person, or the two are marked intentionally separate.",
+   "actions": [],
+   "session": "st-1402-261231215513"
+  },
+  {
+   "n": 1611,
+   "task": 1596,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: Rulings on this ticket are empty, so no Jason ruling conflicts. Governing ADR is 0184 \u00a71 (Work queue converts to the support queue; nothing deleted) plus the ADR manager's check of 2026-12-26 (support move 489). The ticket was closed as a duplicate of Work #2334's support ticket (sm-work-2334, move 495), and the work landed in main as PR #3034. Re-verified on main: tools/workflow-tests/test_support_only_gates.py gives Ran 14 tests, OK, and it covers a release gated only on support. release_send.py reads gates through support_gates.py from the support ticket's thread and checks release.json's ticket. queue.py support_only() (line 744) refuses gate and session records with a pointer to support_move.py. The grace period (support_gates.GRACE_UNTIL, 2026-12-27 20:00 UTC) has passed. PLAN: no new change under this ticket. Files: tools/page-audit/support_gates.py, release_send.py, queue.py, support_move.py. Test: tools/workflow-tests/test_support_only_gates.py. The only gap is pm-run/pm-task/run-failures still recording on the Work queue. It is a follow-up under #2334, outside this Done-when. No drop or removal is planned, so no --drops ruling is needed.",
+   "actions": [],
+   "session": "st-1596-261231215515"
+  },
+  {
+   "n": 1612,
+   "task": 1598,
+   "ticket": 3,
+   "event": "started",
+   "call": "st-1598-261231220011",
+   "run": "53045064013",
+   "evidence": "Actions run 53045064013 started (call st-1598-261231220011)",
+   "session": "st-1598-261231220011"
+  },
+  {
+   "n": 1613,
+   "task": 1598,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not a Go for the whole item. Read in this job against the mirror at $SITE_APP: ticket.php PASS (27 checks, 0 failed); ticket_layout.php PASS (18 checks, 0 failed); ticket.mjs PASS at 1280 and 390 with no sideways scroll (47 checks, 0 failed). NOT verified: (a) 'live and byte-checked': this job cannot read the live site or its byte check, and so cannot confirm /admin/backoffice/support and /admin/backoffice/support/<id> open live for the Founder. (b) engine.php (moves one ticket through every status) FAILS here: the mirror at $SITE_ROOT has no app/migrations/ (2026-12-18_support_queue.sql missing), so the support_tickets table is never created and it dies with 'Unknown table lv_main.support_tickets'. Likely a test-environment gap, not proven a code defect; page.mjs also could not run (it loads file:///.../short.html, not a served page). Needed: a live-read of both pages at 1280 and 390 as the Founder plus the byte check, and engine.php run where app/migrations is laid out.",
+   "actions": [],
+   "session": "st-1598-261231220011"
   }
  ]
 }
