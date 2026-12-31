@@ -19898,6 +19898,21 @@
     "session_01CXLi5ivtHVyDYZksQY9hUp"
    ],
    "at": "2026-12-31T20:00:12Z"
+  },
+  {
+   "n": 1482,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #339 r3c rebuild (listing-dupes-r3c.zip b4988827, PR #3103 head b7fd2cf3) for the CTO's 1460; replaces Go 1463 (7c2e9ae0). Built on Sync 19:46; checked against the newest mirror fbc5dcb (Sync 19:58), whose changes (SupportRun, support FAQ) touch none of these files. Zip check clean as the handover's session (5 files, nothing dropped); map check Go. Tests on a fresh MariaDB database for each run: variants 90/0 (live 90/0); variants-db 96/0 (live 74/1, the one being the new recheck's presence check); identity 35/1 with engine_steps added, the same as live (gaps filled only). Change since 1463, read: the shutdown hook ends the response (fastcgi/litespeed finish) before flush when anything is pending; an event's recheck stops once EVENT_SECONDS (4 s) has passed after at least one listing and puts the unread ones first in line (ident_checked_at cleared); events skip settleOffers, uniqueKey and set_time_limit(600), which stay for the daily job only. Loop guard unchanged and probed again: a write during a recheck queues nothing, a second flush returns null, busy is reset after. Lint clean, nothing past PHP 8.0 (R37); no migrations (R11, R34). Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #339 r3c rebuild (listing-dupes-r3c.zip b4988827, PR #3103 head b7fd2cf3) for the CTO's 1460; replaces Go 1463 (7c2e9ae0). Built on Sync 19:46; checked against the newest mirror fbc5dcb (Sync 19:58), whose changes (SupportRun, support FAQ) touch none of these files. Zip check clean as the handover's session (5 files, nothing dropped); map check Go. Tests on a fresh MariaDB database for each run: variants 90/0 (live 90/0); variants-db 96/0 (live 74/1, the one being the new recheck's presence check); identity 35/1 with engine_steps added, the same as live (gaps filled only). Change since 1463, read: the shutdown hook ends the response (fastcgi/litespeed finish) before flush when anything is pending; an event's recheck stops once EVENT_SECONDS (4 s) has passed after at least one listing and puts the unread ones first in line (ident_checked_at cleared); events skip settleOffers, uniqueKey and set_time_limit(600), which stay for the daily job only. Loop guard unchanged and probed again: a write during a recheck queues nothing, a second flush returns null, busy is reset after. Lint clean, nothing past PHP 8.0 (R37); no migrations (R11, R34). Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b49888275d0f5907b0e17486e29e877f4ec3da3b92f44ca4ed3a412d669ee805",
+   "at": "2026-12-31T20:00:55Z"
   }
  ]
 }
