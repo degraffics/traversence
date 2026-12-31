@@ -20,6 +20,10 @@
    "name": "app/lib/ListingIdentity.php:exact"
   },
   {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:beforeShow"
+  },
+  {
    "kind": "file",
    "name": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
   },
@@ -254,5 +258,15 @@
  ],
  "kinds": [
   "content"
+ ],
+ "callers": [
+  "app/lib/crawler/IntakeStager.php:361 ListingIdentity::relate (findLookalikes: a held pair listed as possible)",
+  "app/lib/crawler/NpiBulk.php:190 ListingIdentity::fold, then resolve() drop on same/covered",
+  "app/lib/crawler/OpenLoads.php:128 ListingIdentity::fold, then resolve() listed on same/covered",
+  "app/lib/crawler/IntakeStager.php approve: resolve() 'same' -> AutoImport::fillGaps",
+  "app/lib/CrawlerIngest.php:449 resolve() same/covered -> matched",
+  "app/lib/AddBusiness.php:144,200 resolve()",
+  "app/lib/ListingIdentity.php beforeShow, recheckTick: resolve()",
+  "squash/squashHow/sameSquash: only inside ListingIdentity (SourceIndex, UniversalSearch, SearchReading, Concepts each have their own private squash)"
  ]
 }

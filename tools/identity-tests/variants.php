@@ -18,7 +18,8 @@ $t = function (string $name, bool $ok, $got = null) use (&$pass, &$fail) { if ($
 $l = fn (string $name, string $addr, string $zip, string $phone, ?float $lat = null, ?float $lng = null, array $aka = []) =>
     ['name' => $name, 'address' => $addr, 'zip' => $zip, 'phone' => $phone, 'website' => '', 'aka' => $aka, 'lat' => $lat, 'lng' => $lng];
 $c = fn (array $x) => ListingIdentity::cand(['name' => $x['name'], 'address' => $x['address'], 'zip' => $x['zip'], 'phone' => $x['phone'], 'lat' => $x['lat'], 'lng' => $x['lng']]);
-$rel = fn (array $a, array $b, bool $main = false) => ListingIdentity::relate($c($a), $b, $main);
+$rel = fn (array $a, array $b, bool $main = false, ?bool $cleared = null) => ListingIdentity::relate($c($a), $b, $main, $cleared);
+// Guard 1287: one name inside the other is 'same' only with $cleared (resolve() read publicPlace false); without it, 'maybe' and held
 
 echo "address key\n";
 $k = fn (string $a) => ListingIdentity::addrKey($a);
@@ -58,10 +59,14 @@ $pairs = [
     '#4794/#4795' => [$l('Pepsi', '2121 W Deuce of Clubs', '85901', '928-537-0007'), $l('Pepsi-Cola', '2121 Deuce of Clubs', '85901', '928-537-0007')],
 ];
 foreach ($pairs as $ids => [$a, $b]) {
-    $r = $rel($a, $b);
-    $t("$ids '{$a['name']}' / '{$b['name']}': same and exact", $r['kind'] === 'same' && ListingIdentity::exact($r), $r);
-    $r = $rel($b, $a);
+    $r = $rel($a, $b, false, true);
+    $t("$ids '{$a['name']}' / '{$b['name']}': same and exact (cleared, as resolve() clears it)", $r['kind'] === 'same' && ListingIdentity::exact($r), $r);
+    $r = $rel($b, $a, false, true);
     $t("$ids the other way round too", $r['kind'] === 'same' && ListingIdentity::exact($r), $r);
+    if (ListingIdentity::squashHow($a['name'], $b['name']) === 'inside') {
+        $r = $rel($a, $b);
+        $t("$ids not cleared (fold(), the import paths): one inside the other is 'maybe', held, never same", $r['kind'] === 'maybe' && $r['held'] && !ListingIdentity::exact($r), $r);
+    }
 }
 $r = $rel($l("Mc Donald's", '225 White Mountain Rd', '85901', '928-537-0001'), $l('Golden Arches', '225 N White Mountain Rd', '85901', '928-537-0001', null, null, ["McDonald's"]));
 $t('another name it goes by (aka) counts as its name', !empty($r['squash']), $r);
@@ -100,11 +105,24 @@ $r = $rel($l('Navajo Nation', $tc, '86515', '928-871-0010'), $l('Navajo Nation I
 $t('a nation named alike (squashed equal) still matches its own listing', !empty($r['squash']) && ($r['squash_how'] ?? '') === 'equal', $r);
 $jp = $pairs['#5919/#5928'];
 $r = $rel($jp[0], $jp[1]);
-$t('#5919/#5928 at a public place (Claims::kind public): same, not exact, so beforeShow sends it to the identity queue', $r['kind'] === 'same' && !ListingIdentity::exact($r, null, true), $r);
+$t('#5919/#5928 at a public place (not cleared): maybe and held, not exact, so beforeShow sends it to the identity queue', $r['kind'] === 'maybe' && $r['held'] && !ListingIdentity::exact($r, null, true), $r);
 $aca = [$l('Apache County Attorney', '245 W 1st S', '85936', '928-337-7560'), $l('Apache County Attorney Victim Services', '245 W 1st S', '85936', '928-337-7560')];
 $r = $rel($aca[0], $aca[1]);
-$t('CTO 1269 (3) chosen: Apache County Attorney / its Victim Services, same phone and address: a public place, so not exact (live: covered)', !ListingIdentity::exact($r, null, true), $r);
-$t('the same shape for a business (one inside the other, same phone and address) is exact', ListingIdentity::exact($rel($l('Acme Plumbing', '9 Main St', '85901', '928-537-0101'), $l('Acme Plumbing & Heating', '9 Main St', '85901', '928-537-0101'))));
+$t('CTO 1269 (3) chosen: Apache County Attorney / its Victim Services, same phone and address: a public place, so not exact, and held (live: covered)', !ListingIdentity::exact($r, null, true) && !in_array($r['kind'], ['same', 'covered'], true), $r);
+$t('the same shape for a business (one inside the other, same phone and address), cleared: exact', ListingIdentity::exact($rel($l('Acme Plumbing', '9 Main St', '85901', '928-537-0101'), $l('Acme Plumbing & Heating', '9 Main St', '85901', '928-537-0101'), false, true)));
+// Guard 1287's examples on a nation's land, through relate() with no clearing (fold's and IntakeStager's call): never same
+foreach ([['Kayenta Health Center', 'Kayenta Health Center Dental Clinic', 'Hwy 163', '86033', '928-697-4000'], ['Twin Arrows Navajo Casino', 'Twin Arrows Navajo Casino Resort', '22181 Resort Blvd', '86004', '928-856-7200']] as [$x, $y, $ad, $z, $ph]) {
+    $r = $rel($l($x, $ad, $z, $ph), $l($y, $ad, $z, $ph));
+    $t("'$x' / '$y', not cleared: not same, not covered, held", !in_array($r['kind'], ['same', 'covered'], true) && $r['held'] && !ListingIdentity::exact($r), $r);
+    $f = ListingIdentity::fold([['name' => $x, 'where' => ['address' => $ad, 'zip' => $z], 'actions' => ['phone' => $ph], 'geo' => ['latitude' => 36.72, 'longitude' => -110.25]], ['name' => $y, 'where' => ['address' => $ad, 'zip' => $z], 'actions' => ['phone' => $ph], 'geo' => ['latitude' => 36.72, 'longitude' => -110.25]]]);
+    $t("'$x' / '$y' through fold() (NpiBulk, OpenLoads): two finds, not one", count($f) === 2, $f);
+}
+// the literal names of the Guard's note (neither inside the other, no squashed match): not this release's rule; relate()
+// passes AutoImport::relationTo's verdict through unchanged, as live ('covered' at one phone and address: open, see the PR)
+foreach ([['Kayenta Health Center', 'Kayenta Dental Clinic'], ['Twin Arrows Casino', 'Twin Arrows Resort']] as [$x, $y]) {
+    $r = $rel($l($x, 'Hwy 163', '86033', '928-697-4000'), $l($y, 'Hwy 163', '86033', '928-697-4000'));
+    $t("'$x' / '$y' (same phone and address): not same, not exact, no squashed match (" . $r['kind'] . ', as live)', $r['kind'] !== 'same' && !ListingIdentity::exact($r) && empty($r['squash']), $r);
+}
 $r = $rel($l('Show Low Public Library', '180 N 9th St', '85901', '928-532-4070'), $l('ShowLow Public Library', '180 N 9th St', '85901', '928-532-4070'));
 $t('a public place written another way (squashed equal) is still exact', ListingIdentity::exact($r, null, true), $r);
 

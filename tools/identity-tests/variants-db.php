@@ -2,6 +2,7 @@
 // tools/identity-tests/variants-db.php: #339 r2, resolve() reads a public place for the containment rule (Guard moves 1270, 1273):
 // either listing's kind, the find's point and the twin's stored point inside a nation's shape; a read that can't answer holds.
 // Guard move 1278: nation_shapes with no rows is not loaded (held), and with no point anywhere containment is held.
+// Guard move 1287: held means 'maybe' (never 'same' or 'covered'), so the import paths and fold() inherit it.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -11,6 +12,8 @@ require "$app/lib/Database.php"; require "$app/lib/ListingIdentity.php"; require
 $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pass = 0; $fail = 0;
 $t = function (string $name, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $name\n"; } else { $fail++; echo "FAIL  $name" . ($got !== null ? ' — got ' . json_encode($got) : '') . "\n"; } };
+// held (Guard 1287): the pair is found ('maybe', its hit marked held), never 'same' or 'covered', so no import path fills or drops by it
+$held = fn (array $r, int $id) => $r['id'] === $id && $r['kind'] === 'maybe' && !empty($r['hits'][0]['held']) && !$r['exact'];
 $pdo->exec('CREATE TABLE IF NOT EXISTS categories (id INT PRIMARY KEY, name VARCHAR(80), parent_id INT NULL)');
 $pdo->exec("INSERT IGNORE INTO categories VALUES (901, 'Government & Public Services', NULL), (902, 'Courts', 901), (903, 'Food', NULL)");
 $mk = function (string $n, int $cat, string $ph, string $ad, ?float $lat = null, ?float $lng = null) use ($pdo): int {
@@ -29,35 +32,35 @@ if ($mode === 'noshapes') {   // the boundaries not loaded: a containment match 
     $pdo->exec('DROP TABLE nation_shapes');
     $h = $mk('Kykotsmovi Village Store Annex', 903, '928-734-0951', '1 Main St', 34.20, -110.00);
     $r = ListingIdentity::resolve($pdo, ['name' => 'Kykotsmovi Village Store', 'zip' => '85936', 'phone' => '928-734-0951', 'address' => '1 Main St']);
-    $t('the nations\' boundaries unreadable: one name inside the other is held, not exact', $r['id'] === $h && !$r['exact'], $r);
+    $t('the nations\' boundaries unreadable: one name inside the other is held, not exact', $held($r, $h), $r);
     echo "  (noshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
 if ($mode === 'emptyshapes') {   // Guard 1278 (1): the tables there but nation_shapes empty answers "off every land": not loaded, held
     $pdo->exec('DELETE FROM nation_shapes');
     $h = $mk('Second Mesa Trading Post Annex', 903, '928-734-0952', '2 Main St', 35.80, -110.40);
     $r = ListingIdentity::resolve($pdo, ['name' => 'Second Mesa Trading Post', 'zip' => '85936', 'phone' => '928-734-0952', 'address' => '2 Main St', 'lat' => 35.80, 'lng' => -110.40]);
-    $t('nation_shapes present but empty: one name inside the other (points inside the real shape) is held, not exact', $r['id'] === $h && $r['kind'] === 'same' && !$r['exact'], $r);
+    $t('nation_shapes present but empty: one name inside the other (points inside the real shape) is held, not exact', $held($r, $h), $r);
     $h = $mk('Show Low Hardware Supply', 903, '928-537-0953', '4 Main St', 34.25, -110.03);
     $r = ListingIdentity::resolve($pdo, ['name' => 'Show Low Hardware', 'zip' => '85936', 'phone' => '928-537-0953', 'address' => '4 Main St']);
-    $t('nation_shapes empty: even a point off every land can\'t be cleared, held', $r['id'] === $h && !$r['exact'], $r);
+    $t('nation_shapes empty: even a point off every land can\'t be cleared, held', $held($r, $h), $r);
     echo "  (emptyshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
 $a = $mk('Apache County Justice of the Peace', 902, '928-337-0906', '70 W 3rd S');
 $r = ListingIdentity::resolve($pdo, ['name' => 'Apache Justice of the Peace', 'zip' => '85936', 'phone' => '928-337-0906', 'address' => '70 W 3rd S']);
-$t('a public place (Claims::kind public), one name inside the other: the same, not exact (to the identity queue)', $r['kind'] === 'same' && $r['id'] === $a && !$r['exact'], $r);
+$t('a public place (Claims::kind public), one name inside the other: held, not exact (to the identity queue)', $held($r, $a), $r);
 $b = $mk('Acdc Design & Fabrication', 903, '928-537-0905', '1500 W Mcneil St');
 $r = ListingIdentity::resolve($pdo, ['name' => 'Acdc Design', 'zip' => '85936', 'phone' => '928-537-0905', 'address' => '1500 W Mcneil St']);
-$t('Guard 1278 (2): businesses, one name inside the other, same phone and address, no point on either or the find: the same, held (not exact)', $r['kind'] === 'same' && $r['id'] === $b && !$r['exact'], $r);
+$t('Guard 1278 (2): businesses, one name inside the other, same phone and address, no point on either or the find: held (not exact)', $held($r, $b), $r);
 $b2 = $mk('Kayenta Auto Parts & Service', 903, '928-697-0906', '12 Hwy 163');   // on a nation's land in life, no point anywhere: no address check can clear it
 $r = ListingIdentity::resolve($pdo, ['name' => 'Kayenta Auto Parts', 'zip' => '85936', 'phone' => '928-697-0906', 'address' => '12 Hwy 163']);
-$t('Guard 1278 (2): no point anywhere, a business on a nation\'s land by its address only: held, not exact', $r['id'] === $b2 && $r['kind'] === 'same' && !$r['exact'], $r);
+$t('Guard 1278 (2): no point anywhere, a business on a nation\'s land by its address only: held, not exact', $held($r, $b2), $r);
 $r = ListingIdentity::resolve($pdo, ['name' => 'Acdc Design', 'zip' => '85936', 'phone' => '928-537-0905', 'address' => '1500 W Mcneil St', 'lat' => 34.25, 'lng' => -110.03]);
 $t('the same business pair, the find with a point off every nation\'s land: exact', $r['id'] === $b && $r['exact'], $r);
 // Guard 1273 (1): a business-kind twin inside a nation's shape, the find with no point of its own
 foreach ([['Hopi Cultural Center', 'Hopi Cultural Center Restaurant'], ['Navajo Arts and Crafts Enterprise', 'Navajo Arts and Crafts Enterprise Gallery'], ['Hopi Health Care Center', 'Hopi Health Care Center Pharmacy']] as $i => [$x, $y]) {
-    $tw = $mk($y, 903, '928-734-09' . (60 + $i), '5 Hwy 264', 35.80, -110.40);
-    $r = ListingIdentity::resolve($pdo, ['name' => $x, 'zip' => '85936', 'phone' => '928-734-09' . (60 + $i), 'address' => '5 Hwy 264']);
-    $t("'$x' (no point) / '$y' (a business inside a nation's shape): the same, not exact", $r['id'] === $tw && $r['kind'] === 'same' && !$r['exact'], $r);
+    $tw = $mk($y, 903, '928-734-09' . (60 + $i), (5 + $i) . ' Hwy 264', 35.80, -110.40);
+    $r = ListingIdentity::resolve($pdo, ['name' => $x, 'zip' => '85936', 'phone' => '928-734-09' . (60 + $i), 'address' => (5 + $i) . ' Hwy 264']);
+    $t("'$x' (no point) / '$y' (a business inside a nation's shape): held, not exact", $held($r, $tw), $r);
 }
 $tw = $mk('Show Low Feed Store', 903, '928-537-0970', '7 Main St', 34.25, -110.03);
 $r = ListingIdentity::resolve($pdo, ['name' => 'Show Low Feed', 'zip' => '85936', 'phone' => '928-537-0970', 'address' => '7 Main St']);
@@ -65,12 +68,23 @@ $t('the same shape off a nation\'s land (a business, a point outside every shape
 $own = $mk('Hopi Silver Arts', 903, '928-734-0980', '9 Hwy 264');   // the listing checked again (beforeShow) has no point; its twin does
 $tw = $mk('Hopi Silver Arts Gallery', 903, '928-734-0980', '9 Hwy 264', 35.85, -110.45);
 $r = ListingIdentity::resolve($pdo, ['name' => 'Hopi Silver Arts', 'zip' => '85936', 'phone' => '928-734-0980', 'address' => '9 Hwy 264'], ['self' => $own]);
-$t('beforeShow\'s shape: a listing with no point beside a twin on a nation\'s land: not exact', $r['id'] === $tw && !$r['exact'], $r);
+$t('beforeShow\'s shape: a listing with no point beside a twin on a nation\'s land: held, not exact', $held($r, $tw), $r);
+// Guard 1287: Kayenta Health Center / its Dental Clinic and Twin Arrows Navajo Casino / its Resort, on a nation's land with
+// points, through the import paths' check (resolve(): CrawlerIngest, IntakeStager::approve's fillGaps, NpiBulk's and
+// OpenLoads' drop all act only on 'same' or 'covered'): held, and the find is kept, never filled into the other
+foreach ([['Kayenta Health Center', 'Kayenta Health Center Dental Clinic', '928-697-4000', '1 Hwy 163'], ['Twin Arrows Navajo Casino', 'Twin Arrows Navajo Casino Resort', '928-856-7200', '22181 Resort Blvd']] as [$x, $y, $ph, $ad]) {
+    $tw = $mk($y, 903, $ph, $ad, 35.80, -110.40);
+    $find = ['name' => $x, 'zip' => '85936', 'phone' => $ph, 'address' => $ad, 'lat' => 35.80, 'lng' => -110.40];
+    $r = ListingIdentity::resolve($pdo, $find);
+    $t("'$x' / '$y' through resolve() (the import paths): held, not same or covered", $held($r, $tw) && !in_array($r['kind'], ['same', 'covered'], true), $r);
+    $kept = array_values(array_filter(ListingIdentity::fold([$find]), fn ($c) => !in_array(ListingIdentity::resolve($pdo, $c)['kind'], ['same', 'covered'], true)));
+    $t("'$x' through NpiBulk's fold() and drop: the find is kept (staged for a person), not dropped as listed", count($kept) === 1, $kept);
+}
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact
 $pdo->exec('RENAME TABLE categories TO categories_away');
 $tw = $mk('Concho Tire Shop', 903, '928-337-0990', '3 Main St');
 $r = ListingIdentity::resolve($pdo, ['name' => 'Concho Tire', 'zip' => '85936', 'phone' => '928-337-0990', 'address' => '3 Main St']);
-$t('a kind that can\'t be read: held, not exact', $r['id'] === $tw && !$r['exact'], $r);
+$t('a kind that can\'t be read: held, not exact', $held($r, $tw), $r);
 $pdo->exec('RENAME TABLE categories_away TO categories');
 passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' noshapes', $rc);
 $t('the boundaries-not-loaded case (its own process: Nations::ready is read once a run)', $rc === 0);
