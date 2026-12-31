@@ -20764,6 +20764,18 @@
    "evidence": "item 1 Unread",
    "session": "support-live-read (workflow run 53032060027)",
    "by": "the system"
+  },
+  {
+   "n": 1546,
+   "event": "record",
+   "kind": "decision",
+   "note": "Planning change for r3d2b2 after ten rounds of held-name No-gos (1368 to 1544), each a new way to disguise a held or nation's name on the typed side. The fix closes the whole class rather than chasing variants. (1) The typed side is plain ASCII only: after stripping well-formed tags and decoding entities, any character outside printable ASCII refuses the line, with 'uses letters the site can't check; use plain letters' and nothing kept. There is no folding of the typed side, so no look-alike, accent, iconv or locale path. (2) The held side keeps building plain alternatives from the raw name (digraphs both ways, optional and wildcard letters) and matches them against the ASCII text with the bounded bitset matcher, failing closed. (3) A nation's name or alias is refused where it starts a word, in both the spaced form and the squeezed run of the remaining words ('Dine Country', 'DineCountry', 'D-i-n-e Country'), and never mid-word ('Gardiner'). Zone names are working names chosen by staff, so plain letters cost nothing real.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Planning change for r3d2b2 after ten rounds of held-name No-gos (1368 to 1544), each a new way to disguise a held or nation's name on the typed side. The fix closes the whole class rather than chasing variants. (1) The typed side is plain ASCII only: after stripping well-formed tags and decoding entities, any character outside printable ASCII refuses the line, with 'uses letters the site can't check; use plain letters' and nothing kept. There is no folding of the typed side, so no look-alike, accent, iconv or locale path. (2) The held side keeps building plain alternatives from the raw name (digraphs both ways, optional and wildcard letters) and matches them against the ASCII text with the bounded bitset matcher, failing closed. (3) A nation's name or alias is refused where it starts a word, in both the spaced form and the squeezed run of the remaining words ('Dine Country', 'DineCountry', 'D-i-n-e Country'), and never mid-word ('Gardiner'). Zone names are working names chosen by staff, so plain letters cost nothing real.",
+   "ticket": 326,
+   "at": "2026-12-31T20:24:45Z"
   }
  ]
 }
