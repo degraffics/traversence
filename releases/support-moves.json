@@ -22213,6 +22213,16 @@
    "run": "53051504880",
    "evidence": "Actions run 53051504880 started (call st-1615-261231225337)",
    "session": "st-1615-261231225337"
+  },
+  {
+   "n": 1660,
+   "task": 1420,
+   "ticket": 352,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read at source: site/app/lib/PlaceCleanup.php:942-950 raises this ticket (SupportIntake::receive, system channel, id guide-dup-place_guides-town:93-town:168, component explore/place_guides, priority 3, tier 3) when Re-place run 1 folds town #179 into Albuquerque (#111) and two guides result (kept town:93, folded town:168 kept under its old key). Raised by design: code never merges or edits a person's words (0164), so a person compares the guides at /admin/explore/place_guides. The merge is done, nothing waits, and Undo of run 1 restores both towns. Fields confirmed: category Alert, area explore/place_guides, tier 3, priority 3 match the intake mapping. Note: the PM's duplicate check lists TRV-20261230-00029..33 as possible duplicates; they are most likely sibling pairs from the same run (different guide pairs), not true duplicates; the pair id differs per ticket. Done-when is empty and not set here.",
+   "actions": [],
+   "session": "st-1420-261231225339"
   }
  ]
 }
