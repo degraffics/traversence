@@ -342,7 +342,9 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         $q = ''; for ($c = 0, $L = mt_rand(1, 8); $c < $L; $c++) $q .= 'axyz'[mt_rand(0, 3)];
         foreach ([false, true] as $at) {
             $refN++;
-            $want = (bool) preg_match('/' . ($at ? '^' : '') . $rx . '/', $q);
+            // (*NO_START_OPT): PCRE2 10.46's start-of-match optimization (Ubuntu 26.04's PHP 8.5) misses real matches such as
+            // /(?:yx|xz)[a-z0-9]{0,2}z/ on 'azaxzza' (release-send's refusals of 2026-12-31 21:38 and 22:32); the reference must be right
+            $want = (bool) preg_match('/(*NO_START_OPT)' . ($at ? '^' : '') . $rx . '/', $q);
             if ($hmA($pp, $q, $at) !== $want && count($refBad) < 5) $refBad[] = [json_encode($pp), $q, $at, $want];
         }
     }
