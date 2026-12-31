@@ -16521,6 +16521,19 @@
    "evidence": "r1 handed over: PR #3090 (head 42383f20f162352ac77500a03c2b7c4d90821151), listing-consistency-r1.zip sha256 0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196, drops cite move 1233; preflight passed. Gates 1217/1230/1232/1233. Subscribed to the PR; next: Live and byte-check, then the layout-probe tools PR, then #339 r2.",
    "ticket": 337,
    "at": "2026-12-31T15:45:18Z"
+  },
+  {
+   "n": 1236,
+   "event": "new",
+   "key": "sm-liveread-artifact",
+   "subject": "live-read artifacts are downloadable by anyone (public repo)",
+   "request": "Found by Release & QA, move 1234 (2026-12-31). The repo degraffics/traversence is public, so any signed-in GitHub user can download a live-read run's one-day artifact, which holds admin page text, queue.json, ticket threads and the Report text (report.txt). Fix by code: stop uploading readable artifacts. Either encrypt the artifact to a key only the session tooling holds (a repo secret), or keep nothing beyond the logged CHECK lines, and delete each run's artifact at the end of its job. Reading tools (live_read_words.py, verifier_read, queue.py report) follow. Privacy & 0066 Guard tier4 before merge. Existing artifacts expire within a day.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session manager) opens a support ticket: live-read artifacts are downloadable by anyone (public repo)"
   }
  ]
 }
