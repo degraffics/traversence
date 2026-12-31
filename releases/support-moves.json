@@ -16396,6 +16396,20 @@
    "evidence": "PR #3086 head 65bc51a: remaining leaks closed. QUEUEB64/SITESHAREB64 removed (CHECK VALUE queue tickets <open> <releases>; CHECK VALUE site-share share <site> <total>); Done-when log line counts only plus CHECK PASS/FAIL/UNREAD, no quoted words or saw/why; page line without layout/URL. Tests: test_live_read_words.py 5 OK, live-read-site-share-test.py OK. Still in the log, not changed: read=report's Report text and read=expected's summary (queue.py report reads them), and the verify ticket's sandbox test-data lines.",
    "key": "sm-liveread-words",
    "at": "2026-12-31T15:36:59Z"
+  },
+  {
+   "n": 1227,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3089 (head e831869faa3344e66335872dd645c733279166da: handoffs/338-map.json + tools/claim-tests/claim-privacy-test.py) re-reviewed: Go; it fixes No-go 1223. The map gains a Verify row for the three logging catches (inbound's twilio_texts write, forget, the webhook), checked by claim-privacy-test.py, and keeps the masking row; the map parses. Run on a lay-over: (1) live mirror alone (traverse-3way-sync 866ab69): exit 1; it finds 3 catches and fails all 3 'opens a ticket', plus masking and safe(), as the builder reported. (2) A copy of live with each catch calling SupportIntake::receive('system', ['detail' => safe($t->getMessage())], $pdo) and a safe(): all pass, exit 0. (3) Mutants: raw $t->getMessage() as detail fails 'ticket text masked' and 'no raw message'; the webhook call removed fails 'opens a ticket'. Not checked: the zip add3d54b itself (no handover carries it); its own build gate runs this test on it. Nits, not blocking: the catch window runs up to 3 lines past a one-line catch (an indented '}' doesn't stop it), so a receive call just after the catch would count; the raw-message check knows only $t (all three live catches use $t); 'if True:' is dead.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3089"
+   ],
+   "evidence": "PR #3089 (head e831869faa3344e66335872dd645c733279166da: handoffs/338-map.json + tools/claim-tests/claim-privacy-test.py) re-reviewed: Go; it fixes No-go 1223. The map gains a Verify row for the three logging catches (inbound's twilio_texts write, forget, the webhook), checked by claim-privacy-test.py, and keeps the masking row; the map parses. Run on a lay-over: (1) live mirror alone (traverse-3way-sync 866ab69): exit 1; it finds 3 catches and fails all 3 'opens a ticket', plus masking and safe(), as the builder reported. (2) A copy of live with each catch calling SupportIntake::receive('system', ['detail' => safe($t->getMessage())], $pdo) and a safe(): all pass, exit 0. (3) Mutants: raw $t->getMessage() as detail fails 'ticket text masked' and 'no raw message'; the webhook call removed fails 'opens a ticket'. Not checked: the zip add3d54b itself (no handover carries it); its own build gate runs this test on it. Nits, not blocking: the catch window runs up to 3 lines past a one-line catch (an indented '}' doesn't stop it), so a receive call just after the catch would count; the raw-message check knows only $t (all three live catches use $t); 'if True:' is dead.",
+   "ticket": 338,
+   "at": "2026-12-31T15:38:21Z"
   }
  ]
 }
