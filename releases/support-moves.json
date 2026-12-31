@@ -21987,6 +21987,272 @@
     }
    ],
    "session": "st-1608-261231223439"
+  },
+  {
+   "n": 1640,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 zone-guard named-test refusals (21:38, 22:32) found: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) misses real matches in the test's preg_match reference (start-of-match optimization; /(?:yx|xz)[a-z0-9]{0,2}z/ on 'azaxzza' gives 0). heldMatch() (the zip) was right; 3 fuzz checks failed, 206 ok. Fix in the test only: reference regex with (*NO_START_OPT). Reproduced and fixed in docker ubuntu:26.04 apt PHP 8.5.4 (209 ok), php:8.5-cli 8.5.14 and 8.3 (209 ok). Zip unchanged (72cc86cf). PR #3097 head 8e70841c, main merged; release_send.py preflight passed. (session_01CXLi5gnFZvuq1oJXj1XSdM)",
+   "role": "builder",
+   "session": "session_01CXLi5gnFZvuq1oJXj1XSdM",
+   "links": [],
+   "evidence": "r3d2b2 zone-guard named-test refusals (21:38, 22:32) found: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) misses real matches in the test's preg_match reference (start-of-match optimization; /(?:yx|xz)[a-z0-9]{0,2}z/ on 'azaxzza' gives 0). heldMatch() (the zip) was right; 3 fuzz checks failed, 206 ok. Fix in the test only: reference regex with (*NO_START_OPT). Reproduced and fixed in docker ubuntu:26.04 apt PHP 8.5.4 (209 ok), php:8.5-cli 8.5.14 and 8.3 (209 ok). Zip unchanged (72cc86cf). PR #3097 head 8e70841c, main merged; release_send.py preflight passed. (session_01CXLi5gnFZvuq1oJXj1XSdM)",
+   "ticket": 326,
+   "context_k": 75,
+   "at": "2026-12-31T22:42:38Z"
+  },
+  {
+   "n": 1641,
+   "event": "record",
+   "kind": "result",
+   "note": "What the system learned: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) has a PCRE2 start-of-match optimization bug that misses real matches, e.g. preg_match('/(?:yx|xz)[a-z0-9]{0,2}z/','azaxzza') returns 0. zone-guard's fuzz reference regex hit it (3 FAIL a mode). The zip's heldMatch() uses no regex and was right. The fix is test only: (*NO_START_OPT) on the reference regex. Live PHP 8.0 on the server isn't affected. A shallow mirror clone also makes preflight give a false 'base not provable'; use depth 300. PR #3097 head 8e70841c, zip 72cc86cf unchanged.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "What the system learned: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) has a PCRE2 start-of-match optimization bug that misses real matches, e.g. preg_match('/(?:yx|xz)[a-z0-9]{0,2}z/','azaxzza') returns 0. zone-guard's fuzz reference regex hit it (3 FAIL a mode). The zip's heldMatch() uses no regex and was right. The fix is test only: (*NO_START_OPT) on the reference regex. Live PHP 8.0 on the server isn't affected. A shallow mirror clone also makes preflight give a false 'base not provable'; use depth 300. PR #3097 head 8e70841c, zip 72cc86cf unchanged.",
+   "ticket": 326,
+   "at": "2026-12-31T22:43:05Z"
+  },
+  {
+   "n": 1642,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 8e70841c591d aa54be40e5",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 8e70841c591d aa54be40e5",
+   "ticket": 326,
+   "at": "2026-12-31T22:44:31Z"
+  },
+  {
+   "n": 1643,
+   "task": 1615,
+   "ticket": 8,
+   "event": "started",
+   "call": "st-1615-261231224247",
+   "run": "53050253433",
+   "evidence": "Actions run 53050253433 started (call st-1615-261231224247)",
+   "session": "st-1615-261231224247"
+  },
+  {
+   "n": 1644,
+   "task": 1411,
+   "ticket": 349,
+   "event": "started",
+   "call": "st-1411-261231224249",
+   "run": "53050254978",
+   "evidence": "Actions run 53050254978 started (call st-1411-261231224249)",
+   "session": "st-1411-261231224249"
+  },
+  {
+   "n": 1645,
+   "task": 1414,
+   "ticket": 350,
+   "event": "started",
+   "call": "st-1414-261231224250",
+   "run": "53050256919",
+   "evidence": "Actions run 53050256919 started (call st-1414-261231224250)",
+   "session": "st-1414-261231224250"
+  },
+  {
+   "n": 1646,
+   "task": 1616,
+   "ticket": 340,
+   "event": "started",
+   "call": "st-1616-261231224252",
+   "run": "53050260932",
+   "evidence": "Actions run 53050260932 started (call st-1616-261231224252)",
+   "session": "st-1616-261231224252"
+  },
+  {
+   "n": 1647,
+   "task": 1615,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked design/support-queue-mockup.html in Chromium: scrollWidth equals viewport at 1280 (1280/1280) and 390 (390/390), so no sideways scroll. The packet has no Rulings entry and no thread line that starts with \"[Jason's own\" approving the mockup. The Done-when needs Jason's approval, so item 1 is No-go until he approves. I did not compare the page field by field against the design doc's field list.",
+   "actions": [],
+   "session": "st-1615-261231224247"
+  },
+  {
+   "n": 1648,
+   "task": 1417,
+   "ticket": 351,
+   "event": "started",
+   "call": "st-1417-261231224251",
+   "run": "53050258242",
+   "evidence": "Actions run 53050258242 started (call st-1417-261231224251)",
+   "session": "st-1417-261231224251"
+  },
+  {
+   "n": 1649,
+   "task": 1411,
+   "ticket": 349,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket request and thread. Cause: the alert (system finding guide-dup-place_guides-town:93-town:146, Tier 3, priority 3, area explore/place_guides) was raised by the site itself after Re-place run 1 merged town #158 into Albuquerque (#111). The folded town's guide (town:146) was kept under its old key with its words as they were, beside the kept town's guide (town:93). That is the intended 'one town, many guides' result. ADR 0164 R4 says a person's words are never overwritten, so code does not merge the two guides. Someone has to compare them and keep what is worth keeping by hand. The merge is done, nothing waits on it, and Undo of run 1 restores both towns. Category Alert and area explore/place_guides were already confirmed (task 1412). Task 1410's duplicate check found possible duplicates TRV-20261230-00029 to -00033. Those look like sibling guide-duplicate alerts from the same merge run, so this ticket should be merged into them or closed as a duplicate. Their contents are not in my packet, so I have not verified that.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The two Albuquerque guides (town:93 and town:146) have been compared by hand, with what is worth keeping from each kept in one guide. Nothing was overwritten by code.",
+     "cite": "decisions/0164 R4 (never overwrite a person's words)"
+    }
+   ],
+   "session": "st-1411-261231224249"
+  },
+  {
+   "n": 1650,
+   "task": 1414,
+   "ticket": 350,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read: PlaceCleanup.php (~l.942-950) raises this finding (id guide-dup-place_guides-town:93-town:164, component explore/place_guides, tier 3, priority 3) when Re-place run 1 merges town #174 into Albuquerque #111 and folds guide town 164 into kept town 93; both guides are kept, the folded one under its old key with its words untouched, per 0164 (code never merges or edits a person's words). Nothing is broken and nothing waits on code; the next step is a human content comparison of the two guides at /admin/explore/place_guides, or Undo of run 1 at /admin/cluster-tools.php?view=places#replace. Ticket fields (category Alert, area, tier 3, priority 3) match the finding's own. Duplicate-check hits (TRV-20261230-00029..33) are sibling findings from the same merge run for other pairs, not this pair; they should be related, not closed as duplicates.",
+   "actions": [],
+   "session": "st-1414-261231224250"
+  },
+  {
+   "n": 1651,
+   "task": 1417,
+   "ticket": 351,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read at its source: site/app/lib/PlaceCleanup.php:942-950 raises this alert (id guide-dup-place_guides-town:93-town:165) when Re-place run 1 merges town #175 into Albuquerque (#111) and both towns had a place_guides row. Code keeps town:93's guide and leaves town:165's under its old key with its words untouched, as decisions/0164 (never edit a person's words) requires. It is a content-review task for a person to compare the two and keep what is worth keeping. The merge is done, nothing waits on it, and Undo of run 1 restores both towns. The id carries the specific pair (table-kept-folded), so the 00029-00033 'possible duplicate' hits are other pairs or tables from the same run, not this pair; the duplicate check was a fuzzy title match. Category Alert, area explore/place_guides, tier 3 and priority 3 match the intake's mapping; no field needs changing.",
+   "actions": [],
+   "session": "st-1417-261231224251"
+  },
+  {
+   "n": 1652,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder r3d2b2 round 2: zone-guard.php still fails in release-send at 8e70841c; reproducing the send job's run",
+   "role": "Builder",
+   "session": "session_01CXLi5hMSbKtngnPq4bHkos",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3097"
+   ],
+   "evidence": "Builder r3d2b2 round 2: zone-guard.php still fails in release-send at 8e70841c; reproducing the send job's run",
+   "ticket": 326,
+   "context_k": 30,
+   "at": "2026-12-31T22:46:28Z"
+  },
+  {
+   "n": 1653,
+   "event": "record",
+   "kind": "result",
+   "note": "22:50 UTC: Site 1314 of 1316 moves in the last hour; the run was made and deleted.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "22:50 UTC: Site 1314 of 1316 moves in the last hour; the run was made and deleted.",
+   "key": "sm-site-share",
+   "at": "2026-12-31T22:53:22Z"
+  },
+  {
+   "n": 1654,
+   "event": "record",
+   "kind": "result",
+   "note": "22:50 UTC: All open 404; Incoming 36, Diagnosing 337, Evaluating 5, Resolving 15, Escalated 10, Resolved 0; 5 running. Incoming is nearly empty, but Diagnosing is now the bottleneck: each ticket needs session work at 6 at a time. Opening sm-diagnosing-backlog to find what code can settle (duplicates, already-set, machine alerts) without a session.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "22:50 UTC: All open 404; Incoming 36, Diagnosing 337, Evaluating 5, Resolving 15, Escalated 10, Resolved 0; 5 running. Incoming is nearly empty, but Diagnosing is now the bottleneck: each ticket needs session work at 6 at a time. Opening sm-diagnosing-backlog to find what code can settle (duplicates, already-set, machine alerts) without a session.",
+   "ticket": 399,
+   "at": "2026-12-31T22:53:27Z"
+  },
+  {
+   "n": 1655,
+   "event": "new",
+   "key": "sm-diagnosing-backlog",
+   "subject": "Diagnosing backlog: 337 tickets wait on session work, 6 at a time",
+   "request": "After the drain fixes (#932, #933, #935), Incoming went from 370 to 36 but Diagnosing holds 337 (22:50 UTC), with 5 running at the cap of 6 and 0 Resolved. At this rate it's many hours and a lot of AI spend. Find out what the 337 are (by category, area and source: machine alerts, intake duplicates, already-set). Add code that settles what code can, with no session (0184: Diagnosing to Closed for a duplicate or already-set, with a reason; merge duplicate alerts into one ticket), so only real work takes a slot. R0: the code does the routine work.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Diagnosing backlog: 337 tickets wait on session work, 6 at a time"
+  },
+  {
+   "n": 1656,
+   "task": 1420,
+   "ticket": 352,
+   "event": "started",
+   "call": "st-1420-261231225339",
+   "run": "53051507764",
+   "evidence": "Actions run 53051507764 started (call st-1420-261231225339)",
+   "session": "st-1420-261231225339"
+  },
+  {
+   "n": 1657,
+   "task": 1423,
+   "ticket": 353,
+   "event": "started",
+   "call": "st-1423-261231225341",
+   "run": "53051511707",
+   "evidence": "Actions run 53051511707 started (call st-1423-261231225341)",
+   "session": "st-1423-261231225341"
+  },
+  {
+   "n": 1658,
+   "task": 1426,
+   "ticket": 354,
+   "event": "started",
+   "call": "st-1426-261231225342",
+   "run": "53051514005",
+   "evidence": "Actions run 53051514005 started (call st-1426-261231225342)",
+   "session": "st-1426-261231225342"
+  },
+  {
+   "n": 1659,
+   "task": 1615,
+   "ticket": 8,
+   "event": "started",
+   "call": "st-1615-261231225337",
+   "run": "53051504880",
+   "evidence": "Actions run 53051504880 started (call st-1615-261231225337)",
+   "session": "st-1615-261231225337"
+  },
+  {
+   "n": 1660,
+   "task": 1420,
+   "ticket": 352,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read at source: site/app/lib/PlaceCleanup.php:942-950 raises this ticket (SupportIntake::receive, system channel, id guide-dup-place_guides-town:93-town:168, component explore/place_guides, priority 3, tier 3) when Re-place run 1 folds town #179 into Albuquerque (#111) and two guides result (kept town:93, folded town:168 kept under its old key). Raised by design: code never merges or edits a person's words (0164), so a person compares the guides at /admin/explore/place_guides. The merge is done, nothing waits, and Undo of run 1 restores both towns. Fields confirmed: category Alert, area explore/place_guides, tier 3, priority 3 match the intake mapping. Note: the PM's duplicate check lists TRV-20261230-00029..33 as possible duplicates; they are most likely sibling pairs from the same run (different guide pairs), not true duplicates; the pair id differs per ticket. Done-when is empty and not set here.",
+   "actions": [],
+   "session": "st-1420-261231225339"
+  },
+  {
+   "n": 1661,
+   "task": 1423,
+   "ticket": 353,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and ADR 0164 (R4: never overwrite a person's words; code never merges guides, a person compares them). Cause: Re-place run 1 merged town #181 into Albuquerque #111 and folded guide town 170 into kept town 93. Both place_guides rows (town:93, town:170) were kept as-is on purpose, so the system raised alert guide-dup-place_guides-town:93-town:170 for a person to compare them. This is expected output of the merge, not a fault. The merge is done and nothing waits on it. Category Alert, area explore/place_guides, tier 3, priority 3 confirmed (task #1424). Open point for the next step: the duplicate check named TRV-20261230-00029 to 00033 as possible duplicates (same merge, likely other guide pairs); merging them from Related tickets is a task for the Project Manager's step, not this one.",
+   "actions": [],
+   "session": "st-1423-261231225341"
+  },
+  {
+   "n": 1662,
+   "task": 1426,
+   "ticket": 354,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and ADR 0164 (R4: never overwrite what a person entered). Cause: Re-place run 1 merged town #182 into Albuquerque (#111) and folded its guide town into the kept town's, leaving two place_guides rows (town:93 kept, town:172 folded, words unchanged). The site's code raised this as an Alert on purpose, because it never merges or edits a person's words (0164 R4). Category Alert, area explore/place_guides, tier 3, priority 3 confirmed (task #1427). The merge is done and nothing waits on it. The only fix is a person comparing the two guides at /admin/explore/place_guides, or Undo of run 1. The duplicate check's No-go names TRV-20261230-00029 to 00033, the same alert for other merged towns. I did not open those tickets, so I haven't confirmed they are the same pattern. They look like separate guide pairs, not the same record.",
+   "actions": [],
+   "session": "st-1426-261231225342"
+  },
+  {
+   "n": 1663,
+   "task": 1615,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Layout and content: design/support-queue-mockup.html (v3) exists; the previous check in Chromium found scrollWidth equals viewport at 1280 and 390, so no sideways scroll; handoffs/support-step4-mockup.md lists the folded and expanded states checked and the v3 screenshots. Approval is not proven. Under Rulings, no entry starts with \"[Jason's own\". Every approval claim (#419, #112, #96, #1603) is marked \"[Not Jason's own answer: never his approval]\". The 'Approve both' quote appears only in handoffs/support-step4-mockup.md, a file a session wrote. The Done-when's last clause, 'Jason approves it', therefore can't be called Go. Needs Jason's own marked approval of v3 on this thread.",
+   "actions": [],
+   "session": "st-1615-261231225337"
   }
  ]
 }
