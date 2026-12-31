@@ -23,6 +23,9 @@ flagged "needs mapping"), and the session's records land on that ticket's thread
                   --role "<role>" --session <session id> [--link <PR, commit or queue move>]... [--context <k>] [--cost <usd>] [--local]
   support_move.py record decision (--ticket <id> | --key <key>) --gate planning|adr|build|tier4|design --verdict go|nogo (design: approve|notpage|
                   changes|reopen) [--sha <zip sha256 | PR head>] --role "<role>" --note "…"   # support move 476: a release's gates live here
+  support_move.py record void --move <the start's n> --reason "…" [--role …] [--session <id>] [--self <id>]   # support move 1011
+                  A start (and a void) names the session running it (CLAUDE_CODE_REMOTE_SESSION_ID; where that is unknown, --session
+                  must equal --self). A void takes back a start that named the wrong session: from that session or the session manager only.
   support_move.py find (--key <key> | --work <Work id>)   # the support ticket a key or an in-flight Work ticket names
 new's key (default: made from the session and the subject) finds the ticket again, so a record can name it before its number is known.
 --work names the Work-queue ticket it is about: that Work ticket's support ticket is the one (linked, never a second).
@@ -408,6 +411,69 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
     return n
 
 
+def running_session(env=None):
+    """The session actually running this command (support move 1011): the cloud session's CLAUDE_CODE_REMOTE_SESSION_ID (cse_… is the same
+    id as session_…), else ''. CLAUDE_CODE_SESSION_ID is a local UUID, not the session_… id records carry, so it is not read."""
+    import support_gates
+    env = os.environ if env is None else env
+    return support_gates.sess_id(env.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '')
+
+
+def self_problem(kind, session, running, self_id=''):
+    """Pure (support move 1011): '' unless a start or a void names a session that is not the one running it. When the running session can't
+    be known (no CLAUDE_CODE_REMOTE_SESSION_ID), --session must equal an explicit --self. Move 1005 named the session manager in a builder's
+    start on #326, and gate_roles then read the session manager as #326's builder."""
+    import support_gates
+    if kind not in ('start', 'void'):
+        return ''
+    named = support_gates.sess_id(session)
+    if running:
+        if named != running:
+            return ('a %s names the session that runs it: --session %s, but this is %s (CLAUDE_CODE_REMOTE_SESSION_ID); record it from that '
+                    'session, or leave --session out' % (kind, session or '(none)', running))
+        return ''
+    mine = support_gates.sess_id(self_id)
+    if not mine:
+        return ('this session is not known here (no CLAUDE_CODE_REMOTE_SESSION_ID): a %s needs --self <your own session id> (get_session, '
+                'no id) equal to --session' % kind)
+    if named != mine:
+        return 'a %s names the session that runs it: --session %s is not --self %s' % (kind, session or '(none)', self_id)
+    return ''
+
+
+def add_void(d, target, reason, session, role='', now=None):
+    """Pure (support move 1011): takes back a start that named the wrong session. Writes a new record {kind: action, voids: N} on the
+    start's ticket and never edits the start; support_gates.voided() and gate_roles then ignore that start. Allowed only to the session the
+    start names, or the session manager. Returns n."""
+    import support_gates
+    try:
+        t = int(target)
+    except (TypeError, ValueError):
+        raise SystemExit('refused: --move is the start\'s move number')
+    if not str(reason or '').strip():
+        raise SystemExit('refused: a void says why (--reason)')
+    start = next((m for m in d['moves'] if int(m.get('n') or 0) == t), None)
+    if not start or start.get('event') != 'record' or start.get('kind') != 'start':
+        raise SystemExit('refused: move %s is not a start record; only a start is voided' % t)
+    if t in support_gates.voided(d['moves']):
+        raise SystemExit('refused: move %s is already void' % t)
+    who, named = support_gates.sess_id(session), support_gates.sess_id(start.get('session'))
+    if not who or (who != named and who not in support_gates.SESSION_MANAGER):
+        raise SystemExit('refused: only the session move %s names (%s) or the session manager voids it, not %s' % (t, named or '?', session or '(none)'))
+    note = 'Void of move %s (a start naming %s): %s' % (t, named or '?', str(reason).strip())
+    if private_words(start.get('ticket') or 0, start.get('key') or '', {'--reason': reason}):
+        note = PRIVATE_WORDS
+    n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
+    m = {'n': n, 'event': 'record', 'kind': 'action', 'voids': t, 'note': note[:8000], 'evidence': note[:2000],
+         'role': (str(role).strip() or ('session manager' if who != named else 'builder'))[:40], 'session': who, 'links': []}
+    for f in ('ticket', 'key'):
+        if start.get(f):
+            m[f] = start[f]
+    m['at'] = (now or datetime.datetime.now(datetime.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    d['moves'].append(m)
+    return n
+
+
 def send(apply, msg, local=False):
     """A move written to releases/support-moves.json on main (one commit, retried when another push wins), or the local file."""
     if local:
@@ -439,6 +505,19 @@ if __name__ == '__main__':
                     'Support move: new ticket (%s)' % ses[:40], x.local)
         print('move', n, 'key', k)
         sys.exit(0)
+    if len(sys.argv) > 2 and sys.argv[1] == 'record' and sys.argv[2] == 'void':
+        a = argparse.ArgumentParser(prog='support_move.py record void')
+        a.add_argument('--move', type=int, required=True); a.add_argument('--reason', default=''); a.add_argument('--role', default='')
+        a.add_argument('--session', default=''); a.add_argument('--self', dest='self_id', default='')
+        a.add_argument('--local', action='store_true')
+        x = a.parse_args(sys.argv[3:])
+        run = running_session()
+        ses = x.session or run or x.self_id
+        bad = self_problem('void', ses, run, x.self_id)
+        if bad:
+            raise SystemExit('refused: ' + bad)
+        print('move', send(lambda d: add_void(d, x.move, x.reason, ses, x.role), 'Support move: void of move %s (%s)' % (x.move, ses[:40]), x.local))
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == 'record':
         a = argparse.ArgumentParser(prog='support_move.py record')
         a.add_argument('kind', choices=RECORD_KINDS); a.add_argument('--ticket', type=int, default=0); a.add_argument('--key', default='')
@@ -447,9 +526,14 @@ if __name__ == '__main__':
         a.add_argument('--gate', default='', help='support move 476: a release gate (planning|adr|build|tier4|design) on this support ticket')
         a.add_argument('--verdict', default='', help='go|nogo (design: approve|notpage|changes|reopen)')
         a.add_argument('--sha', default='', help="the zip's sha256 (build, tier4), or a non-release PR's head commit")
+        a.add_argument('--self', dest='self_id', default='', help='support move 1011: your own session id, when the running session is not known')
         a.add_argument('--local', action='store_true')
         x = a.parse_args(sys.argv[2:])
-        ses = x.session or (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
+        run = running_session()
+        ses = x.session or run or (x.self_id if x.kind == 'start' else '')
+        bad = self_problem(x.kind, ses, run, x.self_id)
+        if bad:
+            raise SystemExit('refused: ' + bad)
         print('move', send(lambda d: add_record(d, x.kind, x.note, x.role, ses, x.ticket, x.key, x.link, x.context, x.cost, x.gate, x.verdict, x.sha),
                            'Support move: %s record (%s)' % (x.kind, ses[:40]), x.local))
         sys.exit(0)
