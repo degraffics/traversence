@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T05:49:43.472Z",
+ "at": "2026-12-31T06:49:47.817Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10590,7 +10590,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 30, 23:50 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21974,6 +21974,12 @@
    "count": 52,
    "last_day": [
     {
+     "record": 47483,
+     "ticket": 2532,
+     "kind": "incident",
+     "words": "0182: ticket #2532 · task #2532 · 2026-12-31 05:55 UTC · A fetched batch answer (Dec 30, 05:53 UTC) not applied: no fil…"
+    },
+    {
      "record": 47466,
      "ticket": 86,
      "kind": "incident",
@@ -22086,12 +22092,6 @@
      "ticket": 2531,
      "kind": "incident",
      "words": "0182: ticket #2531 · task #2531 · 2026-12-31 01:49 UTC · A fetched batch answer (Dec 30, 01:40 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47403,
-     "ticket": 735,
-     "kind": "incident",
-     "words": "0182: ticket #735 · task #735 · 2026-12-31 00:00 UTC · No activity for 24.7 hours at Confirmation (Priority 4: its stal…"
     }
    ]
   },
@@ -22124,7 +22124,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7134,
+   "agent": 7136,
    "escalation": 7,
    "substitution": 1845,
    "person": 1661,
@@ -22238,7 +22238,7 @@
    },
    {
     "day": "2026-12-31",
-    "agent": 35,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 8,
@@ -22344,7 +22344,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3640,
+    "agent": 3642,
     "escalation": 7,
     "substitution": 1171,
     "person": 577,
@@ -23479,7 +23479,7 @@
    {
     "day": "2026-12-31",
     "role": "Project Manager",
-    "agent": 35,
+    "agent": 37,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
