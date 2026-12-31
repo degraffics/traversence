@@ -17883,6 +17883,21 @@
    "evidence": "Prior Ruling Check: no Jason-marked ruling on this ticket (all Rulings are '[Not Jason's own answer]'); nothing conflicts with 0184 \u00a72 (time alone never changes tier; Tier I stays) or the 2487 design (release 3 = one waitingOn/nextInOrder/taskCounts line shared by list and page). Re-ran php tools/support-step5-tests/support-one-line-test.php $SITE_APP: 30 checks, 0 failed. Releases #870 and #874 are live and byte-checked, two Go verifies on record (runs 51888576118, 51898446017). Plan: no new change by file; files already shipped are app/lib/SupportQueue.php (waitingOn, nextInOrder, taskCounts) and both support consoles; the proving test is tools/support-step5-tests/support-one-line-test.php. Nothing further to build; ticket can go to Verifying/Resolved.",
    "actions": [],
    "session": "st-1554-261231175811"
+  },
+  {
+   "n": 1336,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go. Zip sha matches; PR ae01e76 adds only website/claim/index.php (fixed target /claim.php + QUERY_STRING, 301) and FAQ 2720 (one line vs live mirror b20fd21). Final URL: /claim/ -> /claim.php (one hop); /claim -> rule 2 /website/claim -> DirectorySlash 301 /website/claim/ -> rule 1 301 /claim/ -> 301 /claim.php: ends on /claim.php, no loop (the slash request skips DirectorySlash), /website/ only in a transient Location, never the final address; same pre-existing hop as /experiences and /journeys. Query kept through every hop (mod_dir and R=301 keep it; no QSD). No open redirect: host-relative fixed path, query only after '?', header() refuses CR/LF. PHP 8.0-safe (??, cast, header; php -l clean); test 4/4 pass. R13: a folder-index endpoint in website/, same as experiences/index.php. Decisions: no clean-URL rule set (only 0058's /u/handle); root .htaccess unmirrored (0069, 0139), so the folder-index pattern is right. Suggest a change to 0069: a root .htaccess rule (e.g. DirectorySlash Off with a slash-adding rewrite on the public path) to drop the /website/ hop for every folder index, its own ticket.",
+   "role": "CTO",
+   "session": "session_01CXLi5kcS5eWEEuv38ov5bW",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go. Zip sha matches; PR ae01e76 adds only website/claim/index.php (fixed target /claim.php + QUERY_STRING, 301) and FAQ 2720 (one line vs live mirror b20fd21). Final URL: /claim/ -> /claim.php (one hop); /claim -> rule 2 /website/claim -> DirectorySlash 301 /website/claim/ -> rule 1 301 /claim/ -> 301 /claim.php: ends on /claim.php, no loop (the slash request skips DirectorySlash), /website/ only in a transient Location, never the final address; same pre-existing hop as /experiences and /journeys. Query kept through every hop (mod_dir and R=301 keep it; no QSD). No open redirect: host-relative fixed path, query only after '?', header() refuses CR/LF. PHP 8.0-safe (??, cast, header; php -l clean); test 4/4 pass. R13: a folder-index endpoint in website/, same as experiences/index.php. Decisions: no clean-URL rule set (only 0058's /u/handle); root .htaccess unmirrored (0069, 0139), so the folder-index pattern is right. Suggest a change to 0069: a root .htaccess rule (e.g. DirectorySlash Off with a slash-adding rewrite on the public path) to drop the /website/ hop for every folder index, its own ticket.",
+   "ticket": 330,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b0596dcf08b3d210768498aac71190c4a8e363eb07764ff2859626134c1343ba",
+   "at": "2026-12-31T18:01:21Z"
   }
  ]
 }
