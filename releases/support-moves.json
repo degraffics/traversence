@@ -20877,6 +20877,19 @@
    "verdict": "go",
    "sha": "1a3f5430a3e10e5ddda13e431d52c8588d4e4c732719b9e0beb1be1acb4428ed",
    "at": "2026-12-31T20:28:55Z"
+  },
+  {
+   "n": 1555,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d round 2 adds CTO No-go 1524: (1) Run now refuses on the master switch, W2's pause and sysAny(master:all, wf:W2, task:recheck), greyed with the reason; force passes only crawl_capture_tasks.enabled (IdentityLedger::runNow). (2) The preview reads only: ListingIdentity::resolve's read_only option makes candidateIds skip ensureKeys; tested over unkeyed rows that clash on the guard (no keys, no step, no pair; the case fails on live ListingIdentity.php). Nits: Undo's 30 days held on the server; Run now's seconds hold inside a run (recheckBacklog passes its deadline to recheckTick). Tests on mirror 4561126: owner-ledger-db 58/0, variants-db 92/0, variants 90/0, identity.php 35/1 as live, pause-tests all passed; zip check clean, map Go, preflight passed. Zip sha256 874e79de1151b43e15b7f588a3d1edfdc3fa5e169d5d0af0b6bf3a96d143a9c7, PR #3104 head 0979f243 (replaces 8602d2de).",
+   "role": "builder",
+   "session": "session_01CXLi5khi565hq916PH7397",
+   "links": [],
+   "evidence": "r3d round 2 adds CTO No-go 1524: (1) Run now refuses on the master switch, W2's pause and sysAny(master:all, wf:W2, task:recheck), greyed with the reason; force passes only crawl_capture_tasks.enabled (IdentityLedger::runNow). (2) The preview reads only: ListingIdentity::resolve's read_only option makes candidateIds skip ensureKeys; tested over unkeyed rows that clash on the guard (no keys, no step, no pair; the case fails on live ListingIdentity.php). Nits: Undo's 30 days held on the server; Run now's seconds hold inside a run (recheckBacklog passes its deadline to recheckTick). Tests on mirror 4561126: owner-ledger-db 58/0, variants-db 92/0, variants 90/0, identity.php 35/1 as live, pause-tests all passed; zip check clean, map Go, preflight passed. Zip sha256 874e79de1151b43e15b7f588a3d1edfdc3fa5e169d5d0af0b6bf3a96d143a9c7, PR #3104 head 0979f243 (replaces 8602d2de).",
+   "ticket": 339,
+   "context_k": 150,
+   "at": "2026-12-31T20:29:42Z"
   }
  ]
 }
