@@ -19354,6 +19354,19 @@
    "verdict": "go",
    "sha": "9bc681f6888452024ac4a7d1426f9115ecfe14614bbd6349b91f740f5f90fb2a",
    "at": "2026-12-31T19:33:42Z"
+  },
+  {
+   "n": 1443,
+   "event": "new",
+   "key": "sm-sweep-starve",
+   "subject": "Support sweep: capped paid tasks fill the 50-task window and starve $0 code tasks",
+   "request": "Release & QA on sq-drain-399b (move 1442): with the pause off, the sweep's first 50 tasks can be paid tasks held by the cap of 6, so $0 code tasks further down the backlog wait. Fix: the sweep skips tasks held only by the cap (they start on the next end event, R38) and fills its 50 with code-ready work; also update r5f's sweep-count test to check task status. Build after sq-drain-399 and 399b are Live.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Support sweep: capped paid tasks fill the 50-task window and starve $0 code tasks"
   }
  ]
 }
