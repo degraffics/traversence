@@ -6,47 +6,57 @@
     "zip": "place-funnel-r3d2b2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-31 23:06:18",
     "staged_at": "2026-12-31 23:06:20",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-31 23:06:32",
+    "live_at": "2026-12-31 23:06:32",
     "files": {
         "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md": {
             "sha": "70fc65473cff0ea474edbe0bcaebcaca47fbe2220b9bc190b9169d1f5a6a5a68",
             "size": 1707,
-            "live_was": "8f122464a5c3d6f256d530abbf713399bc39d42bd74c0a1053a59e607447c8fc"
+            "live_was": "8f122464a5c3d6f256d530abbf713399bc39d42bd74c0a1053a59e607447c8fc",
+            "existed": true,
+            "old_sha": "8f122464a5c3d6f256d530abbf713399bc39d42bd74c0a1053a59e607447c8fc"
         },
         "app/ui/faq/020-exploring-places/0553-what-s-on-an-area-s-page.md": {
             "sha": "abc69266e628ce68218b0178ca07ab308d47894b2cd5ba92e0b556d86720390b",
             "size": 692,
-            "live_was": "3f01972da3aae591c18c881e09fee1957d310df80c2c7a7c0dab19aff06f8aed"
+            "live_was": "3f01972da3aae591c18c881e09fee1957d310df80c2c7a7c0dab19aff06f8aed",
+            "existed": true,
+            "old_sha": "3f01972da3aae591c18c881e09fee1957d310df80c2c7a7c0dab19aff06f8aed"
         },
         "app/lib/staging-tables.php": {
             "sha": "b07e8a49f29301c25b85e4e9a8d74f6d01eafdabf9b12f483bc689e130427076",
             "size": 38826,
-            "live_was": "b3a45b6c10a5a194d65d21a9acbccfc7cfad6f80fbdd15838ddd4bd7809c31c3"
+            "live_was": "b3a45b6c10a5a194d65d21a9acbccfc7cfad6f80fbdd15838ddd4bd7809c31c3",
+            "existed": true,
+            "old_sha": "b3a45b6c10a5a194d65d21a9acbccfc7cfad6f80fbdd15838ddd4bd7809c31c3"
         },
         "app/lib/ZoneSuggester.php": {
             "sha": "4a86b970a8f5728c991e0aab0b57716414a221280597fa6e37f1af2ebf6e3966",
             "size": 144113,
-            "live_was": "8e448957b66e1c2d69b45c7ba1a6b917166675b301f97fb1cd6820ad4e931f33"
+            "live_was": "8e448957b66e1c2d69b45c7ba1a6b917166675b301f97fb1cd6820ad4e931f33",
+            "existed": true,
+            "old_sha": "8e448957b66e1c2d69b45c7ba1a6b917166675b301f97fb1cd6820ad4e931f33"
         },
         "website/admin/cluster-tools.php": {
             "sha": "08626bb8e3f400dd091da69e520a9bfa9ec955967fbbe25439b87ab51048886d",
             "size": 84740,
-            "live_was": "1a35b8669c00fc4746b10f0d7b06185c79fd7d5dc238d83d1c59312199ae18b9"
+            "live_was": "1a35b8669c00fc4746b10f0d7b06185c79fd7d5dc238d83d1c59312199ae18b9",
+            "existed": true,
+            "old_sha": "1a35b8669c00fc4746b10f0d7b06185c79fd7d5dc238d83d1c59312199ae18b9"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-31T23:06:30+00:00",
+        "where": "live",
+        "at": "2026-12-31T23:06:36+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -62,21 +72,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "5 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -101,6 +96,21 @@
             "at": "2026-12-31T23:06:30+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T23:06:32+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T23:06:32+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T23:06:35+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
