@@ -19054,6 +19054,21 @@
    "ticket": 326,
    "context_k": 190,
    "at": "2026-12-31T19:16:00Z"
+  },
+  {
+   "n": 1421,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go. Only ZoneSuggester.php (isHeld/squeeze), release.json and zone-guard.php changed since e10fb6e0; on live 392e95f + zip: zone-guard 107, zone-adopt 49, zone-suggester 48, zone-visible 38, 0 failed; place-resolver 43 ok, 0 failed (release.json says 45; 43 on e10fb6e0 too, so no regression but the evidence is wrong). Blocker (R37, fail-open): squeeze() without intl is not safe. Live code uses Normalizer nowhere and server.json records no intl, so the fallback is what runs if intl is missing. With iconv under LC_CTYPE C, //TRANSLIT gives 'k?va', so the squeezed form is 'kvaspring'; with no iconv, '\u00ed' is dropped. Reproduced: zone-guard.php without intl and with setlocale(LC_CTYPE,'C') gives 9 FAIL; checkNames keeps names {gallup-nm: 'K\u00edva Spring'} and 'K\u00cdVA SPR\u00cfNG', which would be stored and shown. Fix: fold with a fixed table that needs no extension (strtr of Latin-1/Ext-A, Normalizer only as a bonus). Then if any letter outside a-z is left (or a '?' from iconv), fail closed: match a held squeezed form with that letter as a wildcard, or refuse as held. Add a test that forces the fallback path (a seam, under LC_CTYPE C). Squeeze can't throw: every result is cast to string, iconv is behind @, and the line's /u match means valid UTF-8. Nits: the norm() docblock now sits above squeeze(); a short held name squeezed as a substring can over-refuse (fails safe).",
+   "role": "CTO",
+   "session": "session_01CXLi5kHjfyrd6PcRsSZW9w",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go. Only ZoneSuggester.php (isHeld/squeeze), release.json and zone-guard.php changed since e10fb6e0; on live 392e95f + zip: zone-guard 107, zone-adopt 49, zone-suggester 48, zone-visible 38, 0 failed; place-resolver 43 ok, 0 failed (release.json says 45; 43 on e10fb6e0 too, so no regression but the evidence is wrong). Blocker (R37, fail-open): squeeze() without intl is not safe. Live code uses Normalizer nowhere and server.json records no intl, so the fallback is what runs if intl is missing. With iconv under LC_CTYPE C, //TRANSLIT gives 'k?va', so the squeezed form is 'kvaspring'; with no iconv, '\u00ed' is dropped. Reproduced: zone-guard.php without intl and with setlocale(LC_CTYPE,'C') gives 9 FAIL; checkNames keeps names {gallup-nm: 'K\u00edva Spring'} and 'K\u00cdVA SPR\u00cfNG', which would be stored and shown. Fix: fold with a fixed table that needs no extension (strtr of Latin-1/Ext-A, Normalizer only as a bonus). Then if any letter outside a-z is left (or a '?' from iconv), fail closed: match a held squeezed form with that letter as a wildcard, or refuse as held. Add a test that forces the fallback path (a seam, under LC_CTYPE C). Squeeze can't throw: every result is cast to string, iconv is behind @, and the line's /u match means valid UTF-8. Nits: the norm() docblock now sits above squeeze(); a short held name squeezed as a substring can over-refuse (fails safe).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "7e93a3919aabd0bd7d5ccf4b312e4645e7d24c78faa8e1ace93ff30444a5b687",
+   "at": "2026-12-31T19:16:11Z"
   }
  ]
 }
