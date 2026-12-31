@@ -19486,6 +19486,24 @@
    "verdict": "go",
    "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
    "at": "2026-12-31T19:43:57Z"
+  },
+  {
+   "n": 1453,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go on 89fcf7e7 (PR #3097 head 9d696b49; only ZoneSuggester.php and release.json changed since 3b7f13c7, plan (1)-(9) unchanged). Passed: (1) fail-closed $unplain on both slots, shape and non-shape lines, and the nation check foldNorm/squeeze; no throw path (invalid UTF-8 makes preg_split /u return false: no line read). (3) PHP 8.0 syntax; 155 under php -n with neither intl nor iconv, with iconv, and with intl, all at LC_ALL=C. (5) on mirror 806ff98 full tree, zip laid over: zone-guard 155, zone-adopt 49, zone-suggester 48, place-resolver 45 (from the repo root), zone-visible 38, 0 failed. Blocking (2): [A] With ONLY 'T\u01eb\u0301 Ntsaa Wash' held, 'Tntsaawash' is TAKEN in all three foldings (intl, iconv at C, map alone): FOLD_MAP now maps \u01eb to o, so heldPattern() gives /tontsaawash/ with no wildcard. zone-guard passes only because 'T\u02ae Ntsaa Wash' is held in the same fixture (its t[a-z0-9]?ntsaawash catches it). Fix: in heldPattern() every letter that is non-ASCII in the raw held name (before FOLD_MAP and mark-stripping) becomes optional, e.g. (?:<its fold>|[a-z0-9])? , and test each held fixture alone. [B] Catastrophic backtracking fails OPEN: a held name with 20+ unfoldable letters (e.g. 'Abc'+20 Cherokee+'Zq') against a 200-char typed name hits 'Backtrack limit exhausted' in 1 ms (JIT) / 10 ms (no JIT); preg_match returns false, which $isHeld and the nation loop read as not held: 'Abc xxx\u2026(120) zq then Abc zq' is not refused though 'Abc zq' alone matches. Fix: collapse runs of wildcards to [a-z0-9]{0,n} (and use possessive/atomic where safe), and treat preg_match() !== 0 (false = error) as held/refused; add a test with a 30-wildcard held name and a 200-char input. Non-blocking: the docblock for UNPLAIN_WHY sits between FOLD_MAP's docblock and FOLD_MAP. Hand-off for the session manager: builder session_01CXLi5hTs3bU8BqdZhRSxBQ is at 176k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jcs6gfvzXdQWGoFqu",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go on 89fcf7e7 (PR #3097 head 9d696b49; only ZoneSuggester.php and release.json changed since 3b7f13c7, plan (1)-(9) unchanged). Passed: (1) fail-closed $unplain on both slots, shape and non-shape lines, and the nation check foldNorm/squeeze; no throw path (invalid UTF-8 makes preg_split /u return false: no line read). (3) PHP 8.0 syntax; 155 under php -n with neither intl nor iconv, with iconv, and with intl, all at LC_ALL=C. (5) on mirror 806ff98 full tree, zip laid over: zone-guard 155, zone-adopt 49, zone-suggester 48, place-resolver 45 (from the repo root), zone-visible 38, 0 failed. Blocking (2): [A] With ONLY 'T\u01eb\u0301 Ntsaa Wash' held, 'Tntsaawash' is TAKEN in all three foldings (intl, iconv at C, map alone): FOLD_MAP now maps \u01eb to o, so heldPattern() gives /tontsaawash/ with no wildcard. zone-guard passes only because 'T\u02ae Ntsaa Wash' is held in the same fixture (its t[a-z0-9]?ntsaawash catches it). Fix: in heldPattern() every letter that is non-ASCII in the raw held name (before FOLD_MAP and mark-stripping) becomes optional, e.g. (?:<its fold>|[a-z0-9])? , and test each held fixture alone. [B] Catastrophic backtracking fails OPEN: a held name with 20+ unfoldable letters (e.g. 'Abc'+20 Cherokee+'Zq') against a 200-char typed name hits 'Backtrack limit exhausted' in 1 ms (JIT) / 10 ms (no JIT); preg_match returns false, which $isHeld and the nation loop read as not held: 'Abc xxx\u2026(120) zq then Abc zq' is not refused though 'Abc zq' alone matches. Fix: collapse runs of wildcards to [a-z0-9]{0,n} (and use possessive/atomic where safe), and treat preg_match() !== 0 (false = error) as held/refused; add a test with a 30-wildcard held name and a 200-char input. Non-blocking: the docblock for UNPLAIN_WHY sits between FOLD_MAP's docblock and FOLD_MAP. Hand-off for the session manager: builder session_01CXLi5hTs3bU8BqdZhRSxBQ is at 176k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manag",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
+   "handoff_for": [
+    "session_01CXLi5hTs3bU8BqdZhRSxBQ"
+   ],
+   "at": "2026-12-31T19:44:22Z"
   }
  ]
 }
