@@ -116,13 +116,14 @@
     "KINDS",
     "pulseDo",
     "pulseSteps",
+    "raise",
     "settleLeads"
    ],
    "kind": "change",
    "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
-   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "why": "#339 \u00b7 #339 r2: raise keeps the hidden listing's id when a step is refreshed",
    "since": "2026-12-31T17:02:44Z",
-   "expires": "2026-12-31T21:02:44Z",
+   "expires": "2026-12-31T21:06:09Z",
    "release": "listing-dupes-r2",
    "callers": {
     "pulseDo": [
@@ -130,6 +131,14 @@
     ],
     "pulseSteps": [
      "app/lib/Pulse.php"
+    ],
+    "raise": [
+     "app/lib/ListingConfidence.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/ServiceHealth.php",
+     "app/lib/crawler/OpenLoads.php",
+     "app/lib/crawler/SourceIndex.php",
+     "app/lib/crawler/Sources.php"
     ]
    }
   },
