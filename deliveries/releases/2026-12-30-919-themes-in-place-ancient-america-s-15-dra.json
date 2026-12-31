@@ -1,0 +1,109 @@
+{
+    "id": 919,
+    "title": "Themes in place: Ancient America's 15 drawn zones become themes and corridors at the same addresses; the hub page shows By place and By theme (release 3c)",
+    "why": "Support #326 (place-funnel-0170), release 3c (planning Go, move 1013; handoffs/326-r3-plan.md §2, §4, §5), carrying out Jason's move 736 (computed zones plus curated themes; many to many) with the ADR manager's answers (moves 963, 1009). The 15 geo_hubs rows become themes in place: Themes::ensure adds geo_hubs.role and topic_id (each only when information_schema says it is missing, R34) and makes theme_links and theme_seed_log; the places job seeds role='theme', a topic of its own (kind route for the two whose drawn name says Corridor, else subject: an initial value only, stored, changeable by the CMO or Editorial Director) and each theme's towns from app/data/zone-towns.php, ledgered with an Undo on Taxonomy & clusters. Nothing is re-keyed or moved: ids, slugs, names (zone 8 stays Gila Country & Copper Corridor), statuses, the Area guides (geo_hub:<id>, /hub/?geo=<slug>) and every town's zone are unchanged; geography switches only at r3d. A town on a nation's land shows the nation's own name for its land, nothing more (0066). The hub page shows By place (today's areas, until r3d) and By theme with one state filter; a theme's page shows its kind, states and 'Towns on this theme'. 'Coming soon' is the hub's, never the zone's own, in every visitor list (0170 §2; the PM's condition (1)). Folded in: the zone suggester's fingerprint counts drive legs by age (zone_leg_settle_hours, 24; the CTO's move 997, R38), and r3a's and r3b's constants move unchanged into the Thresholds register (moves 972, 996).",
+    "proposals": "",
+    "zip": "place-funnel-r3c.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Guides.php": {
+            "sha": "0e27fbf773d5c8b916e5ea2531de10b5c732446fcff384964d9fe0d73ca85cd7",
+            "size": 144564,
+            "live_was": "02c829a2e8bab27ac44a59311ba60130895646222f5f974d8f5d72557612b1a2"
+        },
+        "app/lib/PlaceResolver.php": {
+            "sha": "5b52e7056fe138e6a1e547f62de981b24b62aff82a6630b8af7ee871a40be9e6",
+            "size": 19869,
+            "live_was": "5cbac188d60eb6e0d03fcc260557104ed63f27b3267edd375064998cdd7420a6"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "769b8d838e479ce8745fb1e947e542316ec6416f0b1b8cbce8ad6585b3a59d44",
+            "size": 54926,
+            "live_was": "d54ba4bb231ac22d79055b69d88b3e2bd868bcc10e0be21f22b910a4b1612495"
+        },
+        "app/lib/TownNearby.php": {
+            "sha": "06d2acf2dd517b41da12d5287949c5a9504c542607659f80602283db66c7f19c",
+            "size": 16193,
+            "live_was": "e93181be0ee52d1ae01ac20a9a1115ec4bc06ed7ec9afa1dddea2c408596becf"
+        },
+        "app/lib/ZoneSuggester.php": {
+            "sha": "e7b2558cd3193727666b4577a44243c27544e0619a0284cd99bcd5b7c03b814c",
+            "size": 42940,
+            "live_was": "59cf0f3147265d5152a34c305cfc8fcbbe6598ada6e8ed7570e0b8edf9c2477a"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "38aefed44b6292ba5da8a86277beca46f33b653e8427446cfcdd175f13624eb7",
+            "size": 37842,
+            "live_was": "0f0f7f4a7161910177ad37b87431f75703d8b7fc81fbd11e31c09079226feb62"
+        },
+        "app/scripts/place_coverage_tick.php": {
+            "sha": "e781c4bce7d480ceb551174842870d94d14a838be41ef1634fa070d9bd57bb45",
+            "size": 3128,
+            "live_was": "2217c90dfd9091ab636b1784a58cc98c3230d722684b35edf8cba1db82677990"
+        },
+        "app/ui/faq/020-exploring-places/0530-how-does-a-new-find-get-filed-in-the-right-area.md": {
+            "sha": "1e87256f38cdc43c3e82bfad1c8d46d27b1561d5dcea8c8ebb3bb412a2d11360",
+            "size": 2139,
+            "live_was": "4ea98c173d1da67418354c8977ce4030c7703eeff5966d9b1eb5d074684c421a"
+        },
+        "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md": {
+            "sha": "4b10a804c1f5a37e8e70fb431fbc2b48c0bc5dc7aee73a0470d464bf1450fcd7",
+            "size": 895,
+            "live_was": "03a22dbd4e603c6c37c4961273072efacf90b6b47c0ab80677941084094bfb64"
+        },
+        "website/admin/cluster-tools.php": {
+            "sha": "1fe5575f8496c29c4ccd73a0dcf6513d8037a5a507718a62eb2b900fb6c1ccbe",
+            "size": 74200,
+            "live_was": "84ad269e617b8002f73a35f49dc11378c62f754bc5ce7104ce06a37359bd360b"
+        },
+        "website/api/journeys.php": {
+            "sha": "c31c597d0f338e0f7ec9eccee273997b1315a73f0f2396e8e12e030ffca5f41d",
+            "size": 8410,
+            "live_was": "fc43c51930b30ce39514d59cfa065ffe032fe7a4efe62c8139baf7b16eba952f"
+        },
+        "website/api/place.php": {
+            "sha": "87e51ecf9249ee05ddd5c188d884ade662b83f3c5232a4913b7072b890ed282b",
+            "size": 29652,
+            "live_was": "ed2bf3fef31a075adb1951498549ea5c0b5e6b4da6f99405f54d98fd7e993fe3"
+        },
+        "website/api/suggest.php": {
+            "sha": "d9cdf4f1d48a62489cf502a896cb4b2dccbd52d422105f6a2f4c137d37555456",
+            "size": 13787,
+            "live_was": "28a319ae9797d3113e388cf380952c4a8caed29ac6521c1b81dce7f390100872"
+        },
+        "website/hub/index.php": {
+            "sha": "c299dd36b78cc32676233ee8b7da5c5633fac057b60af00a1d2f8876d164cf35",
+            "size": 75649,
+            "live_was": "c23f6d7a61dffc4705307b11bcaaf4337efbf65b24e5e30b4cb1a648b3427176"
+        },
+        "app/lib/Themes.php": {
+            "sha": "61948398a39bbf1d767c9c90257091da064b8921889fd46809b0b4188624397b",
+            "size": 26745,
+            "live_was": null
+        },
+        "app/ui/faq/020-exploring-places/0551-what-is-a-theme-on-traversence.md": {
+            "sha": "97bd89a965c85a4daac1d4710e51d3da7802c2ec128a00018942e2c084722380",
+            "size": 690,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T00:50:36+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r3c.zip: 16 files."
+        }
+    ]
+}
