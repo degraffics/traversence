@@ -15146,6 +15146,18 @@
    "verdict": "go",
    "sha": "b9a97c893c33f74d5b3b45f33a0b3f9dd98e269eedb0a2ccaf9b5ed432fc2b90",
    "at": "2026-12-31T04:32:04Z"
+  },
+  {
+   "n": 1129,
+   "event": "record",
+   "kind": "release",
+   "note": "C2e reworked on the CFO's Tier 4 No-go (move 1125): CartHold::place carries the adapter's QuickBooks item on the hold item (data.qb_item), so the offer line is invoiced under the existing 'GO Code' product, never 'Traversence Own code offer' (tested on the stand-in's requests); the late-capture refund ticket goes to billing (OwnCodes::ticket component). PR #3077 head 7546e4fc, zip sha256 cc8a677aac974f2be38f7c615f63b281dcece046a6b81a571b3b538d76d38d4e (replaces a57abc0b; carries the CTO 1124 fixes too). offers.php 83; cart tests (checkout 63, lines 85, hold 92, emails 42, sweep 34), own-codes 97, end-dates 56, ledger 60 pass. Preflight passed. Gates on this sha: build, tier4 CFO and CTO.",
+   "role": "Builder (C2e)",
+   "session": "session_01CXLi5iYze49sBDDU2DapLB",
+   "links": [],
+   "evidence": "C2e reworked on the CFO's Tier 4 No-go (move 1125): CartHold::place carries the adapter's QuickBooks item on the hold item (data.qb_item), so the offer line is invoiced under the existing 'GO Code' product, never 'Traversence Own code offer' (tested on the stand-in's requests); the late-capture refund ticket goes to billing (OwnCodes::ticket component). PR #3077 head 7546e4fc, zip sha256 cc8a677aac974f2be38f7c615f63b281dcece046a6b81a571b3b538d76d38d4e (replaces a57abc0b; carries the CTO 1124 fixes too). offers.php 83; cart tests (checkout 63, lines 85, hold 92, emails 42, sweep 34), own-codes 97, end-dates 56, ledger 60 pass. Preflight passed. Gates on this sha: build, tier4 CFO and CTO.",
+   "ticket": 322,
+   "at": "2026-12-31T04:34:52Z"
   }
  ]
 }
