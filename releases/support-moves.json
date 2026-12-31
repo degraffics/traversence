@@ -18965,6 +18965,21 @@
    "ticket": 326,
    "context_k": 185,
    "at": "2026-12-31T19:13:14Z"
+  },
+  {
+   "n": 1415,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build Go: listing-dupes-r3b (PR #3100 head 3e493fe). Zip sha matches. Laid over live mirror 392e95f, its 3 files differ only by r3b's lines (closeStep, undo's $then 'queue', audit927, the tick's line, FAQ 2600). On MariaDB 10.11 (schema.sql + bench.sql, fresh each run): variants-db 74/0 (live alone: 59/5, the new cases); variants 90/0 = live; identity.php with the engine_steps prep: 35/1 = live (the pre-existing 'gaps filled only'). php -l clean; PHP 8.0 clean; no migration. The audit's filter matches what #927 wrote: the why 'Shown again as a twin of #' is the same in b20fd21 (Sync 17:22, #927 live), and by_kind is 'system' (beforeShow merges with the defaults); the times are UTC_TIMESTAMP. Safe twice: only merges not undone are read; the step is one per pair (EngineCase::raise by ref); state identity:audit_927 done stops it, and it is set only when nothing failed; it waits while the shapes aren't loaded; a failed undo is one stable-id ticket and retries next job, never in a loop. Undo with 'queue' skips showHeldDrop, so the hidden drop stays hidden, and the recheck doesn't merge a 'queue' pair again (test). Nothing is deleted. Nit, not blocking: FAQ 2600's 'both stay shown' sits beside the undone-merge clause, while a merge the audit undoes leaves the hidden one hidden until our team answers.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kV54De6ERGVEZ2xvA",
+   "links": [],
+   "evidence": "Gate build: Go. Build Go: listing-dupes-r3b (PR #3100 head 3e493fe). Zip sha matches. Laid over live mirror 392e95f, its 3 files differ only by r3b's lines (closeStep, undo's $then 'queue', audit927, the tick's line, FAQ 2600). On MariaDB 10.11 (schema.sql + bench.sql, fresh each run): variants-db 74/0 (live alone: 59/5, the new cases); variants 90/0 = live; identity.php with the engine_steps prep: 35/1 = live (the pre-existing 'gaps filled only'). php -l clean; PHP 8.0 clean; no migration. The audit's filter matches what #927 wrote: the why 'Shown again as a twin of #' is the same in b20fd21 (Sync 17:22, #927 live), and by_kind is 'system' (beforeShow merges with the defaults); the times are UTC_TIMESTAMP. Safe twice: only merges not undone are read; the step is one per pair (EngineCase::raise by ref); state identity:audit_927 done stops it, and it is set only when nothing failed; it waits while the shapes aren't loaded; a failed undo is one stable-id ticket and retries next job, never in a loop. Undo with 'queue' skips showHeldDrop, so the hidden drop stays hidden, and the recheck doesn't merge a 'queue' pair again (test). Nothing is deleted. Nit, not blocking: FAQ 2600's 'both stay shown' sits beside the undone-merge clause, while a merge the audit undoes leaves the hidden one hidden until our team answers.",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "89e1c660ec60975f16486b8d96b6e636ee32fde567b2b764b3022c513ee694c1",
+   "at": "2026-12-31T19:13:19Z"
   }
  ]
 }
