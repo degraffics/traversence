@@ -17440,6 +17440,19 @@
    "verdict": "notpage",
    "sha": "24d716e299bf91ff526d5c854b0db5e3d9987e89f768f28469220afe6f003e0e",
    "at": "2026-12-31T16:54:23Z"
+  },
+  {
+   "n": 1303,
+   "event": "new",
+   "key": "sm-zip-centre-point",
+   "subject": "New listings from the ingest take a ZIP centre as their point",
+   "request": "CrawlerIngest::upsertEntity stores fallbackCoordinates (the ZIP centre) as a new listing's point, and publicPlace reads stored points, so a ZIP centre can later clear containment. Found by #339 r2's builder (move 1300); this was already so before r2. Mark fallback points as approximate, or don't store them, so containment and place checks ignore them.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: New listings from the ingest take a ZIP centre as their point"
   }
  ]
 }
