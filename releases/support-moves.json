@@ -21970,6 +21970,23 @@
    "evidence": "Read the source: app/lib/PlaceCleanup.php ~l.942-950 raises this alert (SupportIntake::receive, id guide-dup-<table>-<kept>-<folded>, tier 3, prio 3) after Re-place run 1 merged town #107 into Tucson (#231) and folded its guide town into the kept town's own. Cause: a town merge left two place_guides rows (town:228 kept, town:89 under its old key, words untouched) for one place. This is by design under 0164 (code never merges or edits a person's words); the ticket text says the merge is done and nothing waits on it. Fields confirmed: Alert / explore/place_guides / prio 3 / tier 3 match the raising code. Sibling tickets 00029-00032 and 00034 are the same finding for other pairs (the PM's duplicate check flagged them by area/subject, though each has its own pair key). Remaining step: a person compares the two guides and keeps what is worth keeping, or Undoes run 1. The test tools/place-tests/place-cleanup-folds.php did not run: called as given, it failed with a ReflectionException (class PlaceCleanup not loaded), so there is no PASS/FAIL line to cite.",
    "actions": [],
    "session": "st-1405-261231223441"
+  },
+  {
+   "n": 1639,
+   "task": 1608,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Edited PlaceCoverage.php (mirror at $SITE_APP/lib): new OUT_OF_SCOPE list (AS FM GU MH MP PW VI); count() now puts those states under a separate 'out_of_scope' key with their ZIP counts, left out of zips/gap_zips/gap_counties, states and the finding. Nothing typed into hub_counties. php -l clean. Existing php tools/place-tests/place-cleanup.php $SITE_APP: 65 ok, 0 failed (AK/PR gaps still reported). Ad-hoc check with temp tables (AZ covered; MH 2 ZIPs): ok=true, gap_zips=0, out_of_scope.MH.zips=2, MH absent from states: PASS. Not yet live: the change is in the working copy only; Package/Release (send.py zip, ticket 340) and showing the out-of-scope list on cluster-tools.php#hub-coverage (optional UI line) are still to do. Suggestion to 0170 \u00a75, not applied as decided: non-continental places are out of scope unless Jason's hub-state list adds them.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Package and release the PlaceCoverage out-of-scope change (site/app/lib/PlaceCoverage.php) and show the out-of-scope states apart on cluster-tools.php#hub-coverage",
+     "action": "task",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-1608-261231223439"
   }
  ]
 }
