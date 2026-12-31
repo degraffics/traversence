@@ -187,15 +187,23 @@ $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execut
 $html = $shot('3c. Held names refused for other reasons too: never shown', true);
 $t('…Admin Zones with all four stored: the held name nowhere in it', stripos($html, 'kiva') === false && substr_count($html, 'is a name the site holds back') >= 4 && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([$was, $s1]);
-$db->exec('DROP TABLE landmarks');
 
 // ---- (3) the naming task done: nothing taken asks again; names given go to a second Guard task
-$db->exec("UPDATE support_tasks SET status = 'Done', evidence = 'albuquerque-nm = Navajo Country' WHERE id = " . $nt['id']);
+// (with a held name typed in the address slot, the Guard's No-go 1403: refused with slug '', never in the refusal, the next task's words or Admin)
+$db->exec("UPDATE support_tasks SET status = 'Done', evidence = 'albuquerque-nm = Navajo Country
+kiva-spring-area = Pine Country' WHERE id = " . $nt['id']);
 ZoneSuggester::onTaskDone($db, $nt['id']);
 $n = $naming();
 $again = SupportQueue::$calls[2] ?? [];
 $t('no name could be taken: the naming task again on the same ticket, with the reasons (never a dead end)', $n['task_id'] === $again['id'] && $again['agent'] === 'Editorial Director' && $again['ticket'] === $nt['ticket']
-    && str_contains($again['task'], 'Name again (refused: albuquerque-nm:') && $n['named_at'] === null && count($n['refused']) === 1, [$n, $again]);
+    && str_contains($again['task'], 'Name again (refused: albuquerque-nm:') && $n['named_at'] === null && count($n['refused']) === 2, [$n, $again]);
+$ha = array_values(array_filter($n['refused'], fn ($r) => !empty($r['held'])));
+$t('a held name in the address slot: refused "the address holds a name the site holds back", slug \'\', name \'\', held true', count($ha) === 1 && $ha[0]['slug'] === '' && $ha[0]['name'] === '' && str_contains($ha[0]['why'], 'the address holds a name the site holds back'), $n['refused']);
+$t('…kiva nowhere in the stored refusal or the next task\'s words ("an address: …" there)', stripos((string) $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn(), 'kiva') === false
+    && stripos($again['task'], 'kiva') === false && str_contains($again['task'], 'an address: the address holds a name'), $again['task']);
+$html = $shot('3d. A held name typed as the address: never shown', true);
+$t('…nor in the Admin render ("an address: …")', stripos($html, 'kiva') === false && str_contains($html, '<b>an address</b>: the address holds a name the site holds back') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
+$db->exec('DROP TABLE landmarks');
 $db->prepare("UPDATE support_tasks SET status = 'Done', evidence = ? WHERE id = ?")->execute(["Names, with the CMO:\n- show-low-az = White Mountains\n- albuquerque-nm = Sandia Country\n- gallup-nm = Navajo Gateway", $again['id']]);
 $geo1 = $geo();
 ZoneSuggester::onTaskDone($db, $again['id']);
@@ -221,7 +229,8 @@ $t('…the old names kept for Undo, the hub pages forgotten', ($naming()['writte
     && json_decode((string) $db->query("SELECT backup FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn(), true) === [['id' => (int) $b0[$A]['id'], 'name' => 'Show Low area'], ['id' => (int) $b0[$B]['id'], 'name' => 'Albuquerque area']]);
 $t('…the UPDATE carries its data_reason, and sets only name', (bool) preg_match('/data_reason: the zone names[^\n]*\n\s*\$pdo->prepare\("UPDATE geo_hubs SET name = \? WHERE id = \? AND role = \'zone\'"\)/', $lib));
 
-$shot('5. Names in use');
+$html = $shot('5. Names in use', true);
+$t('…written count from the backup\'s rows (2), Undo the names offered for those 2 (CTO 1404)', $naming()['written'] === 2 && str_contains($html, 'c_zs_names_undo') && str_contains($html, 'Put back the 2 working names') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 
 // ---- a later version with the same zones: no Guard task; its naming asks only for the zones still on working names
 $s2 = $snap(2, [$navajo, $zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$A => [1, 2, 4], $B => [3], $C => [5]]);
@@ -299,6 +308,7 @@ ZoneSuggester::onTaskDone($db, $g3n['id']);
 $n3 = ZoneSuggester::naming($db, $s3);
 $t('the Guard refused every name: written_at set, backup [], no zone renamed', $n3['written_at'] !== null && $n3['names'] === [] && $db->query("SELECT backup FROM zone_naming WHERE snapshot_id = $s3")->fetchColumn() === '[]' && $geo() === $geo3, $n3);
 $html = $shot('7. The Guard held every name back: nothing to undo', true);
+$t('…its written count is the backup\'s rows: 0 (CTO 1404)', $n3['written'] === 0, $n3);
 $t('…Admin Zones: no "Undo the names", says the zones keep their working names', !str_contains($html, 'c_zs_names_undo') && str_contains($html, 'No name was written: the Guard held every one back; the zones keep their working names.') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 
 // ---- the sweep (CTO move 1372 (a)): a placeholder left at task_id 0 is taken back after PLACEHOLDER_MINUTES, and its task opens again
