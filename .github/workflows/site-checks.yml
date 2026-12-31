@@ -159,12 +159,12 @@ jobs:
 
       - name: Keep the screenshots with the run
         if: always() && env.SKIP != '1'
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: signed-in screens and looks, sealed (a public repository)
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: screenshots
           path: shots/
-          retention-days: 14
-          if-no-files-found: ignore
+          retention-days: '14'
 
       - name: Commit the results
         if: env.SKIP != '1'

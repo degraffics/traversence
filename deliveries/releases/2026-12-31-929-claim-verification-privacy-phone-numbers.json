@@ -1,0 +1,101 @@
+{
+    "id": 929,
+    "title": "Claim verification privacy: phone numbers masked in logs, failures ticketed (resend of #751)",
+    "why": "Support twilio-verify-missing: claim-privacy-test fails on live because #732's masking (Release #751) never went live; it was withdrawn on a guest look for text claim.js draws only for a Managed claim. Same three files, live unchanged since they were built.",
+    "proposals": "",
+    "zip": "twilio-verify-missing.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-31 18:39:32",
+    "staged_at": "2026-12-31 18:39:34",
+    "vetted_at": "2026-12-31 18:39:45",
+    "live_at": "2026-12-31 18:39:45",
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2727-is-my-phone-number-kept-private-when-i-confirm-a-claim-by-text.md": {
+            "sha": "53f7ce0447879ca58304debc16b0444eafffa0854b0d0b44601b5ccd8f1da88a",
+            "size": 415,
+            "live_was": null,
+            "existed": false
+        },
+        "app/lib/TwilioVerify.php": {
+            "sha": "f186c7f888419af328568d8a9c4b796f2e80ab0a522f04c4c2c9a9c0fb279c50",
+            "size": 12543,
+            "live_was": "ab6588e2feb64ae3dbcd9080637d9b792d37b7316e89541afeb70ea3b6604c9f",
+            "existed": true,
+            "old_sha": "ab6588e2feb64ae3dbcd9080637d9b792d37b7316e89541afeb70ea3b6604c9f"
+        },
+        "website/api/twilio-webhook.php": {
+            "sha": "e30cd3e83e068b40be3873c1a5a42183c27035375ba2c917c9215a36743e09e4",
+            "size": 3089,
+            "live_was": "fcaddc233e6136d070ed737d1ad1602c60f2657b7bdb80795c9cb3ae4eae1199",
+            "existed": true,
+            "old_sha": "fcaddc233e6136d070ed737d1ad1602c60f2657b7bdb80795c9cb3ae4eae1199"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-31T18:39:50+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-31T18:39:30+00:00",
+            "by": 0,
+            "msg": "Uploaded twilio-verify-missing.zip: 3 files."
+        },
+        {
+            "at": "2026-12-31T18:39:32+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/twilio-verify-missing.zip (git b617909fad)."
+        },
+        {
+            "at": "2026-12-31T18:39:32+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-31T18:39:43+00:00",
+            "by": 0,
+            "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T18:39:45+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T18:39:45+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T18:39:49+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

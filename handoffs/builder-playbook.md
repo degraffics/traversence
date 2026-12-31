@@ -129,6 +129,8 @@ Each one comes from a request Jason had to send. Build to them, and the session 
 - **The before look is reused where nothing changed** (W3; 0179 DB1's note of 2026-12-02): once order 2 is live, when
   nothing has published since the last release's after look, that after look is "staging just before the change" for
   the same pages and the before look isn't run again. The check itself is unchanged.
+- **Run `send.py --check` until it is clean; only then ask for the send** (sm-send-check, support move 1169, 2026-12-31). `python3 tools/page-audit/send.py <zip> --mirror <checkout> --note "… built on Sync: <time>" --session <your session> --check` runs every check of the send in one go (release.json's fields, done_when, the map and rules checks, the stale base, the PRE-STAGE named tests on the laid-over tree, the claims in memory, the zip check with its staging-tables class) and lists each problem with its fix; it sends, writes and claims nothing, so it needs no person's OK. A send a person approves is asked for once, on a clean check.
+  [Release #326 r3d2b2 needed five approved runs, each refused for one new reason, because send.py stopped at its first.]
 - **`send.py` refuses** (since 2026-11-18): a zip name sent before (use `-2`), a `switch` the site doesn't know (use
   `""`), a migration that isn't add-only, data changes without `"data_reason"`. Don't work around a refusal; fix the cause.
   [#70 and #863 used MODIFY; #108 and #109 had `"switch":"none"` and stuck at Planned; #106 re-sent a name and stalled.]
@@ -267,6 +269,15 @@ a fresh session takes over from it, and the old one is archived. **Finished sess
 the report, once the session manager has checked the live build against its decision and brief (Jason, 2026-11-18). A
 session waiting on him is never archived. After each release the session manager also checks the release and its hand-off for
 scope creep and drift against the decision, and that the decision has its note (`handoffs/session-manager.md`).
+
+**The 170k guard, by code** (support move 1158, sm-builder-context, 2026-12-31: four of five builders ran to 300–510k because each
+gate No-go sent the same builder back): a builder passes its context on every record (`support_move.py record … --context <k>`,
+read from `get_session`'s `context_usage` or the app's meter; the session API isn't reachable from the shell). Past 170k a
+session's `start` and a builder's start, decision, action, files and release records are refused with "hand off: write
+handoffs/<ticket>-<release>.md and ask the session manager for a fresh builder"; question, answer, result and end still go, and a
+gate's record never is refused. A gate's No-go on a builder past 150k ends its own note with the hand-off line for the session
+manager (the builder writes its hand-off; the session manager starts a fresh builder from it), so the ticket's thread line says it:
+the site applies a record as a thread line only and opens tasks only from a result on an existing task (move 1192) (`tools/page-audit/context_guard.py`; `support_move.py context-check` lists builder records with no context).
 
 **Goals and records live with the roles, not the session manager** (Jason, 2026-11-27: "Yes, approve the plan… up
 and running by Monday morning 6 am"; recorded as Operations & Policy (16)). No goal, ruling or order lives only in a

@@ -107,8 +107,9 @@ jobs:
           python3 -c "import json,os;b=json.load(open('ba-before-1.json'));b2=json.load(open('ba-before-2.json'));s1=b.get('signins') or {};s2=b2.get('signins') or {};f={w:str(s1[w])[:160] for w in s1 if s1[w]!='ok' and s2.get(w,'')!='ok'};json.dump({'release':os.environ['RELEASE'],'phase':'before-done','verdict':'waiting','views':len(b['results']),'seconds':b['seconds'],'run':os.environ['RUN'],'signins_failed':f},open('site-audit/results/beforeafter/'+os.environ['RELEASE']+'.json','w'),indent=1)"
       - name: Keep the before looks with this run (one day, never committed)
         if: env.PHASE == 'before'
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: signed-in pages, sealed (a public repository)
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: ba-before-${{ env.RELEASE }}
           path: |
             ba-before-1.json
@@ -128,9 +129,10 @@ jobs:
           id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=ba-before-$of&per_page=1" --jq '.artifacts[0].workflow_run.id // empty')
           [ -n "$id" ] || { echo "::error::No before look for release #$of (its before run didn't finish, or its day passed)"; exit 1; }
           echo "BEFORE_RUN=$id" >> "$GITHUB_ENV"; echo "BEFORE_OF=$of" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         if: env.PHASE == 'after'
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: ba-before-${{ env.BEFORE_OF }}
           run-id: ${{ env.BEFORE_RUN }}
           github-token: ${{ github.token }}
@@ -180,19 +182,26 @@ jobs:
             --expected "$EXP" --held before/ba-held.json --tests ba-tests.json --mirror mirror "${FAST[@]}" --release "$RELEASE" --out "site-audit/results/beforeafter/$RELEASE.json" || true
           python3 -c "import json,os;f='site-audit/results/beforeafter/'+os.environ['RELEASE']+'.json';v=json.load(open(f));v['run']=os.environ['RUN'];v['phase']='after-done';json.dump(v,open(f,'w'),indent=1)"
           # the before-and-after screens at 1280 and 390 for the release's card and its ticket (queue move 25, part d): small
-          # JPEGs of the pages it draws, in the tree for the newest releases only, listed in the verdict as "screens"
+          # JPEGs of the pages it draws, taken signed in, so kept only in this run's sealed artifact (ba-shots/screens), never in
+          # the tree: the repository is public (sm-beforeafter-screens, support move 1252)
           node tools/page-audit/ba-screens.mjs --release "$RELEASE" --expected "$EXP" --before before/ba-shots/before \
-            --after ba-shots/after --verdict "site-audit/results/beforeafter/$RELEASE.json" || echo "::warning::No screens for release #$RELEASE"
+            --after ba-shots/after --out ba-shots/screens --verdict "site-audit/results/beforeafter/$RELEASE.json" || echo "::warning::No screens for release #$RELEASE"
+          # the full verdict (it quotes the signed-in pages) goes sealed with the looks; the committed one is ba_public.py's:
+          # the verdict, counts, each finding's rule, account, page, size and pass/fail, the page's own words "(sealed)"
+          cp "site-audit/results/beforeafter/$RELEASE.json" ba-verdict-full.json
+          python3 tools/page-audit/ba_public.py "site-audit/results/beforeafter/$RELEASE.json"
           # what the check found that this release's changed lines don't cause goes to the audit, one line per page and finding
           # (Jason, 2026-11-28): site-audit/results/beforeafter/audit.json, newest first, the last 200, for the Work queue
           python3 -c "import json,os;d='site-audit/results/beforeafter/';v=json.load(open(d+os.environ['RELEASE']+'.json'));a=json.load(open(d+'audit.json')) if os.path.exists(d+'audit.json') else [];k=lambda x:(x.get('page'),x.get('size'),x.get('who'),x.get('what'));seen={k(x) for x in a};new=[x for x in v.get('audit') or [] if k(x) not in seen];json.dump((new+a)[:200],open(d+'audit.json','w'),indent=1)"
       - name: Keep the after looks with this run (one day, never committed)
         if: env.PHASE == 'after'
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # signed-in pages, sealed
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: ba-after-${{ env.RELEASE }}
           path: |
             ba-after.json
+            ba-verdict-full.json
             ba-shots/
           retention-days: 1
 
@@ -203,15 +212,13 @@ jobs:
           # its own verdict file and the audit's new lines are kept aside, then written onto the newest main each try, so a
           # concurrent run's commit (audit.json) never costs the verdict: no rebase conflicts, and a step that can't push fails
           d=site-audit/results/beforeafter; mkdir -p /tmp/ba; cp "$d/$RELEASE.json" /tmp/ba/verdict.json
-          rm -rf /tmp/ba/screens; [ -d "$d/screens/$RELEASE" ] && cp -r "$d/screens/$RELEASE" /tmp/ba/screens
           python3 -c "import json,os;v=json.load(open('/tmp/ba/verdict.json'));json.dump(v.get('audit') or [],open('/tmp/ba/new-audit.json','w'))"
           for i in 1 2 3 4 5 6; do
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p "$d"; cp /tmp/ba/verdict.json "$d/$RELEASE.json"
-            if [ -d /tmp/ba/screens ]; then rm -rf "$d/screens/$RELEASE"; mkdir -p "$d/screens"; cp -r /tmp/ba/screens "$d/screens/$RELEASE"
-              ls -1d "$d"/screens/[0-9]* 2>/dev/null | sort -t/ -k5 -n -r | tail -n +41 | xargs -r git rm -rq --; fi   # the newest 40 releases' screens
             python3 -c "import json,os;f='$d/audit.json';a=json.load(open(f)) if os.path.exists(f) else [];new=json.load(open('/tmp/ba/new-audit.json'));k=lambda x:(x.get('page'),x.get('size'),x.get('who'),x.get('what'));seen={k(x) for x in a};json.dump(([x for x in new if k(x) not in seen]+a)[:200],open(f,'w'),indent=1)"
-            git add "$d/$RELEASE.json" "$d/audit.json"; [ -d "$d/screens/$RELEASE" ] && git add "$d/screens/$RELEASE"
+            python3 tools/page-audit/ba_public.py "$d/$RELEASE.json" "$d/audit.json"   # never a page's words, whatever main held
+            git add "$d/$RELEASE.json" "$d/audit.json"   # only the verdict's JSON: screens stay sealed (support move 1252)
             if git diff --cached --quiet; then echo "No change."; exit 0; fi
             git commit -q -m "Before and after: release #$RELEASE, $PHASE"
             if git push -q origin HEAD:main; then echo "Pushed on try $i."; exit 0; fi

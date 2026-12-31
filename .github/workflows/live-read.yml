@@ -37,9 +37,13 @@ on:
         type: string
         default: '1'
       to_log:
-        description: "Also print the pages' text in this run's log (deleted by the session once read)"
+        description: "Prints nothing any more (sm-liveread-words: the repository is public, so no page's words, queue or site-share JSON go in a log; use expect). Kept so a dispatch that sends it still runs"
         type: boolean
         default: false
+      expect:
+        description: "sm-liveread-words: what to check on the pages read (JSON: [{key, page, words or pattern, absent, numbers}]); the log says only CHECK PASS/FAIL and a pattern's numbers, never the words (tools/page-audit/live_read_words.py <run id>)"
+        type: string
+        default: ''
       call:
         description: "#2067 r5: the verify call that dispatched this read (its run is named for it); empty when started by hand"
         type: string
@@ -68,8 +72,9 @@ jobs:
             tools/page-audit
             .github/actions
       # #2090: the standard Report (Jason, 2026-12-17: "available from session or site request"): /api/report.php's text, read with the
-      # site audit's token (no browser, no sign-in), kept with the run and printed between markers for `queue.py report`, which reads
-      # this run's log and then deletes it. Read only: the same Report the Control Board's Report view shows.
+      # site audit's token (no browser, no sign-in), kept with the run as live-read/report.txt (the artifact). The repository is public, so
+      # the log gets counts only (sm-liveread-words, move 1228): CHECK VALUE report size <lines> <characters> and one CHECK PASS/FAIL per
+      # section heading; `queue.py report` reads them and deletes the log. Read only: the same Report the Control Board's Report view shows.
       - name: The Report (read only)
         if: inputs.read == 'report'
         env:
@@ -79,8 +84,8 @@ jobs:
           [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           mkdir -p live-read
           code=$(curl -sS --max-time 150 -A 'traversence-live-read' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/report.php?format=text' -o live-read/report.txt -w '%{http_code}' || true)
-          if [ "$code" != "200" ]; then echo "::error::/api/report.php answered HTTP $code"; head -c 400 live-read/report.txt; exit 1; fi
-          echo '=== REPORT BEGIN ==='; cat live-read/report.txt; echo '=== REPORT END ==='
+          if [ "$code" != "200" ]; then echo "::error::/api/report.php answered HTTP $code"; echo 'CHECK FAIL report read'; exit 1; fi
+          python3 tools/page-audit/report_counts.py live-read/report.txt
       # #2067 r4 (the CEO, 13:51 UTC): result vs time read from a session: queue-read.php's `expected` summary (on time, late, none,
       # escalated, the late tickets oldest first) with the health token, printed between markers and as a notice (counts only, no words)
       - name: Result vs time (read only)
@@ -130,13 +135,14 @@ jobs:
           DW_PAGES: ${{ inputs.read == 'verify' && inputs.dw != '' && 'dw-pages.json' || '' }}
           SCHEMA: ${{ inputs.read == 'verify' && '1' || '' }}
           OUT: live-read
-          TO_LOG: ${{ inputs.to_log && '1' || '0' }}
+          EXPECT: ${{ inputs.expect }}   # through the environment, never pasted into the script
         run: node tools/page-audit/live-read.mjs
-      - name: Keep it with the run for one day (never committed)
+      # sm-liveread-artifact (move 1236): the repository is public, so the pages are kept sealed to LIVE_READ_KEY, never readable
+      - name: Keep it with the run for one day, sealed (never committed)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload
         with:
           name: live-read
           path: live-read/
+          key: ${{ secrets.LIVE_READ_KEY }}
           retention-days: 1
-          if-no-files-found: ignore

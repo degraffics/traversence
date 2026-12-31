@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(DOCS, 'tools', 'workflow-tests'))
 import release_send as rs  # noqa: E402
 import gates_test as gt  # noqa: E402
 RECORD = rs.record   # the tests stand in for it
+OWN_N = rs.sg.OFFSET + 90000   # the moves a test adds come after the support thread's (a support move's n is read after OFFSET)
 
 B = gt.B
 NOTE = 'The fix, built on Sync: 2026-12-24 17:06 UTC'
@@ -100,6 +101,22 @@ def zbytes(ticket=2379):
     return b.getvalue()
 
 
+def as_support(moves, ticket=2379):
+    """The fixture's gate moves as its support ticket's thread (releases/support-moves.json). Since support_gates.GRACE_UNTIL
+    (2026-12-27 20:00 UTC) the gates are read from the support ticket only, so a fixture on the Work queue alone stopped passing
+    the start and gate checks the day the switch ended (support move 596)."""
+    out = []
+    for m in moves:
+        r, d = m.get('record') or {}, m.get('design') or {}
+        sm = {'n': m['n'], 'event': 'record', 'ticket': ticket, 'session': m.get('session', ''), 'at': '2026-12-28T00:00:00Z'}
+        if d:
+            sm.update(kind='decision', gate='design', verdict=d.get('kind'), note=d.get('note', ''))
+        else:
+            sm.update({k: r[k] for k in ('kind', 'gate', 'verdict', 'sha', 'role') if r.get(k)}, note=r.get('body', ''))
+        out.append(sm)
+    return {'moves': out, 'last_n': max([m['n'] for m in moves] or [0])}
+
+
 class FakeGH:
     def __init__(self, prs, fs, runs=()):
         self.prs, self.fs, self.runs, self.done = prs, fs, list(runs), []
@@ -133,6 +150,7 @@ class Next(unittest.TestCase):
             json.dump({'moves': moves[:i + 1], 'last_n': m['n']}, open(os.path.join(self.o, rs.MOVES), 'w'), indent=1)
             sh('git', 'add', '-A', cwd=self.o); sh('git', 'commit', '-qm', 'move %d' % m['n'], cwd=self.o)
         json.dump({'moves': moves[-1:], 'last_n': moves[-1]['n']}, open(os.path.join(self.o, rs.MOVES), 'w'), indent=1)   # trimmed (6 h)
+        json.dump(as_support(moves), open(os.path.join(self.o, 'releases', 'support-moves.json'), 'w'), indent=1)   # where the gates are read
         sh('git', 'add', '-A', cwd=self.o); sh('git', 'commit', '-qm', 'trim', cwd=self.o)
         self.c = os.path.join(tempfile.mkdtemp(), 'c'); sh('git', 'clone', '-q', self.o, self.c)
         sh('git', 'checkout', '-q', '-b', 'claude/x-2379', cwd=self.c)
@@ -201,7 +219,7 @@ class Retry(Next):
 
     def move(self, body, minutes=0, session=rs.WORKFLOW):
         at = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=minutes)
-        self.own.append({'n': 90000 + len(self.own), 'id': 2379, 'session': session, 'at': at.strftime('%Y-%m-%dT%H:%M:%SZ'), 'record': {'kind': 'result', 'body': body}})
+        self.own.append({'n': OWN_N + len(self.own), 'id': 2379, 'session': session, 'at': at.strftime('%Y-%m-%dT%H:%M:%SZ'), 'record': {'kind': 'result', 'body': body}})
 
     def refused(self, code='stale-head', minutes=5, head=None, session=rs.WORKFLOW, tag=True):
         head = head or self.head

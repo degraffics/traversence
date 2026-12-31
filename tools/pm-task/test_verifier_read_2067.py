@@ -10,12 +10,43 @@ sys.path.insert(0, HERE)
 import verifier_read as vr  # noqa: E402
 
 
+KEY = 'test-key-not-a-secret'
+os.environ['LIVE_READ_KEY'] = KEY   # sm-liveread-artifact: the job's LIVE_READ_KEY opens the sealed artifact
+
+
 def zipped(files):
+    """live-read.yml's artifact as sealed-upload makes it: the files tarred, sealed to LIVE_READ_KEY, in the artifact's zip."""
+    import tarfile
+    t = io.BytesIO()
+    with tarfile.open(fileobj=t, mode='w:gz') as tf:
+        for n, c in files.items():
+            d = c if isinstance(c, bytes) else (c if isinstance(c, str) else json.dumps(c)).encode()
+            ti = tarfile.TarInfo(n); ti.size = len(d); tf.addfile(ti, io.BytesIO(d))
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w') as z:
-        for n, t in files.items():
-            z.writestr(n, t if isinstance(t, (bytes, str)) else json.dumps(t))
+        z.writestr('live-read.tgz.enc', vr.sealed.seal(t.getvalue(), KEY))
     return b.getvalue()
+
+
+def test_a_readable_or_wrongly_keyed_artifact_is_never_opened():
+    plain = io.BytesIO()
+    with zipfile.ZipFile(plain, 'w') as z:
+        z.writestr('live-read/donewhen.json', '{}')
+    for blob, key in ((plain.getvalue(), KEY), (zipped({'live-read/x.txt': 'x'}), 'wrong'), (zipped({'live-read/x.txt': 'x'}), '')):
+        try:
+            vr.sealed.unseal(blob, key)
+        except vr.sealed.SealError:
+            continue
+        raise AssertionError('opened without the right key')
+    assert vr.sealed.unseal(zipped({'live-read/x.txt': 'hi'}), KEY) == {'x.txt': b'hi'}
+
+
+def test_the_real_gh_deletes_the_artifact_once_read():
+    calls = []
+    g = vr.GH()
+    g.api = lambda *a, raw=False: (calls.append(a), {'artifacts': [{'id': 7, 'name': 'live-read'}]} if 'runs/5/artifacts' in a[0] else b'Z')[1]
+    assert g.artifact(5) == b'Z'
+    assert ('-X', 'DELETE', 'repos/%s/actions/artifacts/7' % vr.REPO) in calls
 
 
 class FakeGH:

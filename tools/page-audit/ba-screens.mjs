@@ -3,11 +3,14 @@
 // screenshots (beforeafter.mjs capture --shots, full page at 1280 and 390), the pages the release draws, the Done-when
 // checks' pages first, at most MAX_PAGES, one account each (the Executive on admin pages, the Member advocate on member
 // pages, signed out on public ones), both sizes, before and after: each cut to its top CUT px and saved small as JPEG under
-// site-audit/results/beforeafter/screens/<release>/, listed in the verdict file as "screens" (the site reads both through
-// GitHub's API). Only the newest KEEP releases' screens stay in the tree. Read only: it never opens the site.
+// <out>/<release>/ (ba-shots/screens: the run's sealed artifact, ba-after-<release>), listed in the verdict file as "screens".
+// They are taken signed in and the repository is public, so they are never written into the tree (sm-beforeafter-screens,
+// support move 1252): ba_public.py turns the list into a count before the verdict is committed, and
+// tools/beforeafter-screens-tests/test_no_committed_screens.py fails on any workflow that commits a screen. Read only: it
+// never opens the site.
 //
 //   node tools/page-audit/ba-screens.mjs --release N --expected ba-expected.json --before before/ba-shots/before \
-//        --after ba-shots/after --verdict site-audit/results/beforeafter/N.json [--out site-audit/results/beforeafter/screens]
+//        --after ba-shots/after --verdict site-audit/results/beforeafter/N.json [--out ba-shots/screens]
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -48,7 +51,7 @@ export async function screens({ release, exp, before, after, out }) {
       if (row.before || row.after) list.push(row);
     }
   } finally { await browser.close(); }
-  // only the newest KEEP releases' screens stay in the tree (git keeps the rest)
+  // only the newest KEEP releases' screens stay in the out folder
   const rels = existsSync(out) ? readdirSync(out).filter(x => /^\d+$/.test(x) && statSync(path.join(out, x)).isDirectory()).sort((a, b) => +b - +a) : [];
   for (const old of rels.slice(KEEP)) rmSync(path.join(out, old), { recursive: true, force: true });
   return list;
@@ -58,7 +61,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const arg = (k, d = '') => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
   const release = arg('release'); if (!/^\d{1,7}$/.test(release)) { console.log('usage: ba-screens.mjs --release N --expected e.json --before dir --after dir --verdict v.json [--out dir]'); process.exit(2); }
   const exp = existsSync(arg('expected')) ? JSON.parse(readFileSync(arg('expected'), 'utf8')) : {};
-  const list = await screens({ release, exp, before: arg('before'), after: arg('after'), out: arg('out', 'site-audit/results/beforeafter/screens') });
+  const list = await screens({ release, exp, before: arg('before'), after: arg('after'), out: arg('out', 'ba-shots/screens') });
   const vf = arg('verdict'); if (vf && existsSync(vf)) { const v = JSON.parse(readFileSync(vf, 'utf8')); v.screens = list; writeFileSync(vf, JSON.stringify(v, null, 1) + '\n'); }
   console.log(`${list.length} screens for release #${release}: ${list.map(x => x.page + ' ' + x.size).join(', ')}`);
 }

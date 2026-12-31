@@ -29,6 +29,21 @@ def problem(gate, role):
 SESSION = re.compile(r'session_[A-Za-z0-9]{8,64}')
 
 
+def voided(moves):
+    """Pure (support move 1011): the support n of each start (gates() shape) a void record takes back, counted only from the session the
+    start names or the session manager (support_gates.voided's rule, for moves already in gates() shape)."""
+    from support_gates import SESSION_MANAGER, sess_id
+    starts = {str(m.get('support_n')): sess_id(m.get('session')) for m in moves
+              if m.get('support_n') and (m.get('record') or {}).get('kind') == 'start'}
+    out = set()
+    for m in moves:
+        t = str((m.get('record') or {}).get('voids') or '')
+        who = sess_id(m.get('session'))
+        if t in starts and who and (who == starts[t] or who in SESSION_MANAGER):
+            out.add(t)
+    return out
+
+
 def builder_problem(gate, maker, moves, ticket):
     """Pure (the PM's addition to move 22833's ticket; R3a): '' unless a planning, build or tier4 gate is being recorded by the ticket's
     builder, the session that recorded a start on it (release_send.builder_problem's rule), which release_send would never count."""
@@ -37,7 +52,10 @@ def builder_problem(gate, maker, moves, ticket):
     me = SESSION.search(str(maker or '').replace('cse_', 'session_'))
     if not me:
         return ''
+    gone = voided(moves)   # support move 1011
     for m in moves:
+        if m.get('support_n') and str(m['support_n']) in gone:
+            continue
         if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start' and me.group(0) in str(m.get('session') or ''):
             return ('the %s gate is never the builder\'s: %s recorded the start on #%s (move %s); another session records it' % (
                 gate, me.group(0), ticket, m.get('n')))

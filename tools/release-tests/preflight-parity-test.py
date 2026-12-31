@@ -119,6 +119,7 @@ class Fixtures(unittest.TestCase):
         ('switch', plan(switch='no_such_switch_2540'), {LIB: CLEAN}, NOTE),
     )
 
+    @unittest.skipIf(os.environ.get('TV_SEND_CHECK_NESTED'), 'run as a named test by an outer send.py --check (sm-send-check): its cases ran there')
     def test_each_refusal_of_the_send_job_is_preflights_too(self):
         for i, (code, p, files, note) in enumerate(self.CASES):
             with self.subTest(code=code):
@@ -127,6 +128,7 @@ class Fixtures(unittest.TestCase):
                 self.assertNotEqual(rc, 0, 'the send job refuses it'); self.assertIn(code, codes)
                 why = self.preflight(zp, note)
                 self.assertEqual(len(why), 1); self.assertIn(code, why[0].split(':')[0], 'preflight names the same code')
+                self.assertIn('send.py --check: ', why[0], 'preflight gives send.py --check\'s whole list (sm-send-check)')
 
     @unittest.skipIf(os.environ.get('PARITY_NESTED'), 'run by the clean case\'s own named-test step: not again inside it')
     def test_a_clean_zip_passes_preflight(self):

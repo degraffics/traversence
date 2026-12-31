@@ -1,0 +1,151 @@
+{
+ "ticket": 337,
+ "release": "listing-consistency-r1",
+ "checked_against": "degraffics/traverse-3way-sync main 866ab69 (Sync: 2026-12-31 14:06 UTC)",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/listing/view.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/engage-ui.php:tv_engage_bar"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/engage-ui.php:tv_engage_tools"
+  },
+  {
+   "kind": "library",
+   "name": "app/ui/engage-ui.php:tv_engage_menu"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/engage.js"
+  },
+  {
+   "kind": "file",
+   "name": "website/js/short-link.js"
+  }
+ ],
+ "data": [],
+ "data_note": "No table read or written by this release: it changes how the listing page and the engage bar render, and when Share fetches the short link (POST /api/short.php, unchanged).",
+ "reuse": [
+  "app/ui/engage-ui.php:tv_engage_tools",
+  "website/js/short-link.js:tvShort",
+  "website/js/link-button.js:setupSave"
+ ],
+ "new": [
+  {
+   "ref": "app/ui/engage-ui.php:tv_engage_menu",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tv_engage_menu",
+     "menu_out",
+     "one ⋯"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "website/js/short-link.js:tvShort.when",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "tvShort.when",
+     "tvShort.now",
+     "data-eg-share-m"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/js/engage.js:139",
+     "website/js/engage.js:186",
+     "website/js/short-link.js:27"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/listing/view.php?id=8807",
+   "account": "none",
+   "width": 390,
+   "element": "#337 r1: one ⋯ a listing (beside the card's Link), Claim only in the hero's corner, Edit listing (admin) inside ⋯, no verb twice; landmark and other pages keep their bar's ⋯ without the greyed Claim",
+   "expected": "18 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/listing-tests/one-menu.php"
+  },
+  {
+   "page": "/listing/view.php?id=8807",
+   "account": "none",
+   "width": 390,
+   "element": "#337 r1: Share from ⋯ hands out the trvgo.us link: warmed on ⋯ and the menu's Share, waited for (at most 1.5 s) when not back yet",
+   "expected": "6 ok, 0 failed",
+   "stage": "Build",
+   "tool": "tools/listing-tests/short-warm.cjs"
+  },
+  {
+   "page": "/listing/view.php?id=8807",
+   "account": "none",
+   "width": 390,
+   "element": "#337 r1 on live: one visible ⋯ beside the card's Link, Claim it only in the hero's corner, no 'Edit (admin)' over the card (unclaimed)",
+   "expected": "one ⋯; its menu lists Call…Share, QR code, no Claim, no Link to",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/listing/view.php?id=8807",
+   "account": "none",
+   "width": 1280,
+   "element": "#337 r1 on live: one visible ⋯ beside the card's Link, Claim it only in the hero's corner, no 'Edit (admin)' over the card (unclaimed)",
+   "expected": "as at 390; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/listing/view.php?id=8916",
+   "account": "none",
+   "width": 390,
+   "element": "#337 r1 on live: one visible ⋯ beside the card's Link, Claim it only in the hero's corner, no 'Edit (admin)' over the card (claimed)",
+   "expected": "one ⋯; no Claim it in the corner (claimed); 'Ask to claim it' in the side panel",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/listing/view.php?id=8807",
+   "account": "executive",
+   "width": 390,
+   "element": "#337 r1 on live: one visible ⋯ beside the card's Link, Claim it only in the hero's corner, no 'Edit (admin)' over the card (signed in as staff: Edit listing (admin) is the last item in ⋯)",
+   "expected": "no .lv-admin; 'Edit listing (admin)' in ⋯",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-s-on-a-listing-s-page",
+   "account": "none",
+   "width": 390,
+   "element": "FAQ 2670: one ⋯ beside the Link, Claim it in the photo's corner",
+   "expected": "the entry reads as shipped",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page": {
+  "pages_entry": "/listing/view.php?id=",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page. Every listing: the card's ⋯ beside its Link is the page's one menu (Jason, 2026-11-22: 'tool kit just to the left of it'); the hero's corner keeps views, comments and Claim it (0058 §34). Other pages with a hero ⋯ (landmarks, recreation places, hubs) lose only the greyed Claim line."
+}
