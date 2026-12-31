@@ -20112,6 +20112,26 @@
    "ticket": 326,
    "context_k": 178,
    "at": "2026-12-31T20:03:42Z"
+  },
+  {
+   "n": 1498,
+   "task": 179,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no build needed; the progress wheel is already live (releases #874 support-ticket-layout-2527 and the #2536 list). Code: SupportQueue::standing() sets 'running' only while a Queued/Running task's call is live (liveCall; never the pause or a Verify read, never decoration), app/lib/SupportQueue.php ~2173; app/admin/support-console.php tv_support_wheel() draws span.sq-wh (TvAsk.busy's look: border spinner, tvSpin-like, reduced-motion safe) beside the status in td.c-st of the list (line 74) and beside the one line on the ticket page (app/admin/support-ticket-console.php:600); tv_support_line_script() redraws it without reload via /api/support.php act standing (15 s while any wheel runs, else 60 s, paused when tab hidden, backoff). Tests run here: php tools/support-step5-tests/one_line.php and list_waiting.php: 0 FAIL, wheel cases PASS (shown with live call, gone when done, stale call none, pause none, not a busy control); node tools/support-step5-tests/one_line.mjs: 11 checks, 0 failed (redraw without reload, hidden tab, backoff). Remaining for Done-when: a 1280/390 look on live (live-read.yml, test Executive) at /admin/dashboard/support and a ticket page, one ticket with a Running task and one without; Verify by code does that. Prior Ruling Check by CTO (task 168) stays Tier 2-4. Next: move to Verifying, then Resolved on a passing check; no zip, no new task.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the progress wheel asked for here is already live (support #2527 release 3 and #2536 release 2b, task #2333). Nothing to build; Verifying checks the Done-when at 1280 and 390.",
+     "cite": "app/admin/support-console.php tv_support_wheel; tools/support-step5-tests/one_line.php PASS"
+    },
+    {
+     "type": "reply",
+     "body": "The wheel beside a ticket status is already live: it shows only while a task on the ticket has a live call, and updates without a reload. Tests pass; the 1280/390 look on live is the remaining check."
+    }
+   ],
+   "session": "st-179-261231200009"
   }
  ]
 }
