@@ -21574,6 +21574,29 @@
    "evidence": "Read the ticket request, thread and ADR 0164. Cause: re-place run 1 merged town #101 into Phoenix (#201) and folded the guide for town 79 under the kept town's own guide (town:198). The site's duplicate-guide finding (guide-dup-place_guides-town:198-town:79) raised the alert. Per 0164 (curators not controllers; never overwrite a person's words) code does not merge or edit guide text. Both guides were kept as they were, so a person has to compare them and keep what is worth keeping. Nothing is broken or waiting: Undo of run 1 restores both towns. Category Alert, area explore/place_guides and tier 3 match the intake mapping. The Project Manager's duplicate check flagged TRV-20261230-00029 and 00031 to 00034, which look like the same run's other folded guides. Those are separate guide pairs, so merge them only after comparing each pair.",
    "actions": [],
    "session": "st-1396-261231215512"
+  },
+  {
+   "n": 1608,
+   "task": 1597,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1379's result, 0170 \u00a75 and the packet. Only gap is state MH (Marshall Islands): 1 county, 2 ZIPs in zip_coordinates, no hub_counties row (3,148 vs 3,147). The count is correct; no decision/spec/regions.md names MH or assigns it a hub, and the plan is 20 continental hubs, so MH (a sovereign freely-associated state) is outside it. Fix kind: code fix, no data typed by hand. PlaceCoverage should count only places in states a hub covers and list non-continental states (MH) apart as out of scope; stated as a suggestion to 0170 \u00a75, not applied as decided. If Jason's hub-state list later includes MH, the hub_counties row comes from that list (Tier 5).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "PlaceCoverage no longer reports MH (1 county, 2 ZIPs) as under no hub: non-continental states outside the 20 hubs are listed apart as out of scope, the hub-coverage finding closes with 0 gaps for continental states, and no hub_counties row is typed by hand.",
+     "cite": "decisions/0170 \u00a75; task #1379 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Scope PlaceCoverage: exclude non-continental states (MH) from the no-hub count and show them as out of scope",
+     "action": "code fix in app/lib/PlaceCoverage.php, with a test; suggest-a-change note to 0170 \u00a75",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-1597-261231215517"
   }
  ]
 }
