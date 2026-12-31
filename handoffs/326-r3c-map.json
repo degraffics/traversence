@@ -1,0 +1,362 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3c",
+ "checked_against": "degraffics/traverse-3way-sync main fab92e9 (Sync: 2026-12-30 23:06 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "local/taxonomy"
+  },
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/scripts/place_coverage_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:sync"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:all"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:towns"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:drawn"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Nations.php:at"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Nations.php:label"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Guides.php:place"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:fingerprint"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Thresholds.php:get"
+  },
+  {
+   "kind": "file",
+   "name": "website/api/place.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/api/suggest.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/api/journeys.php"
+  },
+  {
+   "kind": "table",
+   "name": "theme_links"
+  },
+  {
+   "kind": "table",
+   "name": "theme_seed_log"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "theme_links",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "theme_seed_log",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "topics",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "travel_legs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  },
+  {
+   "kind": "table",
+   "name": "page_cache",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceResolver.php:townKey",
+  "app/lib/Nations.php:at",
+  "app/lib/Nations.php:label",
+  "app/lib/Nations.php:ready",
+  "app/lib/PageCache.php:forget",
+  "app/lib/Thresholds.php:get",
+  "app/lib/Guides.php:place",
+  "app/lib/Guides.php:children",
+  "app/lib/PlaceScope.php:resolve"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/Themes.php:sync",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "theme_links",
+     "Themes",
+     "geo_hubs.role",
+     "topic_id",
+     "themes"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/326-r3-plan.md",
+     "decisions/0170-everything-placed-in-the-discovery-funnel.md",
+     "regions.md:42"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/Themes.php:undo",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "theme_seed_log",
+     "Undo",
+     "PlaceCleanup::undo"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceCleanup.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/PlaceResolver.php:drawn",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zone-towns.php",
+     "PlaceResolver::zones"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceResolver.php:265"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "themes in place: columns and tables (R34), the seed keeps every row and its towns' zone, kinds stored, own topics, regions.md's towns, nations' own names, safe twice, Undo, Seed again, the pages' reads, every old geo= slug resolves, the hub page's switch and filter, the theme page, the Thresholds register",
+   "expected": "46 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/themes.php"
+  },
+  {
+   "page": "/directory/classic.php",
+   "account": "none",
+   "width": 1280,
+   "element": "Coming soon is the hub's in every visitor list (chips, suggestions, place search, journeys picker, /hub/ and the guides), each query run",
+   "expected": "10 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zones-coming-soon.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "the suggester, with leg age (move 997) and the register's parameters",
+   "expected": "44 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-suggester.php"
+  },
+  {
+   "page": "/hub/?town=springerville-az",
+   "account": "none",
+   "width": 390,
+   "element": "r3a kept: Nearby, bands from the register",
+   "expected": "51 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/town-nearby.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r1 kept: the place resolver",
+   "expected": "45 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-resolver.php"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "every PageCache key classed",
+   "expected": "11 passed, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-pages.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r2/r2b kept: plan, apply, folds, Undo",
+   "expected": "65 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#themes",
+   "account": "executive",
+   "width": 1280,
+   "element": "Themes: the seed's line, the themes with kind, towns and states, Undo",
+   "expected": "the section shows 15 themes (13 themes, 2 corridors) seeded from regions.md's towns, or that the places job seeds them within 15 minutes; Undo offered with its confirm",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "Areas: By place | By theme, the state filter",
+   "expected": "By place lists the 15 areas with no 'Coming soon'; By theme lists them as Theme or Corridor with towns and states",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "the bar and Towns on this theme",
+   "expected": "Theme · Spans AZ, NM, UT; the towns regions.md lists, Navajo Nation and Pueblo of Zuni towns named as the nation's own land, no pin or directions",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#themes",
+   "account": "executive",
+   "width": 390,
+   "element": "Themes: the seed's line, the themes with kind, towns and states, Undo",
+   "expected": "the section shows 15 themes (13 themes, 2 corridors) seeded from regions.md's towns, or that the places job seeds them within 15 minutes; Undo offered with its confirm; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 390,
+   "element": "Areas: By place | By theme, the state filter",
+   "expected": "By place lists the 15 areas with no 'Coming soon'; By theme lists them as Theme or Corridor with towns and states; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 390,
+   "element": "the bar and Towns on this theme",
+   "expected": "Theme · Spans AZ, NM, UT; the towns regions.md lists, Navajo Nation and Pueblo of Zuni towns named as the nation's own land, no pin or directions; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-is-a-theme-on-traversence",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says what a theme is, By place and By theme, same addresses, nothing re-filed; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page: the existing hub page (/hub/?hub=, website/hub/index.php) gains By place | By theme with one state filter; the existing area pages (/hub/?geo=<slug>, same URLs and guides) show their theme's kind, states and towns; one section (Themes) on Taxonomy & clusters (/admin/cluster-tools.php?view=places#themes); FAQ entries.",
+ "data_note": "Additive only, no migration (live keeps none): Themes::ensure() adds geo_hubs.role and geo_hubs.topic_id where information_schema says they're missing (R34), and makes theme_links and theme_seed_log. The places job's seed sets role='theme' and topic_id on Ancient America's 15 rows (id, slug, name, description, status untouched), makes 15 topics, and seeds theme_links from app/data/zone-towns.php; each run is ledgered in theme_seed_log with the values before, and Undo (Taxonomy & clusters #themes) puts them back. No town changes zone."
+}

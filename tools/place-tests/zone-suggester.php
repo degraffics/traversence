@@ -136,7 +136,13 @@ $r = ZoneSuggester::refresh($db, 'Suggest again by an admin', true);
 $t('Suggest again: worked out again, the same zones, so no new version (checked again)', ($r[9]['saved'] ?? -1) === 0 && str_contains($r[9]['note'], 'the same zones as version 1') && ZoneSuggester::latest($db, 9)['version'] === 1, $r);
 $db->exec("INSERT INTO travel_legs VALUES ('town:999', 'town:998', 'drive', 5, 100, 'ors', 1, 1, 1, 1, '" . date('Y-m-d H:i:s') . "')");
 $r = ZoneSuggester::refresh($db);
-$t('a drive leg held changes what it reads: it looks again, and the same zones keep version 1', ($r[9]['saved'] ?? -1) === 0 && str_contains($r[9]['note'], 'the same zones'), $r);
+// r3c (the CTO's move 997, R38): a leg counts by its age, so a matrix filling every 15 minutes doesn't work the zones out again each run
+$t('r3c: a drive leg found just now doesn\'t count yet (leg age, move 997): nothing it reads changed', ($r[9]['saved'] ?? -1) === 0 && str_contains($r[9]['note'], 'Nothing it reads changed'), $r);
+$fpNow = ZoneSuggester::fingerprint($db);
+$t('r3c: …a day later the same leg has settled: the fingerprint changes', ZoneSuggester::fingerprint($db, time() + 25 * 3600) !== $fpNow);
+$db->exec("UPDATE travel_legs SET found_at = '" . date('Y-m-d H:i:s', time() - 25 * 3600) . "' WHERE a_ref = 'town:999'");
+$r = ZoneSuggester::refresh($db);
+$t('a drive leg held a day changes what it reads: it looks again, and the same zones keep version 1', ($r[9]['saved'] ?? -1) === 0 && str_contains($r[9]['note'], 'the same zones'), $r);
 $db->exec("INSERT INTO zip_coordinates (zip, city, state, county, latitude, longitude, population) VALUES ('86040', 'Page', 'AZ', 'Coconino', 36.91, -111.46, 7000)");
 $db->exec("INSERT INTO micro_clusters VALUES (14, 1, 'cluster-auto-page', 'Page', '86040', '[]', NULL, NULL, 'automated_seed')");
 $r = ZoneSuggester::refresh($db);
