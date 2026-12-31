@@ -22919,6 +22919,27 @@
    "ticket": 407,
    "context_k": 82,
    "at": "2026-12-31T23:32:21Z"
+  },
+  {
+   "n": 1716,
+   "task": 432,
+   "ticket": 12,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and request. Task #84 ('crawler assigns only Open hubs') does not belong to this ticket: the ticket's request is the verify-repeat gate (claude-docs/ticket-blueprint.md Steps 11-12), already built in tools/pm-task/gate.py (PR #2605). Its Done-when test passes: python3 tools/pm-run-tests/verify-repeat-gate-2160-test.py -> ok test_a_change_lifts_it, test_an_answered_question_is_not_asked_again, test_cli_writes_the_stop, test_taskcall_records_the_same_gap, test_two_unread_on_one_page_stop_the_third_verify, test_unreadable_ticket_lets_the_call_run. Running #84 again would only repeat the same failed release-job build (no FILE/RELEASE blocks), so it is withdrawn, not rerun.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 84,
+     "reason": "Wrong scope for this ticket: the gate is already built (tools/pm-task/gate.py) and its Done-when test verify-repeat-gate-2160-test passes; rerunning would repeat the same no-FILE/RELEASE-blocks failure."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #84 withdrawn; the Done-when verify-repeat-gate-2160-test passes, so the ticket goes on to verification.",
+     "cite": "claude-docs/ticket-blueprint.md Steps 11-12; tools/pm-task/gate.py; tools/pm-run-tests/verify-repeat-gate-2160-test.py"
+    }
+   ],
+   "session": "st-432-261231232929"
   }
  ]
 }
