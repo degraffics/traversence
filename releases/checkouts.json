@@ -109,6 +109,93 @@
    "expires": "2026-12-31T19:19:44Z",
    "release": "twilio-verify-missing.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [
+    "KINDS",
+    "pulseDo",
+    "pulseSteps",
+    "settleLeads"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:02:44Z",
+   "release": "listing-dupes-r2",
+   "callers": {
+    "pulseDo": [
+     "app/lib/Pulse.php"
+    ],
+    "pulseSteps": [
+     "app/lib/Pulse.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [
+    "upsertEntity"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:02:44Z",
+   "release": "listing-dupes-r2",
+   "callers": {
+    "upsertEntity": [
+     "app/lib/TrustScore.php",
+     "app/lib/crawler/IntakeStager.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [
+    "addrKey",
+    "beforeShow",
+    "publicPlace",
+    "relate",
+    "resolve",
+    "shapesLoaded"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:02:44Z",
+   "release": "listing-dupes-r2",
+   "callers": {
+    "beforeShow": [
+     "app/lib/DataCleanup.php",
+     "app/lib/HelpFind.php",
+     "app/lib/crawler/AutoImport.php",
+     "app/lib/crawler/IntakeStager.php"
+    ],
+    "resolve": [
+     "app/lib/AddBusiness.php",
+     "app/lib/CrawlerIngest.php",
+     "app/lib/crawler/IntakeStager.php",
+     "app/lib/crawler/NpiBulk.php",
+     "app/lib/crawler/OpenLoads.php"
+    ],
+    "relate": [
+     "app/lib/crawler/IntakeStager.php"
+    ]
+   }
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5m9fn3zNzL5gdcZwKH",
+   "why": "#339 \u00b7 #339 r2: Release & QA No-go 1306 and CTO items (held listing's step: hidden id, apart un-hides, lead, truthful lines, raise failure)",
+   "since": "2026-12-31T17:02:44Z",
+   "expires": "2026-12-31T21:02:44Z",
+   "release": "listing-dupes-r2",
+   "callers": {}
   }
  ],
  "lapsed": [
