@@ -15188,6 +15188,21 @@
    "verdict": "go",
    "sha": "cc8a677aac974f2be38f7c615f63b281dcece046a6b81a571b3b538d76d38d4e",
    "at": "2026-12-31T04:41:05Z"
+  },
+  {
+   "n": 1132,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. C2e re-gate, build Go (PR #3077 head 7546e4f, mirror 79966b7). It carries the CTO's 1127 and the CFO's 1129. CartHold::place now adds data.qb_item only when the adapter's price() returns an 'item'. Only OwnCodeOffers::quote returns one ('GO Code'); CartPaidItems, CartHeldDomain and CartHeldRenewal don't. The invoice line reads data.qb_item, else itemName(kind) as before, and existing data keys win (+), so the other cart line kinds are unchanged. test_cart_hold 92, test_cart_checkout 63, test_cart_lines 85 and test_cart_emails 42 all pass. Lock: OwnCodeOffers::lockCode (SELECT \u2026 FOR UPDATE) is shared by make(), undecline() and OwnCodes::assign, and under it the code must be ours with no open offer, so there are never two open offers or an Assign racing an offer. The late-capture ticket is now opened with component billing. Email words: CartHoldEmails adds the own_code_offer line only. The rest is as at 1128 (constants per 1100, plan kind refused, owner change only in sell() under the lock with grant and sale rows, saleBack and salePause, no QuickBooksPay calls outside CartHold, tests on QB_ENV=mock). Tests ec=0 paused and unpaused: offers 83, own-codes 97, ledger 60, end-dates 56, plus the four cart tests. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. C2e re-gate, build Go (PR #3077 head 7546e4f, mirror 79966b7). It carries the CTO's 1127 and the CFO's 1129. CartHold::place now adds data.qb_item only when the adapter's price() returns an 'item'. Only OwnCodeOffers::quote returns one ('GO Code'); CartPaidItems, CartHeldDomain and CartHeldRenewal don't. The invoice line reads data.qb_item, else itemName(kind) as before, and existing data keys win (+), so the other cart line kinds are unchanged. test_cart_hold 92, test_cart_checkout 63, test_cart_lines 85 and test_cart_emails 42 all pass. Lock: OwnCodeOffers::lockCode (SELECT \u2026 FOR UPDATE) is shared by make(), undecline() and OwnCodes::assign, and under it the code must be ours with no open offer, so there are never two open offers or an Assign racing an offer. The late-capture ticket is now opened with component billing. Email words: CartHoldEmails adds the own_code_offer line only. The rest is as at 1128 (constants per 1100, plan kind refused, owner change only in sell() under the lock with grant and sale rows, saleBack and salePause, no QuickBooksPay calls outside CartHold, tests on QB_ENV=mock). Tests ec=0 paused and unpaused: offers 83, own-codes 97, ledger 60, end-dates 56, plus the four cart tests. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "cc8a677aac974f2be38f7c615f63b281dcece046a6b81a571b3b538d76d38d4e",
+   "at": "2026-12-31T04:41:13Z"
   }
  ]
 }
