@@ -325,6 +325,28 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         if ($got !== $want) $wrong[] = [mb_substr($hn, 0, 5), $strict, $want, $got];
     }
     $t("…($mode) 400 optional, 4-spelling or wild letters against 1000 characters: each under 50 ms, matched and missed rightly", $slow === [] && $wrong === [], [$slow, $wrong]);
+    // the CTO's No-go 1568 [F]: heldMatch() against a regex reference, anywhere and at the start, on random patterns whose first tokens are
+    // often optional or wild (seeded, so the same every run)
+    mt_srand(1568); $refBad = []; $refN = 0;
+    $hmA = fn (array $pp, string $q, bool $at) => $hmR->invoke(null, $pp, $q, $at);
+    $refBad = $hmA([['w', 0, 3], ['a', ['x']], ['a', ['y']]], 'axy', true) === true ? [] : [['[w(0,3),x,y] on axy at the start', false]];
+    for ($i = 0; $i < 4000; $i++) {
+        $pp = []; $rx = '';
+        for ($k = 0, $len = mt_rand(1, 5); $k < $len; $k++) {
+            if (mt_rand(0, 2) === 0) { $lo = mt_rand(0, 2); $hi = mt_rand(max(1, $lo), 3); $pp[] = ['w', $lo, $hi]; $rx .= "[a-z0-9]{" . $lo . ',' . $hi . '}'; continue; }
+            $sp = []; for ($j = 0, $ns = mt_rand(1, 3); $j < $ns; $j++) { $L = mt_rand(0, 2); $w = ''; for ($c = 0; $c < $L; $c++) $w .= 'xyz'[mt_rand(0, 2)]; $sp[] = $w; }
+            $sp = array_values(array_unique($sp));
+            if ($sp === ['']) $sp = ['x', ''];
+            $pp[] = ['a', $sp]; $rx .= '(?:' . implode('|', $sp) . ')';
+        }
+        $q = ''; for ($c = 0, $L = mt_rand(1, 8); $c < $L; $c++) $q .= 'axyz'[mt_rand(0, 3)];
+        foreach ([false, true] as $at) {
+            $refN++;
+            $want = (bool) preg_match('/' . ($at ? '^' : '') . $rx . '/', $q);
+            if ($hmA($pp, $q, $at) !== $want && count($refBad) < 5) $refBad[] = [json_encode($pp), $q, $at, $want];
+        }
+    }
+    $t("…($mode) heldMatch() against a regex reference on $refN random patterns and lines, anywhere and at the start ([w(0,3),x,y] on 'axy' at the start included)", $refBad === [], $refBad);
     ZoneSuggester::$matchFail = true;
     $c = ZoneSuggester::checkNames($db, 'gallup-nm = Painted Rock Country', $live(), $s1);
     ZoneSuggester::$matchFail = false;
