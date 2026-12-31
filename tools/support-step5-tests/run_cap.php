@@ -94,6 +94,16 @@ try {
     $R::freed($pdo);
     $ok('the plan back: the next event fills the two free places, in the queue\'s order, and no more', count($sent) === $sentBefore + 2 && $R::inFlight($pdo) === 6, [$sent, $R::inFlight($pdo)]);
 
+    // 5b. Release & QA (move 1413): while paused with a list, codeReady never picks a test ticket's task again (it starts nothing there)
+    $put(['why' => 'test pause', 'since' => '2026-12-23T15:40:00Z', 'allow' => [$tk[1]], 'together' => true]);
+    $tt = $mk('A test ticket'); $tadr = $add($tt, 'ADR and duplicate check (Diagnose steps 1-2)');
+    if (!SupportIntake::hasTest($pdo)) $pdo->exec('ALTER TABLE support_tickets ADD COLUMN is_test TINYINT NOT NULL DEFAULT 0');   // as live's
+    $hasTest = SupportIntake::hasTest($pdo);
+    if ($hasTest) { $pdo->exec("UPDATE support_tickets SET is_test = 1 WHERE id = $tt"); $ok('codeReady skips a test ticket\'s task', $R::codeReady($pdo) === 0 && $task($tadr)['status'] === 'Queued', $task($tadr)); }
+    else $ok('codeReady skips test tickets (no is_test column here: checked in its code)', strpos($src, "self::testCol(\$pdo) ? ' AND k.is_test = 0' : ''") !== false);
+    $pdo->exec("UPDATE support_tasks SET status = 'Withdrawn' WHERE id = $tadr");
+    $put(['off' => true, 'why' => 'x']);
+
     // 6. a full stop still holds everything, and its event starts nothing
     $put(['why' => 'test full stop', 'since' => '2026-12-23T15:40:00Z']);
     $f = $mk('Under a full stop'); $f1 = $add($f, 'Find the answer under a full stop');
