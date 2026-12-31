@@ -358,11 +358,26 @@ def find(d, key='', work=0):
     return out
 
 
+def numeric_key(ticket, key):
+    """Support key sm-numeric-key (move 1147): an all-digit --key is the ticket's number: (ticket, key, notice). '--key 322' is --ticket 322
+    (support_gates.thread() links a record by its number, or by a real key carried with it; a bare '322' key linked nothing and hid C2e's
+    gates, moves 1097, 1121, 1130, 1131). A real key is kept as given."""
+    k = str(key or '').strip()
+    if not k.isdigit() or not int(k):
+        return ticket, key, ''
+    if int(ticket or 0) and int(ticket) != int(k):
+        raise SystemExit('refused: --key %s is all digits, a ticket number, and differs from --ticket %s: name one ticket' % (k, ticket))
+    return int(k), '', 'notice: --key %s is all digits: recorded as --ticket %s' % (k, int(k))
+
+
 def add_record(d, kind, note, role, session, ticket=0, key='', links=None, context=None, cost=None, gate='', verdict='', sha='', now=None):
     """A session's record on its support ticket {n, event: record, ticket|key, kind, note, role, session, links, context_k, cost_usd, evidence}.
     Pure: edits d, returns n."""
     if kind not in RECORD_KINDS:
         raise SystemExit('refused: a record is one of ' + ', '.join(RECORD_KINDS))
+    ticket, key, said = numeric_key(ticket, key)
+    if said:
+        print(said, file=sys.stderr)
     if private_words(ticket, key, {'--note': note}):
         note = PRIVATE_WORDS
     if not str(note).strip():
