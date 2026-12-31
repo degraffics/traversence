@@ -16955,6 +16955,23 @@
    "verdict": "go",
    "sha": "adf03aec51189e1686923bbf57d2dc0c2d45aac2",
    "at": "2026-12-31T16:16:26Z"
+  },
+  {
+   "n": 1269,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Tier 4 (CTO), listing-dupes-r2, zip 3244170 on mirror ec514a7 (hash and mirror checked; diff read against the live ListingIdentity.php). NO-GO, one fix. (1) Merging by code through the existing beforeShow and resolve paths: acceptable under move 855 and planning 1217's conditions as they already hold for every exact twin (beforeShow merges only a machine un-hide, both unclaimed, neither created by a person; merge is gaps only, logged, exact Undo, the pair never merged again; recheck stays switched off). r2 need not hold that path closed until r3 once (2) is fixed; r3 still owns the backlog merge, its backup and a check of person-written facts on crawler-made listings (beforeShow's 'person' is created_by_type only; a gap that predates r2, carried to r3). (2) Blocking false positive: addrKey now drops directionals for the EXISTING addr_key branch of exact(), which needs no same phone. Probe on mirror+zip: 'Dollar General 100 N Main St' and '100 S Main St', same ZIP, different phones: exact (live: not exact); same for 'Circle K 50 E / 50 W 1st St'. Two real stores would merge on a machine un-hide and a new find of the second would fold into the first. Fix: keep directionals in addrKey (or fold them only in a key the squash rule uses, which needs the same phone), and add N-vs-S and E-vs-W different-phone fixtures to variants.php's 'not exact'. (3) Advisory, not blocking: containment promotes some 'covered' pairs to exact (Apache County Attorney / Apache County Attorney Victim Services, same phone and address: live covered, r2 exact); with the same non-main phone and address that is defensible, add a fixture so it is chosen. Highway fold (1-3 digits; ZIPs kept; US 60 vs US 160 stay apart), suite run-in, Wht/Mtn: fine. The listed 'not exact' fixtures (hospital practitioners on a main line, Libertyx ATMs, Tim's at two addresses, Hatch Auto/Toyota, other phone, far apart) all hold. PHP 8.0 (R37): str_contains, arrow fns, catch without variable: all 8.0; php -l clean. Tests: variants.php 49/0 reproduced on mirror ec514a7 + zip. No data change confirmed (no migration; ident_addr read by no query).",
+   "role": "CTO",
+   "session": "session_01CXLi5hxB9Dfki6QmAdD3XQ",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3094"
+   ],
+   "evidence": "Gate tier4: No-go. Tier 4 (CTO), listing-dupes-r2, zip 3244170 on mirror ec514a7 (hash and mirror checked; diff read against the live ListingIdentity.php). NO-GO, one fix. (1) Merging by code through the existing beforeShow and resolve paths: acceptable under move 855 and planning 1217's conditions as they already hold for every exact twin (beforeShow merges only a machine un-hide, both unclaimed, neither created by a person; merge is gaps only, logged, exact Undo, the pair never merged again; recheck stays switched off). r2 need not hold that path closed until r3 once (2) is fixed; r3 still owns the backlog merge, its backup and a check of person-written facts on crawler-made listings (beforeShow's 'person' is created_by_type only; a gap that predates r2, carried to r3). (2) Blocking false positive: addrKey now drops directionals for the EXISTING addr_key branch of exact(), which needs no same phone. Probe on mirror+zip: 'Dollar General 100 N Main St' and '100 S Main St', same ZIP, different phones: exact (live: not exact); same for 'Circle K 50 E / 50 W 1st St'. Two real stores would merge on a machine un-hide and a new find of the second would fold into the first. Fix: keep directionals in addrKey (or fold them only in a key the squash rule uses, which needs the same phone), and add N-vs-S and E-vs-W different-phone fixtures to variants.php's 'not exact'. (3) Advisory, not blocking: containment promotes some 'covered' pairs to exact (Apache County Attorney / Apache County Attorney Victim Services, same phone and address: live covered, r2 exact); with the same non-main phone and address that is defensible, add a fixture so it is chosen. Highway fold (1-3 digits; ZIPs kept; US 60 vs US 160 stay apart), suite run-in, Wht/Mtn: fine. The listed 'not exact' fixtures (hospital practitioners on a main line, Libertyx ATMs, Tim's at two addresses, Hatch Auto/Toyota, other phone, far apart) all hold. PHP 8.0 (R37): str_contains, arrow fns, catch without variable: all 8.0; p",
+   "ticket": 339,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "324417012b54145c7611d10d245519b40617208a25e69031b54781f97031c505",
+   "at": "2026-12-31T16:16:37Z"
   }
  ]
 }
