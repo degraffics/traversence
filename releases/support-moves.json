@@ -15007,6 +15007,21 @@
    "evidence": "trvgo-claim-c2e rebuilt to the CFO's move 1100 on PR #3077 (head 2541b1eb), zip sha256 3b8c3962435832b602229fb6a43c731ce8337163aa70fc7e67e5dc6197ece827 (replaces a45fdf7d). OFFER_* constants (495-50000, taxable on 'GO Code', no comp, 1/14/60 days); plan kind greyed as coming; fulfil rechecks the offer under the row lock (late capture: no move, a billing ticket for a person-authorized refund); grant + sale ledger rows (order, net, tax, captured at); 0094 fallback from day one (canRoute/resolve tested); Orders takeBack/pause call OwnCodes::saleBack/salePause (refund or lost chargeback: back to us with a reversal; dispute pauses, won: on again). offers.php 74; own-codes 97, ledger 60, end-dates 56, claim-word, cart tests pass. Renders updated. Preflight's only refusal is PAGES, cleared once docs PR #3076 merges. Gates on this sha: design, build, tier4 CFO and CTO.",
    "ticket": 322,
    "at": "2026-12-31T04:23:06Z"
+  },
+  {
+   "n": 1119,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: changes. C2e design changes (PR #3077, head 2541b1e). The offer page, the wrong-account box and the email read well at 390 and 1280 with no sideways scroll. One fix before the gates: staff-facing text cites internal records, e.g. 'CFO move 1100', '(0094)', 'decisions/0178', 'R26'. In the drawer, the Offer form help, the Sold line and the ledger rows, say the rule in plain words and leave the record numbers in the ledger's data, not its text. Example: 'Coming: the QR plan and Core are trials until recurring billing opens.' Also shorten the Offer form's opening paragraph so the one-time help isn't said twice.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: changes. C2e design changes (PR #3077, head 2541b1e). The offer page, the wrong-account box and the email read well at 390 and 1280 with no sideways scroll. One fix before the gates: staff-facing text cites internal records, e.g. 'CFO move 1100', '(0094)', 'decisions/0178', 'R26'. In the drawer, the Offer form help, the Sold line and the ledger rows, say the rule in plain words and leave the record numbers in the ledger's data, not its text. Example: 'Coming: the QR plan and Core are trials until recurring billing opens.' Also shorten the Offer form's opening paragraph so the one-time help isn't said twice.",
+   "key": "322",
+   "gate": "design",
+   "verdict": "changes",
+   "sha": "3b8c3962435832b602229fb6a43c731ce8337163aa70fc7e67e5dc6197ece827",
+   "at": "2026-12-31T04:23:30Z"
   }
  ]
 }
