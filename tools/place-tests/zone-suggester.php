@@ -182,5 +182,27 @@ $t('no browser dialog in the new section (R24)', !preg_match('/\b(alert|confirm|
 $lib = (string) file_get_contents("$app/lib/ZoneSuggester.php");
 $t('the suggester never asks an outside service and never writes a town (code, not AI)', !preg_match('/curl_|file_get_contents\(|TravelLegs::prepare|UPDATE micro_clusters|DELETE FROM micro_clusters|Anthropic|Claude/', $lib));
 
+// ---- r3d1: UNIQUE(hub_id, version) (the CTO's condition (2), move 997; the PM's condition (1), move 1075) ------------------------------------
+$u1 = new PDO('sqlite::memory:'); $u1->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+ZoneSuggester::reset(); ZoneSuggester::ensure($u1); ZoneSuggester::reset(); ZoneSuggester::ensure($u1);
+$ix = array_filter($u1->query('PRAGMA index_list(zone_snapshots)')->fetchAll(PDO::FETCH_ASSOC), fn ($i) => $i['name'] === 'hub_version');
+$t('r3d1: zone_snapshots gets UNIQUE(hub_id, version), once (ensure twice)', count($ix) === 1 && (int) array_values($ix)[0]['unique'] === 1 && ZoneSuggester::uniqueVersions($u1) === 'there');
+$u1->exec("INSERT INTO zone_snapshots (hub_id, version, params, zones, counts, made_at) VALUES (9, 1, '{}', '{}', '{}', '2026-12-31 03:00:00')");
+$dupOk = false; try { $u1->exec("INSERT INTO zone_snapshots (hub_id, version, params, zones, counts, made_at) VALUES (9, 1, '{}', '{}', '{}', '2026-12-31 03:01:00')"); } catch (PDOException $e) { $dupOk = true; }
+$t('…a second snapshot with the same hub and version is refused', $dupOk);
+$u2 = new PDO('sqlite::memory:'); $u2->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$u2->exec("CREATE TABLE zone_snapshots (id INTEGER PRIMARY KEY AUTOINCREMENT, hub_id INT NOT NULL, version INT NOT NULL, status VARCHAR(12) NOT NULL DEFAULT 'suggested', method VARCHAR(20) NOT NULL DEFAULT '', params TEXT NOT NULL, zones TEXT NOT NULL, counts TEXT NOT NULL, seen CHAR(40) NOT NULL DEFAULT '', made_at DATETIME NOT NULL, made_by VARCHAR(120) NOT NULL DEFAULT '', checked_at DATETIME NULL)");
+$u2->exec("INSERT INTO zone_snapshots (hub_id, version, params, zones, counts, made_at) VALUES (9, 1, '{}', '{}', '{}', 'a'), (9, 1, '{}', '{}', '{}', 'b'), (9, 2, '{}', '{}', '{}', 'c')");
+$rowsBefore = $u2->query('SELECT * FROM zone_snapshots ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+SupportIntake::$calls = [];
+ZoneSuggester::reset(); ZoneSuggester::ensure($u2);
+$dupT = array_values(array_filter(SupportIntake::$calls, fn ($c) => ($c[1]['id'] ?? '') === 'zone-snapshots-duplicate-versions'));
+$t('…with duplicates already there: no row changed, no index added, one ticket naming them (the PM\'s condition (1))', $u2->query('SELECT * FROM zone_snapshots ORDER BY id')->fetchAll(PDO::FETCH_ASSOC) === $rowsBefore
+    && !array_filter($u2->query('PRAGMA index_list(zone_snapshots)')->fetchAll(PDO::FETCH_ASSOC), fn ($i) => $i['name'] === 'hub_version')
+    && count($dupT) === 1 && str_contains($dupT[0][1]['detail'], 'hub #9 version 1 (2 rows)') && $dupT[0][1]['component'] === 'local/taxonomy', SupportIntake::$calls);
+$t('…and the MySQL path is guarded by information_schema (R34): no IF NOT EXISTS inside ALTER, no DELIMITER', str_contains($lib, "information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?")
+    && str_contains($lib, 'ALTER TABLE zone_snapshots ADD UNIQUE KEY hub_version (hub_id, version)') && !preg_match('/ALTER TABLE[^;]*IF NOT EXISTS|DELIMITER/', $lib));
+ZoneSuggester::reset();
+
 echo "\n$pass ok, $fail failed\n";
 exit($fail ? 1 : 0);

@@ -8,6 +8,9 @@
 // r3c2 (Jason's direction on #326): no By place | By theme switch; one Areas list with the state filter; ?by=theme lands on that list;
 // themes as "Part of" tags on an area's and a town's page (forArea, forTown), the stored kind, each linking to its theme's page; none after Undo.
 // r3c3 (session manager's go on #326): a community's page too (forCluster: its anchors by cluster id, never the display name); one query.
+// r3d1 (planning Go, move 1075): Undo puts removed links back with their old ids (two seeds and one Undo leave no orphan), towns() reads anchors
+// in one query, theme_links indexed (target_type, target_key) safely twice, clusterIds, the register's defaults equal the constants, the At a glance
+// line stays story only, the hero has no trail and community and town pages carry one "In <area>" chip (today's area only, not named twice).
 // SQLite stand-ins. php tools/place-tests/themes.php <live mirror with the zip laid over: the tree, or its app/>
 declare(strict_types=1);
 
@@ -233,6 +236,78 @@ require_once "$app/lib/ZoneSuggester.php";
 $t('TownNearby reads them (the defaults when the register can\'t be read)', TownNearby::bands($pdo) === TownNearby::BANDS && TownNearby::lines($pdo) === [1000, 100]);
 $zp = ZoneSuggester::params($pdo);
 $t('ZoneSuggester reads them: the same parameters r3b\'s snapshots keep', $zp['seed_min'] === ZoneSuggester::SEED_MIN && $zp['county_split'] === 90 && $zp['tourism_w'] === 0.5 && $zp['seasonal_w'] === 0.25, $zp);
+
+// ---- r3d1 (planning Go, move 1075) -----------------------------------------------------------------------------------------------------------
+Themes::reset();
+Themes::undo($pdo, 'test'); Themes::reset();
+$r = Themes::sync($pdo, 'test', true); Themes::reset();   // seed 1 (Seed again)
+$s1 = Themes::last($pdo);
+$xid = (int) (($s1['detail']['links_made'] ?? [])[0] ?? 0);
+$x = $pdo->query('SELECT * FROM theme_links WHERE id = ' . $xid)->fetch(PDO::FETCH_ASSOC) ?: null;
+$others = (int) $pdo->query('SELECT COUNT(*) FROM theme_links')->fetchColumn() - count($s1['detail']['links_made'] ?? []);   // links no seed since the last Undo made (earlier checks')
+// seed 2, as the seed writes it when regions.md drops a town: the link deleted, the whole row kept in links_removed
+$pdo->prepare('DELETE FROM theme_links WHERE id = ?')->execute([(int) $x['id']]);
+$pdo->prepare("INSERT INTO theme_seed_log (action, seen, detail, note, by_who, at) VALUES ('seed', 'x', ?, 'seed 2', 'test', '2026-12-31 03:00:00')")
+    ->execute([json_encode(['themes' => [], 'links_made' => [], 'links_removed' => [$x], 'missing' => []])]);
+$u = Themes::undo($pdo, 'test'); Themes::reset();
+$left = (int) $pdo->query('SELECT COUNT(*) FROM theme_links WHERE id = ' . $xid)->fetchColumn() + (int) $pdo->query('SELECT COUNT(*) FROM theme_links')->fetchColumn() - $others;
+$t('1028: two seeds and one Undo leave no orphan (the removed link comes back with its old id, so seed 1\'s Undo deletes it)', $r['done'] && $x !== null && $u['done'] && $xid > 0 && $left === 0, ['left' => $left, 'undo' => $u]);
+$pdo->prepare("INSERT INTO theme_seed_log (action, seen, detail, note, by_who, at) VALUES ('seed', 'y', ?, 'seed 3', 'test', '2026-12-31 03:01:00')")
+    ->execute([json_encode(['themes' => [], 'links_made' => [], 'links_removed' => [$x], 'missing' => []])]);
+Themes::undo($pdo, 'test'); Themes::reset();
+$t('…and a link an Undo puts back has the id it had', (int) $pdo->query('SELECT id FROM theme_links WHERE id = ' . (int) $x['id'])->fetchColumn() === (int) $x['id']);
+$pdo->exec('DELETE FROM theme_links');
+Themes::sync($pdo, 'test', true); Themes::reset();
+
+// the index (move 1051), safe twice
+Themes::ensure($pdo); Themes::reset(); Themes::ensure($pdo);
+$ix = array_column($pdo->query('PRAGMA index_list(theme_links)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+$cols = array_column($pdo->query('PRAGMA index_info(theme_target_key)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+$t('1051: theme_links is indexed on (target_type, target_key), once (ensure twice)', count(array_keys($ix, 'theme_target_key', true)) === 1 && $cols === ['target_type', 'target_key'], [$ix, $cols]);
+
+// towns(): one anchors query for the whole list (move 1028)
+final class CountStmt extends PDOStatement { public static array $ran = []; protected function __construct() {} #[\ReturnTypeWillChange] public function execute($a = null) { self::$ran[] = $this->queryString; return parent::execute($a); } }
+final class CountPdo extends PDO { public array $sql = []; #[\ReturnTypeWillChange] public function prepare($q, $o = []) { $this->sql[] = $q; return parent::prepare($q, $o); } }
+$cp = new CountPdo('sqlite::memory:'); $cp->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); $cp->setAttribute(PDO::ATTR_STATEMENT_CLASS, [CountStmt::class]);
+$cp->exec('CREATE TABLE geo_hubs (id INTEGER PRIMARY KEY, hub_id INT, slug TEXT, name TEXT, description TEXT, status TEXT, sort_order INT)');
+$cp->exec('CREATE TABLE anchors (id INTEGER PRIMARY KEY, cluster_id INT, slug TEXT, name TEXT, state TEXT)');
+Themes::reset(); Themes::ensure($cp);
+$cp->exec("INSERT INTO anchors VALUES (1, 1, 'show-low-az', 'Show Low', 'AZ'), (2, 3, 'bluff-ut', 'Bluff', 'UT'), (3, 4, 'bluff-ut-2', 'Bluff', 'UT'), (4, 5, 'globe-az', 'Globe', 'AZ'), (5, 6, 'globe-nm', 'Globe', 'NM')");
+$li = $cp->prepare("INSERT INTO theme_links (theme_id, target_type, target_key, label, state, weight, added_at) VALUES (1, 'town', ?, ?, ?, ?, '2026-12-31')");
+foreach ([['show low|AZ', 'Show Low', 'AZ'], ['bluff|UT', 'Bluff', 'UT'], ['globe|AZ', 'Globe', 'AZ'], ['zuni|NM', 'Zuni', 'NM']] as $i => $row) $li->execute([$row[0], $row[1], $row[2], $i]);
+$cp->sql = []; CountStmt::$ran = [];
+$tw = Themes::towns($cp, 1);
+$aq = count(array_filter(CountStmt::$ran, fn ($q) => stripos($q, 'FROM anchors') !== false));
+$t('1028: a theme\'s towns read anchors in one query, not one per town', $aq === 1, CountStmt::$ran);
+$t('…each to its guide by name and state (the first anchor wins; Globe AZ, not Globe NM), else the directory (R26)', array_column($tw, 'url') === ['/hub/?town=show-low-az', '/hub/?town=bluff-ut', '/hub/?town=globe-az', '/directory/?town=Zuni&state=NM'], array_column($tw, 'url'));
+
+// clusterIds: a theme's towns' communities through theme_links (what a theme page reads once r3d2 files its towns under computed zones)
+Themes::reset();
+$sl = (int) $pdo->query("SELECT cluster_id FROM anchors WHERE slug = 'show-low-az'")->fetchColumn();
+$want = array_map('intval', $pdo->query("SELECT DISTINCT a.cluster_id FROM theme_links l JOIN anchors a ON a.name = l.label AND a.state = l.state WHERE l.theme_id = 1 AND l.target_type = 'town' ORDER BY a.cluster_id")->fetchAll(PDO::FETCH_COLUMN));
+$t('clusterIds: a theme\'s towns\' communities, by their anchors\' name and state (Borderlands: Show Low\'s among them), ints', Themes::clusterIds($pdo, 1) === $want && in_array($sl, $want, true), [Themes::clusterIds($pdo, 1), $want]);
+$none = new PDO('sqlite::memory:'); $none->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); Themes::reset();
+$t('…none for an area that isn\'t a theme, or on a failure', Themes::clusterIds($pdo, 40) === [] && Themes::clusterIds($none, 1) === []);
+$scope = (string) file_get_contents("$app/lib/PlaceScope.php"); $gd = (string) file_get_contents("$app/lib/Guides.php");
+$t('a theme\'s listings, centre, communities and ZIPs take in its towns\' communities (PlaceScope, Guides::place and ::children, the hub page)', str_contains($scope, 'WHERE hc.geo_hub_id = $id)" . self::themeTowns($pdo, $id)')
+    && substr_count($gd, 'Themes::clusterIds(') === 2 && str_contains($hub, "Themes::clusterIds(\$pdo, (int) \$p['id'])"));
+
+// the register's defaults are the constants (move 1028)
+$t('1028: the register\'s defaults equal the code\'s constants (SEED_MIN, COUNTY_SPLIT, the pull weights, the bands)', $g['zone_seed_dense_minutes'][2] === ZoneSuggester::SEED_MIN['dense'] && $g['zone_seed_middle_minutes'][2] === ZoneSuggester::SEED_MIN['middle']
+    && $g['zone_seed_rural_minutes'][2] === ZoneSuggester::SEED_MIN['rural'] && $g['zone_county_split_minutes'][2] === ZoneSuggester::COUNTY_SPLIT && $g['zone_pull_tourism_w'][2] === ZoneSuggester::TOURISM_W
+    && $g['zone_pull_landmark_w'][2] === ZoneSuggester::LANDMARK_W && $g['zone_pull_lodging_w'][2] === ZoneSuggester::LODGING_W && $g['zone_pull_seasonal_w'][2] === ZoneSuggester::SEASONAL_W
+    && [$g['nearby_dense_minutes'][2], $g['nearby_middle_minutes'][2], $g['nearby_rural_minutes'][2]] === array_values(TownNearby::BANDS));
+
+// At a glance stays story only (the Guard's note, move 1028; 0066)
+$descNow = $pdo->query('SELECT id, description FROM geo_hubs ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR);
+$t('1028: the seeds leave each area\'s own "At a glance" words as they were', $descNow === array_column($before, 'description', 'id'));
+$t('…and the page shows them as story only: escaped text in a paragraph, no pin, coordinates or directions', str_contains($hub, "'<div class=\"gd-w\"><p>' . tv_e(\$p['about']) . '</p></div>'") && !preg_match('/\$glance[^;]*\$p\[.(lat|lon)/', $hub));
+
+// the hero (move 1069; R17, 0058 §11) and the In-area chip (the PM's conditions (2)-(3), move 1075)
+$t('1069: the hero has no trail (no breadcrumbs): the guide page passes none', !preg_match("/'trail'\s*=>/", $hub));
+$t('…a community\'s and a town\'s page say where they are with one "In <area>" chip, the area from its own chain (today\'s only)', str_contains($hub, "if (in_array(\$p['level'], ['cluster', 'town', 'sub'], true)) foreach (\$parents as \$pa) if ((\$pa['level'] ?? '') === 'geo_hub') { \$inArea = \$pa; break; }")
+    && substr_count($hub, 'class="gd-in"') === 1);
+$t('…and that area\'s own theme isn\'t named twice', str_contains($hub, "array_filter(\$partOf, fn (\$po) => (int) \$po['id'] !== (int) \$inArea['id'])"));
 
 echo "\n$pass ok, $fail failed\n";
 exit($fail ? 1 : 0);
