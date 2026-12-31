@@ -20371,6 +20371,33 @@
     }
    ],
    "session": "st-419-261231201217"
+  },
+  {
+   "n": 1517,
+   "task": 1587,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet thread: the only open question is why Verify returns Unread on every run (sv-3-261223224333 to sv-3-261224142717, task #190): the Done-when names no selector, quoted words or test, so support_verify.py can only record the page opening at 1280 and 390 (layout only). Pages open at both widths with no sideways scroll (live reads 2026-12-19 and 2026-12-24). Locally: tools/support-step5-tests/ticket.php 27 PASS, ticket_layout.php 18 PASS, no FAIL; engine.php could not run here (no support_tickets table in the test DB, and a migration-twice FAIL), so the status walk stays to be proven by the live verify, not claimed. Decided at Tier I: keep the same meaning, name the tests the code can run (support_verify reads a bare test file name).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "/admin/backoffice/support and /admin/backoffice/support/<id> open for the Founder at 1280 and 390 with no sideways scroll, live and byte-checked; the tests ticket.php and ticket_layout.php pass on the live mirror; and engine.php passes, which moves one ticket through every status by code",
+     "cite": "decisions/0184 \u00a71-\u00a72 (nine statuses, code moves status); tools/page-audit/support_verify.py (an item with no named check is Unread: the machinery reads only a selector, quoted words, a layout or a named test)"
+    },
+    {
+     "type": "ruling",
+     "text": "Escalation answered at Tier I: the Done-when was never wrong in meaning, only unreadable by code, so every Verify ended Unread. It now names the pages, the layout check and three tests under tools/support-step5-tests/. No Founder ruling is needed; the work goes on with the next release and Verify reads it again.",
+     "cite": "decisions/0184; R20"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 190,
+     "reason": "superseded: the Done-when now names checks the code can read, so Verify runs again by code and a person reading it is not needed"
+    }
+   ],
+   "session": "st-1587-261231201215"
   }
  ]
 }
