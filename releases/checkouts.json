@@ -13,24 +13,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/SupportRun.php",
-   "functions": [
-    "startTask",
-    "sweep"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kMCXnnTmjFzRDVhLu",
-   "why": "#399 \u00b7 support #399: code-settled tasks run while the queue is paused, so Incoming moves to Diagnosing",
-   "since": "2026-12-31T18:43:45Z",
-   "expires": "2026-12-31T23:44:03Z",
-   "release": "sq-drain-399.zip",
-   "callers": {
-    "sweep": [
-     "app/lib/SupportQueue.php"
-    ]
-   }
-  },
-  {
    "path": "app/data/support-paused.json",
    "functions": [],
    "kind": "change",
@@ -39,89 +21,6 @@
    "since": "2026-12-31T19:04:25Z",
    "expires": "2026-12-31T23:04:25Z",
    "release": "sq-drain-399b",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/ListingIdentity.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Identity.php",
-   "functions": [
-    "listingWrote"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {
-    "listingWrote": [
-     "app/lib/Aliases.php",
-     "app/lib/Claims.php",
-     "app/lib/CrawlerIngest.php",
-     "app/lib/Geocoder.php",
-     "app/lib/crawler/Refresh.php",
-     "website/listing/api/update-metadata.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/crawler/LiveDupes.php",
-   "functions": [
-    "tick"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {
-    "tick": [
-     "app/scripts/listings_tick.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/DataCleanup.php",
-   "functions": [
-    "act",
-    "run"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
-   "callers": {
-    "run": [
-     "app/admin/cleanup-console.php",
-     "app/lib/SystemStart.php",
-     "app/scripts/data_cleanup_tick.php"
-    ]
-   }
-  },
-  {
-   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
-   "why": "#339 \u00b7 #339 r3 part 2b: the identity recheck on edit, batch and pair events (R38), CTO 1405 advisories",
-   "since": "2026-12-31T19:31:46Z",
-   "expires": "2026-12-31T23:31:46Z",
-   "release": "listing-dupes-r3c",
    "callers": {}
   },
   {
@@ -177,6 +76,220 @@
    "since": "2026-12-31T19:37:18Z",
    "expires": "2026-12-31T23:37:18Z",
    "release": "place-funnel-r3d2b2",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "applyActions",
+    "codeReady",
+    "lostBuilds",
+    "lostCalls",
+    "onBatchAnswer",
+    "onBuildAnswer",
+    "onCannot",
+    "pause",
+    "startReady",
+    "testCol",
+    "toBuildJob",
+    "toSession"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m8N92wVKfgvKcfqAc",
+   "why": "#399 \u00b7 #399 sq-drain-399b: run cap of 6 after sq-drain-399's Live (release #932)",
+   "since": "2026-12-31T19:47:30Z",
+   "expires": "2026-12-31T23:47:30Z",
+   "release": "sq-drain-399b",
+   "callers": {
+    "onBatchAnswer": [
+     "app/lib/BatchRun.php"
+    ],
+    "onBuildAnswer": [
+     "app/lib/BatchRun.php",
+     "app/lib/ReleaseJob.php"
+    ],
+    "applyActions": [
+     "app/lib/SupportQueue.php"
+    ],
+    "pause": [
+     "app/lib/SupportQueue.php"
+    ],
+    "startReady": [
+     "app/lib/SupportQueue.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/EngineCase.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/crawler/OpenLoads.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/admin/cleanup-console.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/business/portal.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "website/business/router.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "website/business/api.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/scripts/identity_recheck_tick.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: Is this also yours? and the identity ledger",
+   "since": "2026-12-31T19:50:17Z",
+   "expires": "2026-12-31T23:50:17Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/IdentityOwner.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: built beside ListingIdentity (held by part 2b)",
+   "since": "2026-12-31T19:50:20Z",
+   "expires": "2026-12-31T23:50:20Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/IdentityLedger.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: built beside ListingIdentity (held by part 2b)",
+   "since": "2026-12-31T19:50:20Z",
+   "expires": "2026-12-31T23:50:20Z",
+   "release": "listing-dupes-r3d",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/ListingIdentity.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "why": "#339 \u00b7 #339 r3 part 2b: CTO No-go 1460 fix (event hook time-bounded)",
+   "since": "2026-12-31T19:50:42Z",
+   "expires": "2026-12-31T23:50:42Z",
+   "release": "listing-dupes-r3c",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Identity.php",
+   "functions": [
+    "listingWrote"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "why": "#339 \u00b7 #339 r3 part 2b: CTO No-go 1460 fix (event hook time-bounded)",
+   "since": "2026-12-31T19:50:42Z",
+   "expires": "2026-12-31T23:50:42Z",
+   "release": "listing-dupes-r3c",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/crawler/LiveDupes.php",
+   "functions": [
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "why": "#339 \u00b7 #339 r3 part 2b: CTO No-go 1460 fix (event hook time-bounded)",
+   "since": "2026-12-31T19:50:42Z",
+   "expires": "2026-12-31T23:50:42Z",
+   "release": "listing-dupes-r3c",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/DataCleanup.php",
+   "functions": [
+    "act",
+    "run"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "why": "#339 \u00b7 #339 r3 part 2b: CTO No-go 1460 fix (event hook time-bounded)",
+   "since": "2026-12-31T19:50:42Z",
+   "expires": "2026-12-31T23:50:42Z",
+   "release": "listing-dupes-r3c",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hCBE4V3PxYTUooU5g",
+   "why": "#339 \u00b7 #339 r3 part 2b: CTO No-go 1460 fix (event hook time-bounded)",
+   "since": "2026-12-31T19:50:42Z",
+   "expires": "2026-12-31T23:50:42Z",
+   "release": "listing-dupes-r3c",
+   "callers": {}
+  },
+  {
+   "path": "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "why": "#339 \u00b7 r3 part 2c: FAQ for Is this also yours?",
+   "since": "2026-12-31T19:55:36Z",
+   "expires": "2026-12-31T23:55:36Z",
+   "release": "listing-dupes-r3d",
    "callers": {}
   }
  ],
