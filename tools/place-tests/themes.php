@@ -309,5 +309,19 @@ $t('…a community\'s and a town\'s page say where they are with one "In <area>"
     && substr_count($hub, 'class="gd-in"') === 1);
 $t('…and that area\'s own theme isn\'t named twice', str_contains($hub, "array_filter(\$partOf, fn (\$po) => (int) \$po['id'] !== (int) \$inArea['id'])"));
 
+// design gate (move 1078): the theme tag shows whenever the page's area isn't that theme; "Part of:" and its tags are one group
+$tagsCode = (function (string $src) { $a = strpos($src, "<?php // r3c2: the themes this area or town is part of"); return substr($src, $a, strpos($src, '<div class="gd-fc"', $a) - $a); })($hub);
+$tagsFor = function (array $p, array $parents) use ($pdo, $tagsCode): string { if (!function_exists('tv_e')) { function tv_e($s): string { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); } }
+    ob_start(); eval('?>' . $tagsCode); return (string) ob_get_clean(); };
+Themes::reset();
+$sl = (int) $pdo->query("SELECT cluster_id FROM anchors WHERE slug = 'show-low-az'")->fetchColumn();
+$com = ['level' => 'cluster', 'id' => $sl, 'name' => 'The Show Low District', 'state' => 'AZ'];
+$hubRow = ['level' => 'hub', 'id' => 9, 'name' => 'Ancient America', 'url' => '/hub/?hub=ancient-america'];
+$asTheme = $tagsFor($com, [['level' => 'geo_hub', 'id' => 1, 'name' => 'The Ancient Borderlands & Painted Desert', 'url' => '/hub/?geo=ancient-borderlands'], $hubRow]);
+$asZone = $tagsFor($com, [['level' => 'geo_hub', 'id' => 77, 'name' => 'Show Low area', 'url' => '/hub/?geo=show-low-az'], $hubRow]);
+$t('design (move 1078): while the area is the theme (r3c\'s 15), the In chip names it and no Part of tag repeats it', str_contains($asTheme, 'class="gd-in" href="/hub/?geo=ancient-borderlands"') && !str_contains($asTheme, 'Part of:'), $asTheme);
+$t('…and once the page\'s area isn\'t that theme (r3d2\'s computed zone), the theme\'s Part of tag shows again', str_contains($asZone, 'class="gd-in" href="/hub/?geo=show-low-az"') && str_contains($asZone, '<span class="gd-pf"><span>Part of:</span><a href="/hub/?geo=ancient-borderlands">'), $asZone);
+$t('…"Part of:" and its tags are one group, the label kept beside its first tag (they wrap together at 390)', str_contains($asZone, '<span class="gd-pg"><span class="gd-pf"><span>Part of:</span>') && str_contains($hub, '.gd-part .gd-pg{display:inline-flex;flex-wrap:wrap'));
+
 echo "\n$pass ok, $fail failed\n";
 exit($fail ? 1 : 0);
