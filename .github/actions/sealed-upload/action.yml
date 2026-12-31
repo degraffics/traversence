@@ -1,0 +1,34 @@
+# sm-liveread-artifact (support move 1236): the repository is public, so any signed-in GitHub user can download a run's artifact. Live data
+# (page text, queue.json, ticket threads, report.txt, a call's steps) is uploaded only sealed: tarred, then encrypted (AES-256, PBKDF2) to the
+# LIVE_READ_KEY repository secret, which only the workflows that read it back hold (tools/page-audit/sealed.py opens it: verifier_read.py,
+# live_read_words.py open). Without the key nothing is uploaded (never a readable artifact). The reader deletes the artifact once read.
+name: Sealed upload
+description: Tar and encrypt paths to LIVE_READ_KEY, then upload only the sealed file (nothing without the key)
+inputs:
+  name: { description: "The artifact's name", required: true }
+  path: { description: 'Paths to seal, one per line (missing ones are skipped)', required: true }
+  key: { description: 'secrets.LIVE_READ_KEY', required: false, default: '' }
+  retention-days: { description: 'Days kept', required: false, default: '1' }
+runs:
+  using: composite
+  steps:
+    - id: seal
+      shell: bash
+      env:
+        LIVE_READ_KEY: ${{ inputs.key }}
+        PATHS: ${{ inputs.path }}
+        NAME: ${{ inputs.name }}
+      run: |
+        if [ -z "$LIVE_READ_KEY" ]; then echo "::warning::LIVE_READ_KEY isn't set: nothing uploaded (a live read is never kept readable in a public repository)"; echo "ok=" >> "$GITHUB_OUTPUT"; exit 0; fi
+        list=(); while IFS= read -r p; do p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"; [ -n "$p" ] && [ -e "$p" ] && list+=("$p"); done <<< "$PATHS"
+        if [ ${#list[@]} -eq 0 ]; then echo "ok=" >> "$GITHUB_OUTPUT"; exit 0; fi
+        mkdir -p "$RUNNER_TEMP/sealed"
+        tar -czf - "${list[@]}" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:LIVE_READ_KEY -out "$RUNNER_TEMP/sealed/$NAME.tgz.enc"
+        echo "ok=1" >> "$GITHUB_OUTPUT"
+    - if: steps.seal.outputs.ok == '1'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ runner.temp }}/sealed/${{ inputs.name }}.tgz.enc
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: ignore

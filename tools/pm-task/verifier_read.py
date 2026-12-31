@@ -21,6 +21,8 @@ never the verdict itself: only the verifier's "Verify: pass" sets Done (Deciding
     verifier_read.py run --dw dw-pages.json --brief-env BRIEF --ticket N --call C --out live-read [--record] [--wait 720]
 """
 import argparse, datetime, io, json, os, re, subprocess, sys, time, zipfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
+import sealed  # noqa: E402  (sm-liveread-artifact: tools/page-audit/sealed.py)
 
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'degraffics/traversence'
 PREFIX = 'Live read for the verify (#2067 r5): '
@@ -148,7 +150,14 @@ class GH:
     def artifact(self, rid, name='live-read'):
         arts = self.api('repos/%s/actions/runs/%d/artifacts' % (REPO, rid)).get('artifacts', [])
         a = next((x for x in arts if x.get('name') == name), None)
-        return self.api('repos/%s/actions/artifacts/%d/zip' % (REPO, a['id']), raw=True) if a else None
+        if not a:
+            return None
+        z = self.api('repos/%s/actions/artifacts/%d/zip' % (REPO, a['id']), raw=True)
+        try:   # sm-liveread-artifact: read once, then deleted (the repository is public; the artifact is sealed, and kept no longer)
+            self.api('-X', 'DELETE', 'repos/%s/actions/artifacts/%d' % (REPO, a['id']), raw=True)
+        except RuntimeError as e:
+            print("::warning::live-read artifact %d wasn't deleted: %s" % (a['id'], e))
+        return z
 
 
 def title(read, call):
@@ -189,8 +198,7 @@ def one(gh, read, pages, dw, ticket, call, wait=720, sleep=time.sleep, now=time.
     try:
         z = gh.artifact(run['id'])
         if z:
-            with zipfile.ZipFile(io.BytesIO(z)) as zf:
-                files = {os.path.basename(n): zf.read(n) for n in zf.namelist() if not n.endswith('/')}
+            files = sealed.unseal(z)   # sm-liveread-artifact: sealed to LIVE_READ_KEY (a readable artifact is never opened)
     except Exception as e:
         return {'read': read, 'status': 'unread', 'line': 'its artifact could not be read: %s' % e, 'url': url, 'files': {}}
     st, line = judge(read, files)

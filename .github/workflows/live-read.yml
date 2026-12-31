@@ -137,11 +137,12 @@ jobs:
           OUT: live-read
           EXPECT: ${{ inputs.expect }}   # through the environment, never pasted into the script
         run: node tools/page-audit/live-read.mjs
-      - name: Keep it with the run for one day (never committed)
+      # sm-liveread-artifact (move 1236): the repository is public, so the pages are kept sealed to LIVE_READ_KEY, never readable
+      - name: Keep it with the run for one day, sealed (never committed)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload
         with:
           name: live-read
           path: live-read/
+          key: ${{ secrets.LIVE_READ_KEY }}
           retention-days: 1
-          if-no-files-found: ignore
