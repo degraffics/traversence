@@ -205,6 +205,51 @@
    "expected": "49 ok, 0 failed",
    "stage": "Build",
    "tool": "tools/place-tests/zone-adopt.php"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "the hub's Areas and Admin Zones' section",
+   "expected": "38 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-visible.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "the suggester",
+   "expected": "48 ok, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-suggester.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "Admin Zones: the naming lines",
+   "expected": "the naming state as before; when the Project Manager's step is done with no name, 'Ask the Project Manager again' (data-confirm); a 'No name was written' line says why; no held or nation's name shown",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 390,
+   "element": "Admin Zones: the naming lines and state line",
+   "expected": "as at 1280; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 390,
+   "element": "the hub's Areas",
+   "expected": "as before; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
  ],
  "placement": {
