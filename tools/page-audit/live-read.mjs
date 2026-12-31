@@ -4,8 +4,9 @@
 // the named admin pages, presses nothing, and saves what each page shows (its text, its links' addresses, a picture at
 // 1280 and 390) to OUT. The workflow keeps OUT with the run for one day; it is never committed.
 // Read-only by construction: after the sign-in, every request that isn't a GET or HEAD is refused in the browser.
-// TO_LOG=1 also prints each page's text into the run's log, for a session whose network can't fetch the artifact; that
-// session deletes the run's log once it has read it (Actions → the run → Delete logs; the MCP's delete_workflow_run_logs).
+// TO_LOG=1 also prints each page's text into the run's log, for a session whose network can't fetch the artifact: one block per page
+// between '=== WORDS BEGIN <name> ===' and '=== WORDS END <name> ===' (live-read-words.mjs, sm-liveread-words); the session reads them with
+// tools/page-audit/live_read_words.py <run id>, which deletes the run's log once read.
 // READ (one per run): board (the board, W1's page, the alarms); preflight (Pre-flight's lines); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
 // types from the admin's data API, TABLE its name only (letters, digits and _; the session manager, 2026-11-24, for M2's
 // order_ledger.kind).
@@ -27,6 +28,7 @@ import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
 import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 import { look, readDw } from './live-read-dw.mjs';   // #2067 r2j: a Done-when page's read
 import { hoursOf, readSiteShare, logLines } from './live-read-site-share.mjs';   // #2541: read=site-share
+import { wordsBlock } from './live-read-words.mjs';   // sm-liveread-words: each page's words in the log, between markers
 
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
@@ -150,7 +152,7 @@ try {
       try { await p.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); } catch (e) { console.log(`${w}px ${path}: no screenshot (${String(e.message || e).slice(0, 80)}); its text is kept`); }   // a long JSON page can't be shot whole (#153's check, 2026-12-02)
       const line = `${w}px ${path}: HTTP ${res.status()}, landed on ${read.url}, ${read.text.length} characters, ${read.links.length} admin links, no sideways scroll: ${read.wide} (page ${read.scrollW} wide in ${read.viewW}${read.wide ? '' : '; past the edge: ' + (read.sticksOut || []).join('; ')}), font size: body ${read.fonts?.body || '?'}, ticket number ${read.fonts?.ticketNumber || 'none on page'}, writes refused: ${refused}, layout: ${JSON.stringify(read.layout)}`;
       summary.push(line); console.log(line);
-      if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's text; the session deletes this run's log once read)`); console.log(read.text); console.log('::endgroup::'); }
+      if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's words, base64 between markers: live_read_words.py reads them and deletes this run's log)`); for (const l of wordsBlock(name, read.text)) console.log(l); console.log('::endgroup::'); }
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent ${NAME[AS]} back to sign in.`);
     }
   }
@@ -175,6 +177,7 @@ try {
       out.push({ page: d.page, who: d.who, width: w, what: d.what, ...r });
       const line = `Done when ${w}px ${d.page} (${NAME[who] || 'signed out'}): ${r.read ? 'read' : 'NOT read (' + r.why + ')'}${r.reread ? ', read again once' : ''}${(r.shows || []).length ? '; words: ' + r.shows.map((x) => `"${x.words}" ${x.found ? 'on it' : 'not on it'}`).join(', ') : ''}${r.read ? `; page ${r.scrollW} wide in a ${r.viewW} window (${r.wide ? 'no sideways scroll' : 'SIDEWAYS SCROLL' + ((r.sticksOut || []).length ? ', past the edge: ' + r.sticksOut.join('; ') : '')}); font size: body ${r.fonts?.body || '?'}, ticket number ${r.fonts?.ticketNumber || 'not on the page'}` : ''}${(r.checks || []).length ? '; checks: ' + r.checks.map((c) => `${c.key} ${c.ok === true ? 'passed' : c.ok === false ? 'FAILED' : 'not read'} (${c.why || c.saw || ''})`).join(', ') : ''}`;   // #2263 B3: the item's selector checks
       summary.push(line); console.log(line);
+      if (process.env.TO_LOG === '1' && r.file && existsSync(`${OUT}/${r.file}`)) { console.log(`::group::${r.file} (the page's words)`); for (const l of wordsBlock(r.file.replace(/\.txt$/, ''), readFileSync(`${OUT}/${r.file}`, 'utf8'))) console.log(l); console.log('::endgroup::'); }   // sm-liveread-words
     }
     const unread = [...new Set(out.filter((x) => !x.read).map((x) => `${x.page} at ${x.width} (${x.why})`))];
     writeFileSync(`${OUT}/donewhen.json`, JSON.stringify({ done_when: dwSpec?.done_when || '', pages: out, unread }, null, 1));

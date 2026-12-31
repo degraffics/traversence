@@ -25,6 +25,7 @@ folders are added, moved or removed. `page-audit/` and `batch/` are in the root 
 | `tools/dispatch-tests/` | Ticket #608's tests: the scheduler's dispatcher (three classes, expiring locks, set-aside with back-off); index in its README |
 | `tools/order-tests/` | Orders' tests (order management, ordering releases, the rulings); index in its README |
 | `tools/place-tests/` | Places' tests (Wikidata, the Census backup); index in its README |
+| `tools/liveread-words-tests/` | sm-liveread-words (support move 636): `test_live_read_words.py` (5 checks, a sample log, no network): `live-read.yml` with to_log=true prints each page's words between `=== WORDS BEGIN <name> ===` and `=== WORDS END <name> ===` (base64 lines, `page-audit/live-read-words.mjs`), and `page-audit/live_read_words.py <run id> [<name>]` prints a page's words from the run's log through `gh api` (no artifact: its blob host is refused), then deletes that log |
 | `tools/listing-tests/` | Business listings' tests (claims, review, hidden listings); index in its README |
 | `tools/team-tests/` | Piece 2's tests (decisions/0179); index in its README |
 | `tools/search-tests/` | Search's tests (the launch plan's C.1, C.4); index in its README |
