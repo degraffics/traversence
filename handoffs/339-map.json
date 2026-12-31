@@ -1,15 +1,11 @@
 {
  "ticket": 339,
- "release": "listing-dupes-r3",
- "checked_against": "degraffics/traverse-3way-sync main 1478ef7 (Sync: 2026-12-31 18:12 UTC; the release's files unchanged since b20fd21)",
+ "release": "listing-dupes-r3b",
+ "checked_against": "degraffics/traverse-3way-sync main 392e95f (Sync: 2026-12-31 18:46 UTC; r3 part 1 live as Release #930)",
  "path": [
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:ensureTask"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/ListingIdentity.php:recheckTick"
+   "name": "app/lib/ListingIdentity.php:audit927"
   },
   {
    "kind": "library",
@@ -21,14 +17,6 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/ListingIdentity.php:showHeldDrop"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/ListingIdentity.php:beforeShow"
-  },
-  {
-   "kind": "library",
    "name": "app/lib/ListingIdentity.php:publicPlace"
   },
   {
@@ -37,15 +25,23 @@
   },
   {
    "kind": "library",
+   "name": "app/lib/ListingIdentity.php:closeStep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:recheckTick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:beforeShow"
+  },
+  {
+   "kind": "library",
    "name": "app/lib/EngineCase.php:raise"
   },
   {
    "kind": "library",
-   "name": "app/lib/CrawlerIngest.php:upsertEntity"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/Scheduler.php:AUTO"
+   "name": "app/lib/EngineCase.php:done"
   },
   {
    "kind": "file",
@@ -53,32 +49,10 @@
   },
   {
    "kind": "file",
-   "name": "app/migrations/2026-12-31_identity_recheck_on_339.sql"
-  },
-  {
-   "kind": "file",
    "name": "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md"
   }
  ],
  "data": [
-  {
-   "kind": "table",
-   "name": "crawl_capture_tasks",
-   "access": "write",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "engine_steps",
-   "access": "write",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "entities",
-   "access": "write",
-   "where": "live-db"
-  },
   {
    "kind": "table",
    "name": "identity_merges",
@@ -93,7 +67,25 @@
   },
   {
    "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
    "name": "entity_metadata",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "engine_steps",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "search_index_state",
    "access": "write",
    "where": "live-db"
   },
@@ -104,60 +96,66 @@
    "where": "live-code"
   }
  ],
- "data_note": "The migration (data_reason in release.json) sets crawl_capture_tasks.enabled 1 for task 'recheck' only while its off_why is still 'Added switched off…' (a person's off switch stands), and closes open engine_steps of kind identity_mass (their answer was never read by the recheck). From then on the existing recheck writes as it always has once the master and W2 are on: merge() (identity_merges with the drop's moved rows for an exact Undo, entities.is_suppressed, entity_metadata same_as), identity_pairs, engine_steps. New writes: undo() shows a drop the crawler hid for that pair (entities.is_suppressed 0, its keys) when its step is answered; CrawlerIngest writes identity_pairs verdict 'recheck' for a 'maybe' it keeps public; raise() drops data.hidden when that listing is shown. Never deletes: a merged listing stays hidden with same_as (301 to the kept one, view.php:131).",
+ "data_note": "No migration. In the identity job, once (audit927): each identity_merges row since 2026-12-31 17:00 UTC by the system with beforeShow's why ('Shown again as a twin of #…'), not undone, whose pair publicPlace holds (a nation's land, a public kind, no point) is undone with the existing undo() (every moved row put back, same_as deleted, the drop's was_hidden restored, undone_at set), its identity_pairs verdict set 'queue' (not 'different'), and an identity step raised (again) for the pair naming the hidden listing. Its result goes to search_index_state 'identity:audit_927' and into 'identity:last_run' (the run ledger). Safe twice: only rows not undone are read, one step a pair, done stops it. merge() by code (recheckTick, beforeShow's machine merge) now sets an open engine_steps identity step for the same pair done with a plain answer. Never deletes a listing; every merge keeps its Undo.",
  "reuse": [
-  "app/lib/ListingIdentity.php:merge",
   "app/lib/ListingIdentity.php:undo",
+  "app/lib/ListingIdentity.php:publicPlace",
   "app/lib/ListingIdentity.php:pair",
-  "app/lib/ListingIdentity.php:beforeShow",
-  "app/lib/ListingIdentity.php:writeKeys",
+  "app/lib/ListingIdentity.php:shapesLoaded",
+  "app/lib/EngineCase.php:raise",
   "app/lib/EngineCase.php:find",
-  "app/lib/SupportIntake.php:receive",
-  "app/lib/Scheduler.php:sync"
+  "app/lib/EngineCase.php:done",
+  "app/lib/SearchIndex.php:setState",
+  "app/lib/SupportIntake.php:receive"
  ],
  "new": [
   {
-   "ref": "app/lib/ListingIdentity.php:recheckBacklog",
+   "ref": "app/lib/ListingIdentity.php:audit927",
    "kind": "other",
    "search": {
     "terms": [
-     "recheckBacklog",
-     "backlog",
-     "chain",
-     "run after run",
-     "recheckTick("
+     "audit",
+     "undo(",
+     "Shown again as a twin",
+     "identity_merges",
+     "undone_at IS NULL",
+     "one-time"
     ],
     "over": [
      "decisions/",
      "tools/",
      ".github/",
+     "handoffs/",
      "live mirror"
     ],
     "found": [
-     "app/lib/ListingIdentity.php:729 recheckTick (one pass; reused, a run after run loop around it)",
-     "app/lib/crawler/OpenLoads.php:158 recheck (a load's ids; unchanged)"
+     "app/lib/ListingIdentity.php:631 undo (reused: the ledger's exact Undo)",
+     "app/lib/ListingIdentity.php:168 publicPlace (reused: the held rule's one read)",
+     "handoffs/339-r3.md:48 Guard 1345's finding (no check of past merges exists)"
     ]
    }
   },
   {
-   "ref": "app/lib/ListingIdentity.php:showHeldDrop",
+   "ref": "app/lib/ListingIdentity.php:closeStep",
    "kind": "other",
    "search": {
     "terms": [
-     "showHeldDrop",
-     "was_hidden",
-     "is_suppressed = 0",
-     "'hidden'"
+     "EngineCase::done",
+     "status = 'done'",
+     "pair:",
+     "closes the step"
     ],
     "over": [
      "decisions/",
      "tools/",
      ".github/",
+     "handoffs/",
      "live mirror"
     ],
     "found": [
-     "app/lib/EngineCase.php:288 pulseDo 'apart' (the same un-hide for Keep apart; its steps reused)",
-     "app/lib/ListingIdentity.php:649 undo restores was_hidden (kept for any other hidden listing)"
+     "app/lib/EngineCase.php:88 done (reused)",
+     "app/lib/EngineCase.php:290 pulseDo keep_a/keep_b (a person's Merge closes its own step)",
+     "handoffs/339-r3.md:110 the code's merge left the step open"
     ]
    }
   }
@@ -167,8 +165,8 @@
    "page": "/listing/view.php?id=7968",
    "account": "none",
    "width": 390,
-   "element": "#339 r3: the recheck merges exact twins by code (a cleared Walgreens/Walgreens Pharmacy), never a held pair (a nation's land, a public place, no point); its Undo shows both; Undo of a merge whose drop the crawler hid shows it; a listing shown by hand drops 'hidden' from its step; the ingest's public 'maybe' goes to the recheck; the town share caps a day's merges with no OK step, and the next day's job merges the rest; Guard 1345: twins with exactly the same name on a nation's land, at a public kind of place or with no point are not merged by the recheck or a machine's un-hide (publicPlace read before merge), queued once, both shown; off the land with a point they still merge, with Undo; the boundaries unreadable: one ticket for the run; a sent 'recheck' pair the run read and didn't find again is cleared; a run reports listings carried",
-   "expected": "60 ok, 0 failed on MariaDB with this zip laid over the live mirror (the live mirror fails the new cases)",
+   "element": "#339 r3b: sm-927-merge-audit: #927's machine merges (beforeShow) of equal-name twins on a nation's land, at a public kind of place and with no point are undone once with the ledger's Undo, the pair queued for a person with one open step, the hidden listing kept hidden; a business off the land with a point and a merge before #927 stand; done stops it; safe twice; waits while the boundaries aren't loaded; a failed undo is a ticket and runs again; the job's run ledger carries it. sm-merge-closes-step: a merge by code (recheck, a machine's un-hide) answers the pair's open step in plain words, and only that pair's",
+   "expected": "74 ok, 0 failed on MariaDB with this zip laid over the live mirror (the live mirror fails the new cases: 59 ok, 5 failed)",
    "stage": "Build",
    "tool": "tools/identity-tests/variants-db.php"
   },
@@ -186,11 +184,8 @@
   "content"
  ],
  "callers": [
-  "app/scripts/identity_recheck_tick.php recheckBacklog (cron, now in Scheduler::AUTO)",
-  "app/lib/crawler/OpenLoads.php:158 recheckTick($ids) (unchanged signature, extra by-ref param optional)",
-  "app/lib/SystemStart.php:496 and app/lib/crawler/OpenLoads.php:38-39 ensureTask (only the 'recheck' task is added on; OpenLoads' tasks still added off)",
-  "undo(): Data cleanup's identity ledger (Undo); returns an added 'shown' key",
-  "EngineCase::raise: CrawlerIngest, ListingConfidence, ListingIdentity, ServiceHealth, OpenLoads, SourceIndex, Sources (only identity steps carry 'hidden')",
-  "upsertEntity: api/ingest.php, IntakeStager, TrustScore (only the check path writes the 'recheck' pair)"
+  "app/scripts/identity_recheck_tick.php recheckBacklog (cron, Scheduler::AUTO): runs audit927 first, prints its line",
+  "undo(): Data cleanup's identity ledger (Undo; the new $then parameter defaults to 'different', unchanged)",
+  "merge(): recheckTick and beforeShow (by code: now close the pair's step); EngineCase::pulseDo keep_a/keep_b ($person: closes its own step, unchanged)"
  ]
 }
