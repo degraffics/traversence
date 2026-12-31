@@ -23148,6 +23148,23 @@
    "evidence": "release-send: PR #3107 (place-funnel-r3e.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
    "ticket": 326,
    "at": "2026-12-31T23:47:21Z"
+  },
+  {
+   "n": 1732,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go (r3e, zip 6d90a3c6 verified = PR #3107 head 35def448, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over; zone-guard 238 ok 0 failed). 1727's name-slot fix holds: the nation check now runs right after the three held checks, so in the name slot every refusal path blanks it (probed: not an address, retired 'old-retired = Navajo Country', named twice both orders, over 120, colon form, bullet, with another zone's name, with area words; empty can't hold one; not-an-address-shaped lines are ignored, nothing stored; non-ASCII refused with nothing kept). BLOCKER (no nation's name stored, shown or logged): the nation check reads the name slot only, so a nation's name typed in the address slot is kept as the slug of a 'not an address' refusal: 'navajo-country = Pine Flats' -> {slug 'navajo-country', name 'Pine Flats'}; also 'navajocountry =', 'navajo =', 'dine-country =', 'n4vajo =', 'navajo-nation: Mesa', and split across the slots 'navajo = Country'. The slug is stored in zone_naming.refused (ZoneSuggester lines 1278, 1299), shown on Admin Zones (cluster-tools $zRef 609, $zRefG 611 group by slug) and written into the next Project Manager task's words (lines 1228, 1275). The held check already covers both slots (1166, 1168: slug ''). Fix: run the nation test on $slug and on $slug.' '.$name as well, refusing with slug '' and name '' (as the held address cases), before not-an-address; tests: those lines refused as a nation's name, 'navajo'/'dine'/'n4vajo' nowhere in refused, the task words or the render. error_log carries exception text only; counts (guard_held, retired) carry no names.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5kLRtwfWL1u8fcYaao",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate tier4: No-go. No-go (r3e, zip 6d90a3c6 verified = PR #3107 head 35def448, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over; zone-guard 238 ok 0 failed). 1727's name-slot fix holds: the nation check now runs right after the three held checks, so in the name slot every refusal path blanks it (probed: not an address, retired 'old-retired = Navajo Country', named twice both orders, over 120, colon form, bullet, with another zone's name, with area words; empty can't hold one; not-an-address-shaped lines are ignored, nothing stored; non-ASCII refused with nothing kept). BLOCKER (no nation's name stored, shown or logged): the nation check reads the name slot only, so a nation's name typed in the address slot is kept as the slug of a 'not an address' refusal: 'navajo-country = Pine Flats' -> {slug 'navajo-country', name 'Pine Flats'}; also 'navajocountry =', 'navajo =', 'dine-country =', 'n4vajo =', 'navajo-nation: Mesa', and split across the slots 'navajo = Country'. The slug is stored in zone_naming.refused (ZoneSuggester lines 1278, 1299), shown on Admin Zones (cluster-tools $zRef 609, $zRefG 611 group by slug) and written into the next Project Manager task's words (lines 1228, 1275). The held check already covers both slots (1166, 1168: slug ''). Fix: run the nation test on $slug and on $slug.' '.$name as well, refusing with slug '' and name '' (as the held address cases), before not-an-address; tests: those lines refused as a nation's name, 'navajo'/'dine'/'n4vajo' nowhere in refused, the task words or the render. error_log carries exception text only; counts (guard_held, retired) carry no names.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:47:41Z"
   }
  ]
 }
