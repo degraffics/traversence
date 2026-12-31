@@ -1,0 +1,55 @@
+# sm-liveread-artifact (support move 1236): the repository is public, so any signed-in GitHub user can download a run's artifact. Live data
+# (page text, queue.json, ticket threads, report.txt, a call's steps) is uploaded only sealed: tarred, then encrypted (AES-256, PBKDF2) to the
+# LIVE_READ_KEY repository secret, which only the workflows that read it back hold (tools/page-audit/sealed.py opens it: verifier_read.py,
+# live_read_words.py open). Without the key nothing is uploaded (never a readable artifact). The reader deletes the artifact once read.
+name: Sealed upload
+description: Tar and encrypt paths to LIVE_READ_KEY, then upload only the sealed file (nothing without the key)
+inputs:
+  name: { description: "The artifact's name", required: true }
+  path: { description: 'Paths to seal, one per line (missing ones are skipped)', required: true }
+  key: { description: 'secrets.LIVE_READ_KEY', required: false, default: '' }
+  retention-days: { description: 'Days kept', required: false, default: '1' }
+runs:
+  using: composite
+  steps:
+    - id: seal
+      shell: bash
+      env:
+        LIVE_READ_KEY: ${{ inputs.key }}
+        PATHS: ${{ inputs.path }}
+        NAME: ${{ inputs.name }}
+      run: |
+        if [ -z "$LIVE_READ_KEY" ]; then echo "::warning::LIVE_READ_KEY isn't set: nothing uploaded (a live read is never kept readable in a public repository)"; echo "ok=" >> "$GITHUB_OUTPUT"; exit 0; fi
+        mkdir -p "$RUNNER_TEMP/sealed"
+        # the files laid out as upload-artifact lays them (relative to their least common folder), so sealed-download gives a job the
+        # same tree a plain download-artifact did
+        rc=0; python3 - "$RUNNER_TEMP/sealed/$NAME.tgz" <<'PY' || rc=$?
+        import os, sys, tarfile
+        files = []
+        for p in os.environ['PATHS'].splitlines():
+            p = p.strip()
+            if not p or not os.path.exists(p):
+                continue
+            if os.path.isdir(p):
+                files += [os.path.join(d, f) for d, _, fs in os.walk(p) for f in fs]
+            else:
+                files.append(p)
+        files = sorted({os.path.abspath(f) for f in files if os.path.isfile(f) and not os.path.islink(f)})
+        if not files:
+            sys.exit(3)
+        root = os.path.commonpath([os.path.dirname(f) for f in files])
+        with tarfile.open(sys.argv[1], 'w:gz') as tf:
+            for f in files:
+                tf.add(f, arcname=os.path.relpath(f, root), recursive=False)
+        PY
+        if [ $rc -eq 3 ]; then echo "ok=" >> "$GITHUB_OUTPUT"; exit 0; elif [ $rc -ne 0 ]; then exit $rc; fi
+        openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:LIVE_READ_KEY -in "$RUNNER_TEMP/sealed/$NAME.tgz" -out "$RUNNER_TEMP/sealed/$NAME.tgz.enc"
+        rm -f "$RUNNER_TEMP/sealed/$NAME.tgz"
+        echo "ok=1" >> "$GITHUB_OUTPUT"
+    - if: steps.seal.outputs.ok == '1'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ runner.temp }}/sealed/${{ inputs.name }}.tgz.enc
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: ignore

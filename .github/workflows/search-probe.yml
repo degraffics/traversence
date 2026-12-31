@@ -69,11 +69,12 @@ jobs:
         run: node tools/page-audit/layout-probe.mjs || echo "::warning::layout probe failed"
       - name: Keep the screenshots with the run
         if: always() && env.SKIP != '1'
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: sealed like every live look (a public repository)
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: layout-shots
           path: shots/
-          if-no-files-found: ignore
+          retention-days: '14'
       - name: Commit the results
         if: env.SKIP != '1'
         run: |

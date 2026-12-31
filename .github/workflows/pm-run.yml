@@ -230,21 +230,24 @@ jobs:
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/pm-run/triage.py record-acts acts.json --as "$QUEUE_AS" || true
-      - uses: actions/upload-artifact@v4
+      - uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: from the live queue, sealed (a public repository)
         if: steps.b.outputs.n != '' && steps.b.outputs.n != '0'
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: batches
           path: batches/
           retention-days: 3
-      - uses: actions/upload-artifact@v4
+      - uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: from the live queue, sealed (a public repository)
         if: steps.g.outputs.n != '' && steps.g.outputs.n != '0'
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: groups
           path: groups/
           retention-days: 3
-      - uses: actions/upload-artifact@v4
+      - uses: ./.github/actions/sealed-upload   # sm-liveread-artifact: from the live queue, sealed (a public repository)
         if: steps.g.outputs.pn != '' && steps.g.outputs.pn != '0'
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: plans
           path: plans/
           retention-days: 3
@@ -286,8 +289,9 @@ jobs:
           sparse-checkout: |
             sync-app
             sync-storage
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: batches
           path: batches
       - id: brief
@@ -328,9 +332,10 @@ jobs:
         run: |
           python3 tools/pm-run/triage.py check batches/b${{ matrix.b }}.json verdicts/b${{ matrix.b }}.json
           python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//' > verdicts/b${{ matrix.b }}.cost
-      - uses: actions/upload-artifact@v4
+      - uses: ./.github/actions/sealed-upload
         if: always()
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: verdicts-${{ matrix.b }}
           path: verdicts/
           retention-days: 3
@@ -352,8 +357,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: batches
           path: batches
       - name: Submit, wait with backoff, fetch, the verdicts checked
@@ -376,9 +382,10 @@ jobs:
             echo "::warning::batch $id not ended after the wait: its answers are fetched by a later run (batch.py fetch $id)"
           fi
           [ -s moves.json ] && python3 tools/page-audit/run_record.py batch moves.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: ./.github/actions/sealed-upload
         if: always()
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: verdicts-batch
           path: verdicts/
           retention-days: 3
@@ -403,15 +410,16 @@ jobs:
           sparse-checkout: |
             sync-app
             sync-storage
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: batches
           path: batches
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           pattern: verdicts-*
           path: verdicts
-          merge-multiple: true
       - id: s
         run: |
           mkdir -p review
@@ -448,8 +456,9 @@ jobs:
           if [ "$REVIEW_N" = "0" ]; then echo '{"reviews": []}' > review/review.json; fi
           python3 tools/pm-run/triage.py check-review review/sample.json review/review.json
           python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//' > review/review.cost
-      - uses: actions/upload-artifact@v4
+      - uses: ./.github/actions/sealed-upload
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: review
           path: review/
           retention-days: 3
@@ -473,17 +482,19 @@ jobs:
       - run: |
           git config --global user.name "PM run"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: batches
           path: batches
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           pattern: verdicts-*
           path: verdicts
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: review
           path: review
       - name: The run's review move on #2035, the plan, the run's files on main, the apply
@@ -554,8 +565,9 @@ jobs:
       - uses: ./.github/actions/site-test-setup
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: groups
           path: groups
       - run: |
@@ -696,12 +708,12 @@ jobs:
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
       - name: Keep the call's steps with the run for one day
         if: always() && steps.claude.outputs.execution_file != ''
-        uses: actions/upload-artifact@v4
+        uses: ./.github/actions/sealed-upload   # a Claude call's transcript: live data, sealed
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: pm-deliver-${{ matrix.g }}
           path: ${{ steps.claude.outputs.execution_file }}
-          retention-days: 1
-          if-no-files-found: ignore
+          retention-days: '1'
   plan:
     # site-tests: none (it writes a ticket's scope and Done-when; it runs no test; #2377)
     # #2035 r3 (the CEO's order 2): the Do tickets whose scope or Done when is missing, one PM call per group, by the plan step's route now
@@ -733,8 +745,9 @@ jobs:
           sparse-checkout: |
             sync-app
             sync-storage
-      - uses: actions/download-artifact@v4
+      - uses: ./.github/actions/sealed-download
         with:
+          key: ${{ secrets.LIVE_READ_KEY }}
           name: plans
           path: plans
       - id: r
