@@ -18667,6 +18667,21 @@
    "ticket": 399,
    "context_k": 150,
    "at": "2026-12-31T18:58:09Z"
+  },
+  {
+   "n": 1394,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, sq-drain-399 (PR #3099). Jason, 2026-12-31 18:32: 'The queue should be zero as the goal always.' Cause: the 12-23 pause (app/data/support-paused.json) also held code's own $0 tasks (Diagnostic, 'Confirm category and area'), so no held ticket could leave Incoming. Fix: the pause still holds sessions, Batch calls and build jobs, but not code-settled tasks; the clock's sweep clears the backlog (50 tasks or 20 s a run). A full stop still holds everything. An expedited machinery fix (0184 \u00a78). Lifting or widening the pause itself is a separate Tier 5 ruling.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, sq-drain-399 (PR #3099). Jason, 2026-12-31 18:32: 'The queue should be zero as the goal always.' Cause: the 12-23 pause (app/data/support-paused.json) also held code's own $0 tasks (Diagnostic, 'Confirm category and area'), so no held ticket could leave Incoming. Fix: the pause still holds sessions, Batch calls and build jobs, but not code-settled tasks; the clock's sweep clears the backlog (50 tasks or 20 s a run). A full stop still holds everything. An expedited machinery fix (0184 \u00a78). Lifting or widening the pause itself is a separate Tier 5 ruling.",
+   "ticket": 399,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "de5af80cb625fcfe16020178c2f50ef550a6e915aa758379e98c7c6048ca5815",
+   "at": "2026-12-31T18:58:47Z"
   }
  ]
 }
