@@ -8,6 +8,7 @@
 // record what they're given. MariaDB: makes and drops wo_main and wo_list.
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/') . '/app';
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php write-order-place.php <root with app/>', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file($src . '/lib/MarketCheckout.php')) { fwrite(STDERR, "usage: write-order-place.php <root with app/>\n"); exit(2); }
 $base = sys_get_temp_dir() . '/wo-place-' . getmypid(); $root = $base . '/x/y/root'; @mkdir($root, 0777, true);
 exec('cp -r ' . escapeshellarg($src) . ' ' . escapeshellarg($root . '/app'));

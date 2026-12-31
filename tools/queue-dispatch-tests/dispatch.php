@@ -11,6 +11,7 @@
 // Scheduler (JOBS, AUTO, not on staging).
 declare(strict_types=1);
 [$app, $build] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php dispatch.php <live sync-app> <build root>', ['app' => [$app, 'lib'], 'build' => [$build, 'app']]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/GaugeTasks.php") || !is_file("$build/app/lib/QueueDispatch.php")) { fwrite(STDERR, "usage: php dispatch.php <live sync-app> <build folder>\n"); exit(2); }
 $S = sys_get_temp_dir() . '/qd-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website", 0775, true);
 foreach (['lib', 'admin', 'ui', 'data', 'scripts'] as $d) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));

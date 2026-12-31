@@ -11,6 +11,7 @@ $ok = function (string $name, bool $c, $info = null) use (&$fails, &$n) { $n++; 
 require_once __DIR__ . '/../test-db.php';   // #2383 item 2: the test database from tools/test-db.json when the environment names none
 $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MYSQL_TEST_DSN\n"); exit(2); }
 putenv('TV_TEST=1'); require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php'; SupportQueue::$follow = false;   // r5t: this test is SupportRun's one task at a time; r5t.php tests the status following the work
+if (property_exists('SupportRun', 'capSeam')) SupportRun::$capSeam = 1000;   // #399 (the CTO, move 1445; sm-sweep-starve): this test sends more than six at once and counts the sweep's runs; the cap's own tests are run_cap.php and sweep_starve.php
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 SupportQueue::reset();

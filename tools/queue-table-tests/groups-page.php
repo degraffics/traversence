@@ -23,6 +23,7 @@ if (($argv[1] ?? '') === 'serve') {
     exit(0);
 }
 [$app, $out] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php groups-page.php <live sync-app> <out folder>', ['app' => [$app, 'lib']], ['out' => $out]);   // ticket 405: refuse an empty or unsafe path before any copy
 if (!is_file("$app/lib/GaugeTasks.php") || $out === '') { fwrite(STDERR, "usage: php groups-page.php <live sync-app> <out folder>\n"); exit(2); }
 $S = sys_get_temp_dir() . '/qgp-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website", 0775, true); @mkdir($out, 0775, true);
 foreach (['lib', 'admin', 'ui', 'data', 'scripts'] as $d) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));

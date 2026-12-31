@@ -10,6 +10,7 @@
 declare(strict_types=1);
 
 [$root, $live, $sock] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/'), $argv[3] ?? '/run/mysqld/mysqld.sock'];
+require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php tools/pause-tests/identity.php <build root> <mirror sync-app/lib> [socket]', ['build root' => [$root, 'app/lib/Identity.php'], 'sync-app/lib' => [$live, 'Database.php']]);   // ticket 405: refuse an empty or unsafe path before any copy
 $fails = 0;
 function check(string $n, bool $ok): void { global $fails; echo ($ok ? '  ok  ' : 'FAIL  ') . $n . "\n"; if (!$ok) $fails++; }
 
