@@ -260,6 +260,42 @@
    "expected": "48 ok, 0 failed",
    "stage": "Build",
    "tool": "tools/place-tests/zone-suggester.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "Admin Zones: the Guard task line",
+   "expected": "the site has opened version N's Guard task (linked to its ticket, open); nothing adopted until it is done; no empty link",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 390,
+   "element": "Admin Zones: the Guard task line and state line",
+   "expected": "as at 1280; Undo and Adopt again greyed with the reason; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 390,
+   "element": "the hub's Areas (nothing adopted until the Guard task is done)",
+   "expected": "as before; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#will-the-areas-on-traversence-change",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "no 'Coming'; the Guard checks, then the switch; working names; old links forward with a 301",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
  ],
  "placement": {
