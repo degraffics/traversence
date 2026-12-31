@@ -16495,6 +16495,20 @@
    "verdict": "go",
    "sha": "0758c9ba7c7b108a3117c16ada0ccdae95dd990e82b6b95372c1e9a4d475e196",
    "at": "2026-12-31T15:44:25Z"
+  },
+  {
+   "n": 1234,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3086 (head 766af9bd998d4cda817a42ebfa17681d336f0e4a) re-reviewed: Go; it fixes No-go 1228. (1) read=report: the Report text now goes only to live-read/report.txt. The log gets report_counts.py's lines only: CHECK PASS/FAIL report read, CHECK VALUE report size, and one PASS/FAIL per section. The five section names match Report::SECTIONS in the mirror (866ab69). An HTTP error prints only its code and CHECK FAIL. The job's sparse checkout includes tools/page-audit, so the script is there. queue.py report: counts_from_log parses only those CHECK lines, the log is still deleted after reading, and nothing calls the old REPORT markers or report_from_log any more (git grep: only the test asserting they're gone). (2) const summary is now declared before the EXPECT lines that use it. Tests, run from a git archive of the head: test_live_read_words OK, test_queue_report OK, live-read-site-share-test OK, node --check live-read.mjs OK. Separate finding, already on main and not caused by this PR, so it needs its own ticket (R7, urgent): this repository is public (gh api: visibility public), and an Actions artifact of a public repository can be downloaded by any signed-in GitHub user. The one-day live-read artifact holds what the log now leaves out: the pages' text, queue.json, ticket-thread.json, site-share.json, and now report.txt. queue.py report's message also points readers to that artifact. Fix options: encrypt OUT in the job to a key held in the session's environment before upload-artifact (1214's option a); or upload no artifact and post only checked results; or run the job in a private repository. Until then, read the Report through HEALTH_TOKEN or the Board's view, not the artifact.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3086"
+   ],
+   "evidence": "PR #3086 (head 766af9bd998d4cda817a42ebfa17681d336f0e4a) re-reviewed: Go; it fixes No-go 1228. (1) read=report: the Report text now goes only to live-read/report.txt. The log gets report_counts.py's lines only: CHECK PASS/FAIL report read, CHECK VALUE report size, and one PASS/FAIL per section. The five section names match Report::SECTIONS in the mirror (866ab69). An HTTP error prints only its code and CHECK FAIL. The job's sparse checkout includes tools/page-audit, so the script is there. queue.py report: counts_from_log parses only those CHECK lines, the log is still deleted after reading, and nothing calls the old REPORT markers or report_from_log any more (git grep: only the test asserting they're gone). (2) const summary is now declared before the EXPECT lines that use it. Tests, run from a git archive of the head: test_live_read_words OK, test_queue_report OK, live-read-site-share-test OK, node --check live-read.mjs OK. Separate finding, already on main and not caused by this PR, so it needs its own ticket (R7, urgent): this repository is public (gh api: visibility public), and an Actions artifact of a public repository can be downloaded by any signed-in GitHub user. The one-day live-read artifact holds what the log now leaves out: the pages' text, queue.json, ticket-thread.json, site-share.json, and now report.txt. queue.py report's message also points readers to that artifact. Fix options: encrypt OUT in the job to a key held in the session's environment before upload-artifact (1214's option a); or upload no artifact and post only checked results; or run the job in a private repository. Until then, read the Report through HEALTH_TOKEN or the Board's view, not the artifact.",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:45:08Z"
   }
  ]
 }
