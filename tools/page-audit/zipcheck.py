@@ -442,7 +442,9 @@ def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True, 
             f[1].append(w)
     return [(n, sorted(f[0]), ', '.join(f[1])) for n, f in sorted(found.items())]
 
-def main():
+def main(argv=None, claims=None):
+    """argv: the command line (sys.argv's by default). claims: the check-out as the send leaves it once its claims are taken (send.py --check
+    takes them in memory only, sm-send-check); None reads main's."""
     ap = argparse.ArgumentParser()
     ap.add_argument('zip')
     ap.add_argument('--mirror', required=True)
@@ -454,7 +456,7 @@ def main():
     ap.add_argument('--no-service-defs', action='store_true', help='#2383: skip the service-defs php check (it runs the zip\'s code); release-send '
                     'counts a zip touching those files as high-risk instead')
     ap.add_argument('--base', default='', help='the sync this zip was built on (default: its delivery record\'s built_on)')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     docs = os.path.abspath(a.docs)
     # no ticket, no work (Jason, 2026-12-03): the zip's release.json names an open ticket, or nothing else is checked
     try:
@@ -477,7 +479,7 @@ def main():
         stale = current(a.mirror)
         lost = [] if stale else lost_lines(docs, a.zip, a.mirror, a.base)
         # #1126: a zip its release.json "replaces" is withdrawn on the site before this one is staged: never pending against it (#571)
-        pending = others_pending(docs, a.zip, {d.strip() for d in a.allow_pending.split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(a.zip)} | checkout.replaced_names(a.zip), checkout.my_session(a.session), mirror=a.mirror)
+        pending = others_pending(docs, a.zip, {d.strip() for d in a.allow_pending.split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(a.zip)} | checkout.replaced_names(a.zip), checkout.my_session(a.session), claims=claims, mirror=a.mirror)
         rows = []; dropped = []; churn = []
         allowed = {d.strip() for d in a.drops.split(',') if d.strip()}
         with zipfile.ZipFile(a.zip) as z:
@@ -527,7 +529,7 @@ def main():
         session = checkout.my_session(a.session)
         try:
             parts = []
-            claimed, unclaimed = checkout.zip_review(a.zip, a.mirror, session, docs, parts=parts)
+            claimed, unclaimed = checkout.zip_review(a.zip, a.mirror, session, docs, d=claims, parts=parts)
         except Exception as e:   # the claims can't be read: say so, never stop a zip for it
             claimed, parts, unclaimed = [], [], ['check-out not read (%s)' % e]
         ok_callers = {x.strip() for x in a.callers_checked.split(',') if x.strip()}
