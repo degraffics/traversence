@@ -22266,6 +22266,21 @@
    "key": "sm-diagnosing-backlog",
    "context_k": 60,
    "at": "2026-12-31T22:58:08Z"
+  },
+  {
+   "n": 1665,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 zone-guard named-test refusals (21:38, 22:32, 22:44) cause found: GitHub's ubuntu-26.04 runner enables Xdebug 3.5 (develop mode; its readme: 'Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled'). Xdebug keeps the locals of a caught exception's frames, so the PDOStatement onTaskDone() left mid-read (fetchColumn) stays open and SQLite refuses the test's DROP TABLE landmarks: 'General error: 6 database table is locked', a fatal at line 583. Reproduced in docker ubuntu:26.04 with PHP 8.5.4, PCRE2 10.46 and php8.5-xdebug: fails with Xdebug, 209 ok with XDEBUG_MODE=off. Not timing (the whole send took 13 s) and not the overlay (the PR's zone-guard.php is laid over main's, 6 files). Test-only fix: zone-guard runs itself again with XDEBUG_MODE=off. 209 ok with Xdebug, as root and as a non-root user, and through send.py on main with the overlay. zone-adopt, zone-visible and zone-suggester pass under Xdebug. Zip unchanged (72cc86cf), so Gos 1572-1575 stand. main merged, preflight passed, PR #3097 head b9267e2c. What the system learned: release-send's runner PHP has Xdebug on, which changes object lifetimes; a PHP test that does SQLite DDL should run with XDEBUG_MODE=off. For @parent: the zip's code leaves statements open (fetchColumn/fetch with no closeCursor, e.g. ZoneSuggester::onTaskDone, fingerprint). That is harmless on live (PHP 8.0, MySQL), so it is reported, not changed.",
+   "role": "Builder",
+   "session": "session_01CXLi5hMSbKtngnPq4bHkos",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3097"
+   ],
+   "evidence": "r3d2b2 zone-guard named-test refusals (21:38, 22:32, 22:44) cause found: GitHub's ubuntu-26.04 runner enables Xdebug 3.5 (develop mode; its readme: 'Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled'). Xdebug keeps the locals of a caught exception's frames, so the PDOStatement onTaskDone() left mid-read (fetchColumn) stays open and SQLite refuses the test's DROP TABLE landmarks: 'General error: 6 database table is locked', a fatal at line 583. Reproduced in docker ubuntu:26.04 with PHP 8.5.4, PCRE2 10.46 and php8.5-xdebug: fails with Xdebug, 209 ok with XDEBUG_MODE=off. Not timing (the whole send took 13 s) and not the overlay (the PR's zone-guard.php is laid over main's, 6 files). Test-only fix: zone-guard runs itself again with XDEBUG_MODE=off. 209 ok with Xdebug, as root and as a non-root user, and through send.py on main with the overlay. zone-adopt, zone-visible and zone-suggester pass under Xdebug. Zip unchanged (72cc86cf), so Gos 1572-1575 stand. main merged, preflight passed, PR #3097 head b9267e2c. What the system learned: release-send's runner PHP has Xdebug on, which changes object lifetimes; a PHP test that does SQLite DDL should run with XDEBUG_MODE=off. For @parent: the zip's code leaves statements open (fetchColumn/fetch with no closeCursor, e.g. ZoneSuggester::onTaskDone, fingerprint). That is harmless on live (PHP 8.0, MySQL), so it is reported, not changed.",
+   "ticket": 326,
+   "context_k": 120,
+   "at": "2026-12-31T22:59:22Z"
   }
  ]
 }
