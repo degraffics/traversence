@@ -106,7 +106,7 @@ $a = OwnCodes::create($pdo, 7, 'https://example.com/promo', 'Chamber promo');
 $ok($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', ' ')) !== '', 'assigning needs a reason');
 $ok($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'nobody@example.com', 'x')) !== '' && $throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '999', 'x')) !== '', 'an unknown member or listing is told');
 $ok($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'a@staff.traversence.invalid', 'x')) !== '', 'a staff login can\'t be given one');
-$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x', 'offer')), 'Coming'), 'offering one for a price is coming (C2c), and says so');
+$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x', 'offer')), 'Offer it for a price'), 'Assign never sells: an offer for a price is its own action, Offer it for a price (C2e; tools/trvgo-tests/offers.php)');
 $ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], '1234', 'x', 'plan')), 'Core'), 'onto their plan: refused for a business not on Core or higher');
 $ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 9, $a['id'], 'member@example.com', 'x', 'plan')), 'QR plan'), 'onto their plan: refused for a member with no QR plan');
 $ok(OwnCodes::assign($pdo, 9, $a['id'], '1234', 'Chamber partner, Jan 2027') === "Joe's Pizza (listing #1234)", 'assigned to a business by its listing number');

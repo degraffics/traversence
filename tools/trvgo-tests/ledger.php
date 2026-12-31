@@ -84,7 +84,7 @@ OwnCodes::assign($pdo, 7, $b['id'], '1300', 'On their Core plan', 'plan');
 $br = OwnCodeLedger::rows($pdo, $b['id'])[0];
 $ok($br['how'] === 'plan' && (int) $br['list_cents'] === 0 && str_contains($br['memo'], 'no comp') && $br['ends_on'] === null, 'onto their plan: no comp (covered by its subscription, CFO 672), no end date');
 $x = OwnCodes::create($pdo, 7, '/plans.php', 'Offer test');
-$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 7, $x['id'], 'member@example.com', 'x', 'offer')), 'Coming') && !OwnCodeLedger::rows($pdo, $x['id']), 'offer for a price is refused on the server, nothing recorded');
+$ok(str_contains($throws(fn () => OwnCodes::assign($pdo, 7, $x['id'], 'member@example.com', 'x', 'offer')), 'Offer it for a price') && !OwnCodeLedger::rows($pdo, $x['id']), 'Assign never sells: offer for a price is refused there (its own action since C2e), nothing recorded');
 $ok(OwnCodes::HOW['offer'][2] !== '' && OwnCodes::HOW['grant'][2] === '' && OwnCodes::HOW['plan'][2] === '', 'HOW: only offer carries a reason it can\'t be chosen (greyed)');
 $ok(method_exists('ShortCodes', 'listingDynamic') && ShortCodes::listingDynamic($pdo, 1300) && !ShortCodes::listingDynamic($pdo, 1234), 'ShortCodes::listingDynamic is there (live mirror) and reads Core and up (CFO 672 (2))');
 $kit = (string) @file_get_contents("$root/website/js/admin-kit.js");
