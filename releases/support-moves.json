@@ -14891,6 +14891,23 @@
    "verdict": "go",
    "sha": "00a1dd0c3c35bab7e926c6d1b7ec92be9b2b6bd42a975cc6b377938cff097c57",
    "at": "2026-12-31T04:10:25Z"
+  },
+  {
+   "n": 1110,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 re-gate on r3d2a (PR #3075 head 8eb90c6f; zip sha256 00a1dd0c\u2026 matches; laid over mirror 60b6f22, still mirror main). Move 1105's blocker is fixed at the cause and 1095 (4) holds: the zip changes only ZoneSuggester.php and release.json (same file list). putRedirect now logs every row it touches into made['redirect_log'] before changing it (each collapsed A->old row, the reused row for the same path, retired or not, now reused with retired_at cleared instead of deleted; a row it inserts logged with before=null), and the log is saved in zone_adoptions.made inside the adoption's transaction. undoAdoption, in its one transaction, replays the log newest first (made rows retired, changed rows restored to every column as they were), then retires WHERE snapshot_id (restored rows carry their prior snapshot_id, so untouched), then un-retires 'unredirected'; a row changed twice in one adoption ends at its pre-adoption state by the reverse order. Checked: zone-adopt.php 49/0 on mirror+zip; the 2 new checks fail on the old zip (47/2). Re-ran my 1105 reproduction (v3 towns C => [1,2,4,5]) on the new zip: after Undo old-x leads to show-low-az again, every pre-v3 row is byte-identical, and no live redirect leads to a retired zone (3 Undo checks fail on the old zip, pass on the new; the other fails are that fixture's expected targets only). one-scope 17/0; zone-suggester and place-resolver identical old vs new (their website/ source checks need the full mirror). The rest of 1105's review stands, nothing else changed: adoption only from place_coverage_tick after a done zone_guard row, none opened in r3d2a, so no-op on live; Access::can on Undo and Adopt again; per-hub hold; settle() undo with one ticket; one scope; zoneCounts forgetting. R37: php -l clean on every PHP file in the zip; the change uses only by-reference array params and PDO (PHP 8.0 safe; no readonly, enum, first-class callables). R34: no migration change in this fix; ensureAdoption as verified in 1105. Release may proceed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jymvyUWLqiz8nSXRr",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3075"
+   ],
+   "evidence": "Gate tier4: Go. CTO Tier 4 re-gate on r3d2a (PR #3075 head 8eb90c6f; zip sha256 00a1dd0c\u2026 matches; laid over mirror 60b6f22, still mirror main). Move 1105's blocker is fixed at the cause and 1095 (4) holds: the zip changes only ZoneSuggester.php and release.json (same file list). putRedirect now logs every row it touches into made['redirect_log'] before changing it (each collapsed A->old row, the reused row for the same path, retired or not, now reused with retired_at cleared instead of deleted; a row it inserts logged with before=null), and the log is saved in zone_adoptions.made inside the adoption's transaction. undoAdoption, in its one transaction, replays the log newest first (made rows retired, changed rows restored to every column as they were), then retires WHERE snapshot_id (restored rows carry their prior snapshot_id, so untouched), then un-retires 'unredirected'; a row changed twice in one adoption ends at its pre-adoption state by the reverse order. Checked: zone-adopt.php 49/0 on mirror+zip; the 2 new checks fail on the old zip (47/2). Re-ran my 1105 reproduction (v3 towns C => [1,2,4,5]) on the new zip: after Undo old-x leads to show-low-az again, every pre-v3 row is byte-identical, and no live redirect leads to a retired zone (3 Undo checks fail on the old zip, pass on the new; the other fails are that fixture's expected targets only). one-scope 17/0; zone-suggester and place-resolver identical old vs new (their website/ source checks need the full mirror). The rest of 1105's review stands, nothing else changed: adoption only from place_coverage_tick after a done zone_guard row, none opened in r3d2a, so no-op on live; Access::can on Undo and Adopt again; per-hub hold; settle() undo with one ticket; one scope; zoneCounts forgetting. R37: php -l clean on every PHP file in the zip; the change uses only by-reference array params and PDO (PHP 8.0 safe; no readonly, enum, first-class callables). R34: no migration change in this fix; ensureAdoption as verifi",
+   "key": "326",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "00a1dd0c3c35bab7e926c6d1b7ec92be9b2b6bd42a975cc6b377938cff097c57",
+   "at": "2026-12-31T04:11:31Z"
   }
  ]
 }
