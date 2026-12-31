@@ -109,10 +109,10 @@ for (const x of String(process.env.EXTRA_PAGES || '').split(/[\s,]+/).filter(Boo
   if (/^\/[\w./?=&%-]{0,200}$/.test(x) && !dwPages.some((d) => d.page === x)) dwPages.push({ page: x, who: x.startsWith('/admin') ? 'executive' : 'public', sizes: [1280, 390], shows: [], what: 'named by the first look as not read' });
 }
 // sm-liveread-words: what the session asked to check (EXPECT); the log gets the result, never the words
+const summary = [];   // declared before EXPECT's lines use it (a bad expect logged CHECK BAD and then crashed the run: move 1228)
 const EXPECT = parseChecks(process.env.EXPECT);
 for (const l of badLines(EXPECT.bad)) { summary.push(l); console.log(l); }
 const browser = await chromium.launch();
-const summary = [];
 try {
   // one sign-in for both sizes: a two-step code works once, so a second sign-in in the same 30 s is refused
   const ctx = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } });

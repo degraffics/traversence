@@ -98,6 +98,18 @@ class Checks(unittest.TestCase):
         self.assertEqual(found['check2'], [{'page': 'dw-admin-x-390', 'ok': False, 'unread': True, 'values': []}])
         self.assertEqual(found['tickets'][0]['values'], ['37', '2'])
 
+    def test_a_bad_expect_is_said_and_the_run_goes_on(self):   # move 1228: `summary` was used before it was declared, so this crashed
+        stub = ("export const chromium = { launch: async () => { console.log('STUB LAUNCH'); process.exit(0); } };")
+        hook = ("export async function resolve(s, c, next) { return s === 'playwright' ? { url: 'data:text/javascript,' + encodeURIComponent(%s), shortCircuit: true } : next(s, c); }" % json.dumps(stub))
+        reg = "import { register } from 'node:module'; register('data:text/javascript,' + encodeURIComponent(%s));" % json.dumps(hook)
+        with tempfile.TemporaryDirectory() as out:
+            env = dict(os.environ, READ='board', OUT=out, EXPECT='{nope', CHECK_ACCOUNTS=json.dumps({'staff': {'executive': {'email': 'x@example.invalid', 'password': 'x'}}}))
+            p = subprocess.run(['node', '--import', 'data:text/javascript,' + __import__('urllib.parse').parse.quote(reg), os.path.join(PA, 'live-read.mjs')],
+                               cwd=PA, env=env, capture_output=True, text=True, timeout=60)
+        self.assertNotIn('ReferenceError', p.stderr)
+        self.assertEqual(p.returncode, 0, p.stderr[-600:])
+        self.assertEqual(p.stdout.splitlines()[:2], ['CHECK BAD expect not JSON', 'STUB LAUNCH'])
+
     def test_live_read_prints_no_words(self):
         with open(os.path.join(PA, 'live-read.mjs'), encoding='utf-8') as f:
             mjs = f.read()
