@@ -22841,6 +22841,33 @@
     }
    ],
    "session": "st-430-261231232920"
+  },
+  {
+   "n": 1711,
+   "task": 431,
+   "ticket": 10,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #173 (Fix the cause: the crawler assigns only Open hubs) stopped; run again, change or withdraw. It is a mismatched task: the ticket is about routing an unreadable page to the audit team member and reading ticket records from the thread, not the crawler. Task 35's Prior Ruling Check (0180 s3) found the work already implements #2162/release #757 (TeamRunner::auditReader, TaskCall::auditRouteLine); tools/pm-run-tests/audit-route-2162-test.py exists; earlier rulings (tasks 102/104/123) replaced the build plan with one Verifying task. Rerunning 173 would fail again (no FILE/RELEASE blocks). Withdraw it and verify.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 173,
+     "reason": "wrong task: crawler Open-hubs fix does not belong to this ticket; the work is already delivered (#2162/release #757, task 35 Prior Ruling Check) and only needs verifying"
+    },
+    {
+     "type": "task_add",
+     "task": "Verify: run audit-route-2162-test (python3 tools/pm-run-tests/audit-route-2162-test.py) and confirm an unreadable page routes to the audit team member and ticket records read from the thread; then Resolved",
+     "action": "verify",
+     "agent": "Release & QA"
+    },
+    {
+     "type": "ruling",
+     "text": "Task #173 withdrawn, not rerun: it is the crawler Open-hubs fix, unrelated to this ticket. Delivered work stays; one Verifying task replaces it. Tier II, nothing goes to Jason.",
+     "cite": "task 35 Prior Ruling Check (0180 s3); rulings of tasks 102, 104, 123; decisions/0184 s3"
+    }
+   ],
+   "session": "st-431-261231232929"
   }
  ]
 }
