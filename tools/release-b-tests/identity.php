@@ -85,9 +85,15 @@ $t('the engine alone never merges into a claimed one', $threw);
 echo "recheck\n";
 $pdo->exec("INSERT INTO crawl_capture_tasks (task, wf, label) VALUES ('identity', 'W2', 'Identity')");
 $r = ListingIdentity::recheckTick($pdo, null, false);
-$t('shipped off: the task row added, disabled', (int) $pdo->query("SELECT COUNT(*) FROM crawl_capture_tasks WHERE task = 'recheck' AND enabled = 0 AND mode = 'site'")->fetchColumn() === 1 && $r['checked'] === 0, $r);
-$g1 = $mk('Pinetop Pharmacy', '85935', ['phone' => '928-367-1000', 'address' => '200 W White Mountain Blvd']);
-$g2 = $mk('Pinetop Pharmacy LLC', '85935', ['phone' => '(928) 367-1000', 'address' => '200 West White Mountain Boulevard']);
+$t('on by code (#339 r3): the task row added on, and still nothing runs while the master switch is off', (int) $pdo->query("SELECT COUNT(*) FROM crawl_capture_tasks WHERE task = 'recheck' AND enabled = 1 AND mode = 'site'")->fetchColumn() === 1 && $r['checked'] === 0 && $r['why'] !== '', $r);
+// Guard move 1345 (#339 r3): exact twins merge by code only with a point read off every nation's land and not a public
+// place, so this pair has its point, and the kinds and the nations' shapes can be read (one shape, far from Pinetop)
+$pdo->exec('CREATE TABLE IF NOT EXISTS categories (id INT PRIMARY KEY, name VARCHAR(80), parent_id INT NULL)');
+$pdo->exec('CREATE TABLE IF NOT EXISTS nations (id INT PRIMARY KEY)'); $pdo->exec('CREATE TABLE IF NOT EXISTS nation_decision_log (id INT PRIMARY KEY)');
+$pdo->exec('CREATE TABLE IF NOT EXISTS nation_shapes (name VARCHAR(120), rings LONGTEXT, min_lat DOUBLE, max_lat DOUBLE, min_lon DOUBLE, max_lon DOUBLE)');
+if (!(int) $pdo->query('SELECT COUNT(*) FROM nation_shapes')->fetchColumn()) $pdo->prepare('INSERT INTO nation_shapes VALUES (?, ?, 35.7, 36.0, -110.6, -110.2)')->execute(['Hopi Reservation', json_encode([[[-110.6, 35.7], [-110.2, 35.7], [-110.2, 36.0], [-110.6, 36.0], [-110.6, 35.7]]])]);
+$g1 = $mk('Pinetop Pharmacy', '85935', ['phone' => '928-367-1000', 'address' => '200 W White Mountain Blvd'], ['lat' => 34.13, 'lng' => -109.95]);
+$g2 = $mk('Pinetop Pharmacy LLC', '85935', ['phone' => '(928) 367-1000', 'address' => '200 West White Mountain Boulevard'], ['lat' => 34.13, 'lng' => -109.95]);
 $pdo->exec("INSERT INTO suggestions (kind, entity_id, same_as_id, device_hash) VALUES ('same', $g1, $g2, 'crawler-cleanup')");
 $r = ListingIdentity::recheckTick($pdo, null, true);
 $t('case #23\'s offer rechecked first: exact twins merged', ListingIdentity::verdict($pdo, $g1, $g2) === 'same', $r);

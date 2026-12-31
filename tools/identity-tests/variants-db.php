@@ -6,6 +6,10 @@
 // Release & QA move 1306, CTO: the ingest's step names the hidden listing; Keep apart shows it (any other twin queued, never
 // merged); Merge onto it shows it; a lead keeps it hidden and the call reopens the step; one pair is one step whoever raises it;
 // a step that can't be raised (engine_steps not ready, or its write fails) leaves the listing shown, as live, with a ticket.
+// #339 r3: the recheck merges exact twins by code, never a held pair; Undo shows a crawler-hidden drop; the town share caps.
+// Guard move 1345, Release & QA 1351: twins with exactly the same name are never merged by code (the recheck or a machine's
+// un-hide) on a nation's land, at a public place or with no point: queued once; off the land with a point they still merge.
+// Release & QA 1349: a pair sent to the recheck that the run read and didn't find again has its 'recheck' cleared.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -46,6 +50,12 @@ if ($mode === 'noshapes') {   // the boundaries not loaded: a containment match 
     $h = $mk('Kykotsmovi Village Store Annex', 903, '928-734-0951', '1 Main St', 34.20, -110.00);
     $r = ListingIdentity::resolve($pdo, ['name' => 'Kykotsmovi Village Store', 'zip' => '85936', 'phone' => '928-734-0951', 'address' => '1 Main St']);
     $t('the nations\' boundaries unreadable: one name inside the other is held, not exact', $held($r, $h), $r);
+    // Release & QA 1351 (b): equal-name twins can't be cleared either; the backlog's failures are one ticket, not one per pair
+    $pdo->exec($steps); $p = [];
+    foreach (['Kykotsmovi Feed', 'Kykotsmovi Hardware'] as $i => $n) { $x = $mk($n, 903, '928-734-096' . $i, (20 + $i) . ' Main St', 34.20, -110.00); $y = $mk($n, 903, '928-734-096' . $i, (20 + $i) . ' Main St', 34.20, -110.00); $p[] = $x; $p[] = $y; }
+    $o = ListingIdentity::recheckTick($pdo, $p, true);
+    $nt = 0; try { $nt = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE intake_key LIKE '%identity-public-place%'")->fetchColumn(); } catch (Throwable) {}
+    $t('the boundaries unreadable: equal-name twins not merged, both pairs queued, one ticket for the run', $o['merged'] === 0 && $o['queued'] === 2 && count(array_filter($p, $shown)) === 4 && $nt === 1, [$o, $nt]);
     echo "  (noshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
 if ($mode === 'nosteps' || $mode === 'raisefail') {   // no step can be raised: the held pair's new listing is shown, as live, and a ticket opens
@@ -159,6 +169,108 @@ $t('a lead on a hidden pair: the call is added, the step stays open, the listing
 $sm2 = $mk('Smith Dental Lab', 903, '928-537-0201', '6 Main St');
 $res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Smith', 'address' => '6 Main St', 'city' => 'Concho', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-537-0201'], true);
 $t('CrawlerIngest on a pair live already matches (covered): attached to the listing, as live (no duplicate)', $res['action'] === 'matched' && (int) $res['entity_id'] === $sm2, $res);
+// #339 r3: merges by code. The recheck merges an exact twin with Undo; a held pair (a nation's land, a public place, no
+// point) never merges by code; Undo of a merge whose drop the crawler hid shows it (sm-undo-hidden, move 1314); a listing
+// shown by hand drops 'hidden' from its step (CTO 1313); a 'maybe' the ingest keeps public goes to the recheck (CTO 1307);
+// the town share is a cap: the rest is carried, no one is asked
+$on = fn (int ...$ids) => ListingIdentity::recheckTick($pdo, $ids, true);
+$mergedInto = function (int $drop) use ($pdo): int { $v = $pdo->prepare("SELECT meta_value FROM entity_metadata WHERE entity_id = ? AND meta_key = 'same_as'"); $v->execute([$drop]); return (int) ((json_decode((string) $v->fetchColumn(), true) ?: [])['id'] ?? 0); };
+// Release & QA 1304: a cleared pair (a business, points off every nation's land) live calls covered is same and exact: merged
+$wa = $mk('Walgreens', 903, '928-537-0300', '1501 E Deuce Of Clubs', 34.25, -110.03);
+$wb = $mk('Walgreens Pharmacy', 903, '928-537-0300', '1501 E Deuce Of Clubs', 34.25, -110.03);
+$r = ListingIdentity::resolve($pdo, ListingIdentity::cand(['name' => 'Walgreens', 'zip' => '85936', 'phone' => '928-537-0300', 'address' => '1501 E Deuce Of Clubs', 'lat' => 34.25, 'lng' => -110.03]), ['self' => $wa]);
+$t('Release & QA 1304: Walgreens / Walgreens Pharmacy cleared (a business, a point off every nation\'s land): same and exact, not held', $r['id'] === $wb && $r['exact'] && empty($r['hits'][0]['held']), $r);
+$o = $on($wa, $wb);
+$drop = $shown($wa) ? $wb : $wa; $keep = $drop === $wa ? $wb : $wa;
+$mid = (int) $pdo->query('SELECT MAX(id) FROM identity_merges WHERE drop_id = ' . $drop)->fetchColumn();
+$t('the recheck merges that exact twin by itself: one shown, the other hidden as same_as it, in the ledger', $o['merged'] === 1 && $shown($keep) && !$shown($drop) && $mergedInto($drop) === $keep && $mid > 0, $o);
+$u = ListingIdentity::undo($pdo, $mid, 1);
+$t('its Undo: both shown again, the pair kept apart for good', $shown($wa) && $shown($wb) && ListingIdentity::verdict($pdo, $wa, $wb) === 'different' && $on($wa, $wb)['merged'] === 0, $u);
+// a held pair never merges by code: a nation's land, a public place, no point
+foreach ([['Hopi Trading Post', 'Hopi Trading Post Gift Shop', 903, '928-734-0310', 35.80, -110.40, 'on a nation\'s land'], ['Concho Court', 'Concho Court Clerk', 902, '928-337-0311', 34.25, -110.03, 'a public place'], ['Concho Saddlery', 'Concho Saddlery & Tack', 903, '928-337-0312', null, null, 'no point']] as [$x, $y, $cat, $ph, $la, $lo, $why]) {
+    $ha = $mk($x, $cat, $ph, '8 Main St', $la, $lo); $hb = $mk($y, $cat, $ph, '8 Main St', $la, $lo);
+    $o = $on($ha, $hb);
+    $t("a held pair ($why): the recheck never merges it, both stay shown, the pair goes to a person", $o['merged'] === 0 && $shown($ha) && $shown($hb) && !$mergedInto($ha) && !$mergedInto($hb), $o);
+}
+// Guard move 1345, Release & QA 1351 (a), (d): exactly the same name, phone and address is exact, but on a nation's land, at a
+// public place or with no point the recheck never merges it: both shown, queued once (a second run asks nobody again); a
+// machine's un-hide of one of them (beforeShow, not a person) doesn't merge either, the pair stays the one step
+// (two listings with the same name and phone already meet the database guard's own step as they're made: the recheck's
+// hold is that same step, so the pair is still one step)
+$stepsOf = fn (int $a, int $b): int => (int) $pdo->query("SELECT COUNT(*) FROM engine_steps WHERE kind = 'identity' AND status = 'open' AND ref = 'pair:" . min($a, $b) . ':' . max($a, $b) . "'")->fetchColumn();
+foreach ([['Hopi Cultural Center', 903, '928-734-0410', '5 Hwy 264', 35.84, -110.5, 'on a nation\'s land'], ['Concho Justice Court', 902, '928-337-0411', '9 Main St', 34.25, -110.03, 'a public kind of place'], ['Concho Feed Barn', 903, '928-337-0412', '11 Main St', null, null, 'no point anywhere']] as [$n, $cat, $ph, $ad, $la, $lo, $why]) {
+    $ea = $mk($n, $cat, $ph, $ad, $la, $lo); $eb = $mk($n, $cat, $ph, $ad, $la, $lo);
+    $r = ListingIdentity::resolve($pdo, ListingIdentity::cand(['name' => $n, 'zip' => '85936', 'phone' => $ph, 'address' => $ad, 'lat' => $la, 'lng' => $lo]), ['self' => $ea]);
+    $t("equal names ($why): found as exact twins, not held (the path the Guard found)", $r['id'] === $eb && $r['exact'] && empty($r['hits'][0]['held']), $r);
+    $o = $on($ea, $eb);
+    $t("equal names ($why): the recheck doesn't merge them, both stay shown, queued once for our team", $o['merged'] === 0 && $o['queued'] === 1 && $shown($ea) && $shown($eb) && !$mergedInto($ea) && !$mergedInto($eb) && ListingIdentity::verdict($pdo, $ea, $eb) === 'queue' && $stepsOf($ea, $eb) === 1, $o);
+    $o = $on($ea, $eb);
+    $t("equal names ($why): the next run doesn't merge or ask again", $o['merged'] === 0 && $o['queued'] === 0 && $shown($ea) && $shown($eb) && $stepsOf($ea, $eb) === 1, $o);
+    $pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $eb);
+    $q = ListingIdentity::beforeShow($pdo, $eb, false);
+    $t("equal names ($why): a machine's un-hide of one doesn't merge it, the pair stays one step", ($q['hold'] ?? 0) === $ea && !$mergedInto($eb) && $shown($ea) && $stepsOf($ea, $eb) === 1, $q);
+    $pdo->exec('UPDATE entities SET is_suppressed = 0 WHERE id = ' . $eb);
+}
+// (d) equal names, a business, a point off every nation's land: still merged by the recheck, with Undo
+$ea = $mk('Concho Bakery', 903, '928-337-0413', '13 Main St', 34.25, -110.03); $eb = $mk('Concho Bakery', 903, '928-337-0413', '13 Main St', 34.25, -110.03);
+$o = $on($ea, $eb);
+$drop = $shown($ea) ? $eb : $ea; $keep = $drop === $ea ? $eb : $ea;
+$mid = (int) $pdo->query('SELECT MAX(id) FROM identity_merges WHERE drop_id = ' . $drop)->fetchColumn();
+$t('equal names off the land with a point: the recheck still merges them, in the ledger', $o['merged'] === 1 && $shown($keep) && !$shown($drop) && $mergedInto($drop) === $keep && $mid > 0 && $o['queued'] === 0, $o);
+$u = ListingIdentity::undo($pdo, $mid, 1);
+$t('and its Undo shows both again, kept apart', $shown($ea) && $shown($eb) && ListingIdentity::verdict($pdo, $ea, $eb) === 'different', $u);
+// sm-undo-hidden: Undo of a merge whose drop is the listing the crawler hid shows it, as Keep apart does
+$kd = $mk('Kayenta Drywall & Paint', 903, '928-697-0320', '60 Hwy 160');
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Kayenta Drywall', 'address' => '60 Hwy 160', 'city' => 'Kayenta', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-697-0320'], true);
+$nd = (int) $res['entity_id']; $sd2 = (int) $pdo->query("SELECT id FROM engine_steps WHERE kind = 'identity' AND ref = 'pair:" . min($kd, $nd) . ':' . max($kd, $nd) . "'")->fetchColumn();
+EngineCase::pulseDo($pdo, 'eng_identity:' . $sd2, ['do' => $kd < $nd ? 'keep_a' : 'keep_b'], 1, 'Test');   // a person merges, keeping the listing already shown
+$mid = (int) $pdo->query('SELECT MAX(id) FROM identity_merges WHERE drop_id = ' . $nd)->fetchColumn();
+$t('a person merged the hidden find into the shown one (setup)', $res['action'] === 'held' && $mid > 0 && !$shown($nd) && EngineCase::step($pdo, $sd2)['status'] === 'done', [$res, $mid]);
+$u = ListingIdentity::undo($pdo, $mid, 1);
+$t('sm-undo-hidden: its Undo shows the listing the crawler hid (two businesses, as Keep apart), not hidden with no one asked', $shown($nd) && $shown($kd) && ListingIdentity::verdict($pdo, $kd, $nd) === 'different' && !empty($u['shown']), $u);
+$lh = $mk('Old Hidden Record', 903, '928-697-0321', '61 Hwy 160'); $lk = $mk('Old Shown Record', 903, '928-697-0322', '62 Hwy 160');
+$pdo->exec('UPDATE entities SET is_suppressed = 1 WHERE id = ' . $lh);   // hidden for another reason (no step of the crawler's)
+$m2 = ListingIdentity::merge($pdo, $lk, $lh, 'test', 1, 'person', true);
+$u = ListingIdentity::undo($pdo, $m2, 1);
+$t('a listing hidden for another reason stays hidden after Undo, as before', !$shown($lh) && empty($u['shown']), $u);
+// CTO 1313: a listing shown by hand (Data cleanup) drops 'hidden' from its step on the next refresh, so its line no longer says hidden
+$kp = $mk('Kayenta Pottery & Crafts', 903, '928-697-0330', '70 Hwy 160');
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Kayenta Pottery', 'address' => '70 Hwy 160', 'city' => 'Kayenta', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-697-0330'], true);
+$np = (int) $res['entity_id']; $sp = (int) $pdo->query("SELECT id FROM engine_steps WHERE kind = 'identity' AND ref = 'pair:" . min($kp, $np) . ':' . max($kp, $np) . "'")->fetchColumn();
+$pdo->exec('UPDATE entities SET is_suppressed = 0 WHERE id = ' . $np);   // staff show it by hand
+ListingIdentity::beforeShow($pdo, $np, true, 1);   // the un-hide's own check refreshes the step
+$sdp = EngineCase::step($pdo, $sp);
+$lines = EngineCase::pulseSteps($pdo, fn ($t, $h, $act = null) => [$t, $h]);
+$mine = array_values(array_filter($lines, fn ($l) => str_contains((string) $l[0], '#' . $np) || str_contains((string) $l[0], '"Kayenta Pottery')));
+$t('CTO 1313: shown by hand, the step drops hidden and its line no longer says it stays hidden', $res['action'] === 'held' && empty($sdp['data']['hidden']) && $sdp['status'] === 'open' && $mine && !str_contains($mine[0][1], 'stays hidden'), [$sdp['data'], $mine]);
+// CTO 1307: a 'maybe' the ingest keeps public (not held) is sent to the recheck first, which vets it
+$la2 = $mk('Lakeside Auto Repair', 903, '', '20 Main St');
+$pre = ListingIdentity::resolve($pdo, ['name' => 'Lakeside Auto', 'zip' => '85936', 'address' => '20 Main St']);
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Lakeside Auto', 'address' => '20 Main St', 'city' => 'Lakeside', 'state' => 'AZ', 'zip' => '85936'], true);
+$nl = (int) $res['entity_id'];
+$t('CTO 1307: a maybe kept public (as live) has its pair sent to the recheck', $pre['kind'] === 'maybe' && empty($pre['hits'][0]['held']) && $res['action'] === 'created' && $shown($nl) && ListingIdentity::verdict($pdo, $nl, $la2) === 'recheck', [$pre['kind'], $res, ListingIdentity::verdict($pdo, $nl, $la2)]);
+// the town share is a cap: past it the rest is carried to the next day, no "OK it" step, and the carried one stays first in line
+$tw3 = [];
+foreach (['Alpine Feed', 'Alpine Glass', 'Alpine Tire'] as $i => $n) { $p = '928-339-03' . (40 + $i); $x = $mk($n, 903, $p, (10 + $i) . ' Elm St', 34.25, -110.03); $y = $mk($n . ' Inc', 903, $p, (10 + $i) . ' Elm St', 34.25, -110.03); $pdo->exec("UPDATE entities SET primary_zip = '85920' WHERE id IN ($x, $y)"); $tw3[] = [$x, $y]; }
+$towns = [];
+$o = ListingIdentity::recheckTick($pdo, array_merge(...$tw3), true, $towns);
+$mass = (int) $pdo->query("SELECT COUNT(*) FROM engine_steps WHERE kind = 'identity_mass'")->fetchColumn();
+$t('the town cap: 2 merged in the small town, the third pair carried, no one asked to OK it', $o['merged'] === 2 && $o['held'] >= 1 && $mass === 0 && ($towns['85920'] ?? 0) === 2, [$o, $towns, $mass]);
+$left = array_values(array_filter($tw3, fn ($p) => $shown($p[0]) && $shown($p[1])));
+$nul = $left ? (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE id IN (' . $left[0][0] . ',' . $left[0][1] . ') AND ident_checked_at IS NULL')->fetchColumn() : 0;
+$o2 = ListingIdentity::recheckTick($pdo, array_merge(...$tw3), true, $towns);
+$t('within the same job the cap holds (nothing more merged there)', $o2['merged'] === 0, $o2);
+$o3 = ListingIdentity::recheckBacklog($pdo, 60, 50, true);
+$t('the next day\'s job (a fresh share) merges the carried twin, and the backlog job ends by itself', count($left) === 1 && $nul >= 1 && !($shown($left[0][0]) && $shown($left[0][1])) && $o3['runs'] >= 1 && $o3['runs'] < 50 && !$o3['more'], [$o3, $left, $nul]);
+// CTO: the backlog's progress counts the listings carried, not the pairs (one listing can carry two)
+$t('a run reports the listings it carried as well as the pairs', isset($o3['carried']) && isset($o['carried']) && $o['carried'] <= $o['held'], [$o, $o3]);
+// Release & QA 1349: a pair sent to the recheck that the run reads and doesn't find again has 'recheck' cleared; one it finds is vetted
+$ra = $mk('Show Low Florist', 903, '928-537-0500', '30 Pine St', 34.25, -110.03); $rb = $mk('Pinetop Lumber Yard', 903, '928-367-0501', '90 Oak St', 34.13, -109.95);
+$rc1 = $mk('Lakeside Auto Body', 903, '', '22 Main St'); $rc2 = $mk('Lakeside Auto Body Shop', 903, '', '22 Main St');
+ListingIdentity::pair($pdo, $ra, $rb, 'recheck', 'test'); ListingIdentity::pair($pdo, $rc1, $rc2, 'recheck', 'test');
+$o4 = ListingIdentity::recheckTick($pdo, null, true);
+$t('a sent pair the run read and didn\'t find again: its recheck is cleared (not read every run)', ListingIdentity::verdict($pdo, $ra, $rb) === null, [$o4, ListingIdentity::verdict($pdo, $ra, $rb)]);
+$t('a sent pair the run found: decided as usual, no longer recheck', ListingIdentity::verdict($pdo, $rc1, $rc2) !== 'recheck', ListingIdentity::verdict($pdo, $rc1, $rc2));
 // Guard 1273 (2): the kind can't be read (categories gone): held, not exact
 $pdo->exec('RENAME TABLE categories TO categories_away');
 $tw = $mk('Concho Tire Shop', 903, '928-337-0990', '3 Main St');

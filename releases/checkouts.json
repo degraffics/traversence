@@ -2,52 +2,31 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/TwilioVerify.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
-   "why": "#338 \u00b7 resend #751's log masking (twilio-verify-missing)",
-   "since": "2026-12-31T15:18:58Z",
-   "expires": "2026-12-31T22:31:19Z",
-   "release": "twilio-verify-missing.zip",
-   "callers": {
-    "inbound": [
-     "website/api/twilio-webhook.php"
-    ]
-   }
-  },
-  {
-   "path": "website/api/twilio-webhook.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
-   "why": "#338 \u00b7 resend #751's log masking (twilio-verify-missing)",
-   "since": "2026-12-31T15:18:58Z",
-   "expires": "2026-12-31T22:31:19Z",
-   "release": "twilio-verify-missing.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/030-the-directory-get-local/2727-is-my-phone-number-kept-private-when-i-confirm-a-claim-by-text.md",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
-   "why": "#338 \u00b7 FAQ 2727 for the log masking (twilio-verify-missing)",
-   "since": "2026-12-31T15:19:44Z",
-   "expires": "2026-12-31T22:31:19Z",
-   "release": "twilio-verify-missing.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/ListingIdentity.php",
    "functions": [],
    "kind": "change",
    "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
    "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
    "since": "2026-12-31T18:19:35Z",
-   "expires": "2026-12-31T22:19:35Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {
+    "recheckTick": [
+     "app/lib/crawler/OpenLoads.php",
+     "app/scripts/identity_recheck_tick.php"
+    ],
+    "beforeShow": [
+     "app/lib/DataCleanup.php",
+     "app/lib/EngineCase.php",
+     "app/lib/HelpFind.php",
+     "app/lib/crawler/AutoImport.php",
+     "app/lib/crawler/IntakeStager.php"
+    ],
+    "ensureTask": [
+     "app/lib/SystemStart.php",
+     "app/lib/crawler/OpenLoads.php"
+    ]
+   }
   },
   {
    "path": "app/lib/Scheduler.php",
@@ -56,8 +35,8 @@
    "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
    "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
    "since": "2026-12-31T18:19:35Z",
-   "expires": "2026-12-31T22:19:35Z",
-   "release": "",
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
    "callers": {}
   },
   {
@@ -67,8 +46,8 @@
    "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
    "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
    "since": "2026-12-31T18:19:35Z",
-   "expires": "2026-12-31T22:19:35Z",
-   "release": "",
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
    "callers": {}
   },
   {
@@ -78,9 +57,19 @@
    "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
    "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
    "since": "2026-12-31T18:19:35Z",
-   "expires": "2026-12-31T22:19:35Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {
+    "raise": [
+     "app/lib/CrawlerIngest.php",
+     "app/lib/ListingConfidence.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/ServiceHealth.php",
+     "app/lib/crawler/OpenLoads.php",
+     "app/lib/crawler/SourceIndex.php",
+     "app/lib/crawler/Sources.php"
+    ]
+   }
   },
   {
    "path": "app/lib/CrawlerIngest.php",
@@ -100,8 +89,8 @@
    "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
    "why": "#339 \u00b7 #339 r3 part 1 new files",
    "since": "2026-12-31T18:19:39Z",
-   "expires": "2026-12-31T22:19:39Z",
-   "release": "",
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
    "callers": {}
   },
   {
@@ -111,8 +100,8 @@
    "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
    "why": "#339 \u00b7 #339 r3 part 1: hold unsafe equal-name twins (Guard No-go 1345)",
    "since": "2026-12-31T18:25:49Z",
-   "expires": "2026-12-31T22:25:49Z",
-   "release": "",
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
    "callers": {}
   },
   {
@@ -169,6 +158,35 @@
    "expires": "2026-12-31T22:37:12Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
+  },
+  {
+   "path": "app/lib/CrawlerIngest.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5kYcsarhhzLK4bvSiA",
+   "why": "release listing-dupes-r3.zip",
+   "since": "2026-12-31T18:40:52Z",
+   "expires": "2026-12-31T22:40:52Z",
+   "release": "listing-dupes-r3.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "startTask",
+    "sweep"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kMCXnnTmjFzRDVhLu",
+   "why": "#399 \u00b7 support #399: code-settled tasks run while the queue is paused, so Incoming moves to Diagnosing",
+   "since": "2026-12-31T18:43:45Z",
+   "expires": "2026-12-31T22:43:45Z",
+   "release": "",
+   "callers": {
+    "sweep": [
+     "app/lib/SupportQueue.php"
+    ]
+   }
   }
  ],
  "lapsed": [
