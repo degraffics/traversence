@@ -21762,6 +21762,28 @@
    "run": "53048534008",
    "evidence": "Actions run 53048534008 started (call st-1610-261231222821)",
    "session": "st-1610-261231222821"
+  },
+  {
+   "n": 1624,
+   "task": 1603,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread read: Done-when item 1 is Go (Verify, task #1594); the only block is 'a reply must be delivered first', and reply was refused because the Founder channel has no account to write to. handoffs/support-step4-mockup.md line 7 records Jason approved v3 ('Approve both'); handoffs/support-step4/v3-*.png exist at 1280 and 390. Ruling #419 (already met, no new mockup) stands. Decision: the reply goes to Jason through the CEO session (the only session that writes to him), as a task, not through the reply action.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The reply for this Founder-channel ticket is delivered through the CEO session, not the reply action (no account to write to). Text: Support queue step 4 mockup (v3, queue list and ticket page at 1280 and 390) is approved and verified; design/support-queue-mockup.html is in the repo, nothing built or sent.",
+     "cite": "decisions/0184; CLAUDE.md R4; handoffs/support-step4-mockup.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Deliver the ticket reply to Jason: pass the ruling text on this thread to the CEO session, record it as delivered, then Resolve",
+     "action": "reply",
+     "agent": "Customer Support Specialists"
+    }
+   ],
+   "session": "st-1603-261231222819"
   }
  ]
 }
