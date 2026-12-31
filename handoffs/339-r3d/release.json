@@ -1,0 +1,37 @@
+{
+ "ticket": 339,
+ "title": "\"Is this also yours?\" on a business's page, and the duplicate check's ledger on Data cleanup with Undo, a preview and Run now (listing-dupes r3, part 2c)",
+ "why": "Support #339 (listing-dupes), r3 part 2c, as handoffs/339-r3.md plans it; built on part 2b's files (listing-dupes-r3c, PR #3103, not live yet) and tested with them; it changes none of them and runs without them (OpenLoads uses part 2b's ListingIdentity::recheckNow once it is there, the daily-run call until then). (1) The owner's \"Is this also yours?\": when the identity check sends a pair with exactly one claimed listing to our team, the claimed listing's owner is asked too, on their business's Overview, with the other listing's public name, street address and town. Yes folds the other into theirs (ListingIdentity::merge as a person, logged with Undo; the old link opens theirs; nothing they entered changes); No keeps them apart for good; Not sure leaves it to our team. Each can be undone there for 30 days unless our team answered since. Never asked: a pair on a nation's land, at a public place or with no map point (ListingIdentity::publicPlace), a twin held hidden, or a listing another owner manages; a question that no longer stands is withdrawn. Every path that raises an identity step asks (EngineCase::raise calls IdentityOwner::fromStep); open steps raised before this release are asked by the identity job (backfill). The owner, or a role that may change the listing, answers; others see it greyed with why. Built beside ListingIdentity (part 2b's claim holds it). (2) The identity ledger on Data cleanup: the last daily check and the last check on a change in plain words, the earlier-joins check's line, every join grouped by the run that made it with Undo and Undo this run, Preview the next check (read only) and Run the check now. Words carry no record numbers. (3) OpenLoads::recheck goes the event's way (recheckNow, 'load'), so a load no longer writes the daily line (part 2b's note). (4) Data cleanup's run message names 'rechecked' (DataCleanup.php's own missing key stays for when part 2b's claim ends: noted in the hand-off). FAQ 2650 says how the question works.",
+ "changes": [
+  {"what": "A business owner is asked \"Is this also yours?\" about a listing nobody manages that may be their business listed twice: Yes, No or Not sure, each undoable for 30 days", "where": "https://traversence.com/faq.php#will-you-merge-my-claimed-listing-with-another-one"},
+  {"what": "Data cleanup shows the duplicate check: its last runs, every join with Undo and Undo this run, a preview of the next check and Run now", "where": "https://traversence.com/admin/insights/cleanup#twins"}
+ ],
+ "scope": [
+  "app/lib/IdentityOwner.php",
+  "app/lib/IdentityLedger.php",
+  "app/lib/EngineCase.php",
+  "app/lib/crawler/OpenLoads.php",
+  "app/admin/cleanup-console.php",
+  "app/business/portal.php",
+  "website/business/router.php",
+  "website/business/api.php",
+  "app/scripts/identity_recheck_tick.php",
+  "app/ui/faq/030-the-directory-get-local/2650-will-you-merge-my-claimed-listing-with-another-one.md"
+ ],
+ "map": "handoffs/339-map.json",
+ "tests": [
+  "tools/identity-tests/variants.php",
+  "tools/identity-tests/variants-db.php",
+  "tools/identity-tests/owner-ledger-db.php",
+  "tools/release-b-tests/identity.php"
+ ],
+ "renders": "handoffs/339-r3/2c/ (cleanup, cleanup-preview, portal-owner, portal-viewer at 390 and 1280; no sideways scroll at 390)",
+ "data_reason": "No migration. New engine_steps rows of kind 'identity_owner' (one per pair, the owner's question); an owner's Yes is a merge into identity_merges with its Undo (the other listing hidden with same_as, never deleted); No writes identity_pairs 'different'; every Undo puts back what was there and reopens the questions. The ledger's Undo and Undo this run undo identity_merges rows exactly (ListingIdentity::undo). The preview writes nothing. Run now runs the daily job's own writes. Nothing is deleted.",
+ "evidence": [
+  "php tools/identity-tests/variants-db.php on MariaDB 10.11 (schema.sql + handoffs/339-r2/bench.sql, fresh each run), the live mirror fbc5dcb (Sync 19:58 UTC; this release's files unchanged since 21dfeec) with part 2b's zip and this zip over it: 92 ok, 0 failed (part 2b's 91, and owner-ledger-db.php's 39 as one case)",
+  "php tools/identity-tests/owner-ledger-db.php (new fixtures): 39 ok, 0 failed: asked for a claimed pair, never on a nation's land, at a public place, with no point, both claimed or held hidden; Yes, No, Not sure and each Undo; answering again and another business's question refused; Undo greyed and refused once our team answered; withdrawn when the other is claimed; backfill safe twice; the preview changes nothing; a run's joins grouped and Undo this run; a load's recheck on the event's line; words without record numbers",
+  "php tools/identity-tests/variants.php: 90 ok, 0 failed (as live)",
+  "php tools/release-b-tests/identity.php with handoffs/339-r3.md's engine_steps prep: 35 ok, 1 failed, the same as the live mirror ('gaps filled only (hours copied, phone kept)', Release & QA move 1351)"
+ ],
+ "switch": ""
+}
