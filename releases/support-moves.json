@@ -17272,6 +17272,23 @@
    "verdict": "notpage",
    "sha": "19640c590ad43e43c132d74458e8faf70bf5b47b8e33efd7d32f2c439ccef902",
    "at": "2026-12-31T16:45:48Z"
+  },
+  {
+   "n": 1291,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build re-gate, #339 r2: No-go on zip sha256 19640c59\u2026f902 (PR #3094 head de0bbfc6; the sha matches). Ordinary same-name updates are unchanged: an equal squash or the same name key keeps live's kind (probe: 'Show Low Pharmacy'/'Show Low Pharmacy Inc' same; 'Pine Cafe'/'The Pine Cafe' same; live and new agree). Blocking, a regression on the import paths: relate() now turns any name-inside-name pair into 'maybe' (held), including pairs live already matched before r2. I ran relate() from the live code and from this build on the same inputs (same phone, same address, no points). 'Hopi Cultural Center'/'Hopi Cultural Center Restaurant': live same, new maybe held. 'Smith'/'Smith Dental': live covered, new maybe held. 'Joes Pizza'/'Joes Pizza and Pasta' and 'Walmart'/'Walmart Supercenter': live place, new maybe held. resolve() clears a hold only after publicPlace answers no, which needs a point, a non-public kind and off nation land. So for a public place, nation land, or a pair with no point, every resolve() caller now gets 'maybe' where live matched. CrawlerIngest.php:449 links only on same or covered, so it now INSERTs a new entity: a duplicate listing, the opposite of #339, e.g. 'Apache Justice of the Peace' beside 'Apache County Justice of the Peace'. NpiBulk:191 and OpenLoads:131 now stage such a candidate as new rather than counting it listed; IntakeStager's approve has a 'maybe' branch, so the staging path holds it. Fix at the cause: hold only what r2 newly made same, i.e. when the squash path is what promoted the pair. Where AutoImport::relationTo already said same or covered, keep that kind and set held only to block exact (no merge or fold by itself). Then the import paths match live, and nothing merges by containment at a public place or on nation land. Add fixtures for live same/covered containment pairs whose kind stays unchanged, and a CrawlerIngest-shaped check that such a pair is matched rather than inserted. variants.php on this build: run here, see below. Not rerun: variants-db (the logic it tests is unchanged since 1285, apart from the hold).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3094"
+   ],
+   "evidence": "Gate build: No-go. Build re-gate, #339 r2: No-go on zip sha256 19640c59\u2026f902 (PR #3094 head de0bbfc6; the sha matches). Ordinary same-name updates are unchanged: an equal squash or the same name key keeps live's kind (probe: 'Show Low Pharmacy'/'Show Low Pharmacy Inc' same; 'Pine Cafe'/'The Pine Cafe' same; live and new agree). Blocking, a regression on the import paths: relate() now turns any name-inside-name pair into 'maybe' (held), including pairs live already matched before r2. I ran relate() from the live code and from this build on the same inputs (same phone, same address, no points). 'Hopi Cultural Center'/'Hopi Cultural Center Restaurant': live same, new maybe held. 'Smith'/'Smith Dental': live covered, new maybe held. 'Joes Pizza'/'Joes Pizza and Pasta' and 'Walmart'/'Walmart Supercenter': live place, new maybe held. resolve() clears a hold only after publicPlace answers no, which needs a point, a non-public kind and off nation land. So for a public place, nation land, or a pair with no point, every resolve() caller now gets 'maybe' where live matched. CrawlerIngest.php:449 links only on same or covered, so it now INSERTs a new entity: a duplicate listing, the opposite of #339, e.g. 'Apache Justice of the Peace' beside 'Apache County Justice of the Peace'. NpiBulk:191 and OpenLoads:131 now stage such a candidate as new rather than counting it listed; IntakeStager's approve has a 'maybe' branch, so the staging path holds it. Fix at the cause: hold only what r2 newly made same, i.e. when the squash path is what promoted the pair. Where AutoImport::relationTo already said same or covered, keep that kind and set held only to block exact (no merge or fold by itself). Then the import paths match live, and nothing merges by containment at a public place or on nation land. Add fixtures for live same/covered containment pairs whose kind stays unchanged, and a CrawlerIngest-shaped check that such a pair is matched rather than inserted. variants.php on this build: r",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "19640c590ad43e43c132d74458e8faf70bf5b47b8e33efd7d32f2c439ccef902",
+   "at": "2026-12-31T16:47:03Z"
   }
  ]
 }
