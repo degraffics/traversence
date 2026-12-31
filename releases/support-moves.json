@@ -19443,6 +19443,134 @@
    "key": "sm-scrub-ba-history",
    "context_k": 75,
    "at": "2026-12-31T19:39:08Z"
+  },
+  {
+   "n": 1450,
+   "event": "record",
+   "kind": "result",
+   "note": "r3d2b2 fail closed (Guard No-go 1438, CTO 1439): after foldKeep() a name or address with any letter the site can't make plain is refused (slug '', name '', 'uses letters the site can't check; use plain letters'); held names' unfoldable letters match one letter or none (held 'T\u01eb\u0301 Ntsaa Wash' refuses 'To Ntsaa Wash'); nation check folded and squeezed ('Nav\u0430jo Country', 'NavajoCountry' refused). zone-guard 155 ok (22 new; also under php -n with iconv LC_ALL=C and with neither), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed on mirror 806ff98 full tree. Zip check clean, preflight passed. Handover zip sha256 89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f, PR #3097 head 9d696b49.",
+   "role": "builder",
+   "session": "session_01CXLi5ivtHVyDYZksQY9hUp",
+   "links": [],
+   "evidence": "r3d2b2 fail closed (Guard No-go 1438, CTO 1439): after foldKeep() a name or address with any letter the site can't make plain is refused (slug '', name '', 'uses letters the site can't check; use plain letters'); held names' unfoldable letters match one letter or none (held 'T\u01eb\u0301 Ntsaa Wash' refuses 'To Ntsaa Wash'); nation check folded and squeezed ('Nav\u0430jo Country', 'NavajoCountry' refused). zone-guard 155 ok (22 new; also under php -n with iconv LC_ALL=C and with neither), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed on mirror 806ff98 full tree. Zip check clean, preflight passed. Handover zip sha256 89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f, PR #3097 head 9d696b49.",
+   "ticket": 326,
+   "context_k": 110,
+   "at": "2026-12-31T19:40:43Z"
+  },
+  {
+   "n": 1451,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. place-funnel-r3d2b2 fail-closed rebuild: the one visible addition is the refusal reason 'uses letters the site can't check; use plain letters', which is plain and true and tells staff what to do. Otherwise as approved. Design: approved.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. place-funnel-r3d2b2 fail-closed rebuild: the one visible addition is the refusal reason 'uses letters the site can't check; use plain letters', which is plain and true and tells staff what to do. Otherwise as approved. Design: approved.",
+   "ticket": 326,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
+   "at": "2026-12-31T19:41:14Z"
+  },
+  {
+   "n": 1452,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3d2b2 (place-funnel-r3d2b2.zip 89fcf7e7, PR #3097 head 9d696b49) on mirror 806ff98 (Sync 19:27 UTC). Zip check clean as the builder's session (5 files changed, nothing dropped, only website/ and app/). Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver all pass. zone-guard under php -n at LC_ALL=C: 155 ok with mbstring/ctype/pdo/pdo_sqlite and neither intl nor iconv (Normalizer and iconv absent, the built-in map alone), and 155 ok with iconv added; 155 ok with full extensions. Map check Go. No migrations; zone_naming is CREATE TABLE IF NOT EXISTS in code, add-only, columns and keys guarded by information_schema (R11, R34). Added lines lint clean and use nothing past PHP 8.0 (str_contains/str_starts_with only; R37). No runtime reads of app/migrations, handoffs, tools or design (the mentions are existing comments and admin text, unchanged). deliveries/ untouched. Not run: send.py --check (the alignment hook refuses send.py from a session; release-send runs it). Note: -d disable_classes=Normalizer under PHP 8.3 leaves the class defined with no methods, so foldKeep's class_exists check calls it and fails; that is an artificial setup with no real host behind it, not a block.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3d2b2 (place-funnel-r3d2b2.zip 89fcf7e7, PR #3097 head 9d696b49) on mirror 806ff98 (Sync 19:27 UTC). Zip check clean as the builder's session (5 files changed, nothing dropped, only website/ and app/). Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver all pass. zone-guard under php -n at LC_ALL=C: 155 ok with mbstring/ctype/pdo/pdo_sqlite and neither intl nor iconv (Normalizer and iconv absent, the built-in map alone), and 155 ok with iconv added; 155 ok with full extensions. Map check Go. No migrations; zone_naming is CREATE TABLE IF NOT EXISTS in code, add-only, columns and keys guarded by information_schema (R11, R34). Added lines lint clean and use nothing past PHP 8.0 (str_contains/str_starts_with only; R37). No runtime reads of app/migrations, handoffs, tools or design (the mentions are existing comments and admin text, unchanged). deliveries/ untouched. Not run: send.py --check (the alignment hook refuses send.py from a session; release-send runs it). Note: -d disable_classes=Normalizer under PHP 8.3 leaves the class defined with no methods, so foldKeep's class_exists check calls it and fails; that is an artificial setup with no real host behind it, not a block.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
+   "at": "2026-12-31T19:43:57Z"
+  },
+  {
+   "n": 1453,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go on 89fcf7e7 (PR #3097 head 9d696b49; only ZoneSuggester.php and release.json changed since 3b7f13c7, plan (1)-(9) unchanged). Passed: (1) fail-closed $unplain on both slots, shape and non-shape lines, and the nation check foldNorm/squeeze; no throw path (invalid UTF-8 makes preg_split /u return false: no line read). (3) PHP 8.0 syntax; 155 under php -n with neither intl nor iconv, with iconv, and with intl, all at LC_ALL=C. (5) on mirror 806ff98 full tree, zip laid over: zone-guard 155, zone-adopt 49, zone-suggester 48, place-resolver 45 (from the repo root), zone-visible 38, 0 failed. Blocking (2): [A] With ONLY 'T\u01eb\u0301 Ntsaa Wash' held, 'Tntsaawash' is TAKEN in all three foldings (intl, iconv at C, map alone): FOLD_MAP now maps \u01eb to o, so heldPattern() gives /tontsaawash/ with no wildcard. zone-guard passes only because 'T\u02ae Ntsaa Wash' is held in the same fixture (its t[a-z0-9]?ntsaawash catches it). Fix: in heldPattern() every letter that is non-ASCII in the raw held name (before FOLD_MAP and mark-stripping) becomes optional, e.g. (?:<its fold>|[a-z0-9])? , and test each held fixture alone. [B] Catastrophic backtracking fails OPEN: a held name with 20+ unfoldable letters (e.g. 'Abc'+20 Cherokee+'Zq') against a 200-char typed name hits 'Backtrack limit exhausted' in 1 ms (JIT) / 10 ms (no JIT); preg_match returns false, which $isHeld and the nation loop read as not held: 'Abc xxx\u2026(120) zq then Abc zq' is not refused though 'Abc zq' alone matches. Fix: collapse runs of wildcards to [a-z0-9]{0,n} (and use possessive/atomic where safe), and treat preg_match() !== 0 (false = error) as held/refused; add a test with a 30-wildcard held name and a 200-char input. Non-blocking: the docblock for UNPLAIN_WHY sits between FOLD_MAP's docblock and FOLD_MAP. Hand-off for the session manager: builder session_01CXLi5hTs3bU8BqdZhRSxBQ is at 176k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jcs6gfvzXdQWGoFqu",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go on 89fcf7e7 (PR #3097 head 9d696b49; only ZoneSuggester.php and release.json changed since 3b7f13c7, plan (1)-(9) unchanged). Passed: (1) fail-closed $unplain on both slots, shape and non-shape lines, and the nation check foldNorm/squeeze; no throw path (invalid UTF-8 makes preg_split /u return false: no line read). (3) PHP 8.0 syntax; 155 under php -n with neither intl nor iconv, with iconv, and with intl, all at LC_ALL=C. (5) on mirror 806ff98 full tree, zip laid over: zone-guard 155, zone-adopt 49, zone-suggester 48, place-resolver 45 (from the repo root), zone-visible 38, 0 failed. Blocking (2): [A] With ONLY 'T\u01eb\u0301 Ntsaa Wash' held, 'Tntsaawash' is TAKEN in all three foldings (intl, iconv at C, map alone): FOLD_MAP now maps \u01eb to o, so heldPattern() gives /tontsaawash/ with no wildcard. zone-guard passes only because 'T\u02ae Ntsaa Wash' is held in the same fixture (its t[a-z0-9]?ntsaawash catches it). Fix: in heldPattern() every letter that is non-ASCII in the raw held name (before FOLD_MAP and mark-stripping) becomes optional, e.g. (?:<its fold>|[a-z0-9])? , and test each held fixture alone. [B] Catastrophic backtracking fails OPEN: a held name with 20+ unfoldable letters (e.g. 'Abc'+20 Cherokee+'Zq') against a 200-char typed name hits 'Backtrack limit exhausted' in 1 ms (JIT) / 10 ms (no JIT); preg_match returns false, which $isHeld and the nation loop read as not held: 'Abc xxx\u2026(120) zq then Abc zq' is not refused though 'Abc zq' alone matches. Fix: collapse runs of wildcards to [a-z0-9]{0,n} (and use possessive/atomic where safe), and treat preg_match() !== 0 (false = error) as held/refused; add a test with a 30-wildcard held name and a 200-char input. Non-blocking: the docblock for UNPLAIN_WHY sits between FOLD_MAP's docblock and FOLD_MAP. Hand-off for the session manager: builder session_01CXLi5hTs3bU8BqdZhRSxBQ is at 176k context, past 150k, so no further round from that session: it writes handoffs/326-<release>.md and the session manag",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
+   "handoff_for": [
+    "session_01CXLi5hTs3bU8BqdZhRSxBQ"
+   ],
+   "at": "2026-12-31T19:44:22Z"
+  },
+  {
+   "n": 1454,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 9798f6e16565b4e1c63a95192c5a69b583e8237c for PR #3099 sq-drain-399.zip (sha256 de5af80cb625fcfe16020178c2f50ef550a6e915aa758379e98c7c6048ca5815): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 9798f6e16565b4e1c63a95192c5a69b583e8237c for PR #3099 sq-drain-399.zip (sha256 de5af80cb625fcfe16020178c2f50ef550a6e915aa758379e98c7c6048ca5815): send.py passed; merging.",
+   "ticket": 399,
+   "at": "2026-12-31T19:44:27Z"
+  },
+  {
+   "n": 1455,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3099 sq-drain-399.zip (sha256 de5af80cb625fcfe16020178c2f50ef550a6e915aa758379e98c7c6048ca5815): sq-drain-399.zip is in main (9798f6e16, PR #3099), run https://github.com/degraffics/traversence/actions/runs/53026506370.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3099 sq-drain-399.zip (sha256 de5af80cb625fcfe16020178c2f50ef550a6e915aa758379e98c7c6048ca5815): sq-drain-399.zip is in main (9798f6e16, PR #3099), run https://github.com/degraffics/traversence/actions/runs/53026506370.",
+   "ticket": 399,
+   "at": "2026-12-31T19:44:38Z"
+  },
+  {
+   "n": 1456,
+   "event": "record",
+   "kind": "result",
+   "note": "r3 part 2b built (listing-dupes-r3c, zip sha256 7c2e9ae0a8ca1d580a9a64582933e058433b74c13bbee4ad0d992261634098be, PR #3103 head 751b2b7): the identity recheck runs on events (R38): pairs from the live-pairs pass and Data cleanup at once, and a listing's name/phone/address/ZIP write (Identity::listingWrote) rechecked once at the request's end, same rules, the day's town share across events, past 300 or switched off first in line; a person's last change is a person's (never merged by code); CTO 1405 (a)(b)(c); no record numbers in staff steps; FAQ 2600 (Release & QA 1415). variants-db 91/0 (live 74/1), variants 90/0, identity.php 35/1 as live. Zip check clean, preflight passed; waits for build and CTO tier4. Split: part 2c (owner's 'Is this also yours?', the ledger page, design gate) in handoffs/339-r3.md.",
+   "role": "builder",
+   "session": "session_01CXLi5mAJETAcAY9gkJVx6T",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3103"
+   ],
+   "evidence": "r3 part 2b built (listing-dupes-r3c, zip sha256 7c2e9ae0a8ca1d580a9a64582933e058433b74c13bbee4ad0d992261634098be, PR #3103 head 751b2b7): the identity recheck runs on events (R38): pairs from the live-pairs pass and Data cleanup at once, and a listing's name/phone/address/ZIP write (Identity::listingWrote) rechecked once at the request's end, same rules, the day's town share across events, past 300 or switched off first in line; a person's last change is a person's (never merged by code); CTO 1405 (a)(b)(c); no record numbers in staff steps; FAQ 2600 (Release & QA 1415). variants-db 91/0 (live 74/1), variants 90/0, identity.php 35/1 as live. Zip check clean, preflight passed; waits for build and CTO tier4. Split: part 2c (owner's 'Is this also yours?', the ledger page, design gate) in handoffs/339-r3.md.",
+   "ticket": 339,
+   "context_k": 175,
+   "at": "2026-12-31T19:45:19Z"
+  },
+  {
+   "n": 1457,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. listing-dupes-r3c (part 2b): the identity recheck on events (live pairs, Data cleanup, edits to name, phone, address or ZIP). No page change except FAQ 2600's wording (Release & QA's 1415 nit), which is plain and true. Design: approved, text only.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. listing-dupes-r3c (part 2b): the identity recheck on events (live pairs, Data cleanup, edits to name, phone, address or ZIP). No page change except FAQ 2600's wording (Release & QA's 1415 nit), which is plain and true. Design: approved, text only.",
+   "ticket": 339,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "7c2e9ae0a8ca1d580a9a64582933e058433b74c13bbee4ad0d992261634098be",
+   "at": "2026-12-31T19:45:51Z"
+  },
+  {
+   "n": 1458,
+   "event": "record",
+   "kind": "start",
+   "note": "r3 part 2c",
+   "role": "builder",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "links": [],
+   "evidence": "r3 part 2c",
+   "ticket": 339,
+   "context_k": 30,
+   "at": "2026-12-31T19:46:26Z"
   }
  ]
 }
