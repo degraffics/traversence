@@ -17186,6 +17186,23 @@
    "verdict": "notpage",
    "sha": "216f242064c590754758cdbc0a697a1d71dc6dd66e04ec401f65ac9a09961013",
    "at": "2026-12-31T16:36:40Z"
+  },
+  {
+   "n": 1285,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build re-gate, #339 r2 (listing-dupes-r2): Go on zip sha256 216f2420\u20261013 (PR #3094 head 61166c45; the sha matches; the zip holds only ListingIdentity.php, FAQ 2600 and release.json). It fixes the Guard's No-go 1278. Against the zip I gated at 1276 (9e1d63ee), only publicPlace changed: with no point on either listing or the find it now returns held, and shapesLoaded() (Nations::ready plus a row in nation_shapes, asked every time) treats an empty table as not loaded, holding the pair and opening the ticket. Run by me on a lay-over of mirror ec514a7: php -l clean; variants.php 77/0; my 1267 probe still holds (Circle K E/W and Dollar General N/S not exact). variants-db.php on a fresh MariaDB (schema.sql plus the identity columns and tables): 12 passed, 0 failed, including the empty-shapes subprocess (2/0) and the no-shapes one (1/0). Note for the CTO, not blocking: with containment held whenever no point exists, a business pair with no coordinates on either side and a shorter name inside a longer one goes to the identity queue instead of merging. That's the conservative side; the equal-squash case (McDonald's / Mc Donald's) is unaffected. Not run here: the 32 identity tests.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5kRDdfxHzCkyginuv1",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3094"
+   ],
+   "evidence": "Gate build: Go. Build re-gate, #339 r2 (listing-dupes-r2): Go on zip sha256 216f2420\u20261013 (PR #3094 head 61166c45; the sha matches; the zip holds only ListingIdentity.php, FAQ 2600 and release.json). It fixes the Guard's No-go 1278. Against the zip I gated at 1276 (9e1d63ee), only publicPlace changed: with no point on either listing or the find it now returns held, and shapesLoaded() (Nations::ready plus a row in nation_shapes, asked every time) treats an empty table as not loaded, holding the pair and opening the ticket. Run by me on a lay-over of mirror ec514a7: php -l clean; variants.php 77/0; my 1267 probe still holds (Circle K E/W and Dollar General N/S not exact). variants-db.php on a fresh MariaDB (schema.sql plus the identity columns and tables): 12 passed, 0 failed, including the empty-shapes subprocess (2/0) and the no-shapes one (1/0). Note for the CTO, not blocking: with containment held whenever no point exists, a business pair with no coordinates on either side and a shorter name inside a longer one goes to the identity queue instead of merging. That's the conservative side; the equal-squash case (McDonald's / Mc Donald's) is unaffected. Not run here: the 32 identity tests.",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "216f242064c590754758cdbc0a697a1d71dc6dd66e04ec401f65ac9a09961013",
+   "at": "2026-12-31T16:37:32Z"
   }
  ]
 }
