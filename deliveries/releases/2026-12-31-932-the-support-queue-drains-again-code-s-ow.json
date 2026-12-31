@@ -1,0 +1,34 @@
+{
+    "id": 932,
+    "title": "The support queue drains again: code's own checks run while the queue is paused, so every Incoming ticket is picked up (support #399)",
+    "why": "Support #399 (sm-queue-not-draining, machinery fix, 0184 §8): 365 Incoming, 0 Diagnosing. Cause: app/data/support-paused.json (Jason, 2026-12-23; together list of 15, #2532) holds every other ticket behind one turn, and SupportRun::startTask held a ticket's tasks before code could settle any, so the $0 Diagnostic and Confirm category and area never ran and nothing was picked up (Incoming to Diagnosing needs a task Done or Running). Fix: the pause stops runs (sessions, Batch, build jobs), never code: a held ticket's code-settled task is done on its event, and the clock's sweep (SupportRun::codeReady, 20 s and 50 tasks a run, in the queue's order) does the backlog; a task code can't settle stays held, marked CODE_TRIED, and is not looked at again; a full stop still holds everything. No run is started; AdrCheck's AI stays inside its own cap.",
+    "proposals": "",
+    "zip": "sq-drain-399.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "32536d60a319862c2e5c7c7d32a9ba03e47672a8ae1dee9f4f9c05ca340c7b00",
+            "size": 264476,
+            "live_was": "b9d6223ee589f37c9bdf1479deae7a5b8ef1063cce6c45f8488788fafd7022cd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T19:44:40+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-drain-399.zip: 1 files."
+        }
+    ]
+}
