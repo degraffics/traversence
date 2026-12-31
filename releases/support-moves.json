@@ -14513,6 +14513,21 @@
    "verdict": "go",
    "sha": "060a34fdff92d6b892c82beea5e5111cf139479f25064c6a8e52bafb3f1ed9f6",
    "at": "2026-12-31T03:12:01Z"
+  },
+  {
+   "n": 1082,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3d1 build Go (PR #3074 head fa96a36, mirror 0be09a6). Checked against 1075's conditions. (1) UNIQUE(hub_id, version): ZoneSuggester::uniqueVersions adds it only after information_schema shows hub_version missing, and only with no duplicate pairs. It also drops r3b's KEY hub, which the unique key covers. I ran it on MariaDB from r3b's live schema. Clean (2 rows): ensure() twice gives UNIQUE hub_version, rows unchanged, no ticket. Duplicates (3 rows, (1,2) twice): ensure() twice leaves no row changed and KEY hub kept, no unique key, and the keyed ticket zone-snapshots-duplicate-versions sent each time, deduped by its id (R34, safe twice). (2) FAQ 0552 (how to see which area a town or community is in) is in the zip. (3) The chip: a community, town or sub-group page shows one 'In <area>' chip, the first geo_hub in its parents (today's area only), escaped, and that area's theme isn't repeated in Part of. The hero trail is removed (R17: no breadcrumbs). PlaceScope's theme towns: int-cast ids only, '' on failure. Tests ec=0 paused and unpaused: themes 81, zone-suggester 48, zones-coming-soon 10, place-resolver 45, place-cleanup 65, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3d1 build Go (PR #3074 head fa96a36, mirror 0be09a6). Checked against 1075's conditions. (1) UNIQUE(hub_id, version): ZoneSuggester::uniqueVersions adds it only after information_schema shows hub_version missing, and only with no duplicate pairs. It also drops r3b's KEY hub, which the unique key covers. I ran it on MariaDB from r3b's live schema. Clean (2 rows): ensure() twice gives UNIQUE hub_version, rows unchanged, no ticket. Duplicates (3 rows, (1,2) twice): ensure() twice leaves no row changed and KEY hub kept, no unique key, and the keyed ticket zone-snapshots-duplicate-versions sent each time, deduped by its id (R34, safe twice). (2) FAQ 0552 (how to see which area a town or community is in) is in the zip. (3) The chip: a community, town or sub-group page shows one 'In <area>' chip, the first geo_hub in its parents (today's area only), escaped, and that area's theme isn't repeated in Part of. The hero trail is removed (R17: no breadcrumbs). PlaceScope's theme towns: int-cast ids only, '' on failure. Tests ec=0 paused and unpaused: themes 81, zone-suggester 48, zones-coming-soon 10, place-resolver 45, place-cleanup 65, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "060a34fdff92d6b892c82beea5e5111cf139479f25064c6a8e52bafb3f1ed9f6",
+   "at": "2026-12-31T03:12:25Z"
   }
  ]
 }
