@@ -20142,6 +20142,27 @@
    "run": "53030300417",
    "evidence": "Actions run 53030300417 started (call st-422-261231200505)",
    "session": "st-422-261231200505"
+  },
+  {
+   "n": 1500,
+   "task": 422,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Decided at Tier II, nothing to Jason. Open item: a server-side signed-in smoke check needs a stored staff test login. Not built. Already set: TestAccounts shows logins once and never keeps them (release 794 record); R7 live data only via test accounts and live-read.yml; same as CEO rulings on tasks 93, 124 and 142. The signed-in read stays live-read.yml's support option; the server smoke check reports couldn't check on a sign-in redirect (release smoke-signin-2271). Storing a login would be a new Tier 4 security decision needing its own ticket and map; none opened (R5). Checked now: tools/gate-tooling-tests/test_gate_tooling.py Ran 23 OK (1 skipped), no FAIL; tools/release-tests/smoke-signin-2271.php no fail lines. map_check.py and handoffs/2271-map.json exist. The work goes on to Verifying.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Server-side signed-in smoke check not built: it would need a stored staff test login (new Tier 4 security decision, needs its own ticket and map; none opened, R5). The server smoke check reports couldn't check on a sign-in redirect; the signed-in read is live-read.yml support. All other items delivered under #2271.",
+     "cite": "TestAccounts (release 794 record); R7; handoffs/gate-tooling-2271-handoff.md; rulings on tasks 93, 124, 142"
+    },
+    {
+     "type": "task_done",
+     "task_id": 422,
+     "evidence": "Ruling recorded; gate tests pass (23 OK)."
+    }
+   ],
+   "session": "st-422-261231200505"
   }
  ]
 }
