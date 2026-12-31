@@ -15768,6 +15768,20 @@
    "evidence": "PR #3079 (head 57de5b6db592611329f54ce9682526aece2381f7) reviewed: Go, ready for its R19 merge. Its one commit beyond main changes support_move.py, support_gates.py, the README line and the new test. (1) Can a record count for a ticket it wasn't meant for? No. support_move.numeric_key turns an all-digit --key into --ticket only when no --ticket is given or the two match, and it refuses when they differ; 0 and non-digit keys are untouched. support_gates.digit_key reads an all-digit key as that ticket number, used by linked, thread and all_records only after a move's own ticket. Every all-digit key already on main is '322' or '326' (moves 1062\u20131141, 39 records), and each note names that support ticket's own work (C2e or r3c\u2013r3d2b1). None is a Work-queue id or meant for another ticket. Effect: those PM, design and Tier 4 records now count on #322 and #326, which is the intent. (2) A non-digit key is unchanged (kept as given; tested). Tests: test_numeric_key 9, gates_test 20, test_gate_per_sha 6, test_support_only_gates 14, rules-tests 119, all passing. test_gate_role_accepted fails 2 (WaitIsToldOnThePR) the same on main alone, so that's not this PR. Suggest a ticket for it.",
    "key": "sm-numeric-key",
    "at": "2026-12-31T14:51:28Z"
+  },
+  {
+   "n": 1177,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3081 open (head 38e3bc2): release-live read deliveries/ from the working copy (sparse checkouts have none: the 'Nothing to release' on #923/#924); now reads main's delivery log via git, matches release with or without .zip; claims-on-live.yml runs release-live --push on each 'Delivery <name>: live (release #N, byte-checked)' commit. Replayed on checkouts.json at ce028d99^: all 39 r3d2a/r3d2b1/C2e claims returned. Test tools/workflow-tests/test_claims_on_live.py. Awaiting Release & QA review.",
+   "role": "builder",
+   "session": "session_01CXLi5j4c8EeSFo4d3toKRy",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3081"
+   ],
+   "evidence": "PR #3081 open (head 38e3bc2): release-live read deliveries/ from the working copy (sparse checkouts have none: the 'Nothing to release' on #923/#924); now reads main's delivery log via git, matches release with or without .zip; claims-on-live.yml runs release-live --push on each 'Delivery <name>: live (release #N, byte-checked)' commit. Replayed on checkouts.json at ce028d99^: all 39 r3d2a/r3d2b1/C2e claims returned. Test tools/workflow-tests/test_claims_on_live.py. Awaiting Release & QA review.",
+   "key": "sm-claims-on-live",
+   "at": "2026-12-31T14:52:18Z"
   }
  ]
 }
