@@ -14075,6 +14075,21 @@
    "verdict": "go",
    "sha": "1ab1d1ad0971fe2df2636ef82a1becbe71c33e076bd3f5aaa7a28ad1c49ac2a0",
    "at": "2026-12-31T01:27:12Z"
+  },
+  {
+   "n": 1050,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Go on r3c2 against mirror 50555e3. Reads only: forTown is one prepared SELECT DISTINCT theme_id from theme_links by (target_type, target_key) via PlaceResolver::townKey, forArea one prepared join theme_links-anchors-micro_clusters by geo_hub_id; both then use the memoized Themes::all (no extra queries, no N+1, called once per page at line 648). Both catch Throwable and return [], guard empty name/state and id<=0; tags escaped with tv_e (url, name, kind_label). Nothing reads ?by= any more, so ?by=theme lands on the one Areas list (R26). No writes, no ensure() from the new reads, no DDL. PHP 8.0 clean (non-capturing catch is 8.0; no readonly/enum); php -l clean. Bounded: theme_links is today's seeded towns (~80-line zone-towns.php), and the lookup is covered by UNIQUE theme_target (theme_id, target_type, target_key), a covering index scan. Follow-up for r3d/r3e (not blocking): add an index on theme_links (target_type, target_key) before listings/guides/stories are linked and the table grows, and confirm anchors (name, state) and micro_clusters (geo_hub_id) indexes on live, which aren't in the mirror's schema files.",
+   "role": "cto",
+   "session": "session_01CXLi5gaa61Sag1yoJpogzY",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Go on r3c2 against mirror 50555e3. Reads only: forTown is one prepared SELECT DISTINCT theme_id from theme_links by (target_type, target_key) via PlaceResolver::townKey, forArea one prepared join theme_links-anchors-micro_clusters by geo_hub_id; both then use the memoized Themes::all (no extra queries, no N+1, called once per page at line 648). Both catch Throwable and return [], guard empty name/state and id<=0; tags escaped with tv_e (url, name, kind_label). Nothing reads ?by= any more, so ?by=theme lands on the one Areas list (R26). No writes, no ensure() from the new reads, no DDL. PHP 8.0 clean (non-capturing catch is 8.0; no readonly/enum); php -l clean. Bounded: theme_links is today's seeded towns (~80-line zone-towns.php), and the lookup is covered by UNIQUE theme_target (theme_id, target_type, target_key), a covering index scan. Follow-up for r3d/r3e (not blocking): add an index on theme_links (target_type, target_key) before listings/guides/stories are linked and the table grows, and confirm anchors (name, state) and micro_clusters (geo_hub_id) indexes on live, which aren't in the mirror's schema files.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1ab1d1ad0971fe2df2636ef82a1becbe71c33e076bd3f5aaa7a28ad1c49ac2a0",
+   "at": "2026-12-31T01:29:48Z"
   }
  ]
 }
