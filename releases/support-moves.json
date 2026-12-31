@@ -14569,6 +14569,21 @@
    "evidence": "release-send: PR #3074 (place-funnel-r3d1.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
    "ticket": 326,
    "at": "2026-12-31T03:20:37Z"
+  },
+  {
+   "n": 1086,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3d1 re-gate, build Go (PR #3074 head 9508fda, mirror 0be09a6). This answers the CTO's No-go at 1083. api/place.php's hub-level and zone-level children now read PlaceScope::zoneCounts and zoneCommunities: each zone counted by its own scope, with its theme towns' communities (Themes::clusterIds, int-cast), the same as /hub/ and the directory count. discovery's points add the theme's cluster ids the same way. Only ints are interpolated; the hub id is bound; $base is the existing internal filter. Note: zoneCounts runs one COUNT per zone (about 15 for Ancient America) where it used to be one grouped query; that's fine at today's size. The rest is unchanged from 1082 (the unique key on MariaDB, FAQ 0552, the 'In <area>' chip). Tests ec=0 paused and unpaused: themes 80, theme-scope 8 (new), zone-suggester 48, zones-coming-soon 10, place-resolver 45, place-cleanup 65, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3d1 re-gate, build Go (PR #3074 head 9508fda, mirror 0be09a6). This answers the CTO's No-go at 1083. api/place.php's hub-level and zone-level children now read PlaceScope::zoneCounts and zoneCommunities: each zone counted by its own scope, with its theme towns' communities (Themes::clusterIds, int-cast), the same as /hub/ and the directory count. discovery's points add the theme's cluster ids the same way. Only ints are interpolated; the hub id is bound; $base is the existing internal filter. Note: zoneCounts runs one COUNT per zone (about 15 for Ancient America) where it used to be one grouped query; that's fine at today's size. The rest is unchanged from 1082 (the unique key on MariaDB, FAQ 0552, the 'In <area>' chip). Tests ec=0 paused and unpaused: themes 80, theme-scope 8 (new), zone-suggester 48, zones-coming-soon 10, place-resolver 45, place-cleanup 65, town-nearby 51. Zipcheck clean (only the builder's own claims); php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "c1b7cafe1bb5b6131662f25b72a59d263e61f3c3941acd8a4d7196b8fa48777f",
+   "at": "2026-12-31T03:21:55Z"
   }
  ]
 }
