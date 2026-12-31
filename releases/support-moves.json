@@ -18895,6 +18895,21 @@
    "verdict": "approve",
    "sha": "e10fb6e0d28f5b9e48d128f50b01cb4a1fb6ceb25b7872b6081b4fa4ab9ae4ba",
    "at": "2026-12-31T19:08:04Z"
+  },
+  {
+   "n": 1410,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 CTO Go on zip e10fb6e0 (PR #3097 head c9f00ca8, fetched, not checked out); replaces my 1404 on b678620d. Against b678620d only ZoneSuggester.php, cluster-tools.php and release.json differ, and the changes are the two named: (a) Guard No-go 1403: checkNames runs the held check on the address first (norm() reads dashes as spaces), stores slug '' and name '', held true, and the naming task's re-ask words and Admin Zones' refused list show 'an address' for slug ''; then the name's held check, then the rest, unchanged; (b) my 1404 follow-up: adoption() returns 'written' = backup rows, and Admin Zones' count, Undo visibility and confirm count use it. No other change; no other place prints a refused slug. PHP 8.0 (R37): php -l clean. zone_naming unchanged (R11, R34). Tests on mirror 392e95f + zip: zone-guard 67 ok (62/5 failed on b678620d: the new checks bite), zone-adopt 49, zone-suggester 48, place-resolver 45 (from the docs repo), zone-visible 38, 0 failed (its sqlite AUTO_INCREMENT log line was already there on b678620d). Non-blocking: the address held check can also refuse a real zone address that contains a held word (safe direction: its working name stays); with names given but 0 written because their zones retired, the 'Guard held every one back' wording is slightly off. Neither blocks.",
+   "role": "CTO",
+   "session": "session_01CXLi5ifjCcXc61vewVafeY",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 CTO Go on zip e10fb6e0 (PR #3097 head c9f00ca8, fetched, not checked out); replaces my 1404 on b678620d. Against b678620d only ZoneSuggester.php, cluster-tools.php and release.json differ, and the changes are the two named: (a) Guard No-go 1403: checkNames runs the held check on the address first (norm() reads dashes as spaces), stores slug '' and name '', held true, and the naming task's re-ask words and Admin Zones' refused list show 'an address' for slug ''; then the name's held check, then the rest, unchanged; (b) my 1404 follow-up: adoption() returns 'written' = backup rows, and Admin Zones' count, Undo visibility and confirm count use it. No other change; no other place prints a refused slug. PHP 8.0 (R37): php -l clean. zone_naming unchanged (R11, R34). Tests on mirror 392e95f + zip: zone-guard 67 ok (62/5 failed on b678620d: the new checks bite), zone-adopt 49, zone-suggester 48, place-resolver 45 (from the docs repo), zone-visible 38, 0 failed (its sqlite AUTO_INCREMENT log line was already there on b678620d). Non-blocking: the address held check can also refuse a real zone address that contains a held word (safe direction: its working name stays); with names given but 0 written because their zones retired, the 'Guard held every one back' wording is slightly off. Neither blocks.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "e10fb6e0d28f5b9e48d128f50b01cb4a1fb6ceb25b7872b6081b4fa4ab9ae4ba",
+   "at": "2026-12-31T19:08:54Z"
   }
  ]
 }
