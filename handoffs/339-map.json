@@ -25,11 +25,11 @@
   },
   {
    "kind": "library",
-   "name": "app/lib/Claims.php:kind"
+   "name": "app/lib/Nations.php:at"
   },
   {
    "kind": "library",
-   "name": "app/lib/Nations.php:at"
+   "name": "app/lib/Nations.php:ready"
   }
  ],
  "data": [
@@ -44,6 +44,12 @@
    "name": "nation_shapes",
    "access": "read",
    "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "categories",
+   "access": "read",
+   "where": "live-db"
   }
  ],
  "data_note": "Read only, through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3).",
@@ -53,8 +59,8 @@
   "app/lib/ListingIdentity.php:phoneKey",
   "app/lib/Identity.php:addr",
   "app/lib/crawler/AutoImport.php:relationTo",
-  "app/lib/Claims.php:kind",
-  "app/lib/Nations.php:at"
+  "app/lib/Nations.php:at",
+  "app/lib/Nations.php:ready"
  ],
  "new": [
   {
@@ -213,6 +219,15 @@
    "expected": "77 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/identity-tests/variants.php"
+  },
+  {
+   "page": "/listing/view.php?id=5919",
+   "account": "none",
+   "width": 390,
+   "element": "#339 r2 (Guard 1270, 1273): resolve() never makes one name inside another exact at a public place or on a nation's land: either listing's kind, the find's and the twin's points; a read that can't answer holds",
+   "expected": "9 ok, 0 failed on MariaDB with this zip laid over the live mirror",
+   "stage": "Build",
+   "tool": "tools/identity-tests/variants-db.php"
   }
  ],
  "kinds": [
