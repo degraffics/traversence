@@ -6,7 +6,8 @@
 // withdrawn; the backfill asks once. The identity ledger (IdentityLedger): joins grouped by run, Undo this run, the
 // read-only preview changes nothing, a load's recheck writes the event line, words carry no record numbers. r3d's fix:
 // Run now passes only the check's own daily switch (a master, W2 or Control Board pause holds and says why, R&QA 1515),
-// the owner's Undo closes after 30 days on the server too, an answered card leaves once the pair is held (Guard 1519).
+// the owner's Undo closes after 30 days on the server too, an answered card leaves once the pair is held (Guard 1519);
+// the preview writes nothing even over unkeyed rows that clash on the guard, and Run now's seconds hold inside a run (CTO 1524).
 //   mariadb < tools/release-b-tests/schema.sql && mariadb < handoffs/339-r2/bench.sql, then
 //   php owner-ledger-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD); variants-db.php runs it too
 declare(strict_types=1);
@@ -131,6 +132,27 @@ $pv = IdentityLedger::preview($pdo, 1000);
 $t('the preview finds the run\'s two joins', $pv['merge'] >= 2 && count(array_filter($pv['examples']['merge'], fn ($x) => $x[0] === 'Heber Tire' || $x[0] === 'Heber Pizza')) === 2, $pv);
 $t('the preview changes nothing (no join, no step, nothing marked checked)', (int) $pdo->query('SELECT COUNT(*) FROM identity_merges')->fetchColumn() === $before && (int) $pdo->query('SELECT COUNT(*) FROM engine_steps')->fetchColumn() === $steps0 && $pdo->query("SELECT COUNT(*) FROM entities WHERE id IN ($ga, $gb) AND ident_checked_at IS NOT NULL")->fetchColumn() == 0 && $shown($ga) && $shown($gb));
 $t('the preview\'s words carry no record numbers', !array_filter(array_merge(...array_values($pv['examples'])), fn ($x) => !$noNum($x[2])));
+// the preview with listings that have no keys yet, two of them clashing on the database guard: still nothing written (CTO 1524 (2))
+$zip++; $z = (string) $zip;
+$raw = function (string $n, string $ph) use ($pdo, $z): int {   // as an old row: no ident keys (ident_at NULL)
+    $pdo->prepare("INSERT INTO entities (name, primary_zip, status, created_by_type, category_id, latitude, longitude, entity_type) VALUES (?, ?, 'unclaimed', 'ai_crawler', 903, 34.2, -110.0, 'merchant')")->execute([$n, $z]);
+    $id = (int) $pdo->lastInsertId();
+    foreach (['phone' => $ph, 'address' => '4 Pinedale Rd', 'city' => 'Show Low', 'state' => 'AZ'] as $k => $v) $pdo->prepare('INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, ?, ?, NOW(), NOW())')->execute([$id, $k, json_encode($v)]);
+    return $id;
+};
+$pdo->exec('UPDATE entities SET ident_live = NULL');   // the guard's unique key, as live has it (ListingIdentity's migration), on this bench for this case only
+$pdo->exec('ALTER TABLE entities ADD UNIQUE KEY uq_ident_test (ident_live)');
+$ka = $raw('Pinedale Grocery', '928-555-7401'); $kb = $raw('Pinedale Grocery', '928-555-7401'); $kc = $raw('Pinedale Claimed Grocery', '928-555-7401');
+$pdo->exec("UPDATE entities SET status = 'claimed-unverified' WHERE id = " . $kc);
+$keys0 = (int) $pdo->query("SELECT COUNT(*) FROM entities WHERE ident_at IS NOT NULL")->fetchColumn(); $steps1 = (int) $pdo->query('SELECT COUNT(*) FROM engine_steps')->fetchColumn(); $pairs1 = (int) $pdo->query('SELECT COUNT(*) FROM identity_pairs')->fetchColumn();
+$pv2 = IdentityLedger::preview($pdo, 1000);
+$t('the preview reads the unkeyed twins (a clash the guard would raise)', count(array_filter($pv2['examples']['merge'] ?? [], fn ($x) => $x[0] === 'Pinedale Grocery')) + count(array_filter(array_merge(...array_values($pv2['examples'])), fn ($x) => $x[0] === 'Pinedale Grocery' || $x[1] === 'Pinedale Grocery')) >= 1, $pv2['examples']);
+$t('…and writes nothing: no keys, no guard step, no owner\'s question, no pair', $pdo->query("SELECT COUNT(*) FROM entities WHERE id IN ($ka, $kb, $kc) AND ident_at IS NOT NULL")->fetchColumn() == 0 && (int) $pdo->query("SELECT COUNT(*) FROM entities WHERE ident_at IS NOT NULL")->fetchColumn() === $keys0 && (int) $pdo->query('SELECT COUNT(*) FROM engine_steps')->fetchColumn() === $steps1 && (int) $pdo->query('SELECT COUNT(*) FROM identity_pairs')->fetchColumn() === $pairs1);
+ListingIdentity::ensureKeys($pdo, $z);
+$t('(the same rows keyed for real do clash: the guard raises its step, so the preview above was a real test)', (bool) $team($ka, $kb), [$ka, $kb]);
+$pdo->exec("UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id IN ($ka, $kb, $kc)");
+$pdo->exec('ALTER TABLE entities DROP KEY uq_ident_test');
+
 $o2 = ListingIdentity::recheckTick($pdo, [$ga, $gb, $gc, $gd], true);
 $g = IdentityLedger::groups($pdo);
 $t('one run, two joins: one ledger entry with its run', $o2['merged'] === 2 && $g[0]['run'] > 0 && count($g[0]['merges']) === 2 && $g[0]['open'] === 2, [$o2, $g[0] ?? null]);
@@ -216,6 +238,9 @@ $pdo->exec("UPDATE system_pauses SET cleared_at = UTC_TIMESTAMP()");
 $fresh(); $t('nothing paused: Run now isn\'t greyed', IdentityLedger::runWhyNot($pdo) === null);
 $r = IdentityLedger::runNow($pdo);
 $t('nothing paused, its own daily switch off: Run now runs and joins the twins', !$r['paused'] && $r['merged'] >= 1 && $joins() === 1, $r);
+$pdo->exec('UPDATE entities SET ident_checked_at = NULL');
+$bk = ListingIdentity::recheckBacklog($pdo, 0, 5, true);
+$t('Run now\'s seconds hold inside a run, not only between runs (CTO 1524): spent at once, it stops after one listing, the rest first next run', $bk['runs'] === 1 && $bk['checked'] === 1 && $bk['more'] && str_contains($bk['why'], 'this job\'s time') && (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE ident_checked_at IS NULL')->fetchColumn() > 1, $bk);
 $pdo->exec('DROP TABLE automation_switches'); $pdo->exec('DROP TABLE crawl_workflows'); $pdo->exec('DROP TABLE system_pauses'); Automation::forget();
 
 echo "\n$pass passed, $fail failed\n";
