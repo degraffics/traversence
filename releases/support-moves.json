@@ -23049,6 +23049,48 @@
    "run": "53056719664",
    "evidence": "Actions run 53056719664 started (call st-1632-261231233915)",
    "session": "st-1632-261231233915"
+  },
+  {
+   "n": 1725,
+   "task": 1632,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Layout half: Playwright on design/support-queue-mockup.html: scrollWidth=1280 at 1280 and 390 at 390 (no sideways scroll), measured now. Approval half: Rulings holds no entry starting with \"[Jason's own\"; the only claim of his approval ('Approve both') is typed text in handoffs/support-step4-mockup.md and agent-written rulings, which approve nothing. The design doc records approval of a different mockup (v5, design/mockups/2487/, by the PM, move 22429). So item 1 is not shown met. I did not check every field and button against the design doc line by line. Next: Jason's own Review/Decide on the ticket, or a Tier I ruling that names the exact marked source.",
+   "actions": [],
+   "session": "st-1632-261231233915"
+  },
+  {
+   "n": 1726,
+   "event": "record",
+   "kind": "result",
+   "note": "r3e claims moved: the session manager released the archived builder's claims (0161 \u00a76); both files claimed --change for session_01CXLi5jmKL9xH47e3aPxqWC. main merged into PR #3107 (head 6155b71); zip unchanged, sha256 d534c19a2a6de8fc0e28129a46a1b3635a93b12422c54357c280898837165dbc; preflight passed with nothing waiting.",
+   "role": "builder",
+   "session": "session_01CXLi5jmKL9xH47e3aPxqWC",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "r3e claims moved: the session manager released the archived builder's claims (0161 \u00a76); both files claimed --change for session_01CXLi5jmKL9xH47e3aPxqWC. main merged into PR #3107 (head 6155b71); zip unchanged, sha256 d534c19a2a6de8fc0e28129a46a1b3635a93b12422c54357c280898837165dbc; preflight passed with nothing waiting.",
+   "ticket": 326,
+   "context_k": 110,
+   "at": "2026-12-31T23:42:44Z"
+  },
+  {
+   "n": 1727,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go (r3e, zip d534c19a verified = PR #3107 head 1aec5c49, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over, only app/lib/ZoneSuggester.php and website/admin/cluster-tools.php differ). zone-guard 233 ok 0 failed. BLOCKER (check 1, the release's own change 'nation refusals blank the typed name', my 1573 'one rule'): checkNames() runs the nation check after four refusals that keep the typed name (lines 1169-1172: not an address, named twice, the name is empty, longer than 120), so a nation's name refused for one of those is stored in zone_naming.refused and shown on Admin Zones ($zRef and Show each print a non-held row's name). Probe: 'old-x = Navajo Country' -> {slug old-x, name 'Navajo Country', why 'not an address'}; 'gallup-nm = Pine' then 'gallup-nm = Navajo Country' -> name 'Navajo Country', 'named twice'; 'gallup-nm = Navajo '+120 x -> the name kept, 'longer than 120'. Fix: run the nation test (the $nat block) right after the held checks (line 1168), before line 1169, so any line holding a nation's name is refused as such with name ''; or keep the order and keep name '' on every refusal whose name holds a nation's name. Tests: those three lines refused with name '' and 'navajo country' nowhere in refused or the render. Holding: held names are checked before any path that keeps a name (unascii, markup, the three held checks first), all name '' and held true; NEAR widens the held and nation side only and fails closed (K1va, Kiv4 Spr1ng, K1V@ 5PR1NG, Ki va Sp ring, K.1.v.a Spring held; Nav4h0, Nava-jo, The Navaj0 Way nation; Pine Country, Dinosaur Flats, Red Mesa 4 Corners, Window Rock, Kirtland Valley taken). Groups, counts and Show each read slug and why only (held rows slug '' or name ''); the 14 renders show only 'Navajo Nation' (a public fact, 0066) and no held name. Ask the Project Manager again: can() checked in askAgain, greyed when its ticket is lost, data-confirm, the task's words are slugs and reasons only (no typed name), any task on a STUCK_WORDS ticket ends with no new task (no loop), $opening keeps the code's own task out of the pick-up. Advisories (not blocking): pass as plain: K!va, K|va, Kiiva, Kivva, Keeva, Kyva Spring; D!ne, Dyne Country; consider '!' and '|' as i/l and y and ee as i in NEAR, held side only.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5iZTRVuodnSaHkFgdh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate tier4: No-go. No-go (r3e, zip d534c19a verified = PR #3107 head 1aec5c49, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over, only app/lib/ZoneSuggester.php and website/admin/cluster-tools.php differ). zone-guard 233 ok 0 failed. BLOCKER (check 1, the release's own change 'nation refusals blank the typed name', my 1573 'one rule'): checkNames() runs the nation check after four refusals that keep the typed name (lines 1169-1172: not an address, named twice, the name is empty, longer than 120), so a nation's name refused for one of those is stored in zone_naming.refused and shown on Admin Zones ($zRef and Show each print a non-held row's name). Probe: 'old-x = Navajo Country' -> {slug old-x, name 'Navajo Country', why 'not an address'}; 'gallup-nm = Pine' then 'gallup-nm = Navajo Country' -> name 'Navajo Country', 'named twice'; 'gallup-nm = Navajo '+120 x -> the name kept, 'longer than 120'. Fix: run the nation test (the $nat block) right after the held checks (line 1168), before line 1169, so any line holding a nation's name is refused as such with name ''; or keep the order and keep name '' on every refusal whose name holds a nation's name. Tests: those three lines refused with name '' and 'navajo country' nowhere in refused or the render. Holding: held names are checked before any path that keeps a name (unascii, markup, the three held checks first), all name '' and held true; NEAR widens the held and nation side only and fails closed (K1va, Kiv4 Spr1ng, K1V@ 5PR1NG, Ki va Sp ring, K.1.v.a Spring held; Nav4h0, Nava-jo, The Navaj0 Way nation; Pine Country, Dinosaur Flats, Red Mesa 4 Corners, Window Rock, Kirtland Valley taken). Groups, counts and Show each read slug and why only (held rows slug '' or name ''); the 14 renders show only 'Navajo Nation' (a public fact, 0066) and no held name. Ask the Project Manager again: can() checked in askAgain, greyed when its ticket is lost, data-confirm, the task's words are slugs and reas",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "d534c19a2a6de8fc0e28129a46a1b3635a93b12422c54357c280898837165dbc",
+   "at": "2026-12-31T23:43:02Z"
   }
  ]
 }
