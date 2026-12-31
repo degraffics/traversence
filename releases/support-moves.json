@@ -15534,6 +15534,19 @@
    "evidence": "C2e verified live (release #925, byte-checked). https://traversence.com/qr/offer.php?o=1 returns 200 with 'A GO Code offered to you'. Signed out, it shows only 'Sign in to see it', nothing about the code, and no PHP errors. I didn't read the admin drawer (/admin/market/codes) live because it needs a staff sign-in; it was covered by the design gate (1145) and the tests. Lesson recorded on sm-numeric-key (move 1147): gates filed with --key <number> are invisible to release-send.",
    "ticket": 322,
    "at": "2026-12-31T05:21:20Z"
+  },
+  {
+   "n": 1158,
+   "event": "new",
+   "key": "sm-builder-context",
+   "subject": "Builders run past R6's 200k context: today 4 of 5 ran to 300\u2013510k",
+   "request": "Session manager, 2026-12-31. The measured builder sessions today: r3d1 at 370k ($12.73), r3d2a at 379k ($13.32), r3d2b1 at 308k ($11.24), C2e at 508k ($25.18). r3d2b2 stopped at 169k by itself ($2.57) when told to stop at 150k. The cause is that each gate No-go sends the same builder back for another round (C2e had 5 rounds), and the context only grows. Proposed fix, by code: (1) release-send or the session manager's check reads each builder's context from get_session on every record, and at 170k opens a hand-off task for a fresh session (R6, 0183 \u00a75); (2) a No-go after a builder passes 150k goes to a fresh builder from the hand-off. Until then, the session manager starts a fresh builder after any No-go when the builder is past 150k.",
+   "category": "machinery",
+   "area": "config/workflows",
+   "role": "session manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session manager) opens a support ticket: Builders run past R6's 200k context: today 4 of 5 ran to 300\u2013510k"
   }
  ]
 }
