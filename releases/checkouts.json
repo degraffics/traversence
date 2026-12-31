@@ -2,17 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "website/hub/index.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hPvAPHZTQdbJCPrVj",
-   "why": "#326 \u00b7 #326 r3c2: one Areas list, themes as Part of tags",
-   "since": "2026-12-31T01:19:00Z",
-   "expires": "2026-12-31T05:32:58Z",
-   "release": "place-funnel-r3c2.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/Themes.php",
    "functions": [],
    "kind": "change",
@@ -55,6 +44,17 @@
    "why": "#326 \u00b7 #326 r3c3: Part-of chips on community pages",
    "since": "2026-12-31T01:50:47Z",
    "expires": "2026-12-31T05:50:47Z",
+   "release": "place-funnel-r3c3",
+   "callers": {}
+  },
+  {
+   "path": "website/hub/index.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kDUCNx9zKXpEjmYGe",
+   "why": "#326 \u00b7 #326 r3c3: call forCluster for level cluster",
+   "since": "2026-12-31T01:50:50Z",
+   "expires": "2026-12-31T05:50:50Z",
    "release": "place-funnel-r3c3",
    "callers": {}
   }
@@ -764,6 +764,20 @@
   }
  ],
  "freed": [
+  {
+   "path": "website/hub/index.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5hPvAPHZTQdbJCPrVj",
+   "why": "#326 \u00b7 #326 r3c2: one Areas list, themes as Part of tags",
+   "since": "2026-12-31T01:19:00Z",
+   "expires": "2026-12-31T05:32:58Z",
+   "release": "place-funnel-r3c2.zip",
+   "callers": {},
+   "freed_why": "its release place-funnel-r3c2.zip is Live and byte-checked",
+   "freed_by": "session_01CXLi5kDUCNx9zKXpEjmYGe",
+   "freed_at": "2026-12-31T01:50:50Z"
+  },
   {
    "path": "app/lib/Scheduler.php",
    "functions": [],
@@ -1710,36 +1724,6 @@
    "expires": "2026-12-18T19:41:33Z",
    "release": "support-step3-r2.zip",
    "callers": {},
-   "freed_why": "its release support-step3-r2.zip is Live and byte-checked",
-   "freed_by": "session_01CXLi5hoZDbebhsoUoTdbkK",
-   "freed_at": "2026-12-18T16:13:18Z"
-  },
-  {
-   "path": "app/lib/DirectUpload.php",
-   "functions": [
-    "(top)",
-    "apply",
-    "begin",
-    "checkStart",
-    "context"
-   ],
-   "kind": "change",
-   "session": "support-step3",
-   "why": "release support-step3-r2.zip",
-   "since": "2026-12-18T15:39:26Z",
-   "expires": "2026-12-18T19:41:33Z",
-   "release": "support-step3-r2.zip",
-   "callers": {
-    "begin": [
-     "website/api/direct-upload.php"
-    ],
-    "apply": [
-     "app/lib/upload-targets.php"
-    ],
-    "checkStart": [
-     "app/lib/upload-targets.php"
-    ]
-   },
    "freed_why": "its release support-step3-r2.zip is Live and byte-checked",
    "freed_by": "session_01CXLi5hoZDbebhsoUoTdbkK",
    "freed_at": "2026-12-18T16:13:18Z"
