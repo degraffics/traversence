@@ -214,10 +214,10 @@ $t('a failed seed opens one ticket (stable id) and says so; it never throws', !$
 $hub = (string) file_get_contents("$root/website/hub/index.php");
 $t('no By place | By theme switch is rendered: no switch, no second list, nothing reads ?by=', !str_contains($hub, '>By place</a>') && !str_contains($hub, '>By theme</a>') && !str_contains($hub, 'data-by-list="theme"')
     && !str_contains($hub, "\$_GET['by']") && !str_contains($hub, 'data-by="'));
-$t('?by=theme lands on the same single Areas list: one list, rendered whatever the query says', substr_count($hub, '<div class="gd-next" data-by-list>') === 1 && !preg_match('/\$_(GET|REQUEST)\[.by.\]/', $hub));
-$t('…one filter (state) over the areas, and a way back when none match', substr_count($hub, '<select data-by-state') === 1 && str_contains($hub, 'data-by-all>Show all states'));
+$t('?by=theme lands on the same single Areas list: one list, rendered whatever the query says (r3d2b1: and a computed zone\'s Towns here, its own list)', substr_count($hub, '<div class="gd-next" data-by-list>') === 2 && !preg_match('/\$_(GET|REQUEST)\[.by.\]/', $hub));
+$t('…one filter (state) over the areas, and a way back when none match', substr_count($hub, '<select data-by-state') === 2 && str_contains($hub, 'data-by-all>Show all states'));
 $t('the tags: "Part of:" on an area\'s page (forArea) and a town\'s (forTown), each to its theme\'s page with the stored kind', str_contains($hub, 'Themes::forArea($pdo, (int) $p[\'id\'])') && str_contains($hub, 'Themes::forTown($pdo, (string) $p[\'name\'], (string) $p[\'state\'])')
-    && str_contains($hub, '<span>Part of:</span>') && str_contains($hub, "tv_e(\$po['url'])") && str_contains($hub, "tv_e(\$po['kind_label'])"));
+    && str_contains($hub, "<span>' . (!empty(\$zoneT) ? 'Themes here:' : 'Part of:') . '</span>") && str_contains($hub, "tv_e(\$po['url'])") && str_contains($hub, "tv_e(\$po['kind_label'])"));
 $t('r3c3: a community\'s page shows them too (forCluster by its id), never matched on its display name', str_contains($hub, "\$p['level'] === 'cluster' ? Themes::forCluster(\$pdo, (int) \$p['id'])") && !preg_match('/forCluster\([^)]*name/', $hub));
 $t('the theme page: "Towns on this theme" (or corridor), the stored kind and its states in the header', str_contains($hub, "'Towns on this ' . strtolower(\$theme['kind_label'])") && str_contains($hub, "\$theme ? \$theme['kind_label'] : \$p['kind']") && str_contains($hub, 'Spans '));
 $t('no pin, coordinates or directions for a town on a nation\'s land: its card is its name, state and the nation\'s land', str_contains($hub, "tv_e(\$tw['nation']) . ' land</small>'") && !preg_match('/\$tw\[.(lat|lon)/', $hub));
