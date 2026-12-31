@@ -20175,6 +20175,19 @@
    "evidence": "Not sent: the integration map doesn't match the release.\nNext, the builder: run the command below and correct each item listed, in the map or in the zip.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n- handoffs/326-r3d2b2-map.json, item: new app/lib/ZoneSuggester.php:openNaming\n- handoffs/326-r3d2b2-map.json, item: new app/lib/ZoneSuggester.php:undoNames\n\nIf only the map changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in:\npython3 tools/page-audit/map_check.py handoffs/326-r3d2b2-map.json --mirror \"<mirror folder>\" --zip releases/handover/place-funnel-r3d2b2.zip\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: map/item (exit 1)\nrelease-send f63294ca0812 1ec8f634fa",
    "ticket": 326,
    "at": "2026-12-31T20:10:34Z"
+  },
+  {
+   "n": 1502,
+   "event": "record",
+   "kind": "result",
+   "note": "r3 part 2c built: PR #3104 (head 3a79abc), zip listing-dupes-r3d.zip sha256 05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d. Is this also yours? (IdentityOwner, business Overview) and the identity ledger on Data cleanup (IdentityLedger: Undo, Undo this run, preview, Run now); built beside part 2b's claimed files (PR #3103 laid over for tests). Tests: owner-ledger-db 39/0, variants-db 92/0, variants 90/0, identity.php 35/1 as live. Zip check clean, preflight passed (waits for the build gate). Renders: handoffs/339-r3/2c/ (cleanup, cleanup-preview, portal-owner, portal-viewer at 390 and 1280).",
+   "role": "builder",
+   "session": "session_01CXLi5hPba3hPtG1znXhCaG",
+   "links": [],
+   "evidence": "r3 part 2c built: PR #3104 (head 3a79abc), zip listing-dupes-r3d.zip sha256 05ad94dd0b67fec839dc7a994b3a63d5bd13441d2912c5cffcd463a013a2312d. Is this also yours? (IdentityOwner, business Overview) and the identity ledger on Data cleanup (IdentityLedger: Undo, Undo this run, preview, Run now); built beside part 2b's claimed files (PR #3103 laid over for tests). Tests: owner-ledger-db 39/0, variants-db 92/0, variants 90/0, identity.php 35/1 as live. Zip check clean, preflight passed (waits for the build gate). Renders: handoffs/339-r3/2c/ (cleanup, cleanup-preview, portal-owner, portal-viewer at 390 and 1280).",
+   "ticket": 339,
+   "context_k": 160,
+   "at": "2026-12-31T20:11:44Z"
   }
  ]
 }
