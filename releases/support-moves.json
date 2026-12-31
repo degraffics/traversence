@@ -17911,6 +17911,23 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: /claim without a slash goes through /website/claim/ first"
+  },
+  {
+   "n": 1338,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate, clean-claim-url (#330): Go on zip sha256 b0596dcf\u202643ba (PR #3095 head ae01e765; the sha matches; built on Sync 17:22 = mirror main b20fd21). The PR holds only its map, handover json/zip and test. The zip: website/claim/index.php (new; a 301 to /claim.php, QUERY_STRING appended; the same shape as live's experiences/index.php) plus FAQ 2720 (links traversence.com/claim, says claim.php opens the same page); php -l clean; no website/claim existed on live. Builder's known issue, checked by simulation: local Apache 2.4 + mod_php with the mirror's newest root .htaccess backup (_htaccess-backups/20261023-111617Z: rule 1 sends a direct /website/ request to the clean path, rule 2 serves everything from website/), Host traversence.com. /claim -> 301 /website/claim/ (mod_dir DirectorySlash on the rewritten path) -> 301 /claim/ (rule 1) -> 301 /claim.php -> 200 claim page: 3 hops, no 404, no loop, and the final URL holds no /website/. /claim?listing=12&mode=contribute and /claim?new=1 keep the query through all three hops; /claim/ and /claim/?x=1 make 1 hop to /claim.php(?x=1); /website/claim/ makes 2 hops to /claim.php. /experiences on the same rig makes the same 3-hop chain, as the builder's live read saw on live, so the rig matches live's behaviour. The builder's test_claim_clean_url.py: 4/4. Limits: the live root .htaccess isn't mirrored (dotfiles never sync), so the rig uses its newest backup; the /website/ hop is visible for a moment in the address bar on /claim without the slash (the same as /experiences today; removing it would need a root .htaccess change, which this release rightly leaves alone). Advisory: FAQ 2720 links /claim/, one redirect hop each tap; fine for showing the clean address.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jb9A9pnJqAqeJLCU2",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3095"
+   ],
+   "evidence": "Gate build: Go. Build gate, clean-claim-url (#330): Go on zip sha256 b0596dcf\u202643ba (PR #3095 head ae01e765; the sha matches; built on Sync 17:22 = mirror main b20fd21). The PR holds only its map, handover json/zip and test. The zip: website/claim/index.php (new; a 301 to /claim.php, QUERY_STRING appended; the same shape as live's experiences/index.php) plus FAQ 2720 (links traversence.com/claim, says claim.php opens the same page); php -l clean; no website/claim existed on live. Builder's known issue, checked by simulation: local Apache 2.4 + mod_php with the mirror's newest root .htaccess backup (_htaccess-backups/20261023-111617Z: rule 1 sends a direct /website/ request to the clean path, rule 2 serves everything from website/), Host traversence.com. /claim -> 301 /website/claim/ (mod_dir DirectorySlash on the rewritten path) -> 301 /claim/ (rule 1) -> 301 /claim.php -> 200 claim page: 3 hops, no 404, no loop, and the final URL holds no /website/. /claim?listing=12&mode=contribute and /claim?new=1 keep the query through all three hops; /claim/ and /claim/?x=1 make 1 hop to /claim.php(?x=1); /website/claim/ makes 2 hops to /claim.php. /experiences on the same rig makes the same 3-hop chain, as the builder's live read saw on live, so the rig matches live's behaviour. The builder's test_claim_clean_url.py: 4/4. Limits: the live root .htaccess isn't mirrored (dotfiles never sync), so the rig uses its newest backup; the /website/ hop is visible for a moment in the address bar on /claim without the slash (the same as /experiences today; removing it would need a root .htaccess change, which this release rightly leaves alone). Advisory: FAQ 2720 links /claim/, one redirect hop each tap; fine for showing the clean address.",
+   "ticket": 330,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b0596dcf08b3d210768498aac71190c4a8e363eb07764ff2859626134c1343ba",
+   "at": "2026-12-31T18:02:25Z"
   }
  ]
 }
