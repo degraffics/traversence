@@ -288,9 +288,8 @@ $want = array_map('intval', $pdo->query("SELECT DISTINCT a.cluster_id FROM theme
 $t('clusterIds: a theme\'s towns\' communities, by their anchors\' name and state (Borderlands: Show Low\'s among them), ints', Themes::clusterIds($pdo, 1) === $want && in_array($sl, $want, true), [Themes::clusterIds($pdo, 1), $want]);
 $none = new PDO('sqlite::memory:'); $none->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); Themes::reset();
 $t('…none for an area that isn\'t a theme, or on a failure', Themes::clusterIds($pdo, 40) === [] && Themes::clusterIds($none, 1) === []);
-$scope = (string) file_get_contents("$app/lib/PlaceScope.php"); $gd = (string) file_get_contents("$app/lib/Guides.php");
-$t('a theme\'s listings, centre, communities and ZIPs take in its towns\' communities (PlaceScope, Guides::place and ::children, the hub page)', str_contains($scope, 'WHERE hc.geo_hub_id = $id)" . self::themeTowns($pdo, $id)')
-    && substr_count($gd, 'Themes::clusterIds(') === 2 && str_contains($hub, "Themes::clusterIds(\$pdo, (int) \$p['id'])"));
+// a theme's listings, communities and counts agree across /hub/, the directory funnel (api/place.php narrow) and PlaceScope: a behavioural test,
+// tools/place-tests/theme-scope.php (the CTO's move 1083), in place of the string check here
 
 // the register's defaults are the constants (move 1028)
 $t('1028: the register\'s defaults equal the code\'s constants (SEED_MIN, COUNTY_SPLIT, the pull weights, the bands)', $g['zone_seed_dense_minutes'][2] === ZoneSuggester::SEED_MIN['dense'] && $g['zone_seed_middle_minutes'][2] === ZoneSuggester::SEED_MIN['middle']

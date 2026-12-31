@@ -30,15 +30,18 @@ $place = (string) file_get_contents("$root/website/api/place.php");
 $suggest = (string) file_get_contents("$root/website/api/suggest.php");
 $journeys = (string) file_get_contents("$root/website/api/journeys.php");
 $guides = (string) file_get_contents("$app/lib/Guides.php");
-preg_match('/"(SELECT g\.slug, g\.name, COALESCE\(h\.status[^"]*)"/s', $place, $m);
-$rows = [];
-$pdo->exec('CREATE TABLE entities (id INTEGER PRIMARY KEY, micro_cluster_id INT)');
-$pdo->exec('INSERT INTO entities VALUES (1, 1), (2, 3), (3, 4)');
-if (isset($m[1])) {
-        $st = $pdo->prepare(str_replace('$base', '1 = 1', $m[1])); $st->execute([9]); $rows = array_column($st->fetchAll(PDO::FETCH_ASSOC), null, 'slug');
-}
-$t('directory chips (api/place.php): a planned zone under the open hub reads open', isset($m[1]) && ($rows['mesa-verde-san-juan']['status'] ?? '') === 'active' && (int) ($rows['mesa-verde-san-juan']['n'] ?? 0) === 1, $rows['mesa-verde-san-juan'] ?? $m);
-$st = $pdo->prepare(str_replace('$base', '1 = 1', $m[1] ?? 'SELECT 1 WHERE 0 = ?')); $st->execute([12]); $pl = $st->fetchAll(PDO::FETCH_ASSOC);
+// r3d1 (the CTO's move 1083): narrow's zone counts moved to PlaceScope::zoneCounts (each zone by its own scope); run it here
+require_once "$app/lib/PlaceScope.php";
+$pdo->sqliteCreateCollation('utf8mb4_general_ci', fn ($a, $b) => strcasecmp((string) $a, (string) $b));
+$pdo->exec('CREATE TABLE entities (id INTEGER PRIMARY KEY, micro_cluster_id INT, primary_zip TEXT)');
+$pdo->exec('INSERT INTO entities VALUES (1, 1, NULL), (2, 3, NULL), (3, 4, NULL)');
+$pdo->exec('ALTER TABLE micro_clusters ADD COLUMN primary_zip TEXT');
+$pdo->exec('CREATE TABLE zip_coordinates (zip TEXT, state TEXT, county TEXT)');
+$pdo->exec('CREATE TABLE hub_counties (hub_number INT, geo_hub_id INT, state TEXT, county TEXT)');
+$rows = array_column(PlaceScope::zoneCounts($pdo, 9, '1 = 1'), null, 'slug');
+$t('directory chips (api/place.php narrow, PlaceScope::zoneCounts): a planned zone under the open hub reads open', str_contains($place, 'PlaceScope::zoneCounts($pdo, (int)$scope[\'id\'], $base)')
+    && ($rows['mesa-verde-san-juan']['status'] ?? '') === 'active' && (int) ($rows['mesa-verde-san-juan']['n'] ?? 0) === 1, $rows['mesa-verde-san-juan'] ?? $rows);
+$pl = PlaceScope::zoneCounts($pdo, 12, '1 = 1');
 $t('…and a zone under a planned hub still says Coming soon', ($pl[0]['status'] ?? '') === 'planned', $pl);
 $t('…the chip reads that status as before ("soon" when planned)', str_contains($place, "'soon' => (string)(\$r['status'] ?? '') === 'planned']"));
 $q = function (string $sql) use ($pdo) { $st = $pdo->prepare($sql); $st->execute(['%Mesa Verde%']); return $st->fetchAll(PDO::FETCH_ASSOC); };

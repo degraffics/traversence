@@ -42,6 +42,22 @@
   {
    "kind": "table",
    "name": "zone_snapshots"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/place.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceScope.php:zoneCounts"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceScope.php:zoneCommunities"
+  },
+  {
+   "kind": "render",
+   "name": "website/discovery/index.php"
   }
  ],
  "data": [
@@ -84,7 +100,9 @@
   "app/lib/Themes.php:forTown",
   "app/lib/Themes.php:forCluster",
   "app/lib/Guides.php:chain",
-  "app/ui/explore-hero.php:tv_explore_hero"
+  "app/ui/explore-hero.php:tv_explore_hero",
+  "app/lib/PlaceScope.php:resolve",
+  "app/lib/PlaceScope.php:businessOnly"
  ],
  "new": [
   {
@@ -149,6 +167,49 @@
      "releases/support-moves.json"
     ]
    }
+  },
+  {
+   "ref": "app/lib/PlaceScope.php:zoneCounts",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zoneCounts",
+     "narrow",
+     "zone counts",
+     "geo_hub counts"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/api/place.php",
+     "app/lib/Guides.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/PlaceScope.php:zoneCommunities",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zoneCommunities",
+     "narrow",
+     "a zone's communities"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/api/place.php",
+     "app/lib/Guides.php"
+    ]
+   }
   }
  ],
  "done_when": [
@@ -157,9 +218,18 @@
    "account": "none",
    "width": 1280,
    "element": "r3d1: Undo with old ids (no orphan after two seeds and one Undo), towns() one anchors query, theme_links index safe twice, clusterIds, register defaults = constants, At a glance story only, no hero trail, one In-area chip not named twice; r3c-r3c3 kept",
-   "expected": "81 ok, 0 failed on the live mirror with this zip laid over",
+   "expected": "80 ok, 0 failed on the live mirror with this zip laid over",
    "stage": "Build",
    "tool": "tools/place-tests/themes.php"
+  },
+  {
+   "page": "/directory/classic.php",
+   "account": "none",
+   "width": 1280,
+   "element": "r3d1 (CTO move 1083): for a theme with an out-of-zone town, api/place.php narrow's zone counts and communities equal /hub/'s (Guides::children) and PlaceScope's",
+   "expected": "8 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/theme-scope.php"
   },
   {
    "page": "/admin/cluster-tools.php?view=places#zones",
