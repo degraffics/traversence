@@ -200,6 +200,51 @@
    "expected": "zone-suggester.php 48 ok, 0 failed",
    "stage": "Build",
    "tool": "tools/place-tests/zone-suggester.php"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "the hub's Areas (nothing adopted yet)",
+   "expected": "today's Areas as before, one state filter; no Link cards until adoption",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 390,
+   "element": "the hub's Areas (nothing adopted yet)",
+   "expected": "as before; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 390,
+   "element": "a theme page (nothing adopted yet)",
+   "expected": "as before (Part of tags, its towns); no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 390,
+   "element": "Admin Zones: the state line",
+   "expected": "Suggested, waiting on its Guard task (not opened yet); Undo and Adopt again greyed with the reason; no Adopt button; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-s-on-an-area-s-page",
+   "account": "none",
+   "width": 390,
+   "element": "the new FAQ entry",
+   "expected": "its own entry; says the lists come when the switch happens",
+   "stage": "Verify",
+   "tool": "live-read:verify"
   }
  ],
  "placement": {
@@ -208,9 +253,9 @@
   "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of \u00a74: Continental Hub \u2192 Regional / State \u2192 Geo-Hub Zone \u2192 Micro-Cluster \u2192 Single-Home-Rule Anchor \u2192 Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
  },
  "public_page": {
-  "pages_entry": "/hub/",
+  "pages_entry": "/faq.php",
   "menu": "none",
-  "quote": "A content page: the hub's Areas and an area's page (existing pages)"
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
  },
  "public_page_note": "No new page. Nothing changes on live until a version is adopted, which waits for the Guard task r3d2b2 opens (move 1123 (6)): /hub/'s Areas, the theme pages and the town pages render byte for byte as before (zone-visible.php (4)). Admin Zones' heading loses '(suggested)' and its greyed Adopt button; its state line reads 'Suggested: \u2026 waiting on its Guard task (not opened yet)'. FAQ 0550 updated, 0553 added.",
  "data_note": "No row changes on release. Admin Zones reads zone_adoptions, zone_holds, zone_guard and support_tasks; Undo and Adopt again (ZoneSuggester::undo/adoptAgain, r3d2a's, under Access::can) are the only writes and are greyed while nothing is adopted or held."
