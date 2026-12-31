@@ -20963,6 +20963,21 @@
    "ticket": 326,
    "context_k": 110,
    "at": "2026-12-31T20:33:44Z"
+  },
+  {
+   "n": 1561,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #339 r3d (part 2c) rebuild (listing-dupes-r3d.zip 874e79de, PR #3104 head 0979f243); clears my No-go 1515. Against the newest mirror 4561126 (Sync 20:18, the zip's base, with 2b live): zip check clean as the handover's session (9 changed + 2 new, nothing dropped); map check Go; lint clean, nothing past PHP 8.0; no migrations. Tests on a fresh MariaDB database for each run: owner-ledger-db 58/0 (live: absent), variants-db 92/0 (live 91/1, the one being IdentityOwner's presence), variants 90/0, identity 35/1, the same as live. 1515 (1) fixed: Run now goes through IdentityLedger::runNow, which refuses with runWhyNot (masterOff, wfOff W2, sysAny master:all/wf/task) before recheckBacklog(force) and so passes only the check's own daily switch; the button is greyed with the same reason; tested under the master switch, W2, a Control Board task pause and a Control Board master pause, each merging nothing, and with nothing paused and the daily switch off it joins. 1515 (2) fixed: undoWhyNot refuses past DAYS=30 from done_at, with a way forward (Help); tested at 29 and 31 days. CTO 1524: the preview passes read_only into candidateIds, so it writes no keys; recheckBacklog's seconds hold inside a run. Residual, not a block: the pause is read once at the start of Run now, so a pause set during its at most 50 s run takes effect at the next run. Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #339 r3d (part 2c) rebuild (listing-dupes-r3d.zip 874e79de, PR #3104 head 0979f243); clears my No-go 1515. Against the newest mirror 4561126 (Sync 20:18, the zip's base, with 2b live): zip check clean as the handover's session (9 changed + 2 new, nothing dropped); map check Go; lint clean, nothing past PHP 8.0; no migrations. Tests on a fresh MariaDB database for each run: owner-ledger-db 58/0 (live: absent), variants-db 92/0 (live 91/1, the one being IdentityOwner's presence), variants 90/0, identity 35/1, the same as live. 1515 (1) fixed: Run now goes through IdentityLedger::runNow, which refuses with runWhyNot (masterOff, wfOff W2, sysAny master:all/wf/task) before recheckBacklog(force) and so passes only the check's own daily switch; the button is greyed with the same reason; tested under the master switch, W2, a Control Board task pause and a Control Board master pause, each merging nothing, and with nothing paused and the daily switch off it joins. 1515 (2) fixed: undoWhyNot refuses past DAYS=30 from done_at, with a way forward (Help); tested at 29 and 31 days. CTO 1524: the preview passes read_only into candidateIds, so it writes no keys; recheckBacklog's seconds hold inside a run. Residual, not a block: the pause is read once at the start of Run now, so a pause set during its at most 50 s run takes effect at the next run. Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "874e79de1151b43e15b7f588a3d1edfdc3fa5e169d5d0af0b6bf3a96d143a9c7",
+   "at": "2026-12-31T20:34:13Z"
   }
  ]
 }
