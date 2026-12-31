@@ -18995,6 +18995,21 @@
    "verdict": "approve",
    "sha": "7e93a3919aabd0bd7d5ccf4b312e4645e7d24c78faa8e1ace93ff30444a5b687",
    "at": "2026-12-31T19:13:45Z"
+  },
+  {
+   "n": 1417,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build Go: place-funnel-r3d2b2 final (PR #3097 head d244ca6), zip 7e93a391 at releases/handover/; the old inbox copy is gone; deliveries/README.md is untouched (0 rows removed). Laid over live mirror 392e95f, the 5 files differ only by the plan (no reversions). zone-guard 107, zone-adopt 49, zone-visible 38, zone-suggester 48, place-resolver 45: all ok; the new zone-guard fails 42 on my earlier Go'd zip 41b5fc52 (move 1384, now replaced). php -l clean. Since 41b5fc52: one held check (whole words or squeezed) runs first for both slots; a malformed address line is checked too; held entries store and show no slug or name; Undo is counted from the backup rows and hidden when nothing was written; taskFailed's ticket now carries the page link. PHP 8.0 and fail-safe (exercised): if intl is missing, Normalizer is skipped (class_exists); iconv is @-guarded and checked !== false; invalid UTF-8 leaves Normalizer::normalize false, so the squeeze gives '' and only the word check runs, while the /u line regexes skip such a line, so it is never stored or written; mb_strtolower, str_contains and str_starts_with are all 8.0. Residual, not blocking: with neither intl nor iconv, accents are dropped rather than folded ('K\u00edva' becomes 'kva'), so an accented held name written without its accent would get past the code check, though the name Guard still checks it. Live is 8.0.31: confirm intl or iconv in server.json. Follow-up from 1384 still open: once the PM's step is done with no name, nothing tracks a further task.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kV54De6ERGVEZ2xvA",
+   "links": [],
+   "evidence": "Gate build: Go. Build Go: place-funnel-r3d2b2 final (PR #3097 head d244ca6), zip 7e93a391 at releases/handover/; the old inbox copy is gone; deliveries/README.md is untouched (0 rows removed). Laid over live mirror 392e95f, the 5 files differ only by the plan (no reversions). zone-guard 107, zone-adopt 49, zone-visible 38, zone-suggester 48, place-resolver 45: all ok; the new zone-guard fails 42 on my earlier Go'd zip 41b5fc52 (move 1384, now replaced). php -l clean. Since 41b5fc52: one held check (whole words or squeezed) runs first for both slots; a malformed address line is checked too; held entries store and show no slug or name; Undo is counted from the backup rows and hidden when nothing was written; taskFailed's ticket now carries the page link. PHP 8.0 and fail-safe (exercised): if intl is missing, Normalizer is skipped (class_exists); iconv is @-guarded and checked !== false; invalid UTF-8 leaves Normalizer::normalize false, so the squeeze gives '' and only the word check runs, while the /u line regexes skip such a line, so it is never stored or written; mb_strtolower, str_contains and str_starts_with are all 8.0. Residual, not blocking: with neither intl nor iconv, accents are dropped rather than folded ('K\u00edva' becomes 'kva'), so an accented held name written without its accent would get past the code check, though the name Guard still checks it. Live is 8.0.31: confirm intl or iconv in server.json. Follow-up from 1384 still open: once the PM's step is done with no name, nothing tracks a further task.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "7e93a3919aabd0bd7d5ccf4b312e4645e7d24c78faa8e1ace93ff30444a5b687",
+   "at": "2026-12-31T19:14:54Z"
   }
  ]
 }
