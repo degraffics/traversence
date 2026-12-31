@@ -6,20 +6,22 @@
     "zip": "trvgo-claim-c4b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-31 00:42:35",
     "staged_at": "2026-12-31 00:42:36",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-31 00:42:48",
+    "live_at": "2026-12-31 00:42:48",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2725-can-i-snap-my-business-card-when-i-claim-or-add-my-business.md": {
             "sha": "584af2ae3007b37b5ef3d13f93c8d9d0f4fbc8121adc15ad9388d3f23c99f8e7",
             "size": 1775,
-            "live_was": "58cee06821a7ba91d6395f921b3fe640e206673e93f342e23a1b82e07bc77cb1"
+            "live_was": "58cee06821a7ba91d6395f921b3fe640e206673e93f342e23a1b82e07bc77cb1",
+            "existed": true,
+            "old_sha": "58cee06821a7ba91d6395f921b3fe640e206673e93f342e23a1b82e07bc77cb1"
         },
         "app/migrations/2026-12-30_claim_card_on_322.sql": {
             "sha": "433ce9abb89574a89cd6e55815ce92dd2c58855e21202777cfb107a98a63f665",
@@ -29,22 +31,30 @@
         "app/lib/AiClient.php": {
             "sha": "742cdde9aab4210f3c7b92b9497b5fecd58ed299c22e95662995320f0e00d9e9",
             "size": 50435,
-            "live_was": "32b2dc093e4886b20ad6b1c4f32c4e05c25031ee9b227803f888d8d955f95976"
+            "live_was": "32b2dc093e4886b20ad6b1c4f32c4e05c25031ee9b227803f888d8d955f95976",
+            "existed": true,
+            "old_sha": "32b2dc093e4886b20ad6b1c4f32c4e05c25031ee9b227803f888d8d955f95976"
         },
         "app/lib/ClaimCard.php": {
             "sha": "83204b592c1623d70bfee49719eef83cffb010d60950e0f72afee73671bfd5bc",
             "size": 23316,
-            "live_was": "49206889d735be6ace7733a8ddba0ce07ae0c72a7f323d3416501a895e0e3f29"
+            "live_was": "49206889d735be6ace7733a8ddba0ce07ae0c72a7f323d3416501a895e0e3f29",
+            "existed": true,
+            "old_sha": "49206889d735be6ace7733a8ddba0ce07ae0c72a7f323d3416501a895e0e3f29"
         },
         "website/claim.php": {
             "sha": "d4ce271aa9d1259b53966c5622258e5c75dee8a8db51a8b9d2c6d42b0603fd78",
             "size": 50720,
-            "live_was": "342d718e6c370a47f6e9367e1bcbc9e3faa801bdc19556aebe66792d2e11c0ef"
+            "live_was": "342d718e6c370a47f6e9367e1bcbc9e3faa801bdc19556aebe66792d2e11c0ef",
+            "existed": true,
+            "old_sha": "342d718e6c370a47f6e9367e1bcbc9e3faa801bdc19556aebe66792d2e11c0ef"
         },
         "website/js/claim-card.js": {
             "sha": "bdb59c60f67762540dbb84c7bbd636565bb1876ad46d75999619baed8e276417",
             "size": 8284,
-            "live_was": "ebc5c1028a57aa394e8e33f7dfd35049a5871919c12d306aa13b7d628fd6eda6"
+            "live_was": "ebc5c1028a57aa394e8e33f7dfd35049a5871919c12d306aa13b7d628fd6eda6",
+            "existed": true,
+            "old_sha": "ebc5c1028a57aa394e8e33f7dfd35049a5871919c12d306aa13b7d628fd6eda6"
         }
     },
     "migrations": [
@@ -52,8 +62,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-31T00:42:46+00:00",
+        "where": "live",
+        "at": "2026-12-31T00:42:52+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,44 +71,14 @@
                 "3 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-30_claim_card_on_322.sql change rows: Jason's Tier 5 ruling (2026-12-30, ticket 322 move 1012: \"turn on card reading\"): a claim_card row saved off on System Configuration → AI use (ai_features) would override the new code default, so that one row is switched on (enabled = 1), its model, runs a day and budget kept. One row at most; nothi (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-30_claim_card_on_322.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "5 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -123,6 +103,21 @@
             "at": "2026-12-31T00:42:46+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T00:42:48+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T00:42:48+00:00",
+            "by": 0,
+            "msg": "Published: 5 files, after its 1 migration ran first (2026-12-30_claim_card_on_322.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T00:42:51+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
