@@ -17833,6 +17833,21 @@
    "evidence": "Handover PR #3095 (head ae01e765403a419f360599ff542f619648e6c11c). Zip releases/handover/clean-claim-url.zip sha256 b0596dcf08b3d210768498aac71190c4a8e363eb07764ff2859626134c1343ba: new website/claim/index.php sends a 301 to /claim.php with the query kept (the pattern of website/experiences/index.php and journeys/index.php). In-tree because no decision allows a staged change to the unmirrored root .htaccess (0069 \u00a73, 0112 rule 7, 0139). FAQ 2720 names traversence.com/claim, anchor unchanged. Evidence: test_claim_clean_url.py 4/4 pass; php -l clean; at 390 it lands on the claim page with no sideways scroll; map_check Go; release_send preflight passed. Zip check: one note, R09, /claim/ needs a row in site-audit/pages.md, which a handover PR can't change, so it's a follow-up after Live. Gates still open: planning, design (notpage: a redirect), build, tier4 (CTO). Finding for the system: on live, Apache DirectorySlash sends /<folder> with no slash to /website/<folder>/ (seen on /experiences), so /claim goes through that hop before /claim.php. Fixing it is a root .htaccess change.",
    "ticket": 330,
    "at": "2026-12-31T17:59:14Z"
+  },
+  {
+   "n": 1332,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go, clean-claim-url (#330, PR #3095). Jason (2026-12-30) asked that traversence.com/claim open the claim page; today it's a 404. The builder searched the decisions: none allows a staged change to the root .htaccess, so an in-tree website/claim/index.php sends a 301 to /claim.php with the query kept. Nothing is removed.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go, clean-claim-url (#330, PR #3095). Jason (2026-12-30) asked that traversence.com/claim open the claim page; today it's a 404. The builder searched the decisions: none allows a staged change to the root .htaccess, so an in-tree website/claim/index.php sends a 301 to /claim.php with the query kept. Nothing is removed.",
+   "ticket": 330,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "b0596dcf08b3d210768498aac71190c4a8e363eb07764ff2859626134c1343ba",
+   "at": "2026-12-31T17:59:44Z"
   }
  ]
 }
