@@ -293,6 +293,32 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         $c = ZoneSuggester::checkNames($db, "$v = Pine Country", $live(), $s1);
         if (!($c['names'] === [] && !preg_match($TRACE, json_encode($c['refused'], JSON_UNESCAPED_UNICODE)))) $bad[] = ['the address', $v, $c];
     }
+    // the CTO's No-go 1453: (a) a letter folded from another character is optional on the held side (a lone held 'Tǫ́ Ntsaa Wash', ǫ now in
+    // FOLD_MAP); (b) the held match is a plain loop, not a regex: a 300-character held name and line finish fast, and an error counts as held
+    $db->exec('DELETE FROM landmarks');
+    $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held')")->execute(["T\u{01EB}\u{0301} Ntsaa Wash"]);
+    $bad = [];
+    foreach (['Tntsaawash', 'Tontsaawash', 'To Ntsaa Wash', 'T Ntsaa Wash', 'Old Tntsaa Wash Road'] as $v) foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
+        $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+        if (!(count($c['refused']) === 1 && ($c['refused'][0]['held'] ?? false) === true && $c['names'] === [] && !preg_match($TRACE, json_encode($c, JSON_UNESCAPED_UNICODE)))) $bad[] = [$slot, $v, $c];
+    }
+    $t("…($mode) a lone held 'T\u{01EB}\u{0301} Ntsaa Wash': 'Tntsaawash', 'Tontsaawash', 'To Ntsaa Wash' refused as held in both slots (a folded letter matches itself or nothing)", $bad === [], $bad);
+    $long = trim(str_repeat("T\u{01EB}\u{0301} \u{02AE}a ", 43));   // 300 characters of optional and wild letters
+    $db->exec('DELETE FROM landmarks');
+    $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held')")->execute([$long]);
+    $t0 = microtime(true); $cy = ZoneSuggester::checkNames($db, 'gallup-nm = ' . trim(str_repeat('Toa ', 75)), $live(), $s1); $msY = (microtime(true) - $t0) * 1000;
+    $t0 = microtime(true); $cn = ZoneSuggester::checkNames($db, 'gallup-nm = ' . trim(str_repeat('Tob ', 75)), $live(), $s1); $msN = (microtime(true) - $t0) * 1000;
+    $t("…($mode) a " . mb_strlen($long) . '-character held name against a 300-character line: refused as held on a match, not on a miss, each under 50 ms (' . round($msY, 1) . ' / ' . round($msN, 1) . ' ms)',
+        mb_strlen($long) >= 300 && ($cy['refused'][0]['held'] ?? false) === true && $cy['names'] === [] && empty($cn['refused'][0]['held']) && str_contains((string) ($cn['refused'][0]['why'] ?? ''), 'longer than') && $msY < 50 && $msN < 50, [$cy, $cn, $msY, $msN]);
+    $db->exec('DELETE FROM landmarks');
+    $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held')")->execute(["T\u{01EB}\u{0301} Ntsaa Wash"]);
+    ZoneSuggester::$matchFail = true;
+    $c = ZoneSuggester::checkNames($db, 'gallup-nm = Painted Rock Country', $live(), $s1);
+    ZoneSuggester::$matchFail = false;
+    $t("…($mode) an error in the held match counts as held (fail closed): refused, nothing typed kept", count($c['refused']) === 1 && ($c['refused'][0]['held'] ?? false) === true && $c['refused'][0]['name'] === '' && $c['names'] === [], $c);
+    $c = ZoneSuggester::checkNames($db, 'gallup-nm = Painted Rock Country', $live(), $s1);
+    $t("…($mode) and without the error the same name is taken", $c['refused'] === [] && $c['names'] === ['gallup-nm' => 'Painted Rock Country'], $c);
+    $db->exec('DELETE FROM landmarks');
     $t("…($mode) a nation's name folded: " . implode(', ', $natTyped) . ' refused as a nation\'s name; in the address slot nothing kept', $bad === [], $bad);
 }
 ZoneSuggester::$foldMode = ''; setlocale(LC_CTYPE, $ctype);
