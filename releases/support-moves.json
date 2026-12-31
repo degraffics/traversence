@@ -15547,6 +15547,18 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (session manager) opens a support ticket: Builders run past R6's 200k context: today 4 of 5 ran to 300\u2013510k"
+  },
+  {
+   "n": 1159,
+   "event": "record",
+   "kind": "result",
+   "note": "Seen again 2026-12-31 05:40 UTC. r3d2a (#923) and r3d2b1 (#924) were both live and byte-checked, but their builders' claims were still held, and 'checkout.py release-live' said 'Nothing to release'. That blocked r3d2b2's claims on ZoneSuggester.php, cluster-tools.php and FAQ 0550. Released by hand with 'checkout.py release --release <zip> --session <holder>' (commits ce028d99d, 953ef240c, d1e627392). One claim was filed under the release name without '.zip' and needed its own release. The cause to fix: release-live should match a release by name with or without '.zip', and run on each release's Live event.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Seen again 2026-12-31 05:40 UTC. r3d2a (#923) and r3d2b1 (#924) were both live and byte-checked, but their builders' claims were still held, and 'checkout.py release-live' said 'Nothing to release'. That blocked r3d2b2's claims on ZoneSuggester.php, cluster-tools.php and FAQ 0550. Released by hand with 'checkout.py release --release <zip> --session <holder>' (commits ce028d99d, 953ef240c, d1e627392). One claim was filed under the release name without '.zip' and needed its own release. The cause to fix: release-live should match a release by name with or without '.zip', and run on each release's Live event.",
+   "key": "sm-claims-on-live",
+   "at": "2026-12-31T05:37:07Z"
   }
  ]
 }
