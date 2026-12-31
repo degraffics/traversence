@@ -239,15 +239,21 @@
   {
    "path": "app/lib/CartHold.php",
    "functions": [
-    "builtIn"
+    "builtIn",
+    "place"
    ],
    "kind": "change",
    "session": "session_01CXLi5iYze49sBDDU2DapLB",
-   "why": "#322 \u00b7 C2e: offer one of our GO Codes for payment (Jason move 656 (c), planning Go 1099)",
+   "why": "#322 \u00b7 C2e, CFO move 1125: CartHold carries the adapter's QuickBooks item to the invoice line",
    "since": "2026-12-31T04:11:46Z",
-   "expires": "2026-12-31T08:11:46Z",
+   "expires": "2026-12-31T08:34:03Z",
    "release": "trvgo-claim-c2e",
-   "callers": {}
+   "callers": {
+    "place": [
+     "app/lib/Billing.php",
+     "app/lib/CartCheckout.php"
+    ]
+   }
   },
   {
    "path": "app/lib/CartLines.php",
