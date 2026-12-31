@@ -172,6 +172,16 @@ $nr = array_values(array_filter($c['refused'], fn ($r) => str_contains($r['why']
 $t('r3e (the Guard\'s 1573): a nation refusal keeps its slug and the reason only: the typed name blanked, nowhere in the refusal', count($nr) === 1 && $nr[0]['slug'] === 'albuquerque-nm' && $nr[0]['name'] === ''
     && stripos(json_encode($c['refused'], JSON_UNESCAPED_UNICODE), 'navajo country') === false, $nr);
 $t('…eight refusals, each with its slug, name and reason', count($c['refused']) === 8 && count(array_filter($c['refused'], fn ($r) => $r['slug'] !== '' && $r['why'] !== '')) === 8, $c['refused']);
+// r3e (the Guard's No-go 1727): the nation check runs before every refusal but the held ones: a nation's name in a line that also fails an
+// earlier check (not an address, named twice, over 120 characters, empty after it) is still refused as a nation's name, the typed name blanked
+foreach (['not an address' => "old-x = Navajo Country", 'named twice' => "gallup-nm = Red Mesa\ngallup-nm = Navajo Country", 'over 120 characters' => "gallup-nm = Navajo Country " . str_repeat('x', 120),
+          'named twice and not plain-cased' => "show-low-az = Pine\nshow-low-az = NAVAJO COUNTRY", 'an address not in use, squeezed' => "retired-zone = NavajoCountry"] as $case => $ev) {
+    $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+    $nr = array_values(array_filter($c['refused'], fn ($r) => str_contains($r['why'], 'is a nation\'s name (Navajo Nation)')));
+    $t("r3e (Guard 1727): a nation's name in a line that is also $case: refused as a nation's name, the typed name blanked, nowhere stored",
+        count($nr) === 1 && $nr[0]['name'] === '' && !array_filter($c['refused'], fn ($r) => stripos((string) $r['name'], 'navajo') !== false) && stripos(json_encode($c, JSON_UNESCAPED_UNICODE), 'navajo country') === false
+        && ($case !== 'named twice' || $c['names'] === ['gallup-nm' => 'Red Mesa']), $c);
+}
 
 // ---- a held name (the Guard's No-go, move 1368): refused with only its slug and the reason, never stored or shown
 $db->exec('CREATE TABLE landmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)');
