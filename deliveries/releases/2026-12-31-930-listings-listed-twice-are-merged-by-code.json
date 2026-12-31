@@ -6,20 +6,22 @@
     "zip": "listing-dupes-r3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-31 18:42:12",
     "staged_at": "2026-12-31 18:42:14",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-31 18:42:17",
+    "live_at": "2026-12-31 18:42:18",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
             "sha": "7765f3f7dc9f82db78d97e90ad717e9fff9a931c11ef4f36c4246758e66c96e5",
             "size": 2466,
-            "live_was": "053d8f73fb573c5c44e1f160999d9afd5ae40134ff13c1a70669de569ac51169"
+            "live_was": "053d8f73fb573c5c44e1f160999d9afd5ae40134ff13c1a70669de569ac51169",
+            "existed": true,
+            "old_sha": "053d8f73fb573c5c44e1f160999d9afd5ae40134ff13c1a70669de569ac51169"
         },
         "app/migrations/2026-12-31_identity_recheck_on_339.sql": {
             "sha": "841d180ac6c7b22678c9b936bf33f9204ebe137fcde693ff81ee5d3d9d427114",
@@ -29,27 +31,37 @@
         "app/scripts/identity_recheck_tick.php": {
             "sha": "835beae0180a683daf17fc7c86ce9951bbe500cfd6927135c807d6d79ad8a76e",
             "size": 1722,
-            "live_was": "0e72c54fd0a3d311d6ea46ad61460380c1feb3a13656416387b46df00a791d0e"
+            "live_was": "0e72c54fd0a3d311d6ea46ad61460380c1feb3a13656416387b46df00a791d0e",
+            "existed": true,
+            "old_sha": "0e72c54fd0a3d311d6ea46ad61460380c1feb3a13656416387b46df00a791d0e"
         },
         "app/lib/ListingIdentity.php": {
             "sha": "679c4daecec6cdca24d4ca384a27a3dc293e177499005a4bed3a7205d8eeb721",
             "size": 76960,
-            "live_was": "04bc20e384588e40da07836c0d7de29a1792ad3150d827b405f91c960e3c1700"
+            "live_was": "04bc20e384588e40da07836c0d7de29a1792ad3150d827b405f91c960e3c1700",
+            "existed": true,
+            "old_sha": "04bc20e384588e40da07836c0d7de29a1792ad3150d827b405f91c960e3c1700"
         },
         "app/lib/Scheduler.php": {
             "sha": "810c71ac6ca590ae2c00d768af0bfcf36efc04630f6b4eae037b5105d4420034",
             "size": 73221,
-            "live_was": "5129f20e22edcbac3dc28a18fe1beab5cb243a3ff46a053ef3c68ecfdf13109e"
+            "live_was": "5129f20e22edcbac3dc28a18fe1beab5cb243a3ff46a053ef3c68ecfdf13109e",
+            "existed": true,
+            "old_sha": "5129f20e22edcbac3dc28a18fe1beab5cb243a3ff46a053ef3c68ecfdf13109e"
         },
         "app/lib/EngineCase.php": {
             "sha": "36d0f96dcf80e9d46831adbb2bbaca3765676dcd622b035931eeaca8dc74edc1",
             "size": 34155,
-            "live_was": "17f11909d7bb78966b878655dba26df29877b52ce8ffad01ee0f744e82bafbf4"
+            "live_was": "17f11909d7bb78966b878655dba26df29877b52ce8ffad01ee0f744e82bafbf4",
+            "existed": true,
+            "old_sha": "17f11909d7bb78966b878655dba26df29877b52ce8ffad01ee0f744e82bafbf4"
         },
         "app/lib/CrawlerIngest.php": {
             "sha": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603",
             "size": 36144,
-            "live_was": "201bdcf7bc1e7d06c221ba269cfaf42331a93116641f90b1e165ac6bddeb582f"
+            "live_was": "201bdcf7bc1e7d06c221ba269cfaf42331a93116641f90b1e165ac6bddeb582f",
+            "existed": true,
+            "old_sha": "201bdcf7bc1e7d06c221ba269cfaf42331a93116641f90b1e165ac6bddeb582f"
         }
     },
     "migrations": [
@@ -57,8 +69,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-31T18:42:16+00:00",
+        "where": "live",
+        "at": "2026-12-31T18:42:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,44 +78,14 @@
                 "5 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-31_identity_recheck_on_339.sql change rows: The migration's two UPDATEs: crawl_capture_tasks.enabled = 1 for task 'recheck' only where it is still the row added off by code (off_why 'Added switched off…'), so the identity recheck runs by code (move 1216's plan; Jason 2026-11-15); and engine_steps of kind identity_mass still open set done with (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-31_identity_recheck_on_339.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "6 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -128,6 +110,21 @@
             "at": "2026-12-31T18:42:16+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-31T18:42:17+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-31T18:42:18+00:00",
+            "by": 0,
+            "msg": "Published: 6 files, after its 1 migration ran first (2026-12-31_identity_recheck_on_339.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-31T18:42:26+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
