@@ -21082,6 +21082,21 @@
     "session_01CXLi5h1BvpDRdPcW6pLCok"
    ],
    "at": "2026-12-31T20:36:34Z"
+  },
+  {
+   "n": 1569,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3d2b2 (place-funnel-r3d2b2.zip 80f503ad, PR #3097 head 1ef23e82), replacing Go 1563 (7093ada5). Against the newest mirror 4561126 (Sync 20:18, the zip's base): zip check clean as the handover's session, same 5 files, nothing dropped; map check Go. The only code change from 7093ada5 is one line in ZoneSuggester.php: the typed-line refusal also matches '<', '>' and '&' (on the raw line and its unmarked form), closing the entity-or-tag gap (CTO 1551's follow-up); the other files are byte-identical. Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver pass. zone-guard at LC_ALL=C: 206 ok with full extensions, 206 under php -n with neither intl nor iconv, 206 with iconv only. Lint clean, nothing past PHP 8.0; no migrations. Not run: send.py --check (the hook refuses it from a session).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3d2b2 (place-funnel-r3d2b2.zip 80f503ad, PR #3097 head 1ef23e82), replacing Go 1563 (7093ada5). Against the newest mirror 4561126 (Sync 20:18, the zip's base): zip check clean as the handover's session, same 5 files, nothing dropped; map check Go. The only code change from 7093ada5 is one line in ZoneSuggester.php: the typed-line refusal also matches '<', '>' and '&' (on the raw line and its unmarked form), closing the entity-or-tag gap (CTO 1551's follow-up); the other files are byte-identical. Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver pass. zone-guard at LC_ALL=C: 206 ok with full extensions, 206 under php -n with neither intl nor iconv, 206 with iconv only. Lint clean, nothing past PHP 8.0; no migrations. Not run: send.py --check (the hook refuses it from a session).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "80f503ade700790d62fbabc260636a31ef1bb39bdcbfaeb957a1065810e941b0",
+   "at": "2026-12-31T20:37:28Z"
   }
  ]
 }
