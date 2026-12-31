@@ -22223,6 +22223,16 @@
    "evidence": "Cause read at source: site/app/lib/PlaceCleanup.php:942-950 raises this ticket (SupportIntake::receive, system channel, id guide-dup-place_guides-town:93-town:168, component explore/place_guides, priority 3, tier 3) when Re-place run 1 folds town #179 into Albuquerque (#111) and two guides result (kept town:93, folded town:168 kept under its old key). Raised by design: code never merges or edits a person's words (0164), so a person compares the guides at /admin/explore/place_guides. The merge is done, nothing waits, and Undo of run 1 restores both towns. Fields confirmed: category Alert, area explore/place_guides, tier 3, priority 3 match the intake mapping. Note: the PM's duplicate check lists TRV-20261230-00029..33 as possible duplicates; they are most likely sibling pairs from the same run (different guide pairs), not true duplicates; the pair id differs per ticket. Done-when is empty and not set here.",
    "actions": [],
    "session": "st-1420-261231225339"
+  },
+  {
+   "n": 1661,
+   "task": 1423,
+   "ticket": 353,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and ADR 0164 (R4: never overwrite a person's words; code never merges guides, a person compares them). Cause: Re-place run 1 merged town #181 into Albuquerque #111 and folded guide town 170 into kept town 93. Both place_guides rows (town:93, town:170) were kept as-is on purpose, so the system raised alert guide-dup-place_guides-town:93-town:170 for a person to compare them. This is expected output of the merge, not a fault. The merge is done and nothing waits on it. Category Alert, area explore/place_guides, tier 3, priority 3 confirmed (task #1424). Open point for the next step: the duplicate check named TRV-20261230-00029 to 00033 as possible duplicates (same merge, likely other guide pairs); merging them from Related tickets is a task for the Project Manager's step, not this one.",
+   "actions": [],
+   "session": "st-1423-261231225341"
   }
  ]
 }
