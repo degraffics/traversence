@@ -221,7 +221,7 @@ jobs:
         # file), by compare-and-swap on main: two runs racing for one ticket can't both win; the loser takes the next candidate
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --plans plans --max "$(( ${GROUPS:-1} * 6 ))" --tickets "$TICKETS" --moves releases/queue-moves.json --run "${{ github.run_id }}" --acts acts.json > dg.txt
+          python3 tools/pm-run/triage.py do-groups live-read/queue.json --done research/ai-results/2035-triage --out groups --plans plans --max "$(( ${GROUPS:-1} * 6 ))" --tickets "$TICKETS" --moves releases/queue-moves.json --support-moves releases/support-moves.json --run "${{ github.run_id }}" --acts acts.json > dg.txt
           python3 tools/pm-run/lock.py take dg.txt --groups groups --plans plans --want "${GROUPS:-1}" --run "${{ github.run_id }}" | tee -a "$GITHUB_OUTPUT"
       - name: The PM's one-time moves (watched conditions, review routes, one escalation of a repeat), #2061 r2e
         if: steps.g.outputs.acts != '' && steps.g.outputs.acts != '0'
@@ -605,7 +605,7 @@ jobs:
           # a session's take): main's moves now, each ticket checked; a taken one leaves the group, said on #2035
           git pull -q --ff-only origin main || true
           for i in $(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))"); do
-            if ! w=$(python3 tools/pm-run/triage.py taken "$i" --run "${{ github.run_id }}" --moves releases/queue-moves.json); then
+            if ! w=$(python3 tools/pm-run/triage.py taken "$i" --run "${{ github.run_id }}" --moves releases/queue-moves.json --support-moves releases/support-moves.json); then
               python3 -c "import json,sys; g=json.load(open('$G')); g['tickets']=[t for t in g['tickets'] if int(t['id']) != $i]; json.dump(g, open('$G','w'), ensure_ascii=False)"
               python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e: a taken ticket is never planned or delivered by another)." || true
             fi
@@ -672,11 +672,13 @@ jobs:
           cost=$(python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//')
           # #2061 r2e: each ticket its own verdict, from its own question in this run (main's moves by this builder) and its own words
           git fetch -q origin main && git show origin/main:releases/queue-moves.json > moves-now.json || cp releases/queue-moves.json moves-now.json || true
+          # move 1210: the run records land on support moves now (run_record.py): main's copy read with the Work queue's history
+          git show origin/main:releases/support-moves.json > support-now.json || cp releases/support-moves.json support-now.json || true
           per=""; sts=""
           for i in $ids; do
             # #2061 r2c: each ticket's own status: a claim of already done counts only with its evidence (the site sends it to the verifier),
             # "likely" or an unproven claim is no claim (failed: delivered again), a partial delivery stays open with the rest in its Done when
-            python3 tools/pm-run/triage.py ticket-result "$st" "$line" "$i" --moves moves-now.json --as "$AS" --ids "$ids" --run "${{ github.run_id }}" > tr.txt || echo "status=$st" > tr.txt
+            python3 tools/pm-run/triage.py ticket-result "$st" "$line" "$i" --moves moves-now.json --support-moves support-now.json --as "$AS" --ids "$ids" --run "${{ github.run_id }}" > tr.txt || echo "status=$st" > tr.txt
             ts=$(sed -n 's/^status=//p' tr.txt); tw=$(sed -n 's/^why=//p' tr.txt); rest=$(sed -n 's/^rest=//p' tr.txt)
             ak=$(sed -n 's/^act_kind=//p' tr.txt); an=$(sed -n 's/^act_note=//p' tr.txt)
             per="$per#$i $ts; "; sts="$sts $ts"
@@ -747,7 +749,7 @@ jobs:
           # #2067 r6 (move 17277): with none of its tickets left, the run takes the first of its next candidates nobody took (lock.py spare_next),
           # so its one plan slot is used (pm-run 50109067020 dropped #2090 and planned nothing while the expedited #2109 waited)
           git pull -q --ff-only origin main || true
-          python3 tools/pm-run/triage.py plan-take "$P" --run "${{ github.run_id }}" --moves releases/queue-moves.json --locks releases/pm-locks.json > take.txt || echo "ids=" > take.txt
+          python3 tools/pm-run/triage.py plan-take "$P" --run "${{ github.run_id }}" --moves releases/queue-moves.json --support-moves releases/support-moves.json --locks releases/pm-locks.json > take.txt || echo "ids=" > take.txt
           while IFS=$'\t' read -r i w; do
             [ -n "$i" ] || continue
             python3 tools/page-audit/run_record.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e)." || true

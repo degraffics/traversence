@@ -92,5 +92,96 @@ class Writes(unittest.TestCase):
             run_record.add_run_record({'moves': []}, 2035, 'result', '   ', as_='PM (r)')
 
 
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'pm-run'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'pm-task'))
+import triage   # noqa: E402
+import land     # noqa: E402
+
+
+class Readers(unittest.TestCase):
+    """Release & QA's No-go (move 1210): the runs' guards read support moves first, and the Work queue's history (R3)."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.tmp, 'releases'))
+        self.sup, self.q = (os.path.join(self.tmp, 'releases', f) for f in ('support-moves.json', 'queue-moves.json'))
+        self.sd = {'moves': [{'n': 7, 'event': 'new', 'key': 'sm-work-43', 'subject': 's', 'request': 'r', 'work': 43}]}
+        json.dump({'moves': [{'n': 1, 'id': 9, 'take': True, 'session': 'Builder (session_old)'}]}, open(self.q, 'w'))
+        self.save()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def save(self):
+        json.dump(self.sd, open(self.sup, 'w'))
+
+    def rec(self, kind, note, key='sm-work-43', session='session_abc', role='Builder'):
+        import support_move
+        support_move.add_record(self.sd, kind, note, role, session, key=key)
+        self.save()
+
+    def run_rec(self, work, kind, note, as_):
+        run_record.add_run_record(self.sd, work, kind, note, as_=as_)
+        self.save()
+
+    def test_a_session_take_on_the_support_queue_reads_as_taken(self):
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 43), '')
+        self.rec('start', 'build: planning')
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 43), 'taken by session_abc')
+        self.rec('end', 'handed off')
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 43), '', 'its end frees it')
+
+    def test_a_take_by_its_support_ticket_number_counts_too(self):
+        self.sd['moves'].append({'n': 8, 'event': 'result', 'ticket': 31, 'key': 'sm-work-43'})   # the site's number carried with the key
+        import support_move
+        support_move.add_record(self.sd, 'start', 'build', 'Builder', 'session_n', ticket=31); self.save()
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 43), 'taken by session_n')
+
+    def test_another_runs_plan_record_holds_the_ticket_until_it_ends(self):
+        self.run_rec(77, 'decision', triage.PLAN + 'planned — x', 'Project Manager (pm-run 51)')
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 77, '52'), 'pm-run 51 has it (Project Manager (pm-run 51)), not ended')
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 77, '51'), '', 'its own run is not held off')
+        self.run_rec(2035, 'result', 'PM run 51 ended (#2035): mode plan', 'Project Manager (pm-run 51)')
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 77, '52'), '')
+
+    def test_plan_take_drops_a_ticket_taken_on_the_support_queue(self):
+        self.rec('start', 'build')
+        g, left, _ = triage.plan_take({'group': 'g', 'tickets': [{'id': 43}, {'id': 44}]}, triage.load_moves(self.q), '52')
+        self.assertEqual([t['id'] for t in g['tickets']], [44])
+        self.assertEqual(left, [(43, 'taken by session_abc')])
+
+    def test_the_work_queue_history_still_counts(self):
+        self.assertEqual(triage.taken(triage.load_moves(self.q), 9), 'taken by Builder (session_old)')
+        self.assertEqual(triage.taken(triage.load_moves(self.q, os.path.join(self.tmp, 'none.json')), 9), 'taken by Builder (session_old)')
+
+    def test_the_cli_reads_the_support_moves_beside_and_named(self):
+        self.rec('start', 'build')
+        tri = os.path.join(ROOT, 'tools', 'pm-run', 'triage.py')
+        r = subprocess.run([sys.executable, tri, 'taken', '43', '--run', '52', '--moves', self.q], capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout.strip()), (1, 'taken by session_abc'), r.stderr)
+        cp = os.path.join(self.tmp, 'moves-now.json'); shutil.copy(self.q, cp)
+        r = subprocess.run([sys.executable, tri, 'taken', '43', '--run', '52', '--moves', cp, '--support-moves', self.sup], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stderr)
+
+    def test_asked_in_reads_the_builders_question_on_support(self):
+        self.run_rec(43, 'question', 'a key is missing', 'Builder (pm-run 51, group 0)')
+        self.assertEqual(triage.asked_in(triage.load_moves(self.q), 'Builder (pm-run 51, group 0)', 43), 'a key is missing')
+
+    def test_land_finds_the_calls_release_record_on_support(self):
+        self.run_rec(43, 'release', 'trv-2035-43.zip', 'Builder (pm-task 9)')
+        mv = {'moves': run_record.merged_moves(json.load(open(self.q)), self.sd)}
+        self.assertEqual(land.call_zip(mv, 'Builder (pm-task 9)'), 'trv-2035-43.zip')
+        self.assertEqual(land.call_zip(mv, 'Builder (pm-task 8)'), '')
+
+    def test_the_workflow_and_batch_point_at_both(self):
+        t = open(WF['pm-run']).read()
+        self.assertEqual(t.count('--support-moves releases/support-moves.json'), 3, 'taken, do-groups and plan-take read main\'s support moves')
+        self.assertIn('--moves moves-now.json --support-moves support-now.json', t)
+        self.assertIn('git show origin/main:releases/support-moves.json > support-now.json', t)
+        self.assertIn("'/main:releases/' + f", open(os.path.join(ROOT, 'tools', 'pm-task', 'land.py')).read())
+        b = open(os.path.join(ROOT, 'tools', 'batch', 'batch.py')).read()
+        self.assertIn('python3 tools/page-audit/run_record.py batch {moves_file}', b)
+        self.assertNotIn('python3 tools/page-audit/queue.py batch {moves_file}', b)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -958,12 +958,17 @@ def taken(moves, tid, run=''):
     return ''
 
 
-def load_moves(path):
+def load_moves(path, support=''):
+    """The Work queue's moves at path (its history, R3), then the support moves (support move 494: the run records and a session's
+    start/end on a Work ticket's support ticket land there now; Release & QA's No-go, move 1210) in the Work queue's shape
+    (run_record.work_moves). support: support-moves.json's path, else the one beside a releases/queue-moves.json path."""
     try:
         d = json.load(open(path))
-        return d.get('moves', []) if isinstance(d, dict) else d
+        q = d.get('moves', []) if isinstance(d, dict) else d
     except Exception:
-        return []
+        q = []
+    import run_record
+    return run_record.merged_moves(q, run_record.load_json(support or run_record.support_beside(path)))
 
 
 def delivery(t, held=None):
@@ -1777,6 +1782,7 @@ def main(argv=None):
     ap.add_argument('--key'); ap.add_argument('--move', type=int, default=0); ap.add_argument('--summary'); ap.add_argument('--index')
     ap.add_argument('--tickets', default=''); ap.add_argument('--urgent', action='store_true'); ap.add_argument('--mode', default='triage')
     ap.add_argument('--plans')
+    ap.add_argument('--support-moves', default='')   # move 1210: main's releases/support-moves.json (default: beside --moves)
     ap.add_argument('--locks', default='')   # plan-take: main's releases/pm-locks.json (#2067 r6)
     ap.add_argument('--moves', default=''); ap.add_argument('--run', default=''); ap.add_argument('--as', dest='as_', default='')
     ap.add_argument('--ids', default=''); ap.add_argument('--acts', default='')
@@ -1874,7 +1880,7 @@ def main(argv=None):
         only = {int(x) for x in re.findall(r'\d+', a.tickets)} or None
         ps = [] if a.plans else None
         acts = []
-        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves) if a.moves else None, a.run, held=scope_held)
+        gs, skipped = do_groups(json.load(open(a.args[0])), a.done, a.max, only, ps, acts, load_moves(a.moves, a.support_moves) if a.moves else None, a.run, held=scope_held)
         if a.acts:   # #2061 r2e: the PM's one-time moves (watched conditions, review routes, one escalation), recorded by the read job
             json.dump(acts, open(a.acts, 'w'), ensure_ascii=False, indent=1)
             print('acts=%d' % len(acts))
@@ -1924,7 +1930,7 @@ def main(argv=None):
             locks = json.load(open(a.locks)) if a.locks else None
         except Exception:
             locks = None
-        g2, left, took = plan_take(g, load_moves(a.moves) if a.moves else [], a.run, locks)
+        g2, left, took = plan_take(g, load_moves(a.moves, a.support_moves) if a.moves else [], a.run, locks)
         json.dump(g2, open(a.args[0], 'w'), ensure_ascii=False, indent=1)
         for i, w in left:
             print('left=%d\t%s' % (i, ' '.join(str(w).split())[:300]))
@@ -1937,7 +1943,7 @@ def main(argv=None):
             print('lost=%d\t%s' % (i, w))
         print('ids=' + ' '.join(str(i) for i, _ in L)); return 0
     if a.cmd == 'taken':   # #2061 r2e: exit 1 with who holds it when a session or another run took the ticket since the read
-        w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json')), int(a.args[0]), a.run)
+        w = taken(load_moves(a.moves or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'releases', 'queue-moves.json'), a.support_moves), int(a.args[0]), a.run)
         print(w); return 1 if w else 0
     if a.cmd == 'record-acts':   # #2061 r2e: each act once; support move 494: as a run record on the support queue (run_record.py)
         import subprocess
@@ -1949,7 +1955,7 @@ def main(argv=None):
         return 0
     if a.cmd == 'ticket-result':
         ids = [int(x) for x in re.findall(r'\d+', a.ids)]
-        asked = asked_in(load_moves(a.moves), a.as_, int(a.args[2])) if a.moves and a.as_ else ''
+        asked = asked_in(load_moves(a.moves, a.support_moves), a.as_, int(a.args[2])) if a.moves and a.as_ else ''
         st, why = ticket_result(a.args[0], a.args[1], int(a.args[2]), ids, asked)
         print('status=' + st); print('why=' + why.replace('\n', ' '))
         if st == 'partial':
