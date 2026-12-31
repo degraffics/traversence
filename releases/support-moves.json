@@ -21784,6 +21784,21 @@
     }
    ],
    "session": "st-1603-261231222819"
+  },
+  {
+   "n": 1625,
+   "task": 1609,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (checked: ran php tools/place-tests/place-cleanup.php $SITE_APP = 65 ok, 0 failed today; PlaceCoverage.php count() has no scope, so MH counts as a gap; Jurisdictions::STATES (app/lib/Jurisdictions.php:26) lists the 50 states, DC and PR/GU/VI/MP/AS, not MH). Change, by file and function: (1) app/lib/PlaceCoverage.php count(): a ZIP whose state is not a key of Jurisdictions::STATES is tallied in a new out['out_of_scope'][state] = [zips, counties] and skipped from zips, counties, gap_zips, gap_counties and states, so 'ok' = in-scope ZIPs with 0 gaps; the list is derived from the existing state register, no hand-typed hub_counties row and no new hand list. gaps() and words() unchanged (they read states only). detail(): add one sentence that non-continental states outside the plan are listed apart, never as a gap. (2) The Taxonomy & clusters hub-coverage panel (admin cluster-tools.php?view=places#hub-coverage) shows an 'Out of scope' line from out_of_scope (e.g. MH 1 county, 2 ZIPs, with its reason), not in the gap table. (3) Open ticket TRV-20261230-00026 closes by itself through the existing sweep when ok. AK, HI and PR stay in scope as today (the current test asserts PR a gap); whether MH or any territory ever gets a hub stays Jason's hub-state list (0170 \u00a75, Tier 5), put to the CEO only as 'Suggest a change to 0170 \u00a75: out-of-scope states listed apart'. Tests: extend tools/place-tests/place-cleanup.php's hub coverage block: add a zip_coordinates row in state MH, county Majuro Atoll, with no hub row; assert count() ok stays true, gap_zips 0, out_of_scope['MH'] = 1 county and 2 ZIPs, states has no MH, words() unaffected; keep the existing AK/PR gap asserts; re-run place-cleanup.php and place-cleanup-auto.php (must stay 0 failed). FAQ: none, admin-only. Done-when is the ticket's, unchanged.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Scope set: PlaceCoverage.count() will set aside any state not in Jurisdictions::STATES (MH) as out of scope, list it apart on the hub-coverage panel, and close the finding at 0 gaps; no hub_counties row typed. Tests in tools/place-tests/place-cleanup.php. Task #1608 builds it."
+    }
+   ],
+   "session": "st-1609-261231222817"
   }
  ]
 }
