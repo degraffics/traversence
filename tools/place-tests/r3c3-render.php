@@ -1,7 +1,7 @@
 <?php
 // renders for #326 r3c3 (from r3c2's): a community page with its "Part of" tags (Themes::forCluster), plus r3c2's hub, area and town (sample state; the page's own CSS and code)
 declare(strict_types=1);
-// php tools/place-tests/r3c2-render.php hub|area|town|community <tree with app/ and website/> > page.html (then a 390 and 1280 screenshot)
+// php tools/place-tests/r3c2-render.php hub|area|town|community|community-nation <tree with app/ and website/> > page.html (then a 390 and 1280 screenshot)
 $which = $argv[1] ?? 'hub'; $root = rtrim($argv[2] ?? '/home/user/tree', '/'); $app = "$root/app";
 require_once "$app/lib/Database.php";
 if (!class_exists('SupportIntake')) { final class SupportIntake { static function receive($a, $b, $c = null) { return []; } } }
@@ -50,6 +50,9 @@ if ($which === 'hub') {
   $pdo->exec("UPDATE micro_clusters SET name = 'The Show Low District' WHERE id = 1");
   $p = ['level' => 'cluster', 'id' => 1, 'slug' => '1', 'name' => 'The Show Low District', 'kind' => 'Community guide', 'state' => 'AZ'];
   $kids = [['town:1', 'Show Low', '/hub/?town=show-low-az', '', 96, false], ['town:9', 'Lakeside', '/hub/?town=lakeside-az', '', 40, false]];
+} elseif ($which === 'community-nation') {   // Window Rock: a community on the Navajo Nation's land (theme names only; 0066)
+  $p = ['level' => 'cluster', 'id' => 2, 'slug' => '2', 'name' => 'Window Rock', 'kind' => 'Community guide', 'state' => 'AZ'];
+  $kids = [['town:3', 'Window Rock', '/hub/?town=window-rock-az', '', 12, false]];
 } else {
   $p = ['level' => 'town', 'id' => 2, 'slug' => 'bluff-ut', 'name' => 'Bluff', 'kind' => 'City guide', 'state' => 'UT'];
   $kids = [['town:4', 'Moab', '/hub/?town=moab-ut', '', 96, false]];
