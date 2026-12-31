@@ -1,0 +1,535 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3d2a",
+ "checked_against": "degraffics/traverse-3way-sync main 60b6f22 (Sync: 2026-12-31 03:31 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/scripts/place_coverage_tick.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:adopt"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:settle"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceResolver.php:zoneFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceCleanup.php:auto"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/PlaceScope.php:zoneCounts"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:afterDone"
+  },
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "table",
+   "name": "zone_snapshots"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs"
+  },
+  {
+   "kind": "table",
+   "name": "geo_redirects"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "zone_snapshots",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "micro_clusters",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "place_cleanup_runs",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "page_cache",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zone_adoptions",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "zone_holds",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "zone_guard",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "geo_redirects",
+   "access": "write",
+   "where": "zip"
+  },
+  {
+   "kind": "table",
+   "name": "place_zone_choices",
+   "access": "write",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/PlaceCleanup.php:auto",
+  "app/lib/PlaceCleanup.php:undo",
+  "app/lib/PlaceCleanup.php:changed",
+  "app/lib/PlaceCleanup.php:plan",
+  "app/lib/ZoneSuggester.php:latest",
+  "app/lib/ZoneSuggester.php:members",
+  "app/lib/ZoneSuggester.php:lastLook",
+  "app/lib/Themes.php:clusterIds",
+  "app/lib/PageCache.php:remember",
+  "app/lib/crawler/ClusterAdmin.php:moveToGeoHub"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ZoneSuggester.php:ensureAdoption",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zone_adoptions",
+     "zone_holds",
+     "zone_guard",
+     "geo_redirects"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:adopt",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "adopt(",
+     "adopted snapshot",
+     "adopting"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php",
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:candidate",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "candidate",
+     "adopt_hold"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:settle",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "settle",
+     "adopting"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:undo",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Undo adoption",
+     "zone_holds"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:adoptAgain",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Adopt again"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:can",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "local/taxonomy.zones"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:hold",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zone_holds"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:guardDone",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zone_guard",
+     "Guard task"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:onTaskDone",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "onTaskDone",
+     "afterDone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:redirectsCheck",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "geo_redirects",
+     "redirects check"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:redirectFor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "redirectFor",
+     "geo_redirects"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:adoptedSnapshots",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "adopted snapshot"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/PlaceResolver.php:adopted",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zone_snapshots status adopted"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/PlaceCleanup.php:chosen",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "place_zone_choices",
+     "a person set its zone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/Themes.php:areaClusterIds",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "areaClusterIds",
+     "geo_hub_id = ?"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Links.php",
+     "app/lib/Market.php",
+     "app/lib/Community.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/PlaceScope.php:zoneCountsNow",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zoneCounts",
+     "place:zonecounts:"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/PlaceScope.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:afterZoneGuard",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "afterDone"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "r3d2a: adoption by code after the Guard task (a no-op with none), rows per zone, PlaceResolver on the snapshot, cleanup with person-made towns, settle, later versions, redirects, Undo and hold, Adopt again, failure undoes both, safe twice",
+   "expected": "49 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-adopt.php"
+  },
+  {
+   "page": "/hub/?geo=mesa-verde-san-juan",
+   "account": "none",
+   "width": 1280,
+   "element": "r3d2a: Links, Market and Community read an area's communities through Themes::areaClusterIds; today's counts unchanged",
+   "expected": "17 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/one-scope.php"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "r3d2a: every cache key classed; the funnel's zone counts forgotten by a run",
+   "expected": "12 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/place-cleanup-pages.php"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 1280,
+   "element": "the theme page (nothing adopted yet)",
+   "expected": "answers 200 as before (no 301: no redirect exists), its areas, communities and counts as before",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?geo=ancient-borderlands",
+   "account": "none",
+   "width": 390,
+   "element": "the theme page (nothing adopted yet)",
+   "expected": "as before; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#will-the-areas-on-traversence-change",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "still says nothing has changed yet; the guard checks names and addresses first, the site then switches by itself, the team can undo it, and an old area's address forwards; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page and nothing visible changes (move 1095 (8)): /hub/?geo= answers an address in geo_redirects with a 301 before it looks the place up, and none exists until a version is adopted, which waits for a Guard task r3d2b opens. FAQ 0550 updated.",
+ "data_note": "No row changes on release: adopt() is a no-op until a zone_guard row's task is Done, and r3d2a opens none. ensureAdoption() adds zone_snapshots.adopted_at/adopted_by/undone_at, geo_hubs.zone_key (indexed; role if missing), and the tables zone_adoptions, zone_holds, zone_guard, geo_redirects (UNIQUE old_path), each only when information_schema says it is missing (R34); PlaceCleanup::ensure adds place_zone_choices. Once adopting (r3d2b on): a copy of every geo_hubs row it touches first (zone_adoptions.backup), PlaceCleanup's own backup and ledger per run, Undo for both."
+}

@@ -22,7 +22,7 @@ $db = new PDO('sqlite::memory:');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $db->exec('CREATE TABLE page_cache (cache_key VARCHAR(190) PRIMARY KEY, body MEDIUMTEXT, expires_at DATETIME)');
 // what a run forgets: each prefix, as forgetPages names it
-$FORGOTTEN = ['hub:', 'guides:count2:', 'guides:kids2:', 'guides:picks:', 'guides:ess:', 'journeys:place:', 'guidepaths:', 'guides:near:'];
+$FORGOTTEN = ['hub:', 'guides:count2:', 'guides:kids2:', 'guides:picks:', 'guides:ess:', 'journeys:place:', 'guidepaths:', 'guides:near:', 'place:zonecounts:'];   // r3d2a: the funnel's zone counts (move 1095 (9))
 // r3a (move 944): the towns' sync is run once by the run itself and kept cached for its hour, so no visitor's view runs it
 $REFRESHED = ['guides:towns-synced'];
 // caches that read nothing a run changes (no town, zone, ZIP list, listing's town or place key): weather by point, roads, incidents, counts…
@@ -37,7 +37,7 @@ $NOT_PLACES = ['zones:look:', 'control:heartbeat', 'crm:no-test-orders', 'geocod
                'nearby:'];
 $keys = ['guides:kids2:geo_hub:1', 'guides:kids2:hub:1', 'guides:kids2:cluster:111', 'hub:profile:geo_hub:1', 'hub:support:geo_hub:1', 'guides:count2:geo_hub:1',
          'guides:towns-synced', 'guides:picks:geo_hub:1:eat:v::', 'guides:ess:cluster:111', 'journeys:place:cluster:111', 'guidepaths:0:6',
-         'wdqs:q1', 'guides:line:abc', 'wx3:35.1,-106.6', 'journeys:tried:cluster:111', 'guides:near:town:12', 'guides:near:cluster:111', 'nearby:asked:town:12'];
+         'wdqs:q1', 'guides:line:abc', 'wx3:35.1,-106.6', 'journeys:tried:cluster:111', 'guides:near:town:12', 'guides:near:cluster:111', 'nearby:asked:town:12', 'place:zonecounts:9:abc'];
 $st = $db->prepare("INSERT INTO page_cache VALUES (?, '{\"v\":1}', '2999-01-01 00:00:00')");
 foreach ($keys as $k) $st->execute([$k]);
 
@@ -49,6 +49,7 @@ $t('the hub\'s zones list is forgotten (guides:kids2:hub:1)', !in_array('guides:
 $t('a kept town\'s list is forgotten (guides:kids2:cluster:111)', !in_array('guides:kids2:cluster:111', $left, true), $left);
 $t('hub: and guides:count2: are still forgotten', !in_array('hub:profile:geo_hub:1', $left, true) && !in_array('guides:count2:geo_hub:1', $left, true), $left);
 $t('the picks, essentials, journeys and guide paths are forgotten', !array_intersect(['guides:picks:geo_hub:1:eat:v::', 'guides:ess:cluster:111', 'journeys:place:cluster:111', 'guidepaths:0:6'], $left), $left);
+$t('r3d2a: the funnel\'s zone counts are forgotten (place:zonecounts:)', !in_array('place:zonecounts:9:abc', $left, true), $left);
 $t('r3a: each town\'s and community\'s Nearby is forgotten (guides:near:)', !array_intersect(['guides:near:town:12', 'guides:near:cluster:111'], $left), $left);
 $exp = (string) $db->query("SELECT expires_at FROM page_cache WHERE cache_key = 'guides:towns-synced'")->fetchColumn();
 $t('r3a (move 944): the towns\' sync is run by the run and kept for its hour (not left for a visitor\'s view)', in_array('guides:towns-synced', $left, true) && $exp !== '' && $exp < '2999-01-01' && strtotime($exp) > time() + 3000, [$left, $exp]);
