@@ -205,6 +205,27 @@
    "expires": "2027-01-01T00:03:24Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "startReady",
+    "sweep"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kPZRbNsKs18sGGb7N",
+   "why": "#399 \u00b7 sm-sweep-starve: the sweep skips tasks held only by the cap (support #399, move 1443)",
+   "since": "2026-12-31T20:04:14Z",
+   "expires": "2027-01-01T00:04:14Z",
+   "release": "sq-drain-399c",
+   "callers": {
+    "startReady": [
+     "app/lib/SupportQueue.php"
+    ],
+    "sweep": [
+     "app/lib/SupportQueue.php"
+    ]
+   }
   }
  ],
  "lapsed": [
