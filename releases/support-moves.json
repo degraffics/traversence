@@ -23121,6 +23121,21 @@
    "verdict": "approve",
    "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
    "at": "2026-12-31T23:45:29Z"
+  },
+  {
+   "n": 1730,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on place-funnel-r3e at zip 6d90a3c6 (PR #3107 head 35def44; sha256 matches). This replaces my Go 1722 on d534c19a. Diff against d534c19a: ZoneSuggester::checkNames() only, plus release.json. The nation check (raw and unmarked, NEAR patterns) moved up to just after the three held checks, ahead of not-an-address, named twice, empty and over NAME_MAX. So a nation's name in a line that also fails a later check is stored as '' with only its address and the reason (Guard No-go 1727, move 1728). The held checks still run first, and nothing else changed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 236 ok, 2 failed. Both are environment failures from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq), the same two as on d534c19a. On d534c19a the same test file fails 7, so the 5 new Guard 1727 checks fail before the fix and pass after. The safe side holds: a name over NAME_MAX now reaches the nation matcher first, and a match error there fails closed (refused, with no name kept). My 1722 advisory is still open for the next naming release (a later Done task with no names overwrites the earlier refusals). Send order unchanged: after r3d2b2 (live, release #937).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on place-funnel-r3e at zip 6d90a3c6 (PR #3107 head 35def44; sha256 matches). This replaces my Go 1722 on d534c19a. Diff against d534c19a: ZoneSuggester::checkNames() only, plus release.json. The nation check (raw and unmarked, NEAR patterns) moved up to just after the three held checks, ahead of not-an-address, named twice, empty and over NAME_MAX. So a nation's name in a line that also fails a later check is stored as '' with only its address and the reason (Guard No-go 1727, move 1728). The held checks still run first, and nothing else changed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 236 ok, 2 failed. Both are environment failures from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq), the same two as on d534c19a. On d534c19a the same test file fails 7, so the 5 new Guard 1727 checks fail before the fix and pass after. The safe side holds: a name over NAME_MAX now reaches the nation matcher first, and a match error there fails closed (refused, with no name kept). My 1722 advisory is still open for the next naming release (a later Done task with no names overwrites the earlier refusals). Send order unchanged: after r3d2b2 (live, release #937).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:46:27Z"
   }
  ]
 }
