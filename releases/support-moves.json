@@ -17704,6 +17704,27 @@
    "run": "53010180367",
    "evidence": "Actions run 53010180367 started (call st-1551-261231174003)",
    "session": "st-1551-261231174003"
+  },
+  {
+   "n": 1322,
+   "task": 1551,
+   "ticket": 173,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread (57 lines), rulings, 6 earlier results. Only open question: task #733 (Locate the cause in the data) stopped by the Batch lane for missing files. Nothing is left to locate: Done-when 'support-one-line-test passes' was Go twice by code (runs 51888576118, 51898446017) and I re-ran php tools/support-step5-tests/support-one-line-test.php $SITE_APP: 30 checks, 0 failed. Withdrawing #733 as moot; Tier I stays (time alone never changes tier, 0184 \u00a72).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 733,
+     "reason": "Moot: the Done-when passes (30 checks, 0 failed, plus two Go verifies), so there is no cause to locate; the Batch lane could not run it for lack of files."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #733 withdrawn as moot; the Done-when support-one-line-test passes (30 checks, 0 failed). Tier I stays; decided by the Project Manager, not sent to Jason. The ticket can go to Verifying/Resolved.",
+     "cite": "decisions/0184-the-support-queue.md \u00a72"
+    }
+   ],
+   "session": "st-1551-261231174003"
   }
  ]
 }
