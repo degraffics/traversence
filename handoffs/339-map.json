@@ -85,7 +85,7 @@
    "kind": "table",
    "name": "support_tickets",
    "access": "write",
-   "where": "live-db"
+   "where": "live-code"
   }
  ],
  "data_note": "Read only (shapesLoaded reads one row of nation_shapes; Guard move 1278), through the existing Claims::kind (entities, categories) and Nations::at (nation_shapes). Nothing written differently: addrKey's value goes to entities.ident_addr by the existing writeKeys (read by no query). No migration, no data job (the backlog's merge is r3). CTO 1293: CrawlerIngest::upsertEntity (with the check) writes a held pair's new listing hidden (entities.is_suppressed, its existing insert) and raises an identity step (engine_steps, EngineCase::raise). Release & QA 1306: the step's data carries 'hidden' (engine_steps.data); EngineCase's Keep apart or a Merge keeping it sets that listing's entities.is_suppressed 0 (and its keys, writeKeys) through the existing identity_pairs/merge writes; a raise that fails sets it back to 0 and opens a support_tickets row (SupportIntake::receive).",
