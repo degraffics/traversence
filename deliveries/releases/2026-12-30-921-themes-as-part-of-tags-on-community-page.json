@@ -1,0 +1,49 @@
+{
+    "id": 921,
+    "title": "Themes as \"Part of\" tags on community pages too (release 3c3)",
+    "why": "Support #326 (place-funnel-0170), release 3c3: the session manager's go after r3c2's verify (live #920; result move 1057). r3c2 showed \"Part of\" tags on area and town pages only, so community pages (/hub/?cluster=47, The Show Low District) showed none. Themes::forCluster(id) finds the themes of the towns anchored in a community by anchors.cluster_id (theme_links' label and state against the anchor's name and state, as forArea does), never by the community's display name; one query; its own area's theme kept (a community is part of it). Called on the hub page for level cluster. Read only from theme_links (no new data); none before the seed or after Undo; never throws. Tags carry theme names and kinds only (no pin, coordinates or directions; 0066). FAQ 0550 and 0551 made true (R16).",
+    "proposals": "",
+    "zip": "place-funnel-r3c3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md": {
+            "sha": "f52ddc7e238fa0d9a33b92d4fd64b9e89baf5db0714cab6ad1d59565b64473a5",
+            "size": 975,
+            "live_was": "f81d2cca78e245b75e83fd650d976d7d3aa9480bc2557d4c8ca6fbd21dac9019"
+        },
+        "app/ui/faq/020-exploring-places/0551-what-is-a-theme-on-traversence.md": {
+            "sha": "75315a5f903bc6db52d7200ea9bacb70e1a2df92ebbdde2dc8d024c202e5580e",
+            "size": 819,
+            "live_was": "01195952fdc0b96dd29702245756431942b99f4e4a6148318028b8d4248f481b"
+        },
+        "app/lib/Themes.php": {
+            "sha": "d49fc560b35e9f20f04cfc812ec4ee01439bc41cde4cd7d323a41a6d58b2aa43",
+            "size": 30228,
+            "live_was": "5258d3acf9acbad45e38fd9aaa26e8e950261194ca5d18883eb9f75d76d31af6"
+        },
+        "website/hub/index.php": {
+            "sha": "87c0866d6fb109052c2f3e2aed2af535c561675d373f2cd4b7e7e9de18d7ad43",
+            "size": 74551,
+            "live_was": "b5a897763e9320ae2d7dd917db5908e28009b29a03b92f75f862e7eaba2ff129"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T02:05:02+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r3c3.zip: 4 files."
+        }
+    ]
+}
