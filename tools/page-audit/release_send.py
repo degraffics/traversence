@@ -1349,8 +1349,8 @@ NO_MIRROR = ("send.py's checks did not run: no live mirror (give --mirror, set T
 
 
 def send_check(stem, zb, ho, mirror, cwd=DOCS):
-    """#2540: send.py --check-only on the handover zip, as release-send's send job runs send.py (its flags, CHECKOUT_LOCAL, no token):
-    every refusal it makes before the claims. -> [refusal lines]: '<code>: <send.py's own words>'."""
+    """#2540: send.py on the handover zip, as release-send's send job runs send.py (its flags, CHECKOUT_LOCAL, no token). sm-send-check: with
+    --check, every refusal it would make in one run, its claims (in memory) and zip check included. -> [refusal lines]: '<code>: <send.py's own words>'."""
     d = tempfile.mkdtemp(prefix='preflight-')
     try:
         zp = os.path.join(d, stem + '.zip')
@@ -1361,14 +1361,15 @@ def send_check(stem, zb, ho, mirror, cwd=DOCS):
             env.pop(k)
         fd, path = tempfile.mkstemp(prefix='refusals-', dir=d)
         os.close(fd)
-        p = subprocess.run([sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror] + send_args(ho) + ['--check-only'],
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'send.py'), zp, '--mirror', mirror] + send_args(ho) + ['--check'],
                            cwd=cwd, env=dict(env, **{refusal_reasons.ENV: path}), capture_output=True, text=True)
         if p.returncode == 0:
             return []
         with open(path, encoding='utf-8', errors='replace') as f:
             codes = sorted({r['code'] for r in refusal_reasons.read(f.read(refusal_reasons.READ_MAX))}) or ['unclassified']
         said = ((p.stdout or '') + '\n' + (p.stderr or '')).strip().splitlines()   # both: a warning on one never hides the refusal (Release & QA, 22725)
-        return ['send.py (%s): %s' % (', '.join(codes), ' '.join(said[-12:])[:1500] or 'exit %d' % p.returncode)]
+        tail = said[next((i for i in range(len(said) - 1, -1, -1) if said[i].startswith('send.py --check: ')), max(0, len(said) - 12)):]   # its whole list
+        return ['send.py (%s): %s' % (', '.join(codes), ' '.join(tail)[:4000] or 'exit %d' % p.returncode)]
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -1420,8 +1421,8 @@ def cmd_preflight(a, cwd=DOCS):
     if not why and getattr(a, 'no_door', False):
         print('Pre-door checks passed (--no-door): send.py\'s own checks were not run, so this is not yet a pass.')
     elif not why:
-        print('Pre-flight passed: release-send refuses nothing here, send.py\'s own checks included (#2540). The zip check holds claims, so '
-              'it runs on its own: python3 tools/page-audit/zipcheck.py releases/handover/<stem>.zip --mirror "<mirror folder>" --session <your session>.')
+        print('Pre-flight passed: release-send refuses nothing here, send.py --check\'s checks included (#2540, sm-send-check: the door, the '
+              'PRE-STAGE tests, the claims taken in memory and the zip check).')
     if why is not None:   # #2558: the only way release-send's word reaches a session is its subscription to the PR
         print(SUBSCRIBE)
     return 1 if why else 0
