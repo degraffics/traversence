@@ -18937,6 +18937,21 @@
    "verdict": "nogo",
    "sha": "e10fb6e0d28f5b9e48d128f50b01cb4a1fb6ceb25b7872b6081b4fa4ab9ae4ba",
    "at": "2026-12-31T19:10:01Z"
+  },
+  {
+   "n": 1413,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build Go: sq-drain-399 (PR #3099 head 159321f). Zip sha matches. Its only file, SupportRun.php, laid over live mirror 392e95f, differs only by #399's lines. On local MariaDB 10.11: pause_code_runs 12/12 (live alone: 3 FAIL), pause_allow 12/12, queue_turn 62/62. With no pause file, the whole support-step5, support-step3 and support-tests suites fail identically on zip and live (the remaining failures are test-environment ones on both). php -l clean; PHP 8.0 clean. R36: codeReady reaches only onTask, and code-settled tasks finish by the 'code' route; those code can't settle return held() before toSession, Batch or build jobs. The Diagnostic's AI goes through AiClient::allow and AI_PER_DAY, inside its cap, at /bin/bash beyond it. Safe twice: CODE_TRIED and 'waiting for' rows are skipped, retries are bounded by block()'s RETRIES, and each task is under onTask's GET_LOCK. Full stop: codeReady returns 0, the sweep returns 0 before it, and startTask holds all with no allow list. The allow ids are intval'd before implode. Follow-up, not blocking: codeReady doesn't skip test tickets (is_test=1). On live, their task's next_step becomes 'a test ticket\u2026' without CODE_TRIED, so each sweep picks them again; 50 or more such tasks first in the order would starve the rest. Add AND k.is_test = 0 to the query.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kV54De6ERGVEZ2xvA",
+   "links": [],
+   "evidence": "Gate build: Go. Build Go: sq-drain-399 (PR #3099 head 159321f). Zip sha matches. Its only file, SupportRun.php, laid over live mirror 392e95f, differs only by #399's lines. On local MariaDB 10.11: pause_code_runs 12/12 (live alone: 3 FAIL), pause_allow 12/12, queue_turn 62/62. With no pause file, the whole support-step5, support-step3 and support-tests suites fail identically on zip and live (the remaining failures are test-environment ones on both). php -l clean; PHP 8.0 clean. R36: codeReady reaches only onTask, and code-settled tasks finish by the 'code' route; those code can't settle return held() before toSession, Batch or build jobs. The Diagnostic's AI goes through AiClient::allow and AI_PER_DAY, inside its cap, at /bin/bash beyond it. Safe twice: CODE_TRIED and 'waiting for' rows are skipped, retries are bounded by block()'s RETRIES, and each task is under onTask's GET_LOCK. Full stop: codeReady returns 0, the sweep returns 0 before it, and startTask holds all with no allow list. The allow ids are intval'd before implode. Follow-up, not blocking: codeReady doesn't skip test tickets (is_test=1). On live, their task's next_step becomes 'a test ticket\u2026' without CODE_TRIED, so each sweep picks them again; 50 or more such tasks first in the order would starve the rest. Add AND k.is_test = 0 to the query.",
+   "ticket": 399,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "de5af80cb625fcfe16020178c2f50ef550a6e915aa758379e98c7c6048ca5815",
+   "at": "2026-12-31T19:11:31Z"
   }
  ]
 }
