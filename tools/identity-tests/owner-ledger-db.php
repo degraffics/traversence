@@ -4,7 +4,9 @@
 // nation's land, at a public place, with no point, a listing held hidden or another owner's listing; Yes, No and Not sure
 // each do what they say and each can be undone while our team hasn't answered since; the question no longer standing is
 // withdrawn; the backfill asks once. The identity ledger (IdentityLedger): joins grouped by run, Undo this run, the
-// read-only preview changes nothing, a load's recheck writes the event line, words carry no record numbers.
+// read-only preview changes nothing, a load's recheck writes the event line, words carry no record numbers. r3d's fix:
+// Run now passes only the check's own daily switch (a master, W2 or Control Board pause holds and says why, R&QA 1515),
+// the owner's Undo closes after 30 days on the server too, an answered card leaves once the pair is held (Guard 1519).
 //   mariadb < tools/release-b-tests/schema.sql && mariadb < handoffs/339-r2/bench.sql, then
 //   php owner-ledger-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD); variants-db.php runs it too
 declare(strict_types=1);
@@ -154,5 +156,67 @@ elseif (is_file("$app/lib/crawler/OpenLoads.php")) {
 $t('a run line in plain words', IdentityLedger::say(['checked' => 3, 'merged' => 1, 'queued' => 2, 'why' => 'Stopped at #12.']) === '3 listings checked, 1 joined as one, 2 to our team. Stopped at.');
 $t('a ledger why without record numbers', IdentityLedger::plain('Shown again as a twin of #123 (same phone)') === 'Shown again as a twin (same phone)');
 $t('the audit\'s line in plain words', $noNum(IdentityLedger::auditWords(['read' => 2, 'undone' => 1, 'failed' => 0, 'done' => true])));
+
+// --- the owner's Undo closes after DAYS days, on the server too (Release & QA 1515 (2))
+[$xa, $xb] = $pair('Lakeside Hardware', 'claimed-unverified', 'unclaimed');
+ListingIdentity::recheckTick($pdo, [$xa, $xb], true);
+$xs = (int) $owner($xa, $xb)['id'];
+IdentityOwner::answer($pdo, $xa, $xs, 'no', 7);
+$pdo->exec('UPDATE engine_steps SET done_at = UTC_TIMESTAMP() - INTERVAL 29 DAY WHERE id = ' . $xs);
+$asks = IdentityOwner::asks($pdo, $xa);
+$t('29 days after No: the card still offers Undo', count($asks) === 1 && $asks[0]['undo'], $asks);
+$pdo->exec('UPDATE engine_steps SET done_at = UTC_TIMESTAMP() - INTERVAL 31 DAY WHERE id = ' . $xs);
+$t('31 days after No: off the card', IdentityOwner::asks($pdo, $xa) === []);
+$t('31 days after No: Undo sent anyway is refused, with a way forward (Help)', (function () use ($pdo, $xa, $xs) { try { IdentityOwner::answer($pdo, $xa, $xs, 'undo', 7); return false; } catch (InvalidArgumentException $x) { return str_contains($x->getMessage(), '30 days') && str_contains($x->getMessage(), 'Help'); } })());
+$t('…and nothing changed: still two listings, kept apart', $verdict($xa, $xb) === 'different' && $owner($xa, $xb)['status'] === 'done');
+
+// --- an answered card leaves when the pair is later held (a nation's land; Guard 1519 (1))
+[$na, $nb] = $pair('Pinetop Feed', 'claimed-unverified', 'unclaimed');
+ListingIdentity::recheckTick($pdo, [$na, $nb], true);
+IdentityOwner::answer($pdo, $na, (int) $owner($na, $nb)['id'], 'unsure', 7);
+$t('Not sure: on the card with Undo', count(IdentityOwner::asks($pdo, $na)) === 1);
+$pdo->exec("UPDATE entities SET latitude = 35.84, longitude = -110.5 WHERE id = " . $nb);   // the other listing now reads as on a nation's land
+$t('the other listing later on a nation\'s land: its name and address leave the owner\'s card', IdentityOwner::asks($pdo, $na) === []);
+
+// --- the preview counts an owner's question by the run's own test (Guard 1519 (2))
+[$wa, $wb] = $pair('Linden Saddle', 'claimed-unverified', 'unclaimed');
+$t('wouldAsk: a claimed listing and a shown twin', IdentityOwner::wouldAsk($pdo, $wa, $wb));
+$pdo->prepare("INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, 'same_as', ?, NOW(), NOW())")->execute([$wb, json_encode(['id' => $wa])]);
+$t('wouldAsk: not once the twin is the same as another (parties()\'s same_as test)', !IdentityOwner::wouldAsk($pdo, $wa, $wb));
+
+// --- Run now passes the check's own daily switch, never a pause (Release & QA 1515 (1))
+require_once "$app/lib/Automation.php";
+$pdo->exec("CREATE TABLE IF NOT EXISTS automation_switches (kind VARCHAR(10), ref VARCHAR(60), paused TINYINT, why VARCHAR(255), by_name VARCHAR(80), by_uid INT NULL, at DATETIME, PRIMARY KEY (kind, ref))");
+$pdo->exec("CREATE TABLE IF NOT EXISTS crawl_workflows (wf VARCHAR(10) PRIMARY KEY, name VARCHAR(80), paused TINYINT DEFAULT 0, paused_why VARCHAR(255) NULL, paused_by INT NULL, paused_at DATETIME NULL)");
+Automation::ensurePauses($pdo);
+$pdo->exec("REPLACE INTO crawl_workflows (wf, name, paused) VALUES ('W2', 'Identity recheck', 0)");
+$pdo->exec("UPDATE crawl_capture_tasks SET enabled = 0 WHERE task = 'recheck'");   // the daily switch off: Run now passes it
+$zip++; $z = (string) $zip;
+$ra = $mk('Concho Feed', 'unclaimed', '928-555-7301', '3 Concho Rd', 34.2, -110.0, 903, $z); $rb = $mk('Concho Feed', 'unclaimed', '928-555-7301', '3 Concho Rd', 34.2, -110.0, 903, $z);
+for ($i = 0; $i < 20; $i++) $pdo->prepare("INSERT INTO entities (name, primary_zip, status, created_by_type, category_id, entity_type) VALUES (?, ?, 'unclaimed', 'ai_crawler', 903, 'merchant')")->execute(['Concho filler ' . $i, $z]);
+$joins = fn (): int => (int) $pdo->query("SELECT COUNT(*) FROM identity_merges WHERE undone_at IS NULL AND (keep_id IN ($ra, $rb) OR drop_id IN ($ra, $rb))")->fetchColumn();
+$fresh = function () use ($pdo, $ra, $rb): void { Automation::forget(); $pdo->exec("UPDATE entities SET ident_checked_at = NULL WHERE id IN ($ra, $rb)"); $pdo->exec("UPDATE entities SET ident_checked_at = UTC_TIMESTAMP() WHERE id NOT IN ($ra, $rb)"); };
+$pdo->exec("REPLACE INTO automation_switches (kind, ref, paused, why, by_name, at) VALUES ('master', 'all', 1, 'the crawler review', 'Jason', UTC_TIMESTAMP())");
+$fresh(); $r = IdentityLedger::runNow($pdo);
+$t('master switch paused: Run now merges nothing and says why', $r['paused'] && $r['merged'] === 0 && $joins() === 0 && str_contains($r['why'], 'Automation is paused') && str_contains($r['why'], 'Run now waits') && $noNum($r['why']), $r);
+$t('…and the button is greyed with the same reason', IdentityLedger::runWhyNot($pdo) === $r['why']);
+$pdo->exec("UPDATE automation_switches SET paused = 0 WHERE kind = 'master'");
+$pdo->exec("UPDATE crawl_workflows SET paused = 1, paused_why = 'a person paused it' WHERE wf = 'W2'");
+$fresh(); $r = IdentityLedger::runNow($pdo);
+$t('W2 paused: Run now merges nothing and says why', $r['paused'] && $joins() === 0 && str_contains($r['why'], 'W2'), $r);
+$pdo->exec("UPDATE crawl_workflows SET paused = 0 WHERE wf = 'W2'");
+$pdo->exec("INSERT INTO system_pauses (kind, ref, why, at) VALUES ('task', 'recheck', 'too many joins in an hour', UTC_TIMESTAMP())");
+$fresh(); $r = IdentityLedger::runNow($pdo);
+$t('a Control Board pause on the task: Run now merges nothing and says why', $r['paused'] && $joins() === 0 && str_contains($r['why'], 'Paused by the system'), $r);
+$pdo->exec("UPDATE system_pauses SET cleared_at = UTC_TIMESTAMP() WHERE ref = 'recheck'");
+$pdo->exec("INSERT INTO system_pauses (kind, ref, why, at) VALUES ('master', 'all', 'a guard rail tripped', UTC_TIMESTAMP())");
+$fresh(); $r = IdentityLedger::runNow($pdo);
+$t('a Control Board pause on everything: Run now merges nothing and says why', $r['paused'] && $joins() === 0 && str_contains($r['why'], 'All gathering'), $r);
+$pdo->exec("UPDATE system_pauses SET cleared_at = UTC_TIMESTAMP()");
+$fresh(); $t('nothing paused: Run now isn\'t greyed', IdentityLedger::runWhyNot($pdo) === null);
+$r = IdentityLedger::runNow($pdo);
+$t('nothing paused, its own daily switch off: Run now runs and joins the twins', !$r['paused'] && $r['merged'] >= 1 && $joins() === 1, $r);
+$pdo->exec('DROP TABLE automation_switches'); $pdo->exec('DROP TABLE crawl_workflows'); $pdo->exec('DROP TABLE system_pauses'); Automation::forget();
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
