@@ -160,6 +160,48 @@
    "expires": "2026-12-31T23:37:18Z",
    "release": "place-funnel-r3d2b2",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportRun.php",
+   "functions": [
+    "(top)",
+    "applyActions",
+    "codeReady",
+    "lostBuilds",
+    "lostCalls",
+    "onBatchAnswer",
+    "onBuildAnswer",
+    "onCannot",
+    "pause",
+    "startReady",
+    "testCol",
+    "toBuildJob",
+    "toSession"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m8N92wVKfgvKcfqAc",
+   "why": "#399 \u00b7 #399 sq-drain-399b: run cap of 6 after sq-drain-399's Live (release #932)",
+   "since": "2026-12-31T19:47:30Z",
+   "expires": "2026-12-31T23:47:30Z",
+   "release": "sq-drain-399b",
+   "callers": {
+    "onBatchAnswer": [
+     "app/lib/BatchRun.php"
+    ],
+    "onBuildAnswer": [
+     "app/lib/BatchRun.php",
+     "app/lib/ReleaseJob.php"
+    ],
+    "applyActions": [
+     "app/lib/SupportQueue.php"
+    ],
+    "pause": [
+     "app/lib/SupportQueue.php"
+    ],
+    "startReady": [
+     "app/lib/SupportQueue.php"
+    ]
+   }
   }
  ],
  "lapsed": [
