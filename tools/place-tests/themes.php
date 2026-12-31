@@ -7,6 +7,7 @@
 // visitor list is zones-coming-soon.php's (the PM's condition (1)); the Thresholds register's values (moves 972, 997).
 // r3c2 (Jason's direction on #326): no By place | By theme switch; one Areas list with the state filter; ?by=theme lands on that list;
 // themes as "Part of" tags on an area's and a town's page (forArea, forTown), the stored kind, each linking to its theme's page; none after Undo.
+// r3c3 (session manager's go on #326): a community's page too (forCluster: its anchors by cluster id, never the display name); one query.
 // SQLite stand-ins. php tools/place-tests/themes.php <live mirror with the zip laid over: the tree, or its app/>
 declare(strict_types=1);
 
@@ -177,16 +178,25 @@ $t('a town in one theme gets one tag; a town in none gets none', $names(Themes::
 $ma = Themes::forArea($pdo, 11);
 $t('an area is tagged with the other themes touching the towns filed in it (Moab, holding Bluff: the Borderlands), never its own', $names($ma) === ['The Ancient Borderlands & Painted Desert'] && ($ma[0]['url'] ?? '') === '/hub/?geo=ancient-borderlands', $ma);
 $t('…an area whose towns no other theme lists gets no tag (the Borderlands: its own theme only)', Themes::forArea($pdo, 1) === [] && Themes::forArea($pdo, 0) === []);
+$pdo->exec("UPDATE micro_clusters SET name = 'The Show Low District' WHERE id = 1");
+$sc = Themes::forCluster($pdo, 1);
+$t('r3c3: a community is tagged with the themes of the towns anchored in it, by cluster id (The Show Low District: the Borderlands), its own area\'s kept', $names($sc) === ['The Ancient Borderlands & Painted Desert'] && ($sc[0]['url'] ?? '') === '/hub/?geo=ancient-borderlands' && array_keys($sc[0]) === ['id', 'name', 'kind', 'kind_label', 'url'], $sc);
+$t('…a community holding a town in two themes gets both (Bluff\'s cluster), in the hub\'s order', $names(Themes::forCluster($pdo, 50)) === ['The Ancient Borderlands & Painted Desert', 'Moab & Canyonlands Red-Rock']);
+$t('…a community with no anchored town, or no id, gets none', Themes::forCluster($pdo, 3) === [] && Themes::forCluster($pdo, 0) === [] && Themes::forCluster($pdo, 999) === []);
+$t('…its display name is never matched: renaming it changes nothing', $names(Themes::forCluster($pdo, 1)) === $names($sc));
+$spy = new class('sqlite::memory:') extends PDO { public int $n = 0; public ?PDO $real = null; public function prepare($sql, $o = []): PDOStatement|false { $this->n++; return $this->real->prepare($sql, $o); } public function query($sql, $mode = null, ...$a): PDOStatement|false { $this->n++; return $this->real->query($sql); } };
+$spy->real = $pdo; Themes::all($pdo); $spy->n = 0; Themes::forCluster($spy, 1);
+$t('…one query per page (all() already held)', $spy->n === 1, $spy->n);
 $wr = Themes::forTown($pdo, 'Window Rock', 'AZ');
 $wt = array_values(array_filter(Themes::towns($pdo, 1), fn ($x) => $x['name'] === 'Window Rock'));
 $t('a town on a nation\'s land: its tags are theme names only, and its theme card the nation\'s own name only (0066)', $names($wr) === ['The Ancient Borderlands & Painted Desert'] && count($wt) === 1 && $wt[0]['nation'] === 'Navajo Nation'
     && array_keys($wr[0]) === ['id', 'name', 'kind', 'kind_label', 'url'], [$wr, $wt]);
 Themes::undo($pdo, 'the test'); Themes::reset();
-$t('after Undo: no tags anywhere (the pages render as before r3c)', Themes::forTown($pdo, 'Bluff', 'UT') === [] && Themes::forArea($pdo, 11) === []);
+$t('after Undo: no tags anywhere (the pages render as before r3c)', Themes::forTown($pdo, 'Bluff', 'UT') === [] && Themes::forArea($pdo, 11) === [] && Themes::forCluster($pdo, 1) === [] && Themes::forCluster($pdo, 50) === []);
 Themes::sync($pdo, 'Seed again by the test', true); Themes::reset();
-$t('Seed again: the tags come back', count(Themes::forTown($pdo, 'Bluff', 'UT')) === 2);
+$t('Seed again: the tags come back', count(Themes::forTown($pdo, 'Bluff', 'UT')) === 2 && count(Themes::forCluster($pdo, 50)) === 2);
 $bad2 = new PDO('sqlite::memory:'); $bad2->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); Themes::reset();
-$t('the tag reads never throw (no tables: none)', Themes::forTown($bad2, 'Bluff', 'UT') === [] && Themes::forArea($bad2, 11) === []);
+$t('the tag reads never throw (no tables: none)', Themes::forTown($bad2, 'Bluff', 'UT') === [] && Themes::forArea($bad2, 11) === [] && Themes::forCluster($bad2, 1) === []);
 Themes::reset();
 
 // ---- a failure is a ticket
@@ -205,6 +215,7 @@ $t('?by=theme lands on the same single Areas list: one list, rendered whatever t
 $t('…one filter (state) over the areas, and a way back when none match', substr_count($hub, '<select data-by-state') === 1 && str_contains($hub, 'data-by-all>Show all states'));
 $t('the tags: "Part of:" on an area\'s page (forArea) and a town\'s (forTown), each to its theme\'s page with the stored kind', str_contains($hub, 'Themes::forArea($pdo, (int) $p[\'id\'])') && str_contains($hub, 'Themes::forTown($pdo, (string) $p[\'name\'], (string) $p[\'state\'])')
     && str_contains($hub, '<span>Part of:</span>') && str_contains($hub, "tv_e(\$po['url'])") && str_contains($hub, "tv_e(\$po['kind_label'])"));
+$t('r3c3: a community\'s page shows them too (forCluster by its id), never matched on its display name', str_contains($hub, "\$p['level'] === 'cluster' ? Themes::forCluster(\$pdo, (int) \$p['id'])") && !preg_match('/forCluster\([^)]*name/', $hub));
 $t('the theme page: "Towns on this theme" (or corridor), the stored kind and its states in the header', str_contains($hub, "'Towns on this ' . strtolower(\$theme['kind_label'])") && str_contains($hub, "\$theme ? \$theme['kind_label'] : \$p['kind']") && str_contains($hub, 'Spans '));
 $t('no pin, coordinates or directions for a town on a nation\'s land: its card is its name, state and the nation\'s land', str_contains($hub, "tv_e(\$tw['nation']) . ' land</small>'") && !preg_match('/\$tw\[.(lat|lon)/', $hub));
 $t('no browser dialogs (R24)', !preg_match('/\b(alert|confirm|prompt)\(/', $hub . $src));

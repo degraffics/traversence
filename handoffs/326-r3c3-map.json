@@ -1,0 +1,194 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3c3",
+ "checked_against": "degraffics/traverse-3way-sync main cc85188 (Sync: 2026-12-31 01:35 UTC)",
+ "path": [
+  {
+   "kind": "render",
+   "name": "website/hub/index.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:forCluster"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Themes.php:all"
+  },
+  {
+   "kind": "table",
+   "name": "theme_links"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "theme_links",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "topics",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "anchors",
+   "access": "read",
+   "where": "migration",
+   "migration": "app/migrations/2027-02-13_anchors_outside.sql"
+  }
+ ],
+ "reuse": [
+  "app/lib/Themes.php:all",
+  "app/lib/Themes.php:forArea",
+  "app/lib/Themes.php:forTown"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/Themes.php:forCluster",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "forCluster",
+     "Part of",
+     "theme_links",
+     "themes of a community",
+     "cluster_id"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Themes.php",
+     "handoffs/326-r3c2.md",
+     "handoffs/326-r3-plan.md"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/hub/?cluster=47",
+   "account": "none",
+   "width": 1280,
+   "element": "r3c2 and r3c3 tags: forArea, forTown, forCluster (by cluster id, never the display name), none after Undo, Seed again, never throws, one query",
+   "expected": "64 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/themes.php"
+  },
+  {
+   "page": "/directory/classic.php",
+   "account": "none",
+   "width": 1280,
+   "element": "Coming soon is the hub's in every visitor list (r3c, kept)",
+   "expected": "10 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zones-coming-soon.php"
+  },
+  {
+   "page": "/hub/?cluster=47",
+   "account": "none",
+   "width": 1280,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?cluster=51",
+   "account": "none",
+   "width": 1280,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?cluster=55",
+   "account": "none",
+   "width": 1280,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?town=show-low-az",
+   "account": "none",
+   "width": 1280,
+   "element": "the Part of line (r3c2, kept)",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme)",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?cluster=47",
+   "account": "none",
+   "width": 390,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?cluster=51",
+   "account": "none",
+   "width": 390,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?cluster=55",
+   "account": "none",
+   "width": 390,
+   "element": "the Part of line",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme), linking to /hub/?geo=ancient-borderlands; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/hub/?town=show-low-az",
+   "account": "none",
+   "width": 390,
+   "element": "the Part of line (r3c2, kept)",
+   "expected": "Part of: The Ancient Borderlands & Painted Desert (Theme); no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php#what-is-a-theme-on-traversence",
+   "account": "none",
+   "width": 390,
+   "element": "the FAQ entry",
+   "expected": "says themes show as Part of tags on areas, communities and towns; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page: community pages (/hub/?cluster=<id>) gain the \"Part of\" line of theme tags area and town pages have had since r3c2; FAQ entries 0550 and 0551 reworded.",
+ "data_note": "Read only: no table, column or row changes. The tags read theme_links (r3c) and anchors; nothing is written."
+}
