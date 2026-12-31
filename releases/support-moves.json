@@ -21348,6 +21348,20 @@
    "evidence": "Draining again after sq-drain-399c went live (20:55): at 21:05, Incoming 314 (from 334) and Diagnosing 59 (from 39), 20 moved in 10 minutes. From 370/0 at 19:47.",
    "ticket": 399,
    "at": "2026-12-31T21:06:32Z"
+  },
+  {
+   "n": 1589,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for #405 (sm-test-copies-root), PR #3106 head 9028f230, tools only. Passed: test_args_guard.py 4 OK; the guarded suites run as before with proper arguments (support-step5 one_line 100/0, support_title_edit 42/0, r5f 40/5 and sweep_starve 3-of-10 failed the same on main and on the PR; pause-tests/pause.php all passed on both; pause-tests/identity.php gets past the guard and copies, then stops at its socket login on both, a container setup); the PHP guard (realpath) refuses every slash and symlink form tried ('', ' ', '/', '//', '///', '/.', '/tmp/..', $HOME with / and /., /home, /tmp, a symlink to /, to $HOME and to /tmp, a destination under a symlink to /). BLOCK: the shell guard (args_guard.sh, used by pipeline-repairs-tests/merge.sh and team-tests/rollback.sh) is bypassed by a leading '//'. bash's pwd -P keeps POSIX's '//' prefix (cd // or through a symlink to /), so r='//root' or '//usr': the $HOME case ('/root/' against '//root/') and the 'too near /' case ('${r#/}' = '/usr' has a slash) both miss. Shown: tv_guard_src and tv_guard_dst pass '//root', '//usr' and <link to />/root, /usr, /home. Fix: collapse leading slashes after pwd -P (e.g. r=\"/${r##/}\" or a loop removing a leading '//' to '/'; same for h), and add '//root', '//usr' and a symlink-to-/ case to test_args_guard.py for the shell twin. Note, not a block: tools that copy with Python's copytree or PHP iterators from an argument (e.g. tools/page-audit/layover.py) are outside this PR's cp -r scope.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: No-go. Build gate No-go for #405 (sm-test-copies-root), PR #3106 head 9028f230, tools only. Passed: test_args_guard.py 4 OK; the guarded suites run as before with proper arguments (support-step5 one_line 100/0, support_title_edit 42/0, r5f 40/5 and sweep_starve 3-of-10 failed the same on main and on the PR; pause-tests/pause.php all passed on both; pause-tests/identity.php gets past the guard and copies, then stops at its socket login on both, a container setup); the PHP guard (realpath) refuses every slash and symlink form tried ('', ' ', '/', '//', '///', '/.', '/tmp/..', $HOME with / and /., /home, /tmp, a symlink to /, to $HOME and to /tmp, a destination under a symlink to /). BLOCK: the shell guard (args_guard.sh, used by pipeline-repairs-tests/merge.sh and team-tests/rollback.sh) is bypassed by a leading '//'. bash's pwd -P keeps POSIX's '//' prefix (cd // or through a symlink to /), so r='//root' or '//usr': the $HOME case ('/root/' against '//root/') and the 'too near /' case ('${r#/}' = '/usr' has a slash) both miss. Shown: tv_guard_src and tv_guard_dst pass '//root', '//usr' and <link to />/root, /usr, /home. Fix: collapse leading slashes after pwd -P (e.g. r=\"/${r##/}\" or a loop removing a leading '//' to '/'; same for h), and add '//root', '//usr' and a symlink-to-/ case to test_args_guard.py for the shell twin. Note, not a block: tools that copy with Python's copytree or PHP iterators from an argument (e.g. tools/page-audit/layover.py) are outside this PR's cp -r scope.",
+   "ticket": 405,
+   "gate": "build",
+   "verdict": "nogo",
+   "at": "2026-12-31T21:08:33Z"
   }
  ]
 }
