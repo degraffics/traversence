@@ -14849,6 +14849,18 @@
    "evidence": "CTO Tier 4 No-go (move 1105) fixed at the cause: putRedirect records every row it changes (a collapsed chain, a reused row for the same path, no longer deleted) in the adoption's redirect_log, and Undo puts each back exactly, newest first, then retires what it made. New tests: adopt v2, then v3 collapsing v2's redirect and reusing a retired row, then Undo v3: every redirect there before v3 is exactly as it was, none leads to a retired zone (both fail on the previous zip). zone-adopt 49/0; the place suite as before; zipcheck clean, preflight passed. PR #3075 head 8eb90c6f, zip sha256 00a1dd0c3c35bab7e926c6d1b7ec92be9b2b6bd42a975cc6b377938cff097c57.",
    "ticket": 326,
    "at": "2026-12-31T04:08:44Z"
+  },
+  {
+   "n": 1107,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send: PR #3075 (place-funnel-r3d2a.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send: PR #3075 (place-funnel-r3d2a.zip) not merged: its head moved after it was verified, or the push was refused. The next run checks it again.",
+   "ticket": 326,
+   "at": "2026-12-31T04:10:03Z"
   }
  ]
 }
