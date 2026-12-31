@@ -22495,6 +22495,16 @@
    "evidence": "Read the packet and the alert's own text. Cause: Re-place run 1 merged town #225 into Tucson (#231) and folded the guide town (town:222) under the kept town's (town:228) place_guides, one town with many guides. The site's own code (the place-cleanup fold, tools/place-tests/place-cleanup-folds.php line 129 asserts it opens one 'guide-dup-<table>-<kept>-<folded>' task per pair) raised this as an Alert. It is not a fault: the merge is done and nothing waits on it. By 0164 code never merges or edits a person's words, so the two guides are compared and merged by hand (Content/Explore owner) at https://traversence.com/admin/explore/place_guides. Undo of run 1 is at https://traversence.com/admin/cluster-tools.php?view=places#replace. Task #1443 stopped on a possible-duplicate No-go against TRV-20261230-00029..00033; those are likely sibling pairs from the same run 1 (other towns), but I did not open them. Category Alert, area explore/place_guides, tier 3 confirmed by task #1445. Not run: live-read, no live access.",
    "actions": [],
    "session": "st-1444-261231230640"
+  },
+  {
+   "n": 1686,
+   "task": 1453,
+   "ticket": 363,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (18 lines), 2 earlier results and decisions/0164. Cause: the alert guide-dup-place_guides-town:228-town:225 was raised by the site's own code after Re-place run 1 merged town #228 into Tucson (#231). The folded town's guide (town:225) was kept under its old key with its words as they were, beside the kept town's own guide (town:228), so Tucson now shows two guides. The code left both on purpose: 0164 R4 says a field a person entered or locked is never overwritten, and the request says code never merges or edits a person's words. Nothing waits on the merge, and Undo of run 1 restores both towns. The category (Alert), the area (explore/place_guides), priority 3 and tier 3 all match what intake mapped (task #1454 confirmed them). Not checked: the two guides' text, because the packet does not include it. Task #1452's duplicate check flagged TRV-20261230-00029 to 00033 as possible duplicates of this ticket, and that is still open for the Project Manager. This looks like the same town-merge pattern for other towns' guides. Compare the two guides at https://traversence.com/admin/explore/place_guides and keep what is worth keeping by hand.",
+   "actions": [],
+   "session": "st-1453-261231230644"
   }
  ]
 }
