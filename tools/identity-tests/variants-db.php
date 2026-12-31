@@ -3,6 +3,9 @@
 // either listing's kind, the find's point and the twin's stored point inside a nation's shape; a read that can't answer holds.
 // Guard move 1278: nation_shapes with no rows is not loaded (held), and with no point anywhere containment is held.
 // Guard move 1287: held means 'maybe' (never 'same' or 'covered'), so the import paths and fold() inherit it.
+// Release & QA move 1306, CTO: the ingest's step names the hidden listing; Keep apart shows it (any other twin queued, never
+// merged); Merge onto it shows it; a lead keeps it hidden and the call reopens the step; one pair is one step whoever raises it;
+// a step that can't be raised (engine_steps not ready, or its write fails) leaves the listing shown, as live, with a ticket.
 //   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
 declare(strict_types=1);
@@ -26,6 +29,13 @@ $mk = function (string $n, int $cat, string $ph, string $ad, ?float $lat = null,
     ListingIdentity::writeKeys($pdo, $id);
     return $id;
 };
+$steps = "CREATE TABLE IF NOT EXISTS engine_steps (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40), ref VARCHAR(120), title VARCHAR(500), data LONGTEXT, value INT, status VARCHAR(20), answer VARCHAR(500) NULL, done_by INT NULL, assigned_to INT NULL, opened_at DATETIME, updated_at DATETIME, done_at DATETIME NULL, UNIQUE KEY (kind, ref))";
+$ingestTables = function () use ($pdo): void {
+    $pdo->exec('CREATE TABLE IF NOT EXISTS zip_coordinates (id INT AUTO_INCREMENT PRIMARY KEY, zip VARCHAR(5), latitude DOUBLE, longitude DOUBLE, city VARCHAR(80), state VARCHAR(2), county VARCHAR(80), population INT NULL)');   // empty: no ZIP point
+    $pdo->exec("CREATE TABLE IF NOT EXISTS micro_clusters (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120), slug VARCHAR(120), primary_zip VARCHAR(5), associated_zips JSON NULL, geo_hub_id INT NULL, state VARCHAR(2), county VARCHAR(80), latitude DOUBLE NULL, longitude DOUBLE NULL)");   // empty: no town
+};
+$shown = fn (int $id): bool => (string) $pdo->query('SELECT is_suppressed FROM entities WHERE id = ' . $id)->fetchColumn() === '0';
+$ticket = function (string $key) use ($pdo): bool { try { $st = $pdo->prepare('SELECT COUNT(*) FROM support_tickets WHERE intake_key LIKE ?'); $st->execute(['%' . $key . '%']); return (int) $st->fetchColumn() > 0; } catch (Throwable) { return false; } };
 // a nation's shape (a square around Second Mesa), as the monthly landmarks load sends it
 $pdo->exec('CREATE TABLE IF NOT EXISTS nations (id INT PRIMARY KEY)'); $pdo->exec('CREATE TABLE IF NOT EXISTS nation_decision_log (id INT PRIMARY KEY)');
 $pdo->exec('CREATE TABLE IF NOT EXISTS nation_shapes (name VARCHAR(120), rings LONGTEXT, min_lat DOUBLE, max_lat DOUBLE, min_lon DOUBLE, max_lon DOUBLE)');
@@ -37,6 +47,16 @@ if ($mode === 'noshapes') {   // the boundaries not loaded: a containment match 
     $r = ListingIdentity::resolve($pdo, ['name' => 'Kykotsmovi Village Store', 'zip' => '85936', 'phone' => '928-734-0951', 'address' => '1 Main St']);
     $t('the nations\' boundaries unreadable: one name inside the other is held, not exact', $held($r, $h), $r);
     echo "  (noshapes) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
+}
+if ($mode === 'nosteps' || $mode === 'raisefail') {   // no step can be raised: the held pair's new listing is shown, as live, and a ticket opens
+    if ($mode === 'raisefail') $pdo->exec('CREATE TABLE engine_steps (id INT AUTO_INCREMENT PRIMARY KEY)');   // there (ready), but its write fails
+    $ingestTables(); require_once "$app/lib/CrawlerIngest.php";
+    $kw = $mk('Kayenta Welding & Fabrication', 903, '928-697-0950', '30 Hwy 160');
+    $res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Kayenta Welding', 'address' => '30 Hwy 160', 'city' => 'Kayenta', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-697-0950'], true);
+    $new = (int) $res['entity_id'];
+    $t("($mode) a held pair with no step: the new listing is shown (not hidden with nobody asked), action created", $new !== $kw && $shown($new) && $res['action'] === 'created', $res);
+    $t("($mode) and the failure is a ticket", $ticket('identity-held-no-step'));
+    echo "  ($mode) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
 if ($mode === 'emptyshapes') {   // Guard 1278 (1): the tables there but nation_shapes empty answers "off every land": not loaded, held
     $pdo->exec('DELETE FROM nation_shapes');
@@ -95,9 +115,7 @@ foreach ([['Smith', '928-537-0200', '4 Main St', null], ['Hopi Cultural Center',
 }
 // CTO move 1293: the ingest API (CrawlerIngest::upsertEntity with the check) never makes a visible duplicate of a held pair:
 // the new listing is hidden and the pair is a step of the identity queue
-$pdo->exec("CREATE TABLE IF NOT EXISTS engine_steps (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40), ref VARCHAR(120), title VARCHAR(500), data LONGTEXT, value INT, status VARCHAR(20), opened_at DATETIME, updated_at DATETIME, done_at DATETIME NULL, UNIQUE KEY (kind, ref))");
-$pdo->exec('CREATE TABLE IF NOT EXISTS zip_coordinates (id INT AUTO_INCREMENT PRIMARY KEY, zip VARCHAR(5), latitude DOUBLE, longitude DOUBLE, city VARCHAR(80), state VARCHAR(2), county VARCHAR(80), population INT NULL)');   // empty: no ZIP point
-$pdo->exec("CREATE TABLE IF NOT EXISTS micro_clusters (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120), slug VARCHAR(120), primary_zip VARCHAR(5), associated_zips JSON NULL, geo_hub_id INT NULL, state VARCHAR(2), county VARCHAR(80), latitude DOUBLE NULL, longitude DOUBLE NULL)");   // empty: no town
+$pdo->exec($steps); $ingestTables();
 require_once "$app/lib/CrawlerIngest.php";
 $kw = $mk('Kayenta Welding & Fabrication', 903, '928-697-0950', '30 Hwy 160');
 $pre = ListingIdentity::resolve($pdo, ['name' => 'Kayenta Welding', 'zip' => '85936', 'phone' => '928-697-0950', 'address' => '30 Hwy 160']);
@@ -108,6 +126,36 @@ $new = (int) $res['entity_id'];
 $hidden = (int) $pdo->query('SELECT is_suppressed FROM entities WHERE id = ' . $new)->fetchColumn();
 $step = (int) $pdo->query("SELECT COUNT(*) FROM engine_steps WHERE kind = 'identity' AND status = 'open' AND ref = 'pair:" . min($kw, $new) . ':' . max($kw, $new) . "'")->fetchColumn();
 $t('CrawlerIngest on a held pair: made hidden (no visible duplicate), its pair in the identity queue, action held', $res['action'] === 'held' && $new !== $kw && $hidden === 1 && $step === 1 && (int) $pdo->query('SELECT COUNT(*) FROM entities WHERE is_suppressed = 0')->fetchColumn() === $before, [$res, $hidden, $step]);
+// Release & QA move 1306: the step records the listing it hid, and Keep apart shows it again
+require_once "$app/lib/EngineCase.php";
+$sid = (int) $pdo->query("SELECT id FROM engine_steps WHERE kind = 'identity' AND ref = 'pair:" . min($kw, $new) . ':' . max($kw, $new) . "'")->fetchColumn();
+$sd = EngineCase::step($pdo, $sid)['data'] ?? [];
+$t('the step\'s data names the hidden listing', (int) ($sd['hidden'] ?? 0) === $new, $sd);
+$lines = EngineCase::pulseSteps($pdo, fn ($t, $h, $act = null) => [$t, $h]);
+$mine = array_values(array_filter($lines, fn ($l) => str_contains((string) $l[0], '#' . $new)));
+$t('its line says the newer one stays hidden until answered (not "both stay public")', $mine && str_contains($mine[0][1], 'stays hidden until this is answered') && !str_contains($mine[0][1], 'Both stay public'), $mine);
+// CTO (b): beforeShow's key is the ingest's, so a machine's un-hide of the hidden one finds the same step; CTO (a): it never merges a held pair
+$q = ListingIdentity::beforeShow($pdo, $new, false);
+$t('beforeShow on the hidden one: the twin found and held (not merged), the pair still one step, the hidden id kept', (int) (EngineCase::step($pdo, $sid)['data']['hidden'] ?? 0) === $new && ($q['hold'] ?? 0) === $kw && ListingIdentity::verdict($pdo, $kw, $new) !== 'same' && (int) $pdo->query("SELECT COUNT(*) FROM engine_steps WHERE kind = 'identity' AND ref LIKE '%:" . max($kw, $new) . "' OR ref LIKE 'pair:" . min($kw, $new) . ":%'")->fetchColumn() === 1, $q);
+$msg = EngineCase::pulseDo($pdo, 'eng_identity:' . $sid, ['do' => 'apart'], 1, 'Test');
+$t('Keep apart: the hidden listing is shown, the pair recorded different, the step done', $shown($new) && ListingIdentity::verdict($pdo, $kw, $new) === 'different' && EngineCase::step($pdo, $sid)['status'] === 'done' && str_contains($msg, 'is shown now'), [$msg, $shown($new)]);
+// Merge keeping the hidden one: it is the listing now, so it is shown; the other is folded in (hidden)
+$kb = $mk('Kayenta Bakery & Cafe', 903, '928-697-0961', '40 Hwy 160');
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Kayenta Bakery', 'address' => '40 Hwy 160', 'city' => 'Kayenta', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-697-0961'], true);
+$nb = (int) $res['entity_id']; $sb = (int) $pdo->query("SELECT id FROM engine_steps WHERE kind = 'identity' AND ref = 'pair:" . min($kb, $nb) . ':' . max($kb, $nb) . "'")->fetchColumn();
+$err = '';
+try { EngineCase::pulseDo($pdo, 'eng_identity:' . $sb, ['do' => 'keep_b'], 1, 'Test'); } catch (Throwable $x) { $err = $x->getMessage(); }
+$t('Merge keeping the hidden one: it is shown, the other folded in', $res['action'] === 'held' && $shown($nb) && !$shown($kb), [$res, $err, $shown($nb), $shown($kb)]);
+// a lead keeps it hidden; the call's outcome reopens the step with what was said (settleLeads), it never closes it alone
+$pdo->exec("CREATE TABLE IF NOT EXISTS prospect_log (id INT AUTO_INCREMENT PRIMARY KEY, entity_id INT, outcome VARCHAR(80), staff_id INT NULL, created_at DATETIME)");
+$kc = $mk('Kayenta Florist & Gifts', 903, '928-697-0971', '50 Hwy 160');
+$res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Kayenta Florist', 'address' => '50 Hwy 160', 'city' => 'Kayenta', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-697-0971'], true);
+$nc = (int) $res['entity_id']; $sc = (int) $pdo->query("SELECT id FROM engine_steps WHERE kind = 'identity' AND ref = 'pair:" . min($kc, $nc) . ':' . max($kc, $nc) . "'")->fetchColumn();
+$pdo->prepare('UPDATE engine_steps SET data = ? WHERE id = ?')->execute([json_encode(EngineCase::step($pdo, $sc)['data'] + ['lead' => $kc, 'lead_at' => gmdate('Y-m-d H:i:s', time() - 60)]), $sc]);
+$pdo->prepare('INSERT INTO prospect_log (entity_id, outcome, staff_id, created_at) VALUES (?, ?, 1, UTC_TIMESTAMP())')->execute([$kc, 'Two businesses, the owner says']);
+$m = new ReflectionMethod(EngineCase::class, 'settleLeads'); $m->setAccessible(true); $m->invoke(null, $pdo);
+$sr = EngineCase::step($pdo, $sc);
+$t('a lead on a hidden pair: the call is added, the step stays open, the listing stays hidden', $sr['status'] === 'open' && ($sr['data']['call'] ?? '') === 'Two businesses, the owner says' && empty($sr['data']['lead']) && !$shown($nc), $sr);
 $sm2 = $mk('Smith Dental Lab', 903, '928-537-0201', '6 Main St');
 $res = CrawlerIngest::upsertEntity($pdo, ['name' => 'Smith', 'address' => '6 Main St', 'city' => 'Concho', 'state' => 'AZ', 'zip' => '85936', 'phone' => '928-537-0201'], true);
 $t('CrawlerIngest on a pair live already matches (covered): attached to the listing, as live (no duplicate)', $res['action'] === 'matched' && (int) $res['entity_id'] === $sm2, $res);
@@ -121,5 +169,10 @@ passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . esc
 $t('the boundaries-not-loaded case (its own process: Nations::ready is read once a run)', $rc === 0);
 passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' emptyshapes', $rc);
 $t('the boundaries-empty case (its own process)', $rc === 0);
+foreach (['nosteps' => 'engine_steps not there', 'raisefail' => 'the step\'s write fails'] as $md => $why) {   // its own process and a fresh table (EngineCase::ready is read once a run)
+    $pdo->exec('DROP TABLE IF EXISTS engine_steps'); $pdo->exec("DELETE FROM entities WHERE name LIKE 'Kayenta Welding%'"); $pdo->exec('DROP TABLE IF EXISTS support_tickets');   // each case's own ticket
+    passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' ' . $md, $rc);
+    $t("no step can be raised ($why): shown with a ticket (its own process)", $rc === 0);
+}
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
