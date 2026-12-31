@@ -19471,6 +19471,21 @@
    "verdict": "approve",
    "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
    "at": "2026-12-31T19:41:14Z"
+  },
+  {
+   "n": 1452,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3d2b2 (place-funnel-r3d2b2.zip 89fcf7e7, PR #3097 head 9d696b49) on mirror 806ff98 (Sync 19:27 UTC). Zip check clean as the builder's session (5 files changed, nothing dropped, only website/ and app/). Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver all pass. zone-guard under php -n at LC_ALL=C: 155 ok with mbstring/ctype/pdo/pdo_sqlite and neither intl nor iconv (Normalizer and iconv absent, the built-in map alone), and 155 ok with iconv added; 155 ok with full extensions. Map check Go. No migrations; zone_naming is CREATE TABLE IF NOT EXISTS in code, add-only, columns and keys guarded by information_schema (R11, R34). Added lines lint clean and use nothing past PHP 8.0 (str_contains/str_starts_with only; R37). No runtime reads of app/migrations, handoffs, tools or design (the mentions are existing comments and admin text, unchanged). deliveries/ untouched. Not run: send.py --check (the alignment hook refuses send.py from a session; release-send runs it). Note: -d disable_classes=Normalizer under PHP 8.3 leaves the class defined with no methods, so foldKeep's class_exists check calls it and fails; that is an artificial setup with no real host behind it, not a block.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iCVMW5hAyiuE6Xu5m",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3d2b2 (place-funnel-r3d2b2.zip 89fcf7e7, PR #3097 head 9d696b49) on mirror 806ff98 (Sync 19:27 UTC). Zip check clean as the builder's session (5 files changed, nothing dropped, only website/ and app/). Named tests on the laid-over tree: zone-guard, zone-adopt, zone-suggester, zone-visible, place-resolver all pass. zone-guard under php -n at LC_ALL=C: 155 ok with mbstring/ctype/pdo/pdo_sqlite and neither intl nor iconv (Normalizer and iconv absent, the built-in map alone), and 155 ok with iconv added; 155 ok with full extensions. Map check Go. No migrations; zone_naming is CREATE TABLE IF NOT EXISTS in code, add-only, columns and keys guarded by information_schema (R11, R34). Added lines lint clean and use nothing past PHP 8.0 (str_contains/str_starts_with only; R37). No runtime reads of app/migrations, handoffs, tools or design (the mentions are existing comments and admin text, unchanged). deliveries/ untouched. Not run: send.py --check (the alignment hook refuses send.py from a session; release-send runs it). Note: -d disable_classes=Normalizer under PHP 8.3 leaves the class defined with no methods, so foldKeep's class_exists check calls it and fails; that is an artificial setup with no real host behind it, not a block.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "89fcf7e7e878de4c67f6c35afa4f6898b8338e63488856ea500d93eedba94a8f",
+   "at": "2026-12-31T19:43:57Z"
   }
  ]
 }
