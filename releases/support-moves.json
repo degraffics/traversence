@@ -20684,6 +20684,22 @@
    "evidence": "Read the request, 0170 \u00a75 and 0013, and PlaceCoverage.php (traverse-3way-sync/sync-app/lib/PlaceCoverage.php). Cause: the only gap is state MH (Marshall Islands): 1 county and 2 ZIPs in zip_coordinates with no hub_counties row (3,148 counties vs 3,147 rows). No decision, platform spec or regions.md names MH or any territory/freely-associated state; git grep for Marshall in decisions, regions.md and the spec found nothing. 0170 \u00a75 says each hub's states are Jason's list and 'no hub yet' is only for what no hub covers, so MH is either a real place with no hub assigned (a decision for Jason's hub-state list, Tier 5) or non-continental data that should be out of scope for the coverage count. Nothing in code is wrong; the count is correct. Not a data fix to type by hand. Ticket fields (category Alert, area local/taxonomy, tier 3) confirmed by #1380.",
    "actions": [],
    "session": "st-1379-261231201807"
+  },
+  {
+   "n": 1541,
+   "task": 1595,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read: app/data/support-intake-map.json, SupportIntake::runApproved/fromWorkQueue/receive, scripts/support_tick.php, QueueTruth::closed). SCOPE: extend runApproved in place; the fixed ids list stays valid (R3, CTO Prior Ruling Check task 418 PASS, 0184 \u00a71). CHANGES: (1) app/data/support-intake-map.json + releases/support-intake-map.json (byte-equal, r5a checks): add first_batch.rolling = {on:false,size:10,order:'id ASC'}; 'approved' still required; shipped off until the Tier-4 approver is named. (2) app/lib/SupportIntake.php: new runRolling(PDO,$who) called at the end of runApproved when rolling.on. Steps: a) the current batch = support_tickets with legacy_task_id from Work kind='fix' taken by rolling (mark on the first thread line / use legacy_task_id set); b) if any is status<>'Closed' (and not merged), return nothing made (waiting); c) else select next size Work tickets: control_gauge_tasks kind='fix' AND cleared_at IS NULL AND undone_at IS NULL AND id NOT IN (SELECT legacy_task_id FROM support_tickets WHERE legacy_task_id IS NOT NULL) ORDER BY id LIMIT size, and take each via fromWorkQueue+receive (enters at Incoming; one failing never stops others; noGo as runApproved). Second run: batch is open so nothing; if still same tick, receive keyed by legacy_task_id skips. Fixed-id tickets count toward 'open' only if rolling-taken, so the 17 listed ids do not block. Result gains 'waiting' count. (3) scripts/support_tick.php: echo a line when rolling waits/takes (made/skipped already printed). TESTS (new tools/support-step5-tests/rolling.php, same harness as r5a.php, real SupportQueue/SupportIntake on MariaDB, control_gauge_tasks fixtures): T1 rolling on, 25 open Work tickets -> exactly 10 made at Incoming; T2 immediate rerun -> 0 made; T3 close 9 of 10 -> still 0 made; T4 close the 10th -> next 10 made (ids 11-20), none of the first 10 retaken; T5 rolling off or approved empty -> nothing; T6 cleared/undone Work tickets never taken; T7 fewer than 10 left -> takes the rest, then nothing; T8 a failing ticket is a No-go and the rest still taken; r5a.php still passes (map byte-equality, first_batch checks). Tier stays 1; no drops, no money, no new policy. Done-when unchanged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan for the rolling migration recorded: extend SupportIntake::runApproved with a rolling batch (map first_batch.rolling, size 10, shipped off); takes next 10 open Work tickets only when every ticket the rolling batch took is Closed; tests in tools/support-step5-tests/rolling.php. Not Jason's ruling.",
+     "cite": "decisions/0184 \u00a71; CTO Prior Ruling Check task 418"
+    }
+   ],
+   "session": "st-1595-261231201758"
   }
  ]
 }
