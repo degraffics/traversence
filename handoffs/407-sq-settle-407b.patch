@@ -1,0 +1,524 @@
+diff -ruN a/app/lib/Corrections.php b/app/lib/Corrections.php
+--- a/app/lib/Corrections.php	2026-12-31 23:48:26.632563181 +0000
++++ b/app/lib/Corrections.php	2026-12-31 23:48:26.634600458 +0000
+@@ -232,6 +232,7 @@
+         // back to Planning; the PM's dispatch then reads its gate at once, as for any ticket (R38)
+         $up = $pdo->prepare("UPDATE control_gauge_tasks SET cleared_at = NULL, done_how = '', stage = 'planning', stage_at = UTC_TIMESTAMP() WHERE id = ? AND cleared_at IS NOT NULL AND undone_at IS NULL");
+         $up->execute([$id]); if ($up->rowCount() < 1) return '';
++        try { if (is_file(__DIR__ . '/SupportSettle.php')) { require_once __DIR__ . '/SupportSettle.php'; SupportSettle::workReopened($pdo, $id, 'reopened by the daily audit (' . $type . ' corrected again)'); } } catch (Throwable $x) { error_log('support reopen #' . $id . ': ' . $x->getMessage()); }   // #407 sq-settle-407b (move 1699, condition 5): its support ticket closed by code reopens in Diagnosing
+         $pdo->prepare('UPDATE correction_patterns SET reopened = reopened + 1, last_reopen_at = UTC_TIMESTAMP() WHERE etype = ?')->execute([$type]);
+         require_once __DIR__ . '/ControlLog.php';
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' ' . lcfirst($how), self::BY);
+diff -ruN a/app/lib/QueueReview.php b/app/lib/QueueReview.php
+--- a/app/lib/QueueReview.php	2026-12-31 23:48:26.632582769 +0000
++++ b/app/lib/QueueReview.php	2026-12-31 23:48:26.634619190 +0000
+@@ -432,6 +432,7 @@
+         if ($o['merged_into'] === null) return 'not consolidated';
+         if ($o['retired_at'] !== null) throw new RuntimeException('Ticket #' . $old . ' is retired: unretire it first.');
+         $pdo->prepare("UPDATE control_gauge_tasks SET merged_into = NULL, merged_at = NULL, undone_at = NULL, done_how = '' WHERE id = ?")->execute([$old]);
++        try { if (is_file(__DIR__ . '/SupportSettle.php')) { require_once __DIR__ . '/SupportSettle.php'; SupportSettle::workReopened($pdo, $old, 'no longer consolidated into #' . (int) $o['merged_into']); } } catch (Throwable $x) { error_log('support reopen #' . $old . ': ' . $x->getMessage()); }   // #407 sq-settle-407b (move 1699, condition 5): the undo of a withdraw
+         ControlLog::add($pdo, 'control', '', 'Task #' . $old . ' no longer consolidated into #' . (int) $o['merged_into'] . ' (' . $o['what'] . ')', $who, '', $tz);
+         return 'Back open.';
+     }
+@@ -459,6 +460,7 @@
+         $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('No ticket #' . $id . '.');
+         if ($r['retired_at'] === null) return 'not retired';
+         $pdo->prepare("UPDATE control_gauge_tasks SET retired_at = NULL, merged_into = NULL, merged_at = NULL, undone_at = NULL, done_how = '' WHERE id = ?")->execute([$id]);
++        try { if (is_file(__DIR__ . '/SupportSettle.php')) { require_once __DIR__ . '/SupportSettle.php'; SupportSettle::workReopened($pdo, $id, 'unretired: back open'); } } catch (Throwable $x) { error_log('support reopen #' . $id . ': ' . $x->getMessage()); }   // #407 sq-settle-407b (move 1699, condition 5): the undo of a withdraw
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' unretired: back open, no longer consolidated into #' . (int) $r['merged_into'] . ' (' . $r['what'] . ')', $who, '', $tz);
+         return 'Back open.';
+     }
+diff -ruN a/app/lib/SupportQueue.php b/app/lib/SupportQueue.php
+--- a/app/lib/SupportQueue.php	2026-12-31 23:48:26.632311727 +0000
++++ b/app/lib/SupportQueue.php	2026-12-31 23:48:26.634240403 +0000
+@@ -43,7 +43,7 @@
+      */
+     public const TRANSITIONS = [
+         'Incoming'   => ['picked_up' => 'Diagnosing', 'time_exceeded' => 'Escalated'],
+-        'Diagnosing' => ['cause_found' => 'Evaluating', 'closed_duplicate' => 'Closed', 'closed_set' => 'Closed', 'closed_cleared' => 'Closed', 'pend' => 'Pending', 'escalate' => 'Escalated', 'time_exceeded' => 'Escalated'],   // pend: the blueprint's Diagnosing No-go, "can't be reproduced (Pending · Requester reply)"
++        'Diagnosing' => ['cause_found' => 'Evaluating', 'closed_duplicate' => 'Closed', 'closed_set' => 'Closed', 'closed_cleared' => 'Closed', 'closed_work' => 'Closed', 'pend' => 'Pending', 'escalate' => 'Escalated', 'time_exceeded' => 'Escalated'],   // pend: the blueprint's Diagnosing No-go, "can't be reproduced (Pending · Requester reply)"
+         'Evaluating' => ['tasks_set' => 'Resolving', 'escalate' => 'Escalated', 'pend' => 'Pending', 'time_exceeded' => 'Escalated'],
+         'Resolving'  => ['all_tasks_done' => 'Verifying', 'pend' => 'Pending', 'escalate' => 'Escalated', 'time_exceeded' => 'Escalated'],
+         'Escalated'  => ['higher_tier_acted' => '=resume', 'time_exceeded' => 'Escalated', 'pend' => 'Pending'],   // pend: only the wait on Jason (#2445, founderWait), by code
+@@ -60,7 +60,7 @@
+         'verify_fail' => 'Verified: an item is No-go', 'confirmed' => 'The requester confirmed', 'three_days' => 'Three days passed', 'not_fixed' => 'The requester says it is not fixed',
+         'reopen_same' => 'The same problem was reported again', 'time_exceeded' => 'Time allowed passed',
+         'closed_by_ruling' => 'Closed by ruling',
+-        'closed_cleared' => 'Closed: the alert\'s condition has cleared', 'settle_undone' => 'A close by code was undone',   // #407 (SupportSettle): code's words, never a person's move   // r5g: a close made by a ruling says so; the engine's words never name an actor that did not act
++        'closed_cleared' => 'Closed: the alert\'s condition has cleared', 'settle_undone' => 'A close by code was undone', 'closed_work' => 'Closed: Work done',   // #407 (SupportSettle; closed_work: sq-settle-407b, its Work-queue ticket is cleared or withdrawn): code's words, never a person's move   // r5g: a close made by a ruling says so; the engine's words never name an actor that did not act
+     ];
+     /** Events whose reason a person must give (it is kept on the thread). */
+     /** What a stated hold on the email starts with (Mailer::HELD_TEST, HELD_STAGING): nothing was sent on purpose, and the route says so. */
+@@ -71,9 +71,9 @@
+     /** Pending · Requester reply: the reminder at 2 days, the close at 7 (0184 §2), in minutes. */
+     public const REMIND_AFTER = 2880;
+     public const CLOSE_AFTER = 10080;
+-    private const REASON_REQUIRED = ['closed_duplicate', 'closed_set', 'escalate', 'verify_fail', 'not_fixed', 'reopen_same', 'closed_by_ruling', 'closed_cleared', 'settle_undone'];
++    private const REASON_REQUIRED = ['closed_duplicate', 'closed_set', 'escalate', 'verify_fail', 'not_fixed', 'reopen_same', 'closed_by_ruling', 'closed_cleared', 'settle_undone', 'closed_work'];
+     /** #407: events only code makes (SupportSettle passes by_code); a person's or an agent's move of one is refused. */
+-    public const CODE_ONLY = ['closed_cleared', 'settle_undone'];
++    public const CODE_ONLY = ['closed_cleared', 'settle_undone', 'closed_work'];
+ 
+     private static bool $ready = false;
+ 
+@@ -1520,7 +1520,7 @@
+         self::passTurn($pdo, false);   // #2426: the catch-up for a turn whose end missed its event; the sweep below starts the ticket that got it
+         // r5f: tasks still Queued (made before their runner existed) are run now
+         // #407 (sm-diagnosing-backlog): what code settles in Diagnosing (duplicate machine alerts, cleared alerts, already-set questions) goes first, so the sweep sends no run for it
+-        try { require_once __DIR__ . '/SupportSettle.php'; $out['settled'] = SupportSettle::sweep($pdo)[0]; } catch (Throwable $x) { $out['errors'][] = 'settle: ' . mb_substr($x->getMessage(), 0, 160); }
++        try { require_once __DIR__ . '/SupportSettle.php'; $out['settled'] = SupportSettle::backlog($pdo)[0] + SupportSettle::sweep($pdo)[0]; $out['work_done'] = SupportSettle::workDoneCount($pdo); } catch (Throwable $x) { $out['errors'][] = 'settle: ' . mb_substr($x->getMessage(), 0, 160); }   // sq-settle-407b: the backlog's one-time sweep first (once), then the catch-up; work_done counts closed: Work done, never a fix
+         try { require_once __DIR__ . '/SupportRun.php'; SupportRun::sweep($pdo); } catch (Throwable $x) { $out['errors'][] = 'run: ' . mb_substr($x->getMessage(), 0, 160); }
+         $rows = $pdo->query("SELECT * FROM support_tickets WHERE merged_into IS NULL AND status <> 'Closed' ORDER BY id LIMIT 2000")->fetchAll(PDO::FETCH_ASSOC);
+         foreach ($rows as $t) {
+@@ -1696,6 +1696,8 @@
+                     $set['closed_reason'] = mb_substr($cite . ': ' . $reason, 0, 400); break;
+                 case 'closed_cleared':   // #407: what code read is the cite
+                     $set['closed_reason'] = mb_substr(self::one((string) ($ctx['cite'] ?? '')) . ': ' . $reason, 0, 400); break;
++                case 'closed_work':   // #407 sq-settle-407b: "Work #N: <done_how>" is the cite; the reason's prefix is what the measures count (SupportSettle::WORK_REASON)
++                    $set['closed_reason'] = mb_substr('Work done: ' . self::one((string) ($ctx['cite'] ?? '')) . ': ' . $reason, 0, 400); break;
+                 case 'tasks_set':
+                     if (self::taskCounts($pdo, $id)[0] < 1) throw new RuntimeException('Set at least one task first.');
+                     break;
+@@ -1752,7 +1754,7 @@
+             if ($event === 'action_done' && (string) $r['pending_kind'] === '') throw new RuntimeException('It is not waiting on an action.');
+             if ($event === 'higher_tier_acted' && (string) $r['resume_status'] === '') $to = 'Resolving';
+             if ($from === 'Escalated' && $event === 'time_exceeded') $to = 'Escalated';
+-            if ($to === 'Closed' && $event !== 'closed_duplicate' && $event !== 'closed_set' && $event !== 'closed_cleared' && !isset($set['closed_reason'])) $set['closed_reason'] = mb_substr($reason !== '' ? $reason : self::EVENT_WORDS[$event], 0, 400);
++            if ($to === 'Closed' && $event !== 'closed_duplicate' && $event !== 'closed_set' && $event !== 'closed_cleared' && $event !== 'closed_work' && !isset($set['closed_reason'])) $set['closed_reason'] = mb_substr($reason !== '' ? $reason : self::EVENT_WORDS[$event], 0, 400);
+             if ($to === 'Diagnosing' && in_array($event, ['not_fixed', 'reopen_same', 'settle_undone'], true)) $set['closed_reason'] = '';
+             $set['status'] = $to; $set['status_at'] = self::now();
+             $cols = []; foreach ($set as $k => $v) { $cols[] = $k . ' = ?'; $args[] = $v; }
+diff -ruN a/app/lib/SupportRun.php b/app/lib/SupportRun.php
+--- a/app/lib/SupportRun.php	2026-12-31 23:48:26.632392938 +0000
++++ b/app/lib/SupportRun.php	2026-12-31 23:48:26.634336133 +0000
+@@ -1261,7 +1261,11 @@
+     public static function onWork(PDO $pdo, string $event, array $m, string $who): string
+     {
+         $w = (int) ($m['work'] ?? 0); if ($w < 1) throw new RuntimeException('no Work ticket named');
+-        if ($event === 'closed') { $n = self::wakeFollowers($pdo, $w); return 'applied: ' . $n . ' task' . ($n === 1 ? '' : 's') . ' following Work ticket #' . $w . ' woke'; }   // #2380 (R38): GaugeTasks' close paths
++        if ($event === 'closed') {   // #2380 (R38): GaugeTasks' close paths
++            require_once __DIR__ . '/SupportSettle.php'; $st = SupportSettle::workClosed($pdo, $w);   // #407 sq-settle-407b (move 1699): its imports in Diagnosing settle first, so no follower wakes on a closed ticket
++            $n = self::wakeFollowers($pdo, $w);
++            return 'applied: ' . $n . ' task' . ($n === 1 ? '' : 's') . ' following Work ticket #' . $w . ' woke' . ($st ? '; settled by code: ' . implode('; ', array_map(fn ($k, $v) => '#' . $k . ' ' . $v, array_keys($st), $st)) : '');
++        }
+         $q = $pdo->prepare("SELECT id, ticket_no, status FROM support_tickets WHERE legacy_task_id = ? AND merged_into IS NULL AND status <> 'Closed'"); $q->execute([$w]);
+         $rows = $q->fetchAll(PDO::FETCH_ASSOC);
+         if (!$rows) return 'applied: no open support ticket is linked to Work ticket #' . $w;
+@@ -2651,7 +2655,7 @@
+             $w = 'task #' . (int) $u['task_id'] . ' back to ' . ($o['status'] ?? 'Queued');
+         } elseif ($u['type'] === 'ruling') {
+             $w = 'the ruling is withdrawn (it no longer goes in the packet)';
+-        } elseif (in_array($u['type'], ['settle_merge', 'settle_close'], true)) {   // #407: a merge or close by code (SupportSettle) is undone from its own line
++        } elseif (in_array($u['type'], ['settle_merge', 'settle_close', 'settle_wait'], true)) {   // #407: a merge or close by code (SupportSettle) is undone from its own line
+             require_once __DIR__ . '/SupportSettle.php'; $w = SupportSettle::undo($pdo, $ticketId, $lineId, $u, $who, $tz);
+         } else throw new RuntimeException('that line has nothing to undo');
+         $r = self::said($pdo, $ticketId, $who, $source, 'undo', true, 'line #' . $lineId . ': ' . $w . ($why !== '' ? ' (why: ' . mb_substr($why, 0, 400) . ')' : ''));
+diff -ruN a/app/lib/SupportSettle.php b/app/lib/SupportSettle.php
+--- a/app/lib/SupportSettle.php	2026-12-31 23:48:26.632278462 +0000
++++ b/app/lib/SupportSettle.php	2026-12-31 23:48:26.634200794 +0000
+@@ -10,6 +10,12 @@
+ //   3. An already-set question from a machine or a session (System, Agent or Audit: nobody waits on a member's reply) whose Diagnostic's ADR check, by code,
+ //      answered "already set" with its sources: closed as already set, citing them (closed_set; Undo: settle_undone).
+ // Never a ticket with a task Running (a session works on it), never a restricted ticket with a staff one, never a ticket others are merged into.
++//   4. (release sq-settle-407b; the CTO's Tier IV Go with seven conditions, support move 1699; 0184 §5's note of 2026-12-31) A Work-queue import still in
++//      Diagnosing whose Work ticket is cleared or withdrawn: closed by code (closed_work, "Closed: Work done"), its reason "Work #N: <done_how>" with the
++//      time it was cleared or withdrawn; its open tasks are withdrawn with it, and the line's Undo puts back status, tasks and clock (backed up first, in
++//      support_settle_backup). Only the work_queue door's own import (its import line names legacy_task_id), only a staff or system requester, only with no
++//      reply and nothing a person wrote after the import. Consolidated into a root that is still open: it waits on the root's support ticket instead
++//      (Pending, Other ticket). Reopening the Work ticket reopens it in Diagnosing by itself (workReopened). Counted as "closed: Work done", never a fix.
+ // Event first (R38): SupportRun::onTask settles a ticket when its Diagnostic task comes up; the clock's tick sweeps the rest, LIMIT at a time.
+ // PHP 8.0 (R37).
+ declare(strict_types=1);
+@@ -116,6 +122,7 @@
+                 self::undoLine($pdo, $id, 'Settled by code: closed because the alert\'s condition has cleared (' . $c['why'] . '; read: ' . $c['cite'] . '). Undo reopens it in Diagnosing.', ['type' => 'settle_close', 'rule' => 'cleared'], $tz);
+                 return 'closed: ' . $c['why'];
+             }
++            if (($w = self::workDone($pdo, $t)) !== null) return self::settleWork($pdo, $t, $w, $tz);
+             if (($s = self::alreadySet($pdo, $t)) !== null) {
+                 SupportQueue::apply($pdo, $id, 'closed_set', ['reason' => $s['why'], 'cite' => $s['cite']], self::WHO, $tz);
+                 self::undoLine($pdo, $id, 'Settled by code: closed as already set (' . $s['cite'] . '), from the Diagnostic\'s ADR check by code. Undo reopens it in Diagnosing.', ['type' => 'settle_close', 'rule' => 'set'], $tz);
+@@ -136,6 +143,10 @@
+             $ids = $pdo->query("SELECT k.id FROM support_tickets k WHERE k.status = 'Diagnosing' AND k.merged_into IS NULL AND (k.channel IN ('" . implode("','", self::NO_MEMBER) . "'))"
+                 . " AND NOT EXISTS (SELECT 1 FROM support_tasks t WHERE t.ticket_id = k.id AND t.status = 'Running') ORDER BY k.id DESC LIMIT " . max(1, min(500, $limit)))->fetchAll(PDO::FETCH_COLUMN);   // newest first: a duplicate merges into the oldest
+             foreach ($ids as $id) { $w = self::one($pdo, (int) $id, $tz); if ($w !== '') $out[(int) $id] = $w; }
++            $read = self::workCandidates($pdo, $limit, self::cursor($pdo));   // rule 4: any staff channel (a Founder's import too), past what it read last
++            foreach ($read as $id) { if (isset($out[$id])) continue; $w = self::one($pdo, $id, $tz); if ($w !== '') $out[$id] = $w; }
++            if ($read) self::cursor($pdo, $read[count($read) - 1]);
++            foreach (self::reopenCandidates($pdo) as [$id, $wk]) { $w = self::reopenOne($pdo, $id, $wk, 'its Work ticket #' . $wk . ' is open again (the clock\'s catch-up)', $tz); if ($w !== '') $out[$id] = $w; }
+         } catch (Throwable $x) { self::failed($pdo, 'support-settle-sweep', 'The settle by code\'s sweep stopped: ' . mb_substr($x->getMessage(), 0, 200), 'Nothing was settled on this run; every ticket goes on as before. Next: the CTO reads the error and fixes the sweep; the clock tries again on its next run.'); }
+         return [count($out), $out];
+     }
+@@ -166,6 +177,16 @@
+             SupportQueue::unmerge($pdo, (int) $o['id'], $who, $tz, 'Undo of line #' . $lineId . ' on ' . $t['ticket_no'] . ' (a merge by code)');
+             return $o['ticket_no'] . '\'s merge by code is undone: it is back in ' . $o['status'] . ' on its own';
+         }
++        if (($u['type'] ?? '') === 'settle_close' && ($u['rule'] ?? '') === 'work') {
++            if ((string) $t['status'] !== 'Closed') throw new RuntimeException('it is no longer Closed (it is ' . $t['status'] . ')');
++            $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND kind = 'status'"); $q->execute([$ticketId, $lineId]);
++            if ((int) $q->fetchColumn() > 0) throw new RuntimeException('its status has moved since: undo the later change first');
++            return self::restore($pdo, $t, $u, 'Undo of line #' . $lineId . ' (a close by code: Work #' . (int) ($u['work'] ?? 0) . ' done)', $who, $tz);
++        }
++        if (($u['type'] ?? '') === 'settle_wait') {
++            if ((string) $t['status'] !== 'Pending' || (string) $t['pending_kind'] !== 'ticket' || (string) $t['pending_detail'] !== (string) ($u['root_no'] ?? '')) throw new RuntimeException('it no longer waits on ' . ($u['root_no'] ?? 'that ticket'));
++            return self::unwait($pdo, $t, $u, 'Undo of line #' . $lineId . ' (a wait set by code)', $who, $tz);
++        }
+         if (($u['type'] ?? '') === 'settle_close') {
+             if ((string) $t['status'] !== 'Closed') throw new RuntimeException('it is no longer Closed (it is ' . $t['status'] . ')');
+             $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND kind = 'status'"); $q->execute([$ticketId, $lineId]);
+@@ -175,4 +196,321 @@
+         }
+         throw new RuntimeException('that line has nothing to undo');
+     }
++
++    // ---- rule 4 (release sq-settle-407b; Tier IV, support move 1699): a Work-queue import whose Work ticket is cleared or withdrawn --------------
++
++    /** The event rule 4 closes by (code's only: SupportQueue::CODE_ONLY), and what the measures call it: never a resolved fix (condition 6). */
++    public const WORK_EVENT = 'closed_work';
++    public const WORK_MEASURE = 'closed: Work done';
++    /** How a rule 4 close's closed_reason starts (SupportQueue::apply, closed_work): what the measures and the catch-up read. */
++    public const WORK_REASON = 'Work done: Work #';
++    /** The work_queue door's own first line (SupportIntake::receive): "Imported from Work-queue ticket #N as received; ..." (condition 1). */
++    public const IMPORT_LINE = 'Imported from Work-queue ticket #';
++    /** Requesters this rule may close for: staff and the system (SupportQueue's staff channels). A member's ticket never closes this way (condition 3). */
++    public const STAFF = ['Founder', 'Staff', 'Agent', 'System', 'Audit'];
++    /** The one-time sweep of the backlog (2026-12-31): its marker row in support_settle_backup; it runs once, then the event and the catch-up do. */
++    public const BACKLOG_RUN = 'sq-settle-407b-backlog';
++    /** How far a "Consolidated into #N" chain is followed to its root. */
++    private const CHAIN = 10;
++
++    /** Each ticket's row and tasks, written before rule 4 changes them (a backup, never read by the site except to restore). Safe twice. */
++    public static function ensureBackup(PDO $pdo): void
++    {
++        $pdo->exec('CREATE TABLE IF NOT EXISTS support_settle_backup (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, at DATETIME NOT NULL, ticket_id INT UNSIGNED NOT NULL,'
++            . " rule VARCHAR(20) NOT NULL DEFAULT '', run VARCHAR(40) NOT NULL DEFAULT '', data MEDIUMTEXT NOT NULL, KEY ticket (ticket_id), KEY run (run)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
++    }
++
++    private static function backup(PDO $pdo, int $id, string $rule, string $run = ''): void
++    {
++        self::ensureBackup($pdo);
++        $q = $pdo->prepare('SELECT * FROM support_tickets WHERE id = ?'); $q->execute([$id]); $row = $q->fetch(PDO::FETCH_ASSOC);
++        $q = $pdo->prepare('SELECT * FROM support_tasks WHERE ticket_id = ? ORDER BY id'); $q->execute([$id]);
++        $pdo->prepare('INSERT INTO support_settle_backup (at, ticket_id, rule, run, data) VALUES (?, ?, ?, ?, ?)')
++            ->execute([gmdate('Y-m-d H:i:s'), $id, $rule, $run, (string) json_encode(['ticket' => $row, 'tasks' => $q->fetchAll(PDO::FETCH_ASSOC)], JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR)]);
++    }
++
++    /** A Work-queue ticket's row (control_gauge_tasks), or null (none, or no table). */
++    private static function workRow(PDO $pdo, int $w): ?array
++    {
++        try { $q = $pdo->prepare("SELECT id, cleared_at, undone_at, done_how, merged_into FROM control_gauge_tasks WHERE id = ? AND kind = 'fix'"); $q->execute([$w]); $r = $q->fetch(PDO::FETCH_ASSOC); return $r ?: null; }
++        catch (Throwable $x) { return null; }
++    }
++
++    private static function isOpen(array $r): bool { return $r['cleared_at'] === null && $r['undone_at'] === null; }
++
++    /** Condition 1: the import line's id when the work_queue door wrote this ticket's legacy_task_id (its first line names it), else 0. A title match never counts. */
++    public static function importLine(PDO $pdo, array $t): int
++    {
++        $w = (int) ($t['legacy_task_id'] ?? 0); if ($w < 1) return 0;
++        $q = $pdo->prepare('SELECT id, kind, body FROM support_thread WHERE ticket_id = ? ORDER BY id LIMIT 1'); $q->execute([(int) $t['id']]); $l = $q->fetch(PDO::FETCH_ASSOC);
++        return $l && (string) $l['kind'] === 'import' && strpos((string) $l['body'], self::IMPORT_LINE . $w . ' as received') === 0 ? (int) $l['id'] : 0;
++    }
++
++    /** Whether a thread line's writer is code, the intake, a task's agent or a session's record (not a person). Unknown: a person (the safe side). */
++    public static function byCode(string $agent, array $roles = []): bool
++    {
++        $a = trim($agent); if ($a === '' || $a === self::WHO) return true;
++        if (preg_match('/^(the system|the site|the clock|intake\b|code$)/i', $a)) return true;
++        if (preg_match('/\((?:session_|cse_)[A-Za-z0-9]+\)$|\bcall [\w.-]+\)?$|\((?:st|sv|sc|bt)-[\w.-]+\)$/', $a)) return true;   // a session's record, a task call's line
++        foreach ($roles as $r) { $r = trim((string) $r); if ($r !== '' && ($a === $r || strpos($a, $r . ' (') === 0)) return true; }   // the ticket's own tasks' agents
++        return false;
++    }
++
++    /** Condition 3: who last wrote on the ticket after its import other than code (a reply, a kept note, or a person's line), or ''. */
++    public static function personAfter(PDO $pdo, int $id, int $after): string
++    {
++        $q = $pdo->prepare('SELECT DISTINCT agent FROM support_tasks WHERE ticket_id = ?'); $q->execute([$id]); $roles = $q->fetchAll(PDO::FETCH_COLUMN);
++        $q = $pdo->prepare('SELECT id, kind, agent FROM support_thread WHERE ticket_id = ? AND id > ? ORDER BY id'); $q->execute([$id, $after]);
++        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $l) {
++            if (in_array((string) $l['kind'], ['reply', 'note'], true)) return 'a ' . $l['kind'] . ' (line #' . $l['id'] . ')';
++            if (!self::byCode((string) $l['agent'], $roles)) return (string) $l['agent'] . ' (line #' . $l['id'] . ')';
++        }
++        return '';
++    }
++
++    /**
++     * Rule 4's test: null when it does not apply, else ['work', 'how' (cleared, withdrawn or wait), 'at', 'done_how', and for wait 'root' and 'root_ticket'].
++     * Conditions 1 to 3 of move 1699; the caller (one) has checked Diagnosing, not merged and no task Running.
++     */
++    public static function workDone(PDO $pdo, array $t): ?array
++    {
++        if (!in_array((string) $t['channel'], self::STAFF, true) || (string) $t['status'] !== 'Diagnosing') return null;
++        $imp = self::importLine($pdo, $t); if ($imp < 1) return null;
++        $w = (int) $t['legacy_task_id']; $r = self::workRow($pdo, $w); if (!$r || self::isOpen($r)) return null;
++        if (self::personAfter($pdo, (int) $t['id'], $imp) !== '') return null;   // a person's ticket now: the normal Diagnosing route
++        $out = ['work' => $w, 'done_how' => trim((string) $r['done_how'])];
++        if ($r['undone_at'] === null) return $out + ['how' => 'cleared', 'at' => (string) $r['cleared_at']];
++        $out += ['how' => 'withdrawn', 'at' => (string) $r['undone_at']];
++        if ($r['merged_into'] === null) return $out;
++        // condition 2: "Consolidated into #N": while its root is open, it follows the root's support ticket (Pending, Other ticket)
++        $root = (int) $r['merged_into']; $seen = [$w => 1];
++        for ($i = 0; $i < self::CHAIN && $root > 0 && !isset($seen[$root]); $i++) {
++            $seen[$root] = 1; $rr = self::workRow($pdo, $root); if (!$rr) return $out + ['root' => $root];   // its root is gone: closed as withdrawn
++            if (self::isOpen($rr)) {
++                $q = $pdo->prepare("SELECT * FROM support_tickets WHERE legacy_task_id = ? AND merged_into IS NULL AND status <> 'Closed' AND id <> ? ORDER BY id LIMIT 1"); $q->execute([$root, (int) $t['id']]);
++                $k = $q->fetch(PDO::FETCH_ASSOC);
++                return $k ? ['how' => 'wait', 'root' => $root, 'root_ticket' => $k] + $out : null;   // no support ticket for the root: its normal route
++            }
++            if ($rr['merged_into'] === null || $rr['undone_at'] === null) return $out + ['root' => $root, 'root_how' => $rr['undone_at'] === null ? 'cleared' : 'withdrawn', 'root_done' => trim((string) $rr['done_how'])];
++            $root = (int) $rr['merged_into'];
++        }
++        return null;   // a loop or a chain past CHAIN: left to a person
++    }
++
++    /** Inside the move's transaction: the ticket's tasks locked, and none Running (a task that started since one() read it stops the move). */
++    private static function stillFree(PDO $pdo, int $id): bool
++    {
++        $q = $pdo->prepare('SELECT status FROM support_tasks WHERE ticket_id = ? FOR UPDATE'); $q->execute([$id]);
++        return !in_array('Running', $q->fetchAll(PDO::FETCH_COLUMN), true);
++    }
++
++    /** The Undo line, written in the move's own transaction (a move never stands without its Undo). */
++    private static function undoLineIn(PDO $pdo, int $id, string $body, array $undo, string $tz): void
++    {
++        $lid = SupportQueue::line($pdo, $id, 'action', self::WHO, $body, '', '', $tz);
++        if ($lid < 1) throw new RuntimeException('the Undo line was not written');
++        $undo['at'] = gmdate('Y-m-d H:i:s');
++        $pdo->prepare('UPDATE support_thread SET undo_data = ? WHERE id = ?')->execute([json_encode($undo, JSON_UNESCAPED_UNICODE), $lid]);
++    }
++
++    /**
++     * Rule 4's move: the close (closed_work) or the wait on the root's ticket. One transaction each: the ticket's tasks locked and re-read (none
++     * Running), the move through the one engine (SupportQueue::apply), its tasks, and its Undo line; then the move's after(). '' when a task started.
++     */
++    private static function settleWork(PDO $pdo, array $t, array $w, string $tz): string
++    {
++        $id = (int) $t['id']; $n = (int) $w['work'];
++        if ($w['how'] === 'wait') {
++            $k = $w['root_ticket']; $why = 'Work #' . $n . ' was consolidated into Work #' . (int) $w['root'] . ', which is still open, so this ticket follows ' . $k['ticket_no'] . ' (Work #' . (int) $w['root'] . '\'s support ticket) and resumes by itself when it closes';
++            self::backup($pdo, $id, 'work-wait');
++            $pdo->beginTransaction();   // SupportQueue::link's wait, in this transaction with its Undo line
++            try {
++                if (!self::stillFree($pdo, $id)) { $pdo->rollBack(); return ''; }
++                $res = SupportQueue::apply($pdo, $id, 'pend', ['kind' => 'ticket', 'detail' => (string) $k['ticket_no'], 'reason' => 'Waiting on ' . $k['ticket_no'] . ': ' . $why], self::WHO, $tz);
++                $pdo->prepare("INSERT INTO support_ticket_links (ticket_id, other_id, kind, at, who) VALUES (?, ?, 'waits_on', ?, ?)")->execute([$id, (int) $k['id'], gmdate('Y-m-d H:i:s'), self::WHO]);
++                SupportQueue::line($pdo, (int) $k['id'], 'action', self::WHO, $t['ticket_no'] . ' now waits on this ticket: ' . $why, '', '', $tz);
++                self::undoLineIn($pdo, $id, 'Settled by code: waits on ' . $k['ticket_no'] . ' (' . $why . '). Undo brings it back to Diagnosing.', ['type' => 'settle_wait', 'rule' => 'work', 'work' => $n, 'root' => (int) $w['root'], 'root_id' => (int) $k['id'], 'root_no' => (string) $k['ticket_no']], $tz);
++                $pdo->commit();
++            } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
++            SupportQueue::after($pdo, $res, self::WHO, $tz);
++            return 'waits on ' . $k['ticket_no'] . ' (Work #' . $n . ' consolidated into open Work #' . (int) $w['root'] . ')';
++        }
++        $how = $w['done_how'] !== '' ? $w['done_how'] : ($w['how'] === 'cleared' ? 'cleared (no words recorded)' : 'withdrawn (no reason recorded)');
++        if (isset($w['root'])) $how .= ' (its root Work #' . (int) $w['root'] . ' is ' . ($w['root_how'] ?? 'gone') . (($w['root_done'] ?? '') !== '' ? ': ' . $w['root_done'] : '') . ')';
++        $cite = mb_substr('Work #' . $n . ': ' . $how, 0, 300);
++        $reason = 'its Work-queue ticket was ' . ($w['how'] === 'cleared' ? 'cleared' : 'withdrawn') . ' at ' . $w['at'] . ' UTC; counted as ' . self::WORK_MEASURE . ', never a resolved fix';
++        self::backup($pdo, $id, 'work');   // backed up first (condition 4)
++        $pdo->beginTransaction();
++        try {
++            if (!self::stillFree($pdo, $id)) { $pdo->rollBack(); return ''; }
++            $q = $pdo->prepare("SELECT id, status, next_step, done_at, call_id, evidence FROM support_tasks WHERE ticket_id = ? AND status NOT IN ('Done', 'Withdrawn') ORDER BY id"); $q->execute([$id]);
++            $tasks = array_map(fn ($k) => ['id' => (int) $k['id'], 'status' => (string) $k['status'], 'next_step' => (string) $k['next_step'], 'done_at' => $k['done_at'], 'call_id' => (string) $k['call_id'], 'evidence' => $k['evidence'] === null ? null : mb_substr((string) $k['evidence'], 0, 2000)], $q->fetchAll(PDO::FETCH_ASSOC));
++            $snap = ['status_at' => (string) $t['status_at'], 'due_at' => (string) $t['due_at'], 'capacity_wait' => (int) $t['capacity_wait'], 'tasks' => $tasks];
++            $res = SupportQueue::apply($pdo, $id, self::WORK_EVENT, ['reason' => $reason, 'cite' => $cite, 'by_code' => true], self::WHO, $tz);
++            $u = $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn', done_at = ?, call_id = '', next_step = '', evidence = ? WHERE id = ? AND status = ?");
++            foreach ($tasks as $k) $u->execute([gmdate('Y-m-d H:i:s'), 'Withdrawn by code: the ticket closed, ' . mb_substr($cite, 0, 200), $k['id'], $k['status']]);
++            self::undoLineIn($pdo, $id, 'Settled by code: closed, ' . $cite . ' (' . $reason . '; ' . count($tasks) . ' open task' . (count($tasks) === 1 ? '' : 's') . ' withdrawn with it). Undo puts back its status, tasks and clock; reopening Work #' . $n . ' reopens it by itself.', ['type' => 'settle_close', 'rule' => 'work', 'work' => $n, 'snap' => $snap], $tz);
++            $pdo->commit();
++        } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
++        SupportQueue::after($pdo, $res, self::WHO, $tz);
++        return 'closed: ' . $cite;
++    }
++
++    /** Condition 5: back to Diagnosing with its status time, due time, capacity wait and withdrawn tasks as they were ($u: the close's undo data). */
++    private static function restore(PDO $pdo, array $t, array $u, string $reason, string $who, string $tz): string
++    {
++        $id = (int) $t['id']; $s = (array) ($u['snap'] ?? []); $n = 0;
++        $pdo->beginTransaction();
++        try {
++            $res = SupportQueue::apply($pdo, $id, 'settle_undone', ['reason' => $reason, 'by_code' => true], $who, $tz);
++            if (($s['status_at'] ?? '') !== '') $pdo->prepare('UPDATE support_tickets SET status_at = ?, due_at = ?, capacity_wait = ? WHERE id = ?')->execute([(string) $s['status_at'], (string) $s['due_at'], (int) ($s['capacity_wait'] ?? 0), $id]);
++            $q = $pdo->prepare("UPDATE support_tasks SET status = ?, next_step = ?, done_at = ?, call_id = ?, evidence = ? WHERE id = ? AND ticket_id = ? AND status = 'Withdrawn' AND evidence LIKE 'Withdrawn by code: the ticket closed, Work #%'");
++            foreach ((array) ($s['tasks'] ?? []) as $k) { $q->execute([(string) $k['status'], (string) $k['next_step'], $k['done_at'], (string) $k['call_id'], $k['evidence'], (int) $k['id'], $id]); $n += $q->rowCount(); }
++            $pdo->commit();
++        } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
++        SupportQueue::after($pdo, $res, $who, $tz);
++        return 'the close by code is undone: back in Diagnosing with its clock and ' . $n . ' task' . ($n === 1 ? '' : 's') . ' as they were';
++    }
++
++    /** The Undo of a wait set by code: the action is done (back to where it was, Diagnosing), the link removed. */
++    private static function unwait(PDO $pdo, array $t, array $u, string $reason, string $who, string $tz): string
++    {
++        SupportQueue::apply($pdo, (int) $t['id'], 'action_done', ['reason' => $reason], $who, $tz);
++        $pdo->prepare("UPDATE support_ticket_links SET removed_at = ? WHERE ticket_id = ? AND other_id = ? AND kind = 'waits_on' AND removed_at IS NULL")->execute([gmdate('Y-m-d H:i:s'), (int) $t['id'], (int) ($u['root_id'] ?? 0)]);
++        return 'no longer waits on ' . ($u['root_no'] ?? 'its root') . ': back in Diagnosing';
++    }
++
++    /** The newest rule 4 line on a ticket still not undone, with its undo data, or null. */
++    private static function workLine(PDO $pdo, int $id): ?array
++    {
++        $q = $pdo->prepare("SELECT id, undo_data FROM support_thread WHERE ticket_id = ? AND undo_data LIKE '%\"rule\":\"work\"%' ORDER BY id DESC LIMIT 1"); $q->execute([$id]);
++        $l = $q->fetch(PDO::FETCH_ASSOC); if (!$l) return null;
++        $u = json_decode((string) $l['undo_data'], true); if (!is_array($u) || !empty($u['undone'])) return null;
++        return ['id' => (int) $l['id'], 'u' => $u];
++    }
++
++    /** One ticket whose Work ticket $w is open again: a close by rule 4 is put back (restore), a wait set by it ends. '' when nothing applies. Never throws. */
++    public static function reopenOne(PDO $pdo, int $id, int $w, string $why, string $tz = ''): string
++    {
++        try {
++            SupportQueue::ensure($pdo);
++            $r = self::workRow($pdo, $w); if (!$r || !self::isOpen($r)) return '';   // only while Work #w is open again
++            $t = SupportQueue::ticket($pdo, $id); if (!$t || $t['merged_into'] !== null || (int) ($t['legacy_task_id'] ?? 0) !== $w) return '';
++            $l = self::workLine($pdo, $id); if (!$l || (int) ($l['u']['work'] ?? 0) !== $w) return '';
++            $u = $l['u'];
++            if ($u['type'] === 'settle_close') {
++                if ((string) $t['status'] !== 'Closed') return '';
++                $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND id > ? AND kind = 'status'"); $q->execute([$id, $l['id']]);
++                if ((int) $q->fetchColumn() > 0) return '';   // its status moved since (a person's reopen): that move stands
++                $words = self::restore($pdo, $t, $u, 'Work #' . $w . ' was reopened: ' . $why, self::WHO, $tz);
++            } elseif ($u['type'] === 'settle_wait') {
++                if ((string) $t['status'] !== 'Pending' || (string) $t['pending_kind'] !== 'ticket' || (string) $t['pending_detail'] !== (string) ($u['root_no'] ?? '')) return '';
++                $words = self::unwait($pdo, $t, $u, 'Work #' . $w . ' is no longer consolidated: ' . $why, self::WHO, $tz);
++            } else return '';
++            $lid = SupportQueue::line($pdo, $id, 'action', self::WHO, 'Reopened by code: Work #' . $w . ' is open again (' . $why . '); ' . $words . '.', '', '', $tz);
++            $u['undone'] = $lid > 0 ? $lid : -1; $u['undone_at'] = gmdate('Y-m-d H:i:s'); $u['reopened'] = mb_substr($why, 0, 200);
++            $pdo->prepare('UPDATE support_thread SET undo_data = ? WHERE id = ?')->execute([json_encode($u, JSON_UNESCAPED_UNICODE), $l['id']]);
++            return 'reopened: ' . $words;
++        } catch (Throwable $x) {
++            self::failed($pdo, 'support-settle-reopen', 'A reopened Work ticket did not reopen its support ticket: ' . mb_substr($x->getMessage(), 0, 200), 'Support ticket #' . $id . ' (Work #' . $w . ') stays as it is. Next: the CTO reads the error; the clock\'s catch-up tries again on its next run.');
++            return '';
++        }
++    }
++
++    /** The event (condition 5): Work ticket $w was reopened (TaskCall::reopenSweep, Corrections' reopen, QueueReview's unconsolidate and unretire). Never throws. */
++    public static function workReopened(PDO $pdo, int $w, string $why): string
++    {
++        $out = [];
++        try {
++            $q = $pdo->prepare("SELECT id FROM support_tickets WHERE legacy_task_id = ? AND merged_into IS NULL AND status IN ('Closed', 'Pending') ORDER BY id"); $q->execute([$w]);
++            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $id) { $r = self::reopenOne($pdo, (int) $id, $w, $why); if ($r !== '') $out[] = '#' . (int) $id . ' ' . $r; }
++        } catch (Throwable $x) { error_log('support settle reopen #' . $w . ': ' . $x->getMessage()); }
++        return implode('; ', $out);
++    }
++
++    /** The event (R38): Work ticket $w closed or was withdrawn (SupportRun::onWork 'closed'): its imports in Diagnosing are settled now. Never throws. */
++    public static function workClosed(PDO $pdo, int $w, string $tz = ''): array
++    {
++        $out = [];
++        try {
++            $q = $pdo->prepare("SELECT id FROM support_tickets WHERE legacy_task_id = ? AND merged_into IS NULL AND status = 'Diagnosing' ORDER BY id"); $q->execute([$w]);
++            foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $id) { $r = self::one($pdo, (int) $id, $tz); if ($r !== '') $out[(int) $id] = $r; }
++            // a ticket that waits on this Work ticket's support ticket resumes when that ticket closes (SupportQueue::resumeWaiters); the next run settles it
++        } catch (Throwable $x) { error_log('support settle work #' . $w . ': ' . $x->getMessage()); }
++        return $out;
++    }
++
++    /**
++     * The catch-up's rule 4 reads: Diagnosing imports from a staff channel whose Work ticket is cleared or withdrawn, no task Running. Only tickets the
++     * rule can reach are read, and $cursor (a ticket id) moves the read past what it read last: ids above it first, then from the top again, so one
++     * that stays (a person wrote on it) never holds back the rest (the Tier IV finding on release 1, move 1706).
++     */
++    public static function workCandidates(PDO $pdo, int $limit = self::LIMIT, int $cursor = 0): array
++    {
++        try {
++            $lim = max(1, min(2000, $limit));
++            $sql = "SELECT k.id FROM support_tickets k JOIN control_gauge_tasks g ON g.id = k.legacy_task_id AND g.kind = 'fix' WHERE k.status = 'Diagnosing' AND k.merged_into IS NULL"
++                . " AND k.channel IN ('" . implode("','", self::STAFF) . "') AND (g.cleared_at IS NOT NULL OR g.undone_at IS NOT NULL)"
++                . " AND NOT EXISTS (SELECT 1 FROM support_tasks t WHERE t.ticket_id = k.id AND t.status = 'Running')";
++            $ids = array_map('intval', $pdo->query($sql . ' AND k.id > ' . max(0, $cursor) . ' ORDER BY k.id LIMIT ' . $lim)->fetchAll(PDO::FETCH_COLUMN));
++            if (count($ids) < $lim && $cursor > 0) $ids = array_merge($ids, array_map('intval', $pdo->query($sql . ' AND k.id <= ' . (int) $cursor . ' ORDER BY k.id LIMIT ' . ($lim - count($ids)))->fetchAll(PDO::FETCH_COLUMN)));   // wrapped to the top
++            return $ids;
++        } catch (Throwable $x) { return []; }   // no Work queue table here: nothing to read
++    }
++
++    /** The catch-up's cursor for rule 4 (its row in support_settle_backup: rule 'cursor'); 0 at first. */
++    private static function cursor(PDO $pdo, ?int $set = null): int
++    {
++        try {
++            self::ensureBackup($pdo);
++            if ($set === null) { $q = $pdo->query("SELECT data FROM support_settle_backup WHERE rule = 'cursor' AND run = 'work' ORDER BY id DESC LIMIT 1"); return (int) $q->fetchColumn(); }
++            $u = $pdo->prepare("UPDATE support_settle_backup SET data = ?, at = ? WHERE rule = 'cursor' AND run = 'work'"); $u->execute([(string) $set, gmdate('Y-m-d H:i:s')]);
++            if ($u->rowCount() === 0) $pdo->prepare("INSERT INTO support_settle_backup (at, ticket_id, rule, run, data) VALUES (?, 0, 'cursor', 'work', ?)")->execute([gmdate('Y-m-d H:i:s'), (string) $set]);
++            return $set;
++        } catch (Throwable $x) { return 0; }
++    }
++
++    /** The catch-up's reopen reads: tickets rule 4 closed or set waiting whose Work ticket is open again (a reopen path with no event of its own). */
++    public static function reopenCandidates(PDO $pdo, int $limit = self::LIMIT): array
++    {
++        try {
++            $rows = $pdo->query("SELECT k.id, k.legacy_task_id FROM support_tickets k JOIN control_gauge_tasks g ON g.id = k.legacy_task_id AND g.kind = 'fix' WHERE k.merged_into IS NULL"
++                . " AND ((k.status = 'Closed' AND k.closed_reason LIKE 'Work done: Work #%') OR (k.status = 'Pending' AND k.pending_kind = 'ticket')) AND g.cleared_at IS NULL AND g.undone_at IS NULL ORDER BY k.id LIMIT " . max(1, min(500, $limit)))->fetchAll(PDO::FETCH_ASSOC);
++            return array_map(fn ($r) => [(int) $r['id'], (int) $r['legacy_task_id']], $rows);
++        } catch (Throwable $x) { return []; }
++    }
++
++    /**
++     * The one-time sweep of the backlog (condition 4; 2026-12-31): every candidate's row and tasks backed up first (run BACKLOG_RUN), then each settled
++     * by the same rule. Once: its marker row says it ran (safe twice: a second call does nothing, and each ticket's own guards hold anyway).
++     * Returns [settled, words by ticket #], or [0, []] once it has run. Never throws.
++     */
++    public static function backlog(PDO $pdo, string $tz = ''): array
++    {
++        $out = [];
++        try {
++            SupportQueue::ensure($pdo); self::ensureBackup($pdo);
++            $q = $pdo->prepare("SELECT COUNT(*) FROM support_settle_backup WHERE run = ? AND rule = 'marker'"); $q->execute([self::BACKLOG_RUN]);
++            if ((int) $q->fetchColumn() > 0) return [0, []];
++            $ids = self::workCandidates($pdo, 2000);
++            foreach ($ids as $id) self::backup($pdo, $id, 'backlog', self::BACKLOG_RUN);
++            foreach ($ids as $id) { $w = self::one($pdo, $id, $tz); if ($w !== '') $out[$id] = $w; }
++            $pdo->prepare("INSERT INTO support_settle_backup (at, ticket_id, rule, run, data) VALUES (?, 0, 'marker', ?, ?)")->execute([gmdate('Y-m-d H:i:s'), self::BACKLOG_RUN, (string) json_encode(['read' => count($ids), 'settled' => count($out)])]);
++            if ($out) ControlLog::add($pdo, 'control', '', 'Support: the one-time sweep closed or set waiting ' . count($out) . ' Work-queue import' . (count($out) === 1 ? '' : 's') . ' whose Work ticket was done (of ' . count($ids) . ' read; each backed up first, each with its Undo)', self::WHO, '', $tz);
++        } catch (Throwable $x) { self::failed($pdo, 'support-settle-backlog', 'The one-time sweep of Work-queue imports stopped: ' . mb_substr($x->getMessage(), 0, 200), 'What it settled has its Undo; the rest go on as before. Next: the CTO reads the error; the clock\'s catch-up settles the rest 60 at a time.'); }
++        return [count($out), $out];
++    }
++
++    /** Condition 6: what a closed ticket counts as. 'work_done' (closed: Work done) for rule 4's closes; never 'fixed', which only Resolved is. */
++    public static function closedKind(array $t): string
++    {
++        if ((string) ($t['status'] ?? '') !== 'Closed') return '';
++        return strpos((string) ($t['closed_reason'] ?? ''), self::WORK_REASON) === 0 ? 'work_done' : 'closed';
++    }
++
++    /** Condition 6: rule 4's closes counted apart ("closed: Work done"), for the tick's report and the measures. */
++    public static function workDoneCount(PDO $pdo): int
++    {
++        try { return (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE status = 'Closed' AND merged_into IS NULL AND closed_reason LIKE 'Work done: Work #%'")->fetchColumn(); } catch (Throwable $x) { return 0; }
++    }
+ }
+diff -ruN a/app/lib/TaskCall.php b/app/lib/TaskCall.php
+--- a/app/lib/TaskCall.php	2026-12-31 23:48:26.632474992 +0000
++++ b/app/lib/TaskCall.php	2026-12-31 23:48:26.634417716 +0000
+@@ -1037,6 +1037,7 @@
+             self::putSetting($pdo, 'reopen:' . $id, (string) json_encode(['cleared_at' => $t['cleared_at'], 'done_how' => $t['done_how'], 'call' => $c], JSON_UNESCAPED_UNICODE));
+             $u = $pdo->prepare("UPDATE control_gauge_tasks SET cleared_at = NULL, done_how = '' WHERE id = ? AND cleared_at IS NOT NULL AND undone_at IS NULL"); $u->execute([$id]);
+             if ($u->rowCount() < 1) continue;
++            try { if (is_file(__DIR__ . '/SupportSettle.php')) { require_once __DIR__ . '/SupportSettle.php'; SupportSettle::workReopened($pdo, $id, 'reopened at Confirmation: its latest verify had failed (TaskCall::reopenSweep)'); } } catch (Throwable $x) { error_log('support reopen #' . $id . ': ' . $x->getMessage()); }   // #407 sq-settle-407b (move 1699, condition 5): its support ticket closed by code reopens in Diagnosing
+             // #1136 r14: the live release that verify judged is named again when its rework's move cleared it (#13: spread-hourly-13.zip), so
+             // Done waits for its byte check and a verify that passes (advance), never for steps alone as a ticket with no release
+             if (trim((string) ($t['rel'] ?? '')) === '') {
+@@ -1062,6 +1063,7 @@
+         $k = json_decode((string) self::setting($pdo, 'reopen:' . $id), true); if (!is_array($k) || empty($k['cleared_at'])) return 'it was not reopened by the sweep';
+         $u = $pdo->prepare('UPDATE control_gauge_tasks SET cleared_at = ?, done_how = ? WHERE id = ? AND cleared_at IS NULL AND undone_at IS NULL'); $u->execute([(string) $k['cleared_at'], (string) $k['done_how'], $id]);
+         if ($u->rowCount() < 1) return 'it is closed or withdrawn already';
++        try { require_once __DIR__ . '/GaugeTasks.php'; GaugeTasks::supportClosed($pdo, $id, 'its reopen undone'); } catch (Throwable $x) { error_log('support undo reopen #' . $id . ': ' . $x->getMessage()); }   // #407 sq-settle-407b: Done again is a close (R38)
+         QueueDispatch::record($pdo, $id, QueueDispatch::pm($pdo), 'decision', 'Reopen undone: its Done of ' . $k['cleared_at'] . ' UTC is back ("' . mb_substr((string) $k['done_how'], 0, 300) . '").', 'project-manager');
+         return '';
+     }
+diff -ruN a/app/ui/faq/180-work-queue/0175-support-closed-work-done.md b/app/ui/faq/180-work-queue/0175-support-closed-work-done.md
+--- a/app/ui/faq/180-work-queue/0175-support-closed-work-done.md	1970-01-01 00:00:00.000000000 +0000
++++ b/app/ui/faq/180-work-queue/0175-support-closed-work-done.md	2026-12-31 23:48:26.634719810 +0000
+@@ -0,0 +1,12 @@
++### Why did a support ticket made from a Work-queue ticket close with "Closed: Work done"?
++Since 1 January 2027 (support ticket #407) a ticket that was brought over from the old Work queue closes by itself while it's still in Diagnosing, if its Work-queue ticket is already finished. Finished means done (cleared) or withdrawn. Nobody needs to work it a second time. The reason line quotes the Work ticket's own words, "Work #N: …", and says when it was done or withdrawn. These closes are counted as **closed: Work done**, never as fixes resolved by the support queue.
++
++It only happens when all of this is true:
++
++- The ticket was imported by the site from that Work ticket. A ticket that just mentions it, or only has a similar title, never closes this way.
++- The person who asked is on the team or is the site itself. A member's ticket never closes this way.
++- No task is running on it, no reply has gone out, and nobody has written on it since the import. If any of that has happened, it goes through Diagnosing as usual.
++
++If the Work ticket was merged into a newer one ("Consolidated into #N") that's still open, the ticket doesn't close. It waits on the newer ticket's support ticket (Pending · Other ticket) and carries on by itself once that one closes.
++
++The thread says "Settled by code", and that line has an **Undo**. Undo puts the ticket back in Diagnosing with its tasks and its time allowed as they were. If the Work ticket is reopened, the support ticket reopens in Diagnosing by itself. Nobody can make this close by hand. Staff only: this is the team's page (Dashboard & Pulse, Support queue).
