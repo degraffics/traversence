@@ -1,0 +1,35 @@
+{
+ "ticket": 337,
+ "title": "Listing pages: one ⋯ beside the card's Link, Claim only in the hero's corner, Edit (admin) inside ⋯, and Share gives the trvgo.us link (listing-consistency r1)",
+ "why": "Support #337 (listing-consistency), release r1: planning Go move 1217 (start 1208, plan 1215; move 768). Jason, 2026-12-30: 'we need to ensure our listing pages are always consistent.' Live, every listing showed two ⋯ menus (the hero's and the card's), with Save to Address Book and Save contact both there, and Claim in three places. 'Edit (admin)' sat over the card's ⋯, and Share handed out the long URL. (1) One ⋯ a listing: the engage menu now sits beside the card's Link (Jason, 2026-11-22: 'Use link icon in right top corner and ... tool kit just to the left of it'), as a 30px round button (link-button.js's [data-link-extra]). It holds Add to a trip; the card's Call, Email, Directions, Map, Website, Contact, Message or Leave a message; Save to phone contacts (the .vcf, renamed so it isn't confused with the private Address Book, 0052 §2) and Save to Address Book; Share, QR code, Share a photo or video and Plan a trip here; and, for staff only, Edit listing (admin). It has no 'Link to': the Link sits beside it. The card's own toolkit and its script are removed. (2) Claim only in the hero's top-right corner (0058 §34; the PM's ruling, move 1217): release 230's Claim item in ⋯ is retired on every page, and the side panel's 'Claim it' link becomes words pointing to the corner. The 'Unclaimed' chip stays as a status word. (3) The trvgo.us link: short-link.js also warms when ⋯ or the menu's Share shows (they weren't warmed before, so tvShort.now() returned the long URL). Share in engage.js waits for the short link through tvShort.when() (at most 1.5 s, then the long link) on both the bar's Share and ⋯'s, and falls back to the copy box if the share sheet refuses. (4) engage-ui.php gains 'menu_out' (the page places its one ⋯: tv_engage_menu()), 'lead' and 'last', and a ⋯ title the page can name. Pages that don't pass them render as before, minus the greyed Claim line. FAQ 2670 and 1550 updated.",
+ "changes": [
+  {
+   "what": "A listing's page has one ⋯, beside the Link on its card: call, email, directions, the map, saving the contact, Share and QR in one place. Claiming is the Claim it button in the photo's corner",
+   "where": "https://traversence.com/faq.php#what-s-on-a-listing-s-page"
+  },
+  {
+   "what": "Share on any page with ⋯ gives the short trvgo.us link",
+   "where": "https://traversence.com/faq.php#why-do-shared-links-start-with-trvgo-us"
+  }
+ ],
+ "scope": [
+  "app/ui/engage-ui.php",
+  "app/ui/faq/030-the-directory-get-local/1550-what-s-under-at-the-foot-of-a-page-s-photo.md",
+  "app/ui/faq/030-the-directory-get-local/2670-what-s-on-a-listing-s-page.md",
+  "website/js/engage.js",
+  "website/js/short-link.js",
+  "website/listing/view.php"
+ ],
+ "map": "handoffs/337-map.json",
+ "tests": [
+  "tools/listing-tests/one-menu.php",
+  "tools/listing-tests/short-warm.cjs"
+ ],
+ "evidence": [
+  "php tools/listing-tests/one-menu.php <mirror 866ab69 + this zip>/app: 18 ok, 0 failed (new)",
+  "node tools/listing-tests/short-warm.cjs <same>/app: 6 ok, 0 failed (new)",
+  "Renders at 1280 and 390 (unclaimed #8807, claimed #8916, admin view), each the live page with this release's menu, CSS and JS put in by handoffs/337-r1/comp.py (view.php not run; the admin view isn't signed in): one visible ⋯, scrollWidth equal to the viewport, Esc closes, Claim only in the corner. Screens in handoffs/337-r1/",
+  "tools/page-audit/layout-probe.mjs 'Listing consistency' (new, tools only): on live today every sampled listing fails it (2 ⋯ menus, Claim in ⋯ and outside the corner); this release is what makes it pass"
+ ],
+ "switch": ""
+}
