@@ -18,8 +18,16 @@ $pdo->exec("UPDATE crawler_raw_index SET review_note = 'Not a business: a parkin
 $dir = sys_get_temp_dir() . '/hr' . getmypid(); @mkdir($dir);
 file_put_contents($dir . '/_common.php', "<?php require_once '$root/app/lib/Database.php'; require_once '$root/app/lib/crawler/IntakeStager.php';\nfunction intake_json(array \$d, int \$c = 200): void { echo json_encode(\$d); exit; }\n");
 copy($root . '/website/api/admin/intake/candidates.php', $dir . '/candidates.php');
-$ask = fn (int $id) => json_decode((string) shell_exec('cd ' . escapeshellarg($dir) . ' && php -r ' . escapeshellarg('$_GET = ["status" => "staged", "id" => "' . $id . '"]; $_SESSION = []; include "candidates.php";')), true) ?: [];
-$a = $ask(26906);
+// the endpoint runs in its own php; if it dies (a root missing a file it loads, e.g. a sparse checkout without
+// app/lib/CrawlerIngest.php, which IntakeStager.php requires), its own error is the answer shown, never a bare []
+$ask = function (int $id) use ($dir): array {
+    $out = (string) shell_exec('cd ' . escapeshellarg($dir) . ' && php -r ' . escapeshellarg('$_GET = ["status" => "staged", "id" => "' . $id . '"]; $_SESSION = []; include "candidates.php";') . ' 2>&1');
+    $j = json_decode(trim($out), true); if (!is_array($j)) { $ls = preg_split('/\R/', trim($out)); $j = json_decode((string) end($ls), true); } // a notice before the JSON isn't a failure
+    return is_array($j) ? $j : ['endpoint_error' => trim($out) !== '' ? trim($out) : 'no output'];
+};
+$probe = $ask(26906);
+if (isset($probe['endpoint_error'])) { echo "STOP  the endpoint did not answer (is <root> a full copy of app/ and website/?): " . mb_substr($probe['endpoint_error'], 0, 600) . "\n"; exit(2); }
+$a = $probe;
 $t('a handled row: no rows, and its outcome', ($a['rows'] ?? null) === [] && ($a['outcome']['status'] ?? '') === 'published' && ($a['outcome']['entity_id'] ?? 0) === 16544, $a);
 $t('…who handled it and when', ($a['outcome']['by'] ?? '') === 'Jason D' && str_starts_with((string) ($a['outcome']['at'] ?? ''), '2026-11-20T08:25:00'), $a['outcome'] ?? null);
 $b = $ask(26907);
