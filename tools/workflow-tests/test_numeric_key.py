@@ -22,7 +22,7 @@ class Writer(unittest.TestCase):
         d = {'moves': []}
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
-            sm.add_record(d, 'start', 'build', 'builder', S, 0, '322')
+            sm.add_record(d, 'start', 'build', 'builder', S, 0, '322', context=20)
         m = d['moves'][-1]
         self.assertEqual(m.get('ticket'), 322)
         self.assertNotIn('key', m)
@@ -31,18 +31,18 @@ class Writer(unittest.TestCase):
     def test_digit_key_with_same_ticket_is_one_ticket(self):
         d = {'moves': []}
         with contextlib.redirect_stderr(io.StringIO()):
-            sm.add_record(d, 'start', 'build', 'builder', S, 322, ' 322 ')
+            sm.add_record(d, 'start', 'build', 'builder', S, 322, ' 322 ', context=20)
         self.assertEqual(d['moves'][-1]['ticket'], 322)
 
     def test_digit_key_with_another_ticket_is_refused(self):
         with self.assertRaises(SystemExit):
-            sm.add_record({'moves': []}, 'start', 'build', 'builder', S, 321, '322')
+            sm.add_record({'moves': []}, 'start', 'build', 'builder', S, 321, '322', context=20)
 
     def test_a_real_key_is_kept(self):
         d = {'moves': []}
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
-            sm.add_record(d, 'start', 'build', 'builder', S, 0, 'sm-numeric-key')
+            sm.add_record(d, 'start', 'build', 'builder', S, 0, 'sm-numeric-key', context=20)
         self.assertEqual(d['moves'][-1]['key'], 'sm-numeric-key')
         self.assertNotIn('ticket', d['moves'][-1])
         self.assertEqual(err.getvalue(), '')
@@ -50,7 +50,7 @@ class Writer(unittest.TestCase):
     def test_written_record_is_on_the_thread(self):
         d = {'moves': []}
         with contextlib.redirect_stderr(io.StringIO()):
-            sm.add_record(d, 'start', 'build', 'builder', S, 0, '322')
+            sm.add_record(d, 'start', 'build', 'builder', S, 0, '322', context=20)
         self.assertEqual(len(sg.thread(d['moves'], 322)), 1)
 
 

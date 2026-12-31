@@ -8,8 +8,13 @@ pauses only that call) is applied here where support_move.py records, so it paus
 
 1. refusal(): past REFUSE_K (170k), a session's new 'start', and a builder's build-type record (BUILD_KINDS), are refused with the hand-off
    line. A gate's record (--gate) is never refused, nor the kinds a builder hands off with (question, answer, result, end).
-2. handoff_task(): when a gate records a No-go on a builder's release and that builder is past NOGO_K (150k), a hand-off task for the
-   session manager is put on the ticket's thread (one per builder session and ticket).
+2. handoff_task(): when a gate records a No-go on a builder's release and that builder is past NOGO_K (150k), the No-go's own record
+   carries the hand-off (one per builder session and ticket): its note ends with the hand-off line, so the ticket's thread line says it,
+   and the record names the builder in handoff_for.
+   Why in the No-go's line and not a task of its own (Release & QA, move 1192): the site applies a 'record' move through
+   SupportRun::onSessionRecord as a thread line only; typed actions (task_add) are read only from a 'result' move (applyResult ->
+   applyActions), and a result answers an existing site task (task id on that ticket), which a gate's No-go record has none of. So no
+   path in releases/support-moves.json opens a task from a record; the session manager reads the hand-off line on the thread.
 
 Where the context comes from: the session API (claude-code-remote get_session, external_metadata.context_usage) is a tool of the session
 itself, not reachable from the shell support_move.py runs in, and it read 0 used tokens at a session's start. So the context is the value
@@ -25,7 +30,6 @@ REFUSE_K = 170    # thousands of tokens: past it, no new start and no build-type
 NOGO_K = 150      # past it, a gate's No-go on the builder's release opens a fresh builder, not another round
 BUILD_KINDS = ('start', 'decision', 'action', 'files', 'release')   # a builder's building records; never: question, answer, result, end
 NOGO_VERDICTS = ('nogo', 'changes')   # a gate's No-go; design's "changes" sends the release back the same way
-HANDOFF_TASK = 'fresh builder from the hand-off'
 HANDOFF_ROLE = 'Session manager'
 
 
@@ -86,7 +90,7 @@ def thread_records(moves, ticket=0, key=''):
     import support_gates
     ids, keys = support_gates.linked(moves or [], ticket or '', key)
     return [m for m in moves or [] if m.get('event') == 'record'
-            and (str(m.get('ticket') or '') in ids or str(m.get('key') or '').strip() in keys)]
+            and (support_gates.ticket_of(m) in ids or str(m.get('key') or '').strip() in keys)]
 
 
 def builders(moves, ticket=0, key=''):
@@ -99,24 +103,26 @@ def builders(moves, ticket=0, key=''):
     return out
 
 
-def handoff_task(moves, ticket=0, key='', verdict='', gate_n=0, by='', by_role=''):
-    """Pure: the hand-off moves' fields (without n) for each builder on the ticket past NOGO_K, after a gate's No-go. [] otherwise.
-    The task_add action is the one SupportRun::applyActions applies; the record carries it on the ticket's thread either way."""
+def handed_off(m):
+    """Pure: the builder sessions a record already handed off (handoff_for: one id, or a list)."""
+    h = m.get('handoff_for')
+    return [_ses(x) for x in (h if isinstance(h, list) else [h]) if x]
+
+
+def handoff_task(moves, ticket=0, key='', verdict=''):
+    """Pure: [(builder session, hand-off sentence)] for each builder on the ticket past NOGO_K, after a gate's No-go; [] otherwise.
+    One per builder session and ticket. The caller puts the sentences at the end of the No-go's own note (its thread line on the site)
+    and the builders in its handoff_for: the site opens no task from a record (see the module's note)."""
     if str(verdict or '') not in NOGO_VERDICTS:
         return []
-    thread = thread_records(moves, ticket, key)
+    done = {b for m in thread_records(moves, ticket, key) for b in handed_off(m)}
     out = []
     for b in builders(moves, ticket, key):
         k = recorded(moves, b)
-        if k is None or k <= NOGO_K:
+        if k is None or k <= NOGO_K or b in done:
             continue
-        if any(m.get('handoff_for') == b for m in thread):
-            continue   # one open per builder session and ticket
-        note = ('Hand-off: gate No-go (move %s) on a release whose builder %s is at %dk context, past %dk: %s. The builder writes its '
-                'hand-off (%s); no further round from that session.' % (gate_n, b, k, NOGO_K, HANDOFF_TASK, handoff_file(ticket, key)))
-        out.append({'event': 'record', 'kind': 'action', 'note': note, 'evidence': note, 'role': str(by_role or HANDOFF_ROLE).strip()[:40], 'session': _ses(by) or 'context_guard',
-                    'links': [], 'handoff_for': b,
-                    'actions': [{'type': 'task_add', 'task': HANDOFF_TASK, 'action': 'task', 'agent': HANDOFF_ROLE}]})
+        out.append((b, 'Hand-off for the %s: builder %s is at %dk context, past %dk, so no further round from that session: it writes '
+                       '%s and the %s starts a fresh builder from it.' % (HANDOFF_ROLE.lower(), b, k, NOGO_K, handoff_file(ticket, key), HANDOFF_ROLE.lower())))
     return out
 
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Support move 1158 (sm-builder-context; R6, decisions/0183 §5): the builder context guard in support_move.py record.
 Past 170k a session's start and a builder's build records are refused with the hand-off line; a gate's record never is; a builder passes
---context; a gate's No-go on a builder past 150k puts one hand-off task for the session manager on the ticket.
+--context; a gate's No-go on a builder past 150k carries one hand-off line for the session manager in its own note (the site opens no task
+from a record: move 1192).
     python3 tools/support-step5-tests/test_context_guard.py"""
 import json, os, subprocess, sys, tempfile
 
@@ -72,28 +73,29 @@ sm.add_record(d, 'files', 'round two', 'Builder', B, key='sm-x', context=160)
 before = len(d['moves'])
 g = sm.add_record(d, 'decision', 'still failing', 'Release & QA', QA, key='sm-x', gate='build', verdict='nogo')
 h = d['moves'][-1]
-ok('a No-go on a builder at 160k: the gate record, then one hand-off move', len(d['moves']) == before + 2 and d['moves'][-2]['n'] == g and h['n'] == g + 1)
-ok('the hand-off: an action record on the same key, for the session manager, naming the builder and its context',
-   h['event'] == 'record' and h['kind'] == 'action' and h['key'] == 'sm-x' and h['handoff_for'] == B and '160k' in h['note'] and 'fresh builder from the hand-off' in h['note'])
-ok('the hand-off carries the task_add for the session manager', h['actions'] == [{'type': 'task_add', 'task': 'fresh builder from the hand-off', 'action': 'task', 'agent': 'Session manager'}])
-ok('the hand-off is by the gate\'s session and role, and carries no context of its own', h['session'] == QA and h['role'] == 'Release & QA' and 'context_k' not in h)
-ok('the hand-off move passes the stop hook\'s shape (at, n)', h.get('at') and isinstance(h['n'], int))
+ok('a No-go on a builder at 160k: one move, the gate record itself (no separate record the site would show as a line only)', len(d['moves']) == before + 1 and h['n'] == g)
+ok('the No-go\'s note keeps its gate words and ends with the hand-off line, naming the builder, its context and the hand-off file',
+   h['note'].startswith('Gate build: No-go. still failing') and 'Hand-off for the session manager: builder %s is at 160k' % B in h['note']
+   and 'handoffs/sm-x-<release>.md' in h['note'] and h['note'] == h['evidence'])
+ok('the No-go names the builder it handed off', h['handoff_for'] == [B])
+ok('the record carries no typed actions (the site reads actions only from a result)', 'actions' not in h)
+ok('the No-go stays the gate\'s own record (session, role, gate, verdict)', h['session'] == QA and h['role'] == 'Release & QA' and h['gate'] == 'build' and h['verdict'] == 'nogo')
 before = len(d['moves'])
 sm.add_record(d, 'decision', 'again', 'Tier 4 executive', 'session_TIERFOURX1', key='sm-x', gate='tier4', verdict='nogo')
-ok('a second No-go for the same builder opens no second hand-off', len(d['moves']) == before + 1)
+ok('a second No-go for the same builder opens no second hand-off', len(d['moves']) == before + 1 and 'Hand-off' not in d['moves'][-1]['note'] and 'handoff_for' not in d['moves'][-1])
 before = len(d['moves'])
 sm.add_record(d, 'decision', 'fine', 'Release & QA', QA, key='sm-x', gate='build', verdict='go', sha='b' * 40)
 ok('a Go opens no hand-off', len(d['moves']) == before + 1)
 ok('the No-go builder past 170k is now refused its next round', HAND in refused(lambda: sm.add_record(d, 'files', 'round three', 'Builder', B, key='sm-x', context=175)))
 sm.add_record(d, 'start', 'fresh builder', 'Builder', B2, key='sm-x', context=15)
 sm.add_record(d, 'decision', 'design changes', 'Designer', 'session_DESIGNER01', key='sm-x', gate='design', verdict='changes')
-ok('a fresh builder at 15k is not handed off by a later design "changes"', not [m for m in d['moves'] if m.get('handoff_for') == B2])
+ok('a fresh builder at 15k is not handed off by a later design "changes"', not [m for m in d['moves'] if B2 in (m.get('handoff_for') or [])])
 
 # by ticket number, linked to the key
 d = {'moves': [{'n': 1, 'event': 'new', 'key': 'sm-y'}, {'n': 2, 'event': 'number', 'ticket': 55, 'key': 'sm-y'}]}
 sm.add_record(d, 'start', 'build', 'Builder', B, key='sm-y', context=155)
 sm.add_record(d, 'decision', 'no', 'Release & QA', QA, ticket=55, gate='build', verdict='nogo')
-ok('a No-go by ticket number finds the builder who started by key', d['moves'][-1].get('handoff_for') == B and d['moves'][-1]['ticket'] == 55)
+ok('a No-go by ticket number finds the builder who started by key', d['moves'][-1].get('handoff_for') == [B] and d['moves'][-1]['ticket'] == 55)
 
 # the stated assumption's measure
 moves = [{'n': 5, 'event': 'record', 'kind': 'start', 'role': 'Builder', 'session': B},
@@ -115,7 +117,8 @@ with tempfile.TemporaryDirectory() as t:
         sm.FILE = old
     ok('send --local: refused past 170k, nothing written', HAND in r and len(json.load(open(f))['moves']) == 1)
 cli = subprocess.run([sys.executable, os.path.join(HERE, '..', 'page-audit', 'support_move.py'), 'record', 'start', '--key', 'sm-x', '--note', 'b',
-                      '--role', 'builder', '--session', B, '--context', '300', '--local'], capture_output=True, text=True)
+                      '--role', 'builder', '--session', B, '--context', '300', '--local'], capture_output=True, text=True,
+                     env=dict(os.environ, CLAUDE_CODE_REMOTE_SESSION_ID=B))   # support move 1011: a start names the session running it
 ok('the command line refuses it with the hand-off line', cli.returncode != 0 and 'hand off: write handoffs/sm-x-' in cli.stderr)
 
 print('%d failed' % fails)

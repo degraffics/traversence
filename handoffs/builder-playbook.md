@@ -273,8 +273,9 @@ gate No-go sent the same builder back): a builder passes its context on every re
 read from `get_session`'s `context_usage` or the app's meter; the session API isn't reachable from the shell). Past 170k a
 session's `start` and a builder's start, decision, action, files and release records are refused with "hand off: write
 handoffs/<ticket>-<release>.md and ask the session manager for a fresh builder"; question, answer, result and end still go, and a
-gate's record never is refused. A gate's No-go on a builder past 150k puts a "fresh builder from the hand-off" task for the session
-manager on the ticket (`tools/page-audit/context_guard.py`; `support_move.py context-check` lists builder records with no context).
+gate's record never is refused. A gate's No-go on a builder past 150k ends its own note with the hand-off line for the session
+manager (the builder writes its hand-off; the session manager starts a fresh builder from it), so the ticket's thread line says it:
+the site applies a record as a thread line only and opens tasks only from a result on an existing task (move 1192) (`tools/page-audit/context_guard.py`; `support_move.py context-check` lists builder records with no context).
 
 **Goals and records live with the roles, not the session manager** (Jason, 2026-11-27: "Yes, approve the plan… up
 and running by Monday morning 6 am"; recorded as Operations & Policy (16)). No goal, ruling or order lives only in a

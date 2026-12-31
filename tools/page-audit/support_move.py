@@ -23,7 +23,7 @@ flagged "needs mapping"), and the session's records land on that ticket's thread
                   --role "<role>" --session <session id> [--link <PR, commit or queue move>]... [--context <k>] [--cost <usd>] [--local]
   (support move 1158, context_guard.py: a builder passes --context <k>, its context in thousands of tokens; past 170k a session's start and a
   builder's start, decision, action, files and release records are refused with the hand-off line; a gate's No-go on a builder past 150k
-  puts a hand-off task for the session manager on the ticket.)  support_move.py context-check [--since <n>]: builder records with no context
+  carries the hand-off line for the session manager in its own thread line: the site opens no task from a record, move 1192.)  support_move.py context-check [--since <n>]: builder records with no context
   support_move.py record decision (--ticket <id> | --key <key>) --gate planning|adr|build|tier4|design --verdict go|nogo (design: approve|notpage|
                   changes|reopen) [--sha <zip sha256 | PR head>] --role "<role>" --note "…"   # support move 476: a release's gates live here
   support_move.py record void --move <the start's n> --reason "…" [--role …] [--session <id>] [--self <id>]   # support move 1011
@@ -401,6 +401,9 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
         word = 'Go' if g['verdict'] == 'go' else 'No-go' if g['verdict'] == 'nogo' else g['verdict']
         if not re.match(r'\s*Gate %s: %s\b' % (g['gate'], re.escape(word)), str(note)):
             note = 'Gate %s: %s. %s' % (g['gate'], word, str(note).strip())
+    hand = context_guard.handoff_task(d['moves'], ticket, key, g['verdict']) if g.get('gate') else []
+    if hand:   # support move 1158 (fixed per move 1192): a No-go on a builder past 150k carries its hand-off in its own thread line
+        note = str(note).strip() + ' ' + ' '.join(h for _, h in hand)
     n = max([int(m.get('n', 0)) for m in d['moves']] + [0]) + 1
     m = {'n': n, 'event': 'record', 'kind': kind, 'note': str(note).strip()[:8000], 'role': str(role).strip()[:40], 'session': str(session).strip()[:80],
          'links': [str(x).strip()[:300] for x in (links or []) if str(x).strip()], 'evidence': str(note).strip()[:2000]}
@@ -413,16 +416,10 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
     if cost is not None:
         m['cost_usd'] = round(max(0.0, min(float(cost), 100000.0)), 2)
     m.update(g)
+    if hand:
+        m['handoff_for'] = [b for b, _ in hand]
     m['at'] = (now or datetime.datetime.now(datetime.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')   # the stop hook and release-send's retry read it
     d['moves'].append(m)
-    if g.get('gate'):   # support move 1158: a No-go on a builder past 150k opens its hand-off for the session manager, not another round
-        for h in context_guard.handoff_task(d['moves'], ticket, key, g['verdict'], n, session, role):
-            h.update({'n': max(int(x.get('n', 0)) for x in d['moves']) + 1, 'at': m['at']})
-            if int(ticket or 0):
-                h['ticket'] = int(ticket)
-            if str(key or '').strip():
-                h['key'] = str(key).strip()[:120]
-            d['moves'].append(h)
     return n
 
 
