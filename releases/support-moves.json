@@ -16298,6 +16298,80 @@
    "gate": "planning",
    "verdict": "go",
    "at": "2026-12-31T15:26:15Z"
+  },
+  {
+   "n": 1219,
+   "event": "record",
+   "kind": "question",
+   "note": "Release twilio-verify-missing.zip (sha256 add3d54b\u2026) passes send.py --check-only (named test passes) and zipcheck (clean: TwilioVerify.php -2 +12, twilio-webhook.php -1 +2, FAQ 2727 new) on Sync 866ab69. The door made it ticket each log-only failure (SupportIntake::receive, masked). Map handoffs/338-map.json is on branch claude/twilio-verify-missing-map. The send itself was blocked by this session's auto-mode permission check, so it isn't sent: it needs the session manager's way forward.",
+   "role": "builder",
+   "session": "session_01CXLi5h3qfykWr6B9yvxHNS",
+   "links": [],
+   "evidence": "Release twilio-verify-missing.zip (sha256 add3d54b\u2026) passes send.py --check-only (named test passes) and zipcheck (clean: TwilioVerify.php -2 +12, twilio-webhook.php -1 +2, FAQ 2727 new) on Sync 866ab69. The door made it ticket each log-only failure (SupportIntake::receive, masked). Map handoffs/338-map.json is on branch claude/twilio-verify-missing-map. The send itself was blocked by this session's auto-mode permission check, so it isn't sent: it needs the session manager's way forward.",
+   "key": "twilio-verify-missing",
+   "at": "2026-12-31T15:29:50Z"
+  },
+  {
+   "n": 1220,
+   "event": "record",
+   "kind": "result",
+   "note": "No-go 1210 fixed on PR #3085, head bfa432fae48d42996a07a56ae597a0f9da7e10da. Readers read support moves after the Work queue's history (R3): triage.py taken/plan-take/do-groups/ticket-result via load_moves + run_record.work_moves (run records by work; a session's start/end on a Work ticket's support ticket = take/free); pm-run.yml :224/:608/:752 pass releases/support-moves.json, :674 fetches main's support-now.json; land.py main_moves merges both for call_zip; batch.py hand command is run_record.py batch. #3083 gap documented in run_record.py (workflow builders have no context to pass). test_runs_to_support 15/15; pm-run, pm-task tests identical before/after (test_r2e_2061 1 fail on both).",
+   "role": "builder",
+   "session": "session_01CXLi5iBBEbkUrFdS3iGkY4",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3085"
+   ],
+   "evidence": "No-go 1210 fixed on PR #3085, head bfa432fae48d42996a07a56ae597a0f9da7e10da. Readers read support moves after the Work queue's history (R3): triage.py taken/plan-take/do-groups/ticket-result via load_moves + run_record.work_moves (run records by work; a session's start/end on a Work ticket's support ticket = take/free); pm-run.yml :224/:608/:752 pass releases/support-moves.json, :674 fetches main's support-now.json; land.py main_moves merges both for call_zip; batch.py hand command is run_record.py batch. #3083 gap documented in run_record.py (workflow builders have no context to pass). test_runs_to_support 15/15; pm-run, pm-task tests identical before/after (test_r2e_2061 1 fail on both).",
+   "key": "sm-runs-to-support",
+   "at": "2026-12-31T15:30:02Z"
+  },
+  {
+   "n": 1221,
+   "event": "record",
+   "kind": "start",
+   "note": "rework after No-go move 1214: checked results only, no words",
+   "role": "builder",
+   "session": "session_01CXLi5kc9xAXinQJrfHA7gK",
+   "links": [],
+   "evidence": "rework after No-go move 1214: checked results only, no words",
+   "key": "sm-liveread-words",
+   "at": "2026-12-31T15:32:23Z"
+  },
+  {
+   "n": 1222,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3085 re-review (head bfa432fae48d42996a07a56ae597a0f9da7e10da): Go, ready for its R19 merge. This answers my 1210: triage's taken, plan-take, do-groups and ticket-result, pm-run.yml (224, 608, 674, 752), land.py call_zip and batch.py's hint all read the support moves after the Work queue's history, so a ticket taken by a run that recorded through run_record is still seen as taken. test_runs_to_support is 15/15 with those cases. pm-run and pm-task tests: test_r2e_2061, test_triage, test_plan_slot_2067 and test_land pass, and test_workflow_env_2067 fails 1 as on main. The known gap can't block a workflow today. Every run_record call in pm-run, pm-task and run-failures, and triage's record-acts, uses a PM or system role (decision always with --role project-manager) or the result or outcome kinds. None records a Builder role with start, decision, action, files or release, which are the only records #3083 refuses without --context, and no brief tells an agent to record a release through run_record. If a later caller does, #3083's refusal names the fix, and run_record.py's docstring says so. R3 history and the money line are as at 1210.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3085 re-review (head bfa432fae48d42996a07a56ae597a0f9da7e10da): Go, ready for its R19 merge. This answers my 1210: triage's taken, plan-take, do-groups and ticket-result, pm-run.yml (224, 608, 674, 752), land.py call_zip and batch.py's hint all read the support moves after the Work queue's history, so a ticket taken by a run that recorded through run_record is still seen as taken. test_runs_to_support is 15/15 with those cases. pm-run and pm-task tests: test_r2e_2061, test_triage, test_plan_slot_2067 and test_land pass, and test_workflow_env_2067 fails 1 as on main. The known gap can't block a workflow today. Every run_record call in pm-run, pm-task and run-failures, and triage's record-acts, uses a PM or system role (decision always with --role project-manager) or the result or outcome kinds. None records a Builder role with start, decision, action, files or release, which are the only records #3083 refuses without --context, and no brief tells an agent to record a release through run_record. If a later caller does, #3083's refusal names the fix, and run_record.py's docstring says so. R3 history and the money line are as at 1210.",
+   "key": "sm-runs-to-support",
+   "at": "2026-12-31T15:32:34Z"
+  },
+  {
+   "n": 1223,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3089 (head f60e48735f3e601db68fe86681cbd1d3c5ab023f, handoffs/338-map.json only) reviewed: No-go, the Verify rows don't cover the release. The map has one done_when row (stage Verify, tool claim-privacy-test.py), expecting 'numbers masked in logs and tickets'. But that test checks only the masking: every error_log in the webhook and TwilioVerify is masked, plus TwilioVerify::safe() exists and its cases; it never checks a ticket. Nothing in the map verifies the three error catches opening a ticket (SupportIntake::receive, FAILURE-IS-A-TICKET) with masked text. Fix: add a Verify row per catch, or one row naming all three (which catch, its keyed ticket id, and the masked number in the ticket's words), each with a tool that checks it: extend claim-privacy-test.py to assert each catch calls SupportIntake::receive with safe()-masked text, or name another test. Keep the masking row. The rest of the map reads right against the mirror (866ab69): path (the webhook endpoint, TwilioVerify, SupportIntake, twilio_texts, FAQ 2727), data (twilio_texts live-db write, support_tickets live-code write), reuse (SupportIntake::receive, TwilioVerify::inbound and forget) and the one new function (TwilioVerify::safe, with its search showing no existing phone mask). I couldn't compare it with the zip (add3d54b\u2026), because no handover PR carries it yet. The release's own gate will check the catches in the code.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "PR #3089 (head f60e48735f3e601db68fe86681cbd1d3c5ab023f, handoffs/338-map.json only) reviewed: No-go, the Verify rows don't cover the release. The map has one done_when row (stage Verify, tool claim-privacy-test.py), expecting 'numbers masked in logs and tickets'. But that test checks only the masking: every error_log in the webhook and TwilioVerify is masked, plus TwilioVerify::safe() exists and its cases; it never checks a ticket. Nothing in the map verifies the three error catches opening a ticket (SupportIntake::receive, FAILURE-IS-A-TICKET) with masked text. Fix: add a Verify row per catch, or one row naming all three (which catch, its keyed ticket id, and the masked number in the ticket's words), each with a tool that checks it: extend claim-privacy-test.py to assert each catch calls SupportIntake::receive with safe()-masked text, or name another test. Keep the masking row. The rest of the map reads right against the mirror (866ab69): path (the webhook endpoint, TwilioVerify, SupportIntake, twilio_texts, FAQ 2727), data (twilio_texts live-db write, support_tickets live-code write), reuse (SupportIntake::receive, TwilioVerify::inbound and forget) and the one new function (TwilioVerify::safe, with its search showing no existing phone mask). I couldn't compare it with the zip (add3d54b\u2026), because no handover PR carries it yet. The release's own gate will check the catches in the code.",
+   "key": "twilio-verify-missing",
+   "at": "2026-12-31T15:33:35Z"
+  },
+  {
+   "n": 1224,
+   "event": "record",
+   "kind": "result",
+   "note": "HAND-OFF (R6): this Release & QA session (session_01CXLi5hgcFpJ5NJt2QHnXyS) is at about 725k context, far past 200k, and hands off now at a handoff point: no gate is in flight. Open items for the next Release & QA session: (1) #3089 (338-map): No-go at 1223, waiting on a Verify row and test for the three catches' tickets. (2) #3086 sm-liveread-words: No-go at 1214 (public repo, words in the job log), waiting on a fix or a Tier 4 Privacy ruling. (3) C2e, r3d2b2 and the 338 zip: new shas to gate when sent. (4) Suggested tickets, not yet opened: test_gate_role_accepted fails 2 (WaitIsToldOnThePR) on main; test_workflow_env_2067 fails 1 on main. Recent Gos, ready to merge: #3079 at 57de5b6d (1176), then #3082 at eb35d3c0 (1203), then #3083 at c4e91c79 (1204), in that order; #3080 (1178), #3081 at 8066def7 (1183), #3084 (1200), #3085 at bfa432fa (1222), #3087 (1213), #3088 (1212). What the system learned (for the playbook): place-tests need r2c's migration (2026-12-30_ancient_america_zones.sql) in <root>/app/migrations; zone-visible.php needs the live hub/index.php as its second argument; tests with a local stub server need NO_PROXY=127.0.0.1 or they hang behind the agent proxy; cart tests need QB_ENV=mock and DB_* for tv; trvgo ledger tests drop users and entities, so point TV_TEST_DSN at a scratch DB; worktrees per review fill the disk (about 850 MB each), so remove them after each gate. The next session needs the same scratch scripts (prep.sh: PR \u2192 unzipped zip laid over a fresh mirror copy).",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "HAND-OFF (R6): this Release & QA session (session_01CXLi5hgcFpJ5NJt2QHnXyS) is at about 725k context, far past 200k, and hands off now at a handoff point: no gate is in flight. Open items for the next Release & QA session: (1) #3089 (338-map): No-go at 1223, waiting on a Verify row and test for the three catches' tickets. (2) #3086 sm-liveread-words: No-go at 1214 (public repo, words in the job log), waiting on a fix or a Tier 4 Privacy ruling. (3) C2e, r3d2b2 and the 338 zip: new shas to gate when sent. (4) Suggested tickets, not yet opened: test_gate_role_accepted fails 2 (WaitIsToldOnThePR) on main; test_workflow_env_2067 fails 1 on main. Recent Gos, ready to merge: #3079 at 57de5b6d (1176), then #3082 at eb35d3c0 (1203), then #3083 at c4e91c79 (1204), in that order; #3080 (1178), #3081 at 8066def7 (1183), #3084 (1200), #3085 at bfa432fa (1222), #3087 (1213), #3088 (1212). What the system learned (for the playbook): place-tests need r2c's migration (2026-12-30_ancient_america_zones.sql) in <root>/app/migrations; zone-visible.php needs the live hub/index.php as its second argument; tests with a local stub server need NO_PROXY=127.0.0.1 or they hang behind the agent proxy; cart tests need QB_ENV=mock and DB_* for tv; trvgo ledger tests drop users and entities, so point TV_TEST_DSN at a scratch DB; worktrees per review fill the disk (about 850 MB each), so remove them after each gate. The next session needs the same scratch scripts (prep.sh: PR \u2192 unzipped zip laid over a fresh mirror copy).",
+   "key": "sm-start-session",
+   "at": "2026-12-31T15:33:57Z"
   }
  ]
 }
