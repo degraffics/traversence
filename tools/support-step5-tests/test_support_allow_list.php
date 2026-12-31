@@ -30,7 +30,11 @@ $R::$runnerState = fn (string $f): ?string => 'active';
 // The support tickets of the current work (Jason's ruling above; the session manager's list, move 22452): tickets 5 and 6, and those linked to
 // Work #2523, #2415, #2372, #2481 and #2525–#2531 (read on live, live-read.yml rows support_tickets legacy_task_id=…; handoffs/2532-plan.md).
 $WANT = [5, 6, 169, 58, 125, 171, 172, 173, 174, 175, 176, 177, 168, 180, 178];
-if ($kept !== null && !getenv('ALLOW_LIST_ANY')) {
+$off = $kept !== null && (json_decode($kept, true)['off'] ?? false) === true;
+if ($off && !getenv('ALLOW_LIST_ANY')) {   // #399 sq-drain-399b (move 1398): the pause is turned off, its file and list kept (R3); RUN_CAP holds the runs (run_cap.php)
+    $d = json_decode($kept, true); $l = array_values(array_map('intval', (array) ($d['allow'] ?? []))); $s = $l; sort($s); $w = $WANT; sort($w);
+    $ok('the release\'s file: turned off, naming the ruling (move 1398), its list kept', strpos((string) ($d['off_why'] ?? ''), 'move 1398') !== false && $s === $w && $R::pause() === null);
+} elseif ($kept !== null && !getenv('ALLOW_LIST_ANY')) {
     $d = json_decode($kept, true);
     $l = array_values(array_map('intval', (array) ($d['allow'] ?? []))); $s = $l; sort($s); $w = $WANT; sort($w);
     $ok('the release\'s file: together, and its list is exactly the current work\'s tickets', ($d['together'] ?? null) === true && $s === $w && count($l) === count(array_unique($l)), [$d['together'] ?? null, $l]);
