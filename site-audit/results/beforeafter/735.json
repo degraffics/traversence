@@ -2,7 +2,7 @@
  "release": "735",
  "at": "2026-12-17T23:45:57.642Z",
  "verdict": "block",
- "first": "Access or privacy (0066 included): Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n (executive, /admin/crawler-review.php, phone)",
+ "first": "Access or privacy (0066 included): Doesn't open now: (sealed) (executive, /admin/crawler-review.php, phone)",
  "blocks": [
   {
    "rule": "access",
@@ -11,9 +11,9 @@
    "who": "executive",
    "page": "/admin/crawler-review.php",
    "size": "phone",
-   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "what": "Doesn't open now: (sealed)",
    "before": "200",
-   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "after": "(sealed)",
    "cause": "access, 0066 and Done when are read on every page"
   },
   {
@@ -23,9 +23,9 @@
    "who": "ops-staff",
    "page": "/admin/crawler-review.php",
    "size": "phone",
-   "what": "Doesn't open now: TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "what": "Doesn't open now: (sealed)",
    "before": "200",
-   "after": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://staging.trvgo.us/admin/crawler-review.php\", waiting until \"load\"\n",
+   "after": "(sealed)",
    "cause": "access, 0066 and Done when are read on every page"
   }
  ],
@@ -69,12 +69,12 @@
   "Done-when checks not read (no view of the after look opened their page as their account): tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
   "Done-when tests not run: tools/team-vet-tests/standin_2110_r3.php (could not run in the release check: SQLSTATE[HY000] [2002] No such file or directory in /home/runner/work/traversence/traversence/tools/te): a person looks before it goes on",
   "executive|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
-  "executive|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
-  "executive|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
-  "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
+  "executive|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "executive|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
   "ops-staff|/admin/crawler-review.php|phone: timed out once, opened again (timed out again)",
-  "ops-staff|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)",
-  "ops-staff|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 §11)\" before (Site health's, not this change's)"
+  "ops-staff|/admin/data.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "ops-staff|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)"
  ],
  "named": [],
  "far": [],
@@ -85,48 +85,5 @@
  "seconds": 1594,
  "run": "https://github.com/degraffics/traversence/actions/runs/50184445281",
  "phase": "after-done",
- "screens": [
-  {
-   "page": "/faq.php",
-   "size": 1280,
-   "who": "guest",
-   "before": "site-audit/results/beforeafter/screens/735/faq-php-1280-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/735/faq-php-1280-after.jpg"
-  },
-  {
-   "page": "/faq.php",
-   "size": 390,
-   "who": "guest",
-   "before": "site-audit/results/beforeafter/screens/735/faq-php-390-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/735/faq-php-390-after.jpg"
-  },
-  {
-   "page": "/admin/",
-   "size": 1280,
-   "who": "executive",
-   "before": "site-audit/results/beforeafter/screens/735/admin-1280-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/735/admin-1280-after.jpg"
-  },
-  {
-   "page": "/admin/",
-   "size": 390,
-   "who": "executive",
-   "before": "site-audit/results/beforeafter/screens/735/admin-390-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/735/admin-390-after.jpg"
-  },
-  {
-   "page": "/admin/client-order.php",
-   "size": 1280,
-   "who": "executive",
-   "before": "site-audit/results/beforeafter/screens/735/admin-client-order-php-1280-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/735/admin-client-order-php-1280-after.jpg"
-  },
-  {
-   "page": "/admin/client-order.php",
-   "size": 390,
-   "who": "executive",
-   "before": "site-audit/results/beforeafter/screens/735/admin-client-order-php-390-before.jpg",
-   "after": "site-audit/results/beforeafter/screens/735/admin-client-order-php-390-after.jpg"
-  }
- ]
+ "screens_sealed": 6
 }

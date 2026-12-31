@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""The before-and-after verdict as it may be committed (sm-beforeafter-screens, support move 1252): this repository is public.
+
+beforeafter.mjs compare writes the full verdict, and some of it is the signed-in page itself: a drift block's before and after
+are lines of the page's text, a layout block names the controls drawn over each other, an error on a view quotes the console or
+a request. The full verdict and the screens travel only in the run's sealed artifact (ba-after-<release>, .github/actions/
+sealed-upload). What is committed (site-audit/results/beforeafter/<release>.json and audit.json) keeps what the site decides
+from: the verdict, its counts, each finding's rule, account, page, size and pass/fail, and the words that are ours (the rule's
+own sentence, the ticket's Done-when, the release's named changes, the design rules' colours); a page's own words become
+"(sealed)". The screens are only counted (screens_sealed). It is idempotent, so it also cleans the verdicts already committed.
+
+  ba_public.py <verdict.json | audit.json> ...      rewrites each file in place
+"""
+import json, re, sys
+
+SEALED = '(sealed)'
+# a before or after value that is ours, never the page's: a number, an HTTP status, a state word, a held name's hash prefix,
+# a test account's canary address (beforeafter.mjs block() calls)
+TOKEN = re.compile(r'^(|-?\d+(\.\d+)?|\d{3} \(sign-in\)|ok|met|missed|enabled|disabled|held [0-9a-f]{8}|check\+[a-z0-9_-]+@)$')
+# a finding's sentence is ours up to its first ': '; after it the page's words follow (a control's name, a region's heading, a
+# console line), except a count ("Fewer rows: 5 before, 3 after")
+COUNTS = re.compile(r'^\d+ before, \d+ after\b')
+OURS = {'done', 'design'}   # the ticket's Done-when (its expected words) and the brand rules' findings (colours, sizes)
+
+
+def value(x):
+    if isinstance(x, (int, float)) or x is None:
+        return x
+    s = str(x)
+    return s if TOKEN.match(s) else SEALED
+
+
+def what(rule, s):
+    s = str(s or '')
+    if rule in OURS or ': ' not in s:
+        return s
+    head, tail = s.split(': ', 1)
+    return s if COUNTS.match(tail) else head + ': ' + SEALED
+
+
+def finding(x):
+    if not isinstance(x, dict):
+        return x
+    y = dict(x)
+    y.pop('ev', None)
+    rule = y.get('rule', '')
+    if 'what' in y:
+        y['what'] = what(rule, y['what'])
+    for k in ('before', 'after'):
+        if k in y and rule not in OURS:
+            y[k] = value(y[k])
+    return y
+
+
+def verdict(v):
+    if not isinstance(v, dict):
+        return v
+    old = {}   # each finding's sentence as compare wrote it → as committed, for the notes that quote it
+    for k in ('blocks', 'audit'):
+        if isinstance(v.get(k), list):
+            out = []
+            for x in v[k]:
+                y = finding(x)
+                if isinstance(x, dict) and x.get('what') and y.get('what') != x.get('what'):
+                    old[str(x['what'])] = y['what']
+                out.append(y)
+            v[k] = out
+    if isinstance(v.get('notes'), list):
+        notes = []
+        for t in v['notes']:
+            t = str(t)
+            for a, b in old.items():
+                t = t.replace(a, b)
+            notes.append(t)
+        v['notes'] = notes
+    b = v.get('blocks') or []
+    if b and isinstance(b[0], dict) and v.get('first'):
+        x = b[0]
+        v['first'] = f"{x.get('rule_name', x.get('rule', ''))}: {x.get('what', '')} ({x.get('who', '')}, {x.get('page', '')}, {x.get('size', '')})"
+    if isinstance(v.get('fast'), dict) and isinstance(v['fast'].get('withdrew'), list):
+        v['fast']['withdrew'] = [finding(x) for x in v['fast']['withdrew']]
+    if 'screens' in v:
+        s = v.pop('screens')
+        v['screens_sealed'] = len(s) if isinstance(s, list) else 0
+    return v
+
+
+def clean(d):
+    return [finding(x) for x in d] if isinstance(d, list) else verdict(d)
+
+
+def main(paths):
+    for p in paths:
+        with open(p) as f:
+            raw = f.read()
+        d = json.loads(raw)
+        c = clean(json.loads(raw))
+        if c == d:
+            continue   # nothing of a page's in it: left byte for byte
+        with open(p, 'w') as f:
+            json.dump(c, f, indent=1)
+            f.write('\n')
+    return 0
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(2)
+    sys.exit(main(sys.argv[1:]))
