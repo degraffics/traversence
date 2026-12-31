@@ -17171,6 +17171,21 @@
    "evidence": "Not sent: another session has claimed this part.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\n- app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md, part (top), claimed by session_01CXLi5hPqhhE2aAXhc6GCDj, since 2026-12-31 16:32 UTC\n- app/lib/ListingIdentity.php, part addrKey, claimed by session_01CXLi5hPqhhE2aAXhc6GCDj, since 2026-12-31 16:32 UTC\n- app/lib/ListingIdentity.php, part resolve, claimed by session_01CXLi5hPqhhE2aAXhc6GCDj, since 2026-12-31 16:32 UTC\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release its claim. Once it is released, the builder merges main into PR #3094's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/listing-dupes-r2.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #3094. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the claim is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3094's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/listing-dupes-r2.zip --mirror \"<mirror folder>\" --session session_01CXLi5gzHNJTMRpHnaUHFvm\n\nRelease: listing-dupes-r2.zip, PR #3094\nReason code: claimed (exit 1)\nrelease-send bae1f9e0e215 8ab444a68e",
    "ticket": 339,
    "at": "2026-12-31T16:36:33Z"
+  },
+  {
+   "n": 1284,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. listing-dupes r2 rebuild for Guard move 1278: still no page change. Design: not a page.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: notpage. listing-dupes r2 rebuild for Guard move 1278: still no page change. Design: not a page.",
+   "ticket": 339,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "216f242064c590754758cdbc0a697a1d71dc6dd66e04ec401f65ac9a09961013",
+   "at": "2026-12-31T16:36:40Z"
   }
  ]
 }
