@@ -635,6 +635,25 @@ $t('…Admin Zones says so with the stuck ticket\'s link, never "open"', str_con
     && str_contains($html, 'brought no name the site could take either') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 // r3e (move 1385, R23): the step done with no name offers a tracked next task: Ask the Project Manager again
 $t('r3e: …and offers "Ask the Project Manager again" (a form, data-confirm), not just text', str_contains($html, 'value="c_zs_names_ask"') && str_contains($html, 'Ask the Project Manager again') && str_contains($html, 'data-confirm="Open a new task for the Project Manager on that ticket?'), mb_substr(strip_tags($html), 0, 600));
+// r3e design (move 1705): the refusals grouped by address with their reasons counted, the full list folded behind Show each; no empty Made with clause
+$grp = ZoneSuggester::refusalGroups($st3['refused']);
+$t('r3e design: refusalGroups(): one group per address, its count and reasons counted, the full count kept', array_sum(array_column($grp, 'n')) === count($st3['refused']) && count($grp) < count($st3['refused'])
+    && count(array_unique(array_column($grp, 'slug'))) === count($grp) && array_sum(array_map(fn ($g) => array_sum($g['why']), $grp)) === count($st3['refused']), $grp);
+$t('…pure: in the order first refused, a blank reason counted in n only, nothing for no refusals', ZoneSuggester::refusalGroups([]) === []
+    && ZoneSuggester::refusalGroups([['slug' => 'b', 'why' => 'x'], ['slug' => '', 'why' => 'y'], ['slug' => 'b', 'why' => 'x'], ['slug' => '', 'why' => 'z'], ['slug' => '', 'why' => 'y'], ['slug' => 'b', 'why' => '']])
+       === [['slug' => 'b', 'n' => 3, 'why' => ['x' => 2]], ['slug' => '', 'n' => 3, 'why' => ['y' => 2, 'z' => 1]]]);
+$plain = trim((string) preg_replace('/\s+/', ' ', strip_tags((string) preg_replace('~<details class="ct-each.*?</details>~s', '', $html))));
+$t('…the stuck line: each reason once with its count, "N addresses" for the held ones, the full list in a details "Show each (N)"', preg_match('~<details class="ct-each[^"]*"><summary>Show each \(' . count($st3['refused']) . '\)</summary><ul>(<li>.*?</li>){' . count($st3['refused']) . '}</ul></details>~s', $html) === 1
+    && preg_match('~no name could be taken from the Editorial Director\'s 3 tries \((.*?)\)\. The Project Manager~', $plain, $sl) === 1 && preg_match('/\(\d+\)/', $sl[1]) === 1
+    && preg_match('/^gallup-nm: .+ \(\d+\); \d+ addresses: .+ \(\d+\)$/', $sl[1]) === 1 && mb_strlen($sl[1]) < 300, $sl[1] ?? $plain);
+$t('…no browser dialog and no held variant in the fold', !preg_match('/\b(alert|confirm|prompt)\(/', $html) && !preg_match($KIV, $html));
+$t('…Made with: no empty clause ("seeds at least ;", "more than 0 minutes") from a version without settings', !str_contains($html, 'seeds at least ;') && !str_contains($html, 'more than 0 minutes') && !str_contains($html, 'at least  ') , mb_substr(strip_tags($html), -400));
+$t('…madeWith(): the real settings in words; an empty or zero value leaves its clause out; nothing at all gives ""', ZoneSuggester::madeWith(['seed_min' => ['dense' => 30, 'middle' => 45, 'rural' => 90], 'county_split' => 90])
+       === 'seeds at least 30 minutes apart (dense), 45 minutes apart (middle), 90 minutes apart (rural); a county stays whole unless its towns are more than 90 minutes apart.'
+    && ZoneSuggester::madeWith(['seed_min' => [], 'county_split' => 90]) === 'a county stays whole unless its towns are more than 90 minutes apart.'
+    && ZoneSuggester::madeWith(['seed_min' => ['dense' => 30, 'middle' => 0, 'rural' => ''], 'county_split' => 0]) === 'seeds at least 30 minutes apart (dense).'
+    && ZoneSuggester::madeWith([]) === '' && ZoneSuggester::madeWith(['seed_min' => 'x', 'county_split' => null]) === '');
+$t('…a version with its settings: the page says them', (function () use ($db, $root): bool { $src = (string) file_get_contents("$root/website/admin/cluster-tools.php"); return str_contains($src, 'ZoneSuggester::madeWith(') && !str_contains($src, 'Made with: seeds at least <?='); })());
 $denied = ''; try { ZoneSuggester::askAgain($db, 9, 'Pat', [false, 'Only the Executive can ask again']); } catch (InvalidArgumentException $x) { $denied = $x->getMessage(); }
 $t('…askAgain() under can(): refused with its reason, nothing opened', $denied === 'Only the Executive can ask again' && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 1, $denied);
 $msg = ZoneSuggester::askAgain($db, 9, 'Pat', [true, '']);
@@ -643,6 +662,8 @@ $n3 = ZoneSuggester::naming($db, $s3);
 $t('…askAgain(): one new Project Manager task on the stuck ticket, the naming row follows it, shown as open (stuck, not done)', count($pm2) === 2 && $pm2[1]['agent'] === 'Project Manager' && str_starts_with($pm2[1]['task'], ZoneSuggester::STUCK_WORDS)
     && str_contains($pm2[1]['task'], 'asked again by Pat') && mb_strlen($pm2[1]['task']) <= 400 && $n3['task_id'] === $pm2[1]['id'] && $n3['stuck'] === true && $n3['stuck_done'] === false && str_contains($msg, 'task #' . $pm2[1]['id']), [$msg, $pm2, $n3]);
 $html = $shot('6b. Asked the Project Manager again: its task is open', true);
+$t('r3e design: …6b, asked again: the stuck line still grouped, with its Show each, the fold never inside a <p>', str_contains($html, 'asks for the names there') && str_contains($html, '<summary>Show each (' . count($n3['refused']) . ')</summary>')
+    && preg_match('~<p[^>]*>(?:(?!</p>).)*<details class="ct-each~s', $html) !== 1, mb_substr(strip_tags($html), 0, 900));
 $t('…Admin Zones: the step open, no Ask again button while it is', str_contains($html, 'asks for the names there') && !str_contains($html, 'c_zs_names_ask') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 $again = ''; try { ZoneSuggester::askAgain($db, 9, 'Pat', [true, '']); } catch (InvalidArgumentException $x) { $again = $x->getMessage(); }
 $t('…askAgain() while that task is open: refused, nothing opened', str_starts_with($again, 'Nothing to ask again') && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 2, $again);
