@@ -59,6 +59,38 @@
    "expires": "2027-01-01T03:46:46Z",
    "release": "place-funnel-r3e.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "EVENT_WORDS",
+    "REASON_REQUIRED",
+    "TRANSITIONS",
+    "apply",
+    "merge",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5k2mmMREVb19shekwF",
+   "why": "#407 \u00b7 support #407 sq-settle-407 rework (moves 1706, 1717): sweep cursor, Running re-check and Undo line inside the move's transaction",
+   "since": "2026-12-31T23:53:12Z",
+   "expires": "2027-01-01T03:53:12Z",
+   "release": "sq-settle-407.zip",
+   "callers": {
+    "apply": [
+     "app/lib/Scheduler.php",
+     "app/lib/SupportAct.php",
+     "app/lib/SupportIntake.php",
+     "app/lib/SupportRun.php",
+     "website/api/support.php"
+    ],
+    "merge": [
+     "website/api/support.php"
+    ],
+    "EVENT_WORDS": [
+     "app/lib/SupportRun.php"
+    ]
+   }
   }
  ],
  "lapsed": [
