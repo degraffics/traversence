@@ -4,16 +4,20 @@
  "checked_against": "degraffics/traverse-3way-sync main 21dfeec (Sync: 2026-12-31 19:46 UTC), with part 2b (listing-dupes-r3c, PR #3103, not yet live) laid over: its ListingIdentity, Identity, LiveDupes, DataCleanup and FAQ 2600 are the base",
  "path": [
   {
-   "kind": "page",
-   "name": "/admin/insights/cleanup#twins"
+   "kind": "manifest",
+   "name": "insights/cleanup"
   },
   {
-   "kind": "page",
-   "name": "/business/<id>#twins"
+   "kind": "render",
+   "name": "app/admin/cleanup-console.php"
+  },
+  {
+   "kind": "route",
+   "name": "website/business/router.php"
   },
   {
    "kind": "endpoint",
-   "name": "website/business/api.php:/business/api/<id>/dashboard (action twin)"
+   "name": "website/business/api.php"
   },
   {
    "kind": "library",
@@ -69,15 +73,7 @@
   },
   {
    "kind": "library",
-   "name": "app/admin/cleanup-console.php:tv_admin_mod_cleanup"
-  },
-  {
-   "kind": "library",
    "name": "app/business/portal.php:tv_biz_twins"
-  },
-  {
-   "kind": "file",
-   "name": "website/business/router.php"
   },
   {
    "kind": "file",
@@ -158,6 +154,7 @@
     "over": [
      "decisions/",
      "tools/",
+     ".github/",
      "handoffs/",
      "live mirror"
     ],
@@ -181,6 +178,7 @@
     "over": [
      "decisions/",
      "tools/",
+     ".github/",
      "handoffs/",
      "live mirror"
     ],
