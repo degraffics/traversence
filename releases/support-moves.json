@@ -14296,6 +14296,21 @@
    "verdict": "go",
    "sha": "c37c6db7b977156a18ac1fe20bfee5c9b1187b332007bc60f8238b2bea4127fd",
    "at": "2026-12-31T01:58:10Z"
+  },
+  {
+   "n": 1066,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on r3c3 (PR #3073 head f09ea52; zip sha matches). Correctness: forCluster joins theme_links to anchors on name+state filtered by a.cluster_id (never the display name), tags() keeps the area's own theme (not=0), as the note says; hub/index.php:648-650 passes $p['id'] for level cluster, the same micro_clusters id hub_neighbours uses; diff vs mirror cc85188 is only that call plus two comments. One query: forCluster is one prepare; all() is memoized, but on a cluster page nothing else calls it, so the first call costs all()'s 2 reads (same as forArea/forTown in r3c2, accepted); the anchors join leans on move 1051's theme_links index and an anchors(cluster_id) index, not new work here. PHP 8.0: non-capturing catch, arrow fns, union return types only in the test: fine; php -l clean. No tags before the seed (missing table/column -> catch -> []) or after Undo (links_made deleted -> []), tested both and after Seed again. Tests re-run here on mirror cc85188 + zip: themes.php 64/0, zones-coming-soon.php 10/0.",
+   "role": "CTO",
+   "session": "session_01CXLi5h4YLethmsW218y6JF",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on r3c3 (PR #3073 head f09ea52; zip sha matches). Correctness: forCluster joins theme_links to anchors on name+state filtered by a.cluster_id (never the display name), tags() keeps the area's own theme (not=0), as the note says; hub/index.php:648-650 passes $p['id'] for level cluster, the same micro_clusters id hub_neighbours uses; diff vs mirror cc85188 is only that call plus two comments. One query: forCluster is one prepare; all() is memoized, but on a cluster page nothing else calls it, so the first call costs all()'s 2 reads (same as forArea/forTown in r3c2, accepted); the anchors join leans on move 1051's theme_links index and an anchors(cluster_id) index, not new work here. PHP 8.0: non-capturing catch, arrow fns, union return types only in the test: fine; php -l clean. No tags before the seed (missing table/column -> catch -> []) or after Undo (links_made deleted -> []), tested both and after Seed again. Tests re-run here on mirror cc85188 + zip: themes.php 64/0, zones-coming-soon.php 10/0.",
+   "key": "326",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "c37c6db7b977156a18ac1fe20bfee5c9b1187b332007bc60f8238b2bea4127fd",
+   "at": "2026-12-31T01:58:49Z"
   }
  ]
 }
