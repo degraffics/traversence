@@ -293,6 +293,7 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         $c = ZoneSuggester::checkNames($db, "$v = Pine Country", $live(), $s1);
         if (!($c['names'] === [] && !preg_match($TRACE, json_encode($c['refused'], JSON_UNESCAPED_UNICODE)))) $bad[] = ['the address', $v, $c];
     }
+    $t("…($mode) a nation's name folded: " . implode(', ', $natTyped) . ' refused as a nation\'s name; in the address slot nothing kept', $bad === [], $bad);
     // the CTO's No-go 1453: (a) a letter folded from another character is optional on the held side (a lone held 'Tǫ́ Ntsaa Wash', ǫ now in
     // FOLD_MAP); (b) the held match is a plain loop, not a regex: a 300-character held name and line finish fast, and an error counts as held
     $db->exec('DELETE FROM landmarks');
@@ -312,6 +313,19 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         mb_strlen($long) >= 300 && ($cy['refused'][0]['held'] ?? false) === true && $cy['names'] === [] && empty($cn['refused'][0]['held']) && str_contains((string) ($cn['refused'][0]['why'] ?? ''), 'longer than') && $msY < 50 && $msN < 50, [$cy, $cn, $msY, $msN]);
     $db->exec('DELETE FROM landmarks');
     $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held')")->execute(["T\u{01EB}\u{0301} Ntsaa Wash"]);
+    // the CTO's No-go 1481 [B]: a step costs O(states), never a fresh walk per state: 400 optional or 4-spelling letters against 1000 characters
+    $hpR = new ReflectionMethod(ZoneSuggester::class, 'heldPattern'); $hpR->setAccessible(true);
+    $hmR = new ReflectionMethod(ZoneSuggester::class, 'heldMatch'); $hmR->setAccessible(true);
+    $slow = []; $wrong = [];
+    foreach ([['abc' . str_repeat("\u{0142}", 400) . 'q', 'abc' . str_repeat('lh', 498) . 'z', false, false], ['abc' . str_repeat("\u{00E9}", 400) . 'q', 'abc' . str_repeat('e', 996) . 'z', false, false],
+              ['abc' . str_repeat("\u{0142}", 400) . 'q', str_repeat('x', 396) . 'abc' . str_repeat('lh', 300) . 'q', true, false], ['abc' . str_repeat("\u{0142}", 400), 'abc' . str_repeat('thl', 299) . 'zzzz', false, true],
+              ['abc' . str_repeat("\u{0142}", 400), 'abc' . str_repeat('thl', 99) . str_repeat('hl', 301) . 'zz', true, true], ['abc' . str_repeat("\u{02AE}", 400) . 'q', 'abc' . str_repeat('x', 996) . 'z', false, false]] as [$hn, $line, $want, $strict]) {
+        $pp = $hpR->invoke(null, $hn, $strict);
+        $t0 = microtime(true); $got = $hmR->invoke(null, $pp, $line); $ms = (microtime(true) - $t0) * 1000;
+        if ($ms >= 50) $slow[] = [mb_substr($hn, 0, 5), round($ms, 1)];
+        if ($got !== $want) $wrong[] = [mb_substr($hn, 0, 5), $strict, $want, $got];
+    }
+    $t("…($mode) 400 optional, 4-spelling or wild letters against 1000 characters: each under 50 ms, matched and missed rightly", $slow === [] && $wrong === [], [$slow, $wrong]);
     ZoneSuggester::$matchFail = true;
     $c = ZoneSuggester::checkNames($db, 'gallup-nm = Painted Rock Country', $live(), $s1);
     ZoneSuggester::$matchFail = false;
@@ -355,7 +369,48 @@ foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 
         if (!($c['names'] === [] && str_contains((string) ($c['refused'][0]['why'] ?? ''), "is a nation's name (Navajo Nation)"))) $bad[] = [$v, $c];
     }
     $t("…($mode) the nation's other names ('Diné Country', 'Navaho Country') refused as Navajo Nation's name", $bad === [], $bad);
-    $t("…($mode) a nation's name folded: " . implode(', ', $natTyped) . ' refused as a nation\'s name; in the address slot nothing kept', $bad === [], $bad);
+    // the CTO's No-go 1481 [A]: a bare '<' never hides a held name (strip_tags() ate from it to the end); the raw text and the unmarked one are both checked
+    $db->exec('DELETE FROM landmarks');
+    $db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
+    $bad = [];
+    foreach (['<Kiva Spring', 'Pine <3 Kiva Spring', 'x<y Kiva Spring', '<Kiva Spring = Pine Country'] as $v) {
+        $evs = str_contains($v, '=') ? ['as typed' => $v, 'the name' => 'gallup-nm = ' . strtok($v, '=')] : ['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"];
+        foreach ($evs as $slot => $ev) {
+            $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+            if (!(count($c['refused']) === 1 && ($c['refused'][0]['held'] ?? false) === true && $c['refused'][0]['name'] === '' && $c['names'] === [] && stripos(json_encode($c), 'kiva') === false)) $bad[] = [$slot, $ev, $c];
+        }
+    }
+    $c = ZoneSuggester::checkNames($db, 'gallup-nm = Pine <3 Country', $live(), $s1);
+    $t("…($mode) a bare '<' never hides a held name: '<Kiva Spring', 'Pine <3 Kiva Spring', 'x<y Kiva Spring', '<Kiva Spring = Pine Country' refused as held in both slots, never taken or dropped; 'Pine <3 Country' still taken", $bad === [] && $c['names'] === ['gallup-nm' => 'Pine <3 Country'], [$bad, $c]);
+    // the Guard's No-go 1488: a held name stored in plain digraphs catches the letter they spell, and the other way round (each pair both ways, all slots)
+    $pairs = [['Mueller Spring', "M\u{00FC}ller Spring"], ['Mueller Spring', "Mu\u{0308}ller Spring"], ['Paha Shapa', "Paha \u{0160}apa"], ['Paha Shapa', "Pah\u{00E1} \u{0160}\u{00E1}pa"],
+        ['Zhazha Spring', "\u{017D}a\u{017E}a Spring"], ['Dzihl Hligai Sian', "Dzi\u{0142} \u{0141}igai Si\u{02BC}\u{00E1}n"], ['Oerlikon Butte', "\u{00D8}rlikon Butte"], ['Oerlikon Butte', "\u{00D6}rlikon Butte"],
+        ['Chaco Wash', "\u{010C}aco Wash"], ['Aedan Spring', "\u{00C4}dan Spring"], ['Khanka Mesa', "\u{021E}anka Mesa"], ['Thangka Wakpa', "T\u{021F}a\u{014B}ka Wakp\u{00E1}"]];
+    $TR3 = '/m\w?e?ller|paha|apa\b|zhazha|aza|dzi|igai|sian|rlikon|butte|aco\b|wash|dan\b|anka|mesa|wakp|spring/iu';
+    $bad = [];
+    foreach ($pairs as [$a, $b]) foreach ([[$a, $b], [$b, $a]] as [$heldName, $v]) {
+        $db->exec('DELETE FROM landmarks');
+        $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held'), ('Painted Rock', 'shown')")->execute([$heldName]);
+        foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
+            $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+            $r0 = $c['refused'][0] ?? [];
+            if (!(count($c['refused']) === 1 && ($r0['held'] ?? false) === true && $r0['name'] === '' && $c['names'] === [] && !preg_match($TR3, json_encode($c, JSON_UNESCAPED_UNICODE))
+                && ($slot === 'the name' || $r0['slug'] === ''))) $bad[] = [$heldName, $slot, $v, $c];
+        }
+    }
+    $t("…($mode) held names in plain digraphs and in the letters they spell, each way ('Mueller'↔'Müller', 'Shapa'↔'Šapa', 'Zhazha'↔'Žaža', 'Hligai'↔'Łigai', 'Oerlikon'↔'Ørlikon', 'Chaco'↔'Čaco', 'Aedan'↔'Ädan', 'Khanka'↔'Ȟanka', 'Thangka'↔'Tȟaŋka'): refused as held in both slots, nothing kept", $bad === [], $bad);
+    // the CTO's No-go 1481 [C], the Guard's 1488: a nation's short alias matches whole words only; a folded letter is never optional in it
+    $db->exec('DELETE FROM landmarks');
+    $bad = [];
+    foreach (['Dinosaur Country', 'Gardiner', 'Dining Rock', 'Bodine Flats'] as $v) {
+        $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
+        if ($c['names'] !== ['gallup-nm' => $v]) $bad[] = ['taken', $v, $c];
+    }
+    foreach (['Dine Country', "Din\u{00E9} Country", 'Navaho Country', 'NavahoCountry', "Din\u{00E9}Bik\u{00E9}yah Country"] as $v) {
+        $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
+        if (!($c['names'] === [] && str_contains((string) ($c['refused'][0]['why'] ?? ''), "is a nation's name (Navajo Nation)"))) $bad[] = ['refused', $v, $c];
+    }
+    $t("…($mode) a nation's aliases as whole words: 'Dinosaur Country', 'Gardiner', 'Dining Rock', 'Bodine Flats' taken; 'Dine Country', 'Diné Country', 'Navaho Country', 'NavahoCountry' refused as Navajo Nation's", $bad === [], $bad);
 }
 ZoneSuggester::$foldMode = ''; setlocale(LC_CTYPE, $ctype);
 $db->exec('DELETE FROM landmarks');
