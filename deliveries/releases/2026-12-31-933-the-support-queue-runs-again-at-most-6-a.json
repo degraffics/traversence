@@ -1,0 +1,49 @@
+{
+    "id": 933,
+    "title": "The support queue runs again, at most 6 at once in the queue's order: the 12-25 pause turned off (support #399, release 2 of 2)",
+    "why": "Support #399, Jason's ruling recorded as move 1398 (2026-12-31 ~19:00 UTC): \"lift the 12-25 pause and run session work on any ticket in queue order, at most 6 at once, inside the AI cap\". Built on sq-drain-399 (PR #3099; its SupportRun.php is this one's start). SupportRun::RUN_CAP = 6, the one number: every paid start (toSession, with toBatch inside it while the plan is out, and toBuildJob; startTask reaches them only once code can't settle the task, so code's own checks are never held) goes through one door, inPlace, under a lock: it counts the runs under way (Running with a call, plus sent to a session and not yet confirmed, so a burst never overshoots); at 6 the task stays Queued with no call, its line in plain words (\"in line for a free place: 6 tasks run at once and 6 are running now; it starts by itself, in the queue's order, as soon as one ends\"). R38: each finish event (a result or action through applyActions that ends a run, onCannot, a build job's or Batch call's answer, a timeout in lostCalls or lostBuilds) calls freed(), which starts the next ready tasks in the queue's order until the places are full again; the 5-minute sweep is only the backstop. startReady now reads the queue's order (priority, tier, due, oldest), as codeReady. R36: while the plan is out (and always for a build job) a run the Batch lane can't pay for (its hold, or its month: BatchRun::limitUsd) is held Queued, not sent and not stopped, and starts by itself when either is back. app/data/support-paused.json is turned off (\"off\": true, off_why citing move 1398), not deleted (R3): pause() reads it as no pause; its list and reasons are kept, and a full stop is still the file with \"off\" taken out and no allow list (0184 §1's note of 2026-12-25, item 3). FAQ: a new entry on six at once, and the turn's entry says the pause is off. Release & QA's follow-up on sq-drain-399 (build Go, move 1413): codeReady skips a test ticket's tasks (is_test, when the column is there), so they aren't picked again on every sweep.",
+    "proposals": "",
+    "zip": "sq-drain-399b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0120-support-queue-turn.md": {
+            "sha": "62aaf7262ff32d4094aa7741d6f6d051c57d08196d03cad38e8db952e57355d5",
+            "size": 1892,
+            "live_was": "862b1b286e7f1144134b5b83472a1313fac53c323eb5541d8f4a5aaf9507c702"
+        },
+        "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md": {
+            "sha": "612fb919babbdc0503510fb246f2182803422ae416ba09063443e8b06f785a27",
+            "size": 1226,
+            "live_was": null
+        },
+        "app/data/support-paused.json": {
+            "sha": "f049ecf4274edf8a5cdc03aed7b56e536a21d2a7d2db911b8ed804aa40fed5f2",
+            "size": 1453,
+            "live_was": "5548a5a24b78a5fcc7d8e00dd8d16d1b7cd7100420aecc3da25fb503d2ba710f"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "38f4a0101967705b921147d62893f954b224be28082cadf745c67fdcc170a366",
+            "size": 275175,
+            "live_was": "32536d60a319862c2e5c7c7d32a9ba03e47672a8ae1dee9f4f9c05ca340c7b00"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-31T19:57:03+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-drain-399b.zip: 4 files."
+        }
+    ]
+}
