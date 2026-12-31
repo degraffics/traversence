@@ -22012,6 +22012,18 @@
    "evidence": "What the system learned: release-send's runner (ubuntu-26.04, PHP 8.5.4, PCRE2 10.46) has a PCRE2 start-of-match optimization bug that misses real matches, e.g. preg_match('/(?:yx|xz)[a-z0-9]{0,2}z/','azaxzza') returns 0. zone-guard's fuzz reference regex hit it (3 FAIL a mode). The zip's heldMatch() uses no regex and was right. The fix is test only: (*NO_START_OPT) on the reference regex. Live PHP 8.0 on the server isn't affected. A shallow mirror clone also makes preflight give a false 'base not provable'; use depth 300. PR #3097 head 8e70841c, zip 72cc86cf unchanged.",
    "ticket": 326,
    "at": "2026-12-31T22:43:05Z"
+  },
+  {
+   "n": 1642,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 8e70841c591d aa54be40e5",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/place-tests/zone-guard.php\n\nIf only the test changed: the builder pushes it to PR #3097. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3097. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3097's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/place-funnel-r3d2b2.zip --mirror \"<mirror folder>\" --test tools/place-tests/zone-guard.php\n\nRelease: place-funnel-r3d2b2.zip, PR #3097\nReason code: named-test (exit 1)\nrelease-send 8e70841c591d aa54be40e5",
+   "ticket": 326,
+   "at": "2026-12-31T22:44:31Z"
   }
  ]
 }
