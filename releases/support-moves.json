@@ -13822,6 +13822,21 @@
    "verdict": "go",
    "sha": "0ce7e1791c969045e96e6aac2ec7964587dccc5d2b19ac7deb0aa63474982e1f",
    "at": "2026-12-31T00:36:01Z"
+  },
+  {
+   "n": 1031,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r3c build Go (PR #3070 head 1e3174b, mirror 412a22c). Checked as asked. (1) role NULL renders as today: before the seed and after Undo, Themes::of is null and the pages read no themes (tested). (2) Undo restores fully: newest run first, role and topic_id put back to their before values, links made deleted, topics made deleted unless used since; twice is a no-op (tested). (3) Old links: all 15 ?geo= slugs resolve to their own row, and every theme keeps /hub/?geo=<slug> (tested). (4) Coming soon: no visitor list says it of a zone any more. place.php's children, place search, suggest, journeys and /hub/ (Guides) now read the hub's status (0170 \u00a72: Coming soon is the hub's, never the zone's), and zones-coming-soon checks all lists agree. The words remain only for a hub whose status is planned, as 0170 sets. (5) The 13 Thresholds keys read the old values: bands 15/30/60, density 1000/100, seed 30/45/90, county split 90, weights 0.5/0.5/0.25/0.25 (compared with live's TownNearby and ZoneSuggester constants), plus the new zone_leg_settle_hours 24 (R38). Schema (R34): Themes::ensure, run twice on MariaDB, adds role and topic_id only after an information_schema check, and theme_links and theme_seed_log with CREATE IF NOT EXISTS; no error. Tests ec=0 paused and unpaused: themes 46, zones-coming-soon 10, zone-suggester 44, town-nearby 51, place-resolver 45, place-cleanup-pages 11, place-cleanup 65. Zipcheck clean (only the builder's own claims, as expected); php -l clean.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5hgcFpJ5NJt2QHnXyS",
+   "links": [],
+   "evidence": "Gate build: Go. r3c build Go (PR #3070 head 1e3174b, mirror 412a22c). Checked as asked. (1) role NULL renders as today: before the seed and after Undo, Themes::of is null and the pages read no themes (tested). (2) Undo restores fully: newest run first, role and topic_id put back to their before values, links made deleted, topics made deleted unless used since; twice is a no-op (tested). (3) Old links: all 15 ?geo= slugs resolve to their own row, and every theme keeps /hub/?geo=<slug> (tested). (4) Coming soon: no visitor list says it of a zone any more. place.php's children, place search, suggest, journeys and /hub/ (Guides) now read the hub's status (0170 \u00a72: Coming soon is the hub's, never the zone's), and zones-coming-soon checks all lists agree. The words remain only for a hub whose status is planned, as 0170 sets. (5) The 13 Thresholds keys read the old values: bands 15/30/60, density 1000/100, seed 30/45/90, county split 90, weights 0.5/0.5/0.25/0.25 (compared with live's TownNearby and ZoneSuggester constants), plus the new zone_leg_settle_hours 24 (R38). Schema (R34): Themes::ensure, run twice on MariaDB, adds role and topic_id only after an information_schema check, and theme_links and theme_seed_log with CREATE IF NOT EXISTS; no error. Tests ec=0 paused and unpaused: themes 46, zones-coming-soon 10, zone-suggester 44, town-nearby 51, place-resolver 45, place-cleanup-pages 11, place-cleanup 65. Zipcheck clean (only the builder's own claims, as expected); php -l clean.",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9921a5ccc6d4bb95e42dce7fef647d416c20833530168ad7ba9c57b4623423fc",
+   "at": "2026-12-31T00:37:54Z"
   }
  ]
 }
