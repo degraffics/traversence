@@ -17,6 +17,10 @@ controls; an error quotes the console or a request).
   text, `.env` setup lines among them; a table finding's raw admin HTML). Only the standard, the count (`N more`), the palette's new
   hex colours and the reading grade stay, and the resend fast path's quote of a withdrawn release's first finding is sealed the same
   way. Two more checks: the design reduction itself, and no committed verdict holding a design sample or HTML.
+- Round 3 (the Guard's No-go, move 1262): a contrast sample keeps its ratio and colours (`3.93:1 #8a7355 on #f7efdc: (sealed)`),
+  its text sealed; a table's markup and any other example sealed whole; `fast.line` takes the same old→new map as the notes. The
+  committed verdicts were re-cleaned from their originals (5d017ee) so the ratios came back. The scan of every committed verdict
+  JSON fails on any HTML or contrast-sample text outside the ticket's own Done-when words.
 - The 253 screens are `git rm`ed and the 411 committed verdicts (and `audit.json`) cleaned with it. **The old commits still hold
   them**: scrubbing history rewrites a public repository's history and is Jason's decision (forks and caches keep them anyway).
 - `tools/beforeafter-screens-tests/test_no_committed_screens.py`: fails on any workflow that commits a screen or an image.

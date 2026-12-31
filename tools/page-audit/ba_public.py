@@ -34,6 +34,17 @@ def value(x):
     return s if TOKEN.match(s) else SEALED
 
 
+# a contrast sample is "<ratio>:1 #<text colour> on #<background>: <the page's text>": the ratio and colours are the check's own
+# reading and stay; the text is the page's (the Guard's No-go, move 1262). Any other example (a table's markup, an emoji's line,
+# a fold's heading, a cut-off sample) is the page's: sealed whole.
+SAMPLE = re.compile(r'^(\d+(\.\d+)?:1 #[0-9a-f]{3,8} on #[0-9a-f]{3,8})(: .*)?$', re.I | re.S)
+
+
+def sample(x):
+    m = SAMPLE.match(x)
+    return (m.group(1) + (': ' + SEALED if m.group(3) else '')) if m else SEALED
+
+
 def what(rule, s):
     s = str(s or '')
     if rule in OURS or ': ' not in s:
@@ -43,7 +54,9 @@ def what(rule, s):
         if DESIGN_KEEP.match(tail):
             return s
         n, _, rest = tail.partition(': ')
-        return head + ': ' + (n + ': ' + SEALED if re.match(r'^\d+ more$', n) else SEALED)
+        if not re.match(r'^\d+ more$', n):
+            return head + ': ' + SEALED
+        return head + ': ' + n + ': ' + ('; '.join(sample(x) for x in rest.split('; ')) if rest else SEALED)
     head, tail = s.split(': ', 1)
     return s if COUNTS.match(tail) else head + ': ' + SEALED
 
@@ -109,7 +122,10 @@ def verdict(v):
     if isinstance(v.get('fast'), dict) and isinstance(v['fast'].get('withdrew'), list):
         v['fast']['withdrew'] = [finding(x) for x in v['fast']['withdrew']]
     if isinstance(v.get('fast'), dict) and v['fast'].get('line'):
-        v['fast']['line'] = quotes(v['fast']['line'])
+        line = str(v['fast']['line'])
+        for a, b in old.items():
+            line = line.replace(a, b)
+        v['fast']['line'] = quotes(line)
     if 'screens' in v:
         s = v.pop('screens')
         v['screens_sealed'] = len(s) if isinstance(s, list) else 0

@@ -185,19 +185,20 @@ class PublicVerdict(unittest.TestCase):
             'fast': {'line': 'rechecked what withdrew it (Access or privacy (0066 included): Doesn\'t open now: Timeout\n  - "https://x/ad) on /admin/y'}}
         c = ba_public.clean(json.loads(json.dumps(v)))
         b = c['blocks']
-        self.assertEqual(b[0]['what'], std + ': 1 more: (sealed)')
+        self.assertEqual(b[0]['what'], std + ': 1 more: 4.26:1 #ffffff on #c85a17: (sealed)')   # ratio and colours: the check's own
         self.assertEqual(b[1]['what'], tab + ': 1 more: (sealed)')
         self.assertEqual(b[2]['what'], v['blocks'][2]['what'])   # the new hex colours are the check's own reading
         self.assertEqual(b[3]['what'], v['blocks'][3]['what'])
         self.assertEqual([(x['before'], x['after']) for x in b], [(x['before'], x['after']) for x in v['blocks']])
         s = json.dumps(c)
-        for word in ('hunter2', '.env', '<table', 'Ana', 'c85a17', 'https://x'):
+        for word in ('hunter2', '.env', '<table', 'Ana', 'https://x'):
             self.assertNotIn(word, s)
         self.assertIn('1 more: (sealed)) on /admin/q', c['notes'][0])
         self.assertIn('Doesn\'t open now: (sealed)) on /admin/y', c['fast']['line'])
 
     def test_committed_design_findings_hold_no_sample(self):
-        tail_ok = re.compile(r'^(\d+ more(: \(sealed\))?|\(sealed\))$')
+        piece = r'(\(sealed\)|\d+(\.\d+)?:1 #[0-9a-f]{3,8} on #[0-9a-f]{3,8}(: \(sealed\))?)'
+        tail_ok = re.compile(r'^(\d+ more(: ' + piece + '(; ' + piece + ')*)?|' + r'\(sealed\))$', re.I)
         bad = []
         for f in glob.glob(os.path.join(DOCS, 'site-audit', 'results', 'beforeafter', '*.json')):
             d = json.loads(read(f))
@@ -211,7 +212,7 @@ class PublicVerdict(unittest.TestCase):
             if isinstance(d, dict):
                 texts = [d.get('first') or '', (d.get('fast') or {}).get('line') or ''] + [str(n) for n in d.get('notes') or []]
                 texts += [str(x.get(k, '')) for x in rows if isinstance(x, dict) and x.get('rule') != 'done' for k in ('what', 'before', 'after')]
-                if any(re.search(r'<[a-z][a-z0-9]*[\s>/]|\d(\.\d+)?:1 #[0-9a-f]{3,8} on #[0-9a-f]{3,8}', t, re.I) for t in texts):
+                if any(re.search(r'<[a-z][a-z0-9]*[\s>/]|:1 #[0-9a-f]{3,8} on #[0-9a-f]{3,8}: (?!\(sealed\))', t, re.I) for t in texts):
                     bad.append(f'{os.path.basename(f)}: a design sample or HTML')
         self.assertEqual(bad, [])
 
@@ -227,11 +228,33 @@ class PublicVerdict(unittest.TestCase):
             self.assertEqual(read(p), raw)   # nothing of a page's: left byte for byte
 
     def test_committed_verdicts_are_public(self):
+        # every committed verdict JSON (the Guard's No-go, move 1262): ba_public.py has nothing left to take out of it, and no string
+        # anywhere in it (notes, first, fast, blocks, audit) is HTML or a contrast sample's text; only the ticket's own Done-when
+        # words (done_when, done_misses, a 'done' finding) and the release's own reasons (named, tickets) are exempt
+        files = subprocess.run(['git', 'ls-files', 'site-audit/results/beforeafter/*.json'], cwd=DOCS, capture_output=True,
+                               text=True).stdout.split()
+        self.assertGreater(len(files), 400)
+        page = re.compile(r'<[a-z][a-z0-9]*[\s>/]|</[a-z]|:1 #[0-9a-f]{3,8} on #[0-9a-f]{3,8}: (?!\(sealed\))', re.I)
         bad = []
-        for f in glob.glob(os.path.join(DOCS, 'site-audit', 'results', 'beforeafter', '*.json')):
-            d = json.loads(read(f))
+
+        def walk(x, f, where):
+            if isinstance(x, dict):
+                if x.get('rule') == 'done':
+                    return
+                for k, y in x.items():
+                    if k not in ('done_when', 'done_misses', 'named', 'tickets'):
+                        walk(y, f, where + '.' + k)
+            elif isinstance(x, list):
+                for i, y in enumerate(x):
+                    walk(y, f, f'{where}[{i}]')
+            elif isinstance(x, str) and page.search(x):
+                bad.append(f'{f}{where}: page text or HTML')
+
+        for f in files:
+            d = json.loads(read(os.path.join(DOCS, f)))
             if ba_public.clean(json.loads(json.dumps(d))) != d:
-                bad.append(os.path.basename(f))
+                bad.append(f'{f}: ba_public.py would still take something out')
+            walk(d, os.path.basename(f), '')
         self.assertEqual(bad, [])
 
 
