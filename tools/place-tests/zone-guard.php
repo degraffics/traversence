@@ -203,8 +203,11 @@ $t('…kiva nowhere in the stored refusal or the next task\'s words ("an address
     && stripos($again['task'], 'kiva') === false && str_contains($again['task'], 'an address: the address holds a name'), $again['task']);
 $html = $shot('3d. A held name typed as the address: never shown', true);
 $kivas = ["Kiva's Spring", 'Kiva’s Spring', 'KivaSpring', 'kivaspring', 'Kíva Spring', 'KÍVA SPRÏNG', 'kIvA sPrInG', 'Kiva-Spring', 'Kiva.Spring', 'Kiva_Spring', 'Kiva - Spring',
-    'Old Kiva Spring Road', 'The Kiva Springs Country', "Kiva\u{00A0}Spring", "Ki\u{200B}va Spring", "Kiva\u{200B}\u{00A0}Spring", 'kiva-spring-area', 'kiva--spring', 'Kiva  Spring'];
-$KIV = '/k\W*[i\x{00ED}\x{00CD}]\W*v\W*a/iu';   // any trace of the held word, whatever its spelling, in what is stored or shown
+    'Old Kiva Spring Road', 'The Kiva Springs Country', "Kiva\u{00A0}Spring", "Ki\u{200B}va Spring", "Kiva\u{200B}\u{00A0}Spring", 'kiva-spring-area', 'kiva--spring', 'Kiva  Spring',
+    // look-alikes shown as the held name (the Guard's No-go 1419): Cyrillic а (U+0430), fullwidth, dotless ı, Greek Κ, Cyrillic Ѕ, fullwidth with an ideographic space
+    "Kiv\u{0430} Spring", "\u{FF2B}\u{FF49}\u{FF56}\u{FF41} Spring", "K\u{0131}va Spring", "\u{039A}iva Spring", "Kiva \u{0405}pring", "\u{FF2B}\u{FF49}\u{FF56}\u{FF41}\u{3000}\u{FF33}\u{FF50}\u{FF52}\u{FF49}\u{FF4E}\u{FF47}"];
+// any trace of the held word, whatever its spelling or script, in what is stored or shown
+$KIV = '/[k\x{FF2B}\x{FF4B}\x{039A}\x{03BA}\x{041A}\x{043A}]\W*[i\x{00ED}\x{00CD}\x{0131}\x{FF49}\x{0456}]\W*[v\x{FF56}]\W*[a\x{0430}\x{FF41}]/iu';
 foreach ($kivas as $v) foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
     $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
     $j = json_encode($c, JSON_UNESCAPED_UNICODE);
@@ -212,6 +215,38 @@ foreach ($kivas as $v) foreach (['the name' => "gallup-nm = $v", 'the address' =
         && !preg_match($KIV, $j) && ($slot === 'the name' || $c['refused'][0]['slug'] === ''), $c);
 }
 $t('…nor in the Admin render ("an address: …")', stripos($html, 'kiva') === false && str_contains($html, '<b>an address</b>: the address holds a name the site holds back') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
+// ---- held names stored accented or possessive, and the server without intl or iconv (the Guard's No-go 1419; sm-php-intl-check, move 1418):
+// the held side is folded from the landmark's raw name the same way as the typed side, so each held spelling catches every variant, in both slots
+$wasD = $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn();
+$heldFix = ['Kiva Spring', 'Kíva Spring', "Kiva's Spring"];
+$plainVars = ['Kiva Spring', 'KivaSpring', 'Kiva-Spring', 'kiva spring', "Kiva's Spring", 'Kíva Spring'];
+foreach ([false, true] as $plain) {
+    ZoneSuggester::$foldPlain = $plain;
+    $mode = $plain ? 'without intl or iconv' : 'with intl';
+    foreach ($heldFix as $hf) {
+        $db->exec('DELETE FROM landmarks');
+        $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held'), ('Painted Rock', 'shown')")->execute([$hf]);
+        $bad = []; $all = [];
+        foreach (array_merge($plainVars, $kivas) as $v) foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
+            $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+            $ok = count($c['refused']) === 1 && ($c['refused'][0]['held'] ?? false) === true && $c['refused'][0]['name'] === '' && $c['names'] === []
+                && !preg_match($KIV, json_encode($c, JSON_UNESCAPED_UNICODE)) && ($slot === 'the name' || $c['refused'][0]['slug'] === '');
+            if (!$ok) $bad[] = [$slot, $v, $c];
+            $all = array_merge($all, $c['refused']);
+        }
+        $t('held ' . json_encode($hf, JSON_UNESCAPED_UNICODE) . " ($mode): " . (2 * count(array_merge($plainVars, $kivas))) . ' variants × both slots refused as held, nothing typed kept', $bad === [], $bad);
+        $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([json_encode($all, JSON_UNESCAPED_UNICODE), $s1]);
+        $h2 = $shot('3e', true); if ($R !== '') array_pop($shots);   // checked here, not one of the review's renders
+        $t('…stored in zone_naming.refused and shown by Admin Zones: no trace of the held word', !preg_match($KIV, (string) $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn())
+            && !preg_match($KIV, $h2) && !str_contains($h2, 'RENDER ERROR'));
+    }
+    $c = ZoneSuggester::checkNames($db, "gallup-nm = Painted Rock Country\nalbuquerque-nm = Sandia Country", $live(), $s1);
+    $t("…($mode) names that hold no held name are still taken", $c['refused'] === [] && count($c['names']) === 2, $c);
+}
+ZoneSuggester::$foldPlain = false;
+$db->exec('DELETE FROM landmarks');
+$db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
+$db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([$wasD, $s1]);
 $db->exec('DROP TABLE landmarks');
 $db->prepare("UPDATE support_tasks SET status = 'Done', evidence = ? WHERE id = ?")->execute(["Names, with the CMO:\n- show-low-az = White Mountains\n- albuquerque-nm = Sandia Country\n- gallup-nm = Navajo Gateway", $again['id']]);
 $geo1 = $geo();
@@ -275,7 +310,7 @@ $t('the queue down: the placeholder taken back, one ticket, the suggestion\'s lo
 SupportQueue::$fail = false;
 SupportQueue::$autoDone = true;
 $db->exec('CREATE TABLE landmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)');
-$db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
+$db->exec("INSERT INTO landmarks (name, status) VALUES ('Kíva Spring', 'held'), ('Kiva''s Spring', 'held'), ('Painted Rock', 'shown')");   // held only accented and possessive (Guard 1419)
 SupportQueue::$autoEvidence = implode("\n", array_merge(array_map(fn ($v) => "gallup-nm = $v", $kivas), array_map(fn ($v) => "$v = Pine Country", $kivas)));
 ZoneSuggester::adopt($db);
 $g3 = $guardRow($s3);
