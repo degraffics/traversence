@@ -14197,6 +14197,20 @@
    "evidence": "r3c3: Themes::forCluster(id) by anchors.cluster_id; community pages show Part-of chips (go from session manager session_01CXLi5i9BvotZMgLbweXvpN)",
    "ticket": 326,
    "at": "2026-12-31T01:49:58Z"
+  },
+  {
+   "n": 1059,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go on r3c3 (builder session_01CXLi5kDUCNx9zKXpEjmYGe, start move 1058; gap found by verify, move 1057). It carries out move 1042 where visitors mostly browse: community (cluster) pages get the same 'Part of:' chips as town and area pages, inside the one Areas list, kind set by code, each linking to its theme page; no switch comes back and the data (themes, theme_links, topics) is only read. Plan: read-only Themes::forCluster(id), forArea's query matched on a.cluster_id = ? (anchor ids, never the display name), called at hub/index.php:648 for level cluster. r3c and r3c2's gates kept as conditions: (1) one prepared query per page, then the memoized Themes::all, no per-chip query (1044, 1049, 1050); catches Throwable and returns [], id<=0 guarded, tags escaped with tv_e. (2) No chips before the seed or after Undo; Undo and the 13 Thresholds keys unchanged; no writes, DDL or ensure() (1044, 1050). (3) Chips carry only id, name, kind, kind_label, url; Themes reads no landmarks; a community on a nation's land shows the same chips and only the nation's own name, no pin, coordinates, directions or access: the Privacy & 0066 Guard re-confirms on the chip markup of a nation-land community before live (1019, 1025, 1048). (4) Same rule as forArea: the cluster's own area's theme is either left out or shown consistently, decided at design and stated on the ticket. (5) Design gate again at 1280 and 390 on a community page with chips, no sideways scroll (DesignGate). (6) Tests: forCluster in the themes suite (chips, none before seed, none after Undo, one query) plus r3c2's suites green; FAQ 0550/0551 checked still true for communities (R16). Then Release & QA build, a fresh CTO tier4 and the Guard tier4 on the zip's sha.",
+   "role": "pm",
+   "session": "session_01CXLi5icE7eobHZrfAk9GvN",
+   "links": [],
+   "evidence": "Gate planning: Go on r3c3 (builder session_01CXLi5kDUCNx9zKXpEjmYGe, start move 1058; gap found by verify, move 1057). It carries out move 1042 where visitors mostly browse: community (cluster) pages get the same 'Part of:' chips as town and area pages, inside the one Areas list, kind set by code, each linking to its theme page; no switch comes back and the data (themes, theme_links, topics) is only read. Plan: read-only Themes::forCluster(id), forArea's query matched on a.cluster_id = ? (anchor ids, never the display name), called at hub/index.php:648 for level cluster. r3c and r3c2's gates kept as conditions: (1) one prepared query per page, then the memoized Themes::all, no per-chip query (1044, 1049, 1050); catches Throwable and returns [], id<=0 guarded, tags escaped with tv_e. (2) No chips before the seed or after Undo; Undo and the 13 Thresholds keys unchanged; no writes, DDL or ensure() (1044, 1050). (3) Chips carry only id, name, kind, kind_label, url; Themes reads no landmarks; a community on a nation's land shows the same chips and only the nation's own name, no pin, coordinates, directions or access: the Privacy & 0066 Guard re-confirms on the chip markup of a nation-land community before live (1019, 1025, 1048). (4) Same rule as forArea: the cluster's own area's theme is either left out or shown consistently, decided at design and stated on the ticket. (5) Design gate again at 1280 and 390 on a community page with chips, no sideways scroll (DesignGate). (6) Tests: forCluster in the themes suite (chips, none before seed, none after Undo, one query) plus r3c2's suites green; FAQ 0550/0551 checked still true for communities (R16). Then Release & QA build, a fresh CTO tier4 and the Guard tier4 on the zip's sha.",
+   "ticket": 326,
+   "gate": "planning",
+   "verdict": "go",
+   "at": "2026-12-31T01:50:34Z"
   }
  ]
 }
