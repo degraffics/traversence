@@ -15312,6 +15312,21 @@
    "verdict": "go",
    "sha": "836a771ea31286400f60d60aa578fa3817c8b82f44ad2cbe07cead17f57505fa",
    "at": "2026-12-31T04:54:24Z"
+  },
+  {
+   "n": 1141,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go (0066/R33) on r3d2b1, zip 836a771e, PR #3078 head 6142f15. (1) The nation's land is named as its own: zone_members.nation is Nations::label of the shape the town sits in (ZoneSuggester::nationsOf), shown as '<Nation> land' on the zone's Towns here cards and the theme list, with the line 'Visit by the nation's own rules' only when a town is on one (hub/index.php 389-409). (2) No held, sacred or nation-specific names, pins, coordinates or directions are added: town cards carry name, state, listings and the land's name only; the Areas cards' top three towns are micro_clusters town names through publicName (PlaceScope::areaTopTowns), no landmark. (3) Landmark reads stay on Guides::landmarks -> Landmarks::visibleSql() (Guides.php 1679); the new code reads no landmarks. (4) Nothing adopts: no INSERT INTO zone_guard anywhere in the zip; ZoneSuggester::candidate needs guardDone() (a zone_guard row) or an existing adoption, neither exists; Adopt again only clears a hold; zoneTowns/areaTopTowns return null/[] before adoption, so the public page is unchanged (zone-visible.php (4)). For r3d2b2: a zone whose seed is on a nation's land (name_step 'guard') must not show its working name on /hub/ until its Guard task is Done; the Guard task opened there gets this check again.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5grsdSQ1jVW2CPVApw",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go (0066/R33) on r3d2b1, zip 836a771e, PR #3078 head 6142f15. (1) The nation's land is named as its own: zone_members.nation is Nations::label of the shape the town sits in (ZoneSuggester::nationsOf), shown as '<Nation> land' on the zone's Towns here cards and the theme list, with the line 'Visit by the nation's own rules' only when a town is on one (hub/index.php 389-409). (2) No held, sacred or nation-specific names, pins, coordinates or directions are added: town cards carry name, state, listings and the land's name only; the Areas cards' top three towns are micro_clusters town names through publicName (PlaceScope::areaTopTowns), no landmark. (3) Landmark reads stay on Guides::landmarks -> Landmarks::visibleSql() (Guides.php 1679); the new code reads no landmarks. (4) Nothing adopts: no INSERT INTO zone_guard anywhere in the zip; ZoneSuggester::candidate needs guardDone() (a zone_guard row) or an existing adoption, neither exists; Adopt again only clears a hold; zoneTowns/areaTopTowns return null/[] before adoption, so the public page is unchanged (zone-visible.php (4)). For r3d2b2: a zone whose seed is on a nation's land (name_step 'guard') must not show its working name on /hub/ until its Guard task is Done; the Guard task opened there gets this check again.",
+   "key": "326",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "836a771ea31286400f60d60aa578fa3817c8b82f44ad2cbe07cead17f57505fa",
+   "at": "2026-12-31T04:54:29Z"
   }
  ]
 }
