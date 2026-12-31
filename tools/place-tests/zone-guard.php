@@ -220,9 +220,10 @@ $t('…nor in the Admin render ("an address: …")', stripos($html, 'kiva') === 
 $wasD = $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn();
 $heldFix = ['Kiva Spring', 'Kíva Spring', "Kiva's Spring"];
 $plainVars = ['Kiva Spring', 'KivaSpring', 'Kiva-Spring', 'kiva spring', "Kiva's Spring", 'Kíva Spring'];
-foreach ([false, true] as $plain) {
-    ZoneSuggester::$foldPlain = $plain;
-    $mode = $plain ? 'without intl or iconv' : 'with intl';
+$ctype = setlocale(LC_CTYPE, '0');
+foreach (['' => 'with intl', 'iconv' => 'without intl, iconv under LC_CTYPE C', 'plain' => 'without intl or iconv'] as $fm => $mode) {
+    ZoneSuggester::$foldMode = $fm;
+    setlocale(LC_CTYPE, $fm === 'iconv' ? 'C' : $ctype);   // the CTO's No-go 1421: iconv //TRANSLIT under C gives 'k?va'
     foreach ($heldFix as $hf) {
         $db->exec('DELETE FROM landmarks');
         $db->prepare("INSERT INTO landmarks (name, status) VALUES (?, 'held'), ('Painted Rock', 'shown')")->execute([$hf]);
@@ -243,7 +244,7 @@ foreach ([false, true] as $plain) {
     $c = ZoneSuggester::checkNames($db, "gallup-nm = Painted Rock Country\nalbuquerque-nm = Sandia Country", $live(), $s1);
     $t("…($mode) names that hold no held name are still taken", $c['refused'] === [] && count($c['names']) === 2, $c);
 }
-ZoneSuggester::$foldPlain = false;
+ZoneSuggester::$foldMode = ''; setlocale(LC_CTYPE, $ctype);
 $db->exec('DELETE FROM landmarks');
 $db->exec("INSERT INTO landmarks (name, status) VALUES ('Kiva Spring', 'held'), ('Painted Rock', 'shown')");
 $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([$wasD, $s1]);
