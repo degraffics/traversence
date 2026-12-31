@@ -6,6 +6,15 @@
 // SQLite stand-in for the live tables (zone-adopt.php's set-up), stubs for SupportIntake and SupportQueue.
 // php tools/place-tests/zone-guard.php <live mirror with the zip laid over: the tree, or its app/>
 declare(strict_types=1);
+// Xdebug off (release-send's refusals of 2026-12-31 21:38, 22:32, 22:44): GitHub's ubuntu-26.04 image enables Xdebug 3 (develop mode) by
+// default, and Xdebug keeps the local variables of a caught exception's frames alive (from_exception stacks), so a PDOStatement the code
+// under test left mid-read stays open and SQLite refuses the test's own DROP TABLE ("database table is locked"). The test measures the code,
+// not a debugger, so it runs itself again once with XDEBUG_MODE=off (live runs PHP 8.0 and MySQL, with no Xdebug).
+if (extension_loaded('xdebug') && getenv('XDEBUG_MODE') !== 'off' && PHP_SAPI === 'cli') {
+    putenv('XDEBUG_MODE=off');
+    passthru(escapeshellarg(PHP_BINARY) . ' ' . implode(' ', array_map('escapeshellarg', $argv)), $rc);
+    exit((int) $rc);
+}
 
 $root = rtrim($argv[1] ?? '', '/');
 if ($root !== '' && is_file("$root/lib/ZoneSuggester.php")) $root = dirname($root);
