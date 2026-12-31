@@ -19,6 +19,9 @@ $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
 
 final class SupportIntake { public static array $calls = []; public static function receive(string $source, array $payload, ?PDO $pdo = null): array { self::$calls[] = [$source, $payload]; return ['id' => 1]; } }
+// r3d2b2 opens the Guard task by code (ZoneSuggester::openGuard, tested in zone-guard.php); here the support queue opens none, so the Guard rows
+// below are put in by hand, as r3d2a's own tests did (each try is taken back and is one 'zone-task-failed-9' ticket, never a failed look)
+final class SupportQueue { public static function addTask(PDO $pdo, int $id, string $task, string $action, string $agent, string $who, string $tz = ''): int { throw new RuntimeException('no task in this test'); } }
 final class Dispatcher { public static array $woke = []; public static function wake(PDO $pdo, string $job): void { self::$woke[] = $job; } }
 require_once "$app/lib/ZoneSuggester.php";
 require_once "$app/lib/PlaceCleanup.php";

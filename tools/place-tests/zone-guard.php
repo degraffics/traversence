@@ -1,0 +1,250 @@
+<?php
+// Support #326 r3d2b2 (planning Go with conditions, move 1152): the Guard task the site opens per snapshot (ZoneSuggester::openGuard, once,
+// none for a version with the adopted zones' keys, never on a held hub or a failure), adoption only once it is done, the naming task once a
+// version is adopted (the Editorial Director, with the CMO), its names checked by code (each refusal with its reason), a second Guard task on
+// the names, the names written only then (geo_hubs.name alone; slug and zone_key unchanged), Undo the names, and the tables safe twice.
+// SQLite stand-in for the live tables (zone-adopt.php's set-up), stubs for SupportIntake and SupportQueue.
+// php tools/place-tests/zone-guard.php <live mirror with the zip laid over: the tree, or its app/>
+declare(strict_types=1);
+
+$root = rtrim($argv[1] ?? '', '/');
+if ($root !== '' && is_file("$root/lib/ZoneSuggester.php")) $root = dirname($root);
+if ($root === '' || !is_file("$root/app/lib/ZoneSuggester.php")) { fwrite(STDERR, "usage: php zone-guard.php <tree with app/>\n"); exit(2); }
+$app = "$root/app";
+$pass = 0; $fail = 0;
+$t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
+
+final class SupportIntake { public static array $calls = []; public static array $ids = [];
+    public static function receive(string $source, array $payload, ?PDO $pdo = null): array { self::$calls[] = [$source, $payload]; $k = (string) ($payload['id'] ?? ''); self::$ids[$k] ??= 100 + count(self::$ids); return ['id' => self::$ids[$k]]; } }
+// the support queue: addTask records each call and makes the task (Queued, or Done at once when $autoDone: its agent ran on the event)
+final class SupportQueue { public static array $calls = []; public static bool $fail = false; public static bool $autoDone = false;
+    public static function addTask(PDO $pdo, int $id, string $task, string $action, string $agent, string $who, string $tz = ''): int {
+        if (self::$fail) throw new RuntimeException('the queue is down');
+        $pdo->prepare('INSERT INTO support_tasks (ticket_id, task, status) VALUES (?, ?, ?)')->execute([$id, $task, self::$autoDone ? 'Done' : 'Queued']);
+        $tid = (int) $pdo->lastInsertId(); self::$calls[] = ['ticket' => $id, 'task' => $task, 'agent' => $agent, 'who' => $who, 'id' => $tid]; return $tid; } }
+final class Dispatcher { public static array $woke = []; public static function wake(PDO $pdo, string $job): void { self::$woke[] = $job; } }
+require_once "$app/lib/ZoneSuggester.php";
+require_once "$app/lib/PlaceCleanup.php";
+require_once "$app/lib/PlaceResolver.php";
+require_once "$app/lib/PlaceScope.php";
+(function () { $r = new ReflectionProperty(CrawlerIngest::class, 'hasPopulationColumn'); $r->setAccessible(true); $r->setValue(null, true); })();   // SQLite has no SHOW COLUMNS
+
+$db = new PDO('sqlite::memory:');
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$db->sqliteCreateFunction('NOW', fn () => date('Y-m-d H:i:s'));
+foreach ([
+    'CREATE TABLE page_cache (cache_key VARCHAR(190) PRIMARY KEY, body MEDIUMTEXT, expires_at DATETIME)',
+    'CREATE TABLE hubs (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, description TEXT, hub_number INT, status TEXT)',
+    'CREATE TABLE hub_counties (id INTEGER PRIMARY KEY AUTOINCREMENT, hub_number INT, state TEXT, county TEXT, geo_hub_id INT)',
+    'CREATE TABLE geo_hubs (id INTEGER PRIMARY KEY, hub_id INT, slug TEXT, name TEXT, description TEXT, status TEXT, sort_order INT, role TEXT)',
+    'CREATE TABLE micro_clusters (id INTEGER PRIMARY KEY AUTOINCREMENT, geo_hub_id INT, slug TEXT, name TEXT, primary_zip TEXT, associated_zips TEXT, center_lat REAL, center_lon REAL, source TEXT, confidence_score REAL, created_at TEXT, updated_at TEXT)',
+    'CREATE TABLE zip_coordinates (id INTEGER PRIMARY KEY AUTOINCREMENT, zip TEXT, city TEXT, state TEXT, county TEXT, latitude REAL, longitude REAL, population INT)',
+    'CREATE TABLE entities (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, primary_zip TEXT, micro_cluster_id INT NULL)',
+    'CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, home_cluster_id INT NULL, area_zip TEXT)',
+    'CREATE TABLE cluster_overrides (id INTEGER PRIMARY KEY AUTOINCREMENT, entity_id INT, forced_cluster_id INT)',
+    'CREATE TABLE user_places (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INT, level TEXT, scope_slug TEXT)',
+    'CREATE TABLE cluster_subgroups (id INTEGER PRIMARY KEY AUTOINCREMENT, cluster_id INT, name TEXT, status TEXT)',
+    'CREATE TABLE anchors (id INTEGER PRIMARY KEY AUTOINCREMENT, cluster_id INT NULL, slug TEXT, name TEXT)',
+    'CREATE TABLE situation_gaps (id INTEGER PRIMARY KEY AUTOINCREMENT, need_key TEXT, cluster_id INT NULL, status TEXT)',
+    'CREATE TABLE crawl_jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, cluster_id INT NULL, group_label TEXT, status TEXT)',
+    'CREATE TABLE support_tasks (id INTEGER PRIMARY KEY, ticket_id INT, task TEXT, status TEXT)',
+] as $sql) $db->exec($sql);
+$db->exec("INSERT INTO hubs VALUES (9, 'ancient-america', 'Ancient America', '', 9, 'active'), (10, 'great-plains', 'Great Plains', '', 10, 'planned')");
+// today's two drawn rows, themes since r3c (their names match app/data/zone-towns.php)
+$db->exec("INSERT INTO geo_hubs VALUES (1, 9, 'ancient-borderlands', 'The Ancient Borderlands & Painted Desert', '', 'active', 1, 'theme'), (4, 9, 'albuquerque-metro', 'Albuquerque Metropolitan Core', '', 'planned', 4, 'theme'),
+    (20, 10, 'plains', 'Plains', '', 'planned', 1, NULL)");
+$db->exec("INSERT INTO hub_counties (hub_number, state, county, geo_hub_id) VALUES (9, 'AZ', 'Navajo', 1), (9, 'NM', 'Bernalillo', 4), (9, 'AZ', 'Apache', 1), (10, 'KS', 'Reno', NULL)");
+$db->exec("INSERT INTO zip_coordinates (zip, city, state, county, latitude, longitude, population) VALUES
+    ('85901', 'Show Low', 'AZ', 'Navajo', 34.25, -110.03, 11000), ('86025', 'Holbrook', 'AZ', 'Navajo', 34.90, -110.16, 5000),
+    ('87102', 'Albuquerque', 'NM', 'Bernalillo', 35.08, -106.65, 300000), ('87124', 'Rio Rancho', 'NM', 'Sandoval', 35.25, -106.67, 100000),
+    ('87301', 'Gallup', 'NM', 'McKinley', 35.53, -108.74, 22000), ('85924', 'Concho', 'AZ', 'Apache', 34.47, -109.60, 500),
+    ('67501', 'Hutchinson', 'KS', 'Reno', 38.06, -97.93, 40000)");
+$db->exec("INSERT INTO micro_clusters (id, geo_hub_id, slug, name, primary_zip, associated_zips, source, confidence_score) VALUES
+    (1, 1, 'cluster-auto-show-low', 'Show Low', '85901', '[]', 'automated_seed', 1), (2, 1, 'holbrook', 'Holbrook', '86025', '[]', 'manual', 1),
+    (3, 4, 'cluster-auto-albuquerque', 'Albuquerque', '87102', '[]', 'automated_seed', 1), (4, 4, 'cluster-auto-rio-rancho', 'Rio Rancho', '87124', '[]', 'automated_seed', 1),
+    (5, 1, 'gallup', 'Gallup', '87301', '[]', 'manual', 1)");
+$db->exec("INSERT INTO entities (name, primary_zip, micro_cluster_id) VALUES ('Diner', '86025', 2), ('Inn', '87124', 4)");
+$geo = fn () => $db->query('SELECT id, hub_id, slug, name, status, sort_order, role, zone_key FROM geo_hubs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$towns = fn () => $db->query('SELECT id, geo_hub_id, slug, name, primary_zip FROM micro_clusters ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$zoneOf = function () use ($db) { $o = []; foreach ($db->query('SELECT id, geo_hub_id FROM micro_clusters ORDER BY id')->fetchAll(PDO::FETCH_ASSOC) as $r) $o[(int) $r['id']] = (int) $r['geo_hub_id']; return $o; };
+$snapStatus = fn (int $v) => (string) $db->query('SELECT status FROM zone_snapshots WHERE hub_id = 9 AND version = ' . $v)->fetchColumn();
+$A = 'hub_aa:geo_show_low_az'; $B = 'hub_aa:geo_albuquerque_nm'; $C = 'hub_aa:geo_gallup_nm';
+$zone = fn (string $k, string $slug, string $name) => ['key' => $k, 'slug' => $slug, 'name' => $name, 'name_step' => 'curate', 'nations' => [], 'states' => [str_contains($slug, '-az') ? 'AZ' : 'NM'], 'towns' => 2, 'people' => 40000, 'reason' => explode(' area', $name)[0] . ' and the towns within an hour of it.'];
+$snap = function (int $v, array $zones, array $members, array $unplaced = []) use ($db): int {
+    $db->prepare("INSERT INTO zone_snapshots (hub_id, version, status, method, params, zones, counts, seen, made_at, made_by) VALUES (9, ?, 'suggested', 'r3b-1', '{}', ?, '{}', 'x', ?, 'test')")
+        ->execute([$v, json_encode(['zones' => $zones, 'unplaced' => $unplaced]), gmdate('Y-m-d H:i:s')]);
+    $id = (int) $db->lastInsertId();
+    $ins = $db->prepare("INSERT INTO zone_members (snapshot_id, zone_key, cluster_id, cluster_name, why) VALUES (?, ?, ?, '', 'test')");
+    foreach ($members as $k => $ids) foreach ($ids as $c) $ins->execute([$id, $k, $c]);
+    return $id;
+};
+$run = function () use ($db) { PlaceResolver::reset(); return PlaceCleanup::auto($db, 'test'); };
+
+
+// ---- the tables (R34): made by the code, safe twice
+$db->exec('ALTER TABLE support_tasks ADD COLUMN evidence TEXT');
+ZoneSuggester::ensureAdoption($db);
+ZoneSuggester::ensureAdoption($db);
+$cols = array_column($db->query('PRAGMA table_info(zone_naming)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+$t('ensureAdoption() makes zone_naming (snapshot_id first), safe twice', $cols === ['snapshot_id', 'task_id', 'guard_task_id', 'names', 'refused', 'opened_at', 'named_at', 'written_at', 'backup', 'undone_at'], $cols);
+$lib = (string) file_get_contents("$app/lib/ZoneSuggester.php");
+$t('…CREATE TABLE IF NOT EXISTS only, no IF NOT EXISTS inside ALTER, no DELIMITER (R34); PHP 8.0 (no readonly, enum, first-class callable)', str_contains($lib, 'CREATE TABLE IF NOT EXISTS zone_naming')
+    && !preg_match('/ALTER TABLE[^;]*IF NOT EXISTS|DELIMITER|\breadonly\b|^\s*enum\s|\(\.\.\.\)/m', $lib));
+
+// the design renders (ZG_RENDER=<file>): Admin Zones' own section code at each step, for r3d2b2-render.php to wrap in the page's CSS
+$R = (string) (getenv('ZG_RENDER') ?: ''); $shots = [];
+if (!function_exists('tv_e')) { function tv_e($s): string { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); } }
+$shot = function (string $label) use (&$shots, $R, $db, $root) {
+    if ($R === '') return;
+    $src = (string) file_get_contents("$root/website/admin/cluster-tools.php");
+    $a = strpos($src, '<?php   // support #326 r3b: zones suggested by code'); $b = strpos($src, '<?php   // support #326 r3c: the 15 drawn zones');
+    $code = str_replace('[$zCan, $zWhy] = ZoneSuggester::can() + [false, \'\'];', '[$zCan, $zWhy] = [true, \'\'];', substr($src, $a, $b - $a));
+    $pdo = $db; $csrf = 'x'; $hubId = 9; PlaceResolver::reset();
+    ob_start(); try { eval('?>' . $code); } catch (Throwable $x) { echo 'RENDER ERROR ' . $x->getMessage(); } $shots[] = [$label, (string) ob_get_clean()];
+};
+$navajo = ['nations' => ['Navajo Nation' => 1], 'name_step' => 'guard'] + $zone($A, 'show-low-az', 'Show Low area');
+$s1 = $snap(1, [$navajo, $zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$A => [1, 2], $B => [3, 4], $C => [5]]);
+$db->exec("UPDATE zone_members SET nation = 'Navajo Nation' WHERE snapshot_id = $s1 AND cluster_id = 2");
+$geo0 = $geo();
+$guardCalls = fn (string $id) => array_values(array_filter(SupportIntake::$calls, fn ($c) => ($c[1]['id'] ?? '') === $id));
+$guardRow = fn (int $sid) => $db->query("SELECT * FROM zone_guard WHERE snapshot_id = $sid")->fetch(PDO::FETCH_ASSOC);
+
+// ---- (1) the Guard task, opened by the site, once per snapshot
+$r = ZoneSuggester::adopt($db);
+$g = $guardCalls('zone-guard-9-v1');
+$task = SupportQueue::$calls[0] ?? [];
+$t('adopt() opens version 1\'s Guard task: one ticket "zone-guard-9-v1" (local/taxonomy, priority 3)', count($g) === 1 && $g[0][0] === 'system' && $g[0][1]['component'] === 'local/taxonomy' && $g[0][1]['priority'] === 3, SupportIntake::$calls);
+$t('…its words list every zone\'s working name and address, nations\' land marked', str_contains($g[0][1]['detail'], 'Show Low area (address show-low-az): on a nation\'s land; inside it: Navajo Nation')
+    && str_contains($g[0][1]['detail'], 'Albuquerque area (address albuquerque-nm)') && str_contains($g[0][1]['detail'], 'Gallup area (address gallup-nm)') && str_contains($g[0][1]['what'], 'version 1'), $g[0][1] ?? null);
+$t('…one task on that ticket, for the Privacy & 0066 Guards, by the system, at most 400 characters', count(SupportQueue::$calls) === 1 && $task['ticket'] === SupportIntake::$ids['zone-guard-9-v1'] && $task['agent'] === 'Privacy & 0066 Guards'
+    && $task['who'] === 'the system' && mb_strlen($task['task']) <= 400 && str_contains($task['task'], '3 working names') && str_contains($task['task'], '1 on a nation'), SupportQueue::$calls);
+$t('…its zone_guard row holds the task (not the placeholder 0)', (int) $guardRow($s1)['task_id'] === $task['id'] && $guardRow($s1)['done_at'] === null);
+$t('…and nothing is adopted until it is done', $r[9]['adopted'] === 0 && str_contains($r[9]['note'], 'waits for its Privacy & 0066 Guard task') && $geo() === $geo0 && $snapStatus(1) === 'suggested', $r);
+$shot('1. Suggested: the site has opened its Guard task');
+$db->exec('UPDATE support_tasks SET ticket_id = 0 WHERE id = ' . $task['id']); $shot('2. The Guard task\'s ticket can\'t be found'); $db->exec('UPDATE support_tasks SET ticket_id = ' . $task['ticket'] . ' WHERE id = ' . $task['id']);
+ZoneSuggester::adopt($db);
+$t('adopt() again: no second ticket or task (the row went in first)', count($guardCalls('zone-guard-9-v1')) === 1 && count(SupportQueue::$calls) === 1 && ZoneSuggester::openGuard($db, 9) === '');
+$t('…refreshHub opens it on the event that saves a version (R38)', (bool) preg_match("/'saved' => \\\$v[^\\n]*\\n/", $lib) && (bool) preg_match('/self::look\(\$pdo, \$hubId, \[[^\]]*\]\);\s*\n\s*self::openGuard\(\$pdo, \$hubId\);[^\n]*\n\s*return \[\'saved\' => \$v/', $lib));
+
+// ---- done: adopted, and the naming task opens once
+$gt = $task['id'];
+$db->exec("UPDATE support_tasks SET status = 'Done' WHERE id = $gt");
+Dispatcher::$woke = [];
+ZoneSuggester::onTaskDone($db, $gt);
+$t('its Guard task done: marked and the places job woken', $guardRow($s1)['done_at'] !== null && Dispatcher::$woke === ['place_coverage_tick']);
+$r = ZoneSuggester::adopt($db);
+$t('…then adopted by code', $r[9]['adopted'] === 1 && $snapStatus(1) === 'adopting', $r);
+$nm = $guardCalls('zone-names-9-v1');
+$nt = SupportQueue::$calls[1] ?? [];
+$t('the naming task opens once adopted: ticket "zone-names-9-v1", the Editorial Director, the CMO named, "<slug> = <name>" asked', count($nm) === 1 && $nt['agent'] === 'Editorial Director' && str_contains($nt['task'], 'With the CMO')
+    && str_contains($nt['task'], '"<address> = <name>"') && mb_strlen($nt['task']) <= 400 && str_contains($nm[0][1]['detail'], '- gallup-nm = Gallup area (working name)'), [$nm, $nt]);
+$naming = fn () => ZoneSuggester::naming($db, $s1);
+$t('…zone_naming holds it, opened, not named', $naming()['task_id'] === $nt['id'] && $naming()['named_at'] === null && $naming()['done'] === false);
+$run(); ZoneSuggester::settle($db); ZoneSuggester::adopt($db);
+$t('…once only: settle and adopt again open no second naming task', count($guardCalls('zone-names-9-v1')) === 1 && count(SupportQueue::$calls) === 2 && $snapStatus(1) === 'adopted');
+$t('…adoption() carries the naming for Admin Zones', (ZoneSuggester::adoption($db, 9)['naming']['task_id'] ?? 0) === $nt['id']);
+$shot('3. Adopted: the naming task is open');
+
+// ---- (4) the names checked, each refusal with its reason
+$live = function () use ($db) { $o = []; foreach ($db->query("SELECT id, slug, name FROM geo_hubs WHERE role = 'zone' AND status <> 'retired'")->fetchAll(PDO::FETCH_ASSOC) as $r) $o[$r['slug']] = ['id' => (int) $r['id'], 'name' => $r['name']]; return $o; };
+$c = ZoneSuggester::checkNames($db, "show-low-az = White Mountains\nalbuquerque-nm = Navajo Country\ngallup-nm = Albuquerque Metro Area\nold-x = Somewhere\nshow-low-az = Second\n"
+    . "gallup-nm = \ngallup-nm = " . str_repeat('x', 121) . "\nalbuquerque-nm = Gallup area\nalbuquerque-nm = Albuquerque Metropolitan Core\nno line here", $live(), $s1);
+$why = array_column($c['refused'], 'why');
+$has = fn (string $w) => (bool) array_filter($why, fn ($x) => str_contains($x, $w));
+$t('accepted: show-low-az = White Mountains (only)', $c['names'] === ['show-low-az' => 'White Mountains'], $c);
+$t('refused: a nation\'s name, from the snapshot\'s members (decisions/0066)', $has('is a nation\'s name (Navajo Nation)'), $why);
+$t('refused: a statistical-area name (CBSA, metro area)', $has('statistical area or a tourism region'), $why);
+$t('refused: a tourism region\'s name (a theme row\'s name)', count(array_filter($c['refused'], fn ($r) => $r['name'] === 'Albuquerque Metropolitan Core' && str_contains($r['why'], 'tourism region'))) === 1, $c['refused']);
+$t('refused: a slug not among the zones in use', $has('not an address of the zones in use'));
+$t('refused: a zone named twice, empty, over 120 characters, another zone\'s name', $has('named twice') && $has('the name is empty') && $has('longer than 120') && $has('another zone has that name (gallup-nm)'), $why);
+$t('…eight refusals, each with its slug, name and reason', count($c['refused']) === 8 && count(array_filter($c['refused'], fn ($r) => $r['slug'] !== '' && $r['why'] !== '')) === 8, $c['refused']);
+
+// ---- (3) the naming task done: nothing taken asks again; names given go to a second Guard task
+$db->exec("UPDATE support_tasks SET status = 'Done', evidence = 'albuquerque-nm = Navajo Country' WHERE id = " . $nt['id']);
+ZoneSuggester::onTaskDone($db, $nt['id']);
+$n = $naming();
+$again = SupportQueue::$calls[2] ?? [];
+$t('no name could be taken: the naming task again on the same ticket, with the reasons (never a dead end)', $n['task_id'] === $again['id'] && $again['agent'] === 'Editorial Director' && $again['ticket'] === $nt['ticket']
+    && str_contains($again['task'], 'Name again (refused: albuquerque-nm:') && $n['named_at'] === null && count($n['refused']) === 1, [$n, $again]);
+$db->prepare("UPDATE support_tasks SET status = 'Done', evidence = ? WHERE id = ?")->execute(["Names, with the CMO:\n- show-low-az = White Mountains\n- albuquerque-nm = Sandia Country\n- gallup-nm = Navajo Gateway", $again['id']]);
+$geo1 = $geo();
+ZoneSuggester::onTaskDone($db, $again['id']);
+$n = $naming();
+$ng = SupportQueue::$calls[3] ?? [];
+$t('names given: two accepted, one refused, kept on zone_naming', $n['names'] === ['show-low-az' => 'White Mountains', 'albuquerque-nm' => 'Sandia Country'] && count($n['refused']) === 1 && $n['refused'][0]['slug'] === 'gallup-nm' && $n['named_at'] !== null, $n);
+$t('…a second Guard task on them (the Privacy & 0066 Guards, the same ticket), its id on the row', $ng['agent'] === 'Privacy & 0066 Guards' && $ng['ticket'] === $nt['ticket'] && $n['guard_task_id'] === $ng['id'] && str_contains($ng['task'], 'show-low-az = White Mountains') && mb_strlen($ng['task']) <= 400, $ng);
+$t('…and nothing is written before it is done', $geo() === $geo1);
+$shot('4. Names given: the Guard checks them first');
+ZoneSuggester::onTaskDone($db, $again['id']);
+$t('the naming task done twice: nothing more', count(SupportQueue::$calls) === 4);
+
+// ---- (5) the Guard on the names done: geo_hubs.name only
+PageCache::put($db, 'hub:9', 3600, ['sentinel' => 1]);
+$db->exec("UPDATE support_tasks SET status = 'Done' WHERE id = " . $ng['id']);
+ZoneSuggester::onTaskDone($db, $ng['id']);
+$after = $geo();
+$byKey = fn (array $rows) => array_column(array_filter($rows, fn ($r) => $r['zone_key'] !== null), null, 'zone_key');
+$b0 = $byKey($geo1); $b1 = $byKey($after);
+$t('names written once the Guard is done: White Mountains and Sandia Country; Gallup keeps its working name', $b1[$A]['name'] === 'White Mountains' && $b1[$B]['name'] === 'Sandia Country' && $b1[$C]['name'] === 'Gallup area', $b1);
+$t('…slugs, zone keys, statuses and every other row unchanged', array_map(fn ($r) => array_diff_key($r, ['name' => 1]), $after) === array_map(fn ($r) => array_diff_key($r, ['name' => 1]), $geo1));
+$t('…the old names kept for Undo, the hub pages forgotten', ($naming()['written_at'] ?? null) !== null && PageCache::get($db, 'hub:9') === null
+    && json_decode((string) $db->query("SELECT backup FROM zone_naming WHERE snapshot_id = $s1")->fetchColumn(), true) === [['id' => (int) $b0[$A]['id'], 'name' => 'Show Low area'], ['id' => (int) $b0[$B]['id'], 'name' => 'Albuquerque area']]);
+$t('…the UPDATE carries its data_reason, and sets only name', (bool) preg_match('/data_reason: the zone names[^\n]*\n\s*\$pdo->prepare\("UPDATE geo_hubs SET name = \? WHERE id = \? AND role = \'zone\'"\)/', $lib));
+
+$shot('5. Names in use');
+if ($R !== '') file_put_contents($R, json_encode(['admin' => $shots]));
+
+// ---- a later version with the same zones: no Guard task; its naming asks only for the zones still on working names
+$s2 = $snap(2, [$navajo, $zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$A => [1, 2, 4], $B => [3], $C => [5]]);
+$r = ZoneSuggester::adopt($db);
+$t('version 2, the same zone keys: no Guard task, adopted by itself', $r[9]['adopted'] === 2 && $guardCalls('zone-guard-9-v2') === [] && $guardRow($s2) === false, $r);
+$n2 = $guardCalls('zone-names-9-v2');
+$t('…its naming task lists only Gallup (the named zones keep their names)', count($n2) === 1 && str_contains($n2[0][1]['detail'], 'gallup-nm') && !str_contains($n2[0][1]['detail'], 'show-low-az =') && $byKey($geo())[$A]['name'] === 'White Mountains', $n2);
+$run(); ZoneSuggester::settle($db);
+
+// ---- Undo the names
+$threw = '';
+try { ZoneSuggester::undoNames($db, 9, 'Undo the names by Pat', [false, 'Managers in Engineering or Operations only']); } catch (InvalidArgumentException $x) { $threw = $x->getMessage(); }
+$t('Undo the names: refused without Access (its reason)', $threw === 'Managers in Engineering or Operations only' && $byKey($geo())[$A]['name'] === 'White Mountains');
+$w = ZoneSuggester::undoNames($db, 9, 'Undo the names by Pat', [true, '']);
+$b2 = $byKey($geo());
+$t('…with it: the working names back, addresses unchanged, undone_at set', $b2[$A]['name'] === 'Show Low area' && $b2[$B]['name'] === 'Albuquerque area' && $b2[$A]['slug'] === 'show-low-az'
+    && str_contains($w, '2 working names put back') && $naming()['undone_at'] !== null, [$w, $b2]);
+$threw = '';
+try { ZoneSuggester::undoNames($db, 9, 'Pat', [true, '']); } catch (InvalidArgumentException $x) { $threw = $x->getMessage(); }
+$t('…twice: nothing to undo, said so', str_contains($threw, 'No names are written to undo'));
+
+// ---- (2) a version with new keys: a held hub opens none; a failure is taken back and is one ticket; an agent done at once is caught
+$s3 = $snap(3, [$zone($B, 'albuquerque-nm', 'Albuquerque area'), $zone($C, 'gallup-nm', 'Gallup area')], [$B => [1, 2, 3, 4], $C => [5]]);
+$db->exec("INSERT INTO zone_holds (hub_id, at, by_name, why) VALUES (9, '2026-12-31 00:00:00', 'Pat', 'test')");
+ZoneSuggester::adopt($db);
+$t('a held hub: no Guard task for version 3', $guardCalls('zone-guard-9-v3') === [] && $guardRow($s3) === false);
+$db->exec('DELETE FROM zone_holds');
+SupportQueue::$fail = true;
+$before = count(SupportQueue::$calls);
+$note = ZoneSuggester::openGuard($db, 9);
+$tk = $guardCalls('zone-task-failed-9');
+$t('the queue down: the placeholder taken back, one ticket, the suggestion\'s look not marked failed', $guardRow($s3) === false && count($tk) === 1 && str_contains($note, 'Not opened') && ZoneSuggester::lastLook($db, 9)['error'] === '', [$note, $tk]);
+SupportQueue::$fail = false;
+SupportQueue::$autoDone = true;
+ZoneSuggester::adopt($db);
+$g3 = $guardRow($s3);
+$t('…the next look opens it (one ticket "zone-guard-9-v3"); its agent done at once is caught (done_at set, R38)', count(array_filter(SupportQueue::$calls, fn ($c) => str_starts_with($c['task'], 'Check zones version 3'))) === 1 && (int) $g3['task_id'] > 0
+    && SupportQueue::$calls[(int) array_search((int) $g3['task_id'], array_column(SupportQueue::$calls, 'id'), true)]['ticket'] === SupportIntake::$ids['zone-guard-9-v3'] && $g3['done_at'] !== null, $g3);
+$t('…its naming task, done at once with no names, is asked again twice, then one ticket for the Project Manager (no loop)', count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === (SupportIntake::$ids['zone-names-9-v3'] ?? -1) && str_starts_with($c['task'], 'Name again'))) === 2
+    && count($guardCalls('zone-names-stuck-9')) === 1 && str_contains($guardCalls('zone-names-stuck-9')[0][1]['detail'], 'the Project Manager asks the Editorial Director'), array_column(SupportQueue::$calls, 'task'));
+SupportQueue::$autoDone = false;
+
+// ---- Admin Zones (move 1152 (6))
+$page = is_file("$root/website/admin/cluster-tools.php") ? (string) file_get_contents("$root/website/admin/cluster-tools.php") : '';
+$t('Admin Zones: no empty ticket link ("Its ticket wasn\'t found; open the support queue or ask the Project Manager")', $page !== '' && str_contains($page, 'Its ticket wasn\\\'t found; <a href="/admin/dashboard/support">open the support queue</a> or ask the Project Manager.')
+    && !str_contains($page, "/admin/dashboard/support/<?= \$zG['ticket_id'] > 0 ? (int) \$zG['ticket_id'] : '' ?>"));
+$t('…the naming line, the Guard on the names, refused names with reasons, Undo the names (data-confirm, under can())', str_contains($page, "'c_zs_names_undo', 'Undo the names'") && str_contains($page, 'Guard task on the names:')
+    && str_contains($page, 'Until it is done the zones keep their working names') && str_contains($page, "case 'c_zs_names_undo':") && str_contains($page, 'ZoneSuggester::undoNames($pdo') && str_contains($page, 'ZoneSuggester::can())'));
+$t('…"Version N is the geography in use", and "Compared with the zones in use" for a newer version', str_contains($page, 'is the geography in use: each zone\'s towns are its towns') && str_contains($page, "'Compared with the zones in use' : 'Compared with today'"));
+$faq = (string) @file_get_contents("$app/ui/faq/020-exploring-places/0550-will-the-areas-on-traversence-change.md") . (string) @file_get_contents("$app/ui/faq/020-exploring-places/0553-what-s-on-an-area-s-page.md");
+$t('FAQ: no "Coming" left on the two answers, headings kept, working names and the 301 told', $faq !== '' && !str_contains($faq, 'Coming') && str_contains($faq, '### Will the areas on Traversence change?') && str_contains($faq, "### What's on an area's page?")
+    && str_contains($faq, '"Show Low area"') && str_contains($faq, '(a 301)'));
+
+echo "\n$pass ok, $fail failed\n";
+exit($fail ? 1 : 0);

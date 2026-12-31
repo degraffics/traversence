@@ -74,7 +74,8 @@ $t('…live without the role column: today\'s rows, no error; no zone page', $id
 $src = fn (string $f) => (string) file_get_contents("$root/$f");
 $touched = ['app/lib/PlaceScope.php', 'app/lib/Guides.php', 'website/hub/index.php', 'website/admin/cluster-tools.php'];
 $t('(6) no file of this release writes a zone_guard row (nothing adopts until r3d2b2 opens the Guard task)', !array_filter($touched, fn ($f) => preg_match('/INSERT INTO zone_guard/i', $src($f))));
-$t('…nor does ZoneSuggester (its adoption() only reads zone_guard)', !preg_match('/INSERT\s+INTO\s+zone_guard/i', $src('app/lib/ZoneSuggester.php')));
+$t('…and in ZoneSuggester only openGuard() writes one (r3d2b2: the Guard task the site opens, once per snapshot)', preg_match_all('/INSERT\s+INTO\s+zone_guard/i', $src('app/lib/ZoneSuggester.php')) === 1
+    && (bool) preg_match('/function openGuard\b(?:(?!\n    public static function |\n    private static function ).)*INSERT INTO zone_guard/s', $src('app/lib/ZoneSuggester.php')));
 ZoneSuggester::ensureAdoption($db);
 $r = ZoneSuggester::adopt($db, 'test');
 $t('…adopt() is a no-op with no Guard task: nothing adopted, no zone row', !array_filter(array_column($r, 'adopted')) && (int) $db->query("SELECT COUNT(*) FROM geo_hubs WHERE role = 'zone'")->fetchColumn() === 0, $r);
@@ -216,7 +217,8 @@ $t('…no Adopt button; Undo and Adopt again only, each greyed with can()\'s rea
     && str_contains($zsec, "if (\$on && !\$zCan) { \$on = false; \$off = \$zWhy") && str_contains($zsec, 'disabled aria-disabled="true" title="'));
 $t('…each confirmed (data-confirm through tv-ask), never a browser dialog', str_contains($zsec, 'data-confirm="\' . tv_e($confirm)') && !preg_match('/\b(confirm|alert|prompt)\(/', $zsec));
 $t('…the action checks can() again on the server', str_contains($ct, "case 'c_zs_undo':") && str_contains($ct, '$zCan = ZoneSuggester::can();'));
-$t('…times as data-tv-time (R27), the Guard task linked to its ticket', str_contains($zsec, 'data-tv-time>') && str_contains($zsec, 'Guard task: <a href="/admin/dashboard/support/'));
+$t('…times as data-tv-time (R27), the Guard task linked to its ticket (r3d2b2: only when it is found, else the way forward)', str_contains($zsec, 'data-tv-time>') && str_contains($zsec, 'Guard task: <?= $zLink((int) $zG[\'ticket_id\']')
+    && str_contains($zsec, '\'<a href="/admin/dashboard/support/\' . $ticket . \'">\'') && str_contains($zsec, 'or ask the Project Manager.'));
 $t('…no record numbers in its staff text (the PM\'s design note): no decisions/NNNN or move NNN outside code comments', !preg_match('/(decisions\/\d{4}|\bmove \d{3,}|0170 §)/', preg_replace('~//[^\n]*|<\?php\s*//[^\n]*~', '', $zsec)), $zsec === '' ? null : 'see #zones');
 $db->exec("INSERT INTO zone_guard (snapshot_id, task_id, opened_at) VALUES (1, 77, '2026-12-31 05:00:00')"); $db->exec("INSERT INTO support_tasks VALUES (77, 326, 'guard', 'Open')");
 $st = ZoneSuggester::adoption($db, 9);

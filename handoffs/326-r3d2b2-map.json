@@ -1,0 +1,277 @@
+{
+ "ticket": 326,
+ "release": "place-funnel-r3d2b2",
+ "checked_against": "degraffics/traverse-3way-sync main 5b7e63c (Sync: 2026-12-31 05:07 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:openGuard"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:adopt"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:refreshHub"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:openNaming"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:onTaskDone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:checkNames"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:undoNames"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ZoneSuggester.php:adoption"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "render",
+   "name": "website/admin/cluster-tools.php"
+  },
+  {
+   "kind": "table",
+   "name": "zone_guard"
+  },
+  {
+   "kind": "table",
+   "name": "zone_naming"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "zone_snapshots",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_members",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_adoptions",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_holds",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_guard",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "zone_naming",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "geo_hubs",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "landmarks",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/ZoneSuggester.php:candidate",
+  "app/lib/ZoneSuggester.php:adoptHub",
+  "app/lib/ZoneSuggester.php:guardDone",
+  "app/lib/ZoneSuggester.php:hold",
+  "app/lib/ZoneSuggester.php:keysOf",
+  "app/lib/ZoneSuggester.php:zoneKeys",
+  "app/lib/ZoneSuggester.php:forget",
+  "app/lib/ZoneSuggester.php:ticket",
+  "app/lib/ZoneSuggester.php:can",
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportRun.php:afterDone",
+  "app/lib/PlaceCleanup.php:changed",
+  "app/lib/Landmarks.php:visibleSql"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ZoneSuggester.php:openGuard",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "openGuard",
+     "INSERT INTO zone_guard",
+     "Guard task"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ZoneSuggester.php",
+     "handoffs/326-r3d2a.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:openNaming",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "openNaming",
+     "zone_naming",
+     "naming task",
+     "Editorial Director"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/TeamRoster.php",
+     "handoffs/326-r3d2b2.md"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:checkNames",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "checkNames",
+     "HeldNames",
+     "CBSA",
+     "tourism region"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/HeldNames.php",
+     "app/lib/ZoneSuggester.php"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ZoneSuggester.php:undoNames",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undoNames",
+     "Undo the names"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/326-r3d2b2.md"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "r3d2b2: the Guard task opened by the site once per snapshot (none for the same zone keys, none on a held hub), adoption once done, the naming task once adopted, names checked and refused with reasons, a Guard task on the names, geo_hubs.name written only then, Undo the names",
+   "expected": "44 ok, 0 failed on the live mirror with this zip laid over",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-guard.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "r3d2a adoption unchanged (Guard rows by hand, the queue opening none)",
+   "expected": "49 ok, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-adopt.php"
+  },
+  {
+   "page": "/hub/?hub=ancient-america",
+   "account": "none",
+   "width": 1280,
+   "element": "the hub's Areas and Admin Zones' section",
+   "expected": "38 passed, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-visible.php"
+  },
+  {
+   "page": "/admin/cluster-tools.php?view=places#zones",
+   "account": "executive",
+   "width": 1280,
+   "element": "the suggester",
+   "expected": "48 ok, 0 failed",
+   "stage": "Build",
+   "tool": "tools/place-tests/zone-suggester.php"
+  }
+ ],
+ "placement": {
+  "module": "local",
+  "aos_workspace": 3,
+  "quote": "Six-Tier Geographic Taxonomy Engine (the six funnel levels of §4: Continental Hub → Regional / State → Geo-Hub Zone → Micro-Cluster → Single-Home-Rule Anchor → Localized Sub-Group), 20-mile spatial auto-clustering, Single Home Rule enforcement"
+ },
+ "public_page": {
+  "pages_entry": "/faq.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "public_page_note": "No new page. On live the places job opens the Guard task for Ancient America's newest version (one ticket, one Privacy & 0066 Guards task); nothing adopts until it is done. Then the naming task opens; the names show only after the second Guard task. Admin Zones: no empty ticket link, naming lines, Undo the names. FAQ 0550 and 0553: their 'Coming' sentences replaced.",
+ "data_note": "No row changes on release. Code writes zone_guard and zone_naming rows (tables made safe twice by ensureAdoption) and opens support tickets and tasks; geo_hubs.name is written only after the Guard task on the names is done (one transaction, old names backed up, data_reason; Undo the names puts them back); slug and zone_key never change."
+}
