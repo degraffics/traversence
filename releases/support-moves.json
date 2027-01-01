@@ -63337,6 +63337,28 @@
    "run": "53196500818",
    "evidence": "Actions run 53196500818 started (call st-3557-270101203938)",
    "session": "st-3557-270101203938"
+  },
+  {
+   "n": 4695,
+   "task": 3550,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read thread and results. php tools/support-step5-tests/build_job_cannot.php $SITE_APP: 13 checks, 0 failed (CANNOT stopped with its question, not re-sent; refused answer still re-sent once). So Done-when part 1-2 (CANNOT handed off, test covers it) is already live. Tasks #3018/#3032/#3351 failed only because their words named SupportRun.php (340 KB, over the job cap) so the job asked for it; the remaining work (#1765 repeat-gate fix) touches only TaskCall.php and two tests: tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: the CANNOT hand-off is built, live and tested (build_job_cannot.php, 13 checks pass); no more work on SupportRun.php or ReleaseJob.php under this ticket. The one open piece is the #1765 repeat-gate fix, to be re-run as a new task whose words and files name only app/lib/TaskCall.php and the two repeat-gate tests, never SupportRun.php, so the build job is not drawn to the oversize file. If that also returns CANNOT, it is an expedited machinery-session fix (0184 \u00a78), not another re-run.",
+     "cite": "decisions/0184; tools/support-step5-tests/build_job_cannot.php; task #3351 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix the repeat gate from task #1765 (ticket TRV-20261231-00040) in app/lib/TaskCall.php only. Files: app/lib/TaskCall.php, tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py. Do not touch SupportRun.php or ReleaseJob.php (the CANNOT hand-off is already live). Run both tests.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3550-270101203547"
   }
  ]
 }
