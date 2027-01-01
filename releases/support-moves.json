@@ -61339,6 +61339,22 @@
    "evidence": "Plan: no files change and no tests are needed. Cause (task #2682): move 3247 for task #2675 on TRV-20270101-00027 was refused because the task's own action closed its ticket, so task_done hit 'ticket is closed'. Already fixed by sm-close-then-done (#575) and app/migrations/2027-01-01_task_2675_done.sql (task #3474). Scope: the Done-when stands as set: alert explained and the ticket resolved with that note, as a same-kind alert of TRV-20261225-00137, TRV-20261226-00099/-00100, TRV-20270101-00035/-00039. The duplicate check (run 3) found them to be other intake families, so it is closed as resolved, not merged. No data, money or tier change; tier 1 stays.",
    "actions": [],
    "session": "st-3490-270101194629"
+  },
+  {
+   "n": 4561,
+   "task": 3485,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #3171 (re-run of #2209) answered CANNOT three times; the batch answers (research/ai-results/site-build-rel-st3171-*) say the work already landed and nothing needs building. Source ticket TRV-20261226-00089 is recorded in releases/support-moves.json as a duplicate of Work #2334 (sm-work-2334), whose first release is PR #3034 (commit e22048944, 'Support-only gates', move 489). The sibling alerts' results reached the same conclusion: not a Batch-lane fault, the job was given no crawler source. Re-running would fail the same way. Not checked: the live server code for the crawler's hub assignment.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2209 is closed as already landed (PR #3034, ticket TRV-20261226-00089 a duplicate of sm-work-2334). Do not re-run it. The job CANNOT answers are correct behaviour for a job with no source. This ticket meets its Done-when and closes. Separately, the lane should record a CANNOT as a task no-go, not a failed job (suggested, not built; R5).",
+     "cite": "releases/support-moves.json move 489; commit e22048944 (#3034); research/ai-results/site-build-rel-st3171-270101170000"
+    }
+   ],
+   "session": "st-3485-270101194610"
   }
  ]
 }
