@@ -186,6 +186,19 @@ try {
     $clear($w13, 'Done again');
     GaugeTasks::supportClosed($pdo, $w13, 'test');
     $ok('reopen: Done again closes it again by the event', $tk($t13)['status'] === 'Closed');
+
+    // reopen starvation (the CTO's No-go, move 1870): more than LIMIT Pending, Other ticket imports with open Work that a person set ahead of an older
+    // rule-4 close whose Work is reopened with no event; the catch-up reads only rule 4's own lines, past its cursor, and still reopens it
+    $stay = [];
+    for ($i = 0; $i <= $X::LIMIT; $i++) { $ws = $work('Person-set wait ' . $i); $ts = $import($ws); $pdo->exec("UPDATE support_tickets SET status = 'Pending', pending_kind = 'ticket', pending_detail = 'TRV-OTHER' WHERE id = $ts"); $stay[] = $ts; }
+    $w21 = $work('Reopened with no event'); $t21 = $import($w21); $clear($w21, 'Done: r');
+    $X::one($pdo, $t21);
+    $ok('reopen starvation: the older-style wait tickets sit ahead by id', $tk($t21)['status'] === 'Closed' && max($stay) < $t21);
+    $pdo->prepare("UPDATE control_gauge_tasks SET cleared_at = NULL, done_how = '' WHERE id = ?")->execute([$w21]);   // reopened by a path with no event
+    $ok('reopen starvation: a person\'s wait is never a reopen candidate', !array_intersect($stay, array_map(fn ($r) => $r[0], $X::reopenCandidates($pdo, 500))));
+    $X::sweep($pdo, 2); $X::sweep($pdo, 2);
+    $ok('reopen starvation: the catch-up reopens the rule-4 close behind more than its limit of waits', $tk($t21)['status'] === 'Diagnosing', $tk($t21)['status']);
+    $ok('reopen starvation: the person-set waits are left as they were', !array_filter($stay, fn ($i) => $tk($i)['status'] !== 'Pending'));
 } catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @ ' . $x->getFile() . ':' . $x->getLine()); }
 finally { if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
 echo $fails ? "$fails of $n failed\n" : "all $n passed\n";

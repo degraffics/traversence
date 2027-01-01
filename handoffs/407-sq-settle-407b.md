@@ -12,6 +12,12 @@ Undo data, and keeps one()'s `$inside` step for the Diagnostic event path); rule
 re-check use BUSY_SQL (a task sent and not yet started is busy); `reopenOne` never runs inside a caller's transaction (the catch-up reopens it).
 Claims: whole-file `--change` on the six libraries, `--add` on the FAQ, all under this session.
 
+## Rework r2 (the CTO's tier4 No-go, support move 1870)
+The catch-up's reopen read, `reopenCandidates`, now takes only tickets whose thread holds a rule-4 line that hasn't been undone. It reads past its own kept
+cursor (run `reopen`, release 1's `cursor()`), which wraps to the top. A Pending · Other ticket wait that a person set is never read, and tickets that stay
+never hold back an older rule-4 close whose Work ticket was reopened by a path with no event. settle_work.php adds that case (LIMIT+1 person-set waits
+ahead of it): 54 checks, 2 of them fail on fa500761. The FAQ says a Founder's import closes this way too (the not-blocking note).
+
 ## What it does (the patch)
 - `SupportSettle` rule 4 (`workDone`, `settleWork`): a Work-queue import in Diagnosing whose Work ticket is cleared or withdrawn closes by the
   code-only event `closed_work` ("Closed: Work done"); `closed_reason` = "Work done: Work #N: <done_how>: … cleared/withdrawn at <t> UTC".
@@ -28,7 +34,7 @@ Claims: whole-file `--change` on the six libraries, `--add` on the FAQ, all unde
 - FAQ `app/ui/faq/180-work-queue/0175-support-closed-work-done.md`.
 
 ## Tests
-`tools/support-step5-tests/settle_work.php` (50 checks: the earlier 45 plus a task sent and not yet started, one sent between the read and the move, and the event path's in-transaction step and its rollback; condition 7: cleared, withdrawn, consolidated-open-root, person-written, Running-task,
+`tools/support-step5-tests/settle_work.php` (54 checks, with r2's reopen-starvation case: the earlier 45 plus a task sent and not yet started, one sent between the read and the move, and the event path's in-transaction step and its rollback; condition 7: cleared, withdrawn, consolidated-open-root, person-written, Running-task,
 rerun, Undo, reopen), plus release 1's settle_by_code (48), queue_turn (62), run_cap (22), sweep_starve (10), no_dead_ends (40), task_contract (31):
 all pass on the build. queue_review_db and e2e_chain give the same result with and without the patch.
 
@@ -41,3 +47,4 @@ all pass on the build. queue_review_db and e2e_chain give the same result with a
 - A patch kept for a later release goes stale as soon as the release before it is reworked: here release 1's rework added the same helpers the patch
   carried. The hand-off should name which helpers it expects from the release before, so the rebase is "drop the copies, call release 1's".
 - `close()` with a `$during` step is how any later settle rule adds work inside the move's transaction without another transaction of its own.
+- Every catch-up read, the reopen read included, needs both a filter to what its rule can act on and a cursor. Tier IV found the missing one a second time (1706, 1870).
