@@ -33700,6 +33700,22 @@
     }
    ],
    "session": "st-1803-270101060906"
+  },
+  {
+   "n": 2551,
+   "task": 1802,
+   "ticket": 189,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. The request names the cause: move 363 (task #783, TRV-20261218-00006) was refused because #783 had been re-queued on call st-783-261225183502 while the result came from the earlier call st-783-261225170502, which the queue no longer waits for. That is a superseded-call result refused as designed, not a lost move. The Diagnostic's duplicate flag (TRV-20261226-00099/00100) is unverified: releases/support-numbers.json shows both only as Diagnosing, with no content showing the same move, so I don't close as a duplicate. Close as already set is not supported either: the ADR check said open.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Stale-call result refused: task #783 was re-queued on a newer call, so the older call st-783-261225170502 result was rejected by design. Next: the Operations & Reconciliation Manager confirms #783 on TRV-20261218-00006 has its result from the current call; the PM checks whether 00099/00100 are the same refusal and merges them from Related tickets if so."
+    }
+   ],
+   "session": "st-1802-270101060904"
   }
  ]
 }
