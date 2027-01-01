@@ -39372,6 +39372,22 @@
    "verdict": "go",
    "sha": "c333e990e8b741d7a55310f20a2b1316b5c31516e358f0f62e39c3866123f3bc",
    "at": "2027-01-01T08:33:58Z"
+  },
+  {
+   "n": 2967,
+   "task": 2513,
+   "ticket": 410,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code, data or setting change on this ticket. Checked: (1) ReleaseJob::send hands off a CANNOT answer first (site/app/lib/ReleaseJob.php:68-82, ReleaseJob::cannot at :13) and opens a ticket event; live as release 944 (deliveries/releases/2026-12-31-944-releasejob-send-treats-a-cannot-answer-a.json). (2) php tools/releases-tests/test_release_job_cannot.php $SITE_APP: all ok (cannot() reads the hand-off; line is not the parse failure; one ticket event naming the need). Task #1765's CANNOT was right: its work was already live. Remaining defect: #1637's job was given only Corrections.php, not app/lib/TaskCall.php (start, liveGap, skippedByGate, onAsked) nor the two repeat-gate tests' output; that is an input for #1637 itself on TRV-20261218-00012, so the re-run is requested there with those files. Files: none changed. Tests: tools/releases-tests/test_release_job_cannot.php.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: nothing needed on this ticket. The ReleaseJob CANNOT hand-off is live (release 944) and its test passes; the only step left is re-running task #1637 on TRV-20261218-00012 with app/lib/TaskCall.php and the two repeat-gate tests in its files.",
+     "cite": "site/app/lib/ReleaseJob.php:68-82; tools/releases-tests/test_release_job_cannot.php"
+    }
+   ],
+   "session": "st-2513-270101083137"
   }
  ]
 }
