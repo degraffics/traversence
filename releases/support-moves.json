@@ -43322,6 +43322,16 @@
    "evidence": "Read the alert (build job rel-st1989-270101034609, task #1989 of TRV-20261219-00005) and tools/batch/release_job.py. Cause: the job's SYSTEM prompt tells it to answer 'CANNOT: <why>' when the given sources are not enough; it answered CANNOT because its packed inputs were empty/incomplete ('Neither is in .'): no SupportIntake/SupportQueue/QueueTruth/support_tick sources carried the rolling-batch marker (support_tickets.intake_batch, or legacy_task_id in SupportIntake.php lines 166-219). This is an input-packing fault, not a design or release_job.py fault, and a plain re-send repeats it. Same cause already recorded in releases/support-moves.json for #1989/#1990, #2136/#2137 and st2510: the job gets only live files whose full app/ path appears in a Done task's evidence or a handoff plan; the fix is to re-issue the build with full live paths (app/lib/SupportIntake.php, SupportQueue.php, QueueTruth.php, app/scripts/support_tick.php, app/data/support-intake-map.json) or trimmed excerpts, or split runRolling from migration/test. Duplicate check on this ticket flagged TRV-20261225-00139/-00146/-00148, TRV-20261226-00003/-00017; merge this into them. Tier 1 stays.",
    "actions": [],
    "session": "st-1999-270101095753"
+  },
+  {
+   "n": 3256,
+   "task": 2684,
+   "ticket": 377,
+   "event": "started",
+   "call": "st-2684-270101095853",
+   "run": "53122544070",
+   "evidence": "Actions run 53122544070 started (call st-2684-270101095853)",
+   "session": "st-2684-270101095853"
   }
  ]
 }
