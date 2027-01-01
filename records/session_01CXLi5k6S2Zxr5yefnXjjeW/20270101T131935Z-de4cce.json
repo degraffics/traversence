@@ -1,0 +1,26 @@
+{
+ "id": "20270101T131935Z-de4cce",
+ "session": "session_01CXLi5k6S2Zxr5yefnXjjeW",
+ "at": "2027-01-01T13:19:35Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "result",
+  "--key",
+  "sm-diagnosing-late-priority",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5k6S2Zxr5yefnXjjeW",
+  "--context",
+  "160",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3159",
+  "--note",
+  "Handover PR #3159, zip sha256 c43ef3ef6442a0c6e688d69ef993cb0994d4c6f8a8285d008bc3cb76af44be5e (built on Sync 2027-01-01 12:50 UTC, 7d2ce0b). Cause: imports whose Diagnostic stopped before #407 r4 keep capacity_wait=1, which SupportQueue::tick skips, so the raise never reaches them. Fix: SupportQueue::stoppedClocks starts their clock each clock run (the clock's own line, safe twice, still counted from the stop); tick's existing raise does the rest. No reserved share, cap or order change. Before (numbers only, runs kept): Diagnosing 319 (53137024964) and 320 (53139500073); 0 of 6 places held by Diagnosing (53138446617, 53138762330, 53138909687); capacity_wait=1: 3 tickets, 22, 436, 437, all Incoming with a stopped Diagnostic (53137233891, 53141350684, 53141512871). Finding: most Diagnosing tickets are not held by this gap: they entered Diagnosing 2026-12-31 19:00-23:00 UTC and hit Routine's 1440-minute limit from about 19:00 UTC today, when the existing raise reaches them (clock escalating 1-3 a run, job_runs 179804-179855). Tests: late_priority.php 28/28 (11 fail on live), session_door 124/124, rest of support-step5 as on live. Preflight passed. Waits on: planning and design, tier4 (CTO; preflight also lists the Privacy & 0066 Guard), build (Release & QA)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5k6S2Zxr5yefnXjjeW"
+ },
+ "msg": "Support move: result record (session_01CXLi5k6S2Zxr5yefnXjjeW)"
+}
