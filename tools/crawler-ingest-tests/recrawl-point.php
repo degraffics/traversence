@@ -7,7 +7,9 @@
 //   (c) a ZIP's middle never replaces a point of its own, even when the find sends the middle as its point;
 //   (d) a stored ZIP middle (or none) is still replaced, by the find's point or the middle, as before;
 //   (e) a person's or the Census's point is never changed, even by the find's own point (unchanged, decisions/0058 §15);
-//   (f) a nation's-land hold is unchanged: a listing there keeps its stored point and ListingIdentity still holds the pair.
+//   (f) nations' land (Privacy & 0066 Guard move 2596): a precise point on a nation's land is not kept by this path (live's
+//       write), and ListingIdentity still holds the pair there;
+//   (g) with the land shapes not loaded, no point is kept by this path (live's write).
 //   php recrawl-point.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD; loopback only): it lays its own
 //   bench first (tools/release-b-tests/schema.sql, then handoffs/339-r2/bench.sql), a fresh one each run. Fails on live's code.
 declare(strict_types=1);
@@ -82,10 +84,20 @@ foreach (['staff', 'match'] as $i => $s) {
 $h = CrawlerIngest::upsertEntity($pdo, ['name' => 'Second Mesa Crafts', 'address' => '3 Hwy 264', 'city' => 'Second Mesa', 'state' => 'AZ', 'zip' => '86043', 'phone' => '928-555-0202', 'latitude' => 35.8000, 'longitude' => -110.4000]);
 $hid = (int) $h['entity_id'];
 CrawlerIngest::upsertEntity($pdo, ['name' => 'Second Mesa Crafts', 'address' => '3 Hwy 264', 'city' => 'Second Mesa', 'state' => 'AZ', 'zip' => '86043', 'phone' => '928-555-0202']);
-$t('(f) a listing on a nation\'s land keeps its stored point on a re-crawl with none', $point($hid) === [35.8, -110.4], $point($hid));
+$t('(f) a precise point on a nation\'s land is not kept by a re-crawl with none: the write is live\'s (the ZIP\'s middle)', $point($hid) === [35.83, -110.51], $point($hid));
 $pdo->prepare('UPDATE entities SET category_id = 903 WHERE id = ?')->execute([$hid]);   // a kind that isn't a public place: only the land holds it
 $r = ListingIdentity::resolve($pdo, ['name' => 'Second Mesa Crafts Gallery', 'zip' => '86043', 'phone' => '928-555-0202', 'address' => '3 Hwy 264']);
 $t('(f) and the identity check still holds a name inside another there (never exact)', !empty($r['hits'][0]['held']) && empty($r['exact']), $r);
+
+// (g) the land shapes not loaded (nation_shapes empty: Nations::at would answer null everywhere, Guard move 1278): no point
+// can be told off the land, so none is kept by this path; the write is live's
+$pdo->exec('DELETE FROM nation_shapes');
+$n = CrawlerIngest::upsertEntity($pdo, $rec('Lakeside Tack', '85929', 34.1450, -109.9600));
+$nid = (int) $n['entity_id'];
+CrawlerIngest::upsertEntity($pdo, $rec('Lakeside Tack', '85929'));
+$t('(g) with the nations\' land shapes not loaded, a stored point off the land is not kept (live\'s write: the ZIP\'s middle)', $point($nid) === [34.17, -109.98], $point($nid));
+CrawlerIngest::upsertEntity($pdo, $rec('Lakeside Tack', '85929', 34.1460, -109.9610));
+$t('(g) and the find\'s own point is still written, as live', $point($nid) === [34.146, -109.961], $point($nid));
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
