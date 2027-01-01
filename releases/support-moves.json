@@ -52657,6 +52657,28 @@
    "run": "53165822437",
    "evidence": "Actions run 53165822437 started (call st-3093-270101162642)",
    "session": "st-3093-270101162642"
+  },
+  {
+   "n": 3938,
+   "task": 3083,
+   "ticket": 477,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Checked: ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL 'no migration still marked' (others incl. ok), warning: ReleaseWatch::markDelivery require_once __DIR__.'/DocsRepo.php' (app/lib/ReleaseWatch.php:379, the only such line) resolves to tools/release-gate-tests/DocsRepo.php because the test eval()s the source; the test defines its own stub class DocsRepo. File: tools/release-gate-tests/test_markdelivery_migration.php only. Change: line 12 is the strip list (the eval is line 14): add \"require_once __DIR__ . '/DocsRepo.php';\" as a third entry of the str_replace array, so the eval'd code uses the stub class. No function or site-code change; ReleaseWatch.php and release_job.py untouched. Tests: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print all ok, no FAIL, no warning. Delivery: one-file release for ticket 187 (re-run task #2161 with that file in --files). Tier 1, no money, not high-risk.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php has the DocsRepo.php require_once in its strip list (line 12); php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP prints all ok with no FAIL; shipped as a one-file release for ticket 187 (task #2161 re-run with the file in --files).",
+     "cite": "task #3083 plan; app/lib/ReleaseWatch.php:379"
+    },
+    {
+     "type": "task_done",
+     "task_id": 3083,
+     "evidence": "plan recorded in the result"
+    }
+   ],
+   "session": "st-3083-270101162253"
   }
  ]
 }
