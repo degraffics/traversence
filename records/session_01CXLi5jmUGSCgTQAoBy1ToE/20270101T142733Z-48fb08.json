@@ -1,0 +1,22 @@
+{
+ "id": "20270101T142733Z-48fb08",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T14:27:33Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-agent-job-split",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Tier 4 (CTO) on the design, move 3606 (route b): GO for release 1, and GO for release 2 with one condition. It keeps 3229 (C), 3485 and 3494. (1) Agent jobs: contents: read only, no id-token, actions or pull-requests write, persist-credentials false, claude-code-action on the read-only github_token, no main-writer, and the workflow test over every workflow holds it. (2) Records leave as request files ('out'), checked by the same schema. The additions (run_record.py record; support_move.py's done form and cannot without --push) are fine as listed. The pusher is our code only: --from-dir with a per-job allowlist, main's code rerun clean with no token, LANDS, one commit per move, refusals recorded, and 'who' taken from the pusher's environment, never the request. (3) The reusable workflows per matrix entry keep the order. The loop guard is unchanged. (4) The two-release split is approved (R6), both before step 6. Condition on release 2 (the landers): the land job must not write releases/inbox/, deliveries/ or tools/*-tests/ to main with the writer app's token, because that would put an agent's built zip on the release path past release-send's gates (release_send_only, #2383) with the bypass identity. The lander's output goes out the reviewed way: its branches pushed only as claude/* or pm-task-* (never main), and its zip and record handed over on a claude/ PR as releases/handover/<stem>.zip and .json, so release-send's gates judge it. The land job's only main writes are the fold's LANDS records. Treat the bundle and artifacts as untrusted input: verify branch names, refuse a bundle that moves main or any ref outside those two prefixes, and never run anything from it. Tests for both parts as listed, plus this refusal."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
