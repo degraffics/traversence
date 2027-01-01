@@ -27730,6 +27730,21 @@
     }
    ],
    "session": "st-1490-270101025213"
+  },
+  {
+   "n": 2086,
+   "task": 1498,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1306-261230055111 and -261231055503, cost.json: stop_reason end_turn, one short answer each, no blank) are the one-line 'CANNOT: ...' that tools/batch/release_job.py's SYSTEM prompt allows. Both say the same: task #1306 ('the crawler assigns only Open hubs') was given no crawler source, and the plans record it as a mis-located cause, withdrawn, with the ticket's real request (support-paused.json allow list) already live and verified Go. So the 'no release' failure is the job correctly declining a task that should not be built. It is not a fault in the packet, release_job.py or the Batch lane. Gap: the lane counts a CANNOT as 'no answer', re-sends it (it fails the same way) and raises an alert, when a CANNOT is a stated result. Duplicate check lists 5 earlier tickets (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), likely the same pattern.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the build job for task #1306 answered CANNOT twice (no crawler source given; the cause was judged mis-located and the task withdrawn). Nothing to fix in release_job.py. Suggest: treat a CANNOT answer as a result, not a failed batch: no re-send, no alert, and the task returns as a question to its owner. Close this as a duplicate of the earlier CANNOT alerts, or merge it, after the Project Manager confirms."
+    }
+   ],
+   "session": "st-1498-270101025214"
   }
  ]
 }
