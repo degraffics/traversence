@@ -67054,6 +67054,28 @@
    "run": "53210269000",
    "evidence": "Actions run 53210269000 started (call st-3675-270101223528)",
    "session": "st-3675-270101223528"
+  },
+  {
+   "n": 4941,
+   "task": 3671,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and #3544's No-go. Cause: sendBuildJob only attaches live files whose app/|website|trvgo paths appear in Done tasks' evidence (regex in sendBuildJob), not in the build task's own words. #3544 named SupportRun::toBuildJob with no path, so the job got no files and answered CANNOT. Re-sending gives the same packet, so it is not re-run. #2798 itself is already closed by records (3385e26db). The live file is traverse-3way-sync/sync-app/lib/SupportRun.php; tools/support-step5-tests/build_job_retry.php is in this repo. Decided at Tier II, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run #3544 through the Batch build lane: the job is given only files named by path in Done tasks evidence, so it never saw SupportRun.php. Supply it as a session task (an expedited machinery fix, R0/0184 s8) naming app/lib/SupportRun.php and tools/support-step5-tests/build_job_retry.php by path. Also a follow-up: sendBuildJob should scan the build task text for app/ paths, and send no tools-only task to the Batch lane.",
+     "cite": "SupportRun::sendBuildJob path regex; thread 22:04 No-go; CLAUDE.md R0"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix (session, machinery): in app/lib/SupportRun.php make toBuildJob/sendBuildJob (a) also take app/, website/ and trvgo/ paths named in the build task text so the job is given those files, and (b) not send a task with no app/ or website/ file to the Batch release-job lane (tools-only tasks take the pm-task commit path); add the case to tools/support-step5-tests/build_job_retry.php, it must fail on the old code; run build_job_retry.php, build_job_cannot.php and test_release_job_cannot.php; send by send.py",
+     "action": "task",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3671-270101223353"
   }
  ]
 }
