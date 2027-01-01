@@ -54167,6 +54167,22 @@
     }
    ],
    "session": "st-3172-270101165550"
+  },
+  {
+   "n": 4048,
+   "task": 3166,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3162's release job failed twice (rel-st3162-270101165123, rel-st3162-270101165341) with the same CANNOT: the builder lacks SupportQueue's real support_tickets schema and status handling. The one retry is already used, and a machinery ticket (TRV-20270101-00197) is open. Running it again with the same inputs would fail the same way, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3162 failed twice on missing SupportQueue schema/status inputs. The retry is spent and a rerun with the same inputs would repeat the failure."
+    }
+   ],
+   "session": "st-3166-270101165521"
   }
  ]
 }
