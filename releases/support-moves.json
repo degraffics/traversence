@@ -65463,6 +65463,33 @@
    "run": "53202520892",
    "evidence": "Actions run 53202520892 started (call st-3602-270101212956)",
    "session": "st-3602-270101212956"
+  },
+  {
+   "n": 4828,
+   "task": 3600,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #1484 failed twice (packet mismatch), #2662/#3349/#3558 ended CANNOT on HubOpening.php. Root cause found: the tasks named app/lib/crawler/HubOpening.php, which does not exist. The file is app/lib/HubOpening.php (mirror: traverse-3way-sync/sync-app/lib/HubOpening.php; 183 lines). It defines the meaning: STAGES planned/seeding/budget/soft/open; HubOpening::hubs($pdo) returns hubs with 'stage'; Open = stage 'open'. CrawlQueue.php (seed at ~line 71 queues gaps per geo-hub) and Frontier.php (siteScore, 'places in our hubs first') are in the crawler folder. So the CANNOTs came from a wrong path in our own task text, not missing data.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Open means HubOpening stage = open (HubOpening::hubs(), app/lib/HubOpening.php, NOT app/lib/crawler/). Earlier task text wrongly named app/lib/crawler/HubOpening.php, so three builds ended CANNOT. The fix task is re-issued with the correct path; the gap that a named file missing from the packet gives no warning is already tracked on TRV-20270101-00138.",
+     "cite": "0184 section 8; R0; app/lib/HubOpening.php STAGES; ticket thread 20:45 and 20:50"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3558,
+     "reason": "Named the wrong path (app/lib/crawler/HubOpening.php); replaced by a task with the correct one."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session: read TRV-20261225-00124 request and app/lib/crawler/CrawlQueue.php, app/lib/crawler/Frontier.php and app/lib/HubOpening.php (the last is NOT in the crawler folder; Open = stage open from HubOpening::hubs()). Make the crawler assign and queue only hubs whose stage is open, with a test, and send the release. If it cannot, record a CANNOT naming the missing file.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3600-270101212637"
   }
  ]
 }
