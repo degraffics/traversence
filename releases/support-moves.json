@@ -56197,6 +56197,16 @@
    "run": "53175922963",
    "evidence": "Actions run 53175922963 started (call st-2549-270101174950)",
    "session": "st-2549-270101174950"
+  },
+  {
+   "n": 4202,
+   "task": 2481,
+   "ticket": 523,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (ticket 523, thread of 18 lines, 3 earlier results). Cause: support move 2883 (task #2388, a Diagnostic's decide task on TRV-20261231-00007) was refused by the site because that task type answers with one typed action, closed_duplicate, which must cite the ticket it duplicates or the decision that already sets it; the earlier result was recorded without it. Not a site fault: the refusal worked as designed. The duplicate check on this ticket (runs 1 and 2) lists possible duplicates TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100, TRV-20270101-00026, TRV-20270101-00027, so this is a recurring alert of the same kind. Next: the Project Manager (task #2999) should read TRV-20261231-00007, re-record task #2388 with support_move.py result using a typed closed_duplicate action with its cite, and close or merge this ticket into the earliest duplicate. No grep hit for the refusal text in repo code (it lives on the site). No files changed.",
+   "actions": [],
+   "session": "st-2481-270101174648"
   }
  ]
 }
