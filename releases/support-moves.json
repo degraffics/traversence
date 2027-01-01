@@ -44140,6 +44140,22 @@
    "run": "53123821409",
    "evidence": "Actions run 53123821409 started (call st-2704-270101101049)",
    "session": "st-2704-270101101049"
+  },
+  {
+   "n": 3314,
+   "task": 2710,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and results: task #2010 found the cause (task #1990 sent to release_job without app/scripts/support_tick.php and SupportIntake, so the job answers CANNOT per its SYSTEM prompt); the PM ruling on #2458 recorded it and task #2703 re-runs with those files. The #2009 No-go is only a stopped duplicate/ADR check, so a re-run adds nothing.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by task #2010 and ruled on #2458: task #1990 was sent without app/scripts/support_tick.php and app/lib/SupportIntake.php; fix is task #2703 (re-run with those files, or build by a session)."
+    }
+   ],
+   "session": "st-2710-270101101144"
   }
  ]
 }
