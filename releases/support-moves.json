@@ -36367,6 +36367,23 @@
    "verdict": "go",
    "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
    "at": "2027-01-01T07:29:53Z"
+  },
+  {
+   "n": 2746,
+   "task": 2349,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change): tools/batch/release_job.py (SYSTEM prompt, job()) is correct and stays byte-identical; its designed 'CANNOT: <why and what it needs>' answer is what both failed jobs (rel-st1247-261228172106, rel-st1247-261229231508; 1 answer each, 0 blank, end_turn, ~$0.042) returned, per tasks #1304/#1886/#2347. Cause: under-supplied job. Change: task #2348 re-runs task #1247 on TRV-20261225-00124 via 'python3 tools/batch/release_job.py --ticket <id> --id <new job id> --prompt <the change> --files app/lib/SupportIntake.php app/lib/SupportQueue.php app/config/support-intake-map.json <upload-targets.php path> <support-ticket-console.php path> ...' (plus support-console.php and api/support.php for the staff Create ticket form), split into one file per job, sharing files in one jobs.jsonl, if over the 40.7k input-token size; the form job also carries release 1's access code and the SupportIntake::receive contract. Tests: none for this ticket (no code changes); the re-run's release.json names its own test, which send.py's door runs. Files changed here: none. Proof: read support-packet.json and release_job.py; I ran no test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1247 on TRV-20261225-00124 is re-run as a Batch job (or one job per file) with SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php supplied, and its answer is a release (not CANNOT) that send.py accepts; tools/batch/release_job.py is unchanged.",
+     "cite": "decisions/0184 section 1 (Alert playbook); tasks #1304, #2347"
+    }
+   ],
+   "session": "st-2349-270101072718"
   }
  ]
 }
