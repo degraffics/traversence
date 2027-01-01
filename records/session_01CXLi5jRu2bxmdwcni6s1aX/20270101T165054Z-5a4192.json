@@ -1,0 +1,26 @@
+{
+ "id": "20270101T165054Z-5a4192",
+ "session": "session_01CXLi5jRu2bxmdwcni6s1aX",
+ "at": "2027-01-01T16:50:54Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "570",
+  "--gate",
+  "planning",
+  "--verdict",
+  "go",
+  "--sha",
+  "6553b433f79225760b04c40805e490859bf1886acb3aaca131b7611d61c8c426",
+  "--role",
+  "Project Manager",
+  "--note",
+  "Inside #570's scope (R&Q advisory on #562 move 3484, ticket move 3496): zip holds only app/lib/DocsRepo.php (new private keepSecret(): umask 077 + fopen 'x' temp beside the cache, atomic rename; appToken's cache write now uses it) and FAQ 170-team/0090, matching release.json scope. No decision sets the cache's mode (git grep decisions/ for DocsRepo, installation token, token cache, 0600: none), so nothing already set is contradicted; the pattern reuses what's live (CompanyIdentity.php:255, StagingSite.php:772 per 570-map.json); no new setting, table or page. R5 link: a live harm, the site's GitHub App write credential to the docs repo readable by other accounts in the write-then-chmod window; it protects the records path every release depends on. Tests: site_app_token.php 38/0, now_big.php 13/0; PHP 8.0 (R37)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jRu2bxmdwcni6s1aX"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jRu2bxmdwcni6s1aX)"
+}
