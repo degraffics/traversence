@@ -1,0 +1,172 @@
+{
+ "ticket": 518,
+ "release": "thread-words-518",
+ "checked_against": "degraffics/traverse-3way-sync main (Sync 2027-01-01 17:45 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:staffWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:threadWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:whoWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:taskKind"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:staffWords",
+  "app/lib/SupportRun.php:undoOf",
+  "app/lib/SupportRun.php:nextOf"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:threadWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "runs once more",
+     "undo: line #",
+     "(st-pm)",
+     "task #",
+     "staffWords",
+     "threadWords",
+     "whoWords",
+     "plain words"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:staffWords (the thread's one words helper: a decide task's key and a stopped task's question; extended beside it, its output unchanged)",
+     "app/admin/support-ticket-console.php:tv_support_ticket_page (the title lines already read in people's words, #2563; the raw line is behind ▾, B2)",
+     "app/lib/SupportRun.php:block (writes the No-go and Retry lines; stored words unchanged: SupportRun and the tests find lines by them)",
+     "app/lib/SupportRun.php:said (writes \"Applied (<source>, <who>): undo: line #N: …\"; stored words unchanged)",
+     "deliveries/admin-words-1503.json:2 (release 941: record numbers out of staff text, the precedent 2828 names)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:whoWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "runs once more",
+     "undo: line #",
+     "(st-pm)",
+     "task #",
+     "staffWords",
+     "threadWords",
+     "whoWords",
+     "plain words"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:staffWords (the thread's one words helper: a decide task's key and a stopped task's question; extended beside it, its output unchanged)",
+     "app/admin/support-ticket-console.php:tv_support_ticket_page (the title lines already read in people's words, #2563; the raw line is behind ▾, B2)",
+     "app/lib/SupportRun.php:block (writes the No-go and Retry lines; stored words unchanged: SupportRun and the tests find lines by them)",
+     "app/lib/SupportRun.php:said (writes \"Applied (<source>, <who>): undo: line #N: …\"; stored words unchanged)",
+     "deliveries/admin-words-1503.json:2 (release 941: record numbers out of staff text, the precedent 2828 names)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:taskKind",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "runs once more",
+     "undo: line #",
+     "(st-pm)",
+     "task #",
+     "staffWords",
+     "threadWords",
+     "whoWords",
+     "plain words"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:staffWords (the thread's one words helper: a decide task's key and a stopped task's question; extended beside it, its output unchanged)",
+     "app/admin/support-ticket-console.php:tv_support_ticket_page (the title lines already read in people's words, #2563; the raw line is behind ▾, B2)",
+     "app/lib/SupportRun.php:block (writes the No-go and Retry lines; stored words unchanged: SupportRun and the tests find lines by them)",
+     "app/lib/SupportRun.php:said (writes \"Applied (<source>, <who>): undo: line #N: …\"; stored words unchanged)",
+     "deliveries/admin-words-1503.json:2 (release 941: record numbers out of staff text, the precedent 2828 names)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "the thread words (pure, 21 checks)",
+   "expected": "21 of 21: retry, No-go, Undo, refused Undo, task #N, line #N, call ids, (st-pm) and staff codes in plain words; staffWords unchanged",
+   "stage": "Build",
+   "tool": "tools/support-words-tests/thread_words.php"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a ticket's \"What has happened\" with a retry, a No-go and an Undo line",
+   "expected": "each line in plain words: no \"line #\", \"task #\", \"(st-pm)\" or staff code, no brackets inside brackets; Who shows names only; each line's ▾ still holds the stored line",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
