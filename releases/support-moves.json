@@ -44233,6 +44233,28 @@
    "run": "53124340014",
    "evidence": "Actions run 53124340014 started (call st-2018-270101101537)",
    "session": "st-2018-270101101537"
+  },
+  {
+   "n": 3322,
+   "task": 2721,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Code fix (tooling/input), no site data or setting change. Cause chain: (1) #1990 was sent without app/scripts/support_tick.php; (2) the re-run #2703 added it, but the job's own packet dropped app/lib/SupportIntake.php (shown 'not carried: the packet is at its size limit'), so runApproved's rolling batch (SupportIntake.php runApproved; mirrors at handoffs/support-step5-r5*/build/app/lib/SupportIntake.php) was still absent and release_job.py's CANNOT rule answered correctly. tools/support-step5-tests/rolling.php does not exist yet. PLAN: no change to tools/batch/release_job.py. Build by a Release & QA session, not the Batch job: read runApproved from the live mirror (sync-app/lib/SupportIntake.php), write tools/support-step5-tests/rolling.php (php rolling.php $SITE_APP, sqlite/MariaDB test DB, no live DB) with four checks matching the ticket's Done-when lines: 10 taken in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing. Tests: that file itself, plus existing tools/support-step5-tests/build-job-retry-test.php unchanged. Follow-up (separate, machinery ticket TRV-20270101-00146 already open): when a named file exceeds the packet size limit, the job should slice the function or fail loud instead of silently sending 'not carried'.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I: build #1990 (tools/support-step5-tests/rolling.php) by a session reading SupportIntake::runApproved from the mirror; the Batch job cannot, because its packet drops SupportIntake.php at the size limit. release_job.py unchanged.",
+     "cite": "tools/batch/release_job.py CANNOT rule; task #2703 result; packet note: not carried, size limit"
+    },
+    {
+     "type": "task_add",
+     "task": "Build tools/support-step5-tests/rolling.php by a session: four checks (10 taken in at Incoming; none more while any open; next 10 once all Closed; second run adds nothing) against SupportIntake::runApproved, read from the live mirror; run it with php tools/support-step5-tests/rolling.php \"$SITE_APP\" and cite PASS lines",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-2721-270101101505"
   }
  ]
 }
