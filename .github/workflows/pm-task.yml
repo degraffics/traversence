@@ -2,6 +2,13 @@ name: PM task call
 # #2061 r2e: the run's name carries its ticket, so a failed run is recorded on it (run-failures.yml)
 run-name: 'pm-task #${{ github.event.client_payload.ticket }} ${{ github.event.client_payload.kind }} ${{ github.event.client_payload.call }}'
 # decisions/0182 §2.3–2.4 (release 2, move 923): the Project Manager calls a session for one task on one ticket.
+# sm-agent-job-split release 2 (support move 3493; the CTO's Go and condition, move 3609): the agent never holds a token that can write.
+# gate (our code), prep (our code, a verify's own live read and its record), task (the agent: contents read only, no credential kept,
+# claude-code-action on the read-only token; its records go out as requests, records.py's 'out' way, and what it built as a git bundle
+# and files in a sealed hand-off), land (our code, GITHUB_TOKEN only: the bundle's claude/* and pm-task-* branches pushed and a release
+# handed over on a claude/ PR for release-send's gates, tools/pm-task/handoff_land.py; never main) and report (our code: the requests
+# folded into main, records_fold.py --from-dir, ALLOW and the call's own identity only; the claims given back; the outcome).
+# Tests: tools/workflow-tests/test_agent_job_split.py.
 on:
   repository_dispatch:
     types: [pm-task]
@@ -9,6 +16,8 @@ concurrency:
   group: pm-task-${{ github.event.client_payload.ticket }}
   cancel-in-progress: false
 permissions: {}
+env:
+  ALLOW: queue.py:release,queue.py:record,run_record.py:record   # the records a task call's agent may make (never a gate, a claim or a stage)
 jobs:
   gate:
     # The proving set's gate is retired (Jason, 2026-12-16 ~15:25 UTC, #2035 move 13497: "remove the proving set so it doesn't gate our
@@ -20,6 +29,7 @@ jobs:
       contents: write   # r6g: a skipped call's outcome is a queue record
     outputs:
       ok: ${{ steps.g.outputs.ok }}
+      support: ${{ steps.start.outputs.support }}
     steps:
       # #2067 r6g (the CEO/PM's throughput finding, move 18748): a call that only repeats itself isn't run: a verify whose ticket was typed
       # verify-unread twice on the same page (#139, #2144), a scope/collect/approve call whose question already has its answer (#99, #151).
@@ -53,21 +63,94 @@ jobs:
             python3 tools/page-audit/run_record.py record "$TICKET" outcome --as "$AS" --note "Task call $CALL: asked · $line" || true
             echo "::notice::call $CALL isn't run: $line"
           fi
-  task:
+      # sm-agent-job-split r2 (the PM, on PR #3167): an apply call's build starts on its support ticket as the call's own session, from the
+      # dispatch and before the agent, so its handover passes release-send's builder check as a session's does (handoff_land.py start)
+      - id: start
+        name: The apply call's start on its support ticket
+        if: steps.g.outputs.ok == 'true' && github.event.client_payload.kind == 'apply'
+        env:
+          TICKET: ${{ github.event.client_payload.ticket }}
+          CALL: ${{ github.event.client_payload.call }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "pm-task"; git config user.email "pm-task@users.noreply.github.com"
+          python3 tools/pm-task/handoff_land.py start --tickets "$TICKET" --call "$CALL" --run-url "$RUN_URL"
+  prep:
+    # sm-agent-job-split: a verify's own live read runs here, in our code, before the agent: it dispatches live-read.yml and records its
+    # reads on the ticket, which the agent job (contents read only) can't. Its files go to the task job sealed.
     needs: gate
-    if: needs.gate.outputs.ok == 'true'
+    if: needs.gate.outputs.ok == 'true' && github.event.client_payload.kind == 'verify'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
+    permissions:
+      contents: write   # verifier_read.py --record: its reads on the ticket
+      actions: write    # it dispatches live-read.yml
+    env:
+      TICKET: ${{ github.event.client_payload.ticket }}
+      CALL: ${{ github.event.client_payload.call }}
+      AS: ${{ github.event.client_payload.as }}
+      QUEUE_AS: ${{ github.event.client_payload.as }}
+    outputs:
+      dw_done: ${{ steps.vread.outputs.dw_done }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - uses: ./.github/actions/site-test-setup
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          db: false
+      - name: Git identity for the call's queue records
+        run: |
+          git config --global user.name "PM task call"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # #2067 r2j (the CEO, 2026-12-17: half the day's failed verifies failed because the verifier couldn't look: #3, #43, #48, #139):
+      # the pages the ticket's Done when names, from the brief's "- Done when:" line (donewhen.py pages: paths, admin labels, old files)
+      - name: The pages its Done when names
+        env:
+          BRIEF: ${{ github.event.client_payload.brief }}
+        run: |
+          python3 tools/page-audit/donewhen.py pages --brief "$BRIEF" --mirror traverse-3way-sync --out dw-pages.json || echo '{"pages": []}' > dw-pages.json
+      # #2067 r5 (decisions/0183's note of 2026-12-17, stage A: "the verifier starts its own live read"): #2090's verify needed the live
+      # Report and #1126's Confirm failed twice as unread, because the verifier's session couldn't start a read (queue.py report: 403) and
+      # a session had to run live-read by hand (run 50079126763). The job, with its own token, dispatches live-read.yml for what the
+      # Done when names (its pages, the Report, the expected times), waits, reads the artifact, records pass/fail/unread on the ticket
+      # with the run's link, and hands it to the verifier as live-read/verifier.json (tools/pm-task/verifier_read.py). Evidence, never
+      # the verdict: only the verifier's "Verify: pass" sets Done.
+      - id: vread
+        name: The verifier's own live read (dispatched, its run linked on the ticket)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRIEF: ${{ github.event.client_payload.brief }}
+          LIVE_READ_KEY: ${{ secrets.LIVE_READ_KEY }}   # sm-liveread-artifact: opens live-read.yml's sealed artifact (then deletes it)
+        run: |
+          python3 tools/pm-task/verifier_read.py run --dw dw-pages.json --ticket "$TICKET" --call "$CALL" --out live-read --record || echo "::warning::the verifier's own live read didn't finish; the job's read below stands"
+          python3 -c "import json; d=json.load(open('live-read/verifier.json')); v=[r for r in d['reads'] if r['read']=='verify']; print('dw_done=' + ('1' if v and v[0]['status'] != 'unread' else '0'))" >> "$GITHUB_OUTPUT" 2>/dev/null || echo "dw_done=0" >> "$GITHUB_OUTPUT"
+          mkdir -p live-read
+      - uses: ./.github/actions/sealed-upload   # live data, a public repository: sealed
+        with:
+          name: pm-task-prep
+          path: |
+            dw-pages.json
+            live-read/
+          key: ${{ secrets.LIVE_READ_KEY }}
+          retention-days: '1'
+  task:
+    needs: [gate, prep]
+    if: always() && needs.gate.outputs.ok == 'true' && needs.prep.result != 'failure' && needs.prep.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event.client_payload.minutes || 30 }}
     permissions:
-      contents: write
-      id-token: write
-      actions: write          # land.py asks release-ping.yml directly: a merge made with this token starts no push workflow
-      pull-requests: write    # land.py merges the call's PR (#628)
+      contents: read   # sm-agent-job-split: the agent never holds a token that can write (its records go out as requests, its work as a bundle)
     outputs:
-      status: ${{ steps.outcome.outputs.status }}
-      line: ${{ steps.outcome.outputs.line }}
-      land_why: ${{ steps.land.outputs.why }}
+      read_ok: ${{ steps.read.outputs.ok }}
+      re_read: ${{ steps.claude2.outputs.execution_file != '' && '1' || '' }}   # #2067 r2j: the second look's unread is the machinery's
     env:
+      TV_RECORDS_OUT: /tmp/tv-records-out   # records.py 'out': queue.py and run_record.py write their requests here; report folds them
+      CHECKOUT_LOCAL: '1'   # claims are the job's own working copy only (send.py's zip check reads them); release-send claims on its land
       TICKET: ${{ github.event.client_payload.ticket }}
       KIND: ${{ github.event.client_payload.kind }}
       CALL: ${{ github.event.client_payload.call }}
@@ -90,6 +173,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false   # no credential in the checkout the agent works in
       - name: Check the brief's payload
         run: python3 tools/pm-task/outcome.py check
       # #2377 (move 20815): the one test setup: the live mirror (traverse-3way-sync, laid out as site/app and site/website), the test
@@ -108,30 +192,14 @@ jobs:
       # #628 (CEO, 2026-12-10: #21's verify, run 48598266078, never started: "staff sign-in TRV-0002 couldn't reach the site in 3 tries"):
       # the site not answering is the machinery's, retried here with waits; if it still can't be read, no session is called and the
       # outcome says so as the machinery's (outcome.py MACHINERY_SITE), never the ticket's failure.
-      # #2067 r2j (the CEO, 2026-12-17: half the day's failed verifies failed because the verifier couldn't look: #3, #43, #48, #139):
-      # the pages the ticket's Done when names, from the brief's "- Done when:" line (donewhen.py pages: paths, admin labels, old files)
-      - name: The pages its Done when names
+      # sm-agent-job-split: the Done when's pages and the verifier's own live read come from the prep job (our code), sealed
+      - name: The Done when's pages and the verifier's own read, from prep
         if: github.event.client_payload.kind == 'verify'
-        env:
-          BRIEF: ${{ github.event.client_payload.brief }}
-        run: |
-          python3 tools/page-audit/donewhen.py pages --brief "$BRIEF" --mirror traverse-3way-sync --out dw-pages.json || echo '{"pages": []}' > dw-pages.json
-      # #2067 r5 (decisions/0183's note of 2026-12-17, stage A: "the verifier starts its own live read"): #2090's verify needed the live
-      # Report and #1126's Confirm failed twice as unread, because the verifier's session couldn't start a read (queue.py report: 403) and
-      # a session had to run live-read by hand (run 50079126763). The job, with its own token, dispatches live-read.yml for what the
-      # Done when names (its pages, the Report, the expected times), waits, reads the artifact, records pass/fail/unread on the ticket
-      # with the run's link, and hands it to the verifier as live-read/verifier.json (tools/pm-task/verifier_read.py). Evidence, never
-      # the verdict: only the verifier's "Verify: pass" sets Done.
-      - id: vread
-        name: The verifier's own live read (dispatched, its run linked on the ticket)
-        if: github.event.client_payload.kind == 'verify'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRIEF: ${{ github.event.client_payload.brief }}
-          LIVE_READ_KEY: ${{ secrets.LIVE_READ_KEY }}   # sm-liveread-artifact: opens live-read.yml's sealed artifact (then deletes it)
-        run: |
-          python3 tools/pm-task/verifier_read.py run --dw dw-pages.json --ticket "$TICKET" --call "$CALL" --out live-read --record || echo "::warning::the verifier's own live read didn't finish; the job's read below stands"
-          python3 -c "import json; d=json.load(open('live-read/verifier.json')); v=[r for r in d['reads'] if r['read']=='verify']; print('dw_done=' + ('1' if v and v[0]['status'] != 'unread' else '0'))" >> "$GITHUB_OUTPUT" 2>/dev/null || echo "dw_done=0" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/sealed-download
+        with:
+          name: pm-task-prep
+          path: .
+          key: ${{ secrets.LIVE_READ_KEY }}
       - id: read
         name: A verify call reads the live site first (read-only, as the test Executive)
         if: github.event.client_payload.kind == 'verify'
@@ -143,7 +211,7 @@ jobs:
           OUT: live-read
           # #2067 r2j: every page its Done when names (admin as the test Executive, public signed out; 1280 and 390); #2067 r5: not again
           # when the verifier's own read above read them (copied in below), so the site is read once
-          DW_PAGES: ${{ steps.vread.outputs.dw_done == '1' && 'none.json' || 'dw-pages.json' }}
+          DW_PAGES: ${{ needs.prep.outputs.dw_done == '1' && 'none.json' || 'dw-pages.json' }}
           SCHEMA: '1'               # #2067 r2j: the live tables' structure (no rows) into live-read/schema.sql for the test database
         run: |
           for wait in 0 60 180; do   # Chromium: the one setup above (#2377)
@@ -157,7 +225,7 @@ jobs:
           echo "ok=0" >> "$GITHUB_OUTPUT"
           exit 1
       - name: The verifier's own read of the Done when's pages, where the verifier looks (#2067 r5)
-        if: always() && github.event.client_payload.kind == 'verify' && steps.vread.outputs.dw_done == '1'
+        if: always() && github.event.client_payload.kind == 'verify' && needs.prep.outputs.dw_done == '1'
         run: cp -f live-read/verifier/verify/donewhen.json live-read/verifier/verify/dw-* live-read/ 2>/dev/null || true
       # #2067 r2j (#14's verify: m2b "couldn't run here (no schema in the test database)"): the live tables' structure, read above
       # (config/verify_schema, no rows), in the test databases a named test uses: lv_main, and tvh (the design harness's, tools/order-tests)
@@ -176,8 +244,10 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
           prompt: |
             ${{ github.event.client_payload.brief }}
+            ${{ needs.gate.outputs.support != '' && format('- release.json''s "ticket" is support ticket {0}: the job hands your zip over for release-send''s gates, read on that ticket (sm-agent-job-split).', needs.gate.outputs.support) || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files laid out as a site root ($SITE_APP is its app/, beside website/: php tools/<x>-tests/<t>.php "$SITE_APP"). It is a test database, never the live one.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/donewhen.json (#2067 r2j): every page this ticket''s Done when names, read before you (admin pages as the test Executive, public pages signed out, at 1280 and 390): for each, read true/false (and why), its file in live-read/ (dw-<page>-<width>.txt: the page''s text, then its buttons and links by name, so an icon button''s title such as Undo is there) and whether the Done when''s quoted words are on it. A page the read couldn''t open is never the ticket''s failure: when a part can''t be judged because its page or test couldn''t be read or run here, end RESULT: unread — <the pages by path, comma-separated, and why>, never RESULT: fail; the job reads them again once and asks you again. RESULT: fail is for a part you saw, on a page that was read, that isn''t true. A part that shows only after a form that reads (method get) is read by that form''s address with its query (e.g. /admin/promotions.php?kit=1&listing=<a test listing''s number from the live mirror or queue.json>): name it in RESULT: unread and the re-read opens it; a part that needs a press that changes something (a POST) or a live event that hasn''t happened is said as such. The test databases lv_main and tvh hold the live tables'' structure (live-read/schema.json says how many; no rows): run a test that uses the design harness (tools/order-tests: its seeds name tvh) with DB_DATABASE=tvh.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/verifier.json (#2067 r5): the verifier''s own live read, dispatched by this job (live-read.yml): each read (the Done when''s pages, the Report, the expected times) with pass, fail or unread, its line and its run''s link, already recorded on the ticket; its files are in live-read/verifier/<read>/ (the live Report''s text: live-read/verifier/report/report.txt; the expected-time summary: live-read/verifier/expected/queue.json). Judge on them and cite the run''s link in your verdict.' || '' }}
@@ -217,6 +287,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
           prompt: |
             ${{ github.event.client_payload.brief }}
             - A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv; lv_main and tvh hold the live tables' structure, no rows): a Done when that asks for a test runs it here against the live mirror's files laid out as a site root ($SITE_APP is its app/, beside website/); a design-harness test (tools/order-tests) with DB_DATABASE=tvh.
@@ -226,27 +297,20 @@ jobs:
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }}${{ contains(fromJSON('["haiku","sonnet","opus"]'), github.event.client_payload.model) && format(' --model {0}', github.event.client_payload.model) || '' }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
         env:
           CLAUDE_CODE_EFFORT_LEVEL: ${{ contains(fromJSON('["low","medium","high"]'), github.event.client_payload.effort) && github.event.client_payload.effort || '' }}
-      # #628: an apply's release reaches main by code, not by the session's hand. Call 21-261210163003 said "done · … PR #2175 open to
-      # merge": the PR conflicted on the generated deliveries/README.md (main moved meanwhile) and nothing reached releases/inbox until
-      # the CEO merged it. land.py merges the call's PR; on a conflict in generated files it rebuilds the branch on main, regenerates
-      # the README with deliveries.py and retries. The report job then posts "done" only when the zip is in main's history.
-      - id: land
-        name: Land an apply's release on main
+      # sm-agent-job-split (the CTO's condition, move 3609): what the agent built leaves as data for the land job (our code): its local
+      # branches as a git bundle (main only when it moved: the land job then refuses the whole bundle), the zip send.py wrote and its
+      # delivery record when nobody committed them, and the tests under tools/*-tests/ it wrote or changed (#2067 r2h). Nothing here pushes.
+      - id: bundle
+        name: The agent's work, as a bundle and files (nothing pushed)
         if: always() && github.event.client_payload.kind == 'apply'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/pm-task/land.py --from-call || true
-      - name: The call's claims end with its run (#2061, Jason's move 14443)
-        if: always()
-        # a sent zip is in releases/inbox, where the zip check guards its files while in flight
-        run: python3 tools/page-audit/checkout.py release --session "$QUEUE_AS" || true
-      - id: outcome
-        if: always()
-        env:
-          EXEC_FILE: ${{ steps.claude2.outputs.execution_file || steps.claude.outputs.execution_file }}
-          READ_OK: ${{ steps.read.outputs.ok }}
-          RE_READ: ${{ steps.claude2.outputs.execution_file != '' && '1' || '' }}   # #2067 r2j: the second look's unread is the machinery's
-        run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
+        run: |
+          mkdir -p lander
+          # a branch with commits of its own (main too, when the agent committed on it: the land job refuses that bundle whole)
+          refs=$(git for-each-ref --format='%(refname)' refs/heads | while read -r r; do
+            [ "$(git rev-list --count "$r" --not --remotes=origin)" != 0 ] && echo "$r"; done)
+          [ -z "$refs" ] || git bundle create lander/lander.bundle $refs --not --remotes=origin || true
+          git status --porcelain --untracked-files=all --no-renames -- releases/inbox deliveries tools | sed 's/^...//' | grep -E '^(releases/inbox/[^/]+\.zip|deliveries/[^/]+\.json|tools/[A-Za-z0-9_-]+-tests/.+)$' > lander/paths.txt || true
+          { echo 'paths<<EOF_LANDER_PATHS'; echo lander/lander.bundle; cat lander/paths.txt; echo 'EOF_LANDER_PATHS'; } >> "$GITHUB_OUTPUT"
       # #628: the session's own steps, kept with the run for one day as live-read.yml keeps its pages (never committed). The job's log
       # hides them ("full output hidden"), so a failed call's cause (#843's call 843-261210132838) could only be inferred, not cited.
       # sm-liveread-artifact (move 1236): the steps and live-read/ hold live data and the repository is public: kept sealed to LIVE_READ_KEY
@@ -262,24 +326,69 @@ jobs:
             dw-pages.json
           key: ${{ secrets.LIVE_READ_KEY }}
           retention-days: 1
+      - name: The hand-off to land and report (its record requests, the execution file, its work; sealed)
+        if: always()
+        uses: ./.github/actions/agent-handoff
+        with:
+          name: pm-task-handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+          exec-file: ${{ steps.claude2.outputs.execution_file || steps.claude.outputs.execution_file }}
+          paths: |
+            live-read/donewhen.json
+            ${{ steps.bundle.outputs.paths }}
+  land:
+    # sm-agent-job-split (the CTO's condition, move 3609): our code only, never the agent, and never the records-writer app's token: the
+    # bundle's claude/* and pm-task-* branches are pushed (main or any other ref refuses the whole bundle) and a release is handed over
+    # on a claude/ PR (releases/handover/<stem>.zip and .json) for release-send's gates. Nothing here writes main.
+    needs: [gate, task]
+    if: always() && needs.task.result != 'skipped' && github.event.client_payload.kind == 'apply'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write         # the agent's branches (claude/*, pm-task-*) and the handover branch, never main
+      pull-requests: write    # the handover's PR, and a tools-only branch's
+    outputs:
+      why: ${{ steps.land.outputs.why }}
+      line: ${{ steps.land.outputs.line }}
+      zip: ${{ steps.land.outputs.zip }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # the bundle's prerequisites are main's history
+      - uses: ./.github/actions/sealed-download
+        continue-on-error: true   # a task job that uploaded nothing hands over nothing
+        with:
+          name: pm-task-handoff
+          path: ${{ runner.temp }}/handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+      - id: land
+        name: Hand the call's work over the reviewed way (tools/pm-task/handoff_land.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TICKET: ${{ github.event.client_payload.ticket }}
+          CALL: ${{ github.event.client_payload.call }}
+          SUPPORT: ${{ needs.gate.outputs.support }}   # where the gate job recorded the call's start
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config --local core.hooksPath /dev/null
+          python3 tools/pm-task/handoff_land.py --dir "$RUNNER_TEMP/handoff" --tickets "$TICKET" --call "$CALL" --support "$SUPPORT" --run-url "$RUN_URL" || true
   report:
-    needs: task
+    needs: [task, land]
     if: always()
     runs-on: ubuntu-latest
     environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: write   # the agent's folded records, the claims given back and the outcome, on main; our code only
       actions: write
     env:
       TICKET: ${{ github.event.client_payload.ticket }}
       KIND: ${{ github.event.client_payload.kind }}
       CALL: ${{ github.event.client_payload.call }}
       AS: ${{ github.event.client_payload.as }}
-      LAND_WHY: ${{ needs.task.outputs.land_why }}
+      QUEUE_AS: ${{ github.event.client_payload.as }}
+      LAND_WHY: ${{ needs.land.outputs.why }}
       JOB_RESULT: ${{ needs.task.result }}
-      STATUS: ${{ needs.task.outputs.status }}
-      LINE: ${{ needs.task.outputs.line }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v6
@@ -292,7 +401,34 @@ jobs:
       - run: |
           git config --global user.name "PM task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: bind
+        name: The call's own identity (its dispatch's as, its ticket; R&Q, move 3693)
+        run: |
+          python3 -c 'import json,os; e=os.environ; print("json=" + json.dumps({"--as": [e["AS"]], "--session": [e["AS"]], "--ticket": [e["TICKET"]], "@work": [e["TICKET"]]}))' >> "$GITHUB_OUTPUT"
+      - id: fold
+        name: The agent's records on main (schema-checked, ALLOW and its own identity only, main's code)
+        if: needs.task.result != 'skipped'   # a call the gate didn't run has no agent and no hand-off
+        uses: ./.github/actions/agent-land
+        with:
+          name: pm-task-handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+          allow: ${{ env.ALLOW }}
+          bind: ${{ steps.bind.outputs.json }}
+      - id: outcome
+        name: The call's verdict, read here from its execution file (main's code)
+        if: needs.task.result != 'skipped'   # as before the split: a call not run posts its job's result alone
+        env:
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
+          READ_OK: ${{ needs.task.outputs.read_ok }}
+          RE_READ: ${{ needs.task.outputs.re_read }}
+          DW_FILE: ${{ steps.fold.outputs.dir }}/files/live-read/donewhen.json
+        run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
+      - name: The call's claims end with its run (#2061, Jason's move 14443)
+        run: python3 tools/page-audit/checkout.py release --session "$QUEUE_AS" || true
       - name: Post the outcome to the ticket (a queue record)
+        env:
+          STATUS: ${{ steps.outcome.outputs.status }}
+          LINE: ${{ steps.outcome.outputs.line }}
         run: python3 tools/pm-task/outcome.py post
       - name: Ask the live site to apply the call's moves now (queue ping)
         # A push made with the workflow's own token starts no other workflow, and GitHub's 10-minute schedule can lag an

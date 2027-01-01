@@ -83,8 +83,8 @@ def test_lock_hands_the_next_candidates_to_its_plan_file():
 
 
 def test_pm_run_plan_job_uses_plan_take():
-    wf = yaml.safe_load(open(os.path.join(ROOT, '.github', 'workflows', 'pm-run.yml')))
-    run = '\n'.join(s.get('run', '') for s in wf['jobs']['plan']['steps'])
+    wf = yaml.safe_load(open(os.path.join(ROOT, '.github', 'workflows', 'pm-run-plan.yml')))   # sm-agent-job-split: pm-run's plan calls it
+    run = '\n'.join(s.get('run', '') for s in wf['jobs']['plan-start']['steps'])
     assert 'triage.py plan-take "$P"' in run and '--locks releases/pm-locks.json' in run and 'takes its next candidate' in run
     assert 'triage.py taken "$i"' not in run, 'the per-ticket drop is plan-take now'
 

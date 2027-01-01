@@ -1,5 +1,5 @@
 """#2061 r2e: the deciding PM's repeats, watched conditions, held tickets and each ticket's own verdict, on the live cases."""
-import json, os, sys, tempfile
+import re, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import triage as T
 import run_failure as F
@@ -120,7 +120,10 @@ def test_failed_runs_recorded_on_their_ticket_or_lane():
     wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', 'run-failures.yml')).read()
     names = []
     for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows')):
-        if f.endswith('.yml') and f != 'run-failures.yml':
+        # sm-agent-job-split: a workflow only ever called (workflow_call, pm-run-plan.yml and pm-run-deliver.yml) runs inside its
+        # caller's run, whose failure run-failures.yml already watches; it has no run of its own to watch
+        if f.endswith('.yml') and f != 'run-failures.yml' and not re.search(r'(?m)^on:\s*\n\s+workflow_call:\s*$(?![\s\S]*^\s+(push|schedule|workflow_dispatch|repository_dispatch|pull_request)\b)',
+                                                                       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', f)).read()):
             for ln in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', f)):
                 if ln.startswith('name:'):
                     names.append(ln.split(':', 1)[1].strip()); break

@@ -27,6 +27,11 @@ refused (the run's GitHub App can't push one; a session lands it), and a branch 
 commits put on main's tip first, so its push carries main's workflow files (#2067: pm-run 49994301902's #201 was refused). "Landed" only when main holds the branch's
 commit; the line names it ("pm-task-<call> is in main (<commit>)"), and outcome.py and the site each check main again.
 
+sm-agent-job-split release 2 (the CTO's condition, move 3609): pm-task.yml and pm-run-deliver.yml no longer run --from-call. Their agent
+jobs hold contents: read only, and their land jobs hand the work over the reviewed way (tools/pm-task/handoff_land.py: claude/* and
+pm-task-* branches, a release on a claude/ PR for release-send's gates, never main). outcome.py and handoff_land.py still use this
+module's helpers (call_zip, on_main, in_main, outside, workflows, GH).
+
 Uses git and `gh api` (GH_TOKEN). Tests: test_land.py (a local bare origin; the GitHub calls are a seam).
 """
 import argparse, json, os, re, subprocess, sys, tempfile, time
