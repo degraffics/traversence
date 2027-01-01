@@ -56035,6 +56035,22 @@
     }
    ],
    "session": "st-2997-270101174154"
+  },
+  {
+   "n": 4189,
+   "task": 3256,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3246's release job CANNOT build because the fix needs whole files (SupportRun.php over the 150000-byte cap, the SYSTEM text, release_job.py), the same cause as this ticket. The build job already failed twice and machinery ticket TRV-20270101-00209 is open. A rerun would hit the same limit, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3246 cannot build: the fix needs whole files over the job cap, the cause being fixed. A rerun would fail the same way; machinery ticket TRV-20270101-00209 is open."
+    }
+   ],
+   "session": "st-3256-270101174152"
   }
  ]
 }
