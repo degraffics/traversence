@@ -52431,6 +52431,21 @@
    "key": "sm-agent-job-split",
    "context_k": 85,
    "at": "2027-01-01T16:22:10Z"
+  },
+  {
+   "n": 3922,
+   "event": "record",
+   "kind": "result",
+   "note": "Cause: release-live's holder() finds sends only via sent_by() (Work-queue release moves; release-send writes none), and the wake read the zip from main's inbox (gone once taken) and the builder from main's handover json (removed by release-send's commit), so the builder's no-release claims on #963's and #965's files were never matched; archived state played no part. Fix: PR #3171 head 8f8ba44c: checkout.release_commit() reads the builder from release-send's commit, release_live() returns builder_claims(), cmd_wake reads the zip from that commit (2973). Test test_claims_on_live_builder.py (6, the two real cases) plus claims, wake and release_send tests pass.",
+   "role": "Builder",
+   "session": "session_01CXLi5i3Xc13jZ6w6Dqy11b",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3171"
+   ],
+   "evidence": "Cause: release-live's holder() finds sends only via sent_by() (Work-queue release moves; release-send writes none), and the wake read the zip from main's inbox (gone once taken) and the builder from main's handover json (removed by release-send's commit), so the builder's no-release claims on #963's and #965's files were never matched; archived state played no part. Fix: PR #3171 head 8f8ba44c: checkout.release_commit() reads the builder from release-send's commit, release_live() returns builder_claims(), cmd_wake reads the zip from that commit (2973). Test test_claims_on_live_builder.py (6, the two real cases) plus claims, wake and release_send tests pass.",
+   "key": "sm-claims-on-live",
+   "context_k": 110,
+   "at": "2027-01-01T16:23:19Z"
   }
  ]
 }
