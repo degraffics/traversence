@@ -51022,6 +51022,16 @@
    "run": "53161092252",
    "evidence": "Actions run 53161092252 started (call st-3033-270101154731)",
    "session": "st-3033-270101154731"
+  },
+  {
+   "n": 3817,
+   "task": 2093,
+   "ticket": 459,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the release job for task #2085 (TRV-20261226-00096) was sent with a prompt but no source files (tools/workflow-tests/test_runs_to_support.py, support_move.py), so tools/batch/release_job.py's system prompt made it answer 'CANNOT' (its rule: not enough given to build whole and safe); the code re-send had the same inputs, so it failed twice. Not a defect in release_job.py. The change itself is already on main: test_runs_to_support.py lines 117 and 136 pass context=40 to add_record (commit 3385e26db, sm-main-tests); I ran python3 -m unittest tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. So no rebuild is needed; #2085's ticket can be closed as already fixed on main. Read: the packet, test_runs_to_support.py, release_job.py, releases/support-moves.json (earlier result citing the same 15/15).",
+   "actions": [],
+   "session": "st-2093-270101154606"
   }
  ]
 }
